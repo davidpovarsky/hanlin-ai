@@ -1,0 +1,34 @@
+{
+  "schema": "hanlin-installer-two-entry-refusal.v1",
+  "sourceContentGit": "998e494aab06374235c31cc19558d4f7c68a0476",
+  "provider": {
+    "ok": false,
+    "interpreter": "python3",
+    "sudo": false,
+    "cwd": null,
+    "cleanup": true,
+    "command": [
+      "python3",
+      "/var/lib/sentinelx/uploads/.sentinelx_uploads/script_job_e92843b6390b40ae85d0dca2e564a7a1/shortcuts-installer-two-fresh-entry-01.py"
+    ],
+    "output": "Traceback (most recent call last):\n  File \"/var/lib/sentinelx/uploads/.sentinelx_uploads/script_job_e92843b6390b40ae85d0dca2e564a7a1/shortcuts-installer-two-fresh-entry-01.py\", line 15, in <module>\n    assert mem>=required_ram and disk>=required_disk,(mem,required_ram,disk,required_disk)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nAssertionError: (6946504704, 10737418240, 32982437888, 10737418240)",
+    "duration": 0.63,
+    "returncode": 1,
+    "hub_request_id": "hreq_884e34a2647a4bea"
+  },
+  "observed": {
+    "MemAvailableBytes": 6946504704,
+    "requiredRAMBytes": 10737418240,
+    "freeBytes": 32982437888,
+    "requiredDiskBytes": 10737418240
+  },
+  "entryAccepted": false,
+  "backgroundJobDispatched": false,
+  "originalTestsExecuted": false,
+  "originalGateLowered": false,
+  "automaticRetry": false,
+  "originalBoundRunner": "a3bdb53e6270139d29a3b508e0b7b211772bf89d",
+  "boundPhysical": "4d9ce8a303216fdba6c12d6313aefba776e5348d",
+  "stagePeer": "32b8b9544c0004a13aac5a4098f7c57ad19ad3ee",
+  "continuedWork": "Publish original failed validator evidence, source-only peer exchange, qualify only corrected original one-method test without repeating nine valid cases."
+}

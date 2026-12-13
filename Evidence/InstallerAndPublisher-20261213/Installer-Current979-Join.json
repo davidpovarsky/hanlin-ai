@@ -1,0 +1,726 @@
+{
+  "schema": "hanlin-installer-seven-receiving-join.v1",
+  "repository": "davidpovarsky/hanlin-ai",
+  "reviewer": "/root/presentation_sdk",
+  "status": "CLEAR_DATA_ONLY_RECEIVING_JOIN_INSTALLER_STAGE_AND_TWO_TESTS_NOT_RUN",
+  "scope": "Additive source/membership join only. This receipt reuses the existing independent source and controls peers; it is not a new semantic self-review of those packets, an integration of their two candidates, or host admission.",
+  "receiving": {
+    "pullRequest": 71,
+    "ref": "refs/heads/proposal/rich-share-original-source-20261213-3be487f3",
+    "actualCommit": "979c6eefdd67157100e53a30a1a37e9e521b3d76",
+    "actualTree": "35a8e986c79fe551525bd9fe382304f738922c07",
+    "soleParent": "860264fc9331cd5cad4a6b785cb6c3d53f3d1dbc",
+    "freshOfficialReads": {
+      "commitURL": "https://api.github.com/repos/davidpovarsky/hanlin-ai/git/commits/979c6eefdd67157100e53a30a1a37e9e521b3d76",
+      "refURL": "https://api.github.com/repos/davidpovarsky/hanlin-ai/git/ref/heads/proposal/rich-share-original-source-20261213-3be487f3",
+      "treeURL": "https://api.github.com/repos/davidpovarsky/hanlin-ai/git/trees/35a8e986c79fe551525bd9fe382304f738922c07"
+    },
+    "rootTreeHashReconstructed": true,
+    "rootEntryCount": 53,
+    "rootTruncated": false
+  },
+  "authorities": [
+    {
+      "role": "originalSource",
+      "bytes": 29831,
+      "sha256": "0b97d4baefb8334a17746cfcf152be168afd587ed37c818b39e3411a3a1abc8a",
+      "gitBlob": "7124eb84ea16c9d541a104aace8973e20febd124"
+    },
+    {
+      "role": "originalSourcePeer",
+      "bytes": 58737,
+      "sha256": "1ea0e9effd8ff19b655a0e8c9af85aab515ed80cdeb647bc74f2eeb1829dae2e",
+      "gitBlob": "378be7ba9ad33ea12b502cdb0e832fa9a23459a7"
+    },
+    {
+      "role": "sevenFileClosure",
+      "bytes": 11065,
+      "sha256": "4dc57de2d1b9a717a819e0cc713fdd002177f2cb965e92785d22c1fb2efa4e13",
+      "gitBlob": "49fbf8133e7e475d1fc452ec065e98488c5fa428"
+    },
+    {
+      "role": "originalPathProof",
+      "bytes": 44555,
+      "sha256": "768fde37d38c5974497395ec9fbb29949dcf1ef2faec5c40e155d5f22cd15291",
+      "gitBlob": "360849a00235e69761464c3b7fab101311caa4ed"
+    },
+    {
+      "role": "controlsSource",
+      "bytes": 32781,
+      "sha256": "5f94d12294ad4aa9aaae6fc3e1d6e32b43eac45edfa0601bcbc37735bd4b31f7",
+      "gitBlob": "0ccb726793fdbf1614357920aed3840fc580f79d"
+    },
+    {
+      "role": "controlsPeer",
+      "bytes": 31721,
+      "sha256": "67f6ea16b83415f53d4add8db4f9ba676dc5418b4b088d1f97b7a10a3da717b6",
+      "gitBlob": "93da0cdc17e8a788acb2347b2c38725506ee4b57"
+    },
+    {
+      "role": "inertInputData",
+      "bytes": 16244,
+      "sha256": "5108e8fd34c85971ff6a2b85a2cf86b341fd1d55b3fefce3be3a1db433151b1f",
+      "gitBlob": "7bed7f7d64ccd8e5e39b5ea83db2815ae26a60eb"
+    },
+    {
+      "role": "TS10CompositionMap",
+      "bytes": 165077,
+      "sha256": "f0e574f74e690da3e65b44ff99c19ee3b281a9a21b02567557fc6bbfa99697f7",
+      "gitBlob": "5e668216aeec5da1e3d22f921299aa9685925d74"
+    },
+    {
+      "role": "RootTSIntegration",
+      "bytes": 30880,
+      "sha256": "2ee1bac157cd6510edb514dcd5dbba2dcc1d679df9e7f136dd7eef82aa24bcfa",
+      "gitBlob": "0581f81724551d50cede74fa53bfd5ceedff9884"
+    },
+    {
+      "role": "RootTSReadme",
+      "bytes": 16525,
+      "sha256": "5ff7a779f9f403cb35a170715df6fbfa779b772ede4f065bcd324cef382cee1d",
+      "gitBlob": "7cc7d6b4d569cf8259600a238a37d1a2d4d8151b"
+    },
+    {
+      "role": "genuineGitObservation",
+      "bytes": 765,
+      "sha256": "80bdcee42ac472c3ca59221020c75cfaa7ffa981782f9b789ad80fd49d6f2ebb",
+      "gitBlob": "f1e06264423570d8e74ee1cc28fe05c4b0b6ed5c"
+    }
+  ],
+  "mechanics": {
+    "TSProductPaths": [
+      {
+        "path": "Packages/HanlinPlatform/Sources/HanlinScriptExtensions/ScriptWidget/HanlinScriptWidgetRuntime.swift",
+        "mode": "100644",
+        "before": {
+          "git": "7154d6a462e3b5b12a0434355b169afaff5edb48",
+          "bytes": 28653,
+          "sha256": "3120840d4ff05eb3fd9e4e47f10d9e5b104dc67fec2934df02601278a5b69360"
+        },
+        "after": {
+          "git": "10bc7ca3d33efee95b462963bd49c5f3fabda5f1",
+          "bytes": 30192,
+          "sha256": "0164e284ac0389b7d56dc4799ba743faebc02e32f1967ee000cac0ec2fb696e4"
+        }
+      },
+      {
+        "path": "Scripts/MiniApps/Tests/scriptwidget-services.test.mjs",
+        "mode": "100644",
+        "before": {
+          "git": "a3151ae88762a741c8be23ce6fedea7108b50bb2",
+          "bytes": 11381,
+          "sha256": "9882c74018cdc91e63af507ded72118c77faf755bd434dfa40e3a424e0587044"
+        },
+        "after": {
+          "git": "8a68e916d47de9bc6fa70b1fbd6333a0a6ebf667",
+          "bytes": 27819,
+          "sha256": "f5c425423d8bb8d7059780d0e7bd0a37739bfabad06eb66f3acd9176c511da9d"
+        }
+      },
+      {
+        "path": "Scripts/MiniApps/generate-scriptwidget-service-types.mjs",
+        "mode": "100644",
+        "before": {
+          "git": "ec6369a88b2651f854e31fe50439f82f48a47e8c",
+          "bytes": 14899,
+          "sha256": "5b1fb83e86b7993d98d333ce9c3af31da5b657b94d571b035f8dcc75217d2d47"
+        },
+        "after": {
+          "git": "346cd08b01ee0476514b442aadd1fd2f0d3da103",
+          "bytes": 19542,
+          "sha256": "165a69a9ce33412455f49f5805afd0ff12590b3c53b49b12931e21d22b2ded0c"
+        }
+      },
+      {
+        "path": "Scripts/MiniApps/native-presentations.d.ts",
+        "mode": "100644",
+        "before": {
+          "git": "93d9fb768b70e3b3dd990d90980aaa39246aa00b",
+          "bytes": 6577,
+          "sha256": "815624960e98b6f1c53754f5b5ebaebcdb9addf80a4162e4bfd42c6649917e82"
+        },
+        "after": {
+          "git": "53c7cd5e650d7e740b2194939cc6b0e4e4b7722d",
+          "bytes": 7332,
+          "sha256": "4cc1766e4a259df07a1b53135f1b21b2480e31280f83e9264c4147e3df98b35d"
+        }
+      },
+      {
+        "path": "Scripts/MiniApps/scriptwidget/native-api.json",
+        "mode": "100644",
+        "before": {
+          "git": "5ce107ff9171767cc20fb46d05da6dda05b20003",
+          "bytes": 73769,
+          "sha256": "3a58fc8f598f4eb0af25ac6b7aedd94c2e257e4e517a6c09516408306f43512d"
+        },
+        "after": {
+          "git": "52b81c937660fcfd6903dafdb3c05c5f9b933f8d",
+          "bytes": 101587,
+          "sha256": "5bb9937e4c74956f3e279e009261ade0a7617675d50d903f421155ee232cc392"
+        }
+      },
+      {
+        "path": "Scripts/MiniApps/scriptwidget/original-api.d.ts",
+        "mode": "100644",
+        "before": {
+          "git": "fb1805eace0ae57e3f32d68ff27bb47c50c62f60",
+          "bytes": 21160,
+          "sha256": "a934caa95793a2411f7504c38663b08ae3f92b6588c39dc97f95fdbbcb19a03d"
+        },
+        "after": {
+          "git": "2695b252f65fd7f78eeb8cd180898c5b3121c0c3",
+          "bytes": 70814,
+          "sha256": "25489ac8de6b1f09837431b0309fba8ca97b105432c533674e5c4a6c44cacc7c"
+        }
+      },
+      {
+        "path": "Scripts/MiniApps/scriptwidget/service-shapes.mjs",
+        "mode": "100644",
+        "before": {
+          "git": "3b5a426176d7c9d579c7fcb69a8ce5fb58e0c3d5",
+          "bytes": 3988,
+          "sha256": "eed9da2be6229161f5781c29ee47c2535383b36bfa1c09556a67008ea073a57d"
+        },
+        "after": {
+          "git": "50c23f2f2ad781d6b049e19b58af6697578291de",
+          "bytes": 4115,
+          "sha256": "5dc2ec60cabb1c8eae83ff967242fd9e56082709afc3eb65bfb9dc689335f3b5"
+        }
+      },
+      {
+        "path": "Scripts/MiniApps/scriptwidget/service-types.d.ts",
+        "mode": "100644",
+        "before": {
+          "git": "3ab3ff7848240f561f0a87d94a7d4886b8e1b579",
+          "bytes": 6885,
+          "sha256": "3707e0789f902ca0f6d73a441bfc198a83860f6be8e2675ce7cb38eca2ec6c02"
+        },
+        "after": {
+          "git": "bddc3cea56f3d9bd5eae1bbd552dd51fc5e7c0f5",
+          "bytes": 7728,
+          "sha256": "42d26e730c48129a783b0e6759170d5145ffc9fdaaa6ec1bba3c8ace861bc797"
+        }
+      },
+      {
+        "path": "Scripts/MiniApps/test-native-presentations.mjs",
+        "mode": "100644",
+        "before": {
+          "git": "f04def9a0bcc2c8e5cda0fc76a5a89a645e2a644",
+          "bytes": 8911,
+          "sha256": "e2eb617fcecdb7b0d0dee8b7dec10c287c23f7d38fb0d765c458f2a35dda1fd7"
+        },
+        "after": {
+          "git": "1fbbfc75093fc98597990ab823543540f73468cf",
+          "bytes": 12204,
+          "sha256": "ae87ca8277e7c65e61e0c91bda06062f1a5fa9e1009645acdb81328893accff7"
+        }
+      },
+      {
+        "path": "docs/miniapp-sdk/SYSTEM_SURFACE_ACTIONS.md",
+        "mode": "100644",
+        "before": {
+          "git": "fb7ba12c49034a252f26ee57f0fb0532774764a5",
+          "bytes": 15918,
+          "sha256": "a4a4bfcbbf5b66d87c667c9d2f333f49262f02de5106999c4847e8f77cbdec02"
+        },
+        "after": {
+          "git": "74734dfa6a8dbeadab46d2f309c8cbe941649633",
+          "bytes": 25258,
+          "sha256": "05a265ca6c667171bb30cb0ff2ba6608820a56c95c61460ce9c99c9a03951951"
+        }
+      }
+    ],
+    "installerSevenIntersection": [],
+    "all12ProductTreePairsReconstructed": [
+      {
+        "path": "",
+        "before": "4cbd8683b8e8731693ca6e50e2a6e3f60f4f6ad0",
+        "after": "ff4bccd42de6d38cf1d83be6987c146d22668296",
+        "beforeCount": 53,
+        "afterCount": 53
+      },
+      {
+        "path": "Packages",
+        "before": "1aa1e9517da742a08d75c45a2e85b8491c6ca80e",
+        "after": "0177340a6b3bc26823bd166c97982585e6246a98",
+        "beforeCount": 25,
+        "afterCount": 25
+      },
+      {
+        "path": "Packages/HanlinPlatform",
+        "before": "d9ddcef7d50611df2f9140e2e115df2c23812167",
+        "after": "952dab594a5c9256bba6cfada023a1811233e568",
+        "beforeCount": 7,
+        "afterCount": 7
+      },
+      {
+        "path": "Packages/HanlinPlatform/Sources",
+        "before": "6bc7df2df051074b9f5985c1c29eb88d2d831edf",
+        "after": "b194f853efce4fd5fc80b9ce8118ddf6cd547869",
+        "beforeCount": 17,
+        "afterCount": 17
+      },
+      {
+        "path": "Packages/HanlinPlatform/Sources/HanlinScriptExtensions",
+        "before": "d7033ff1dd91892e0b8590b30aaadff02af7e37b",
+        "after": "2bad43fdfa813c57f0a563ffd108627b67b7d906",
+        "beforeCount": 43,
+        "afterCount": 43
+      },
+      {
+        "path": "Packages/HanlinPlatform/Sources/HanlinScriptExtensions/ScriptWidget",
+        "before": "b32263a061360b492a6b2747e57a641d6d8a1dd6",
+        "after": "251a0766be1507392ef00e9008136ed93d708417",
+        "beforeCount": 6,
+        "afterCount": 6
+      },
+      {
+        "path": "Scripts",
+        "before": "4c90f213b1a27bba11ad51452133765947eb90ae",
+        "after": "e7bd2bab31a2a304aba29ae2111cf14902049dec",
+        "beforeCount": 24,
+        "afterCount": 24
+      },
+      {
+        "path": "Scripts/MiniApps",
+        "before": "19eaf961f535fd505ded74db9210161f3d5d0faa",
+        "after": "200503bb9eebd72bcc62785aa9715b4f9d65125c",
+        "beforeCount": 23,
+        "afterCount": 23
+      },
+      {
+        "path": "Scripts/MiniApps/Tests",
+        "before": "34067973ed99a1e5d92d561cd118edc2db9b8086",
+        "after": "cbdf02646ccf46503a9c8fe1ff750ac5359c6aaa",
+        "beforeCount": 20,
+        "afterCount": 20
+      },
+      {
+        "path": "Scripts/MiniApps/scriptwidget",
+        "before": "f89d2bab1c09215dc8a53cfbcd5ca80bcb4d59f7",
+        "after": "376d20e96715a381ee2b9ca1c7136fc1ba9018e8",
+        "beforeCount": 12,
+        "afterCount": 12
+      },
+      {
+        "path": "docs",
+        "before": "0d7c2487dbc3399f2294021d20d62d78ec86ea13",
+        "after": "547f8cf17bf4130a029aa42f5c37405d870f5aba",
+        "beforeCount": 62,
+        "afterCount": 62
+      },
+      {
+        "path": "docs/miniapp-sdk",
+        "before": "5ba378527f49aef2fcec8e3606f60cc0137969d4",
+        "after": "040c35f8a6793bfb1b3c66837085637da9a203a7",
+        "beforeCount": 29,
+        "afterCount": 29
+      }
+    ],
+    "actualCombinedRootEqualsProductOnlyExceptEvidence": true,
+    "actualEvidenceTree": "139ad2160774e7d0abdfe0c7243c930e8c1a5a23",
+    "preservedInputSubtrees": {
+      "SDK": {
+        "path": "SDK",
+        "mode": "040000",
+        "type": "tree",
+        "sha": "995e877f05854f1e85c67ee169e63d3983817110"
+      },
+      "AI_HLY": {
+        "path": "AI_HLY",
+        "mode": "040000",
+        "type": "tree",
+        "sha": "7d2ee488cc9767e104b6410f275c83889a00e126",
+        "url": "https://api.github.com/repos/davidpovarsky/hanlin-ai/git/trees/7d2ee488cc9767e104b6410f275c83889a00e126"
+      }
+    },
+    "meaning": "All five Scripts/SDK inputs and both AI_HLY inputs inherit exact identities/modes from actual860 because their whole original subtrees remain unchanged at actual979. The two proposed installer postimages are applied only to an isolated candidate closure; actual979 still contains57da/640476.",
+    "oldSDKAndTestsTreeProofReconstructed": true,
+    "originalSourceOverlayTree": "eeafc8459b7d59d3b2490b29cd7ce6b11fb39948",
+    "oldComputedTreeMeaning": "The eeaf value belongs to the historical860-only source proposal; it is not relabeled as an actual979 or TS-composite tree."
+  },
+  "sevenInputs": {
+    "files": [
+      {
+        "path": "AI_HLY/AI_HLY.swift",
+        "mode": "100644",
+        "currentAt979": {
+          "git": "60534af2366820d04daed2da519f5817274a570d",
+          "bytes": 2548,
+          "sha256": "322b51aeded35c63b248a8e981eb18a47d66dff4c6ddc65ff1a8519f18866365"
+        },
+        "selectedCandidate": {
+          "git": "60534af2366820d04daed2da519f5817274a570d",
+          "bytes": 2548,
+          "sha256": "322b51aeded35c63b248a8e981eb18a47d66dff4c6ddc65ff1a8519f18866365"
+        },
+        "sourceOverlay": false
+      },
+      {
+        "path": "AI_HLY/Downstream/SystemIntegrations/ChavrusaSystemIntegrations.swift",
+        "mode": "100644",
+        "currentAt979": {
+          "git": "65456fe83ed004674507fda5387635e9cdd264d9",
+          "bytes": 5565,
+          "sha256": "814e75f97254f27e0b1d0b5f16d39e8a09a5b642dbd83b5fbbe6ff8978e995f0"
+        },
+        "selectedCandidate": {
+          "git": "65456fe83ed004674507fda5387635e9cdd264d9",
+          "bytes": 5565,
+          "sha256": "814e75f97254f27e0b1d0b5f16d39e8a09a5b642dbd83b5fbbe6ff8978e995f0"
+        },
+        "sourceOverlay": false
+      },
+      {
+        "path": "Scripts/SDK/generate_app_intents_resources.py",
+        "mode": "100644",
+        "currentAt979": {
+          "git": "3ee32a5a6f2fea36fe310db8f439da0916ea29fa",
+          "bytes": 10559,
+          "sha256": "ce9286ea625ccc654396d697a847cca76adedaee2024170f583faedaa80a31c6"
+        },
+        "selectedCandidate": {
+          "git": "3ee32a5a6f2fea36fe310db8f439da0916ea29fa",
+          "bytes": 10559,
+          "sha256": "ce9286ea625ccc654396d697a847cca76adedaee2024170f583faedaa80a31c6"
+        },
+        "sourceOverlay": false
+      },
+      {
+        "path": "Scripts/SDK/install.py",
+        "mode": "100644",
+        "currentAt979": {
+          "git": "57da54ad1bf5fbb3e61d50279861a0f3c290b872",
+          "bytes": 28012,
+          "sha256": "5af797117070e63f31e8e7bca8b451d2f7e0f902e0775b31d160060cd5125301"
+        },
+        "selectedCandidate": {
+          "git": "591fc538e3718f4d13a7976aee41b5e5f20c2b44",
+          "bytes": 28245,
+          "sha256": "3b9a0fb22b96842b15a41e1dfae0caf1a3d3e6a944ce725112cf574945b8e6c7"
+        },
+        "sourceOverlay": true
+      },
+      {
+        "path": "Scripts/SDK/native_artifacts.py",
+        "mode": "100644",
+        "currentAt979": {
+          "git": "1452ae391816d1b35fe20818816bf3df87889cb6",
+          "bytes": 57346,
+          "sha256": "08b6e367c2deb42c460656c478af66283e375b18b9fd6d50a44a027e239c3fb2"
+        },
+        "selectedCandidate": {
+          "git": "1452ae391816d1b35fe20818816bf3df87889cb6",
+          "bytes": 57346,
+          "sha256": "08b6e367c2deb42c460656c478af66283e375b18b9fd6d50a44a027e239c3fb2"
+        },
+        "sourceOverlay": false
+      },
+      {
+        "path": "Scripts/SDK/tests/test_app_intents_install.py",
+        "mode": "100644",
+        "currentAt979": {
+          "git": "640476d0e8d5946ce1ea2ec3f10a0bd65855a08b",
+          "bytes": 6824,
+          "sha256": "f1c9903bd3cb3786102c884c4651ee6d5a14840e6c41b04b4874feeb3b8b2ffc"
+        },
+        "selectedCandidate": {
+          "git": "f768d453f4260ea36d813ab8ea3ff425549fc6e0",
+          "bytes": 7715,
+          "sha256": "46a602cc2dbac4bcb9a8d4fe0c265c3472f0024a518884dd8b30d60ef9c6bf8b"
+        },
+        "sourceOverlay": true
+      },
+      {
+        "path": "Scripts/SDK/tests/test_install.py",
+        "mode": "100644",
+        "currentAt979": {
+          "git": "0ed534a534762aa3e216d42d69dd50b3b5f5ada6",
+          "bytes": 22628,
+          "sha256": "53a5880957da16c41ed37129aa3661c6b0cd1ddd3d12e5986e740a380f3a0cc1"
+        },
+        "selectedCandidate": {
+          "git": "0ed534a534762aa3e216d42d69dd50b3b5f5ada6",
+          "bytes": 22628,
+          "sha256": "53a5880957da16c41ed37129aa3661c6b0cd1ddd3d12e5986e740a380f3a0cc1"
+        },
+        "sourceOverlay": false
+      }
+    ],
+    "count": 7,
+    "selectedCandidateBytes": 134606,
+    "allSevenWholeBodiesRehashed": true,
+    "exactInputsMatch49fbAnd7bed": true,
+    "changesNeededToFrozen7bedOrControls": 0
+  },
+  "controls": {
+    "source": "0ccb726793fdbf1614357920aed3840fc580f79d",
+    "soleIndependentPeer": "93da0cdc17e8a788acb2347b2c38725506ee4b57",
+    "stager": "9aed34f31527ca353046f92ea0a702576b077806",
+    "inertRunner": "c14ed05b318e5c8990dc85c3494d3e4dd8d23016",
+    "inputs": "7bed7f7d64ccd8e5e39b5ea83db2815ae26a60eb",
+    "requiredPhysicalFields": {
+      "rootDevice": null,
+      "rootInode": null,
+      "materializationGit": null,
+      "GitExecutableIdentity": {
+        "historicalRootReceipt": "f1e06264423570d8e74ee1cc28fe05c4b0b6ed5c",
+        "freshRuntimeObservation": null
+      },
+      "admission": null,
+      "stage": "NOT_RUN",
+      "candidateTwo": "NOT_RUN",
+      "Swift": "NOT_RUN",
+      "native": "NOT_RUN"
+    },
+    "sourceBasisPreserved": {
+      "baseCommit": "860264fc9331cd5cad4a6b785cb6c3d53f3d1dbc",
+      "baseTree": "4cbd8683b8e8731693ca6e50e2a6e3f60f4f6ad0",
+      "sourceOnlyTree": "eeafc8459b7d59d3b2490b29cd7ce6b11fb39948",
+      "integratedCandidateCommit": null,
+      "overlays": [
+        {
+          "path": "Scripts/SDK/install.py",
+          "mode": "100644",
+          "preimage": {
+            "git": "57da54ad1bf5fbb3e61d50279861a0f3c290b872",
+            "bytes": 28012,
+            "sha256": "5af797117070e63f31e8e7bca8b451d2f7e0f902e0775b31d160060cd5125301"
+          },
+          "postimage": {
+            "git": "591fc538e3718f4d13a7976aee41b5e5f20c2b44",
+            "bytes": 28245,
+            "sha256": "3b9a0fb22b96842b15a41e1dfae0caf1a3d3e6a944ce725112cf574945b8e6c7"
+          }
+        },
+        {
+          "path": "Scripts/SDK/tests/test_app_intents_install.py",
+          "mode": "100644",
+          "preimage": {
+            "git": "640476d0e8d5946ce1ea2ec3f10a0bd65855a08b",
+            "bytes": 6824,
+            "sha256": "f1c9903bd3cb3786102c884c4651ee6d5a14840e6c41b04b4874feeb3b8b2ffc"
+          },
+          "postimage": {
+            "git": "f768d453f4260ea36d813ab8ea3ff425549fc6e0",
+            "bytes": 7715,
+            "sha256": "46a602cc2dbac4bcb9a8d4fe0c265c3472f0024a518884dd8b30d60ef9c6bf8b"
+          }
+        }
+      ],
+      "sourceReceipt": "7124eb84ea16c9d541a104aace8973e20febd124",
+      "sourceAuthor": "6f229c2265003f66af6a9505b028d999ba5d7d6e",
+      "sourcePeer": "378be7ba9ad33ea12b502cdb0e832fa9a23459a7",
+      "originalSevenFileClosure": "49fbf8133e7e475d1fc452ec065e98488c5fa428",
+      "currentPathProof": "360849a00235e69761464c3b7fab101311caa4ed",
+      "interpretation": "Exact actual860 source plus the two independently reviewed immutable candidate blobs. No claim that unmodified860 already contains those two postimages; no source-only tree object or receiving ref is created."
+    },
+    "meaning": "Frozen base860 source qualification remains true; this additive actual979 receiving join establishes no changed source input. No source packet, inert controller, input manifest or old peer was silently rewritten."
+  },
+  "originalInvocation": {
+    "argv": [
+      "/usr/bin/python3",
+      "-B",
+      "-m",
+      "unittest",
+      "-v",
+      "Scripts.SDK.tests.test_app_intents_install.AppIntentsHostResourceInstallTests"
+    ],
+    "cwd": "<root>/source",
+    "class": "AppIntentsHostResourceInstallTests",
+    "expectedMethodNamesInUnittestDefaultOrder": [
+      "test_selected_widget_and_application_table_is_installed_and_updates_from_pin",
+      "test_unselected_table_is_absent_and_stale_selected_projection_is_rejected"
+    ],
+    "declaredMethods": 2,
+    "originalAssertionSites": 14,
+    "newAssertionSites": 4,
+    "importedParentMethodsNotSelected": 14,
+    "selectedProductSubtests": [
+      "HanlinWidgetUI",
+      "HanlinApplication"
+    ],
+    "originalChildTimeoutSeconds": null,
+    "childTimeoutMeaning": "Original fixture/installer child calls retain their absence of an internal timeout. The prospective outer controller observation is independent.",
+    "realGit": true,
+    "realSwift": true,
+    "swiftToolsVersion": "6.2",
+    "fixtureRootEnvironment": "HANLIN_SDK_TEST_ROOT",
+    "fixtureRoot": "<root>/fixtures",
+    "fixtureTemporaryPrefix": "hanlin-sdk-install-test-",
+    "fixtureCache": "Each original temporary fixture passes its own root/cache to installer.install; no shared repository/source cache is substituted.",
+    "cleanup": "Original addCleanup/TemporaryDirectory cleanup remains. Source input files and complete merged log are separately retained. Failure-time fixture residue is observed but not removed by the outer controller.",
+    "rawLogAcceptance": "One original command return code is not a test PASS claim. Root must read the complete closed unittest log, confirm both exact selected methods and successful summary, no skips/errors/failures, and separately qualify process/custody return.",
+    "optionalBaseline": "NOT_QUEUED_NOT_RUN; this packet stages and selects only the reviewed candidate."
+  },
+  "toolAuthority": {
+    "Git": {
+      "requestedByOriginalTests": "git",
+      "receipt": "f1e06264423570d8e74ee1cc28fe05c4b0b6ed5c",
+      "receiptBytes": 765,
+      "receiptSHA256": "80bdcee42ac472c3ca59221020c75cfaa7ffa981782f9b789ad80fd49d6f2ebb",
+      "selectedIdentity": {
+        "path": "/usr/bin/git",
+        "resolved": "/usr/bin/git",
+        "dev": 2049,
+        "inode": 64661,
+        "uid": 0,
+        "gid": 0,
+        "mode": "0o755",
+        "bytes": 4066232,
+        "mtime_ns": "1796047321000000000",
+        "ctime_ns": "1796191431160134337",
+        "sha256": "2aec6b5c6b431d8d8dee3ef02158dc01547392f57c6255a27c6d77ecacd2308a"
+      },
+      "fullBinaryGit": "3deb4188297f4d88b44650dad42941651e6201f0",
+      "binaryInvokedByObserver": false,
+      "observedUTC": "2026-12-13T10:37:06.151021+00:00",
+      "meaning": "Fresh Root stable full-body observation for forthcoming original installer fixture; not invented historical custody.",
+      "freshBeforeAndAfterWholeIdentityRequired": true,
+      "versionNotInvokedOrClaimed": true,
+      "installedGitHelperDistribution": "Original Git may use its installed helper programs; this selection pins the Git driver and records its actual before/after identity, not every installed Git helper body."
+    },
+    "Swift": {
+      "toolRoot": "/mnt/development/projects/otz-maya-v2-6302672b/swift633-runtime02/expanded/swift-6.3.3-RELEASE-ubuntu24.04",
+      "bin": "/mnt/development/projects/otz-maya-v2-6302672b/swift633-runtime02/expanded/swift-6.3.3-RELEASE-ubuntu24.04/usr/bin",
+      "environmentSource": "1d862e14adbbbb5fa45ead318feb82cd3341a813",
+      "readOnlyOwnerReceipt": "cd25ac11fe64d8de6f710f04edf19748a30203c5",
+      "ownerRootClosure": "3bf279f679f0a9567d8e16daa6629ef9efdbc39e",
+      "actualVersionFromAcceptedPrior": "Swift version 6.3.3 (swift-6.3.3-RELEASE)\nTarget: x86_64-unknown-linux-gnu\n",
+      "selectedTools": [
+        {
+          "ctime_ns": "1797141358734383721",
+          "dev": 2049,
+          "inode": 4493734,
+          "link": "swift-driver",
+          "mode": "0o777",
+          "mtime_ns": "1797141358734383721",
+          "name": "swift",
+          "path": "/mnt/development/projects/otz-maya-v2-6302672b/swift633-runtime02/expanded/swift-6.3.3-RELEASE-ubuntu24.04/usr/bin/swift",
+          "resolved": "/mnt/development/projects/otz-maya-v2-6302672b/swift633-runtime02/expanded/swift-6.3.3-RELEASE-ubuntu24.04/usr/bin/swift-driver",
+          "resolvedBytes": 36934880,
+          "resolvedSHA256": "4cf63a7ca8a5ea0ffe881db4735f517eb1e11de6d420bb2e17d50a48318e2bea"
+        },
+        {
+          "ctime_ns": "1797141358734383721",
+          "dev": 2049,
+          "inode": 4493771,
+          "link": "swift-driver",
+          "mode": "0o777",
+          "mtime_ns": "1797141358734383721",
+          "name": "swiftc",
+          "path": "/mnt/development/projects/otz-maya-v2-6302672b/swift633-runtime02/expanded/swift-6.3.3-RELEASE-ubuntu24.04/usr/bin/swiftc",
+          "resolved": "/mnt/development/projects/otz-maya-v2-6302672b/swift633-runtime02/expanded/swift-6.3.3-RELEASE-ubuntu24.04/usr/bin/swift-driver",
+          "resolvedBytes": 36934880,
+          "resolvedSHA256": "4cf63a7ca8a5ea0ffe881db4735f517eb1e11de6d420bb2e17d50a48318e2bea"
+        },
+        {
+          "ctime_ns": "1797141324264469302",
+          "dev": 2049,
+          "inode": 4477567,
+          "link": null,
+          "mode": "0o755",
+          "mtime_ns": "1782468278000000000",
+          "name": "swift-driver",
+          "path": "/mnt/development/projects/otz-maya-v2-6302672b/swift633-runtime02/expanded/swift-6.3.3-RELEASE-ubuntu24.04/usr/bin/swift-driver",
+          "resolved": "/mnt/development/projects/otz-maya-v2-6302672b/swift633-runtime02/expanded/swift-6.3.3-RELEASE-ubuntu24.04/usr/bin/swift-driver",
+          "resolvedBytes": 36934880,
+          "resolvedSHA256": "4cf63a7ca8a5ea0ffe881db4735f517eb1e11de6d420bb2e17d50a48318e2bea"
+        },
+        {
+          "ctime_ns": "1797141331275062045",
+          "dev": 2049,
+          "inode": 4477572,
+          "link": null,
+          "mode": "0o755",
+          "mtime_ns": "1782463850000000000",
+          "name": "swift-package",
+          "path": "/mnt/development/projects/otz-maya-v2-6302672b/swift633-runtime02/expanded/swift-6.3.3-RELEASE-ubuntu24.04/usr/bin/swift-package",
+          "resolved": "/mnt/development/projects/otz-maya-v2-6302672b/swift633-runtime02/expanded/swift-6.3.3-RELEASE-ubuntu24.04/usr/bin/swift-package",
+          "resolvedBytes": 261872752,
+          "resolvedSHA256": "1383375aab25d305f0a0f4caba4a1d9437fa4afe7b9d8c55ac5b0d5c6ceeeabc"
+        },
+        {
+          "ctime_ns": "1797141327859773284",
+          "dev": 2049,
+          "inode": 4477569,
+          "link": null,
+          "mode": "0o755",
+          "mtime_ns": "1782458768000000000",
+          "name": "swift-frontend",
+          "path": "/mnt/development/projects/otz-maya-v2-6302672b/swift633-runtime02/expanded/swift-6.3.3-RELEASE-ubuntu24.04/usr/bin/swift-frontend",
+          "resolved": "/mnt/development/projects/otz-maya-v2-6302672b/swift633-runtime02/expanded/swift-6.3.3-RELEASE-ubuntu24.04/usr/bin/swift-frontend",
+          "resolvedBytes": 210559312,
+          "resolvedSHA256": "c5f39b9b571ec3772ab7da8b7023451a2fd0ba56062b7b56143e499c069d7d2d"
+        }
+      ],
+      "freshToolReadRequired": true,
+      "noToolchainCopyOrWrite": true,
+      "normalSymlinksAllowed": [
+        "swift -> swift-driver",
+        "swiftc -> swift-driver"
+      ],
+      "cachePolicy": "Use new namespace-owned XDG cache/config, Swift and Clang module caches and TMPDIR; do not copy or reuse mutable old caches. Keep HOME unchanged.",
+      "builtinScratch": "Genuine SwiftPM evaluates original reduced fixture manifests below the freshly owned HANLIN_SDK_TEST_ROOT; original .build/.swiftpm scratch and local Git/cache writes are accounted below that same new task root. The seven input files remain exact.",
+      "knownReadBoundary": "SwiftPM may read unchanged HOME .netrc; Linux sandbox is pass-through; no OS-level network/write isolation claimed"
+    },
+    "meaning": "These are immutable prior tool authorities and unchanged future freshness requirements. This review performed no host presence, version, binary, fixture or Swift command."
+  },
+  "forecastOnly": {
+    "staging": {
+      "RAMBytes": 268435456,
+      "NEWBytes": 67108864,
+      "entryRAMFloorBytes": 10737418240,
+      "diskMarginBytes": 4294967296,
+      "perGitFetchSeconds": 8,
+      "checkedWholeSeconds": 240,
+      "providerSeconds": 300,
+      "stdoutBytes": 8388608,
+      "stderrBytes": 1048576,
+      "receiptReserveBytes": 8388608
+    },
+    "execution": {
+      "sampledDescendantRAMBytes": 2147483648,
+      "externalControllerAllowanceBytes": 268435456,
+      "incrementalNEWBytes": 2147483648,
+      "entryRAMFloorBytes": 10737418240,
+      "diskMarginBytes": 4294967296,
+      "outerCommandSeconds": 180,
+      "prospectiveWholeSeconds": 400,
+      "providerSeconds": 450,
+      "mergedLogBytes": 16777216,
+      "receiptReserveBytes": 8388608
+    },
+    "meanings": "Existing numerical controls are retained as prospective forecasts/checked observations, not measured two-test requirements, continuous kernel quotas or a hard whole deadline. Execution NEW is allocated(ROOT)-start_alloc plus final receipt reserve, separate from retained staging allocation.",
+    "freshActualAdmission": null,
+    "hardKernelQuota": false,
+    "hardWholeDeadline": false,
+    "sampledNotContinuous": true
+  },
+  "actualOutcomes": {
+    "receivingCommitAndTreeRead": "PASS",
+    "sourceMembershipAndWholeInputHashes": "PASS",
+    "installerMaterialization": "NOT_RUN",
+    "twoSelectedMethods": "NOT_RUN",
+    "optionalBaseline": "NOT_QUEUED_NOT_RUN",
+    "freshToolObservation": "NOT_RUN",
+    "native": "NOT_RUN"
+  },
+  "boundaries": [
+    "No TS25/validator-ten/native result is inherited by the installer pair.",
+    "No source file, control, local host namespace, tree, commit, ref, PR, config or credentials changed in this review.",
+    "Root separately owns fresh capacity and owner admission, absent-only stage, actual receipt/return, three-literal bound runner, and one explicitly selected original two-method run.",
+    "Original fixture child calls remain without internal timeouts; the reviewed180-second outer command observation is separate.",
+    "The actual TS evidence branch ancestry was read only to prove source preservation; its73 evidence additions are not independently re-reviewed here."
+  ],
+  "nextAction": "Root may retain this additive receiving join with the existing frozen seven-input preparation. Actual staging and later real Git/Swift two-method execution remain separately admitted and unperformed.",
+  "courierClosure": {
+    "scope": "Previous authorized101 bounded read-only evidence calls only",
+    "callsComplete": 101,
+    "uncompletedCalls": 0,
+    "childProcessSpawns": 0,
+    "backgroundJobs": 0,
+    "newHostCallByThisReview": false,
+    "meaning": "No continuing courier allocation or operation is held by this lane; no global host-idle assertion."
+  }
+}

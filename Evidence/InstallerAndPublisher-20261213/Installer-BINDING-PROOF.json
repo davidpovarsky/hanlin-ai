@@ -1,0 +1,33 @@
+{
+  "schema": "hanlin-installer-two-root-three-null-binding.v1",
+  "sourceOnly": true,
+  "template": {
+    "git": "c14ed05b318e5c8990dc85c3494d3e4dd8d23016",
+    "bytes": 27219,
+    "sha256": "9cc45290b02c7777c1194301a062390b2f836e2231963cf5072e510caf31fcb7"
+  },
+  "bound": {
+    "git": "a3bdb53e6270139d29a3b508e0b7b211772bf89d",
+    "bytes": 27260,
+    "sha256": "78851c8b9f2f810e2a33d053356dd747ded1c5080bb5591ff6f8b34d19a4e642"
+  },
+  "replacement": {
+    "before": "ROOT_DEVICE=None;ROOT_INODE=None;MATERIALIZATION_GIT=None",
+    "after": "ROOT_DEVICE=2049;ROOT_INODE=5330502;MATERIALIZATION_GIT='c958c3403ac17ff473c75456276a787caf0d9a1e'"
+  },
+  "rootIdentity": {
+    "dev": 2049,
+    "gid": 1003,
+    "inode": 5330502,
+    "mode": "0o2700",
+    "uid": 999
+  },
+  "materialization": "c958c3403ac17ff473c75456276a787caf0d9a1e",
+  "independentReturn": "432e1b40e0388a66b20a062de4ee587042a40b73",
+  "wholeReverseExact": true,
+  "otherBytesPreserved": true,
+  "toolIdentitiesUnchanged": true,
+  "executionPerformed": false,
+  "physicalBoundFileCreated": false,
+  "limitation": "In-memory proposal only. Wait for sole actual-stage peer, then separately create absent bound file, parse it, admit exact original command with fresh RAM/disk/tool/source checks."
+}

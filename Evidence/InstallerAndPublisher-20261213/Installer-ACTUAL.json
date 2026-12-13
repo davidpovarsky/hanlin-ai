@@ -1,0 +1,1213 @@
+{
+  "HOMEUnmodified": true,
+  "aborted": false,
+  "actualSwiftVersionFromAcceptedPrior": "Swift version 6.3.3 (swift-6.3.3-RELEASE)\nTarget: x86_64-unknown-linux-gnu\n",
+  "after": {
+    "AI_HLY/AI_HLY.swift": {
+      "allocatedBytes": 4096,
+      "bytes": 2548,
+      "ctime_ns": "1797161662587272640",
+      "dev": 2049,
+      "gid": 1003,
+      "git": "60534af2366820d04daed2da519f5817274a570d",
+      "inode": 5331131,
+      "mode": "0o600",
+      "mtime_ns": "1797161662587272640",
+      "sha256": "322b51aeded35c63b248a8e981eb18a47d66dff4c6ddc65ff1a8519f18866365",
+      "uid": 999
+    },
+    "AI_HLY/Downstream/SystemIntegrations/ChavrusaSystemIntegrations.swift": {
+      "allocatedBytes": 8192,
+      "bytes": 5565,
+      "ctime_ns": "1797161663685444561",
+      "dev": 2049,
+      "gid": 1003,
+      "git": "65456fe83ed004674507fda5387635e9cdd264d9",
+      "inode": 5331184,
+      "mode": "0o600",
+      "mtime_ns": "1797161663685444561",
+      "sha256": "814e75f97254f27e0b1d0b5f16d39e8a09a5b642dbd83b5fbbe6ff8978e995f0",
+      "uid": 999
+    },
+    "Scripts/SDK/generate_app_intents_resources.py": {
+      "allocatedBytes": 12288,
+      "bytes": 10559,
+      "ctime_ns": "1797161664691657478",
+      "dev": 2049,
+      "gid": 1003,
+      "git": "3ee32a5a6f2fea36fe310db8f439da0916ea29fa",
+      "inode": 5331267,
+      "mode": "0o600",
+      "mtime_ns": "1797161664691657478",
+      "sha256": "ce9286ea625ccc654396d697a847cca76adedaee2024170f583faedaa80a31c6",
+      "uid": 999
+    },
+    "Scripts/SDK/install.py": {
+      "allocatedBytes": 28672,
+      "bytes": 28245,
+      "ctime_ns": "1797161666147694455",
+      "dev": 2049,
+      "gid": 1003,
+      "git": "591fc538e3718f4d13a7976aee41b5e5f20c2b44",
+      "inode": 5331370,
+      "mode": "0o600",
+      "mtime_ns": "1797161666147694455",
+      "sha256": "3b9a0fb22b96842b15a41e1dfae0caf1a3d3e6a944ce725112cf574945b8e6c7",
+      "uid": 999
+    },
+    "Scripts/SDK/native_artifacts.py": {
+      "allocatedBytes": 61440,
+      "bytes": 57346,
+      "ctime_ns": "1797161667181827641",
+      "dev": 2049,
+      "gid": 1003,
+      "git": "1452ae391816d1b35fe20818816bf3df87889cb6",
+      "inode": 5331497,
+      "mode": "0o600",
+      "mtime_ns": "1797161667181827641",
+      "sha256": "08b6e367c2deb42c460656c478af66283e375b18b9fd6d50a44a027e239c3fb2",
+      "uid": 999
+    },
+    "Scripts/SDK/tests/test_app_intents_install.py": {
+      "allocatedBytes": 8192,
+      "bytes": 7715,
+      "ctime_ns": "1797161668232613064",
+      "dev": 2049,
+      "gid": 1003,
+      "git": "f768d453f4260ea36d813ab8ea3ff425549fc6e0",
+      "inode": 5331534,
+      "mode": "0o600",
+      "mtime_ns": "1797161668232613064",
+      "sha256": "46a602cc2dbac4bcb9a8d4fe0c265c3472f0024a518884dd8b30d60ef9c6bf8b",
+      "uid": 999
+    },
+    "Scripts/SDK/tests/test_install.py": {
+      "allocatedBytes": 24576,
+      "bytes": 22628,
+      "ctime_ns": "1797161669293261003",
+      "dev": 2049,
+      "gid": 1003,
+      "git": "0ed534a534762aa3e216d42d69dd50b3b5f5ada6",
+      "inode": 5331616,
+      "mode": "0o600",
+      "mtime_ns": "1797161669293261003",
+      "sha256": "53a5880957da16c41ed37129aa3661c6b0cd1ddd3d12e5986e740a380f3a0cc1",
+      "uid": 999
+    }
+  },
+  "afterCommand": {
+    "AI_HLY/AI_HLY.swift": {
+      "allocatedBytes": 4096,
+      "bytes": 2548,
+      "ctime_ns": "1797161662587272640",
+      "dev": 2049,
+      "gid": 1003,
+      "git": "60534af2366820d04daed2da519f5817274a570d",
+      "inode": 5331131,
+      "mode": "0o600",
+      "mtime_ns": "1797161662587272640",
+      "sha256": "322b51aeded35c63b248a8e981eb18a47d66dff4c6ddc65ff1a8519f18866365",
+      "uid": 999
+    },
+    "AI_HLY/Downstream/SystemIntegrations/ChavrusaSystemIntegrations.swift": {
+      "allocatedBytes": 8192,
+      "bytes": 5565,
+      "ctime_ns": "1797161663685444561",
+      "dev": 2049,
+      "gid": 1003,
+      "git": "65456fe83ed004674507fda5387635e9cdd264d9",
+      "inode": 5331184,
+      "mode": "0o600",
+      "mtime_ns": "1797161663685444561",
+      "sha256": "814e75f97254f27e0b1d0b5f16d39e8a09a5b642dbd83b5fbbe6ff8978e995f0",
+      "uid": 999
+    },
+    "Scripts/SDK/generate_app_intents_resources.py": {
+      "allocatedBytes": 12288,
+      "bytes": 10559,
+      "ctime_ns": "1797161664691657478",
+      "dev": 2049,
+      "gid": 1003,
+      "git": "3ee32a5a6f2fea36fe310db8f439da0916ea29fa",
+      "inode": 5331267,
+      "mode": "0o600",
+      "mtime_ns": "1797161664691657478",
+      "sha256": "ce9286ea625ccc654396d697a847cca76adedaee2024170f583faedaa80a31c6",
+      "uid": 999
+    },
+    "Scripts/SDK/install.py": {
+      "allocatedBytes": 28672,
+      "bytes": 28245,
+      "ctime_ns": "1797161666147694455",
+      "dev": 2049,
+      "gid": 1003,
+      "git": "591fc538e3718f4d13a7976aee41b5e5f20c2b44",
+      "inode": 5331370,
+      "mode": "0o600",
+      "mtime_ns": "1797161666147694455",
+      "sha256": "3b9a0fb22b96842b15a41e1dfae0caf1a3d3e6a944ce725112cf574945b8e6c7",
+      "uid": 999
+    },
+    "Scripts/SDK/native_artifacts.py": {
+      "allocatedBytes": 61440,
+      "bytes": 57346,
+      "ctime_ns": "1797161667181827641",
+      "dev": 2049,
+      "gid": 1003,
+      "git": "1452ae391816d1b35fe20818816bf3df87889cb6",
+      "inode": 5331497,
+      "mode": "0o600",
+      "mtime_ns": "1797161667181827641",
+      "sha256": "08b6e367c2deb42c460656c478af66283e375b18b9fd6d50a44a027e239c3fb2",
+      "uid": 999
+    },
+    "Scripts/SDK/tests/test_app_intents_install.py": {
+      "allocatedBytes": 8192,
+      "bytes": 7715,
+      "ctime_ns": "1797161668232613064",
+      "dev": 2049,
+      "gid": 1003,
+      "git": "f768d453f4260ea36d813ab8ea3ff425549fc6e0",
+      "inode": 5331534,
+      "mode": "0o600",
+      "mtime_ns": "1797161668232613064",
+      "sha256": "46a602cc2dbac4bcb9a8d4fe0c265c3472f0024a518884dd8b30d60ef9c6bf8b",
+      "uid": 999
+    },
+    "Scripts/SDK/tests/test_install.py": {
+      "allocatedBytes": 24576,
+      "bytes": 22628,
+      "ctime_ns": "1797161669293261003",
+      "dev": 2049,
+      "gid": 1003,
+      "git": "0ed534a534762aa3e216d42d69dd50b3b5f5ada6",
+      "inode": 5331616,
+      "mode": "0o600",
+      "mtime_ns": "1797161669293261003",
+      "sha256": "53a5880957da16c41ed37129aa3661c6b0cd1ddd3d12e5986e740a380f3a0cc1",
+      "uid": 999
+    }
+  },
+  "all13SourceEntriesPreserved": true,
+  "all7OriginalInputsPreserved": true,
+  "allocatedBytesBeforeReceipt": 888832,
+  "automaticBaselineExecution": false,
+  "baseSourceCommit": "860264fc9331cd5cad4a6b785cb6c3d53f3d1dbc",
+  "baseSourceTree": "4cbd8683b8e8731693ca6e50e2a6e3f60f4f6ad0",
+  "before": {
+    "AI_HLY/AI_HLY.swift": {
+      "allocatedBytes": 4096,
+      "bytes": 2548,
+      "ctime_ns": "1797161662587272640",
+      "dev": 2049,
+      "gid": 1003,
+      "git": "60534af2366820d04daed2da519f5817274a570d",
+      "inode": 5331131,
+      "mode": "0o600",
+      "mtime_ns": "1797161662587272640",
+      "sha256": "322b51aeded35c63b248a8e981eb18a47d66dff4c6ddc65ff1a8519f18866365",
+      "uid": 999
+    },
+    "AI_HLY/Downstream/SystemIntegrations/ChavrusaSystemIntegrations.swift": {
+      "allocatedBytes": 8192,
+      "bytes": 5565,
+      "ctime_ns": "1797161663685444561",
+      "dev": 2049,
+      "gid": 1003,
+      "git": "65456fe83ed004674507fda5387635e9cdd264d9",
+      "inode": 5331184,
+      "mode": "0o600",
+      "mtime_ns": "1797161663685444561",
+      "sha256": "814e75f97254f27e0b1d0b5f16d39e8a09a5b642dbd83b5fbbe6ff8978e995f0",
+      "uid": 999
+    },
+    "Scripts/SDK/generate_app_intents_resources.py": {
+      "allocatedBytes": 12288,
+      "bytes": 10559,
+      "ctime_ns": "1797161664691657478",
+      "dev": 2049,
+      "gid": 1003,
+      "git": "3ee32a5a6f2fea36fe310db8f439da0916ea29fa",
+      "inode": 5331267,
+      "mode": "0o600",
+      "mtime_ns": "1797161664691657478",
+      "sha256": "ce9286ea625ccc654396d697a847cca76adedaee2024170f583faedaa80a31c6",
+      "uid": 999
+    },
+    "Scripts/SDK/install.py": {
+      "allocatedBytes": 28672,
+      "bytes": 28245,
+      "ctime_ns": "1797161666147694455",
+      "dev": 2049,
+      "gid": 1003,
+      "git": "591fc538e3718f4d13a7976aee41b5e5f20c2b44",
+      "inode": 5331370,
+      "mode": "0o600",
+      "mtime_ns": "1797161666147694455",
+      "sha256": "3b9a0fb22b96842b15a41e1dfae0caf1a3d3e6a944ce725112cf574945b8e6c7",
+      "uid": 999
+    },
+    "Scripts/SDK/native_artifacts.py": {
+      "allocatedBytes": 61440,
+      "bytes": 57346,
+      "ctime_ns": "1797161667181827641",
+      "dev": 2049,
+      "gid": 1003,
+      "git": "1452ae391816d1b35fe20818816bf3df87889cb6",
+      "inode": 5331497,
+      "mode": "0o600",
+      "mtime_ns": "1797161667181827641",
+      "sha256": "08b6e367c2deb42c460656c478af66283e375b18b9fd6d50a44a027e239c3fb2",
+      "uid": 999
+    },
+    "Scripts/SDK/tests/test_app_intents_install.py": {
+      "allocatedBytes": 8192,
+      "bytes": 7715,
+      "ctime_ns": "1797161668232613064",
+      "dev": 2049,
+      "gid": 1003,
+      "git": "f768d453f4260ea36d813ab8ea3ff425549fc6e0",
+      "inode": 5331534,
+      "mode": "0o600",
+      "mtime_ns": "1797161668232613064",
+      "sha256": "46a602cc2dbac4bcb9a8d4fe0c265c3472f0024a518884dd8b30d60ef9c6bf8b",
+      "uid": 999
+    },
+    "Scripts/SDK/tests/test_install.py": {
+      "allocatedBytes": 24576,
+      "bytes": 22628,
+      "ctime_ns": "1797161669293261003",
+      "dev": 2049,
+      "gid": 1003,
+      "git": "0ed534a534762aa3e216d42d69dd50b3b5f5ada6",
+      "inode": 5331616,
+      "mode": "0o600",
+      "mtime_ns": "1797161669293261003",
+      "sha256": "53a5880957da16c41ed37129aa3661c6b0cd1ddd3d12e5986e740a380f3a0cc1",
+      "uid": 999
+    }
+  },
+  "childrenMaximumRSSKiB": 150388,
+  "commands": [
+    {
+      "argv": [
+        "/usr/bin/python3",
+        "-B",
+        "-m",
+        "unittest",
+        "-v",
+        "Scripts.SDK.tests.test_app_intents_install.AppIntentsHostResourceInstallTests"
+      ],
+      "cwd": "/mnt/development/projects/worktrees/hanlin-appintents-install-two-uid999-3be487f3-01/source",
+      "directPID": 675652,
+      "elapsedSeconds": 7.444040529997437,
+      "finalLog": {
+        "allocatedBytes": 4096,
+        "bytes": 574,
+        "capture": "COMPLETE_STABLE",
+        "ctime_ns": "1797162887425620570",
+        "dev": 2049,
+        "gid": 1003,
+        "git": "ec0d5b1bc7f888596c61dcbc0c737f484783d0cd",
+        "inode": 5331851,
+        "mode": "0o600",
+        "mtime_ns": "1797162887425620570",
+        "sha256": "1034f269ea9d87490c215294197e1cbf9fb8d3de9956824636d52bfce521492a",
+        "uid": 999
+      },
+      "finished": "2026-12-13T11:54:47.886528+00:00",
+      "label": "original-two",
+      "log": {
+        "allocatedBytes": 4096,
+        "bytes": 574,
+        "capture": "COMPLETE_STABLE",
+        "ctime_ns": "1797162887425620570",
+        "dev": 2049,
+        "gid": 1003,
+        "git": "ec0d5b1bc7f888596c61dcbc0c737f484783d0cd",
+        "inode": 5331851,
+        "mode": "0o600",
+        "mtime_ns": "1797162887425620570",
+        "sha256": "1034f269ea9d87490c215294197e1cbf9fb8d3de9956824636d52bfce521492a",
+        "uid": 999
+      },
+      "logPath": "/mnt/development/projects/worktrees/hanlin-appintents-install-two-uid999-3be487f3-01/evidence/original-install-two-01-original-two.log",
+      "outerSeconds": 180,
+      "returnSamples": [
+        {
+          "at": "2026-12-13T11:54:47.479490+00:00",
+          "members": []
+        },
+        {
+          "at": "2026-12-13T11:54:47.683298+00:00",
+          "members": []
+        }
+      ],
+      "returncode": 0,
+      "started": "2026-12-13T11:54:40.442485+00:00"
+    }
+  ],
+  "controlFilesAfter": {
+    "EXECUTION-INPUTS.json": {
+      "allocatedBytes": 16384,
+      "bytes": 16244,
+      "ctime_ns": "1797161659330323055",
+      "dev": 2049,
+      "gid": 1003,
+      "git": "7bed7f7d64ccd8e5e39b5ea83db2815ae26a60eb",
+      "inode": 5330999,
+      "mode": "0o600",
+      "mtime_ns": "1797161659330323055",
+      "sha256": "5108e8fd34c85971ff6a2b85a2cf86b341fd1d55b3fefce3be3a1db433151b1f",
+      "uid": 999
+    },
+    "SOURCE-CLOSURE.json": {
+      "allocatedBytes": 12288,
+      "bytes": 11065,
+      "ctime_ns": "1797161660528357571",
+      "dev": 2049,
+      "gid": 1003,
+      "git": "49fbf8133e7e475d1fc452ec065e98488c5fa428",
+      "inode": 5331112,
+      "mode": "0o600",
+      "mtime_ns": "1797161660528357571",
+      "sha256": "4dc57de2d1b9a717a819e0cc713fdd002177f2cb965e92785d22c1fb2efa4e13",
+      "uid": 999
+    },
+    "materialization.json": {
+      "allocatedBytes": 53248,
+      "bytes": 50129,
+      "ctime_ns": "1797161669947457494",
+      "dev": 2049,
+      "gid": 1003,
+      "git": "c958c3403ac17ff473c75456276a787caf0d9a1e",
+      "inode": 5331631,
+      "mode": "0o600",
+      "mtime_ns": "1797161669947457494",
+      "sha256": "53bf5182d15bcdc9abbdd080999d464e81c44c74b72cdcf714187f4a018f6430",
+      "uid": 999
+    }
+  },
+  "controlFilesPreserved": true,
+  "controller": {
+    "pgid": 675574,
+    "pid": 675574,
+    "ppid": 512,
+    "pythonOptimize": 0,
+    "pythonVersion": "3.12.3 (main, Nov 25 2026, 18:13:16) [GCC 13.3.0]",
+    "rssBytes": 20316160,
+    "sid": 675574,
+    "startTicks": 5222184,
+    "state": "R",
+    "subreaper": true
+  },
+  "controllerReturn": "REQUIRES_INDEPENDENT_POSTFLIGHT",
+  "elapsedSeconds": 9.773051553995174,
+  "entry": {
+    "allocatedBytes": 647168,
+    "freeBytes": 32982118400,
+    "memoryAvailableBytes": 11507191808
+  },
+  "environmentSource": "1d862e14adbbbb5fa45ead318feb82cd3341a813",
+  "errors": [],
+  "evidenceIdentity": {
+    "dev": 2049,
+    "gid": 1003,
+    "inode": 5330549,
+    "mode": "0o2700",
+    "uid": 999
+  },
+  "expectedOriginalMethodNames": [
+    "test_selected_widget_and_application_table_is_installed_and_updates_from_pin",
+    "test_unselected_table_is_absent_and_stale_selected_projection_is_rejected"
+  ],
+  "explicitEnvironment": {
+    "CLANG_MODULE_CACHE_PATH": "/mnt/development/projects/worktrees/hanlin-appintents-install-two-uid999-3be487f3-01/cache/clang-modules",
+    "HANLIN_SDK_TEST_ROOT": "/mnt/development/projects/worktrees/hanlin-appintents-install-two-uid999-3be487f3-01/fixtures",
+    "PATH": "/mnt/development/projects/otz-maya-v2-6302672b/swift633-runtime02/expanded/swift-6.3.3-RELEASE-ubuntu24.04/usr/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/snap/bin",
+    "PYTHONDONTWRITEBYTECODE": "1",
+    "PYTHONUTF8": "1",
+    "SWIFTPM_MODULECACHE_OVERRIDE": "/mnt/development/projects/worktrees/hanlin-appintents-install-two-uid999-3be487f3-01/cache/swift-modules",
+    "TMPDIR": "/mnt/development/projects/worktrees/hanlin-appintents-install-two-uid999-3be487f3-01/tmp",
+    "XDG_CACHE_HOME": "/mnt/development/projects/worktrees/hanlin-appintents-install-two-uid999-3be487f3-01/cache/xdg",
+    "XDG_CONFIG_HOME": "/mnt/development/projects/worktrees/hanlin-appintents-install-two-uid999-3be487f3-01/config/xdg"
+  },
+  "finalDescendantReturnSamples": [
+    {
+      "at": "2026-12-13T11:54:47.892188+00:00",
+      "members": [],
+      "phase": "POST_COMMAND_OR_ABORT_CLEANUP"
+    },
+    {
+      "at": "2026-12-13T11:54:48.096452+00:00",
+      "members": [],
+      "phase": "POST_COMMAND_OR_ABORT_CLEANUP"
+    }
+  ],
+  "finalOutputs": {},
+  "finished": "2026-12-13T11:54:50.215502+00:00",
+  "fixtureParentEmptyAfter": true,
+  "fixtureParentEntriesAfter": [],
+  "fixtureResidueDeletedByController": false,
+  "forecast": {
+    "NEWBytes": 2147483648,
+    "RAMBytes": 2147483648,
+    "diskMarginBytes": 4294967296,
+    "entryFloorBytes": 10737418240
+  },
+  "gitAfter": {
+    "bytes": 4066232,
+    "ctime_ns": "1796191431160134337",
+    "dev": 2049,
+    "gid": 0,
+    "inode": 64661,
+    "mode": "0o755",
+    "mtime_ns": "1796047321000000000",
+    "path": "/usr/bin/git",
+    "resolved": "/usr/bin/git",
+    "sha256": "2aec6b5c6b431d8d8dee3ef02158dc01547392f57c6255a27c6d77ecacd2308a",
+    "uid": 0
+  },
+  "gitAuthorityGit": "f1e06264423570d8e74ee1cc28fe05c4b0b6ed5c",
+  "gitBefore": {
+    "bytes": 4066232,
+    "ctime_ns": "1796191431160134337",
+    "dev": 2049,
+    "gid": 0,
+    "inode": 64661,
+    "mode": "0o755",
+    "mtime_ns": "1796047321000000000",
+    "path": "/usr/bin/git",
+    "resolved": "/usr/bin/git",
+    "sha256": "2aec6b5c6b431d8d8dee3ef02158dc01547392f57c6255a27c6d77ecacd2308a",
+    "uid": 0
+  },
+  "gitPreserved": true,
+  "inputRecord": {
+    "bytes": 16244,
+    "git": "7bed7f7d64ccd8e5e39b5ea83db2815ae26a60eb",
+    "sha256": "5108e8fd34c85971ff6a2b85a2cf86b341fd1d55b3fefce3be3a1db433151b1f"
+  },
+  "integratedCandidateCommit": null,
+  "knownProcessIdentities": [
+    {
+      "last": {
+        "pgid": 675652,
+        "pid": 675652,
+        "ppid": 675574,
+        "rssBytes": 0,
+        "sid": 675652,
+        "startTicks": 5222606,
+        "state": "Z"
+      },
+      "pid": 675652,
+      "startTicks": 5222606
+    },
+    {
+      "last": {
+        "pgid": 675652,
+        "pid": 675654,
+        "ppid": 675652,
+        "rssBytes": 4980736,
+        "sid": 675652,
+        "startTicks": 5222626,
+        "state": "R"
+      },
+      "pid": 675654,
+      "startTicks": 5222626
+    },
+    {
+      "last": {
+        "pgid": 675652,
+        "pid": 675665,
+        "ppid": 675663,
+        "rssBytes": 1789952,
+        "sid": 675652,
+        "startTicks": 5222647,
+        "state": "S"
+      },
+      "pid": 675665,
+      "startTicks": 5222647
+    },
+    {
+      "last": {
+        "pgid": 675652,
+        "pid": 675663,
+        "ppid": 675652,
+        "rssBytes": 4816896,
+        "sid": 675652,
+        "startTicks": 5222646,
+        "state": "S"
+      },
+      "pid": 675663,
+      "startTicks": 5222646
+    },
+    {
+      "last": {
+        "pgid": 675652,
+        "pid": 675666,
+        "ppid": 675665,
+        "rssBytes": 3428352,
+        "sid": 675652,
+        "startTicks": 5222648,
+        "state": "D"
+      },
+      "pid": 675666,
+      "startTicks": 5222648
+    },
+    {
+      "last": {
+        "pgid": 675652,
+        "pid": 675677,
+        "ppid": 675652,
+        "rssBytes": 64901120,
+        "sid": 675652,
+        "startTicks": 5222661,
+        "state": "S"
+      },
+      "pid": 675677,
+      "startTicks": 5222661
+    },
+    {
+      "last": {
+        "pgid": 675683,
+        "pid": 675683,
+        "ppid": 675677,
+        "rssBytes": 69910528,
+        "sid": 675652,
+        "startTicks": 5222711,
+        "state": "D"
+      },
+      "pid": 675683,
+      "startTicks": 5222711
+    },
+    {
+      "last": {
+        "pgid": 675687,
+        "pid": 675687,
+        "ppid": 675677,
+        "rssBytes": 78364672,
+        "sid": 675652,
+        "startTicks": 5222823,
+        "state": "S"
+      },
+      "pid": 675687,
+      "startTicks": 5222823
+    },
+    {
+      "last": {
+        "pgid": 675693,
+        "pid": 675693,
+        "ppid": 675687,
+        "rssBytes": 139673600,
+        "sid": 675652,
+        "startTicks": 5222831,
+        "state": "D"
+      },
+      "pid": 675693,
+      "startTicks": 5222831
+    },
+    {
+      "last": {
+        "pgid": 675703,
+        "pid": 675703,
+        "ppid": 675687,
+        "rssBytes": 36716544,
+        "sid": 675652,
+        "startTicks": 5222871,
+        "state": "S"
+      },
+      "pid": 675703,
+      "startTicks": 5222871
+    },
+    {
+      "last": {
+        "pgid": 675703,
+        "pid": 675708,
+        "ppid": 675703,
+        "rssBytes": 14737408,
+        "sid": 675652,
+        "startTicks": 5222924,
+        "state": "R"
+      },
+      "pid": 675708,
+      "startTicks": 5222924
+    },
+    {
+      "last": {
+        "pgid": 675652,
+        "pid": 675722,
+        "ppid": 675652,
+        "rssBytes": 10752000,
+        "sid": 675652,
+        "startTicks": 5222954,
+        "state": "R"
+      },
+      "pid": 675722,
+      "startTicks": 5222954
+    },
+    {
+      "last": {
+        "pgid": 675652,
+        "pid": 675734,
+        "ppid": 675652,
+        "rssBytes": 3883008,
+        "sid": 675652,
+        "startTicks": 5222977,
+        "state": "R"
+      },
+      "pid": 675734,
+      "startTicks": 5222977
+    },
+    {
+      "last": {
+        "pgid": 675745,
+        "pid": 675745,
+        "ppid": 675739,
+        "rssBytes": 27205632,
+        "sid": 675652,
+        "startTicks": 5222995,
+        "state": "R"
+      },
+      "pid": 675745,
+      "startTicks": 5222995
+    },
+    {
+      "last": {
+        "pgid": 675652,
+        "pid": 675739,
+        "ppid": 675652,
+        "rssBytes": 65101824,
+        "sid": 675652,
+        "startTicks": 5222984,
+        "state": "S"
+      },
+      "pid": 675739,
+      "startTicks": 5222984
+    },
+    {
+      "last": {
+        "pgid": 675781,
+        "pid": 675781,
+        "ppid": 675750,
+        "rssBytes": 115531776,
+        "sid": 675652,
+        "startTicks": 5223015,
+        "state": "R"
+      },
+      "pid": 675781,
+      "startTicks": 5223015
+    },
+    {
+      "last": {
+        "pgid": 675750,
+        "pid": 675750,
+        "ppid": 675739,
+        "rssBytes": 78696448,
+        "sid": 675652,
+        "startTicks": 5223008,
+        "state": "S"
+      },
+      "pid": 675750,
+      "startTicks": 5223008
+    },
+    {
+      "last": {
+        "pgid": 675652,
+        "pid": 675820,
+        "ppid": 675652,
+        "rssBytes": 11390976,
+        "sid": 675652,
+        "startTicks": 5223057,
+        "state": "R"
+      },
+      "pid": 675820,
+      "startTicks": 5223057
+    },
+    {
+      "last": {
+        "pgid": 675652,
+        "pid": 675842,
+        "ppid": 675836,
+        "rssBytes": 5238784,
+        "sid": 675652,
+        "startTicks": 5223080,
+        "state": "D"
+      },
+      "pid": 675842,
+      "startTicks": 5223080
+    },
+    {
+      "last": {
+        "pgid": 675652,
+        "pid": 675835,
+        "ppid": 675652,
+        "rssBytes": 4538368,
+        "sid": 675652,
+        "startTicks": 5223075,
+        "state": "S"
+      },
+      "pid": 675835,
+      "startTicks": 5223075
+    },
+    {
+      "last": {
+        "pgid": 675652,
+        "pid": 675836,
+        "ppid": 675835,
+        "rssBytes": 4857856,
+        "sid": 675652,
+        "startTicks": 5223075,
+        "state": "S"
+      },
+      "pid": 675836,
+      "startTicks": 5223075
+    },
+    {
+      "last": {
+        "pgid": 675652,
+        "pid": 675837,
+        "ppid": 675836,
+        "rssBytes": 0,
+        "sid": 675652,
+        "startTicks": 5223076,
+        "state": "Z"
+      },
+      "pid": 675837,
+      "startTicks": 5223076
+    },
+    {
+      "last": {
+        "pgid": 675652,
+        "pid": 675852,
+        "ppid": 675652,
+        "rssBytes": 55414784,
+        "sid": 675652,
+        "startTicks": 5223090,
+        "state": "S"
+      },
+      "pid": 675852,
+      "startTicks": 5223090
+    },
+    {
+      "last": {
+        "pgid": 675652,
+        "pid": 675863,
+        "ppid": 675652,
+        "rssBytes": 14159872,
+        "sid": 675652,
+        "startTicks": 5223116,
+        "state": "R"
+      },
+      "pid": 675863,
+      "startTicks": 5223116
+    },
+    {
+      "last": {
+        "pgid": 675652,
+        "pid": 675873,
+        "ppid": 675652,
+        "rssBytes": 12521472,
+        "sid": 675652,
+        "startTicks": 5223138,
+        "state": "R"
+      },
+      "pid": 675873,
+      "startTicks": 5223138
+    },
+    {
+      "last": {
+        "pgid": 675652,
+        "pid": 675894,
+        "ppid": 675652,
+        "rssBytes": 12390400,
+        "sid": 675652,
+        "startTicks": 5223159,
+        "state": "R"
+      },
+      "pid": 675894,
+      "startTicks": 5223159
+    },
+    {
+      "last": {
+        "pgid": 675901,
+        "pid": 675901,
+        "ppid": 675895,
+        "rssBytes": 23212032,
+        "sid": 675652,
+        "startTicks": 5223176,
+        "state": "R"
+      },
+      "pid": 675901,
+      "startTicks": 5223176
+    },
+    {
+      "last": {
+        "pgid": 675652,
+        "pid": 675895,
+        "ppid": 675652,
+        "rssBytes": 65462272,
+        "sid": 675652,
+        "startTicks": 5223165,
+        "state": "S"
+      },
+      "pid": 675895,
+      "startTicks": 5223165
+    },
+    {
+      "last": {
+        "pgid": 675905,
+        "pid": 675905,
+        "ppid": 675895,
+        "rssBytes": 78458880,
+        "sid": 675652,
+        "startTicks": 5223188,
+        "state": "S"
+      },
+      "pid": 675905,
+      "startTicks": 5223188
+    },
+    {
+      "last": {
+        "pgid": 675911,
+        "pid": 675911,
+        "ppid": 675905,
+        "rssBytes": 142528512,
+        "sid": 675652,
+        "startTicks": 5223194,
+        "state": "R"
+      },
+      "pid": 675911,
+      "startTicks": 5223194
+    },
+    {
+      "last": {
+        "pgid": 675652,
+        "pid": 675938,
+        "ppid": 675652,
+        "rssBytes": 3747840,
+        "sid": 675652,
+        "startTicks": 5223225,
+        "state": "R"
+      },
+      "pid": 675938,
+      "startTicks": 5223225
+    },
+    {
+      "last": {
+        "pgid": 675652,
+        "pid": 675950,
+        "ppid": 675652,
+        "rssBytes": 64229376,
+        "sid": 675652,
+        "startTicks": 5223238,
+        "state": "S"
+      },
+      "pid": 675950,
+      "startTicks": 5223238
+    },
+    {
+      "last": {
+        "pgid": 675960,
+        "pid": 675960,
+        "ppid": 675950,
+        "rssBytes": 0,
+        "sid": 675652,
+        "startTicks": 5223261,
+        "state": "Z"
+      },
+      "pid": 675960,
+      "startTicks": 5223261
+    },
+    {
+      "last": {
+        "pgid": 675966,
+        "pid": 675966,
+        "ppid": 675960,
+        "rssBytes": 12275712,
+        "sid": 675652,
+        "startTicks": 5223267,
+        "state": "R"
+      },
+      "pid": 675966,
+      "startTicks": 5223267
+    }
+  ],
+  "knownReadBoundary": "Original Git global/system config and SwiftPM HOME .netrc reads remain possible; Linux sandbox is pass-through, not OS-level network/write isolation. Original local repositories and .build/.swiftpm scratch remain below the new fixture parent. Original cleanup is unchanged.",
+  "limits": {
+    "hardWholeDeadline": false,
+    "kernelHardQuota": false,
+    "newOuterCommandsSeconds": [
+      180
+    ],
+    "observedFamilyRSSAbortBytes": 2147483648,
+    "observedNamespaceNEWAbortBytes": 2147483648,
+    "originalGitChildTimeoutSeconds": null,
+    "originalSwiftChildTimeoutSeconds": null,
+    "prospectiveWholeSeconds": 400,
+    "sampledFamilyRSSExcludesController": true,
+    "sampledNotContinuousPeak": true
+  },
+  "lockDescriptorClosed": true,
+  "materialization": {
+    "bytes": 50129,
+    "git": "c958c3403ac17ff473c75456276a787caf0d9a1e",
+    "sha256": "53bf5182d15bcdc9abbdd080999d464e81c44c74b72cdcf714187f4a018f6430"
+  },
+  "maxSampledFamilyRSSBytes": 316506112,
+  "maximumObservedAllocatedBytes": 2174976,
+  "originalCommandPreservedAll7Identities": true,
+  "originalSourcePeer": "378be7ba9ad33ea12b502cdb0e832fa9a23459a7",
+  "ownLockReleased": true,
+  "phase": "original-install-two-01",
+  "receiptAllocationReserveBytes": 8388608,
+  "remainingOwnedDescendants": [],
+  "retainedSourceRootsAccessedByExecution": false,
+  "rootIdentity": {
+    "dev": 2049,
+    "gid": 1003,
+    "inode": 5330502,
+    "mode": "0o2700",
+    "uid": 999
+  },
+  "schema": "hanlin-appintents-original-two-execution.v1",
+  "selectedToolsPreserved": true,
+  "sourceClosure": {
+    "bytes": 11065,
+    "git": "49fbf8133e7e475d1fc452ec065e98488c5fa428",
+    "sha256": "4dc57de2d1b9a717a819e0cc713fdd002177f2cb965e92785d22c1fb2efa4e13"
+  },
+  "sourceInventoryAfter": [
+    {
+      "kind": "directory",
+      "nlink": 3,
+      "path": "AI_HLY",
+      "symlink": false,
+      "uid": 999
+    },
+    {
+      "kind": "file",
+      "nlink": 1,
+      "path": "AI_HLY/AI_HLY.swift",
+      "symlink": false,
+      "uid": 999
+    },
+    {
+      "kind": "directory",
+      "nlink": 3,
+      "path": "AI_HLY/Downstream",
+      "symlink": false,
+      "uid": 999
+    },
+    {
+      "kind": "directory",
+      "nlink": 2,
+      "path": "AI_HLY/Downstream/SystemIntegrations",
+      "symlink": false,
+      "uid": 999
+    },
+    {
+      "kind": "file",
+      "nlink": 1,
+      "path": "AI_HLY/Downstream/SystemIntegrations/ChavrusaSystemIntegrations.swift",
+      "symlink": false,
+      "uid": 999
+    },
+    {
+      "kind": "directory",
+      "nlink": 3,
+      "path": "Scripts",
+      "symlink": false,
+      "uid": 999
+    },
+    {
+      "kind": "directory",
+      "nlink": 3,
+      "path": "Scripts/SDK",
+      "symlink": false,
+      "uid": 999
+    },
+    {
+      "kind": "file",
+      "nlink": 1,
+      "path": "Scripts/SDK/generate_app_intents_resources.py",
+      "symlink": false,
+      "uid": 999
+    },
+    {
+      "kind": "file",
+      "nlink": 1,
+      "path": "Scripts/SDK/install.py",
+      "symlink": false,
+      "uid": 999
+    },
+    {
+      "kind": "file",
+      "nlink": 1,
+      "path": "Scripts/SDK/native_artifacts.py",
+      "symlink": false,
+      "uid": 999
+    },
+    {
+      "kind": "directory",
+      "nlink": 2,
+      "path": "Scripts/SDK/tests",
+      "symlink": false,
+      "uid": 999
+    },
+    {
+      "kind": "file",
+      "nlink": 1,
+      "path": "Scripts/SDK/tests/test_app_intents_install.py",
+      "symlink": false,
+      "uid": 999
+    },
+    {
+      "kind": "file",
+      "nlink": 1,
+      "path": "Scripts/SDK/tests/test_install.py",
+      "symlink": false,
+      "uid": 999
+    }
+  ],
+  "sourceOnlyTree": "eeafc8459b7d59d3b2490b29cd7ce6b11fb39948",
+  "sourceRoot": "/mnt/development/projects/worktrees/hanlin-appintents-install-two-uid999-3be487f3-01/source",
+  "started": "2026-12-13T11:54:40.440209+00:00",
+  "status": "ORIGINAL_TWO_COMMAND_AND_CUSTODY_COMPLETE_UNITTEST_LOG_REVIEW_PENDING",
+  "testOutcome": "PENDING_FULL_RAW_UNITTEST_LOG_REVIEW",
+  "toolsAfter": [
+    {
+      "ctime_ns": "1797141358734383721",
+      "dev": 2049,
+      "inode": 4493734,
+      "link": "swift-driver",
+      "mode": "0o777",
+      "mtime_ns": "1797141358734383721",
+      "name": "swift",
+      "path": "/mnt/development/projects/otz-maya-v2-6302672b/swift633-runtime02/expanded/swift-6.3.3-RELEASE-ubuntu24.04/usr/bin/swift",
+      "resolved": "/mnt/development/projects/otz-maya-v2-6302672b/swift633-runtime02/expanded/swift-6.3.3-RELEASE-ubuntu24.04/usr/bin/swift-driver",
+      "resolvedBytes": 36934880,
+      "resolvedSHA256": "4cf63a7ca8a5ea0ffe881db4735f517eb1e11de6d420bb2e17d50a48318e2bea"
+    },
+    {
+      "ctime_ns": "1797141358734383721",
+      "dev": 2049,
+      "inode": 4493771,
+      "link": "swift-driver",
+      "mode": "0o777",
+      "mtime_ns": "1797141358734383721",
+      "name": "swiftc",
+      "path": "/mnt/development/projects/otz-maya-v2-6302672b/swift633-runtime02/expanded/swift-6.3.3-RELEASE-ubuntu24.04/usr/bin/swiftc",
+      "resolved": "/mnt/development/projects/otz-maya-v2-6302672b/swift633-runtime02/expanded/swift-6.3.3-RELEASE-ubuntu24.04/usr/bin/swift-driver",
+      "resolvedBytes": 36934880,
+      "resolvedSHA256": "4cf63a7ca8a5ea0ffe881db4735f517eb1e11de6d420bb2e17d50a48318e2bea"
+    },
+    {
+      "ctime_ns": "1797141324264469302",
+      "dev": 2049,
+      "inode": 4477567,
+      "link": null,
+      "mode": "0o755",
+      "mtime_ns": "1782468278000000000",
+      "name": "swift-driver",
+      "path": "/mnt/development/projects/otz-maya-v2-6302672b/swift633-runtime02/expanded/swift-6.3.3-RELEASE-ubuntu24.04/usr/bin/swift-driver",
+      "resolved": "/mnt/development/projects/otz-maya-v2-6302672b/swift633-runtime02/expanded/swift-6.3.3-RELEASE-ubuntu24.04/usr/bin/swift-driver",
+      "resolvedBytes": 36934880,
+      "resolvedSHA256": "4cf63a7ca8a5ea0ffe881db4735f517eb1e11de6d420bb2e17d50a48318e2bea"
+    },
+    {
+      "ctime_ns": "1797141331275062045",
+      "dev": 2049,
+      "inode": 4477572,
+      "link": null,
+      "mode": "0o755",
+      "mtime_ns": "1782463850000000000",
+      "name": "swift-package",
+      "path": "/mnt/development/projects/otz-maya-v2-6302672b/swift633-runtime02/expanded/swift-6.3.3-RELEASE-ubuntu24.04/usr/bin/swift-package",
+      "resolved": "/mnt/development/projects/otz-maya-v2-6302672b/swift633-runtime02/expanded/swift-6.3.3-RELEASE-ubuntu24.04/usr/bin/swift-package",
+      "resolvedBytes": 261872752,
+      "resolvedSHA256": "1383375aab25d305f0a0f4caba4a1d9437fa4afe7b9d8c55ac5b0d5c6ceeeabc"
+    },
+    {
+      "ctime_ns": "1797141327859773284",
+      "dev": 2049,
+      "inode": 4477569,
+      "link": null,
+      "mode": "0o755",
+      "mtime_ns": "1782458768000000000",
+      "name": "swift-frontend",
+      "path": "/mnt/development/projects/otz-maya-v2-6302672b/swift633-runtime02/expanded/swift-6.3.3-RELEASE-ubuntu24.04/usr/bin/swift-frontend",
+      "resolved": "/mnt/development/projects/otz-maya-v2-6302672b/swift633-runtime02/expanded/swift-6.3.3-RELEASE-ubuntu24.04/usr/bin/swift-frontend",
+      "resolvedBytes": 210559312,
+      "resolvedSHA256": "c5f39b9b571ec3772ab7da8b7023451a2fd0ba56062b7b56143e499c069d7d2d"
+    }
+  ],
+  "toolsBefore": [
+    {
+      "ctime_ns": "1797141358734383721",
+      "dev": 2049,
+      "inode": 4493734,
+      "link": "swift-driver",
+      "mode": "0o777",
+      "mtime_ns": "1797141358734383721",
+      "name": "swift",
+      "path": "/mnt/development/projects/otz-maya-v2-6302672b/swift633-runtime02/expanded/swift-6.3.3-RELEASE-ubuntu24.04/usr/bin/swift",
+      "resolved": "/mnt/development/projects/otz-maya-v2-6302672b/swift633-runtime02/expanded/swift-6.3.3-RELEASE-ubuntu24.04/usr/bin/swift-driver",
+      "resolvedBytes": 36934880,
+      "resolvedSHA256": "4cf63a7ca8a5ea0ffe881db4735f517eb1e11de6d420bb2e17d50a48318e2bea"
+    },
+    {
+      "ctime_ns": "1797141358734383721",
+      "dev": 2049,
+      "inode": 4493771,
+      "link": "swift-driver",
+      "mode": "0o777",
+      "mtime_ns": "1797141358734383721",
+      "name": "swiftc",
+      "path": "/mnt/development/projects/otz-maya-v2-6302672b/swift633-runtime02/expanded/swift-6.3.3-RELEASE-ubuntu24.04/usr/bin/swiftc",
+      "resolved": "/mnt/development/projects/otz-maya-v2-6302672b/swift633-runtime02/expanded/swift-6.3.3-RELEASE-ubuntu24.04/usr/bin/swift-driver",
+      "resolvedBytes": 36934880,
+      "resolvedSHA256": "4cf63a7ca8a5ea0ffe881db4735f517eb1e11de6d420bb2e17d50a48318e2bea"
+    },
+    {
+      "ctime_ns": "1797141324264469302",
+      "dev": 2049,
+      "inode": 4477567,
+      "link": null,
+      "mode": "0o755",
+      "mtime_ns": "1782468278000000000",
+      "name": "swift-driver",
+      "path": "/mnt/development/projects/otz-maya-v2-6302672b/swift633-runtime02/expanded/swift-6.3.3-RELEASE-ubuntu24.04/usr/bin/swift-driver",
+      "resolved": "/mnt/development/projects/otz-maya-v2-6302672b/swift633-runtime02/expanded/swift-6.3.3-RELEASE-ubuntu24.04/usr/bin/swift-driver",
+      "resolvedBytes": 36934880,
+      "resolvedSHA256": "4cf63a7ca8a5ea0ffe881db4735f517eb1e11de6d420bb2e17d50a48318e2bea"
+    },
+    {
+      "ctime_ns": "1797141331275062045",
+      "dev": 2049,
+      "inode": 4477572,
+      "link": null,
+      "mode": "0o755",
+      "mtime_ns": "1782463850000000000",
+      "name": "swift-package",
+      "path": "/mnt/development/projects/otz-maya-v2-6302672b/swift633-runtime02/expanded/swift-6.3.3-RELEASE-ubuntu24.04/usr/bin/swift-package",
+      "resolved": "/mnt/development/projects/otz-maya-v2-6302672b/swift633-runtime02/expanded/swift-6.3.3-RELEASE-ubuntu24.04/usr/bin/swift-package",
+      "resolvedBytes": 261872752,
+      "resolvedSHA256": "1383375aab25d305f0a0f4caba4a1d9437fa4afe7b9d8c55ac5b0d5c6ceeeabc"
+    },
+    {
+      "ctime_ns": "1797141327859773284",
+      "dev": 2049,
+      "inode": 4477569,
+      "link": null,
+      "mode": "0o755",
+      "mtime_ns": "1782458768000000000",
+      "name": "swift-frontend",
+      "path": "/mnt/development/projects/otz-maya-v2-6302672b/swift633-runtime02/expanded/swift-6.3.3-RELEASE-ubuntu24.04/usr/bin/swift-frontend",
+      "resolved": "/mnt/development/projects/otz-maya-v2-6302672b/swift633-runtime02/expanded/swift-6.3.3-RELEASE-ubuntu24.04/usr/bin/swift-frontend",
+      "resolvedBytes": 210559312,
+      "resolvedSHA256": "c5f39b9b571ec3772ab7da8b7023451a2fd0ba56062b7b56143e499c069d7d2d"
+    }
+  ],
+  "wholeFamilyCurrentlyAbsent": true
+}

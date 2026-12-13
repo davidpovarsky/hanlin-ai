@@ -1,0 +1,85 @@
+{
+  "schema": "hanlin-installer-seven-root-review.v1",
+  "stage": {
+    "UTC": "2026-12-13T11:44:36.127695+00:00",
+    "receiptPhysical": {
+      "dev": 2049,
+      "inode": 5331631,
+      "uid": 999,
+      "gid": 1003,
+      "mode": "0o600",
+      "mtime_ns": "1797161669947457494",
+      "ctime_ns": "1797161669947457494",
+      "allocatedBytes": 53248,
+      "bytes": 50129,
+      "git": "c958c3403ac17ff473c75456276a787caf0d9a1e",
+      "sha256": "53bf5182d15bcdc9abbdd080999d464e81c44c74b72cdcf714187f4a018f6430"
+    },
+    "returnPath": "/mnt/development/projects/worktrees/hanlin-appintents-install-two-uid999-3be487f3-01/evidence/independent-materialization-return-01.json",
+    "returnPhysical": {
+      "dev": 2049,
+      "inode": 5331653,
+      "uid": 999,
+      "gid": 1003,
+      "mode": "0o600",
+      "mtime_ns": "1797162276130542255",
+      "ctime_ns": "1797162276130542255",
+      "allocatedBytes": 20480,
+      "bytes": 20124,
+      "git": "432e1b40e0388a66b20a062de4ee587042a40b73",
+      "sha256": "326dbe3ed5c56f1ddb16d1c6728868650afb723c84d0e03f2420eb3b93428a0a"
+    },
+    "source7Exact": true,
+    "membership13Exact": true,
+    "dependencies2Exact": true,
+    "ninePayloadsExact": true,
+    "eighteenStreamsExact": true,
+    "ghExact": true,
+    "actualOutcome": "MATERIALIZED_EXACT7_ORIGINAL_TWO_NOT_RUN",
+    "birthCount": 11,
+    "processGroupCount": 11,
+    "sessionCount": 10,
+    "processSamples": [
+      {
+        "UTC": "2026-12-13T11:44:35.870405+00:00",
+        "matchingKnownBirthsGroupsOrSessions": [],
+        "namespaceOrControllerMatches": [],
+        "unresolvedUID999": []
+      },
+      {
+        "UTC": "2026-12-13T11:44:36.123895+00:00",
+        "matchingKnownBirthsGroupsOrSessions": [],
+        "namespaceOrControllerMatches": [],
+        "unresolvedUID999": []
+      }
+    ],
+    "lockFree": true,
+    "currentLock": {
+      "dev": 2049,
+      "inode": 5331052,
+      "uid": 999,
+      "gid": 1003,
+      "mode": "0o600",
+      "mtime_ns": "1797161659334785473",
+      "ctime_ns": "1797161659334785473",
+      "allocatedBytes": 0,
+      "bytes": 0,
+      "git": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "retainedAllocatedBytesBeforeThisReport": 598016,
+    "errors": []
+  },
+  "currentReceivingCommit": "979c6eefdd67157100e53a30a1a37e9e521b3d76",
+  "receivingJoin": "31f92b94c3bbd954fa49073edadd3c8d7a1af302",
+  "source": "7124eb84ea16c9d541a104aace8973e20febd124",
+  "controlsSource": "0ccb726793fdbf1614357920aed3840fc580f79d",
+  "soleControlsPeer": "93da0cdc17e8a788acb2347b2c38725506ee4b57",
+  "AST": "30524994aa83c683b5d94153f314b3df19a349d7",
+  "testsExecuted": false,
+  "followOnExecution": "UNENTERED. Separate original two-method class after actual peer and new resource entry.",
+  "rawReadCaveat": "Provider read omitted the final newline; appending exactly one newline reproduces the physically pinned whole-body Git/SHA256. No JSON reserialization.",
+  "futureStageRAMBytes": 0,
+  "futureStageNEWBytes": 0,
+  "retainedNotFreed": true
+}

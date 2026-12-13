@@ -1,0 +1,1438 @@
+{
+  "schema": "HANLIN_APPINTENTS_INSTALL_TWO_INPUTS_INDEPENDENT_PEER_V1",
+  "repository": "davidpovarsky/hanlin-ai",
+  "reviewer": "/root/presentation_sdk",
+  "author": "/root/shortcuts_source",
+  "status": "CLEAR_SOURCE_ONLY_ORIGINAL_TWO_GIT_SWIFT_TESTS_NOT_RUN",
+  "base": {
+    "commit": "860264fc9331cd5cad4a6b785cb6c3d53f3d1dbc",
+    "tree": "4cbd8683b8e8731693ca6e50e2a6e3f60f4f6ad0"
+  },
+  "scope": "Only Scripts/SDK/install.py and Scripts/SDK/tests/test_app_intents_install.py, under original scope0591. No duplicate installer, renderer, generator, native host or new execution framework.",
+  "scopePlan": {
+    "bytes": 10680,
+    "sha256": "06c288b1d6f3761066770bb74bf3cc05be348c4ba0da8254885726d79cba6969",
+    "gitBlob": "0591e46595426948dac0aace88865c86f79a3c6f"
+  },
+  "operative": {
+    "installer": {
+      "bytes": 28245,
+      "sha256": "3b9a0fb22b96842b15a41e1dfae0caf1a3d3e6a944ce725112cf574945b8e6c7",
+      "gitBlob": "591fc538e3718f4d13a7976aee41b5e5f20c2b44"
+    },
+    "fixture": {
+      "bytes": 7715,
+      "sha256": "46a602cc2dbac4bcb9a8d4fe0c265c3472f0024a518884dd8b30d60ef9c6bf8b",
+      "gitBlob": "f768d453f4260ea36d813ab8ea3ff425549fc6e0"
+    }
+  },
+  "preimages": {
+    "installer": {
+      "bytes": 28012,
+      "sha256": "5af797117070e63f31e8e7bca8b451d2f7e0f902e0775b31d160060cd5125301",
+      "gitBlob": "57da54ad1bf5fbb3e61d50279861a0f3c290b872"
+    },
+    "fixture": {
+      "bytes": 6824,
+      "sha256": "f1c9903bd3cb3786102c884c4651ee6d5a14840e6c41b04b4874feeb3b8b2ffc",
+      "gitBlob": "640476d0e8d5946ce1ea2ec3f10a0bd65855a08b"
+    }
+  },
+  "mechanics": {
+    "inverse": {
+      "proof": {
+        "bytes": 8474,
+        "sha256": "56cbf2a160f710a32bd18d74d90963391278fddde60be01beeca75ce059b2def",
+        "gitBlob": "8d1a686c446e77c678b74b299f79a81d191d8e80"
+      },
+      "arms": [
+        {
+          "path": "Scripts/SDK/install.py",
+          "parent": {
+            "git": "57da54ad1bf5fbb3e61d50279861a0f3c290b872",
+            "bytes": 28012,
+            "sha256": "5af797117070e63f31e8e7bca8b451d2f7e0f902e0775b31d160060cd5125301"
+          },
+          "postimage": {
+            "git": "591fc538e3718f4d13a7976aee41b5e5f20c2b44",
+            "bytes": 28245,
+            "sha256": "3b9a0fb22b96842b15a41e1dfae0caf1a3d3e6a944ce725112cf574945b8e6c7"
+          },
+          "groups": [
+            {
+              "label": "two exact original projection input leaves",
+              "offsetUTF8": 514,
+              "pre": "57da54ad1bf5fbb3e61d50279861a0f3c290b872",
+              "post": "2a70a984783ef094a450c0a5b94860a51fdf01f3"
+            },
+            {
+              "label": "only selected widget projection retains its two inputs",
+              "offsetUTF8": 16129,
+              "pre": "2a70a984783ef094a450c0a5b94860a51fdf01f3",
+              "post": "6f07174ebbb1f1d43c984976de11c104e63e09d2"
+            },
+            {
+              "label": "only two exact Swift leaves use anchored file patterns",
+              "offsetUTF8": 17788,
+              "pre": "6f07174ebbb1f1d43c984976de11c104e63e09d2",
+              "post": "591fc538e3718f4d13a7976aee41b5e5f20c2b44"
+            }
+          ],
+          "wholeForward": true,
+          "wholeReverse": true
+        },
+        {
+          "path": "Scripts/SDK/tests/test_app_intents_install.py",
+          "parent": {
+            "git": "640476d0e8d5946ce1ea2ec3f10a0bd65855a08b",
+            "bytes": 6824,
+            "sha256": "f1c9903bd3cb3786102c884c4651ee6d5a14840e6c41b04b4874feeb3b8b2ffc"
+          },
+          "postimage": {
+            "git": "f768d453f4260ea36d813ab8ea3ff425549fc6e0",
+            "bytes": 7715,
+            "sha256": "46a602cc2dbac4bcb9a8d4fe0c265c3472f0024a518884dd8b30d60ef9c6bf8b"
+          },
+          "groups": [
+            {
+              "label": "copy both genuine original projector inputs before existing render",
+              "offsetUTF8": 3317,
+              "pre": "640476d0e8d5946ce1ea2ec3f10a0bd65855a08b",
+              "post": "12ffa10ba5af75b34be805ceb74a9a5d487878ef"
+            },
+            {
+              "label": "both original selected-product cases require exact installed input bytes",
+              "offsetUTF8": 4769,
+              "pre": "12ffa10ba5af75b34be805ceb74a9a5d487878ef",
+              "post": "733488910a0e31fdedce309c77c2f1445b352cba"
+            },
+            {
+              "label": "existing unselected case keeps both host inputs absent",
+              "offsetUTF8": 7060,
+              "pre": "733488910a0e31fdedce309c77c2f1445b352cba",
+              "post": "f768d453f4260ea36d813ab8ea3ff425549fc6e0"
+            }
+          ],
+          "wholeForward": true,
+          "wholeReverse": true
+        }
+      ],
+      "groups": 6
+    },
+    "patch": {
+      "identity": {
+        "bytes": 4162,
+        "sha256": "2bbf560f6a15f693963525afe416e8c53538f99610e7399535c309df40123251",
+        "gitBlob": "1ffd1b0f0742f3954f1cb948af58926839f0eadc"
+      },
+      "files": [
+        {
+          "path": "Scripts/SDK/install.py",
+          "oldGit": "57da54ad1bf5fbb3e61d50279861a0f3c290b872",
+          "newGit": "591fc538e3718f4d13a7976aee41b5e5f20c2b44",
+          "mode": "100644",
+          "hunks": [
+            {
+              "oldStart": 18,
+              "oldCount": 6,
+              "newStart": 18,
+              "newCount": 10
+            },
+            {
+              "oldStart": 330,
+              "oldCount": 6,
+              "newStart": 334,
+              "newCount": 7
+            },
+            {
+              "oldStart": 358,
+              "oldCount": 7,
+              "newStart": 363,
+              "newCount": 7
+            }
+          ],
+          "wholeForward": true,
+          "wholeReverse": true
+        },
+        {
+          "path": "Scripts/SDK/tests/test_app_intents_install.py",
+          "oldGit": "640476d0e8d5946ce1ea2ec3f10a0bd65855a08b",
+          "newGit": "f768d453f4260ea36d813ab8ea3ff425549fc6e0",
+          "mode": "100644",
+          "hunks": [
+            {
+              "oldStart": 58,
+              "oldCount": 6,
+              "newStart": 58,
+              "newCount": 14
+            },
+            {
+              "oldStart": 81,
+              "oldCount": 6,
+              "newStart": 89,
+              "newCount": 10
+            },
+            {
+              "oldStart": 111,
+              "oldCount": 6,
+              "newStart": 123,
+              "newCount": 9
+            }
+          ],
+          "wholeForward": true,
+          "wholeReverse": true
+        }
+      ],
+      "hunks": 6
+    },
+    "functionMap": {
+      "identity": {
+        "bytes": 31654,
+        "sha256": "8262f7ddb2e274200b95fba78a9f93ea9657dd88c103987bf6ad7f27f9c5bdd2",
+        "gitBlob": "8f04d4f1cbe7618385b080a5bc51ea50cf11c665"
+      },
+      "arms": [
+        {
+          "path": "Scripts/SDK/install.py",
+          "rows": [
+            {
+              "name": "sha256",
+              "status": "whole exact",
+              "before": {
+                "name": "sha256",
+                "offsetUTF8": 1510,
+                "git": "4d7ec33348b2a888815a5700e98e141bda463932",
+                "bytes": 90,
+                "sha256": "17a93949dba592a80f293f9ac810f66b7faaffbe37faea40fd73729e3b8ad045"
+              },
+              "after": {
+                "name": "sha256",
+                "offsetUTF8": 1650,
+                "git": "4d7ec33348b2a888815a5700e98e141bda463932",
+                "bytes": 90,
+                "sha256": "17a93949dba592a80f293f9ac810f66b7faaffbe37faea40fd73729e3b8ad045"
+              },
+              "completeSourceSpanChecked": true
+            },
+            {
+              "name": "write_json",
+              "status": "whole exact",
+              "before": {
+                "name": "write_json",
+                "offsetUTF8": 1600,
+                "git": "e5323ff03801b86ea9826278c9ee5519ae4237e7",
+                "bytes": 255,
+                "sha256": "510685e35ea051d115498233dbd5729c7d0d03188c5661a5a7b9e23a2a8c91cd"
+              },
+              "after": {
+                "name": "write_json",
+                "offsetUTF8": 1740,
+                "git": "e5323ff03801b86ea9826278c9ee5519ae4237e7",
+                "bytes": 255,
+                "sha256": "510685e35ea051d115498233dbd5729c7d0d03188c5661a5a7b9e23a2a8c91cd"
+              },
+              "completeSourceSpanChecked": true
+            },
+            {
+              "name": "run",
+              "status": "whole exact",
+              "before": {
+                "name": "run",
+                "offsetUTF8": 1855,
+                "git": "7c7f67e8d9b1d115ba1edc9b62774ee1b9f8dca7",
+                "bytes": 489,
+                "sha256": "227c38b4a7b424c4ffd708f9eb0731815ab5c1d41ec963c1585eb60fad9251c4"
+              },
+              "after": {
+                "name": "run",
+                "offsetUTF8": 1995,
+                "git": "7c7f67e8d9b1d115ba1edc9b62774ee1b9f8dca7",
+                "bytes": 489,
+                "sha256": "227c38b4a7b424c4ffd708f9eb0731815ab5c1d41ec963c1585eb60fad9251c4"
+              },
+              "completeSourceSpanChecked": true
+            },
+            {
+              "name": "git",
+              "status": "whole exact",
+              "before": {
+                "name": "git",
+                "offsetUTF8": 2344,
+                "git": "622182b6ebe7d50b84c70bb4c9de7b6e42524bd7",
+                "bytes": 100,
+                "sha256": "5f9f23fd7341c959757a17e2c517bcae6ffbd0f6e79524f9af5f9d827bb27ff8"
+              },
+              "after": {
+                "name": "git",
+                "offsetUTF8": 2484,
+                "git": "622182b6ebe7d50b84c70bb4c9de7b6e42524bd7",
+                "bytes": 100,
+                "sha256": "5f9f23fd7341c959757a17e2c517bcae6ffbd0f6e79524f9af5f9d827bb27ff8"
+              },
+              "completeSourceSpanChecked": true
+            },
+            {
+              "name": "read_lock",
+              "status": "whole exact",
+              "before": {
+                "name": "read_lock",
+                "offsetUTF8": 2444,
+                "git": "6c4e2200df5d7b462a93b9bca14576835f4297ba",
+                "bytes": 944,
+                "sha256": "861b21328b394685c33e47bf1d827bc2877de23d4c3529150e8a8c461698ec92"
+              },
+              "after": {
+                "name": "read_lock",
+                "offsetUTF8": 2584,
+                "git": "6c4e2200df5d7b462a93b9bca14576835f4297ba",
+                "bytes": 944,
+                "sha256": "861b21328b394685c33e47bf1d827bc2877de23d4c3529150e8a8c461698ec92"
+              },
+              "completeSourceSpanChecked": true
+            },
+            {
+              "name": "destination_path",
+              "status": "whole exact",
+              "before": {
+                "name": "destination_path",
+                "offsetUTF8": 3388,
+                "git": "fbf0f6f29b7db990621f3c2d68f8f86098e0a5e2",
+                "bytes": 472,
+                "sha256": "0b8aa23f5d51be3bdfc44114ab8d0ec4205ffa2d02e5343e598a60c20b5de287"
+              },
+              "after": {
+                "name": "destination_path",
+                "offsetUTF8": 3528,
+                "git": "fbf0f6f29b7db990621f3c2d68f8f86098e0a5e2",
+                "bytes": 472,
+                "sha256": "0b8aa23f5d51be3bdfc44114ab8d0ec4205ffa2d02e5343e598a60c20b5de287"
+              },
+              "completeSourceSpanChecked": true
+            },
+            {
+              "name": "default_cache",
+              "status": "whole exact",
+              "before": {
+                "name": "default_cache",
+                "offsetUTF8": 3860,
+                "git": "cc6fe5fda6f5db92fdd4e17669ed2cdc9656cfd5",
+                "bytes": 233,
+                "sha256": "31918844243fdc2e90f59a8498599ff52375c8a308a145a35924457a72b427a4"
+              },
+              "after": {
+                "name": "default_cache",
+                "offsetUTF8": 4000,
+                "git": "cc6fe5fda6f5db92fdd4e17669ed2cdc9656cfd5",
+                "bytes": 233,
+                "sha256": "31918844243fdc2e90f59a8498599ff52375c8a308a145a35924457a72b427a4"
+              },
+              "completeSourceSpanChecked": true
+            },
+            {
+              "name": "generated_hashes",
+              "status": "whole exact",
+              "before": {
+                "name": "generated_hashes",
+                "offsetUTF8": 4093,
+                "git": "959337d5c4984cdb62d74cf11cb945e98a76b90d",
+                "bytes": 142,
+                "sha256": "18feb074708ba825eae593bc51ab75ab41d5e1f9c077fdb82ad189de4b31f895"
+              },
+              "after": {
+                "name": "generated_hashes",
+                "offsetUTF8": 4233,
+                "git": "959337d5c4984cdb62d74cf11cb945e98a76b90d",
+                "bytes": 142,
+                "sha256": "18feb074708ba825eae593bc51ab75ab41d5e1f9c077fdb82ad189de4b31f895"
+              },
+              "completeSourceSpanChecked": true
+            },
+            {
+              "name": "native_artifact_tools",
+              "status": "whole exact",
+              "before": {
+                "name": "native_artifact_tools",
+                "offsetUTF8": 4235,
+                "git": "d575a23afef7bb24faa32c4f52e5ba3b944fa097",
+                "bytes": 262,
+                "sha256": "ffa6a8d6401fe16a4d9a4f393ca1eae289fa1b67225f9462c9e8ec7577c60124"
+              },
+              "after": {
+                "name": "native_artifact_tools",
+                "offsetUTF8": 4375,
+                "git": "d575a23afef7bb24faa32c4f52e5ba3b944fa097",
+                "bytes": 262,
+                "sha256": "ffa6a8d6401fe16a4d9a4f393ca1eae289fa1b67225f9462c9e8ec7577c60124"
+              },
+              "completeSourceSpanChecked": true
+            },
+            {
+              "name": "verify_owned_changes",
+              "status": "whole exact",
+              "before": {
+                "name": "verify_owned_changes",
+                "offsetUTF8": 4497,
+                "git": "674c54826b0272544f51eb543834b1192c3041e5",
+                "bytes": 1131,
+                "sha256": "7a9c6b0703ebebc900633a3253fa76e4ba35288d06e73fdc55c70da6bc5a9171"
+              },
+              "after": {
+                "name": "verify_owned_changes",
+                "offsetUTF8": 4637,
+                "git": "674c54826b0272544f51eb543834b1192c3041e5",
+                "bytes": 1131,
+                "sha256": "7a9c6b0703ebebc900633a3253fa76e4ba35288d06e73fdc55c70da6bc5a9171"
+              },
+              "completeSourceSpanChecked": true
+            },
+            {
+              "name": "reset_generated",
+              "status": "whole exact",
+              "before": {
+                "name": "reset_generated",
+                "offsetUTF8": 5628,
+                "git": "f8e25d385a4e5a447b8ad8237363bfffc8e0a8eb",
+                "bytes": 913,
+                "sha256": "f712d278fa35827d6ef8e29a26770b00dbbae5248ddfad9f94e91e46b0d876ab"
+              },
+              "after": {
+                "name": "reset_generated",
+                "offsetUTF8": 5768,
+                "git": "f8e25d385a4e5a447b8ad8237363bfffc8e0a8eb",
+                "bytes": 913,
+                "sha256": "f712d278fa35827d6ef8e29a26770b00dbbae5248ddfad9f94e91e46b0d876ab"
+              },
+              "completeSourceSpanChecked": true
+            },
+            {
+              "name": "ignore_checkout",
+              "status": "whole exact",
+              "before": {
+                "name": "ignore_checkout",
+                "offsetUTF8": 6541,
+                "git": "b49d1566ce010feb192bef2bba3edb53e4816fff",
+                "bytes": 1118,
+                "sha256": "766a9a7353d080b178ed32e6c5ec3625cd494ca14d325a2333a65a5843df3565"
+              },
+              "after": {
+                "name": "ignore_checkout",
+                "offsetUTF8": 6681,
+                "git": "b49d1566ce010feb192bef2bba3edb53e4816fff",
+                "bytes": 1118,
+                "sha256": "766a9a7353d080b178ed32e6c5ec3625cd494ca14d325a2333a65a5843df3565"
+              },
+              "completeSourceSpanChecked": true
+            },
+            {
+              "name": "repository_identity",
+              "status": "whole exact",
+              "before": {
+                "name": "repository_identity",
+                "offsetUTF8": 7659,
+                "git": "6f70f12ae4bfb31fbed4ebed09c43d7c897706c0",
+                "bytes": 218,
+                "sha256": "f766f816831fa1d648aca7f2bcb6c8f13801ead4ca3894ee1d0127c760899372"
+              },
+              "after": {
+                "name": "repository_identity",
+                "offsetUTF8": 7799,
+                "git": "6f70f12ae4bfb31fbed4ebed09c43d7c897706c0",
+                "bytes": 218,
+                "sha256": "f766f816831fa1d648aca7f2bcb6c8f13801ead4ca3894ee1d0127c760899372"
+              },
+              "completeSourceSpanChecked": true
+            },
+            {
+              "name": "has_commit",
+              "status": "whole exact",
+              "before": {
+                "name": "has_commit",
+                "offsetUTF8": 7877,
+                "git": "1fb8252f3d27ee87bf2d1cfd1ad1df694eafb386",
+                "bytes": 243,
+                "sha256": "6b5b9532be76ebb6222ece8f776a48ba99649d67f079032a81524cf7db87e8ef"
+              },
+              "after": {
+                "name": "has_commit",
+                "offsetUTF8": 8017,
+                "git": "1fb8252f3d27ee87bf2d1cfd1ad1df694eafb386",
+                "bytes": 243,
+                "sha256": "6b5b9532be76ebb6222ece8f776a48ba99649d67f079032a81524cf7db87e8ef"
+              },
+              "completeSourceSpanChecked": true
+            },
+            {
+              "name": "sparse_checkout",
+              "status": "whole exact",
+              "before": {
+                "name": "sparse_checkout",
+                "offsetUTF8": 8120,
+                "git": "55a0df41186c325b5303aacf4885c247c56043b7",
+                "bytes": 804,
+                "sha256": "4d4eb63430e27c2af36428eb3f2e0d619b5d17539732e35e90bacc231ebfcbdc"
+              },
+              "after": {
+                "name": "sparse_checkout",
+                "offsetUTF8": 8260,
+                "git": "55a0df41186c325b5303aacf4885c247c56043b7",
+                "bytes": 804,
+                "sha256": "4d4eb63430e27c2af36428eb3f2e0d619b5d17539732e35e90bacc231ebfcbdc"
+              },
+              "completeSourceSpanChecked": true
+            },
+            {
+              "name": "package_description",
+              "status": "whole exact",
+              "before": {
+                "name": "package_description",
+                "offsetUTF8": 8924,
+                "git": "52116dcb25a4f451cbb7db75b68aa1a72a681a64",
+                "bytes": 141,
+                "sha256": "f209c187da03304b0a87e087c6c63f10994223c0e53a29d36017cd1a03766439"
+              },
+              "after": {
+                "name": "package_description",
+                "offsetUTF8": 9064,
+                "git": "52116dcb25a4f451cbb7db75b68aa1a72a681a64",
+                "bytes": 141,
+                "sha256": "f209c187da03304b0a87e087c6c63f10994223c0e53a29d36017cd1a03766439"
+              },
+              "completeSourceSpanChecked": true
+            },
+            {
+              "name": "canonical_source_path",
+              "status": "whole exact",
+              "before": {
+                "name": "canonical_source_path",
+                "offsetUTF8": 9065,
+                "git": "2ee17dbb15fb72b657fc1cc993e69c46cbbeda6e",
+                "bytes": 311,
+                "sha256": "2269f2335c80b7735bb5eb5d0792b11bdb7bc4b26c1dd844447828842e30b452"
+              },
+              "after": {
+                "name": "canonical_source_path",
+                "offsetUTF8": 9205,
+                "git": "2ee17dbb15fb72b657fc1cc993e69c46cbbeda6e",
+                "bytes": 311,
+                "sha256": "2269f2335c80b7735bb5eb5d0792b11bdb7bc4b26c1dd844447828842e30b452"
+              },
+              "completeSourceSpanChecked": true
+            },
+            {
+              "name": "selected_package_graph",
+              "status": "only listed span edits",
+              "before": {
+                "name": "selected_package_graph",
+                "offsetUTF8": 9376,
+                "git": "f129ad286eb8680311cfc535530e6f716c937cd2",
+                "bytes": 6988,
+                "sha256": "afa8ce78c9194ccd4491cbc42591a6051051a832e6daab0311168d7017edf439"
+              },
+              "after": {
+                "name": "selected_package_graph",
+                "offsetUTF8": 9516,
+                "git": "32931a99d5a9998d34ac7d63d59f74a9a0e7b039",
+                "bytes": 7040,
+                "sha256": "fbc34fde07f71f4946b31415f0c10ab58ddaf5ed38071c39db63c7bf42391b6e"
+              },
+              "completeSourceSpanChecked": true
+            },
+            {
+              "name": "selected_source_paths",
+              "status": "whole exact",
+              "before": {
+                "name": "selected_source_paths",
+                "offsetUTF8": 16364,
+                "git": "27b6c7bb6fdeabd2260a8680bab414c7cd973c77",
+                "bytes": 141,
+                "sha256": "cb511a390e94aba4a76bb650e21991e0185ab7888b06e2dfdc03b02f5aa59883"
+              },
+              "after": {
+                "name": "selected_source_paths",
+                "offsetUTF8": 16556,
+                "git": "27b6c7bb6fdeabd2260a8680bab414c7cd973c77",
+                "bytes": 141,
+                "sha256": "cb511a390e94aba4a76bb650e21991e0185ab7888b06e2dfdc03b02f5aa59883"
+              },
+              "completeSourceSpanChecked": true
+            },
+            {
+              "name": "verify_package_closure",
+              "status": "whole exact",
+              "before": {
+                "name": "verify_package_closure",
+                "offsetUTF8": 16505,
+                "git": "d18de161d7d8c2b6c90a9a14c61379988897a90e",
+                "bytes": 742,
+                "sha256": "7790df3d9fd3262115a01284ec72129d4ff52cf8c16734d55b212ba72367ef33"
+              },
+              "after": {
+                "name": "verify_package_closure",
+                "offsetUTF8": 16697,
+                "git": "d18de161d7d8c2b6c90a9a14c61379988897a90e",
+                "bytes": 742,
+                "sha256": "7790df3d9fd3262115a01284ec72129d4ff52cf8c16734d55b212ba72367ef33"
+              },
+              "completeSourceSpanChecked": true
+            },
+            {
+              "name": "source_patterns",
+              "status": "only listed span edits",
+              "before": {
+                "name": "source_patterns",
+                "offsetUTF8": 17247,
+                "git": "714579052d7cfb749c3dfa4394929573be63fb4d",
+                "bytes": 451,
+                "sha256": "90ac9709ba901d76bb6f7034690523a7685adf5607728aa5a2a4e27c0c7a12fd"
+              },
+              "after": {
+                "name": "source_patterns",
+                "offsetUTF8": 17439,
+                "git": "eac1e2f7ad9998b06abd31b73e9751d2bd5913dc",
+                "bytes": 492,
+                "sha256": "2f96bad5f3a8a2f3debb3225a74483ba89cd940436c8934a7cef2e0f251fb2b6"
+              },
+              "completeSourceSpanChecked": true
+            },
+            {
+              "name": "prepare_checkout",
+              "status": "whole exact",
+              "before": {
+                "name": "prepare_checkout",
+                "offsetUTF8": 17698,
+                "git": "fd0a6d250853b88d09633171d571b3cc87203789",
+                "bytes": 2780,
+                "sha256": "abe35a9c1944c58fe97867c5ab3861c62a6c71047db90d554720aedeacf5abf0"
+              },
+              "after": {
+                "name": "prepare_checkout",
+                "offsetUTF8": 17931,
+                "git": "fd0a6d250853b88d09633171d571b3cc87203789",
+                "bytes": 2780,
+                "sha256": "abe35a9c1944c58fe97867c5ab3861c62a6c71047db90d554720aedeacf5abf0"
+              },
+              "completeSourceSpanChecked": true
+            },
+            {
+              "name": "generate_profile",
+              "status": "whole exact",
+              "before": {
+                "name": "generate_profile",
+                "offsetUTF8": 20478,
+                "git": "0c1167ab4e74562aba51760f64e7fbe07c4c79de",
+                "bytes": 828,
+                "sha256": "d02b421f8a72734a8b5099a8e9bae51f8f1a4e65f3e94662c08e0d430c1a3e13"
+              },
+              "after": {
+                "name": "generate_profile",
+                "offsetUTF8": 20711,
+                "git": "0c1167ab4e74562aba51760f64e7fbe07c4c79de",
+                "bytes": 828,
+                "sha256": "d02b421f8a72734a8b5099a8e9bae51f8f1a4e65f3e94662c08e0d430c1a3e13"
+              },
+              "completeSourceSpanChecked": true
+            },
+            {
+              "name": "install",
+              "status": "whole exact",
+              "before": {
+                "name": "install",
+                "offsetUTF8": 21306,
+                "git": "2f90607195c24cd34c7afd0b93475d8fbfaf1635",
+                "bytes": 3375,
+                "sha256": "63f582f3d3e93c1fbf457d1008dd6d89dbff86b16f1b35c9ed1f7da5304b984b"
+              },
+              "after": {
+                "name": "install",
+                "offsetUTF8": 21539,
+                "git": "2f90607195c24cd34c7afd0b93475d8fbfaf1635",
+                "bytes": 3375,
+                "sha256": "63f582f3d3e93c1fbf457d1008dd6d89dbff86b16f1b35c9ed1f7da5304b984b"
+              },
+              "completeSourceSpanChecked": true
+            },
+            {
+              "name": "check",
+              "status": "whole exact",
+              "before": {
+                "name": "check",
+                "offsetUTF8": 24681,
+                "git": "266bb461b1db36bf003ceec7dd7ac419e2a3df88",
+                "bytes": 2145,
+                "sha256": "ff2b39621777cdb5065f103c2ec92c4cacc65d7745e296cb3ec0788023489c22"
+              },
+              "after": {
+                "name": "check",
+                "offsetUTF8": 24914,
+                "git": "266bb461b1db36bf003ceec7dd7ac419e2a3df88",
+                "bytes": 2145,
+                "sha256": "ff2b39621777cdb5065f103c2ec92c4cacc65d7745e296cb3ec0788023489c22"
+              },
+              "completeSourceSpanChecked": true
+            },
+            {
+              "name": "main",
+              "status": "whole exact",
+              "before": {
+                "name": "main",
+                "offsetUTF8": 26826,
+                "git": "8428d5c8143dab236a782240bf8ee3623020acde",
+                "bytes": 995,
+                "sha256": "2605926cfc8ef2e3c1686757896a3a29003002debcd56703132146994e158af9"
+              },
+              "after": {
+                "name": "main",
+                "offsetUTF8": 27059,
+                "git": "8428d5c8143dab236a782240bf8ee3623020acde",
+                "bytes": 995,
+                "sha256": "2605926cfc8ef2e3c1686757896a3a29003002debcd56703132146994e158af9"
+              },
+              "completeSourceSpanChecked": true
+            }
+          ]
+        },
+        {
+          "path": "Scripts/SDK/tests/test_app_intents_install.py",
+          "rows": [
+            {
+              "name": "setUp",
+              "status": "only listed span edits",
+              "before": {
+                "name": "setUp",
+                "offsetUTF8": 1404,
+                "git": "b07dfeeef1cc9ff2f3e44c9144a02c2c1817a1f9",
+                "bytes": 2013,
+                "sha256": "85b3f85a56a23a0b1ea898a4127d42dbb73c18971c9f66e94fee7dd75c5d6acc"
+              },
+              "after": {
+                "name": "setUp",
+                "offsetUTF8": 1404,
+                "git": "92515215d75855bfda6dabb943f5fc65fd73c6eb",
+                "bytes": 2433,
+                "sha256": "fab3b879f0a63cb396fb4bdac63e645d0b99ada47db832804b4f07702cf4799f"
+              },
+              "completeSourceSpanChecked": true
+            },
+            {
+              "name": "render_table",
+              "status": "whole exact",
+              "before": {
+                "name": "render_table",
+                "offsetUTF8": 3417,
+                "git": "e28185608438f34cc76639ae39d832a29555a796",
+                "bytes": 236,
+                "sha256": "d39db03ae55ab8e213a16969a5400fa6513f777bf1d4263a662e38258bf1fec8"
+              },
+              "after": {
+                "name": "render_table",
+                "offsetUTF8": 3837,
+                "git": "e28185608438f34cc76639ae39d832a29555a796",
+                "bytes": 236,
+                "sha256": "d39db03ae55ab8e213a16969a5400fa6513f777bf1d4263a662e38258bf1fec8"
+              },
+              "completeSourceSpanChecked": true
+            },
+            {
+              "name": "commit_fixture",
+              "status": "whole exact",
+              "before": {
+                "name": "commit_fixture",
+                "offsetUTF8": 3653,
+                "git": "28f5359779a4e017a3e2870833aaa0994334d59b",
+                "bytes": 197,
+                "sha256": "4eed311b8257c181deaa7563b48ff43174dcf24eb0a8531f66cd50abb6148218"
+              },
+              "after": {
+                "name": "commit_fixture",
+                "offsetUTF8": 4073,
+                "git": "28f5359779a4e017a3e2870833aaa0994334d59b",
+                "bytes": 197,
+                "sha256": "4eed311b8257c181deaa7563b48ff43174dcf24eb0a8531f66cd50abb6148218"
+              },
+              "completeSourceSpanChecked": true
+            },
+            {
+              "name": "check",
+              "status": "whole exact",
+              "before": {
+                "name": "check",
+                "offsetUTF8": 3850,
+                "git": "fca4d3199f351fe44ae6607421a5f541cb5fee95",
+                "bytes": 103,
+                "sha256": "ff4cd735a3aff7d105ff83bda058c843db5df1fd8aca16d01df27682b00fa8e1"
+              },
+              "after": {
+                "name": "check",
+                "offsetUTF8": 4270,
+                "git": "fca4d3199f351fe44ae6607421a5f541cb5fee95",
+                "bytes": 103,
+                "sha256": "ff4cd735a3aff7d105ff83bda058c843db5df1fd8aca16d01df27682b00fa8e1"
+              },
+              "completeSourceSpanChecked": true
+            },
+            {
+              "name": "test_selected_widget_and_application_table_is_installed_and_updates_from_pin",
+              "status": "only listed span edits",
+              "before": {
+                "name": "test_selected_widget_and_application_table_is_installed_and_updates_from_pin",
+                "offsetUTF8": 3953,
+                "git": "d52c8bbc0eee04a3fb004c04a6109b8538ae2b1a",
+                "bytes": 1625,
+                "sha256": "30294833677659b3b9b70f00e7f8070fde01638bc4102d498155a76d026ccdf7"
+              },
+              "after": {
+                "name": "test_selected_widget_and_application_table_is_installed_and_updates_from_pin",
+                "offsetUTF8": 4373,
+                "git": "2e660468f7d2b4fd76641d74c55d00efef54e4b7",
+                "bytes": 1913,
+                "sha256": "fe19b61ea4e53c2e644396c78bb8c86100e825e61bd0c858d8930eca5a42e1e3"
+              },
+              "completeSourceSpanChecked": true
+            },
+            {
+              "name": "test_unselected_table_is_absent_and_stale_selected_projection_is_rejected",
+              "status": "only listed span edits",
+              "before": {
+                "name": "test_unselected_table_is_absent_and_stale_selected_projection_is_rejected",
+                "offsetUTF8": 5578,
+                "git": "22c7d0e8c8afbf95b29b479d077c4c496025f00c",
+                "bytes": 1199,
+                "sha256": "055e37d739ffa972a70e16e04bb02bf6f93dbace39e92ca5dcda6f3a521a0bfb"
+              },
+              "after": {
+                "name": "test_unselected_table_is_absent_and_stale_selected_projection_is_rejected",
+                "offsetUTF8": 6286,
+                "git": "1dff6dc038fba45a626ddfd8361aa86b36d6de2f",
+                "bytes": 1382,
+                "sha256": "c7ffe62b8566a7030910f04f26880cf94260cc526fb9eb15049a0a0a477e80df"
+              },
+              "completeSourceSpanChecked": true
+            }
+          ]
+        }
+      ],
+      "preservedSpans": [
+        {
+          "path": "Scripts/SDK/install.py",
+          "label": "BOOTSTRAP_PATTERNS = (",
+          "bytes": 756,
+          "git": "72b3bab8e89bd5d2ce88bc36d98bcc8f469c1029",
+          "sha256": "182a3d91803c5b0d2fb3b018698b8a9cbb3468487604c85f70a24ca418600606",
+          "beforeOffsetUTF8": 751,
+          "afterOffsetUTF8": 891,
+          "wholeExact": true,
+          "independentlyWholeEqual": true
+        },
+        {
+          "path": "Scripts/SDK/tests/test_app_intents_install.py",
+          "label": "WIDGET_GENERATOR = r'''",
+          "bytes": 1069,
+          "git": "35aa559c3f7964f6e484930d4e26407d102c251b",
+          "sha256": "aa65de53fa901700eac11d3e24ceccb5e4814b1365bf5e43dfc3e07cd5661be3",
+          "beforeOffsetUTF8": 271,
+          "afterOffsetUTF8": 271,
+          "wholeExact": true,
+          "independentlyWholeEqual": true
+        },
+        {
+          "path": "Scripts/SDK/install.py",
+          "label": "def package_description(",
+          "bytes": 139,
+          "git": "8395743b6e4781bd42e9258247fac24ba69a2739",
+          "sha256": "5b476c58bb484af8c0deb1927febf2b6703a728d7540dd7462432e0a1c606bda",
+          "beforeOffsetUTF8": 8924,
+          "afterOffsetUTF8": 9064,
+          "wholeExact": true,
+          "independentlyWholeEqual": true
+        },
+        {
+          "path": "Scripts/SDK/install.py",
+          "label": "def generate_profile(",
+          "bytes": 826,
+          "git": "9bd42c440fdf500f2abc55ea9585035f3765d3da",
+          "sha256": "7e15e908867fc5f146054a8a514d0d0ccdd9e5f4afb33b78115a1d476908ba0e",
+          "beforeOffsetUTF8": 20478,
+          "afterOffsetUTF8": 20711,
+          "wholeExact": true,
+          "independentlyWholeEqual": true
+        },
+        {
+          "path": "Scripts/SDK/install.py",
+          "label": "def install(",
+          "bytes": 3373,
+          "git": "1ba65a7c79664531c45bc530f2c809d19f13c0e2",
+          "sha256": "34a731672d2fd06d982d239b656c0b8393c6df655ba5fb0d5669dc2f7d31e8f4",
+          "beforeOffsetUTF8": 21306,
+          "afterOffsetUTF8": 21539,
+          "wholeExact": true,
+          "independentlyWholeEqual": true
+        },
+        {
+          "path": "Scripts/SDK/install.py",
+          "label": "def check(",
+          "bytes": 2143,
+          "git": "c0eaca853ad655e191be59815a0f4dd1809f3ff6",
+          "sha256": "0b9d6644412e4c975fb094a1329d61632989fbb8382c94fee732d55aa1603bf3",
+          "beforeOffsetUTF8": 24681,
+          "afterOffsetUTF8": 24914,
+          "wholeExact": true,
+          "independentlyWholeEqual": true
+        }
+      ],
+      "donorComparisons": [
+        {
+          "label": "BOOTSTRAP_PATTERNS = (",
+          "currentOffsetUTF8": 751,
+          "donorOffsetUTF8": 751,
+          "git": "72b3bab8e89bd5d2ce88bc36d98bcc8f469c1029",
+          "bytes": 756,
+          "sha256": "182a3d91803c5b0d2fb3b018698b8a9cbb3468487604c85f70a24ca418600606",
+          "wholeEqual": true,
+          "independentlyWholeEqual": true
+        },
+        {
+          "label": "    if \"HanlinScriptingWidgets\" in owners:",
+          "currentOffsetUTF8": 15871,
+          "donorOffsetUTF8": 16414,
+          "git": "432638530f542bdcb9878bc8ee01ebc22efb9be9",
+          "bytes": 163,
+          "sha256": "70f1652b88e1c51317b596c441337c21b7bb2c7d757ee00cd27f1a80b9cef456",
+          "wholeEqual": true,
+          "independentlyWholeEqual": true
+        },
+        {
+          "label": "def source_patterns(",
+          "currentOffsetUTF8": 17247,
+          "donorOffsetUTF8": 17790,
+          "git": "3c02685e5c5018010abbfbec31da8b27ecb78ce8",
+          "bytes": 449,
+          "sha256": "00c7277f6faefe8104c45f88906fbda02bae87c8c16e482ac38d601b77d91026",
+          "wholeEqual": true,
+          "independentlyWholeEqual": true
+        }
+      ],
+      "execution": false
+    },
+    "tree": {
+      "proof": {
+        "bytes": 44555,
+        "sha256": "768fde37d38c5974497395ec9fbb29949dcf1ef2faec5c40e155d5f22cd15291",
+        "gitBlob": "360849a00235e69761464c3b7fab101311caa4ed"
+      },
+      "baseCommit": "860264fc9331cd5cad4a6b785cb6c3d53f3d1dbc",
+      "baseTree": "4cbd8683b8e8731693ca6e50e2a6e3f60f4f6ad0",
+      "computedOnlyRoot": "eeafc8459b7d59d3b2490b29cd7ce6b11fb39948",
+      "trees": [
+        {
+          "label": "tests",
+          "parent": "7bef49252fd2783e376f6f8987bb80afe4f49584",
+          "postimage": "0b3022cc4eca4be67cebe46fdfabffd8ae2a792b",
+          "count": 16,
+          "changes": [
+            {
+              "path": "test_app_intents_install.py",
+              "mode": "100644",
+              "type": "blob",
+              "before": "640476d0e8d5946ce1ea2ec3f10a0bd65855a08b",
+              "after": "f768d453f4260ea36d813ab8ea3ff425549fc6e0"
+            }
+          ],
+          "wholeHashesVerified": true,
+          "unchangedChildrenExact": true
+        },
+        {
+          "label": "sdk",
+          "parent": "995e877f05854f1e85c67ee169e63d3983817110",
+          "postimage": "75b6a1b5bbb9d3a9440978b174c1946fc527a879",
+          "count": 14,
+          "changes": [
+            {
+              "path": "install.py",
+              "mode": "100644",
+              "type": "blob",
+              "before": "57da54ad1bf5fbb3e61d50279861a0f3c290b872",
+              "after": "591fc538e3718f4d13a7976aee41b5e5f20c2b44"
+            },
+            {
+              "path": "tests",
+              "mode": "040000",
+              "type": "tree",
+              "before": "7bef49252fd2783e376f6f8987bb80afe4f49584",
+              "after": "0b3022cc4eca4be67cebe46fdfabffd8ae2a792b"
+            }
+          ],
+          "wholeHashesVerified": true,
+          "unchangedChildrenExact": true
+        },
+        {
+          "label": "scripts",
+          "parent": "4c90f213b1a27bba11ad51452133765947eb90ae",
+          "postimage": "d30d513397c1e52a395483b2880ad78e6ae44e44",
+          "count": 24,
+          "changes": [
+            {
+              "path": "SDK",
+              "mode": "040000",
+              "type": "tree",
+              "before": "995e877f05854f1e85c67ee169e63d3983817110",
+              "after": "75b6a1b5bbb9d3a9440978b174c1946fc527a879"
+            }
+          ],
+          "wholeHashesVerified": true,
+          "unchangedChildrenExact": true
+        },
+        {
+          "label": "root",
+          "parent": "4cbd8683b8e8731693ca6e50e2a6e3f60f4f6ad0",
+          "postimage": "eeafc8459b7d59d3b2490b29cd7ce6b11fb39948",
+          "count": 53,
+          "changes": [
+            {
+              "path": "Scripts",
+              "mode": "040000",
+              "type": "tree",
+              "before": "4c90f213b1a27bba11ad51452133765947eb90ae",
+              "after": "d30d513397c1e52a395483b2880ad78e6ae44e44"
+            }
+          ],
+          "wholeHashesVerified": true,
+          "unchangedChildrenExact": true
+        }
+      ],
+      "noObjectsCreated": true
+    },
+    "independentOriginalPreservation": {
+      "installerOld": {
+        "bytes": 28012,
+        "sha256": "5af797117070e63f31e8e7bca8b451d2f7e0f902e0775b31d160060cd5125301",
+        "gitBlob": "57da54ad1bf5fbb3e61d50279861a0f3c290b872"
+      },
+      "installerNew": {
+        "bytes": 28245,
+        "sha256": "3b9a0fb22b96842b15a41e1dfae0caf1a3d3e6a944ce725112cf574945b8e6c7",
+        "gitBlob": "591fc538e3718f4d13a7976aee41b5e5f20c2b44"
+      },
+      "functionsBefore": 26,
+      "functionsAfter": 26,
+      "changedFunctions": [
+        "selected_package_graph",
+        "source_patterns"
+      ],
+      "bootstrapWholeExact": true,
+      "bootstrap": {
+        "bytes": 756,
+        "sha256": "182a3d91803c5b0d2fb3b018698b8a9cbb3468487604c85f70a24ca418600606",
+        "gitBlob": "72b3bab8e89bd5d2ce88bc36d98bcc8f469c1029"
+      },
+      "fixtureOld": {
+        "bytes": 6824,
+        "sha256": "f1c9903bd3cb3786102c884c4651ee6d5a14840e6c41b04b4874feeb3b8b2ffc",
+        "gitBlob": "640476d0e8d5946ce1ea2ec3f10a0bd65855a08b"
+      },
+      "fixtureNew": {
+        "bytes": 7715,
+        "sha256": "46a602cc2dbac4bcb9a8d4fe0c265c3472f0024a518884dd8b30d60ef9c6bf8b",
+        "gitBlob": "f768d453f4260ea36d813ab8ea3ff425549fc6e0"
+      },
+      "oldMethods": [
+        "test_selected_widget_and_application_table_is_installed_and_updates_from_pin",
+        "test_unselected_table_is_absent_and_stale_selected_projection_is_rejected"
+      ],
+      "newMethods": [
+        "test_selected_widget_and_application_table_is_installed_and_updates_from_pin",
+        "test_unselected_table_is_absent_and_stale_selected_projection_is_rejected"
+      ],
+      "oldSelfAssertionSites": 14,
+      "newSelfAssertionSites": 18,
+      "oldAssertionLinesInOrder": true,
+      "originalWidgetGeneratorWholeExact": true
+    }
+  },
+  "closure": {
+    "identity": {
+      "bytes": 11065,
+      "sha256": "4dc57de2d1b9a717a819e0cc713fdd002177f2cb965e92785d22c1fb2efa4e13",
+      "gitBlob": "49fbf8133e7e475d1fc452ec065e98488c5fa428"
+    },
+    "rows": [
+      {
+        "path": "Scripts/SDK/install.py",
+        "mode": "100644",
+        "role": "selected installer",
+        "git": "591fc538e3718f4d13a7976aee41b5e5f20c2b44",
+        "bytes": 28245,
+        "sha256": "3b9a0fb22b96842b15a41e1dfae0caf1a3d3e6a944ce725112cf574945b8e6c7",
+        "bodyQualified": true,
+        "independentWholeBodyJoin": true
+      },
+      {
+        "path": "Scripts/SDK/tests/test_app_intents_install.py",
+        "mode": "100644",
+        "role": "only selected AppIntents test class",
+        "git": "f768d453f4260ea36d813ab8ea3ff425549fc6e0",
+        "bytes": 7715,
+        "sha256": "46a602cc2dbac4bcb9a8d4fe0c265c3472f0024a518884dd8b30d60ef9c6bf8b",
+        "bodyQualified": true,
+        "independentWholeBodyJoin": true
+      },
+      {
+        "path": "Scripts/SDK/tests/test_install.py",
+        "mode": "100644",
+        "role": "existing real-Git setup/helpers; its14 methods not selected",
+        "git": "0ed534a534762aa3e216d42d69dd50b3b5f5ada6",
+        "bytes": 22628,
+        "sha256": "53a5880957da16c41ed37129aa3661c6b0cd1ddd3d12e5986e740a380f3a0cc1",
+        "bodyQualified": true,
+        "independentWholeBodyJoin": true
+      },
+      {
+        "path": "Scripts/SDK/generate_app_intents_resources.py",
+        "mode": "100644",
+        "role": "unchanged current160-key producer",
+        "git": "3ee32a5a6f2fea36fe310db8f439da0916ea29fa",
+        "bytes": 10559,
+        "sha256": "ce9286ea625ccc654396d697a847cca76adedaee2024170f583faedaa80a31c6",
+        "bodyQualified": true,
+        "independentWholeBodyJoin": true
+      },
+      {
+        "path": "Scripts/SDK/native_artifacts.py",
+        "mode": "100644",
+        "role": "original import and managed_source_outputs early empty-receipt branch; no native handler execution",
+        "git": "1452ae391816d1b35fe20818816bf3df87889cb6",
+        "bytes": 57346,
+        "sha256": "08b6e367c2deb42c460656c478af66283e375b18b9fd6d50a44a027e239c3fb2",
+        "bodyQualified": true,
+        "independentWholeBodyJoin": true
+      },
+      {
+        "path": "AI_HLY/Downstream/SystemIntegrations/ChavrusaSystemIntegrations.swift",
+        "mode": "100644",
+        "role": "genuine original provider data copied into temporary canonical fixture",
+        "git": "65456fe83ed004674507fda5387635e9cdd264d9",
+        "bytes": 5565,
+        "sha256": "814e75f97254f27e0b1d0b5f16d39e8a09a5b642dbd83b5fbbe6ff8978e995f0",
+        "bodyQualified": true,
+        "independentWholeBodyJoin": true
+      },
+      {
+        "path": "AI_HLY/AI_HLY.swift",
+        "mode": "100644",
+        "role": "genuine original host input/output preimage copied into temporary canonical fixture",
+        "git": "60534af2366820d04daed2da519f5817274a570d",
+        "bytes": 2548,
+        "sha256": "322b51aeded35c63b248a8e981eb18a47d66dff4c6ddc65ff1a8519f18866365",
+        "bodyQualified": true,
+        "independentWholeBodyJoin": true
+      }
+    ],
+    "logicalBytes": 134606,
+    "sameFinalFixtureBaselineBytes": 134373,
+    "baselineNotQueued": true,
+    "currentPathModeJoins": [
+      {
+        "path": "Scripts/SDK/install.py",
+        "git": "591fc538e3718f4d13a7976aee41b5e5f20c2b44",
+        "mode": "100644",
+        "authority": "computed SDK directory75b6 from actual995e"
+      },
+      {
+        "path": "Scripts/SDK/tests/test_app_intents_install.py",
+        "git": "f768d453f4260ea36d813ab8ea3ff425549fc6e0",
+        "mode": "100644",
+        "authority": "computed tests directory0b3022 from actual7bef"
+      },
+      {
+        "path": "Scripts/SDK/tests/test_install.py",
+        "git": "0ed534a534762aa3e216d42d69dd50b3b5f5ada6",
+        "mode": "100644",
+        "authority": "computed tests directory0b3022 from actual7bef"
+      },
+      {
+        "path": "Scripts/SDK/generate_app_intents_resources.py",
+        "git": "3ee32a5a6f2fea36fe310db8f439da0916ea29fa",
+        "mode": "100644",
+        "authority": "computed SDK directory75b6 from actual995e"
+      },
+      {
+        "path": "Scripts/SDK/native_artifacts.py",
+        "git": "1452ae391816d1b35fe20818816bf3df87889cb6",
+        "mode": "100644",
+        "authority": "computed SDK directory75b6 from actual995e"
+      },
+      {
+        "path": "AI_HLY/Downstream/SystemIntegrations/ChavrusaSystemIntegrations.swift",
+        "git": "65456fe83ed004674507fda5387635e9cdd264d9",
+        "mode": "100644",
+        "authority": "complete frozen f99e source rows joined to actual860 by4734"
+      },
+      {
+        "path": "AI_HLY/AI_HLY.swift",
+        "git": "60534af2366820d04daed2da519f5817274a570d",
+        "mode": "100644",
+        "authority": "complete frozen f99e source rows joined to actual860 by4734"
+      }
+    ],
+    "originalExplicitClass": [
+      "/usr/bin/python3",
+      "-B",
+      "-m",
+      "unittest",
+      "-v",
+      "Scripts.SDK.tests.test_app_intents_install.AppIntentsHostResourceInstallTests"
+    ],
+    "originalMethodsPreserved": true,
+    "originalChildTimeout": null,
+    "noInheritedValidatorTimeout": true,
+    "sourceOnly": true
+  },
+  "semanticFindings": [],
+  "semanticReview": [
+    "Current original projector reads both SHORTCUT_SOURCE and HOST_SOURCE while computing output, before its writes. Existing selected installation/check therefore requires both exact pinned source leaves, in addition to the canonical host table.",
+    "The new constant is exactly the current original provider and host relative paths. Only the existing HanlinScriptingWidgets-owner branch adds those leaves. BOOTSTRAP_PATTERNS remains byte-exact; the two leaves are not added unconditionally to bootstrap.",
+    "The sparse matcher preserves anchoring, escaping, de-duplication and existing.py/Package.swift exceptions. Only membership in the two-path constant gets a file pattern instead of a directory pattern; no general.swift suffix exception or application-directory selection is introduced.",
+    "Existing canonical ownership checks, product/target traversal, real Git pin/checkout/update behavior, generated-file ownership, projector--check branches, errors and installed-state writes are preserved.",
+    "Fixture setup derives its relative paths from the original generator constants and copies genuine provider/host bodies before invoking the existing projector. It does not invent a provider, patch the projector, fake Swift, intercept sparse materialization or bypass a failing check.",
+    "The two existing selected-product subtests require both receipt source membership and whole installed input bytes. The existing Core-only branch requires both files absent/unselected. All14 old self-assertion sites and their order remain; four new sites are added.",
+    "Original update-from-pin, stale-projection RuntimeError/noninstalled-state, and table-deletion external-edit refusal remain meaningful and unchanged.",
+    "The existing WIDGET_GENERATOR and parent fixture GENERATOR are deliberately reduced test manifests, unchanged from the original fixture. They run genuine SwiftPM manifest evaluation and real local Git. This is not full application compilation, AppIntents extraction or native consumer acceptance."
+  ],
+  "dependencies": {
+    "bodies": [
+      {
+        "role": "parentFixture",
+        "bytes": 22628,
+        "sha256": "53a5880957da16c41ed37129aa3661c6b0cd1ddd3d12e5986e740a380f3a0cc1",
+        "gitBlob": "0ed534a534762aa3e216d42d69dd50b3b5f5ada6"
+      },
+      {
+        "role": "nativeArtifacts",
+        "bytes": 57346,
+        "sha256": "08b6e367c2deb42c460656c478af66283e375b18b9fd6d50a44a027e239c3fb2",
+        "gitBlob": "1452ae391816d1b35fe20818816bf3df87889cb6"
+      },
+      {
+        "role": "projector",
+        "bytes": 10559,
+        "sha256": "ce9286ea625ccc654396d697a847cca76adedaee2024170f583faedaa80a31c6",
+        "gitBlob": "3ee32a5a6f2fea36fe310db8f439da0916ea29fa"
+      },
+      {
+        "role": "shortcutProvider",
+        "bytes": 5565,
+        "sha256": "814e75f97254f27e0b1d0b5f16d39e8a09a5b642dbd83b5fbbe6ff8978e995f0",
+        "gitBlob": "65456fe83ed004674507fda5387635e9cdd264d9"
+      },
+      {
+        "role": "host",
+        "bytes": 2548,
+        "sha256": "322b51aeded35c63b248a8e981eb18a47d66dff4c6ddc65ff1a8519f18866365",
+        "gitBlob": "60534af2366820d04daed2da519f5817274a570d"
+      }
+    ],
+    "originalDonor": {
+      "bytes": 29635,
+      "sha256": "18042aa82f029cfbb4fd3aba7972a96dfdf589e877e103c8c6d34f92703a08a5",
+      "gitBlob": "586300f213d332fe0401a6e05743872d0a54e934"
+    },
+    "donorInterpretation": "The original48f installer’s three relevant spans and its exactsame640476 fixture contain the same missing-input gap. This is a narrowly authored fix to original mechanisms, not a claimed donor-exact remedy. Unrelated donor changes are not adopted.",
+    "nativeArtifactBoundary": "Original module import and managed_source_outputs empty-receipt return are required. The selected original fixture has no native installation receipt and no binary targets; native payload handlers are not accepted by this review.",
+    "currentProjectionBoundary": "Uses exact current160-key3ee projector. Real canonical Localizable and current generated table are not needed as source inputs because the original fixture creates its own synthetic translated entries from KEYS; this does not validate real translation values."
+  },
+  "originalCommand": [
+    "/usr/bin/python3",
+    "-B",
+    "-m",
+    "unittest",
+    "-v",
+    "Scripts.SDK.tests.test_app_intents_install.AppIntentsHostResourceInstallTests"
+  ],
+  "fixtureExecutionLimits": {
+    "class": "AppIntentsHostResourceInstallTests",
+    "topLevelMethods": 2,
+    "selectedProductSubtests": [
+      "HanlinWidgetUI",
+      "HanlinApplication"
+    ],
+    "unchangedImportedParentMethodsNotSelected": 14,
+    "methodNames": [
+      "test_selected_widget_and_application_table_is_installed_and_updates_from_pin",
+      "test_unselected_table_is_absent_and_stale_selected_projection_is_rejected"
+    ],
+    "explicitClassSelectionRequired": true,
+    "moduleDiscoveryWouldAlsoCollectImportedClass": true,
+    "genuineSwift": true,
+    "SwiftToolsVersion": "6.2",
+    "genuineGit": true,
+    "originalChildTimeout": null,
+    "validator120SecondTimeoutNotApplicable": true,
+    "originalTemporaryCleanupPreserved": true,
+    "optionalSameFinalFixtureBaseline": {
+      "sourceOnly": true,
+      "queued": false,
+      "installerOnlyDifferent": true,
+      "bytes": 134373,
+      "exactFailureCountNotPredictedOrAccepted": true
+    },
+    "candidateBytes": 134606
+  },
+  "futureExecutionRequirements": [
+    "Root-owned fresh source/fixture namespace containing seven exact files and an owned HANLIN_SDK_TEST_ROOT parent.",
+    "Fresh actual tool/capacity/owner qualification for real Python/Git and tools-version6.2-compatible Swift; historical Swift6.3.3 authority is not fresh admission.",
+    "Use the explicit existing AppIntentsHostResourceInstallTests class, preserve both original methods and subtests. No imported14 test expansion.",
+    "Any external resource/time/process custody is a separate Root decision; original install.run children themselves have no timeout argument.",
+    "Retain actual full raw outcomes, failures and original fixture cleanup facts; no Apple/native/Main/SQC acceptance from source mechanics."
+  ],
+  "actual": {
+    "syntax": "NOT_RUN",
+    "candidateTwo": "NOT_RUN",
+    "baselineTwo": "NOT_RUN_NOT_QUEUED",
+    "Swift": "NOT_RUN",
+    "native": "NOT_RUN",
+    "hostCalls": false,
+    "treeCreated": false,
+    "commitOrRefChanged": false,
+    "sourceAdoption": false,
+    "sourceReview": "COMPLETE_CLEAR"
+  },
+  "reviewMethod": "Immutable Git-body and current metadata reads, pure analysis-only whole hash/inverse/patch/span/tree computations. No Python/Swift/Git fixture execution.",
+  "finalPacketMembership": {
+    "status": "PASS",
+    "source": {
+      "bytes": 29831,
+      "sha256": "0b97d4baefb8334a17746cfcf152be168afd587ed37c818b39e3411a3a1abc8a",
+      "gitBlob": "7124eb84ea16c9d541a104aace8973e20febd124"
+    },
+    "author": {
+      "bytes": 5345,
+      "sha256": "159e66df2b274e04049a75f45bb361ee3f66d33c5be2603a39022a0f157ee830",
+      "gitBlob": "6f229c2265003f66af6a9505b028d999ba5d7d6e"
+    },
+    "payloads": [
+      {
+        "role": "installer",
+        "git": "591fc538e3718f4d13a7976aee41b5e5f20c2b44",
+        "bytes": 28245,
+        "sha256": "3b9a0fb22b96842b15a41e1dfae0caf1a3d3e6a944ce725112cf574945b8e6c7",
+        "completePeerRead": true
+      },
+      {
+        "role": "test",
+        "git": "f768d453f4260ea36d813ab8ea3ff425549fc6e0",
+        "bytes": 7715,
+        "sha256": "46a602cc2dbac4bcb9a8d4fe0c265c3472f0024a518884dd8b30d60ef9c6bf8b",
+        "completePeerRead": true
+      },
+      {
+        "role": "inverse",
+        "git": "8d1a686c446e77c678b74b299f79a81d191d8e80",
+        "bytes": 8474,
+        "sha256": "56cbf2a160f710a32bd18d74d90963391278fddde60be01beeca75ce059b2def",
+        "completePeerRead": true
+      },
+      {
+        "role": "patch",
+        "git": "1ffd1b0f0742f3954f1cb948af58926839f0eadc",
+        "bytes": 4162,
+        "sha256": "2bbf560f6a15f693963525afe416e8c53538f99610e7399535c309df40123251",
+        "completePeerRead": true
+      },
+      {
+        "role": "functionMap",
+        "git": "8f04d4f1cbe7618385b080a5bc51ea50cf11c665",
+        "bytes": 31654,
+        "sha256": "8262f7ddb2e274200b95fba78a9f93ea9657dd88c103987bf6ad7f27f9c5bdd2",
+        "completePeerRead": true
+      },
+      {
+        "role": "pathmap",
+        "git": "360849a00235e69761464c3b7fab101311caa4ed",
+        "bytes": 44555,
+        "sha256": "768fde37d38c5974497395ec9fbb29949dcf1ef2faec5c40e155d5f22cd15291",
+        "completePeerRead": true
+      },
+      {
+        "role": "closure",
+        "git": "49fbf8133e7e475d1fc452ec065e98488c5fa428",
+        "bytes": 11065,
+        "sha256": "4dc57de2d1b9a717a819e0cc713fdd002177f2cb965e92785d22c1fb2efa4e13",
+        "completePeerRead": true
+      },
+      {
+        "role": "readme",
+        "git": "9d797f2390583da063ac32ea4b2c51c7f154a342",
+        "bytes": 7886,
+        "sha256": "1d2b627241e7e7505df82410386685125a17ccdc4d0fe6be2cf93803ff22f8fa",
+        "completePeerRead": true
+      },
+      {
+        "role": "source",
+        "git": "7124eb84ea16c9d541a104aace8973e20febd124",
+        "bytes": 29831,
+        "sha256": "0b97d4baefb8334a17746cfcf152be168afd587ed37c818b39e3411a3a1abc8a",
+        "completePeerRead": true
+      }
+    ],
+    "payloadCount": 9,
+    "payloadBytes": 173587,
+    "totalObjects": 10,
+    "totalBytes": 178932,
+    "sourceAndAuthorMembershipExact": true,
+    "sourceCreationPendingPeerPreserved": true
+  },
+  "authority": {
+    "requestedBy": "Root; sole independent installer pair source peer",
+    "authorLane": "shortcuts_source",
+    "reviewerLane": "presentation_sdk",
+    "originalScope": "0591e46595426948dac0aace88865c86f79a3c6f",
+    "MainNoOverlap": {
+      "message": "msg-ab2c394324444cf285bf190842e6fbb7",
+      "scope": "Exact installer input-selection and original fixture-copy pair; Main Root+B+C active/pending/unpublished/equivalent scopes",
+      "provenance": "Root-attributed actual native courier response; no new mailbox or host operation in this review"
+    },
+    "SQCResponse": null,
+    "adoption": "Not inferred. Existing author/source grant and Main no-overlap are distinct from Main/SQC receiving adoption or native permission."
+  },
+  "finalDocumentationReview": {
+    "sourceReceipt": "7124eb84ea16c9d541a104aace8973e20febd124",
+    "readme": "9d797f2390583da063ac32ea4b2c51c7f154a342",
+    "authorReadback": "6f229c2265003f66af6a9505b028d999ba5d7d6e",
+    "completeBodiesRead": true,
+    "status": "PASS_NO_CORRECTION",
+    "operativeProofsAndSevenInputClosureUnchanged": true,
+    "sourceDerivedMissingInputFindingNotPresentedAsReproduction": true,
+    "onlyExactTwoLeavesInExistingWidgetOwnerBranch": true,
+    "originalDonorLacksRemedyAndNarrowAuthoredDeltaDisclosed": true,
+    "allSourceOnlyAndComputedOnlyBoundariesAccurate": true,
+    "explicitClassSelectsTwoAndLeavesImportedFourteenUnselected": true,
+    "genuineSwiftGitAndOriginalNoChildTimeoutDisclosed": true,
+    "originalFixtureTemporaryCleanupNotMisstatedAsRetainedFailureDirectories": true,
+    "actualCanonicalTranslationsOrNativeAcceptanceNotImplied": true,
+    "historicalPlanAndAuthorPeerPendingFieldsRemainCreationTimeHistory": true
+  },
+  "independence": {
+    "authorOfCandidate": false,
+    "operativeSourceChangedByReviewer": false,
+    "sourceReceiptAndReadbackNotUsedAsSoleSemanticEvidence": true,
+    "basis": "Complete actual candidate/preimage/dependency bodies and current metadata plus pure independent byte, inverse, patch, function, assertion and tree reconstruction. This verdict is limited to this installer pair and its declared original fixture closure."
+  },
+  "verdict": {
+    "clear": true,
+    "corrections": [],
+    "executablePair": {
+      "installer": "591fc538e3718f4d13a7976aee41b5e5f20c2b44",
+      "fixture": "f768d453f4260ea36d813ab8ea3ff425549fc6e0"
+    },
+    "wholeInverseGroups": 6,
+    "strictHunks": 6,
+    "currentDirectoryPairs": 4,
+    "finalPacketObjects": 10,
+    "finalPacketBytes": 178932,
+    "candidateFixtureFiles": 7,
+    "candidateFixtureBytes": 134606,
+    "existingTestMethods": 2,
+    "oldAssertionSitesPreserved": 14,
+    "newAssertionSites": 4,
+    "outcome": "No remaining source correction found. Root may use the frozen pair for isolated integration and separately qualify the genuine original two-method run. This peer supplies neither execution/adoption permission nor actual test results."
+  }
+}
