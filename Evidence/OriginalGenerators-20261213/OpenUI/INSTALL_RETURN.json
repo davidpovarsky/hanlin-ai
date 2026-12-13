@@ -1,0 +1,51 @@
+{
+  "at": "2026-12-13T07:14:57.891995+00:00",
+  "controller": {
+    "pgid": 538197,
+    "pid": 538197,
+    "ppid": 512,
+    "pythonOptimize": 0,
+    "pythonVersion": "3.12.3 (main, Nov 25 2026, 18:13:16) [GCC 13.3.0]",
+    "rssBytes": 21467136,
+    "sid": 538197,
+    "startTicks": 3524275,
+    "state": "R",
+    "subreaper": true
+  },
+  "currentOwnedProcessAndLockReturn": "PASS",
+  "futureNEWBytes": 0,
+  "futureRAMBytes": 0,
+  "knownGroupCount": 1,
+  "knownIdentityCount": 2,
+  "observerPID": 540245,
+  "result": {
+    "bytes": 33913,
+    "git": "aaa5b36e3d3d554e4c7ffb81be4593b3c1c11e8f",
+    "sha256": "d55cf976c574a443399cb0ed046e97396e067cce39717d7e138385fa50ca898f"
+  },
+  "retainedAllocatedBytesBeforeReceipt": 316473344,
+  "retainedFilesNotDeleted": true,
+  "samples": [
+    {
+      "at": "2026-12-13T07:14:56.591249+00:00",
+      "errors": [],
+      "knownGroupHits": [],
+      "knownIdentityHits": [],
+      "lockFree": true,
+      "namespaceOrControllerMatches": [],
+      "uid999ProcessesObserved": 4
+    },
+    {
+      "at": "2026-12-13T07:14:56.844112+00:00",
+      "errors": [],
+      "knownGroupHits": [],
+      "knownIdentityHits": [],
+      "lockFree": true,
+      "namespaceOrControllerMatches": [],
+      "uid999ProcessesObserved": 4
+    }
+  ],
+  "schema": "openui-original-install-independent-return.v1",
+  "scope": "Current original npm-install namespace/controller/family only; no global-idle or build/test acceptance",
+  "sourceCommit": "0c7e2eaef37f6e3e675a5fc0a8ae063812433885"
+}

@@ -1,0 +1,105 @@
+{
+  "HOMEReassigned": false,
+  "ancestorProjectNpmrc": [],
+  "at": "2026-12-13T06:56:25.999269+00:00",
+  "binaryOverridesAbsent": [
+    "ESBUILD_BINARY_PATH",
+    "NODE_OPTIONS"
+  ],
+  "cwd": "/mnt/development/projects/worktrees/hanlin-openui-original65-uid999-3be487f3-01/source/Scripts/OpenUI",
+  "executables": [
+    {
+      "bytes": 126816376,
+      "gid": 1001,
+      "mode": "0o755",
+      "name": "node",
+      "path": "/usr/local/bin/node",
+      "resolved": "/opt/nodejs/bin/node",
+      "sha256": "67ca5783febb8bf85736c79fcdd92c8d6d465a0eb2a082672bcdfa76a506751c",
+      "uid": 1001
+    },
+    {
+      "bytes": 54,
+      "gid": 1001,
+      "mode": "0o755",
+      "name": "npm",
+      "path": "/usr/local/bin/npm",
+      "resolved": "/opt/nodejs/lib/node_modules/npm/bin/npm-cli.js",
+      "sha256": "8e5f6f3429f8cdbe693cdc29904e9d5a7b127a494bd15c804bd54c7403bfcbe7",
+      "uid": 1001
+    }
+  ],
+  "explicitEnvironment": {
+    "CI": "true",
+    "OPENUI_TELEMETRY_DISABLED": "1",
+    "TMPDIR": "/mnt/development/projects/worktrees/hanlin-openui-original65-uid999-3be487f3-01/tmp",
+    "XDG_CACHE_HOME": "/mnt/development/projects/worktrees/hanlin-openui-original65-uid999-3be487f3-01/xdg-cache",
+    "XDG_CONFIG_HOME": "/mnt/development/projects/worktrees/hanlin-openui-original65-uid999-3be487f3-01/xdg-config",
+    "npm_config_cache": "/mnt/development/projects/worktrees/hanlin-openui-original65-uid999-3be487f3-01/npm-cache",
+    "npm_config_update_notifier": "false"
+  },
+  "installBuildTestInvoked": false,
+  "materialization": {
+    "bytes": 36185,
+    "git": "83588baba1076aab9ab3f64e8ef488a38fd78fcc",
+    "sha256": "daca0c7e91f5db5c5368c936ad8397545618e0f10a4f30f3deb5ec5f11e4fbd0"
+  },
+  "ownedAllocatedBytesBeforeReceipt": 12283904,
+  "schema": "openui-original-tools-environment.v1",
+  "sourceCommit": "0c7e2eaef37f6e3e675a5fc0a8ae063812433885",
+  "sourceRoot": "/mnt/development/projects/worktrees/hanlin-openui-original65-uid999-3be487f3-01/source",
+  "status": "TOOLS_AND_EFFECTIVE_CONFIG_OBSERVED_INSTALL_NOT_RUN",
+  "toolProbes": [
+    {
+      "argv": [
+        "/usr/local/bin/node",
+        "--version"
+      ],
+      "returncode": 0,
+      "stderr": "",
+      "stdout": "v24.22.0\n"
+    },
+    {
+      "argv": [
+        "/usr/local/bin/npm",
+        "--version"
+      ],
+      "returncode": 0,
+      "stderr": "",
+      "stdout": "11.19.1\n"
+    },
+    {
+      "argv": [
+        "/usr/local/bin/node",
+        "-p",
+        "JSON.stringify({node:process.versions.node,platform:process.platform,arch:process.arch})"
+      ],
+      "returncode": 0,
+      "stderr": "",
+      "stdout": "{\"node\":\"24.22.0\",\"platform\":\"linux\",\"arch\":\"x64\"}\n"
+    },
+    {
+      "argv": [
+        "/usr/local/bin/npm",
+        "config",
+        "get",
+        "registry",
+        "userconfig",
+        "globalconfig",
+        "cache",
+        "omit",
+        "include",
+        "ignore-scripts",
+        "optional",
+        "script-shell",
+        "install-strategy",
+        "bin-links",
+        "strict-allow-scripts",
+        "allow-scripts"
+      ],
+      "returncode": 0,
+      "stderr": "",
+      "stdout": "registry=https://registry.npmjs.org/\nuserconfig=/opt/sentinelx-cloud-core/.npmrc\nglobalconfig=/opt/nodejs/etc/npmrc\ncache=/mnt/development/projects/worktrees/hanlin-openui-original65-uid999-3be487f3-01/npm-cache\nomit=\ninclude=\nignore-scripts=false\noptional=null\nscript-shell=null\ninstall-strategy=hoisted\nbin-links=true\nstrict-allow-scripts=false\nallow-scripts=\n"
+    }
+  ]
+}

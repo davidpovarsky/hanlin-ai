@@ -1,0 +1,62 @@
+{
+  "schema": "openui-build-tests-controller-launch-failure-correction.v1",
+  "status": "SOURCE_ONLY_NOT_RUN",
+  "repository": "davidpovarsky/hanlin-ai",
+  "author": "agent-ba2fd4f17e2148db9585aa5634288be4",
+  "findingAuthor": "Root independent source review",
+  "operative": {
+    "bytes": 28076,
+    "sha256": "f6e14f10a3d449c9030f94b94aecafedfae677c70593e8453e66ab994510eafa",
+    "gitBlob": "93ee6c9fc41ab26ffafe5a3dbac880c43362465a"
+  },
+  "predecessor": {
+    "bytes": 28066,
+    "sha256": "028629f3a50e1bb52c585bff8beb70fd960737eb37c2e92f075e0752c23f1783",
+    "gitBlob": "eb04083b6611e94cef9aee56249f1327f1979c15"
+  },
+  "parentQualification": {
+    "bytes": 63604,
+    "sha256": "4dbf8897ebfc1f00d18c6ceb00dedae43387747a7fb6382c4029ed41d3c03943",
+    "gitBlob": "5171c3910ed0b478b0d3c58d741d81b62ed55ec6"
+  },
+  "correction": {
+    "offsetUTF8": 16010,
+    "oldText": "  current={**item,\"started\":now(),\"before\":stage_before,\"returncode\":None,\"timedOut\":False,\"status\":\"IN_PROGRESS\"}\n",
+    "newText": "  proc=None;current={**item,\"started\":now(),\"before\":stage_before,\"returncode\":None,\"timedOut\":False,\"status\":\"IN_PROGRESS\"}\n",
+    "before": {
+      "bytes": 28066,
+      "sha256": "028629f3a50e1bb52c585bff8beb70fd960737eb37c2e92f075e0752c23f1783",
+      "gitBlob": "eb04083b6611e94cef9aee56249f1327f1979c15"
+    },
+    "after": {
+      "bytes": 28076,
+      "sha256": "f6e14f10a3d449c9030f94b94aecafedfae677c70593e8453e66ab994510eafa",
+      "gitBlob": "93ee6c9fc41ab26ffafe5a3dbac880c43362465a"
+    }
+  },
+  "wholeForwardExact": true,
+  "wholeInverseExact": true,
+  "behavior": "Reset proc=None at creation of each new current command record, before log open or Popen. If that new command fails before Popen returns, the exception handler no longer waits for or copies the previous command's completed process/returncode. Its current.returncode remains None. Existing completed command record and loop-entry current=None remain exact.",
+  "preservation": {
+    "remainingPredecessorBytesExact": 28066,
+    "argvUnchanged": true,
+    "timeAndResourceBoundsUnchanged": true,
+    "helpersUnchanged": true,
+    "sourceAndOutputGatesUnchanged": true,
+    "terminalReceiptReserveUnchanged": true
+  },
+  "syntax": {
+    "predecessor": "Root reports actual AST parse of eb040 before this correction",
+    "successor": "NOT_RUN_IN_AUTHOR_LANE"
+  },
+  "execution": {
+    "hostCalls": 0,
+    "originalBuild": "NOT_RUN",
+    "originalTests": "NOT_RUN",
+    "refsOrTreesChanged": 0
+  },
+  "superseded": {
+    "git": "eb04083b6611e94cef9aee56249f1327f1979c15",
+    "status": "UNEXECUTED_SOURCE_HISTORY"
+  }
+}

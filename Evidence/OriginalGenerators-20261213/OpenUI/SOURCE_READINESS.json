@@ -1,0 +1,1182 @@
+{
+  "schema": "hanlin.original-openui-command-readiness.v1",
+  "status": "DATA_ONLY_ORIGINAL_COMMAND_AND_SOURCE_BOUNDARY_QUALIFIED_INSTALL_GENERATION_TESTS_NOT_RUN",
+  "repository": "davidpovarsky/hanlin-ai",
+  "authorLane": "presentation_sdk",
+  "purpose": "Provide exact materialization, dependency-install behavior, original commands and write boundaries for Root's later isolated OpenUI generation on the rich Share composite. This is not a new producer or an execution admission.",
+  "sourceAuthority": {
+    "recipe": {
+      "git": "c3972a685203a52e62253de73413b0525754b7f1",
+      "bytes": 102770,
+      "sha256": "1d63eb69e66a7e52ce5f63339003b999e50db37189054271582ea82e1b3dc15a",
+      "gitBlob": "c3972a685203a52e62253de73413b0525754b7f1"
+    },
+    "receiver": {
+      "commit": "e46f792c95dd76c03a966c54d1fa1b260ccc0b1f",
+      "tree": "7a2dffaefc515be1a75c62b66ddc1f271cdc754c",
+      "soleParent": "59f98710355a5c1cb395f5f1c7cdb0c2be6e97bd",
+      "actualCommitMetadataFetched": true,
+      "liveRefFreshnessClaim": false
+    },
+    "frozen51Map": {
+      "git": "9084b351adb2bc7a2b4213c2aea03fcf468ee2de",
+      "bytes": 71518,
+      "sha256": "21efd7681d377033074c46119bb299b0b7df7e614c9ddc2713fff21d2df9e207",
+      "gitBlob": "9084b351adb2bc7a2b4213c2aea03fcf468ee2de",
+      "role": "Predecessor composition only; does not claim integrated execution."
+    },
+    "p5": {
+      "source": "313da61615982ef8ef221a8104a3276a44e18c3d",
+      "peer": "6229780290609200a9c9c10381232ee3ffcc110d",
+      "bridge": "f490e691c3aaecb99766ef8957b1bb367206290f",
+      "nativeRuntime": "66916518e37b95adb62c3cd920f42a2f8195eee8"
+    },
+    "futureCompositeCommit": null,
+    "sourceRule": "The actual future composite must contain each operative materialization row below. The two P5 rows are not claimed to be present in PR68 e46 itself. No newer source ref was inferred.",
+    "sourceReportedLimits": "Source confirmed no additional OpenUI install receipt and no changed Node fixture for validateForms; original assets workflow cannot be used unchanged for the future composite."
+  },
+  "materialization": {
+    "workingDirectory": "<owned-checkout>/Scripts/OpenUI",
+    "layout": "Preserve the repository-relative Scripts/OpenUI and Packages/HanlinPresentationSDK/Sources/HanlinRichUI/Resources/OpenUI relationship. build.mjs computes paths from import.meta.url; tests do the same.",
+    "totals": {
+      "buildCount": 12,
+      "buildLogicalBytes": 213012,
+      "testsCount": 4,
+      "testsLogicalBytes": 47751,
+      "allCount": 16,
+      "allLogicalBytes": 260763,
+      "oldResourcesCount": 16,
+      "oldResourceLogicalBytes": 4577030
+    },
+    "inputs": [
+      {
+        "path": "Scripts/OpenUI/bridge.css",
+        "bytes": 772,
+        "sha256": "5553afc5169b803e861df8e0230e898e45506909b855905f9e3ec766cd3bb27e",
+        "gitBlob": "34a85062589c6bfecb4f3e28e4758380fcc309c6",
+        "wholeReadbackExact": true,
+        "mode": "100644",
+        "source": "PR68 exact current",
+        "currentGit": "34a85062589c6bfecb4f3e28e4758380fcc309c6",
+        "currentBytes": 772,
+        "overlayReceipt": null,
+        "exactPathModeAndBodyJoin": true,
+        "role": "original build repository input"
+      },
+      {
+        "path": "Scripts/OpenUI/bridge.jsx",
+        "mode": "100644",
+        "bytes": 12409,
+        "sha256": "9639d76222ab11a6b0884cc35ded39029cb9ff581b6f02cdb37e67792b04c1b8",
+        "gitBlob": "f490e691c3aaecb99766ef8957b1bb367206290f",
+        "source": "P5 frozen overlay",
+        "currentGit": "ec63e8bd231c29917d634bcea7e1bdab7dceedf8",
+        "currentBytes": 11532,
+        "overlayReceipt": "313da61615982ef8ef221a8104a3276a44e18c3d",
+        "exactPathModeAndBodyJoin": true,
+        "role": "original build repository input"
+      },
+      {
+        "path": "Scripts/OpenUI/bridge.test.mjs",
+        "bytes": 8487,
+        "sha256": "2d2ab20154b7d582c7e9f625c070659dcdb5f4e61cbd5c8558e98a68d59d330a",
+        "gitBlob": "bd7452642d69010f5793ea54a3733fa1403c752a",
+        "wholeReadbackExact": true,
+        "mode": "100644",
+        "source": "PR68 exact current",
+        "currentGit": "bd7452642d69010f5793ea54a3733fa1403c752a",
+        "currentBytes": 8487,
+        "overlayReceipt": null,
+        "exactPathModeAndBodyJoin": true,
+        "role": "original selected test"
+      },
+      {
+        "path": "Scripts/OpenUI/build.mjs",
+        "mode": "100644",
+        "bytes": 6570,
+        "sha256": "888337facb8562074b941583d14671925da9375dfb67063f477b8b3ae6b764dd",
+        "gitBlob": "9c2d8257169995c151f38edacaccfedea7455976",
+        "source": "PR68 exact current",
+        "currentGit": "9c2d8257169995c151f38edacaccfedea7455976",
+        "currentBytes": 6570,
+        "overlayReceipt": null,
+        "exactPathModeAndBodyJoin": true,
+        "role": "original build repository input"
+      },
+      {
+        "path": "Scripts/OpenUI/catalogs.jsx",
+        "bytes": 4165,
+        "sha256": "0247f3de4cd21c3db346369b36bc87a32a8e23a601b4d1818a876dfe07437642",
+        "gitBlob": "a8a52f4f41edb138c3ad6d552d35d3528973daaf",
+        "wholeReadbackExact": true,
+        "mode": "100644",
+        "source": "PR68 exact current",
+        "currentGit": "a8a52f4f41edb138c3ad6d552d35d3528973daaf",
+        "currentBytes": 4165,
+        "overlayReceipt": null,
+        "exactPathModeAndBodyJoin": true,
+        "role": "original build repository input"
+      },
+      {
+        "path": "Scripts/OpenUI/invocation-metadata.mjs",
+        "bytes": 7594,
+        "sha256": "c4fce0aa4ced53f62b2662d9d3f50acf32edda925956f9847842754857975560",
+        "gitBlob": "f4a73690e0a4c04719374eb5ef2a20c5818890d0",
+        "wholeReadbackExact": true,
+        "mode": "100644",
+        "source": "PR68 exact current",
+        "currentGit": "f4a73690e0a4c04719374eb5ef2a20c5818890d0",
+        "currentBytes": 7594,
+        "overlayReceipt": null,
+        "exactPathModeAndBodyJoin": true,
+        "role": "original build repository input"
+      },
+      {
+        "path": "Scripts/OpenUI/invocation-metadata.test.mjs",
+        "bytes": 12127,
+        "sha256": "ec9d8928dd3794bfd889c6feaccf5c970182c847ec061bed8709a7068d7f1871",
+        "gitBlob": "dbc87ad22c03d5307fa2e7a70e2ba6ce2075f0b0",
+        "wholeReadbackExact": true,
+        "mode": "100644",
+        "source": "PR68 exact current",
+        "currentGit": "dbc87ad22c03d5307fa2e7a70e2ba6ce2075f0b0",
+        "currentBytes": 12127,
+        "overlayReceipt": null,
+        "exactPathModeAndBodyJoin": true,
+        "role": "original selected test"
+      },
+      {
+        "path": "Scripts/OpenUI/motion-catalog.jsx",
+        "bytes": 2992,
+        "sha256": "6e925c9c3a9591399e7a79562f87b22ff46fcc9d137d3ff8c7c0206538a3c12b",
+        "gitBlob": "4130d66f8c83cae6790dc4552974dfb7c6a5d44a",
+        "wholeReadbackExact": true,
+        "mode": "100644",
+        "source": "PR68 exact current",
+        "currentGit": "4130d66f8c83cae6790dc4552974dfb7c6a5d44a",
+        "currentBytes": 2992,
+        "overlayReceipt": null,
+        "exactPathModeAndBodyJoin": true,
+        "role": "original build repository input"
+      },
+      {
+        "path": "Scripts/OpenUI/motion-v2.jsx",
+        "bytes": 1142,
+        "sha256": "291a0bef43e919ed106271c241397d6ce8f0fdb94615ca1c27538fa9a6ac33c4",
+        "gitBlob": "6d8a1d859b9bb54c7439ed7d07c6a8c28f80ee20",
+        "wholeReadbackExact": true,
+        "mode": "100644",
+        "source": "PR68 exact current",
+        "currentGit": "6d8a1d859b9bb54c7439ed7d07c6a8c28f80ee20",
+        "currentBytes": 1142,
+        "overlayReceipt": null,
+        "exactPathModeAndBodyJoin": true,
+        "role": "original build repository input"
+      },
+      {
+        "path": "Scripts/OpenUI/native-preview.test.mjs",
+        "bytes": 19410,
+        "sha256": "94fcd88e95693260b21d127f960f84c4796c90b3fc112e057fb5b5008a5e0122",
+        "gitBlob": "baee67f0c8c56d1f4f6ec671da8970ddd9d442db",
+        "wholeReadbackExact": true,
+        "mode": "100644",
+        "source": "PR68 exact current",
+        "currentGit": "baee67f0c8c56d1f4f6ec671da8970ddd9d442db",
+        "currentBytes": 19410,
+        "overlayReceipt": null,
+        "exactPathModeAndBodyJoin": true,
+        "role": "original selected test"
+      },
+      {
+        "path": "Scripts/OpenUI/native-runtime.mjs",
+        "mode": "100644",
+        "bytes": 15796,
+        "sha256": "0115f9edb658067975630b5fa7b973807cbd395a1f0ad03a93b74f5983ee88d2",
+        "gitBlob": "66916518e37b95adb62c3cd920f42a2f8195eee8",
+        "source": "P5 frozen overlay",
+        "currentGit": "497ff42b64697df81dfe033f6e3aa5048963d39a",
+        "currentBytes": 15261,
+        "overlayReceipt": "313da61615982ef8ef221a8104a3276a44e18c3d",
+        "exactPathModeAndBodyJoin": true,
+        "role": "original build repository input"
+      },
+      {
+        "path": "Scripts/OpenUI/package-lock.json",
+        "mode": "100644",
+        "bytes": 156284,
+        "sha256": "be4f037a6b2030605906d348606b18687d65034c0bae43c51e2022800397e3d9",
+        "gitBlob": "b3dbbb7a9badb5f9c291f35d8c270a35e6c6b7ad",
+        "source": "PR68 exact current",
+        "currentGit": "b3dbbb7a9badb5f9c291f35d8c270a35e6c6b7ad",
+        "currentBytes": 156284,
+        "overlayReceipt": null,
+        "exactPathModeAndBodyJoin": true,
+        "role": "original build repository input"
+      },
+      {
+        "path": "Scripts/OpenUI/package.json",
+        "mode": "100644",
+        "bytes": 548,
+        "sha256": "037df17fa2f202377a49b52c06f1e48d92ffe8777e1960681ed617cbb9724d0d",
+        "gitBlob": "36a3e12067f6bd83f6a20ecf6c9f19ea52205226",
+        "source": "PR68 exact current",
+        "currentGit": "36a3e12067f6bd83f6a20ecf6c9f19ea52205226",
+        "currentBytes": 548,
+        "overlayReceipt": null,
+        "exactPathModeAndBodyJoin": true,
+        "role": "original build repository input"
+      },
+      {
+        "path": "Scripts/OpenUI/state-wire.mjs",
+        "bytes": 1072,
+        "sha256": "9c36e2c2a85980a423fa2bf8ae7648c87dc86fe3be60f4717871e2a5b58adb98",
+        "gitBlob": "18edcb543f6f00c9eec088248d452c97e7852eb1",
+        "wholeReadbackExact": true,
+        "mode": "100644",
+        "source": "PR68 exact current",
+        "currentGit": "18edcb543f6f00c9eec088248d452c97e7852eb1",
+        "currentBytes": 1072,
+        "overlayReceipt": null,
+        "exactPathModeAndBodyJoin": true,
+        "role": "original build repository input"
+      },
+      {
+        "path": "Scripts/OpenUI/tool-wire.mjs",
+        "bytes": 3668,
+        "sha256": "c8ab99ab7d5698d7d9e9ca7510fa90aa128195d5dde0f59768f38bd3d389c3fc",
+        "gitBlob": "a3190b3538ec0bbc474397cc58283ea2a97319e6",
+        "wholeReadbackExact": true,
+        "mode": "100644",
+        "source": "PR68 exact current",
+        "currentGit": "a3190b3538ec0bbc474397cc58283ea2a97319e6",
+        "currentBytes": 3668,
+        "overlayReceipt": null,
+        "exactPathModeAndBodyJoin": true,
+        "role": "original build repository input"
+      },
+      {
+        "path": "Scripts/OpenUI/tool-wire.test.mjs",
+        "bytes": 7727,
+        "sha256": "298c39d349eb8aba6c91f3e32c55665574e8a11272e9d361a05845db8f4dafe0",
+        "gitBlob": "bcce9853b62416a8e68a3b7bae6c59d56019c0c6",
+        "wholeReadbackExact": true,
+        "mode": "100644",
+        "source": "PR68 exact current",
+        "currentGit": "bcce9853b62416a8e68a3b7bae6c59d56019c0c6",
+        "currentBytes": 7727,
+        "overlayReceipt": null,
+        "exactPathModeAndBodyJoin": true,
+        "role": "original selected test"
+      }
+    ],
+    "controls": [
+      {
+        "path": "Scripts/OpenUI/.gitignore",
+        "bytes": 38,
+        "sha256": "ad819a44e934dc3b2ae077907fb21635117d9c08c5192a71454837ffd43451e1",
+        "gitBlob": "8bcc9991f14e35aa109e3ab165afd4f072ef720f",
+        "wholeReadbackExact": true,
+        "role": "Preservation/status control, not a build.mjs read. Contains only node_modules/ and .catalogs.generated.mjs."
+      },
+      {
+        "path": "RuntimeDependencies.lock.json",
+        "bytes": 7967,
+        "sha256": "960182a31c900c8625863f131e57ed03b2725ae4798caf3e357fc776b5d83b9d",
+        "gitBlob": "088982b2f1566d4825b2dffedd4cd141d25b8eea",
+        "mode": "100644",
+        "role": "Original workflow node.version authority 24.5.0; not directly read by build.mjs."
+      },
+      {
+        "path": ".github/workflows/qualify-openui-assets.yml",
+        "bytes": 19457,
+        "sha256": "815b3cf2a156c7e6c51d148dc2b3870a80854001f186a66e4492671d23412023",
+        "gitBlob": "0239efd312a915327195e59ca5e74a9c131742e9",
+        "wholeReadbackExact": true,
+        "role": "Original command/timeout and post-generation checks donor; not a ready dispatch for this new composite."
+      }
+    ],
+    "upstreamDependencyFiles": "Actual node_modules package resolution closure from the exact 264-entry lock, including package.json/exports, JS modules, CSS and any referenced font/assets. Installed individual file inventory and size are not provided by package-lock.json.",
+    "generatedIntermediateInput": "Scripts/OpenUI/.catalogs.generated.mjs is written by the same original build then dynamically imported; it is not a preexisting substitute.",
+    "fixturesDirectory": "The four selected Node source files do not read a tracked Scripts/OpenUI/fixtures file. Their temporary fixtures are generated by the original tests. Other tests outside the four-file selection are not implicitly included.",
+    "ancestorConfigProof": {
+      "scope": "Complete tracked trees for repository root, Scripts and Scripts/OpenUI.",
+      "trees": [
+        {
+          "path": "",
+          "git": "7a2dffaefc515be1a75c62b66ddc1f271cdc754c",
+          "entries": 53
+        },
+        {
+          "path": "Scripts",
+          "git": "5c0d973cd8abc6c0ce09c2f62d54e7ba9975ffee",
+          "entries": 24
+        },
+        {
+          "path": "Scripts/OpenUI",
+          "git": "8c37c8c6a2a2eda86562a60d2dbb119c9e1a5e15",
+          "entries": 29
+        }
+      ],
+      "absentNames": [
+        ".npmrc",
+        ".nvmrc",
+        ".node-version",
+        "npm-shrinkwrap.json",
+        "tsconfig.json",
+        "jsconfig.json",
+        ".pnp.cjs",
+        ".yarnrc",
+        ".yarnrc.yml"
+      ],
+      "rootPackageJSONAbsent": true,
+      "unrelatedRootLock": {
+        "path": "package-lock.json",
+        "bytes": 85,
+        "sha256": "1289ff770820fef0fd4030471c16bc7b960a997c8005034031092a27cf4d1d29",
+        "gitBlob": "1dd6769a862e7d436df76cbbe00e261df8a2c6c5",
+        "packagesEntries": 0,
+        "notOpenUIDependencyAuthority": true
+      },
+      "limits": "Tracked absence does not prove absence of untracked physical files, parent-directory config, user/global/builtin npm config or environment overrides. The second catalog esbuild call does not set tsconfigRaw; no unqualified ambient config may be credited as original source."
+    },
+    "modePrecision": "All16 source rows are tracked Git mode100644. Physical Unix modes, ownership and allocation are not observed or inferred from Git mode."
+  },
+  "sourceReadGraph": {
+    "literalImportInventory": [
+      {
+        "path": "Scripts/OpenUI/bridge.jsx",
+        "staticOrLiteralImports": [
+          "react",
+          "react-dom/client",
+          "react-dom",
+          "@openuidev/react-lang",
+          "@openuidev/react-ui",
+          "./catalogs.jsx",
+          "./native-runtime.mjs",
+          "./state-wire.mjs",
+          "./tool-wire.mjs",
+          "@openuidev/react-ui/index.css",
+          "./bridge.css"
+        ]
+      },
+      {
+        "path": "Scripts/OpenUI/bridge.test.mjs",
+        "staticOrLiteralImports": [
+          "node:test",
+          "node:assert/strict",
+          "node:fs/promises",
+          "node:path",
+          "node:url",
+          "@openuidev/react-ui",
+          "./native-runtime.mjs",
+          "./state-wire.mjs"
+        ]
+      },
+      {
+        "path": "Scripts/OpenUI/build.mjs",
+        "staticOrLiteralImports": [
+          "esbuild",
+          "node:fs/promises",
+          "node:path",
+          "node:url",
+          "node:crypto",
+          "./invocation-metadata.mjs",
+          "./.catalogs.generated.mjs"
+        ]
+      },
+      {
+        "path": "Scripts/OpenUI/catalogs.jsx",
+        "staticOrLiteralImports": [
+          "react",
+          "zod",
+          "@openuidev/react-lang",
+          "@openuidev/react-ui",
+          "./motion-catalog.jsx",
+          "./motion-v2.jsx"
+        ]
+      },
+      {
+        "path": "Scripts/OpenUI/invocation-metadata.mjs",
+        "staticOrLiteralImports": [
+          "node:crypto",
+          "node:fs/promises",
+          "node:path",
+          "node:url"
+        ]
+      },
+      {
+        "path": "Scripts/OpenUI/invocation-metadata.test.mjs",
+        "staticOrLiteralImports": [
+          "node:test",
+          "node:assert/strict",
+          "node:crypto",
+          "node:fs/promises",
+          "node:path",
+          "node:url",
+          "esbuild",
+          "./invocation-metadata.mjs",
+          "./tool-wire.mjs",
+          "node:module",
+          "@openuidev/lang-core",
+          "./native-runtime.mjs",
+          "@openuidev/react-ui"
+        ]
+      },
+      {
+        "path": "Scripts/OpenUI/motion-catalog.jsx",
+        "staticOrLiteralImports": [
+          "@openuidev/react-lang",
+          "zod"
+        ]
+      },
+      {
+        "path": "Scripts/OpenUI/motion-v2.jsx",
+        "staticOrLiteralImports": [
+          "@openuidev/react-lang",
+          "zod"
+        ]
+      },
+      {
+        "path": "Scripts/OpenUI/native-preview.test.mjs",
+        "staticOrLiteralImports": [
+          "node:test",
+          "node:assert/strict",
+          "esbuild",
+          "node:fs/promises",
+          "node:path",
+          "node:url",
+          "@openuidev/lang-core",
+          "@openuidev/react-ui",
+          "zod",
+          "./native-runtime.mjs"
+        ]
+      },
+      {
+        "path": "Scripts/OpenUI/native-runtime.mjs",
+        "staticOrLiteralImports": [
+          "@openuidev/lang-core"
+        ]
+      },
+      {
+        "path": "Scripts/OpenUI/state-wire.mjs",
+        "staticOrLiteralImports": []
+      },
+      {
+        "path": "Scripts/OpenUI/tool-wire.mjs",
+        "staticOrLiteralImports": []
+      },
+      {
+        "path": "Scripts/OpenUI/tool-wire.test.mjs",
+        "staticOrLiteralImports": [
+          "node:test",
+          "node:assert/strict",
+          "node:crypto",
+          "./tool-wire.mjs"
+        ]
+      }
+    ],
+    "explicitBuildAndAmendmentReads": [
+      "Scripts/OpenUI/package.json dependencies, and exact package-lock.json bytes.",
+      "Scripts/OpenUI/invocation-metadata.mjs self bytes for amendment SHA256.",
+      "Scripts/OpenUI/bridge.jsx, bridge.css, native-runtime.mjs, catalogs.jsx, motion-catalog.jsx, motion-v2.jsx, state-wire.mjs and tool-wire.mjs through original esbuild imports.",
+      "node_modules/@openuidev/lang-core/package.json, dist/index.mjs, dist/index.mjs.map.",
+      "node_modules/@openuidev/react-lang/package.json, dist/index.mjs, dist/index.mjs.map.",
+      "Installed package graph selected by esbuild/Node: esbuild, React, React DOM, OpenUI, Zod and locked transitive dependencies; @openuidev/react-ui/index.css and its referenced assets.",
+      "Generated out/bridge.js read for SHA256; .catalogs.generated.mjs imported and its original library.prompt methods executed.",
+      "For @openuidev/lang-core, @openuidev/react-lang, @openuidev/react-ui, react and react-dom: package.json and the first readable nonempty LICENSE, LICENSE.md or LICENSE.txt.",
+      "Both amended installed index.mjs bodies and package-lock.json re-read during plugin loading and verifyApplied."
+    ],
+    "amendment": {
+      "git": "f4a73690e0a4c04719374eb5ef2a20c5818890d0",
+      "lockSHA256": "be4f037a6b2030605906d348606b18687d65034c0bae43c51e2022800397e3d9",
+      "installedModules": [
+        {
+          "name": "@openuidev/lang-core",
+          "version": "1.1.1",
+          "path": "dist/index.mjs",
+          "sha256": "94540fddf2d5ad8b71dcb6d7f265a96032c823ed118110506ea9d7144cd421d1",
+          "mapPath": "dist/index.mjs.map",
+          "sourcesContent": {
+            "../src/runtime/queryManager.ts": "d05df239d5559a3e55db8b217f663bc349646b7765c158ece987a0af63201e45"
+          }
+        },
+        {
+          "name": "@openuidev/react-lang",
+          "version": "1.1.1",
+          "path": "dist/index.mjs",
+          "sha256": "1f4ef65cc887d1367bfa8b910a4566385e85b811ab7061d7a3c519bddedf4f0f",
+          "mapPath": "dist/index.mjs.map",
+          "sourcesContent": {
+            "../src/Renderer.tsx": "0a73804f287844562a11f50db9d9671763fef86fa2b017d3487376c63db2e90c",
+            "../src/hooks/useOpenUIState.ts": "5a7a1d635a1bb4e4b60b4ab79d7d8893af7f3c635a768ffc740d42b02278e662"
+          }
+        }
+      ],
+      "behavior": "Exact original installed-body and sourcesContent gates, one amended index.mjs per module in the first esbuild metafile, repeated installed-body/lock verification. Amendment is in memory; installed modules are not rewritten by this producer. Archive URL/SRI are recorded from the lock; this code does not itself fetch or independently hash npm tarballs.",
+      "expectedGeneratedHashes": null
+    }
+  },
+  "npm": {
+    "package": {
+      "name": "hanlin-openui-assets",
+      "private": true,
+      "version": "1.0.0",
+      "type": "module",
+      "scripts": {
+        "build": "node build.mjs",
+        "test": "node --test invocation-metadata.test.mjs tool-wire.test.mjs"
+      },
+      "dependencies": {
+        "@openuidev/lang-core": "1.1.1",
+        "@openuidev/react-lang": "1.1.1",
+        "@openuidev/react-ui": "0.18.9",
+        "@openuidev/react-headless": "0.18.9",
+        "react": "19.3.1",
+        "react-dom": "19.3.1",
+        "zustand": "4.5.7",
+        "zod": "4.6.7"
+      },
+      "devDependencies": {
+        "esbuild": "0.28.2"
+      }
+    },
+    "packagePin": {
+      "bytes": 548,
+      "sha256": "037df17fa2f202377a49b52c06f1e48d92ffe8777e1960681ed617cbb9724d0d",
+      "gitBlob": "36a3e12067f6bd83f6a20ecf6c9f19ea52205226"
+    },
+    "lockPin": {
+      "bytes": 156284,
+      "sha256": "be4f037a6b2030605906d348606b18687d65034c0bae43c51e2022800397e3d9",
+      "gitBlob": "b3dbbb7a9badb5f9c291f35d8c270a35e6c6b7ad"
+    },
+    "lockVersion": 3,
+    "entriesIncludingRoot": 264,
+    "nonRootEntries": 263,
+    "allNonRootResolvedOnNpmRegistry": true,
+    "allNonRootHaveSHA512": true,
+    "noFileOrGitLinkDependencies": true,
+    "packageAndLockRootDependenciesEqualIgnoringObjectOrder": true,
+    "directPackageVersions": {
+      "@openuidev/lang-core": "1.1.1",
+      "@openuidev/react-lang": "1.1.1",
+      "@openuidev/react-ui": "0.18.9",
+      "@openuidev/react-headless": "0.18.9",
+      "react": "19.3.1",
+      "react-dom": "19.3.1",
+      "zustand": "4.5.7",
+      "zod": "4.6.7",
+      "esbuild": "0.28.2"
+    },
+    "installScriptPackages": [
+      {
+        "path": "node_modules/@openuidev/lang-core",
+        "version": "1.1.1",
+        "resolved": "https://registry.npmjs.org/@openuidev/lang-core/-/lang-core-1.1.1.tgz",
+        "integrity": "sha512-bZFkf0/CBqS551gykL6kHVVOn35ZfoRg73nDELTPPxO3NQOc29SIVznhIeE323xSth23I0pGusSimblNv4bZvg==",
+        "hasInstallScript": true,
+        "license": "MIT",
+        "dependencies": {
+          "ci-info": "^4.4.0"
+        },
+        "peerDependencies": {
+          "@modelcontextprotocol/sdk": ">=1.0.0",
+          "zod": "^3.25.0 || ^4.0.0"
+        },
+        "peerDependenciesMeta": {
+          "@modelcontextprotocol/sdk": {
+            "optional": true
+          }
+        }
+      },
+      {
+        "path": "node_modules/esbuild",
+        "version": "0.28.2",
+        "resolved": "https://registry.npmjs.org/esbuild/-/esbuild-0.28.2.tgz",
+        "integrity": "sha512-HKVLS8dvII+xoKW9kmqxbRKrnWEXfJJr/FZhhJmiqIB0e053QNYFqOBouTMO/k5sID4MvCiUCvv8b9M4h32wIA==",
+        "dev": true,
+        "hasInstallScript": true,
+        "license": "MIT",
+        "bin": {
+          "esbuild": "bin/esbuild"
+        },
+        "engines": {
+          "node": ">=18"
+        },
+        "optionalDependencies": {
+          "@esbuild/aix-ppc64": "0.28.2",
+          "@esbuild/android-arm": "0.28.2",
+          "@esbuild/android-arm64": "0.28.2",
+          "@esbuild/android-x64": "0.28.2",
+          "@esbuild/darwin-arm64": "0.28.2",
+          "@esbuild/darwin-x64": "0.28.2",
+          "@esbuild/freebsd-arm64": "0.28.2",
+          "@esbuild/freebsd-x64": "0.28.2",
+          "@esbuild/linux-arm": "0.28.2",
+          "@esbuild/linux-arm64": "0.28.2",
+          "@esbuild/linux-ia32": "0.28.2",
+          "@esbuild/linux-loong64": "0.28.2",
+          "@esbuild/linux-mips64el": "0.28.2",
+          "@esbuild/linux-ppc64": "0.28.2",
+          "@esbuild/linux-riscv64": "0.28.2",
+          "@esbuild/linux-s390x": "0.28.2",
+          "@esbuild/linux-x64": "0.28.2",
+          "@esbuild/netbsd-arm64": "0.28.2",
+          "@esbuild/netbsd-x64": "0.28.2",
+          "@esbuild/openbsd-arm64": "0.28.2",
+          "@esbuild/openbsd-x64": "0.28.2",
+          "@esbuild/openharmony-arm64": "0.28.2",
+          "@esbuild/sunos-x64": "0.28.2",
+          "@esbuild/win32-arm64": "0.28.2",
+          "@esbuild/win32-ia32": "0.28.2",
+          "@esbuild/win32-x64": "0.28.2"
+        }
+      }
+    ],
+    "hostBinaryCases": [
+      {
+        "path": "node_modules/@esbuild/linux-arm64",
+        "version": "0.28.2",
+        "cpu": [
+          "arm64"
+        ],
+        "os": [
+          "linux"
+        ],
+        "dev": true,
+        "engines": {
+          "node": ">=18"
+        }
+      },
+      {
+        "path": "node_modules/@esbuild/linux-x64",
+        "version": "0.28.2",
+        "cpu": [
+          "x64"
+        ],
+        "os": [
+          "linux"
+        ],
+        "dev": true,
+        "engines": {
+          "node": ">=18"
+        }
+      }
+    ],
+    "optionalPlatformEntries": 26,
+    "highestDeclaredLockedNodeMinimum": {
+      "package": "entities",
+      "version": "9.0.0",
+      "node": ">=20.19.0"
+    },
+    "tools": {
+      "originalWorkflowNode": "24.5.0",
+      "rootAttributedEarlierObservation": {
+        "node": "/usr/local/bin/node v24.22.0",
+        "npm": "11.19.1",
+        "source": "c397 recipe attribution; not a fresh observation in this task"
+      },
+      "declaredRangeInference": "Both Node24.5.0 and 24.22.0 meet the lock's declared minimum ranges; this is not runtime equivalence or a current tool qualification.",
+      "selectedNode": null,
+      "selectedNpm": null,
+      "actualPlatform": null,
+      "actualArchitecture": null,
+      "installedEsbuild": null,
+      "noTypeScriptCredit": "The separate previously installed private TypeScript6/source-inventory closure is unrelated. It does not qualify OpenUI node_modules, cache, postinstall or esbuild."
+    },
+    "installBehavior": {
+      "originalCommand": [
+        "npm",
+        "ci",
+        "--no-audit",
+        "--no-fund"
+      ],
+      "npm11_19_1Source": "npm/cli commit3acf9a784798094a5feb43c2e1898429dd667cb6, lib/commands/ci.js and config definitions; actual installed npm identity still pending.",
+      "effects": "Validates lock against package, replaces existing project node_modules after validation, reifies the locked dependency graph, and can run dependency/root lifecycle scripts. It does not intentionally rewrite package.json or package-lock.json. Cache/log/temp writes and executable child processes are additional effects.",
+      "rootLifecycleScripts": "Package declares only build and test; no root install/prepare/pretest/posttest hook. npm test selects exactly the existing metadata/tool-wire script.",
+      "requiredInstallClasses": "Development and matching optional esbuild dependencies must be present. NODE_ENV=production/default omit=dev or omit=optional changes this closure; no ignore-scripts/omit substitution is silently adopted.",
+      "configStatus": "No tracked .npmrc. User/global/builtin/environment npm settings have not been read. Root must bind relevant non-secret effective settings for selected npm: project prefix, cache/tmp scope, registry, omit/include, lifecycle policy, script shell and binary override. Do not dump credentials.",
+      "cacheDefault": "For npm11.19.1 POSIX default is ~/.npm; this is outside an arbitrary new worktree. Root must separately admit that scope or bind the supported npm cache path to its owned namespace. This packet changes no configuration.",
+      "langCore": {
+        "upstreamTag": "@openuidev/lang-core@1.1.1",
+        "upstreamCommit": "39a4e3f6493673fdf2de04681240374c8d6f6be8",
+        "entry": "node ./postinstall.cjs -> ./dist/postinstall.cjs; compiled from src/postinstall.ts -> src/telemetry/install.ts",
+        "behavior": "Default install telemetry may create/update XDG_CONFIG_HOME/openui/telemetry.json, or ~/.config/openui/telemetry.json, call git config --get remote.origin.url with 1000 ms timeout, inspect CI/platform metadata and send the installation event with a 2000 ms request timeout. Failures are swallowed and therefore do not make installation evidence prove telemetry closure.",
+        "originalDisableControls": [
+          "OPENUI_TELEMETRY_DISABLED=1",
+          "DO_NOT_TRACK=1"
+        ],
+        "disableOrdering": "Original runInstallTelemetry returns disabled before creating state IO, reading/writing telemetry state, Git-origin query or HTTP. Root may select an original supported flag for its admitted environment; no environment was changed here.",
+        "distributionLimit": "Upstream tag/package version is qualified source. The actual SRI-verified npm tarball and compiled dist/postinstall.cjs have not been retrieved or observed here; source-tag reading is not installed-package custody.",
+        "originalSourceOnlyNoInstalledEquivalence": true
+      },
+      "esbuild": {
+        "upstreamTag": "v0.28.2",
+        "upstreamCommit": "609683d892977362a0f99026cb74b96263d728a9",
+        "entry": "postinstall: node install.js; original lib/npm/node-install.ts and node-platform.ts inspected.",
+        "behavior": "Selects exact OS/architecture/endian optional binary; runs its --version. Normal POSIX installation may hardlink/rename the binary over bin/esbuild. If missing, the original source may launch a nested npm install, then direct npm tarball download. Those nested operations have no separate timeout in the inspected source. ESBUILD_BINARY_PATH can redirect/patch the selected executable and must not silently introduce another binary.",
+        "binaryProofLimit": "The exact matching platform package's installed bytes and selected executable remain pending. No wasm/new bundler fallback is proposed."
+      },
+      "rootActionNeeded": "Bind installation environment and resource/return custody before executing the original npm command. Prefer the exact locked normal dependency path; do not call a known cache/type-compiler proof an OpenUI installation. Any omitted/failed original install prerequisite stays a failed or pending phase.",
+      "installScriptPolicy": "Fetched npm11.19.1 source supports project allowScripts/.npmrc policies and strict-allow-scripts. Default strict mode is false, but ambient denials or strict mode can alter or refuse lifecycle execution; no allowlist/denylist setting is assumed or changed."
+    }
+  },
+  "originalCommandSequence": {
+    "authority": {
+      "path": ".github/workflows/qualify-openui-assets.yml",
+      "git": "0239efd312a915327195e59ca5e74a9c131742e9"
+    },
+    "cwd": "<owned-checkout>/Scripts/OpenUI",
+    "operations": [
+      {
+        "order": 1,
+        "phase": "install",
+        "argv": [
+          "npm",
+          "ci",
+          "--no-audit",
+          "--no-fund"
+        ],
+        "originalTimeoutSeconds": 300,
+        "requiresNetwork": true
+      },
+      {
+        "order": 2,
+        "phase": "generate",
+        "argv": [
+          "node",
+          "build.mjs"
+        ],
+        "originalTimeoutSeconds": 180,
+        "producerHasExplicitNetworkCalls": false
+      },
+      {
+        "order": 3,
+        "phase": "original-contract-tests",
+        "argv": [
+          "npm",
+          "test"
+        ],
+        "originalTimeoutSeconds": 180
+      },
+      {
+        "order": 4,
+        "phase": "affected-bridge-tests",
+        "argv": [
+          "node",
+          "--test",
+          "bridge.test.mjs",
+          "native-preview.test.mjs"
+        ],
+        "originalTimeoutSeconds": 180
+      }
+    ],
+    "sumOfOriginalOperationTimeoutsSeconds": 840,
+    "originalHostedJobMinutes": 20,
+    "timeoutPrecision": "Original workflow subprocess.run timeout is a direct-child command timeout; TimeoutExpired is recorded as124 and stops subsequent phases. Sum840 is not a hard whole-process-tree/receipt/cleanup deadline. build.mjs has no own whole-job timeout, RAM cap, output quota or rollback. The former20min hosted job is not a new GCP grant.",
+    "stdio": "Original wrapper writes one merged stdout/stderr log per operation and a final performance report with actual statuses. No retry or warmup.",
+    "noCheckOption": "build.mjs has no --check handling. Passing --check is not a read-only validation mode and would still run generation.",
+    "wholeWorkflowNotReusableUnchanged": "Historical fixed branch/parent/changed-source guards and later automatic git commit/push are specific to the prior Main SDK integration; do not dispatch that entire workflow for this composite."
+  },
+  "writes": {
+    "resourceDirectory": "Packages/HanlinPresentationSDK/Sources/HanlinRichUI/Resources/OpenUI",
+    "knownOutputNames": [
+      "bridge.js",
+      "bridge.css",
+      "bridge.js.LEGAL.txt",
+      "index.html",
+      "original-prompt.txt",
+      "torah-prompt.txt",
+      "motion-prompt.txt",
+      "motion-v2-prompt.txt",
+      "catalog-manifest.json",
+      "THIRD_PARTY_NOTICES.md"
+    ],
+    "conditionalOutputs": "esbuild file loaders can emit referenced .woff2/.woff/.ttf assets. Their actual paths/counts/hashes require the real build/metafile. .svg is a dataurl loader. Do not infer exactly ten emitted files from the hardcoded writeFile sites.",
+    "intermediate": "Scripts/OpenUI/.catalogs.generated.mjs",
+    "testTemporaries": [
+      "Scripts/OpenUI/.invocation-tests-*/original.mjs",
+      "Scripts/OpenUI/.invocation-tests-*/bridge-tests.mjs",
+      "Scripts/OpenUI/.native-preview-<pid>.generated.mjs"
+    ],
+    "testCleanup": "The original test after hooks remove their temporary files/directories. Abrupt termination is not claimed to run those hooks or prove process closure.",
+    "installWrites": "Scripts/OpenUI/node_modules and selected cache/tmp/log locations; esbuild postinstall effects and possible lang-core telemetry scope as declared above.",
+    "transactionality": "Output directory is created recursively. Bundling writes bridge assets before later prompts/catalog/notices. A later error can leave partial replaced outputs; no automatic rollback or stale-output purge.",
+    "checkedInOutputPreimages": [
+      {
+        "path": "Packages/HanlinPresentationSDK/Sources/HanlinRichUI/Resources/OpenUI/.gitattributes",
+        "git": "71b406acafc439cccd53f7a6145ad350815fc54f",
+        "mode": "100644",
+        "bytes": 162,
+        "writeClass": "untouched existing resource by build.mjs",
+        "bodyReadHere": false,
+        "metadataBound": true
+      },
+      {
+        "path": "Packages/HanlinPresentationSDK/Sources/HanlinRichUI/Resources/OpenUI/MotionLibrary-LICENSE.txt",
+        "git": "c9590b9750601d9a347a21dcc46d0ab88b0968d8",
+        "mode": "100644",
+        "bytes": 1078,
+        "writeClass": "untouched existing resource by build.mjs",
+        "bodyReadHere": false,
+        "metadataBound": true
+      },
+      {
+        "path": "Packages/HanlinPresentationSDK/Sources/HanlinRichUI/Resources/OpenUI/THIRD_PARTY_NOTICES.md",
+        "git": "bf4ba39b85dc54852fcba59ee1a8897be6864f1d",
+        "mode": "100644",
+        "bytes": 5980,
+        "writeClass": "known generator output path",
+        "bodyReadHere": false,
+        "metadataBound": true
+      },
+      {
+        "path": "Packages/HanlinPresentationSDK/Sources/HanlinRichUI/Resources/OpenUI/TommyMotion-LICENSE.txt",
+        "git": "a8fa8b664b6548472faffade4bdde46f99839dc7",
+        "mode": "100644",
+        "bytes": 1070,
+        "writeClass": "untouched existing resource by build.mjs",
+        "bodyReadHere": false,
+        "metadataBound": true
+      },
+      {
+        "path": "Packages/HanlinPresentationSDK/Sources/HanlinRichUI/Resources/OpenUI/bridge.css",
+        "git": "9df2dacb86f0c693e7c8b541f846894f6126716d",
+        "mode": "100644",
+        "bytes": 356964,
+        "writeClass": "known generator output path",
+        "bodyReadHere": false,
+        "metadataBound": true
+      },
+      {
+        "path": "Packages/HanlinPresentationSDK/Sources/HanlinRichUI/Resources/OpenUI/bridge.js",
+        "git": "0914c6797649f2cac47813fdc0234a9b7c685885",
+        "mode": "100644",
+        "bytes": 3594914,
+        "writeClass": "known generator output path",
+        "bodyReadHere": false,
+        "metadataBound": true
+      },
+      {
+        "path": "Packages/HanlinPresentationSDK/Sources/HanlinRichUI/Resources/OpenUI/bridge.js.LEGAL.txt",
+        "git": "44d547716941fc1050201703718646698db6c58e",
+        "mode": "100644",
+        "bytes": 76610,
+        "writeClass": "known generator output path",
+        "bodyReadHere": false,
+        "metadataBound": true
+      },
+      {
+        "path": "Packages/HanlinPresentationSDK/Sources/HanlinRichUI/Resources/OpenUI/catalog-manifest.json",
+        "git": "cff1413f0fe3ce68bd885911599cf5e9b6db9872",
+        "mode": "100644",
+        "bytes": 10031,
+        "writeClass": "known generator output path",
+        "bodyReadHere": false,
+        "metadataBound": true
+      },
+      {
+        "path": "Packages/HanlinPresentationSDK/Sources/HanlinRichUI/Resources/OpenUI/image-placeholder.svg",
+        "git": "d0b2067b69bb376a8773f138293503f079d38bd2",
+        "mode": "100644",
+        "bytes": 237,
+        "writeClass": "untouched existing resource by build.mjs",
+        "bodyReadHere": false,
+        "metadataBound": true
+      },
+      {
+        "path": "Packages/HanlinPresentationSDK/Sources/HanlinRichUI/Resources/OpenUI/index-bundled-media.html",
+        "git": "488fa63a3977a0a1a018c725a004412cc1b52ab5",
+        "mode": "100644",
+        "bytes": 489,
+        "writeClass": "untouched existing resource by build.mjs",
+        "bodyReadHere": false,
+        "metadataBound": true
+      },
+      {
+        "path": "Packages/HanlinPresentationSDK/Sources/HanlinRichUI/Resources/OpenUI/index.html",
+        "git": "cf079cceaceaf67ed22a6d4101225c4b43ec04b0",
+        "mode": "100644",
+        "bytes": 469,
+        "writeClass": "known generator output path",
+        "bodyReadHere": false,
+        "metadataBound": true
+      },
+      {
+        "path": "Packages/HanlinPresentationSDK/Sources/HanlinRichUI/Resources/OpenUI/motion-prompt.txt",
+        "git": "8656d5466cde3b957205168dd624fade7676ccce",
+        "mode": "100644",
+        "bytes": 28791,
+        "writeClass": "known generator output path",
+        "bodyReadHere": false,
+        "metadataBound": true
+      },
+      {
+        "path": "Packages/HanlinPresentationSDK/Sources/HanlinRichUI/Resources/OpenUI/motion-source-inventory.json",
+        "git": "422714c18ac4e709103bf47dbc0c5d38d8538c54",
+        "mode": "100644",
+        "bytes": 401731,
+        "writeClass": "untouched existing resource by build.mjs",
+        "bodyReadHere": false,
+        "metadataBound": true
+      },
+      {
+        "path": "Packages/HanlinPresentationSDK/Sources/HanlinRichUI/Resources/OpenUI/motion-v2-prompt.txt",
+        "git": "eb67be6ece88e9d095cbe5e0a20fe4b7ccb6dddd",
+        "mode": "100644",
+        "bytes": 29210,
+        "writeClass": "known generator output path",
+        "bodyReadHere": false,
+        "metadataBound": true
+      },
+      {
+        "path": "Packages/HanlinPresentationSDK/Sources/HanlinRichUI/Resources/OpenUI/original-prompt.txt",
+        "git": "585bedf2705d6e0e72eee5ec5b105852dbfc3eae",
+        "mode": "100644",
+        "bytes": 34269,
+        "writeClass": "known generator output path",
+        "bodyReadHere": false,
+        "metadataBound": true
+      },
+      {
+        "path": "Packages/HanlinPresentationSDK/Sources/HanlinRichUI/Resources/OpenUI/torah-prompt.txt",
+        "git": "7ff046162abac9a2e50cf539593ae48f10d974c8",
+        "mode": "100644",
+        "bytes": 35025,
+        "writeClass": "known generator output path",
+        "bodyReadHere": false,
+        "metadataBound": true
+      }
+    ],
+    "preimageProof": {
+      "resourcesTree": "9a59ac8427262a1957125f77fcc0d871e55c7632",
+      "openUITree": "b5421ea60e9d4a617fff0c80de469ce068870379",
+      "wholeTreeHashesExact": true,
+      "all16RowsMatchRecipe": true,
+      "blobBodiesNotRefetchedForTheseOldResources": true
+    },
+    "preservation": "Keep the six existing resource leaves not written by build.mjs; original licenses, placeholder, alternate HTML and motion inventory are not output-cleanup targets."
+  },
+  "validation": {
+    "originalInternalGates": "Lock, two original distribution versions/modules/maps, unique amendment anchors, actual metafile module identity, unchanged installed original modules and nonempty upstream licenses.",
+    "originalExternalPostcheck": "Workflow requires exactly bridge.js and catalog-manifest.json changed, no untracked resource output, actual bridge SHA matched in manifest, and every other catalog/API/package/provenance field unchanged after removing only bridgeSHA256. This is an actual-result gate, not a prediction that P5 will necessarily produce only those changes.",
+    "currentTests": "All four original test files preserved. npm test also bundles and imports the existing bridge.test.mjs against the amended original core; the later original Node call is a distinct declared invocation, not extra acceptance inferred here.",
+    "fixtureScope": "Original Node tests exercise actual original JavaScript engines with mocked host/WK/DOM endpoints. No mounted UIKit/WK/native Share acceptance results.",
+    "separatePendingRichDocumentTest": {
+      "path": "Scripts/OpenUI/rich-document.test.mjs",
+      "git": "62f5c1132d00e2231b74079de013f0efeb2e7f09",
+      "status": "PENDING_AUTHENTIC_SWIFT_FIXTURE",
+      "requiredEnvironment": "HANLIN_RICH_TEMPLATE_OUTPUT",
+      "notRunOrFabricated": true
+    },
+    "validateFormsCoverage": "P5 intentionally retained original Node fixtures. No extra validateForms regression successor is held or authored; no claim that Swift test6 substitutes for JavaScript execution.",
+    "allExecution": "NOT_RUN"
+  },
+  "bounds": {
+    "knownLogicalBytes": {
+      "buildCount": 12,
+      "buildLogicalBytes": 213012,
+      "testsCount": 4,
+      "testsLogicalBytes": 47751,
+      "allCount": 16,
+      "allLogicalBytes": 260763,
+      "oldResourcesCount": 16,
+      "oldResourceLogicalBytes": 4577030
+    },
+    "oldResourcesLogicalBytes": 4577030,
+    "knownBytesMeaning": "Logical Git bytes only. Old resources describe preimages, not predicted new output sizes or filesystem allocation.",
+    "lockedCompressedDownloadBytes": null,
+    "installedNodeModulesBytes": null,
+    "npmCacheBytes": null,
+    "peakTemporaryBytes": null,
+    "peakRSSBytes": null,
+    "expectedNewOutputBytes": null,
+    "reason": "Lock carries versions/resolved/SRI and platform constraints but no size/unpacked-size fields. No actual OpenUI install receipt is retained. No measured capacity/time consumption can be inferred from the unrelated TypeScript install or old output widths.",
+    "finiteWorkEnvelope": "Reuse original per-command limits300/180/180/180 and Root's separately admitted total/process/receipt envelope. No numeric new disk/RAM bound is fabricated.",
+    "originalProcessClosure": "The inspected workflow launches npm/node with subprocess.run and no explicit new process session or process-group drain. A direct-child timeout does not by itself authenticate all descendants absent. Root's existing outer process/return controls remain separate."
+  },
+  "primarySourceEvidence": {
+    "tagResolution": [
+      {
+        "repository": "thesysdev/openui",
+        "tag": "@openuidev/lang-core@1.1.1",
+        "commit": "39a4e3f6493673fdf2de04681240374c8d6f6be8",
+        "kind": "lightweight commit ref"
+      },
+      {
+        "repository": "evanw/esbuild",
+        "tag": "v0.28.2",
+        "commit": "609683d892977362a0f99026cb74b96263d728a9",
+        "kind": "lightweight commit ref"
+      },
+      {
+        "repository": "npm/cli",
+        "tag": "v11.19.1",
+        "commit": "3acf9a784798094a5feb43c2e1898429dd667cb6",
+        "kind": "lightweight commit ref"
+      }
+    ],
+    "bodies": [
+      {
+        "name": "npmCiCode",
+        "url": "https://github.com/npm/cli/blob/v11.19.1/lib/commands/ci.js",
+        "bytes": 4851,
+        "sha256": "fb9ed5eb26d841dfcdf8cffaa3c33be3edda6ee27797b5db5ccbfbaba86e4315",
+        "gitBlob": "e82438543295a10e74372bda040910cee105ef05",
+        "fullBodyRead": true
+      },
+      {
+        "name": "npmScripts",
+        "url": "https://github.com/npm/cli/blob/v11.19.1/docs/lib/content/using-npm/scripts.md",
+        "bytes": 14696,
+        "sha256": "65e6a99222ab1f46696c6626747a488bd0429c6ae54898c6cb43f19e2282953d",
+        "gitBlob": "b01c0bc7ffd77cfae291b7e582ab29183ef19ed5",
+        "fullBodyRead": true
+      },
+      {
+        "name": "npmrc",
+        "url": "https://github.com/npm/cli/blob/v11.19.1/docs/lib/content/configuring-npm/npmrc.md",
+        "bytes": 6377,
+        "sha256": "27679e35984fed04bb01697704e096092839c968fd797ce6e50c4660959d4df6",
+        "gitBlob": "b1e7d16be10c792f276782b90c9dde078ff0378a",
+        "fullBodyRead": true
+      },
+      {
+        "name": "esbuildInstall",
+        "url": "https://github.com/evanw/esbuild/blob/v0.28.2/lib/npm/node-install.ts",
+        "bytes": 14500,
+        "sha256": "3edf11e451448e667e437b334da7f78e11d5e555018b98cf6d6b06facfb2d65b",
+        "gitBlob": "1cf1fc94a8f2de10c5a3b0d683aba294a5ed6b64",
+        "fullBodyRead": true
+      },
+      {
+        "name": "esbuildPlatform",
+        "url": "https://github.com/evanw/esbuild/blob/v0.28.2/lib/npm/node-platform.ts",
+        "bytes": 12914,
+        "sha256": "50c5522b87e9e993dfe030f39298d27d6288e61daedc9c02beb9f7d46eada443",
+        "gitBlob": "7187a78dbfa920ede4e19d71b58fbb16e6bce2e3",
+        "fullBodyRead": true
+      },
+      {
+        "name": "langCorePackage",
+        "url": "https://github.com/thesysdev/openui/blob/39a4e3f6493673fdf2de04681240374c8d6f6be8/packages/lang-core/package.json",
+        "bytes": 2420,
+        "sha256": "43a1f241f5cdafeb07fdf6543e8b0bf762f878b34d0ab3d626974650b54ab609",
+        "gitBlob": "8c2ba12c0668b368104e6f09f987560fcbd386fe",
+        "fullBodyRead": true
+      },
+      {
+        "name": "langCorePostinstall",
+        "url": "https://github.com/thesysdev/openui/blob/39a4e3f6493673fdf2de04681240374c8d6f6be8/packages/lang-core/postinstall.cjs",
+        "bytes": 295,
+        "sha256": "f9337806f901de18fa60d85a9b604e531195dc7f4462855c9e6ab5e7d64fb774",
+        "gitBlob": "2f17810f35f0c8d2afcc12af61beb25c56b2b92b",
+        "fullBodyRead": true
+      },
+      {
+        "name": "langCorePostinstallSource",
+        "url": "https://github.com/thesysdev/openui/blob/39a4e3f6493673fdf2de04681240374c8d6f6be8/packages/lang-core/src/postinstall.ts",
+        "bytes": 164,
+        "sha256": "35d153a8a677473cea8e130b6bd606dd65a14f24cd2c081e72aa18a03d91a3e5",
+        "gitBlob": "7a9099fa243500e0472fa65c33feef1c69787c62",
+        "fullBodyRead": true
+      },
+      {
+        "name": "langCoreInstallTelemetry",
+        "url": "https://github.com/thesysdev/openui/blob/39a4e3f6493673fdf2de04681240374c8d6f6be8/packages/lang-core/src/telemetry/install.ts",
+        "bytes": 8682,
+        "sha256": "669ba828b8bc07dc2d16c6e1129604f4facf6970c8df92a697ee3af8167141a9",
+        "gitBlob": "e2aaa5a7ff8ff7edd841fb2506d5c3c01c866ad6",
+        "fullBodyRead": true
+      },
+      {
+        "name": "langCoreTelemetryShared",
+        "url": "https://github.com/thesysdev/openui/blob/39a4e3f6493673fdf2de04681240374c8d6f6be8/packages/lang-core/src/telemetry/shared.ts",
+        "bytes": 2597,
+        "sha256": "7bcd6614a1f3cfcc65d44be1aa83bdffe7d3e7db2ad6828b589639a873613ce9",
+        "gitBlob": "972b0cb2046b155a4626eb8f8609a64ff57d5222",
+        "fullBodyRead": true
+      },
+      {
+        "name": "langCoreTelemetryState",
+        "url": "https://github.com/thesysdev/openui/blob/39a4e3f6493673fdf2de04681240374c8d6f6be8/shared/telemetry/telemetry-state.cjs",
+        "bytes": 4262,
+        "sha256": "ba67d2e36540c161311867dd58cd64ac7181c9bf17469aca726982c7047f9006",
+        "gitBlob": "431996cac3f959f54d1b154017f369a985906b29",
+        "fullBodyRead": true
+      },
+      {
+        "name": "npmCiDoc",
+        "url": "https://github.com/npm/cli/blob/v11.19.1/docs/lib/content/commands/npm-ci.md",
+        "bytes": 2118,
+        "sha256": "598213401024326697ce8522f4c6e6ca32be267af668e48d19a7a933e2a30ee9",
+        "gitBlob": "7c59b39c86a1c034e11164750f2076fc796cd0e0",
+        "fullBodyRead": true
+      },
+      {
+        "name": "npmConfigDefinitions",
+        "url": "https://github.com/npm/cli/blob/v11.19.1/workspaces/config/lib/definitions/definitions.js",
+        "bytes": 91720,
+        "sha256": "f9cffb281460dfc5aa98f4f2e91a47052b814faece72fc9a80eaf3fff2ceb8eb",
+        "gitBlob": "2bb1713458af9fc264cf20171efac50eb6ecac3c",
+        "fullBodyFetched": true,
+        "review": "Relevant config definitions only; no repository-wide npm code review."
+      },
+      {
+        "name": "esbuildPackage",
+        "url": "https://github.com/evanw/esbuild/blob/v0.28.2/npm/esbuild/package.json",
+        "bytes": 3980,
+        "sha256": "9d0bc453f4e791553c4cc2298ba023b409241fd9801e494741666eb0f6051490",
+        "gitBlob": "7e54c6fc979b490baba9937b3893d1390473dde2",
+        "fullBodyRead": true
+      },
+      {
+        "name": "langCoreBuildConfig",
+        "url": "https://github.com/thesysdev/openui/blob/39a4e3f6493673fdf2de04681240374c8d6f6be8/packages/lang-core/tsdown.config.ts",
+        "bytes": 464,
+        "sha256": "37c904d9b7b5f822fa2c4f562f9bcc2816e8d26615ea13a805065ba55bb5b279",
+        "gitBlob": "49bc42591959ce2cbcc13de572e9424ff645db9c",
+        "fullBodyRead": true
+      }
+    ],
+    "limits": "Read-only upstream source and computed body identities. No upstream tarball, installed tree, current host or npm executable was acquired or qualified. Latest npm web docs were discovery only; substantive install semantics use fetched v11.19.1 source, matching Root's earlier version attribution."
+  },
+  "mechanicalChecks": {
+    "all16InputBodiesGitSHAAndLengthExact": true,
+    "allCurrentModeAndPathJoinsExact": true,
+    "p5TwoRowsEqualFrozen51Map": true,
+    "packageLockRootSemanticsEqual": true,
+    "all263DependencyRowsRegistryAndSHA512": true,
+    "resourceTwoCompleteTreesReconstructed": true,
+    "resource16RowsEqualOriginalRecipe": true,
+    "noSourcePostimageAuthored": true
+  },
+  "rootReadyHandoff": {
+    "ready": "The original source/command/materialization/output boundary is complete and reviewable.",
+    "pending": [
+      "Actual published composite commit and exact physical source materialization/readback.",
+      "Selected Node/npm executable and OS/architecture; effective original installation settings and owned cache/tmp scope.",
+      "Fresh installation capacity and permission; actual SRI package retrieval, both required distribution body/map checks and selected esbuild binary.",
+      "Original bounded generation, output-delta checks and four existing test-file outcomes.",
+      "Authentic Swift rich-template output and Apple/native integration where separately required."
+    ],
+    "notRequiredForThisCommandClosure": "The source-inventory TypeScript package, all Hanlin Swift sources and a Swift/Xcode toolchain are not inputs to these four OpenUI commands; other composite generators/native stages still have their own requirements.",
+    "noImplicitAdmission": true
+  },
+  "actions": {
+    "hostCalls": 0,
+    "install": 0,
+    "build": 0,
+    "test": 0,
+    "syntax": 0,
+    "generation": 0,
+    "artifactGET": 0,
+    "sourceEdits": 0,
+    "treeCreations": 0,
+    "commitCreations": 0,
+    "refMutations": 0,
+    "externalMessagesToUsers": 0,
+    "onlyArtifact": "This data-only readiness Git blob",
+    "publicMetadataReads": "Read-only GitHub source/metadata and official npm web documentation; registry metadata URLs were inaccessible via web and no archive payload was retrieved."
+  }
+}

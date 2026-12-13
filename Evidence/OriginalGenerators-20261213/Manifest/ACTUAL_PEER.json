@@ -1,0 +1,551 @@
+{
+  "schema": "ORIGINAL_MANIFEST_ACTUAL_OUTPUT_INDEPENDENT_PEER_V1",
+  "status": "ACCEPTED_ACTUAL_ORIGINAL_GENERATION_AND_CHECK_OUTPUTS_AND_CUSTODY",
+  "reviewer": "/root/miniapps_share",
+  "repository": "davidpovarsky/hanlin-ai",
+  "sourceCommit": "0c7e2eaef37f6e3e675a5fc0a8ae063812433885",
+  "sourceTree": "1204ff24d1e8c0cb53932a64358f2c466e92b22b",
+  "sourceRoot": "/mnt/development/projects/worktrees/hanlin-manifest-original65-uid999-3be487f3-01/source",
+  "actualWitnesses": [
+    {
+      "role": "receipt",
+      "git": "3bfce3fd097d701d269877569a75534a8681ef0d",
+      "bytes": 1588747,
+      "sha256": "aae68f7638d411ee12c8c3e763370e6e29342e4cef08ffc516047151dd757254",
+      "wholeBodyFetched": true,
+      "gitBytesSHAComputed": true
+    },
+    {
+      "role": "package",
+      "git": "6db48c23d6799f833f97e76697d43a293d283052",
+      "bytes": 105651,
+      "sha256": "0acf36dd3ff3256df319a3143f61d4e83303cb6daa7c85f7f95a10a28586a200",
+      "wholeBodyFetched": true,
+      "gitBytesSHAComputed": true
+    },
+    {
+      "role": "provenance",
+      "git": "95e8ce9e64906b1ca021c792e4febdf0afe46cc3",
+      "bytes": 7411,
+      "sha256": "92ad532a1723fc36b8818b335e63697e8049b7d9f860830731d1517786d4aa22",
+      "wholeBodyFetched": true,
+      "gitBytesSHAComputed": true
+    },
+    {
+      "role": "return",
+      "git": "8caf0277d41f684eec8213e2e5cf8ce7094fbd5a",
+      "bytes": 1436,
+      "sha256": "28f9c90aa7810d6400e718273425bae1af892e495f1fc620ad7eb31e091eb233",
+      "wholeBodyFetched": true,
+      "gitBytesSHAComputed": true
+    },
+    {
+      "role": "log:swift-version",
+      "git": "79f79b46e137416a6f8d3ee30592e0bba19d9911",
+      "bytes": 75,
+      "sha256": "5434a810a28730de48fcf2a05a1ca7f02957511b78f4ce4ef8eb40df9fc24616",
+      "wholeBodyFetched": true,
+      "gitBytesSHAComputed": true
+    },
+    {
+      "role": "log:check",
+      "git": "17661bd3fb0a9f7adb997a2879b8f5d686e43fc1",
+      "bytes": 6551,
+      "sha256": "2d4564312e08ac6f09969082f23a9994f90ac73ebc9b3804e10de61dc9eccbbe",
+      "wholeBodyFetched": true,
+      "gitBytesSHAComputed": true
+    }
+  ],
+  "logDeduplication": "Generation and --check have distinct physical logs with the same complete 6,551-byte body and Git17661bd3fb0a9f7adb997a2879b8f5d686e43fc1; both complete identities join the execution receipt.",
+  "originalStage": {
+    "role": "actualStage",
+    "git": "e411fdb71e6f3d2a00c507bbf7b6a241e2fdebc7",
+    "bytes": 1455607,
+    "sha256": "f21baed1ea55c1c2c07dc911708aa44d0c201e9bbe464314e278a3ff9a11b77d",
+    "all836ActualStageRowsMatchControllerBefore": true
+  },
+  "controller": {
+    "git": "453098eec2c45ce04d804e423004a0da7e7fa9fb",
+    "bytes": 18585,
+    "sha256": "825ecf4762c464b69e96acad837f332e8e1fbfc778acb89f3368a0dff6f490fd",
+    "sourcePeer": "ad645c59dcfc88a3261c4c22d5c28e68eaae2dec",
+    "invocationAttribution": "Root; the receipt self-record and exact source handoff are joined, not a claim of independent kernel-attested source bytes."
+  },
+  "actualCommands": [
+    {
+      "label": "swift-version",
+      "argv": [
+        "/mnt/development/projects/otz-maya-v2-6302672b/swift633-runtime02/expanded/swift-6.3.3-RELEASE-ubuntu24.04/usr/bin/swift",
+        "--version"
+      ],
+      "cwd": "/mnt/development/projects/worktrees/hanlin-manifest-original65-uid999-3be487f3-01/source",
+      "outerSeconds": 20,
+      "started": "2026-12-13T07:38:10.344632+00:00",
+      "finished": "2026-12-13T07:38:12.036870+00:00",
+      "elapsedSeconds": 1.6922324789993581,
+      "returncode": 0,
+      "completeLog": {
+        "git": "79f79b46e137416a6f8d3ee30592e0bba19d9911",
+        "bytes": 75,
+        "sha256": "5434a810a28730de48fcf2a05a1ca7f02957511b78f4ce4ef8eb40df9fc24616",
+        "capture": "COMPLETE_STABLE"
+      },
+      "twoObservedFamilyAbsences": [
+        {
+          "at": "2026-12-13T07:38:11.629102+00:00",
+          "members": []
+        },
+        {
+          "at": "2026-12-13T07:38:11.832857+00:00",
+          "members": []
+        }
+      ]
+    },
+    {
+      "label": "generate",
+      "argv": [
+        "/usr/bin/python3",
+        "-B",
+        "Scripts/SDK/generate_manifest.py"
+      ],
+      "cwd": "/mnt/development/projects/worktrees/hanlin-manifest-original65-uid999-3be487f3-01/source",
+      "outerSeconds": 300,
+      "started": "2026-12-13T07:38:12.037375+00:00",
+      "finished": "2026-12-13T07:38:28.451207+00:00",
+      "elapsedSeconds": 16.413820052999654,
+      "returncode": 0,
+      "completeLog": {
+        "git": "17661bd3fb0a9f7adb997a2879b8f5d686e43fc1",
+        "bytes": 6551,
+        "sha256": "2d4564312e08ac6f09969082f23a9994f90ac73ebc9b3804e10de61dc9eccbbe",
+        "capture": "COMPLETE_STABLE"
+      },
+      "twoObservedFamilyAbsences": [
+        {
+          "at": "2026-12-13T07:38:28.041358+00:00",
+          "members": []
+        },
+        {
+          "at": "2026-12-13T07:38:28.247262+00:00",
+          "members": []
+        }
+      ]
+    },
+    {
+      "label": "check",
+      "argv": [
+        "/usr/bin/python3",
+        "-B",
+        "Scripts/SDK/generate_manifest.py",
+        "--check"
+      ],
+      "cwd": "/mnt/development/projects/worktrees/hanlin-manifest-original65-uid999-3be487f3-01/source",
+      "outerSeconds": 180,
+      "started": "2026-12-13T07:38:28.573121+00:00",
+      "finished": "2026-12-13T07:38:34.253589+00:00",
+      "elapsedSeconds": 5.680443972996727,
+      "returncode": 0,
+      "completeLog": {
+        "git": "17661bd3fb0a9f7adb997a2879b8f5d686e43fc1",
+        "bytes": 6551,
+        "sha256": "2d4564312e08ac6f09969082f23a9994f90ac73ebc9b3804e10de61dc9eccbbe",
+        "capture": "COMPLETE_STABLE"
+      },
+      "twoObservedFamilyAbsences": [
+        {
+          "at": "2026-12-13T07:38:33.847035+00:00",
+          "members": []
+        },
+        {
+          "at": "2026-12-13T07:38:34.050814+00:00",
+          "members": []
+        }
+      ]
+    }
+  ],
+  "controllerPhase": {
+    "started": "2026-12-13T07:38:10.334532+00:00",
+    "finished": "2026-12-13T07:38:37.084523+00:00",
+    "elapsedSeconds": 26.73996013699798,
+    "aborted": false,
+    "errors": [],
+    "statusAtOriginalReceipt": "ORIGINAL_MANIFEST_GENERATION_CHECK_PASS_OUTPUT_SEMANTIC_REVIEW_PENDING"
+  },
+  "packageAndProvenanceReview": {
+    "package": {
+      "forwardWholeExact": true,
+      "reverseWholeExact": true,
+      "oldGit": "d1ef4fa493225e50202b9cc230ecda236214d6c8",
+      "actualGit": "6db48c23d6799f833f97e76697d43a293d283052",
+      "deltaBytes": 1747,
+      "groups": [
+        {
+          "role": "product:HanlinSchemaValidation",
+          "beforeBytes": 79,
+          "afterBytes": 166,
+          "delta": 87
+        },
+        {
+          "role": "product:HanlinMiniAppShareUI",
+          "beforeBytes": 85,
+          "afterBytes": 168,
+          "delta": 83
+        },
+        {
+          "role": "target:HanlinSchemaValidation",
+          "beforeBytes": 294,
+          "afterBytes": 532,
+          "delta": 238
+        },
+        {
+          "role": "target:HanlinSchemaValidationTests",
+          "beforeBytes": 313,
+          "afterBytes": 541,
+          "delta": 228
+        },
+        {
+          "role": "target:HanlinMiniAppShareUITests",
+          "beforeBytes": 249,
+          "afterBytes": 791,
+          "delta": 542
+        },
+        {
+          "role": "target:HanlinMiniAppShareUI",
+          "beforeBytes": 297,
+          "afterBytes": 825,
+          "delta": 528
+        },
+        {
+          "role": "existing-target:HanlinTranslationUI",
+          "beforeBytes": 556,
+          "afterBytes": 597,
+          "delta": 41
+        }
+      ]
+    },
+    "provenance": {
+      "completeExpectedObjectExact": true,
+      "changedTopLevelKeys": [
+        "inputs",
+        "products",
+        "targets"
+      ],
+      "products": 60,
+      "targets": 132,
+      "inputs": 27,
+      "inputCorrections": [
+        {
+          "path": "Packages/HanlinAgentSDK/Package.swift",
+          "recorded": "e3fd67bdf7296b35d72340557fb433aec5cb977c0f49c95048f8b2198f962b6c",
+          "current": "cbe316fc6ebb5a8bbafdbc9933c75bf7edb30d86147214f9b72812b23dc29ca6"
+        },
+        {
+          "path": "Packages/HanlinAppExtensionsSDK/Package.swift",
+          "recorded": "f4dab0e973b57ead0d7092aa392cbda81904ffd0eed4c3a3f847bb6e30ce83c9",
+          "current": "d2ce9ce9ca4c7c824d4e77fa5dc21a2ec78d691f25b0133a8561f15643f348bd"
+        },
+        {
+          "path": "Packages/HanlinPresentationSDK/Package.swift",
+          "recorded": "d475bece1bb0b82476691445438a6bb0715de5a18322ef6f136247d163f7d654",
+          "current": "0642766cf6135ed0a6f5026709bac414b085f91fd7a9a319ba5401c999956f8c"
+        }
+      ]
+    },
+    "physical": {
+      "before": 836,
+      "afterGeneration": 836,
+      "afterCheck": 836,
+      "final": 836,
+      "unchangedComplete834Tuples": true,
+      "completeAfterGenerationCheckFinal836Equal": true,
+      "all27ProvenanceInputSHAsJoined": true,
+      "selectedFiveToolsExact": true,
+      "nanosecondsPreservedAsStrings": true
+    }
+  },
+  "completePackageForwardReverseGroups": [
+    {
+      "role": "product:HanlinSchemaValidation",
+      "before": "        .library(name: \"HanlinHostContracts\", targets: [\"HanlinHostContracts\"])",
+      "after": "        .library(name: \"HanlinSchemaValidation\", targets: [\"HanlinSchemaValidation\"]),\n        .library(name: \"HanlinHostContracts\", targets: [\"HanlinHostContracts\"])",
+      "sourceContract": {
+        "name": "HanlinSchemaValidation",
+        "kind": "library",
+        "targets": [
+          "HanlinSchemaValidation"
+        ],
+        "before": "HanlinHostContracts"
+      },
+      "beforeOccurrencesRequired": 1,
+      "afterOccurrencesRequired": 1,
+      "beforeBytes": 79,
+      "afterBytes": 166,
+      "beforeSHA256": "6956dd7e2b01794bce4067dfdc9eff218d14724f59d89b9810b567ef9247512d",
+      "afterSHA256": "4df3c06a6da8b09c6861cc71cc1b093bd97eb5a1f5a4decac63760454831024e"
+    },
+    {
+      "role": "product:HanlinMiniAppShareUI",
+      "before": "        .library(name: \"HanlinShareExtensionUI\", targets: [\"HanlinShareExtensionUI\"])",
+      "after": "        .library(name: \"HanlinShareExtensionUI\", targets: [\"HanlinShareExtensionUI\"]),\n        .library(name: \"HanlinMiniAppShareUI\", targets: [\"HanlinMiniAppShareUI\"])",
+      "sourceContract": {
+        "name": "HanlinMiniAppShareUI",
+        "kind": "library",
+        "targets": [
+          "HanlinMiniAppShareUI"
+        ],
+        "after": "HanlinShareExtensionUI",
+        "before": "HanlinNotificationExtension"
+      },
+      "beforeOccurrencesRequired": 1,
+      "afterOccurrencesRequired": 1,
+      "beforeBytes": 85,
+      "afterBytes": 168,
+      "beforeSHA256": "bcb792042e4ec27bc39c2c124f898af308ae64bebf5fc983c2ab920801f23124",
+      "afterSHA256": "75aaa5d61808731d84f4527f9f0d4dfb4e33dee2bd190042fa3ea1e747e0faaf"
+    },
+    {
+      "role": "target:HanlinSchemaValidation",
+      "before": "        .target(\n            name: \"HanlinExactJSONSchema\",\n            dependencies: [.target(name: \"JSON\"), .target(name: \"JSONRegexRuntime\")],\n            path: \"Packages/HanlinAgentSDK/Vendor/Swift-JSON/Sources/JSONSchema\",\n            resources: [.copy(\"Resources/Draft2020-12\")]\n        )",
+      "after": "        .target(\n            name: \"HanlinExactJSONSchema\",\n            dependencies: [.target(name: \"JSON\"), .target(name: \"JSONRegexRuntime\")],\n            path: \"Packages/HanlinAgentSDK/Vendor/Swift-JSON/Sources/JSONSchema\",\n            resources: [.copy(\"Resources/Draft2020-12\")]\n        ),\n        .target(\n            name: \"HanlinSchemaValidation\",\n            dependencies: [.target(name: \"JSON\"), .target(name: \"HanlinExactJSONSchema\")],\n            path: \"Packages/HanlinAgentSDK/Sources/HanlinSchemaValidation\"\n        )",
+      "sourceContract": {
+        "name": "HanlinSchemaValidation",
+        "kind": "target",
+        "manifest": "Packages/HanlinAgentSDK/Package.swift",
+        "path": "Packages/HanlinAgentSDK/Sources/HanlinSchemaValidation",
+        "after": "HanlinExactJSONSchema",
+        "before": "HanlinHostContracts",
+        "dependencies": [
+          "JSON",
+          "HanlinExactJSONSchema"
+        ],
+        "dependencyKind": "target",
+        "extraFields": []
+      },
+      "beforeOccurrencesRequired": 1,
+      "afterOccurrencesRequired": 1,
+      "beforeBytes": 294,
+      "afterBytes": 532,
+      "beforeSHA256": "78677f38eddee78394bc775eee4eac2eb622d5448ae1b783b1ae03cd81c5f23f",
+      "afterSHA256": "ae9f2004989ea8c07db0bb30b0ceb2dee3c6969fbff050fee40077d3a4577257"
+    },
+    {
+      "role": "target:HanlinSchemaValidationTests",
+      "before": "        .executableTarget(\n            name: \"HanlinSharedStoreProcessProof\",\n            dependencies: [.target(name: \"HanlinHostContracts\"), .target(name: \"HanlinPersistenceAdapters\"), .target(name: \"HanlinPlatformContracts\")],\n            path: \"Packages/HanlinAgentSDK/Tests/SharedStoreProcessProof\"\n        )",
+      "after": "        .executableTarget(\n            name: \"HanlinSharedStoreProcessProof\",\n            dependencies: [.target(name: \"HanlinHostContracts\"), .target(name: \"HanlinPersistenceAdapters\"), .target(name: \"HanlinPlatformContracts\")],\n            path: \"Packages/HanlinAgentSDK/Tests/SharedStoreProcessProof\"\n        ),\n        .testTarget(\n            name: \"HanlinSchemaValidationTests\",\n            dependencies: [.target(name: \"HanlinSchemaValidation\")],\n            path: \"Packages/HanlinAgentSDK/Tests/HanlinSchemaValidationTests\"\n        )",
+      "sourceContract": {
+        "name": "HanlinSchemaValidationTests",
+        "kind": "testTarget",
+        "manifest": "Packages/HanlinAgentSDK/Package.swift",
+        "path": "Packages/HanlinAgentSDK/Tests/HanlinSchemaValidationTests",
+        "after": "HanlinSharedStoreProcessProof",
+        "before": "HanlinHostContractsTests",
+        "dependencies": [
+          "HanlinSchemaValidation"
+        ],
+        "dependencyKind": "target",
+        "extraFields": []
+      },
+      "beforeOccurrencesRequired": 1,
+      "afterOccurrencesRequired": 1,
+      "beforeBytes": 313,
+      "afterBytes": 541,
+      "beforeSHA256": "65972b627d98e315b25dea26084e717e7f5ee10ff91f6ab4625354b42e49bcdc",
+      "afterSHA256": "3cf6e1eca5cdd156fe631140a1cd727d6046d92518672a509ac786838bb3bf27"
+    },
+    {
+      "role": "target:HanlinMiniAppShareUITests",
+      "before": "        .testTarget(\n            name: \"HanlinNotificationExtensionTests\",\n            dependencies: [.target(name: \"HanlinNotificationExtension\")],\n            path: \"Packages/HanlinAppExtensionsSDK/Tests/HanlinNotificationExtensionTests\"\n        )",
+      "after": "        .testTarget(\n            name: \"HanlinNotificationExtensionTests\",\n            dependencies: [.target(name: \"HanlinNotificationExtension\")],\n            path: \"Packages/HanlinAppExtensionsSDK/Tests/HanlinNotificationExtensionTests\"\n        ),\n        .testTarget(\n            name: \"HanlinMiniAppShareUITests\",\n            dependencies: [.target(name: \"HanlinMiniAppShareUI\"), .target(name: \"HanlinShareExtensionUI\"), .target(name: \"HanlinScriptStore\"), .target(name: \"HanlinScriptExtensions\"), .target(name: \"HanlinScriptContracts\"), .target(name: \"HanlinPlatformContracts\"), .target(name: \"HanlinRichUI\"), .target(name: \"HanlinPresentationKit\")],\n            path: \"Packages/HanlinAppExtensionsSDK/Tests/HanlinMiniAppShareUITests\",\n            exclude: [\"SystemFixtures\"]\n        )",
+      "sourceContract": {
+        "name": "HanlinMiniAppShareUITests",
+        "kind": "testTarget",
+        "manifest": "Packages/HanlinAppExtensionsSDK/Package.swift",
+        "path": "Packages/HanlinAppExtensionsSDK/Tests/HanlinMiniAppShareUITests",
+        "after": "HanlinNotificationExtensionTests",
+        "before": "HanlinCameraCaptureUI",
+        "dependencies": [
+          "HanlinMiniAppShareUI",
+          "HanlinShareExtensionUI",
+          "HanlinScriptStore",
+          "HanlinScriptExtensions",
+          "HanlinScriptContracts",
+          "HanlinPlatformContracts",
+          "HanlinRichUI",
+          "HanlinPresentationKit"
+        ],
+        "dependencyKind": "target",
+        "exclude": [
+          "SystemFixtures"
+        ],
+        "extraFields": []
+      },
+      "beforeOccurrencesRequired": 1,
+      "afterOccurrencesRequired": 1,
+      "beforeBytes": 249,
+      "afterBytes": 791,
+      "beforeSHA256": "b4b7012b41696f3f0361266973b64d283b6e0d18b9127984cc823a62d230b117",
+      "afterSHA256": "27cc8dd0a978e9328e20647730a8a8ab479f25d9854fcfa3f88bae5eb3c96671"
+    },
+    {
+      "role": "target:HanlinMiniAppShareUI",
+      "before": "        .target(\n            name: \"HanlinShareExtensionUI\",\n            dependencies: [.target(name: \"HanlinExtensionContracts\"), .target(name: \"HanlinScriptStore\"), .target(name: \"HanlinLocalization\")],\n            path: \"Packages/HanlinAppExtensionsSDK/Sources/HanlinShareExtensionUI\"\n        )",
+      "after": "        .target(\n            name: \"HanlinShareExtensionUI\",\n            dependencies: [.target(name: \"HanlinExtensionContracts\"), .target(name: \"HanlinScriptStore\"), .target(name: \"HanlinLocalization\")],\n            path: \"Packages/HanlinAppExtensionsSDK/Sources/HanlinShareExtensionUI\"\n        ),\n        .target(\n            name: \"HanlinMiniAppShareUI\",\n            dependencies: [.target(name: \"HanlinShareExtensionUI\"), .target(name: \"HanlinTranslationUI\"), .target(name: \"HanlinExtensionContracts\"), .target(name: \"HanlinScriptStore\"), .target(name: \"HanlinScriptExtensions\"), .target(name: \"HanlinPlatformContracts\"), .target(name: \"HanlinLocalization\"), .target(name: \"HanlinRichUI\"), .target(name: \"HanlinPresentationKit\")],\n            path: \"Packages/HanlinAppExtensionsSDK/Sources/HanlinMiniAppShareUI\"\n        )",
+      "sourceContract": {
+        "name": "HanlinMiniAppShareUI",
+        "kind": "target",
+        "manifest": "Packages/HanlinAppExtensionsSDK/Package.swift",
+        "path": "Packages/HanlinAppExtensionsSDK/Sources/HanlinMiniAppShareUI",
+        "after": "HanlinShareExtensionUI",
+        "before": "HanlinNotificationExtension",
+        "dependencies": [
+          "HanlinShareExtensionUI",
+          "HanlinTranslationUI",
+          "HanlinExtensionContracts",
+          "HanlinScriptStore",
+          "HanlinScriptExtensions",
+          "HanlinPlatformContracts",
+          "HanlinLocalization",
+          "HanlinRichUI",
+          "HanlinPresentationKit"
+        ],
+        "dependencyKind": "target",
+        "extraFields": []
+      },
+      "beforeOccurrencesRequired": 1,
+      "afterOccurrencesRequired": 1,
+      "beforeBytes": 297,
+      "afterBytes": 825,
+      "beforeSHA256": "6dee4f184d302fd54063c48394dda8708dfaf539969024536fe990f5246dd97a",
+      "afterSHA256": "c552051f2991a93b3a95aa71adace604d4c914257f068122d8d8083d50f2f4e8"
+    },
+    {
+      "role": "existing-target:HanlinTranslationUI",
+      "before": "        .target(\n            name: \"HanlinTranslationUI\",\n            dependencies: [.target(name: \"HanlinExpoWidgetNative\"), .target(name: \"HanlinScriptContracts\"), .target(name: \"HanlinExtensionContracts\"), .target(name: \"HanlinPlatformContracts\"), .target(name: \"HanlinScriptExtensions\"), .target(name: \"HanlinScriptUI\"), .target(name: \"HanlinChatCore\"), .target(name: \"HanlinChatUI\"), .target(name: \"HanlinPresentationKit\"), .target(name: \"HanlinLocalization\")],\n            path: \"Packages/HanlinAppExtensionsSDK/Sources/HanlinTranslationUI\"\n        )",
+      "after": "        .target(\n            name: \"HanlinTranslationUI\",\n            dependencies: [.target(name: \"HanlinSchemaValidation\"), .target(name: \"HanlinExpoWidgetNative\"), .target(name: \"HanlinScriptContracts\"), .target(name: \"HanlinExtensionContracts\"), .target(name: \"HanlinPlatformContracts\"), .target(name: \"HanlinScriptExtensions\"), .target(name: \"HanlinScriptUI\"), .target(name: \"HanlinChatCore\"), .target(name: \"HanlinChatUI\"), .target(name: \"HanlinPresentationKit\"), .target(name: \"HanlinLocalization\")],\n            path: \"Packages/HanlinAppExtensionsSDK/Sources/HanlinTranslationUI\"\n        )",
+      "sourceContract": "Only prepend HanlinSchemaValidation as a local .target dependency of HanlinTranslationUI. All ten prior dependencies, their order, source path and other fields remain exact. All other 127 old target bodies remain exact.",
+      "beforeOccurrencesRequired": 1,
+      "afterOccurrencesRequired": 1,
+      "beforeBytes": 556,
+      "afterBytes": 597,
+      "beforeSHA256": "601aa619c480e3b70dc7adcec90b2c0d1e79dab4d20e21958e020a989e032e7c",
+      "afterSHA256": "6f9d39061cefa78d546b33066c8a3250b4cfc35bdcc43aece4ded821a08fb77c"
+    }
+  ],
+  "preservation": {
+    "originalPackageProducts": 58,
+    "actualProducts": 60,
+    "originalTargets": 128,
+    "actualTargets": 132,
+    "originalTargetBodyPreservation": "All127 old target bodies remain exact; only the reviewed HanlinTranslationUI SchemaValidation dependency insertion changes its remaining old body.",
+    "oldDependenciesAndPins": "Whole Package inverse preserves all original dependency text; all834 input tuples preserve the current Package.resolved blob and original44 pins.",
+    "actualTargetKinds": {
+      "target": 70,
+      "systemLibrary": 1,
+      "executableTarget": 4,
+      "testTarget": 38,
+      "binaryTarget": 19
+    },
+    "additions": [
+      "product HanlinSchemaValidation",
+      "product HanlinMiniAppShareUI",
+      "target HanlinSchemaValidation",
+      "testTarget HanlinSchemaValidationTests",
+      "testTarget HanlinMiniAppShareUITests",
+      "target HanlinMiniAppShareUI"
+    ],
+    "oneExistingTargetChange": "HanlinTranslationUI prepends its original HanlinSchemaValidation dependency; remaining dependency order and target bytes remain exact.",
+    "provenance": "The complete parsed object is exactly its preimage with reviewed products, targets and inputs replacements. All24 other input digests and every other top-level field/value are preserved.",
+    "allFiveRetainedPackagesAndOldLocalEdgesExact": true,
+    "sourceGitMode": "100644",
+    "actualPhysicalMode": "0o600",
+    "lexicalNanosecondStringsPreserved": true
+  },
+  "actualReturn": {
+    "exact836StageBeforeJoin": true,
+    "originalCommandArgumentsAndLimits": true,
+    "completeLogsAndProvenanceJoin": true,
+    "observedTrackedIdentityCount": 158,
+    "observedTrackedGroupCount": 97,
+    "independentReturnTwoAbsentLockFree": true,
+    "returnScope": "Current original manifest namespace/controller/family only; no global idle, semantic/native/build acceptance",
+    "resource": {
+      "entryFree": 40434212864,
+      "entryMemoryAvailable": 12719738880,
+      "startAllocated": 16699392,
+      "finalAllocatedBeforeReceipt": 34639872,
+      "observedNewBeforeReceipt": 17940480,
+      "reservedReceipt": 8388608,
+      "newPlusReserve": 26329088,
+      "limitNew": 2147483648,
+      "maxSampledFamilyRSSBytes": 575287296,
+      "limitRSS": 2147483648,
+      "finalReceiptBytes": 1588747
+    },
+    "controller": {
+      "pgid": 551612,
+      "pid": 551612,
+      "ppid": 512,
+      "pythonOptimize": 0,
+      "pythonVersion": "3.12.3 (main, Nov 25 2026, 18:13:16) [GCC 13.3.0]",
+      "rssBytes": 27447296,
+      "sid": 551612,
+      "startTicks": 3683079,
+      "state": "R",
+      "subreaper": true
+    },
+    "at": "2026-12-13T07:39:35.797320+00:00",
+    "samples": [
+      {
+        "at": "2026-12-13T07:39:35.544579+00:00",
+        "errors": [],
+        "knownGroupHits": [],
+        "knownIdentityHits": [],
+        "lockFree": true,
+        "namespaceOrControllerMatches": [],
+        "uid999ProcessesObserved": 3
+      },
+      {
+        "at": "2026-12-13T07:39:35.797291+00:00",
+        "errors": [],
+        "knownGroupHits": [],
+        "knownIdentityHits": [],
+        "lockFree": true,
+        "namespaceOrControllerMatches": [],
+        "uid999ProcessesObserved": 3
+      }
+    ],
+    "physicalFilesRetained": true,
+    "futureAllocationAsRecorded": {
+      "RAMBytes": 0,
+      "NEWBytes": 0
+    },
+    "scope": "Only this controller, known identities/groups and task namespace; no global host-idle claim."
+  },
+  "sourceOnlyCheckerRelation": {
+    "checker": "0ad1aad324fc5734ea0d9d0f00313901a9c50f94",
+    "checkerAuthor": "f5c1f0c66503d0cace478455b01eedf7c331298c",
+    "thisReview": "Independent in-memory full-byte inverse, full-object provenance and complete actual observation comparisons; no Python checker or host execution by this reviewer.",
+    "RootSeparateCheckerResult": "Not assumed or imported into this peer."
+  },
+  "nextProducerBoundary": {
+    "projectUpdater": "47db0d76467d53c62b8ba96d6d4decc3f5aeaf03",
+    "qualifiedSourceReceipt": "449c711bbbc0107527a5e2b2553661e1a92cdf19",
+    "additionalFiles": 15,
+    "additionalSourceBytes": 989107,
+    "actualProjectOutput": null,
+    "originalProjectGeneration": "NOT_RUN",
+    "originalProjectCheck": "NOT_RUN",
+    "validatorOwnerJoin": "HELD",
+    "sourceWritesByReviewer": 0
+  },
+  "limits": [
+    "Actual command and physical observations originate from Root's original invocation and return observer; this reviewer used complete immutable Git bodies only.",
+    "RSS was sampled for descendants and excludes the Python controller; allocation was observed rather than enforced as a kernel quota.",
+    "The recorded terminal allocation is before the receipt write; the receipt's actual complete body is separately hash-joined. No unreported final disk or memory observation is inferred.",
+    "The 550-second prospective phase limit starts after preflight; actual phase timing is26.73996013699798 seconds, not a full all-path latency claim.",
+    "No product compilation, resolver/build acceptance, tests, native platform/UI/Share/Shortcuts acceptance or Main/SQC adoption follows from manifest evaluation.",
+    "No host, source, ref, project-generation, simulator or cleanup operation was performed by this reviewer."
+  ],
+  "findings": [],
+  "verdict": "The actual Package and provenance satisfy the complete sealed f95 output contract; original generate and --check returned0, all834 inputs are preserved and tracked return/lock evidence is clear. Root may proceed to separately admitted updater materialization using these closed snapshots."
+}

@@ -1,0 +1,747 @@
+{
+  "schema": "shortcuts.original-swift633-manifest-environment-source-qualification.v1",
+  "status": "SOURCE_QUALIFIED_ENVIRONMENT_MAP_WITH_EXPLICIT_USER_READ_BOUNDARIES; NO_HOST_OR_COMPILER_EXECUTION",
+  "scope": "The unchanged original Hanlin generate_manifest.py default manifest route. This qualifies built-in cache/configuration/temporary/scratch locations from official swift-6.3.3-RELEASE source. It is neither a replacement producer nor a whole-filesystem sandbox proof.",
+  "originalGenerator": {
+    "repository": "davidpovarsky/hanlin-ai",
+    "path": "Scripts/SDK/generate_manifest.py",
+    "git": "64082e5c9d42031335e609381aee48f329b3671c",
+    "bytes": 27167,
+    "sha256": "9a7dd1f7f4d8ac3cb1234299a8cd02d0ca196025023bdaf542a5c88dccab3448",
+    "argv": [
+      "swift",
+      "package",
+      "--package-path",
+      "<canonical owned package directory>",
+      "dump-package"
+    ],
+    "topLevelConcurrency": 2,
+    "topLevelEnvironment": "dict(os.environ), removing only TORAH_INSPECTOR_KIT_PATH; cache/temp variables otherwise inherited",
+    "retainedNestedEnvironment": "subprocess default inherits the parent environment",
+    "subprocessTimeout": "No timeout argument in either original subprocess.run; an external whole-job admission/deadline is still Root-owned.",
+    "gitStatement": "The Python producer has no Git subprocess. SwiftPM internals do, as detailed below.",
+    "currentClosureAuthority": {
+      "repository": "davidpovarsky/hanlin-ai",
+      "receipt": "438805400e5620d78e21fbbbae2290ad82832d4d",
+      "rows": "d01f5bf43936b611335ef43980a90b05f45c6d84",
+      "selection": "Root/Share current source qualification: 21 top-level plus five retained nested manifests; 834 inputs / 10643312 logical bytes. The full current source cohort is not re-audited by this environment receipt.",
+      "sourceOnly": true
+    }
+  },
+  "ownerRuntime": {
+    "owner": "Maya; Root relayed explicit read-only authorization",
+    "swiftBin": "/mnt/development/projects/otz-maya-v2-6302672b/swift633-runtime02/expanded/swift-6.3.3-RELEASE-ubuntu24.04/usr/bin",
+    "result": {
+      "repository": "davidpovarsky/hanlin-ai",
+      "git": "cd25ac11fe64d8de6f710f04edf19748a30203c5",
+      "bytes": 9581,
+      "sha256": "4fdd1329c224b4c340d0b67d7d88a3365a05447a216b540badaf2bfe7edb7f3b"
+    },
+    "closure": {
+      "repository": "davidpovarsky/hanlin-ai",
+      "git": "3bf279f679f0a9567d8e16daa6629ef9efdbc39e",
+      "bytes": 861,
+      "sha256": "9b130cb6af48736da0db67b15e06c96b16c3589a12cca7c13e14e9c553b41a06"
+    },
+    "observedStatus": "ACQUIRED_VERIFIED_EXTRACTED",
+    "compilerInvoked": false,
+    "testsRun": false,
+    "rootClosureScope": "Acquisition/extraction controller/groups absent; future resources zero; retained files not deleted.",
+    "importantBoundary": "The signed archive/extraction receipts do not establish SwiftPM cache configuration, successful invocation, dynamic-library availability or source-to-installed-binary equivalence. No new access to the owner runtime occurred in this review."
+  },
+  "release": {
+    "ref": "swift-6.3.3-RELEASE",
+    "commits": {
+      "swiftlang/swift-package-manager": "5f6969f5b083b4415632114d4897c6f820761a7f",
+      "swiftlang/swift-tools-support-core": "44be92e627f754f593ca99f1b0c982e389e9bb20",
+      "swiftlang/swift-foundation": "dbacc67779dc0a41ddc9493acbaa332d76c9fb03",
+      "swiftlang/llvm-project": "82cdc19fa54d566969527b56f587ea8ea30bef51",
+      "swiftlang/swift": "064859e41d68596f486c5d724401cb370f260409"
+    },
+    "qualification": "All listed full source bodies were obtained through the official repositories at the named tag and recomputed as Git blob, UTF-8 width and SHA256. Tag commit identities were also read. This is source semantics, not an executing-binary attestation."
+  },
+  "environmentProposal": {
+    "kind": "DATA_ONLY_UNBOUND_PATH_PARAMETERS; NOT AN EXECUTED SHELL SCRIPT",
+    "ownedRoot": null,
+    "sourceRoot": null,
+    "environment": [
+      {
+        "key": "PATH",
+        "value": "<Maya exact swiftBin>:<Root-qualified existing system PATH>",
+        "purpose": "Resolve the literal swift command to the authorized existing toolchain without a wrapper or copy. Root must qualify the actual selected executable."
+      },
+      {
+        "key": "XDG_CACHE_HOME",
+        "value": "<OWNED_ROOT>/cache/xdg",
+        "purpose": "Linux Foundation cachesDirectory -> <value>/org.swift.swiftpm for SwiftPM; shared manifests cache -> manifests/manifest.db. LLVM fallback caches also honor XDG_CACHE_HOME."
+      },
+      {
+        "key": "XDG_CONFIG_HOME",
+        "value": "<OWNED_ROOT>/config/xdg",
+        "purpose": "SwiftPM dotSwiftPM -> <value>/swiftpm. Its configuration, security, swift-sdks, legacy config migration checks and cache compatibility symlink/locks stay in this fresh owned hierarchy on Linux."
+      },
+      {
+        "key": "SWIFTPM_MODULECACHE_OVERRIDE",
+        "value": "<OWNED_ROOT>/cache/swift-modules",
+        "purpose": "Absolute path used by ManifestLoader to append the real compiler argument -module-cache-path. Does not relocate the manifest SQLite database or SwiftPM config. Source calls this a workaround; it is source-supported at this exact release, not a universal stable CLI promise."
+      },
+      {
+        "key": "CLANG_MODULE_CACHE_PATH",
+        "value": "<OWNED_ROOT>/cache/clang-modules",
+        "purpose": "Clang default implicit module-cache directory only when no explicit module path is supplied. Swift's explicit importer path from -module-cache-path takes precedence. It does not relocate SwiftPM manifest/config/scratch data."
+      },
+      {
+        "key": "TMPDIR",
+        "value": "<OWNED_ROOT>/tmp",
+        "purpose": "Existing writable absolute directory. First choice in both TSC and LLVM temp selection; compiled manifest executable, JSON output and temporary overlays use TSC temp handling. It is not a cleanup attestation."
+      }
+    ],
+    "home": "UNCHANGED",
+    "requiredAbsentOrExplicitlyQualifiedOverrides": [
+      "SWIFT_EXEC",
+      "SWIFT_EXEC_MANIFEST",
+      "SWIFTPM_CUSTOM_LIBS_DIR",
+      "SWIFTPM_PD_LIBS",
+      "SWIFTPM_BUILD_DIR",
+      "SWIFTPM_TESTS_MODULECACHE",
+      "SWIFTPM_MIRROR_CONFIG"
+    ],
+    "scratchChoice": "Leave SWIFTPM_BUILD_DIR absent. The unchanged argv has no --scratch-path, so each canonical package uses <package>/.build, including its workspace .lock. All canonical package directories must be regular owned staged paths under SOURCE_ROOT. Do not give all 26 invocations one shared SWIFTPM_BUILD_DIR.",
+    "rootEntryConditions": [
+      "All path values are absolute, nonempty, fresh owned directories whose resolved paths remain in the admitted namespace.",
+      "The physical source and cache roots and all canonical package parents must be checked for symlink/ownership/identity conditions by Root.",
+      "The six controls above must reach both top-level and retained nested dump-package subprocesses.",
+      "The original TORAH_INSPECTOR_KIT_PATH removal in get_manifests is preserved; no generator or manifest changes are authorized here.",
+      "No credentials are copied, fabricated, printed or added to suppress optional auth reads.",
+      "Root retains original resource/deadline/process closure requirements; this source report does not supply new numeric RAM, disk or time limits."
+    ]
+  },
+  "expectedBuiltInWrites": [
+    {
+      "path": "<XDG_CACHE_HOME>/org.swift.swiftpm/manifests/manifest.db",
+      "kind": "manifest SQLite cache",
+      "bound": "Internal configuration maxSizeInMegabytes=100 and truncateWhenFull=true; this is not a total process/storage/resource cap."
+    },
+    {
+      "path": "<XDG_CONFIG_HOME>/swiftpm/{configuration,security,swift-sdks}",
+      "kind": "configuration and SDK/security namespace creation/validation",
+      "bound": "Linux falls back to dotSwiftPM because libraryDirectory is not one of the supported XDG search paths. Original migration and lock logic remains."
+    },
+    {
+      "path": "<XDG_CONFIG_HOME>/swiftpm/cache",
+      "kind": "original compatibility symlink",
+      "bound": "Points to <XDG_CACHE_HOME>/org.swift.swiftpm; source may also create/lock dotSwiftPM."
+    },
+    {
+      "path": "<SWIFTPM_MODULECACHE_OVERRIDE>",
+      "kind": "Swift/implicit Clang importer module cache",
+      "bound": "Explicit compiler path; no claim about arbitrary manifest IO."
+    },
+    {
+      "path": "<CLANG_MODULE_CACHE_PATH>",
+      "kind": "fallback Clang module cache",
+      "bound": "Explicit module flags can preempt it."
+    },
+    {
+      "path": "<TMPDIR>/TemporaryDirectory.*",
+      "kind": "compiled manifest executable, manifest JSON and related temporary inputs",
+      "bound": "Original removeTreeOnDeinit cleanup; abrupt-process cleanup remains unproved."
+    },
+    {
+      "path": "<canonical owned package>/.build",
+      "kind": "per-package scratch and lock",
+      "bound": "Original default scratch location; no build or dependency resolution claim."
+    },
+    {
+      "path": "<canonical owned package>/.swiftpm/configuration",
+      "kind": "local mirrors/registry lookup and potential legacy migration",
+      "bound": "Original location/migration can read local .swiftpm/config; fresh source namespace must preserve its declared contents and absence."
+    }
+  ],
+  "remainingReadAndIsolationBoundaries": {
+    "userNetrc": {
+      "source": "Workspace construction creates authorization providers before root manifest loading. Default Linux authorization is user netrc with keychain disabled.",
+      "path": "NSHomeDirectory()/.netrc",
+      "behavior": "Source-control provider checks existence/readability then parses; registry provider also tries the same default path unless its existing credential environment selects another provider.",
+      "xdgEffect": "Neither XDG_CACHE_HOME nor XDG_CONFIG_HOME redirects this home path.",
+      "noEnvOnlyDisable": "No supported environment-only switch disabling both providers was established under the unchanged argv. SWIFTPM_NETRC_DATA adds a source-control provider rather than skipping user .netrc, so injecting fabricated data would not solve this boundary.",
+      "mutation": "The reviewed authorization construction reads the file; no netrc write is present here.",
+      "actualPresence": null
+    },
+    "gitMetadata": {
+      "perManifestCacheMiss": "After compilation and before executing a newly compiled manifest, ManifestLoader attempts Git metadata at the manifest parent.",
+      "commands": [
+        [
+          "git",
+          "-C",
+          "<package>",
+          "describe",
+          "--exact-match",
+          "--tags"
+        ],
+        [
+          "git",
+          "-C",
+          "<package>",
+          "rev-parse",
+          "--verify",
+          "HEAD"
+        ],
+        [
+          "git",
+          "-C",
+          "<package>",
+          "status",
+          "-s"
+        ]
+      ],
+      "ordering": "getCurrentTag is optional; current revision is throwing; status follows only if revision succeeds. Any thrown error sets gitInformation=nil. The initializer also has an assert-only isBare check in builds with assertions enabled.",
+      "environment": "TSC Git.environmentBlock inherits the parent and only supplies GIT_TERMINAL_PROMPT=0 and GIT_SSH_COMMAND='ssh -oBatchMode=yes' if absent. It does not itself impose Git configuration isolation, discovery ceilings, lazy-fetch prohibition or GIT_OPTIONAL_LOCKS.",
+      "scope": "Ancestor repository discovery, ordinary Git config reads and Git-status effects cannot be excluded by Swift cache variables alone. A plain-file namespace with no .git is not by itself proof that an ancestor repository will not be found. Root's original Git environment/ancestor qualification remains separate; no new Git command/config change is authorized here."
+    },
+    "linuxSandbox": {
+      "source": "Sandbox.apply returns command unchanged in the non-macOS branch.",
+      "consequence": "The original Linux route has no SwiftPM-provided kernel file/network sandbox. This receipt qualifies known built-in path selection, not arbitrary Package.swift IO or all possible compiler failure paths."
+    },
+    "dependencyResolution": {
+      "source": "DumpPackage calls getActiveWorkspace, getWorkspaceRoot and loadRootManifests, then emits JSON; it does not call the full dependency resolver in this command.",
+      "boundary": "Manifest compilation/evaluation is genuine code execution. Source-control URLs in the manifests are parsed as declarations; this is not a guarantee against IO written by a manifest or Git internals."
+    },
+    "toolchain": "The selected toolchain binaries, modules, libraries, system headers/linker support and ordinary OS files are read from their genuine locations. No copy or write into Maya's runtime is authorized. A successful original invocation and actual output/temp/cache custody are still pending."
+  },
+  "sourceSpans": [
+    {
+      "source": "fileSystemExt",
+      "lineFirst": 216,
+      "lineLast": 286,
+      "spanBytes": 2647,
+      "spanSHA256": "0669fdd5914ccf875f6f493e6a7dba9ed15bfa03531d88324227d2ca03809ab1",
+      "claim": "XDG_CONFIG_HOME dotSwiftPM selection; XDG caches and compatibility link."
+    },
+    {
+      "source": "fileSystemExt",
+      "lineFirst": 323,
+      "lineLast": 424,
+      "spanBytes": 5154,
+      "spanSHA256": "0f0143176d9587b8b8188f96a3f7bc8e5ead9d4b16ff7c9207626311c84eb2be",
+      "claim": "Shared configuration and original migration/locking."
+    },
+    {
+      "source": "fileSystemExt",
+      "lineFirst": 430,
+      "lineLast": 542,
+      "spanBytes": 4202,
+      "spanSHA256": "65efa508359a311ea9c55a55900894a5ff9136969e9846483bf477e38aa1a6a8",
+      "claim": "Security and Swift SDK defaults/creation."
+    },
+    {
+      "source": "foundationXdg",
+      "lineFirst": 45,
+      "lineLast": 60,
+      "spanBytes": 1421,
+      "spanSHA256": "e1d73f9702db5e20dcb95aabc163fb423231e91ce8b8af00eb5c674f95adbb75",
+      "claim": "XDG absolute cache/config fallback rules."
+    },
+    {
+      "source": "foundationXdg",
+      "lineFirst": 165,
+      "lineLast": 205,
+      "spanBytes": 1483,
+      "spanSHA256": "b7acf019c835a66b9a179450cc5ae0735159727e216679dceff0b06c94bcd962",
+      "claim": "Linux search-path switch: caches supported; libraryDirectory falls through."
+    },
+    {
+      "source": "commandState",
+      "lineFirst": 387,
+      "lineLast": 421,
+      "spanBytes": 2064,
+      "spanSHA256": "bb2a1d167433e92f5b105ac5a0875250725a1db60a093e20b271ce22280e7cfc",
+      "claim": "Scratch default and shared roots."
+    },
+    {
+      "source": "commandState",
+      "lineFirst": 486,
+      "lineLast": 526,
+      "spanBytes": 2141,
+      "spanSHA256": "0782d8fd9e71c70329e795a2a29a0846c82c7954a94c4b75914e6fb58fb006db",
+      "claim": "Active workspace creation and original auth-provider calls."
+    },
+    {
+      "source": "commandState",
+      "lineFirst": 664,
+      "lineLast": 729,
+      "spanBytes": 2849,
+      "spanSHA256": "e648ecd2daaf3352e4f2a7261c99e6ed6bc9d074001b622471e336c20f0be8d8",
+      "claim": "Package-local config migration and default auth selection."
+    },
+    {
+      "source": "commandState",
+      "lineFirst": 1084,
+      "lineLast": 1113,
+      "spanBytes": 1184,
+      "spanSHA256": "addca19dfa488282f1497b6da8d558c78562bf3c791d27ed4a2cddcb32949053",
+      "claim": "Default shared manifest cache directory passed to ManifestLoader."
+    },
+    {
+      "source": "commandState",
+      "lineFirst": 1143,
+      "lineLast": 1180,
+      "spanBytes": 1988,
+      "spanSHA256": "a7777e26a95726eabf5b3d7ac6b916dff5b29a489756ada3476057a7b1e7b061",
+      "claim": "Per-package workspace lock and original waiting behavior."
+    },
+    {
+      "source": "workspaceConfig",
+      "lineFirst": 228,
+      "lineLast": 250,
+      "spanBytes": 1075,
+      "spanSHA256": "46ee2aad9b7a6dcb53116be539e1ca0af6be8993933cfa5d46abb663fa579e95",
+      "claim": "Local .swiftpm/configuration and manifests subdirectory."
+    },
+    {
+      "source": "workspaceConfig",
+      "lineFirst": 293,
+      "lineLast": 453,
+      "spanBytes": 6697,
+      "spanSHA256": "13139b3003b141b7193c3fbdb8259e9f18beb3b9a6a4c340d7f817feb14b9655",
+      "claim": "Default netrc provider and optional reads."
+    },
+    {
+      "source": "spmOptions",
+      "lineFirst": 179,
+      "lineLast": 195,
+      "spanBytes": 672,
+      "spanSHA256": "8376eb85547c580d702b61bbe9d154d37d379d19644f3f065ac90959b4e8759a",
+      "claim": "Original manifest cache defaults to shared."
+    },
+    {
+      "source": "spmOptions",
+      "lineFirst": 255,
+      "lineLast": 268,
+      "spanBytes": 473,
+      "spanSHA256": "39e8000ebc90f1d1965b6f16ed8189b516370a7636117fb6b1c156682d6e34fc",
+      "claim": "Original netrc default enabled."
+    },
+    {
+      "source": "manifestLoader",
+      "lineFirst": 496,
+      "lineLast": 518,
+      "spanBytes": 901,
+      "spanSHA256": "5af342d6d1cbe2ff6280f2722e8239858b68bcadca9c2f3ff4a401959293cd25",
+      "claim": "SQLite manifest cache internal 100MB/truncate setting."
+    },
+    {
+      "source": "manifestLoader",
+      "lineFirst": 708,
+      "lineLast": 786,
+      "spanBytes": 3529,
+      "spanSHA256": "0018ddaef3532cd145123118fa3b17d04138d01b99900cc75b61e169e5a1b967",
+      "claim": "Environment override, real -module-cache-path, temp output."
+    },
+    {
+      "source": "manifestLoader",
+      "lineFirst": 831,
+      "lineLast": 946,
+      "spanBytes": 5582,
+      "spanSHA256": "1d5bb3eb04b19fe51667b7638466967fdf488eea1c092c8df5a8ac17b4362720",
+      "claim": "Manifest output descriptor, Git context, inherited environment and cleanup."
+    },
+    {
+      "source": "tscAdapters",
+      "lineFirst": 62,
+      "lineLast": 72,
+      "spanBytes": 427,
+      "spanSHA256": "080f684c70425d934ce3bbbd7b4cce2b99d791bc3faf541ee6171cf822bda844",
+      "claim": "Actual async TSC temp wrapper used by ManifestLoader."
+    },
+    {
+      "source": "tscFS",
+      "lineFirst": 550,
+      "lineLast": 567,
+      "spanBytes": 708,
+      "spanSHA256": "69fc340c17121a9582e3c2247aaaddc991d00c75d0d2812e16165b09d8cd4d69",
+      "claim": "Home/caches/temp directory implementation."
+    },
+    {
+      "source": "tscTemp",
+      "lineFirst": 55,
+      "lineLast": 60,
+      "spanBytes": 289,
+      "spanSHA256": "3579d94f8e6c6c3e24e5d3a684e8b6600dc8649f708ae7028222ab5c3e1a2eda",
+      "claim": "Selected temp directory must exist."
+    },
+    {
+      "source": "buildSystem",
+      "lineFirst": 273,
+      "lineLast": 280,
+      "spanBytes": 515,
+      "spanSHA256": "b121eb6704272d2e1eef2dd69d6335872d1a166ca0fec75e21e0952732fc67ba",
+      "claim": "SWIFTPM_BUILD_DIR override and tests-variable interaction."
+    },
+    {
+      "source": "clangDriver",
+      "lineFirst": 3920,
+      "lineLast": 3931,
+      "spanBytes": 419,
+      "spanSHA256": "3ff5520d25766d4a22eea677d6c742ef3c5a2b6e08126ed68d378c8a856d122c",
+      "claim": "CLANG_MODULE_CACHE_PATH default."
+    },
+    {
+      "source": "clangDriver",
+      "lineFirst": 3998,
+      "lineLast": 4029,
+      "spanBytes": 1350,
+      "spanSHA256": "0f111189d8b5b9a1376580f1e05659a871dc286a72a77e4248c47434344a7f0e",
+      "claim": "Explicit module-cache path precedes default; diagnostic path exception."
+    },
+    {
+      "source": "llvmPathUnix",
+      "lineFirst": 1463,
+      "lineLast": 1515,
+      "spanBytes": 1438,
+      "spanSHA256": "395a3fd2a10bf75d803d4b34c42ac837b337b1395dd35ef58ac7e2f86b029a38",
+      "claim": "LLVM XDG cache and temp priority."
+    },
+    {
+      "source": "swiftCompilerInvocation",
+      "lineFirst": 2133,
+      "lineLast": 2138,
+      "spanBytes": 244,
+      "spanSHA256": "72fb7d838f78fa85ef9589da073bde03c20ba4f78c298735e062f61424afd464",
+      "claim": "Frontend parses explicit module-cache option."
+    },
+    {
+      "source": "swiftClangImporter",
+      "lineFirst": 755,
+      "lineLast": 765,
+      "spanBytes": 643,
+      "spanSHA256": "45dcc4eb11c23a864af4a17f751e00ef677e4bf29e53a472b702cfd5bde7a31a",
+      "claim": "Swift importer forwards explicit module-cache path to Clang."
+    },
+    {
+      "source": "userToolchain",
+      "lineFirst": 356,
+      "lineLast": 430,
+      "spanBytes": 3621,
+      "spanSHA256": "81c24f5da7746e835586c9853b7cc55d08485f78a921829c706bbe0d0644bd4b",
+      "claim": "Compiler selection and ambient compiler overrides."
+    },
+    {
+      "source": "userToolchain",
+      "lineFirst": 952,
+      "lineLast": 982,
+      "spanBytes": 1468,
+      "spanSHA256": "19a5bd81edf0ab28593f2d34711f306f9da77cded289a580658a88246a843a63",
+      "claim": "Ambient PackageDescription library overrides."
+    },
+    {
+      "source": "spmGitRepository",
+      "lineFirst": 418,
+      "lineLast": 474,
+      "spanBytes": 2895,
+      "spanSHA256": "b4f9374352268f0861d6b4edbfd5391f6a9463f9f5aef69521d354ec8cb88eff",
+      "claim": "GitRepository init and -C command wrapper."
+    },
+    {
+      "source": "spmGitRepository",
+      "lineFirst": 578,
+      "lineLast": 631,
+      "spanBytes": 1640,
+      "spanSHA256": "dc67ae57ea09cc9a023fc548224297ede3fbed5db9d122a4766035feec832e51",
+      "claim": "Exact three metadata operations."
+    },
+    {
+      "source": "tscGit",
+      "lineFirst": 65,
+      "lineLast": 101,
+      "spanBytes": 1401,
+      "spanSHA256": "877ea02d47de815066c9b8364abed513c4cfe416727365c2a705e853e00dca7f",
+      "claim": "Git inherits parent environment plus noninteractive underrides."
+    },
+    {
+      "source": "sandbox",
+      "lineFirst": 51,
+      "lineLast": 72,
+      "spanBytes": 863,
+      "spanSHA256": "0bb291ca0fb7a6b121f3a795a890f078e631ccf6fac063ed87c678db8b89398b",
+      "claim": "Non-macOS sandbox passthrough."
+    },
+    {
+      "source": "dumpCommands",
+      "lineFirst": 149,
+      "lineLast": 176,
+      "spanBytes": 1105,
+      "spanSHA256": "b61b7ae4a72c7936f7ad1417af1bb022575bacc385255eb64a23af28e71df85f",
+      "claim": "Original dump-package operation only loads root manifests."
+    }
+  ],
+  "primarySources": [
+    {
+      "name": "manifestLoader",
+      "repository": "swiftlang/swift-package-manager",
+      "path": "Sources/PackageLoading/ManifestLoader.swift",
+      "ref": "swift-6.3.3-RELEASE",
+      "git": "c3ee04f840efe728956aba2069967fff8957492f",
+      "bytes": 46128,
+      "sha256": "724d54df740d741ad3608a4fbaf3ff7fb6e43a703bcc5a1e3e4d9be80f51be5e",
+      "resolvedReleaseCommit": "5f6969f5b083b4415632114d4897c6f820761a7f",
+      "sourceURL": "https://github.com/swiftlang/swift-package-manager/blob/5f6969f5b083b4415632114d4897c6f820761a7f/Sources/PackageLoading/ManifestLoader.swift"
+    },
+    {
+      "name": "commandState",
+      "repository": "swiftlang/swift-package-manager",
+      "path": "Sources/CoreCommands/SwiftCommandState.swift",
+      "ref": "swift-6.3.3-RELEASE",
+      "git": "f1dcf39157de59404c387219733174d6e0a3e19b",
+      "bytes": 56694,
+      "sha256": "dbae0636d97b6bab32deec6522e822fb48f6927a22888c7d3bd2c0a5c5e2ae96",
+      "resolvedReleaseCommit": "5f6969f5b083b4415632114d4897c6f820761a7f",
+      "sourceURL": "https://github.com/swiftlang/swift-package-manager/blob/5f6969f5b083b4415632114d4897c6f820761a7f/Sources/CoreCommands/SwiftCommandState.swift"
+    },
+    {
+      "name": "fileSystemExt",
+      "repository": "swiftlang/swift-package-manager",
+      "ref": "5f6969f5b083b4415632114d4897c6f820761a7f",
+      "path": "Sources/Basics/FileSystem/FileSystem+Extensions.swift",
+      "git": "5f9674b2ef5e51dbd290297301185a82f07e95f7",
+      "bytes": 27339,
+      "sha256": "4c4aed79941eb0026db6db38ff7fcc9601ad8808e5d4faf2757a098c3fdf2ed6",
+      "resolvedReleaseCommit": "5f6969f5b083b4415632114d4897c6f820761a7f",
+      "sourceURL": "https://github.com/swiftlang/swift-package-manager/blob/5f6969f5b083b4415632114d4897c6f820761a7f/Sources/Basics/FileSystem/FileSystem+Extensions.swift"
+    },
+    {
+      "name": "tscAdapters",
+      "repository": "swiftlang/swift-package-manager",
+      "ref": "5f6969f5b083b4415632114d4897c6f820761a7f",
+      "path": "Sources/Basics/FileSystem/TSCAdapters.swift",
+      "git": "203c359b04ce770b6357597bfc25a60a44eb5e5e",
+      "bytes": 5983,
+      "sha256": "529478115d8237e7a6bdacbc4afbc68bc888bb2ba80fa06f2c4b5276715789cd",
+      "resolvedReleaseCommit": "5f6969f5b083b4415632114d4897c6f820761a7f",
+      "sourceURL": "https://github.com/swiftlang/swift-package-manager/blob/5f6969f5b083b4415632114d4897c6f820761a7f/Sources/Basics/FileSystem/TSCAdapters.swift"
+    },
+    {
+      "name": "dumpCommands",
+      "repository": "swiftlang/swift-package-manager",
+      "ref": "5f6969f5b083b4415632114d4897c6f820761a7f",
+      "path": "Sources/Commands/PackageCommands/DumpCommands.swift",
+      "git": "46c6616da11220bac00839d58066442e5c5d8c78",
+      "bytes": 9195,
+      "sha256": "f6902558ca1162e6aa9371a75275c3e38dc4f74373a19816d50cba6eeb25bec1",
+      "resolvedReleaseCommit": "5f6969f5b083b4415632114d4897c6f820761a7f",
+      "sourceURL": "https://github.com/swiftlang/swift-package-manager/blob/5f6969f5b083b4415632114d4897c6f820761a7f/Sources/Commands/PackageCommands/DumpCommands.swift"
+    },
+    {
+      "name": "workspaceConfig",
+      "repository": "swiftlang/swift-package-manager",
+      "ref": "5f6969f5b083b4415632114d4897c6f820761a7f",
+      "path": "Sources/Workspace/Workspace+Configuration.swift",
+      "git": "d560d4c4f4ab295c671811b0f1cee80a4efe5a6e",
+      "bytes": 37489,
+      "sha256": "5fdfb8a55a47ede323165966ec126180b67ff90b7ac73ce4694cdca51a805c1b",
+      "resolvedReleaseCommit": "5f6969f5b083b4415632114d4897c6f820761a7f",
+      "sourceURL": "https://github.com/swiftlang/swift-package-manager/blob/5f6969f5b083b4415632114d4897c6f820761a7f/Sources/Workspace/Workspace+Configuration.swift"
+    },
+    {
+      "name": "spmOptions",
+      "repository": "swiftlang/swift-package-manager",
+      "path": "Sources/CoreCommands/Options.swift",
+      "ref": "swift-6.3.3-RELEASE",
+      "git": "f9264ee9047503025bf29129987c41f6490da646",
+      "bytes": 31156,
+      "sha256": "880689984d834699fbfc754cd2076fa9911f49f5a0b397c0c809f2db71e755df",
+      "resolvedReleaseCommit": "5f6969f5b083b4415632114d4897c6f820761a7f",
+      "sourceURL": "https://github.com/swiftlang/swift-package-manager/blob/5f6969f5b083b4415632114d4897c6f820761a7f/Sources/CoreCommands/Options.swift"
+    },
+    {
+      "name": "spmWorkspace",
+      "repository": "swiftlang/swift-package-manager",
+      "path": "Sources/Workspace/Workspace.swift",
+      "ref": "swift-6.3.3-RELEASE",
+      "git": "9c50d75417343f3c9f20dbe157f0ccf49da52d89",
+      "bytes": 71917,
+      "sha256": "67ed26cda6fbc5f61f2963ccd1f62862c2eafa042c4e9299bdd3f9c31267fb24",
+      "resolvedReleaseCommit": "5f6969f5b083b4415632114d4897c6f820761a7f",
+      "sourceURL": "https://github.com/swiftlang/swift-package-manager/blob/5f6969f5b083b4415632114d4897c6f820761a7f/Sources/Workspace/Workspace.swift"
+    },
+    {
+      "name": "spmGitRepository",
+      "repository": "swiftlang/swift-package-manager",
+      "path": "Sources/SourceControl/GitRepository.swift",
+      "ref": "swift-6.3.3-RELEASE",
+      "git": "33674c623fdc816dad0b58e559bb15ae67124422",
+      "bytes": 50947,
+      "sha256": "b23fcb04df694e3d52d10894ea04280c4ae27e6ade6bd5b4d3fe16ff66c645e1",
+      "resolvedReleaseCommit": "5f6969f5b083b4415632114d4897c6f820761a7f",
+      "sourceURL": "https://github.com/swiftlang/swift-package-manager/blob/5f6969f5b083b4415632114d4897c6f820761a7f/Sources/SourceControl/GitRepository.swift"
+    },
+    {
+      "name": "buildSystem",
+      "repository": "swiftlang/swift-package-manager",
+      "path": "Sources/SPMBuildCore/BuildSystem/BuildSystem.swift",
+      "ref": "swift-6.3.3-RELEASE",
+      "git": "13836190cbe0d000324d83211b1d7ad9dd558f62",
+      "bytes": 10693,
+      "sha256": "c358553fe4b0cb7fbfa832b3e794d88a1f11a1619b61cf34500ff202b3a8e529",
+      "resolvedReleaseCommit": "5f6969f5b083b4415632114d4897c6f820761a7f",
+      "sourceURL": "https://github.com/swiftlang/swift-package-manager/blob/5f6969f5b083b4415632114d4897c6f820761a7f/Sources/SPMBuildCore/BuildSystem/BuildSystem.swift"
+    },
+    {
+      "name": "spmEnvironmentKey",
+      "repository": "swiftlang/swift-package-manager",
+      "path": "Sources/Basics/Environment/EnvironmentKey.swift",
+      "ref": "swift-6.3.3-RELEASE",
+      "git": "a928947a5f68fd194c805364dcc5c225d0e3cb77",
+      "bytes": 3627,
+      "sha256": "0efff0d6ef3c65f777c9215c62eaf2adae78d6f6fec8f95505eef39e38ae120f",
+      "resolvedReleaseCommit": "5f6969f5b083b4415632114d4897c6f820761a7f",
+      "sourceURL": "https://github.com/swiftlang/swift-package-manager/blob/5f6969f5b083b4415632114d4897c6f820761a7f/Sources/Basics/Environment/EnvironmentKey.swift"
+    },
+    {
+      "name": "userToolchain",
+      "repository": "swiftlang/swift-package-manager",
+      "path": "Sources/PackageModel/UserToolchain.swift",
+      "ref": "swift-6.3.3-RELEASE",
+      "git": "4bb37aa6965a549e6a44c48b2b676f05c88db9d1",
+      "bytes": 53586,
+      "sha256": "f5c5c63778677d7b35a549e3b5dc83fd1cd65c4eac38296f4d5f8c7a91b33e9e",
+      "resolvedReleaseCommit": "5f6969f5b083b4415632114d4897c6f820761a7f",
+      "sourceURL": "https://github.com/swiftlang/swift-package-manager/blob/5f6969f5b083b4415632114d4897c6f820761a7f/Sources/PackageModel/UserToolchain.swift"
+    },
+    {
+      "name": "tscFS",
+      "repository": "swiftlang/swift-tools-support-core",
+      "path": "Sources/TSCBasic/FileSystem.swift",
+      "ref": "swift-6.3.3-RELEASE",
+      "git": "1ee457bc65cda7fac10ecdbce2f61fa86bb00262",
+      "bytes": 56565,
+      "sha256": "3eb9e5ba34409412255cb0a4b3f82d5f8185b7dcee9e2bd93462001a066f49ef",
+      "resolvedReleaseCommit": "44be92e627f754f593ca99f1b0c982e389e9bb20",
+      "sourceURL": "https://github.com/swiftlang/swift-tools-support-core/blob/44be92e627f754f593ca99f1b0c982e389e9bb20/Sources/TSCBasic/FileSystem.swift"
+    },
+    {
+      "name": "tscTemp",
+      "repository": "swiftlang/swift-tools-support-core",
+      "path": "Sources/TSCBasic/TemporaryFile.swift",
+      "ref": "swift-6.3.3-RELEASE",
+      "git": "feb4b68036e6b5ccbd17670b0007961cff4d2052",
+      "bytes": 19757,
+      "sha256": "7de4122ac67ca301fbd7abdfa4f8899e6a03d8d7fab6d79c6280838b25bc0955",
+      "resolvedReleaseCommit": "44be92e627f754f593ca99f1b0c982e389e9bb20",
+      "sourceURL": "https://github.com/swiftlang/swift-tools-support-core/blob/44be92e627f754f593ca99f1b0c982e389e9bb20/Sources/TSCBasic/TemporaryFile.swift"
+    },
+    {
+      "name": "foundationXdg",
+      "repository": "swiftlang/swift-foundation",
+      "path": "Sources/FoundationEssentials/FileManager/SearchPaths/FileManager+XDGSearchPaths.swift",
+      "ref": "swift-6.3.3-RELEASE",
+      "git": "cde98aa2d5a3af396e33a22e8c583cd6d8dd65ef",
+      "bytes": 9393,
+      "sha256": "ba4c0a638f21370cce178e376ecd259ac6e85a1032265bf88faed3158fde9576",
+      "resolvedReleaseCommit": "dbacc67779dc0a41ddc9493acbaa332d76c9fb03",
+      "sourceURL": "https://github.com/swiftlang/swift-foundation/blob/dbacc67779dc0a41ddc9493acbaa332d76c9fb03/Sources/FoundationEssentials/FileManager/SearchPaths/FileManager+XDGSearchPaths.swift"
+    },
+    {
+      "name": "clangDriver",
+      "repository": "swiftlang/llvm-project",
+      "path": "clang/lib/Driver/ToolChains/Clang.cpp",
+      "ref": "swift-6.3.3-RELEASE",
+      "git": "0eac0bb8d205341b5f3081c66fc48fc851e07898",
+      "bytes": 391439,
+      "sha256": "ced59b4c064ede67ac63fbaf1a07a499f22c55f394b8e8cd726139b499a15a0e",
+      "resolvedReleaseCommit": "82cdc19fa54d566969527b56f587ea8ea30bef51",
+      "sourceURL": "https://github.com/swiftlang/llvm-project/blob/82cdc19fa54d566969527b56f587ea8ea30bef51/clang/lib/Driver/ToolChains/Clang.cpp"
+    },
+    {
+      "name": "llvmPathUnix",
+      "repository": "swiftlang/llvm-project",
+      "path": "llvm/lib/Support/Unix/Path.inc",
+      "ref": "swift-6.3.3-RELEASE",
+      "git": "362eec5ebee8fb361be2d171723dbd2d4518527a",
+      "bytes": 49140,
+      "sha256": "006d3816227f9f191e2d1a1f55725e42db922ff65e2b129aaaaba93d11cbbab1",
+      "resolvedReleaseCommit": "82cdc19fa54d566969527b56f587ea8ea30bef51",
+      "sourceURL": "https://github.com/swiftlang/llvm-project/blob/82cdc19fa54d566969527b56f587ea8ea30bef51/llvm/lib/Support/Unix/Path.inc"
+    },
+    {
+      "name": "swiftCompilerInvocation",
+      "repository": "swiftlang/swift",
+      "path": "lib/Frontend/CompilerInvocation.cpp",
+      "ref": "swift-6.3.3-RELEASE",
+      "git": "6a0e447df0dfd01f662956ef98f5d7f57b5d4baf",
+      "bytes": 179387,
+      "sha256": "afc9e9028054255942c98408dd876b224db9aadca7ca724bcaae23e9451be28f",
+      "resolvedReleaseCommit": "064859e41d68596f486c5d724401cb370f260409",
+      "sourceURL": "https://github.com/swiftlang/swift/blob/064859e41d68596f486c5d724401cb370f260409/lib/Frontend/CompilerInvocation.cpp"
+    },
+    {
+      "name": "swiftClangImporter",
+      "repository": "swiftlang/swift",
+      "path": "lib/ClangImporter/ClangImporter.cpp",
+      "ref": "swift-6.3.3-RELEASE",
+      "git": "3c0e8abf3e7c60cdad6910fa88cbf1f1b95c2d0a",
+      "bytes": 354697,
+      "sha256": "7038e2dc4518c6a60ee3e2cee0a463a31d0c028674889c9c3ae37dfe34a772cf",
+      "resolvedReleaseCommit": "064859e41d68596f486c5d724401cb370f260409",
+      "sourceURL": "https://github.com/swiftlang/swift/blob/064859e41d68596f486c5d724401cb370f260409/lib/ClangImporter/ClangImporter.cpp"
+    },
+    {
+      "name": "tscGit",
+      "repository": "swiftlang/swift-tools-support-core",
+      "path": "Sources/TSCUtility/Git.swift",
+      "ref": "swift-6.3.3-RELEASE",
+      "git": "176e5a54efb459f69721a9771761ea926025b010",
+      "bytes": 3814,
+      "sha256": "080a80798b918ebce83023b2dd97cb93fc3b288f20fd0c40e597ca5558d5bdaa",
+      "resolvedReleaseCommit": "44be92e627f754f593ca99f1b0c982e389e9bb20",
+      "sourceURL": "https://github.com/swiftlang/swift-tools-support-core/blob/44be92e627f754f593ca99f1b0c982e389e9bb20/Sources/TSCUtility/Git.swift"
+    },
+    {
+      "name": "sandbox",
+      "repository": "swiftlang/swift-package-manager",
+      "path": "Sources/Basics/Sandbox.swift",
+      "ref": "swift-6.3.3-RELEASE",
+      "git": "f24636cac13d61b3b550ee45f5d668c5c7460d23",
+      "bytes": 11027,
+      "sha256": "55f37d0388b5412cfe5bb1be6e3b90f5bab7d746963e42f1c14cb4792111f80d",
+      "resolvedReleaseCommit": "5f6969f5b083b4415632114d4897c6f820761a7f",
+      "sourceURL": "https://github.com/swiftlang/swift-package-manager/blob/5f6969f5b083b4415632114d4897c6f820761a7f/Sources/Basics/Sandbox.swift"
+    }
+  ],
+  "observations": {
+    "hostCalls": 0,
+    "compilerInvocations": 0,
+    "packageManifestEvaluations": 0,
+    "sourceEdits": 0,
+    "toolchainCopies": 0,
+    "homeChanges": 0,
+    "configWrites": 0,
+    "gitTreeOrRefActions": 0,
+    "installerPostimages": 0
+  },
+  "actualQualificationPending": {
+    "rootOwnedNamespace": null,
+    "selectedSwiftExecutableIdentity": null,
+    "dynamicRuntimeQualification": null,
+    "effectiveNonSecretEnvironment": null,
+    "optionalNetrcPresenceReadBoundaryAccepted": null,
+    "ancestorGitBoundary": null,
+    "admission": null,
+    "manifestGeneration": null,
+    "manifestCheck": null,
+    "cacheAndTempPostflight": null
+  },
+  "verdict": "Root can keep the original literal command and source producer while applying the six supported path controls. This closes the identified built-in write paths subject to fresh canonical owned directories and no competing overrides. It does not erase the optional user-netrc read, Git metadata behavior, or Linux lack of a SwiftPM sandbox. Those boundaries must be accepted/qualified by the original execution owner; missing physical/admission facts remain unknown.",
+  "externalManifestCorroboration": {
+    "source": "Message from /root/miniapps_share while this receipt was preparing; separate current manifest source qualification, not re-read here.",
+    "currentManifestCount": 26,
+    "currentManifestBytes": 63229,
+    "findings": [
+      "Only explicit manifest environment key is TORAH_INSPECTOR_KIT_PATH in top-level HanlinTorahTools; original generator removes it for top-level subprocesses.",
+      "Five retained nested manifests contain no explicit environment lookup.",
+      "Three manifests use Context.packageDirectory for declared include/framework strings.",
+      "No explicit Process/network/file-content I/O, plugins or custom execution was identified by Share's complete 26-body review."
+    ],
+    "boundary": "This attribution does not make SwiftPM's built-in runtime/cache behavior disappear, and does not claim a host/compiler execution."
+  }
+}

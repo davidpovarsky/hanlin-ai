@@ -1,0 +1,1168 @@
+{
+  "schema": "hanlin.openui.actual-installed-distribution-qualification.v1",
+  "status": "ACTUAL_ORIGINAL_DISTRIBUTION_QUALIFIED_FOR_ROOT_ORIGINAL_BUILD_BUILD_AND_TESTS_NOT_RUN",
+  "repository": "davidpovarsky/hanlin-ai",
+  "reviewer": "/root/presentation_sdk",
+  "authority": {
+    "parentRootAuthorizedInspection": true,
+    "uid": 999,
+    "sudo": false,
+    "ownedRoot": "/mnt/development/projects/worktrees/hanlin-openui-original65-uid999-3be487f3-01",
+    "sourceCommit": "0c7e2eaef37f6e3e675a5fc0a8ae063812433885",
+    "sourceTree": "1204ff24d1e8c0cb53932a64358f2c466e92b22b",
+    "sourceRoot": "/mnt/development/projects/worktrees/hanlin-openui-original65-uid999-3be487f3-01/source",
+    "source32Map": {
+      "bytes": 17055,
+      "sha256": "0357c9b84f806dabc854cb28cddd706fcd75170e314b0bc9a212fd534e666861",
+      "gitBlob": "c17c22fc22f2ebce53a023cf9d5f3403f05ee54a"
+    },
+    "acceptancePlan": {
+      "bytes": 43835,
+      "sha256": "feb25eba7880fd5500060f65cf3042e149f0fcafc07a1bfbe426ee4b62e4f8ab",
+      "gitBlob": "e539b82fc7a4d98231fedac68ffc26bddd36c5a0"
+    }
+  },
+  "packet": {
+    "readers": {
+      "bytes": 24114,
+      "sha256": "6becae9d577b2d93690c90cd9352f376a84439e430145c205ecaa5b4ff2676d3",
+      "gitBlob": "c1062acbcda969d01bacac09385fd129990caac5"
+    },
+    "providers": {
+      "bytes": 189725,
+      "sha256": "d9c59bec053518192d208a21b496786716bec7dc5e68f644fb440ed86be2378a",
+      "gitBlob": "b4156e5059402af8d7a0d05a52a904c77f1805c4"
+    },
+    "rawProviderStatus": "All five exact tool providers are included unchanged, including initial read failure; no package/producer code was executed by these readers."
+  },
+  "actualInstall": {
+    "receipt": {
+      "bytes": 33913,
+      "sha256": "d55cf976c574a443399cb0ed046e97396e067cce39717d7e138385fa50ca898f",
+      "gitBlob": "aaa5b36e3d3d554e4c7ffb81be4593b3c1c11e8f"
+    },
+    "log": {
+      "bytes": 421,
+      "sha256": "4e50ce568dd39c1aa6174c8204fbabbad9b7fcf5d09e8156e1f85e7eb0dc93ea",
+      "gitBlob": "4620f2b55ca7e5d7f0cf57de7af46509347c5f35"
+    },
+    "independentReturn": {
+      "bytes": 1508,
+      "sha256": "dc19eb433eb74a88da16a49b11d34103553db9d85e9789e295bc594c89233359",
+      "gitBlob": "1da06871d297f2632f69766ed84c80d07d4610e5"
+    },
+    "argv": [
+      "/usr/local/bin/npm",
+      "ci",
+      "--no-audit",
+      "--no-fund"
+    ],
+    "returncode": 0,
+    "elapsedSeconds": 20.46085378099815,
+    "status": "ORIGINAL_NPM_CI_PASS_DISTRIBUTION_AND_BUILD_QUALIFICATION_PENDING",
+    "exact32BeforeAndAfterMatchesMaterialization": true,
+    "configurationPreserved": true,
+    "finalFamilySamples": [
+      {
+        "at": "2026-12-13T07:11:57.366753+00:00",
+        "members": [],
+        "phase": "POST_COMMAND_OR_ABORT_CLEANUP"
+      },
+      {
+        "at": "2026-12-13T07:11:57.570615+00:00",
+        "members": [],
+        "phase": "POST_COMMAND_OR_ABORT_CLEANUP"
+      }
+    ],
+    "controller": {
+      "pgid": 538197,
+      "pid": 538197,
+      "ppid": 512,
+      "pythonOptimize": 0,
+      "pythonVersion": "3.12.3 (main, Nov 25 2026, 18:13:16) [GCC 13.3.0]",
+      "rssBytes": 21467136,
+      "sid": 538197,
+      "startTicks": 3524275,
+      "state": "R",
+      "subreaper": true
+    },
+    "ownLockReleased": true,
+    "lockDescriptorClosed": true,
+    "maxSampledFamilyRSSBytes": 415531008,
+    "childrenMaximumRSSKiB": 408224,
+    "allocatedBytesBeforeReceipt": 316432384,
+    "returnJoin": true,
+    "independentOwnscopeReturn": "PASS",
+    "independentSamples": [
+      {
+        "at": "2026-12-13T07:14:56.591249+00:00",
+        "errors": [],
+        "knownGroupHits": [],
+        "knownIdentityHits": [],
+        "lockFree": true,
+        "namespaceOrControllerMatches": [],
+        "uid999ProcessesObserved": 4
+      },
+      {
+        "at": "2026-12-13T07:14:56.844112+00:00",
+        "errors": [],
+        "knownGroupHits": [],
+        "knownIdentityHits": [],
+        "lockFree": true,
+        "namespaceOrControllerMatches": [],
+        "uid999ProcessesObserved": 4
+      }
+    ],
+    "noGlobalIdleClaim": true
+  },
+  "actualPackageQualification": {
+    "selectedTools": [
+      {
+        "argv": [
+          "/usr/local/bin/node",
+          "--version"
+        ],
+        "returncode": 0,
+        "stderr": "",
+        "stdout": "v24.22.0\n"
+      },
+      {
+        "argv": [
+          "/usr/local/bin/npm",
+          "--version"
+        ],
+        "returncode": 0,
+        "stderr": "",
+        "stdout": "11.19.1\n"
+      },
+      {
+        "argv": [
+          "/usr/local/bin/node",
+          "-p",
+          "JSON.stringify({node:process.versions.node,platform:process.platform,arch:process.arch})"
+        ],
+        "returncode": 0,
+        "stderr": "",
+        "stdout": "{\"node\":\"24.22.0\",\"platform\":\"linux\",\"arch\":\"x64\"}\n"
+      }
+    ],
+    "versionsExactToOriginalPackageAndLock": true,
+    "packageRows": [
+      {
+        "digest": {
+          "bytes": 2324,
+          "git": "b0cf1146616bbfba23eaf1178e389f07cbaf2be4",
+          "sha256": "345d19735bad255190c538c3847faa3e783f13ad35c53076e773b1e1058aea49"
+        },
+        "identity": {
+          "allocatedBytes": 4096,
+          "ctime_ns": "1797145902594564732",
+          "dev": 2049,
+          "gid": 1003,
+          "inode": 4519173,
+          "mode": "0o664",
+          "mtime_ns": "1797145902594564732",
+          "nlink": 1,
+          "size": 2324,
+          "uid": 999
+        },
+        "package": {
+          "main": "dist/index.cjs",
+          "module": "dist/index.mjs",
+          "name": "@openuidev/lang-core",
+          "scripts": {
+            "build": "tsdown",
+            "check:attw": "attw --pack .",
+            "check:publint": "publint",
+            "ci": "pnpm run lint:check && pnpm run format:check && pnpm run test && tsc -p tsconfig.test.json --noEmit",
+            "format:check": "prettier --check ./src",
+            "format:fix": "prettier --write ./src",
+            "lint:check": "eslint ./src",
+            "lint:fix": "eslint ./src --fix",
+            "postinstall": "node ./postinstall.cjs",
+            "test": "vitest run",
+            "typecheck": "tsc --noEmit",
+            "watch": "tsdown --watch"
+          },
+          "version": "1.1.1"
+        },
+        "path": "node_modules/@openuidev/lang-core/package.json",
+        "pathIsSymlink": false,
+        "resolved": "/mnt/development/projects/worktrees/hanlin-openui-original65-uid999-3be487f3-01/source/Scripts/OpenUI/node_modules/@openuidev/lang-core/package.json",
+        "selectedOptionalDependency": null
+      },
+      {
+        "digest": {
+          "bytes": 3013,
+          "git": "ff0b9da92dfd4fdfaa134d14bc14f65d1ca281b2",
+          "sha256": "c601a56686e8dc3ebdfab1a98a8bf7d373ec70f0e8170e2a0b14e05a28068e8f"
+        },
+        "identity": {
+          "allocatedBytes": 4096,
+          "ctime_ns": "1797145902462553571",
+          "dev": 2049,
+          "gid": 1003,
+          "inode": 4518867,
+          "mode": "0o664",
+          "mtime_ns": "1797145902462553571",
+          "nlink": 1,
+          "size": 3013,
+          "uid": 999
+        },
+        "package": {
+          "main": "dist/index.cjs",
+          "module": "dist/index.mjs",
+          "name": "@openuidev/react-lang",
+          "scripts": {
+            "build": "tsdown",
+            "check:attw": "attw --pack .",
+            "check:publint": "publint",
+            "ci": "pnpm run lint:check && pnpm run format:check && pnpm run test && tsc -p tsconfig.test.json --noEmit && tsc -p tsconfig.native.json --noEmit",
+            "format:check": "prettier --check ./src",
+            "format:fix": "prettier --write ./src",
+            "lint:check": "eslint ./src",
+            "lint:fix": "eslint ./src --fix",
+            "test": "vitest run --passWithNoTests",
+            "typecheck": "tsc --noEmit && tsc -p tsconfig.native.json --noEmit",
+            "watch": "tsdown --watch"
+          },
+          "version": "1.1.1"
+        },
+        "path": "node_modules/@openuidev/react-lang/package.json",
+        "pathIsSymlink": false,
+        "resolved": "/mnt/development/projects/worktrees/hanlin-openui-original65-uid999-3be487f3-01/source/Scripts/OpenUI/node_modules/@openuidev/react-lang/package.json",
+        "selectedOptionalDependency": null
+      },
+      {
+        "digest": {
+          "bytes": 7842,
+          "git": "ca91734fd993fddda273bf7049c88e719f2387e0",
+          "sha256": "2c243c08ccdfeccab5fa89d2cafcf809e892ff3eaa2b509cac9d08084209fa18"
+        },
+        "identity": {
+          "allocatedBytes": 8192,
+          "ctime_ns": "1797145909353136153",
+          "dev": 2049,
+          "gid": 1003,
+          "inode": 4585776,
+          "mode": "0o664",
+          "mtime_ns": "1797145909353136153",
+          "nlink": 1,
+          "size": 7842,
+          "uid": 999
+        },
+        "package": {
+          "main": "dist/index.cjs",
+          "module": "dist/index.mjs",
+          "name": "@openuidev/react-ui",
+          "scripts": {
+            "build": "rimraf dist && pnpm generate:css-utils && pnpm build:scss && pnpm build:tsc && pnpm build:cjs && pnpm run copy-css && pnpm run check:css",
+            "build:cjs": "tsdown",
+            "build:scss": "sass src:dist --style compressed --no-source-map",
+            "build:storybook": "storybook build -o ../../../docs/static/ui",
+            "build:tsc": "tsc -p tsconfig.build.json || node -e \"process.exit(0)\"",
+            "check:attw": "attw --pack . --ignore-rules no-resolution",
+            "check:css": "node check-css-artifacts.js",
+            "check:publint": "publint",
+            "ci": "pnpm run lint:check && pnpm run format:check && pnpm run test",
+            "copy-css": "node cp-css.js",
+            "format:check": "prettier --check ./src",
+            "format:fix": "prettier --write ./src",
+            "generate-scss-index": "node src/scripts/scss-import.js",
+            "generate:css-utils": "tsx src/scripts/generate-css-utils.ts",
+            "lint:check": "eslint ./src",
+            "lint:fix": "eslint ./src --fix",
+            "storybook": "storybook dev -p 6006",
+            "test": "vitest run",
+            "typecheck": "tsc --noEmit",
+            "watch": "concurrently \"pnpm run build --watch\" \"pnpm run build:tsc --watch\" \"pnpm run build:scss --watch\""
+          },
+          "version": "0.18.9"
+        },
+        "path": "node_modules/@openuidev/react-ui/package.json",
+        "pathIsSymlink": false,
+        "resolved": "/mnt/development/projects/worktrees/hanlin-openui-original65-uid999-3be487f3-01/source/Scripts/OpenUI/node_modules/@openuidev/react-ui/package.json",
+        "selectedOptionalDependency": null
+      },
+      {
+        "digest": {
+          "bytes": 2272,
+          "git": "29ae86aebd8ffcb790b7d166d39e022d48ecf80d",
+          "sha256": "bd0c78bc00737781b6d2d17edca7cb1675bcf2581a504ca4a15916bf115fd935"
+        },
+        "identity": {
+          "allocatedBytes": 4096,
+          "ctime_ns": "1797145902410549174",
+          "dev": 2049,
+          "gid": 1003,
+          "inode": 4518743,
+          "mode": "0o664",
+          "mtime_ns": "1797145902410549174",
+          "nlink": 1,
+          "size": 2272,
+          "uid": 999
+        },
+        "package": {
+          "main": "dist/index.cjs",
+          "module": "dist/index.mjs",
+          "name": "@openuidev/react-headless",
+          "scripts": {
+            "build": "tsdown",
+            "check:attw": "attw --pack .",
+            "check:publint": "publint",
+            "ci": "pnpm run lint:check && pnpm run format:check",
+            "format:check": "prettier --check ./src",
+            "format:fix": "prettier --write ./src",
+            "lint:check": "eslint ./src",
+            "lint:fix": "eslint ./src --fix",
+            "test": "vitest run",
+            "typecheck": "tsc --noEmit"
+          },
+          "version": "0.18.9"
+        },
+        "path": "node_modules/@openuidev/react-headless/package.json",
+        "pathIsSymlink": false,
+        "resolved": "/mnt/development/projects/worktrees/hanlin-openui-original65-uid999-3be487f3-01/source/Scripts/OpenUI/node_modules/@openuidev/react-headless/package.json",
+        "selectedOptionalDependency": null
+      },
+      {
+        "digest": {
+          "bytes": 1242,
+          "git": "1dd8e0b5c6eba02463e0d6a275c125e23fe21aea",
+          "sha256": "9cc9c3de5441a2eea7f41f52f3f2a15a4fc51f90c0b72741f0d7638643a85e67"
+        },
+        "identity": {
+          "allocatedBytes": 4096,
+          "ctime_ns": "1797145902711574625",
+          "dev": 2049,
+          "gid": 1003,
+          "inode": 4519533,
+          "mode": "0o664",
+          "mtime_ns": "1797145902711574625",
+          "nlink": 1,
+          "size": 1242,
+          "uid": 999
+        },
+        "package": {
+          "engines": {
+            "node": ">=0.10.0"
+          },
+          "main": "index.js",
+          "name": "react",
+          "version": "19.3.1"
+        },
+        "path": "node_modules/react/package.json",
+        "pathIsSymlink": false,
+        "resolved": "/mnt/development/projects/worktrees/hanlin-openui-original65-uid999-3be487f3-01/source/Scripts/OpenUI/node_modules/react/package.json",
+        "selectedOptionalDependency": null
+      },
+      {
+        "digest": {
+          "bytes": 3054,
+          "git": "754f91f61b0bc8d77111cd5a9dd51522b176147d",
+          "sha256": "89d54f11575c9b0f7819962d9d72a31970dfb4d103f07e8b1d1b37e6d1fc3258"
+        },
+        "identity": {
+          "allocatedBytes": 4096,
+          "ctime_ns": "1797145904333711773",
+          "dev": 2049,
+          "gid": 1003,
+          "inode": 4542236,
+          "mode": "0o664",
+          "mtime_ns": "1797145904333711773",
+          "nlink": 1,
+          "size": 3054,
+          "uid": 999
+        },
+        "package": {
+          "main": "index.js",
+          "name": "react-dom",
+          "version": "19.3.1"
+        },
+        "path": "node_modules/react-dom/package.json",
+        "pathIsSymlink": false,
+        "resolved": "/mnt/development/projects/worktrees/hanlin-openui-original65-uid999-3be487f3-01/source/Scripts/OpenUI/node_modules/react-dom/package.json",
+        "selectedOptionalDependency": null
+      },
+      {
+        "digest": {
+          "bytes": 5499,
+          "git": "0c122e087b3b6c5c59c80cc0c3ae23bc0bf248af",
+          "sha256": "3be250433bb3c42b82b9a8a67654fca222d3e370f703204c69b4dfa4f6c74de6"
+        },
+        "identity": {
+          "allocatedBytes": 8192,
+          "ctime_ns": "1797145903220617664",
+          "dev": 2049,
+          "gid": 1003,
+          "inode": 4524321,
+          "mode": "0o664",
+          "mtime_ns": "1797145903220617664",
+          "nlink": 1,
+          "size": 5499,
+          "uid": 999
+        },
+        "package": {
+          "engines": {
+            "node": ">=12.7.0"
+          },
+          "main": "./index.js",
+          "name": "zustand",
+          "version": "4.5.7"
+        },
+        "path": "node_modules/zustand/package.json",
+        "pathIsSymlink": false,
+        "resolved": "/mnt/development/projects/worktrees/hanlin-openui-original65-uid999-3be487f3-01/source/Scripts/OpenUI/node_modules/zustand/package.json",
+        "selectedOptionalDependency": null
+      },
+      {
+        "digest": {
+          "bytes": 4142,
+          "git": "5ba776c0d5bdf1487da2f26af302a1ab7e1e40ce",
+          "sha256": "c2d190d9ee4e0bdb60332aaa2130a6a98d65ddb903fe1d29248b15de57832c45"
+        },
+        "identity": {
+          "allocatedBytes": 8192,
+          "ctime_ns": "1797145905870841734",
+          "dev": 2049,
+          "gid": 1003,
+          "inode": 4564666,
+          "mode": "0o664",
+          "mtime_ns": "1797145905870841734",
+          "nlink": 1,
+          "size": 4142,
+          "uid": 999
+        },
+        "package": {
+          "main": "./index.cjs",
+          "module": "./index.js",
+          "name": "zod",
+          "scripts": {
+            "build": "nub exec --node zshy --project tsconfig.build.json",
+            "clean": "git clean -xdf . -e node_modules",
+            "postbuild": "nub ../../scripts/write-stub-package-jsons.ts && nub exec --node biome check --write .",
+            "prepublishOnly": "nub ../../scripts/check-versions.ts",
+            "test": "nub exec --node vitest run",
+            "test:watch": "nub exec --node vitest"
+          },
+          "version": "4.6.7"
+        },
+        "path": "node_modules/zod/package.json",
+        "pathIsSymlink": false,
+        "resolved": "/mnt/development/projects/worktrees/hanlin-openui-original65-uid999-3be487f3-01/source/Scripts/OpenUI/node_modules/zod/package.json",
+        "selectedOptionalDependency": null
+      },
+      {
+        "digest": {
+          "bytes": 3980,
+          "git": "7e54c6fc979b490baba9937b3893d1390473dde2",
+          "sha256": "9d0bc453f4e791553c4cc2298ba023b409241fd9801e494741666eb0f6051490"
+        },
+        "identity": {
+          "allocatedBytes": 4096,
+          "ctime_ns": "1797145901959511040",
+          "dev": 2049,
+          "gid": 1003,
+          "inode": 4517572,
+          "mode": "0o664",
+          "mtime_ns": "1797145901959511040",
+          "nlink": 1,
+          "size": 3980,
+          "uid": 999
+        },
+        "package": {
+          "bin": {
+            "esbuild": "bin/esbuild"
+          },
+          "engines": {
+            "node": ">=18"
+          },
+          "main": "lib/main.js",
+          "name": "esbuild",
+          "scripts": {
+            "postinstall": "node install.js"
+          },
+          "version": "0.28.2"
+        },
+        "path": "node_modules/esbuild/package.json",
+        "pathIsSymlink": false,
+        "resolved": "/mnt/development/projects/worktrees/hanlin-openui-original65-uid999-3be487f3-01/source/Scripts/OpenUI/node_modules/esbuild/package.json",
+        "selectedOptionalDependency": "0.28.2"
+      },
+      {
+        "digest": {
+          "bytes": 372,
+          "git": "0822e6ea729a778077d7a9f4a845c65331759d99",
+          "sha256": "a3924c1835c7849adeb3d82ac24525da0d4190607b60d05265dc6746bde2ddb8"
+        },
+        "identity": {
+          "allocatedBytes": 4096,
+          "ctime_ns": "1797145904678740944",
+          "dev": 2049,
+          "gid": 1003,
+          "inode": 4546563,
+          "mode": "0o664",
+          "mtime_ns": "1797145904678740944",
+          "nlink": 1,
+          "size": 372,
+          "uid": 999
+        },
+        "package": {
+          "cpu": [
+            "x64"
+          ],
+          "engines": {
+            "node": ">=18"
+          },
+          "name": "@esbuild/linux-x64",
+          "os": [
+            "linux"
+          ],
+          "version": "0.28.2"
+        },
+        "path": "node_modules/@esbuild/linux-x64/package.json",
+        "pathIsSymlink": false,
+        "resolved": "/mnt/development/projects/worktrees/hanlin-openui-original65-uid999-3be487f3-01/source/Scripts/OpenUI/node_modules/@esbuild/linux-x64/package.json",
+        "selectedOptionalDependency": null
+      }
+    ],
+    "modules": [
+      {
+        "digest": {
+          "bytes": 186597,
+          "git": "d862b069e560a631e8ff932a3afd51c65cdf4ea6",
+          "sha256": "94540fddf2d5ad8b71dcb6d7f265a96032c823ed118110506ea9d7144cd421d1"
+        },
+        "expectedSHA256": "94540fddf2d5ad8b71dcb6d7f265a96032c823ed118110506ea9d7144cd421d1",
+        "identity": {
+          "allocatedBytes": 188416,
+          "ctime_ns": "1797145903220617664",
+          "dev": 2049,
+          "gid": 1003,
+          "inode": 4523048,
+          "mode": "0o664",
+          "mtime_ns": "1797145903220617664",
+          "nlink": 1,
+          "size": 186597,
+          "uid": 999
+        },
+        "moduleHashMatches": true,
+        "originalAnchorCounts": [
+          {
+            "count": 1,
+            "literal": "async function executeFetch(cacheKey, statementId) {"
+          },
+          {
+            "count": 1,
+            "literal": "const data = await toolProvider.callTool(toolName, args ?? {});"
+          },
+          {
+            "count": 1,
+            "literal": "function invalidate(statementIds) {"
+          },
+          {
+            "count": 1,
+            "literal": "else executeFetch(q.cacheKey, sid);"
+          },
+          {
+            "count": 1,
+            "literal": "const data = await toolProvider.callTool(m.toolName, evaluatedArgs);"
+          }
+        ],
+        "path": "node_modules/@openuidev/lang-core/dist/index.mjs",
+        "pathIsSymlink": false,
+        "resolved": "/mnt/development/projects/worktrees/hanlin-openui-original65-uid999-3be487f3-01/source/Scripts/OpenUI/node_modules/@openuidev/lang-core/dist/index.mjs"
+      },
+      {
+        "digest": {
+          "bytes": 47201,
+          "git": "ab6f93c7cc4e60bd949ef455107b902691ec7eab",
+          "sha256": "1f4ef65cc887d1367bfa8b910a4566385e85b811ab7061d7a3c519bddedf4f0f"
+        },
+        "expectedSHA256": "1f4ef65cc887d1367bfa8b910a4566385e85b811ab7061d7a3c519bddedf4f0f",
+        "identity": {
+          "allocatedBytes": 49152,
+          "ctime_ns": "1797145902898590437",
+          "dev": 2049,
+          "gid": 1003,
+          "inode": 4519892,
+          "mode": "0o664",
+          "mtime_ns": "1797145902898590437",
+          "nlink": 1,
+          "size": 47201,
+          "uid": 999
+        },
+        "moduleHashMatches": true,
+        "originalAnchorCounts": [
+          {
+            "count": 1,
+            "literal": "const stableToolProvider = useRef({ async callTool(toolName, args) {"
+          },
+          {
+            "count": 1,
+            "literal": "arguments: args\n\t\t}));"
+          },
+          {
+            "count": 1,
+            "literal": "queryManager.invalidate(queryErrors.map((error) => error.statementId));"
+          }
+        ],
+        "path": "node_modules/@openuidev/react-lang/dist/index.mjs",
+        "pathIsSymlink": false,
+        "resolved": "/mnt/development/projects/worktrees/hanlin-openui-original65-uid999-3be487f3-01/source/Scripts/OpenUI/node_modules/@openuidev/react-lang/dist/index.mjs"
+      }
+    ],
+    "maps": [
+      {
+        "digest": {
+          "bytes": 438207,
+          "git": "03299d5c061d2db45c30eeac9c0e695f7a6af8cb",
+          "sha256": "38c19e399810f3e22681a781dd4b1628cbb7cb3e427b77b8208d304a1d21b724"
+        },
+        "expectedSHA256": "38c19e399810f3e22681a781dd4b1628cbb7cb3e427b77b8208d304a1d21b724",
+        "identity": {
+          "allocatedBytes": 438272,
+          "ctime_ns": "1797145903086606333",
+          "dev": 2049,
+          "gid": 1003,
+          "inode": 4520131,
+          "mode": "0o664",
+          "mtime_ns": "1797145903086606333",
+          "nlink": 1,
+          "size": 438207,
+          "uid": 999
+        },
+        "mapHashMatches": true,
+        "path": "node_modules/@openuidev/lang-core/dist/index.mjs.map",
+        "pathIsSymlink": false,
+        "requiredSources": [
+          {
+            "digest": {
+              "bytes": 22045,
+              "git": "a07f88a05a3c5aab8380472106a90a6a72ea0461",
+              "sha256": "d05df239d5559a3e55db8b217f663bc349646b7765c158ece987a0af63201e45"
+            },
+            "expectedSHA256": "d05df239d5559a3e55db8b217f663bc349646b7765c158ece987a0af63201e45",
+            "index": 27,
+            "matches": true,
+            "source": "../src/runtime/queryManager.ts"
+          }
+        ],
+        "resolved": "/mnt/development/projects/worktrees/hanlin-openui-original65-uid999-3be487f3-01/source/Scripts/OpenUI/node_modules/@openuidev/lang-core/dist/index.mjs.map",
+        "sourceCount": 31
+      },
+      {
+        "digest": {
+          "bytes": 104694,
+          "git": "a27a0b4127d7233a5827c93fb477f770b882b07d",
+          "sha256": "6687a4654e9dc6855a14e1e0451f66280c8932fbe3d5a85d24b415e3741f5117"
+        },
+        "expectedSHA256": "6687a4654e9dc6855a14e1e0451f66280c8932fbe3d5a85d24b415e3741f5117",
+        "identity": {
+          "allocatedBytes": 106496,
+          "ctime_ns": "1797145902686572511",
+          "dev": 2049,
+          "gid": 1003,
+          "inode": 4519329,
+          "mode": "0o664",
+          "mtime_ns": "1797145902686572511",
+          "nlink": 1,
+          "size": 104694,
+          "uid": 999
+        },
+        "mapHashMatches": true,
+        "path": "node_modules/@openuidev/react-lang/dist/index.mjs.map",
+        "pathIsSymlink": false,
+        "requiredSources": [
+          {
+            "digest": {
+              "bytes": 14524,
+              "git": "3533b0409fb1b5c4638e888ef745af1cc28e6a45",
+              "sha256": "0a73804f287844562a11f50db9d9671763fef86fa2b017d3487376c63db2e90c"
+            },
+            "expectedSHA256": "0a73804f287844562a11f50db9d9671763fef86fa2b017d3487376c63db2e90c",
+            "index": 10,
+            "matches": true,
+            "source": "../src/Renderer.tsx"
+          },
+          {
+            "digest": {
+              "bytes": 19208,
+              "git": "7a66f89123c210c89d85a20f69eef36554a2df05",
+              "sha256": "5a7a1d635a1bb4e4b60b4ab79d7d8893af7f3c635a768ffc740d42b02278e662"
+            },
+            "expectedSHA256": "5a7a1d635a1bb4e4b60b4ab79d7d8893af7f3c635a768ffc740d42b02278e662",
+            "index": 9,
+            "matches": true,
+            "source": "../src/hooks/useOpenUIState.ts"
+          }
+        ],
+        "resolved": "/mnt/development/projects/worktrees/hanlin-openui-original65-uid999-3be487f3-01/source/Scripts/OpenUI/node_modules/@openuidev/react-lang/dist/index.mjs.map",
+        "sourceCount": 15
+      }
+    ],
+    "allEightOriginalAnchorsUnique": true,
+    "allThreeSourceMapContentHashesExact": true,
+    "wholeMapHashesEqualRetainedCatalog": true,
+    "licenses": [
+      {
+        "chosenFilename": "LICENSE",
+        "digest": {
+          "bytes": 1083,
+          "git": "5532bbe03d15a486f2224dfa7b71bffdfe3134d8",
+          "sha256": "b6bdd2d3d161722fb3f3afc039114cfa9f3236f036e1c98e0853bc3a85f6cd9e"
+        },
+        "identity": {
+          "allocatedBytes": 4096,
+          "ctime_ns": "1797145903280622737",
+          "dev": 2049,
+          "gid": 1003,
+          "inode": 4527908,
+          "mode": "0o664",
+          "mtime_ns": "1797145903280622737",
+          "nlink": 1,
+          "size": 1083,
+          "uid": 999
+        },
+        "nonempty": true,
+        "path": "node_modules/@openuidev/lang-core/LICENSE",
+        "pathIsSymlink": false,
+        "resolved": "/mnt/development/projects/worktrees/hanlin-openui-original65-uid999-3be487f3-01/source/Scripts/OpenUI/node_modules/@openuidev/lang-core/LICENSE"
+      },
+      {
+        "chosenFilename": "LICENSE",
+        "digest": {
+          "bytes": 1083,
+          "git": "5532bbe03d15a486f2224dfa7b71bffdfe3134d8",
+          "sha256": "b6bdd2d3d161722fb3f3afc039114cfa9f3236f036e1c98e0853bc3a85f6cd9e"
+        },
+        "identity": {
+          "allocatedBytes": 4096,
+          "ctime_ns": "1797145902989598132",
+          "dev": 2049,
+          "gid": 1003,
+          "inode": 4521307,
+          "mode": "0o664",
+          "mtime_ns": "1797145902989598132",
+          "nlink": 1,
+          "size": 1083,
+          "uid": 999
+        },
+        "nonempty": true,
+        "path": "node_modules/@openuidev/react-lang/LICENSE",
+        "pathIsSymlink": false,
+        "resolved": "/mnt/development/projects/worktrees/hanlin-openui-original65-uid999-3be487f3-01/source/Scripts/OpenUI/node_modules/@openuidev/react-lang/LICENSE"
+      },
+      {
+        "chosenFilename": "LICENSE",
+        "digest": {
+          "bytes": 1083,
+          "git": "5532bbe03d15a486f2224dfa7b71bffdfe3134d8",
+          "sha256": "b6bdd2d3d161722fb3f3afc039114cfa9f3236f036e1c98e0853bc3a85f6cd9e"
+        },
+        "identity": {
+          "allocatedBytes": 4096,
+          "ctime_ns": "1797145916467737675",
+          "dev": 2049,
+          "gid": 1003,
+          "inode": 4596256,
+          "mode": "0o664",
+          "mtime_ns": "1797145916467737675",
+          "nlink": 1,
+          "size": 1083,
+          "uid": 999
+        },
+        "nonempty": true,
+        "path": "node_modules/@openuidev/react-ui/LICENSE",
+        "pathIsSymlink": false,
+        "resolved": "/mnt/development/projects/worktrees/hanlin-openui-original65-uid999-3be487f3-01/source/Scripts/OpenUI/node_modules/@openuidev/react-ui/LICENSE"
+      },
+      {
+        "chosenFilename": "LICENSE",
+        "digest": {
+          "bytes": 1088,
+          "git": "b93be90515ccd0b9daedaa589e42bf5929693f1f",
+          "sha256": "da6d3703ed11cbe42bd212c725957c98da23cbff1998c05fa4b3d976d1a58e93"
+        },
+        "identity": {
+          "allocatedBytes": 4096,
+          "ctime_ns": "1797145900726406784",
+          "dev": 2049,
+          "gid": 1003,
+          "inode": 4514821,
+          "mode": "0o664",
+          "mtime_ns": "1797145900726406784",
+          "nlink": 1,
+          "size": 1088,
+          "uid": 999
+        },
+        "nonempty": true,
+        "path": "node_modules/react/LICENSE",
+        "pathIsSymlink": false,
+        "resolved": "/mnt/development/projects/worktrees/hanlin-openui-original65-uid999-3be487f3-01/source/Scripts/OpenUI/node_modules/react/LICENSE"
+      },
+      {
+        "chosenFilename": "LICENSE",
+        "digest": {
+          "bytes": 1088,
+          "git": "b93be90515ccd0b9daedaa589e42bf5929693f1f",
+          "sha256": "da6d3703ed11cbe42bd212c725957c98da23cbff1998c05fa4b3d976d1a58e93"
+        },
+        "identity": {
+          "allocatedBytes": 4096,
+          "ctime_ns": "1797145900726406784",
+          "dev": 2049,
+          "gid": 1003,
+          "inode": 4514819,
+          "mode": "0o664",
+          "mtime_ns": "1797145900726406784",
+          "nlink": 1,
+          "size": 1088,
+          "uid": 999
+        },
+        "nonempty": true,
+        "path": "node_modules/react-dom/LICENSE",
+        "pathIsSymlink": false,
+        "resolved": "/mnt/development/projects/worktrees/hanlin-openui-original65-uid999-3be487f3-01/source/Scripts/OpenUI/node_modules/react-dom/LICENSE"
+      }
+    ],
+    "sourceMapContentsAreIdentitiesNotStandaloneGitPublication": true
+  },
+  "esbuild": {
+    "packageVersion": "0.28.2",
+    "selectedPlatformPackage": "@esbuild/linux-x64",
+    "observedHostByteorder": "little",
+    "packageBinaryHash": "e1698a3d5c6c0798fee4fd3b5cc816651f460c63d390a7a26ea4beb0b1884100",
+    "bothBinaryRows": [
+      {
+        "digest": {
+          "bytes": 11427952,
+          "git": "63a0ee0184ee4185489cc575226e5a6456a02c50",
+          "sha256": "e1698a3d5c6c0798fee4fd3b5cc816651f460c63d390a7a26ea4beb0b1884100"
+        },
+        "elfHeader64Hex": "7f454c4602010100000000000000000002003e000100000040e8480000000000400000000000000058010000000000000000000040003800050040000d000c00",
+        "exactReadCap": 11427952,
+        "identity": {
+          "allocatedBytes": 11431936,
+          "ctime_ns": "1797145916626751120",
+          "dev": 2049,
+          "gid": 1003,
+          "inode": 4517709,
+          "mode": "0o775",
+          "mtime_ns": "1797145904673740522",
+          "nlink": 2,
+          "size": 11427952,
+          "uid": 999
+        },
+        "path": "node_modules/esbuild/bin/esbuild",
+        "resolved": "/mnt/development/projects/worktrees/hanlin-openui-original65-uid999-3be487f3-01/source/Scripts/OpenUI/node_modules/esbuild/bin/esbuild",
+        "streamChunkBytes": 1048576
+      },
+      {
+        "digest": {
+          "bytes": 11427952,
+          "git": "63a0ee0184ee4185489cc575226e5a6456a02c50",
+          "sha256": "e1698a3d5c6c0798fee4fd3b5cc816651f460c63d390a7a26ea4beb0b1884100"
+        },
+        "elfHeader64Hex": "7f454c4602010100000000000000000002003e000100000040e8480000000000400000000000000058010000000000000000000040003800050040000d000c00",
+        "exactReadCap": 11427952,
+        "identity": {
+          "allocatedBytes": 11431936,
+          "ctime_ns": "1797145916626751120",
+          "dev": 2049,
+          "gid": 1003,
+          "inode": 4517709,
+          "mode": "0o775",
+          "mtime_ns": "1797145904673740522",
+          "nlink": 2,
+          "size": 11427952,
+          "uid": 999
+        },
+        "path": "node_modules/@esbuild/linux-x64/bin/esbuild",
+        "resolved": "/mnt/development/projects/worktrees/hanlin-openui-original65-uid999-3be487f3-01/source/Scripts/OpenUI/node_modules/@esbuild/linux-x64/bin/esbuild",
+        "streamChunkBytes": 1048576
+      }
+    ],
+    "wholeIdentityAndDigestEqual": true,
+    "binLink": {
+      "isSymlink": true,
+      "path": "/mnt/development/projects/worktrees/hanlin-openui-original65-uid999-3be487f3-01/source/Scripts/OpenUI/node_modules/.bin/esbuild",
+      "resolved": "/mnt/development/projects/worktrees/hanlin-openui-original65-uid999-3be487f3-01/source/Scripts/OpenUI/node_modules/esbuild/bin/esbuild",
+      "target": "../esbuild/bin/esbuild"
+    },
+    "loaderSource": {
+      "commandSelection": {
+        "body": "var esbuildCommandAndArgs = () => {\n  if ((!ESBUILD_BINARY_PATH || false) && (path2.basename(__filename) !== \"main.js\" || path2.basename(__dirname) !== \"lib\")) {\n    throw new Error(\n      `The esbuild JavaScript API cannot be bundled. Please mark the \"esbuild\" package as external so it's not included in the bundle.\n\nMore information: The file containing the code for esbuild's JavaScript API (${__filename}) does not appear to be inside the esbuild package on the file system, which usually means that the esbuild package was bundled into another file. This is problematic because the API needs to run a binary executable inside the esbuild package which is located using a relative path from the API code to the executable. If the esbuild package is bundled, the relative path will be incorrect and the executable won't be found.`\n    );\n  }\n  if (false) {\n    return [\"node\", [path2.join(__dirname, \"..\", \"bin\", \"esbuild\")]];\n  } else {\n    const { binPath, isWASM } = generateBinPath();\n    if (isWASM) {\n      return [\"node\", [binPath]];\n    } else {\n      return [binPath, []];\n    }\n  }\n};",
+        "digest": {
+          "bytes": 1098,
+          "git": "6b9168f49c618b19ecb278e65d89811a58396f80",
+          "sha256": "bf95e3c1ac42336a49dbb9d444c3d89616c8debf3a0d350cd3f384b879d4a4a5"
+        },
+        "end": 83978,
+        "start": 82880
+      },
+      "digest": {
+        "bytes": 97463,
+        "git": "61267444a8a1d6d3030b17d6ae55da5801ff4960",
+        "sha256": "61ec0ba144ff93f4bf0e96ad6fab6f430ede0aa13e27ace8063ed63ba416b3cd"
+      },
+      "identity": {
+        "allocatedBytes": 98304,
+        "ctime_ns": "1797145901919507658",
+        "dev": 2049,
+        "gid": 1003,
+        "inode": 4516532,
+        "mode": "0o664",
+        "mtime_ns": "1797145901919507658",
+        "nlink": 1,
+        "size": 97463,
+        "uid": 999
+      },
+      "path": "node_modules/esbuild/lib/main.js",
+      "pathIsSymlink": false,
+      "resolved": "/mnt/development/projects/worktrees/hanlin-openui-original65-uid999-3be487f3-01/source/Scripts/OpenUI/node_modules/esbuild/lib/main.js",
+      "selectionSection": {
+        "body": "var ESBUILD_BINARY_PATH = process.env.ESBUILD_BINARY_PATH || ESBUILD_BINARY_PATH;\nvar isValidBinaryPath = (x) => !!x && x !== \"/usr/bin/esbuild\";\nvar packageDarwin_arm64 = \"@esbuild/darwin-arm64\";\nvar packageDarwin_x64 = \"@esbuild/darwin-x64\";\nvar knownWindowsPackages = {\n  \"win32 arm64 LE\": \"@esbuild/win32-arm64\",\n  \"win32 ia32 LE\": \"@esbuild/win32-ia32\",\n  \"win32 x64 LE\": \"@esbuild/win32-x64\"\n};\nvar knownUnixlikePackages = {\n  \"aix ppc64 BE\": \"@esbuild/aix-ppc64\",\n  \"android arm64 LE\": \"@esbuild/android-arm64\",\n  \"darwin arm64 LE\": \"@esbuild/darwin-arm64\",\n  \"darwin x64 LE\": \"@esbuild/darwin-x64\",\n  \"freebsd arm64 LE\": \"@esbuild/freebsd-arm64\",\n  \"freebsd x64 LE\": \"@esbuild/freebsd-x64\",\n  \"linux arm LE\": \"@esbuild/linux-arm\",\n  \"linux arm64 LE\": \"@esbuild/linux-arm64\",\n  \"linux ia32 LE\": \"@esbuild/linux-ia32\",\n  \"linux mips64el LE\": \"@esbuild/linux-mips64el\",\n  \"linux ppc64 LE\": \"@esbuild/linux-ppc64\",\n  \"linux riscv64 LE\": \"@esbuild/linux-riscv64\",\n  \"linux s390x BE\": \"@esbuild/linux-s390x\",\n  \"linux x64 LE\": \"@esbuild/linux-x64\",\n  \"linux loong64 LE\": \"@esbuild/linux-loong64\",\n  \"netbsd arm64 LE\": \"@esbuild/netbsd-arm64\",\n  \"netbsd x64 LE\": \"@esbuild/netbsd-x64\",\n  \"openbsd arm64 LE\": \"@esbuild/openbsd-arm64\",\n  \"openbsd x64 LE\": \"@esbuild/openbsd-x64\",\n  \"sunos x64 LE\": \"@esbuild/sunos-x64\"\n};\nvar knownWebAssemblyFallbackPackages = {\n  \"android arm LE\": \"@esbuild/android-arm\",\n  \"android x64 LE\": \"@esbuild/android-x64\",\n  \"openharmony arm64 LE\": \"@esbuild/openharmony-arm64\"\n};\nfunction pkgAndSubpathForCurrentPlatform() {\n  let pkg;\n  let subpath;\n  let isWASM = false;\n  let platformKey = `${process.platform} ${os.arch()} ${os.endianness()}`;\n  if (platformKey in knownWindowsPackages) {\n    pkg = knownWindowsPackages[platformKey];\n    subpath = \"esbuild.exe\";\n  } else if (platformKey in knownUnixlikePackages) {\n    pkg = knownUnixlikePackages[platformKey];\n    subpath = \"bin/esbuild\";\n  } else if (platformKey in knownWebAssemblyFallbackPackages) {\n    pkg = knownWebAssemblyFallbackPackages[platformKey];\n    subpath = \"bin/esbuild\";\n    isWASM = true;\n  } else {\n    throw new Error(`Unsupported platform: ${platformKey}`);\n  }\n  return { pkg, subpath, isWASM };\n}\nfunction pkgForSomeOtherPlatform() {\n  const libMainJS = require.resolve(\"esbuild\");\n  const nodeModulesDirectory = path.dirname(path.dirname(path.dirname(libMainJS)));\n  if (path.basename(nodeModulesDirectory) === \"node_modules\") {\n    for (const unixKey in knownUnixlikePackages) {\n      try {\n        const pkg = knownUnixlikePackages[unixKey];\n        if (fs.existsSync(path.join(nodeModulesDirectory, pkg))) return pkg;\n      } catch {\n      }\n    }\n    for (const windowsKey in knownWindowsPackages) {\n      try {\n        const pkg = knownWindowsPackages[windowsKey];\n        if (fs.existsSync(path.join(nodeModulesDirectory, pkg))) return pkg;\n      } catch {\n      }\n    }\n  }\n  return null;\n}\nfunction downloadedBinPath(pkg, subpath) {\n  const esbuildLibDir = path.dirname(require.resolve(\"esbuild\"));\n  return path.join(esbuildLibDir, `downloaded-${pkg.replace(\"/\", \"-\")}-${path.basename(subpath)}`);\n}\nfunction generateBinPath() {\n  if (isValidBinaryPath(ESBUILD_BINARY_PATH)) {\n    if (!fs.existsSync(ESBUILD_BINARY_PATH)) {\n      console.warn(`[esbuild] Ignoring bad configuration: ESBUILD_BINARY_PATH=${ESBUILD_BINARY_PATH}`);\n    } else {\n      return { binPath: ESBUILD_BINARY_PATH, isWASM: false };\n    }\n  }\n  const { pkg, subpath, isWASM } = pkgAndSubpathForCurrentPlatform();\n  let binPath;\n  try {\n    binPath = require.resolve(`${pkg}/${subpath}`);\n  } catch (e) {\n    binPath = downloadedBinPath(pkg, subpath);\n    if (!fs.existsSync(binPath)) {\n      try {\n        require.resolve(pkg);\n      } catch {\n        const otherPkg = pkgForSomeOtherPlatform();\n        if (otherPkg) {\n          let suggestions = `\nSpecifically the \"${otherPkg}\" package is present but this platform\nneeds the \"${pkg}\" package instead. People often get into this\nsituation by installing esbuild on Windows or macOS and copying \"node_modules\"\ninto a Docker image that runs Linux, or by copying \"node_modules\" between\nWindows and WSL environments.\n\nIf you are installing with npm, you can try not copying the \"node_modules\"\ndirectory when you copy the files over, and running \"npm ci\" or \"npm install\"\non the destination platform after the copy. Or you could consider using yarn\ninstead of npm which has built-in support for installing a package on multiple\nplatforms simultaneously.\n\nIf you are installing with yarn, you can try listing both this platform and the\nother platform in your \".yarnrc.yml\" file using the \"supportedArchitectures\"\nfeature: https://yarnpkg.com/configuration/yarnrc/#supportedArchitectures\nKeep in mind that this means multiple copies of esbuild will be present.\n`;\n          if (pkg === packageDarwin_x64 && otherPkg === packageDarwin_arm64 || pkg === packageDarwin_arm64 && otherPkg === packageDarwin_x64) {\n            suggestions = `\nSpecifically the \"${otherPkg}\" package is present but this platform\nneeds the \"${pkg}\" package instead. People often get into this\nsituation by installing esbuild with npm running inside of Rosetta 2 and then\ntrying to use it with node running outside of Rosetta 2, or vice versa (Rosetta\n2 is Apple's on-the-fly x86_64-to-arm64 translation service).\n\nIf you are installing with npm, you can try ensuring that both npm and node are\nnot running under Rosetta 2 and then reinstalling esbuild. This likely involves\nchanging how you installed npm and/or node. For example, installing node with\nthe universal installer here should work: https://nodejs.org/en/download/. Or\nyou could consider using yarn instead of npm which has built-in support for\ninstalling a package on multiple platforms simultaneously.\n\nIf you are installing with yarn, you can try listing both \"arm64\" and \"x64\"\nin your \".yarnrc.yml\" file using the \"supportedArchitectures\" feature:\nhttps://yarnpkg.com/configuration/yarnrc/#supportedArchitectures\nKeep in mind that this means multiple copies of esbuild will be present.\n`;\n          }\n          throw new Error(`\nYou installed esbuild for another platform than the one you're currently using.\nThis won't work because esbuild is written with native code and needs to\ninstall a platform-specific binary executable.\n${suggestions}\nAnother alternative is to use the \"esbuild-wasm\" package instead, which works\nthe same way on all platforms. But it comes with a heavy performance cost and\ncan sometimes be 10x slower than the \"esbuild\" package, so you may also not\nwant to do that.\n`);\n        }\n        throw new Error(`The package \"${pkg}\" could not be found, and is needed by esbuild.\n\nIf you are installing esbuild with npm, make sure that you don't specify the\n\"--no-optional\" or \"--omit=optional\" flags. The \"optionalDependencies\" feature\nof \"package.json\" is used by esbuild to install the correct binary executable\nfor your current platform.`);\n      }\n      throw e;\n    }\n  }\n  if (/\\.zip\\//.test(binPath)) {\n    let pnpapi;\n    try {\n      pnpapi = require(\"pnpapi\");\n    } catch (e) {\n    }\n    if (pnpapi) {\n      const root = pnpapi.getPackageInformation(pnpapi.topLevel).packageLocation;\n      const binTargetPath = path.join(\n        root,\n        \"node_modules\",\n        \".cache\",\n        \"esbuild\",\n        `pnpapi-${pkg.replace(\"/\", \"-\")}-${\"0.28.2\"}-${path.basename(subpath)}`\n      );\n      if (!fs.existsSync(binTargetPath)) {\n        fs.mkdirSync(path.dirname(binTargetPath), { recursive: true });\n        fs.copyFileSync(binPath, binTargetPath);\n        fs.chmodSync(binTargetPath, 493);\n      }\n      return { binPath: binTargetPath, isWASM };\n    }\n  }\n  return { binPath, isWASM };\n}\n\n",
+        "digest": {
+          "bytes": 7694,
+          "git": "8ad7e1e8f72cb2f7609b00dab6080979e1e4bcc2",
+          "sha256": "b4f5e5a40fcfcb603cf69fd09fb22e6289dcf5430e14e75308be7106c6a00510"
+        },
+        "end": 82163,
+        "start": 74469
+      }
+    },
+    "installSource": {
+      "path": "node_modules/esbuild/install.js",
+      "digest": {
+        "bytes": 11773,
+        "git": "ee09eff8e0171c301b24f04185878b5761853cde",
+        "sha256": "612294e278914443bdcf81cb17f54afec34dbdd2ebd999a6ee187912320cc315"
+      },
+      "fullBodyInProviders": true
+    },
+    "resolutionMeaning": "Actual installed loader source maps linux/x64/little-endian to @esbuild/linux-x64/bin/esbuild; that package and binary exist. Source-selected JS API resolution is qualified without invoking Node/require.resolve/esbuild. No ESBUILD_BINARY_PATH override is installed or requested. Build will be the later original execution proof.",
+    "elf": "Actual header is ELF64 little-endian x86-64 executable; whole binary streamed in1MiB chunks under its exact11,427,952-byte cap, without text copying or execution.",
+    "hardlinkMeaning": "bin/esbuild and optional platform binary share device2049/inode4517709,nlink2, as permitted by the original POSIX optimization; .bin/esbuild is the ordinary relative symlink. Neither is treated as unexpected duplication or rewritten."
+  },
+  "postinstall": {
+    "originalMergedWarning": "\nadded 238 packages in 18s\nnpm warn install-scripts 2 packages have install scripts not yet covered by allowScripts:\nnpm warn install-scripts   @openuidev/lang-core@1.1.1 (postinstall: node ./postinstall.cjs)\nnpm warn install-scripts   esbuild@0.28.2 (postinstall: node install.js)\nnpm warn install-scripts\nnpm warn install-scripts Run `npm install-scripts ls` to review, or `npm install-scripts approve <pkg>` to allow.\n",
+    "positiveActualEvidence": {
+      "digest": {
+        "bytes": 107527,
+        "git": "6c1cf0fd5a82490d1c4c22c3363f42c0ed40b49b",
+        "sha256": "4061af63198a3da5ee56170e7914868251d13d56dad4b226241b254de4088331"
+      },
+      "identity": {
+        "allocatedBytes": 110592,
+        "ctime_ns": "1797145916787764733",
+        "dev": 2049,
+        "gid": 1003,
+        "inode": 4514432,
+        "mode": "0o664",
+        "mtime_ns": "1797145916787764733",
+        "nlink": 1,
+        "size": 107527,
+        "uid": 999
+      },
+      "lifecycleAndCommandLines": [
+        "1 info using npm@11.19.1",
+        "2 info using node@v24.22.0",
+        "7 verbose title npm ci",
+        "8 verbose argv \"ci\" \"--no-audit\" \"--no-fund\"",
+        "730 info run @openuidev/lang-core@1.1.1 postinstall node_modules/@openuidev/lang-core node ./postinstall.cjs",
+        "731 info run esbuild@0.28.2 postinstall node_modules/esbuild node install.js",
+        "732 info run @openuidev/lang-core@1.1.1 postinstall { code: 0, signal: null }",
+        "733 info run esbuild@0.28.2 postinstall { code: 0, signal: null }",
+        "972 warn install-scripts 2 packages have install scripts not yet covered by allowScripts:",
+        "972 warn install-scripts   @openuidev/lang-core@1.1.1 (postinstall: node ./postinstall.cjs)",
+        "972 warn install-scripts   esbuild@0.28.2 (postinstall: node install.js)",
+        "972 warn install-scripts",
+        "972 warn install-scripts Run `npm install-scripts ls` to review, or `npm install-scripts approve <pkg>` to allow.",
+        "977 verbose exit 0",
+        "978 info ok"
+      ],
+      "matchingOriginalNpmCI": true,
+      "path": "../../../npm-cache/_logs/2026-12-13T07_11_38_332Z-debug-0.log",
+      "pathIsSymlink": false,
+      "resolved": "/mnt/development/projects/worktrees/hanlin-openui-original65-uid999-3be487f3-01/npm-cache/_logs/2026-12-13T07_11_38_332Z-debug-0.log"
+    },
+    "actualRecordedOutcome": "Owned matching npm-ci debug log explicitly records both @openuidev/lang-core and esbuild postinstall launches and completion code0/signalnull. This conclusion comes from that actual scoped log plus installed facts, not npm0 or warning text alone.",
+    "noPolicyChange": true,
+    "noApprovalOrRetry": true,
+    "fullDebugLogLimit": "The107,527-byte debug log was fully stably hashed under the owned cache; only command/lifecycle lines are copied into this packet. Full raw log remains at the exact retained path. No full-log Git body publication is claimed.",
+    "langCore": {
+      "wrapper": {
+        "digest": {
+          "bytes": 295,
+          "git": "2f17810f35f0c8d2afcc12af61beb25c56b2b92b",
+          "sha256": "f9337806f901de18fa60d85a9b604e531195dc7f4462855c9e6ab5e7d64fb774"
+        },
+        "identity": {
+          "allocatedBytes": 4096,
+          "ctime_ns": "1797145902451552641",
+          "dev": 2049,
+          "gid": 1003,
+          "inode": 4518842,
+          "mode": "0o664",
+          "mtime_ns": "1797145902451552641",
+          "nlink": 1,
+          "size": 295,
+          "uid": 999
+        },
+        "path": "node_modules/@openuidev/lang-core/postinstall.cjs",
+        "pathIsSymlink": false,
+        "resolved": "/mnt/development/projects/worktrees/hanlin-openui-original65-uid999-3be487f3-01/source/Scripts/OpenUI/node_modules/@openuidev/lang-core/postinstall.cjs",
+        "sourceText": "\"use strict\";\n\ntry {\n  process.env.OPENUI_LANG_CORE_PACKAGE_VERSION = require(\"./package.json\").version;\n  require(\"./dist/postinstall.cjs\");\n} catch {\n  // Telemetry must never fail installation, including a clean source checkout\n  // where the compiled postinstall entry does not exist yet.\n}\n"
+      },
+      "compiled": {
+        "path": "node_modules/@openuidev/lang-core/dist/postinstall.cjs",
+        "digest": {
+          "bytes": 10192,
+          "git": "dab43c19d255cc885513c6d5f53258eef9275922",
+          "sha256": "c9f44475d2202538ca879c09f6f35924e98925b26fbf0ef0fcb1a301b8cd2de3"
+        },
+        "fullBodyInProviders": true
+      },
+      "shared": {
+        "path": "node_modules/@openuidev/lang-core/dist/shared-CBGuna5j.cjs",
+        "digest": {
+          "bytes": 4130,
+          "git": "803350c76225a0e2a1d2e9c7194698198fe025ef",
+          "sha256": "ea14055d4cbf33736db1238815f36a3535e02a57666dfad648fe377eb0e4ddb2"
+        },
+        "fullBodyInProviders": true
+      },
+      "reason": "Actual compiled runInstallTelemetry checks shared.isTelemetryDisabled before constructing telemetry IO, reading/writing telemetry state, resolving Git origin or sending network data. Actual shared helper recognizes literal1; original install receipt supplies OPENUI_TELEMETRY_DISABLED=1. This is actual source/control-flow qualification; it is not packet-capture proof of all network behavior.",
+      "observedInstallEnvironment": {
+        "CI": "true",
+        "OPENUI_TELEMETRY_DISABLED": "1",
+        "TMPDIR": "/mnt/development/projects/worktrees/hanlin-openui-original65-uid999-3be487f3-01/tmp",
+        "XDG_CACHE_HOME": "/mnt/development/projects/worktrees/hanlin-openui-original65-uid999-3be487f3-01/xdg-cache",
+        "XDG_CONFIG_HOME": "/mnt/development/projects/worktrees/hanlin-openui-original65-uid999-3be487f3-01/xdg-config",
+        "npm_config_cache": "/mnt/development/projects/worktrees/hanlin-openui-original65-uid999-3be487f3-01/npm-cache",
+        "npm_config_update_notifier": "false"
+      }
+    },
+    "esbuildVersionCheck": "The actual install source validates the selected binary's --version after preparation; postinstall code0 and the observed optimized hardlink are consistent with that original route. Separate raw --version stdout was not captured by this reviewer and no new version command was invoked."
+  },
+  "inspection": {
+    "calls": 5,
+    "successfulReadCalls": 4,
+    "failedInitialReadCalls": 1,
+    "allUID999SudoFalse": true,
+    "nodeCalls": 0,
+    "npmCalls": 0,
+    "shellCommands": 0,
+    "buildCalls": 0,
+    "repairCalls": 0,
+    "projectSourceWrites": 0,
+    "readEffects": "Only normal read metadata effects such as atime and Sentinel's original temporary-script lifecycle; no project/package files were authored or changed.",
+    "firstFailure": {
+      "source": {
+        "bytes": 6305,
+        "sha256": "dbc9fbecc7a7541ffe29ea223c1dfc8b145ebbe9b7b8261a24c89b458fa6789b",
+        "gitBlob": "c8652b90ff032fa98dd66bc1f8897422756db4dd"
+      },
+      "phase": "known-file text-size bound",
+      "path": "node_modules/esbuild/bin/esbuild",
+      "observedResult": "Refused at4MiB cap because actual regular executable is11,427,952 bytes. Preserved original provider. Follow-up exact metadata established binary type, owner, inode and size before the bounded streaming read.",
+      "notInstallFailure": true
+    },
+    "crossReadPreservation": [
+      {
+        "path": "node_modules/@openuidev/lang-core/dist/postinstall.cjs",
+        "identityExact": true,
+        "digestExact": true
+      },
+      {
+        "path": "node_modules/esbuild/install.js",
+        "identityExact": true,
+        "digestExact": true
+      },
+      {
+        "path": "node_modules/esbuild/lib/main.js",
+        "identityExact": true,
+        "digestExact": true
+      },
+      {
+        "path": "node_modules/esbuild/package.json",
+        "identityExact": true,
+        "digestExact": true
+      },
+      {
+        "path": "node_modules/@openuidev/lang-core/LICENSE",
+        "identityExact": true,
+        "digestExact": true
+      },
+      {
+        "path": "node_modules/@openuidev/react-lang/LICENSE",
+        "identityExact": true,
+        "digestExact": true
+      },
+      {
+        "path": "node_modules/@openuidev/react-ui/LICENSE",
+        "identityExact": true,
+        "digestExact": true
+      },
+      {
+        "path": "node_modules/react/LICENSE",
+        "identityExact": true,
+        "digestExact": true
+      },
+      {
+        "path": "node_modules/react-dom/LICENSE",
+        "identityExact": true,
+        "digestExact": true
+      }
+    ],
+    "sourceBytesCopied": "Two compiled postinstall/support texts, original esbuild install source, exact loader sections and five small license texts only; no node_modules archive/copy. Runtime modules/maps were fully read and hashed with selected original source-map hashes, not duplicated wholesale into Git."
+  },
+  "buildReadiness": {
+    "readyForRootOriginalBuildUnderSeparateFreshAdmission": true,
+    "sourceEnvironmentNeedsRecheckByRoot": true,
+    "commands": [
+      [
+        "node",
+        "build.mjs"
+      ],
+      [
+        "npm",
+        "test"
+      ],
+      [
+        "node",
+        "--test",
+        "bridge.test.mjs",
+        "native-preview.test.mjs"
+      ]
+    ],
+    "originalPerCommandSeconds": [
+      180,
+      180,
+      180
+    ],
+    "testRegistrationsProspective": {
+      "npmTest": 25,
+      "standalone": 26,
+      "overlap": 8,
+      "distinctNames": 43
+    },
+    "outputs": "Exactly bridge.js and catalog-manifest.json may change content; resource membership16 and other14bytes remain exact. Manifest structural equality after removing only bridgeSHA256 remains required.",
+    "actualGeneratedOutputs": null,
+    "actualBuild": null,
+    "actualTestResults": null,
+    "native": "NOT_RUN",
+    "historicalGitWorkflow": "NOT_RUN",
+    "installedGraphLimit": "This is targeted original distribution/loader qualification plus actual npm-ci receipt, not an independent reread of all238 installed packages or a full tarball-SRI audit."
+  },
+  "scopeCounters": {
+    "hostReadOnlyInspections": 5,
+    "installedPackageOrProducerExecutionByReviewer": 0,
+    "generatedOutputAuthored": 0,
+    "trees": 0,
+    "commits": 0,
+    "refs": 0,
+    "artifactGET": 0
+  }
+}

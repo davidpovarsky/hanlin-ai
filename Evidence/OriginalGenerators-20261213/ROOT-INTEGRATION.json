@@ -1,0 +1,740 @@
+{
+  "schema": "ORIGINAL_GENERATORS_ROOT_PREPUBLICATION_REVIEW_V1",
+  "repository": "davidpovarsky/hanlin-ai",
+  "reviewer": "agent-d14b8a6f85cc47e1a22c53d1d47477a3",
+  "conversation": "conv-3be487f363704f81bcec61339386b15f",
+  "receiving": {
+    "head": "0c7e2eaef37f6e3e675a5fc0a8ae063812433885",
+    "root": "1204ff24d1e8c0cb53932a64358f2c466e92b22b",
+    "scopedTrees": [
+      {
+        "path": "",
+        "sha": "1204ff24d1e8c0cb53932a64358f2c466e92b22b",
+        "entries": 53
+      },
+      {
+        "path": "AI_HLY.xcodeproj",
+        "sha": "76d4c046f9a4b9d338f28f71bc8a530768671162",
+        "entries": 3
+      },
+      {
+        "path": "docs",
+        "sha": "e290d54a6be764add02f18c1cc980a55ff54339c",
+        "entries": 62
+      },
+      {
+        "path": "Packages",
+        "sha": "0cb648136cae72000b00556de90763f0ea71bd7d",
+        "entries": 25
+      },
+      {
+        "path": "Evidence",
+        "sha": "90a9b21e752f74b9fad3b77055f20b317a292ed0",
+        "entries": 3
+      },
+      {
+        "path": "docs/agent-sdk",
+        "sha": "0c535658cd82129e501a71ade76abddcbd42d821",
+        "entries": 38
+      },
+      {
+        "path": "Packages/HanlinPresentationSDK",
+        "sha": "889cb0fb25bd5139f88d46553dc3d6ac9caa1062",
+        "entries": 4
+      },
+      {
+        "path": "Packages/HanlinPresentationSDK/Sources",
+        "sha": "b3cf0fb5551f0fbf45871e008bc7d023d5b37e15",
+        "entries": 12
+      },
+      {
+        "path": "Packages/HanlinPresentationSDK/Sources/HanlinRichUI",
+        "sha": "767788942a7171247c21e0978c11e9761789c2ec",
+        "entries": 20
+      },
+      {
+        "path": "Packages/HanlinPresentationSDK/Sources/HanlinRichUI/Resources",
+        "sha": "9a59ac8427262a1957125f77fcc0d871e55c7632",
+        "entries": 1
+      },
+      {
+        "path": "Packages/HanlinPresentationSDK/Sources/HanlinRichUI/Resources/OpenUI",
+        "sha": "b5421ea60e9d4a617fff0c80de469ce068870379",
+        "entries": 16
+      }
+    ],
+    "fivePreimagesExact": true,
+    "evidenceDirectoryAbsent": true
+  },
+  "scope": "Five actual generated files plus unchanged actual evidence; no source producer, test, dependency lock or other product edit.",
+  "products": [
+    {
+      "path": "Package.swift",
+      "before": "d1ef4fa493225e50202b9cc230ecda236214d6c8",
+      "sha": "6db48c23d6799f833f97e76697d43a293d283052",
+      "bytes": 105651,
+      "sha256": "0acf36dd3ff3256df319a3143f61d4e83303cb6daa7c85f7f95a10a28586a200"
+    },
+    {
+      "path": "docs/agent-sdk/unified-package-manifest.json",
+      "before": "c7e0bb4822134794b7293303379d867eb776a29a",
+      "sha": "95e8ce9e64906b1ca021c792e4febdf0afe46cc3",
+      "bytes": 7411,
+      "sha256": "92ad532a1723fc36b8818b335e63697e8049b7d9f860830731d1517786d4aa22"
+    },
+    {
+      "path": "AI_HLY.xcodeproj/project.pbxproj",
+      "before": "72382449951b894235b33df3b2c301bdce6b76ee",
+      "sha": "f8b85a27b995bd8aebd2560f95725a25cd4195bc",
+      "bytes": 292726,
+      "sha256": "9df8ddf4419df71b8eef31e29fa399b907324c025cfdb5c8ec6791187c9687d8"
+    },
+    {
+      "path": "Packages/HanlinPresentationSDK/Sources/HanlinRichUI/Resources/OpenUI/bridge.js",
+      "before": "0914c6797649f2cac47813fdc0234a9b7c685885",
+      "sha": "46c49bf121c9421ac1d4bf472368c3523d68c1a0",
+      "bytes": 3595356,
+      "sha256": "ff7b4e89a930c5a0a70f3671e78785adab71bed06018099393e7f6786a0ab09c"
+    },
+    {
+      "path": "Packages/HanlinPresentationSDK/Sources/HanlinRichUI/Resources/OpenUI/catalog-manifest.json",
+      "before": "cff1413f0fe3ce68bd885911599cf5e9b6db9872",
+      "sha": "1261bf4f0e7997b6acb90c02d05b58671807d137",
+      "bytes": 10031,
+      "sha256": "e0ddc3abfb9e41eab2cb47231241db19728c91010374fc5548866e0e0c95ba20"
+    }
+  ],
+  "evidence": [
+    {
+      "path": "Evidence/OriginalGenerators-20261213/Manifest/SOURCE_READINESS.json",
+      "sha": "438805400e5620d78e21fbbbae2290ad82832d4d",
+      "group": "Manifest",
+      "file": "SOURCE_READINESS.json",
+      "mode": "100644",
+      "type": "blob",
+      "bytes": 33603,
+      "sha256": "1d4244e7d9a48b048148bb603fea72f603fc903e8e50092448862d15b10aaaad"
+    },
+    {
+      "path": "Evidence/OriginalGenerators-20261213/Manifest/INPUTS_834.json",
+      "sha": "d01f5bf43936b611335ef43980a90b05f45c6d84",
+      "group": "Manifest",
+      "file": "INPUTS_834.json",
+      "mode": "100644",
+      "type": "blob",
+      "bytes": 128556,
+      "sha256": "ce6067dd5295a752ac675cb3ee64aeb1cf7c1a24deb19a7bb08d4b5d714ce2af"
+    },
+    {
+      "path": "Evidence/OriginalGenerators-20261213/Manifest/MATERIALIZATION.json",
+      "sha": "e411fdb71e6f3d2a00c507bbf7b6a241e2fdebc7",
+      "group": "Manifest",
+      "file": "MATERIALIZATION.json",
+      "mode": "100644",
+      "type": "blob",
+      "bytes": 1455607,
+      "sha256": "f21baed1ea55c1c2c07dc911708aa44d0c201e9bbe464314e278a3ff9a11b77d"
+    },
+    {
+      "path": "Evidence/OriginalGenerators-20261213/Manifest/ORIGINAL_SOURCE_EFFECTS.json",
+      "sha": "463de8318e3f5b17add2f0b07be16a3e79e70d33",
+      "group": "Manifest",
+      "file": "ORIGINAL_SOURCE_EFFECTS.json",
+      "mode": "100644",
+      "type": "blob",
+      "bytes": 35993,
+      "sha256": "5441d9f2aa940e4b7a570b314928e5e327f8c72cd82eeadfb68b97c49821a8ec"
+    },
+    {
+      "path": "Evidence/OriginalGenerators-20261213/Manifest/SWIFT_ENVIRONMENT.json",
+      "sha": "1d862e14adbbbb5fa45ead318feb82cd3341a813",
+      "group": "Manifest",
+      "file": "SWIFT_ENVIRONMENT.json",
+      "mode": "100644",
+      "type": "blob",
+      "bytes": 36475,
+      "sha256": "33cc61508aae8c48440c6057815d93b0c4ed6865f41e5be87d361f8d6fb7631a"
+    },
+    {
+      "path": "Evidence/OriginalGenerators-20261213/Manifest/controller.py",
+      "sha": "453098eec2c45ce04d804e423004a0da7e7fa9fb",
+      "group": "Manifest",
+      "file": "controller.py",
+      "mode": "100644",
+      "type": "blob",
+      "bytes": 18585,
+      "sha256": "825ecf4762c464b69e96acad837f332e8e1fbfc778acb89f3368a0dff6f490fd"
+    },
+    {
+      "path": "Evidence/OriginalGenerators-20261213/Manifest/CONTROLLER_PEER.json",
+      "sha": "ad645c59dcfc88a3261c4c22d5c28e68eaae2dec",
+      "group": "Manifest",
+      "file": "CONTROLLER_PEER.json",
+      "mode": "100644",
+      "type": "blob",
+      "bytes": 8164,
+      "sha256": "c4263a19fc7553e4cd262e4f6a473352cbdc46d86e3e3833cf2073052adbc318"
+    },
+    {
+      "path": "Evidence/OriginalGenerators-20261213/Manifest/EXECUTION.json",
+      "sha": "3bfce3fd097d701d269877569a75534a8681ef0d",
+      "group": "Manifest",
+      "file": "EXECUTION.json",
+      "mode": "100644",
+      "type": "blob",
+      "bytes": 1588747,
+      "sha256": "aae68f7638d411ee12c8c3e763370e6e29342e4cef08ffc516047151dd757254"
+    },
+    {
+      "path": "Evidence/OriginalGenerators-20261213/Manifest/swift-version.log",
+      "sha": "79f79b46e137416a6f8d3ee30592e0bba19d9911",
+      "group": "Manifest",
+      "file": "swift-version.log",
+      "mode": "100644",
+      "type": "blob",
+      "bytes": 75,
+      "sha256": "5434a810a28730de48fcf2a05a1ca7f02957511b78f4ce4ef8eb40df9fc24616"
+    },
+    {
+      "path": "Evidence/OriginalGenerators-20261213/Manifest/generate.log",
+      "sha": "17661bd3fb0a9f7adb997a2879b8f5d686e43fc1",
+      "group": "Manifest",
+      "file": "generate.log",
+      "mode": "100644",
+      "type": "blob",
+      "bytes": 6551,
+      "sha256": "2d4564312e08ac6f09969082f23a9994f90ac73ebc9b3804e10de61dc9eccbbe"
+    },
+    {
+      "path": "Evidence/OriginalGenerators-20261213/Manifest/check.log",
+      "sha": "17661bd3fb0a9f7adb997a2879b8f5d686e43fc1",
+      "group": "Manifest",
+      "file": "check.log",
+      "mode": "100644",
+      "type": "blob",
+      "bytes": 6551,
+      "sha256": "2d4564312e08ac6f09969082f23a9994f90ac73ebc9b3804e10de61dc9eccbbe"
+    },
+    {
+      "path": "Evidence/OriginalGenerators-20261213/Manifest/INDEPENDENT_RETURN.json",
+      "sha": "8caf0277d41f684eec8213e2e5cf8ce7094fbd5a",
+      "group": "Manifest",
+      "file": "INDEPENDENT_RETURN.json",
+      "mode": "100644",
+      "type": "blob",
+      "bytes": 1436,
+      "sha256": "28f9c90aa7810d6400e718273425bae1af892e495f1fc620ad7eb31e091eb233"
+    },
+    {
+      "path": "Evidence/OriginalGenerators-20261213/Manifest/compare_outputs.py",
+      "sha": "0ad1aad324fc5734ea0d9d0f00313901a9c50f94",
+      "group": "Manifest",
+      "file": "compare_outputs.py",
+      "mode": "100644",
+      "type": "blob",
+      "bytes": 9589,
+      "sha256": "7e107e6984c6d10cdf9e8579ceaeccd86ce31521fa9986edf2ac0994a881e1bf"
+    },
+    {
+      "path": "Evidence/OriginalGenerators-20261213/Manifest/EXPECTED_OUTPUT_GROUPS.json",
+      "sha": "b63af08dd3712d9180ecd67d4f731fafd58e73ea",
+      "group": "Manifest",
+      "file": "EXPECTED_OUTPUT_GROUPS.json",
+      "mode": "100644",
+      "type": "blob",
+      "bytes": 26319,
+      "sha256": "3c1822fc5b1261b0bc07a9ba3e6cfbaf0985a088d6f1f6e573429e209d43decd"
+    },
+    {
+      "path": "Evidence/OriginalGenerators-20261213/Manifest/OUTPUT_COMPARISON.json",
+      "sha": "509b3285034ca2d026558e9de6a2476a95fc2074",
+      "group": "Manifest",
+      "file": "OUTPUT_COMPARISON.json",
+      "mode": "100644",
+      "type": "blob",
+      "bytes": 4557,
+      "sha256": "a1226cb047eff95843e3ad33af52ecbde393c4d19b7348559c40e69dba15c144"
+    },
+    {
+      "path": "Evidence/OriginalGenerators-20261213/Manifest/ACTUAL_PEER.json",
+      "sha": "d0e2b4abbd9570a0663b2a36a976a979e40fd11b",
+      "group": "Manifest",
+      "file": "ACTUAL_PEER.json",
+      "mode": "100644",
+      "type": "blob",
+      "bytes": 26392,
+      "sha256": "79ba4081e16b139db448f54006fb5b11f0adf057e3a5e57a22b935183c5b45c4"
+    },
+    {
+      "path": "Evidence/OriginalGenerators-20261213/OpenUI/SOURCE_READINESS.json",
+      "sha": "d2d5f56249d934664ccd994ac33979d46bca1bb0",
+      "group": "OpenUI",
+      "file": "SOURCE_READINESS.json",
+      "mode": "100644",
+      "type": "blob",
+      "bytes": 52635,
+      "sha256": "de912b3afaa05cb4a93ebbb283d0532467d3a6b28939daa275a825d4ec57b692"
+    },
+    {
+      "path": "Evidence/OriginalGenerators-20261213/OpenUI/INPUTS_32.json",
+      "sha": "c17c22fc22f2ebce53a023cf9d5f3403f05ee54a",
+      "group": "OpenUI",
+      "file": "INPUTS_32.json",
+      "mode": "100644",
+      "type": "blob",
+      "bytes": 17055,
+      "sha256": "0357c9b84f806dabc854cb28cddd706fcd75170e314b0bc9a212fd534e666861"
+    },
+    {
+      "path": "Evidence/OriginalGenerators-20261213/OpenUI/MATERIALIZATION.json",
+      "sha": "83588baba1076aab9ab3f64e8ef488a38fd78fcc",
+      "group": "OpenUI",
+      "file": "MATERIALIZATION.json",
+      "mode": "100644",
+      "type": "blob",
+      "bytes": 36185,
+      "sha256": "daca0c7e91f5db5c5368c936ad8397545618e0f10a4f30f3deb5ec5f11e4fbd0"
+    },
+    {
+      "path": "Evidence/OriginalGenerators-20261213/OpenUI/TOOLS.json",
+      "sha": "7ce9a07c3ada415ffcae4bce5a973cb738b051a6",
+      "group": "OpenUI",
+      "file": "TOOLS.json",
+      "mode": "100644",
+      "type": "blob",
+      "bytes": 3523,
+      "sha256": "9348d88cf2d35f68a270ffaa0e96746a42b5b070f4bf1a3823bf66a9e6de75f2"
+    },
+    {
+      "path": "Evidence/OriginalGenerators-20261213/OpenUI/install_controller.py",
+      "sha": "7d0fe547e6a865d7a8de9beedacc104ff2c8d260",
+      "group": "OpenUI",
+      "file": "install_controller.py",
+      "mode": "100644",
+      "type": "blob",
+      "bytes": 15055,
+      "sha256": "eab64db8fa0161af9ba79e621687bb0fa00b8c6fdbb0a246611f307e093483d6"
+    },
+    {
+      "path": "Evidence/OriginalGenerators-20261213/OpenUI/INSTALL_CONTROLLER_PEER.json",
+      "sha": "d050fc68b1a64715e0782f19664b8fd91e54ecfb",
+      "group": "OpenUI",
+      "file": "INSTALL_CONTROLLER_PEER.json",
+      "mode": "100644",
+      "type": "blob",
+      "bytes": 38922,
+      "sha256": "172b547332fb1c4526ece5086b15ef1d0495bda89e7840f95e4aded8c86ce3ae"
+    },
+    {
+      "path": "Evidence/OriginalGenerators-20261213/OpenUI/INSTALL.json",
+      "sha": "aaa5b36e3d3d554e4c7ffb81be4593b3c1c11e8f",
+      "group": "OpenUI",
+      "file": "INSTALL.json",
+      "mode": "100644",
+      "type": "blob",
+      "bytes": 33913,
+      "sha256": "d55cf976c574a443399cb0ed046e97396e067cce39717d7e138385fa50ca898f"
+    },
+    {
+      "path": "Evidence/OriginalGenerators-20261213/OpenUI/install.log",
+      "sha": "4620f2b55ca7e5d7f0cf57de7af46509347c5f35",
+      "group": "OpenUI",
+      "file": "install.log",
+      "mode": "100644",
+      "type": "blob",
+      "bytes": 421,
+      "sha256": "4e50ce568dd39c1aa6174c8204fbabbad9b7fcf5d09e8156e1f85e7eb0dc93ea"
+    },
+    {
+      "path": "Evidence/OriginalGenerators-20261213/OpenUI/INSTALL_RETURN.json",
+      "sha": "1da06871d297f2632f69766ed84c80d07d4610e5",
+      "group": "OpenUI",
+      "file": "INSTALL_RETURN.json",
+      "mode": "100644",
+      "type": "blob",
+      "bytes": 1508,
+      "sha256": "dc19eb433eb74a88da16a49b11d34103553db9d85e9789e295bc594c89233359"
+    },
+    {
+      "path": "Evidence/OriginalGenerators-20261213/OpenUI/INSTALLED_DISTRIBUTION.json",
+      "sha": "8c2dd8d8e7dabfdf83c29e2ac5cc8582e785cff5",
+      "group": "OpenUI",
+      "file": "INSTALLED_DISTRIBUTION.json",
+      "mode": "100644",
+      "type": "blob",
+      "bytes": 54483,
+      "sha256": "c55f0d9189d3dc0db5af4023196d6a9b280224bd629cf1a30561534d5e46c878"
+    },
+    {
+      "path": "Evidence/OriginalGenerators-20261213/OpenUI/INSPECTION_READERS.json",
+      "sha": "c1062acbcda969d01bacac09385fd129990caac5",
+      "group": "OpenUI",
+      "file": "INSPECTION_READERS.json",
+      "mode": "100644",
+      "type": "blob",
+      "bytes": 24114,
+      "sha256": "6becae9d577b2d93690c90cd9352f376a84439e430145c205ecaa5b4ff2676d3"
+    },
+    {
+      "path": "Evidence/OriginalGenerators-20261213/OpenUI/INSPECTION_PROVIDERS.json",
+      "sha": "b4156e5059402af8d7a0d05a52a904c77f1805c4",
+      "group": "OpenUI",
+      "file": "INSPECTION_PROVIDERS.json",
+      "mode": "100644",
+      "type": "blob",
+      "bytes": 189725,
+      "sha256": "d9c59bec053518192d208a21b496786716bec7dc5e68f644fb440ed86be2378a"
+    },
+    {
+      "path": "Evidence/OriginalGenerators-20261213/OpenUI/build_tests_controller.py",
+      "sha": "93ee6c9fc41ab26ffafe5a3dbac880c43362465a",
+      "group": "OpenUI",
+      "file": "build_tests_controller.py",
+      "mode": "100644",
+      "type": "blob",
+      "bytes": 28076,
+      "sha256": "f6e14f10a3d449c9030f94b94aecafedfae677c70593e8453e66ab994510eafa"
+    },
+    {
+      "path": "Evidence/OriginalGenerators-20261213/OpenUI/CONTROLLER_ROOT_PEER.json",
+      "sha": "a3ca7aad254a0e17341dde25f4eeaeeb90d4a851",
+      "group": "OpenUI",
+      "file": "CONTROLLER_ROOT_PEER.json",
+      "mode": "100644",
+      "type": "blob",
+      "bytes": 1964,
+      "sha256": "414146a1241d83af2f9923188ece45f17218b4d99515988c9e866212a6a5a776"
+    },
+    {
+      "path": "Evidence/OriginalGenerators-20261213/OpenUI/CONTROLLER_QUALIFICATION.json",
+      "sha": "5171c3910ed0b478b0d3c58d741d81b62ed55ec6",
+      "group": "OpenUI",
+      "file": "CONTROLLER_QUALIFICATION.json",
+      "mode": "100644",
+      "type": "blob",
+      "bytes": 63604,
+      "sha256": "4dbf8897ebfc1f00d18c6ceb00dedae43387747a7fb6382c4029ed41d3c03943"
+    },
+    {
+      "path": "Evidence/OriginalGenerators-20261213/OpenUI/CONTROLLER_FIX_INVERSE.json",
+      "sha": "5a8fe74b40f94f293af28454ccb2b2ea0ae07af0",
+      "group": "OpenUI",
+      "file": "CONTROLLER_FIX_INVERSE.json",
+      "mode": "100644",
+      "type": "blob",
+      "bytes": 2636,
+      "sha256": "bcff5915059cccb05a1c31d905b9cf2ccf47f336c145aaf16fd053c87601f229"
+    },
+    {
+      "path": "Evidence/OriginalGenerators-20261213/OpenUI/BUILD_TESTS.json",
+      "sha": "91680a28e17d723e08c1414270b4bc3fa9e59950",
+      "group": "OpenUI",
+      "file": "BUILD_TESTS.json",
+      "mode": "100644",
+      "type": "blob",
+      "bytes": 199457,
+      "sha256": "0a7110164f714d3caad2cd913ba7e5aac1ea3bc098ee7a26e966dbca67e91e17"
+    },
+    {
+      "path": "Evidence/OriginalGenerators-20261213/OpenUI/build.log",
+      "sha": "c136d14ff4c9cf25fccce8ff2baa8037fab1a37c",
+      "group": "OpenUI",
+      "file": "build.log",
+      "mode": "100644",
+      "type": "blob",
+      "bytes": 211,
+      "sha256": "e8560533cd216a1f95fde972a014e3083f24509da55f00e8c5656f988bf29541"
+    },
+    {
+      "path": "Evidence/OriginalGenerators-20261213/OpenUI/npm-test.log",
+      "sha": "bc4cff7d8dd8db8e13ec1d4bc8ff124c593e995c",
+      "group": "OpenUI",
+      "file": "npm-test.log",
+      "mode": "100644",
+      "type": "blob",
+      "bytes": 2909,
+      "sha256": "40933cedca25812ade16d0eacac5800979ea3429faca9b27d50a20c938d90534"
+    },
+    {
+      "path": "Evidence/OriginalGenerators-20261213/OpenUI/bridge-native-preview.log",
+      "sha": "0c1975bd1bf3426b79a72e7185ae11bc07d0fd95",
+      "group": "OpenUI",
+      "file": "bridge-native-preview.log",
+      "mode": "100644",
+      "type": "blob",
+      "bytes": 2841,
+      "sha256": "86a8c04e7066da88463d225a1140264c9447001ca7516bf18057434ea86c7995"
+    },
+    {
+      "path": "Evidence/OriginalGenerators-20261213/OpenUI/EXPECTED_TEST_NAMES.json",
+      "sha": "52cf6c5c0526c830d487b93b1f8b43cf324fc2c6",
+      "group": "OpenUI",
+      "file": "EXPECTED_TEST_NAMES.json",
+      "mode": "100644",
+      "type": "blob",
+      "bytes": 20054,
+      "sha256": "83765fe468c2c1adff5cb5c04a1d26d63648a073f39d9f9424e169208e0e8c3c"
+    },
+    {
+      "path": "Evidence/OriginalGenerators-20261213/OpenUI/INDEPENDENT_RETURN.json",
+      "sha": "ea811ada3178113ae94e7fa6e559889173f17508",
+      "group": "OpenUI",
+      "file": "INDEPENDENT_RETURN.json",
+      "mode": "100644",
+      "type": "blob",
+      "bytes": 1467,
+      "sha256": "81105ff54532385c5b3600797bf48b27645993de81c9305316c0521b4022d0a5"
+    },
+    {
+      "path": "Evidence/OriginalGenerators-20261213/OpenUI/ACTUAL_PEER.json",
+      "sha": "72b01d44149b21db0ff7f371f06ecddfc01678db",
+      "group": "OpenUI",
+      "file": "ACTUAL_PEER.json",
+      "mode": "100644",
+      "type": "blob",
+      "bytes": 56460,
+      "sha256": "b1897b6cd2adf1b7123c0823a1a1f552162fff0ff32b76b1c0c69348226e6873"
+    },
+    {
+      "path": "Evidence/OriginalGenerators-20261213/Project/SOURCE_QUALIFICATION.json",
+      "sha": "449c711bbbc0107527a5e2b2553661e1a92cdf19",
+      "group": "Project",
+      "file": "SOURCE_QUALIFICATION.json",
+      "mode": "100644",
+      "type": "blob",
+      "bytes": 48599,
+      "sha256": "f2bf465a04d14c76469ec70e6be4caf41ba579624aee78e67967d2a58239756d"
+    },
+    {
+      "path": "Evidence/OriginalGenerators-20261213/Project/INPUTS_785.json",
+      "sha": "052dc1c7e00fea5d010d9d6119b0e088976cabc9",
+      "group": "Project",
+      "file": "INPUTS_785.json",
+      "mode": "100644",
+      "type": "blob",
+      "bytes": 121011,
+      "sha256": "576d7fc964f0e1fd1865f36b2672929d9429719c6f3e35d70a314a4524c3134b"
+    },
+    {
+      "path": "Evidence/OriginalGenerators-20261213/Project/ADDITIONS_15.json",
+      "sha": "1fe99fa4c889acf4bda75c70fbb383dbbbabfb6b",
+      "group": "Project",
+      "file": "ADDITIONS_15.json",
+      "mode": "100644",
+      "type": "blob",
+      "bytes": 3382,
+      "sha256": "6dbb631b8a4d83e2bdcbcc42f77cef7b5a19552e9bd8899aeda498e8874b2834"
+    },
+    {
+      "path": "Evidence/OriginalGenerators-20261213/Project/VECTOR_851.json",
+      "sha": "f7dfe013fe60439bb9f5d52c95e71f3e52d50097",
+      "group": "Project",
+      "file": "VECTOR_851.json",
+      "mode": "100644",
+      "type": "blob",
+      "bytes": 195711,
+      "sha256": "f9410d0f673ec369c25bcd2d8b3971abfc5eb1168c7a50bfcc1f09fad9fca0c8"
+    },
+    {
+      "path": "Evidence/OriginalGenerators-20261213/Project/MATERIALIZATION_PLAN.json",
+      "sha": "3ff801385595b0e9dcc52e543716e0010a2cd3dd",
+      "group": "Project",
+      "file": "MATERIALIZATION_PLAN.json",
+      "mode": "100644",
+      "type": "blob",
+      "bytes": 25994,
+      "sha256": "99db956d59658eef0c11dee9604a63c06c0be7cfafb43bd5e1376164ec2aa551"
+    },
+    {
+      "path": "Evidence/OriginalGenerators-20261213/Project/MATERIALIZATION.json",
+      "sha": "c4e7582dfa4427136eb2ba256080fad51ffa2bdc",
+      "group": "Project",
+      "file": "MATERIALIZATION.json",
+      "mode": "100644",
+      "type": "blob",
+      "bytes": 509128,
+      "sha256": "e1aa2461853b3332329c99d71bbbe52726b057b23caf4500bc6943112944be82"
+    },
+    {
+      "path": "Evidence/OriginalGenerators-20261213/Project/controller.py",
+      "sha": "2dbd3ce6986ec4ed1788ba4236acdc7d96533cae",
+      "group": "Project",
+      "file": "controller.py",
+      "mode": "100644",
+      "type": "blob",
+      "bytes": 19144,
+      "sha256": "108f3feb21d92205844339e31f29a6868e31dfd86d4a97ebd82ffb3585bb5dfd"
+    },
+    {
+      "path": "Evidence/OriginalGenerators-20261213/Project/CONTROLLER_ROOT_PEER.json",
+      "sha": "d117960cda2acfa88acc2b195256f7cb086c92c9",
+      "group": "Project",
+      "file": "CONTROLLER_ROOT_PEER.json",
+      "mode": "100644",
+      "type": "blob",
+      "bytes": 1667,
+      "sha256": "28638f4803e2e993907b357ee97437651f9e0c9021d02cdd820d835c3fcbf6c2"
+    },
+    {
+      "path": "Evidence/OriginalGenerators-20261213/Project/CONTROLLER_QUALIFICATION.json",
+      "sha": "a26985e3b43b3c9e97a72182e4b7385312a71e91",
+      "group": "Project",
+      "file": "CONTROLLER_QUALIFICATION.json",
+      "mode": "100644",
+      "type": "blob",
+      "bytes": 13068,
+      "sha256": "26883e5ddc11a4e7bec1edf2015926a6be81b02fea7c1cffef77dbc520c918b7"
+    },
+    {
+      "path": "Evidence/OriginalGenerators-20261213/Project/EXECUTION.json",
+      "sha": "00ae5520a23c58cdb91b02c642a9496dedca1423",
+      "group": "Project",
+      "file": "EXECUTION.json",
+      "mode": "100644",
+      "type": "blob",
+      "bytes": 1574552,
+      "sha256": "d6bd5c51e5cec9753c972a48966035b85f9f84243f730bb2c823ff65d63d1fe5"
+    },
+    {
+      "path": "Evidence/OriginalGenerators-20261213/Project/generate.log",
+      "sha": "b395a5162fcf67638bd1bd876cd249e4804c3992",
+      "group": "Project",
+      "file": "generate.log",
+      "mode": "100644",
+      "type": "blob",
+      "bytes": 88,
+      "sha256": "7b205399ea53f72db8afa2fe3d77370cd6f0ac3d9ea8d19cea47a806236d4d18"
+    },
+    {
+      "path": "Evidence/OriginalGenerators-20261213/Project/check.log",
+      "sha": "b395a5162fcf67638bd1bd876cd249e4804c3992",
+      "group": "Project",
+      "file": "check.log",
+      "mode": "100644",
+      "type": "blob",
+      "bytes": 88,
+      "sha256": "7b205399ea53f72db8afa2fe3d77370cd6f0ac3d9ea8d19cea47a806236d4d18"
+    },
+    {
+      "path": "Evidence/OriginalGenerators-20261213/Project/INDEPENDENT_RETURN.json",
+      "sha": "57935f19fe94adc5b14c06679c8ac18910b52367",
+      "group": "Project",
+      "file": "INDEPENDENT_RETURN.json",
+      "mode": "100644",
+      "type": "blob",
+      "bytes": 1460,
+      "sha256": "2534a131abae75e9414785c7733d6f327a8a20d1b07d2b5cac1161a71f81a0bb"
+    },
+    {
+      "path": "Evidence/OriginalGenerators-20261213/Project/ACTUAL_PEER.json",
+      "sha": "ff2e96bcfe7cd07cf71b3d5801e5fb83158332c1",
+      "group": "Project",
+      "file": "ACTUAL_PEER.json",
+      "mode": "100644",
+      "type": "blob",
+      "bytes": 20626,
+      "sha256": "ba20f2bc64a3296d92567bc83d1ddd81b179a1a96e2fdc91c341b37fa58310d3"
+    },
+    {
+      "path": "Evidence/OriginalGenerators-20261213/Project/OUTPUT_INVERSE.json",
+      "sha": "21de4ef1f890882ecdf04700f68fc3175074f37d",
+      "group": "Project",
+      "file": "OUTPUT_INVERSE.json",
+      "mode": "100644",
+      "type": "blob",
+      "bytes": 6823,
+      "sha256": "4b23ed41183bd59819d84df2ca86b9870e3737e92ef68167750e1fc180f3c44d"
+    },
+    {
+      "path": "Evidence/OriginalGenerators-20261213/Project/output.patch",
+      "sha": "794a67c13fe339a3343d9edacb7854f258f46b60",
+      "group": "Project",
+      "file": "output.patch",
+      "mode": "100644",
+      "type": "blob",
+      "bytes": 1297,
+      "sha256": "f9f72dd9adc33edb17748ae29b8ef492459feb311fab08c24dd15d1eaca18c3b"
+    },
+    {
+      "path": "Evidence/OriginalGenerators-20261213/Project/AUTHOR_READBACK.json",
+      "sha": "ce9f8d80142521a45f1dea0dd22657be8ef427e0",
+      "group": "Project",
+      "file": "AUTHOR_READBACK.json",
+      "mode": "100644",
+      "type": "blob",
+      "bytes": 1656,
+      "sha256": "c8d6900e6e9ee4cddcdbf1b41c5d4c9d634773aa87dcd1b184d71b614bc7fc29"
+    },
+    {
+      "path": "Evidence/OriginalGenerators-20261213/Manifest/OUTPUT_CONTRACT.json",
+      "sha": "f95e9ba7f8760ee5577322ec3f61c50bc5d3c19e",
+      "group": "Manifest",
+      "file": "OUTPUT_CONTRACT.json",
+      "mode": "100644",
+      "type": "blob",
+      "bytes": 93252,
+      "sha256": "38a784481a0e7874b6c9eb9cde3cfee89212e43d607fa9895dd86a7c93da46de"
+    }
+  ],
+  "checks": {
+    "allFiveFullBodiesAndHashes": true,
+    "allEvidenceFullBodiesAndHashes": true,
+    "packageSevenGroupWholeInverse": true,
+    "projectFiveGroupWholeForwardAndInverse": true,
+    "actualManifestPeer": "d0e2b4abbd9570a0663b2a36a976a979e40fd11b",
+    "actualOpenUIPeer": "72b01d44149b21db0ff7f371f06ecddfc01678db",
+    "actualProjectPeer": "ff2e96bcfe7cd07cf71b3d5801e5fb83158332c1",
+    "threeRuntimeFamiliesIndependentlyReturned": true,
+    "originalRawObservationIntegerLexemesPreserved": true,
+    "unchangedSubtrees": "The complete nonrecursive boundary of all affected paths was hashed; unchanged entries are retained by exact object identity. Candidate and inverse root will be reconstructed and read back before the leased branch update.",
+    "newEvidencePathAbsent": true
+  },
+  "results": {
+    "manifest": {
+      "generate": 0,
+      "check": 0,
+      "products": 60,
+      "targets": 132,
+      "inputsPreserved": 834
+    },
+    "openUI": {
+      "build": 0,
+      "npmTest": {
+        "passed": 25,
+        "failed": 0,
+        "cancelled": 0,
+        "skipped": 0,
+        "todo": 0
+      },
+      "bridgePreview": {
+        "passed": 26,
+        "failed": 0,
+        "cancelled": 0,
+        "skipped": 0,
+        "todo": 0
+      },
+      "executions": 51,
+      "distinctNames": 43,
+      "overlap": 8
+    },
+    "project": {
+      "generate": 0,
+      "check": 0,
+      "preservedInputs": 850,
+      "preservedOldObjects": 729,
+      "addedObjects": 1,
+      "modifiedObjects": 3,
+      "deletedObjects": 0
+    }
+  },
+  "held": {
+    "validatorTen": "NOT_RUN_OWNER_JOIN_HELD",
+    "nativeBuild": "NOT_RUN",
+    "nativeUI": "NOT_RUN",
+    "actualShareSnippet": "NOT_RUN",
+    "physicalDevice": "NOT_RUN",
+    "signingAndTestFlight": "NOT_RUN",
+    "MainSQCAdoption": "PENDING"
+  },
+  "publication": "PREPUBLICATION_REVIEW_ONLY; actual commit/ref/tree readback is recorded in the PR/Asana follow-up."
+}

@@ -1,0 +1,49 @@
+{
+  "schema": "ORIGINAL_PROJECT_ACTUAL_REVIEW_AUTHOR_READBACK_V1",
+  "status": "ACCEPTED_ACTUAL_ORIGINAL_PROJECT_GENERATION_CHECK_AND_OUTPUT_DIFF_VALIDATOR_TESTS_AND_NATIVE_PENDING",
+  "repository": "davidpovarsky/hanlin-ai",
+  "payloads": [
+    {
+      "role": "ACTUAL-DIFF",
+      "git": "21de4ef1f890882ecdf04700f68fc3175074f37d",
+      "bytes": 6823,
+      "sha256": "4b23ed41183bd59819d84df2ca86b9870e3737e92ef68167750e1fc180f3c44d",
+      "fullBodyReadback": true,
+      "gitBytesSHAComputed": true
+    },
+    {
+      "role": "ACTUAL-PATCH",
+      "git": "794a67c13fe339a3343d9edacb7854f258f46b60",
+      "bytes": 1297,
+      "sha256": "f9f72dd9adc33edb17748ae29b8ef492459feb311fab08c24dd15d1eaca18c3b",
+      "fullBodyReadback": true,
+      "gitBytesSHAComputed": true
+    },
+    {
+      "role": "ACTUAL-PEER",
+      "git": "ff2e96bcfe7cd07cf71b3d5801e5fb83158332c1",
+      "bytes": 20626,
+      "sha256": "ba20f2bc64a3296d92567bc83d1ddd81b179a1a96e2fdc91c341b37fa58310d3",
+      "fullBodyReadback": true,
+      "gitBytesSHAComputed": true
+    }
+  ],
+  "actualProject": {
+    "role": "project",
+    "git": "f8b85a27b995bd8aebd2560f95725a25cd4195bc",
+    "bytes": 292726,
+    "sha256": "9df8ddf4419df71b8eef31e29fa399b907324c025cfdb5c8ec6791187c9687d8"
+  },
+  "actualReceipt": {
+    "role": "receipt",
+    "git": "00ae5520a23c58cdb91b02c642a9496dedca1423",
+    "bytes": 1574552,
+    "sha256": "d6bd5c51e5cec9753c972a48966035b85f9f84243f730bb2c823ff65d63d1fe5"
+  },
+  "sourceExecutionByReviewer": false,
+  "hostOrJobQueries": 0,
+  "sourceTreeOrRefWrites": 0,
+  "validatorOrTestExecution": false,
+  "nativeAcceptance": false,
+  "payloadBytes": 28746
+}

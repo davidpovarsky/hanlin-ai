@@ -1,0 +1,131 @@
+{
+  "at": "2026-12-13T07:42:06.071795+00:00",
+  "checkerGit": "0ad1aad324fc5734ea0d9d0f00313901a9c50f94",
+  "comparison": {
+    "afterFiles": 836,
+    "allowlistGit": "b63af08dd3712d9180ecd67d4f731fafd58e73ea",
+    "beforeFiles": 836,
+    "checkerFilesystemReads": 0,
+    "checkerSubprocesses": 0,
+    "checkerWrites": 0,
+    "contractGit": "f95e9ba7f8760ee5577322ec3f61c50bc5d3c19e",
+    "correctedInputDigests": [
+      {
+        "current": "cbe316fc6ebb5a8bbafdbc9933c75bf7edb30d86147214f9b72812b23dc29ca6",
+        "path": "Packages/HanlinAgentSDK/Package.swift",
+        "recorded": "e3fd67bdf7296b35d72340557fb433aec5cb977c0f49c95048f8b2198f962b6c"
+      },
+      {
+        "current": "d2ce9ce9ca4c7c824d4e77fa5dc21a2ec78d691f25b0133a8561f15643f348bd",
+        "path": "Packages/HanlinAppExtensionsSDK/Package.swift",
+        "recorded": "f4dab0e973b57ead0d7092aa392cbda81904ffd0eed4c3a3f847bb6e30ce83c9"
+      },
+      {
+        "current": "0642766cf6135ed0a6f5026709bac414b085f91fd7a9a319ba5401c999956f8c",
+        "path": "Packages/HanlinPresentationSDK/Package.swift",
+        "recorded": "d475bece1bb0b82476691445438a6bb0715de5a18322ef6f136247d163f7d654"
+      }
+    ],
+    "inputIdentityRowsAreCallerObservations": true,
+    "inputMapGit": "d01f5bf43936b611335ef43980a90b05f45c6d84",
+    "inverseGroups": [
+      "product:HanlinSchemaValidation",
+      "product:HanlinMiniAppShareUI",
+      "target:HanlinSchemaValidation",
+      "target:HanlinSchemaValidationTests",
+      "target:HanlinMiniAppShareUITests",
+      "target:HanlinMiniAppShareUI",
+      "existing-target:HanlinTranslationUI"
+    ],
+    "nativeAcceptance": "NOT_RUN",
+    "originalGenerationAndCheckTerminalAcceptance": "EXTERNAL_REQUIRED",
+    "outputs": {
+      "Package.swift": {
+        "after": {
+          "bytes": 105651,
+          "git": "6db48c23d6799f833f97e76697d43a293d283052",
+          "sha256": "0acf36dd3ff3256df319a3143f61d4e83303cb6daa7c85f7f95a10a28586a200"
+        },
+        "before": {
+          "bytes": 103904,
+          "git": "d1ef4fa493225e50202b9cc230ecda236214d6c8",
+          "sha256": "6c19a4216e9dc38fe3aa6038dc4d29b88b84f9e2938daa1f0aec2788350e69b1"
+        }
+      },
+      "docs/agent-sdk/unified-package-manifest.json": {
+        "after": {
+          "bytes": 7411,
+          "git": "95e8ce9e64906b1ca021c792e4febdf0afe46cc3",
+          "sha256": "92ad532a1723fc36b8818b335e63697e8049b7d9f860830731d1517786d4aa22"
+        },
+        "before": {
+          "bytes": 7353,
+          "git": "c7e0bb4822134794b7293303379d867eb776a29a",
+          "sha256": "9e0b1bd0b0835e8c4074f5ac59deb89558a0e1f09addc3cdbdd4b58dfca73ae8"
+        }
+      }
+    },
+    "physicalOwnershipAndProcessClosure": "EXTERNAL_REQUIRED",
+    "products": 60,
+    "provenanceChangedKeys": [
+      "inputs",
+      "products",
+      "targets"
+    ],
+    "provenanceInputs": 27,
+    "scope": "Supplied complete output bytes and original-controller file identity observations only",
+    "status": "MANIFEST_EVIDENCE_COMPARISON_PASSED",
+    "targetKindsDerivedFromExactInverse": {
+      "binaryTarget": 19,
+      "executableTarget": 4,
+      "systemLibrary": 1,
+      "target": 70,
+      "testTarget": 38
+    },
+    "targets": 132,
+    "unchangedInputs": 834,
+    "wholePackageInverseExact": true
+  },
+  "execution": {
+    "bytes": 1588747,
+    "git": "3bfce3fd097d701d269877569a75534a8681ef0d",
+    "sha256": "aae68f7638d411ee12c8c3e763370e6e29342e4cef08ffc516047151dd757254"
+  },
+  "materialization": {
+    "bytes": 1455607,
+    "git": "e411fdb71e6f3d2a00c507bbf7b6a241e2fdebc7",
+    "sha256": "f21baed1ea55c1c2c07dc911708aa44d0c201e9bbe464314e278a3ff9a11b77d"
+  },
+  "modeMeaning": "Canonical Git100644 from original map; physical0600 ownership tuples are separately enforced in original complete receipt",
+  "nativeAcceptance": "NOT_RUN",
+  "originalCommands": [
+    {
+      "argv": [
+        "/mnt/development/projects/otz-maya-v2-6302672b/swift633-runtime02/expanded/swift-6.3.3-RELEASE-ubuntu24.04/usr/bin/swift",
+        "--version"
+      ],
+      "elapsedSeconds": 1.6922324789993581,
+      "returncode": 0
+    },
+    {
+      "argv": [
+        "/usr/bin/python3",
+        "-B",
+        "Scripts/SDK/generate_manifest.py"
+      ],
+      "elapsedSeconds": 16.413820052999654,
+      "returncode": 0
+    },
+    {
+      "argv": [
+        "/usr/bin/python3",
+        "-B",
+        "Scripts/SDK/generate_manifest.py",
+        "--check"
+      ],
+      "elapsedSeconds": 5.680443972996727,
+      "returncode": 0
+    }
+  ],
+  "schema": "root-actual-manifest-evidence-comparison.v1"
+}

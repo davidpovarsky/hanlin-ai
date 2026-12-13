@@ -1,0 +1,39 @@
+
+> hanlin-openui-assets@1.0.0 test
+> node --test invocation-metadata.test.mjs tool-wire.test.mjs
+
+ORIGINAL_INVOCATION_FIXTURE {"output":"original.mjs","coreInputs":["node_modules/@openuidev/lang-core/dist/index.mjs"],"sourceInputCount":3756}
+ORIGINAL_INVOCATION_FIXTURE {"output":"bridge-tests.mjs","coreInputs":["node_modules/@openuidev/lang-core/dist/index.mjs"],"sourceInputCount":3757}
+✔ upstream bindings update separate controls and summary programs in both directions (56.052872ms)
+✔ local actions use upstream plans; ToAssistant retains form state (13.55595ms)
+✔ partial streaming does not dispatch queries or actions (14.393083ms)
+✔ the host handles original Query without a new network transport (10.50062ms)
+✔ the original required-field validator prevents submission until the user repairs the form (15.554144ms)
+✔ native list item actions preserve the original action and item title (8.080932ms)
+✔ original DatePicker range values survive native edits, JSON persistence and React rehydration (11.199527ms)
+✔ bundled bridge.js uses automatic JSX runtime without unbound createElement in render (22.58573ms)
+✔ original cache and in-flight redraw retain one invocation; successful refresh creates another (4.420919ms)
+✔ explicit failed-query retry retains its receipt context; key changes are new invocations (2.963432ms)
+✔ original mutation guard blocks double submission; new explicit clicks never inherit an uncertain invocation (2.37749ms)
+✔ actual parsed query dependencies remain query intent while an original Mutation awaits (28.764901ms)
+✔ original refresh timer has query provenance during a pending action (3.233209ms)
+✔ replaced generation cannot dispatch or accept an old original invocation (1.942579ms)
+✔ unextended original providers retain two positional arguments and unchanged results (1.222925ms)
+✔ maintained amendment rejects module drift and parses the exact original React forwarding extension (55.51687ms)
+✔ React MCP requests reach the original Host and retain structured results (3.812086ms)
+✔ native lang-core preserves its positional request and raw Host result (0.606347ms)
+✔ React omitted arguments are an empty Host object (0.493896ms)
+✔ both renderers preserve a rejected Host permission without a success envelope (1.286159ms)
+✔ both original provider shapes retain the same typed invocation and generation (4.773171ms)
+✔ new logical invocations use WebCrypto including file-origin getRandomValues (2.585581ms)
+✔ typed provider rejects missing, malformed, unknown-purpose and replaced contexts (0.891749ms)
+✔ generation replacement rejects before dispatch and after an in-flight reply (1.045004ms)
+✔ an uncertain action is never retried by the wire and its context remains unchanged (18.528489ms)
+ℹ tests 25
+ℹ suites 0
+ℹ pass 25
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 5913.271174

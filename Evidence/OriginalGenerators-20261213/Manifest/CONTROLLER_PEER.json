@@ -1,0 +1,97 @@
+{
+  "schema": "hanlin-manifest-original-controller-independent-source-peer-v1",
+  "status": "CLEAR_SOURCE_ONLY_ORIGINAL_GENERATOR_AND_CHECK_NOT_RUN_BY_REVIEWER",
+  "reviewer": "/root/miniapps_share",
+  "scope": "Independent source review of Root's bounded original manifest execution controller and narrow correction, not a producer implementation or execution receipt.",
+  "operative": {
+    "git": "453098eec2c45ce04d804e423004a0da7e7fa9fb",
+    "bytes": 18585,
+    "sha256": "825ecf4762c464b69e96acad837f332e8e1fbfc778acb89f3368a0dff6f490fd"
+  },
+  "predecessor": {
+    "role": "proposedController",
+    "git": "24c2994d37b518dbbd5aa4efd8d33d63dd15f686",
+    "bytes": 17742,
+    "sha256": "8e63d9ee2ee71661177b3f88671ea3aa9ed93ff4780d15a8d49d65d9940808f7"
+  },
+  "correction": {
+    "completeForwardReverseGroups": [
+      {
+        "label": "terminal allocation and pending receipt reserve",
+        "before": "   r[\"allocatedBytesBeforeReceipt\"]=allocated(ROOT);r[\"childrenMaximumRSSKiB\"]=resource.getrusage(resource.RUSAGE_CHILDREN).ru_maxrss\n",
+        "after": "   r[\"allocatedBytesBeforeReceipt\"]=allocated(ROOT);r[\"childrenMaximumRSSKiB\"]=resource.getrusage(resource.RUSAGE_CHILDREN).ru_maxrss\n   r[\"receiptAllocationReserveBytes\"]=8388608\n   if r[\"allocatedBytesBeforeReceipt\"]-start_alloc+8388608>NEW:r[\"errors\"].append(\"terminal namespace NEW plus8MiB receipt reserve exceeds unchanged2GiB bound\")\n",
+        "beforeBytes": 134,
+        "afterBytes": 341
+      },
+      {
+        "label": "bounded final receipt or explicit unsaved failure",
+        "before": " body=(json.dumps(r,ensure_ascii=False,indent=2,sort_keys=True)+\"\\n\").encode()\n create(RESULT,body)\n",
+        "after": " body=(json.dumps(r,ensure_ascii=False,indent=2,sort_keys=True)+\"\\n\").encode()\n if len(body)>8388608:\n  print(json.dumps({\"status\":\"FAILED_FULL_RECEIPT_EXCEEDS_RESERVED8MiB_NOT_WRITTEN\",\"receiptPath\":str(RESULT),\"fullRecordIdentity\":digest(body),\"completeReceiptSaved\":False,\"sourceRoot\":str(SRC),\"controller\":r[\"controller\"],\"knownIdentityCount\":len(r[\"knownProcessIdentities\"]),\"wholeFamilyCurrentlyAbsent\":r[\"wholeFamilyCurrentlyAbsent\"],\"ownLockReleased\":r[\"ownLockReleased\"],\"lockDescriptorClosed\":r[\"lockDescriptorClosed\"],\"allocatedBytesBeforeReceipt\":r.get(\"allocatedBytesBeforeReceipt\"),\"originalSourcesOutputsAndLogsRetained\":True,\"noPASSOrCapacityReturn\":True},ensure_ascii=False))\n  raise SystemExit(1)\n create(RESULT,body)\n",
+        "beforeBytes": 100,
+        "afterBytes": 736
+      }
+    ],
+    "forwardWholeExact": true,
+    "reverseWholeExact": true,
+    "netAddedBytes": 843
+  },
+  "resolvedFinding": {
+    "predecessorIssue": "Final allocated(ROOT) was recorded without checking its value against unchanged NEW before computing PASS.",
+    "operativeGuard": "After terminal command/source/tool/log observations, allocatedBytesBeforeReceipt - start_alloc + 8,388,608 must be <= unchanged 2,147,483,648, otherwise an error blocks PASS.",
+    "boundedReceipt": "The complete serialized receipt must be <= 8,388,608 bytes before exclusive creation. Oversize emits an explicit FAILED_FULL_RECEIPT_EXCEEDS_RESERVED8MiB_NOT_WRITTEN summary and exits 1. It does not save the computed full record, does not claim a complete-prefix receipt, and gives no PASS or capacity return.",
+    "noRelaxation": true
+  },
+  "joinedSources": {
+    "actualStage": {
+      "role": "actualStage",
+      "git": "e411fdb71e6f3d2a00c507bbf7b6a241e2fdebc7",
+      "bytes": 1455607,
+      "sha256": "f21baed1ea55c1c2c07dc911708aa44d0c201e9bbe464314e278a3ff9a11b77d"
+    },
+    "sourceView": "/mnt/development/projects/worktrees/hanlin-manifest-original65-uid999-3be487f3-01/source",
+    "selectedToolRoot": "/mnt/development/projects/otz-maya-v2-6302672b/swift633-runtime02/expanded/swift-6.3.3-RELEASE-ubuntu24.04",
+    "originalGenerator": {
+      "path": "Scripts/SDK/generate_manifest.py",
+      "git": "64082e5c9d42031335e609381aee48f329b3671c",
+      "bytes": 27167,
+      "sha256": "9a7dd1f7f4d8ac3cb1234299a8cd02d0ca196025023bdaf542a5c88dccab3448"
+    },
+    "independentSwiftEnvironmentReceipt": {
+      "git": "1d862e14adbbbb5fa45ead318feb82cd3341a813",
+      "bytes": 36475
+    },
+    "outputAcceptance": {
+      "git": "f95e9ba7f8760ee5577322ec3f61c50bc5d3c19e",
+      "status": "Separate eventual actual-output comparison"
+    },
+    "pureEvidenceChecker": {
+      "git": "0ad1aad324fc5734ea0d9d0f00313901a9c50f94",
+      "bytes": 9589,
+      "sha256": "7e107e6984c6d10cdf9e8579ceaeccd86ce31521fa9986edf2ac0994a881e1bf"
+    }
+  },
+  "unchangedSourceChecks": [
+    "UID999 owned source root and every source parent; absent final result/phase lock and absent Git ancestry; all 836 initial files bound to the complete actual stage receipt.",
+    "All 834 original inputs retain full content and physical identity after generation and after --check; the two outputs are allowed to change only during generation; --check must preserve all 836 generated identities.",
+    "Exact Swift633 bin prefix, selected swift/swiftc/swift-driver/swift-package/swift-frontend identities, ambient-override refusals and final selected-tool identity comparison are preserved.",
+    "Task-local XDG config/cache, Swift and Clang module caches, TMPDIR and Python no-bytecode controls remain; HOME is unchanged.",
+    "Exact original Swift --version (20 s), untouched generate_manifest.py (300 s) and original --check (180 s) commands remain serial and unchanged.",
+    "Prospective 550 s phase decision budget, sampled descendant RSS 2 GiB, NEW allocation 2 GiB, entry available RAM 10 GiB, and disk margin 4 GiB remain unchanged.",
+    "Original bounded merged logs, process start-tick identity tracking, descendant observation, subreaper, signal cleanup, two absence observations, and independent flock release/descriptor closure remain unchanged.",
+    "Nonzero/timeout or custody failures remain failures with retained source/output/log evidence; no automatic generation retry and no source or output deletion."
+  ],
+  "limits": [
+    "This is source qualification. Root's AST_PARSE_PASS and live source observations are attributed Root facts, not operations performed by this reviewer.",
+    "The RSS monitor samples descendants and excludes the Python controller itself. It is not a hard address-space limit or full-controller memory accounting.",
+    "The 550 s clock begins after preparation and selected-tool stream hashing. Preparation before the comparison try can fail with provider evidence but no final RESULT.",
+    "Allocation sampling is periodic; the new terminal check prevents an observed final allocation plus reserved receipt from yielding PASS. It is not a filesystem quota and does not erase an over-bound allocation after failure.",
+    "The allocated measurement precedes receipt creation. Final physical receipt size, final residual capacity, controller termination and capacity return require Root's independent postflight.",
+    "WholeFamilyCurrentlyAbsent concerns the tracked process family, not a global host-idle or all-process absence claim; lock release is separate from controller/descendant closure.",
+    "The original SwiftPM path retains its documented optional netrc read, best-effort Git metadata and Linux sandbox pass-through. No filesystem or network sandbox is claimed.",
+    "A successful controller only qualifies original generation/check and custody. Full Package/provenance semantic acceptance remains a separate exact-output review.",
+    "No native compile, package build, fixture execution, platform acceptance, ref mutation or host action was performed by this reviewer."
+  ],
+  "independentReviewBoundary": "The reviewer authored the separate pure output-evidence checker and prior source-closure/acceptance records, but did not author this execution controller. The present verdict is restricted to the controller and its two Root-authored correction groups.",
+  "findings": [],
+  "verdict": "Source clear for Root's separately admitted one original generation/check invocation; no current runtime result or resource reservation is supplied by this peer."
+}
