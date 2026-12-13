@@ -1,0 +1,112 @@
+{
+  "schema": "Hanlin.FreshCompilerCustodyAuthorReadback.v1",
+  "repository": "davidpovarsky/hanlin-ai",
+  "status": "FRESH_READ_ONLY_COMPILER_CUSTODY_COMPLETE",
+  "members": [
+    {
+      "name": "observer",
+      "git": "c802ebc4e4d882b2094f061583f171d970805809",
+      "bytes": 57952,
+      "sha256": "44059dccedc93c91a482d581505afffafda75fda0540c8d5da1d1e58615d2e66",
+      "wholeReadback": true
+    },
+    {
+      "name": "initialProvider",
+      "git": "37fb2b3d952644f0e80f9a0d9f851d0607f563be",
+      "bytes": 103499,
+      "sha256": "f23a317d78eeefe08351c92718c5fc06862d50569b3bf64d12b8ea37c430df19",
+      "wholeReadback": true
+    },
+    {
+      "name": "initialReport",
+      "git": "f2baa652551f5d3c8260f5a23b4f92b6ff7725ab",
+      "bytes": 45951,
+      "sha256": "a716b02db3ad6229c4695ef46ff25903522e040f3e4efeb01820a7059716c975",
+      "wholeReadback": true
+    },
+    {
+      "name": "closureObserver",
+      "git": "39d22453d4e0a4ddd005edb4193379db15ab8d1b",
+      "bytes": 57176,
+      "sha256": "5031a56f198cd4d249ca2029a32852891df08bd5aafa3c921f020329186b4412",
+      "wholeReadback": true
+    },
+    {
+      "name": "closureNativeProvider",
+      "git": "9c7affe80e45126eb8e6b688eecc174d3399ec12",
+      "bytes": 91731,
+      "sha256": "b051ba146d302627cbaa10f22fd436a59a7e6b45a57ae514877631b5287cf0c5",
+      "wholeReadback": true
+    },
+    {
+      "name": "closureRawReport",
+      "git": "8ec4f8f2ba9cdf9e9cca4fbff9f2b945c84350da",
+      "bytes": 42526,
+      "sha256": "96f16cb8db0d6c6c73b90f13c5edd0a750fffe2195f9cfc2baf9778d197d27ff",
+      "wholeReadback": true
+    },
+    {
+      "name": "rootPackage",
+      "git": "f85262330b7e8c428f7699112c9f139f25e8192f",
+      "bytes": 223,
+      "sha256": "019f995fcd40a5204188cded362813fc9219d683272858bd48e27586244bcb0a",
+      "wholeReadback": true
+    },
+    {
+      "name": "rootLock",
+      "git": "34a47059db79e11d003098d1a06faa7e7c51485f",
+      "bytes": 1387,
+      "sha256": "b91c1e90285f4919fff5e15079f4c191d4a71f11046bcabca79dc50fd55fa737",
+      "wholeReadback": true
+    },
+    {
+      "name": "ownerEvidence",
+      "git": "9ee6c55ac3f5855cfc6c0a0311a67da7e817d1ef",
+      "bytes": 9077,
+      "sha256": "5de89fdec24b4bebc0524f73fcce8150f489011455f64f0fc5bdaaa8ecc88d56",
+      "wholeReadback": true
+    },
+    {
+      "name": "acceptance",
+      "git": "31f1768c9619614ac9d1de3d428d473a97a7631d",
+      "bytes": 8612,
+      "sha256": "a92c19cf5d1c726672d1d461929f513c58c9ff4aa611a304b538bedd0ad48399",
+      "wholeReadback": true
+    }
+  ],
+  "payloadCount": 10,
+  "payloadBytes": 418134,
+  "actual": {
+    "initialStreamRead": {
+      "UTC": "2026-12-13T07:50:46.061721+00:00",
+      "providerReturncode": 1,
+      "bodyMatches": 149,
+      "reason": "Preserved author-assumption refusal after all body hashes matched; actual root package pins both original aliases."
+    },
+    "closure": {
+      "UTC": "2026-12-13T07:54:06.260023+00:00",
+      "providerReturncode": 0,
+      "fileTuples": 151,
+      "directories": 20,
+      "symlinks": 3,
+      "allMatchedAndStable": true
+    },
+    "operatorUID": 999,
+    "sudo": false,
+    "maximumObservedVmHWMBytes": 17702912,
+    "moduleOrCompilerInvoked": false,
+    "observerChildProcessCount": 0,
+    "oldNamespaceWrites": 0
+  },
+  "rootControlPrecision": "Root package and lock are FIRST_OBSERVED identities validated against original aliases, package versions, dependencies and SRI. They were not falsely labeled as historical hash matches.",
+  "custodyPrecision": "Both complete exact returned JSON reports and both complete provider envelopes are immutable. Nanosecond values remain exact raw decimal JSON; no rounded derived record replaces them.",
+  "ownership": "Main's amended hunk-only NO_OVERLAP reply is durably retained and acknowledged. Root owns adoption/ref/execution; no current SQC reply was found in the bounded source-scope read. Product source postimages remain unmodified.",
+  "currentExecution": {
+    "generation": "NOT_RUN",
+    "strictTypeScript": "NOT_RUN",
+    "originalJSFixture": "NOT_RUN",
+    "native": "NOT_RUN",
+    "npmOrCompilerInstall": "NOT_RUN"
+  },
+  "nextScope": "Separate Root-requested one-key Widget parameter projector plan follows; this receipt does not grant its source mutation."
+}

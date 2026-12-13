@@ -1,0 +1,69 @@
+{
+  "schema": "hanlin-ts-phase02-root-original-log-review.v1",
+  "UTC": "2026-12-13T10:23:00Z",
+  "job": "job_d977405d14fa",
+  "sourceOracle": "f63558088a84c86c557b21f104d1e288024ba95a",
+  "sourceCohort": "frozen d78f+8 exact source overlays, separately joined current860",
+  "strict": {
+    "source": "8a68e916d47de9bc6fa70b1fbd6333a0a6ebf667",
+    "actualLogGit": "9e13434a68f25bf0cb6942d76469d5b7d98f42d5",
+    "reporter": "Node SPEC",
+    "namesAndHierarchyExact": true,
+    "expandedCases": 30,
+    "topLevel": 16,
+    "nested": 14,
+    "terminal": {
+      "tests": 30,
+      "pass": 30,
+      "fail": 0,
+      "cancelled": 0,
+      "skipped": 0,
+      "todo": 0
+    },
+    "status": "ORIGINAL_LOG_CASES_PASS"
+  },
+  "compilerJSVM": {
+    "source": "1fbbfc75093fc98597990ab823543540f73468cf",
+    "actualLogGit": "d01e548616a9e3b42b525f2d3613743ec9261ffc",
+    "reporter": "Node SPEC",
+    "namesAndHierarchyExact": true,
+    "expandedCases": 9,
+    "topLevel": 9,
+    "nested": 0,
+    "terminal": {
+      "tests": 9,
+      "pass": 9,
+      "fail": 0,
+      "cancelled": 0,
+      "skipped": 0,
+      "todo": 0
+    },
+    "status": "ORIGINAL_LOG_CASES_PASS"
+  },
+  "actualExecutedCases": 39,
+  "generation": [
+    {
+      "log": "72ea1f2853f8169dffae7e98995e29bee7589871",
+      "value": {
+        "globals": 43,
+        "nativeObjects": 25,
+        "nativeMethods": 125,
+        "output": "/mnt/development/projects/worktrees/hanlin-ts-native-results-uid999-3be487f3-01/source/Scripts/MiniApps/scriptwidget"
+      }
+    },
+    {
+      "log": "72ea1f2853f8169dffae7e98995e29bee7589871",
+      "value": {
+        "globals": 43,
+        "nativeObjects": 25,
+        "nativeMethods": 125,
+        "output": "/mnt/development/projects/worktrees/hanlin-ts-native-results-uid999-3be487f3-01/source/Scripts/MiniApps/scriptwidget"
+      }
+    }
+  ],
+  "wholeProductAcceptance": "PENDING independent fullreceipt/output peer; not native acceptance",
+  "independentPhysicalReturn": "c3aedf9fe13defdc83207e9880486d59aa047237",
+  "unchangedOriginalAssertions": true,
+  "untruncatedLogs": true,
+  "priorPhase01Preserved": true
+}

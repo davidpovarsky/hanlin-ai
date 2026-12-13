@@ -31,8 +31,9 @@ async function diagnostics(source, declarationsRoot = sdk) {
 
 test('generated API inventory agrees with actual installed native exports and original catalog provenance', async () => {
   const result = await generateScriptWidgetServiceTypes({root, check: true});
-  assert.equal(result.nativeObjects, 24);
-  assert.equal(result.nativeMethods, 118);
+  assert.equal(result.nativeObjects, 25);
+  assert.equal(result.nativeMethods, 125);
+  assert.equal(result.globals, 43);
   const manifest = JSON.parse(await readFile(path.join(sdk, 'native-api.json'), 'utf8'));
   const methods = manifest.bindings.flatMap(binding => binding.methods.map(method => binding.global + '.' + method.name));
   const errors = await diagnostics(methods.map(method => 'void ' + method + ';').join('\n'));
@@ -97,6 +98,8 @@ test('a new original native method cannot silently receive a fabricated result s
   try {
     for (const relative of ['Packages/HanlinPlatform/Sources/HanlinScriptWidgetOriginal',
       'Packages/HanlinPlatform/Sources/HanlinScriptExtensions/ScriptWidget',
+      'Packages/HanlinPlatform/Sources/HanlinScriptExtensions/HanlinNativePresentation.swift',
+      'Scripts/MiniApps/native-presentations.d.ts',
       'Scripts/MiniApps/scriptwidget']) {
       await cp(path.join(root, relative), path.join(temporary, relative), {recursive: true});
     }
@@ -111,8 +114,8 @@ test('a new original native method cannot silently receive a fabricated result s
 test('actual presentation bindings preserve native context, regions, action values and diagnostics', async () => {
   const source = `
 const context = $getenv("presentation");
-if (context) { const text: string = context.inputText; const kind: "snippet" | "translationUI" | "keyboard" | "notificationUI" = context.kind; }
-const supportedKinds: ScriptWidgetPresentationContext["kind"][] = ["snippet", "translationUI", "keyboard", "notificationUI"];
+if (context) { const text: string = context.inputText; const kind: "snippet" | "share" | "translationUI" | "keyboard" | "notificationUI" = context.kind; }
+const supportedKinds: ScriptWidgetPresentationContext["kind"][] = ["snippet", "share", "translationUI", "keyboard", "notificationUI"];
 void supportedKinds;
 if ($widget.presentation) { const replacementAllowed: boolean = $widget.presentation.allowsReplacement; }
 $presentation.expandSheet();
@@ -163,6 +166,8 @@ test('native action parameter bindings reject conversion, payload and registrati
   try {
     for (const relative of ['Packages/HanlinPlatform/Sources/HanlinScriptWidgetOriginal',
       'Packages/HanlinPlatform/Sources/HanlinScriptExtensions/ScriptWidget',
+      'Packages/HanlinPlatform/Sources/HanlinScriptExtensions/HanlinNativePresentation.swift',
+      'Scripts/MiniApps/native-presentations.d.ts',
       'Scripts/MiniApps/scriptwidget']) {
       await cp(path.join(root, relative), path.join(temporary, relative), {recursive: true});
     }
@@ -179,5 +184,252 @@ test('native action parameter bindings reject conversion, payload and registrati
       await assert.rejects(generateScriptWidgetServiceTypes({root: temporary, output: path.join(temporary, 'generated')}),
         /Native action parameter binding changed/);
     }
+  } finally { await rm(temporary, {recursive: true, force: true}); }
+});
+
+test('the original compiler checks explicit snippet results in both original engine surfaces', async () => {
+  const effectModule = JSON.stringify(path.join(root, 'Scripts/MiniApps/native-presentations.d.ts'));
+  const valid = await diagnostics([
+    'import type {NativePresentationEffect, NativePresentationContext} from ' + effectModule + ';',
+    'const context: NativePresentationContext = {kind: "share", sessionID: "exact-id", inputText: "", parameters: null, allowsReplacement: false};',
+    'void context;',
+    '$presentation.setResult({label: "שלום", selected: [true, null, 3]});',
+    '$presentation.setResult(null);',
+    'const effect: NativePresentationEffect = {output: {confirmed: true, items: []}};',
+    'void effect;'
+  ].join('\n'));
+  assert.deepEqual(valid, []);
+  const invalid = await diagnostics([
+    'import type {NativePresentationEffect} from ' + effectModule + ';',
+    '$presentation.setResult(undefined);',
+    '$presentation.setResult(() => 1);',
+    'const effect: NativePresentationEffect = {output: {callback: () => 1}};',
+    'void effect;'
+  ].join('\n'));
+  assert.equal(invalid.length, 3);
+  assert.ok(invalid.every(item => item.code === 2345 || item.code === 2322));
+});
+
+test('generated original context and public native context agree for Share without widening to arbitrary surfaces', async () => {
+  const effectModule = JSON.stringify(path.join(root, 'Scripts/MiniApps/native-presentations.d.ts'));
+  assert.deepEqual(await diagnostics([
+    'import type {NativePresentationContext, NativePresentationKind} from ' + effectModule + ';',
+    'declare const original: ScriptWidgetPresentationContext;',
+    'declare const publicContext: NativePresentationContext;',
+    'const publicFromOriginal: NativePresentationContext = original;',
+    'const originalFromPublic: ScriptWidgetPresentationContext = publicContext;',
+    'const nativeKind: NativePresentationKind = original.kind;',
+    'const originalKind: ScriptWidgetPresentationKind = publicContext.kind;',
+    'const context = $getenv("presentation");',
+    'if (context && context.kind === "share") { const share: "share" = context.kind; $presentation.setResult({session: context.sessionID}); }',
+    'if ($widget.presentation?.kind === "share") { const share: "share" = $widget.presentation.kind; }',
+    'void [publicFromOriginal, originalFromPublic, nativeKind, originalKind];'
+  ].join('\n')), []);
+  const errors = await diagnostics([
+    'const foreground: ScriptWidgetPresentationKind = "foreground";',
+    '$presentation.setResult(new Date());',
+    '$presentation.setResult(1n);'
+  ].join('\n'));
+  assert.equal(errors.length, 3);
+  assert.ok(errors.some(item => item.code === 2322 && item.line === 1));
+  assert.ok(errors.filter(item => item.code === 2345).length === 2);
+});
+
+test('new native surface kinds cannot silently leave exported authoring declarations stale', async () => {
+  const temporary = await mkdtemp(path.join(os.tmpdir(), 'scriptwidget-surface-drift-'));
+  try {
+    for (const relative of ['Packages/HanlinPlatform/Sources/HanlinScriptWidgetOriginal',
+      'Packages/HanlinPlatform/Sources/HanlinScriptExtensions/ScriptWidget',
+      'Packages/HanlinPlatform/Sources/HanlinScriptExtensions/HanlinNativePresentation.swift',
+      'Scripts/MiniApps/native-presentations.d.ts',
+      'Scripts/MiniApps/scriptwidget']) {
+      await cp(path.join(root, relative), path.join(temporary, relative), {recursive: true});
+    }
+    const file = path.join(temporary, 'Packages/HanlinPlatform/Sources/HanlinScriptExtensions/HanlinNativePresentation.swift');
+    const source = await readFile(file, 'utf8');
+    assert.ok(source.includes('case snippet, share, translationUI, keyboard, notificationUI'));
+    await writeFile(file, source.replace('case snippet, share, translationUI, keyboard, notificationUI',
+      'case snippet, share, translationUI, keyboard, notificationUI, futureSurface'));
+    await assert.rejects(generateScriptWidgetServiceTypes({root: temporary, output: path.join(temporary, 'generated')}),
+      /Public NativePresentationKind differs from the original native surface kinds/);
+  } finally { await rm(temporary, {recursive: true, force: true}); }
+});
+
+test('published ScriptWidget native selection example passes the original strict TypeScript compiler', async () => {
+  const guide = await readFile(path.join(root, 'docs/miniapp-sdk/SYSTEM_SURFACE_ACTIONS.md'), 'utf8');
+  const marker = '<!-- miniapp-snippet: native.selection.scriptwidget -->\n' + String.fromCharCode(96).repeat(3) + 'tsx\n';
+  const start = guide.indexOf(marker);
+  assert.ok(start >= 0);
+  const end = guide.indexOf('\n' + String.fromCharCode(96).repeat(3), start + marker.length);
+  assert.ok(end >= 0);
+  assert.deepEqual(await diagnostics(guide.slice(start + marker.length, end)), []);
+});
+
+test('file JSON reads preserve native undefined results', async t => {
+  await t.test('undefined is handled while object fields retain their original JSON type', async () => {
+    const errors = await diagnostics([
+      'const absent: ReturnType<typeof $file.readJSON> = undefined;',
+      'const object: ReturnType<typeof $file.readJSON> = {title: "שלום", nested: [null, true, 3]};',
+      'const value = $file.readJSON("array.json");',
+      'if (value !== undefined) { const member: ScriptWidgetJSON = value.title; void member; }',
+      'void [absent, object];'
+    ].join('\n'));
+    assert.deepEqual(errors, [], 'The native absent return must be handled as undefined: ' + JSON.stringify(errors));
+  });
+  await t.test('unguarded object use receives the original strict compiler diagnostics', async () => {
+    const errors = await diagnostics([
+      'const object: ScriptWidgetJSONObject = $file.readJSON("array.json");',
+      'const value = $file.readJSON("array.json");',
+      'const member: ScriptWidgetJSON = value.title;'
+    ].join('\n'));
+    assert.equal(errors.length, 2, JSON.stringify(errors));
+    assert.ok(errors.some(error => error.code === 2322 && error.line === 1), JSON.stringify(errors));
+    assert.ok(errors.some(error => error.code === 18048 && error.line === 3), JSON.stringify(errors));
+  });
+  await t.test('JSON null and arrays are not substituted for the native dictionary result', async () => {
+    const errors = await diagnostics([
+      'const nullValue: ReturnType<typeof $file.readJSON> = null;',
+      'const arrayValue: ReturnType<typeof $file.readJSON> = [];'
+    ].join('\n'));
+    assert.equal(errors.length, 2, JSON.stringify(errors));
+    for (const line of [1, 2])
+      assert.ok(errors.some(error => error.code === 2322 && error.line === line), JSON.stringify(errors));
+  });
+});
+
+test('unrefined optional synchronous native results require an explicit result schema', async t => {
+  const temporary = await mkdtemp(path.join(os.tmpdir(), 'scriptwidget-optional-result-drift-'));
+  try {
+    for (const relative of ['Packages/HanlinPlatform/Sources/HanlinScriptWidgetOriginal',
+      'Packages/HanlinPlatform/Sources/HanlinScriptExtensions/ScriptWidget',
+      'Packages/HanlinPlatform/Sources/HanlinScriptExtensions/HanlinNativePresentation.swift',
+      'Scripts/MiniApps/native-presentations.d.ts',
+      'Scripts/MiniApps/scriptwidget']) {
+      await cp(path.join(root, relative), path.join(temporary, relative), {recursive: true});
+    }
+    const file = path.join(temporary, 'Packages/HanlinPlatform/Sources/HanlinScriptWidgetOriginal/Original/Widget/API/ScriptWidgetRuntimeWeather.swift');
+    const source = await readFile(file, 'utf8');
+    const output = path.join(temporary, 'Scripts/MiniApps/scriptwidget');
+    for (const swiftType of ['String?', 'String!', '[String]?', '[AnyHashable: Any]!']) {
+      await t.test(swiftType + ' cannot become a non-optional result', async () => {
+        await writeFile(file, source.replace('static func forecast(',
+          'static func newlyAddedNativeResult() -> ' + swiftType + '\n    static func forecast('));
+        await assert.rejects(generateScriptWidgetServiceTypes({root: temporary, output}),
+          /Missing original native optional result schema: \$weather\.newlyAddedNativeResult/);
+      });
+    }
+    await t.test('non-optional primitives retain the original fallback', async () => {
+      await writeFile(file, source.replace('static func forecast(',
+        'static func newlyAddedNativeResult() -> String\n    static func forecast('));
+      await generateScriptWidgetServiceTypes({root: temporary, output});
+      assert.deepEqual(await diagnostics(
+        'const result: string = $weather.newlyAddedNativeResult();\nvoid result;', output), []);
+    });
+  } finally { await rm(temporary, {recursive: true, force: true}); }
+});
+
+test('runtime 1.10 exports preserve native settings, audio nullability and catalog availability', async () => {
+  assert.deepEqual(await diagnostics([
+    'async function currentAPIs() {',
+    '  const settings: ScriptWidgetSettings = {enabled: true, amount: 1.5, label: "שלום", date: null, place: {name: "Home", latitude: 31.8, longitude: 35.2}, missing: undefined};',
+    '  const value: ScriptWidgetSettingValue | undefined = $settings.place;',
+    '  if (value !== null && typeof value === "object") { const latitude: number = value.latitude; void latitude; }',
+    '  const absent: ReturnType<typeof $system.audioOutput> = null;',
+    '  const unknown: ReturnType<typeof $system.audioOutput> = {name: "Speakers", kind: "speaker", volume: null, muted: null};',
+    '  const output = $system.audioOutput();',
+    '  if (output) { const volume: number | null = output.volume; const muted: boolean | null = output.muted; void [volume, muted]; }',
+    '  const devices = await $bluetooth.devices();',
+    '  const status: "ok" = devices.status;',
+    '  const level: number = devices.items[0].battery.level;',
+    '  const charging: boolean | null = devices.items[0].charging;',
+    '  const available: boolean = $bluetooth.isAvailable();',
+    '  const permission: string = $bluetooth.authorizationStatus();',
+    '  const cpu: number = $system.cpuUsage();',
+    '  const network: number = $system.networkThroughput().receivedBytesPerSecond;',
+    '  const supported: boolean = $system.supports("audioOutput");',
+    '  const futureName: boolean = $system.supports("future-api");',
+    '  void [settings, absent, unknown, status, level, charging, available, permission, cpu, network, supported, futureName];',
+    '}',
+    'void currentAPIs;'
+  ].join('\n')), []);
+  const manifest = JSON.parse(await readFile(path.join(sdk, 'native-api.json'), 'utf8'));
+  const {dataAPICatalog} = await import(pathToFileURL(path.join(sdk, 'upstream/dataAPICatalog.js')).href);
+  const method = id => {
+    const [global, name] = id.split('.');
+    return manifest.bindings.find(item => item.global === global)?.methods.find(item => item.name === name);
+  };
+  for (const id of ['$bluetooth.isAvailable', '$bluetooth.authorizationStatus', '$bluetooth.devices',
+    '$system.cpuUsage', '$system.networkThroughput', '$system.audioOutput', '$system.supports']) {
+    const original = dataAPICatalog.find(item => item.id === id);
+    assert.ok(original, id);
+    assert.deepEqual(method(id)?.availability, Object.fromEntries(['platforms', 'minimumRuntimeVersion', 'authorization', 'operation']
+      .filter(key => original[key] !== undefined).map(key => [key, original[key]])), id);
+  }
+  for (const id of ['$bluetooth.devices', '$system.cpuUsage', '$system.networkThroughput'])
+    assert.deepEqual(method(id).availability.platforms, ['macos'], id);
+  assert.equal(method('$bluetooth.devices').availability.minimumRuntimeVersion, '1.9');
+  assert.equal(method('$system.audioOutput').availability.minimumRuntimeVersion, '1.10');
+  assert.equal(method('$system.audioOutput').availability.operation, 'read');
+  assert.ok(manifest.globals.includes('$settings'));
+  assert.ok(!manifest.globals.includes('$settings_resolve'));
+  assert.deepEqual(manifest.valueBindings.map(({global, returnType, readOnly, lazy, minimumRuntimeVersion}) =>
+    ({global, returnType, readOnly, lazy, minimumRuntimeVersion})), [
+    {global: '$settings', returnType: 'ScriptWidgetSettings', readOnly: true, lazy: true, minimumRuntimeVersion: '1.7'}
+  ]);
+});
+
+test('runtime 1.10 types reject settings mutation, fabricated device fields and unchecked audio', async () => {
+  const cases = [
+    ['$settings.enabled = false;', [2542]],
+    ['const place = $settings.place; if (place !== null && typeof place === "object") place.latitude = 0;', [2540]],
+    ['const output: ScriptWidgetAudioOutput = $system.audioOutput();', [2322]],
+    ['const volume: number = $system.audioOutput()!.volume;', [2322]],
+    ['const muted: boolean = $system.audioOutput()!.muted;', [2322]],
+    ['const devices: ScriptWidgetBluetoothDevices = {status: "ok", items: [{name: "Mouse", kind: "mouse", battery: {level: 0.5}, charging: "unknown"}]};', [2322]],
+    ['const devices2: ScriptWidgetBluetoothDevices = {status: "ok", items: [{name: "Headphones", kind: "headphones", battery: {left: 0.5}, charging: null}]};', [2353]],
+    ['$system.setVolume(0.5);', [2339]],
+    ['$bluetooth.connect("device");', [2339]],
+    ['$settings_resolve();', [2304]]
+  ];
+  const errors = await diagnostics(cases.map(([source]) => source).join('\n'));
+  for (const [index, [, codes]] of cases.entries())
+    assert.ok(errors.some(error => error.line === index + 1 && codes.includes(error.code)),
+      'Missing real compiler diagnostic for line ' + (index + 1) + ': ' + JSON.stringify(errors));
+  assert.equal(errors.length, cases.length, JSON.stringify(errors));
+});
+
+test('settings declarations reject drift in the original lazy readonly resolver', async t => {
+  const temporary = await mkdtemp(path.join(os.tmpdir(), 'scriptwidget-settings-drift-'));
+  try {
+    for (const relative of ['Packages/HanlinPlatform/Sources/HanlinScriptWidgetOriginal',
+      'Packages/HanlinPlatform/Sources/HanlinScriptExtensions/ScriptWidget',
+      'Packages/HanlinPlatform/Sources/HanlinScriptExtensions/HanlinNativePresentation.swift',
+      'Scripts/MiniApps/native-presentations.d.ts',
+      'Scripts/MiniApps/scriptwidget'])
+      await cp(path.join(root, relative), path.join(temporary, relative), {recursive: true});
+    const file = path.join(temporary, 'Packages/HanlinPlatform/Sources/HanlinScriptWidgetOriginal/Original/Widget/Runtime/ScriptWidgetRuntime.swift');
+    const source = await readFile(file, 'utf8');
+    for (const [name, before, after] of [
+      ['lazy caching', 'if (cached === undefined)', 'if (true)'],
+      ['root freezing', 'cached = Object.freeze(values);', 'cached = values;'],
+      ['place freezing', 'Object.freeze(values[key])', 'values[key]'],
+      ['immutable global', 'configurable: false, enumerable: false, get()', 'configurable: true, enumerable: false, get()'],
+      ['saved value resolution', 'WidgetPackageSettings.resolve(declarations, saved: saved)', 'WidgetPackageSettings.resolve(declarations, saved: nil)'],
+      ['private resolver removal', 'delete globalThis.$settings_resolve;', 'void globalThis.$settings_resolve;']
+    ]) {
+      await t.test(name, async () => {
+        assert.ok(source.includes(before), name);
+        await writeFile(file, source.replace(before, after));
+        await assert.rejects(generateScriptWidgetServiceTypes({root: temporary, output: path.join(temporary, 'generated')}),
+          /Original settings value or read-only lazy binding changed/);
+      });
+    }
+    await writeFile(file, source);
+    const metadataFile = path.join(temporary, 'Packages/HanlinPlatform/Sources/HanlinScriptWidgetOriginal/Original/Common/ScriptMetadata.swift');
+    const metadata = await readFile(metadataFile, 'utf8');
+    assert.ok(metadata.includes('case number(Double)'));
+    await writeFile(metadataFile, metadata.replace('case number(Double)', 'case number(Int)'));
+    await assert.rejects(generateScriptWidgetServiceTypes({root: temporary, output: path.join(temporary, 'generated')}),
+      /Original settings value or read-only lazy binding changed/);
   } finally { await rm(temporary, {recursive: true, force: true}); }
 });

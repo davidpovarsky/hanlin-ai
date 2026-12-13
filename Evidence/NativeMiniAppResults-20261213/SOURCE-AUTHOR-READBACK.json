@@ -1,0 +1,171 @@
+{
+  "schema": "hanlin.ts-api110-native-result.author-readback.v1",
+  "status": "ALL14_PAYLOADS_FULL_READBACK_EXACT_SOURCE_ONLY",
+  "repository": "davidpovarsky/hanlin-ai",
+  "sourceReceipt": {
+    "git": "91ee148b5cc5863c4f6e57007025bec24e44e582",
+    "bytes": 38758,
+    "sha256": "4770a2cc52403d6803fd5830aca7fcd817bea987cdbce8fbe8f838f71b6b2b75"
+  },
+  "base": {
+    "commit": "0c7e2eaef37f6e3e675a5fc0a8ae063812433885",
+    "tree": "1204ff24d1e8c0cb53932a64358f2c466e92b22b"
+  },
+  "members": [
+    {
+      "name": "Scripts/MiniApps/native-presentations.d.ts",
+      "path": "Scripts/MiniApps/native-presentations.d.ts",
+      "git": "53c7cd5e650d7e740b2194939cc6b0e4e4b7722d",
+      "bytes": 7332,
+      "sha256": "4cc1766e4a259df07a1b53135f1b21b2480e31280f83e9264c4147e3df98b35d",
+      "mode": "100644",
+      "fullReadback": true
+    },
+    {
+      "name": "Scripts/MiniApps/generate-scriptwidget-service-types.mjs",
+      "path": "Scripts/MiniApps/generate-scriptwidget-service-types.mjs",
+      "git": "346cd08b01ee0476514b442aadd1fd2f0d3da103",
+      "bytes": 19542,
+      "sha256": "165a69a9ce33412455f49f5805afd0ff12590b3c53b49b12931e21d22b2ded0c",
+      "mode": "100644",
+      "fullReadback": true
+    },
+    {
+      "name": "Scripts/MiniApps/scriptwidget/service-types.d.ts",
+      "path": "Scripts/MiniApps/scriptwidget/service-types.d.ts",
+      "git": "bddc3cea56f3d9bd5eae1bbd552dd51fc5e7c0f5",
+      "bytes": 7728,
+      "sha256": "42d26e730c48129a783b0e6759170d5145ffc9fdaaa6ec1bba3c8ace861bc797",
+      "mode": "100644",
+      "fullReadback": true
+    },
+    {
+      "name": "Scripts/MiniApps/Tests/scriptwidget-services.test.mjs",
+      "path": "Scripts/MiniApps/Tests/scriptwidget-services.test.mjs",
+      "git": "8a68e916d47de9bc6fa70b1fbd6333a0a6ebf667",
+      "bytes": 27819,
+      "sha256": "f5c425423d8bb8d7059780d0e7bd0a37739bfabad06eb66f3acd9176c511da9d",
+      "mode": "100644",
+      "fullReadback": true
+    },
+    {
+      "name": "Scripts/MiniApps/test-native-presentations.mjs",
+      "path": "Scripts/MiniApps/test-native-presentations.mjs",
+      "git": "1fbbfc75093fc98597990ab823543540f73468cf",
+      "bytes": 12204,
+      "sha256": "ae87ca8277e7c65e61e0c91bda06062f1a5fa9e1009645acdb81328893accff7",
+      "mode": "100644",
+      "fullReadback": true
+    },
+    {
+      "name": "docs/miniapp-sdk/SYSTEM_SURFACE_ACTIONS.md",
+      "path": "docs/miniapp-sdk/SYSTEM_SURFACE_ACTIONS.md",
+      "git": "74734dfa6a8dbeadab46d2f309c8cbe941649633",
+      "bytes": 25258,
+      "sha256": "05a265ca6c667171bb30cb0ff2ba6608820a56c95c61460ce9c99c9a03951951",
+      "mode": "100644",
+      "fullReadback": true
+    },
+    {
+      "name": "Packages/HanlinPlatform/Sources/HanlinScriptExtensions/ScriptWidget/HanlinScriptWidgetRuntime.swift",
+      "path": "Packages/HanlinPlatform/Sources/HanlinScriptExtensions/ScriptWidget/HanlinScriptWidgetRuntime.swift",
+      "git": "10bc7ca3d33efee95b462963bd49c5f3fabda5f1",
+      "bytes": 30192,
+      "sha256": "0164e284ac0389b7d56dc4799ba743faebc02e32f1967ee000cac0ec2fb696e4",
+      "mode": "100644",
+      "fullReadback": true
+    },
+    {
+      "name": "Scripts/MiniApps/scriptwidget/service-shapes.mjs",
+      "path": "Scripts/MiniApps/scriptwidget/service-shapes.mjs",
+      "git": "50c23f2f2ad781d6b049e19b58af6697578291de",
+      "bytes": 4115,
+      "sha256": "5dc2ec60cabb1c8eae83ff967242fd9e56082709afc3eb65bfb9dc689335f3b5",
+      "mode": "100644",
+      "fullReadback": true
+    },
+    {
+      "name": "map",
+      "git": "5653ce5189940fa2d8c66ce6471a3620ac257261",
+      "bytes": 61404,
+      "sha256": "c0b083afb0bfb920912751bf0c98082d9d2ccb03a54fb042d0b086b0a209ca30",
+      "fullReadback": true
+    },
+    {
+      "name": "inverse",
+      "git": "fce41fd5c257266f0dffb4c4955a69aad4c2600e",
+      "bytes": 81750,
+      "sha256": "32544459a335e9bf2cbe2eb6db3d301cc4c57385e324675c6b5022a8fbfe45a3",
+      "fullReadback": true
+    },
+    {
+      "name": "patch",
+      "git": "25742f458eaccd7b2b4fa6132593f0832a18f4a3",
+      "bytes": 55484,
+      "sha256": "4bd6b1b07fa4a33a1ce4bb180d92dabd943ef7250a96fc84d81e979734ddc4cb",
+      "fullReadback": true
+    },
+    {
+      "name": "closure",
+      "git": "a0144e4ea8d52b8c7e53497dab52fd30239479ff",
+      "bytes": 94092,
+      "sha256": "b6aebcd65b4d776c5ad14f549a6c8ba71623ffa863edebd4e72129b0ad0f4ff7",
+      "fullReadback": true
+    },
+    {
+      "name": "readme",
+      "git": "1b16d4fbf32765c5ecb244519cbed906441e6489",
+      "bytes": 8603,
+      "sha256": "abf3db1d54c0d9b67ead9b32622641e525e8189c1aa8dd1386ceb8e1ca26f2e6",
+      "fullReadback": true
+    },
+    {
+      "name": "source",
+      "git": "91ee148b5cc5863c4f6e57007025bec24e44e582",
+      "bytes": 38758,
+      "sha256": "4770a2cc52403d6803fd5830aca7fcd817bea987cdbce8fbe8f838f71b6b2b75",
+      "fullReadback": true
+    }
+  ],
+  "totals": {
+    "payloadObjects": 14,
+    "payloadBytes": 474281,
+    "operativePaths": 8,
+    "operativeBytes": 134190,
+    "sourceDeltaBytes": 36978,
+    "inverseGroups": 32,
+    "strictHunks": 25,
+    "inputPaths": 157,
+    "inputLogicalBytes": 7594984
+  },
+  "verification": {
+    "allCompleteBodiesReadBack": true,
+    "allGitWidthsAndSHA256Matched": true,
+    "strictFixtureOriginal11Reverse": true,
+    "fiveExactDonorBlocks": true,
+    "allEightWholeInverses": true,
+    "allStrictPatchContexts": true,
+    "fiveActualScopedDirectoryJoins": true,
+    "noTreeOrCommitCreated": true
+  },
+  "actual": {
+    "generation": "NOT_RUN",
+    "generationCheck": "NOT_RUN",
+    "strictTests": "NOT_RUN",
+    "JSVMTests": "NOT_RUN",
+    "syntax": "NOT_RUN",
+    "AppleCompilation": "NOT_RUN",
+    "publicNativeAcceptance": "NOT_RUN",
+    "newHostOperation": false,
+    "newRefMutation": false
+  },
+  "ownership": {
+    "RootCandidatePreparationAuthorized": true,
+    "MainOriginalAndAmendedNoOverlap": "Received; ownership only",
+    "PShareNoOverlap": "Received exact scopes",
+    "SQCReviewCourier": "Unanswered, not approval",
+    "independentPeer": "PENDING",
+    "MainSQCAdoption": "PENDING"
+  },
+  "next": "Sole independent source peer, then Root may integrate and admit the original generator/check/strict and JS-VM commands. Do not copy stale donor generated outputs or borrow any prior runtime result."
+}

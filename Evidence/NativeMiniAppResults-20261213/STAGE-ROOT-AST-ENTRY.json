@@ -1,0 +1,60 @@
+{
+  "UTC": "2026-12-13T09:15:56.022901+00:00",
+  "status": "AST_AND_FRESH_ENTRY_GUARDS_PASS_NO_STAGE_CREATED",
+  "sourceGit": "9828eced057aed2210243bc5edc1ab2e2db17e90",
+  "sourceBytes": 96624,
+  "astFunctions": 20,
+  "sourceBodyExecuted": false,
+  "uid": 999,
+  "gid": 991,
+  "groups": [
+    991,
+    1003
+  ],
+  "pythonOptimize": 0,
+  "rootAbsent": true,
+  "parent": {
+    "dev": 2049,
+    "inode": 1312303,
+    "uid": 1000,
+    "gid": 1003,
+    "mode": "0o2775"
+  },
+  "memoryAvailableBytes": 11529211904,
+  "diskFreeBytes": 37235105792,
+  "requiredRAMBytes": 10737418240,
+  "requiredDiskBytes": 7828668416,
+  "uid999Processes": [
+    {
+      "pid": 612957,
+      "name": "python3",
+      "startTicks": 4254300,
+      "rssBytes": 141299712
+    },
+    {
+      "pid": 512,
+      "name": "sentinelx-cloud",
+      "startTicks": 1107,
+      "rssBytes": 76414976
+    },
+    {
+      "pid": 1133,
+      "name": "python3",
+      "startTicks": 2227,
+      "rssBytes": 44294144
+    },
+    {
+      "pid": 614029,
+      "name": "python3",
+      "startTicks": 4270154,
+      "rssBytes": 20013056
+    },
+    {
+      "pid": 1129,
+      "name": "python3",
+      "startTicks": 2037,
+      "rssBytes": 19345408
+    }
+  ],
+  "writes": 0
+}

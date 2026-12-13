@@ -1,0 +1,27 @@
+{
+  "ok": true,
+  "job": {
+    "id": "job_d977405d14fa",
+    "type": "job_result",
+    "source": "script_run@host_d9371d7904a92eba",
+    "severity": "info",
+    "tool": "script_run",
+    "host": "host_d9371d7904a92eba",
+    "status": "succeeded",
+    "exit_code": 0,
+    "created_at": 1797157052.6762495,
+    "started_at": "2026-12-13T10:17:32.699738+00:00",
+    "finished_at": "2026-12-13T10:17:59.333606+00:00",
+    "duration_s": 26.63,
+    "error": null,
+    "output_truncated": false,
+    "timeout_s": 720,
+    "read": false,
+    "notified": {
+      "telegram": null,
+      "resend": null
+    },
+    "notify_spec": {},
+    "output": "{\"schema\": \"hanlin-ts-original157-preflight-entry.v1\", \"at\": \"2026-12-13T10:17:32.861446+00:00\", \"phase\": \"generate-check-tests-02\", \"status\": \"PREFLIGHT_ENTERED_NOT_QUALIFIED\", \"root\": \"/mnt/development/projects/worktrees/hanlin-ts-native-results-uid999-3be487f3-01\", \"phaseResultPath\": \"/mnt/development/projects/worktrees/hanlin-ts-native-results-uid999-3be487f3-01/evidence/generate-check-tests-02.json\", \"uid\": 999, \"euid\": 999, \"controller\": {\"pid\": 639417, \"state\": \"R\", \"ppid\": 512, \"pgid\": 639417, \"sid\": 639417, \"startTicks\": 4639833, \"rssBytes\": 20463616}, \"pythonOptimize\": 0, \"pythonVersion\": \"3.12.3 (main, Nov 25 2026, 18:13:16) [GCC 13.3.0]\", \"originalCommandCount\": 0, \"phaseReceiptWritten\": false, \"subreaperQualification\": \"NOT_YET_REQUESTED_BY_THIS_PHASE\"}\n{\"receiptPath\": \"/mnt/development/projects/worktrees/hanlin-ts-native-results-uid999-3be487f3-01/evidence/generate-check-tests-02.json\", \"receiptIdentity\": {\"bytes\": 1748638, \"git\": \"4ee13cbc023b0a73fee2bf91f6fb45c19169d835\", \"sha256\": \"2995179ec76ff8f3ae7a433a3658d559dab37018536f3ec5723b6491d2efd302\"}, \"status\": \"ORIGINAL_GENERATION_CHECK_AND_TEST_COMMANDS_RETURNED_ZERO_CUSTODY_PASS_TAP_REVIEW_PENDING\", \"commandReturnCodes\": [0, 0, 0, 0], \"elapsedSeconds\": 24.149283269995067, \"familyAbsent\": true, \"maxSampledFamilyRSSBytes\": 503996416, \"allocatedBytesBeforeReceipt\": 17182720, \"receiptReserveBytes\": 8388608, \"actualTAPReview\": \"PENDING_ROOT_ORIGINAL_LOG_REVIEW\", \"logs\": [{\"path\": \"/mnt/development/projects/worktrees/hanlin-ts-native-results-uid999-3be487f3-01/evidence/generate-check-tests-02-generate.log\", \"capture\": \"COMPLETE_STABLE\", \"dev\": 2049, \"inode\": 5330035, \"uid\": 999, \"gid\": 1003, \"mode\": \"0o600\", \"mtime_ns\": \"1797157057527703814\", \"ctime_ns\": \"1797157057527703814\", \"allocatedBytes\": 4096, \"bytes\": 182, \"git\": \"72ea1f2853f8169dffae7e98995e29bee7589871\", \"sha256\": \"dbc91b4bf4da77dfbcff404e4670b4899296bca08cc2f0d8135cb248690a42a5\"}, {\"path\": \"/mnt/development/projects/worktrees/hanlin-ts-native-results-uid999-3be487f3-01/evidence/generate-check-tests-02-check.log\", \"capture\": \"COMPLETE_STABLE\", \"dev\": 2049, \"inode\": 5330037, \"uid\": 999, \"gid\": 1003, \"mode\": \"0o600\", \"mtime_ns\": \"1797157060947992993\", \"ctime_ns\": \"1797157060947992993\", \"allocatedBytes\": 4096, \"bytes\": 182, \"git\": \"72ea1f2853f8169dffae7e98995e29bee7589871\", \"sha256\": \"dbc91b4bf4da77dfbcff404e4670b4899296bca08cc2f0d8135cb248690a42a5\"}, {\"path\": \"/mnt/development/projects/worktrees/hanlin-ts-native-results-uid999-3be487f3-01/evidence/generate-check-tests-02-strict.log\", \"capture\": \"COMPLETE_STABLE\", \"dev\": 2049, \"inode\": 5330076, \"uid\": 999, \"gid\": 1003, \"mode\": \"0o600\", \"mtime_ns\": \"1797157072771992689\", \"ctime_ns\": \"1797157072771992689\", \"allocatedBytes\": 4096, \"bytes\": 2870, \"git\": \"9e13434a68f25bf0cb6942d76469d5b7d98f42d5\", \"sha256\": \"1f331c8fd1cbc6fe71e45097d38b2dfd48ea4d1f268379b3ee0546656ec2489e\"}, {\"path\": \"/mnt/development/projects/worktrees/hanlin-ts-native-results-uid999-3be487f3-01/evidence/generate-check-tests-02-compiler-jsvm.log\", \"capture\": \"COMPLETE_STABLE\", \"dev\": 2049, \"inode\": 5330127, \"uid\": 999, \"gid\": 1003, \"mode\": \"0o600\", \"mtime_ns\": \"1797157076627318649\", \"ctime_ns\": \"1797157076627318649\", \"allocatedBytes\": 4096, \"bytes\": 1044, \"git\": \"d01e548616a9e3b42b525f2d3613743ec9261ffc\", \"sha256\": \"d6b2a02cfb77e99702ae45c38309d7b906103b9614b83ff9dde4fd8caecc29c5\"}], \"errors\": []}"
+  }
+}

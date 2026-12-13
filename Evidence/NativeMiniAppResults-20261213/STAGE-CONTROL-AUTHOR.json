@@ -1,0 +1,98 @@
+{
+  "schema": "hanlin-ts-original157-controller-author-full-readback.v1",
+  "repository": "davidpovarsky/hanlin-ai",
+  "sourceReceipt": "84cff9c9da19a34f25c06b777efc51baaee05889",
+  "members": [
+    {
+      "name": "EXECUTION-INPUTS.json",
+      "git": "84aad90d15c76a9b918a2368a1a59157358e4824",
+      "bytes": 71168,
+      "sha256": "8caf01342091802a57588e0e96057385be4d71712954ad650479dd92711b1d7c",
+      "wholeBodyReadback": true
+    },
+    {
+      "name": "MATERIALIZE-ORIGINAL-TS.py",
+      "git": "9828eced057aed2210243bc5edc1ab2e2db17e90",
+      "bytes": 96624,
+      "sha256": "ef16e23c5d1e828ddd10e49174262508621180bc2dad29700fc25f3b6b0df9ba",
+      "wholeBodyReadback": true
+    },
+    {
+      "name": "RUN-ORIGINAL-TS.py",
+      "git": "0a4d9aaa991ad0145490ad86fe45de938f2ca080",
+      "bytes": 30123,
+      "sha256": "3363e8c6965f17454399f89e76958bbac5118997c3985f5da57342a673df4af0",
+      "wholeBodyReadback": true
+    },
+    {
+      "name": "RECEIVING-BINDING.json",
+      "git": "711ef1226069e85d1ed346bdf38e79db0a8802f3",
+      "bytes": 62668,
+      "sha256": "635b554c2755761c065c42ef3ceac66de7ed03de077350bbe69afcaaa71c78f0",
+      "wholeBodyReadback": true
+    },
+    {
+      "name": "INVERSE.json",
+      "git": "1243cd10e76679fb7ec57facb6a4be2335cba8e1",
+      "bytes": 145353,
+      "sha256": "2484f792108df634c15ecc9d3f9f194c2c1bb974b45821e68ff84f4fb4027e80",
+      "wholeBodyReadback": true
+    },
+    {
+      "name": "SOURCE.patch",
+      "git": "aa6120e12251a314fdd1439a956ffef8c28a0141",
+      "bytes": 142574,
+      "sha256": "4132db249a577cad51f597e4be2fa93b8edd1cfe5d45db82f378db9f5708bc22",
+      "wholeBodyReadback": true
+    },
+    {
+      "name": "FUNCTION-MAP.json",
+      "git": "77bf0b16278f320a7f799ac534fe774efa1e8ca9",
+      "bytes": 12254,
+      "sha256": "3bf657d631090ffb7850e8181f780450b623560c0c21fe0b7d5ad53e8e7a1033",
+      "wholeBodyReadback": true
+    },
+    {
+      "name": "README.md",
+      "git": "aec877a52d7fe706c49d83ab685e5148f0cbd3d2",
+      "bytes": 11479,
+      "sha256": "027c0aced813d386811ea3a29502b6079f5a3aa786ace4a77e3454e6609fefa7",
+      "wholeBodyReadback": true
+    },
+    {
+      "name": "SOURCE-RECEIPT.json",
+      "git": "84cff9c9da19a34f25c06b777efc51baaee05889",
+      "bytes": 18026,
+      "sha256": "3b714712e3815a23b90f998330e81980b9056ea1b081e5e7bca2975821f16f82",
+      "wholeBodyReadback": true
+    }
+  ],
+  "membersBeforeThisAuthor": 9,
+  "bytesBeforeThisAuthor": 590269,
+  "allWholeBodiesExact": true,
+  "mechanics": {
+    "executionWholeGroups": 11,
+    "materializerRefinementGroups": 9,
+    "completeCreationGroups": 1,
+    "strictHunks": 16,
+    "allFullForwardReverse": true,
+    "exactOriginalExecutionHelpers": 14,
+    "exactCopiedMaterializerHelpers": 10
+  },
+  "operative": {
+    "materializer": "9828eced057aed2210243bc5edc1ab2e2db17e90",
+    "executionTemplate": "0a4d9aaa991ad0145490ad86fe45de938f2ca080",
+    "inputs": "84aad90d15c76a9b918a2368a1a59157358e4824",
+    "currentReceiving": "711ef1226069e85d1ed346bdf38e79db0a8802f3"
+  },
+  "boundaries": {
+    "onlyGHActualLiteralsBound": true,
+    "executionPhysicalLiteralsNull": true,
+    "nextWidgetCommitUnbound": true,
+    "allNewOperationsNotRun": true,
+    "noHostByAuthor": true,
+    "noRefOrTreeAction": true,
+    "peerFinalReceiptPending": true,
+    "SQCCourierNotApproval": true
+  }
+}

@@ -1,0 +1,49 @@
+{
+  "schema": "ts157-additive-current860-source-join.v1",
+  "status": "SELECTED_INPUTS_AND_EIGHT_OVERLAY_PREIMAGES_UNCHANGED_AT_ACTUAL_860",
+  "actualCommit": "860264fc9331cd5cad4a6b785cb6c3d53f3d1dbc",
+  "tree": "4cbd8683b8e8731693ca6e50e2a6e3f60f4f6ad0",
+  "parent": "430439dceea65c2007eabe7cfea0317e48185083",
+  "previousReceivingProof": "00e378df7e6f23651b00ac1f2f3b0ac0d5d14ed9",
+  "frozenExecutionInputs": "84aad90d15c76a9b918a2368a1a59157358e4824",
+  "physicalMaterialization": "5d0fef55d2274233a94814553170f805a4f2b7bd",
+  "boundController": "996da851726568ce8b9ebb39a7753caacd6b4685",
+  "changedPaths": [
+    "Scripts/CI/IntegrationValidation/project_graph.py",
+    "Evidence/MiniAppsShareValidator-20261213/SOURCE-INVERSE.json",
+    "Evidence/MiniAppsShareValidator-20261213/SOURCE.patch",
+    "Evidence/MiniAppsShareValidator-20261213/FUNCTION-AND-FIXTURE-MAP.json",
+    "Evidence/MiniAppsShareValidator-20261213/ORIGINAL-TEST-INPUT-CLOSURE.json",
+    "Evidence/MiniAppsShareValidator-20261213/RECEIVING-AND-DONOR-PROOF.json",
+    "Evidence/MiniAppsShareValidator-20261213/README.md",
+    "Evidence/MiniAppsShareValidator-20261213/SOURCE-RECEIPT.json",
+    "Evidence/MiniAppsShareValidator-20261213/AUTHOR-READBACK.json",
+    "Evidence/MiniAppsShareValidator-20261213/INDEPENDENT-PEER.json",
+    "Evidence/MiniAppsShareValidator-20261213/INTEGRATION.json"
+  ],
+  "selected157Intersection": [],
+  "sourceRows": 157,
+  "candidateInputBytes": 7594984,
+  "unchangedSelectedBoundaries": [
+    {
+      "path": "Scripts/MiniApps",
+      "sha": "19eaf961f535fd505ded74db9210161f3d5d0faa"
+    },
+    {
+      "path": "Scripts/Expo",
+      "sha": "00531a951df857afade354b745822df309d89264"
+    },
+    {
+      "path": "Packages",
+      "sha": "1aa1e9517da742a08d75c45a2e85b8491c6ca80e"
+    },
+    {
+      "path": "docs",
+      "sha": "0d7c2487dbc3399f2294021d20d62d78ec86ea13"
+    }
+  ],
+  "allSixModifiedBoundaryTreesReadAndHashed": true,
+  "wholeInverseTo430": "7b04db29ea7f367d985a97cee5dcef6147787a1a",
+  "noMutationToFrozenD78PlusEightProvenance": true,
+  "noWholeProjectOrNativeAcceptance": true
+}

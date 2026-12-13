@@ -1,0 +1,41 @@
+✔ generated API inventory agrees with actual installed native exports and original catalog provenance (896.455787ms)
+✔ real TypeScript accepts typed original services, nullable results, native await and JSX (589.205854ms)
+✔ real TypeScript reports wrong native options, nullable results, unsupported Promise APIs and missing methods (410.134829ms)
+✔ a new original native method cannot silently receive a fabricated result schema (240.810575ms)
+✔ actual presentation bindings preserve native context, regions, action values and diagnostics (920.195564ms)
+✔ freshly generated action parameters retain the real JSON typing contract (751.781128ms)
+✔ native action parameter bindings reject conversion, payload and registration drift (256.210785ms)
+✔ the original compiler checks explicit snippet results in both original engine surfaces (614.803802ms)
+✔ generated original context and public native context agree for Share without widening to arbitrary surfaces (628.160285ms)
+✔ new native surface kinds cannot silently leave exported authoring declarations stale (202.466853ms)
+✔ published ScriptWidget native selection example passes the original strict TypeScript compiler (328.338395ms)
+▶ file JSON reads preserve native undefined results
+  ✔ undefined is handled while object fields retain their original JSON type (327.681511ms)
+  ✔ unguarded object use receives the original strict compiler diagnostics (272.370084ms)
+  ✔ JSON null and arrays are not substituted for the native dictionary result (299.156949ms)
+✔ file JSON reads preserve native undefined results (901.043205ms)
+▶ unrefined optional synchronous native results require an explicit result schema
+  ✔ String? cannot become a non-optional result (34.304769ms)
+  ✔ String! cannot become a non-optional result (25.737984ms)
+  ✔ [String]? cannot become a non-optional result (26.701189ms)
+  ✔ [AnyHashable: Any]! cannot become a non-optional result (23.64308ms)
+  ✔ non-optional primitives retain the original fallback (320.514065ms)
+✔ unrefined optional synchronous native results require an explicit result schema (639.007329ms)
+✔ runtime 1.10 exports preserve native settings, audio nullability and catalog availability (316.98915ms)
+✔ runtime 1.10 types reject settings mutation, fabricated device fields and unchecked audio (324.258278ms)
+▶ settings declarations reject drift in the original lazy readonly resolver
+  ✔ lazy caching (40.734885ms)
+  ✔ root freezing (33.748895ms)
+  ✔ place freezing (28.75555ms)
+  ✔ immutable global (31.49227ms)
+  ✔ saved value resolution (26.218452ms)
+  ✔ private resolver removal (31.672424ms)
+✔ settings declarations reject drift in the original lazy readonly resolver (422.869289ms)
+ℹ tests 30
+ℹ suites 0
+ℹ pass 30
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 9127.17159

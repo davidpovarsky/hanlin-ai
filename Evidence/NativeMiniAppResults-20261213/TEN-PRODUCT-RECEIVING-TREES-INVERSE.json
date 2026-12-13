@@ -1,0 +1,4891 @@
+{
+  "schema": "hanlin-ts-original-ten-product-current860-computed-intake.v1",
+  "repository": "davidpovarsky/hanlin-ai",
+  "status": "COMPUTED_ONLY_EXACT_TEN_PRODUCT_CHANGES_ROOT_INTEGRATION_PENDING",
+  "authorLane": "/root/miniapps_share",
+  "scope": "Eight already-reviewed original-source postimages plus two outputs actually produced and checked by the original TS generator. No additional product, source, version, graph or evidence-tree changes are included.",
+  "receiving": {
+    "commit": "860264fc9331cd5cad4a6b785cb6c3d53f3d1dbc",
+    "tree": "4cbd8683b8e8731693ca6e50e2a6e3f60f4f6ad0",
+    "ref": "refs/heads/proposal/rich-share-original-source-20261213-3be487f3",
+    "repository": "davidpovarsky/hanlin-ai",
+    "pr": 71,
+    "prURL": "https://github.com/davidpovarsky/hanlin-ai/pull/71",
+    "prState": "open",
+    "prDraft": true,
+    "prBaseRef": "proposal/share-package-ingress-reuse-20261213-3be487f3",
+    "prBaseCommit": "e46f792c95dd76c03a966c54d1fa1b260ccc0b1f",
+    "soleParent": "430439dceea65c2007eabe7cfea0317e48185083",
+    "liveRefAtStart": {
+      "ref": "refs/heads/proposal/rich-share-original-source-20261213-3be487f3",
+      "node_id": "REF_kwDOTTRem9oAQHJlZnMvaGVhZHMvcHJvcG9zYWwvcmljaC1zaGFyZS1vcmlnaW5hbC1zb3VyY2UtMjAyNjEyMTMtM2JlNDg3ZjM",
+      "url": "https://api.github.com/repos/davidpovarsky/hanlin-ai/git/refs/heads/proposal/rich-share-original-source-20261213-3be487f3",
+      "object": {
+        "sha": "860264fc9331cd5cad4a6b785cb6c3d53f3d1dbc",
+        "type": "commit",
+        "url": "https://api.github.com/repos/davidpovarsky/hanlin-ai/git/commits/860264fc9331cd5cad4a6b785cb6c3d53f3d1dbc"
+      }
+    },
+    "liveRefAtEnd": {
+      "ref": "refs/heads/proposal/rich-share-original-source-20261213-3be487f3",
+      "node_id": "REF_kwDOTTRem9oAQHJlZnMvaGVhZHMvcHJvcG9zYWwvcmljaC1zaGFyZS1vcmlnaW5hbC1zb3VyY2UtMjAyNjEyMTMtM2JlNDg3ZjM",
+      "url": "https://api.github.com/repos/davidpovarsky/hanlin-ai/git/refs/heads/proposal/rich-share-original-source-20261213-3be487f3",
+      "object": {
+        "sha": "860264fc9331cd5cad4a6b785cb6c3d53f3d1dbc",
+        "type": "commit",
+        "url": "https://api.github.com/repos/davidpovarsky/hanlin-ai/git/commits/860264fc9331cd5cad4a6b785cb6c3d53f3d1dbc"
+      }
+    },
+    "bookendRefExact": true,
+    "currentCommitTreeMatchesFreshRoot": true
+  },
+  "authorities": {
+    "frozenSourceMap": {
+      "git": "5653ce5189940fa2d8c66ce6471a3620ac257261",
+      "bytes": 61404,
+      "sha256": "c0b083afb0bfb920912751bf0c98082d9d2ccb03a54fb042d0b086b0a209ca30"
+    },
+    "frozenSourceReceipt": "91ee148b5cc5863c4f6e57007025bec24e44e582",
+    "sourcePeer": "fd94d1d7c001136740406168a07a4adc0ac96341",
+    "correctedInputClosure": "0d923fd57312c5dedd0115f15bd3abc84b422a11",
+    "previousCurrent860Join": {
+      "git": "bd38b5215bee2d193360d45292990ab928b9d3a5",
+      "bytes": 2103,
+      "sha256": "cd80335e69cc71b40856c0bb0058d10e07a5928188a9018a6f1e2f30b2d18e52"
+    },
+    "previousCurrent860JoinBody": {
+      "schema": "ts157-additive-current860-source-join.v1",
+      "status": "SELECTED_INPUTS_AND_EIGHT_OVERLAY_PREIMAGES_UNCHANGED_AT_ACTUAL_860",
+      "actualCommit": "860264fc9331cd5cad4a6b785cb6c3d53f3d1dbc",
+      "tree": "4cbd8683b8e8731693ca6e50e2a6e3f60f4f6ad0",
+      "parent": "430439dceea65c2007eabe7cfea0317e48185083",
+      "previousReceivingProof": "00e378df7e6f23651b00ac1f2f3b0ac0d5d14ed9",
+      "frozenExecutionInputs": "84aad90d15c76a9b918a2368a1a59157358e4824",
+      "physicalMaterialization": "5d0fef55d2274233a94814553170f805a4f2b7bd",
+      "boundController": "996da851726568ce8b9ebb39a7753caacd6b4685",
+      "changedPaths": [
+        "Scripts/CI/IntegrationValidation/project_graph.py",
+        "Evidence/MiniAppsShareValidator-20261213/SOURCE-INVERSE.json",
+        "Evidence/MiniAppsShareValidator-20261213/SOURCE.patch",
+        "Evidence/MiniAppsShareValidator-20261213/FUNCTION-AND-FIXTURE-MAP.json",
+        "Evidence/MiniAppsShareValidator-20261213/ORIGINAL-TEST-INPUT-CLOSURE.json",
+        "Evidence/MiniAppsShareValidator-20261213/RECEIVING-AND-DONOR-PROOF.json",
+        "Evidence/MiniAppsShareValidator-20261213/README.md",
+        "Evidence/MiniAppsShareValidator-20261213/SOURCE-RECEIPT.json",
+        "Evidence/MiniAppsShareValidator-20261213/AUTHOR-READBACK.json",
+        "Evidence/MiniAppsShareValidator-20261213/INDEPENDENT-PEER.json",
+        "Evidence/MiniAppsShareValidator-20261213/INTEGRATION.json"
+      ],
+      "selected157Intersection": [],
+      "sourceRows": 157,
+      "candidateInputBytes": 7594984,
+      "unchangedSelectedBoundaries": [
+        {
+          "path": "Scripts/MiniApps",
+          "sha": "19eaf961f535fd505ded74db9210161f3d5d0faa"
+        },
+        {
+          "path": "Scripts/Expo",
+          "sha": "00531a951df857afade354b745822df309d89264"
+        },
+        {
+          "path": "Packages",
+          "sha": "1aa1e9517da742a08d75c45a2e85b8491c6ca80e"
+        },
+        {
+          "path": "docs",
+          "sha": "0d7c2487dbc3399f2294021d20d62d78ec86ea13"
+        }
+      ],
+      "allSixModifiedBoundaryTreesReadAndHashed": true,
+      "wholeInverseTo430": "7b04db29ea7f367d985a97cee5dcef6147787a1a",
+      "noMutationToFrozenD78PlusEightProvenance": true,
+      "noWholeProjectOrNativeAcceptance": true
+    },
+    "actualPeer": {
+      "git": "032a45fae6efdad5ea966dd6226b38fcb50a4738",
+      "bytes": 48029,
+      "sha256": "14d15e50dd998266183fea889c4574132a8e6bfe930345aff082a15c24353a36"
+    },
+    "actualExecutionReceipt": {
+      "git": "4ee13cbc023b0a73fee2bf91f6fb45c19169d835",
+      "bytes": 1748638,
+      "sha256": "2995179ec76ff8f3ae7a433a3658d559dab37018536f3ec5723b6491d2efd302"
+    },
+    "actualIndependentReturn": {
+      "git": "c3aedf9fe13defdc83207e9880486d59aa047237",
+      "bytes": 157847,
+      "sha256": "c55043624b2a89c146fc99181ffd4a42ca696e45c11933b23dbe060889c76560"
+    },
+    "sourceEightCompleteInverse": {
+      "git": "fce41fd5c257266f0dffb4c4955a69aad4c2600e",
+      "bytes": 81750,
+      "sha256": "32544459a335e9bf2cbe2eb6db3d301cc4c57385e324675c6b5022a8fbfe45a3"
+    },
+    "actualTwoOutputCompleteInverse": {
+      "git": "b218c8f133c2b52da2dd3fa58ab15a07d7fac922",
+      "bytes": 286309,
+      "sha256": "87774f2349ff36c3d96014b52fd7b7efe79aea3eb2653e32d7701c8bd68c813f"
+    }
+  },
+  "productManifest": {
+    "count": 10,
+    "modifications": 10,
+    "additions": 0,
+    "deletions": 0,
+    "modesChanged": 0,
+    "sourcePostimages": 8,
+    "actualGeneratedPostimages": 2,
+    "beforeBytes": 192141,
+    "afterBytes": 306591,
+    "netByteDelta": 114450,
+    "pathVector": {
+      "bytes": 1838,
+      "sha256": "d90ad3dbde2a844f4d1188fc4f0e1e7910edda3328d68bf96a2e633d6dd7f152"
+    },
+    "files": [
+      {
+        "path": "Packages/HanlinPlatform/Sources/HanlinScriptExtensions/ScriptWidget/HanlinScriptWidgetRuntime.swift",
+        "mode": "100644",
+        "type": "blob",
+        "before": {
+          "git": "7154d6a462e3b5b12a0434355b169afaff5edb48",
+          "bytes": 28653,
+          "sha256": "3120840d4ff05eb3fd9e4e47f10d9e5b104dc67fec2934df02601278a5b69360"
+        },
+        "after": {
+          "git": "10bc7ca3d33efee95b462963bd49c5f3fabda5f1",
+          "bytes": 30192,
+          "sha256": "0164e284ac0389b7d56dc4799ba743faebc02e32f1967ee000cac0ec2fb696e4"
+        },
+        "role": "frozen-source",
+        "authority": "5653ce5189940fa2d8c66ce6471a3620ac257261",
+        "byteDelta": 1539,
+        "receivingFullPreimageJoined": true,
+        "postimageCompleteBodyJoined": true,
+        "postimageMatchesActualAcceptedSourceCohort": true
+      },
+      {
+        "path": "Scripts/MiniApps/Tests/scriptwidget-services.test.mjs",
+        "mode": "100644",
+        "type": "blob",
+        "before": {
+          "git": "a3151ae88762a741c8be23ce6fedea7108b50bb2",
+          "bytes": 11381,
+          "sha256": "9882c74018cdc91e63af507ded72118c77faf755bd434dfa40e3a424e0587044"
+        },
+        "after": {
+          "git": "8a68e916d47de9bc6fa70b1fbd6333a0a6ebf667",
+          "bytes": 27819,
+          "sha256": "f5c425423d8bb8d7059780d0e7bd0a37739bfabad06eb66f3acd9176c511da9d"
+        },
+        "role": "frozen-source",
+        "authority": "5653ce5189940fa2d8c66ce6471a3620ac257261",
+        "byteDelta": 16438,
+        "receivingFullPreimageJoined": true,
+        "postimageCompleteBodyJoined": true,
+        "postimageMatchesActualAcceptedSourceCohort": true
+      },
+      {
+        "path": "Scripts/MiniApps/generate-scriptwidget-service-types.mjs",
+        "mode": "100644",
+        "type": "blob",
+        "before": {
+          "git": "ec6369a88b2651f854e31fe50439f82f48a47e8c",
+          "bytes": 14899,
+          "sha256": "5b1fb83e86b7993d98d333ce9c3af31da5b657b94d571b035f8dcc75217d2d47"
+        },
+        "after": {
+          "git": "346cd08b01ee0476514b442aadd1fd2f0d3da103",
+          "bytes": 19542,
+          "sha256": "165a69a9ce33412455f49f5805afd0ff12590b3c53b49b12931e21d22b2ded0c"
+        },
+        "role": "frozen-source",
+        "authority": "5653ce5189940fa2d8c66ce6471a3620ac257261",
+        "byteDelta": 4643,
+        "receivingFullPreimageJoined": true,
+        "postimageCompleteBodyJoined": true,
+        "postimageMatchesActualAcceptedSourceCohort": true
+      },
+      {
+        "path": "Scripts/MiniApps/native-presentations.d.ts",
+        "mode": "100644",
+        "type": "blob",
+        "before": {
+          "git": "93d9fb768b70e3b3dd990d90980aaa39246aa00b",
+          "bytes": 6577,
+          "sha256": "815624960e98b6f1c53754f5b5ebaebcdb9addf80a4162e4bfd42c6649917e82"
+        },
+        "after": {
+          "git": "53c7cd5e650d7e740b2194939cc6b0e4e4b7722d",
+          "bytes": 7332,
+          "sha256": "4cc1766e4a259df07a1b53135f1b21b2480e31280f83e9264c4147e3df98b35d"
+        },
+        "role": "frozen-source",
+        "authority": "5653ce5189940fa2d8c66ce6471a3620ac257261",
+        "byteDelta": 755,
+        "receivingFullPreimageJoined": true,
+        "postimageCompleteBodyJoined": true,
+        "postimageMatchesActualAcceptedSourceCohort": true
+      },
+      {
+        "path": "Scripts/MiniApps/scriptwidget/native-api.json",
+        "mode": "100644",
+        "type": "blob",
+        "before": {
+          "git": "5ce107ff9171767cc20fb46d05da6dda05b20003",
+          "bytes": 73769,
+          "sha256": "3a58fc8f598f4eb0af25ac6b7aedd94c2e257e4e517a6c09516408306f43512d"
+        },
+        "after": {
+          "git": "52b81c937660fcfd6903dafdb3c05c5f9b933f8d",
+          "bytes": 101587,
+          "sha256": "5bb9937e4c74956f3e279e009261ade0a7617675d50d903f421155ee232cc392"
+        },
+        "role": "actual-generated",
+        "authority": "4ee13cbc023b0a73fee2bf91f6fb45c19169d835",
+        "byteDelta": 27818,
+        "receivingFullPreimageJoined": true,
+        "postimageCompleteBodyJoined": true,
+        "postimageMatchesActualAcceptedSourceCohort": true
+      },
+      {
+        "path": "Scripts/MiniApps/scriptwidget/original-api.d.ts",
+        "mode": "100644",
+        "type": "blob",
+        "before": {
+          "git": "fb1805eace0ae57e3f32d68ff27bb47c50c62f60",
+          "bytes": 21160,
+          "sha256": "a934caa95793a2411f7504c38663b08ae3f92b6588c39dc97f95fdbbcb19a03d"
+        },
+        "after": {
+          "git": "2695b252f65fd7f78eeb8cd180898c5b3121c0c3",
+          "bytes": 70814,
+          "sha256": "25489ac8de6b1f09837431b0309fba8ca97b105432c533674e5c4a6c44cacc7c"
+        },
+        "role": "actual-generated",
+        "authority": "4ee13cbc023b0a73fee2bf91f6fb45c19169d835",
+        "byteDelta": 49654,
+        "receivingFullPreimageJoined": true,
+        "postimageCompleteBodyJoined": true,
+        "postimageMatchesActualAcceptedSourceCohort": true
+      },
+      {
+        "path": "Scripts/MiniApps/scriptwidget/service-shapes.mjs",
+        "mode": "100644",
+        "type": "blob",
+        "before": {
+          "git": "3b5a426176d7c9d579c7fcb69a8ce5fb58e0c3d5",
+          "bytes": 3988,
+          "sha256": "eed9da2be6229161f5781c29ee47c2535383b36bfa1c09556a67008ea073a57d"
+        },
+        "after": {
+          "git": "50c23f2f2ad781d6b049e19b58af6697578291de",
+          "bytes": 4115,
+          "sha256": "5dc2ec60cabb1c8eae83ff967242fd9e56082709afc3eb65bfb9dc689335f3b5"
+        },
+        "role": "frozen-source",
+        "authority": "5653ce5189940fa2d8c66ce6471a3620ac257261",
+        "byteDelta": 127,
+        "receivingFullPreimageJoined": true,
+        "postimageCompleteBodyJoined": true,
+        "postimageMatchesActualAcceptedSourceCohort": true
+      },
+      {
+        "path": "Scripts/MiniApps/scriptwidget/service-types.d.ts",
+        "mode": "100644",
+        "type": "blob",
+        "before": {
+          "git": "3ab3ff7848240f561f0a87d94a7d4886b8e1b579",
+          "bytes": 6885,
+          "sha256": "3707e0789f902ca0f6d73a441bfc198a83860f6be8e2675ce7cb38eca2ec6c02"
+        },
+        "after": {
+          "git": "bddc3cea56f3d9bd5eae1bbd552dd51fc5e7c0f5",
+          "bytes": 7728,
+          "sha256": "42d26e730c48129a783b0e6759170d5145ffc9fdaaa6ec1bba3c8ace861bc797"
+        },
+        "role": "frozen-source",
+        "authority": "5653ce5189940fa2d8c66ce6471a3620ac257261",
+        "byteDelta": 843,
+        "receivingFullPreimageJoined": true,
+        "postimageCompleteBodyJoined": true,
+        "postimageMatchesActualAcceptedSourceCohort": true
+      },
+      {
+        "path": "Scripts/MiniApps/test-native-presentations.mjs",
+        "mode": "100644",
+        "type": "blob",
+        "before": {
+          "git": "f04def9a0bcc2c8e5cda0fc76a5a89a645e2a644",
+          "bytes": 8911,
+          "sha256": "e2eb617fcecdb7b0d0dee8b7dec10c287c23f7d38fb0d765c458f2a35dda1fd7"
+        },
+        "after": {
+          "git": "1fbbfc75093fc98597990ab823543540f73468cf",
+          "bytes": 12204,
+          "sha256": "ae87ca8277e7c65e61e0c91bda06062f1a5fa9e1009645acdb81328893accff7"
+        },
+        "role": "frozen-source",
+        "authority": "5653ce5189940fa2d8c66ce6471a3620ac257261",
+        "byteDelta": 3293,
+        "receivingFullPreimageJoined": true,
+        "postimageCompleteBodyJoined": true,
+        "postimageMatchesActualAcceptedSourceCohort": true
+      },
+      {
+        "path": "docs/miniapp-sdk/SYSTEM_SURFACE_ACTIONS.md",
+        "mode": "100644",
+        "type": "blob",
+        "before": {
+          "git": "fb7ba12c49034a252f26ee57f0fb0532774764a5",
+          "bytes": 15918,
+          "sha256": "a4a4bfcbbf5b66d87c667c9d2f333f49262f02de5106999c4847e8f77cbdec02"
+        },
+        "after": {
+          "git": "74734dfa6a8dbeadab46d2f309c8cbe941649633",
+          "bytes": 25258,
+          "sha256": "05a265ca6c667171bb30cb0ff2ba6608820a56c95c61460ce9c99c9a03951951"
+        },
+        "role": "frozen-source",
+        "authority": "5653ce5189940fa2d8c66ce6471a3620ac257261",
+        "byteDelta": 9340,
+        "receivingFullPreimageJoined": true,
+        "postimageCompleteBodyJoined": true,
+        "postimageMatchesActualAcceptedSourceCohort": true
+      }
+    ]
+  },
+  "computedTrees": {
+    "productOnlyRoot": "ff4bccd42de6d38cf1d83be6987c146d22668296",
+    "gitTreeObjectCreated": false,
+    "minimalAffectedDirectoryCount": 12,
+    "changedProductEntries": 10,
+    "changedAncestorEntries": 11,
+    "all12BeforeHashesIndependentlyReconstructed": true,
+    "all12AfterHashesComputed": true,
+    "directories": [
+      {
+        "path": "",
+        "before": {
+          "git": "4cbd8683b8e8731693ca6e50e2a6e3f60f4f6ad0",
+          "entries": [
+            {
+              "path": ".agents",
+              "mode": "040000",
+              "type": "tree",
+              "sha": "c6f38c80b3ce339aa8604ac7d35432b718514d37"
+            },
+            {
+              "path": ".codex",
+              "mode": "040000",
+              "type": "tree",
+              "sha": "656c1b2bf45bc4740f0b19ccdace63dc5f6a7ae4"
+            },
+            {
+              "path": ".gitattributes",
+              "mode": "100644",
+              "type": "blob",
+              "sha": "e9bba26d0d1ac7513117d4ec7abb09372eb13c4c",
+              "size": 857
+            },
+            {
+              "path": ".github",
+              "mode": "040000",
+              "type": "tree",
+              "sha": "71d22d16d4e80e50236ab918f85edd6fbecc53da"
+            },
+            {
+              "path": ".gitignore",
+              "mode": "100644",
+              "type": "blob",
+              "sha": "f576931a47e61c30c22a7b9bb9cf11add87b7028",
+              "size": 3795
+            },
+            {
+              "path": ".renovaterc.json",
+              "mode": "100644",
+              "type": "blob",
+              "sha": "1497486fa45e2684ad3287d94be17fffcd1ca76d",
+              "size": 2483
+            },
+            {
+              "path": "AGENTS.md",
+              "mode": "100644",
+              "type": "blob",
+              "sha": "9b44996af167f35c6e660695f651e4cfb20bd82b",
+              "size": 14136
+            },
+            {
+              "path": "AI-HLY-Info.plist",
+              "mode": "100644",
+              "type": "blob",
+              "sha": "7a9465099427f52fd1bffc98aa734f852ccef07f",
+              "size": 4989
+            },
+            {
+              "path": "AI_HLY.xcodeproj",
+              "mode": "040000",
+              "type": "tree",
+              "sha": "2051e15063e899d4a55e0ebbd6e61d3982d7a1e5"
+            },
+            {
+              "path": "AI_HLY",
+              "mode": "040000",
+              "type": "tree",
+              "sha": "7d2ee488cc9767e104b6410f275c83889a00e126"
+            },
+            {
+              "path": "AI_HLYTests",
+              "mode": "040000",
+              "type": "tree",
+              "sha": "40a9c1ebd1692fca4eee82b5cca707d70f02f6b3"
+            },
+            {
+              "path": "AI_HLYUITests",
+              "mode": "040000",
+              "type": "tree",
+              "sha": "b6a7c183320c9c2e5ad233b1352d59aaf747394f"
+            },
+            {
+              "path": "CLAUDE (2).md",
+              "mode": "100644",
+              "type": "blob",
+              "sha": "2c941b51825e2a0a8f894cd01fc6d0102ad90360",
+              "size": 2118
+            },
+            {
+              "path": "CLAUDE.md",
+              "mode": "100644",
+              "type": "blob",
+              "sha": "437a4bd7d2d3f355e6870df3846e94b6e62050ba",
+              "size": 7006
+            },
+            {
+              "path": "ChavrusaChatNotificationService",
+              "mode": "040000",
+              "type": "tree",
+              "sha": "78e17ad05e75e2f4c035fa685be8bfa50f9b9e7a"
+            },
+            {
+              "path": "ChavrusaChatShare",
+              "mode": "040000",
+              "type": "tree",
+              "sha": "faa84354b6b56c36c324e67369e8b1067a2244f3"
+            },
+            {
+              "path": "ChavrusaChatTranslationProvider",
+              "mode": "040000",
+              "type": "tree",
+              "sha": "d1754c172a5ffe2d986cdbb4d4855103a8d7e4ec"
+            },
+            {
+              "path": "Config.xcconfig.template",
+              "mode": "100644",
+              "type": "blob",
+              "sha": "c89a3f1be72f9bdab882ff671039b4c77d418d44",
+              "size": 1771
+            },
+            {
+              "path": "DemoMiniApps",
+              "mode": "040000",
+              "type": "tree",
+              "sha": "7ee19c2560398e525b680e9b77431ffad3107f4d"
+            },
+            {
+              "path": "Evidence",
+              "mode": "040000",
+              "type": "tree",
+              "sha": "bb5868cb03d26cd28cf79188a3645d1b382d29bd"
+            },
+            {
+              "path": "Examples",
+              "mode": "040000",
+              "type": "tree",
+              "sha": "f0cfd1c9c00a46659a8be3afd81bc16b700c2f7a"
+            },
+            {
+              "path": "Fixtures",
+              "mode": "040000",
+              "type": "tree",
+              "sha": "1b18b673e0354fce1e67761d7e40ec7953bc12b4"
+            },
+            {
+              "path": "GEMINI.md",
+              "mode": "100644",
+              "type": "blob",
+              "sha": "0361798d1e0bff6cb853202b38b9339e3268b9db",
+              "size": 1838
+            },
+            {
+              "path": "Generated",
+              "mode": "040000",
+              "type": "tree",
+              "sha": "de7fb8a6ecc6fa6a225fe3b21802fa4fb893eb45"
+            },
+            {
+              "path": "HanlinMiniAppsApp",
+              "mode": "040000",
+              "type": "tree",
+              "sha": "90b265301e86e43060dd15ae35d8d5df16e46859"
+            },
+            {
+              "path": "HanlinMiniAppsExtensions",
+              "mode": "040000",
+              "type": "tree",
+              "sha": "e6b4d2c39ca8196db30e78d311a53ea69c2d1691"
+            },
+            {
+              "path": "HanlinMiniAppsTests",
+              "mode": "040000",
+              "type": "tree",
+              "sha": "4beeb4757c9a2f2f7316ce56ed9f953b9062e36d"
+            },
+            {
+              "path": "HanlinMiniAppsUITests",
+              "mode": "040000",
+              "type": "tree",
+              "sha": "1422c98263c3d128a3509af11b8b6d5facebe6c9"
+            },
+            {
+              "path": "HanlinScriptingWidgets",
+              "mode": "040000",
+              "type": "tree",
+              "sha": "731bf710a66b1c80a519ba89c7d20d03566581fb"
+            },
+            {
+              "path": "LICENSE",
+              "mode": "100644",
+              "type": "blob",
+              "sha": "086a5d9b1c58dff46fd273bf5c8248dc3da07a69",
+              "size": 1064
+            },
+            {
+              "path": "PROJECT_AGENT_GUIDANCE.md",
+              "mode": "100644",
+              "type": "blob",
+              "sha": "5e8d8b3c195ddb5167dc68afac8c4590d0db76b4",
+              "size": 21181
+            },
+            {
+              "path": "PROJECT_BOARD.md",
+              "mode": "100644",
+              "type": "blob",
+              "sha": "5cc830fddee2ca2e001e8ee29084a45e93922492",
+              "size": 68606
+            },
+            {
+              "path": "Package.swift",
+              "mode": "100644",
+              "type": "blob",
+              "sha": "6db48c23d6799f833f97e76697d43a293d283052",
+              "size": 105651
+            },
+            {
+              "path": "Packages",
+              "mode": "040000",
+              "type": "tree",
+              "sha": "1aa1e9517da742a08d75c45a2e85b8491c6ca80e"
+            },
+            {
+              "path": "README.md",
+              "mode": "100644",
+              "type": "blob",
+              "sha": "047ec1020f3b476a7b5ee18e01dc0b3fbe5bc716",
+              "size": 9537
+            },
+            {
+              "path": "README_CN.md",
+              "mode": "100644",
+              "type": "blob",
+              "sha": "8d8367a8aba2b101d1065781458cc9d11f1d9cd3",
+              "size": 8638
+            },
+            {
+              "path": "Reference",
+              "mode": "040000",
+              "type": "tree",
+              "sha": "8563d9faef00691a3248f7029cbab69e3c46fed6"
+            },
+            {
+              "path": "RuntimeDependencies.lock.json",
+              "mode": "100644",
+              "type": "blob",
+              "sha": "088982b2f1566d4825b2dffedd4cd141d25b8eea",
+              "size": 7967
+            },
+            {
+              "path": "Scripts",
+              "mode": "040000",
+              "type": "tree",
+              "sha": "4c90f213b1a27bba11ad51452133765947eb90ae"
+            },
+            {
+              "path": "Services",
+              "mode": "040000",
+              "type": "tree",
+              "sha": "159952af71a66f004af4c425bd28bfa8a1b88d82"
+            },
+            {
+              "path": "Skills",
+              "mode": "040000",
+              "type": "tree",
+              "sha": "d916567dbee703f455e4f3718637a1817dc0b4e7"
+            },
+            {
+              "path": "Tests",
+              "mode": "040000",
+              "type": "tree",
+              "sha": "2fb945c88706c1ebd1eb2bfb6a359b447f433894"
+            },
+            {
+              "path": "Tools",
+              "mode": "040000",
+              "type": "tree",
+              "sha": "65a99baa78f5a793e655a59c006890433f58404f"
+            },
+            {
+              "path": "Vendor",
+              "mode": "040000",
+              "type": "tree",
+              "sha": "49cdee4fd929bcd7306bb8a99a83bc9c75fd3248"
+            },
+            {
+              "path": "capability-invariants.json",
+              "mode": "100644",
+              "type": "blob",
+              "sha": "d985ba0fe1d0c8e9b230d2b813fc0fd04cdb5a83",
+              "size": 14403
+            },
+            {
+              "path": "capability-invariants.md",
+              "mode": "100644",
+              "type": "blob",
+              "sha": "44dc76ce3c1c2ee187e1e3dd05433c83c7ef9dac",
+              "size": 9331
+            },
+            {
+              "path": "cherry_icon.png",
+              "mode": "100644",
+              "type": "blob",
+              "sha": "f0c37c6053ca14b4c79caf0f0b45d73100b9de05",
+              "size": 140060
+            },
+            {
+              "path": "docs",
+              "mode": "040000",
+              "type": "tree",
+              "sha": "0d7c2487dbc3399f2294021d20d62d78ec86ea13"
+            },
+            {
+              "path": "logo_3_0.png",
+              "mode": "100644",
+              "type": "blob",
+              "sha": "25c87a2cf6d4e5b806cdf1ebeba4710a1927ba64",
+              "size": 225416
+            },
+            {
+              "path": "package-lock.json",
+              "mode": "100644",
+              "type": "blob",
+              "sha": "1dd6769a862e7d436df76cbbe00e261df8a2c6c5",
+              "size": 85
+            },
+            {
+              "path": "provider-conformance-summary.json",
+              "mode": "100644",
+              "type": "blob",
+              "sha": "860cea85b1c2646f889ac1e6bb7c51b872bb2c44",
+              "size": 32690
+            },
+            {
+              "path": "recovery-state-before.txt",
+              "mode": "100644",
+              "type": "blob",
+              "sha": "dd3bb7c7416fca9c6911a41387278a2e6be97f2d",
+              "size": 8074
+            },
+            {
+              "path": "test-results.jsonl",
+              "mode": "100644",
+              "type": "blob",
+              "sha": "ee9794fa4d2155386ff520e74633f587f06c263b",
+              "size": 281391
+            }
+          ]
+        },
+        "after": {
+          "git": "ff4bccd42de6d38cf1d83be6987c146d22668296",
+          "entries": [
+            {
+              "path": ".agents",
+              "mode": "040000",
+              "type": "tree",
+              "sha": "c6f38c80b3ce339aa8604ac7d35432b718514d37"
+            },
+            {
+              "path": ".codex",
+              "mode": "040000",
+              "type": "tree",
+              "sha": "656c1b2bf45bc4740f0b19ccdace63dc5f6a7ae4"
+            },
+            {
+              "path": ".gitattributes",
+              "mode": "100644",
+              "type": "blob",
+              "sha": "e9bba26d0d1ac7513117d4ec7abb09372eb13c4c",
+              "size": 857
+            },
+            {
+              "path": ".github",
+              "mode": "040000",
+              "type": "tree",
+              "sha": "71d22d16d4e80e50236ab918f85edd6fbecc53da"
+            },
+            {
+              "path": ".gitignore",
+              "mode": "100644",
+              "type": "blob",
+              "sha": "f576931a47e61c30c22a7b9bb9cf11add87b7028",
+              "size": 3795
+            },
+            {
+              "path": ".renovaterc.json",
+              "mode": "100644",
+              "type": "blob",
+              "sha": "1497486fa45e2684ad3287d94be17fffcd1ca76d",
+              "size": 2483
+            },
+            {
+              "path": "AGENTS.md",
+              "mode": "100644",
+              "type": "blob",
+              "sha": "9b44996af167f35c6e660695f651e4cfb20bd82b",
+              "size": 14136
+            },
+            {
+              "path": "AI-HLY-Info.plist",
+              "mode": "100644",
+              "type": "blob",
+              "sha": "7a9465099427f52fd1bffc98aa734f852ccef07f",
+              "size": 4989
+            },
+            {
+              "path": "AI_HLY.xcodeproj",
+              "mode": "040000",
+              "type": "tree",
+              "sha": "2051e15063e899d4a55e0ebbd6e61d3982d7a1e5"
+            },
+            {
+              "path": "AI_HLY",
+              "mode": "040000",
+              "type": "tree",
+              "sha": "7d2ee488cc9767e104b6410f275c83889a00e126"
+            },
+            {
+              "path": "AI_HLYTests",
+              "mode": "040000",
+              "type": "tree",
+              "sha": "40a9c1ebd1692fca4eee82b5cca707d70f02f6b3"
+            },
+            {
+              "path": "AI_HLYUITests",
+              "mode": "040000",
+              "type": "tree",
+              "sha": "b6a7c183320c9c2e5ad233b1352d59aaf747394f"
+            },
+            {
+              "path": "CLAUDE (2).md",
+              "mode": "100644",
+              "type": "blob",
+              "sha": "2c941b51825e2a0a8f894cd01fc6d0102ad90360",
+              "size": 2118
+            },
+            {
+              "path": "CLAUDE.md",
+              "mode": "100644",
+              "type": "blob",
+              "sha": "437a4bd7d2d3f355e6870df3846e94b6e62050ba",
+              "size": 7006
+            },
+            {
+              "path": "ChavrusaChatNotificationService",
+              "mode": "040000",
+              "type": "tree",
+              "sha": "78e17ad05e75e2f4c035fa685be8bfa50f9b9e7a"
+            },
+            {
+              "path": "ChavrusaChatShare",
+              "mode": "040000",
+              "type": "tree",
+              "sha": "faa84354b6b56c36c324e67369e8b1067a2244f3"
+            },
+            {
+              "path": "ChavrusaChatTranslationProvider",
+              "mode": "040000",
+              "type": "tree",
+              "sha": "d1754c172a5ffe2d986cdbb4d4855103a8d7e4ec"
+            },
+            {
+              "path": "Config.xcconfig.template",
+              "mode": "100644",
+              "type": "blob",
+              "sha": "c89a3f1be72f9bdab882ff671039b4c77d418d44",
+              "size": 1771
+            },
+            {
+              "path": "DemoMiniApps",
+              "mode": "040000",
+              "type": "tree",
+              "sha": "7ee19c2560398e525b680e9b77431ffad3107f4d"
+            },
+            {
+              "path": "Evidence",
+              "mode": "040000",
+              "type": "tree",
+              "sha": "bb5868cb03d26cd28cf79188a3645d1b382d29bd"
+            },
+            {
+              "path": "Examples",
+              "mode": "040000",
+              "type": "tree",
+              "sha": "f0cfd1c9c00a46659a8be3afd81bc16b700c2f7a"
+            },
+            {
+              "path": "Fixtures",
+              "mode": "040000",
+              "type": "tree",
+              "sha": "1b18b673e0354fce1e67761d7e40ec7953bc12b4"
+            },
+            {
+              "path": "GEMINI.md",
+              "mode": "100644",
+              "type": "blob",
+              "sha": "0361798d1e0bff6cb853202b38b9339e3268b9db",
+              "size": 1838
+            },
+            {
+              "path": "Generated",
+              "mode": "040000",
+              "type": "tree",
+              "sha": "de7fb8a6ecc6fa6a225fe3b21802fa4fb893eb45"
+            },
+            {
+              "path": "HanlinMiniAppsApp",
+              "mode": "040000",
+              "type": "tree",
+              "sha": "90b265301e86e43060dd15ae35d8d5df16e46859"
+            },
+            {
+              "path": "HanlinMiniAppsExtensions",
+              "mode": "040000",
+              "type": "tree",
+              "sha": "e6b4d2c39ca8196db30e78d311a53ea69c2d1691"
+            },
+            {
+              "path": "HanlinMiniAppsTests",
+              "mode": "040000",
+              "type": "tree",
+              "sha": "4beeb4757c9a2f2f7316ce56ed9f953b9062e36d"
+            },
+            {
+              "path": "HanlinMiniAppsUITests",
+              "mode": "040000",
+              "type": "tree",
+              "sha": "1422c98263c3d128a3509af11b8b6d5facebe6c9"
+            },
+            {
+              "path": "HanlinScriptingWidgets",
+              "mode": "040000",
+              "type": "tree",
+              "sha": "731bf710a66b1c80a519ba89c7d20d03566581fb"
+            },
+            {
+              "path": "LICENSE",
+              "mode": "100644",
+              "type": "blob",
+              "sha": "086a5d9b1c58dff46fd273bf5c8248dc3da07a69",
+              "size": 1064
+            },
+            {
+              "path": "PROJECT_AGENT_GUIDANCE.md",
+              "mode": "100644",
+              "type": "blob",
+              "sha": "5e8d8b3c195ddb5167dc68afac8c4590d0db76b4",
+              "size": 21181
+            },
+            {
+              "path": "PROJECT_BOARD.md",
+              "mode": "100644",
+              "type": "blob",
+              "sha": "5cc830fddee2ca2e001e8ee29084a45e93922492",
+              "size": 68606
+            },
+            {
+              "path": "Package.swift",
+              "mode": "100644",
+              "type": "blob",
+              "sha": "6db48c23d6799f833f97e76697d43a293d283052",
+              "size": 105651
+            },
+            {
+              "path": "Packages",
+              "mode": "040000",
+              "type": "tree",
+              "sha": "0177340a6b3bc26823bd166c97982585e6246a98"
+            },
+            {
+              "path": "README.md",
+              "mode": "100644",
+              "type": "blob",
+              "sha": "047ec1020f3b476a7b5ee18e01dc0b3fbe5bc716",
+              "size": 9537
+            },
+            {
+              "path": "README_CN.md",
+              "mode": "100644",
+              "type": "blob",
+              "sha": "8d8367a8aba2b101d1065781458cc9d11f1d9cd3",
+              "size": 8638
+            },
+            {
+              "path": "Reference",
+              "mode": "040000",
+              "type": "tree",
+              "sha": "8563d9faef00691a3248f7029cbab69e3c46fed6"
+            },
+            {
+              "path": "RuntimeDependencies.lock.json",
+              "mode": "100644",
+              "type": "blob",
+              "sha": "088982b2f1566d4825b2dffedd4cd141d25b8eea",
+              "size": 7967
+            },
+            {
+              "path": "Scripts",
+              "mode": "040000",
+              "type": "tree",
+              "sha": "e7bd2bab31a2a304aba29ae2111cf14902049dec"
+            },
+            {
+              "path": "Services",
+              "mode": "040000",
+              "type": "tree",
+              "sha": "159952af71a66f004af4c425bd28bfa8a1b88d82"
+            },
+            {
+              "path": "Skills",
+              "mode": "040000",
+              "type": "tree",
+              "sha": "d916567dbee703f455e4f3718637a1817dc0b4e7"
+            },
+            {
+              "path": "Tests",
+              "mode": "040000",
+              "type": "tree",
+              "sha": "2fb945c88706c1ebd1eb2bfb6a359b447f433894"
+            },
+            {
+              "path": "Tools",
+              "mode": "040000",
+              "type": "tree",
+              "sha": "65a99baa78f5a793e655a59c006890433f58404f"
+            },
+            {
+              "path": "Vendor",
+              "mode": "040000",
+              "type": "tree",
+              "sha": "49cdee4fd929bcd7306bb8a99a83bc9c75fd3248"
+            },
+            {
+              "path": "capability-invariants.json",
+              "mode": "100644",
+              "type": "blob",
+              "sha": "d985ba0fe1d0c8e9b230d2b813fc0fd04cdb5a83",
+              "size": 14403
+            },
+            {
+              "path": "capability-invariants.md",
+              "mode": "100644",
+              "type": "blob",
+              "sha": "44dc76ce3c1c2ee187e1e3dd05433c83c7ef9dac",
+              "size": 9331
+            },
+            {
+              "path": "cherry_icon.png",
+              "mode": "100644",
+              "type": "blob",
+              "sha": "f0c37c6053ca14b4c79caf0f0b45d73100b9de05",
+              "size": 140060
+            },
+            {
+              "path": "docs",
+              "mode": "040000",
+              "type": "tree",
+              "sha": "547f8cf17bf4130a029aa42f5c37405d870f5aba"
+            },
+            {
+              "path": "logo_3_0.png",
+              "mode": "100644",
+              "type": "blob",
+              "sha": "25c87a2cf6d4e5b806cdf1ebeba4710a1927ba64",
+              "size": 225416
+            },
+            {
+              "path": "package-lock.json",
+              "mode": "100644",
+              "type": "blob",
+              "sha": "1dd6769a862e7d436df76cbbe00e261df8a2c6c5",
+              "size": 85
+            },
+            {
+              "path": "provider-conformance-summary.json",
+              "mode": "100644",
+              "type": "blob",
+              "sha": "860cea85b1c2646f889ac1e6bb7c51b872bb2c44",
+              "size": 32690
+            },
+            {
+              "path": "recovery-state-before.txt",
+              "mode": "100644",
+              "type": "blob",
+              "sha": "dd3bb7c7416fca9c6911a41387278a2e6be97f2d",
+              "size": 8074
+            },
+            {
+              "path": "test-results.jsonl",
+              "mode": "100644",
+              "type": "blob",
+              "sha": "ee9794fa4d2155386ff520e74633f587f06c263b",
+              "size": 281391
+            }
+          ]
+        },
+        "computedOnly": true
+      },
+      {
+        "path": "Packages",
+        "before": {
+          "git": "1aa1e9517da742a08d75c45a2e85b8491c6ca80e",
+          "entries": [
+            {
+              "path": "HanlinAgentSDK",
+              "mode": "040000",
+              "type": "tree",
+              "sha": "87956523c542ec27aa5cd353feb8d57a5b80b96d"
+            },
+            {
+              "path": "HanlinAppExtensionsSDK",
+              "mode": "040000",
+              "type": "tree",
+              "sha": "03be84e033427f99a0a3be6a080e7a532f7af29a"
+            },
+            {
+              "path": "HanlinCoreAI",
+              "mode": "040000",
+              "type": "tree",
+              "sha": "37383c2dffd472402f7e847f25e8eea73dfd95c0"
+            },
+            {
+              "path": "HanlinExpoNativeAPI",
+              "mode": "040000",
+              "type": "tree",
+              "sha": "737661994ba8cf7b65e71fc996e14f0734404d5b"
+            },
+            {
+              "path": "HanlinExpoNativeAPIJS",
+              "mode": "040000",
+              "type": "tree",
+              "sha": "1532358440bbcc630082490806de5c41ba8a8b54"
+            },
+            {
+              "path": "HanlinExpoRuntime",
+              "mode": "040000",
+              "type": "tree",
+              "sha": "72f35a70706c9237c36087d297efc3d13068656e"
+            },
+            {
+              "path": "HanlinExpoUI",
+              "mode": "040000",
+              "type": "tree",
+              "sha": "bdb81944b712786c162e3fe134c3dc6d37acffb6"
+            },
+            {
+              "path": "HanlinExpoWidgetSubset",
+              "mode": "040000",
+              "type": "tree",
+              "sha": "2c9c554130ce5e9588f50b06c276f29a2944bd56"
+            },
+            {
+              "path": "HanlinExternalBridge",
+              "mode": "040000",
+              "type": "tree",
+              "sha": "167d4c4cdf8f60bcb289adf16e7785e60ddb29eb"
+            },
+            {
+              "path": "HanlinMiniAppsBridge",
+              "mode": "040000",
+              "type": "tree",
+              "sha": "45ebc2b37f6687c4af6c502c9f7394ab1596f11c"
+            },
+            {
+              "path": "HanlinNativeScriptRuntime",
+              "mode": "040000",
+              "type": "tree",
+              "sha": "9443e8757c9c14b22e31f3bf3ff7d2ad8076efc9"
+            },
+            {
+              "path": "HanlinParityMiniApp",
+              "mode": "040000",
+              "type": "tree",
+              "sha": "fa31005a3cab1ef6963639a7a216313e3526e3e0"
+            },
+            {
+              "path": "HanlinPlatform",
+              "mode": "040000",
+              "type": "tree",
+              "sha": "d9ddcef7d50611df2f9140e2e115df2c23812167"
+            },
+            {
+              "path": "HanlinPresentationSDK",
+              "mode": "040000",
+              "type": "tree",
+              "sha": "3be6f02c1a591aea048fac1f141261ec430eedf7"
+            },
+            {
+              "path": "HanlinProductSplit",
+              "mode": "040000",
+              "type": "tree",
+              "sha": "721cada7ec3a4203943284f92c0b75af353592b6"
+            },
+            {
+              "path": "HanlinQuickJS",
+              "mode": "040000",
+              "type": "tree",
+              "sha": "59e8e7f0864411289fdd11686f952adc5fdf3da9"
+            },
+            {
+              "path": "HanlinSefariaMiniApp",
+              "mode": "040000",
+              "type": "tree",
+              "sha": "ff003deca57aa695e1fa7bc002943b75989fb29f"
+            },
+            {
+              "path": "HanlinSkillFormat",
+              "mode": "040000",
+              "type": "tree",
+              "sha": "ab5259c64d9073b0782faaa901d1c1eda2fb009d"
+            },
+            {
+              "path": "HanlinSwiftUIBridgeGenerator",
+              "mode": "040000",
+              "type": "tree",
+              "sha": "addd6727cb61ffc3be84c704e3c4e2c70188ab09"
+            },
+            {
+              "path": "HanlinTextStudioMiniApp",
+              "mode": "040000",
+              "type": "tree",
+              "sha": "cf47eca70758d8cca99bddc86fbc7da311df79ae"
+            },
+            {
+              "path": "HanlinTorahTools",
+              "mode": "040000",
+              "type": "tree",
+              "sha": "3ee00923a41919f5a04f6f4c69fc4d67a297aac5"
+            },
+            {
+              "path": "HanlinWidgetSDK",
+              "mode": "040000",
+              "type": "tree",
+              "sha": "9f302b58306c17467e6ba09b1fbd4ec812cbe9e7"
+            },
+            {
+              "path": "HanlinWikipediaMiniApp",
+              "mode": "040000",
+              "type": "tree",
+              "sha": "f7d7cee7185d2edea5512c40bd81b024a841f65a"
+            },
+            {
+              "path": "IOSSystemLite",
+              "mode": "040000",
+              "type": "tree",
+              "sha": "9e092669b300a5ec88a22ce01012f4f0dbc3462c"
+            },
+            {
+              "path": "TorahLibraryKit",
+              "mode": "040000",
+              "type": "tree",
+              "sha": "6bc59633263ce1eed5bdd9dd1f20e0d4d5a77d6b"
+            }
+          ]
+        },
+        "after": {
+          "git": "0177340a6b3bc26823bd166c97982585e6246a98",
+          "entries": [
+            {
+              "path": "HanlinAgentSDK",
+              "mode": "040000",
+              "type": "tree",
+              "sha": "87956523c542ec27aa5cd353feb8d57a5b80b96d"
+            },
+            {
+              "path": "HanlinAppExtensionsSDK",
+              "mode": "040000",
+              "type": "tree",
+              "sha": "03be84e033427f99a0a3be6a080e7a532f7af29a"
+            },
+            {
+              "path": "HanlinCoreAI",
+              "mode": "040000",
+              "type": "tree",
+              "sha": "37383c2dffd472402f7e847f25e8eea73dfd95c0"
+            },
+            {
+              "path": "HanlinExpoNativeAPI",
+              "mode": "040000",
+              "type": "tree",
+              "sha": "737661994ba8cf7b65e71fc996e14f0734404d5b"
+            },
+            {
+              "path": "HanlinExpoNativeAPIJS",
+              "mode": "040000",
+              "type": "tree",
+              "sha": "1532358440bbcc630082490806de5c41ba8a8b54"
+            },
+            {
+              "path": "HanlinExpoRuntime",
+              "mode": "040000",
+              "type": "tree",
+              "sha": "72f35a70706c9237c36087d297efc3d13068656e"
+            },
+            {
+              "path": "HanlinExpoUI",
+              "mode": "040000",
+              "type": "tree",
+              "sha": "bdb81944b712786c162e3fe134c3dc6d37acffb6"
+            },
+            {
+              "path": "HanlinExpoWidgetSubset",
+              "mode": "040000",
+              "type": "tree",
+              "sha": "2c9c554130ce5e9588f50b06c276f29a2944bd56"
+            },
+            {
+              "path": "HanlinExternalBridge",
+              "mode": "040000",
+              "type": "tree",
+              "sha": "167d4c4cdf8f60bcb289adf16e7785e60ddb29eb"
+            },
+            {
+              "path": "HanlinMiniAppsBridge",
+              "mode": "040000",
+              "type": "tree",
+              "sha": "45ebc2b37f6687c4af6c502c9f7394ab1596f11c"
+            },
+            {
+              "path": "HanlinNativeScriptRuntime",
+              "mode": "040000",
+              "type": "tree",
+              "sha": "9443e8757c9c14b22e31f3bf3ff7d2ad8076efc9"
+            },
+            {
+              "path": "HanlinParityMiniApp",
+              "mode": "040000",
+              "type": "tree",
+              "sha": "fa31005a3cab1ef6963639a7a216313e3526e3e0"
+            },
+            {
+              "path": "HanlinPlatform",
+              "mode": "040000",
+              "type": "tree",
+              "sha": "952dab594a5c9256bba6cfada023a1811233e568"
+            },
+            {
+              "path": "HanlinPresentationSDK",
+              "mode": "040000",
+              "type": "tree",
+              "sha": "3be6f02c1a591aea048fac1f141261ec430eedf7"
+            },
+            {
+              "path": "HanlinProductSplit",
+              "mode": "040000",
+              "type": "tree",
+              "sha": "721cada7ec3a4203943284f92c0b75af353592b6"
+            },
+            {
+              "path": "HanlinQuickJS",
+              "mode": "040000",
+              "type": "tree",
+              "sha": "59e8e7f0864411289fdd11686f952adc5fdf3da9"
+            },
+            {
+              "path": "HanlinSefariaMiniApp",
+              "mode": "040000",
+              "type": "tree",
+              "sha": "ff003deca57aa695e1fa7bc002943b75989fb29f"
+            },
+            {
+              "path": "HanlinSkillFormat",
+              "mode": "040000",
+              "type": "tree",
+              "sha": "ab5259c64d9073b0782faaa901d1c1eda2fb009d"
+            },
+            {
+              "path": "HanlinSwiftUIBridgeGenerator",
+              "mode": "040000",
+              "type": "tree",
+              "sha": "addd6727cb61ffc3be84c704e3c4e2c70188ab09"
+            },
+            {
+              "path": "HanlinTextStudioMiniApp",
+              "mode": "040000",
+              "type": "tree",
+              "sha": "cf47eca70758d8cca99bddc86fbc7da311df79ae"
+            },
+            {
+              "path": "HanlinTorahTools",
+              "mode": "040000",
+              "type": "tree",
+              "sha": "3ee00923a41919f5a04f6f4c69fc4d67a297aac5"
+            },
+            {
+              "path": "HanlinWidgetSDK",
+              "mode": "040000",
+              "type": "tree",
+              "sha": "9f302b58306c17467e6ba09b1fbd4ec812cbe9e7"
+            },
+            {
+              "path": "HanlinWikipediaMiniApp",
+              "mode": "040000",
+              "type": "tree",
+              "sha": "f7d7cee7185d2edea5512c40bd81b024a841f65a"
+            },
+            {
+              "path": "IOSSystemLite",
+              "mode": "040000",
+              "type": "tree",
+              "sha": "9e092669b300a5ec88a22ce01012f4f0dbc3462c"
+            },
+            {
+              "path": "TorahLibraryKit",
+              "mode": "040000",
+              "type": "tree",
+              "sha": "6bc59633263ce1eed5bdd9dd1f20e0d4d5a77d6b"
+            }
+          ]
+        },
+        "computedOnly": true
+      },
+      {
+        "path": "Packages/HanlinPlatform",
+        "before": {
+          "git": "d9ddcef7d50611df2f9140e2e115df2c23812167",
+          "entries": [
+            {
+              "path": "Documentation",
+              "mode": "040000",
+              "type": "tree",
+              "sha": "5281407dde912447f725415798eb46763d954528"
+            },
+            {
+              "path": "Fixtures",
+              "mode": "040000",
+              "type": "tree",
+              "sha": "5e35fc555b8a3350e79dfeb0a6a5958488906b3c"
+            },
+            {
+              "path": "Package.resolved",
+              "mode": "100644",
+              "type": "blob",
+              "sha": "09c0181f5a6df0c2d1b21237c717bfae8f60cca5",
+              "size": 1771
+            },
+            {
+              "path": "Package.swift",
+              "mode": "100644",
+              "type": "blob",
+              "sha": "2a948c9bea501e20cce094a6d906f3baffc2f9bd",
+              "size": 11187
+            },
+            {
+              "path": "README.md",
+              "mode": "100644",
+              "type": "blob",
+              "sha": "bfa508372d7594519766a5e4408984451087c30b",
+              "size": 1020
+            },
+            {
+              "path": "Sources",
+              "mode": "040000",
+              "type": "tree",
+              "sha": "6bc7df2df051074b9f5985c1c29eb88d2d831edf"
+            },
+            {
+              "path": "Tests",
+              "mode": "040000",
+              "type": "tree",
+              "sha": "980056f655c43914b6a5c02a6b620ca35814fe13"
+            }
+          ]
+        },
+        "after": {
+          "git": "952dab594a5c9256bba6cfada023a1811233e568",
+          "entries": [
+            {
+              "path": "Documentation",
+              "mode": "040000",
+              "type": "tree",
+              "sha": "5281407dde912447f725415798eb46763d954528"
+            },
+            {
+              "path": "Fixtures",
+              "mode": "040000",
+              "type": "tree",
+              "sha": "5e35fc555b8a3350e79dfeb0a6a5958488906b3c"
+            },
+            {
+              "path": "Package.resolved",
+              "mode": "100644",
+              "type": "blob",
+              "sha": "09c0181f5a6df0c2d1b21237c717bfae8f60cca5",
+              "size": 1771
+            },
+            {
+              "path": "Package.swift",
+              "mode": "100644",
+              "type": "blob",
+              "sha": "2a948c9bea501e20cce094a6d906f3baffc2f9bd",
+              "size": 11187
+            },
+            {
+              "path": "README.md",
+              "mode": "100644",
+              "type": "blob",
+              "sha": "bfa508372d7594519766a5e4408984451087c30b",
+              "size": 1020
+            },
+            {
+              "path": "Sources",
+              "mode": "040000",
+              "type": "tree",
+              "sha": "b194f853efce4fd5fc80b9ce8118ddf6cd547869"
+            },
+            {
+              "path": "Tests",
+              "mode": "040000",
+              "type": "tree",
+              "sha": "980056f655c43914b6a5c02a6b620ca35814fe13"
+            }
+          ]
+        },
+        "computedOnly": true
+      },
+      {
+        "path": "Packages/HanlinPlatform/Sources",
+        "before": {
+          "git": "6bc7df2df051074b9f5985c1c29eb88d2d831edf",
+          "entries": [
+            {
+              "path": "HanlinAppleCatalogExporter",
+              "mode": "040000",
+              "type": "tree",
+              "sha": "3bb399948bf84ef1140002cbe13f5bc406e298e9"
+            },
+            {
+              "path": "HanlinChatCore",
+              "mode": "040000",
+              "type": "tree",
+              "sha": "7d829a339b838706534a3f99fe103f4c9e83165b"
+            },
+            {
+              "path": "HanlinExtensionContracts",
+              "mode": "040000",
+              "type": "tree",
+              "sha": "c4b3e0287b418559ffebd6ae0fef6987e0a8e87d"
+            },
+            {
+              "path": "HanlinMiniAppCore",
+              "mode": "040000",
+              "type": "tree",
+              "sha": "457a0c7eb5953aea8932b4aa1b160e0a757841d0"
+            },
+            {
+              "path": "HanlinPlatformContracts",
+              "mode": "040000",
+              "type": "tree",
+              "sha": "8f0e7a7d9ef5f4420b9a6d6b6fb2efdb808d2105"
+            },
+            {
+              "path": "HanlinScriptCompiler",
+              "mode": "040000",
+              "type": "tree",
+              "sha": "1601244532381e144e155ad88ecd767ad87b5aba"
+            },
+            {
+              "path": "HanlinScriptContracts",
+              "mode": "040000",
+              "type": "tree",
+              "sha": "effdac058c1349bd186693d26f0136e64a4e1a48"
+            },
+            {
+              "path": "HanlinScriptDeviceServices",
+              "mode": "040000",
+              "type": "tree",
+              "sha": "ac02af74313ff187ef26c5847863cc28f6e83c1d"
+            },
+            {
+              "path": "HanlinScriptExtensions",
+              "mode": "040000",
+              "type": "tree",
+              "sha": "d7033ff1dd91892e0b8590b30aaadff02af7e37b"
+            },
+            {
+              "path": "HanlinScriptRuntime",
+              "mode": "040000",
+              "type": "tree",
+              "sha": "05f22de942057a21ba80fbd1fbadb68fdd9f5ff5"
+            },
+            {
+              "path": "HanlinScriptServices",
+              "mode": "040000",
+              "type": "tree",
+              "sha": "03f2c924dcf3bdd36019781a0d625b45d17f3e7b"
+            },
+            {
+              "path": "HanlinScriptStore",
+              "mode": "040000",
+              "type": "tree",
+              "sha": "56da2025eca1530f203ef85641947e56c5865e31"
+            },
+            {
+              "path": "HanlinScriptUI",
+              "mode": "040000",
+              "type": "tree",
+              "sha": "824802158cb961d41107089e9b903dd712a753fc"
+            },
+            {
+              "path": "HanlinScriptWidgetOriginal",
+              "mode": "040000",
+              "type": "tree",
+              "sha": "8f5ebcdde5150e3635eac27a9db44c1f81bcc5f8"
+            },
+            {
+              "path": "HanlinScriptingApplicationRuntime",
+              "mode": "040000",
+              "type": "tree",
+              "sha": "71fc5aec0452d42f2586017d8d2aee15eaa7b431"
+            },
+            {
+              "path": "HanlinScriptingSDK",
+              "mode": "040000",
+              "type": "tree",
+              "sha": "101ffc1b5bb0b9eafff5bc2f194ec0b156dd3fcd"
+            },
+            {
+              "path": "HanlinWidgetCompiler",
+              "mode": "040000",
+              "type": "tree",
+              "sha": "1bb8de6ea763903e6b60956a7c2c827ab076c249"
+            }
+          ]
+        },
+        "after": {
+          "git": "b194f853efce4fd5fc80b9ce8118ddf6cd547869",
+          "entries": [
+            {
+              "path": "HanlinAppleCatalogExporter",
+              "mode": "040000",
+              "type": "tree",
+              "sha": "3bb399948bf84ef1140002cbe13f5bc406e298e9"
+            },
+            {
+              "path": "HanlinChatCore",
+              "mode": "040000",
+              "type": "tree",
+              "sha": "7d829a339b838706534a3f99fe103f4c9e83165b"
+            },
+            {
+              "path": "HanlinExtensionContracts",
+              "mode": "040000",
+              "type": "tree",
+              "sha": "c4b3e0287b418559ffebd6ae0fef6987e0a8e87d"
+            },
+            {
+              "path": "HanlinMiniAppCore",
+              "mode": "040000",
+              "type": "tree",
+              "sha": "457a0c7eb5953aea8932b4aa1b160e0a757841d0"
+            },
+            {
+              "path": "HanlinPlatformContracts",
+              "mode": "040000",
+              "type": "tree",
+              "sha": "8f0e7a7d9ef5f4420b9a6d6b6fb2efdb808d2105"
+            },
+            {
+              "path": "HanlinScriptCompiler",
+              "mode": "040000",
+              "type": "tree",
+              "sha": "1601244532381e144e155ad88ecd767ad87b5aba"
+            },
+            {
+              "path": "HanlinScriptContracts",
+              "mode": "040000",
+              "type": "tree",
+              "sha": "effdac058c1349bd186693d26f0136e64a4e1a48"
+            },
+            {
+              "path": "HanlinScriptDeviceServices",
+              "mode": "040000",
+              "type": "tree",
+              "sha": "ac02af74313ff187ef26c5847863cc28f6e83c1d"
+            },
+            {
+              "path": "HanlinScriptExtensions",
+              "mode": "040000",
+              "type": "tree",
+              "sha": "2bad43fdfa813c57f0a563ffd108627b67b7d906"
+            },
+            {
+              "path": "HanlinScriptRuntime",
+              "mode": "040000",
+              "type": "tree",
+              "sha": "05f22de942057a21ba80fbd1fbadb68fdd9f5ff5"
+            },
+            {
+              "path": "HanlinScriptServices",
+              "mode": "040000",
+              "type": "tree",
+              "sha": "03f2c924dcf3bdd36019781a0d625b45d17f3e7b"
+            },
+            {
+              "path": "HanlinScriptStore",
+              "mode": "040000",
+              "type": "tree",
+              "sha": "56da2025eca1530f203ef85641947e56c5865e31"
+            },
+            {
+              "path": "HanlinScriptUI",
+              "mode": "040000",
+              "type": "tree",
+              "sha": "824802158cb961d41107089e9b903dd712a753fc"
+            },
+            {
+              "path": "HanlinScriptWidgetOriginal",
+              "mode": "040000",
+              "type": "tree",
+              "sha": "8f5ebcdde5150e3635eac27a9db44c1f81bcc5f8"
+            },
+            {
+              "path": "HanlinScriptingApplicationRuntime",
+              "mode": "040000",
+              "type": "tree",
+              "sha": "71fc5aec0452d42f2586017d8d2aee15eaa7b431"
+            },
+            {
+              "path": "HanlinScriptingSDK",
+              "mode": "040000",
+              "type": "tree",
+              "sha": "101ffc1b5bb0b9eafff5bc2f194ec0b156dd3fcd"
+            },
+            {
+              "path": "HanlinWidgetCompiler",
+              "mode": "040000",
+              "type": "tree",
+              "sha": "1bb8de6ea763903e6b60956a7c2c827ab076c249"
+            }
+          ]
+        },
+        "computedOnly": true
+      },
+      {
+        "path": "Packages/HanlinPlatform/Sources/HanlinScriptExtensions",
+        "before": {
+          "git": "d7033ff1dd91892e0b8590b30aaadff02af7e37b",
+          "entries": [
+            {
+              "path": "ExpoWidgets",
+              "mode": "040000",
+              "type": "tree",
+              "sha": "cccd72f00943036d6c7073d1f1c0f06929cd3d9a"
+            },
+            {
+              "path": "HanlinCancelInvocationIntent.swift",
+              "mode": "100644",
+              "type": "blob",
+              "sha": "45d525c33b6c5c6fbf4ef60ee3016d122d331981",
+              "size": 2040
+            },
+            {
+              "path": "HanlinCompactAgentContracts.swift",
+              "mode": "100644",
+              "type": "blob",
+              "sha": "82247c87a156c15c44b28ce0c6225a5b41c12b62",
+              "size": 16921
+            },
+            {
+              "path": "HanlinExpoWidgetPublication.swift",
+              "mode": "100644",
+              "type": "blob",
+              "sha": "c71e0c20d3f962e0ae12ed8f26bc1705dd5fd2d1",
+              "size": 3434
+            },
+            {
+              "path": "HanlinExtensionNodeView.swift",
+              "mode": "100644",
+              "type": "blob",
+              "sha": "9d94cfa99e8a235a28cda12f667ddf4c01e4eb9e",
+              "size": 11863
+            },
+            {
+              "path": "HanlinGenericWidgetActionIntent.swift",
+              "mode": "100644",
+              "type": "blob",
+              "sha": "ae4c530e7feef046db20b1492de38397960a6759",
+              "size": 6726
+            },
+            {
+              "path": "HanlinGetInvocationResultIntent.swift",
+              "mode": "100644",
+              "type": "blob",
+              "sha": "f40e47bd73f7f87cb0085b8f5efabe9ff91dc9f8",
+              "size": 1498
+            },
+            {
+              "path": "HanlinInvocationDelivery.swift",
+              "mode": "100644",
+              "type": "blob",
+              "sha": "f527f2e080b4a2369d6d7b238bd373dac48944ba",
+              "size": 4806
+            },
+            {
+              "path": "HanlinInvocationExecutor.swift",
+              "mode": "100644",
+              "type": "blob",
+              "sha": "979bc9fde3703a9813044b83195caf1ddfc08496",
+              "size": 6528
+            },
+            {
+              "path": "HanlinInvocationQueue.swift",
+              "mode": "100644",
+              "type": "blob",
+              "sha": "2cc62f5c94175f3a74156096557ebd325dbbda2d",
+              "size": 18267
+            },
+            {
+              "path": "HanlinInvocationResultFile.swift",
+              "mode": "100644",
+              "type": "blob",
+              "sha": "96ff0d2f6f71c7d251f8a94ccf2a6f9ee765793e",
+              "size": 3619
+            },
+            {
+              "path": "HanlinInvocationSnippet.swift",
+              "mode": "100644",
+              "type": "blob",
+              "sha": "7d52f9b129327304369a2ecc20f31664e7602b68",
+              "size": 8988
+            },
+            {
+              "path": "HanlinKeychainCredentialStore.swift",
+              "mode": "100644",
+              "type": "blob",
+              "sha": "33cd39c15ca26997b95cb05d5a60fe612ac3bc2b",
+              "size": 6353
+            },
+            {
+              "path": "HanlinLiveActivityHostActionIntent.swift",
+              "mode": "100644",
+              "type": "blob",
+              "sha": "9735a634ed5e1b800dd7c490f6f0205b4d6ea1a1",
+              "size": 1924
+            },
+            {
+              "path": "HanlinLiveActivityOperationQueue.swift",
+              "mode": "100644",
+              "type": "blob",
+              "sha": "a7d0d0f228793fcc478ec8a78b515dc91cb9b82c",
+              "size": 3570
+            },
+            {
+              "path": "HanlinLiveActivityUILayout.swift",
+              "mode": "100644",
+              "type": "blob",
+              "sha": "67f6f6cf7ae57d91537c42cc46a41480094af003",
+              "size": 2731
+            },
+            {
+              "path": "HanlinManagedStateTransaction.swift",
+              "mode": "100644",
+              "type": "blob",
+              "sha": "29cbfcb392dfb343d38e9228847b19343ffb609d",
+              "size": 2797
+            },
+            {
+              "path": "HanlinMiniAppCardView.swift",
+              "mode": "100644",
+              "type": "blob",
+              "sha": "7ca9b18f7586132a9b838dc6a862e68013b3335b",
+              "size": 6380
+            },
+            {
+              "path": "HanlinNativePresentation.swift",
+              "mode": "100644",
+              "type": "blob",
+              "sha": "b0ad267814890d693e43e531c5f2859bf1e34b5e",
+              "size": 40618
+            },
+            {
+              "path": "HanlinNotificationEvent.swift",
+              "mode": "100644",
+              "type": "blob",
+              "sha": "f9e234a85adfb6ea4b32cd3f851adb7fba55ffab",
+              "size": 6159
+            },
+            {
+              "path": "HanlinNotificationInvocation.swift",
+              "mode": "100644",
+              "type": "blob",
+              "sha": "a4dfadf22252f3ce27018c5516c25b3f5f62701e",
+              "size": 4618
+            },
+            {
+              "path": "HanlinNotificationPresentation.swift",
+              "mode": "100644",
+              "type": "blob",
+              "sha": "4f362f5b5fb0550659448c7ea68d43fc86d17b60",
+              "size": 4395
+            },
+            {
+              "path": "HanlinPreparedRequestStorageBudget.swift",
+              "mode": "100644",
+              "type": "blob",
+              "sha": "2863ec07469cb73410dcc35424df8123d3a66ad8",
+              "size": 1255
+            },
+            {
+              "path": "HanlinPreparedWidget.swift",
+              "mode": "100644",
+              "type": "blob",
+              "sha": "1f425879b377f498d87b0a003beb76a20df2176c",
+              "size": 22385
+            },
+            {
+              "path": "HanlinRichPresentation.swift",
+              "mode": "100644",
+              "type": "blob",
+              "sha": "895f80c02a8bb24abce5f4cdfe12c9baceb8e0c8",
+              "size": 6479
+            },
+            {
+              "path": "HanlinScriptAppIntentBridge.swift",
+              "mode": "100644",
+              "type": "blob",
+              "sha": "c792a3c74802c8b6c7c0e15ecd87744f3f03f32c",
+              "size": 2993
+            },
+            {
+              "path": "HanlinScriptExtensionContracts.swift",
+              "mode": "100644",
+              "type": "blob",
+              "sha": "2b2de911a9885fa425a789a51a4f224c0c44eb9c",
+              "size": 31860
+            },
+            {
+              "path": "HanlinScriptExtensionStore.swift",
+              "mode": "100644",
+              "type": "blob",
+              "sha": "49de70dad6ea7f76c096a690abfedca1fc48aca2",
+              "size": 71534
+            },
+            {
+              "path": "HanlinScriptLiveActivityController.swift",
+              "mode": "100644",
+              "type": "blob",
+              "sha": "ef60830888275c169d90966d19908d9688151526",
+              "size": 3070
+            },
+            {
+              "path": "HanlinScriptWidgetControls.swift",
+              "mode": "100644",
+              "type": "blob",
+              "sha": "ac10229fe95da6e99db39173ee610196bc834dfc",
+              "size": 5984
+            },
+            {
+              "path": "HanlinScriptWidgetDynamicIsland.swift",
+              "mode": "100644",
+              "type": "blob",
+              "sha": "e97ddd6c5b54c7c4f5db2410ce6980e8324b1f49",
+              "size": 1507
+            },
+            {
+              "path": "HanlinScriptWidgetLiveActivity.swift",
+              "mode": "100644",
+              "type": "blob",
+              "sha": "6197e96b0a40d6e03f114b73082ef092d567c679",
+              "size": 18821
+            },
+            {
+              "path": "HanlinShareInvocation.swift",
+              "mode": "100644",
+              "type": "blob",
+              "sha": "492ec25ad472a3fda338cd18c03d2b5ec0a2a059",
+              "size": 2716
+            },
+            {
+              "path": "HanlinSharedMiniAppIngress.swift",
+              "mode": "100644",
+              "type": "blob",
+              "sha": "38b03ba11e66e93fbac7b9d6f1b6312fb3c3d399",
+              "size": 6490
+            },
+            {
+              "path": "HanlinSharedMiniAppRequest.swift",
+              "mode": "100644",
+              "type": "blob",
+              "sha": "dea86bedee01f811356a73cc16855089f135e9e0",
+              "size": 8857
+            },
+            {
+              "path": "HanlinSharedMiniAppRequestFile.swift",
+              "mode": "100644",
+              "type": "blob",
+              "sha": "950a58155bf5b27716a54f1ba8d540f21a8f229e",
+              "size": 1760
+            },
+            {
+              "path": "HanlinWidgetActionExecutor.swift",
+              "mode": "100644",
+              "type": "blob",
+              "sha": "2f989f292b90affeb6b84462e6ef53bcc13afb6d",
+              "size": 11028
+            },
+            {
+              "path": "HanlinWidgetHostAction.swift",
+              "mode": "100644",
+              "type": "blob",
+              "sha": "19ee4c67491ff3be061f85b551306473b06a786f",
+              "size": 15077
+            },
+            {
+              "path": "HanlinWidgetHostActionIntent.swift",
+              "mode": "100644",
+              "type": "blob",
+              "sha": "deee783a81258f2fd5e163bdf337bb24268e4a30",
+              "size": 1771
+            },
+            {
+              "path": "HanlinWidgetInstance.swift",
+              "mode": "100644",
+              "type": "blob",
+              "sha": "45f40300d9094190b76943fd28ca763f8b5ff96e",
+              "size": 17644
+            },
+            {
+              "path": "HanlinWidgetLastSuccessfulRender.swift",
+              "mode": "100644",
+              "type": "blob",
+              "sha": "e23de4909d0b48589f4f806fa17cd0740dc58c3f",
+              "size": 4838
+            },
+            {
+              "path": "Resources",
+              "mode": "040000",
+              "type": "tree",
+              "sha": "d95fc81113b9e28d8ba65ca1a3fc220adbb60993"
+            },
+            {
+              "path": "ScriptWidget",
+              "mode": "040000",
+              "type": "tree",
+              "sha": "b32263a061360b492a6b2747e57a641d6d8a1dd6"
+            }
+          ]
+        },
+        "after": {
+          "git": "2bad43fdfa813c57f0a563ffd108627b67b7d906",
+          "entries": [
+            {
+              "path": "ExpoWidgets",
+              "mode": "040000",
+              "type": "tree",
+              "sha": "cccd72f00943036d6c7073d1f1c0f06929cd3d9a"
+            },
+            {
+              "path": "HanlinCancelInvocationIntent.swift",
+              "mode": "100644",
+              "type": "blob",
+              "sha": "45d525c33b6c5c6fbf4ef60ee3016d122d331981",
+              "size": 2040
+            },
+            {
+              "path": "HanlinCompactAgentContracts.swift",
+              "mode": "100644",
+              "type": "blob",
+              "sha": "82247c87a156c15c44b28ce0c6225a5b41c12b62",
+              "size": 16921
+            },
+            {
+              "path": "HanlinExpoWidgetPublication.swift",
+              "mode": "100644",
+              "type": "blob",
+              "sha": "c71e0c20d3f962e0ae12ed8f26bc1705dd5fd2d1",
+              "size": 3434
+            },
+            {
+              "path": "HanlinExtensionNodeView.swift",
+              "mode": "100644",
+              "type": "blob",
+              "sha": "9d94cfa99e8a235a28cda12f667ddf4c01e4eb9e",
+              "size": 11863
+            },
+            {
+              "path": "HanlinGenericWidgetActionIntent.swift",
+              "mode": "100644",
+              "type": "blob",
+              "sha": "ae4c530e7feef046db20b1492de38397960a6759",
+              "size": 6726
+            },
+            {
+              "path": "HanlinGetInvocationResultIntent.swift",
+              "mode": "100644",
+              "type": "blob",
+              "sha": "f40e47bd73f7f87cb0085b8f5efabe9ff91dc9f8",
+              "size": 1498
+            },
+            {
+              "path": "HanlinInvocationDelivery.swift",
+              "mode": "100644",
+              "type": "blob",
+              "sha": "f527f2e080b4a2369d6d7b238bd373dac48944ba",
+              "size": 4806
+            },
+            {
+              "path": "HanlinInvocationExecutor.swift",
+              "mode": "100644",
+              "type": "blob",
+              "sha": "979bc9fde3703a9813044b83195caf1ddfc08496",
+              "size": 6528
+            },
+            {
+              "path": "HanlinInvocationQueue.swift",
+              "mode": "100644",
+              "type": "blob",
+              "sha": "2cc62f5c94175f3a74156096557ebd325dbbda2d",
+              "size": 18267
+            },
+            {
+              "path": "HanlinInvocationResultFile.swift",
+              "mode": "100644",
+              "type": "blob",
+              "sha": "96ff0d2f6f71c7d251f8a94ccf2a6f9ee765793e",
+              "size": 3619
+            },
+            {
+              "path": "HanlinInvocationSnippet.swift",
+              "mode": "100644",
+              "type": "blob",
+              "sha": "7d52f9b129327304369a2ecc20f31664e7602b68",
+              "size": 8988
+            },
+            {
+              "path": "HanlinKeychainCredentialStore.swift",
+              "mode": "100644",
+              "type": "blob",
+              "sha": "33cd39c15ca26997b95cb05d5a60fe612ac3bc2b",
+              "size": 6353
+            },
+            {
+              "path": "HanlinLiveActivityHostActionIntent.swift",
+              "mode": "100644",
+              "type": "blob",
+              "sha": "9735a634ed5e1b800dd7c490f6f0205b4d6ea1a1",
+              "size": 1924
+            },
+            {
+              "path": "HanlinLiveActivityOperationQueue.swift",
+              "mode": "100644",
+              "type": "blob",
+              "sha": "a7d0d0f228793fcc478ec8a78b515dc91cb9b82c",
+              "size": 3570
+            },
+            {
+              "path": "HanlinLiveActivityUILayout.swift",
+              "mode": "100644",
+              "type": "blob",
+              "sha": "67f6f6cf7ae57d91537c42cc46a41480094af003",
+              "size": 2731
+            },
+            {
+              "path": "HanlinManagedStateTransaction.swift",
+              "mode": "100644",
+              "type": "blob",
+              "sha": "29cbfcb392dfb343d38e9228847b19343ffb609d",
+              "size": 2797
+            },
+            {
+              "path": "HanlinMiniAppCardView.swift",
+              "mode": "100644",
+              "type": "blob",
+              "sha": "7ca9b18f7586132a9b838dc6a862e68013b3335b",
+              "size": 6380
+            },
+            {
+              "path": "HanlinNativePresentation.swift",
+              "mode": "100644",
+              "type": "blob",
+              "sha": "b0ad267814890d693e43e531c5f2859bf1e34b5e",
+              "size": 40618
+            },
+            {
+              "path": "HanlinNotificationEvent.swift",
+              "mode": "100644",
+              "type": "blob",
+              "sha": "f9e234a85adfb6ea4b32cd3f851adb7fba55ffab",
+              "size": 6159
+            },
+            {
+              "path": "HanlinNotificationInvocation.swift",
+              "mode": "100644",
+              "type": "blob",
+              "sha": "a4dfadf22252f3ce27018c5516c25b3f5f62701e",
+              "size": 4618
+            },
+            {
+              "path": "HanlinNotificationPresentation.swift",
+              "mode": "100644",
+              "type": "blob",
+              "sha": "4f362f5b5fb0550659448c7ea68d43fc86d17b60",
+              "size": 4395
+            },
+            {
+              "path": "HanlinPreparedRequestStorageBudget.swift",
+              "mode": "100644",
+              "type": "blob",
+              "sha": "2863ec07469cb73410dcc35424df8123d3a66ad8",
+              "size": 1255
+            },
+            {
+              "path": "HanlinPreparedWidget.swift",
+              "mode": "100644",
+              "type": "blob",
+              "sha": "1f425879b377f498d87b0a003beb76a20df2176c",
+              "size": 22385
+            },
+            {
+              "path": "HanlinRichPresentation.swift",
+              "mode": "100644",
+              "type": "blob",
+              "sha": "895f80c02a8bb24abce5f4cdfe12c9baceb8e0c8",
+              "size": 6479
+            },
+            {
+              "path": "HanlinScriptAppIntentBridge.swift",
+              "mode": "100644",
+              "type": "blob",
+              "sha": "c792a3c74802c8b6c7c0e15ecd87744f3f03f32c",
+              "size": 2993
+            },
+            {
+              "path": "HanlinScriptExtensionContracts.swift",
+              "mode": "100644",
+              "type": "blob",
+              "sha": "2b2de911a9885fa425a789a51a4f224c0c44eb9c",
+              "size": 31860
+            },
+            {
+              "path": "HanlinScriptExtensionStore.swift",
+              "mode": "100644",
+              "type": "blob",
+              "sha": "49de70dad6ea7f76c096a690abfedca1fc48aca2",
+              "size": 71534
+            },
+            {
+              "path": "HanlinScriptLiveActivityController.swift",
+              "mode": "100644",
+              "type": "blob",
+              "sha": "ef60830888275c169d90966d19908d9688151526",
+              "size": 3070
+            },
+            {
+              "path": "HanlinScriptWidgetControls.swift",
+              "mode": "100644",
+              "type": "blob",
+              "sha": "ac10229fe95da6e99db39173ee610196bc834dfc",
+              "size": 5984
+            },
+            {
+              "path": "HanlinScriptWidgetDynamicIsland.swift",
+              "mode": "100644",
+              "type": "blob",
+              "sha": "e97ddd6c5b54c7c4f5db2410ce6980e8324b1f49",
+              "size": 1507
+            },
+            {
+              "path": "HanlinScriptWidgetLiveActivity.swift",
+              "mode": "100644",
+              "type": "blob",
+              "sha": "6197e96b0a40d6e03f114b73082ef092d567c679",
+              "size": 18821
+            },
+            {
+              "path": "HanlinShareInvocation.swift",
+              "mode": "100644",
+              "type": "blob",
+              "sha": "492ec25ad472a3fda338cd18c03d2b5ec0a2a059",
+              "size": 2716
+            },
+            {
+              "path": "HanlinSharedMiniAppIngress.swift",
+              "mode": "100644",
+              "type": "blob",
+              "sha": "38b03ba11e66e93fbac7b9d6f1b6312fb3c3d399",
+              "size": 6490
+            },
+            {
+              "path": "HanlinSharedMiniAppRequest.swift",
+              "mode": "100644",
+              "type": "blob",
+              "sha": "dea86bedee01f811356a73cc16855089f135e9e0",
+              "size": 8857
+            },
+            {
+              "path": "HanlinSharedMiniAppRequestFile.swift",
+              "mode": "100644",
+              "type": "blob",
+              "sha": "950a58155bf5b27716a54f1ba8d540f21a8f229e",
+              "size": 1760
+            },
+            {
+              "path": "HanlinWidgetActionExecutor.swift",
+              "mode": "100644",
+              "type": "blob",
+              "sha": "2f989f292b90affeb6b84462e6ef53bcc13afb6d",
+              "size": 11028
+            },
+            {
+              "path": "HanlinWidgetHostAction.swift",
+              "mode": "100644",
+              "type": "blob",
+              "sha": "19ee4c67491ff3be061f85b551306473b06a786f",
+              "size": 15077
+            },
+            {
+              "path": "HanlinWidgetHostActionIntent.swift",
+              "mode": "100644",
+              "type": "blob",
+              "sha": "deee783a81258f2fd5e163bdf337bb24268e4a30",
+              "size": 1771
+            },
+            {
+              "path": "HanlinWidgetInstance.swift",
+              "mode": "100644",
+              "type": "blob",
+              "sha": "45f40300d9094190b76943fd28ca763f8b5ff96e",
+              "size": 17644
+            },
+            {
+              "path": "HanlinWidgetLastSuccessfulRender.swift",
+              "mode": "100644",
+              "type": "blob",
+              "sha": "e23de4909d0b48589f4f806fa17cd0740dc58c3f",
+              "size": 4838
+            },
+            {
+              "path": "Resources",
+              "mode": "040000",
+              "type": "tree",
+              "sha": "d95fc81113b9e28d8ba65ca1a3fc220adbb60993"
+            },
+            {
+              "path": "ScriptWidget",
+              "mode": "040000",
+              "type": "tree",
+              "sha": "251a0766be1507392ef00e9008136ed93d708417"
+            }
+          ]
+        },
+        "computedOnly": true
+      },
+      {
+        "path": "Packages/HanlinPlatform/Sources/HanlinScriptExtensions/ScriptWidget",
+        "before": {
+          "git": "b32263a061360b492a6b2747e57a641d6d8a1dd6",
+          "entries": [
+            {
+              "path": "HanlinScriptWidgetDynamicView.swift",
+              "mode": "100644",
+              "type": "blob",
+              "sha": "c40293f260de5eeffd8796497a514b0268a0d165",
+              "size": 665
+            },
+            {
+              "path": "HanlinScriptWidgetElementView.swift",
+              "mode": "100644",
+              "type": "blob",
+              "sha": "c4d85040c8160179a36116bb474996bd486e2b63",
+              "size": 2635
+            },
+            {
+              "path": "HanlinScriptWidgetResources.swift",
+              "mode": "100644",
+              "type": "blob",
+              "sha": "d384c2dcb7ba27e280957e264d3c7763a9d2baf5",
+              "size": 4670
+            },
+            {
+              "path": "HanlinScriptWidgetRuntime.swift",
+              "mode": "100644",
+              "type": "blob",
+              "sha": "7154d6a462e3b5b12a0434355b169afaff5edb48",
+              "size": 28653
+            },
+            {
+              "path": "HanlinScriptWidgetServicesView.swift",
+              "mode": "100644",
+              "type": "blob",
+              "sha": "65ddbb4a54b2fba4921e6ff315cbbf2e81031530",
+              "size": 2477
+            },
+            {
+              "path": "Original",
+              "mode": "040000",
+              "type": "tree",
+              "sha": "3f7df91b02e8532788d12853c477361ca4a30000"
+            }
+          ]
+        },
+        "after": {
+          "git": "251a0766be1507392ef00e9008136ed93d708417",
+          "entries": [
+            {
+              "path": "HanlinScriptWidgetDynamicView.swift",
+              "mode": "100644",
+              "type": "blob",
+              "sha": "c40293f260de5eeffd8796497a514b0268a0d165",
+              "size": 665
+            },
+            {
+              "path": "HanlinScriptWidgetElementView.swift",
+              "mode": "100644",
+              "type": "blob",
+              "sha": "c4d85040c8160179a36116bb474996bd486e2b63",
+              "size": 2635
+            },
+            {
+              "path": "HanlinScriptWidgetResources.swift",
+              "mode": "100644",
+              "type": "blob",
+              "sha": "d384c2dcb7ba27e280957e264d3c7763a9d2baf5",
+              "size": 4670
+            },
+            {
+              "path": "HanlinScriptWidgetRuntime.swift",
+              "mode": "100644",
+              "type": "blob",
+              "sha": "10bc7ca3d33efee95b462963bd49c5f3fabda5f1",
+              "size": 30192
+            },
+            {
+              "path": "HanlinScriptWidgetServicesView.swift",
+              "mode": "100644",
+              "type": "blob",
+              "sha": "65ddbb4a54b2fba4921e6ff315cbbf2e81031530",
+              "size": 2477
+            },
+            {
+              "path": "Original",
+              "mode": "040000",
+              "type": "tree",
+              "sha": "3f7df91b02e8532788d12853c477361ca4a30000"
+            }
+          ]
+        },
+        "computedOnly": true
+      },
+      {
+        "path": "Scripts",
+        "before": {
+          "git": "4c90f213b1a27bba11ad51452133765947eb90ae",
+          "entries": [
+            {
+              "path": "Acceptance",
+              "mode": "040000",
+              "type": "tree",
+              "sha": "6f95450830af163fa1228d5760c04fb1722d6934"
+            },
+            {
+              "path": "Audit",
+              "mode": "040000",
+              "type": "tree",
+              "sha": "89a959974fa35b347cf166d980ac4779e047358c"
+            },
+            {
+              "path": "CI",
+              "mode": "040000",
+              "type": "tree",
+              "sha": "efb3f7484204ae8e31b6a9e2c5dbdc6c9e41961a"
+            },
+            {
+              "path": "ChatRendering",
+              "mode": "040000",
+              "type": "tree",
+              "sha": "4dcc892ffb35c452d0da8a0469101d79d3f5d8ed"
+            },
+            {
+              "path": "Diagnostics",
+              "mode": "040000",
+              "type": "tree",
+              "sha": "2cb13bc127c5297a418d72e58e63e2426ff16dc3"
+            },
+            {
+              "path": "Expo",
+              "mode": "040000",
+              "type": "tree",
+              "sha": "00531a951df857afade354b745822df309d89264"
+            },
+            {
+              "path": "ExpoNativeAPI",
+              "mode": "040000",
+              "type": "tree",
+              "sha": "3945f24d1114fc9b7732b104c3441198196b0615"
+            },
+            {
+              "path": "Extensions",
+              "mode": "040000",
+              "type": "tree",
+              "sha": "abd2382d34e3739bda435eaf8913d1c6e3156283"
+            },
+            {
+              "path": "Localization",
+              "mode": "040000",
+              "type": "tree",
+              "sha": "c4856b13b521822858919d0ec5d3988bc8a1a8d4"
+            },
+            {
+              "path": "MiniApps",
+              "mode": "040000",
+              "type": "tree",
+              "sha": "19eaf961f535fd505ded74db9210161f3d5d0faa"
+            },
+            {
+              "path": "NativeScript",
+              "mode": "040000",
+              "type": "tree",
+              "sha": "622a2a6bb7b1c0150c91095a650ad2bec8b358df"
+            },
+            {
+              "path": "NativeUIRegression",
+              "mode": "040000",
+              "type": "tree",
+              "sha": "31c5e6178aed5a763fc69972a5f4875e51f3ad87"
+            },
+            {
+              "path": "OpenUI",
+              "mode": "040000",
+              "type": "tree",
+              "sha": "26c298350e2e2d9eff0a02f55fb2ab6d1a4c0366"
+            },
+            {
+              "path": "ProductSplit",
+              "mode": "040000",
+              "type": "tree",
+              "sha": "18dbdc7d4c51de96bcf2a21c3a4c0afdebce8994"
+            },
+            {
+              "path": "Runtime",
+              "mode": "040000",
+              "type": "tree",
+              "sha": "adad5e6efb69f0daab5b5729ccf18497016ca7f1"
+            },
+            {
+              "path": "SDK",
+              "mode": "040000",
+              "type": "tree",
+              "sha": "995e877f05854f1e85c67ee169e63d3983817110"
+            },
+            {
+              "path": "ScriptingCompiler",
+              "mode": "040000",
+              "type": "tree",
+              "sha": "0610a620c52ee70f4820ae4e4656eefc93c260ff"
+            },
+            {
+              "path": "ScriptingReference",
+              "mode": "040000",
+              "type": "tree",
+              "sha": "0e8002cbb47b7e95368805abfb97017b4611655b"
+            },
+            {
+              "path": "Skills",
+              "mode": "040000",
+              "type": "tree",
+              "sha": "5967e7aacd8cf95670855d60741801d002c6cb8d"
+            },
+            {
+              "path": "Tests",
+              "mode": "040000",
+              "type": "tree",
+              "sha": "38522a6ca0ca6162ae1caba792507d362af8c745"
+            },
+            {
+              "path": "Validation",
+              "mode": "040000",
+              "type": "tree",
+              "sha": "a9dfdb7eafa18a82b9d9d3d55b884435553be538"
+            },
+            {
+              "path": "Widgets",
+              "mode": "040000",
+              "type": "tree",
+              "sha": "e04524d52391dc584a5e66599d4ceccdfbe0ff33"
+            },
+            {
+              "path": "generate_acceptance_results.mjs",
+              "mode": "100644",
+              "type": "blob",
+              "sha": "f795034644027861db48438d119e43bf1ff7a364",
+              "size": 86793
+            },
+            {
+              "path": "validate-project-board.sh",
+              "mode": "100755",
+              "type": "blob",
+              "sha": "830231a8479d23b1b6cc86c17317d73b11289f81",
+              "size": 500
+            }
+          ]
+        },
+        "after": {
+          "git": "e7bd2bab31a2a304aba29ae2111cf14902049dec",
+          "entries": [
+            {
+              "path": "Acceptance",
+              "mode": "040000",
+              "type": "tree",
+              "sha": "6f95450830af163fa1228d5760c04fb1722d6934"
+            },
+            {
+              "path": "Audit",
+              "mode": "040000",
+              "type": "tree",
+              "sha": "89a959974fa35b347cf166d980ac4779e047358c"
+            },
+            {
+              "path": "CI",
+              "mode": "040000",
+              "type": "tree",
+              "sha": "efb3f7484204ae8e31b6a9e2c5dbdc6c9e41961a"
+            },
+            {
+              "path": "ChatRendering",
+              "mode": "040000",
+              "type": "tree",
+              "sha": "4dcc892ffb35c452d0da8a0469101d79d3f5d8ed"
+            },
+            {
+              "path": "Diagnostics",
+              "mode": "040000",
+              "type": "tree",
+              "sha": "2cb13bc127c5297a418d72e58e63e2426ff16dc3"
+            },
+            {
+              "path": "Expo",
+              "mode": "040000",
+              "type": "tree",
+              "sha": "00531a951df857afade354b745822df309d89264"
+            },
+            {
+              "path": "ExpoNativeAPI",
+              "mode": "040000",
+              "type": "tree",
+              "sha": "3945f24d1114fc9b7732b104c3441198196b0615"
+            },
+            {
+              "path": "Extensions",
+              "mode": "040000",
+              "type": "tree",
+              "sha": "abd2382d34e3739bda435eaf8913d1c6e3156283"
+            },
+            {
+              "path": "Localization",
+              "mode": "040000",
+              "type": "tree",
+              "sha": "c4856b13b521822858919d0ec5d3988bc8a1a8d4"
+            },
+            {
+              "path": "MiniApps",
+              "mode": "040000",
+              "type": "tree",
+              "sha": "200503bb9eebd72bcc62785aa9715b4f9d65125c"
+            },
+            {
+              "path": "NativeScript",
+              "mode": "040000",
+              "type": "tree",
+              "sha": "622a2a6bb7b1c0150c91095a650ad2bec8b358df"
+            },
+            {
+              "path": "NativeUIRegression",
+              "mode": "040000",
+              "type": "tree",
+              "sha": "31c5e6178aed5a763fc69972a5f4875e51f3ad87"
+            },
+            {
+              "path": "OpenUI",
+              "mode": "040000",
+              "type": "tree",
+              "sha": "26c298350e2e2d9eff0a02f55fb2ab6d1a4c0366"
+            },
+            {
+              "path": "ProductSplit",
+              "mode": "040000",
+              "type": "tree",
+              "sha": "18dbdc7d4c51de96bcf2a21c3a4c0afdebce8994"
+            },
+            {
+              "path": "Runtime",
+              "mode": "040000",
+              "type": "tree",
+              "sha": "adad5e6efb69f0daab5b5729ccf18497016ca7f1"
+            },
+            {
+              "path": "SDK",
+              "mode": "040000",
+              "type": "tree",
+              "sha": "995e877f05854f1e85c67ee169e63d3983817110"
+            },
+            {
+              "path": "ScriptingCompiler",
+              "mode": "040000",
+              "type": "tree",
+              "sha": "0610a620c52ee70f4820ae4e4656eefc93c260ff"
+            },
+            {
+              "path": "ScriptingReference",
+              "mode": "040000",
+              "type": "tree",
+              "sha": "0e8002cbb47b7e95368805abfb97017b4611655b"
+            },
+            {
+              "path": "Skills",
+              "mode": "040000",
+              "type": "tree",
+              "sha": "5967e7aacd8cf95670855d60741801d002c6cb8d"
+            },
+            {
+              "path": "Tests",
+              "mode": "040000",
+              "type": "tree",
+              "sha": "38522a6ca0ca6162ae1caba792507d362af8c745"
+            },
+            {
+              "path": "Validation",
+              "mode": "040000",
+              "type": "tree",
+              "sha": "a9dfdb7eafa18a82b9d9d3d55b884435553be538"
+            },
+            {
+              "path": "Widgets",
+              "mode": "040000",
+              "type": "tree",
+              "sha": "e04524d52391dc584a5e66599d4ceccdfbe0ff33"
+            },
+            {
+              "path": "generate_acceptance_results.mjs",
+              "mode": "100644",
+              "type": "blob",
+              "sha": "f795034644027861db48438d119e43bf1ff7a364",
+              "size": 86793
+            },
+            {
+              "path": "validate-project-board.sh",
+              "mode": "100755",
+              "type": "blob",
+              "sha": "830231a8479d23b1b6cc86c17317d73b11289f81",
+              "size": 500
+            }
+          ]
+        },
+        "computedOnly": true
+      },
+      {
+        "path": "Scripts/MiniApps",
+        "before": {
+          "git": "19eaf961f535fd505ded74db9210161f3d5d0faa",
+          "entries": [
+            {
+              "path": "AssistantExamples",
+              "mode": "040000",
+              "type": "tree",
+              "sha": "5c45ce9571d15ff1890c31daff72f756d75aab9f"
+            },
+            {
+              "path": "Examples",
+              "mode": "040000",
+              "type": "tree",
+              "sha": "0ec5c99e8a45f566f125c268fbbdd4f51f81cdbf"
+            },
+            {
+              "path": "Tests",
+              "mode": "040000",
+              "type": "tree",
+              "sha": "34067973ed99a1e5d92d561cd118edc2db9b8086"
+            },
+            {
+              "path": "assistant-tools.d.ts",
+              "mode": "100644",
+              "type": "blob",
+              "sha": "ee7fbe1032d1b25c39c278d0496ffcb36dbdb756",
+              "size": 3013
+            },
+            {
+              "path": "assistant-tools.schema.json",
+              "mode": "100644",
+              "type": "blob",
+              "sha": "4ef2cf89e44abc281ef6223fa9180bda11d75040",
+              "size": 5502
+            },
+            {
+              "path": "authoring-examples.json",
+              "mode": "100644",
+              "type": "blob",
+              "sha": "abede8e4acb0ba43aeb3b90458de78a83da24c7c",
+              "size": 4606
+            },
+            {
+              "path": "check-authoring-examples.mjs",
+              "mode": "100644",
+              "type": "blob",
+              "sha": "840c8d456452f4b051f7bc588b1c72a05c46b61c",
+              "size": 18028
+            },
+            {
+              "path": "generate-scriptwidget-manifest.mjs",
+              "mode": "100644",
+              "type": "blob",
+              "sha": "98f5da01e8b4d3bf74c165f963b6fdab780441dc",
+              "size": 14607
+            },
+            {
+              "path": "generate-scriptwidget-service-types.mjs",
+              "mode": "100644",
+              "type": "blob",
+              "sha": "ec6369a88b2651f854e31fe50439f82f48a47e8c",
+              "size": 14899
+            },
+            {
+              "path": "generate-scriptwidget-types.mjs",
+              "mode": "100644",
+              "type": "blob",
+              "sha": "52c840d15eeb61db4ddcaa90367c21b7cba2e641",
+              "size": 2623
+            },
+            {
+              "path": "install-tooling.mjs",
+              "mode": "100644",
+              "type": "blob",
+              "sha": "b7689a96c3760d896d547f77c2fbcbd52c692594",
+              "size": 10914
+            },
+            {
+              "path": "miniapp.mjs",
+              "mode": "100644",
+              "type": "blob",
+              "sha": "782e44105c78e31460f0ad4a0fae6a8941568595",
+              "size": 4101
+            },
+            {
+              "path": "native-presentations.d.ts",
+              "mode": "100644",
+              "type": "blob",
+              "sha": "93d9fb768b70e3b3dd990d90980aaa39246aa00b",
+              "size": 6577
+            },
+            {
+              "path": "notification-events",
+              "mode": "040000",
+              "type": "tree",
+              "sha": "97c5921a7b2d0c9cc29c0cde5ad5500b2b274623"
+            },
+            {
+              "path": "refresh-original-sources.mjs",
+              "mode": "100644",
+              "type": "blob",
+              "sha": "229493e07aaf22813b83c8a03546d9bc5139a122",
+              "size": 37108
+            },
+            {
+              "path": "resolve-upstreams.mjs",
+              "mode": "100644",
+              "type": "blob",
+              "sha": "fa3d873abd8dd1f851e9fb198bbd9e69749db963",
+              "size": 30118
+            },
+            {
+              "path": "scriptwidget",
+              "mode": "040000",
+              "type": "tree",
+              "sha": "f89d2bab1c09215dc8a53cfbcd5ca80bcb4d59f7"
+            },
+            {
+              "path": "stage-sdk.mjs",
+              "mode": "100644",
+              "type": "blob",
+              "sha": "98882a8ce4fe6e5eb2208897e0c1f962826da2be",
+              "size": 27535
+            },
+            {
+              "path": "system-surfaces",
+              "mode": "040000",
+              "type": "tree",
+              "sha": "15ddd97d0bfd5f548c5b9b789b31abc5ce441843"
+            },
+            {
+              "path": "test-native-presentations.mjs",
+              "mode": "100644",
+              "type": "blob",
+              "sha": "f04def9a0bcc2c8e5cda0fc76a5a89a645e2a644",
+              "size": 8911
+            },
+            {
+              "path": "upstream-fetch.mjs",
+              "mode": "100644",
+              "type": "blob",
+              "sha": "fa754ceaa8b1b310aeedbe35c5744373d72e8f9a",
+              "size": 2220
+            },
+            {
+              "path": "upstream-resolution.json",
+              "mode": "100644",
+              "type": "blob",
+              "sha": "ea8429dba2539bc9275d8b3c5bf434cfc42ca6c6",
+              "size": 19816
+            },
+            {
+              "path": "verify-sefaria-live.mjs",
+              "mode": "100644",
+              "type": "blob",
+              "sha": "2e5040d548fc374c364be7127b49105182bfbcd8",
+              "size": 2717
+            }
+          ]
+        },
+        "after": {
+          "git": "200503bb9eebd72bcc62785aa9715b4f9d65125c",
+          "entries": [
+            {
+              "path": "AssistantExamples",
+              "mode": "040000",
+              "type": "tree",
+              "sha": "5c45ce9571d15ff1890c31daff72f756d75aab9f"
+            },
+            {
+              "path": "Examples",
+              "mode": "040000",
+              "type": "tree",
+              "sha": "0ec5c99e8a45f566f125c268fbbdd4f51f81cdbf"
+            },
+            {
+              "path": "Tests",
+              "mode": "040000",
+              "type": "tree",
+              "sha": "cbdf02646ccf46503a9c8fe1ff750ac5359c6aaa"
+            },
+            {
+              "path": "assistant-tools.d.ts",
+              "mode": "100644",
+              "type": "blob",
+              "sha": "ee7fbe1032d1b25c39c278d0496ffcb36dbdb756",
+              "size": 3013
+            },
+            {
+              "path": "assistant-tools.schema.json",
+              "mode": "100644",
+              "type": "blob",
+              "sha": "4ef2cf89e44abc281ef6223fa9180bda11d75040",
+              "size": 5502
+            },
+            {
+              "path": "authoring-examples.json",
+              "mode": "100644",
+              "type": "blob",
+              "sha": "abede8e4acb0ba43aeb3b90458de78a83da24c7c",
+              "size": 4606
+            },
+            {
+              "path": "check-authoring-examples.mjs",
+              "mode": "100644",
+              "type": "blob",
+              "sha": "840c8d456452f4b051f7bc588b1c72a05c46b61c",
+              "size": 18028
+            },
+            {
+              "path": "generate-scriptwidget-manifest.mjs",
+              "mode": "100644",
+              "type": "blob",
+              "sha": "98f5da01e8b4d3bf74c165f963b6fdab780441dc",
+              "size": 14607
+            },
+            {
+              "path": "generate-scriptwidget-service-types.mjs",
+              "mode": "100644",
+              "type": "blob",
+              "sha": "346cd08b01ee0476514b442aadd1fd2f0d3da103",
+              "size": 19542
+            },
+            {
+              "path": "generate-scriptwidget-types.mjs",
+              "mode": "100644",
+              "type": "blob",
+              "sha": "52c840d15eeb61db4ddcaa90367c21b7cba2e641",
+              "size": 2623
+            },
+            {
+              "path": "install-tooling.mjs",
+              "mode": "100644",
+              "type": "blob",
+              "sha": "b7689a96c3760d896d547f77c2fbcbd52c692594",
+              "size": 10914
+            },
+            {
+              "path": "miniapp.mjs",
+              "mode": "100644",
+              "type": "blob",
+              "sha": "782e44105c78e31460f0ad4a0fae6a8941568595",
+              "size": 4101
+            },
+            {
+              "path": "native-presentations.d.ts",
+              "mode": "100644",
+              "type": "blob",
+              "sha": "53c7cd5e650d7e740b2194939cc6b0e4e4b7722d",
+              "size": 7332
+            },
+            {
+              "path": "notification-events",
+              "mode": "040000",
+              "type": "tree",
+              "sha": "97c5921a7b2d0c9cc29c0cde5ad5500b2b274623"
+            },
+            {
+              "path": "refresh-original-sources.mjs",
+              "mode": "100644",
+              "type": "blob",
+              "sha": "229493e07aaf22813b83c8a03546d9bc5139a122",
+              "size": 37108
+            },
+            {
+              "path": "resolve-upstreams.mjs",
+              "mode": "100644",
+              "type": "blob",
+              "sha": "fa3d873abd8dd1f851e9fb198bbd9e69749db963",
+              "size": 30118
+            },
+            {
+              "path": "scriptwidget",
+              "mode": "040000",
+              "type": "tree",
+              "sha": "376d20e96715a381ee2b9ca1c7136fc1ba9018e8"
+            },
+            {
+              "path": "stage-sdk.mjs",
+              "mode": "100644",
+              "type": "blob",
+              "sha": "98882a8ce4fe6e5eb2208897e0c1f962826da2be",
+              "size": 27535
+            },
+            {
+              "path": "system-surfaces",
+              "mode": "040000",
+              "type": "tree",
+              "sha": "15ddd97d0bfd5f548c5b9b789b31abc5ce441843"
+            },
+            {
+              "path": "test-native-presentations.mjs",
+              "mode": "100644",
+              "type": "blob",
+              "sha": "1fbbfc75093fc98597990ab823543540f73468cf",
+              "size": 12204
+            },
+            {
+              "path": "upstream-fetch.mjs",
+              "mode": "100644",
+              "type": "blob",
+              "sha": "fa754ceaa8b1b310aeedbe35c5744373d72e8f9a",
+              "size": 2220
+            },
+            {
+              "path": "upstream-resolution.json",
+              "mode": "100644",
+              "type": "blob",
+              "sha": "ea8429dba2539bc9275d8b3c5bf434cfc42ca6c6",
+              "size": 19816
+            },
+            {
+              "path": "verify-sefaria-live.mjs",
+              "mode": "100644",
+              "type": "blob",
+              "sha": "2e5040d548fc374c364be7127b49105182bfbcd8",
+              "size": 2717
+            }
+          ]
+        },
+        "computedOnly": true
+      },
+      {
+        "path": "Scripts/MiniApps/Tests",
+        "before": {
+          "git": "34067973ed99a1e5d92d561cd118edc2db9b8086",
+          "entries": [
+            {
+              "path": "Fixtures",
+              "mode": "040000",
+              "type": "tree",
+              "sha": "f6b45f684f8cbb0f8fb80e17d902e22d6f58b141"
+            },
+            {
+              "path": "authoring-examples.test.mjs",
+              "mode": "100644",
+              "type": "blob",
+              "sha": "9c18648c2928ed4e68e6b4836eccd7630e9e9248",
+              "size": 8683
+            },
+            {
+              "path": "installed-tooling.test.mjs",
+              "mode": "100644",
+              "type": "blob",
+              "sha": "87eac83288807355261200f4e262560535397172",
+              "size": 10141
+            },
+            {
+              "path": "native-presentation-effects.test.mjs",
+              "mode": "100644",
+              "type": "blob",
+              "sha": "190409fe1a5392f0bda4b8734613ba21293e5d4c",
+              "size": 2793
+            },
+            {
+              "path": "notification-events.test.mjs",
+              "mode": "100644",
+              "type": "blob",
+              "sha": "0920e8595a83cb446c5b8eab2f0264417660adc3",
+              "size": 3470
+            },
+            {
+              "path": "original-clock-refresh.test.mjs",
+              "mode": "100644",
+              "type": "blob",
+              "sha": "a2dc3dbce2992926389f2bd308b0c6cbd21d4acc",
+              "size": 2270
+            },
+            {
+              "path": "original-tag-list-refresh.test.mjs",
+              "mode": "100644",
+              "type": "blob",
+              "sha": "7c3d2ff5df729638c949ea3b0a89bc96f9ee3828",
+              "size": 3068
+            },
+            {
+              "path": "scriptwidget-manifest.test.mjs",
+              "mode": "100644",
+              "type": "blob",
+              "sha": "af03a7808d395f2cb6910bea6871ac6bb7a8157f",
+              "size": 16384
+            },
+            {
+              "path": "scriptwidget-services.test.mjs",
+              "mode": "100644",
+              "type": "blob",
+              "sha": "a3151ae88762a741c8be23ce6fedea7108b50bb2",
+              "size": 11381
+            },
+            {
+              "path": "scriptwidget-settings-source.test.mjs",
+              "mode": "100644",
+              "type": "blob",
+              "sha": "3186637bbe0543d880019a96f60fdec59bb0da68",
+              "size": 14298
+            },
+            {
+              "path": "scriptwidget-weather-city-source.test.mjs",
+              "mode": "100644",
+              "type": "blob",
+              "sha": "468ac2ab692c80ac7a39338806b97b2b0e985410",
+              "size": 5552
+            },
+            {
+              "path": "sdk-archive-extraction.test.mjs",
+              "mode": "100644",
+              "type": "blob",
+              "sha": "78faeedbc20cef5739682312d420f351c19e7250",
+              "size": 11026
+            },
+            {
+              "path": "stage-sdk.test.mjs",
+              "mode": "100644",
+              "type": "blob",
+              "sha": "bc57a939a956bad2302ab1ebef54f69841282b04",
+              "size": 11432
+            },
+            {
+              "path": "test_action_payload_capacity.py",
+              "mode": "100644",
+              "type": "blob",
+              "sha": "f58d13e345bc6a9b08df337a883cd35bcc3e7d9a",
+              "size": 7488
+            },
+            {
+              "path": "test_archive_import_policy.py",
+              "mode": "100644",
+              "type": "blob",
+              "sha": "9de5fd764c80a886285e3dbf28711343b9227879",
+              "size": 11695
+            },
+            {
+              "path": "upstream-fetch.test.mjs",
+              "mode": "100644",
+              "type": "blob",
+              "sha": "3c072ea046f9c1253fd688308eadb8ec6a918656",
+              "size": 4527
+            },
+            {
+              "path": "upstream-resolution.test.mjs",
+              "mode": "100644",
+              "type": "blob",
+              "sha": "561d96b99e2ee37f36bfb97f46281dcc107ed098",
+              "size": 9882
+            },
+            {
+              "path": "w4-dashboard-game-models.test.mjs",
+              "mode": "100644",
+              "type": "blob",
+              "sha": "c8624eb6c2d0535b2f9d3fc010d1badfb1c0ec1e",
+              "size": 9949
+            },
+            {
+              "path": "w4-demo-models.test.mjs",
+              "mode": "100644",
+              "type": "blob",
+              "sha": "039956bec3912584af71473c077f308d82f5f258",
+              "size": 9756
+            },
+            {
+              "path": "w4-image-editor-model.test.mjs",
+              "mode": "100644",
+              "type": "blob",
+              "sha": "9fd68d10d39fc60702e80988d76965b25f71c5ec",
+              "size": 6956
+            }
+          ]
+        },
+        "after": {
+          "git": "cbdf02646ccf46503a9c8fe1ff750ac5359c6aaa",
+          "entries": [
+            {
+              "path": "Fixtures",
+              "mode": "040000",
+              "type": "tree",
+              "sha": "f6b45f684f8cbb0f8fb80e17d902e22d6f58b141"
+            },
+            {
+              "path": "authoring-examples.test.mjs",
+              "mode": "100644",
+              "type": "blob",
+              "sha": "9c18648c2928ed4e68e6b4836eccd7630e9e9248",
+              "size": 8683
+            },
+            {
+              "path": "installed-tooling.test.mjs",
+              "mode": "100644",
+              "type": "blob",
+              "sha": "87eac83288807355261200f4e262560535397172",
+              "size": 10141
+            },
+            {
+              "path": "native-presentation-effects.test.mjs",
+              "mode": "100644",
+              "type": "blob",
+              "sha": "190409fe1a5392f0bda4b8734613ba21293e5d4c",
+              "size": 2793
+            },
+            {
+              "path": "notification-events.test.mjs",
+              "mode": "100644",
+              "type": "blob",
+              "sha": "0920e8595a83cb446c5b8eab2f0264417660adc3",
+              "size": 3470
+            },
+            {
+              "path": "original-clock-refresh.test.mjs",
+              "mode": "100644",
+              "type": "blob",
+              "sha": "a2dc3dbce2992926389f2bd308b0c6cbd21d4acc",
+              "size": 2270
+            },
+            {
+              "path": "original-tag-list-refresh.test.mjs",
+              "mode": "100644",
+              "type": "blob",
+              "sha": "7c3d2ff5df729638c949ea3b0a89bc96f9ee3828",
+              "size": 3068
+            },
+            {
+              "path": "scriptwidget-manifest.test.mjs",
+              "mode": "100644",
+              "type": "blob",
+              "sha": "af03a7808d395f2cb6910bea6871ac6bb7a8157f",
+              "size": 16384
+            },
+            {
+              "path": "scriptwidget-services.test.mjs",
+              "mode": "100644",
+              "type": "blob",
+              "sha": "8a68e916d47de9bc6fa70b1fbd6333a0a6ebf667",
+              "size": 27819
+            },
+            {
+              "path": "scriptwidget-settings-source.test.mjs",
+              "mode": "100644",
+              "type": "blob",
+              "sha": "3186637bbe0543d880019a96f60fdec59bb0da68",
+              "size": 14298
+            },
+            {
+              "path": "scriptwidget-weather-city-source.test.mjs",
+              "mode": "100644",
+              "type": "blob",
+              "sha": "468ac2ab692c80ac7a39338806b97b2b0e985410",
+              "size": 5552
+            },
+            {
+              "path": "sdk-archive-extraction.test.mjs",
+              "mode": "100644",
+              "type": "blob",
+              "sha": "78faeedbc20cef5739682312d420f351c19e7250",
+              "size": 11026
+            },
+            {
+              "path": "stage-sdk.test.mjs",
+              "mode": "100644",
+              "type": "blob",
+              "sha": "bc57a939a956bad2302ab1ebef54f69841282b04",
+              "size": 11432
+            },
+            {
+              "path": "test_action_payload_capacity.py",
+              "mode": "100644",
+              "type": "blob",
+              "sha": "f58d13e345bc6a9b08df337a883cd35bcc3e7d9a",
+              "size": 7488
+            },
+            {
+              "path": "test_archive_import_policy.py",
+              "mode": "100644",
+              "type": "blob",
+              "sha": "9de5fd764c80a886285e3dbf28711343b9227879",
+              "size": 11695
+            },
+            {
+              "path": "upstream-fetch.test.mjs",
+              "mode": "100644",
+              "type": "blob",
+              "sha": "3c072ea046f9c1253fd688308eadb8ec6a918656",
+              "size": 4527
+            },
+            {
+              "path": "upstream-resolution.test.mjs",
+              "mode": "100644",
+              "type": "blob",
+              "sha": "561d96b99e2ee37f36bfb97f46281dcc107ed098",
+              "size": 9882
+            },
+            {
+              "path": "w4-dashboard-game-models.test.mjs",
+              "mode": "100644",
+              "type": "blob",
+              "sha": "c8624eb6c2d0535b2f9d3fc010d1badfb1c0ec1e",
+              "size": 9949
+            },
+            {
+              "path": "w4-demo-models.test.mjs",
+              "mode": "100644",
+              "type": "blob",
+              "sha": "039956bec3912584af71473c077f308d82f5f258",
+              "size": 9756
+            },
+            {
+              "path": "w4-image-editor-model.test.mjs",
+              "mode": "100644",
+              "type": "blob",
+              "sha": "9fd68d10d39fc60702e80988d76965b25f71c5ec",
+              "size": 6956
+            }
+          ]
+        },
+        "computedOnly": true
+      },
+      {
+        "path": "Scripts/MiniApps/scriptwidget",
+        "before": {
+          "git": "f89d2bab1c09215dc8a53cfbcd5ca80bcb4d59f7",
+          "entries": [
+            {
+              "path": "components.d.ts",
+              "mode": "100644",
+              "type": "blob",
+              "sha": "da341551b8e60ff9e8bbcc42c6f277e7c64ad595",
+              "size": 5240
+            },
+            {
+              "path": "host-globals.d.ts",
+              "mode": "100644",
+              "type": "blob",
+              "sha": "357e2a8801701cd7a9673c147c16f4b451075bed",
+              "size": 2528
+            },
+            {
+              "path": "manifest-validation.mjs",
+              "mode": "100644",
+              "type": "blob",
+              "sha": "c74104ae20d6bf144e39b0aa1c3ac94d430dcb8c",
+              "size": 14051
+            },
+            {
+              "path": "native-api.json",
+              "mode": "100644",
+              "type": "blob",
+              "sha": "5ce107ff9171767cc20fb46d05da6dda05b20003",
+              "size": 73769
+            },
+            {
+              "path": "original-api.d.ts",
+              "mode": "100644",
+              "type": "blob",
+              "sha": "fb1805eace0ae57e3f32d68ff27bb47c50c62f60",
+              "size": 21160
+            },
+            {
+              "path": "service-shapes.mjs",
+              "mode": "100644",
+              "type": "blob",
+              "sha": "3b5a426176d7c9d579c7fcb69a8ce5fb58e0c3d5",
+              "size": 3988
+            },
+            {
+              "path": "service-types.d.ts",
+              "mode": "100644",
+              "type": "blob",
+              "sha": "3ab3ff7848240f561f0a87d94a7d4886b8e1b579",
+              "size": 6885
+            },
+            {
+              "path": "settings-validation.mjs",
+              "mode": "100644",
+              "type": "blob",
+              "sha": "21e82e3591fbc8f88490678847a0ab64c9ca4bb2",
+              "size": 6889
+            },
+            {
+              "path": "tsconfig.json",
+              "mode": "100644",
+              "type": "blob",
+              "sha": "8c971f725492ff7ec6f5134b3755df18abb8af27",
+              "size": 362
+            },
+            {
+              "path": "upstream",
+              "mode": "040000",
+              "type": "tree",
+              "sha": "8a13a3cbfc03f7fcd4f69316018951599768897a"
+            },
+            {
+              "path": "widget-manifest.d.ts",
+              "mode": "100644",
+              "type": "blob",
+              "sha": "de9713f4975d2961bee471c66079f72b868cc59d",
+              "size": 2541
+            },
+            {
+              "path": "widget-manifest.schema.json",
+              "mode": "100644",
+              "type": "blob",
+              "sha": "35a38573d8a0f30b8719037d1a5e9e6f9140700b",
+              "size": 15906
+            }
+          ]
+        },
+        "after": {
+          "git": "376d20e96715a381ee2b9ca1c7136fc1ba9018e8",
+          "entries": [
+            {
+              "path": "components.d.ts",
+              "mode": "100644",
+              "type": "blob",
+              "sha": "da341551b8e60ff9e8bbcc42c6f277e7c64ad595",
+              "size": 5240
+            },
+            {
+              "path": "host-globals.d.ts",
+              "mode": "100644",
+              "type": "blob",
+              "sha": "357e2a8801701cd7a9673c147c16f4b451075bed",
+              "size": 2528
+            },
+            {
+              "path": "manifest-validation.mjs",
+              "mode": "100644",
+              "type": "blob",
+              "sha": "c74104ae20d6bf144e39b0aa1c3ac94d430dcb8c",
+              "size": 14051
+            },
+            {
+              "path": "native-api.json",
+              "mode": "100644",
+              "type": "blob",
+              "sha": "52b81c937660fcfd6903dafdb3c05c5f9b933f8d",
+              "size": 101587
+            },
+            {
+              "path": "original-api.d.ts",
+              "mode": "100644",
+              "type": "blob",
+              "sha": "2695b252f65fd7f78eeb8cd180898c5b3121c0c3",
+              "size": 70814
+            },
+            {
+              "path": "service-shapes.mjs",
+              "mode": "100644",
+              "type": "blob",
+              "sha": "50c23f2f2ad781d6b049e19b58af6697578291de",
+              "size": 4115
+            },
+            {
+              "path": "service-types.d.ts",
+              "mode": "100644",
+              "type": "blob",
+              "sha": "bddc3cea56f3d9bd5eae1bbd552dd51fc5e7c0f5",
+              "size": 7728
+            },
+            {
+              "path": "settings-validation.mjs",
+              "mode": "100644",
+              "type": "blob",
+              "sha": "21e82e3591fbc8f88490678847a0ab64c9ca4bb2",
+              "size": 6889
+            },
+            {
+              "path": "tsconfig.json",
+              "mode": "100644",
+              "type": "blob",
+              "sha": "8c971f725492ff7ec6f5134b3755df18abb8af27",
+              "size": 362
+            },
+            {
+              "path": "upstream",
+              "mode": "040000",
+              "type": "tree",
+              "sha": "8a13a3cbfc03f7fcd4f69316018951599768897a"
+            },
+            {
+              "path": "widget-manifest.d.ts",
+              "mode": "100644",
+              "type": "blob",
+              "sha": "de9713f4975d2961bee471c66079f72b868cc59d",
+              "size": 2541
+            },
+            {
+              "path": "widget-manifest.schema.json",
+              "mode": "100644",
+              "type": "blob",
+              "sha": "35a38573d8a0f30b8719037d1a5e9e6f9140700b",
+              "size": 15906
+            }
+          ]
+        },
+        "computedOnly": true
+      },
+      {
+        "path": "docs",
+        "before": {
+          "git": "0d7c2487dbc3399f2294021d20d62d78ec86ea13",
+          "entries": [
+            {
+              "path": "HANLIN_EXPO_SEARCHABLE_BRIDGE_INVESTIGATION_20261029.md",
+              "mode": "100644",
+              "type": "blob",
+              "sha": "add2c34473179480ec7e14d39e84eb7aa0f13d11",
+              "size": 3222
+            },
+            {
+              "path": "LOCAL_LLM_CONFORMANCE_RUNNER.md",
+              "mode": "100644",
+              "type": "blob",
+              "sha": "fde0a95e33dc538b48a7a4d7d84d2069a2196cc1",
+              "size": 6256
+            },
+            {
+              "path": "SDK",
+              "mode": "040000",
+              "type": "tree",
+              "sha": "86cde3f2ba7cd08daa89480454615bb85de9336a"
+            },
+            {
+              "path": "Validation",
+              "mode": "040000",
+              "type": "tree",
+              "sha": "615bd0bd5cf9f11ee98c64087ebca9877c20386d"
+            },
+            {
+              "path": "a2ui",
+              "mode": "040000",
+              "type": "tree",
+              "sha": "c3f559ab744196441437bfde458c333914b533e6"
+            },
+            {
+              "path": "agent-expansion",
+              "mode": "040000",
+              "type": "tree",
+              "sha": "93217d5e3ae67a941f3aedf879a53972d785cb8d"
+            },
+            {
+              "path": "agent-sdk",
+              "mode": "040000",
+              "type": "tree",
+              "sha": "55d00a22c76454b21dcb19acaa16d4aa64ea1b7e"
+            },
+            {
+              "path": "agent-skills",
+              "mode": "040000",
+              "type": "tree",
+              "sha": "bcffecc291b680b2975aefdd8774391527c001f9"
+            },
+            {
+              "path": "ai-cache",
+              "mode": "040000",
+              "type": "tree",
+              "sha": "efb16bbc77d159a403aef88fc9ca4ce8a9386fd1"
+            },
+            {
+              "path": "ai-team",
+              "mode": "040000",
+              "type": "tree",
+              "sha": "097c47a4d0e767d92caaa132a616010249c329e7"
+            },
+            {
+              "path": "apple-native",
+              "mode": "040000",
+              "type": "tree",
+              "sha": "763f37515e4f85678778482401eaf882c28eb742"
+            },
+            {
+              "path": "chat-diagnostics",
+              "mode": "040000",
+              "type": "tree",
+              "sha": "0193e0be136a3de0fb767f6fb351d7c47dd400da"
+            },
+            {
+              "path": "chat-motion",
+              "mode": "040000",
+              "type": "tree",
+              "sha": "4be0f4ad275bfcc6cf808b7f52fb6c100f083d4a"
+            },
+            {
+              "path": "chat-ui-handoff",
+              "mode": "040000",
+              "type": "tree",
+              "sha": "9b9bf8f22cd3ba7aeba2b305c719d47bf7a9e192"
+            },
+            {
+              "path": "ci",
+              "mode": "040000",
+              "type": "tree",
+              "sha": "beb51c93064079f62d26423eb5177eeab8c9897c"
+            },
+            {
+              "path": "components",
+              "mode": "040000",
+              "type": "tree",
+              "sha": "91bec777aed52c15aa0a18893edd5947a72eb1ed"
+            },
+            {
+              "path": "composer-capabilities",
+              "mode": "040000",
+              "type": "tree",
+              "sha": "1126390e92266946a2bce36e97c7428aa3e6898e"
+            },
+            {
+              "path": "composer",
+              "mode": "040000",
+              "type": "tree",
+              "sha": "e476f4a242ee7b8822f540960b4be4e05bdcd112"
+            },
+            {
+              "path": "continuation-20261117",
+              "mode": "040000",
+              "type": "tree",
+              "sha": "65de03e4ec299321aab1c68e8e72f11ceadd346b"
+            },
+            {
+              "path": "continuation-20261121",
+              "mode": "040000",
+              "type": "tree",
+              "sha": "8516126c4284c3c3ebc112ccd1d5f1c0a34fe010"
+            },
+            {
+              "path": "dependencies",
+              "mode": "040000",
+              "type": "tree",
+              "sha": "287b4b1e82ab8f38333ff042e29b7c87a97fa1cb"
+            },
+            {
+              "path": "expo-nativeapi",
+              "mode": "040000",
+              "type": "tree",
+              "sha": "62174f2ea28568ff439d14ca37a7a5a2009d80aa"
+            },
+            {
+              "path": "hanlin-classic-chat-search",
+              "mode": "040000",
+              "type": "tree",
+              "sha": "9194fa50da8fc36805328d2eca4ccc77dc19631a"
+            },
+            {
+              "path": "hanlin-classic-restoration",
+              "mode": "040000",
+              "type": "tree",
+              "sha": "2bd9c2a08c34683ecec44f0787f57ae3b5f13bf0"
+            },
+            {
+              "path": "hanlin-composer-capability-ui.md",
+              "mode": "100644",
+              "type": "blob",
+              "sha": "0aa80b7fa5454468a300b4c91e0602d53c195bdf",
+              "size": 8819
+            },
+            {
+              "path": "hanlin-composer-dual-entry",
+              "mode": "040000",
+              "type": "tree",
+              "sha": "c6a079f3e8580ec9c359f813e01374b442a08dde"
+            },
+            {
+              "path": "hanlin-dock-v33-source-parity",
+              "mode": "040000",
+              "type": "tree",
+              "sha": "a15441b704391d0c068bb4f7c37fac2249d3fd25"
+            },
+            {
+              "path": "hanlin-expo-runtime.md",
+              "mode": "100644",
+              "type": "blob",
+              "sha": "1fdbe98aecc198f29e8305e8f8a28efc581bc7d2",
+              "size": 18662
+            },
+            {
+              "path": "hanlin-miniapp-assistant.md",
+              "mode": "100644",
+              "type": "blob",
+              "sha": "55b9caeec53c3628fde0108f48cab0c228030bf6",
+              "size": 6258
+            },
+            {
+              "path": "hanlin-nativescript-guide.md",
+              "mode": "100644",
+              "type": "blob",
+              "sha": "e6b42029ea2770ca5463f42e731eeed89daece36",
+              "size": 17048
+            },
+            {
+              "path": "hanlin-original-ui-restoration",
+              "mode": "040000",
+              "type": "tree",
+              "sha": "b13328e7c93ce18ca677fb1c5a371abee3caffb0"
+            },
+            {
+              "path": "hanlin-platform",
+              "mode": "040000",
+              "type": "tree",
+              "sha": "b4ae851e0d5203e2710568d0c18827947f77edd5"
+            },
+            {
+              "path": "integration",
+              "mode": "040000",
+              "type": "tree",
+              "sha": "5e6eb7bebdf44a90d98d418c2ec4c0ff2ec47793"
+            },
+            {
+              "path": "miniapp-sdk",
+              "mode": "040000",
+              "type": "tree",
+              "sha": "5ba378527f49aef2fcec8e3606f60cc0137969d4"
+            },
+            {
+              "path": "miniapps-cross-app",
+              "mode": "040000",
+              "type": "tree",
+              "sha": "4638f94a48eb00f66a4f88dc888e61a2100fc13f"
+            },
+            {
+              "path": "miniapps",
+              "mode": "040000",
+              "type": "tree",
+              "sha": "966cb9fa7c659344561d43f23dec3deff7af70fc"
+            },
+            {
+              "path": "native-artifacts.json",
+              "mode": "100644",
+              "type": "blob",
+              "sha": "94df60c2e4d7f02e4748c03fcac2a1f4bc2ac987",
+              "size": 29918
+            },
+            {
+              "path": "native-original95-widget-intents",
+              "mode": "040000",
+              "type": "tree",
+              "sha": "617ef97ee5ae24b95784d1ef96602d37c857deb8"
+            },
+            {
+              "path": "nativescript-swiftui.md",
+              "mode": "100644",
+              "type": "blob",
+              "sha": "7db098a8d6f530988741eec4710cd000d4c1dcb5",
+              "size": 1844
+            },
+            {
+              "path": "presentation-sdk",
+              "mode": "040000",
+              "type": "tree",
+              "sha": "212f05b024e719bc0c911a7453c6c690c0be091c"
+            },
+            {
+              "path": "product-split",
+              "mode": "040000",
+              "type": "tree",
+              "sha": "6acece73629368ff1ab0dd9a47c062dc38b5a6f8"
+            },
+            {
+              "path": "product",
+              "mode": "040000",
+              "type": "tree",
+              "sha": "559b35c1e34c22b1f0805dd6869360ba632928e7"
+            },
+            {
+              "path": "qa",
+              "mode": "040000",
+              "type": "tree",
+              "sha": "c95408f846b7c8e17a894badea19120ea6d99259"
+            },
+            {
+              "path": "release-waves",
+              "mode": "040000",
+              "type": "tree",
+              "sha": "57d1084c6b26a4ad3da1669471a7d10363349b08"
+            },
+            {
+              "path": "releases",
+              "mode": "040000",
+              "type": "tree",
+              "sha": "b307b0c32d0431559a87ff9a9525f64a8fc4326e"
+            },
+            {
+              "path": "runtime-auto-lifecycle-handoff-20261028.md",
+              "mode": "100644",
+              "type": "blob",
+              "sha": "fdd8e6784b84fae6b1a26ce2ff5a456ae0704519",
+              "size": 3006
+            },
+            {
+              "path": "runtime-command-coverage-map.md",
+              "mode": "100644",
+              "type": "blob",
+              "sha": "7243f2403216bfac64229ad2d9ba09114d213259",
+              "size": 17112
+            },
+            {
+              "path": "runtime",
+              "mode": "040000",
+              "type": "tree",
+              "sha": "961484a9bc1cca4976c3040769c036e303888387"
+            },
+            {
+              "path": "same-manager-cancellation-drain",
+              "mode": "040000",
+              "type": "tree",
+              "sha": "42b202b778be2c38c3a4483137a01a7558c897d3"
+            },
+            {
+              "path": "share-owned-runtime-observation",
+              "mode": "040000",
+              "type": "tree",
+              "sha": "9aa040da9d6fba08cc0a729fc3e3450fc706e8b9"
+            },
+            {
+              "path": "share",
+              "mode": "040000",
+              "type": "tree",
+              "sha": "39cf3ffcc89b9086a10944eee89f0bd8109b4982"
+            },
+            {
+              "path": "shortcuts-contacts-leaf",
+              "mode": "040000",
+              "type": "tree",
+              "sha": "9b050be5cd19979142943b2e5e88a00097e9a0f8"
+            },
+            {
+              "path": "shortcuts-manual-editor",
+              "mode": "040000",
+              "type": "tree",
+              "sha": "7eac88ac1d641f74b239b3d79b7a21712f51e70c"
+            },
+            {
+              "path": "skills",
+              "mode": "040000",
+              "type": "tree",
+              "sha": "105166a9c6aa73d69db58622098cb6b93d774cfb"
+            },
+            {
+              "path": "system-expo-committed-publication",
+              "mode": "040000",
+              "type": "tree",
+              "sha": "cfcc39733ae571745d3666fca4ca2603f2eaa542"
+            },
+            {
+              "path": "system-integrations",
+              "mode": "040000",
+              "type": "tree",
+              "sha": "d687a74f6c351346e2f6427843aa7166ccb73b12"
+            },
+            {
+              "path": "torah-photo-study",
+              "mode": "040000",
+              "type": "tree",
+              "sha": "dd1c797fee45103547c794e94d3227bbecead496"
+            },
+            {
+              "path": "two-wave-integration",
+              "mode": "040000",
+              "type": "tree",
+              "sha": "1437276e40409fa26b774c2ff5dd7770f8e9e66f"
+            },
+            {
+              "path": "ui",
+              "mode": "040000",
+              "type": "tree",
+              "sha": "11cee56ffa070d5b14e23ab7c5563e6c644cd4f4"
+            },
+            {
+              "path": "unified-ai-torah-20261201",
+              "mode": "040000",
+              "type": "tree",
+              "sha": "faf494a6d279f48c61827ca4c44bb3dd3652036e"
+            },
+            {
+              "path": "voice-recording",
+              "mode": "040000",
+              "type": "tree",
+              "sha": "01cad2c989d012c16b7b335ce4a083940b7269ff"
+            },
+            {
+              "path": "widget-engines",
+              "mode": "040000",
+              "type": "tree",
+              "sha": "14ef54a2aa768cae7dba70840879a1ad06be1a29"
+            }
+          ]
+        },
+        "after": {
+          "git": "547f8cf17bf4130a029aa42f5c37405d870f5aba",
+          "entries": [
+            {
+              "path": "HANLIN_EXPO_SEARCHABLE_BRIDGE_INVESTIGATION_20261029.md",
+              "mode": "100644",
+              "type": "blob",
+              "sha": "add2c34473179480ec7e14d39e84eb7aa0f13d11",
+              "size": 3222
+            },
+            {
+              "path": "LOCAL_LLM_CONFORMANCE_RUNNER.md",
+              "mode": "100644",
+              "type": "blob",
+              "sha": "fde0a95e33dc538b48a7a4d7d84d2069a2196cc1",
+              "size": 6256
+            },
+            {
+              "path": "SDK",
+              "mode": "040000",
+              "type": "tree",
+              "sha": "86cde3f2ba7cd08daa89480454615bb85de9336a"
+            },
+            {
+              "path": "Validation",
+              "mode": "040000",
+              "type": "tree",
+              "sha": "615bd0bd5cf9f11ee98c64087ebca9877c20386d"
+            },
+            {
+              "path": "a2ui",
+              "mode": "040000",
+              "type": "tree",
+              "sha": "c3f559ab744196441437bfde458c333914b533e6"
+            },
+            {
+              "path": "agent-expansion",
+              "mode": "040000",
+              "type": "tree",
+              "sha": "93217d5e3ae67a941f3aedf879a53972d785cb8d"
+            },
+            {
+              "path": "agent-sdk",
+              "mode": "040000",
+              "type": "tree",
+              "sha": "55d00a22c76454b21dcb19acaa16d4aa64ea1b7e"
+            },
+            {
+              "path": "agent-skills",
+              "mode": "040000",
+              "type": "tree",
+              "sha": "bcffecc291b680b2975aefdd8774391527c001f9"
+            },
+            {
+              "path": "ai-cache",
+              "mode": "040000",
+              "type": "tree",
+              "sha": "efb16bbc77d159a403aef88fc9ca4ce8a9386fd1"
+            },
+            {
+              "path": "ai-team",
+              "mode": "040000",
+              "type": "tree",
+              "sha": "097c47a4d0e767d92caaa132a616010249c329e7"
+            },
+            {
+              "path": "apple-native",
+              "mode": "040000",
+              "type": "tree",
+              "sha": "763f37515e4f85678778482401eaf882c28eb742"
+            },
+            {
+              "path": "chat-diagnostics",
+              "mode": "040000",
+              "type": "tree",
+              "sha": "0193e0be136a3de0fb767f6fb351d7c47dd400da"
+            },
+            {
+              "path": "chat-motion",
+              "mode": "040000",
+              "type": "tree",
+              "sha": "4be0f4ad275bfcc6cf808b7f52fb6c100f083d4a"
+            },
+            {
+              "path": "chat-ui-handoff",
+              "mode": "040000",
+              "type": "tree",
+              "sha": "9b9bf8f22cd3ba7aeba2b305c719d47bf7a9e192"
+            },
+            {
+              "path": "ci",
+              "mode": "040000",
+              "type": "tree",
+              "sha": "beb51c93064079f62d26423eb5177eeab8c9897c"
+            },
+            {
+              "path": "components",
+              "mode": "040000",
+              "type": "tree",
+              "sha": "91bec777aed52c15aa0a18893edd5947a72eb1ed"
+            },
+            {
+              "path": "composer-capabilities",
+              "mode": "040000",
+              "type": "tree",
+              "sha": "1126390e92266946a2bce36e97c7428aa3e6898e"
+            },
+            {
+              "path": "composer",
+              "mode": "040000",
+              "type": "tree",
+              "sha": "e476f4a242ee7b8822f540960b4be4e05bdcd112"
+            },
+            {
+              "path": "continuation-20261117",
+              "mode": "040000",
+              "type": "tree",
+              "sha": "65de03e4ec299321aab1c68e8e72f11ceadd346b"
+            },
+            {
+              "path": "continuation-20261121",
+              "mode": "040000",
+              "type": "tree",
+              "sha": "8516126c4284c3c3ebc112ccd1d5f1c0a34fe010"
+            },
+            {
+              "path": "dependencies",
+              "mode": "040000",
+              "type": "tree",
+              "sha": "287b4b1e82ab8f38333ff042e29b7c87a97fa1cb"
+            },
+            {
+              "path": "expo-nativeapi",
+              "mode": "040000",
+              "type": "tree",
+              "sha": "62174f2ea28568ff439d14ca37a7a5a2009d80aa"
+            },
+            {
+              "path": "hanlin-classic-chat-search",
+              "mode": "040000",
+              "type": "tree",
+              "sha": "9194fa50da8fc36805328d2eca4ccc77dc19631a"
+            },
+            {
+              "path": "hanlin-classic-restoration",
+              "mode": "040000",
+              "type": "tree",
+              "sha": "2bd9c2a08c34683ecec44f0787f57ae3b5f13bf0"
+            },
+            {
+              "path": "hanlin-composer-capability-ui.md",
+              "mode": "100644",
+              "type": "blob",
+              "sha": "0aa80b7fa5454468a300b4c91e0602d53c195bdf",
+              "size": 8819
+            },
+            {
+              "path": "hanlin-composer-dual-entry",
+              "mode": "040000",
+              "type": "tree",
+              "sha": "c6a079f3e8580ec9c359f813e01374b442a08dde"
+            },
+            {
+              "path": "hanlin-dock-v33-source-parity",
+              "mode": "040000",
+              "type": "tree",
+              "sha": "a15441b704391d0c068bb4f7c37fac2249d3fd25"
+            },
+            {
+              "path": "hanlin-expo-runtime.md",
+              "mode": "100644",
+              "type": "blob",
+              "sha": "1fdbe98aecc198f29e8305e8f8a28efc581bc7d2",
+              "size": 18662
+            },
+            {
+              "path": "hanlin-miniapp-assistant.md",
+              "mode": "100644",
+              "type": "blob",
+              "sha": "55b9caeec53c3628fde0108f48cab0c228030bf6",
+              "size": 6258
+            },
+            {
+              "path": "hanlin-nativescript-guide.md",
+              "mode": "100644",
+              "type": "blob",
+              "sha": "e6b42029ea2770ca5463f42e731eeed89daece36",
+              "size": 17048
+            },
+            {
+              "path": "hanlin-original-ui-restoration",
+              "mode": "040000",
+              "type": "tree",
+              "sha": "b13328e7c93ce18ca677fb1c5a371abee3caffb0"
+            },
+            {
+              "path": "hanlin-platform",
+              "mode": "040000",
+              "type": "tree",
+              "sha": "b4ae851e0d5203e2710568d0c18827947f77edd5"
+            },
+            {
+              "path": "integration",
+              "mode": "040000",
+              "type": "tree",
+              "sha": "5e6eb7bebdf44a90d98d418c2ec4c0ff2ec47793"
+            },
+            {
+              "path": "miniapp-sdk",
+              "mode": "040000",
+              "type": "tree",
+              "sha": "040c35f8a6793bfb1b3c66837085637da9a203a7"
+            },
+            {
+              "path": "miniapps-cross-app",
+              "mode": "040000",
+              "type": "tree",
+              "sha": "4638f94a48eb00f66a4f88dc888e61a2100fc13f"
+            },
+            {
+              "path": "miniapps",
+              "mode": "040000",
+              "type": "tree",
+              "sha": "966cb9fa7c659344561d43f23dec3deff7af70fc"
+            },
+            {
+              "path": "native-artifacts.json",
+              "mode": "100644",
+              "type": "blob",
+              "sha": "94df60c2e4d7f02e4748c03fcac2a1f4bc2ac987",
+              "size": 29918
+            },
+            {
+              "path": "native-original95-widget-intents",
+              "mode": "040000",
+              "type": "tree",
+              "sha": "617ef97ee5ae24b95784d1ef96602d37c857deb8"
+            },
+            {
+              "path": "nativescript-swiftui.md",
+              "mode": "100644",
+              "type": "blob",
+              "sha": "7db098a8d6f530988741eec4710cd000d4c1dcb5",
+              "size": 1844
+            },
+            {
+              "path": "presentation-sdk",
+              "mode": "040000",
+              "type": "tree",
+              "sha": "212f05b024e719bc0c911a7453c6c690c0be091c"
+            },
+            {
+              "path": "product-split",
+              "mode": "040000",
+              "type": "tree",
+              "sha": "6acece73629368ff1ab0dd9a47c062dc38b5a6f8"
+            },
+            {
+              "path": "product",
+              "mode": "040000",
+              "type": "tree",
+              "sha": "559b35c1e34c22b1f0805dd6869360ba632928e7"
+            },
+            {
+              "path": "qa",
+              "mode": "040000",
+              "type": "tree",
+              "sha": "c95408f846b7c8e17a894badea19120ea6d99259"
+            },
+            {
+              "path": "release-waves",
+              "mode": "040000",
+              "type": "tree",
+              "sha": "57d1084c6b26a4ad3da1669471a7d10363349b08"
+            },
+            {
+              "path": "releases",
+              "mode": "040000",
+              "type": "tree",
+              "sha": "b307b0c32d0431559a87ff9a9525f64a8fc4326e"
+            },
+            {
+              "path": "runtime-auto-lifecycle-handoff-20261028.md",
+              "mode": "100644",
+              "type": "blob",
+              "sha": "fdd8e6784b84fae6b1a26ce2ff5a456ae0704519",
+              "size": 3006
+            },
+            {
+              "path": "runtime-command-coverage-map.md",
+              "mode": "100644",
+              "type": "blob",
+              "sha": "7243f2403216bfac64229ad2d9ba09114d213259",
+              "size": 17112
+            },
+            {
+              "path": "runtime",
+              "mode": "040000",
+              "type": "tree",
+              "sha": "961484a9bc1cca4976c3040769c036e303888387"
+            },
+            {
+              "path": "same-manager-cancellation-drain",
+              "mode": "040000",
+              "type": "tree",
+              "sha": "42b202b778be2c38c3a4483137a01a7558c897d3"
+            },
+            {
+              "path": "share-owned-runtime-observation",
+              "mode": "040000",
+              "type": "tree",
+              "sha": "9aa040da9d6fba08cc0a729fc3e3450fc706e8b9"
+            },
+            {
+              "path": "share",
+              "mode": "040000",
+              "type": "tree",
+              "sha": "39cf3ffcc89b9086a10944eee89f0bd8109b4982"
+            },
+            {
+              "path": "shortcuts-contacts-leaf",
+              "mode": "040000",
+              "type": "tree",
+              "sha": "9b050be5cd19979142943b2e5e88a00097e9a0f8"
+            },
+            {
+              "path": "shortcuts-manual-editor",
+              "mode": "040000",
+              "type": "tree",
+              "sha": "7eac88ac1d641f74b239b3d79b7a21712f51e70c"
+            },
+            {
+              "path": "skills",
+              "mode": "040000",
+              "type": "tree",
+              "sha": "105166a9c6aa73d69db58622098cb6b93d774cfb"
+            },
+            {
+              "path": "system-expo-committed-publication",
+              "mode": "040000",
+              "type": "tree",
+              "sha": "cfcc39733ae571745d3666fca4ca2603f2eaa542"
+            },
+            {
+              "path": "system-integrations",
+              "mode": "040000",
+              "type": "tree",
+              "sha": "d687a74f6c351346e2f6427843aa7166ccb73b12"
+            },
+            {
+              "path": "torah-photo-study",
+              "mode": "040000",
+              "type": "tree",
+              "sha": "dd1c797fee45103547c794e94d3227bbecead496"
+            },
+            {
+              "path": "two-wave-integration",
+              "mode": "040000",
+              "type": "tree",
+              "sha": "1437276e40409fa26b774c2ff5dd7770f8e9e66f"
+            },
+            {
+              "path": "ui",
+              "mode": "040000",
+              "type": "tree",
+              "sha": "11cee56ffa070d5b14e23ab7c5563e6c644cd4f4"
+            },
+            {
+              "path": "unified-ai-torah-20261201",
+              "mode": "040000",
+              "type": "tree",
+              "sha": "faf494a6d279f48c61827ca4c44bb3dd3652036e"
+            },
+            {
+              "path": "voice-recording",
+              "mode": "040000",
+              "type": "tree",
+              "sha": "01cad2c989d012c16b7b335ce4a083940b7269ff"
+            },
+            {
+              "path": "widget-engines",
+              "mode": "040000",
+              "type": "tree",
+              "sha": "14ef54a2aa768cae7dba70840879a1ad06be1a29"
+            }
+          ]
+        },
+        "computedOnly": true
+      },
+      {
+        "path": "docs/miniapp-sdk",
+        "before": {
+          "git": "5ba378527f49aef2fcec8e3606f60cc0137969d4",
+          "entries": [
+            {
+              "path": "ASSISTANT_TOOLS_AND_COMPOSER.md",
+              "mode": "100644",
+              "type": "blob",
+              "sha": "8abe5dbc18d1f8040b8126cf5271e6b5a4b97cd7",
+              "size": 9705
+            },
+            {
+              "path": "AUTHORING_WORKFLOW.md",
+              "mode": "100644",
+              "type": "blob",
+              "sha": "45b2b02fbce73d7cf29825f40bdac0c1217c70c3",
+              "size": 14572
+            },
+            {
+              "path": "DURABLE_INVOCATION_DELIVERY_2026-11-13.md",
+              "mode": "100644",
+              "type": "blob",
+              "sha": "9d4328222c54f08f9b6916b29f4b41aba3ef7371",
+              "size": 8559
+            },
+            {
+              "path": "EXAMPLES.md",
+              "mode": "100644",
+              "type": "blob",
+              "sha": "cb1e8f257079dc067d4ecf87e744a2a862c2b5d5",
+              "size": 3722
+            },
+            {
+              "path": "EXPO_HOST_FACADE_CORRECTIONS_2026-11-13.md",
+              "mode": "100644",
+              "type": "blob",
+              "sha": "4a6b185e103d11946e0be93d213c35cc75516c52",
+              "size": 1730
+            },
+            {
+              "path": "EXPO_STRICT_TYPES_AND_FILE_WIRE_2026-11-14.md",
+              "mode": "100644",
+              "type": "blob",
+              "sha": "b7a8c9e97535835179ccda1c75aa8ae1c2b468ac",
+              "size": 4391
+            },
+            {
+              "path": "EXPO_WIDGETS_ORIGINAL.md",
+              "mode": "100644",
+              "type": "blob",
+              "sha": "e461352dcb076dcb361b14c440d8ddf88d7e41dc",
+              "size": 5669
+            },
+            {
+              "path": "HANDOFF_2026-11-15.md",
+              "mode": "100644",
+              "type": "blob",
+              "sha": "dc87ef02115803b061dd1aa101c4e2bb4e9962f0",
+              "size": 11689
+            },
+            {
+              "path": "IMPORT_REPAIR.md",
+              "mode": "100644",
+              "type": "blob",
+              "sha": "8b8e1721bae2b738f56152677084b83c2c8fdde4",
+              "size": 5178
+            },
+            {
+              "path": "MANIFEST_REFERENCE.md",
+              "mode": "100644",
+              "type": "blob",
+              "sha": "b966fc24fadae8626467d5e533e469452ef450ef",
+              "size": 150303
+            },
+            {
+              "path": "METADATA_FRAMEWORK_DEDUP_2026-11-15.md",
+              "mode": "100644",
+              "type": "blob",
+              "sha": "09471d5289ecd85961f5bb647b366d4d05c5cba4",
+              "size": 3042
+            },
+            {
+              "path": "MINIAPP_ACTION_LIFETIME_2026-11-13.md",
+              "mode": "100644",
+              "type": "blob",
+              "sha": "018bd7aa4347fb033df34256771f88f3b867ca67",
+              "size": 2622
+            },
+            {
+              "path": "NATIVESCRIPT_RUNTIME_WIRE_2026-11-13.md",
+              "mode": "100644",
+              "type": "blob",
+              "sha": "ddc78e74b2792ed9dd7edd89c266267fb468d640",
+              "size": 14059
+            },
+            {
+              "path": "NATIVESCRIPT_SDK_METADATA_2026-11-14.md",
+              "mode": "100644",
+              "type": "blob",
+              "sha": "e15b345f9d0bae77b5ccebf06c769689a39c819e",
+              "size": 4423
+            },
+            {
+              "path": "NOTIFICATION_EVENTS.md",
+              "mode": "100644",
+              "type": "blob",
+              "sha": "fd79d7881e8e1ce9cb3b42c9f6d78aab427fe383",
+              "size": 8433
+            },
+            {
+              "path": "ORIGINAL_UPSTREAM_BUILD.md",
+              "mode": "100644",
+              "type": "blob",
+              "sha": "016e846de50213528dc6869d9f6614d03b98f6b7",
+              "size": 8523
+            },
+            {
+              "path": "OWNED_SHARE_INGRESS_2026-11-13.md",
+              "mode": "100644",
+              "type": "blob",
+              "sha": "10f257f7dd68a2f7b67f75eb08a81a81e6ed7c73",
+              "size": 9130
+            },
+            {
+              "path": "PREPARED_PACKAGE_VERSION_CONTRACT_2026-11-13.md",
+              "mode": "100644",
+              "type": "blob",
+              "sha": "9400fd676a4c78886cfaa22aa772d7c4fc7e3540",
+              "size": 8281
+            },
+            {
+              "path": "README.md",
+              "mode": "100644",
+              "type": "blob",
+              "sha": "655df7d6e01de6b53051d8368db02294d37e7df8",
+              "size": 16672
+            },
+            {
+              "path": "SCRIPTWIDGET_AUTHORING.md",
+              "mode": "100644",
+              "type": "blob",
+              "sha": "7cf844dff31874a0fb591ed12690da600b40bb5a",
+              "size": 9137
+            },
+            {
+              "path": "SCRIPTWIDGET_CONTROLS.md",
+              "mode": "100644",
+              "type": "blob",
+              "sha": "c614711916c6f09351e81a0600029e134ffec019",
+              "size": 6418
+            },
+            {
+              "path": "SDK_ARCHIVE_MEMBER_IDENTITY.md",
+              "mode": "100644",
+              "type": "blob",
+              "sha": "44b8124ee014124f3051bdb4ab1d17efc5004268",
+              "size": 8998
+            },
+            {
+              "path": "SKILL_RUNTIME_CONTRACT_2026-11-16.md",
+              "mode": "100644",
+              "type": "blob",
+              "sha": "0b1905388827f22b449f58c7b0a4321a59a45360",
+              "size": 6542
+            },
+            {
+              "path": "SYSTEM_SURFACE_ACTIONS.md",
+              "mode": "100644",
+              "type": "blob",
+              "sha": "fb7ba12c49034a252f26ee57f0fb0532774764a5",
+              "size": 15918
+            },
+            {
+              "path": "evidence",
+              "mode": "040000",
+              "type": "tree",
+              "sha": "d3454275b868f369cb0d84924678ec5fd4f8ae51"
+            },
+            {
+              "path": "extension-reachability.json",
+              "mode": "100644",
+              "type": "blob",
+              "sha": "88f5c7e67ff9f7e5fee27becd41471d914bdeb15",
+              "size": 219403
+            },
+            {
+              "path": "extension-reachability.md",
+              "mode": "100644",
+              "type": "blob",
+              "sha": "01ea7aa0330c4cd10532fa8f0206c90f8b3d7c7a",
+              "size": 41015
+            },
+            {
+              "path": "notification-event.schema.json",
+              "mode": "100644",
+              "type": "blob",
+              "sha": "1b7fc15e3a1b4be8f99ae65cc272eaa4d5a1cc96",
+              "size": 2615
+            },
+            {
+              "path": "source-inventory.json",
+              "mode": "100644",
+              "type": "blob",
+              "sha": "15e55623dcfb59f6b7543bd3673a23bcb0a8a86b",
+              "size": 603098
+            }
+          ]
+        },
+        "after": {
+          "git": "040c35f8a6793bfb1b3c66837085637da9a203a7",
+          "entries": [
+            {
+              "path": "ASSISTANT_TOOLS_AND_COMPOSER.md",
+              "mode": "100644",
+              "type": "blob",
+              "sha": "8abe5dbc18d1f8040b8126cf5271e6b5a4b97cd7",
+              "size": 9705
+            },
+            {
+              "path": "AUTHORING_WORKFLOW.md",
+              "mode": "100644",
+              "type": "blob",
+              "sha": "45b2b02fbce73d7cf29825f40bdac0c1217c70c3",
+              "size": 14572
+            },
+            {
+              "path": "DURABLE_INVOCATION_DELIVERY_2026-11-13.md",
+              "mode": "100644",
+              "type": "blob",
+              "sha": "9d4328222c54f08f9b6916b29f4b41aba3ef7371",
+              "size": 8559
+            },
+            {
+              "path": "EXAMPLES.md",
+              "mode": "100644",
+              "type": "blob",
+              "sha": "cb1e8f257079dc067d4ecf87e744a2a862c2b5d5",
+              "size": 3722
+            },
+            {
+              "path": "EXPO_HOST_FACADE_CORRECTIONS_2026-11-13.md",
+              "mode": "100644",
+              "type": "blob",
+              "sha": "4a6b185e103d11946e0be93d213c35cc75516c52",
+              "size": 1730
+            },
+            {
+              "path": "EXPO_STRICT_TYPES_AND_FILE_WIRE_2026-11-14.md",
+              "mode": "100644",
+              "type": "blob",
+              "sha": "b7a8c9e97535835179ccda1c75aa8ae1c2b468ac",
+              "size": 4391
+            },
+            {
+              "path": "EXPO_WIDGETS_ORIGINAL.md",
+              "mode": "100644",
+              "type": "blob",
+              "sha": "e461352dcb076dcb361b14c440d8ddf88d7e41dc",
+              "size": 5669
+            },
+            {
+              "path": "HANDOFF_2026-11-15.md",
+              "mode": "100644",
+              "type": "blob",
+              "sha": "dc87ef02115803b061dd1aa101c4e2bb4e9962f0",
+              "size": 11689
+            },
+            {
+              "path": "IMPORT_REPAIR.md",
+              "mode": "100644",
+              "type": "blob",
+              "sha": "8b8e1721bae2b738f56152677084b83c2c8fdde4",
+              "size": 5178
+            },
+            {
+              "path": "MANIFEST_REFERENCE.md",
+              "mode": "100644",
+              "type": "blob",
+              "sha": "b966fc24fadae8626467d5e533e469452ef450ef",
+              "size": 150303
+            },
+            {
+              "path": "METADATA_FRAMEWORK_DEDUP_2026-11-15.md",
+              "mode": "100644",
+              "type": "blob",
+              "sha": "09471d5289ecd85961f5bb647b366d4d05c5cba4",
+              "size": 3042
+            },
+            {
+              "path": "MINIAPP_ACTION_LIFETIME_2026-11-13.md",
+              "mode": "100644",
+              "type": "blob",
+              "sha": "018bd7aa4347fb033df34256771f88f3b867ca67",
+              "size": 2622
+            },
+            {
+              "path": "NATIVESCRIPT_RUNTIME_WIRE_2026-11-13.md",
+              "mode": "100644",
+              "type": "blob",
+              "sha": "ddc78e74b2792ed9dd7edd89c266267fb468d640",
+              "size": 14059
+            },
+            {
+              "path": "NATIVESCRIPT_SDK_METADATA_2026-11-14.md",
+              "mode": "100644",
+              "type": "blob",
+              "sha": "e15b345f9d0bae77b5ccebf06c769689a39c819e",
+              "size": 4423
+            },
+            {
+              "path": "NOTIFICATION_EVENTS.md",
+              "mode": "100644",
+              "type": "blob",
+              "sha": "fd79d7881e8e1ce9cb3b42c9f6d78aab427fe383",
+              "size": 8433
+            },
+            {
+              "path": "ORIGINAL_UPSTREAM_BUILD.md",
+              "mode": "100644",
+              "type": "blob",
+              "sha": "016e846de50213528dc6869d9f6614d03b98f6b7",
+              "size": 8523
+            },
+            {
+              "path": "OWNED_SHARE_INGRESS_2026-11-13.md",
+              "mode": "100644",
+              "type": "blob",
+              "sha": "10f257f7dd68a2f7b67f75eb08a81a81e6ed7c73",
+              "size": 9130
+            },
+            {
+              "path": "PREPARED_PACKAGE_VERSION_CONTRACT_2026-11-13.md",
+              "mode": "100644",
+              "type": "blob",
+              "sha": "9400fd676a4c78886cfaa22aa772d7c4fc7e3540",
+              "size": 8281
+            },
+            {
+              "path": "README.md",
+              "mode": "100644",
+              "type": "blob",
+              "sha": "655df7d6e01de6b53051d8368db02294d37e7df8",
+              "size": 16672
+            },
+            {
+              "path": "SCRIPTWIDGET_AUTHORING.md",
+              "mode": "100644",
+              "type": "blob",
+              "sha": "7cf844dff31874a0fb591ed12690da600b40bb5a",
+              "size": 9137
+            },
+            {
+              "path": "SCRIPTWIDGET_CONTROLS.md",
+              "mode": "100644",
+              "type": "blob",
+              "sha": "c614711916c6f09351e81a0600029e134ffec019",
+              "size": 6418
+            },
+            {
+              "path": "SDK_ARCHIVE_MEMBER_IDENTITY.md",
+              "mode": "100644",
+              "type": "blob",
+              "sha": "44b8124ee014124f3051bdb4ab1d17efc5004268",
+              "size": 8998
+            },
+            {
+              "path": "SKILL_RUNTIME_CONTRACT_2026-11-16.md",
+              "mode": "100644",
+              "type": "blob",
+              "sha": "0b1905388827f22b449f58c7b0a4321a59a45360",
+              "size": 6542
+            },
+            {
+              "path": "SYSTEM_SURFACE_ACTIONS.md",
+              "mode": "100644",
+              "type": "blob",
+              "sha": "74734dfa6a8dbeadab46d2f309c8cbe941649633",
+              "size": 25258
+            },
+            {
+              "path": "evidence",
+              "mode": "040000",
+              "type": "tree",
+              "sha": "d3454275b868f369cb0d84924678ec5fd4f8ae51"
+            },
+            {
+              "path": "extension-reachability.json",
+              "mode": "100644",
+              "type": "blob",
+              "sha": "88f5c7e67ff9f7e5fee27becd41471d914bdeb15",
+              "size": 219403
+            },
+            {
+              "path": "extension-reachability.md",
+              "mode": "100644",
+              "type": "blob",
+              "sha": "01ea7aa0330c4cd10532fa8f0206c90f8b3d7c7a",
+              "size": 41015
+            },
+            {
+              "path": "notification-event.schema.json",
+              "mode": "100644",
+              "type": "blob",
+              "sha": "1b7fc15e3a1b4be8f99ae65cc272eaa4d5a1cc96",
+              "size": 2615
+            },
+            {
+              "path": "source-inventory.json",
+              "mode": "100644",
+              "type": "blob",
+              "sha": "15e55623dcfb59f6b7543bd3673a23bcb0a8a86b",
+              "size": 603098
+            }
+          ]
+        },
+        "computedOnly": true
+      }
+    ]
+  },
+  "preservation": {
+    "entries": 300,
+    "byType": {
+      "tree": 151,
+      "blob": 149
+    },
+    "canonicalSHA256": "0dca0f968fef83e9b0505e3f3c63be7a2b97e2a1cc1a2f8f327661151b187847",
+    "canonicalBytes": 41027,
+    "allEntryModesAndIdentitiesExact": true,
+    "transitiveMeaning": "Every nonselected leaf and mode is retained through exact unchanged frontier blob/gitlink/tree identities; no repository-wide leaf-count claim is made.",
+    "fullRepositoryLeafEnumerationPerformed": false,
+    "frontierEncoding": "JSON.stringify(sorted [{path,mode,type,git,bytes-if-present}]) plus LF, UTF-8; the 300 complete records are recoverable from unchanged entries in directory before/after records.",
+    "allOtherLeavesAndModesRetainedTransitively": true,
+    "currentValidatorAndEvidencePreserved": "The live860 Scripts/CI and Evidence subtrees remain exact. Current Widget changes and other Packages/docs/Scripts children remain exact through their unchanged frontier identities.",
+    "existingEvidenceRoot": {
+      "path": "Evidence",
+      "mode": "040000",
+      "type": "tree",
+      "sha": "bb5868cb03d26cd28cf79188a3645d1b382d29bd"
+    },
+    "existingEvidenceRootUnchangedInProductOnlyTree": true
+  },
+  "wholeInverse": {
+    "reverseProductRows": [
+      {
+        "path": "Packages/HanlinPlatform/Sources/HanlinScriptExtensions/ScriptWidget/HanlinScriptWidgetRuntime.swift",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "7154d6a462e3b5b12a0434355b169afaff5edb48"
+      },
+      {
+        "path": "Scripts/MiniApps/Tests/scriptwidget-services.test.mjs",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "a3151ae88762a741c8be23ce6fedea7108b50bb2"
+      },
+      {
+        "path": "Scripts/MiniApps/generate-scriptwidget-service-types.mjs",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "ec6369a88b2651f854e31fe50439f82f48a47e8c"
+      },
+      {
+        "path": "Scripts/MiniApps/native-presentations.d.ts",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "93d9fb768b70e3b3dd990d90980aaa39246aa00b"
+      },
+      {
+        "path": "Scripts/MiniApps/scriptwidget/native-api.json",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "5ce107ff9171767cc20fb46d05da6dda05b20003"
+      },
+      {
+        "path": "Scripts/MiniApps/scriptwidget/original-api.d.ts",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "fb1805eace0ae57e3f32d68ff27bb47c50c62f60"
+      },
+      {
+        "path": "Scripts/MiniApps/scriptwidget/service-shapes.mjs",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "3b5a426176d7c9d579c7fcb69a8ce5fb58e0c3d5"
+      },
+      {
+        "path": "Scripts/MiniApps/scriptwidget/service-types.d.ts",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "3ab3ff7848240f561f0a87d94a7d4886b8e1b579"
+      },
+      {
+        "path": "Scripts/MiniApps/test-native-presentations.mjs",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "f04def9a0bcc2c8e5cda0fc76a5a89a645e2a644"
+      },
+      {
+        "path": "docs/miniapp-sdk/SYSTEM_SURFACE_ACTIONS.md",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "fb7ba12c49034a252f26ee57f0fb0532774764a5"
+      }
+    ],
+    "all12DirectoryRecordsRestoredExactly": true,
+    "restoredRoot": "4cbd8683b8e8731693ca6e50e2a6e3f60f4f6ad0",
+    "expectedRoot": "4cbd8683b8e8731693ca6e50e2a6e3f60f4f6ad0",
+    "wholeRootExact": true,
+    "sourceBodyInverses": "Reuse fce41 for the eight frozen source files and b218 for the two actual generated outputs; no rewritten source or generated body is introduced."
+  },
+  "futureRootTreeInput": {
+    "base_tree": "4cbd8683b8e8731693ca6e50e2a6e3f60f4f6ad0",
+    "tree": [
+      {
+        "path": "Packages/HanlinPlatform/Sources/HanlinScriptExtensions/ScriptWidget/HanlinScriptWidgetRuntime.swift",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "10bc7ca3d33efee95b462963bd49c5f3fabda5f1"
+      },
+      {
+        "path": "Scripts/MiniApps/Tests/scriptwidget-services.test.mjs",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "8a68e916d47de9bc6fa70b1fbd6333a0a6ebf667"
+      },
+      {
+        "path": "Scripts/MiniApps/generate-scriptwidget-service-types.mjs",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "346cd08b01ee0476514b442aadd1fd2f0d3da103"
+      },
+      {
+        "path": "Scripts/MiniApps/native-presentations.d.ts",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "53c7cd5e650d7e740b2194939cc6b0e4e4b7722d"
+      },
+      {
+        "path": "Scripts/MiniApps/scriptwidget/native-api.json",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "52b81c937660fcfd6903dafdb3c05c5f9b933f8d"
+      },
+      {
+        "path": "Scripts/MiniApps/scriptwidget/original-api.d.ts",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "2695b252f65fd7f78eeb8cd180898c5b3121c0c3"
+      },
+      {
+        "path": "Scripts/MiniApps/scriptwidget/service-shapes.mjs",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "50c23f2f2ad781d6b049e19b58af6697578291de"
+      },
+      {
+        "path": "Scripts/MiniApps/scriptwidget/service-types.d.ts",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "bddc3cea56f3d9bd5eae1bbd552dd51fc5e7c0f5"
+      },
+      {
+        "path": "Scripts/MiniApps/test-native-presentations.mjs",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "1fbbfc75093fc98597990ab823543540f73468cf"
+      },
+      {
+        "path": "docs/miniapp-sdk/SYSTEM_SURFACE_ACTIONS.md",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "74734dfa6a8dbeadab46d2f309c8cbe941649633"
+      }
+    ],
+    "execution": "NOT_CALLED_BY_THIS_LANE",
+    "expectedProductOnlyResult": "ff4bccd42de6d38cf1d83be6987c146d22668296"
+  },
+  "rootEvidenceCompositionBoundary": {
+    "plannedEvidenceAdditionsByThisLane": 0,
+    "rootAssemblesEvidenceAndREADME": true,
+    "meaning": "ff4bcc is the product-only expected tree. Root's eventual ten-product-plus-evidence tree will differ at its Evidence ancestry. Removing only the new evidence additions and reversing these ten rows must restore4cbd.",
+    "baseRefMustStillMatchBeforePublication": true,
+    "noReceivingRefChanged": true
+  },
+  "acceptance": {
+    "inheritedActualScope": "Original generation/check plus strict30 and JSVM9 on the staged d78f+eight-overlay cohort; complete outputs/source/compiler and known-process return accepted by032a.",
+    "freshCurrentJoin": "Every one of ten current860 preimages was rejoined through freshly fetched path trees; every proposed postimage matches the actual receipt's after157 map.",
+    "noNewExecutionHere": true,
+    "noSwiftAppleNativeAcceptance": true,
+    "noMainSQCAdoptionOrReleaseClaim": true
+  },
+  "authorDisclosure": {
+    "phase02ObserverCorrectionAuthor": true,
+    "phase02SourceIndependentReviewAndHostOperation": "Root",
+    "thisTask": "Read-only Git receiving composition and in-memory tree/inverse computation only.",
+    "hostCalls": 0,
+    "sourceOrProductMutations": 0,
+    "gitTreeCreations": 0,
+    "gitCommitCreations": 0,
+    "gitRefWrites": 0,
+    "CIOrNativeActions": 0
+  }
+}
