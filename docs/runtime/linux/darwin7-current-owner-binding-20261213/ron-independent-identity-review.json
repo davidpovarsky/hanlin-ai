@@ -1,0 +1,135 @@
+{
+  "schema": 1,
+  "decision": "REVIEW_PASS",
+  "reviewedAtUTC": "2026-12-13T13:28:34.313769+00:00",
+  "reviewer": {
+    "name": "רון",
+    "agent_id": "agent-2aacc20b30e145d398395e7b34fddb6e",
+    "run_id": "chat-59c25549bb2d4b9e9dbe8e8da8281472",
+    "parent_conversation_id": "conv-8ea7ce8560ae4d4da947192494a98a8a"
+  },
+  "scope": "Independent review of one owner literal successor and fresh request/template bindings only. Source publication review; NOT runtime admission.",
+  "blockingFindings": [],
+  "reviewedCandidateFiles": [
+    {
+      "path": "admission-template-NOT-EXECUTABLE.json",
+      "bytes": 608,
+      "sha256": "c245b473b2cd9377b2e5ad9aeb1aaa6504c6f0f0b30d096325a1d18a9aeb96d9"
+    },
+    {
+      "path": "identity-binding-receipt.json",
+      "bytes": 7100,
+      "sha256": "7bac25311ccf582b326972595637b94000edf65d78da52741ff12f77369f0f9b"
+    },
+    {
+      "path": "matan_darwin_supervisor.py",
+      "bytes": 27242,
+      "sha256": "93a95514242237914c659de7c3803c495b807ea3d46cb265b84e5171506d0723"
+    },
+    {
+      "path": "operator-request.NOT_ADMITTED.json",
+      "bytes": 18692,
+      "sha256": "7085542bdc40e59ca534dae53c47330f1451d69f2e5830e3496f9b6198f567c0"
+    }
+  ],
+  "identityChange": {
+    "old_owner": "agent-3aae29ac29ab446899788596fb4a0629",
+    "current_owner": "agent-f4bcc40c29a04d2999c95cd08307291b",
+    "changedLine": 152,
+    "oldLiteralOccurrencesBefore": 1,
+    "oldLiteralOccurrencesAfter": 0,
+    "newLiteralOccurrencesBefore": 0,
+    "newLiteralOccurrencesAfter": 1,
+    "exactOneReplacement": true,
+    "inverseRestoresEveryOriginalByte": true,
+    "originalAndSuccessorBytes": 27242,
+    "originalSHA256": "b90c6e12c50c7b4abbe2f8f1e0fbfa1e16a03a9918002d2af70aaf500702da32",
+    "successorSHA256": "93a95514242237914c659de7c3803c495b807ea3d46cb265b84e5171506d0723",
+    "allOtherSourceControlsPathsBudgetsAndLifecycleUnchanged": true
+  },
+  "bindingClosure": {
+    "fourPublicationMapIdentitiesMatch": true,
+    "sourceDependencyEntriesVerified": 16,
+    "dependencyIdentitiesAlsoMatchRecoveredOriginalManifest": true,
+    "originalManifestSHA256": "5332593391f47db7c7ac3de907947b23031a0e776e795d9f74501287ba72df8a",
+    "payloadFiles": 9,
+    "payloadBodyBytes": 210820,
+    "payloadFileSHA256": "453ac20ed2d5da925d4006907a8a76f342ca01d1dce6cb153058fb4770f834e2",
+    "payloadCanonicalSHA256": "90924bfe9d9021d723930db8a324ac7a8c31bc29cb8fb2e81d60d440df3bc88e",
+    "allNinePayloadBodiesMatchImmutableDependencies": true,
+    "requiredSourcePathsExactlyMatchPayloadAndSixFileSourceManifest": true,
+    "originalRequestMetadataPreserved": true,
+    "selectedOriginalControlMethods": 7,
+    "selectedMethodsMatchOriginalManifest": true,
+    "historicalPeerReceiptsUnchanged": true,
+    "newTemplateCanonicalSHA256": "1d4b6e978f82e6034cac2c3c5b2e841638e057ddbb16d985eee46993176b675b",
+    "newRequestSHA256": "7085542bdc40e59ca534dae53c47330f1451d69f2e5830e3496f9b6198f567c0"
+  },
+  "requestedBounds": {
+    "wholeSeconds": 20.0,
+    "workSeconds": 15.0,
+    "runnerCPUSeconds": 15,
+    "maximumSampledOwnedRSSBytes": 536870912,
+    "maximumAllNewOwnedDiskBytes": 33554432,
+    "baseRAMReserveBytes": 3221225472,
+    "baseDiskReserveBytes": 4294967296,
+    "minimumRAMBeforePositivePeerSumBytes": 3758096384,
+    "minimumDiskBeforePositivePeerSumBytes": 4328521728,
+    "positivePeersMustBeAddedInFull": true,
+    "transferAndExternalComposedScriptIncludedInSameNEWLimit": true,
+    "boundsMatchUnchangedOriginalSourceAndManifest": true
+  },
+  "admissionInterpretation": {
+    "requestStatus": "NOT_ADMITTED",
+    "requestExecutable": false,
+    "MainAAdmissionGranted": false,
+    "MacReservationCreated": false,
+    "unknownTemplateFieldsRemainNull": [
+      "issued_at",
+      "valid_until",
+      "ownership_no_overlap",
+      "all_positive_peers_joined",
+      "unaccounted_positive_scopes",
+      "current_owner_snapshots",
+      "positive_peers"
+    ],
+    "unresolvedOtzariaRun44Forecasts": {
+      "futureRAMBytes": null,
+      "futureNEWBytes": null,
+      "treatedAsZeroOrReturned": false
+    },
+    "templateCannotSatisfyUnchangedAdmissionGuards": "Null timestamps, non-true ownership/join flags, null unaccounted scopes and null peers fail the unchanged guards before root creation; this is static reasoning, not execution.",
+    "soleRequestedOperator": "agent-f4bcc40c29a04d2999c95cd08307291b",
+    "requiredHostID": "host_a7a5c99a2800101b",
+    "requiredHostname": "b9c3396a-d75c-4700-870e-9cb7387c97ae",
+    "requestedUser": "m1",
+    "sudoRequested": false,
+    "userGuardLimitation": "The original code joins child UID to effective UID; it has no explicit username/non-root prohibition. Request correctly labels m1/no-sudo as a transport/admission requirement requiring fresh observation.",
+    "newOwnedRoot": "/Users/m1/builds/hanlin-matan-source-controls-37f1ec24",
+    "hostAPFSInterpreterRootAbsenceCapacityAndCurrentPeersObservedByReviewer": false,
+    "actualAdmissionOrComposedScriptCreated": false,
+    "fourExternalHashBindingsRemainRequired": true,
+    "historicalOriginalPeerAndPreparationStatusNotPromotedToRuntimeGrant": true
+  },
+  "validationPerformed": "Read-only local diff, byte inverse, hashes, JSON/path closure and static admission/request interpretation. Original source controls and suites were not revalidated or rerun.",
+  "actionsNotPerformed": [
+    "Source/module execution or import",
+    "Original controls/tests",
+    "Source-pack import",
+    "Mac operation or upload",
+    "Native/build/simulator/guest operation",
+    "Network acquisition",
+    "Repository/publication mutation"
+  ],
+  "acceptance": {
+    "SOURCE": "NARROW_IDENTITY_AND_REQUEST_REVIEW_PASS",
+    "runtimeAdmission": false,
+    "BUILD": "NOT_RUN",
+    "NATIVE": "NOT_RUN",
+    "PHYSICAL": "NOT_RUN",
+    "TestFlight": "NOT_RUN",
+    "newCustodyRows": 0,
+    "G0_G1_G6": "OPEN"
+  },
+  "publicationOwner": "Matan; publish only the reviewed source packet and separate review. No execution authorized by this receipt."
+}

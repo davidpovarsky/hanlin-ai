@@ -1,0 +1,32 @@
+{
+  "schema": 1,
+  "status": "PASS_SOURCE_BINDING_ONLY",
+  "checkedAtUTC": "2026-12-13T13:25:32.608070+00:00",
+  "runtimeExecuted": false,
+  "controlsExecuted": false,
+  "originalOuter": {
+    "bytes": 27242,
+    "sha256": "b90c6e12c50c7b4abbe2f8f1e0fbfa1e16a03a9918002d2af70aaf500702da32",
+    "gitBlobSHA1": "96f9fdecb27bf76da1b0afb5d2eeb9202d121d3b"
+  },
+  "successorOuter": {
+    "bytes": 27242,
+    "sha256": "93a95514242237914c659de7c3803c495b807ea3d46cb265b84e5171506d0723",
+    "gitBlobSHA1": "bd0c140d99c7c38ab03451decb2561c36b870fb6"
+  },
+  "oldOwnerLiteralOccurrencesBefore": 1,
+  "oldOwnerLiteralOccurrencesAfter": 0,
+  "newOwnerLiteralOccurrencesAfter": 1,
+  "replacementInverseIsByteIdentical": true,
+  "sameByteLength": true,
+  "ASTAfterInverseIdentical": true,
+  "immutableDependencyFilesVerified": 16,
+  "payloadBodyFilesVerified": 9,
+  "payloadBodiesBytes": 210820,
+  "payloadCanonicalSHA256Unchanged": "90924bfe9d9021d723930db8a324ac7a8c31bc29cb8fb2e81d60d440df3bc88e",
+  "freshTemplateUnknownFieldsAllNull": true,
+  "originalControlsOrSourceSuitesRepeated": false,
+  "acceptedOriginalPeerReceiptsUnchanged": true,
+  "newIndependentPeer": false,
+  "limitations": "Source readback and new identity binding checks only. No known current peer sums, admission, capacity, interpreter or Mac process observation."
+}
