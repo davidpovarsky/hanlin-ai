@@ -56,7 +56,7 @@ public struct LoopingCarousel<Data: RandomAccessCollection, Content: View>: View
         .task(id: position) {
             // Once scrolling has settled, recentre on the middle copy.
             try? await Task.sleep(for: .seconds(0.45))
-            guard count > 0, let current = position, current < count || current >= count * 2 else { return }
+            guard !Task.isCancelled, count > 0, let current = position, current < count || current >= count * 2 else { return }
             var jump = Transaction()
             jump.disablesAnimations = true
             withTransaction(jump) { position = count + current % count }
