@@ -1,0 +1,129 @@
+{
+  "schema": "ROOT_CURRENT_WORKFLOW_APPLY_MECHANICAL_RECEIPT_V1",
+  "scope": "B11",
+  "atUTC": "2026-12-13T17:42:41.786Z",
+  "status": "CURRENT_SOURCE_MECHANICS_CLEAR_ORIGINAL_SEMANTICS_REUSED_OWNER_JOINS_PENDING",
+  "input": {
+    "bytes": 916807,
+    "sha256": "45dfb3512a49ecabb8ec03421e7c600329bc740fd10ee7286118eb7994ac4d2c",
+    "gitBlob": "0ce9c7c55b1d8f1728116e25c979be681e305049"
+  },
+  "fullInput": {
+    "pin": {
+      "bytes": 916807,
+      "sha256": "45dfb3512a49ecabb8ec03421e7c600329bc740fd10ee7286118eb7994ac4d2c",
+      "gitBlob": "0ce9c7c55b1d8f1728116e25c979be681e305049"
+    },
+    "full": true,
+    "records": 39,
+    "aggregateBytes": 769640
+  },
+  "parent": "c24df5c267ed3a6df66066dea500d53fd86b029f",
+  "baseTree": "16a6add472d3a2ab022cfb9112d41adad2ffb51a",
+  "proposedTree": "6706de7cc9c51e2cbdd1cf99ad8430b36edae3a8",
+  "branch": "hanlin/workflow-json-apply-draft-admission-c24-8c41bf36",
+  "path": "AI_HLY/Downstream/Agents/HanlinWorkflowJSONValueEditor.swift",
+  "before": {
+    "bytes": 13735,
+    "sha256": "d0996c5a4b784d7bb67d5e6371ea206b8e68f74eebb6045d965fb86062ef2c10",
+    "gitBlob": "445eb3ba51cd8959a39c908feb92b1027ed16300"
+  },
+  "after": {
+    "bytes": 13791,
+    "sha256": "c96ccb41b33adee6ec6b3204698a562f5a229704f2dced9b1291c64febdd4b43",
+    "gitBlob": "a68de9d68f0a573908c362e469c8ce0aebb4c138"
+  },
+  "patch": {
+    "bytes": 800,
+    "sha256": "925abd00e98971098134f0d7256344b3005196b88e11fc83220aafbe7371b205",
+    "gitBlob": "1bd12a9f2ef82acf3efd71dd2d98e8698b873e63"
+  },
+  "wholeForwardInverse": true,
+  "changes": {
+    "hunks": 1,
+    "additions": 1,
+    "deletions": 0
+  },
+  "currentConnectedTrees": 4,
+  "proposedTrees": 4,
+  "wholeInverseTrees": 4,
+  "allUnrelatedRowsPreserved": true,
+  "actualCurrentCommit": "c24df5c267ed3a6df66066dea500d53fd86b029f",
+  "originalCandidate": {
+    "bytes": 413966,
+    "sha256": "74a49e2b469ebd5d45c1ffb66af68b693fdde5ec79217896ecb6dede85a62a7a",
+    "gitBlob": "2a485fe1ccd9e5901229bf3f1a75fe7bc6bac016"
+  },
+  "originalPeer": {
+    "bytes": 18467,
+    "sha256": "18a35f5778c6d159ca709a2ce8b22da9e3f8a52598577e490013d1e00d1b50aa",
+    "gitBlob": "a6de6952625fe866d4bd83965647c6654395c8be"
+  },
+  "sourceSemanticReviewRepeated": false,
+  "plan": {
+    "bytes": 8411,
+    "sha256": "be468ce2e1796fea25d32d6fd890be8ea3ecb4a91afbf56163ba02084efb6ff5",
+    "gitBlob": "4e333e541ec312f807132952645384b94ba775ce"
+  },
+  "W01": {
+    "pin": {
+      "bytes": 14495,
+      "sha256": "92ff616f9061e944ba220b5d0c88daf6d3460c9dcc084feb85283fada9dc88cd",
+      "gitBlob": "2f6e1d18613842315a15948e7982038f2d2b8b42"
+    },
+    "completeAfterBody": true,
+    "singleExactPath": true
+  },
+  "sequence": [
+    {
+      "id": "R01",
+      "tool": "github_fetch"
+    },
+    {
+      "id": "W01",
+      "tool": "github_create_tree"
+    },
+    {
+      "id": "W02",
+      "tool": "github_create_commit"
+    },
+    {
+      "id": "R02",
+      "tool": "github_fetch"
+    },
+    {
+      "id": "R03",
+      "tool": "github_fetch_file"
+    },
+    {
+      "id": "R04",
+      "tool": "github_fetch"
+    },
+    {
+      "id": "R05",
+      "tool": "github_fetch"
+    },
+    {
+      "id": "W03",
+      "tool": "github_create_branch"
+    },
+    {
+      "id": "R06",
+      "tool": "github_fetch"
+    }
+  ],
+  "twoCreateOnlyAbsenceReadsPreserved": true,
+  "fullRESTPatchGatePreserved": true,
+  "context": {
+    "path": "AI_HLY/Downstream/Agents/HanlinWorkflowExpressionEditing.swift",
+    "gitBlob": "1b7bb0bb52333a1489806815bd75fb0a30855174",
+    "bytes": 9882,
+    "unchangedInResult": true,
+    "meaning": "Current Unicode-scalar parsing and exact UTF-8 baseline comparison remain current and untouched; no parser behavior is newly tested."
+  },
+  "sourcePlanCallsEntered": 0,
+  "compiler": 0,
+  "tests": 0,
+  "native": 0,
+  "limits": "Original branch404 is not current new-branch absence or repo-wide vacancy. Exact external owners remain pending; no Main adoption or runtime acceptance."
+}

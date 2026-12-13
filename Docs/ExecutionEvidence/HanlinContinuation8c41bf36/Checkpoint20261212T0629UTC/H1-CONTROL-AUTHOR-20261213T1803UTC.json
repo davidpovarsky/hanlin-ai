@@ -1,0 +1,138 @@
+{
+  "schema": "H_H1_NEW_OPERATOR_FULL_PEER_AUTHOR_RECEPTION_V1",
+  "status": "CLOSED_SOURCE_CONTROL_CLEAR_M01_RESOLVED_ALL_PHASES_UNISSUED",
+  "author": "/root/hanlin_release",
+  "reviewer": "/root/miniapps_release",
+  "repository": "davidpovarsky/hanlin-ai",
+  "receivedAtUTC": "2026-12-13T18:00:59.708Z",
+  "candidate": {
+    "bytes": 764750,
+    "sha256": "19d037e00e9cdc016e9ac10f6ed0bba66130649cbc3ea820a181deb707c0a2d2",
+    "gitBlob": "eb05aa7ed533279e15e7bbbf62c1530e614ada2d"
+  },
+  "peer": {
+    "bytes": 175017,
+    "sha256": "577ee475dfb651f6206f6c3e2fd5f9e7e8e95da098b903c817e80d9ba9c96fc7",
+    "gitBlob": "cbc1d56dca202b6206481acd71af35f5e8cf935b"
+  },
+  "authenticated": {
+    "records": 23,
+    "aggregateBytes": 151930,
+    "allPinsExact": true,
+    "atUTC": "2026-12-13T18:00:21.992Z",
+    "finalInputPins": 69,
+    "allFinalInputPinsExact": true,
+    "fullHandoffFindingsMechanicalSourceTargetTreeEventsStartupProvenanceReportsConsumed": true
+  },
+  "providerRestorations": [
+    {
+      "id": "ORIGINAL",
+      "replacements": 2,
+      "pin": {
+        "bytes": 1669145,
+        "sha256": "d494da7186a15ad8ff6964be8f07bf5265acd2c92474b7db911f7af4a3f665c2",
+        "gitBlob": "766200c9db4936177b8982458b440cc238666046"
+      },
+      "exact": true
+    },
+    {
+      "id": "CORRECTION",
+      "replacements": 2,
+      "pin": {
+        "bytes": 234889,
+        "sha256": "e35e4f7a5720187975c479f4571562166a4227f5525c9bc3c6a007e22dd20072",
+        "gitBlob": "fc97597c7846641f26af23f64747b3c1df6314c5"
+      },
+      "exact": true
+    }
+  ],
+  "reviewedEquality": [
+    {
+      "peer": "reviewed/CONTROLLER.py",
+      "authored": "controller/h1_selected_app_target.py",
+      "pin": {
+        "bytes": 27496,
+        "sha256": "6b2441dcaa20f21db1ec6fd36749eced71a88e1c66f20a1b73ce934b9061f694",
+        "gitBlob": "e62b9ad4f4883f299ea46eb11bc720c175672cc4"
+      },
+      "exact": true
+    },
+    {
+      "peer": "reviewed/PLAN.json",
+      "authored": "proposal/PLAN.json",
+      "pin": {
+        "bytes": 14572,
+        "sha256": "18e6415d6a85cd3b7b519ca8255186da869108860c65e49c7ce3b1d9e577af3e",
+        "gitBlob": "827d603c585bdb6e5b367ff6b3a0751594bb7afc"
+      },
+      "exact": true
+    },
+    {
+      "peer": "reviewed/BINDING-TEMPLATE.json",
+      "authored": "proposal/BINDING-TEMPLATE.json",
+      "pin": {
+        "bytes": 2530,
+        "sha256": "9222460a2635eb2f38394e5a177ca8493628258efcd28e7b1ce6f0ecab55ab5c",
+        "gitBlob": "1c82dd737647a22c31377ff7fbdb3234e8a4b60d"
+      },
+      "exact": true
+    },
+    {
+      "peer": "reviewed/PHASE-REQUESTS.json",
+      "authored": "proposal/PHASE-REQUESTS.json",
+      "pin": {
+        "bytes": 3730,
+        "sha256": "9403737fdae8ea306e61356b4f41973243d384c9cc0e848b739128f6983e11ab",
+        "gitBlob": "56900d41bf513b1f44500ea2ff9aa4b186fb5b59"
+      },
+      "exact": true
+    },
+    {
+      "peer": "reviewed/M01-CONTROLLER.patch",
+      "authored": "revision/M01-CONTROLLER.patch",
+      "pin": {
+        "bytes": 9628,
+        "sha256": "483aee856312e28312675ccc05541569feadd927b1db3e83b92e5f8ed39ca007",
+        "gitBlob": "d57e05beb1bd0338ece02cd1efd74718517e7b0f"
+      },
+      "exact": true
+    },
+    {
+      "peer": "reviewed/PRIMARY-CONTRACT.json",
+      "authored": "proposal/PRIMARY-CONTRACT.json",
+      "pin": {
+        "bytes": 1286,
+        "sha256": "a99bbf915c4158649919a1dc5c0b3a9b3e07d910947ab30bfe0e18ad6a78152a",
+        "gitBlob": "64f1e2765938c5dcff9002cfa08388cd25b130d8"
+      },
+      "exact": true
+    }
+  ],
+  "acceptedVerdict": "SOURCE_CONTROL_CLEAR",
+  "finding": {
+    "id": "M01",
+    "status": "RESOLVED_IN_EB05",
+    "sourceChange": "Only original run_owned; immediate child identity plus supervision outcome survive ordinary cleanup/postcheck errors.",
+    "furtherCorrectionRequested": false
+  },
+  "preservedLimits": [
+    "Actual source checkout/dependency cache, Python supervisor primitives, Xcode/SDK and enumeration support remain unissued.",
+    "Fresh owned non-cloned Simulator with no imported data or prior app is required; ordinary original startup is preserved.",
+    "Each phase needs actual finite owner/resource/transport admission, and actual discovery must pass the unchanged exact-two selector admission.",
+    "Process success is not test acceptance; actual xcresult and independent controller/Simulator/resource closure remain required.",
+    "Old native7 and H1 source/fixture semantics were not re-reviewed or executed; no other candidate is composed.",
+    "The full provider output was displayed in bounded follow-up slices after one local tool display truncation; no external read was repeated."
+  ],
+  "counts": {
+    "immutablePeerReads": 1,
+    "originalSourceGETs": 0,
+    "semanticReviewsRepeated": 0,
+    "controllerEdits": 0,
+    "host": 0,
+    "compiler": 0,
+    "discovery": 0,
+    "tests": 0,
+    "native": 0,
+    "sourcePlanEntry": 0
+  }
+}

@@ -1,0 +1,158 @@
+{
+  "schema": "B_BROWSER04_EXACT_EXISTING_PRODUCER_OWNER_QUERY_V1",
+  "createdAtUTC": "2026-12-13T17:23:58.852Z",
+  "task": "1221445177348352",
+  "master": "1221445453380891",
+  "recipientRoute": "Root to existing Main C Browser05/06 owner and actual registration/runtime incumbent",
+  "sourceParent": "54e6908d845cc76d7802020319c5b4cfb4608ff1",
+  "status": "POSITIVE_EXISTING_BACKEND_MAP_COMPLETE_BROWSER_RUNTIME_BINDING_REQUESTED_NO_WRITER",
+  "positiveSourcePaths": [
+    {
+      "tag": "ADAPTER",
+      "path": "AI_HLY/Downstream/AgentSkills/HanlinAISDKToolAdapter.swift",
+      "pin": {
+        "bytes": 52798,
+        "sha256": "9db85d37f93f2f512eab84511526a7727880c350d95b3be1fb37cebeb7eca78a",
+        "gitBlob": "7ad268fa3e96e2b58947e0d73602229f3aa47b84"
+      },
+      "enteredAtUTC": "2026-12-13T17:06:54.033Z",
+      "returnedAtUTC": "2026-12-13T17:06:54.403Z"
+    },
+    {
+      "tag": "ORIGINAL_EXTENSION",
+      "path": "AI_HLY/Downstream/SDK/HanlinAISDKToolAdapter+OriginalExecution.swift",
+      "pin": {
+        "bytes": 787,
+        "sha256": "61e61ebc32cd891f2948fcf6c7a8c3b5c5232696c094f89d470eff57a6c36c3f",
+        "gitBlob": "2e523964f9d62bd0fb7ddca18cdbb67f01a365d4"
+      },
+      "enteredAtUTC": "2026-12-13T17:07:48.637Z",
+      "returnedAtUTC": "2026-12-13T17:07:49.095Z"
+    },
+    {
+      "tag": "ASSISTANT_BRIDGE",
+      "path": "AI_HLY/Downstream/MCP/ToolIntegration/AssistantToolBridge.swift",
+      "pin": {
+        "bytes": 21621,
+        "sha256": "3deda4f3499d29ab594abc751552cd95a3ed9340cfd22e69a89159690f183db0",
+        "gitBlob": "0bceb553557451588cf9546518a903828d9ccb8e"
+      },
+      "enteredAtUTC": "2026-12-13T17:07:56.473Z",
+      "returnedAtUTC": "2026-12-13T17:07:56.802Z"
+    },
+    {
+      "tag": "NATIVE_BRIDGE",
+      "path": "AI_HLY/NativeAgentExtensions/ChatIntegration/NativeToolBridge.swift",
+      "pin": {
+        "bytes": 6854,
+        "sha256": "952acb0dd9d2673a89ec23df3c7ec9be52457ffd4fc46bdea080e482d7f49389",
+        "gitBlob": "3e0ec8ab38c4066cba28e62d4fe4ad5669754528"
+      },
+      "enteredAtUTC": "2026-12-13T17:08:52.948Z",
+      "returnedAtUTC": "2026-12-13T17:08:53.287Z"
+    },
+    {
+      "tag": "API_MANAGER_RECOVERY",
+      "path": "AI_HLY/Services/ChatServices/APIManager.swift",
+      "pin": {
+        "bytes": 327501,
+        "sha256": "6a691016977b984013e3f132f8b4b7be077515f5f73655452ad64dabd9417c76",
+        "gitBlob": "4345086a6bc992ef059a5b2e30f556fefbcf3e8c"
+      },
+      "enteredAtUTC": "2026-12-13T17:14:22.549Z",
+      "returnedAtUTC": "2026-12-13T17:14:23.196Z"
+    },
+    {
+      "tag": "LEGACY_ADAPTER",
+      "path": "AI_HLY/Downstream/CanonicalTools/Legacy/LegacyToolCanonicalAdapter.swift",
+      "pin": {
+        "bytes": 7676,
+        "sha256": "260dc20330bff91ac91f424c64905c31b0f8bfe201d8d7381fef2a7201baa4b0",
+        "gitBlob": "85aa0441561033e827640d7abb36eb82bd1c339a"
+      },
+      "enteredAtUTC": "2026-12-13T17:14:44.993Z",
+      "returnedAtUTC": "2026-12-13T17:14:45.334Z"
+    },
+    {
+      "tag": "LEGACY_SCHEMAS",
+      "path": "AI_HLY/Services/ChatServices/ChatTools.swift",
+      "pin": {
+        "bytes": 34690,
+        "sha256": "805fd94e2c8b54b069729233feae7e7337c258dae4364849a8c814ee9cf6e970",
+        "gitBlob": "4f9d54708d14fb179bedcff3f133f532d8b7fc9b"
+      },
+      "enteredAtUTC": "2026-12-13T17:15:49.417Z",
+      "returnedAtUTC": "2026-12-13T17:15:49.735Z"
+    },
+    {
+      "tag": "LEGACY_EXECUTION",
+      "path": "AI_HLY/Services/ChatServices/APIManager+LegacyTools.swift",
+      "pin": {
+        "bytes": 90360,
+        "sha256": "9a5ad0ceb5f1b6b1b3a1266fe9324013b1f92f1a5195e14da2687fe611a8db12",
+        "gitBlob": "13e1b04498f61ac55a015b2c4c96af8090b82fc0"
+      },
+      "enteredAtUTC": "2026-12-13T17:16:16.278Z",
+      "returnedAtUTC": "2026-12-13T17:16:16.686Z"
+    },
+    {
+      "tag": "WEB_READ",
+      "path": "AI_HLY/Services/ChatServices/WebReadTool.swift",
+      "pin": {
+        "bytes": 7074,
+        "sha256": "9c5a5ce4137eb17c42efefcd30979d56c916ab7505952f9f7a9b5212b6f391e3",
+        "gitBlob": "69117078c06e9197320d8fb1434f26a2c3be6817"
+      },
+      "enteredAtUTC": "2026-12-13T17:20:26.318Z",
+      "returnedAtUTC": "2026-12-13T17:20:26.672Z"
+    },
+    {
+      "tag": "NATIVEAPP_REGISTRY",
+      "path": "AI_HLY/NativeAppPlatform/Core/NativeAppRegistry.swift",
+      "pin": {
+        "bytes": 3248,
+        "sha256": "9432ee404e7fcb1397facfe0051b50d6dda9360bd6ed589be30a964d367479da",
+        "gitBlob": "4a374c6b9150ec83b73823b77d606d0fa42e77e9"
+      },
+      "enteredAtUTC": "2026-12-13T17:20:26.318Z",
+      "returnedAtUTC": "2026-12-13T17:20:26.688Z"
+    },
+    {
+      "tag": "BUILTIN_APPS",
+      "path": "AI_HLY/NativeAppPlatform/BuiltinApps/BuiltinAppsIndex.swift",
+      "pin": {
+        "bytes": 1287,
+        "sha256": "0fd06b68459fff6e7dcf857c0d0cc4daf4a247b23a304eb32f7f875c1d524646",
+        "gitBlob": "d93b0016f246945576a01b6719b7db09bc198749"
+      },
+      "enteredAtUTC": "2026-12-13T17:21:01.647Z",
+      "returnedAtUTC": "2026-12-13T17:21:02.091Z"
+    }
+  ],
+  "exactQuestion": [
+    "For the actual existing or pending Browser05/06 implementation, identify the exact source branch/commit and defining registration/runtime paths, current actor, and any active, pending, unpublished or equivalent work. Preserve its ownership; this request assigns no competing B provider.",
+    "Name the admitted canonical providerInstanceID/localToolID/alias/schema and backend route (native provider/tool, MCP server/tool, or scripting route) used by the original AssistantToolBridge/PreparedTools authority, including the exact caller that registers it.",
+    "Name the authoritative live runtime source for tab/session identity, current site/origin and document/navigation generation. Explain the existing join to the prepared tool descriptor and current operation; model arguments or the legacy read_web_page URL are not substituted for trusted state.",
+    "Name the original producer for navigation/redirect/lifetime changes, cancellation and physical execution/effect acknowledgement, plus the current owner of each. Existing Task.cancel or a DTO outcome alone is not promoted to a physical Browser stop or effect receipt.",
+    "Confirm the exact incumbent owner/interface for connecting that producer to HanlinAppToolConsent and the original HanlinOriginalToolExecution pre-dispatch checks, preserving existing generic remembered grants and all current context/schema/route/argument checks."
+  ],
+  "preservedOriginalSeams": [
+    {
+      "path": "AI_HLY/Downstream/ChatCore/HanlinAppToolConsent.swift",
+      "gitBlob": "10fb259e92d387d9d9ec401190d83f558c67e31a"
+    },
+    {
+      "path": "AI_HLY/Downstream/SDK/HanlinOriginalToolExecution.swift",
+      "gitBlob": "4536af7080356c68d3319fc27686c75631724b14"
+    }
+  ],
+  "limits": {
+    "existingSDKandPRONone": "Previous SDK9ffce/PRO8be5 NONE dispositions cover only the original two consent/execution seams, not an unidentified provider or all Browser files.",
+    "mainC": "Root reports current Main C Browser05/06 source join; exact implementation source remains to be supplied.",
+    "implementationAbsentClaim": false,
+    "browserIncidentClaim": false,
+    "proposedCodeHunks": 0,
+    "noProviderOrUserDataAccess": true,
+    "testsOrNative": 0
+  }
+}

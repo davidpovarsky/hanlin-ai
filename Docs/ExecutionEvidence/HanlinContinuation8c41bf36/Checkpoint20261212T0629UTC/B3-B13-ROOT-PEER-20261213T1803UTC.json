@@ -1,0 +1,386 @@
+{
+  "schema": "ROOT_B3_B13_SOURCE_COMPOSITION_PEER_V1",
+  "atUTC": "2026-12-13T17:56:18Z",
+  "repository": "davidpovarsky/hanlin-ai",
+  "reviewer": "/root",
+  "author": "/root/backlog_product",
+  "verdict": "SOURCE_CLEAR_COMPOSITION_ONLY_NO_CORRECTION",
+  "correctionRequested": false,
+  "candidate": {
+    "bytes": 1469103,
+    "sha256": "a6e52618cca402351bb55fb2e07e77216040bda34823c1dcd9f9684f98b4caa9",
+    "gitBlob": "22ee527f404dc9d583fc0612a393b91710591ad8"
+  },
+  "base": {
+    "commit": "c24df5c267ed3a6df66066dea500d53fd86b029f",
+    "tree": "16a6add472d3a2ab022cfb9112d41adad2ffb51a"
+  },
+  "computedRoot": "8f48c2ad3df5009aa314bf88f90e9f295bc2e9a2",
+  "mechanical": {
+    "schema": "ROOT_B3_B13_COMPOSITION_MECHANICAL_V1",
+    "status": "QUALIFIED_EXACT_COMPOSITION",
+    "input": {
+      "bytes": 1469103,
+      "sha256": "a6e52618cca402351bb55fb2e07e77216040bda34823c1dcd9f9684f98b4caa9",
+      "gitBlob": "22ee527f404dc9d583fc0612a393b91710591ad8"
+    },
+    "custody": {
+      "full": true,
+      "pin": {
+        "bytes": 1469103,
+        "sha256": "a6e52618cca402351bb55fb2e07e77216040bda34823c1dcd9f9684f98b4caa9",
+        "gitBlob": "22ee527f404dc9d583fc0612a393b91710591ad8"
+      },
+      "records": 99,
+      "aggregateBytes": 1324061
+    },
+    "files": [
+      {
+        "path": "AI_HLY/Downstream/RuntimeCore/UI/HanlinAppleDeveloperPlaygroundView.swift",
+        "before": {
+          "bytes": 13082,
+          "sha256": "a8f5b63ed7b2bd0634a0b50489843d051e907df10f3ab1b0302f92bd504ca387",
+          "gitBlob": "cddfea8a0663c5ac6242f12702461cc3892ff0b4"
+        },
+        "after": {
+          "bytes": 13374,
+          "sha256": "2657a75b7dff8e0e91116979a14312aed13e5f5f62ddb2ecba4b5e9c42466917",
+          "gitBlob": "5e528ff1176c59524d4d981c3c6bb6879e00501a"
+        },
+        "patch": {
+          "bytes": 987,
+          "sha256": "9767c70b5cbcfa2251f266319e36e86c15e7fdb3a0469cc06258d9f50937feb7",
+          "gitBlob": "57c1a4e823b9bc6f7b7c714c2858af5be123472e"
+        },
+        "forwardExact": true,
+        "inverseExact": true
+      },
+      {
+        "path": "AI_HLY/Downstream/RuntimeCore/UI/HanlinApplePlaygroundModel.swift",
+        "before": {
+          "bytes": 25618,
+          "sha256": "df7e8b1ec17a07d1e5fb985424aaec210d7e4679e716292e059bb7e66cd322fe",
+          "gitBlob": "7f60976be4c47548448009db2a3756e6d1730976"
+        },
+        "after": {
+          "bytes": 26206,
+          "sha256": "a00662b9aff166b69d714612138b5dbc4eb69e93521edb82369255f1967922b6",
+          "gitBlob": "0a5abaee598e0b6d3b6a8140fd25a4f038f90c13"
+        },
+        "patch": {
+          "bytes": 3049,
+          "sha256": "f5821c96c2e8156ce92de66489df6b9b2795ea113f16bcf7221ecc995b90f98c",
+          "gitBlob": "ca6af690f2d5f1e747d8e72e565d82d9c7bec1eb"
+        },
+        "forwardExact": true,
+        "inverseExact": true
+      },
+      {
+        "path": "Packages/HanlinPresentationSDK/Sources/HanlinLocalization/Resources/ApplePlayground.xcstrings",
+        "before": {
+          "bytes": 45322,
+          "sha256": "3acefeb476448163e5fc2f80fcfecdcbe46799d342d6452ee7f2d6dfc19f0b06",
+          "gitBlob": "365dac9bc3299f9ba9e89d9792200388f1ef3928"
+        },
+        "after": {
+          "bytes": 45743,
+          "sha256": "816fc67cad8e2f0e737dbcd231ccffb4a6a658b6bdaba2c9971fba091bf64668",
+          "gitBlob": "ef5f70ee7ac8f297874251e4117d27e8782d04ce"
+        },
+        "patch": {
+          "bytes": 1080,
+          "sha256": "b9f786a4628a4193a8402c5a4ac67b76358037f85ab49ddba267ee11868fa15f",
+          "gitBlob": "279080dad8827af0ce879c2dbfdc1ce60d89f271"
+        },
+        "forwardExact": true,
+        "inverseExact": true
+      }
+    ],
+    "stats": {
+      "files": 3,
+      "hunks": 6,
+      "additions": 38,
+      "deletions": 3
+    },
+    "bothApplicationOrdersAndInversesExact": true,
+    "hunkBodiesUnchanged": true,
+    "declarations": {
+      "catalog": {
+        "bytes": 2815,
+        "sha256": "370f6979ca3869963ed325a58fdac6aa3c5282b654b51ed2da1f12d7bcb5ee75",
+        "gitBlob": "61b447e88cbb0d631b00ae89fcafd4c161a39eca"
+      },
+      "middle": {
+        "bytes": 9543,
+        "sha256": "00c3243ff4916d80cbd2632066a28ca681cbc42cf122700bb3566edcaffd6e2b",
+        "gitBlob": "00ba6d3715a10b29762ede0887c0200d9813e658"
+      },
+      "session": {
+        "bytes": 13848,
+        "sha256": "944ce2d704c8df5c13a08ced2e5e356563ad03f308c4fb8a1329128e216d154e",
+        "gitBlob": "feaccdbb7ab7ec54eb890924fb1469e2219fae48"
+      }
+    },
+    "trees": [
+      {
+        "key": "UI",
+        "before": "aaf45dd8950689aa0cf1a54a37b04a0ad90a7032",
+        "after": "aad12d3b921fe60ef38d175b79067ba25852635a",
+        "inverse": "aaf45dd8950689aa0cf1a54a37b04a0ad90a7032",
+        "rows": 15,
+        "changed": 2
+      },
+      {
+        "key": "RuntimeCore",
+        "before": "60d9e18044abf0f0d4950b24ea676dcdff1fccf4",
+        "after": "ebcbc260c5a97fdc2bcf818264cb41fab1bdf99f",
+        "inverse": "60d9e18044abf0f0d4950b24ea676dcdff1fccf4",
+        "rows": 13,
+        "changed": 1
+      },
+      {
+        "key": "Downstream",
+        "before": "3707623f8360d68146b6e6466f174f688cc3ab26",
+        "after": "370f286cbad780ebb626d05822652ddcdd2e4f5f",
+        "inverse": "3707623f8360d68146b6e6466f174f688cc3ab26",
+        "rows": 25,
+        "changed": 1
+      },
+      {
+        "key": "AI_HLY",
+        "before": "8bf2380abf621b7ea43703bea245f58376a80065",
+        "after": "ae0bc7660d2cdd636426cf158bfc056ee58c464c",
+        "inverse": "8bf2380abf621b7ea43703bea245f58376a80065",
+        "rows": 23,
+        "changed": 1
+      },
+      {
+        "key": "Resources",
+        "before": "b0d1e3d3cff7c35a4fa61fc07fbdf87a73d9c09c",
+        "after": "0f6d4391dcaf1e431d890297427f4dbe0a5b6aef",
+        "inverse": "b0d1e3d3cff7c35a4fa61fc07fbdf87a73d9c09c",
+        "rows": 70,
+        "changed": 1
+      },
+      {
+        "key": "Localization",
+        "before": "87dcc9f5b12f155ce2b572868ee11c01a180af88",
+        "after": "1fdcfd139c96c8218dbd50e92757375f2dc19e93",
+        "inverse": "87dcc9f5b12f155ce2b572868ee11c01a180af88",
+        "rows": 9,
+        "changed": 1
+      },
+      {
+        "key": "Sources",
+        "before": "c450e11010c00ef5a96d406a7eebbb53e9820b4e",
+        "after": "74d0f8a8d2696dc07bacd4bd80c7fec85f852410",
+        "inverse": "c450e11010c00ef5a96d406a7eebbb53e9820b4e",
+        "rows": 12,
+        "changed": 1
+      },
+      {
+        "key": "Presentation",
+        "before": "db9b932d7f495756ac62c16c5db2e57bedf613b0",
+        "after": "950a740d6cba1302fd34ede57590cf81d84c7ae6",
+        "inverse": "db9b932d7f495756ac62c16c5db2e57bedf613b0",
+        "rows": 4,
+        "changed": 1
+      },
+      {
+        "key": "Packages",
+        "before": "e4d4649c904f4110e89c565e136144796798c279",
+        "after": "ef1ad96bbbdbeaa7cc71cb6e4edbbc46bef2a3f3",
+        "inverse": "e4d4649c904f4110e89c565e136144796798c279",
+        "rows": 25,
+        "changed": 1
+      },
+      {
+        "key": "Root",
+        "before": "16a6add472d3a2ab022cfb9112d41adad2ffb51a",
+        "after": "8f48c2ad3df5009aa314bf88f90e9f295bc2e9a2",
+        "inverse": "16a6add472d3a2ab022cfb9112d41adad2ffb51a",
+        "rows": 55,
+        "changed": 2
+      }
+    ],
+    "treeHashesChecked": 31,
+    "actualParent": "c24df5c267ed3a6df66066dea500d53fd86b029f",
+    "computedRoot": "8f48c2ad3df5009aa314bf88f90e9f295bc2e9a2",
+    "W01WholePostimagesExact": true,
+    "localization": {
+      "oldKeysExact": 107,
+      "addedKeys": [
+        "playground.allImplementationStatuses"
+      ]
+    },
+    "originalPeers": [
+      {
+        "tag": "B3",
+        "pin": {
+          "bytes": 36721,
+          "sha256": "3cf95bf8e5af24277434f1b63a040f5a0ad526561e6c1369627178ac85ed8abc",
+          "gitBlob": "46eccb6899712ed39b9ef13ac9d9599f5f133e1a"
+        },
+        "records": 11,
+        "aggregateBytes": 29562,
+        "status": "SOURCE_CLEAR_EXACT_NO_CORRECTION"
+      },
+      {
+        "tag": "B13",
+        "pin": {
+          "bytes": 111278,
+          "sha256": "fa6e41ab1fcc5e2d58a5b3637df995a0b61886e24750c1ddf0269528cd1c36d4",
+          "gitBlob": "c432badfc94a1bfd0fd221f2a1e99091856e54ff"
+        },
+        "records": 15,
+        "aggregateBytes": 97013,
+        "status": "COMPLETE_SOURCE_CLEAR_PEER_NO_SOURCE_OR_RUNTIME_ACTION"
+      }
+    ],
+    "schedulingExcerptExact": true,
+    "wholeSourceEntries": 99,
+    "semanticComponentReviews": 0,
+    "compiler": 0,
+    "tests": 0,
+    "native": 0,
+    "sourceRefCalls": 0,
+    "contexts": [
+      {
+        "file": "current/HanlinAppleCodePlaygroundView.swift",
+        "pin": {
+          "bytes": 13901,
+          "sha256": "9108856fb9a5e4cc3fbd3699d02a5261a6a65ebec481950d789780f9e611651a",
+          "gitBlob": "84bdb7ffa953f5bf8348712006da6a598fed8654"
+        },
+        "wholeLeafExact": true
+      },
+      {
+        "file": "current/MiniAppsCodeEditor.swift",
+        "pin": {
+          "bytes": 17734,
+          "sha256": "4e3753c3108727857821057310c3194b4dfe4d567cc9cac7dea8cb85f9d5dd19",
+          "gitBlob": "0c0d38e422df27e9dcf486105ea4b01ea208c9ff"
+        },
+        "wholeLeafExact": true
+      },
+      {
+        "file": "current/ApplePlaygroundSupport.swift",
+        "pin": {
+          "bytes": 8143,
+          "sha256": "f2760df6459b853243320a72dc02a98baa7e38d0d48f46cc403fa1fc449bf427",
+          "gitBlob": "c721af8e3139f696e93cff73b555791735aa1b65"
+        },
+        "wholeLeafExact": true
+      },
+      {
+        "file": "current/ROOT-Package.swift",
+        "pin": {
+          "bytes": 103503,
+          "sha256": "d3d24a8f76edddd773ec4f65b81cf809e9987e3f99fa55329cd5fdc34bce0f86",
+          "gitBlob": "5862804e7e4bca21da5a91a725fc16ac9ac3ad39"
+        },
+        "wholeLeafExact": true
+      },
+      {
+        "file": "current/HanlinAgentConfigurationView.swift",
+        "pin": {
+          "bytes": 36299,
+          "sha256": "0c300e88f1c1a3ac138ce02001256c046f87c2d3714f6d5ca732d050a5510fd2",
+          "gitBlob": "627f4b51ddd62004a9869c5c8d3f91766b3b026c"
+        },
+        "wholeLeafExact": true
+      }
+    ],
+    "extraAgentsTableHash": "4ee1107b6c0ec9f8ba24e40233031fd3438fa1f1",
+    "declarationSliceDefinition": {
+      "catalog": "start through immediately before enum ApplePlaygroundRunState",
+      "middle": "enum ApplePlaygroundRunState through immediately before /// UI state for the original editor",
+      "session": "/// UI state for the original editor through EOF",
+      "note": "These independent slice boundaries include different adjacent newlines from the author's line slices. Every corresponding compared complete region is exact."
+    }
+  },
+  "findings": [
+    {
+      "topic": "Two existing state owners in the shared source file",
+      "result": "B13 changes only HanlinApplePlaygroundCatalog status state/options/filter, while B3 changes only HanlinApplePlaygroundSession caret retirement and result admission. The combined catalog equals the complete B13 catalog, the session equals the complete B3 session, and every intervening run/receipt/workspace definition equals the current base. No cross-reference or state owner was introduced."
+    },
+    {
+      "topic": "Actual mounted consumers",
+      "result": "The current DeveloperPlaygroundView initializes its existing catalog with profile and binds the new implementation-status Picker to that instance. The original CodePlaygroundView initializes its own separate session from descriptor/scope/consumer/imported source. Its existing selection, currentInspection and documentation bindings plus version/location/completion task and 300ms delay remain exact. The current Configuration mount, original shared editor and resource route remain bound to complete current tree leaves."
+    },
+    {
+      "topic": "Combined source application",
+      "result": "Both ordered patch applications and their full inverses produce the same complete Model0a5abaee598e0b6d3b6a8140fd25a4f038f90c13. The original component hunk bodies remain exact; only coordinates/indexes reflect composition. The View and localization additions are exactly B13's accepted additions. All107 old locale entries remain unchanged."
+    },
+    {
+      "topic": "Whole-file publication constraint",
+      "result": "The standalone W01 Model contents are different component-only whole postimages. Applying either as a whole-file replacement after the other would remove the first component. This composed W01 supplies the exact combined whole postimage, while every original/current standalone plan stays unchanged and unentered. A later combined source publication requires its own exact parent/owner/branch and actual readback gates; this review performs none."
+    },
+    {
+      "topic": "Preserved bounded behavior",
+      "result": "B3 still qualifies the existing version/file/cancellation tuple plus caret start, with no new request generation, same-position latest-response, A-to-B-to-A or physical provider cancellation guarantee. B13 still filters existing static implementationStatus metadata in conjunction with family/consumer/search; it neither grants capability execution nor proves runtime availability. No missing-after-refresh selection reset or destination-lifetime policy was added."
+    },
+    {
+      "topic": "Review and acceptance scope",
+      "result": "The original B3 and B13 sole-peer findings are retained and authenticated, not semantically rerun. This sole new review addresses their real composition and source preservation. There was no compiler, UI test, native provider call, branch/commit publication or Main adoption. B1/B2, Studio UUID, Team/Workflow, Browser, Memory, all other siblings and UI Lab remain outside this composition."
+    }
+  ],
+  "standalonePlans": [
+    {
+      "name": "B3-current",
+      "pin": {
+        "bytes": 8205,
+        "sha256": "1ef5646d0014ec2af8ac1035530343a65518df6aec5127e5cda4e220396c2fac",
+        "gitBlob": "ee2ca9a6072e8d3c38e075bc62a52fe5cc26b9fe"
+      },
+      "unchanged": true,
+      "sourceCalls": 0
+    },
+    {
+      "name": "B13-current",
+      "pin": {
+        "bytes": 14356,
+        "sha256": "fc9bc4ab248419daf811eb2014f08902b54d01a31dca79ddc06ce040b9b2a00a",
+        "gitBlob": "3544c0aef9b6f3f7eb6a5f03333dbb6bc36e9afb"
+      },
+      "unchanged": true,
+      "sourceCalls": 0
+    },
+    {
+      "name": "B3-original",
+      "pin": {
+        "bytes": 7306,
+        "sha256": "8a718e94fd3caaf63b4a2fa55c9341acf35fdae016fd5c202f03db537f0a353c",
+        "gitBlob": "725bd318456727e43a65cec16bfcfb01a0bc5ce3"
+      },
+      "unchanged": true,
+      "sourceCalls": 0
+    },
+    {
+      "name": "B13-original",
+      "pin": {
+        "bytes": 9938,
+        "sha256": "30dd2d9c3989ea3f95510c92df17ec00f9e166f4351507c030ffdebb4261e2d6",
+        "gitBlob": "670840bb47c07ec2dedba0f6ac8c1da57e81f0ee"
+      },
+      "unchanged": true,
+      "sourceCalls": 0
+    }
+  ],
+  "branch": null,
+  "commit": null,
+  "publicationRequests": null,
+  "counts": {
+    "newCompositionReview": 1,
+    "newComponentSemanticReviews": 0,
+    "compiler": 0,
+    "tests": 0,
+    "native": 0,
+    "host": 0,
+    "productSourceCalls": 0
+  },
+  "localHistory": [
+    "Original mechanical display included more retained findings than the output budget. Complete packet stayed held; B13 handoff verdict was subsequently selected from the same stored body, with no repeated fetch or missing-output assumption.",
+    "The first unshared evidence blob e5790bb915f5485645f4246d08102f9332a7dbc1 had an incorrectly hand-entered future author timestamp. This successor corrects the author timestamp from the live clock and adds this history only; no source/mechanical finding or verdict changed."
+  ]
+}

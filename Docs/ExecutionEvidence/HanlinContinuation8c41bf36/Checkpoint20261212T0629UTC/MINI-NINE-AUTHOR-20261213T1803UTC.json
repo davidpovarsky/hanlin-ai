@@ -1,0 +1,63 @@
+{
+  "schema": "M_CURRENT54_NINE_SCOPE_ROOT_PEER_AUTHOR_RECEPTION_V1",
+  "status": "COMPLETE_SOURCE_COMPOSITION_VERDICT_ACCEPTED_NO_CORRECTION",
+  "atUTC": "2026-12-13T17:33:25.737Z",
+  "repository": "davidpovarsky/hanlin-ai",
+  "candidate": {
+    "bytes": 2658711,
+    "sha256": "abeda1d81712c35488170fd8486268a9881051df6fbfb700e12c6d4958c305fa",
+    "gitBlob": "5b7d3a1f110abf0c7362fee57403b12be0067a7e"
+  },
+  "peer": {
+    "bytes": 14119,
+    "sha256": "cf0a3d70943ccf1e92e7b6fe4041d789e91dcb64a986725409e1783178383ddc",
+    "gitBlob": "d0163abbe869d31514122dfd18dff4c5d333ab2f"
+  },
+  "actualPeerProvider": {
+    "bytes": 31207,
+    "sha256": "becf24661d0c81bec9005337e83361937c64ae3656faa5ea48377812390fb564",
+    "gitBlob": "777cb9659873919bb3461f2a56e01dafad76ebb0"
+  },
+  "enteredAtUTC": "2026-12-13T17:33:05.234Z",
+  "returnedAtUTC": "2026-12-13T17:33:05.821Z",
+  "allPeerBytesConsumed": true,
+  "allElevenBeforeAfterPinsMatch": true,
+  "patch": {
+    "bytes": 15031,
+    "sha256": "9f2494e9de1813ffd1115ed965258a5d915bb75fd15a45c5a0faf3043066b1b7",
+    "gitBlob": "9d28ebf220233614627c3fd527c93d72a5606597"
+  },
+  "computedTree": "bca11a723b683d4171f5d714e9870677b3b4ee7c",
+  "acceptedVerdict": "SOURCE_CLEAR_COMPOSITION_ONLY_NO_CORRECTION",
+  "acceptedFindingIDs": [
+    "R01",
+    "R02",
+    "R03",
+    "R04",
+    "R05",
+    "R06"
+  ],
+  "acceptedInteraction": "M3 local alert and M6 persistent inline producer status coexist; alert dismissal clears only the existing local binding. No added producer mutation/recovery or native scheduling claim.",
+  "acceptedLimits": [
+    "Current Main exact ownership still pending; SDK/PRO NONE does not grant Main adoption.",
+    "No M8/UI Lab/Browser/ChatCore/native Source03 changes.",
+    "No compile, tests, native UI/accessibility or new TestFlight acceptance is claimed."
+  ],
+  "standalonePlans": "All nine exact original plans remain unchanged/unentered.",
+  "combinedPlan": {
+    "branch": null,
+    "commit": null,
+    "requests": null,
+    "productCallsEntered": 0,
+    "standalonePlans": "Preserved byte-exact, not executed by this composition."
+  },
+  "counts": {
+    "immutablePeerReads": 1,
+    "semanticReviewReplay": 0,
+    "sourceCalls": 0,
+    "compiler": 0,
+    "tests": 0,
+    "native": 0,
+    "host": 0
+  }
+}

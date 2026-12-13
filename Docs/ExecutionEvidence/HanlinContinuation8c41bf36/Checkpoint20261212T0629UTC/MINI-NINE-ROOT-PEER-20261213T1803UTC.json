@@ -1,0 +1,332 @@
+{
+  "schema": "ROOT_MINIAPPS_NINE_SCOPE_COMPOSITION_INTERACTION_REVIEW_V1",
+  "reviewer": "/root",
+  "author": "/root/miniapps_release",
+  "atUTC": "2026-12-13T17:31:38.219Z",
+  "status": "SOURCE_CLEAR_COMPOSITION_ONLY_NO_CORRECTION",
+  "candidate": {
+    "bytes": 2658711,
+    "sha256": "abeda1d81712c35488170fd8486268a9881051df6fbfb700e12c6d4958c305fa",
+    "gitBlob": "5b7d3a1f110abf0c7362fee57403b12be0067a7e"
+  },
+  "scope": "Only the new assembly and cross-consumer behavior. Previously accepted component semantics and fixtures are reused without replay.",
+  "findings": [
+    {
+      "id": "R01",
+      "scope": "M1/M3/M6 shared errors",
+      "finding": "The actual Provider refresh calls and throws are unchanged. M3 mounts the same NativeAppsCatalogView and manages its own catalogError/launchError; M6 reads the existing Host/platform properties. A returned refresh error after readiness can therefore produce the existing local alert plus the new persistent inline status. The captured local Binding clears only the local alert error, not the shared producer. This is compatible visible error persistence, with no new refresh, recovery, permission or write operation.",
+      "limitation": "Native alert scheduling, same-field generations and viewport are not established by source review."
+    },
+    {
+      "id": "R02",
+      "scope": "M1 management admission",
+      "finding": "The management surface retains requirePackageServices before construction. Its added read-only bootstrap-error row is in the existing list and does not bypass admission or mutate the producer; a later restoration failure can remain visible independently of the loaded catalog."
+    },
+    {
+      "id": "R03",
+      "scope": "M4/M6 launch presentation",
+      "finding": "The Hub still mounts the same catalog and existing launch session modifier. Title-only M4 changes no presentation ownership, failure-clearing function or callbacks. Inline Host/bootstrap status does not add launch or repair actions."
+    },
+    {
+      "id": "R04",
+      "scope": "M3/M4/M7 localization",
+      "finding": "Both existing MiniApps-unavailable title consumers retain their original shared key. All1,498 prior xcstrings entries remain structurally identical; only the original M7 repair-footer key is inserted. The original footer action, attempt ownership, URL result and error path are unchanged."
+    },
+    {
+      "id": "R05",
+      "scope": "Picker with M3 and M7",
+      "finding": "The actual preferences view mounted from M3 remains outside Picker's only added nonempty-catalog feedback block. Existing preference/storage/launch/filter behavior is preserved. Picker's EN/HE module resources are separate from M7's HanlinLocalization catalog; neither new key crosses a bundle."
+    },
+    {
+      "id": "R06",
+      "scope": "Studio and TextStudio",
+      "finding": "Studio's accepted instance-local selection/request/version/document checks are in a separate type and source path from the TextStudio draft/output state. The exact Root-clear M2/M5 combined postimage f4ae and its f44f peer are reused without extra changes, preserving the original draft Copy disabling and input epoch behavior."
+    }
+  ],
+  "mechanical": {
+    "schema": "ROOT_MINIAPPS_NINE_SCOPE_COMPOSITION_MECHANICAL_V1",
+    "candidate": {
+      "bytes": 2658711,
+      "sha256": "abeda1d81712c35488170fd8486268a9881051df6fbfb700e12c6d4958c305fa",
+      "gitBlob": "5b7d3a1f110abf0c7362fee57403b12be0067a7e"
+    },
+    "parent": "54e6908d845cc76d7802020319c5b4cfb4608ff1",
+    "baseTree": "6823ff42cc457cc5ea54ddc09f534205d84530e6",
+    "composedTree": "bca11a723b683d4171f5d714e9870677b3b4ee7c",
+    "fullInput": {
+      "pin": {
+        "bytes": 2658711,
+        "sha256": "abeda1d81712c35488170fd8486268a9881051df6fbfb700e12c6d4958c305fa",
+        "gitBlob": "5b7d3a1f110abf0c7362fee57403b12be0067a7e"
+      },
+      "records": 83,
+      "aggregateBytes": 2381115,
+      "full": true
+    },
+    "files": [
+      {
+        "path": "AI_HLY/Downstream/ProductSplitIntegration/HanlinMiniAppsCatalogView.swift",
+        "component": "M3",
+        "before": {
+          "bytes": 5742,
+          "sha256": "7c25aaff72cd8e26dfe6ec8ce41609b772455829004f7ef0f5c878b4807df0d3",
+          "gitBlob": "844196bce2c0fed1ea555c016d1d6b4f1408c78f"
+        },
+        "after": {
+          "bytes": 5892,
+          "sha256": "a731b70a10cca21b99ee872e2b728bbc44bb9c026fac4c59fee3300418fa20ed",
+          "gitBlob": "f7a16535174cefa00d0fb2f58e1ad7290f922e74"
+        },
+        "patch": {
+          "bytes": 1505,
+          "sha256": "445effce5b63d825808805f4f46b6a9081f45e1daa60848706c02bf90ffb3897",
+          "gitBlob": "787fa92076af23db900c84c8d3e28a5fc53cd1ae"
+        },
+        "wholeForwardInverse": true
+      },
+      {
+        "path": "AI_HLY/Downstream/ProductSplitIntegration/HanlinMiniAppsProvider.swift",
+        "component": "M1",
+        "before": {
+          "bytes": 15741,
+          "sha256": "0237d66fe0571774c865240744b90d646d2bdea23e356e4621c52376cb32bc32",
+          "gitBlob": "1a14fd6ab8d73fbf34825ee587e8e4d17a818b0c"
+        },
+        "after": {
+          "bytes": 15882,
+          "sha256": "dc9b7643eec76a7fedd1c3c490903baf3f1f21bd171cacab15057e8602c411d5",
+          "gitBlob": "9248710e42ac4d7e04f9834f0c5405b381a5f3b1"
+        },
+        "patch": {
+          "bytes": 796,
+          "sha256": "1d9920f0d4079ec06744edde7cdaf160ec2c90fb47b573f37db4ef6fd60a7f17",
+          "gitBlob": "f2d7147f8694758e72aa8eb9110df487b1ca2eb7"
+        },
+        "wholeForwardInverse": true
+      },
+      {
+        "path": "AI_HLY/Downstream/ScriptingPlatform/MiniAppImportDiagnosticsView.swift",
+        "component": "M7",
+        "before": {
+          "bytes": 8309,
+          "sha256": "c2bd26c928be0b7db199c7cc1a7d700479e4ce672ec33500b4295b7648a55744",
+          "gitBlob": "9dab301d33a82d3dba2ea9de3a0eb573d979feb2"
+        },
+        "after": {
+          "bytes": 8244,
+          "sha256": "3fcf84b3c1c6ba460561429b82b05719091a9e10e96111b251f605d58b720f2f",
+          "gitBlob": "74575331da667627bfac1eda53c122d8ee07b0a4"
+        },
+        "patch": {
+          "bytes": 1030,
+          "sha256": "d531b4f8686b17a0ee9b7bc7f5b2cadddc525e32cb15947c35a45b4812d5e11e",
+          "gitBlob": "ce4091eeeb9f9a8f5561963eb2258a39abf8c24f"
+        },
+        "wholeForwardInverse": true
+      },
+      {
+        "path": "AI_HLY/NativeAppPlatform/AppsHub/NativeAppsCatalogView.swift",
+        "component": "M6",
+        "before": {
+          "bytes": 20010,
+          "sha256": "e8325e670e4cdf88344cb3b4924c943b1e458afbdc544c8b236990822f8e1f50",
+          "gitBlob": "b39b1933ece257ccfa5531b4e0831d34488a408c"
+        },
+        "after": {
+          "bytes": 20347,
+          "sha256": "b294ff675317ac0ffd3374169b56b1b8856f3382ad957c61e771159472af6694",
+          "gitBlob": "58f8dd710ffd2670943d382e861f27cbc2a33510"
+        },
+        "patch": {
+          "bytes": 1047,
+          "sha256": "be12b0abab9dd61d8b0c210747d39b86d8f2ef9cfdc391186422794ef2973b59",
+          "gitBlob": "458454959edf02f3baaa8d9dfbe208e7fd558111"
+        },
+        "wholeForwardInverse": true
+      },
+      {
+        "path": "AI_HLY/NativeAppPlatform/AppsHub/NativeAppsHubView.swift",
+        "component": "M4",
+        "before": {
+          "bytes": 6748,
+          "sha256": "606e33b89ec2152f971410c2ad3e906996a331c68ede331a2a0c7ae1c6f6ce7b",
+          "gitBlob": "5de0fc3bd50afa550e53bfeeb853c615b4a5bd73"
+        },
+        "after": {
+          "bytes": 6752,
+          "sha256": "f53d656d6b6a6521125e17c7d9f82f87a04a1c59140364326db034969f4b928f",
+          "gitBlob": "0879c28ff9f197431d66a176a3795002e69ddc0e"
+        },
+        "patch": {
+          "bytes": 805,
+          "sha256": "eeb82cdd9d53cbcbf51972bd7b22d343e488319d0702447c7e3aeb288cc8f3d9",
+          "gitBlob": "ad17cdb60670a4742691fed95952c421f2f8c62a"
+        },
+        "wholeForwardInverse": true
+      },
+      {
+        "path": "HanlinMiniAppsApp/MiniAppsStudioProject.swift",
+        "component": "Studio",
+        "before": {
+          "bytes": 13798,
+          "sha256": "81ead559d4723e3ddd18cac7d7289ee68d4582c35c39c2ebd56d9d8977067f0a",
+          "gitBlob": "e992dcfea7f92221f3faa42141156ded59780935"
+        },
+        "after": {
+          "bytes": 14516,
+          "sha256": "dae2cd2dd6d367dcac82007982612d57b309c8df107fbe8845b56a41c4207a40",
+          "gitBlob": "d50e463363a85e37fb0e14fd8f00aec2196b6921"
+        },
+        "patch": {
+          "bytes": 2693,
+          "sha256": "0aaf5551229e56245cb6f374ebc2940661bb7e157c1ee938eef1c246e392ae17",
+          "gitBlob": "0346e2dd8cf9c4dbb804c74d9fb511fb3bc62328"
+        },
+        "wholeForwardInverse": true
+      },
+      {
+        "path": "Packages/HanlinMiniAppsBridge/Sources/HanlinMiniAppsPicker/MiniAppPicker.swift",
+        "component": "Picker",
+        "before": {
+          "bytes": 18335,
+          "sha256": "b7b54c73a4b08717123f444c73b6be6880e6342641d44ce82940098c7efd6f7b",
+          "gitBlob": "9ac28d94a97c4f460f046d7ce9eae4e755068a34"
+        },
+        "after": {
+          "bytes": 18731,
+          "sha256": "1b405a5d9f94aea04ba7a9f4f06a1f8ed510884c8a7116c4c284ff7fc62dbdc9",
+          "gitBlob": "b440a63800f5ed2255807bf8a84825b6af7be17d"
+        },
+        "patch": {
+          "bytes": 1189,
+          "sha256": "e706ce7e04634bd4a6575f9b8d7c78490106cee7e0dc4a805485c173f20cc24f",
+          "gitBlob": "a81492cd86c00554b2429a70a6a132a84642bc7b"
+        },
+        "wholeForwardInverse": true
+      },
+      {
+        "path": "Packages/HanlinMiniAppsBridge/Sources/HanlinMiniAppsPicker/Resources/en.lproj/Localizable.strings",
+        "component": "Picker",
+        "before": {
+          "bytes": 1848,
+          "sha256": "1e7e5001049acf763bb950d8c6bc7906a82300e25ded7904caaefc37c820534e",
+          "gitBlob": "04a63692ad44042db1e5341af1fc3a6ccbf9d185"
+        },
+        "after": {
+          "bytes": 1998,
+          "sha256": "ed443abd77949d1d8c04c206d6eb76b62e350d86d11dd52ad9437dadf9c0041d",
+          "gitBlob": "347e30bc670a4522987393f75bed7995cf846696"
+        },
+        "patch": {
+          "bytes": 1005,
+          "sha256": "2a29d94dc76902d5c88b37927e27e824e32924f3d5617651db98fbf48a1b36f0",
+          "gitBlob": "28ac3b3169ec937db74115043605ee37ca4d4bc3"
+        },
+        "wholeForwardInverse": true
+      },
+      {
+        "path": "Packages/HanlinMiniAppsBridge/Sources/HanlinMiniAppsPicker/Resources/he.lproj/Localizable.strings",
+        "component": "Picker",
+        "before": {
+          "bytes": 2431,
+          "sha256": "5c12392611d138854e20ca02ac56105501d583378bfad4a3de7d2c3db738d156",
+          "gitBlob": "2dd968c9fc86259f5d0ba0ab12ac5ca50c2662c6"
+        },
+        "after": {
+          "bytes": 2657,
+          "sha256": "ae04fb6b9b3354bfc3848f078fde34985eb68cc91d4f9c97f2019aaba31b67e7",
+          "gitBlob": "07481100d8ccedba4b7ccf479f56f868e1207316"
+        },
+        "patch": {
+          "bytes": 1271,
+          "sha256": "c8c7f5d0f08c3f12e658f8320e73c02f957a332b3aef2254d35b502c91d519e7",
+          "gitBlob": "654edd6f86e8c79a7ce890b58f37cd8f43a9eb25"
+        },
+        "wholeForwardInverse": true
+      },
+      {
+        "path": "Packages/HanlinPresentationSDK/Sources/HanlinLocalization/Resources/Localizable.xcstrings",
+        "component": "M7",
+        "before": {
+          "bytes": 774032,
+          "sha256": "3af89c97a2858ed6060e55c0db3d460775744a83c07e999e29304c6af1fe0931",
+          "gitBlob": "78a51c5810fa1acb83b89ba27c3f8fbdff9f683c"
+        },
+        "after": {
+          "bytes": 774962,
+          "sha256": "a909538763bbb8bb8625c0767c3e9431d20f095f1d7302b70404e916eba162f1",
+          "gitBlob": "b72a6f8e716318df8794eaf8903a3cba0f34eca6"
+        },
+        "patch": {
+          "bytes": 1606,
+          "sha256": "85001eb2b98df15f0915100ff3fe04ae3fd6f57674d9c2a13340eefc5f03f9ad",
+          "gitBlob": "68b807b66e8010111cb5361d311c1934e4adaeb4"
+        },
+        "wholeForwardInverse": true
+      },
+      {
+        "path": "Packages/HanlinTextStudioMiniApp/Sources/HanlinTextStudioMiniApp/NativeAppTextStudioViews.swift",
+        "component": "M2+M5",
+        "before": {
+          "bytes": 36963,
+          "sha256": "03c6f8009ef717263b08fa499cc245c6f8aa1bccef21e266e7219620827d3e5f",
+          "gitBlob": "24b87eb9761bd8aed65007d999834c9b79dcc33d"
+        },
+        "after": {
+          "bytes": 36992,
+          "sha256": "8f19a7b3ccbb620162c1ca95ef8bde72b479ecc3757a57c04147404f1cd7e01f",
+          "gitBlob": "f4ae022cc4e571e8fc1fa8c7cbdd2cc08e038944"
+        },
+        "patch": {
+          "bytes": 2084,
+          "sha256": "13b1e5bd35cc38e589db87e02a6193e49ae522f2ec83b13f226d2cadc83f940f",
+          "gitBlob": "63a844d081e37e9144e6f33431a2256c2995af53"
+        },
+        "wholeForwardInverse": true
+      }
+    ],
+    "changes": {
+      "hunks": 16,
+      "additions": 76,
+      "deletions": 16
+    },
+    "treeHashes": 69,
+    "currentConnectedTrees": 25,
+    "composedTrees": 22,
+    "exactInverseTrees": 22,
+    "allUnrelatedRowsPreserved": true,
+    "exactOperativeSlices": 12,
+    "oldLocaleValuesExact": 1498,
+    "newLocaleKeys": 1,
+    "reusedM2M5Peer": {
+      "bytes": 4745,
+      "sha256": "72ef321022cff605ef1b05037c89a1efd837587e7e8ed35c28f2fcd621e1001c",
+      "gitBlob": "f44f656f7f066bd7c7b719a18797c3a23e35423c"
+    },
+    "compiler": 0,
+    "tests": 0,
+    "native": 0,
+    "productSourceCalls": 0
+  },
+  "actualMetadata": {
+    "commit": "54e6908d845cc76d7802020319c5b4cfb4608ff1",
+    "tree": "6823ff42cc457cc5ea54ddc09f534205d84530e6",
+    "parents": [
+      "c24df5c267ed3a6df66066dea500d53fd86b029f"
+    ],
+    "completeRootRows": 55,
+    "exactCurrentRootRows": true
+  },
+  "plan": {
+    "branch": null,
+    "commit": null,
+    "requests": null,
+    "productCallsEntered": 0,
+    "standalonePlans": "Preserved byte-exact, not executed by this composition."
+  },
+  "limits": [
+    "Current Main exact ownership still pending; SDK/PRO NONE does not grant Main adoption.",
+    "No M8/UI Lab/Browser/ChatCore/native Source03 changes.",
+    "No compile, tests, native UI/accessibility or new TestFlight acceptance is claimed."
+  ]
+}
