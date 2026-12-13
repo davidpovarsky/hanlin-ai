@@ -734,7 +734,7 @@ public actor HanlinAISDKAgentEngine {
                                 guard finalVisibleCharacters > 0 || hasSuccessfulToolAction || hasStructuredContent || hasDeniedToolAction else {
                                     throw HanlinAISDKError.incompleteProviderResponse(reason: rawReason ?? reason.rawValue)
                                 }
-                                if observesAcquisition { _ = try await result.waitForFinish() }
+                                _ = try await result.waitForFinish()
                                 continuation.yield(.finished(
                                     reason: rawReason ?? reason.rawValue,
                                     usage: Self.usage(from: accumulatedUsage)

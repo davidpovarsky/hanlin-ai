@@ -163,6 +163,72 @@ struct HanlinNonEmptyTerminalErrorTests {
         })
     }
 
+    @Test(arguments: [
+        "exhausted/plain", "exhausted/observed",
+        "stop/plain", "stop/observed", "length/plain", "length/observed"
+    ])
+    func engineFinalValidationDoesNotDependOnAcquisitionObservation(_ scenario: String) async throws {
+        let exhausted = scenario.hasPrefix("exhausted/")
+        let expectedText = "Original final text שלום🙂 e\u{301}\r\n"
+        let expectedReasoning = "Original reasoning"
+        let reason: LanguageModelV3FinishReason.Unified =
+            scenario.hasPrefix("length/") ? .length : .stop
+        var parts: [LanguageModelV3StreamPart] = [
+            .streamStart(warnings: []),
+            .reasoningStart(id: "reasoning", providerMetadata: nil),
+            .reasoningDelta(id: "reasoning", delta: expectedReasoning, providerMetadata: nil),
+            .reasoningEnd(id: "reasoning", providerMetadata: nil),
+            .textStart(id: "visible", providerMetadata: nil),
+            .textDelta(id: "visible", delta: expectedText, providerMetadata: nil),
+            .textEnd(id: "visible", providerMetadata: nil)
+        ]
+        if !exhausted { parts.append(Self.finish(reason)) }
+        let fixture = ModelFixture(responses: [parts, Self.unexpectedRetry])
+        let configuration = HanlinChatModelConfiguration(
+            modelID: "original-model", company: "COMPATIBLE", apiType: "OpenAI",
+            endpoint: URL(string: "https://terminal.invalid/v1")!, apiKey: "")
+        let engine = HanlinAISDKAgentEngine(
+            configuration: configuration, model: .v3(Model(fixture: fixture)))
+        let observer: HanlinAISDKModelAttemptObserver?
+        if scenario.hasSuffix("/observed") { observer = { _ in } }
+        else { observer = nil }
+        let stream = try await engine.stream(
+            messages: [.init(role: .user, text: "Original completion boundary")],
+            baseSystemPrompt: nil, tools: [], onModelAttempt: observer,
+            prepareStep: { (_: Int) in .init(activeToolAliases: []) })
+        var text = ""
+        var reasoning = ""
+        var finishReasons: [String] = []
+        var finishedSteps = 0
+        var cancelled = false
+        var terminalError: (any Error)?
+        do {
+            for try await event in stream {
+                switch event {
+                case .textDelta(let value): text += value
+                case .reasoningDelta(let value): reasoning += value
+                case .stepFinished: finishedSteps += 1
+                case .finished(let reason, _): finishReasons.append(reason)
+                case .cancelled: cancelled = true
+                default: break
+                }
+            }
+        } catch { terminalError = error }
+        #expect(Array(text.utf8) == Array(expectedText.utf8))
+        #expect(Array(reasoning.utf8) == Array(expectedReasoning.utf8))
+        #expect(!cancelled)
+        #expect(await fixture.callCount == 1)
+        if exhausted {
+            #expect(terminalError is NoOutputGeneratedError)
+            #expect(finishReasons.isEmpty)
+            #expect(finishedSteps == 0)
+        } else {
+            #expect(terminalError == nil)
+            #expect(finishReasons == [reason.rawValue])
+            #expect(finishedSteps == 1)
+        }
+    }
+
     private static var unexpectedRetry: [LanguageModelV3StreamPart] {
         [.textDelta(id: "retry", delta: "MUST NOT RESTART", providerMetadata: nil), finish(.stop)]
     }
