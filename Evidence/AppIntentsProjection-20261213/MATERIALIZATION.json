@@ -1,0 +1,183 @@
+{
+  "admission": {
+    "forecastNEWBytes": 16777216,
+    "forecastRAMBytes": 134217728,
+    "freeBytes": 40770080768,
+    "hardQuota": false,
+    "memoryAvailableBytes": 11928584192
+  },
+  "at": "2026-12-13T06:30:49.578517+00:00",
+  "checkoutOrIndexClaim": false,
+  "commit": "b998238509685b4f93a49596b973ed67f0cdf29b",
+  "files": [
+    {
+      "actual": {
+        "allocatedBytes": 12288,
+        "bytes": 10535,
+        "ctime_ns": 1797143449999599887,
+        "dev": 2049,
+        "gid": 1003,
+        "git": "1782c5ab16191537e5692bf27b64ffcffee1a6a8",
+        "inode": 4231080,
+        "mode": "0o600",
+        "mtime_ns": 1797143449999599887,
+        "sha256": "17cf42a29e46d506e9f40ddbf9ec33eb8ebd1681f6810fd9b623f750989fef7b",
+        "uid": 999
+      },
+      "expectedGitMode": "100644",
+      "fetch": {
+        "argv": [
+          "/usr/bin/gh",
+          "api",
+          "repos/davidpovarsky/hanlin-ai/git/blobs/1782c5ab16191537e5692bf27b64ffcffee1a6a8"
+        ],
+        "elapsedSeconds": 0.424157011002535,
+        "finished": "2026-12-13T06:30:50.002685+00:00",
+        "returncode": 0,
+        "started": "2026-12-13T06:30:49.578551+00:00",
+        "stderrBytes": 0,
+        "stdoutBytes": 14808
+      },
+      "path": "Scripts/SDK/generate_app_intents_resources.py",
+      "role": "original producer"
+    },
+    {
+      "actual": {
+        "allocatedBytes": 802816,
+        "bytes": 799325,
+        "ctime_ns": 1797143450693631829,
+        "dev": 2049,
+        "gid": 1003,
+        "git": "9de4adaf7d5559f797c45a19eb2451c3cf2f5597",
+        "inode": 4483642,
+        "mode": "0o600",
+        "mtime_ns": 1797143450693631829,
+        "sha256": "dbdf09e8596891e9a0c23ca92eb4505bad186c1e4ff21f3d365e0a672df83709",
+        "uid": 999
+      },
+      "expectedGitMode": "100644",
+      "fetch": {
+        "argv": [
+          "/usr/bin/gh",
+          "api",
+          "repos/davidpovarsky/hanlin-ai/git/blobs/9de4adaf7d5559f797c45a19eb2451c3cf2f5597"
+        ],
+        "elapsedSeconds": 0.7054963140035397,
+        "finished": "2026-12-13T06:30:50.708197+00:00",
+        "returncode": 0,
+        "started": "2026-12-13T06:30:50.002727+00:00",
+        "stderrBytes": 0,
+        "stdoutBytes": 1101585
+      },
+      "path": "Packages/HanlinPresentationSDK/Sources/HanlinLocalization/Resources/Localizable.xcstrings",
+      "role": "canonical catalog input"
+    },
+    {
+      "actual": {
+        "allocatedBytes": 8192,
+        "bytes": 5565,
+        "ctime_ns": 1797143451223512347,
+        "dev": 2049,
+        "gid": 1003,
+        "git": "65456fe83ed004674507fda5387635e9cdd264d9",
+        "inode": 4483766,
+        "mode": "0o600",
+        "mtime_ns": 1797143451223512347,
+        "sha256": "814e75f97254f27e0b1d0b5f16d39e8a09a5b642dbd83b5fbbe6ff8978e995f0",
+        "uid": 999
+      },
+      "expectedGitMode": "100644",
+      "fetch": {
+        "argv": [
+          "/usr/bin/gh",
+          "api",
+          "repos/davidpovarsky/hanlin-ai/git/blobs/65456fe83ed004674507fda5387635e9cdd264d9"
+        ],
+        "elapsedSeconds": 0.5190376480022678,
+        "finished": "2026-12-13T06:30:51.227261+00:00",
+        "returncode": 0,
+        "started": "2026-12-13T06:30:50.708244+00:00",
+        "stderrBytes": 0,
+        "stdoutBytes": 7957
+      },
+      "path": "AI_HLY/Downstream/SystemIntegrations/ChavrusaSystemIntegrations.swift",
+      "role": "original shortcut declaration input"
+    },
+    {
+      "actual": {
+        "allocatedBytes": 4096,
+        "bytes": 2548,
+        "ctime_ns": 1797143451861400805,
+        "dev": 2049,
+        "gid": 1003,
+        "git": "60534af2366820d04daed2da519f5817274a570d",
+        "inode": 4486820,
+        "mode": "0o600",
+        "mtime_ns": 1797143451861400805,
+        "sha256": "322b51aeded35c63b248a8e981eb18a47d66dff4c6ddc65ff1a8519f18866365",
+        "uid": 999
+      },
+      "expectedGitMode": "100644",
+      "fetch": {
+        "argv": [
+          "/usr/bin/gh",
+          "api",
+          "repos/davidpovarsky/hanlin-ai/git/blobs/60534af2366820d04daed2da519f5817274a570d"
+        ],
+        "elapsedSeconds": 0.6378164130001096,
+        "finished": "2026-12-13T06:30:51.865094+00:00",
+        "returncode": 0,
+        "started": "2026-12-13T06:30:51.227295+00:00",
+        "stderrBytes": 0,
+        "stdoutBytes": 3803
+      },
+      "path": "AI_HLY/AI_HLY.swift",
+      "role": "host input and output preimage"
+    },
+    {
+      "actual": {
+        "allocatedBytes": 73728,
+        "bytes": 71399,
+        "ctime_ns": 1797143452439738071,
+        "dev": 2049,
+        "gid": 1003,
+        "git": "0dc274f4eb4002eed5ed0642519ac70c644bf8e5",
+        "inode": 4501986,
+        "mode": "0o600",
+        "mtime_ns": 1797143452439738071,
+        "sha256": "09bc664ba475571e924cf3bea3e376733a5e5409ead0579fd2b6f3fcab69f3c9",
+        "uid": 999
+      },
+      "expectedGitMode": "100644",
+      "fetch": {
+        "argv": [
+          "/usr/bin/gh",
+          "api",
+          "repos/davidpovarsky/hanlin-ai/git/blobs/0dc274f4eb4002eed5ed0642519ac70c644bf8e5"
+        ],
+        "elapsedSeconds": 0.579469025004073,
+        "finished": "2026-12-13T06:30:52.444578+00:00",
+        "returncode": 0,
+        "started": "2026-12-13T06:30:51.865125+00:00",
+        "stderrBytes": 0,
+        "stdoutBytes": 98664
+      },
+      "path": "Packages/HanlinWidgetSDK/HostResources/HanlinAppIntents.xcstrings",
+      "role": "existing projection output preimage"
+    }
+  ],
+  "finished": "2026-12-13T06:30:52.449067+00:00",
+  "gid": 991,
+  "groups": [
+    991,
+    1003
+  ],
+  "ownedAllocatedBytes": 2195456,
+  "producerExecuted": false,
+  "schema": "original-appintents-five-file-materialization.v1",
+  "sourceFileCount": 5,
+  "sourceRoot": "/mnt/development/projects/worktrees/hanlin-appintents-original65-uid999-3be487f3-01/source",
+  "status": "MATERIALIZED_ORIGINAL_PRODUCER_NOT_RUN",
+  "tree": "2de9f696c1464bb66aed94336d512c06aef930f3",
+  "uid": 999
+}
