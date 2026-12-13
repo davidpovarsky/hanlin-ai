@@ -1,0 +1,50 @@
+{
+  "upstream": "OpenMinis/ish-arm64@0fd17a135e78b7a0cf08a4f5831217bbb76ed22f",
+  "proposedHanlinRoot": "docs/runtime/linux/ish-cli-exit-status-20261213",
+  "files": [
+    {
+      "path": "README.md",
+      "bytes": 8021,
+      "sha256": "41abbcd3f66ea07f55321f08dc6b2859ce13f604b0124aec0f4763d041de2ef4",
+      "gitBlob": "0fcf538a82a93ba06e952730c2b292bdc090fe85"
+    },
+    {
+      "path": "ish-cli-exit-status.patch",
+      "bytes": 1998,
+      "sha256": "92b83289d8aa07cf7208e550ef647633a6224bb8a872df27b4f4708fbe4254c0",
+      "gitBlob": "95b76a8ce7bfcb0d88b0a0326871534511f585ea"
+    },
+    {
+      "path": "verify_halt_exit.py",
+      "bytes": 15096,
+      "sha256": "4d53ac23c37871faf334030bd460204dcdda93d7a55e033c5c3772527c7533d5",
+      "gitBlob": "c703b4b74aa768866edd6b130a87ad5b394965e9"
+    },
+    {
+      "path": "source-origin.json",
+      "bytes": 2301,
+      "sha256": "703edd3027047d359104dede631ab32e8914c4edae925a24a03be5244af43313",
+      "gitBlob": "b1d7777c94c9330668bf4064ce3f17197e1319a0"
+    },
+    {
+      "path": "source-review.json",
+      "bytes": 4799,
+      "sha256": "4610e0c005a19b5a153e0e3dc578da928487c0f9a1d6d75e5a19df0f91f85873",
+      "gitBlob": "25c4f9aca630f830acb81f96f97d4fad07ce85f2"
+    },
+    {
+      "path": "regression-r1/result.json",
+      "bytes": 28811,
+      "sha256": "498e7b35a33824cd4cb0ef198fb0c899562022d6235f7a0477ab6f9593f46223",
+      "gitBlob": "05f25eeca3c16e17a550571a59acab22124f2f07"
+    },
+    {
+      "path": "receipts/pinned-complete-caller-grep.provider.json",
+      "bytes": 4165,
+      "sha256": "7846b7cf3aec8185fa11517a5b46d8f0accb3e25212390900622dd6fd55728b7",
+      "gitBlob": "2b878ca4d22cb3c37f22beca2edbe72a85e3da0f"
+    }
+  ],
+  "nativeAcceptance": "NOT_RUN",
+  "publicationOwner": "Matan root; no publication by Nevo"
+}
