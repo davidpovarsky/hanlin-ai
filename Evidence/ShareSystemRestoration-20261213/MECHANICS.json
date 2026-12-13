@@ -1,0 +1,597 @@
+{
+  "schema": "hanlin-original-share-system-restoration-mechanics.v1",
+  "repository": "davidpovarsky/hanlin-ai",
+  "receivingCommit": "818c4ed62740e68416e4a992baab4ba08c984cdc",
+  "donorCommit": "84a6273d42513e5bc43b9ca4d9c8a04bebafc5d1",
+  "scope": "Seven receiving-absent files; five original blobs exact, two bounded original adaptations. Diff is relative to the authentic donor; receiving creation/deletion is bound by the separate complete tree plan.",
+  "rows": [
+    {
+      "path": "Packages/HanlinAppExtensionsSDK/Tests/HanlinMiniAppShareUITests/SystemFixtures/HanlinSystemShareLab.swift",
+      "mode": "100644",
+      "receivingPreimage": null,
+      "donorCommit": "84a6273d42513e5bc43b9ca4d9c8a04bebafc5d1",
+      "donor": {
+        "git": "2c122ac586a42703b5a9ef134e4d1b62a809263b",
+        "bytes": 20612,
+        "sha256": "49b3eefad98e2a08c5a5eec90e88884ec322a3dba0532a7c96c4058486d11ff5"
+      },
+      "postimage": {
+        "git": "2c122ac586a42703b5a9ef134e4d1b62a809263b",
+        "bytes": 20612,
+        "sha256": "49b3eefad98e2a08c5a5eec90e88884ec322a3dba0532a7c96c4058486d11ff5"
+      },
+      "role": "EXACT_ORIGINAL_RESTORATION",
+      "inverseAtReceiving": "Remove only this newly added file after verifying its complete postimage."
+    },
+    {
+      "path": "Packages/HanlinAppExtensionsSDK/Tests/HanlinMiniAppShareUITests/SystemFixtures/HanlinMiniAppsQA/HanlinSystemShareViewController.swift",
+      "mode": "100644",
+      "receivingPreimage": null,
+      "donorCommit": "84a6273d42513e5bc43b9ca4d9c8a04bebafc5d1",
+      "donor": {
+        "git": "f803669558956cdb7a5e4acc1fab4d1c27cb1e91",
+        "bytes": 7403,
+        "sha256": "6d586d003330e0fb3101596765e0c52011916126f33e679038d31add0813106b"
+      },
+      "postimage": {
+        "git": "f803669558956cdb7a5e4acc1fab4d1c27cb1e91",
+        "bytes": 7403,
+        "sha256": "6d586d003330e0fb3101596765e0c52011916126f33e679038d31add0813106b"
+      },
+      "role": "EXACT_ORIGINAL_RESTORATION",
+      "inverseAtReceiving": "Remove only this newly added file after verifying its complete postimage."
+    },
+    {
+      "path": "Packages/HanlinAppExtensionsSDK/Tests/HanlinMiniAppShareUITests/SystemFixtures/HanlinMiniAppsQA/Info.plist",
+      "mode": "100644",
+      "receivingPreimage": null,
+      "donorCommit": "84a6273d42513e5bc43b9ca4d9c8a04bebafc5d1",
+      "donor": {
+        "git": "670a5714ca21df86605001138f080272e9b1cf51",
+        "bytes": 1540,
+        "sha256": "93c710f586418b1ac0b08fa53a9efa4b7fa71b7e340231b1642b2ae6f209625c"
+      },
+      "postimage": {
+        "git": "670a5714ca21df86605001138f080272e9b1cf51",
+        "bytes": 1540,
+        "sha256": "93c710f586418b1ac0b08fa53a9efa4b7fa71b7e340231b1642b2ae6f209625c"
+      },
+      "role": "EXACT_ORIGINAL_RESTORATION",
+      "inverseAtReceiving": "Remove only this newly added file after verifying its complete postimage."
+    },
+    {
+      "path": "Packages/HanlinAppExtensionsSDK/Tests/HanlinMiniAppShareUITests/SystemFixtures/HanlinShareSystemTests/HanlinShareSystemTests.swift",
+      "mode": "100644",
+      "receivingPreimage": null,
+      "donorCommit": "84a6273d42513e5bc43b9ca4d9c8a04bebafc5d1",
+      "donor": {
+        "git": "1f0cf3e0a0eba834652b1af1ddf745c07d106756",
+        "bytes": 20009,
+        "sha256": "0cb68d313705c8d4adb2889553576abddd61a950537d02b3e478e1644438a633"
+      },
+      "postimage": {
+        "git": "1f0cf3e0a0eba834652b1af1ddf745c07d106756",
+        "bytes": 20009,
+        "sha256": "0cb68d313705c8d4adb2889553576abddd61a950537d02b3e478e1644438a633"
+      },
+      "role": "EXACT_ORIGINAL_RESTORATION",
+      "inverseAtReceiving": "Remove only this newly added file after verifying its complete postimage."
+    },
+    {
+      "path": "Packages/HanlinAppExtensionsSDK/Tests/HanlinMiniAppShareUITests/SystemFixtures/prepare_actions_lab.py",
+      "mode": "100644",
+      "receivingPreimage": null,
+      "donorCommit": "84a6273d42513e5bc43b9ca4d9c8a04bebafc5d1",
+      "donor": {
+        "git": "88b0af44114601c62ac2aec5dad2a3f11ca79df1",
+        "bytes": 18098,
+        "sha256": "53d9d1540a233ec8bc010a909053bad90026f19e9ce5821c0e4fbef7a6d3fde3"
+      },
+      "postimage": {
+        "git": "16589f24b93299aef29c693d0ccc1cbe65d60118",
+        "bytes": 18393,
+        "sha256": "5907e484b1cae044ca5b626e45295b04d86504c2d58fb91e483134b559e3f740"
+      },
+      "role": "ORIGINAL_WITH_EXACT_SDK4CF_ADAPTATION",
+      "inverseAtReceiving": "Remove only this newly added file after verifying its complete postimage."
+    },
+    {
+      "path": "Packages/HanlinAppExtensionsSDK/Tests/HanlinMiniAppShareUITests/SystemFixtures/README.md",
+      "mode": "100644",
+      "receivingPreimage": null,
+      "donorCommit": "84a6273d42513e5bc43b9ca4d9c8a04bebafc5d1",
+      "donor": {
+        "git": "664f973b93bd1f446b485c0460db9c59526799da",
+        "bytes": 12225,
+        "sha256": "26f12621153587500343d3b568ef1926dd67ba0ba6b52e31458e632423b35185"
+      },
+      "postimage": {
+        "git": "664f973b93bd1f446b485c0460db9c59526799da",
+        "bytes": 12225,
+        "sha256": "26f12621153587500343d3b568ef1926dd67ba0ba6b52e31458e632423b35185"
+      },
+      "role": "EXACT_ORIGINAL_RESTORATION",
+      "inverseAtReceiving": "Remove only this newly added file after verifying its complete postimage."
+    },
+    {
+      "path": "Scripts/SDK/tests/test_miniapp_share_adapter.py",
+      "mode": "100644",
+      "receivingPreimage": null,
+      "donorCommit": "84a6273d42513e5bc43b9ca4d9c8a04bebafc5d1",
+      "donor": {
+        "git": "8f01057f215581345df792e5f2ca1ae2bfe56e16",
+        "bytes": 68217,
+        "sha256": "5813dd6577670a56d30d9451135a7926a723828b7b45d48092ce7f6c62905bc9"
+      },
+      "postimage": {
+        "git": "49154d2caeb9a4288d3cdfbb6f860deb6ab45320",
+        "bytes": 79743,
+        "sha256": "b761ad862d1e935aa18b0d04b9d5251e31f8de4a006f894c64bdb8a86696c0f5"
+      },
+      "role": "ORIGINAL_WITH_EXACT_SDK4CF_ADAPTATION",
+      "inverseAtReceiving": "Remove only this newly added file after verifying its complete postimage."
+    }
+  ],
+  "transformations": [
+    {
+      "path": "Packages/HanlinAppExtensionsSDK/Tests/HanlinMiniAppShareUITests/SystemFixtures/prepare_actions_lab.py",
+      "base": {
+        "git": "88b0af44114601c62ac2aec5dad2a3f11ca79df1",
+        "bytes": 18098,
+        "sha256": "53d9d1540a233ec8bc010a909053bad90026f19e9ce5821c0e4fbef7a6d3fde3"
+      },
+      "target": {
+        "git": "16589f24b93299aef29c693d0ccc1cbe65d60118",
+        "bytes": 18393,
+        "sha256": "5907e484b1cae044ca5b626e45295b04d86504c2d58fb91e483134b559e3f740"
+      },
+      "sequentialGroups": [
+        {
+          "index": 1,
+          "label": "Add exact complete current SDK4cf profile",
+          "charOffset": 2377,
+          "byteOffset": 2377,
+          "before": "SDK12_QA_BINDING = {\n",
+          "after": "# Exact product4cf preparation profile; its app and QA binding remain SDK16.\nSDK4CF_INPUTS = {\n    **SDK16_INPUTS,\n    \"HostIntegration/install.py\": \"216574cc16d5be613a5c68bb843fcd29a297a9315d3b28aba43bfc592e4b536d\",\n}\nSDK12_QA_BINDING = {\n",
+          "beforeFragment": {
+            "git": "e48b84eae90225ab73cfaf453dc438af0f2a9479",
+            "bytes": 21,
+            "sha256": "28bcc43d9443795407800edf3c246d03abf0d10dc2d4a30e799226f41fc06852"
+          },
+          "afterFragment": {
+            "git": "1e21038ba919cfc4ccd553a50dc5c543d4b803b7",
+            "bytes": 240,
+            "sha256": "32c7c4a96e6405b10b1f07bc8f529f97aad9ef8debf87db2f866eb616dc5ff03"
+          },
+          "beforeWhole": {
+            "git": "88b0af44114601c62ac2aec5dad2a3f11ca79df1",
+            "bytes": 18098,
+            "sha256": "53d9d1540a233ec8bc010a909053bad90026f19e9ce5821c0e4fbef7a6d3fde3"
+          },
+          "afterWhole": {
+            "git": "b5c507f5b46d18184d6ca73a37f13ca74e4da16e",
+            "bytes": 18317,
+            "sha256": "6ae8eb523a38e6c7e8a3643e2e62d8a717503fc5bd1be19646af3a22a43b3e0c"
+          }
+        },
+        {
+          "index": 2,
+          "label": "Retain all four original profiles and add one complete profile",
+          "charOffset": 3222,
+          "byteOffset": 3222,
+          "before": "    SDK12_INPUTS,\n    SDK16_INPUTS,\n)\n",
+          "after": "    SDK12_INPUTS,\n    SDK16_INPUTS,\n    SDK4CF_INPUTS,\n)\n",
+          "beforeFragment": {
+            "git": "273a72334874c3836969a10f261193cb0a186325",
+            "bytes": 38,
+            "sha256": "3c67640d7b45a00e4d533ea205407d5bcd75ffe6f7644f34a2c147a3c230cd69"
+          },
+          "afterFragment": {
+            "git": "37b9266a6cd5d6c57f60103ce72c4a27ad4ac2f4",
+            "bytes": 57,
+            "sha256": "bf25edd23e98c3407a2d69bbed99ed0445183b8bd2b12d678a908b8be35a6d9e"
+          },
+          "beforeWhole": {
+            "git": "b5c507f5b46d18184d6ca73a37f13ca74e4da16e",
+            "bytes": 18317,
+            "sha256": "6ae8eb523a38e6c7e8a3643e2e62d8a717503fc5bd1be19646af3a22a43b3e0c"
+          },
+          "afterWhole": {
+            "git": "879cafabd67617d03eb5859b5a136a0b53c8a9df",
+            "bytes": 18336,
+            "sha256": "37e9337a3de8ad09ce29aaf6644f917f00b210c02efdc0286ee5f51cab3820c5"
+          }
+        },
+        {
+          "index": 3,
+          "label": "Use original SDK16 app/QA branch for either exact complete profile",
+          "charOffset": 8723,
+          "byteOffset": 8723,
+          "before": "    sdk16 = all(\n        sdk_inputs.get(relative, {}).get(\"sha256\") == expected\n        for relative, expected in SDK16_INPUTS.items()\n    )\n",
+          "after": "    sdk16 = any(\n        all(sdk_inputs.get(relative, {}).get(\"sha256\") == expected\n            for relative, expected in profile.items())\n        for profile in (SDK16_INPUTS, SDK4CF_INPUTS)\n    )\n",
+          "beforeFragment": {
+            "git": "85ce5484105cb6c426852850f134b219750ae20a",
+            "bytes": 141,
+            "sha256": "d0fb9582e6d3929584a671914136838b922d43f6487bedc50823e88acaa8895b"
+          },
+          "afterFragment": {
+            "git": "ec8eb7d365f86ab340ea196aeab43f06b98c138a",
+            "bytes": 198,
+            "sha256": "b24027f1bf67683d8d08b6c4fec74f23fe8c8eae3d67ce8eda569d2067c8f9d1"
+          },
+          "beforeWhole": {
+            "git": "879cafabd67617d03eb5859b5a136a0b53c8a9df",
+            "bytes": 18336,
+            "sha256": "37e9337a3de8ad09ce29aaf6644f917f00b210c02efdc0286ee5f51cab3820c5"
+          },
+          "afterWhole": {
+            "git": "16589f24b93299aef29c693d0ccc1cbe65d60118",
+            "bytes": 18393,
+            "sha256": "5907e484b1cae044ca5b626e45295b04d86504c2d58fb91e483134b559e3f740"
+          }
+        }
+      ],
+      "strictHunks": [
+        {
+          "oldStart": 47,
+          "oldCount": 6,
+          "newStart": 47,
+          "newCount": 11,
+          "lines": [
+            "     **SDK12_INPUTS,",
+            "     \"Examples/ActionsLab/Sources/ActionsLabApp.swift\": \"2a28c5bfb1014d90992b4cad67e9c5c313c340b7bd7ce39cef33cbe61dafe4f8\",",
+            " }",
+            "+# Exact product4cf preparation profile; its app and QA binding remain SDK16.",
+            "+SDK4CF_INPUTS = {",
+            "+    **SDK16_INPUTS,",
+            "+    \"HostIntegration/install.py\": \"216574cc16d5be613a5c68bb843fcd29a297a9315d3b28aba43bfc592e4b536d\",",
+            "+}",
+            " SDK12_QA_BINDING = {",
+            "     \"appBundleIdentifier\": \"il.itorah.shortcuts.qa.sdkpr5.s3be487f3\",",
+            "     \"appGroupIdentifier\": \"group.il.itorah.shortcuts.qa.sdkpr5.s3be487f3\","
+          ]
+        },
+        {
+          "oldStart": 62,
+          "oldCount": 6,
+          "newStart": 67,
+          "newCount": 7,
+          "lines": [
+            "     },",
+            "     SDK12_INPUTS,",
+            "     SDK16_INPUTS,",
+            "+    SDK4CF_INPUTS,",
+            " )",
+            " FIXTURE_INPUTS = {",
+            "     \"HanlinSystemShareLab.swift\": \"49b3eefad98e2a08c5a5eec90e88884ec322a3dba0532a7c96c4058486d11ff5\","
+          ]
+        },
+        {
+          "oldStart": 170,
+          "oldCount": 9,
+          "newStart": 176,
+          "newCount": 10,
+          "lines": [
+            "             raise ValueError(\"Unsupported or missing canonical fixture: \" + relative)",
+            " ",
+            "     fixture = hanlin_root / FIXTURE",
+            "-    sdk16 = all(",
+            "-        sdk_inputs.get(relative, {}).get(\"sha256\") == expected",
+            "-        for relative, expected in SDK16_INPUTS.items()",
+            "+    sdk16 = any(",
+            "+        all(sdk_inputs.get(relative, {}).get(\"sha256\") == expected",
+            "+            for relative, expected in profile.items())",
+            "+        for profile in (SDK16_INPUTS, SDK4CF_INPUTS)",
+            "     )",
+            "     app = (lab / \"Sources/ActionsLabApp.swift\").read_bytes()",
+            "     for offset, insertion in reversed(SDK16_APP_INSERTIONS if sdk16 else APP_INSERTIONS):"
+          ]
+        }
+      ],
+      "wholeForwardAndReverseExact": true,
+      "strictForwardAndReverseExact": true
+    },
+    {
+      "path": "Scripts/SDK/tests/test_miniapp_share_adapter.py",
+      "base": {
+        "git": "8f01057f215581345df792e5f2ca1ae2bfe56e16",
+        "bytes": 68217,
+        "sha256": "5813dd6577670a56d30d9451135a7926a723828b7b45d48092ce7f6c62905bc9"
+      },
+      "target": {
+        "git": "49154d2caeb9a4288d3cdfbb6f860deb6ab45320",
+        "bytes": 79743,
+        "sha256": "b761ad862d1e935aa18b0d04b9d5251e31f8de4a006f894c64bdb8a86696c0f5"
+      },
+      "sequentialGroups": [
+        {
+          "index": 1,
+          "label": "Add complete current SDK4cf data fixtures",
+          "charOffset": 32060,
+          "byteOffset": 32060,
+          "before": "class OptionalSystemSharePreparationTests(unittest.TestCase):",
+          "after": "# Exact SDK4cf input bodies. Five are unchanged SDK12 fixtures; the original\n# installer and app below are copied complete from product4cf, never executed here.\nSDK4CF_PREPARATION_FIXTURE = {\n    **SDK12_PREPARATION_FIXTURE,\n    \"HostIntegration/install.py\": r'''#!/usr/bin/env python3\n\"\"\"Install host-local App Intents metadata; original Bridge-only behavior is the default.\"\"\"\nimport argparse\nfrom pathlib import Path\nROOT=Path(__file__).resolve().parent\nMODULES={\"bridge\":\"HostBindings.swift\",\"pickers\":\"Pickers.swift\",\"data\":\"NativeData.swift\",\n         \"devices\":\"Devices.swift\",\"snippets\":\"Snippets.swift\",\"compose\":\"Compose.swift\",\n         \"spotlight\":\"Spotlight.swift\",\"diagnostics\":\"Diagnostics.swift\"}\ndef refuse_symlinks(path):\n    # Inspect the path as supplied, before mkdir or any binding write. Resolving\n    # it first would conceal an alias, including one followed by \"..\".\n    absolute = path.absolute()\n    for component in reversed((absolute, *absolute.parents)):\n        if component.is_symlink():\n            raise SystemExit(\"Refusing a symlink in the host destination: \"\n                             + str(component) + \". Use the real directory path.\")\n\np=argparse.ArgumentParser()\np.add_argument(\"destination\",type=Path)\np.add_argument(\"--modules\",nargs=\"+\",choices=[*MODULES,\"all\"],default=[\"bridge\"])\na=p.parse_args()\nselected=list(MODULES) if \"all\" in a.modules else list(dict.fromkeys(a.modules))\nrefuse_symlinks(a.destination)\n# Preflight all paths before writing anything. No silent overwrites of host code.\npairs=[]\nfor module in selected:\n    filename=MODULES[module]\n    source=ROOT/(filename+\".template\")\n    out=a.destination/filename\n    refuse_symlinks(out)\n    if out.exists() and not out.is_file():\n        raise SystemExit(\"Refusing a non-regular host binding: \"+str(out))\n    if out.exists() and not out.read_text().startswith(\"// GENERATED from iTorahShortcutsKit/\"):\n        raise SystemExit(\"Refusing to overwrite a non-generated host binding: \"+str(out))\n    if not source.is_file():\n        raise SystemExit(\"Missing source template: \"+str(source))\n    pairs.append((source,out))\n# Read all selected template bytes before creating or changing host output.\npairs=[(source.read_bytes(),out) for source,out in pairs]\na.destination.mkdir(parents=True,exist_ok=True)\nfor contents,out in pairs:\n    out.write_bytes(contents)\n    print(out)\n''',\n    \"Examples/ActionsLab/Sources/ActionsLabApp.swift\": r'''import SwiftUI\nimport iTorahShortcutsActions\n\n@main struct ActionsLabApp:App {\n    @State private var status=\"Ready\"\n    @State private var started=false\n    var body:some Scene {\n        WindowGroup {\n            NavigationStack {\n                List {\n                    Section(\"Shared native actions\"){\n                        ForEach([\"Mixed Menu\",\"Unified native items\",\"Searchable catalog\",\"Native data and rich links\",\"Interactive snippets\",\"Share / Compose\",\"Spotlight / Quick Look\",\"Device snapshots\",\"Diagnostics\"],id:\\.self){Text($0)}\n                    }\n                    Section(\"Verification\"){\n                        Text(status)\n                        Button(\"Seed sample searchable catalog\"){\n                            do{try NativePickerCatalog.replace(json:ActionsChecks.catalogJSON);status=\"Catalog ready\"}\n                            catch{status=error.localizedDescription}\n                        }\n                        Button(\"Run SDK checks\"){\n                            Task{@MainActor in status=\"Running\";await ActionsChecks.run();status=\"Report saved\"}\n                        }\n                    }\n                }.navigationTitle(\"iTorah Actions Lab\")\n                .task {\n                    guard !started else{return}\n                    started=true\n                    let args=ProcessInfo.processInfo.arguments\n                    if args.contains(\"--actions-spotlight-pre-cancel\"){\n                        await ActionsChecks.run(includeSpotlightPreCancellation:true);status=\"Report saved\"\n                    }else if let i=args.firstIndex(of:\"--actions-isolation\"),args.indices.contains(i+1){\n                        await ActionsChecks.isolation(foreign:args[i+1]);status=\"Isolation report saved\"\n                    }else if args.contains(\"--actions-checks\"){\n                        await ActionsChecks.run();status=\"Report saved\"\n                    }else if ProcessInfo.processInfo.arguments.contains(\"--seed-catalog\"){\n                        do{try NativePickerCatalog.replace(json:ActionsChecks.catalogJSON);status=\"Catalog ready\"}\n                        catch{status=error.localizedDescription}\n                    }\n                }\n            }\n        }\n    }\n}\n''',\n}\n\nclass OptionalSystemSharePreparationTests(unittest.TestCase):",
+          "beforeFragment": {
+            "git": "c572b31539a025066fd83e77e7ccdacbdfc9928c",
+            "bytes": 61,
+            "sha256": "d40ebbdbcc3aa4f7a0eddfb301076e6365d847056407d137ff253f8679c15810"
+          },
+          "afterFragment": {
+            "git": "cf2a7adbfdc7add01a9545c927cfe9212dadef94",
+            "bytes": 4752,
+            "sha256": "281d5648c0fbbf78f36205b16a55d61b55f6673aba2415c8d67bb09ea7af7034"
+          },
+          "beforeWhole": {
+            "git": "8f01057f215581345df792e5f2ca1ae2bfe56e16",
+            "bytes": 68217,
+            "sha256": "5813dd6577670a56d30d9451135a7926a723828b7b45d48092ce7f6c62905bc9"
+          },
+          "afterWhole": {
+            "git": "d22a198b6d6b36d431deda844d58763cbff6770d",
+            "bytes": 72908,
+            "sha256": "b7e0a97f3782abcb0b54082864ff33133df9bbbe8f145539fed579c00e41227a"
+          }
+        },
+        {
+          "index": 2,
+          "label": "Append exact current-profile positive and rejection methods",
+          "charOffset": 72859,
+          "byteOffset": 72859,
+          "before": "\n\nif __name__ == \"__main__\":",
+          "after": "\n    def test_optional_preparation_binds_complete_sdk4cf_profile(self):\n        expected = {\n            \"Package.swift\": \"4ec9bd793dcf3fca0e1a79dff942cb578f5b6a81c19418cfb34cd8a42cd5375e\",\n            \"HostIntegration/install.py\": \"216574cc16d5be613a5c68bb843fcd29a297a9315d3b28aba43bfc592e4b536d\",\n            \"Examples/ActionsLab/generate.py\": \"0d38ae9e7dfebfe1a4dae5c5485b3eedca0c292a14ce88682ab2bc3a940ae4b1\",\n            \"Examples/ActionsLab/project.yml\": \"d94ac57394d00629fe38430c08f2d5b18866220cba3053400939952aee8a9f1b\",\n            \"Examples/ActionsLab/Sources/ActionsLabApp.swift\": \"2a28c5bfb1014d90992b4cad67e9c5c313c340b7bd7ce39cef33cbe61dafe4f8\",\n            \"Examples/ActionsLab/Info.plist\": \"29fa63d5d8051c34afd5716c20383a73c69230ab7671d8d3bbe1efb8648666d7\",\n            \"Examples/ActionsLab/Group.entitlements\": \"fafc2ed1ace17c13faa3bc7938a00ac3e6579093918c95143087b8a41f3011ad\"\n        }\n        self.assertEqual(\n            {name: hashlib.sha256(text.encode()).hexdigest()\n             for name, text in SDK4CF_PREPARATION_FIXTURE.items()}, expected)\n        arguments = self.make_fixture()\n        self.commit_sdk_inputs(arguments, SDK4CF_PREPARATION_FIXTURE)\n        sdk, hanlin, output = (arguments[name] for name in (\"sdk_root\", \"hanlin_root\", \"output\"))\n        before = (self.tracked_bytes(sdk), self.tracked_bytes(hanlin))\n        receipt = self.adapter.prepare_actions_lab(**arguments)\n        self.assertEqual({name: row[\"sha256\"] for name, row in receipt[\"sdkInputs\"].items()}, expected)\n        self.assertEqual((self.tracked_bytes(sdk), self.tracked_bytes(hanlin)), before)\n        self.assertEqual(receipt, json.loads((output / \"PREPARATION.json\").read_text()))\n        self.assertFalse(receipt[\"producerExecuted\"])\n        self.assertFalse(receipt[\"buildExecuted\"])\n        self.assertFalse(receipt[\"systemTestsExecuted\"])\n        self.assertEqual({path.name for path in output.iterdir()}, {\n            \"ActionsLabApp.swift\", \"Info.plist\", \"project.json\", \"HanlinSDK.lock.json\",\n            \"HanlinMiniAppsQA-Info.plist\", \"HanlinShareSystemTests.swift\", \"PREPARATION.json\",\n        })\n        app = (output / \"ActionsLabApp.swift\").read_bytes()\n        self.assertEqual(hashlib.sha256(app).hexdigest(),\n                         \"8d9f79f083f6c6cb1242e2b15221cd7564ef2addd746575274c01d1cec5db011\")\n        restored = app\n        for start, end in ((2546, 2560), (376, 518), (158, 335)):\n            restored = restored[:start] + restored[end:]\n        self.assertEqual(restored, before[0][\"Examples/ActionsLab/Sources/ActionsLabApp.swift\"])\n        bundle = \"il.itorah.shortcuts.qa.sdkpr5.s3be487f3\"\n        group = \"group.il.itorah.shortcuts.qa.sdkpr5.s3be487f3\"\n        configuration = {\"AppGroupIdentifier\": group, \"StorageNamespace\": \"SystemShareQA/3be487f3\"}\n        for name in (\"Info.plist\", \"HanlinMiniAppsQA-Info.plist\"):\n            self.assertEqual(plistlib.loads((output / name).read_bytes())[\"HanlinExtensionHost\"], configuration)\n        overlay = json.loads((output / \"project.json\").read_text())\n        self.assertEqual(set(overlay[\"targets\"]), {\"ActionsLab\", \"HanlinMiniAppsQA\", \"HanlinShareSystemTests\"})\n        self.assertEqual(overlay[\"targets\"][\"HanlinMiniAppsQA\"][\"settings\"][\"base\"][\"PRODUCT_BUNDLE_IDENTIFIER\"],\n                         bundle + \".hanlinshare\")\n        self.assertEqual(overlay[\"targets\"][\"HanlinMiniAppsQA\"][\"settings\"][\"base\"][\"ITORAH_APP_GROUP\"], group)\n        ui = overlay[\"targets\"][\"HanlinShareSystemTests\"]\n        self.assertEqual(ui[\"sources\"], [str(output / \"HanlinShareSystemTests.swift\")])\n        self.assertEqual(ui[\"settings\"][\"base\"][\"PRODUCT_BUNDLE_IDENTIFIER\"], bundle + \".shareuitests\")\n        original_ui = (hanlin / self.adapter.FIXTURE / \"HanlinShareSystemTests/HanlinShareSystemTests.swift\").read_bytes()\n        bound_ui = (output / \"HanlinShareSystemTests.swift\").read_bytes()\n        old_literal, new_literal = b'\"com.itorah.shortcuts.kit.actionslab\"', ('\"' + bundle + '\"').encode()\n        self.assertEqual(original_ui.count(old_literal), 3)\n        self.assertEqual(bound_ui.count(new_literal), 3)\n        self.assertNotIn(old_literal, bound_ui)\n        self.assertEqual(bound_ui.replace(new_literal, old_literal), original_ui)\n        installer = str(hanlin / \"Scripts/SDK/install.py\")\n        common = [sys.executable, installer, \"--host-root\", str(output),\n                  \"--lock\", str(output / \"HanlinSDK.lock.json\"), \"--destination\", \"Vendor/HanlinSDK\"]\n        self.assertEqual(receipt[\"commands\"], [\n            {\"argv\": [*common, \"--cache\", str(arguments[\"native_cache\"]),\n                      \"--source-cache\", str(hanlin)], \"cwd\": str(hanlin)},\n            {\"argv\": [*common, \"--check\"], \"cwd\": str(hanlin)},\n            {\"argv\": [sys.executable, str(sdk / \"Examples/ActionsLab/generate.py\")],\n             \"cwd\": str(sdk / \"Examples/ActionsLab\")},\n            {\"argv\": [\"xcodegen\", \"generate\", \"--spec\", str(output / \"project.json\"),\n                      \"--project\", str(sdk / \"Examples/ActionsLab\")], \"cwd\": str(sdk / \"Examples/ActionsLab\")},\n        ])\n        self.assertFalse((output / \"Vendor\").exists())\n        self.assertFalse(arguments[\"native_cache\"].exists())\n        self.assertFalse((sdk / \"Examples/ActionsLab/Generated/Host\").exists())\n\n    def test_optional_preparation_rejects_mixed_incomplete_or_dirty_sdk4cf_profile(self):\n        variants = [\n            (\"mixed:\" + changed, {**SDK4CF_PREPARATION_FIXTURE, changed: SDK580_PREPARATION_FIXTURE[changed]}, None)\n            for changed in (\"Examples/ActionsLab/generate.py\", \"Examples/ActionsLab/project.yml\")\n        ]\n        variants += [(\"missing:\" + missing, {**SDK4CF_PREPARATION_FIXTURE, missing: None}, None)\n                     for missing in SDK4CF_PREPARATION_FIXTURE]\n        variants += [(\"dirty:installer\", SDK4CF_PREPARATION_FIXTURE, \"HostIntegration/install.py\")]\n        for name, profile, dirty in variants:\n            with self.subTest(variant=name):\n                arguments = self.make_fixture()\n                self.commit_sdk_inputs(arguments, profile)\n                if dirty:\n                    path = arguments[\"sdk_root\"] / dirty\n                    path.write_bytes(path.read_bytes() + b\"\\n# uncommitted SDK4cf input\\n\")\n                before = (self.tracked_bytes(arguments[\"sdk_root\"]),\n                          self.tracked_bytes(arguments[\"hanlin_root\"]))\n                with self.assertRaises(ValueError):\n                    self.adapter.prepare_actions_lab(**arguments)\n                self.assertEqual((self.tracked_bytes(arguments[\"sdk_root\"]),\n                                  self.tracked_bytes(arguments[\"hanlin_root\"])), before)\n                self.assertFalse(arguments[\"output\"].exists())\n                self.assertFalse((arguments[\"sdk_root\"] / \"Examples/ActionsLab/Generated\").exists())\n\n\n\nif __name__ == \"__main__\":",
+          "beforeFragment": {
+            "git": "693163f46c2443c8683b2fae6f865991dfab1e57",
+            "bytes": 28,
+            "sha256": "304d8840a7deee038c3682963a130d4c7a54b5ab1e18d9707a2f18ae6ccf77f4"
+          },
+          "afterFragment": {
+            "git": "25fb623bbfcbaa9583425b1fa41cdae4e3ce4b21",
+            "bytes": 6863,
+            "sha256": "20db40baef7da6ee22027638b1091863f4aaa8f46ab68680d7b3703ba4ead98e"
+          },
+          "beforeWhole": {
+            "git": "d22a198b6d6b36d431deda844d58763cbff6770d",
+            "bytes": 72908,
+            "sha256": "b7e0a97f3782abcb0b54082864ff33133df9bbbe8f145539fed579c00e41227a"
+          },
+          "afterWhole": {
+            "git": "49154d2caeb9a4288d3cdfbb6f860deb6ab45320",
+            "bytes": 79743,
+            "sha256": "b761ad862d1e935aa18b0d04b9d5251e31f8de4a006f894c64bdb8a86696c0f5"
+          }
+        }
+      ],
+      "strictHunks": [
+        {
+          "oldStart": 771,
+          "oldCount": 6,
+          "newStart": 771,
+          "newCount": 100,
+          "lines": [
+            " }",
+            " ",
+            " ",
+            "+# Exact SDK4cf input bodies. Five are unchanged SDK12 fixtures; the original",
+            "+# installer and app below are copied complete from product4cf, never executed here.",
+            "+SDK4CF_PREPARATION_FIXTURE = {",
+            "+    **SDK12_PREPARATION_FIXTURE,",
+            "+    \"HostIntegration/install.py\": r'''#!/usr/bin/env python3",
+            "+\"\"\"Install host-local App Intents metadata; original Bridge-only behavior is the default.\"\"\"",
+            "+import argparse",
+            "+from pathlib import Path",
+            "+ROOT=Path(__file__).resolve().parent",
+            "+MODULES={\"bridge\":\"HostBindings.swift\",\"pickers\":\"Pickers.swift\",\"data\":\"NativeData.swift\",",
+            "+         \"devices\":\"Devices.swift\",\"snippets\":\"Snippets.swift\",\"compose\":\"Compose.swift\",",
+            "+         \"spotlight\":\"Spotlight.swift\",\"diagnostics\":\"Diagnostics.swift\"}",
+            "+def refuse_symlinks(path):",
+            "+    # Inspect the path as supplied, before mkdir or any binding write. Resolving",
+            "+    # it first would conceal an alias, including one followed by \"..\".",
+            "+    absolute = path.absolute()",
+            "+    for component in reversed((absolute, *absolute.parents)):",
+            "+        if component.is_symlink():",
+            "+            raise SystemExit(\"Refusing a symlink in the host destination: \"",
+            "+                             + str(component) + \". Use the real directory path.\")",
+            "+",
+            "+p=argparse.ArgumentParser()",
+            "+p.add_argument(\"destination\",type=Path)",
+            "+p.add_argument(\"--modules\",nargs=\"+\",choices=[*MODULES,\"all\"],default=[\"bridge\"])",
+            "+a=p.parse_args()",
+            "+selected=list(MODULES) if \"all\" in a.modules else list(dict.fromkeys(a.modules))",
+            "+refuse_symlinks(a.destination)",
+            "+# Preflight all paths before writing anything. No silent overwrites of host code.",
+            "+pairs=[]",
+            "+for module in selected:",
+            "+    filename=MODULES[module]",
+            "+    source=ROOT/(filename+\".template\")",
+            "+    out=a.destination/filename",
+            "+    refuse_symlinks(out)",
+            "+    if out.exists() and not out.is_file():",
+            "+        raise SystemExit(\"Refusing a non-regular host binding: \"+str(out))",
+            "+    if out.exists() and not out.read_text().startswith(\"// GENERATED from iTorahShortcutsKit/\"):",
+            "+        raise SystemExit(\"Refusing to overwrite a non-generated host binding: \"+str(out))",
+            "+    if not source.is_file():",
+            "+        raise SystemExit(\"Missing source template: \"+str(source))",
+            "+    pairs.append((source,out))",
+            "+# Read all selected template bytes before creating or changing host output.",
+            "+pairs=[(source.read_bytes(),out) for source,out in pairs]",
+            "+a.destination.mkdir(parents=True,exist_ok=True)",
+            "+for contents,out in pairs:",
+            "+    out.write_bytes(contents)",
+            "+    print(out)",
+            "+''',",
+            "+    \"Examples/ActionsLab/Sources/ActionsLabApp.swift\": r'''import SwiftUI",
+            "+import iTorahShortcutsActions",
+            "+",
+            "+@main struct ActionsLabApp:App {",
+            "+    @State private var status=\"Ready\"",
+            "+    @State private var started=false",
+            "+    var body:some Scene {",
+            "+        WindowGroup {",
+            "+            NavigationStack {",
+            "+                List {",
+            "+                    Section(\"Shared native actions\"){",
+            "+                        ForEach([\"Mixed Menu\",\"Unified native items\",\"Searchable catalog\",\"Native data and rich links\",\"Interactive snippets\",\"Share / Compose\",\"Spotlight / Quick Look\",\"Device snapshots\",\"Diagnostics\"],id:\\.self){Text($0)}",
+            "+                    }",
+            "+                    Section(\"Verification\"){",
+            "+                        Text(status)",
+            "+                        Button(\"Seed sample searchable catalog\"){",
+            "+                            do{try NativePickerCatalog.replace(json:ActionsChecks.catalogJSON);status=\"Catalog ready\"}",
+            "+                            catch{status=error.localizedDescription}",
+            "+                        }",
+            "+                        Button(\"Run SDK checks\"){",
+            "+                            Task{@MainActor in status=\"Running\";await ActionsChecks.run();status=\"Report saved\"}",
+            "+                        }",
+            "+                    }",
+            "+                }.navigationTitle(\"iTorah Actions Lab\")",
+            "+                .task {",
+            "+                    guard !started else{return}",
+            "+                    started=true",
+            "+                    let args=ProcessInfo.processInfo.arguments",
+            "+                    if args.contains(\"--actions-spotlight-pre-cancel\"){",
+            "+                        await ActionsChecks.run(includeSpotlightPreCancellation:true);status=\"Report saved\"",
+            "+                    }else if let i=args.firstIndex(of:\"--actions-isolation\"),args.indices.contains(i+1){",
+            "+                        await ActionsChecks.isolation(foreign:args[i+1]);status=\"Isolation report saved\"",
+            "+                    }else if args.contains(\"--actions-checks\"){",
+            "+                        await ActionsChecks.run();status=\"Report saved\"",
+            "+                    }else if ProcessInfo.processInfo.arguments.contains(\"--seed-catalog\"){",
+            "+                        do{try NativePickerCatalog.replace(json:ActionsChecks.catalogJSON);status=\"Catalog ready\"}",
+            "+                        catch{status=error.localizedDescription}",
+            "+                    }",
+            "+                }",
+            "+            }",
+            "+        }",
+            "+    }",
+            "+}",
+            "+''',",
+            "+}",
+            "+",
+            " class OptionalSystemSharePreparationTests(unittest.TestCase):",
+            "     @classmethod",
+            "     def setUpClass(cls):"
+          ]
+        },
+        {
+          "oldStart": 1346,
+          "oldCount": 6,
+          "newStart": 1440,
+          "newCount": 102,
+          "lines": [
+            "                 self.assertFalse(arguments[\"output\"].exists())",
+            "                 self.assertFalse((arguments[\"sdk_root\"] / \"Examples/ActionsLab/Generated\").exists())",
+            " ",
+            "+    def test_optional_preparation_binds_complete_sdk4cf_profile(self):",
+            "+        expected = {",
+            "+            \"Package.swift\": \"4ec9bd793dcf3fca0e1a79dff942cb578f5b6a81c19418cfb34cd8a42cd5375e\",",
+            "+            \"HostIntegration/install.py\": \"216574cc16d5be613a5c68bb843fcd29a297a9315d3b28aba43bfc592e4b536d\",",
+            "+            \"Examples/ActionsLab/generate.py\": \"0d38ae9e7dfebfe1a4dae5c5485b3eedca0c292a14ce88682ab2bc3a940ae4b1\",",
+            "+            \"Examples/ActionsLab/project.yml\": \"d94ac57394d00629fe38430c08f2d5b18866220cba3053400939952aee8a9f1b\",",
+            "+            \"Examples/ActionsLab/Sources/ActionsLabApp.swift\": \"2a28c5bfb1014d90992b4cad67e9c5c313c340b7bd7ce39cef33cbe61dafe4f8\",",
+            "+            \"Examples/ActionsLab/Info.plist\": \"29fa63d5d8051c34afd5716c20383a73c69230ab7671d8d3bbe1efb8648666d7\",",
+            "+            \"Examples/ActionsLab/Group.entitlements\": \"fafc2ed1ace17c13faa3bc7938a00ac3e6579093918c95143087b8a41f3011ad\"",
+            "+        }",
+            "+        self.assertEqual(",
+            "+            {name: hashlib.sha256(text.encode()).hexdigest()",
+            "+             for name, text in SDK4CF_PREPARATION_FIXTURE.items()}, expected)",
+            "+        arguments = self.make_fixture()",
+            "+        self.commit_sdk_inputs(arguments, SDK4CF_PREPARATION_FIXTURE)",
+            "+        sdk, hanlin, output = (arguments[name] for name in (\"sdk_root\", \"hanlin_root\", \"output\"))",
+            "+        before = (self.tracked_bytes(sdk), self.tracked_bytes(hanlin))",
+            "+        receipt = self.adapter.prepare_actions_lab(**arguments)",
+            "+        self.assertEqual({name: row[\"sha256\"] for name, row in receipt[\"sdkInputs\"].items()}, expected)",
+            "+        self.assertEqual((self.tracked_bytes(sdk), self.tracked_bytes(hanlin)), before)",
+            "+        self.assertEqual(receipt, json.loads((output / \"PREPARATION.json\").read_text()))",
+            "+        self.assertFalse(receipt[\"producerExecuted\"])",
+            "+        self.assertFalse(receipt[\"buildExecuted\"])",
+            "+        self.assertFalse(receipt[\"systemTestsExecuted\"])",
+            "+        self.assertEqual({path.name for path in output.iterdir()}, {",
+            "+            \"ActionsLabApp.swift\", \"Info.plist\", \"project.json\", \"HanlinSDK.lock.json\",",
+            "+            \"HanlinMiniAppsQA-Info.plist\", \"HanlinShareSystemTests.swift\", \"PREPARATION.json\",",
+            "+        })",
+            "+        app = (output / \"ActionsLabApp.swift\").read_bytes()",
+            "+        self.assertEqual(hashlib.sha256(app).hexdigest(),",
+            "+                         \"8d9f79f083f6c6cb1242e2b15221cd7564ef2addd746575274c01d1cec5db011\")",
+            "+        restored = app",
+            "+        for start, end in ((2546, 2560), (376, 518), (158, 335)):",
+            "+            restored = restored[:start] + restored[end:]",
+            "+        self.assertEqual(restored, before[0][\"Examples/ActionsLab/Sources/ActionsLabApp.swift\"])",
+            "+        bundle = \"il.itorah.shortcuts.qa.sdkpr5.s3be487f3\"",
+            "+        group = \"group.il.itorah.shortcuts.qa.sdkpr5.s3be487f3\"",
+            "+        configuration = {\"AppGroupIdentifier\": group, \"StorageNamespace\": \"SystemShareQA/3be487f3\"}",
+            "+        for name in (\"Info.plist\", \"HanlinMiniAppsQA-Info.plist\"):",
+            "+            self.assertEqual(plistlib.loads((output / name).read_bytes())[\"HanlinExtensionHost\"], configuration)",
+            "+        overlay = json.loads((output / \"project.json\").read_text())",
+            "+        self.assertEqual(set(overlay[\"targets\"]), {\"ActionsLab\", \"HanlinMiniAppsQA\", \"HanlinShareSystemTests\"})",
+            "+        self.assertEqual(overlay[\"targets\"][\"HanlinMiniAppsQA\"][\"settings\"][\"base\"][\"PRODUCT_BUNDLE_IDENTIFIER\"],",
+            "+                         bundle + \".hanlinshare\")",
+            "+        self.assertEqual(overlay[\"targets\"][\"HanlinMiniAppsQA\"][\"settings\"][\"base\"][\"ITORAH_APP_GROUP\"], group)",
+            "+        ui = overlay[\"targets\"][\"HanlinShareSystemTests\"]",
+            "+        self.assertEqual(ui[\"sources\"], [str(output / \"HanlinShareSystemTests.swift\")])",
+            "+        self.assertEqual(ui[\"settings\"][\"base\"][\"PRODUCT_BUNDLE_IDENTIFIER\"], bundle + \".shareuitests\")",
+            "+        original_ui = (hanlin / self.adapter.FIXTURE / \"HanlinShareSystemTests/HanlinShareSystemTests.swift\").read_bytes()",
+            "+        bound_ui = (output / \"HanlinShareSystemTests.swift\").read_bytes()",
+            "+        old_literal, new_literal = b'\"com.itorah.shortcuts.kit.actionslab\"', ('\"' + bundle + '\"').encode()",
+            "+        self.assertEqual(original_ui.count(old_literal), 3)",
+            "+        self.assertEqual(bound_ui.count(new_literal), 3)",
+            "+        self.assertNotIn(old_literal, bound_ui)",
+            "+        self.assertEqual(bound_ui.replace(new_literal, old_literal), original_ui)",
+            "+        installer = str(hanlin / \"Scripts/SDK/install.py\")",
+            "+        common = [sys.executable, installer, \"--host-root\", str(output),",
+            "+                  \"--lock\", str(output / \"HanlinSDK.lock.json\"), \"--destination\", \"Vendor/HanlinSDK\"]",
+            "+        self.assertEqual(receipt[\"commands\"], [",
+            "+            {\"argv\": [*common, \"--cache\", str(arguments[\"native_cache\"]),",
+            "+                      \"--source-cache\", str(hanlin)], \"cwd\": str(hanlin)},",
+            "+            {\"argv\": [*common, \"--check\"], \"cwd\": str(hanlin)},",
+            "+            {\"argv\": [sys.executable, str(sdk / \"Examples/ActionsLab/generate.py\")],",
+            "+             \"cwd\": str(sdk / \"Examples/ActionsLab\")},",
+            "+            {\"argv\": [\"xcodegen\", \"generate\", \"--spec\", str(output / \"project.json\"),",
+            "+                      \"--project\", str(sdk / \"Examples/ActionsLab\")], \"cwd\": str(sdk / \"Examples/ActionsLab\")},",
+            "+        ])",
+            "+        self.assertFalse((output / \"Vendor\").exists())",
+            "+        self.assertFalse(arguments[\"native_cache\"].exists())",
+            "+        self.assertFalse((sdk / \"Examples/ActionsLab/Generated/Host\").exists())",
+            "+",
+            "+    def test_optional_preparation_rejects_mixed_incomplete_or_dirty_sdk4cf_profile(self):",
+            "+        variants = [",
+            "+            (\"mixed:\" + changed, {**SDK4CF_PREPARATION_FIXTURE, changed: SDK580_PREPARATION_FIXTURE[changed]}, None)",
+            "+            for changed in (\"Examples/ActionsLab/generate.py\", \"Examples/ActionsLab/project.yml\")",
+            "+        ]",
+            "+        variants += [(\"missing:\" + missing, {**SDK4CF_PREPARATION_FIXTURE, missing: None}, None)",
+            "+                     for missing in SDK4CF_PREPARATION_FIXTURE]",
+            "+        variants += [(\"dirty:installer\", SDK4CF_PREPARATION_FIXTURE, \"HostIntegration/install.py\")]",
+            "+        for name, profile, dirty in variants:",
+            "+            with self.subTest(variant=name):",
+            "+                arguments = self.make_fixture()",
+            "+                self.commit_sdk_inputs(arguments, profile)",
+            "+                if dirty:",
+            "+                    path = arguments[\"sdk_root\"] / dirty",
+            "+                    path.write_bytes(path.read_bytes() + b\"\\n# uncommitted SDK4cf input\\n\")",
+            "+                before = (self.tracked_bytes(arguments[\"sdk_root\"]),",
+            "+                          self.tracked_bytes(arguments[\"hanlin_root\"]))",
+            "+                with self.assertRaises(ValueError):",
+            "+                    self.adapter.prepare_actions_lab(**arguments)",
+            "+                self.assertEqual((self.tracked_bytes(arguments[\"sdk_root\"]),",
+            "+                                  self.tracked_bytes(arguments[\"hanlin_root\"])), before)",
+            "+                self.assertFalse(arguments[\"output\"].exists())",
+            "+                self.assertFalse((arguments[\"sdk_root\"] / \"Examples/ActionsLab/Generated\").exists())",
+            "+",
+            "+",
+            " ",
+            " if __name__ == \"__main__\":",
+            "     unittest.main()"
+          ]
+        }
+      ],
+      "wholeForwardAndReverseExact": true,
+      "strictForwardAndReverseExact": true
+    }
+  ],
+  "counts": {
+    "receivingAdditions": 7,
+    "unchangedOriginalBodies": 5,
+    "derivativeBodies": 2,
+    "completeSequentialGroups": 5,
+    "strictHunks": 5,
+    "sourceBytes": 159925
+  },
+  "nativeOrTestExecution": false
+}
