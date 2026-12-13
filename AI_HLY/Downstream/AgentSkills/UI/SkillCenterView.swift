@@ -329,6 +329,9 @@ struct SkillCenterView: View {
                 || desc.composerDisplayTitle.localizedCaseInsensitiveContains(searchQuery)
                 || desc.id.rawValue.localizedCaseInsensitiveContains(searchQuery)
                 || desc.summary.preferredValue().localizedCaseInsensitiveContains(searchQuery)
+                || desc.preferredToolIDs.contains(where: { $0.localizedCaseInsensitiveContains(searchQuery) })
+                || desc.triggerHints.contains(where: { $0.localizedCaseInsensitiveContains(searchQuery) })
+                || desc.keywords.contains(where: { $0.localizedCaseInsensitiveContains(searchQuery) })
 
             switch filterSegment {
             case .all, .custom:
@@ -353,6 +356,9 @@ struct SkillCenterView: View {
                 || skill.composerDisplayTitle.localizedCaseInsensitiveContains(searchQuery)
                 || skill.id.rawValue.localizedCaseInsensitiveContains(searchQuery)
                 || skill.summary.preferredValue().localizedCaseInsensitiveContains(searchQuery)
+                || skill.preferredToolIDs.contains(where: { $0.localizedCaseInsensitiveContains(searchQuery) })
+                || skill.triggerHints.contains(where: { $0.localizedCaseInsensitiveContains(searchQuery) })
+                || skill.keywords.contains(where: { $0.localizedCaseInsensitiveContains(searchQuery) })
 
             guard matchesQuery else { return false }
 
