@@ -3,7 +3,9 @@ import HanlinExternalBridge
 import SwiftUI
 
 /// Place this view in the host's normal layout above its content, never as an overlay.
-/// Its three-pixel visual line owns a reserved 44-point button row while connected.
+/// Its default three-pixel line owns a reserved 44-point settings button row.
+/// Hosts whose Settings already exposes Hanlin can select the indicator-only
+/// mode, which retains the same live-lease and expiry policy without a button.
 public struct HanlinBridgeStatusStrip: View {
     @Environment(\.locale) private var locale
     @Environment(\.accessibilityReduceMotion) private var reduceMotion
@@ -11,15 +13,18 @@ public struct HanlinBridgeStatusStrip: View {
 
     private let snapshot: HanlinBridgeConnectionSnapshot
     private let appearance: HanlinBridgeAppearance
+    private let indicatorOnly: Bool
     private let openSettings: @MainActor () -> Void
 
     public init(
         snapshot: HanlinBridgeConnectionSnapshot,
         appearance: HanlinBridgeAppearance = .init(),
+        indicatorOnly: Bool = false,
         openSettings: @escaping @MainActor () -> Void
     ) {
         self.snapshot = snapshot
         self.appearance = appearance
+        self.indicatorOnly = indicatorOnly
         self.openSettings = openSettings
     }
 
@@ -27,23 +32,39 @@ public struct HanlinBridgeStatusStrip: View {
         TimelineView(BridgeLeaseSchedule(expiry: snapshot.leaseExpiresAt)) { timeline in
             let presentation = BridgePresentation(snapshot: snapshot, now: max(timeline.date, .now))
             if presentation.showsStrip {
-                Button(action: openSettings) {
+                if indicatorOnly {
                     BridgeActivityLine(
                         appearance: appearance,
                         animates: presentation.animates(reduceMotion: reduceMotion)
                     )
                     .frame(height: 3 / max(displayScale, 1))
                     .frame(maxWidth: .infinity)
-                    .frame(height: 44, alignment: .top)
-                    .contentShape(Rectangle())
+                    .accessibilityElement(children: .ignore)
+                    .accessibilityLabel(Text(verbatim: presentation.status.copy.text(in: locale)))
+                    .accessibilityIdentifier("hanlin.bridge.statusStrip")
+                } else {
+                    settingsButton(presentation)
                 }
-                .buttonStyle(.plain)
-                .accessibilityLabel(Text(verbatim: BridgeCopy.settings.text(in: locale)))
-                .accessibilityValue(Text(verbatim: presentation.status.copy.text(in: locale)))
-                .accessibilityHint(Text(verbatim: BridgeCopy.openSettingsHint.text(in: locale)))
-                .accessibilityIdentifier("hanlin.bridge.statusStrip")
             }
         }
+    }
+
+    private func settingsButton(_ presentation: BridgePresentation) -> some View {
+        Button(action: openSettings) {
+            BridgeActivityLine(
+                appearance: appearance,
+                animates: presentation.animates(reduceMotion: reduceMotion)
+            )
+            .frame(height: 3 / max(displayScale, 1))
+            .frame(maxWidth: .infinity)
+            .frame(height: 44, alignment: .top)
+            .contentShape(Rectangle())
+        }
+        .buttonStyle(.plain)
+        .accessibilityLabel(Text(verbatim: BridgeCopy.settings.text(in: locale)))
+        .accessibilityValue(Text(verbatim: presentation.status.copy.text(in: locale)))
+        .accessibilityHint(Text(verbatim: BridgeCopy.openSettingsHint.text(in: locale)))
+        .accessibilityIdentifier("hanlin.bridge.statusStrip")
     }
 }
 
@@ -74,7 +95,7 @@ struct BridgeLeaseSchedule: TimelineSchedule {
     }
 }
 
-private struct BridgeActivityLine: View {
+struct BridgeActivityLine: View {
     let appearance: HanlinBridgeAppearance
     let animates: Bool
 
