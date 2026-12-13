@@ -1,0 +1,40 @@
+{
+  "schema": 1,
+  "status": "PROPOSED_NOT_AUTHORIZED_NOT_EXECUTABLE",
+  "original_run": 49068524496,
+  "original_source_commit": "0d1dd6b0ca27caa8c62c9b0f393f4a8e733d2fc8",
+  "source_package": "git-2.56.1",
+  "url": "https://www.kernel.org/pub/software/scm/git/git-2.56.1.tar.xz",
+  "expected_sha512": "61b657e0b852f4e0a6a84af77d1e296b60bd6308a75014fc49fc83fda17052143d05bb4bfb521b3aceca7aa32a2f3a98cee6b4852c8dcc7ae481645480671a4c",
+  "observed_http_content_length": 8494608,
+  "original_compressed_cap_bytes": 8388608,
+  "proposed_new_compressed_cap_bytes": 8494608,
+  "difference_bytes": 106000,
+  "unchanged_bounds": {
+    "expanded_bytes": 67108864,
+    "own_disk_bytes": 100663296,
+    "disk_margin_bytes": 67108864,
+    "ram_bytes": 1073741824,
+    "http_attempts": 1,
+    "redirects": 0,
+    "retries": 0,
+    "work_seconds": 570,
+    "outer_seconds": 600,
+    "term_grace_seconds": 10,
+    "kill_grace_seconds": 5,
+    "external_seconds": 660
+  },
+  "requires_new_reviewed_source_commit": true,
+  "requires_new_exact_root_and_dispatch_token": true,
+  "requires_fresh_live_admission": true,
+  "original_run_and_guards_are_not_modified": true,
+  "body_read": false,
+  "checksum_verified": false,
+  "archive_root_verified": false,
+  "expanded_size_verified": false,
+  "new_source_custody": 0,
+  "decision_request_stories": [
+    "1221443320887277",
+    "1221443304197487"
+  ]
+}

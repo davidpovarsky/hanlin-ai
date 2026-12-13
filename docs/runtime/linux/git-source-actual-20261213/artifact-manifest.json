@@ -1,0 +1,171 @@
+{
+  "run_id": 49068524496,
+  "run_attempt": 1,
+  "artifact_id": 16657251912,
+  "zip_bytes": 175445,
+  "zip_sha256": "5ec0ca9c394af4b69d35fab5237714f9ba1381d3445495d3446421cad97e1fbb",
+  "members": [
+    {
+      "path": "hanlin-linux-git-package-ci-bound-ff770f81-r1/binding-stage.json",
+      "bytes": 1462,
+      "sha256": "6a9bfd946294508bd8ce4b441886d5e318372d6a94b95ec57e2b757c8c09d582"
+    },
+    {
+      "path": "hanlin-linux-git-package-ci-bound-ff770f81-r1/collector-delta.patch",
+      "bytes": 1500,
+      "sha256": "ee9a6f3b69af786a7db5c5b8c953a1e1a5e873bea8baa7374dee2eebd46f9842"
+    },
+    {
+      "path": "hanlin-linux-git-package-ci-bound-ff770f81-r1/dispatch.py",
+      "bytes": 4448,
+      "sha256": "4c96c74f158ac133ed330d42e491aec8d70da7940c367109805e32304c548b04"
+    },
+    {
+      "path": "hanlin-linux-git-package-ci-bound-ff770f81-r1/external-exit-code.txt",
+      "bytes": 2,
+      "sha256": "4355a46b19d348dc2f57c046f8ef63d4538ebb936000f3c9ee954a27460dd865"
+    },
+    {
+      "path": "hanlin-linux-git-package-ci-bound-ff770f81-r1/external.stderr",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "hanlin-linux-git-package-ci-bound-ff770f81-r1/external.stdout",
+      "bytes": 1755,
+      "sha256": "daa8b7c4def56e45aca3f94d43087cc949e13a8230924d4b6b071a6f26e7fd4b"
+    },
+    {
+      "path": "hanlin-linux-git-package-ci-bound-ff770f81-r1/git-package-source-objects.pack",
+      "bytes": 100117,
+      "sha256": "53aacd5814e3d4e85f79f95eaeef67971bfce9ffa14ec964e8ee96e667e6e9aa"
+    },
+    {
+      "path": "hanlin-linux-git-package-ci-bound-ff770f81-r1/hosted-preflight.json",
+      "bytes": 834,
+      "sha256": "37c4640e812428c1d5ea7e407846ef9303d063bdbf3a9cbf738b53657a842444"
+    },
+    {
+      "path": "hanlin-linux-git-package-ci-bound-ff770f81-r1/hosted-source-peer.json",
+      "bytes": 9709,
+      "sha256": "8c33224bc4acab72b1514327c88b95b806e98faff3f5328d65353a65d99a7162"
+    },
+    {
+      "path": "hanlin-linux-git-package-ci-bound-ff770f81-r1/index-pack.stderr",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "hanlin-linux-git-package-ci-bound-ff770f81-r1/index-pack.stdout",
+      "bytes": 46,
+      "sha256": "0776621cc0cc5077faac692f9586e6c4092d4eb2a11f92e2a4cfe25ba20cb751"
+    },
+    {
+      "path": "hanlin-linux-git-package-ci-bound-ff770f81-r1/known-scope-closure.json",
+      "bytes": 1174,
+      "sha256": "6fe3111dcd60efab394b2f10ed5dfc52616fe62a1afdb082f4056ac5b5951784"
+    },
+    {
+      "path": "hanlin-linux-git-package-ci-bound-ff770f81-r1/meminfo.original.txt",
+      "bytes": 1671,
+      "sha256": "f3fbe67fa905f7a2d46e26643cb4676c20599f1c5932c0bc37c409ae15205ea2"
+    },
+    {
+      "path": "hanlin-linux-git-package-ci-bound-ff770f81-r1/reference-import.json",
+      "bytes": 469,
+      "sha256": "b7bf94d6ba51e13d5cc4fdae4ca47ba4f1d9dc880bc1a20e307d79cbf5171a75"
+    },
+    {
+      "path": "hanlin-linux-git-package-ci-bound-ff770f81-r1/runtime-head.stderr",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "hanlin-linux-git-package-ci-bound-ff770f81-r1/runtime-head.stdout",
+      "bytes": 41,
+      "sha256": "ee01b50684b71f59ab22158c3f53451ff34ef9724b3d0ea367786e7202229160"
+    },
+    {
+      "path": "hanlin-linux-git-package-ci-bound-ff770f81-r1/timeout-version.stderr",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "hanlin-linux-git-package-ci-bound-ff770f81-r1/timeout-version.stdout",
+      "bytes": 306,
+      "sha256": "ff0f4c965d2d640806351e804ad066a3348226669f02adbc0c6d5b2249904a33"
+    },
+    {
+      "path": "hanlin-linux-git-package-ci-bound-ff770f81-r1/workflow-head.stderr",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "hanlin-linux-git-package-ci-bound-ff770f81-r1/workflow-head.stdout",
+      "bytes": 41,
+      "sha256": "96e7f104d8dc2559e059aa469e4d02174fc392d411350da1cabf776946e6db0e"
+    },
+    {
+      "path": "hanlin-linux-git-package-ci-dispatch-ff770f81-r1/.storage-pin",
+      "bytes": 79,
+      "sha256": "75586e9a27f4c3f7d83b476c271f9f1bbfb432dd4950bc8b72bffe87c8d5eaba"
+    },
+    {
+      "path": "hanlin-linux-git-package-ci-dispatch-ff770f81-r1/collector.stderr",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "hanlin-linux-git-package-ci-dispatch-ff770f81-r1/collector.stdout",
+      "bytes": 4245,
+      "sha256": "e85ae469a79fc5db80d1975e453fd0d456e78830303434982dba1d2049730c37"
+    },
+    {
+      "path": "hanlin-linux-git-package-ci-dispatch-ff770f81-r1/dispatch-start.json",
+      "bytes": 1427,
+      "sha256": "d91f3a7a968a84410261dbb2f35d0d77d70c6305f51d3ae1c28782573df39787"
+    },
+    {
+      "path": "hanlin-linux-git-package-ci-dispatch-ff770f81-r1/dispatch-result.json",
+      "bytes": 1915,
+      "sha256": "e27c0a322ed59303ec29a0838f4ba1dca1ded32f9d2796abc80b02e5d99f471c"
+    },
+    {
+      "path": "hanlin-linux-git-package-ci-dispatch-ff770f81-r1/dispatch.py",
+      "bytes": 4448,
+      "sha256": "4c96c74f158ac133ed330d42e491aec8d70da7940c367109805e32304c548b04"
+    },
+    {
+      "path": "hanlin-linux-git-package-ci-dispatch-ff770f81-r1/root-review.json",
+      "bytes": 9709,
+      "sha256": "8c33224bc4acab72b1514327c88b95b806e98faff3f5328d65353a65d99a7162"
+    },
+    {
+      "path": "hanlin-linux-git-package-ci-dispatch-ff770f81-r1/source-delta.patch",
+      "bytes": 1500,
+      "sha256": "ee9a6f3b69af786a7db5c5b8c953a1e1a5e873bea8baa7374dee2eebd46f9842"
+    },
+    {
+      "path": "hanlin-linux-git-package-ci-execution-ff770f81-r1/frozen-plan.json",
+      "bytes": 13559,
+      "sha256": "edf08200244dc0e91b3a8a1fa04bf58299a54ef5f71293cf5508601a47001de8"
+    },
+    {
+      "path": "hanlin-linux-git-package-ci-execution-ff770f81-r1/one-request-marker.json",
+      "bytes": 219,
+      "sha256": "eb4177035ff848d7c26ea97c1c7c8b60161064ad61ed62c2b7c61522b830f8e7"
+    },
+    {
+      "path": "hanlin-linux-git-package-ci-execution-ff770f81-r1/receipt.json",
+      "bytes": 4777,
+      "sha256": "135516c814af773e882823cc4bfb85ff98fd59a0e97f41d19303c62e2d479344"
+    },
+    {
+      "path": "hanlin-linux-git-package-ci-execution-ff770f81-r1/reference-bindings.json",
+      "bytes": 2802,
+      "sha256": "51a6ce8238c81baba18cbcfb1049435e92d4a477873f086e24b1776408550dd5"
+    }
+  ],
+  "status": "FAILED_ORIGINAL_COMPRESSED_CAP",
+  "custody_increment": 0
+}
