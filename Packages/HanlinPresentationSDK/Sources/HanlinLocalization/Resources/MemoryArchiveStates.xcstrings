@@ -1,0 +1,54 @@
+{
+  "sourceLanguage": "en",
+  "strings": {
+    "No memories to display": {
+      "comment": "Shown by the existing enabled memory archive when its current filtered list is empty and the trimmed search query is empty. This describes displayed rows, not durable deletion.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "No memories to display"
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "אין זיכרונות להצגה"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "暂无可显示的记忆"
+          }
+        }
+      }
+    },
+    "No matching memories": {
+      "comment": "Shown by the existing enabled memory archive when a nonempty trimmed search query has no matching displayed rows.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "No matching memories"
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "לא נמצאו זיכרונות תואמים"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "没有匹配的记忆"
+          }
+        }
+      }
+    }
+  },
+  "version": "1.0"
+}
