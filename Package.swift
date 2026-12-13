@@ -9,7 +9,7 @@ let package = Package(
     products: [
         .library(name: "HanlinHostContracts", targets: ["HanlinHostContracts"]),
         .library(name: "HanlinAgentCore", targets: ["HanlinAgentCore"]),
-        .library(name: "HanlinPersistenceAdapters", targets: ["HanlinPersistenceAdapters"]),
+        .library(name: "HanlinPersistenceAdapters", type: .static, targets: ["HanlinPersistenceAdapters"]),
         .library(name: "HanlinShareExtensionUI", targets: ["HanlinShareExtensionUI"]),
         .library(name: "HanlinNotificationExtension", targets: ["HanlinNotificationExtension"]),
         .library(name: "HanlinTranslationUI", targets: ["HanlinTranslationUI"]),
