@@ -1,0 +1,143 @@
+{
+  "schema": "M_WIDGET_INVALID_LIFECYCLE_FINITE_SOURCE_INTAKE_CAPSULE_V1",
+  "repository": "davidpovarsky/hanlin-ai",
+  "status": "SOURCE_PRESENT_FOR_FINITE_ADMISSION_SEAMS_NO_NEW_EDIT",
+  "createdAtUTC": "2026-12-13T09:55:04.658Z",
+  "privateTaskRecordsExcluded": true,
+  "entryCount": 7,
+  "aggregateBytes": 21773,
+  "entries": [
+    {
+      "name": "HANDOFF.json",
+      "provenance": {
+        "kind": "M_AUTHORED_BOUNDED_SOURCE_INTAKE"
+      },
+      "pin": {
+        "bytes": 3691,
+        "sha256": "0f88f7c29caec70afa6242f30a32c68c4f6757a07eea980a9eacbf9f70c52552",
+        "gitBlob": "a6cf689b823a0bb30e5fed0674b3f1ddae893c9a"
+      },
+      "text": "{\n  \"schema\": \"M_WIDGET_INVALID_LIFECYCLE_HANDOFF_V1\",\n  \"status\": \"SOURCE_PRESENT_FOR_FINITE_ADMISSION_SEAMS_NO_NEW_EDIT\",\n  \"taskID\": \"1219603102281591\",\n  \"repository\": \"davidpovarsky/hanlin-ai\",\n  \"author\": \"/root/miniapps_release\",\n  \"verdict\": \"No distinct source defect established in this finite retained-source admission/currentness pass. Preserve existing implementation and pending exact settings/placement proposals; wider native acceptance remains original-owner work.\",\n  \"findings\": \"FINDINGS.json\",\n  \"sourceScope\": \"430439dceea65c2007eabe7cfea0317e48185083\",\n  \"wholeSourceLocator\": {\n    \"bytes\": 506745,\n    \"sha256\": \"4c31294d70d3b077998f479efda2cc7f20f7336764b7181db6bab6fbc4fa24aa\",\n    \"gitBlob\": \"7f75664ed822742aa2609cfc3341d41da5e5cf1e\"\n  },\n  \"operativeSlices\": [\n    {\n      \"file\": \"HanlinPreparedWidget.swift\",\n      \"pin\": {\n        \"bytes\": 3058,\n        \"sha256\": \"449bcabf899d6d7af05311c834b71f09a3aab28e6d29870ee1e2379593c32070\",\n        \"gitBlob\": \"bffbf27a23d5780f609b3bab4bc6b8ae746610b7\"\n      },\n      \"sourcePin\": {\n        \"bytes\": 22385,\n        \"sha256\": \"2f5d6bb254f929c68f762120332ac8b6980b62192b21a16b438ba3f13586a777\",\n        \"gitBlob\": \"1f425879b377f498d87b0a003beb76a20df2176c\"\n      }\n    },\n    {\n      \"file\": \"HanlinWidgetLastSuccessfulRender.swift\",\n      \"pin\": {\n        \"bytes\": 1351,\n        \"sha256\": \"b5e5cf975b73f41250b5bde6acd04589de7fd5070665b4fdb1264d8c88a55663\",\n        \"gitBlob\": \"b8a74aef4a8c396fc8556d10fd3ab9b6dbffc97d\"\n      },\n      \"sourcePin\": {\n        \"bytes\": 4838,\n        \"sha256\": \"60f21b8917461d7b1b4db94034644d08f11c433bb1b4c1f774388adc0b267787\",\n        \"gitBlob\": \"e23de4909d0b48589f4f806fa17cd0740dc58c3f\"\n      }\n    },\n    {\n      \"file\": \"HanlinWidgetActionExecutor.swift\",\n      \"pin\": {\n        \"bytes\": 3221,\n        \"sha256\": \"507b301530eda4c59a255258b7f6359df83866c12c582f4976272309bbccfc69\",\n        \"gitBlob\": \"1018b8354eb759a225ec9106cae42331a7034b11\"\n      },\n      \"sourcePin\": {\n        \"bytes\": 11028,\n        \"sha256\": \"0750b1198da00f65e00543d4372bbd1dfc3516c0282de05579c6be3e6489f200\",\n        \"gitBlob\": \"2f989f292b90affeb6b84462e6ef53bcc13afb6d\"\n      }\n    },\n    {\n      \"file\": \"HanlinWidgetActionExecutor.swift\",\n      \"pin\": {\n        \"bytes\": 1662,\n        \"sha256\": \"5aaff187fcf8b4032da30fa1956f5641073835d3442c57ba376d34c8f140346d\",\n        \"gitBlob\": \"ba99d3545db92be6f94a2d068fa01368da3e8ecb\"\n      },\n      \"sourcePin\": {\n        \"bytes\": 11028,\n        \"sha256\": \"0750b1198da00f65e00543d4372bbd1dfc3516c0282de05579c6be3e6489f200\",\n        \"gitBlob\": \"2f989f292b90affeb6b84462e6ef53bcc13afb6d\"\n      }\n    }\n  ],\n  \"limits\": [\n    \"No effective native timeline, atomic filesystem operation or runtime performance was exercised.\",\n    \"The original Swift settings equality edge is the existing frozen bb0f correction. This intake neither duplicates that hunk nor presents the unentered correction as current source.\",\n    \"This is source evidence of entry admission, not proof that a native callback never arrives after uninstall or proof of physical teardown/locking.\",\n    \"No new placement, permission, retry, cancellation or replay policy is proposed.\",\n    \"Existing accepted wire-repair/concurrency/renderer/controls cases are not reopened or relabeled as missing. The separately authored six Widget methods remain unrun and are not a substitute for this broader matrix.\"\n  ],\n  \"counts\": {\n    \"privateTaskReads\": 1,\n    \"newSourceReads\": 0,\n    \"sourceWrites\": 0,\n    \"tests\": 0,\n    \"compiler\": 0,\n    \"native\": 0,\n    \"taskWrites\": 0\n  },\n  \"next\": \"Return to a distinct retained requirement; do not create a lifecycle framework or replay accepted/native cases.\"\n}\n"
+    },
+    {
+      "name": "FINDINGS.json",
+      "provenance": {
+        "kind": "M_AUTHORED_BOUNDED_SOURCE_INTAKE"
+      },
+      "pin": {
+        "bytes": 6834,
+        "sha256": "3b2ccb8e594606a46cb5093d372bfe4204f130ebd91ebcac3f8a9e4295f80924",
+        "gitBlob": "e87e335f692a584476204e05fd5185eea74bdffb"
+      },
+      "text": "{\n  \"schema\": \"M_WIDGET_INVALID_LIFECYCLE_FINITE_INTAKE_V1\",\n  \"status\": \"SOURCE_PRESENT_FOR_FINITE_ADMISSION_SEAMS_NO_NEW_EDIT\",\n  \"repository\": \"davidpovarsky/hanlin-ai\",\n  \"author\": \"/root/miniapps_release\",\n  \"requirement\": {\n    \"taskID\": \"1219603102281591\",\n    \"attribution\": \"Existing Widget invalid-state, cache and lifecycle acceptance requirement, spanning original engine identity, stale or expired state and native lifecycle behavior.\",\n    \"actualMetadataRead\": {\n      \"modifiedAt\": \"2026-10-29T20:09:38.057Z\",\n      \"completed\": false,\n      \"commentsReturned\": 0,\n      \"subtasksReturned\": 0\n    },\n    \"privateTaskRecordsExcluded\": true,\n    \"historyLimit\": \"The one current task response supplies no later implementation or execution receipt. Open metadata does not establish a missing implementation or a vacant writer.\"\n  },\n  \"source\": {\n    \"qualifiedScope\": \"The already-held immutable SDK430439 tree, not current Main or a new live branch query.\",\n    \"commit\": \"430439dceea65c2007eabe7cfea0317e48185083\",\n    \"tree\": \"7b04db29ea7f367d985a97cee5dcef6147787a1a\",\n    \"completeSourceCapsule\": {\n      \"bytes\": 506745,\n      \"sha256\": \"4c31294d70d3b077998f479efda2cc7f20f7336764b7181db6bab6fbc4fa24aa\",\n      \"gitBlob\": \"7f75664ed822742aa2609cfc3341d41da5e5cf1e\"\n    },\n    \"parityCapsule\": {\n      \"bytes\": 138004,\n      \"sha256\": \"81b7950b32ad6bcebfb07adeedc6adf7f3f10127334bb7b6fd0b669c0d9ddd9f\",\n      \"gitBlob\": \"d20d32e8155515653095e94c8d13066a6c497952\"\n    },\n    \"originalSources\": [\n      {\n        \"path\": \"Packages/HanlinPlatform/Sources/HanlinScriptExtensions/HanlinPreparedWidget.swift\",\n        \"member\": \"source/BEFORE/Packages/HanlinPlatform/Sources/HanlinScriptExtensions/HanlinPreparedWidget.swift\",\n        \"pin\": {\n          \"bytes\": 22385,\n          \"sha256\": \"2f5d6bb254f929c68f762120332ac8b6980b62192b21a16b438ba3f13586a777\",\n          \"gitBlob\": \"1f425879b377f498d87b0a003beb76a20df2176c\"\n        }\n      },\n      {\n        \"path\": \"Packages/HanlinPlatform/Sources/HanlinScriptExtensions/HanlinWidgetLastSuccessfulRender.swift\",\n        \"member\": \"source/BEFORE/Packages/HanlinPlatform/Sources/HanlinScriptExtensions/HanlinWidgetLastSuccessfulRender.swift\",\n        \"pin\": {\n          \"bytes\": 4838,\n          \"sha256\": \"60f21b8917461d7b1b4db94034644d08f11c433bb1b4c1f774388adc0b267787\",\n          \"gitBlob\": \"e23de4909d0b48589f4f806fa17cd0740dc58c3f\"\n        }\n      },\n      {\n        \"path\": \"Packages/HanlinPlatform/Sources/HanlinScriptExtensions/HanlinWidgetActionExecutor.swift\",\n        \"member\": \"source/BEFORE/Packages/HanlinPlatform/Sources/HanlinScriptExtensions/HanlinWidgetActionExecutor.swift\",\n        \"pin\": {\n          \"bytes\": 11028,\n          \"sha256\": \"0750b1198da00f65e00543d4372bbd1dfc3516c0282de05579c6be3e6489f200\",\n          \"gitBlob\": \"2f989f292b90affeb6b84462e6ef53bcc13afb6d\"\n        }\n      }\n    ],\n    \"newSourceGETs\": 0\n  },\n  \"findings\": [\n    {\n      \"subject\": \"Timeline preparation admission\",\n      \"finding\": \"The real prepare closure selects the exact entity and family; reports unsupported family or unavailable selection; rejects malformed payload, inactive installation, expired snapshot and absent active native instance. It loads the original verified program and rejects state tied to another artifact before rebuilding the environment and materializing resources.\",\n      \"limit\": \"No effective native timeline, atomic filesystem operation or runtime performance was exercised.\"\n    },\n    {\n      \"subject\": \"Retained-render admission\",\n      \"finding\": \"The existing cache reader separately checks active installation, validUntil, membership of the supplied instance and widget in the current snapshot, then matches original identity/engine/family/program/settings and loads verified artifact bytes. A decoded engine mismatch throws. It does not use render cache as new action authority.\",\n      \"limit\": \"The original Swift settings equality edge is the existing frozen bb0f correction. This intake neither duplicates that hunk nor presents the unentered correction as current source.\"\n    },\n    {\n      \"subject\": \"Stale action and engine admission\",\n      \"finding\": \"The actual action executor validates decoded package identities, generation and bounded identity fields before the update closure. Inside the original current snapshot transaction it checks active installation, exact instance/engine, exact widget identity/engine/family and expiration; it reloads the authoritative program and checks its digest and declared action before producer dispatch.\",\n      \"limit\": \"This is source evidence of entry admission, not proof that a native callback never arrives after uninstall or proof of physical teardown/locking.\"\n    },\n    {\n      \"subject\": \"Rebuilt action environment\",\n      \"finding\": \"The original executor reconstructs settings, family and timestamp from the current installation. Its existing original control branch keeps the blank control widget parameter and original control/action metadata. The original per-engine producer branches and nonce/state commit path remain unchanged.\",\n      \"limit\": \"No new placement, permission, retry, cancellation or replay policy is proposed.\"\n    },\n    {\n      \"subject\": \"Requirement boundary\",\n      \"finding\": \"The finite source seams above are already present. The wider engine matrix, JSContext teardown, install counts, crash recovery, lock/unlock, App Group/process restart, cache capacity and physical device behavior remain unqualified here.\",\n      \"limit\": \"Existing accepted wire-repair/concurrency/renderer/controls cases are not reopened or relabeled as missing. The separately authored six Widget methods remain unrun and are not a substitute for this broader matrix.\"\n    }\n  ],\n  \"existingWork\": {\n    \"placementCandidate\": \"e9aa7b993cdd5d0a343dd08b7aa7e1893c21f279\",\n    \"settingsCandidate\": \"bb0f2d2cce94e6c3e9f4bd3dbd7fe51bf0e31e0d\",\n    \"settingsPeer\": \"9a6a273038dbd11f7250ce567c3d0877e903a6c2\",\n    \"currentFiveSwiftPreparation\": {\n      \"bytes\": 506745,\n      \"sha256\": \"4c31294d70d3b077998f479efda2cc7f20f7336764b7181db6bab6fbc4fa24aa\",\n      \"gitBlob\": \"7f75664ed822742aa2609cfc3341d41da5e5cf1e\"\n    },\n    \"productCallsEntered\": 0,\n    \"ownerLimit\": \"B reports no equivalent writer. No current Main/SDK/PRO ownership or runtime grant for a new lifecycle implementation is inferred.\"\n  },\n  \"verdict\": \"No distinct source defect established in this finite retained-source admission/currentness pass. Preserve existing implementation and pending exact settings/placement proposals; wider native acceptance remains original-owner work.\",\n  \"counts\": {\n    \"privateTaskReads\": 1,\n    \"newSourceReads\": 0,\n    \"sourceWrites\": 0,\n    \"tests\": 0,\n    \"compiler\": 0,\n    \"native\": 0,\n    \"taskWrites\": 0\n  },\n  \"recordedAtUTC\": \"2026-12-13T09:55:04.632Z\"\n}\n"
+    },
+    {
+      "name": "SOURCE-LOCATORS.json",
+      "provenance": {
+        "kind": "M_AUTHORED_BOUNDED_SOURCE_INTAKE"
+      },
+      "pin": {
+        "bytes": 1956,
+        "sha256": "d6125d8c3eba70213148c1c73fd76b2ecc2aacad98c32713d9430c0afb207b8c",
+        "gitBlob": "e4bdfec8510a1d5b1c7fa429658fc9042f85c59a"
+      },
+      "text": "{\n  \"qualifiedScope\": \"The already-held immutable SDK430439 tree, not current Main or a new live branch query.\",\n  \"commit\": \"430439dceea65c2007eabe7cfea0317e48185083\",\n  \"tree\": \"7b04db29ea7f367d985a97cee5dcef6147787a1a\",\n  \"completeSourceCapsule\": {\n    \"bytes\": 506745,\n    \"sha256\": \"4c31294d70d3b077998f479efda2cc7f20f7336764b7181db6bab6fbc4fa24aa\",\n    \"gitBlob\": \"7f75664ed822742aa2609cfc3341d41da5e5cf1e\"\n  },\n  \"parityCapsule\": {\n    \"bytes\": 138004,\n    \"sha256\": \"81b7950b32ad6bcebfb07adeedc6adf7f3f10127334bb7b6fd0b669c0d9ddd9f\",\n    \"gitBlob\": \"d20d32e8155515653095e94c8d13066a6c497952\"\n  },\n  \"originalSources\": [\n    {\n      \"path\": \"Packages/HanlinPlatform/Sources/HanlinScriptExtensions/HanlinPreparedWidget.swift\",\n      \"member\": \"source/BEFORE/Packages/HanlinPlatform/Sources/HanlinScriptExtensions/HanlinPreparedWidget.swift\",\n      \"pin\": {\n        \"bytes\": 22385,\n        \"sha256\": \"2f5d6bb254f929c68f762120332ac8b6980b62192b21a16b438ba3f13586a777\",\n        \"gitBlob\": \"1f425879b377f498d87b0a003beb76a20df2176c\"\n      }\n    },\n    {\n      \"path\": \"Packages/HanlinPlatform/Sources/HanlinScriptExtensions/HanlinWidgetLastSuccessfulRender.swift\",\n      \"member\": \"source/BEFORE/Packages/HanlinPlatform/Sources/HanlinScriptExtensions/HanlinWidgetLastSuccessfulRender.swift\",\n      \"pin\": {\n        \"bytes\": 4838,\n        \"sha256\": \"60f21b8917461d7b1b4db94034644d08f11c433bb1b4c1f774388adc0b267787\",\n        \"gitBlob\": \"e23de4909d0b48589f4f806fa17cd0740dc58c3f\"\n      }\n    },\n    {\n      \"path\": \"Packages/HanlinPlatform/Sources/HanlinScriptExtensions/HanlinWidgetActionExecutor.swift\",\n      \"member\": \"source/BEFORE/Packages/HanlinPlatform/Sources/HanlinScriptExtensions/HanlinWidgetActionExecutor.swift\",\n      \"pin\": {\n        \"bytes\": 11028,\n        \"sha256\": \"0750b1198da00f65e00543d4372bbd1dfc3516c0282de05579c6be3e6489f200\",\n        \"gitBlob\": \"2f989f292b90affeb6b84462e6ef53bcc13afb6d\"\n      }\n    }\n  ],\n  \"newSourceGETs\": 0\n}\n"
+    },
+    {
+      "name": "operative/01-HanlinPreparedWidget.swift",
+      "provenance": {
+        "kind": "EXACT_HELD_ORIGINAL_SOURCE_SPAN",
+        "sourceCapsule": {
+          "bytes": 506745,
+          "sha256": "4c31294d70d3b077998f479efda2cc7f20f7336764b7181db6bab6fbc4fa24aa",
+          "gitBlob": "7f75664ed822742aa2609cfc3341d41da5e5cf1e"
+        },
+        "member": "source/BEFORE/Packages/HanlinPlatform/Sources/HanlinScriptExtensions/HanlinPreparedWidget.swift",
+        "sourcePin": {
+          "bytes": 22385,
+          "sha256": "2f5d6bb254f929c68f762120332ac8b6980b62192b21a16b438ba3f13586a777",
+          "gitBlob": "1f425879b377f498d87b0a003beb76a20df2176c"
+        },
+        "offsetUTF8": 15449
+      },
+      "pin": {
+        "bytes": 3058,
+        "sha256": "449bcabf899d6d7af05311c834b71f09a3aab28e6d29870ee1e2379593c32070",
+        "gitBlob": "bffbf27a23d5780f609b3bab4bc6b8ae746610b7"
+      },
+      "text": "    public static func prepare(store: HanlinScriptExtensionStore, entityID: String, family: String) -> HanlinPreparedWidget {\n        do {\n          var prepared = HanlinPreparedWidget.failure(\"Widget preparation did not finish\")\n          try store.update { snapshot in\n            guard let snapshot,\n                  let widget = snapshot.widgets.first(where: { widget in\n                      HanlinWidgetInstance(identity: widget.identity, engine: widget.engine, displayName: widget.displayName).entityID == entityID\n                          && widget.family == family\n                  }) else {\n                      if let snapshot, snapshot.widgets.contains(where: { widget in\n                          HanlinWidgetInstance(identity: widget.identity, engine: widget.engine, displayName: widget.displayName).entityID == entityID\n                      }) {\n                          throw HanlinScriptWidgetError(\"This widget does not support the \\(family) size.\")\n                      }\n                      throw HanlinScriptWidgetError(\"The selected widget is unavailable, disabled or belongs to an older generation.\")\n                  }\n            if case let .malformed(reason) = widget.payload { throw HanlinScriptWidgetError(reason) }\n            guard !snapshot.inactiveWidgetInstallations.contains(widget.identity.installedPackageID.rawValue) else { throw HanlinScriptWidgetError(\"Widget package is being updated or is disabled.\") }\n            guard widget.validUntil > .now else { throw HanlinScriptWidgetError(\"The widget snapshot has expired. Open Hanlin to republish it.\") }\n            if widget.engine == .legacy { prepared = .legacy(widget); return snapshot }\n            guard let instance = snapshot.widgetInstances.first(where: { $0.identity == widget.identity && $0.engine == widget.engine }) else {\n                throw HanlinScriptWidgetError(\"This widget instance is no longer active.\")\n            }\n            let (program, digest) = try store.loadProgram(for: widget)\n            let state = snapshot.widgetStates.first { $0.identity == widget.identity && $0.engine == widget.engine }\n            guard state == nil || state?.artifactSHA256 == digest else { throw HanlinWidgetActionError.staleArtifact }\n            var environment: [String: HanlinValue] = [\"widgetFamily\": .string(family), \"family\": .string(family),\n                \"timestamp\": .number(Date.now.timeIntervalSince1970 * 1_000)]\n            environment[\"settings\"] = try HanlinWidgetJSON.value(instance.settings.mapValues { $0.toAny() })\n            if case let .scriptwidget(descriptor) = widget.payload {\n                environment.merge(descriptor.environment ?? [:]) { current, _ in current }\n            }\n            let resources = try store.materializeResources(program.resources, identity: widget.identity)\n            let context = HanlinWidgetActionContext(identity: widget.identity, engine: widget.engine, artifactSHA256: digest,\n                family: family, environment: environment, actions: program.actions, resources: resources)\n"
+    },
+    {
+      "name": "operative/02-HanlinWidgetLastSuccessfulRender.swift",
+      "provenance": {
+        "kind": "EXACT_HELD_ORIGINAL_SOURCE_SPAN",
+        "sourceCapsule": {
+          "bytes": 506745,
+          "sha256": "4c31294d70d3b077998f479efda2cc7f20f7336764b7181db6bab6fbc4fa24aa",
+          "gitBlob": "7f75664ed822742aa2609cfc3341d41da5e5cf1e"
+        },
+        "member": "source/BEFORE/Packages/HanlinPlatform/Sources/HanlinScriptExtensions/HanlinWidgetLastSuccessfulRender.swift",
+        "sourcePin": {
+          "bytes": 4838,
+          "sha256": "60f21b8917461d7b1b4db94034644d08f11c433bb1b4c1f774388adc0b267787",
+          "gitBlob": "e23de4909d0b48589f4f806fa17cd0740dc58c3f"
+        },
+        "offsetUTF8": 2994
+      },
+      "pin": {
+        "bytes": 1351,
+        "sha256": "b5e5cf975b73f41250b5bde6acd04589de7fd5070665b4fdb1264d8c88a55663",
+        "gitBlob": "b8a74aef4a8c396fc8556d10fd3ab9b6dbffc97d"
+      },
+      "text": "    /// Caller must first validate the live program, active instance and resources.\n    /// Cache corruption is never accepted as a reason to relax artifact checks.\n    func lastSuccessfulWidgetNode(in snapshot: HanlinScriptExtensionSnapshot,\n                                  widget: HanlinScriptWidgetSnapshot,\n                                  instance: HanlinWidgetInstance,\n                                  programSHA256: String) throws -> HanlinCachedWidgetNode? {\n        guard !snapshot.inactiveWidgetInstallations.contains(widget.identity.installedPackageID.rawValue),\n              widget.validUntil > .now,\n              snapshot.widgetInstances.contains(instance),\n              snapshot.widgets.contains(widget),\n              let record = snapshot.widgetLastSuccessfulRenders.first(where: {\n                  $0.matches(widget: widget, instance: instance, programSHA256: programSHA256)\n              }) else { return nil }\n        let data = try loadVerifiedArtifact(ref: record.renderRef, sha256: record.renderSHA256,\n            installedPackageID: widget.identity.installedPackageID, generation: widget.identity.generation)\n        let node = try JSONDecoder().decode(HanlinCachedWidgetNode.self, from: data)\n        guard node.engine == widget.engine else { throw HanlinWidgetProgramError.invalidProgram }\n        return node\n    }\n"
+    },
+    {
+      "name": "operative/03-HanlinWidgetActionExecutor.swift",
+      "provenance": {
+        "kind": "EXACT_HELD_ORIGINAL_SOURCE_SPAN",
+        "sourceCapsule": {
+          "bytes": 506745,
+          "sha256": "4c31294d70d3b077998f479efda2cc7f20f7336764b7181db6bab6fbc4fa24aa",
+          "gitBlob": "7f75664ed822742aa2609cfc3341d41da5e5cf1e"
+        },
+        "member": "source/BEFORE/Packages/HanlinPlatform/Sources/HanlinScriptExtensions/HanlinWidgetActionExecutor.swift",
+        "sourcePin": {
+          "bytes": 11028,
+          "sha256": "0750b1198da00f65e00543d4372bbd1dfc3516c0282de05579c6be3e6489f200",
+          "gitBlob": "2f989f292b90affeb6b84462e6ef53bcc13afb6d"
+        },
+        "offsetUTF8": 2184
+      },
+      "pin": {
+        "bytes": 3221,
+        "sha256": "507b301530eda4c59a255258b7f6359df83866c12c582f4976272309bbccfc69",
+        "gitBlob": "1018b8354eb759a225ec9106cae42331a7034b11"
+      },
+      "text": "    public static func perform(_ command: HanlinWidgetActionCommand, store: HanlinScriptExtensionStore) throws -> HanlinWidgetActionReceipt {\n        let context = command.context\n        let identity = context.identity\n        // Even decoded wire identities are validated here, before file or state writes.\n        _ = try HanlinInstalledPackageID(validating: identity.installedPackageID.rawValue)\n        _ = try HanlinPackageID(validating: identity.packageID.rawValue)\n        guard identity.generation > 0, !identity.entrypointID.isEmpty, !identity.variantID.isEmpty,\n              identity.entrypointID.utf8.count <= 128, identity.variantID.utf8.count <= 128,\n              context.engine != .legacy, HanlinWidgetProgram.isSHA256(context.artifactSHA256),\n              command.nonce.utf8.count <= 128 else { throw HanlinWidgetActionError.invalidIdentity }\n        // Native WidgetKit does not expose a per-tap stable retry identifier.\n        // Empty native nonces identify separate invocations; explicit callers can\n        // supply a nonce for durable replay protection within the receipt window.\n        let nonce = command.nonce.isEmpty ? UUID().uuidString : command.nonce\n        var receipt = HanlinWidgetActionReceipt(revision: 0, applied: false)\n        try store.update { current in\n            guard let current,\n                  !current.inactiveWidgetInstallations.contains(identity.installedPackageID.rawValue),\n                  current.widgetInstances.contains(where: { $0.identity == identity && $0.engine == context.engine }),\n                  let widget = current.widgets.first(where: { $0.identity == identity && $0.engine == context.engine && $0.family == context.family }),\n                  widget.validUntil > .now else { throw HanlinWidgetActionError.inactiveInstance }\n            let (program, digest) = try store.loadProgram(for: widget)\n            guard digest == context.artifactSHA256 else { throw HanlinWidgetActionError.staleArtifact }\n            guard let action = program.actions.first(where: { $0.id == command.actionID }) else { throw HanlinWidgetActionError.undeclaredAction }\n            let originalControl: HanlinOriginalScriptWidgetControls.Control?\n            if let controlID = command.controlID {\n                guard context.engine == .scriptwidget, let data = program.resources[\"widget.json\"],\n                      let control = try HanlinOriginalScriptWidgetControls.read(data).controls.first(where: { $0.id == controlID }),\n                      action == HanlinWidgetActionDeclaration(id: control.preparedActionID,\n                          kind: control.kind == .toggle ? .setValue : .function,\n                          handler: control.handler, stateKey: control.stateKey),\n                      command.target == control.preparedActionID,\n                      (control.kind == .toggle) == (command.desiredValue != nil) else {\n                    throw HanlinWidgetActionError.undeclaredAction\n                }\n                originalControl = control\n            } else {\n                guard !action.id.hasPrefix(\"__scriptwidget_control_\") else { throw HanlinWidgetActionError.undeclaredAction }\n                originalControl = nil\n            }\n"
+    },
+    {
+      "name": "operative/04-HanlinWidgetActionExecutor.swift",
+      "provenance": {
+        "kind": "EXACT_HELD_ORIGINAL_SOURCE_SPAN",
+        "sourceCapsule": {
+          "bytes": 506745,
+          "sha256": "4c31294d70d3b077998f479efda2cc7f20f7336764b7181db6bab6fbc4fa24aa",
+          "gitBlob": "7f75664ed822742aa2609cfc3341d41da5e5cf1e"
+        },
+        "member": "source/BEFORE/Packages/HanlinPlatform/Sources/HanlinScriptExtensions/HanlinWidgetActionExecutor.swift",
+        "sourcePin": {
+          "bytes": 11028,
+          "sha256": "0750b1198da00f65e00543d4372bbd1dfc3516c0282de05579c6be3e6489f200",
+          "gitBlob": "2f989f292b90affeb6b84462e6ef53bcc13afb6d"
+        },
+        "offsetUTF8": 6059
+      },
+      "pin": {
+        "bytes": 1662,
+        "sha256": "5aaff187fcf8b4032da30fa1956f5641073835d3442c57ba376d34c8f140346d",
+        "gitBlob": "ba99d3545db92be6f94a2d068fa01368da3e8ecb"
+      },
+      "text": "            // Rebuild execution environment from the authoritative installation,\n            // rather than trusting a stale serialized AppIntent environment.\n            var environment: [String: HanlinValue] = [:]\n            if case let .scriptwidget(descriptor) = widget.payload { environment = descriptor.environment ?? [:] }\n            let instance = current.widgetInstances.first { $0.identity == identity && $0.engine == context.engine }\n            environment[\"settings\"] = try HanlinWidgetJSON.value((instance?.settings ?? [:]).mapValues { $0.toAny() })\n            environment[\"family\"] = .string(widget.family)\n            environment[\"widgetFamily\"] = .string(widget.family)\n            if context.environment[\"liveActivity\"] == .bool(true) {\n                environment[\"presentation\"] = nil\n                environment[\"liveActivity\"] = .bool(true)\n            }\n            if let control = originalControl {\n                environment[\"presentation\"] = nil\n                environment[\"liveActivity\"] = nil\n                environment[\"widget-size\"] = .string(\"action\")\n                environment[\"widget-param\"] = .string(\"\")\n                environment[\"action-id\"] = .string(control.actionID)\n                environment[\"action-source\"] = .string(\"control\")\n                environment[\"control-id\"] = .string(control.id)\n                environment[\"action-value\"] = command.desiredValue.map { .string($0 ? \"true\" : \"false\") }\n                environment[\"control-value\"] = command.desiredValue.map { .string($0 ? \"true\" : \"false\") }\n            }\n            environment[\"timestamp\"] = .number(Date.now.timeIntervalSince1970 * 1_000)\n"
+    }
+  ]
+}

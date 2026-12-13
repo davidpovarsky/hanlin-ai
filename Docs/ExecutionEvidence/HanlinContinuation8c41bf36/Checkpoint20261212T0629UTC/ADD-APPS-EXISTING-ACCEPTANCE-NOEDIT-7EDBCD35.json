@@ -1,0 +1,33 @@
+{
+  "schema": "M_ADD_APPS_CLEANUP_AUTHORED_NO_EDIT_CAPSULE_V1",
+  "repository": "davidpovarsky/hanlin-ai",
+  "status": "EXISTING_PUBLISHED_IMPLEMENTATION_AND_SCOPED_ACCEPTANCE_HISTORY_NO_EDIT",
+  "entryCount": 2,
+  "aggregateBytes": 3972,
+  "entries": [
+    {
+      "name": "HANDOFF.json",
+      "provenance": {
+        "kind": "M_AUTHORED_BOUNDED_HISTORY_ATTRIBUTION"
+      },
+      "pin": {
+        "bytes": 762,
+        "sha256": "77261ec26412b49ab4504bdfbaf687cdc01ee4df4930e6fa80c66ab01e2b2fcf",
+        "gitBlob": "94231abc4463ecaf90a54571fc92345fc142d1f6"
+      },
+      "text": "{\n  \"schema\": \"M_ADD_APPS_CLEANUP_INTAKE_HANDOFF_V1\",\n  \"status\": \"EXISTING_PUBLISHED_IMPLEMENTATION_AND_SCOPED_ACCEPTANCE_HISTORY_NO_EDIT\",\n  \"taskID\": \"1221152702435819\",\n  \"outcome\": \"NO_EDIT; original implementation and scoped acceptance already recorded\",\n  \"sourceRead\": 0,\n  \"newSourceWriter\": false,\n  \"newTestsOrNative\": false,\n  \"history\": [\n    \"e23d25755289f9fab9fb57ef1c4f381a76fa6519\",\n    \"f3ff06902977d2f462b7b20ba5234b02fb96b545\",\n    \"6661b290157e724bcc53aa3ea95e8822c661bf7b\",\n    \"d398e2be6cc8af98beb7c325c7bb8d5003e59049\"\n  ],\n  \"boundary\": \"Preserve original owners and seven-plus-one acceptance history; current Main/native acceptance remains separately unqualified.\",\n  \"privacy\": \"Authored metadata only; raw task data stays private.\"\n}\n"
+    },
+    {
+      "name": "FINDINGS.json",
+      "provenance": {
+        "kind": "M_AUTHORED_BOUNDED_HISTORY_ATTRIBUTION"
+      },
+      "pin": {
+        "bytes": 3210,
+        "sha256": "b78487790d14d0a2ed008280fd3c70c77a97006603c3d4f5eb55ec878333ad2b",
+        "gitBlob": "92838364a7dcfd0096296b81815f852c66176fc9"
+      },
+      "text": "{\n  \"schema\": \"M_ADD_APPS_CLEANUP_ORIGINAL_HISTORY_INTAKE_V1\",\n  \"status\": \"EXISTING_PUBLISHED_IMPLEMENTATION_AND_SCOPED_ACCEPTANCE_HISTORY_NO_EDIT\",\n  \"taskID\": \"1221152702435819\",\n  \"attribution\": \"Authored bounded attribution to the original Add Apps cleanup and no-hide requirement. The complete private task request/response and raw notes/comments are excluded.\",\n  \"basis\": {\n    \"kind\": \"one actual current private task read\",\n    \"readCompletedAtUTC\": \"2026-12-13T09:49:17.359Z\",\n    \"reportedTaskModifiedAtUTC\": \"2026-12-07T01:49:31.008Z\",\n    \"reportedCompleted\": false,\n    \"commentsReturned\": 5,\n    \"subtasksReturned\": 0\n  },\n  \"result\": \"The requirement already has an original implementation and a specifically bounded focused acceptance history. This intake establishes no new missing source behavior and opens no source writer.\",\n  \"publishedHistory\": [\n    {\n      \"commit\": \"e23d25755289f9fab9fb57ef1c4f381a76fa6519\",\n      \"meaning\": \"Task history identifies the original Add Apps duplicate-list/import-entry correction in its earlier integration. It is not newly fetched or re-reviewed here.\"\n    },\n    {\n      \"commit\": \"f3ff06902977d2f462b7b20ba5234b02fb96b545\",\n      \"meaning\": \"Task history identifies the original isolated M Bridge/preferences/picker no-hide migration, preserving the separate catalog owner's UI work.\"\n    },\n    {\n      \"commit\": \"6661b290157e724bcc53aa3ea95e8822c661bf7b\",\n      \"meaning\": \"Task history identifies the original corrected focused migration test source.\"\n    },\n    {\n      \"commit\": \"d398e2be6cc8af98beb7c325c7bb8d5003e59049\",\n      \"meaning\": \"Task history identifies the integrated source with the original Bridge input comparison.\"\n    }\n  ],\n  \"originalOwnership\": \"The task explicitly separates M's original Bridge/preferences/picker seam from the original catalog/Host/card/removal author's work. Historical task attribution is not a fresh current Main ownership grant.\",\n  \"acceptance\": \"The latest supplied history reports eight valid focused cases as seven preserved earlier successes plus one corrected-case success. The correction was confined to the original file-comparison helper's path normalization. This intake neither repeats those cases nor turns them into eight new runs.\",\n  \"remainingBoundary\": \"App-level native UI, Hebrew/RTL, interaction and distribution acceptance remain distinct in the task history. This intake provides no current Main/effective-build/device acceptance finding.\",\n  \"decision\": \"Reuse the existing implementation and acceptance lineage. Leave the task's completion state unchanged; no code, fixture, native rerun or replacement UI is proposed.\",\n  \"counts\": {\n    \"taskReads\": 1,\n    \"sourceGET\": 0,\n    \"sourceWrites\": 0,\n    \"tests\": 0,\n    \"native\": 0,\n    \"hostActions\": 0\n  },\n  \"limits\": [\n    \"Historical commits and acceptance are attributed to the current task record, not newly fetched source/terminal bodies.\",\n    \"An unassigned/open task field is not treated as an unowned implementation gap.\",\n    \"No current Main branch, SDK parity or app integration equivalence is inferred.\",\n    \"No raw private task provider or note/comment excerpt is embedded in this repository artifact.\"\n  ]\n}\n"
+    }
+  ]
+}

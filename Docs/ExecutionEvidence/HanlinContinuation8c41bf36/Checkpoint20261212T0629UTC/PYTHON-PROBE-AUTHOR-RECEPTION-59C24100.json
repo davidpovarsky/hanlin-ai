@@ -1,0 +1,87 @@
+{
+  "schema": "H_PYTHON_PROBE_FULL_SOLE_PEER_AUTHOR_RECEPTION_V1",
+  "status": "CLOSED_SOURCE_CLEAR_NO_CORRECTION_NOT_RUN",
+  "repository": "davidpovarsky/hanlin-ai",
+  "author": "/root/hanlin_release",
+  "reviewer": "/root/miniapps_release",
+  "receivedAtUTC": "2026-12-13T09:42:27.128Z",
+  "closedAtUTC": "2026-12-13T09:45:38.137Z",
+  "candidate": {
+    "bytes": 760539,
+    "sha256": "2fd21e52e74e8080a0f2d4903529f67d999c721be57c40489a99474435c05e4f",
+    "gitBlob": "f61b3882aceb8ec4f95b636640066e7c5e3c555a"
+  },
+  "peer": {
+    "bytes": 91194,
+    "sha256": "881821332782578328a454f15596740a9a3c2f6099a1b5e2df0c9f1a5ee63f1a",
+    "gitBlob": "5924a0cca0940d0a2b960a5543adaeaaffca981a"
+  },
+  "authenticated": {
+    "records": 15,
+    "aggregateBytes": 78628,
+    "allPinsExact": true,
+    "fullHandoffFindingsMechanicalContextProviderTreeRecordsConsumed": true,
+    "all49OriginalInputPinsMatched": true,
+    "exactOriginalAndNewProbeBlocks": true,
+    "exactReviewedPatch": true,
+    "exactUnenteredOriginalPlan": true
+  },
+  "originalPeerInputProviderRestoration": {
+    "completeLeaves": 2,
+    "pin": {
+      "bytes": 1711319,
+      "sha256": "1de4564f390ddfa08e9a2ab832d15ec3974f2ca32da49cbddaa805eb1c495040",
+      "gitBlob": "dce27d789158f51616b6626dbaa05920393c931e"
+    },
+    "exact": true
+  },
+  "acceptedVerdict": "SOURCE_CLEAR_SCOPED_ORIGINAL_PARENT_NO_CORRECTION",
+  "sourceCorrectionRequested": false,
+  "source": {
+    "path": "AI_HLY/Downstream/RuntimeCore/UI/PythonPackagesView.swift",
+    "parent": "1033948d7e151eead08d807657c86b70602e3cee",
+    "before": {
+      "bytes": 9113,
+      "sha256": "89a4fffbc7cc157c23ad6f7f8af36ec35a8b7b3c65ac21f5fa6cd7fe5c37d2ed",
+      "gitBlob": "e2d016d372854fd9528f135559c68b698d537c1c"
+    },
+    "after": {
+      "bytes": 9443,
+      "sha256": "8a0920701a87d5ef02f03dde4b6a24f635abc7b84d84e20d81a51da41fb6c7b6",
+      "gitBlob": "381b9f4540a5213cb1298c08a61b15e716735120"
+    },
+    "patch": {
+      "bytes": 1505,
+      "sha256": "261bcc56adcc230a071a5fad44deec5db44768eb526b5bbd1088a16c36e426d9",
+      "gitBlob": "c258746ed5497e5871c93a2601152f3dc9686b2a"
+    },
+    "exactPrefixBytes": 1749,
+    "exactSuffixBytes": 7186,
+    "originalEightModelMethodsPreserved": true
+  },
+  "preservedMeaning": "Copy the original returned stdout and stderr previews, then reuse the original run handlers with cancellation first, timeout second, and nonzero or nil exit failure last. A normally returned failed probe no longer falls through to Completed.",
+  "limits": [
+    "The original probe supplies no explicit timeout. Timeout handling is a returned-result contract, not a new deadline or an observed native incident.",
+    "stdout and stderr are the original preview fields and may already be truncated; no full-output recovery or interleaving guarantee is added.",
+    "Original journal interruption still throws before normal return. This patch cannot recover output from a producer that throws before returning a result.",
+    "No late Task cancellation policy, physical cancellation or drain guarantee, same-view rebinding guarantee, or initial-reload scheduling change is introduced.",
+    "The existing timeout error description remains unchanged. No rendered localization, compiler, test or native acceptance is claimed.",
+    "The separate named-c24 target applicability record is outside this original-parent peer. It does not establish latest Main workspace adoption or external localization package parity.",
+    "The original isolated1033 publication plan remains unentered. Current ownership and any later isolated current-parent composition remain separate from this author reception."
+  ],
+  "peerChronology": {
+    "reportsReleasedAtUTC": "2026-12-13T09:41:29.277Z",
+    "reportsLaterAcknowledgedAtUTC": "2026-12-13T09:41:58.249Z",
+    "evidenceReleasedAtUTC": "2026-12-13T09:42:06.108Z",
+    "evidenceLaterAcknowledgedAtUTC": "2026-12-13T09:42:09.784Z"
+  },
+  "counts": {
+    "immutablePeerReads": 1,
+    "newOriginalSourceGETs": 0,
+    "repeatedSemanticReviews": 0,
+    "sourceRefWrites": 0,
+    "compiler": 0,
+    "tests": 0,
+    "native": 0
+  }
+}

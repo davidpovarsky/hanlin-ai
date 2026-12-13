@@ -1,0 +1,383 @@
+{
+  "schema": "HANLIN_ROOT_THREE_ISOLATED_PUBLICATION_COMPOSITION_V1",
+  "reviewer": "/root",
+  "scope": "Independent mechanical whole-tree and request qualification only. Existing semantic peers and original evidence reused; no native/source test execution.",
+  "python": {
+    "schema": "ROOT_CURRENT_PYTHON_PUBLICATION_MECHANICAL_V1",
+    "candidate": {
+      "bytes": 175532,
+      "sha256": "6dd399d7312130c23c60c0e7f6f96244a48a98a364d22e030a40526933bacb21",
+      "gitBlob": "9d5374e2707e627acac1847e3587e4d93059ee90",
+      "entries": 36,
+      "aggregate": 149198
+    },
+    "parent": "c24df5c267ed3a6df66066dea500d53fd86b029f",
+    "treeProof": {
+      "expectedBase": "16a6add472d3a2ab022cfb9112d41adad2ffb51a",
+      "expectedNext": "e5b26da35ac1e0a156f6af1f73e4cc2b90c73d91",
+      "treeCount": 5,
+      "modifiedFiles": 1,
+      "trees": [
+        {
+          "path": "AI_HLY/Downstream/RuntimeCore/UI",
+          "before": "aaf45dd8950689aa0cf1a54a37b04a0ad90a7032",
+          "after": "d18f6d7230aa80819957a2f3eebb72a6e0b74b40",
+          "rows": 15,
+          "changedRows": [
+            "PythonPackagesView.swift"
+          ],
+          "wholeInverse": true
+        },
+        {
+          "path": "AI_HLY/Downstream/RuntimeCore",
+          "before": "60d9e18044abf0f0d4950b24ea676dcdff1fccf4",
+          "after": "a2e9960b82aea5d950add1a31dc58c7ff3264a79",
+          "rows": 13,
+          "changedRows": [
+            "UI"
+          ],
+          "wholeInverse": true
+        },
+        {
+          "path": "AI_HLY/Downstream",
+          "before": "3707623f8360d68146b6e6466f174f688cc3ab26",
+          "after": "ebc92378dcbe9e2b670b10981091f45076febdab",
+          "rows": 25,
+          "changedRows": [
+            "RuntimeCore"
+          ],
+          "wholeInverse": true
+        },
+        {
+          "path": "AI_HLY",
+          "before": "8bf2380abf621b7ea43703bea245f58376a80065",
+          "after": "db0e932f2e92f0aa5afa06968df1901fd5a2b56c",
+          "rows": 23,
+          "changedRows": [
+            "Downstream"
+          ],
+          "wholeInverse": true
+        },
+        {
+          "path": "ROOT",
+          "before": "16a6add472d3a2ab022cfb9112d41adad2ffb51a",
+          "after": "e5b26da35ac1e0a156f6af1f73e4cc2b90c73d91",
+          "rows": 55,
+          "changedRows": [
+            "AI_HLY"
+          ],
+          "wholeInverse": true
+        }
+      ],
+      "wholeRootForward": true,
+      "wholeRootInverse": true
+    },
+    "requestPin": {
+      "bytes": 10014,
+      "sha256": "152c003253bbb602888064736241c45f173f42b6d746f74dd70e5bb88f975492",
+      "gitBlob": "181d3234420f8a7ae38753c83cd82df09bcc15a9"
+    },
+    "requestExactFrozenSingleFile": true,
+    "requiredLocalizationRootProof": {
+      "expectedBase": "16a6add472d3a2ab022cfb9112d41adad2ffb51a",
+      "expectedNext": "16a6add472d3a2ab022cfb9112d41adad2ffb51a",
+      "treeCount": 6,
+      "modifiedFiles": 0,
+      "trees": [
+        {
+          "path": "Packages/HanlinPresentationSDK/Sources/HanlinLocalization/Resources",
+          "before": "b0d1e3d3cff7c35a4fa61fc07fbdf87a73d9c09c",
+          "after": "b0d1e3d3cff7c35a4fa61fc07fbdf87a73d9c09c",
+          "rows": 70,
+          "changedRows": [],
+          "wholeInverse": true
+        },
+        {
+          "path": "Packages/HanlinPresentationSDK/Sources/HanlinLocalization",
+          "before": "87dcc9f5b12f155ce2b572868ee11c01a180af88",
+          "after": "87dcc9f5b12f155ce2b572868ee11c01a180af88",
+          "rows": 9,
+          "changedRows": [],
+          "wholeInverse": true
+        },
+        {
+          "path": "Packages/HanlinPresentationSDK/Sources",
+          "before": "c450e11010c00ef5a96d406a7eebbb53e9820b4e",
+          "after": "c450e11010c00ef5a96d406a7eebbb53e9820b4e",
+          "rows": 12,
+          "changedRows": [],
+          "wholeInverse": true
+        },
+        {
+          "path": "Packages/HanlinPresentationSDK",
+          "before": "db9b932d7f495756ac62c16c5db2e57bedf613b0",
+          "after": "db9b932d7f495756ac62c16c5db2e57bedf613b0",
+          "rows": 4,
+          "changedRows": [],
+          "wholeInverse": true
+        },
+        {
+          "path": "Packages",
+          "before": "e4d4649c904f4110e89c565e136144796798c279",
+          "after": "e4d4649c904f4110e89c565e136144796798c279",
+          "rows": 25,
+          "changedRows": [],
+          "wholeInverse": true
+        },
+        {
+          "path": "ROOT",
+          "before": "16a6add472d3a2ab022cfb9112d41adad2ffb51a",
+          "after": "16a6add472d3a2ab022cfb9112d41adad2ffb51a",
+          "rows": 55,
+          "changedRows": [],
+          "wholeInverse": true
+        }
+      ],
+      "wholeRootForward": true,
+      "wholeRootInverse": true
+    },
+    "requiredLocalizationIdentities": [
+      {
+        "path": "RuntimeL10n.swift",
+        "sha": "3ac5caa4819df2bf037328d2040ba3ba95b9a897"
+      },
+      {
+        "path": "HanlinLocalization.swift",
+        "sha": "42cd9a756ffafa173c74f54e131b670428d12e19"
+      },
+      {
+        "path": "RuntimeLocalizable.xcstrings",
+        "sha": "559c49a36ada5e21874ac802ecbe4e7e514efa79"
+      }
+    ],
+    "originalSemanticPeerReused": "5924a0cca0940d0a2b960a5543adaeaaffca981a",
+    "authorReceptionReused": "59c24100bf827cda6025f926a0b80d6d21384c9c",
+    "publicationScope": "NEW isolated Core proposal branch only. Main/PRO adoption responses remain pending, not claimed approval. Never overwrite any existing owner ref or workspace; any actual conflicting writer stops.",
+    "publicationCallsEnteredAtFrozenPlan": 0,
+    "productTestsRun": 0
+  },
+  "saved": {
+    "schema": "ROOT_CURRENT_SAVED_PUBLICATION_MECHANICAL_V1",
+    "candidate": {
+      "bytes": 430395,
+      "sha256": "b457bf43da5372cb0cc437e2d6b228bea0149cbab59ba9eb6e973994909f4226",
+      "gitBlob": "9b6d0bb38c4a79a5fded9dec75209119fae0e227",
+      "entryCount": 31,
+      "aggregateBytes": 396012
+    },
+    "parent": "c24df5c267ed3a6df66066dea500d53fd86b029f",
+    "treeProof": {
+      "expectedBase": "16a6add472d3a2ab022cfb9112d41adad2ffb51a",
+      "expectedNext": "6a0490104696d71c3bf69677f0f049c7c8e8de6b",
+      "treeCount": 2,
+      "modifiedFiles": 1,
+      "trees": [
+        {
+          "path": "AI_HLYTests",
+          "before": "4a5c4e517a20504b6527a48af36157bdc2a7b466",
+          "after": "0af6143ddac8c3ea4327b2f05ea5b48f1342ccc2",
+          "rows": 301,
+          "changedRows": [
+            "ChatPresentationTests.swift"
+          ],
+          "wholeInverse": true
+        },
+        {
+          "path": "ROOT",
+          "before": "16a6add472d3a2ab022cfb9112d41adad2ffb51a",
+          "after": "6a0490104696d71c3bf69677f0f049c7c8e8de6b",
+          "rows": 55,
+          "changedRows": [
+            "AI_HLYTests"
+          ],
+          "wholeInverse": true
+        }
+      ],
+      "wholeRootForward": true,
+      "wholeRootInverse": true
+    },
+    "requestPin": {
+      "bytes": 316,
+      "sha256": "8a2eebfddc19c99c6b7302d8d320c37fb899e6434c68ad0b22d9177a7d854ac3",
+      "gitBlob": "794d234a901e741e61c0e0c7d69f33467499532a"
+    },
+    "requestExactFrozenSingleFile": true,
+    "originalSourceReused": {
+      "commit": "d535ef1ff0f18bd744cad60c150d7af4e9f59413",
+      "base": "d93cecc77f96b5e7a450b9ff0b2478edee5dde37",
+      "sourcePeer": {
+        "bytes": 3889,
+        "sha256": "1ae2d2c0c946bec64b3fa8c194e7217fe1f0e727484b88dbd566fa025c1e56f8",
+        "gitBlob": "9883d9d5a8fa6badb9f0c170bf010463937b8569"
+      },
+      "originalPlan": {
+        "bytes": 6649,
+        "sha256": "dff0cdc34eedf3fe2663601d1f8a3cf3b737e54196a6c27594e490604c939431",
+        "gitBlob": "91b5c223615800375f5de458bbf390a372fc430b"
+      },
+      "publication": {
+        "bytes": 6459,
+        "sha256": "2ab6a5e9f69cc66407311143bd1f20b818caecf89f08d9bd247bbc3202df8de2",
+        "gitBlob": "03e2cd77cb36f215badc5a79063503fe85336ac4"
+      }
+    },
+    "wholeSourcePins": {
+      "before": {
+        "bytes": 54389,
+        "sha256": "52afeaa610ffee3084b13b85648a2da1e39e7e9fe6deddd1e12997b42581434e",
+        "gitBlob": "12f9886bff645bc6feea3efaa0029bf59e917a08"
+      },
+      "after": {
+        "bytes": 67551,
+        "sha256": "48063aba968b07bba23b8d35a208e3c248d54c6a22134f57b4e7715c71f9e295",
+        "gitBlob": "3132c0d9999844614dd6a741d67b89ab75d18be9"
+      },
+      "patch": {
+        "bytes": 16195,
+        "sha256": "f4d5c0f5f852b7439ab7323e32557c558be6428b28849309b6d7879cddad2478",
+        "gitBlob": "a8a01f5dd8faba1820f06ab8d93c52447bd827b3"
+      }
+    },
+    "noSecondSemanticReview": true,
+    "currentProductPathsUnchanged": true,
+    "publicationScope": "NEW isolated Core proposal branch only; current product differences and native acceptance remain original owner responsibility. No existing owner ref/workspace changed.",
+    "nativeAcceptance": "Only the original two failed mountedSavedDetail cases remain NOT_RUN; 20 historical passes are not rerun or reassigned.",
+    "publicationCallsEnteredAtFrozenPlan": 0,
+    "productTestsRun": 0
+  },
+  "widget": {
+    "schema": "ROOT_CURRENT_WIDGET_PUBLICATION_MECHANICAL_V1",
+    "candidate": "7f75664ed822742aa2609cfc3341d41da5e5cf1e",
+    "parent": "430439dceea65c2007eabe7cfea0317e48185083",
+    "sourceSemantics": "Previously accepted original placement peer e4abe and settings peer9a6a reused; not repeated.",
+    "treeProof": {
+      "expectedBase": "7b04db29ea7f367d985a97cee5dcef6147787a1a",
+      "expectedNext": "c50caa6f1638b0af8eb192cbed7ab120914fa3c0",
+      "treeCount": 10,
+      "modifiedFiles": 5,
+      "trees": [
+        {
+          "path": "Packages/HanlinPlatform/Sources/HanlinScriptExtensions",
+          "before": "d7033ff1dd91892e0b8590b30aaadff02af7e37b",
+          "after": "c0c825e0e0f7912c47c9e5ec0a43f243668fe61c",
+          "rows": 43,
+          "changedRows": [
+            "HanlinPreparedWidget.swift",
+            "HanlinWidgetActionExecutor.swift",
+            "HanlinWidgetLastSuccessfulRender.swift"
+          ],
+          "wholeInverse": true
+        },
+        {
+          "path": "Packages/HanlinPlatform/Tests/HanlinScriptExtensionsTests",
+          "before": "8427f7a4f5812c683c1e147672a510d74d44147d",
+          "after": "2f5d1d03d37c3a0f7e4c941e95a0b34c4255ca03",
+          "rows": 31,
+          "changedRows": [
+            "HanlinWidgetLastSuccessfulRenderTests.swift"
+          ],
+          "wholeInverse": true
+        },
+        {
+          "path": "Packages/HanlinWidgetSDK/Sources/HanlinScriptingWidgets",
+          "before": "c3f796f5935835098b936fc446ad37d79d2a4990",
+          "after": "f08695be3adbb652ba307534959fe2a44ed3c649",
+          "rows": 8,
+          "changedRows": [
+            "HanlinScriptingWidgets.swift"
+          ],
+          "wholeInverse": true
+        },
+        {
+          "path": "Packages/HanlinPlatform/Sources",
+          "before": "6bc7df2df051074b9f5985c1c29eb88d2d831edf",
+          "after": "59ba25e09c61367d87ddffa264651ef6589efa04",
+          "rows": 17,
+          "changedRows": [
+            "HanlinScriptExtensions"
+          ],
+          "wholeInverse": true
+        },
+        {
+          "path": "Packages/HanlinPlatform/Tests",
+          "before": "980056f655c43914b6a5c02a6b620ca35814fe13",
+          "after": "44811aa55c8a5ba3de2167dc13a7184fcfac2019",
+          "rows": 14,
+          "changedRows": [
+            "HanlinScriptExtensionsTests"
+          ],
+          "wholeInverse": true
+        },
+        {
+          "path": "Packages/HanlinWidgetSDK/Sources",
+          "before": "220c603cf2590345fd9567acd1e59700f9cd3d9e",
+          "after": "b2b9abc4ab4b2489f58c15f5647f092a656e5fa8",
+          "rows": 2,
+          "changedRows": [
+            "HanlinScriptingWidgets"
+          ],
+          "wholeInverse": true
+        },
+        {
+          "path": "Packages/HanlinPlatform",
+          "before": "d9ddcef7d50611df2f9140e2e115df2c23812167",
+          "after": "da360d62955683a4c4c3fc0128a375f4a742545b",
+          "rows": 7,
+          "changedRows": [
+            "Sources",
+            "Tests"
+          ],
+          "wholeInverse": true
+        },
+        {
+          "path": "Packages/HanlinWidgetSDK",
+          "before": "9f302b58306c17467e6ba09b1fbd4ec812cbe9e7",
+          "after": "bc47865fb6921ad6071ab88549923b1b59936763",
+          "rows": 3,
+          "changedRows": [
+            "Sources"
+          ],
+          "wholeInverse": true
+        },
+        {
+          "path": "Packages",
+          "before": "1aa1e9517da742a08d75c45a2e85b8491c6ca80e",
+          "after": "5cf4c4ab4ea3b89c645494e0d0afbe671ede9b35",
+          "rows": 25,
+          "changedRows": [
+            "HanlinPlatform",
+            "HanlinWidgetSDK"
+          ],
+          "wholeInverse": true
+        },
+        {
+          "path": "ROOT",
+          "before": "7b04db29ea7f367d985a97cee5dcef6147787a1a",
+          "after": "c50caa6f1638b0af8eb192cbed7ab120914fa3c0",
+          "rows": 53,
+          "changedRows": [
+            "Packages"
+          ],
+          "wholeInverse": true
+        }
+      ],
+      "wholeRootForward": true,
+      "wholeRootInverse": true
+    },
+    "requestPin": {
+      "bytes": 92807,
+      "sha256": "f22e24f41a1c07a9639da22848041d97c9fc7c5ac79079c06c120285175ca0e1",
+      "gitBlob": "49ed45d1a0aa817fb738c901072bf0daf180e3a0"
+    },
+    "requestExactFrozenFiveFiles": true,
+    "currentHostResourcesUnchanged": "16d1e2473f2872448d66a0f304fb6ab99515a22a",
+    "otherRowsUnchanged": true,
+    "publicationCallsEntered": 0,
+    "productTestsRun": 0
+  },
+  "limits": [
+    "The exact immutable named parents are qualified; latest Main/SDK live workspaces and any integration/adoption are not claimed.",
+    "Source publication is a reversible create-only isolated proposal authorized by the user's continuous-development instruction, without merging Main, SDK or UI Lab.",
+    "Any actual overlapping writer, existing destination branch, unexpected tree/parent/content, uncertain mutation or access refusal stops dependent actions. No blind retry."
+  ]
+}

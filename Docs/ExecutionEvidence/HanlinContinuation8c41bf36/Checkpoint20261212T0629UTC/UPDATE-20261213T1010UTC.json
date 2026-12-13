@@ -1,0 +1,199 @@
+{
+  "schema": "HANLIN_CONTINUATION_EVIDENCE_APPEND_20261213T1010UTC_V1",
+  "status": "SOURCE_MILESTONE_PRESERVATION_NO_NATIVE_PROMOTION",
+  "repository": "davidpovarsky/hanlin-ai",
+  "parent": "51df9611c0724788f43982d3bb71801b4d9842d4",
+  "directory": "Docs/ExecutionEvidence/HanlinContinuation8c41bf36/Checkpoint20261212T0629UTC",
+  "previousRows": 467,
+  "addedTechnicalArtifacts": 21,
+  "addedIndex": 1,
+  "expectedTotalRows": 489,
+  "sourceMilestones": [
+    {
+      "name": "Python package probe result feedback",
+      "commit": "cae5ec4372e046f6cd9733445f798b6330acae5c",
+      "tree": "e5b26da35ac1e0a156f6af1f73e4cc2b90c73d91",
+      "soleParent": "c24df5c267ed3a6df66066dea500d53fd86b029f",
+      "branch": "hanlin/core-python-probe-feedback-c24-8c41bf36",
+      "files": 1,
+      "additions": 11,
+      "deletions": 1,
+      "actualJournal": "c2e7040a6fb6ae862fc003c1f5eaf6f62d8543fc"
+    },
+    {
+      "name": "Existing Saved diagnostic carried to current named target",
+      "commit": "22672e9cd8720fef277135f7f1a4421651d1ee58",
+      "tree": "6a0490104696d71c3bf69677f0f049c7c8e8de6b",
+      "soleParent": "c24df5c267ed3a6df66066dea500d53fd86b029f",
+      "branch": "hanlin/saved-mounted-observation-c24-8c41bf36",
+      "files": 1,
+      "additions": 234,
+      "deletions": 4,
+      "actualJournal": "83eec7415c9eff98a0c39758352af04000c025b9"
+    },
+    {
+      "name": "Widget placement/settings exact five-Swift proposal",
+      "commit": "f9268a1916c24eb653d7e0172dcbc774fcc78008",
+      "tree": "c50caa6f1638b0af8eb192cbed7ab120914fa3c0",
+      "soleParent": "430439dceea65c2007eabe7cfea0317e48185083",
+      "branch": "hanlin/widget-placement-settings-430439-8c41bf36",
+      "files": 5,
+      "additions": 340,
+      "deletions": 19,
+      "authoredHunks": 18,
+      "serverGroupedHunks": 17,
+      "wholeForwardAndInverseExact": true,
+      "actualJournal": "755ece8730ed7875fc6025b576a6d1e6d7d3b17a"
+    }
+  ],
+  "qualification": {
+    "root": "7919372e7346dcc64d89e7f47fa595baaadab7d8",
+    "mechanicalOnly": true,
+    "fullCurrentAndProposedTreesAndWholeInverses": true,
+    "originalSourceSemanticPeersReused": true,
+    "allCapsuleTopAndMemberPinsVerified": true
+  },
+  "acceptance": {
+    "newProductTestExecutionsInThisAppend": 0,
+    "Widget": "Six new methods / ten authored invocations NOT_RUN; original four accepted methods excluded.",
+    "Saved": "Only two original failed mountedSavedDetail cases remain NOT_RUN. Twenty historical passes stay at their original source.",
+    "Catalog": "All eight original methods / twenty-seven cases retained; current fixtures exact, four contextual rows changed. Current App-host/Products/controller qualification pending; historical thirty-nine passes not replayed.",
+    "Runtime05": "Recovered original five selectors / twelve cases and their original source association. Historical native identities must be deduplicated by owner; no new execution.",
+    "PriorAccepted": "Existing AST04 one-pass and Mini version propagation three-pass receipts remain in previous467; not rerun or counted as new."
+  },
+  "limits": [
+    "Only new isolated Core source branches were published. No existing Main, SDK, UI Lab or other owner ref/workspace was changed.",
+    "Current native, compiler, signing and TestFlight acceptance is not established by source publication or evidence row counts.",
+    "Original target commits are immutable named source qualifications; separate Main/PRO adoption decisions and current live state are not inferred.",
+    "All previous467 evidence files remain unchanged. Private mailboxes, credentials, raw task records, signing receipts and private host contexts are excluded."
+  ],
+  "artifacts": [
+    {
+      "name": "WIDGET-FIVE-SWIFT-INTEGRATION-74EA4CDC.json",
+      "bytes": 88534,
+      "sha256": "43e2d6e07b1d2ca82be5fbe3b5eb986295bd10dab62cd01d8db197cd5eba9932",
+      "gitBlob": "74ea4cdc01a7cb9dbcd5390f854500908421db29"
+    },
+    {
+      "name": "WIDGET-CURRENT-SDK-PARITY-D20D32E8.json",
+      "bytes": 138004,
+      "sha256": "81b7950b32ad6bcebfb07adeedc6adf7f3f10127334bb7b6fd0b669c0d9ddd9f",
+      "gitBlob": "d20d32e8155515653095e94c8d13066a6c497952"
+    },
+    {
+      "name": "WIDGET-MODERN-SURFACES-SOURCE-7C3EF433.json",
+      "bytes": 101136,
+      "sha256": "4ce59df0052d2bc6e0752a197d9c5ea46a0a60912532a3cb16bc0bb82f0e4472",
+      "gitBlob": "7c3ef43304ca7152c00982233c0fe538b2311ae4"
+    },
+    {
+      "name": "PYTHON-PROBE-FEEDBACK-SOURCE-F61B3882.json",
+      "bytes": 760539,
+      "sha256": "2fd21e52e74e8080a0f2d4903529f67d999c721be57c40489a99474435c05e4f",
+      "gitBlob": "f61b3882aceb8ec4f95b636640066e7c5e3c555a"
+    },
+    {
+      "name": "PYTHON-PROBE-C24-APPLICABILITY-E5256110.json",
+      "bytes": 52445,
+      "sha256": "ee7eff09ab0412a083be4892a88cedf4405f2de48bee9ffd32989533d4475bd4",
+      "gitBlob": "e525611094dc889cd1cf31653be5e698603be0fd"
+    },
+    {
+      "name": "PYTHON-PROBE-SOLE-SOURCE-PEER-5924A0CC.json",
+      "bytes": 91194,
+      "sha256": "881821332782578328a454f15596740a9a3c2f6099a1b5e2df0c9f1a5ee63f1a",
+      "gitBlob": "5924a0cca0940d0a2b960a5543adaeaaffca981a"
+    },
+    {
+      "name": "PYTHON-PROBE-AUTHOR-RECEPTION-59C24100.json",
+      "bytes": 4125,
+      "sha256": "71b8c966460d0ddac951d086309ba1f17075d32f9a48266ec63c955b22a0ba43",
+      "gitBlob": "59c24100bf827cda6025f926a0b80d6d21384c9c"
+    },
+    {
+      "name": "RUNTIME05-ORIGINAL-SELECTED-ACCEPTANCE-3D1BD11A.json",
+      "bytes": 18103,
+      "sha256": "45c611ef80cdf14afc72667f60c8b000671f50eb2d160aaff18673e37763e2c3",
+      "gitBlob": "3d1bd11a9a70c8ca0b378e5d07d032c083c983df"
+    },
+    {
+      "name": "WIDGET-CURRENT-FIVE-SWIFT-PUBLICATION-PREP-7F75664E.json",
+      "bytes": 506745,
+      "sha256": "4c31294d70d3b077998f479efda2cc7f20f7336764b7181db6bab6fbc4fa24aa",
+      "gitBlob": "7f75664ed822742aa2609cfc3341d41da5e5cf1e"
+    },
+    {
+      "name": "PYTHON-PROBE-C24-PUBLICATION-PREP-9D5374E2.json",
+      "bytes": 175532,
+      "sha256": "6dd399d7312130c23c60c0e7f6f96244a48a98a364d22e030a40526933bacb21",
+      "gitBlob": "9d5374e2707e627acac1847e3587e4d93059ee90"
+    },
+    {
+      "name": "SAVED-EXISTING-DIAGNOSTIC-C24-PREP-9B6D0BB3.json",
+      "bytes": 430395,
+      "sha256": "b457bf43da5372cb0cc437e2d6b228bea0149cbab59ba9eb6e973994909f4226",
+      "gitBlob": "9b6d0bb38c4a79a5fded9dec75209119fae0e227"
+    },
+    {
+      "name": "ROOT-THREE-CURRENT-PUBLICATION-MECHANICAL-7919372E.json",
+      "bytes": 13953,
+      "sha256": "9e5e03591add259fbb96d2aff81163a9a26fa132ebdba881aeb171f68c2c4410",
+      "gitBlob": "7919372e7346dcc64d89e7f47fa595baaadab7d8"
+    },
+    {
+      "name": "CATALOG-SAVED-CURRENT-C24-MATRIX-4FB48383.json",
+      "bytes": 817184,
+      "sha256": "6455176f31bb3d89140e1da2cdf22cc8555a55728e3eb2145a5541f3289b41f9",
+      "gitBlob": "4fb483833a297ee28cccc31a8ff4143bc763ecb9"
+    },
+    {
+      "name": "ADD-APPS-EXISTING-ACCEPTANCE-NOEDIT-7EDBCD35.json",
+      "bytes": 5139,
+      "sha256": "a371cec4d3e78ab588334d8f239f7e143ed19c18c0c5f4a04bf6212a90208dcc",
+      "gitBlob": "7edbcd355e52282fc6a5e8ee5deddf480f7441ff"
+    },
+    {
+      "name": "WIDGET-LIFECYCLE-CURRENT-HELD-NOEDIT-4D7092EC.json",
+      "bytes": 27914,
+      "sha256": "28ba81bef6a41e96ecfd687d507d14b951f897ae2eb42ca759c4279d68ea1f63",
+      "gitBlob": "4d7092ec0b8b561fdf13fd88143a125fd7d27711"
+    },
+    {
+      "name": "WIDGET-ISOLATED-PUBLICATION-SCOPE-A2A19B50.json",
+      "bytes": 143304,
+      "sha256": "317d84c47b079b2f3c2f0e137408d4b6a3088a05e6a40c1a034196248d25e6cb",
+      "gitBlob": "a2a19b503db3054b7fd314fa2656e96484b9ce24"
+    },
+    {
+      "name": "PYTHON-PROBE-C24-ACTUAL-PUBLICATION-C2E7040A.json",
+      "bytes": 145721,
+      "sha256": "ceb811398a264aa5a716dba2fc47010829e50d0394cd68ee3986698432b3d652",
+      "gitBlob": "c2e7040a6fb6ae862fc003c1f5eaf6f62d8543fc"
+    },
+    {
+      "name": "SAVED-EXISTING-C24-ACTUAL-PUBLICATION-83EEC741.json",
+      "bytes": 639207,
+      "sha256": "baae0b2cdaa8eef68acfa7050b02c49ff43f3f810f55f151785d28a2b78b2dc1",
+      "gitBlob": "83eec7415c9eff98a0c39758352af04000c025b9"
+    },
+    {
+      "name": "WIDGET-FIVE-SWIFT-ACTUAL-PUBLICATION-755ECE87.json",
+      "bytes": 658696,
+      "sha256": "6bdff4370b959c1e055b402657354a1e793244c0284f7b167a7bc08eaae4f077",
+      "gitBlob": "755ece8730ed7875fc6025b576a6d1e6d7d3b17a"
+    },
+    {
+      "name": "CATALOG27-CURRENT-C24-SELECTED-HANDOFF-DDA53DBE.json",
+      "bytes": 235949,
+      "sha256": "eb30a07a8dfb6848bb4f76c6fb8f462435928bf7d8dfda31ef0d11928b054a27",
+      "gitBlob": "dda53dbede110ce48e170da53058f73f3c3604f0"
+    }
+  ],
+  "helper": {
+    "name": "CURRENT-PUBLICATION-FULL-TREE-QUALIFIER.js",
+    "bytes": 3100,
+    "sha256": "0837c175e4064166045e2b94d3ee1a7fcada2f18846099c9608bf24a959aad4d",
+    "gitBlob": "be67e53eb5209271b8c8db042e6119007d55a7ef",
+    "purpose": "Pure independent Git binary-tree hashing, exact leaf composition and full inverse used for the three current named-parent proposals; no host command or network."
+  }
+}
