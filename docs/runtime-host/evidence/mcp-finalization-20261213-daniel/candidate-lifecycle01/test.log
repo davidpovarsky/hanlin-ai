@@ -1,0 +1,15 @@
+✔ HTTP host serializes MCP lifecycle and survives stress (29135.701167ms)
+▶ HTTP host joins worker finalization before stop and successor start
+  ✔ start waits for the previous cleanup (639.826668ms)
+  ✔ restart waits for the previous cleanup (642.263766ms)
+✔ HTTP host joins worker finalization before stop and successor start (1283.533928ms)
+ℹ {"successorAction":"start","stopFinished":false,"repeatedStopFinished":false,"successorFinished":false,"lifecycleDuringCleanup":{"workerCreationCount":1,"activeWorkerCount":1,"maximumSimultaneousWorkers":1,"gracefulStopCount":1,"forcedTerminationCount":0,"finalizeCount":0,"activeByServer":{"22222222-2222-4222-8222-222222222222":{"generation":1,"state":"stopped","activeWorkerCount":0}},"byServer":{"22222222-2222-4222-8222-222222222222":{"workerCreationCount":1,"activeWorkerCount":1,"maximumSimultaneousWorkers":1,"gracefulStopCount":1,"forcedTerminationCount":0,"finalizeCount":0}}}}
+ℹ {"successorAction":"restart","stopFinished":false,"repeatedStopFinished":false,"successorFinished":false,"lifecycleDuringCleanup":{"workerCreationCount":1,"activeWorkerCount":1,"maximumSimultaneousWorkers":1,"gracefulStopCount":1,"forcedTerminationCount":0,"finalizeCount":0,"activeByServer":{"22222222-2222-4222-8222-222222222222":{"generation":1,"state":"stopped","activeWorkerCount":0}},"byServer":{"22222222-2222-4222-8222-222222222222":{"workerCreationCount":1,"activeWorkerCount":1,"maximumSimultaneousWorkers":1,"gracefulStopCount":1,"forcedTerminationCount":0,"finalizeCount":0}}}}
+ℹ tests 4
+ℹ suites 0
+ℹ pass 4
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 30511.751721

@@ -1,0 +1,20 @@
+{
+  "at": "2026-12-13T21:30:14.788450+00:00",
+  "initialProofCommit": "5b9f7c6b7f31529984006b7cee4f336098d2a21e",
+  "initialOmission": {
+    "reason": "Repository ignore rule omitted eight raw .log files during normal git add.",
+    "paths": [
+      "docs/runtime-host/evidence/mcp-finalization-20261213-daniel/baseline-regression01/test.log",
+      "docs/runtime-host/evidence/mcp-finalization-20261213-daniel/candidate-lifecycle01/test.log",
+      "docs/runtime-host/evidence/mcp-finalization-20261213-daniel/dependency-preparation01/audited-dependency-patches.log",
+      "docs/runtime-host/evidence/mcp-finalization-20261213-daniel/dependency-preparation01/grammar-npm-ci.log",
+      "docs/runtime-host/evidence/mcp-finalization-20261213-daniel/dependency-preparation01/host-npm-ci.log",
+      "docs/runtime-host/evidence/mcp-finalization-20261213-daniel/dependency-preparation01/original-multiline-check.log",
+      "docs/runtime-host/evidence/mcp-finalization-20261213-daniel/dependency-preparation01/original-patched-inventory-check.log",
+      "docs/runtime-host/evidence/mcp-finalization-20261213-daniel/dependency-preparation01/original-unicode-check.log"
+    ]
+  },
+  "repair": "Force-added only the eight indexed, owned raw receipts; no source, bytes, test or index claims changed.",
+  "sourceBranch": "fix/notebook-hanlin-mcp-lifecycle-daniel-20261213",
+  "sourceCommit": "245f16939b7eb95d1094e61eafdbcca6f7c01689"
+}

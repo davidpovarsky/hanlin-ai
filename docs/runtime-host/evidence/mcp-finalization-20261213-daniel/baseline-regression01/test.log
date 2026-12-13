@@ -1,0 +1,54 @@
+▶ HTTP host joins worker finalization before stop and successor start
+  ✖ start waits for the previous cleanup (651.664647ms)
+  ✖ restart waits for the previous cleanup (590.197503ms)
+✖ HTTP host joins worker finalization before stop and successor start (1245.895368ms)
+ℹ {"successorAction":"start","stopFinished":true,"repeatedStopFinished":true,"successorFinished":true,"lifecycleDuringCleanup":{"workerCreationCount":2,"activeWorkerCount":2,"maximumSimultaneousWorkers":2,"gracefulStopCount":1,"forcedTerminationCount":0,"finalizeCount":0,"activeByServer":{"22222222-2222-4222-8222-222222222222":{"generation":2,"state":"running","activeWorkerCount":1}},"byServer":{"22222222-2222-4222-8222-222222222222":{"workerCreationCount":2,"activeWorkerCount":2,"maximumSimultaneousWorkers":2,"gracefulStopCount":1,"forcedTerminationCount":0,"finalizeCount":0}}}}
+ℹ {"successorAction":"restart","stopFinished":true,"repeatedStopFinished":true,"successorFinished":true,"lifecycleDuringCleanup":{"workerCreationCount":2,"activeWorkerCount":2,"maximumSimultaneousWorkers":2,"gracefulStopCount":1,"forcedTerminationCount":0,"finalizeCount":0,"activeByServer":{"22222222-2222-4222-8222-222222222222":{"generation":2,"state":"running","activeWorkerCount":1}},"byServer":{"22222222-2222-4222-8222-222222222222":{"workerCreationCount":2,"activeWorkerCount":2,"maximumSimultaneousWorkers":2,"gracefulStopCount":1,"forcedTerminationCount":0,"finalizeCount":0}}}}
+ℹ tests 3
+ℹ suites 0
+ℹ pass 0
+ℹ fail 3
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 1357.436666
+
+✖ failing tests:
+
+test at Tests/lifecycle.integration.mjs:426:13
+✖ start waits for the previous cleanup (651.664647ms)
+  AssertionError [ERR_ASSERTION]: stop must retain its finalization barrier
+  
+  true !== false
+  
+      at TestContext.<anonymous> (file:///mnt/development/projects/notebook-hanlin-mcp-lifecycle-daniel-3ebed39c/baseline-regression01/Host/Tests/lifecycle.integration.mjs:506:16)
+      at process.processTicksAndRejections (node:internal/process/task_queues:105:5)
+      at async Test.run (node:internal/test_runner/test:1088:7)
+      at async TestContext.<anonymous> (file:///mnt/development/projects/notebook-hanlin-mcp-lifecycle-daniel-3ebed39c/baseline-regression01/Host/Tests/lifecycle.integration.mjs:426:5)
+      at async Test.run (node:internal/test_runner/test:1088:7)
+      at async startSubtestAfterBootstrap (node:internal/test_runner/harness:332:3) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: true,
+    expected: false,
+    operator: 'strictEqual'
+  }
+
+test at Tests/lifecycle.integration.mjs:426:13
+✖ restart waits for the previous cleanup (590.197503ms)
+  AssertionError [ERR_ASSERTION]: stop must retain its finalization barrier
+  
+  true !== false
+  
+      at TestContext.<anonymous> (file:///mnt/development/projects/notebook-hanlin-mcp-lifecycle-daniel-3ebed39c/baseline-regression01/Host/Tests/lifecycle.integration.mjs:506:16)
+      at process.processTicksAndRejections (node:internal/process/task_queues:105:5)
+      at async Test.run (node:internal/test_runner/test:1088:7)
+      at async TestContext.<anonymous> (file:///mnt/development/projects/notebook-hanlin-mcp-lifecycle-daniel-3ebed39c/baseline-regression01/Host/Tests/lifecycle.integration.mjs:426:5)
+      at async Test.run (node:internal/test_runner/test:1088:7)
+      at async startSubtestAfterBootstrap (node:internal/test_runner/harness:332:3) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: true,
+    expected: false,
+    operator: 'strictEqual'
+  }
