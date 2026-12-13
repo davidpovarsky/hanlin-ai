@@ -258,6 +258,48 @@ struct OpenUILocalPreviewTests {
         #expect(text.runs.allSatisfy { $0.link == nil && $0.imageURL == nil })
     }
 
+    @Test func publicDownloadButtonOnlyEnablesIdleActions() async throws {
+        let identifier = "original-download-control"
+        var activationCount = 0
+        func content(progress: Double?, parentDisabled: Bool) -> some View {
+            DownloadButton("Start original download", progress: progress) { activationCount += 1 }
+                .environment(\.accessibilityReduceMotion, true)
+                .environment(\.locale, Locale(identifier: "en"))
+                .disabled(parentDisabled)
+                .accessibilityIdentifier(identifier)
+        }
+        let states: [(progress: Double?, parentDisabled: Bool, label: String, enabled: Bool)] = [
+            (nil, false, "Start original download", true),
+            (0.5, false, "Downloading", false),
+            (1, false, "Downloaded", false),
+            (nil, true, "Start original download", false),
+            (nil, false, "Start original download", true)
+        ]
+        var expectedActivationCount = 0
+        try await withHost(content(progress: nil, parentDisabled: false)) { host in
+            for state in states {
+                host.rootView = content(progress: state.progress, parentDisabled: state.parentDisabled)
+                host.view.layoutIfNeeded()
+                try await eventually {
+                    guard let button = findGalleryElement(identifier: identifier, button: true,
+                                                          in: host.view) else { return false }
+                    return button.accessibilityLabel == state.label &&
+                        button.accessibilityTraits.contains(.notEnabled) == !state.enabled
+                }
+                if state.enabled {
+                    let button = try #require(findGalleryElement(identifier: identifier, button: true,
+                                                                 in: host.view))
+                    #expect(button.accessibilityActivate())
+                    expectedActivationCount += 1
+                    try await eventually { activationCount == expectedActivationCount }
+                } else {
+                    #expect(activationCount == expectedActivationCount)
+                }
+            }
+        }
+        #expect(activationCount == 2)
+    }
+
     @Test(arguments: ["Image", "ImageBlock", "ImageGallery", "ListBlock"])
     func originalNativeImageMappingsAcquireOnlyInLiveMode(_ type: String) async throws {
         let images = try OpenUIPreviewImageServer()
