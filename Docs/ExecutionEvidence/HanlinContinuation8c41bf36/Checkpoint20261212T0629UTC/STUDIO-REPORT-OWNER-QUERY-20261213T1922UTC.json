@@ -1,0 +1,70 @@
+{
+  "schema": "B_PLUGIN09_STUDIO_REPORT_ADMISSION_EXACT_OWNER_QUERY_V1",
+  "atUTC": "2026-12-13T18:49:07.849Z",
+  "author": "/root/backlog_product",
+  "soleSourcePeer": "/root",
+  "repository": "davidpovarsky/hanlin-ai",
+  "task": "1221194469176035",
+  "base": "54e6908d845cc76d7802020319c5b4cfb4608ff1",
+  "baseRoot": "6823ff42cc457cc5ea54ddc09f534205d84530e6",
+  "path": "HanlinMiniAppsApp/MiniAppsStudioProject.swift",
+  "before": {
+    "bytes": 13798,
+    "sha256": "81ead559d4723e3ddd18cac7d7289ee68d4582c35c39c2ebd56d9d8977067f0a",
+    "gitBlob": "e992dcfea7f92221f3faa42141156ded59780935"
+  },
+  "after": {
+    "bytes": 13840,
+    "sha256": "9aa5c866c63efb735974f1f8433bddfa975809eeafa1f0594320e06f14a2b134",
+    "gitBlob": "9efd546b0206af50614b41ad0f6befa146e19aa0"
+  },
+  "patch": {
+    "bytes": 630,
+    "sha256": "32dfa24b32e39104ae5d005a4142ea34e4bcd6aae15fe76e16c8c21880cdda3b",
+    "gitBlob": "bdf6580e066cd8f3d8d31a39b17ecb04f342855f"
+  },
+  "counts": {
+    "files": 1,
+    "hunks": 2,
+    "additions": 2,
+    "deletions": 0
+  },
+  "exactPatch": "diff --git a/HanlinMiniAppsApp/MiniAppsStudioProject.swift b/HanlinMiniAppsApp/MiniAppsStudioProject.swift\n--- a/HanlinMiniAppsApp/MiniAppsStudioProject.swift\n+++ b/HanlinMiniAppsApp/MiniAppsStudioProject.swift\n@@ -281,6 +281,7 @@\n     func validate() async {\n         guard !isBusy else { return }\n         isBusy = true\n+        report = nil\n         defer { isBusy = false }\n         do {\n             try save()\n@@ -297,6 +298,7 @@\n     func build() async -> URL? {\n         guard !isBusy else { return nil }\n         isBusy = true\n+        report = nil\n         defer { isBusy = false }\n         do {\n             try save()\n",
+  "behavior": "Once validate() or build() passes its original !isBusy guard and acquires the existing busy state, clear only its previous report. Busy-refused calls preserve prior report; original compiler/save/error/result/installer behavior remains unchanged.",
+  "proof": "Current existing catch paths leave prior report untouched, while original DeveloperStudio renders that report as Validation succeeded or old diagnostics. This is static control-flow proof, not a fabricated or observed runtime failure.",
+  "ownershipQuestion": "For only the two literal insertion points above, does each original current lane hold an active, pending, unpublished or equivalent writer/correction? Report exact scope and actor. This is not whole-file ownership, semantic/native acceptance or Main adoption.",
+  "localDispositions": {
+    "M": {
+      "atUTC": "2026-12-13T18:49:07.849Z",
+      "actor": "/root/miniapps_release",
+      "scope": "Only report=nil after validate/build isBusy admissions",
+      "status": "NONE_ACTIVE_PENDING_UNPUBLISHED_EQUIVALENT",
+      "laterAcceptedCorrection": "NONE_POSITIVELY_HELD",
+      "pendingSeparate": "Caret retirement/inspect UUID ownership in same file, current54 nine-scope composition; preserve in any explicit future composition.",
+      "semanticReview": 0,
+      "sourceReads": 0,
+      "tests": 0
+    },
+    "H": {
+      "atUTC": "2026-12-13T18:49:07.849Z",
+      "actor": "/root/hanlin_release",
+      "scope": "Only report=nil after validate/build isBusy admissions",
+      "status": "NONE_ACTIVE_PENDING_UNPUBLISHED_EQUIVALENT",
+      "laterAcceptedCorrection": "NONE_POSITIVELY_HELD",
+      "semanticReview": 0,
+      "sourceReads": 0,
+      "tests": 0
+    }
+  },
+  "preservation": [
+    "M's pending caret/inspect component remains separate and is not included in this afterimage.",
+    "Do not successively whole-replace this model using this proposal and M's standalone whole afterimage; a later explicit composition must preserve both.",
+    "No Plugin manifest/store/installer or compiler changes; no test source or native operation."
+  ],
+  "entry": {
+    "sourceCalls": 0,
+    "tests": 0,
+    "host": 0,
+    "MainAdoption": false
+  }
+}

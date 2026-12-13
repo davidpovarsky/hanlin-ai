@@ -1,0 +1,396 @@
+{
+  "schema": "ROOT_H2_H5_SAME_SOLE_PEER_TWO_CORRECTIONS_CLOSED_V1",
+  "reviewer": "/root",
+  "author": "/root/hanlin_release",
+  "repository": "davidpovarsky/hanlin-ai",
+  "originalReview": {
+    "bytes": 33902,
+    "sha256": "349357189c70d567fd80b91ab5b12469bb0b510c668d5b376d2b6c9c79d4f94d",
+    "gitBlob": "1d565622143e077e8dd86b4f8d0ac5bdd40f98db",
+    "full": true
+  },
+  "predecessor": {
+    "bytes": 1226665,
+    "sha256": "d58d6279b4176c7e4d63d3c99ce23bbb2765856165b0381a48c5afbb037c6969",
+    "gitBlob": "97a72e144711d845eacaa79625c076dc903ba22a"
+  },
+  "successor": {
+    "bytes": 1235932,
+    "sha256": "5696101c121a909ed0e1b2f3c39bef45bb0c066fe1119b8907679d855d9f71fe",
+    "gitBlob": "20216626195cb6d7df5368cb201a4cc7a68f4574"
+  },
+  "losslessCourier": {
+    "pin": {
+      "bytes": 254460,
+      "sha256": "d03bc8e2e0937e4bd37f571e3f45297c0fa4759135907e375aa2a85973a08b5d",
+      "gitBlob": "672a81adac362a171abe90b69458467cf2fb1ed0"
+    },
+    "entries": 5,
+    "aggregateBytes": 225019,
+    "full": true
+  },
+  "verdict": "SOURCE_CORRECTIONS_ACCEPTED_DISCOVERY_STILL_UNBOUND_TEST_UNCONDITIONALLY_BLOCKED",
+  "corrections": [
+    {
+      "id": "M01",
+      "result": "CLOSED",
+      "sourceDelta": "except BaseException as error becomes except Exception as error only in the original terminal-receipt collection catch.",
+      "reason": "Ordinary receipt errors remain recorded; KeyboardInterrupt/SystemExit and process-control BaseException subclasses propagate. Original helper implementations and supervisor behavior are unchanged."
+    },
+    {
+      "id": "M02",
+      "result": "CLOSED",
+      "sourceDelta": "require(phase != \"test\", \"SELECTED_TEST_CAPTURE_CONTRACT_NOT_IMPLEMENTED\") immediately follows phase-name validation in run().",
+      "reason": "Every selected-test entry refuses before runtime qualification, admission, imports, namespace creation or any Git/Swift child. Four test bindings and four test invocations now explicitly say PLANNED_NOT_DISPATCHABLE."
+    }
+  ],
+  "scope": "Continuation of Root's existing sole peer. Reuses the unchanged original full caller review and grammar observation; no second semantic peer or duplicate test.",
+  "reconstruction": {
+    "successor": {
+      "bytes": 1235932,
+      "sha256": "5696101c121a909ed0e1b2f3c39bef45bb0c066fe1119b8907679d855d9f71fe",
+      "gitBlob": "20216626195cb6d7df5368cb201a4cc7a68f4574"
+    },
+    "full": true,
+    "records": 54,
+    "aggregateBytes": 1098573,
+    "changedRecords": 25,
+    "unchangedRecords": 29,
+    "actualProviderRestoration": {
+      "bytes": 1469162,
+      "sha256": "4e8a188e66e53048531013f4c7494d6046772038ade0b9199897868be86272c6",
+      "gitBlob": "c484e41cb9d95e008588788437f50bdf3ef632e6"
+    },
+    "caller": {
+      "bytes": 40399,
+      "sha256": "20fa5546f2cd7668a05272624e19a767230746396de31218d4f9cbed2e0c5aae",
+      "gitBlob": "b9026d679b6712a55a988450c6b55f3d836ee638"
+    },
+    "sourceDelta": {
+      "hunks": 2,
+      "additions": 2,
+      "deletions": 1,
+      "forwardExact": true,
+      "inverseExact": true
+    },
+    "grammar": "Original40324byte caller grammar was checked once. These two exact simple statements are read and reviewed here; no duplicate grammar or product-test run.",
+    "counts": {
+      "host": 0,
+      "compiler": 0,
+      "productTest": 0
+    }
+  },
+  "templateDeltas": [
+    {
+      "path": "bindings/H2-discover.json.callerPin.bytes",
+      "before": 40324,
+      "after": 40399
+    },
+    {
+      "path": "bindings/H2-discover.json.callerPin.sha256",
+      "before": "71c05bc4da3def5a2a3d386aa6bf95a8383f1944bf48b9912e67cce3d8c27bfe",
+      "after": "20fa5546f2cd7668a05272624e19a767230746396de31218d4f9cbed2e0c5aae"
+    },
+    {
+      "path": "bindings/H2-discover.json.callerPin.gitBlob",
+      "before": "807df40d4dc5f9635eab45b978fb293d59e0a351",
+      "after": "b9026d679b6712a55a988450c6b55f3d836ee638"
+    },
+    {
+      "path": "invocations/H2-discover.json.staging.callerPin.bytes",
+      "before": 40324,
+      "after": 40399
+    },
+    {
+      "path": "invocations/H2-discover.json.staging.callerPin.sha256",
+      "before": "71c05bc4da3def5a2a3d386aa6bf95a8383f1944bf48b9912e67cce3d8c27bfe",
+      "after": "20fa5546f2cd7668a05272624e19a767230746396de31218d4f9cbed2e0c5aae"
+    },
+    {
+      "path": "invocations/H2-discover.json.staging.callerPin.gitBlob",
+      "before": "807df40d4dc5f9635eab45b978fb293d59e0a351",
+      "after": "b9026d679b6712a55a988450c6b55f3d836ee638"
+    },
+    {
+      "path": "bindings/H2-test.json.callerPin.bytes",
+      "before": 40324,
+      "after": 40399
+    },
+    {
+      "path": "bindings/H2-test.json.callerPin.sha256",
+      "before": "71c05bc4da3def5a2a3d386aa6bf95a8383f1944bf48b9912e67cce3d8c27bfe",
+      "after": "20fa5546f2cd7668a05272624e19a767230746396de31218d4f9cbed2e0c5aae"
+    },
+    {
+      "path": "bindings/H2-test.json.callerPin.gitBlob",
+      "before": "807df40d4dc5f9635eab45b978fb293d59e0a351",
+      "after": "b9026d679b6712a55a988450c6b55f3d836ee638"
+    },
+    {
+      "path": "bindings/H2-test.json.executionDisposition",
+      "before": "PROCESS_ONLY_NO_TEST_ACCEPTANCE",
+      "after": "PLANNED_NOT_DISPATCHABLE"
+    },
+    {
+      "path": "invocations/H2-test.json.status",
+      "before": "UNISSUED_REFUSE_NULL_BINDINGS",
+      "after": "PLANNED_NOT_DISPATCHABLE"
+    },
+    {
+      "path": "invocations/H2-test.json.staging.callerPin.bytes",
+      "before": 40324,
+      "after": 40399
+    },
+    {
+      "path": "invocations/H2-test.json.staging.callerPin.sha256",
+      "before": "71c05bc4da3def5a2a3d386aa6bf95a8383f1944bf48b9912e67cce3d8c27bfe",
+      "after": "20fa5546f2cd7668a05272624e19a767230746396de31218d4f9cbed2e0c5aae"
+    },
+    {
+      "path": "invocations/H2-test.json.staging.callerPin.gitBlob",
+      "before": "807df40d4dc5f9635eab45b978fb293d59e0a351",
+      "after": "b9026d679b6712a55a988450c6b55f3d836ee638"
+    },
+    {
+      "path": "invocations/H2-test.json.dispatchBlock",
+      "after": "Unconditional run-entry refusal: SELECTED_TEST_CAPTURE_CONTRACT_NOT_IMPLEMENTED. A separately source-qualified capture/result implementation is required before dispatch."
+    },
+    {
+      "path": "bindings/H3-discover.json.callerPin.bytes",
+      "before": 40324,
+      "after": 40399
+    },
+    {
+      "path": "bindings/H3-discover.json.callerPin.sha256",
+      "before": "71c05bc4da3def5a2a3d386aa6bf95a8383f1944bf48b9912e67cce3d8c27bfe",
+      "after": "20fa5546f2cd7668a05272624e19a767230746396de31218d4f9cbed2e0c5aae"
+    },
+    {
+      "path": "bindings/H3-discover.json.callerPin.gitBlob",
+      "before": "807df40d4dc5f9635eab45b978fb293d59e0a351",
+      "after": "b9026d679b6712a55a988450c6b55f3d836ee638"
+    },
+    {
+      "path": "invocations/H3-discover.json.staging.callerPin.bytes",
+      "before": 40324,
+      "after": 40399
+    },
+    {
+      "path": "invocations/H3-discover.json.staging.callerPin.sha256",
+      "before": "71c05bc4da3def5a2a3d386aa6bf95a8383f1944bf48b9912e67cce3d8c27bfe",
+      "after": "20fa5546f2cd7668a05272624e19a767230746396de31218d4f9cbed2e0c5aae"
+    },
+    {
+      "path": "invocations/H3-discover.json.staging.callerPin.gitBlob",
+      "before": "807df40d4dc5f9635eab45b978fb293d59e0a351",
+      "after": "b9026d679b6712a55a988450c6b55f3d836ee638"
+    },
+    {
+      "path": "bindings/H3-test.json.callerPin.bytes",
+      "before": 40324,
+      "after": 40399
+    },
+    {
+      "path": "bindings/H3-test.json.callerPin.sha256",
+      "before": "71c05bc4da3def5a2a3d386aa6bf95a8383f1944bf48b9912e67cce3d8c27bfe",
+      "after": "20fa5546f2cd7668a05272624e19a767230746396de31218d4f9cbed2e0c5aae"
+    },
+    {
+      "path": "bindings/H3-test.json.callerPin.gitBlob",
+      "before": "807df40d4dc5f9635eab45b978fb293d59e0a351",
+      "after": "b9026d679b6712a55a988450c6b55f3d836ee638"
+    },
+    {
+      "path": "bindings/H3-test.json.executionDisposition",
+      "before": "PROCESS_ONLY_NO_TEST_ACCEPTANCE",
+      "after": "PLANNED_NOT_DISPATCHABLE"
+    },
+    {
+      "path": "invocations/H3-test.json.status",
+      "before": "UNISSUED_REFUSE_NULL_BINDINGS",
+      "after": "PLANNED_NOT_DISPATCHABLE"
+    },
+    {
+      "path": "invocations/H3-test.json.staging.callerPin.bytes",
+      "before": 40324,
+      "after": 40399
+    },
+    {
+      "path": "invocations/H3-test.json.staging.callerPin.sha256",
+      "before": "71c05bc4da3def5a2a3d386aa6bf95a8383f1944bf48b9912e67cce3d8c27bfe",
+      "after": "20fa5546f2cd7668a05272624e19a767230746396de31218d4f9cbed2e0c5aae"
+    },
+    {
+      "path": "invocations/H3-test.json.staging.callerPin.gitBlob",
+      "before": "807df40d4dc5f9635eab45b978fb293d59e0a351",
+      "after": "b9026d679b6712a55a988450c6b55f3d836ee638"
+    },
+    {
+      "path": "invocations/H3-test.json.dispatchBlock",
+      "after": "Unconditional run-entry refusal: SELECTED_TEST_CAPTURE_CONTRACT_NOT_IMPLEMENTED. A separately source-qualified capture/result implementation is required before dispatch."
+    },
+    {
+      "path": "bindings/H4-discover.json.callerPin.bytes",
+      "before": 40324,
+      "after": 40399
+    },
+    {
+      "path": "bindings/H4-discover.json.callerPin.sha256",
+      "before": "71c05bc4da3def5a2a3d386aa6bf95a8383f1944bf48b9912e67cce3d8c27bfe",
+      "after": "20fa5546f2cd7668a05272624e19a767230746396de31218d4f9cbed2e0c5aae"
+    },
+    {
+      "path": "bindings/H4-discover.json.callerPin.gitBlob",
+      "before": "807df40d4dc5f9635eab45b978fb293d59e0a351",
+      "after": "b9026d679b6712a55a988450c6b55f3d836ee638"
+    },
+    {
+      "path": "invocations/H4-discover.json.staging.callerPin.bytes",
+      "before": 40324,
+      "after": 40399
+    },
+    {
+      "path": "invocations/H4-discover.json.staging.callerPin.sha256",
+      "before": "71c05bc4da3def5a2a3d386aa6bf95a8383f1944bf48b9912e67cce3d8c27bfe",
+      "after": "20fa5546f2cd7668a05272624e19a767230746396de31218d4f9cbed2e0c5aae"
+    },
+    {
+      "path": "invocations/H4-discover.json.staging.callerPin.gitBlob",
+      "before": "807df40d4dc5f9635eab45b978fb293d59e0a351",
+      "after": "b9026d679b6712a55a988450c6b55f3d836ee638"
+    },
+    {
+      "path": "bindings/H4-test.json.callerPin.bytes",
+      "before": 40324,
+      "after": 40399
+    },
+    {
+      "path": "bindings/H4-test.json.callerPin.sha256",
+      "before": "71c05bc4da3def5a2a3d386aa6bf95a8383f1944bf48b9912e67cce3d8c27bfe",
+      "after": "20fa5546f2cd7668a05272624e19a767230746396de31218d4f9cbed2e0c5aae"
+    },
+    {
+      "path": "bindings/H4-test.json.callerPin.gitBlob",
+      "before": "807df40d4dc5f9635eab45b978fb293d59e0a351",
+      "after": "b9026d679b6712a55a988450c6b55f3d836ee638"
+    },
+    {
+      "path": "bindings/H4-test.json.executionDisposition",
+      "before": "PROCESS_ONLY_NO_TEST_ACCEPTANCE",
+      "after": "PLANNED_NOT_DISPATCHABLE"
+    },
+    {
+      "path": "invocations/H4-test.json.status",
+      "before": "UNISSUED_REFUSE_NULL_BINDINGS",
+      "after": "PLANNED_NOT_DISPATCHABLE"
+    },
+    {
+      "path": "invocations/H4-test.json.staging.callerPin.bytes",
+      "before": 40324,
+      "after": 40399
+    },
+    {
+      "path": "invocations/H4-test.json.staging.callerPin.sha256",
+      "before": "71c05bc4da3def5a2a3d386aa6bf95a8383f1944bf48b9912e67cce3d8c27bfe",
+      "after": "20fa5546f2cd7668a05272624e19a767230746396de31218d4f9cbed2e0c5aae"
+    },
+    {
+      "path": "invocations/H4-test.json.staging.callerPin.gitBlob",
+      "before": "807df40d4dc5f9635eab45b978fb293d59e0a351",
+      "after": "b9026d679b6712a55a988450c6b55f3d836ee638"
+    },
+    {
+      "path": "invocations/H4-test.json.dispatchBlock",
+      "after": "Unconditional run-entry refusal: SELECTED_TEST_CAPTURE_CONTRACT_NOT_IMPLEMENTED. A separately source-qualified capture/result implementation is required before dispatch."
+    },
+    {
+      "path": "bindings/H5-discover.json.callerPin.bytes",
+      "before": 40324,
+      "after": 40399
+    },
+    {
+      "path": "bindings/H5-discover.json.callerPin.sha256",
+      "before": "71c05bc4da3def5a2a3d386aa6bf95a8383f1944bf48b9912e67cce3d8c27bfe",
+      "after": "20fa5546f2cd7668a05272624e19a767230746396de31218d4f9cbed2e0c5aae"
+    },
+    {
+      "path": "bindings/H5-discover.json.callerPin.gitBlob",
+      "before": "807df40d4dc5f9635eab45b978fb293d59e0a351",
+      "after": "b9026d679b6712a55a988450c6b55f3d836ee638"
+    },
+    {
+      "path": "invocations/H5-discover.json.staging.callerPin.bytes",
+      "before": 40324,
+      "after": 40399
+    },
+    {
+      "path": "invocations/H5-discover.json.staging.callerPin.sha256",
+      "before": "71c05bc4da3def5a2a3d386aa6bf95a8383f1944bf48b9912e67cce3d8c27bfe",
+      "after": "20fa5546f2cd7668a05272624e19a767230746396de31218d4f9cbed2e0c5aae"
+    },
+    {
+      "path": "invocations/H5-discover.json.staging.callerPin.gitBlob",
+      "before": "807df40d4dc5f9635eab45b978fb293d59e0a351",
+      "after": "b9026d679b6712a55a988450c6b55f3d836ee638"
+    },
+    {
+      "path": "bindings/H5-test.json.callerPin.bytes",
+      "before": 40324,
+      "after": 40399
+    },
+    {
+      "path": "bindings/H5-test.json.callerPin.sha256",
+      "before": "71c05bc4da3def5a2a3d386aa6bf95a8383f1944bf48b9912e67cce3d8c27bfe",
+      "after": "20fa5546f2cd7668a05272624e19a767230746396de31218d4f9cbed2e0c5aae"
+    },
+    {
+      "path": "bindings/H5-test.json.callerPin.gitBlob",
+      "before": "807df40d4dc5f9635eab45b978fb293d59e0a351",
+      "after": "b9026d679b6712a55a988450c6b55f3d836ee638"
+    },
+    {
+      "path": "bindings/H5-test.json.executionDisposition",
+      "before": "PROCESS_ONLY_NO_TEST_ACCEPTANCE",
+      "after": "PLANNED_NOT_DISPATCHABLE"
+    },
+    {
+      "path": "invocations/H5-test.json.status",
+      "before": "UNISSUED_REFUSE_NULL_BINDINGS",
+      "after": "PLANNED_NOT_DISPATCHABLE"
+    },
+    {
+      "path": "invocations/H5-test.json.staging.callerPin.bytes",
+      "before": 40324,
+      "after": 40399
+    },
+    {
+      "path": "invocations/H5-test.json.staging.callerPin.sha256",
+      "before": "71c05bc4da3def5a2a3d386aa6bf95a8383f1944bf48b9912e67cce3d8c27bfe",
+      "after": "20fa5546f2cd7668a05272624e19a767230746396de31218d4f9cbed2e0c5aae"
+    },
+    {
+      "path": "invocations/H5-test.json.staging.callerPin.gitBlob",
+      "before": "807df40d4dc5f9635eab45b978fb293d59e0a351",
+      "after": "b9026d679b6712a55a988450c6b55f3d836ee638"
+    },
+    {
+      "path": "invocations/H5-test.json.dispatchBlock",
+      "after": "Unconditional run-entry refusal: SELECTED_TEST_CAPTURE_CONTRACT_NOT_IMPLEMENTED. A separately source-qualified capture/result implementation is required before dispatch."
+    }
+  ],
+  "remaining": [
+    "Actual runtime, workspace/source, caller/helper installation, admission/owner allocation, toolchain and exact per-cohort discovery bindings remain null/unqualified.",
+    "A separately qualified exact Swift Testing producer, source/discovery identity mapping, event capture and content acceptance contract is required before a later source change could enable test.",
+    "The existing discovery phase can compile/list when all original runtime and resource conditions are actually bound; this source review grants no live host entry.",
+    "Stable Swift Testing JSON does not independently identify each parameter tuple. Per-method lifecycle and aggregate invocation counts are distinct from individually named argument evidence.",
+    "Original capture_process/finish_owned remain the only process owner; terminal receipts and output limits retain their existing meaning and are not claimed to provide live quota enforcement."
+  ],
+  "counts": {
+    "newGrammarRun": 0,
+    "productTest": 0,
+    "compiler": 0,
+    "host": 0,
+    "refMutation": 0
+  },
+  "reviewedAtUTC": "2026-12-13 19:14:01 UTC"
+}

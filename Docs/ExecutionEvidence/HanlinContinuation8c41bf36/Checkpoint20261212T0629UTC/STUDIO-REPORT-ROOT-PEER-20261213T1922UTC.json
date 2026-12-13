@@ -1,0 +1,287 @@
+{
+  "schema": "ROOT_STUDIO_REPORT_9949_SOLE_PEER_V1",
+  "reviewer": "/root",
+  "author": "/root/backlog_product",
+  "repository": "davidpovarsky/hanlin-ai",
+  "candidate": {
+    "bytes": 637034,
+    "sha256": "4c2e476d0def898863d9b085c1cb1480d95ecbb2838307244e3b6641e7a7f84d",
+    "gitBlob": "9949f8d7489e5fea5a5479bb3b8fd4cef5c815a1"
+  },
+  "base": "54e6908d845cc76d7802020319c5b4cfb4608ff1",
+  "path": "HanlinMiniAppsApp/MiniAppsStudioProject.swift",
+  "verdict": "SOURCE_ACCEPTED_EXACT_TWO_INSERTIONS_MAIN_OWNERSHIP_PENDING_NO_NATIVE_CREDIT",
+  "findings": [
+    "Both clears are after the original busy guard and isBusy=true, before save or any await; a rejected concurrent call still leaves the existing report unchanged.",
+    "A preceding successful validation/build can populate report without an editor change. The existing save() changedOnDisk exception can occur on a later admitted attempt. Previously its catch changed error only and retained that earlier report.",
+    "The current root-bound consumer renders report.succeeded as Validation succeeded and its Editor alert clears only error. Retiring the old report on admission therefore closes the concrete stale-result source path.",
+    "The original successful or failed returned report is assigned through the unchanged version guard and result path. Existing busy defer, errors, build archive return, install and export stay exact.",
+    "@MainActor isolation and the lack of an await between admission and report clearing preserve one admission transition. No concurrency architecture or cancellation behavior is added.",
+    "Independent editor inspection diagnostics remain available through the existing fallback; this is not a claim that all diagnostic/error displays clear.",
+    "Exactly one file, two added lines, no deletions. Root independently reconstructed full afterimage and inverse and all ten current/proposed/inverse/context trees; only the declared blob and its ancestor tree change.",
+    "M's separate caret/inspection proposal is not included. A later combined branch must compose accepted hunks, preserving both deltas, rather than successively overwriting whole-file afterimages."
+  ],
+  "acceptanceBoundary": {
+    "sourcePeer": "CLOSED_ACCEPTED",
+    "currentOwners": {
+      "localH": "NONE_EXACT_SCOPE",
+      "localM": "NONE_EXACT_SCOPE",
+      "SDK": "ALL_FOUR_ACTUAL_LANES_NONE_EXACT_SCOPE",
+      "PRO": "ALL_FOUR_ACTUAL_LANES_NONE_EXACT_SCOPE",
+      "Main": "PENDING"
+    },
+    "sourcePlan": "FROZEN_8_CALL_PLAN_8ac1c124_UNENTERED",
+    "compiler": 0,
+    "productTests": 0,
+    "native": 0,
+    "host": 0,
+    "deviceIncident": "NOT_OBSERVED_SOURCE_REACHABILITY_ONLY",
+    "task": "OPEN"
+  },
+  "mechanical": {
+    "schema": "ROOT_STUDIO_REPORT_9949_MECHANICAL_V1",
+    "candidate": {
+      "bytes": 637034,
+      "sha256": "4c2e476d0def898863d9b085c1cb1480d95ecbb2838307244e3b6641e7a7f84d",
+      "gitBlob": "9949f8d7489e5fea5a5479bb3b8fd4cef5c815a1"
+    },
+    "before": {
+      "bytes": 13798,
+      "sha256": "81ead559d4723e3ddd18cac7d7289ee68d4582c35c39c2ebd56d9d8977067f0a",
+      "gitBlob": "e992dcfea7f92221f3faa42141156ded59780935"
+    },
+    "after": {
+      "bytes": 13840,
+      "sha256": "9aa5c866c63efb735974f1f8433bddfa975809eeafa1f0594320e06f14a2b134",
+      "gitBlob": "9efd546b0206af50614b41ad0f6befa146e19aa0"
+    },
+    "patch": {
+      "bytes": 630,
+      "sha256": "32dfa24b32e39104ae5d005a4142ea34e4bcd6aae15fe76e16c8c21880cdda3b",
+      "gitBlob": "bdf6580e066cd8f3d8d31a39b17ecb04f342855f"
+    },
+    "forward": {
+      "hunks": 2,
+      "additions": 2,
+      "deletions": 0,
+      "exact": true
+    },
+    "inverse": {
+      "hunks": 2,
+      "exact": true
+    },
+    "trees": [
+      {
+        "path": "trees/current/APP.json",
+        "sha": "d68bd5c10645e68445606c1622eddc262bcbd6f2",
+        "rows": 22
+      },
+      {
+        "path": "trees/current/ROOT.json",
+        "sha": "6823ff42cc457cc5ea54ddc09f534205d84530e6",
+        "rows": 55
+      },
+      {
+        "path": "trees/proposed/APP.json",
+        "sha": "2ff17545fc2f911d4d403763291f8e3462716012",
+        "rows": 22
+      },
+      {
+        "path": "trees/proposed/ROOT.json",
+        "sha": "4dc4afe79c21cd8f09b4b2220e59f11df07b251b",
+        "rows": 55
+      },
+      {
+        "path": "trees/inverse/APP.json",
+        "sha": "d68bd5c10645e68445606c1622eddc262bcbd6f2",
+        "rows": 22
+      },
+      {
+        "path": "trees/inverse/ROOT.json",
+        "sha": "6823ff42cc457cc5ea54ddc09f534205d84530e6",
+        "rows": 55
+      },
+      {
+        "path": "context/current/TREE-AI_HLY.json",
+        "sha": "8bf2380abf621b7ea43703bea245f58376a80065",
+        "rows": 23
+      },
+      {
+        "path": "context/current/TREE-Downstream.json",
+        "sha": "3707623f8360d68146b6e6466f174f688cc3ab26",
+        "rows": 25
+      },
+      {
+        "path": "context/current/TREE-RuntimeCore.json",
+        "sha": "60d9e18044abf0f0d4950b24ea676dcdff1fccf4",
+        "rows": 13
+      },
+      {
+        "path": "context/CURRENT-CORE-TREE.json",
+        "sha": "ac9361d6b5498b8caf08fa4d4b2eef6897ac0eba",
+        "rows": 16
+      }
+    ],
+    "spanChecks": [
+      {
+        "span": "modelIsolation",
+        "startLine": 26,
+        "pin": {
+          "bytes": 59,
+          "sha256": "a9f1e50210657d2fdcd206f8c0ac01393211d7a16b21bef6cfe4abeef7e484d3",
+          "gitBlob": "80733991d7124c327d010e2de87c81ccffcb4cf2"
+        },
+        "exact": true
+      },
+      {
+        "span": "save",
+        "startLine": 139,
+        "pin": {
+          "bytes": 616,
+          "sha256": "de34e404b52110a105140f937594065d76641f576319549d6126e55dfa7e1989",
+          "gitBlob": "7591afa8bc468a8522da5209bebb98dea8c5cb62"
+        },
+        "exact": true
+      },
+      {
+        "span": "edited",
+        "startLine": 112,
+        "pin": {
+          "bytes": 603,
+          "sha256": "315b26aeec83dc37fbb5e6e17bd5ff9cf36fd002fdcaeef6146b3bd3dde5dd18",
+          "gitBlob": "f01290f210e240a9978a807fef2230fef4edadf5"
+        },
+        "exact": true
+      },
+      {
+        "span": "validation",
+        "startLine": 281,
+        "pin": {
+          "bytes": 578,
+          "sha256": "ff0d4aba2a7d87f0fd843fa5dba00faa8918f088f4338eca218978c2c55e3775",
+          "gitBlob": "933adf43013edf915538491ebcc1aa8587963405"
+        },
+        "exact": true
+      },
+      {
+        "span": "build",
+        "startLine": 297,
+        "pin": {
+          "bytes": 736,
+          "sha256": "0ecab0d4b30305be9bbc687df7d257e9cf807b2a4e3b2a3c5939b2b3463e086b",
+          "gitBlob": "20f48791a0e3ecbf1135ba880c04c70c04e83326"
+        },
+        "exact": true
+      },
+      {
+        "span": "reportConsumer",
+        "startLine": 1556,
+        "pin": {
+          "bytes": 526,
+          "sha256": "2cdac65dfa6604fef827b40521b969bcf7de41062bbb3ee6bedb9fd347b6118c",
+          "gitBlob": "6507d7b30da8d17464e4509fd9be8350e01719db"
+        },
+        "exact": true
+      },
+      {
+        "span": "toolbar",
+        "startLine": 1572,
+        "pin": {
+          "bytes": 887,
+          "sha256": "8d62e387baffd7795536e0d4245cf22e9ce9f1738cfed3693e832b259e4272ad",
+          "gitBlob": "76f4563e6f84206a9919334fb12a1f2582ae966e"
+        },
+        "exact": true
+      },
+      {
+        "span": "alertAndExport",
+        "startLine": 1675,
+        "pin": {
+          "bytes": 931,
+          "sha256": "c259bde7bdc62efe43815b903b8a8db04bda299da4fa7fb7707eddc04260095f",
+          "gitBlob": "62a6233196d0a4a84789ac1bd7e8ff3b9f1754e8"
+        },
+        "exact": true
+      },
+      {
+        "span": "diagnostics",
+        "startLine": 1711,
+        "pin": {
+          "bytes": 165,
+          "sha256": "4bb9da4a46edf67664c37a002cfabf4e8e681489d4645caeb5d92ebf4202f8f4",
+          "gitBlob": "5972e039ffd09efe92cba5afe5d7259c4aebd7ea"
+        },
+        "exact": true
+      },
+      {
+        "span": "authoringProducer",
+        "startLine": 70,
+        "pin": {
+          "bytes": 1456,
+          "sha256": "2e4c559fee05bf67a096d6295e54f9a6c4664d7e33faefb5cfa957d23f1937ce",
+          "gitBlob": "0b9ef9612120174943c3d5464926eda08d64f905"
+        },
+        "exact": true
+      }
+    ],
+    "appDelta": [
+      {
+        "path": "MiniAppsStudioProject.swift",
+        "before": "e992dcfea7f92221f3faa42141156ded59780935",
+        "after": "9efd546b0206af50614b41ad0f6befa146e19aa0"
+      }
+    ],
+    "rootDelta": [
+      {
+        "path": "HanlinMiniAppsApp",
+        "before": "d68bd5c10645e68445606c1622eddc262bcbd6f2",
+        "after": "2ff17545fc2f911d4d403763291f8e3462716012"
+      }
+    ],
+    "counts": {
+      "compiler": 0,
+      "unit": 0,
+      "native": 0,
+      "host": 0
+    }
+  },
+  "reviewInputs": {
+    "source": [
+      {
+        "table": "App",
+        "path": "HanlinMiniAppsApp/MiniAppsStudioProject.swift",
+        "pin": {
+          "bytes": 13798,
+          "sha256": "81ead559d4723e3ddd18cac7d7289ee68d4582c35c39c2ebd56d9d8977067f0a",
+          "gitBlob": "e992dcfea7f92221f3faa42141156ded59780935"
+        }
+      },
+      {
+        "table": "App",
+        "path": "HanlinMiniAppsApp/MiniAppsDeveloperStudio.swift",
+        "pin": {
+          "bytes": 88317,
+          "sha256": "6e178c71ce3dc4b8a89d2f840b20c0cf5ad0710885b939a7290e022d9e90417f",
+          "gitBlob": "0a3faa12a340963c5213dbe81bb993620f241eae"
+        }
+      },
+      {
+        "table": "Core",
+        "path": "AI_HLY/Downstream/RuntimeCore/Core/MiniAppAuthoringService.swift",
+        "pin": {
+          "bytes": 5148,
+          "sha256": "89af851f29f0f8511b55df581c767460ffaf52b587dc9fc71c681d33ac6fdcdd",
+          "gitBlob": "390ea69f83a5539130e4f2d50770b69b6f1a2bda"
+        }
+      }
+    ],
+    "plan": {
+      "bytes": 6488,
+      "sha256": "3b10922e8e7e45c38ff294e7a1515351badbb7a669bd9285632d508382428b9b",
+      "gitBlob": "8ac1c124d0ecd03a33c923598a32be1ac7f59fd8"
+    },
+    "allOriginalRecordPinsVerified": true
+  },
+  "next": "After exact Main incumbent disposition, author may enter only the frozen new isolated source branch plan; retain complete actual readbacks. No Main adoption, build, test or native acceptance is granted by this source peer.",
+  "reviewedAtUTC": "2026-12-13T19:14:00Z"
+}
