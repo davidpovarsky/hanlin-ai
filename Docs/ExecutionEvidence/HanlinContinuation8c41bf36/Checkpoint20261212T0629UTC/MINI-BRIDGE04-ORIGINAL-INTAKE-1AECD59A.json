@@ -1,0 +1,33 @@
+{
+  "schema": "M_BRIDGE04_COLD_RETURN_INTAKE_CAPSULE_V1",
+  "createdAtUTC": "2026-12-13T08:05:43.579Z",
+  "status": "HISTORICAL_IMPLEMENTATION_PRESENT_CURRENT_OWNER_AND_NATIVE_ACCEPTANCE_UNQUALIFIED_NO_EDIT",
+  "entryCount": 2,
+  "aggregateBytes": 4359,
+  "entries": [
+    {
+      "name": "HANDOFF.json",
+      "provenance": {
+        "kind": "M_AUTHORED_BOUNDED_REQUIREMENT_ATTRIBUTION"
+      },
+      "pin": {
+        "bytes": 1673,
+        "sha256": "abb914930de1ae20bf5e14dd9425a793e38542fd3a114dcddc9997ba5819ba59",
+        "gitBlob": "7c53b2a30f0ede8d29b8dfabfb3fd6c72e0ae726"
+      },
+      "text": "{\n  \"schema\": \"M_BRIDGE04_COLD_RETURN_OWNER_HANDOFF_V1\",\n  \"status\": \"HISTORICAL_IMPLEMENTATION_PRESENT_CURRENT_OWNER_AND_NATIVE_ACCEPTANCE_UNQUALIFIED_NO_EDIT\",\n  \"repository\": \"davidpovarsky/hanlin-ai\",\n  \"author\": \"/root/miniapps_release\",\n  \"taskID\": \"1220933253710763\",\n  \"parentTaskID\": \"1220828323110690\",\n  \"finiteResult\": \"Prior implementation and a concrete continuation candidate are positively named. Current integration owner and remaining native acceptance are unjoined.\",\n  \"originalSourceReferences\": [\n    {\n      \"repository\": \"davidpovarsky/Maktabah\",\n      \"commit\": \"d1cea8e83f91d7e725d7dd04409162043da0e4ff\",\n      \"qualification\": \"Original source reference in the task's existing history; no new commit/body retrieval or current-branch equivalence.\"\n    },\n    {\n      \"repository\": \"davidpovarsky/Maktabah\",\n      \"commit\": \"50caaf82d922c0ecc26642d98f9d4ab9c4aa4dbb\",\n      \"qualification\": \"The task names this as the continuation candidate for request/editor-owned active context; it is not newly qualified as a current integration.\"\n    },\n    {\n      \"repository\": \"davidpovarsky/anytype-swift\",\n      \"commit\": \"bfc80e5e85eabaa52f914e872f2da6c6888ca88c\",\n      \"qualification\": \"Original source reference in the task's existing history; no new commit/body retrieval or current-branch equivalence.\"\n    }\n  ],\n  \"requestedNextJoin\": \"Original Maktabah/Anytype Bridge owner or existing integration handoff for these exact commits; no new source survey or parallel fix.\",\n  \"privateEvidence\": \"One existing task read remains private. This packet contains authored bounded attribution only.\",\n  \"noSourceProposal\": true,\n  \"noNativeEntry\": true\n}\n"
+    },
+    {
+      "name": "FINDINGS.json",
+      "provenance": {
+        "kind": "M_AUTHORED_BOUNDED_REQUIREMENT_ATTRIBUTION"
+      },
+      "pin": {
+        "bytes": 2686,
+        "sha256": "6d462f18ef8f5573e3ff50c008496f7a40c71caacbfa66f6f3fc0bda5c6967d4",
+        "gitBlob": "bbd35e4ba1b489b22724cc710115af588232f744"
+      },
+      "text": "{\n  \"schema\": \"M_BRIDGE04_COLD_RETURN_BOUNDED_OWNER_INTAKE_V1\",\n  \"status\": \"HISTORICAL_IMPLEMENTATION_PRESENT_CURRENT_OWNER_AND_NATIVE_ACCEPTANCE_UNQUALIFIED_NO_EDIT\",\n  \"taskID\": \"1220933253710763\",\n  \"parentTaskID\": \"1220828323110690\",\n  \"attribution\": {\n    \"kind\": \"AUTHORED_BOUNDED_TASK_ATTRIBUTION_ONLY\",\n    \"actualPrivateReadReturnedAtUTC\": \"2026-12-13T07:51:01.973Z\",\n    \"taskCompleted\": false,\n    \"assigneeHeld\": false,\n    \"commentsReturned\": 0,\n    \"privateTaskBodyExcluded\": true\n  },\n  \"requirement\": \"Preserve repeated MiniApp results for the original annotation, including return after a cold consumer launch.\",\n  \"positiveHistory\": \"The existing task records prior original-consumer callback persistence and a later context-ownership candidate. This is positive prior-work attribution; it does not establish a new source omission.\",\n  \"originalSourceReferences\": [\n    {\n      \"repository\": \"davidpovarsky/Maktabah\",\n      \"commit\": \"d1cea8e83f91d7e725d7dd04409162043da0e4ff\",\n      \"qualification\": \"Original source reference in the task's existing history; no new commit/body retrieval or current-branch equivalence.\"\n    },\n    {\n      \"repository\": \"davidpovarsky/Maktabah\",\n      \"commit\": \"50caaf82d922c0ecc26642d98f9d4ab9c4aa4dbb\",\n      \"qualification\": \"The task names this as the continuation candidate for request/editor-owned active context; it is not newly qualified as a current integration.\"\n    },\n    {\n      \"repository\": \"davidpovarsky/anytype-swift\",\n      \"commit\": \"bfc80e5e85eabaa52f914e872f2da6c6888ca88c\",\n      \"qualification\": \"Original source reference in the task's existing history; no new commit/body retrieval or current-branch equivalence.\"\n    }\n  ],\n  \"remainingAcceptance\": \"The same task leaves cancellation, replay and complete File Workshop/rich Text Studio acceptance on the continuation candidate open. Its earlier complete XCTest result is not a passing acceptance.\",\n  \"ownershipGap\": \"The current read provides no assignee or current author/integration-owner handoff. The original consumer owner and current adopted commit must be joined before any new source or native work.\",\n  \"decision\": \"No duplicate importer, composer, return producer or persistence correction is authored. Preserve the existing original implementation and route only the precise ownership/current-integration gap.\",\n  \"exclusion\": [\n    \"No repeat of closed MiniApps producer/shared-return source review.\",\n    \"No current Maktabah/Anytype parity claim.\",\n    \"No source body, branch, test, host or native operation.\"\n  ],\n  \"counts\": {\n    \"privateTaskReads\": 1,\n    \"sourceReads\": 0,\n    \"sourceWrites\": 0,\n    \"tests\": 0,\n    \"native\": 0\n  }\n}\n"
+    }
+  ]
+}

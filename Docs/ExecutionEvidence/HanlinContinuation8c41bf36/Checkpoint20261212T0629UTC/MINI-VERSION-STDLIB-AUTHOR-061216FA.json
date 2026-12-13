@@ -1,0 +1,83 @@
+{
+  "schema": "H_MINI_VERSION_ACTUAL_SELECTED_RUN_RECEIPT_V1",
+  "status": "ACTUAL_SINGLE_RUN_PASS_AND_OWN_CLOSURE_CONSUMED",
+  "reviewer": "/root/hanlin_release",
+  "operator": "/root",
+  "receivedAtUTC": "2026-12-13T08:15:22.958Z",
+  "acceptance": {
+    "bytes": 123110,
+    "sha256": "47d3dd92729058d9cfdf4910ffd39e2d028f41cc7dba1793431df857b7551da5",
+    "gitBlob": "5bcfb8a4ac17f42939c184dc53e0a2a802ae6406"
+  },
+  "fullEntries": 6,
+  "aggregateBytes": 103320,
+  "allPinsExact": true,
+  "sourceCandidate": {
+    "bytes": 1723098,
+    "sha256": "a83cff5aa0ebd63fac1ae304e5e231258387992dc1ff737d888cbea6f5d02c8b",
+    "gitBlob": "928eba502769795745e6216c03ffe4b6e94a58c6"
+  },
+  "sourcePeer": {
+    "bytes": 141968,
+    "sha256": "4881768c62fe5c05ee4d9c509854b17b162169993aaa09a16f73a74a1e150c7f",
+    "gitBlob": "2c8e670f75de3e76a2506242ae1eec0964f1dd8b"
+  },
+  "executionPeer": {
+    "bytes": 24456,
+    "sha256": "0d33da18a9148aa2689a066b7906e6479130a4b42754fb4034e4e6016eab8269",
+    "gitBlob": "d0c3e5078a461c82ae66c5db381d8e7040fca185"
+  },
+  "fullProviderAndStdoutJoin": true,
+  "exactExecutedController": true,
+  "exactExecutedInputs": true,
+  "selected": {
+    "methods": 3,
+    "subtests": 12,
+    "assertedBoundaryCases": 14,
+    "failures": 0,
+    "errors": 0,
+    "skips": 0,
+    "priorTestsSelected": 0
+  },
+  "actual": {
+    "finishedUTC": "2026-12-13T08:06:27.785925+00:00",
+    "outerReturncode": 0,
+    "outerDurationSeconds": 0.22,
+    "elapsedSeconds": 0.0672326889980468,
+    "python": "/usr/bin/python3.12",
+    "version": "3.12.3",
+    "maxRSSKiB": 25624
+  },
+  "closure": {
+    "originalPID": 565569,
+    "originalPGID": 565568,
+    "independentlyAbsentTwice": [
+      {
+        "at": "2026-12-13T08:09:10.190959+00:00",
+        "group": "ABSENT",
+        "pid": "ABSENT"
+      },
+      {
+        "at": "2026-12-13T08:09:10.441243+00:00",
+        "group": "ABSENT",
+        "pid": "ABSENT"
+      }
+    ],
+    "retainedAllocatedBytes": 45056,
+    "dataFreed": false,
+    "foreignReturnClaim": false
+  },
+  "chronology": "The sole source CLEAR preceded Root entry. The full unchanged d0c3 review artifact sealed afterward. Its historical NOT_RUN fields remain unchanged; this separate actual acceptance supplies the runtime result.",
+  "limits": [
+    "Only the original new archive-argv binding methods; no native archive/export/signing/profile/version reservation or application acceptance.",
+    "Original Source03 installer/package adoption remains unentered; no additional run requested."
+  ],
+  "counts": {
+    "immutableAcceptanceReads": 1,
+    "newSourceGET": 0,
+    "repeatedSemanticReview": 0,
+    "HHostCalls": 0,
+    "HTests": 0,
+    "HNative": 0
+  }
+}

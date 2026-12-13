@@ -1,0 +1,37 @@
+{
+  "schema": "B_MAPS_ROOT_SOURCE_PEER_AUTHOR_CONSUMPTION_V1",
+  "status": "COMPLETE_PEER_CONSUMED_UNCHANGED_SOURCE_CLEAR",
+  "author": "/root/backlog_product",
+  "reviewer": "/root",
+  "receivedAtUTC": "2026-12-13T07:52:34.589Z",
+  "peer": {
+    "bytes": 16969,
+    "sha256": "050d19c1f51c8d128a71a8098eb0e47c6cf8c562bc97c13ad3447dc233eb96c4",
+    "gitBlob": "45bee043c68ea9d661f6fee2df1fc60bccee2542"
+  },
+  "candidate": {
+    "bytes": 836969,
+    "sha256": "d04e7eacaeb004b18cd32e94b6d9a18bddc14f1503fabf0546feefd37f34f6c5",
+    "gitBlob": "7d4a27219346d3131cbd57550938cdf797296906"
+  },
+  "allEntriesExact": 6,
+  "aggregateBytes": 13986,
+  "fullRecordsRead": [
+    "peer/REPORT.json",
+    "proof/MECHANICAL.json",
+    "proof/PATCH.json",
+    "peer/PRIMARY-DOCUMENTATION.json"
+  ],
+  "fullOriginalInputProviderRestoration": {
+    "bytes": 919101,
+    "sha256": "fd14e712873803fe451966d3e86ada599483e109c828fbb62b28ce8a499be246",
+    "gitBlob": "12eaf03be69f836d55b77e3c8ad60bdd1ea20b3f"
+  },
+  "verdict": "SOURCE_CLEAR_NO_CORRECTION",
+  "correctionRequested": false,
+  "sourcePublicationCalls": 0,
+  "fixtureRuntime": "4 methods / 20 cases NOT_RUN",
+  "currentOwnerJoins": "Main/SDK/PRO exact questions dispatched by Root; replies pending.",
+  "limits": "No duplicated semantic review, source GET, compiler, tests, MapKit request, Maps launch or source write. Original fixed6508 and expected9c0f2d remain unchanged.",
+  "environmentNotice": "Environment reported reconnecting after the peer return. The subsequent pure data check found the complete original peer and candidate still held; no repeated GET."
+}

@@ -1,0 +1,215 @@
+{
+  "schema": "HANLIN_CONTINUATION_PUBLIC_EVIDENCE_UPDATE_V1",
+  "asOfUTC": "2026-12-13T08:35:00Z",
+  "previousHead": "8e5eafd818a6bfd4fa3de72f4e1615c47f8c5330",
+  "previousRootTree": "704e8cb78181167dd7e59923c11140d5072a2887",
+  "preservedPriorEntries": 422,
+  "addedArtifacts": 26,
+  "artifactBytes": 6778828,
+  "entries": [
+    {
+      "name": "SKILL-CURRENT-ENABLEMENT-SOURCE-8B3211F4.json",
+      "gitBlob": "8b3211f4c57f025764028c333a3ba84f5e7e0c5b",
+      "bytes": 733449,
+      "sha256": "7d439e9512711187b6b3507bf60ba9bb995e43d818767ffeb1a7adbfad24ac56",
+      "status": "SOURCE_ONLY"
+    },
+    {
+      "name": "SKILL-CURRENT-ENABLEMENT-PEER-4CF9311E.json",
+      "gitBlob": "4cf9311e67decb412a45b59e4e25ec5467a5b363",
+      "bytes": 17772,
+      "sha256": "5863a99688bc61f629e8d1d1104581eccf772c0850aea9ea9157bf3fcbd5f0a6",
+      "status": "SOURCE_CLEAR_NO_RUNTIME"
+    },
+    {
+      "name": "WIDGET-PARAMETER-SOURCE-E9AA7B99.json",
+      "gitBlob": "e9aa7b993cdd5d0a343dd08b7aa7e1893c21f279",
+      "bytes": 1188990,
+      "sha256": "bf5206375e8aac65a9c168e852f1acc06248abaa57ab8cc6b4d420636d927b47",
+      "status": "SOURCE_ONLY"
+    },
+    {
+      "name": "WIDGET-ACTION-DEFINING-BODY-FBA06B30.json",
+      "gitBlob": "fba06b30b64ed3a264eb75117b110bd89b029713",
+      "bytes": 20463,
+      "sha256": "04cff6ec255a61e48cdbae8f8c72ebfe953731fd6c028adcdbf2ef30a53ff208",
+      "status": "SOURCE_JOIN"
+    },
+    {
+      "name": "WIDGET-PARAMETER-PEER-E4ABE99E.json",
+      "gitBlob": "e4abe99eaeb83ad4b315f14becf7bc8287299ff1",
+      "bytes": 240509,
+      "sha256": "79ed10afed4cecf93aea0c01cb3c779c51d597617a6247bf80d3797accd34c6f",
+      "status": "SOURCE_CLEAR_NO_RUNTIME"
+    },
+    {
+      "name": "WIDGET-CURRENT-CATALOG-HANDOFF-9D55C0FB.json",
+      "gitBlob": "9d55c0fbc3fffd1e6ee03e4fa046f4f25c744375",
+      "bytes": 120872,
+      "sha256": "c1d4e03661fd76fbc89d46c45ff90a024eda2fd96949493d2e5bd556c8a8da41",
+      "status": "ORIGINAL_PROJECTOR_OWNER_HANDOFF"
+    },
+    {
+      "name": "MAPS-ROUTE-ACTION-SOURCE-7D4A2721.json",
+      "gitBlob": "7d4a27219346d3131cbd57550938cdf797296906",
+      "bytes": 836969,
+      "sha256": "d04e7eacaeb004b18cd32e94b6d9a18bddc14f1503fabf0546feefd37f34f6c5",
+      "status": "SOURCE_ONLY"
+    },
+    {
+      "name": "MAPS-ROUTE-ACTION-PEER-45BEE043.json",
+      "gitBlob": "45bee043c68ea9d661f6fee2df1fc60bccee2542",
+      "bytes": 16969,
+      "sha256": "050d19c1f51c8d128a71a8098eb0e47c6cf8c562bc97c13ad3447dc233eb96c4",
+      "status": "SOURCE_CLEAR_NO_RUNTIME"
+    },
+    {
+      "name": "MAPS-ROUTE-ACTION-AUTHOR-021A810D.json",
+      "gitBlob": "021a810dc2b99e371b45befa5821809a895a447f",
+      "bytes": 1612,
+      "sha256": "72632bbead9ff894d25325bdd85813776dba1578b62fbf8dc2bec2ae2b63ce4e",
+      "status": "ORIGINAL_AUTHOR_CONSUMPTION"
+    },
+    {
+      "name": "MINI-VERSION-SUPPLY-SOURCE-928EBA50.json",
+      "gitBlob": "928eba502769795745e6216c03ffe4b6e94a58c6",
+      "bytes": 1723098,
+      "sha256": "a83cff5aa0ebd63fac1ae304e5e231258387992dc1ff737d888cbea6f5d02c8b",
+      "status": "ORIGINAL_SOURCE_CANDIDATE"
+    },
+    {
+      "name": "MINI-VERSION-SUPPLY-PEER-2C8E670F.json",
+      "gitBlob": "2c8e670f75de3e76a2506242ae1eec0964f1dd8b",
+      "bytes": 141968,
+      "sha256": "4881768c62fe5c05ee4d9c509854b17b162169993aaa09a16f73a74a1e150c7f",
+      "status": "SOURCE_CLEAR"
+    },
+    {
+      "name": "MINI-VERSION-SUPPLY-INPUTS-66C3D9F4.json",
+      "gitBlob": "66c3d9f4fbc5b076871dec7689b616a0c8dbefcc",
+      "bytes": 52148,
+      "sha256": "3c6abe4abd4a89f0bf09555d65b14485510ec234bde9dad5feb5ab772659408e",
+      "status": "EXACT_SOURCE_AND_UNEXECUTED_ROUTE"
+    },
+    {
+      "name": "MINI-VERSION-STDLIB-RUNNER-83777A08.json",
+      "gitBlob": "83777a08cc4a0bb34a2b98d669cd61761ae31467",
+      "bytes": 43521,
+      "sha256": "c3a2410c9afb65c7c9ea3aae8341042cdcdc223d38695f5c839275a09b31b40c",
+      "status": "ACTUAL_EXECUTION_SOURCE"
+    },
+    {
+      "name": "MINI-VERSION-STDLIB-PEER-D0C3E507.json",
+      "gitBlob": "d0c3e5078a461c82ae66c5db381d8e7040fca185",
+      "bytes": 24456,
+      "sha256": "0d33da18a9148aa2689a066b7906e6479130a4b42754fb4034e4e6016eab8269",
+      "status": "SOURCE_CLEAR_PREENTRY_COURIER_LATER_SEAL"
+    },
+    {
+      "name": "MINI-VERSION-STDLIB-ACTUAL-5BCFB8A4.json",
+      "gitBlob": "5bcfb8a4ac17f42939c184dc53e0a2a802ae6406",
+      "bytes": 123110,
+      "sha256": "47d3dd92729058d9cfdf4910ffd39e2d028f41cc7dba1793431df857b7551da5",
+      "status": "ACTUAL_3_METHODS_PASS_OWN_PROCESS_CLOSURE"
+    },
+    {
+      "name": "MINI-VERSION-STDLIB-AUTHOR-061216FA.json",
+      "gitBlob": "061216fa88f9d560426668c6cdc78c2831558cb7",
+      "bytes": 2690,
+      "sha256": "52eb6aa417e4d12178d0a5d8761773af135888a4764b88dcf555b1d4c5463971",
+      "status": "ORIGINAL_ACTUAL_RESULT_CONSUMPTION"
+    },
+    {
+      "name": "AST04-RUNNER-PREPARATION-C1E3BE27.json",
+      "gitBlob": "c1e3be27ad7dd826412a55b2cabb683680cc2158",
+      "bytes": 113336,
+      "sha256": "750aa9fe7326ed459b23df5fcdd6927ee4a9abbe76515e0fcc1b763067b09f32",
+      "status": "UNCALLABLE_UNBOUND_NOT_RUN"
+    },
+    {
+      "name": "AST04-TOOLCHAIN-PREPARATION-90C660E8.json",
+      "gitBlob": "90c660e86293d64dbbf153eaa8d271d0168e332d",
+      "bytes": 207982,
+      "sha256": "7f1a860317eba024d85b8c3f6cb2924f04cb078ab1b9ed4daa3f031db773d1d7",
+      "status": "UNCALLABLE_NODE_AND_ALLOCATION_NULL"
+    },
+    {
+      "name": "APPLE-CALENDAR-SOURCE-FINDING-43908C4D.json",
+      "gitBlob": "43908c4d96bbc62c92fa0db6c605c8bd0b261344",
+      "bytes": 98369,
+      "sha256": "ed6e214cd6aff9e2f27b7ccaa93c1d0ad612aee9a1b30dd61e690b92c5ddda77",
+      "status": "BOUNDED_NO_EDIT_NO_NATIVE"
+    },
+    {
+      "name": "APPLE-WEATHER-SOURCE-FINDING-68F875C1.json",
+      "gitBlob": "68f875c123e9835840509a6583b773e58965bde8",
+      "bytes": 65786,
+      "sha256": "ba3f1e89864ba4d98bc09ea70d5101984bf4f7959cc0e75eab21a75202d57b5e",
+      "status": "BOUNDED_NO_EDIT_NO_NATIVE"
+    },
+    {
+      "name": "APPLE-CLOUD-SOURCE-FINDING-6290B4F2.json",
+      "gitBlob": "6290b4f26e740e9d09c6120aa9ef35de00fd4b91",
+      "bytes": 56772,
+      "sha256": "155154e2900ebad85c561fbf4a7ee50f934ed052b37c17577f2728ab0c7cd7dd",
+      "status": "BOUNDED_NO_EDIT_NO_NATIVE"
+    },
+    {
+      "name": "MINI-BRIDGE04-ORIGINAL-INTAKE-1AECD59A.json",
+      "gitBlob": "1aecd59a1f2183adb289030bd77bf0c8da259fa6",
+      "bytes": 5596,
+      "sha256": "f40c301b723c80143aa7b58ff985c74467bedb50032a6a131f25df14d77cb46e",
+      "status": "BOUNDED_NO_EDIT_INTAKE"
+    },
+    {
+      "name": "WIDGET-ALL-SIZES-INTAKE-73E0BC72.json",
+      "gitBlob": "73e0bc72668785c97506c27c8053f4fada74a49a",
+      "bytes": 32646,
+      "sha256": "179dc97c16c41915ebb5f407f5b676eddb289a2db54010e58684c970ce203db3",
+      "status": "BOUNDED_NO_EDIT_NO_RENDER"
+    },
+    {
+      "name": "ASK-SAVED-DEFAULT-RECOVERY-32BE83E0.json",
+      "gitBlob": "32be83e0023039259e89364956246f91e69980bf",
+      "bytes": 327164,
+      "sha256": "44b9e34c4637b6d528ff8592182e033444db9a242d67cbb6e8dbe031d6381d53",
+      "status": "ORIGINAL_CORRECTION_CUSTODY_NO_RETEST"
+    },
+    {
+      "name": "WIDGET-SETTINGS-CACHE-FINDING-F557E1F7.json",
+      "gitBlob": "f557e1f7f86bd504b57424fc8e7ba013269f8258",
+      "bytes": 579450,
+      "sha256": "4b094814fef6194c539e39be033320fb6c71eb7fc07d1fdd534b8d4ffb8f3393",
+      "status": "SOURCE_CONSTRUCTIBLE_FINDING_NO_PATCH_NO_RUNTIME"
+    },
+    {
+      "name": "CONTINUATION-RECOVERY-HASH-HELPERS.js",
+      "bytes": 3131,
+      "sha256": "b0520d572d768ba46329a1452cb57f69f19fc9128ef0b8e6e0a27ba4fa7ee95a",
+      "gitBlob": "ada19d51e2b488161bb6bb20dc9e253e207b14f5",
+      "status": "PURE_DATA_HELPER_NO_HOST_EXECUTION"
+    }
+  ],
+  "actualNewTestResult": {
+    "methods": 3,
+    "subtests": 12,
+    "assertedSpyCallCases": 14,
+    "pass": true,
+    "actualStartUTC": "2026-12-13T08:06:27.718727Z",
+    "actualEndUTC": "2026-12-13T08:06:27.785925Z",
+    "outerReturnCode": 0,
+    "originalToolDurationSeconds": 0.22,
+    "ownPIDAndPGAbsentSamplesUTC": [
+      "2026-12-13T08:09:10.190959Z",
+      "2026-12-13T08:09:10.441243Z"
+    ],
+    "ownProspectiveRAMReturnedBytes": 268435456,
+    "ownProspectiveNewDiskReturnedBytes": 2097152,
+    "retainedAllocatedBytes": 45056,
+    "noAcceptedTestReplay": true
+  },
+  "chronology": "The sole execution peer's preentry CLEAR courier preceded the run. Its full serialized artifact was sealed later at08:07:36 and read back after execution. The actual result is a separate immutable acceptance artifact; no historical NOT_RUN source record is rewritten.",
+  "ownership": "SDK gave literal no-overlap replies for Skill, Maps and five Widget Swift/test paths. Current generated catalog is exclusively handed to its original canonical/projector owner. Main/PRO integration replies remain separate; source-only candidates are not adopted by this evidence commit.",
+  "recoveryLimits": "A runtime store reset lost two original author receipt bodies. Existing identities3b2f3181 and93c03aa0 are retained historically, but exact Git reads returned404; no replacement bytes or blobs are invented. Maps021a and Mini0612 receipts were recovered from their exact original literals and matched original byte/SHA/Git pins.",
+  "scope": "Evidence-only append on the existing dedicated branch. Prior422 entries and product branches remain unchanged. Private operational/auth/mailbox/Asana bodies are not included. No archive/signing/upload or native-result claim follows."
+}
