@@ -1,0 +1,625 @@
+{
+  "schema": 1,
+  "kind": "AUTHOR_SOURCE_RECEIPT",
+  "repository": "davidpovarsky/hanlin-ai",
+  "title": "Original saved-Shortcut Run MiniApp Snippet confirm/cancel five-path acceptance source",
+  "status": "FROZEN_SOURCE_ONLY_SYNTAX_PORTABLE_NATIVE_PUBLIC_CONFIRMATION_NOT_RUN",
+  "basis": {
+    "commit": "04b8f803dd366a1e6082865c61766176837db186",
+    "tree": "3e36d0b7139330f4e1217bc55879beeb46e5ec00",
+    "parent": "9308600a2b55ea5a11a40263f65e6ae44e751155",
+    "branchRole": "Root-owned stacked PR73; immutable source basis, not a current-ref assertion",
+    "priorProposal": {
+      "source": "b7fe716e27d182cecbe97f86b4fe8026edd60f55",
+      "readme": "ab2e3b81c1fef558d6b79fa85464b65eed119239",
+      "author": "ec958ae5e3fbcbc568ea0206a8e617a4ffc31098",
+      "route": "f42a7425f941eff455156b86ac1154937f8efe13"
+    },
+    "currentRunnerCompanion": {
+      "runner": "8b9164ecf344d817ec1745d92be766ce9754e460",
+      "test": "834ef26a45f9de18c9a275c6114f9769937b0bae",
+      "intake": "f21bdfb5717760f8377f2771c116ffe69a96a099",
+      "peer": "b3e830522d0db6e33649749afa5a00e4c2c0580a"
+    },
+    "laterReceivingInfo": {
+      "attribution": "Root reports PR75 later docs/evidence-only successor on04b8; exact receiving commit not independently joined in this frozen source packet.",
+      "sourcePreimagesReportedUnchanged": true,
+      "receivingCommit": null
+    }
+  },
+  "scope": {
+    "productPaths": 5,
+    "modifications": 4,
+    "addition": 1,
+    "productionRuntimeChanges": 0,
+    "testHarness": "Extends same existing XCTest/paired runner/read-only observer and actual authored Expo fixture; no replacement test engine",
+    "sourceArtifactsOnly": true
+  },
+  "members": [
+    {
+      "role": "operative source",
+      "path": "AI_HLYUITests/HanlinEntrypointSystemSurfaceUITests.swift",
+      "mode": "100644",
+      "git": "132f7c4ed3b10f54008acec15011f531a4b3f314",
+      "bytes": 401267,
+      "sha256": "d3953027f79175272bff6156478ad0c64091656d292e6577ebea75585a7de5b6",
+      "wholeReadback": true
+    },
+    {
+      "role": "operative source",
+      "path": "Scripts/ProductSplit/run_paired_acceptance.py",
+      "mode": "100644",
+      "git": "c146fdebe3a372b263ba1a92ee897435769c4f9f",
+      "bytes": 135799,
+      "sha256": "e4444e542b34c7773148a0072b8bb7fc71e4d07c40eb847f64143e8100253406",
+      "wholeReadback": true
+    },
+    {
+      "role": "operative source",
+      "path": "Scripts/ProductSplit/observe_shortcut_surfaces.py",
+      "mode": "100644",
+      "git": "2d88d78d6470285f25431ea578ec6de8786a5597",
+      "bytes": 102376,
+      "sha256": "b130a1da8312bb4ed3fa54727a616ea7f175008f3db7b1a6b3ccb11b44e44bee",
+      "wholeReadback": true
+    },
+    {
+      "role": "operative source",
+      "path": "Fixtures/HostActionSurfaces/expo/script.json",
+      "mode": "100644",
+      "git": "0f08a22c02a6cd84387263231a30a313e32c157e",
+      "bytes": 1998,
+      "sha256": "57ee8c4d25e9c5712b63ea75b9c4fadad673a9e048f3c6a7bc3428141bdbe8ba",
+      "wholeReadback": true
+    },
+    {
+      "role": "operative source",
+      "path": "Fixtures/HostActionSurfaces/expo/native/snippet.json",
+      "mode": "100644",
+      "git": "b080b37486f7196e6b2a9f1690260009237d733e",
+      "bytes": 1131,
+      "sha256": "8abd4c522715cd48c481200d4e7a854ee3553cf25ceb66d4e9427cc95566d0dd",
+      "wholeReadback": true
+    },
+    {
+      "role": "complete linewise inverse",
+      "git": "5c16c5dae2483733a5bb218b7d8fbe7ba3c30a4e",
+      "bytes": 88100,
+      "sha256": "2cf790f4e0a20279384cc1c7fe6fa9a015d8c41893d8a85bcdc91cd15096d34f",
+      "wholeReadback": true
+    },
+    {
+      "role": "strict unified patch",
+      "git": "538dd5e8589a2b151a5ab71c34bd68b240030b40",
+      "bytes": 83704,
+      "sha256": "47d710611caba7e920a879b967a1e12b82e5c34cabddb3e5d0320301ae009c45",
+      "wholeReadback": true
+    },
+    {
+      "role": "complete scoped current/prospective trees",
+      "git": "1127d845c167f1212b01a780a60689582a424022",
+      "bytes": 92258,
+      "sha256": "6bf11398299666c4aa0023eaf3b8f26263c43fbd61e02cbd45bd3d92d66564d5",
+      "wholeReadback": true
+    },
+    {
+      "role": "function/dependency/protocol map",
+      "git": "808b11618646e151d0532501a537fe71ff4de415",
+      "bytes": 116790,
+      "sha256": "aca330ae02322a85cb7a2b3dc0e0dfcaf3d1921e47fdc45d15e611450eeecb5e",
+      "wholeReadback": true
+    },
+    {
+      "role": "README",
+      "git": "04bd1e6208d3e6fbbff03fbedbad5f4d34621cf5",
+      "bytes": 13137,
+      "sha256": "6f60e28da5b90f523c34491174ff43b82464213a4da1b27527544254188b969b",
+      "wholeReadback": true
+    }
+  ],
+  "membership": {
+    "payloadsBeforeThisReceipt": 10,
+    "payloadBytesBeforeThisReceipt": 1036560,
+    "shaKind": "All Git IDs are raw UTF-8 Git blob SHA1; all separate SHA256 are full raw-body hashes, no JSON roundtrip identity"
+  },
+  "preimagePostimage": [
+    {
+      "path": "AI_HLYUITests/HanlinEntrypointSystemSurfaceUITests.swift",
+      "mode": "100644",
+      "before": {
+        "git": "dcf2815aeb5b27820883bfa641fb42435d65f76d",
+        "bytes": 380116,
+        "sha256": "bf57a7e6bda26fa30acf7806ff9152991a4965b8d68f6b39c1f1ea13a9fdea08"
+      },
+      "after": {
+        "git": "132f7c4ed3b10f54008acec15011f531a4b3f314",
+        "bytes": 401267,
+        "sha256": "d3953027f79175272bff6156478ad0c64091656d292e6577ebea75585a7de5b6"
+      }
+    },
+    {
+      "path": "Scripts/ProductSplit/run_paired_acceptance.py",
+      "mode": "100644",
+      "before": {
+        "git": "8b9164ecf344d817ec1745d92be766ce9754e460",
+        "bytes": 123586,
+        "sha256": "faf4d5a406fd14301229a6084ee6005df66179c4ba253bee89befd6f805249bb"
+      },
+      "after": {
+        "git": "c146fdebe3a372b263ba1a92ee897435769c4f9f",
+        "bytes": 135799,
+        "sha256": "e4444e542b34c7773148a0072b8bb7fc71e4d07c40eb847f64143e8100253406"
+      }
+    },
+    {
+      "path": "Scripts/ProductSplit/observe_shortcut_surfaces.py",
+      "mode": "100644",
+      "before": {
+        "git": "11ec981ffc85bdb0c08745ed1631a76bda3685f2",
+        "bytes": 69559,
+        "sha256": "c2c7433aa3e26608467e8a912b93218de6b7cd378a65d1a4516576661648822c"
+      },
+      "after": {
+        "git": "2d88d78d6470285f25431ea578ec6de8786a5597",
+        "bytes": 102376,
+        "sha256": "b130a1da8312bb4ed3fa54727a616ea7f175008f3db7b1a6b3ccb11b44e44bee"
+      }
+    },
+    {
+      "path": "Fixtures/HostActionSurfaces/expo/script.json",
+      "mode": "100644",
+      "before": {
+        "git": "c80d2d9f4ccc40a32e3153943ae0a8365dcf9ef1",
+        "bytes": 1726,
+        "sha256": "68a345460b4af4cec4e2fecaa5a602b665ef5561f28d1edbb5ab9176f31a8fe7"
+      },
+      "after": {
+        "git": "0f08a22c02a6cd84387263231a30a313e32c157e",
+        "bytes": 1998,
+        "sha256": "57ee8c4d25e9c5712b63ea75b9c4fadad673a9e048f3c6a7bc3428141bdbe8ba"
+      }
+    },
+    {
+      "path": "Fixtures/HostActionSurfaces/expo/native/snippet.json",
+      "mode": "100644",
+      "before": null,
+      "after": {
+        "git": "b080b37486f7196e6b2a9f1690260009237d733e",
+        "bytes": 1131,
+        "sha256": "8abd4c522715cd48c481200d4e7a854ee3553cf25ceb66d4e9427cc95566d0dd"
+      }
+    }
+  ],
+  "mechanics": {
+    "completeInverse": {
+      "git": "5c16c5dae2483733a5bb218b7d8fbe7ba3c30a4e",
+      "bytes": 88100,
+      "sha256": "2cf790f4e0a20279384cc1c7fe6fa9a015d8c41893d8a85bcdc91cd15096d34f"
+    },
+    "strictPatch": {
+      "git": "538dd5e8589a2b151a5ab71c34bd68b240030b40",
+      "bytes": 83704,
+      "sha256": "47d710611caba7e920a879b967a1e12b82e5c34cabddb3e5d0320301ae009c45"
+    },
+    "treeProof": {
+      "git": "1127d845c167f1212b01a780a60689582a424022",
+      "bytes": 92258,
+      "sha256": "6bf11398299666c4aa0023eaf3b8f26263c43fbd61e02cbd45bd3d92d66564d5"
+    },
+    "groupCount": 20,
+    "hunkCount": 19,
+    "forwardWhole": true,
+    "reverseWhole": true,
+    "groupsByPath": [
+      {
+        "path": "AI_HLYUITests/HanlinEntrypointSystemSurfaceUITests.swift",
+        "keys": [
+          "path",
+          "mode",
+          "before",
+          "after",
+          "groups",
+          "hunks",
+          "strictForward",
+          "strictReverse"
+        ],
+        "groups": 1
+      },
+      {
+        "path": "Scripts/ProductSplit/run_paired_acceptance.py",
+        "keys": [
+          "path",
+          "mode",
+          "before",
+          "after",
+          "groups",
+          "hunks",
+          "strictForward",
+          "strictReverse"
+        ],
+        "groups": 14
+      },
+      {
+        "path": "Scripts/ProductSplit/observe_shortcut_surfaces.py",
+        "keys": [
+          "path",
+          "mode",
+          "before",
+          "after",
+          "groups",
+          "hunks",
+          "strictForward",
+          "strictReverse"
+        ],
+        "groups": 3
+      },
+      {
+        "path": "Fixtures/HostActionSurfaces/expo/script.json",
+        "keys": [
+          "path",
+          "mode",
+          "before",
+          "after",
+          "groups",
+          "hunks",
+          "strictForward",
+          "strictReverse"
+        ],
+        "groups": 1
+      },
+      {
+        "path": "Fixtures/HostActionSurfaces/expo/native/snippet.json",
+        "keys": [
+          "path",
+          "mode",
+          "before",
+          "after",
+          "groups",
+          "hunks",
+          "strictForward",
+          "strictReverse"
+        ],
+        "groups": 1
+      }
+    ],
+    "computedProductTree": "e71b2eeb3c2240ea21dbf0aa3b050a18ede3c2ea",
+    "computedTreeCreated": false,
+    "currentScopedTrees": [
+      {
+        "path": "",
+        "before": "3e36d0b7139330f4e1217bc55879beeb46e5ec00",
+        "afterComputed": "e71b2eeb3c2240ea21dbf0aa3b050a18ede3c2ea"
+      },
+      {
+        "path": "AI_HLYUITests",
+        "before": "b6a7c183320c9c2e5ad233b1352d59aaf747394f",
+        "afterComputed": "bb251a2033b0988497fc2b0a5fc42388a8ddc09b"
+      },
+      {
+        "path": "Scripts",
+        "before": "66c62729b91e7b67601b0e507bad935f5caa4d97",
+        "afterComputed": "4e16cabb9f1e670f334ab67ee35795c5cd127fbe"
+      },
+      {
+        "path": "Scripts/ProductSplit",
+        "before": "ffcf3523dce72909b89507af55e54b3384fa0f5e",
+        "afterComputed": "15c061ac40059e5b6679819058e29c1b430d001e"
+      },
+      {
+        "path": "Fixtures",
+        "before": "1b18b673e0354fce1e67761d7e40ec7953bc12b4",
+        "afterComputed": "04cc6e01bfbeeefb4b72e37ea5e28de2bd505061"
+      },
+      {
+        "path": "Fixtures/HostActionSurfaces",
+        "before": "2a3bd76199fa5687237e3c1ab3128381a44d1565",
+        "afterComputed": "f44b5926901eb92182098afa79496938742dc2f2"
+      },
+      {
+        "path": "Fixtures/HostActionSurfaces/expo",
+        "before": "55012358edca2268cfc8cda7fa87a54db368bd9e",
+        "afterComputed": "3590d25358452feea00a188d3a36d7d056c503d4"
+      },
+      {
+        "path": "Fixtures/HostActionSurfaces/expo/native",
+        "before": null,
+        "afterComputed": "b1c85cb5e6c4b0358600f8e42bff6c0af6fcad12"
+      }
+    ],
+    "otherCurrentLeafChanges": 0
+  },
+  "preservation": {
+    "uiOldBytes": 380116,
+    "uiAddedBytes": 21151,
+    "oldUIMethods": 52,
+    "newTotalMethods": 54,
+    "allOldMethodsOrderAndBytesExact": true,
+    "originalActionCaseCount": 4,
+    "oldQueueFiveRuntimeFlow": "whole old source retained; new branch bypasses legacy completion rather than weakening it",
+    "observerOldBytes": 69559,
+    "observerWholeOldBodyRetained": true,
+    "oldTopLevelPythonFunctions": 63,
+    "wholeExactOldFunctions": 58,
+    "newTopLevelFunctions": 10,
+    "changedOldFunctionNames": [
+      "runner.shortcut_surface_fixtures",
+      "runner.start_shortcut_observer",
+      "runner.main",
+      "observer.observe",
+      "observer.main"
+    ],
+    "c67HelpersAndExactCompanion": true,
+    "scriptOldEntriesValuesOrder": true,
+    "allOriginalNativeCommandsAndTimeoutsRetained": true,
+    "entireOtherScopes": "New result/capture pass gates are conditioned only on miniapp_snippet_confirmation_os. Other scopes and original exporter semantics are not rewritten.",
+    "laterTextStudioScope": "Queued separately; not added."
+  },
+  "implementation": {
+    "UI": {
+      "methods": [
+        "testExpoRunMiniAppSnippetSavedConfirmationReturnsTypedResult",
+        "testExpoRunMiniAppSnippetSavedCancellationDoesNotRunResultChain"
+      ],
+      "helpers": [
+        "observeNativeSnippet",
+        "createSavedNativeSnippet",
+        "requireSavedNativeSnippetValue",
+        "tapNativeSnippetSystemDecision",
+        "observeNativeSnippetResult"
+      ],
+      "objective": "Genuine saved/reopened Run Snippet with current native entity, exact parameters, actual system-mounted session, real local choose AppIntent and actual system confirm/cancel; same real following actions.",
+      "noAssumedActionSubtitle": true,
+      "noSystemSelectorDefaults": true
+    },
+    "runner": {
+      "scope": "miniapp_snippet_confirmation_os",
+      "selectors": [
+        "AI_HLYUITests/HanlinEntrypointSystemSurfaceUITests/testExpoRunMiniAppSnippetSavedConfirmationReturnsTypedResult",
+        "AI_HLYUITests/HanlinEntrypointSystemSurfaceUITests/testExpoRunMiniAppSnippetSavedCancellationDoesNotRunResultChain"
+      ],
+      "count": 2,
+      "additions": "Separate plan and scope memberships; actual matched AX contract before build; original fixture source hashing; same observer input branch; exact Passed-only real xcresult cases; fresh successful same-run export and whole-case-capture byte joins.",
+      "originalPresenceVerifier": {
+        "git": "b19ac545b8ef1310456318c3b47076e01fa01779",
+        "bytes": 2000,
+        "sha256": "4ae4a28934341461b364a9b83fb891ca214da64cf3046635278fb4e6837caad5"
+      },
+      "originalPresenceVerifierUnchanged": true
+    },
+    "observer": {
+      "requestSurface": "nativeSnippet",
+      "inputsOption": "--snippet-inputs",
+      "stages": [
+        "prepared actual archive/current program/private challenge baseline",
+        "initial actual confirmed session revision1 without output",
+        "one real local action nonce/revision and typed draft",
+        "exact original completed/cancelled terminal",
+        "actual UI result/cancel proof and eight case-associated captures retained"
+      ],
+      "readOnlyProduction": true,
+      "noManufacturedSessionOutputOrTerminal": true,
+      "stateIdentity": "Exact original five-field identity JSON digest plus actual uppercase UUID file; current program source/compiled artifact/archive binding.",
+      "baselinePreservation": "All prior native session full content hashes retained; exactly one new session for this case; unchanged original private proof and legacy queue IDs."
+    },
+    "fixture": {
+      "entrypointID": "surface-intent",
+      "engine": "expo",
+      "format": "expo-layout",
+      "source": "native/snippet.json",
+      "localAction": "choose",
+      "initialResultPresent": false,
+      "originalDeclaration": {
+        "actions": [
+          {
+            "id": "choose",
+            "kind": "expoCallback"
+          }
+        ]
+      },
+      "originalCompiler": true,
+      "canonicalOutputValues": "Hebrew UTF8, integer42, count1, Bool true, null, exact input/parameters/session; type-preserving comparator."
+    }
+  },
+  "honestAcceptance": {
+    "publicAXRecord": null,
+    "actualCarrierBundle": null,
+    "confirmAX": null,
+    "cancelAX": null,
+    "ownNativeAllocation": null,
+    "actualDevice": null,
+    "sourceContract": "Actual public observation with exact whole bytes, SDK/runtime/device/carrier Info.plist and distinct observed controls required before this scope can build. UI reobserves actual foreground PID/control and no guessed coordinates/labels.",
+    "sourceReadset": {
+      "git": "808b11618646e151d0532501a537fe71ff4de415",
+      "bytes": 116790,
+      "sha256": "aca330ae02322a85cb7a2b3dc0e0dfcaf3d1921e47fdc45d15e611450eeecb5e"
+    },
+    "sourceReadsetFiles": 24,
+    "sourceReadsetBytes": 980418,
+    "sourceReadsetNotBuildClosure": true,
+    "requiredOriginalShippingSDK": "Existing authentic shipping RuntimeHostResources/MiniAppSDK and original package/lock/tool/compiler/project closure; not supplied/faked in this packet.",
+    "exactCaseOutcomes": "Both original requested Test Case rows Passed once, zero extra/failure/skips/Expected Failure.",
+    "actualCaptureJoin": "All16 same-run original PNG/AX bytes retain case/test/decision/runID/session identity; original Paired export succeeds into fresh destination; complete hash/length match required.",
+    "manifestSchemaInvented": false,
+    "manifestInterpreted": false,
+    "identicalByteLimit": "Identical exports may yield several matches. Distinct case/AX records and unchanged capture source establish association; no manifest or filename uniqueness claim.",
+    "cancelLimit": "Positive actual system tap + exact cancelled terminal required. The finite eight-second no-result interval is supplementary and does not establish an unbounded future absence.",
+    "staleAlternativeEvidence": "No Core20, source Python, Audit17/5, old Action4 or prior SDK pair result is promoted to public Snippet acceptance."
+  },
+  "originalValidation": {
+    "source": "Exact preimages/scoped tree plus whole inverse/strict patch and sole independent Share peer.",
+    "inertSyntax": "NOT_RUN; Root may separately parse the actual final Python source and the original build must compile Swift.",
+    "unchangedPortableRunnerCommand": [
+      "python3",
+      "Scripts/ProductSplit/test_run_paired_acceptance.py"
+    ],
+    "unchangedPortableRunnerMethods": 10,
+    "unchangedObserverCommand": [
+      "python3",
+      "Scripts/ProductSplit/Tests/test_shortcut_surface_observer.py"
+    ],
+    "unchangedObserverMethods": 22,
+    "portableStatus": "NOT_RUN on these new bodies. Existing fixtures are unchanged; they do not replace public UI acceptance.",
+    "genuineFixture": "Original shipping SDK archive and real Node CLI validate/build/import/compiler. Full package/lock/tool/cache/target closure still requires owner qualification; the24-body review readset is not that closure.",
+    "nativeEntry": {
+      "argv": [
+        "python3",
+        "Scripts/ProductSplit/run_paired_acceptance.py"
+      ],
+      "environment": {
+        "PAIRED_TEST_SCOPE": "miniapp_snippet_confirmation_os",
+        "SPLIT_EVIDENCE": "<fresh owner-admitted existing runner evidence root>",
+        "SPLIT_DERIVED_DATA": "<fresh owner-admitted original derived data>",
+        "MINIAPP_SNIPPET_SYSTEM_AX": "<actual matched public AX contract>",
+        "MINIAPP_SNIPPET_SYSTEM_AX_SHA256": "<actual whole contract hash>"
+      }
+    },
+    "selectors": [
+      "AI_HLYUITests/HanlinEntrypointSystemSurfaceUITests/testExpoRunMiniAppSnippetSavedConfirmationReturnsTypedResult",
+      "AI_HLYUITests/HanlinEntrypointSystemSurfaceUITests/testExpoRunMiniAppSnippetSavedCancellationDoesNotRunResultChain"
+    ],
+    "originalTimeBounds": {
+      "fixtureValidateSeconds": 300,
+      "fixtureBuildSeconds": 600,
+      "miniAppsBuildSeconds": 3600,
+      "aiBuildForTestingSeconds": 1800,
+      "testWithoutBuildingOuterSeconds": 2100,
+      "maximumXCTestSeconds": 600,
+      "newCaseInnerSeconds": 420,
+      "observerSeconds": 2100
+    },
+    "boundary": "These original per-child ceilings are not a new aggregate job deadline. No native resource/host/device lease or previous4GiB/4GiB SDK-pair grant is inherited. No old52/UI4/Node17/runtime67 replay is added automatically.",
+    "expectedNativeOutcome": "Exactly2 actual original UI tests pass with correlated real initial/draft/terminal/session and next-action result/cancel evidence plus capture export; not run."
+  },
+  "ownership": {
+    "rootCoordinator": "/root",
+    "sourceAuthor": "/root/presentation_sdk",
+    "soleIndependentPeer": "/root/miniapps_share",
+    "peerAtCreation": "PENDING",
+    "actualMainWriterConcurrence": {
+      "message": "d303a0bf33b94914949a62663b56e5fe18",
+      "attribution": "Root received authentic Main/A/B/C final NO_OVERLAP for exactly these five seams. Ownership only."
+    },
+    "shareAndSourceWriterDispositions": "Both current retained-work NO_OVERLAP for exact five seams; no competing implementation held.",
+    "noNativeOrSemanticGrant": true,
+    "productionOwnersRemainUnchanged": true
+  },
+  "actualOperations": {
+    "sourceReadAndPureJSAnalysis": true,
+    "officialImmutableGitBlobCreateAndWholeReadback": true,
+    "hostCalls": 0,
+    "localNativeOrPythonExecution": 0,
+    "compilerBuild": 0,
+    "fixtureBuild": 0,
+    "portableTests": 0,
+    "uiTestExecution": 0,
+    "CIJobs": 0,
+    "treeCreate": 0,
+    "commitCreate": 0,
+    "refUpdate": 0,
+    "librariesOrGeneratedOutputsAuthored": 0,
+    "syntax": "NOT_RUN",
+    "sourceIndependentPeer": "PENDING"
+  },
+  "disclosure": {
+    "earlyOperatives": "The five operative postimages remain unchanged. Only the verifier dependency-path documentation and cascaded membership supersede the first source/readset/README/author seal; historical identities and complete documentation inverses are retained here.",
+    "actualHistoricalAuthorNames": "No original donor authorship is invented. New acceptance-only delta is authored by this lane on existing original test infrastructure.",
+    "currentClaims": "Source suitability and exact byte preservation only. Root owns any receiving join, product publication, true native admission and original execution."
+  },
+  "documentationCorrection": {
+    "reason": "Correct only the unchanged original verifier dependency path from Scripts/ProductSplit to actual Scripts/CI, and replace inaccurate scoped ProductSplit-tree wording with exact current path/mode/content proof.",
+    "historical": {
+      "source": {
+        "git": "8f0216d24a1abe56421ae0c483e69b9e0ae029da",
+        "bytes": 21188,
+        "sha256": "67c23d0c76301294471f997111d3a4ae0f65a29afa33d268bdb16fbc1a3acfc6"
+      },
+      "author": {
+        "git": "237f55a917fb1700b5bcb108b66d6d0576b79671",
+        "bytes": 5792,
+        "sha256": "771b45b783239ee274d6dd85e874c5e844cdf1d6498b353e5bf51390bfdb1938"
+      },
+      "readset": {
+        "git": "103943edcfb5700910946e1d91abbcc9d2411466",
+        "bytes": 91654,
+        "sha256": "6af97df523f7d0e49fb0e073f1f1934944d1447069be3d50e8d9ae28c71051f9"
+      },
+      "readme": {
+        "git": "80ca18abe7a28b29deb7225895f8e6a1a75e4a7b",
+        "bytes": 12658,
+        "sha256": "1906338e7ee5411fc183f7d2c32f884c6e916602f6b642263c1f329a2eef461e"
+      }
+    },
+    "operativeAndMechanicalBlobsUnchanged": true,
+    "refinements": [
+      {
+        "before": {
+          "git": "103943edcfb5700910946e1d91abbcc9d2411466",
+          "bytes": 91654,
+          "sha256": "6af97df523f7d0e49fb0e073f1f1934944d1447069be3d50e8d9ae28c71051f9"
+        },
+        "after": {
+          "git": "808b11618646e151d0532501a537fe71ff4de415",
+          "bytes": 116790,
+          "sha256": "aca330ae02322a85cb7a2b3dc0e0dfcaf3d1921e47fdc45d15e611450eeecb5e"
+        },
+        "groups": [
+          {
+            "oldLine": 242,
+            "newLine": 242,
+            "oldOffset": 13102,
+            "newOffset": 13102,
+            "before": "        \"path\": \"Scripts/ProductSplit/verify_selected_tests.py\",\n",
+            "after": "        \"path\": \"Scripts/CI/verify_selected_tests.py\",\n"
+          },
+          {
+            "oldLine": 248,
+            "newLine": 248,
+            "oldOffset": 13485,
+            "newOffset": 13475,
+            "before": "        \"pathContentJoin\": \"Exact current scoped tree and whole body joined\",\n        \"mode\": \"100644\"\n",
+            "after": "        \"pathContentJoin\": \"Exact04b8 file API path/content plus whole current Scripts tree -> CI tree -> verifier mode/type/SHA row\",\n        \"mode\": \"100644\",\n        \"currentPathModeProof\": {\n          \"scriptsTree\": \"66c62729b91e7b67601b0e507bad935f5caa4d97\",\n          \"ciTree\": \"efb3f7484204ae8e31b6a9e2c5dbdc6c9e41961a\",\n          \"entry\": {\n            \"path\": \"verify_selected_tests.py\",\n            \"mode\": \"100644\",\n            \"type\": \"blob\",\n            \"sha\": \"b19ac545b8ef1310456318c3b47076e01fa01779\",\n            \"size\": 2000,\n            \"url\": \"https://api.github.com/repos/davidpovarsky/hanlin-ai/git/blobs/b19ac545b8ef1310456318c3b47076e01fa01779\"\n          },\n          \"fullCITree\": {\n            \"sha\": \"efb3f7484204ae8e31b6a9e2c5dbdc6c9e41961a\",\n            \"url\": \"https://api.github.com/repos/davidpovarsky/hanlin-ai/git/trees/efb3f7484204ae8e31b6a9e2c5dbdc6c9e41961a\",\n            \"tree\": [\n              {\n                \"path\": \"AgentActivityHeaderChecks.swift\",\n                \"mode\": \"100644\",\n                \"type\": \"blob\",\n                \"sha\": \"f104ae031bad8fa8259904026778f2d1fc27df16\",\n                \"size\": 15872,\n                \"url\": \"https://api.github.com/repos/davidpovarsky/hanlin-ai/git/blobs/f104ae031bad8fa8259904026778f2d1fc27df16\"\n              },\n              {\n                \"path\": \"AgentActivityLifecycleChecks.swift\",\n                \"mode\": \"100644\",\n                \"type\": \"blob\",\n                \"sha\": \"4e896dfa8e2cf7df421f21668a26d6b35881cb78\",\n                \"size\": 7147,\n                \"url\": \"https://api.github.com/repos/davidpovarsky/hanlin-ai/git/blobs/4e896dfa8e2cf7df421f21668a26d6b35881cb78\"\n              },\n              {\n                \"path\": \"AppleSigning\",\n                \"mode\": \"040000\",\n                \"type\": \"tree\",\n                \"sha\": \"74b82141e6d3ee864b5894bc46dacffb7c80bd48\",\n                \"url\": \"https://api.github.com/repos/davidpovarsky/hanlin-ai/git/trees/74b82141e6d3ee864b5894bc46dacffb7c80bd48\"\n              },\n              {\n                \"path\": \"ChatRegressionValidation\",\n                \"mode\": \"040000\",\n                \"type\": \"tree\",\n                \"sha\": \"24aef897242fb7c51f6a26accf3f70becd5d2ec1\",\n                \"url\": \"https://api.github.com/repos/davidpovarsky/hanlin-ai/git/trees/24aef897242fb7c51f6a26accf3f70becd5d2ec1\"\n              },\n              {\n                \"path\": \"ChatStreamBufferChecks.swift\",\n                \"mode\": \"100644\",\n                \"type\": \"blob\",\n                \"sha\": \"ed483d5a0895d1ef56dbe08624095a52a0ebae5e\",\n                \"size\": 3778,\n                \"url\": \"https://api.github.com/repos/davidpovarsky/hanlin-ai/git/blobs/ed483d5a0895d1ef56dbe08624095a52a0ebae5e\"\n              },\n              {\n                \"path\": \"ComposerValidation\",\n                \"mode\": \"040000\",\n                \"type\": \"tree\",\n                \"sha\": \"f14620f9d42233736b7eb98e3e1d1aa65e9ffbd7\",\n                \"url\": \"https://api.github.com/repos/davidpovarsky/hanlin-ai/git/trees/f14620f9d42233736b7eb98e3e1d1aa65e9ffbd7\"\n              },\n              {\n                \"path\": \"IntegrationValidation\",\n                \"mode\": \"040000\",\n                \"type\": \"tree\",\n                \"sha\": \"b3975acf554d13248bc5f89d5d13e1097acf1e0b\",\n                \"url\": \"https://api.github.com/repos/davidpovarsky/hanlin-ai/git/trees/b3975acf554d13248bc5f89d5d13e1097acf1e0b\"\n              },\n              {\n                \"path\": \"RuntimeContinuationChecks.swift\",\n                \"mode\": \"100644\",\n                \"type\": \"blob\",\n                \"sha\": \"cf6daa8d2b130df8f9f028ecc9dcdefc5e50753c\",\n                \"size\": 9412,\n                \"url\": \"https://api.github.com/repos/davidpovarsky/hanlin-ai/git/blobs/cf6daa8d2b130df8f9f028ecc9dcdefc5e50753c\"\n              },\n              {\n                \"path\": \"SimulatorAcceptance\",\n                \"mode\": \"040000\",\n                \"type\": \"tree\",\n                \"sha\": \"55cd4584e9bbbdef2e7789b8bd8c2eb25a7d149d\",\n                \"url\": \"https://api.github.com/repos/davidpovarsky/hanlin-ai/git/trees/55cd4584e9bbbdef2e7789b8bd8c2eb25a7d149d\"\n              },\n              {\n                \"path\": \"SkillRuntimeContractChecks.swift\",\n                \"mode\": \"100644\",\n                \"type\": \"blob\",\n                \"sha\": \"90a0bc48f7a110ba1f1f8ecddd5fe92240137a60\",\n                \"size\": 19839,\n                \"url\": \"https://api.github.com/repos/davidpovarsky/hanlin-ai/git/blobs/90a0bc48f7a110ba1f1f8ecddd5fe92240137a60\"\n              },\n              {\n                \"path\": \"SkillRuntimeNodeCapabilityAdapterChecks.swift\",\n                \"mode\": \"100644\",\n                \"type\": \"blob\",\n                \"sha\": \"4bbeea3d824eb9091fd95ff529ad08dc5b6c1ab3\",\n                \"size\": 7094,\n                \"url\": \"https://api.github.com/repos/davidpovarsky/hanlin-ai/git/blobs/4bbeea3d824eb9091fd95ff529ad08dc5b6c1ab3\"\n              },\n              {\n                \"path\": \"Tests\",\n                \"mode\": \"040000\",\n                \"type\": \"tree\",\n                \"sha\": \"2a603623206284ffd192f2b1d3fa1b2401fb81c0\",\n                \"url\": \"https://api.github.com/repos/davidpovarsky/hanlin-ai/git/trees/2a603623206284ffd192f2b1d3fa1b2401fb81c0\"\n              },\n              {\n                \"path\": \"affected-validation-map.json\",\n                \"mode\": \"100644\",\n                \"type\": \"blob\",\n                \"sha\": \"6d1c4d429ae5865aad5e51a28acdaf0cdabc5091\",\n                \"size\": 83678,\n                \"url\": \"https://api.github.com/repos/davidpovarsky/hanlin-ai/git/blobs/6d1c4d429ae5865aad5e51a28acdaf0cdabc5091\"\n              },\n              {\n                \"path\": \"analyze_performance_results.py\",\n                \"mode\": \"100644\",\n                \"type\": \"blob\",\n                \"sha\": \"d4e6fe22c8480d650b722b2fa51f6f5de1b96130\",\n                \"size\": 15603,\n                \"url\": \"https://api.github.com/repos/davidpovarsky/hanlin-ai/git/blobs/d4e6fe22c8480d650b722b2fa51f6f5de1b96130\"\n              },\n              {\n                \"path\": \"boot_motion_simulator.py\",\n                \"mode\": \"100644\",\n                \"type\": \"blob\",\n                \"sha\": \"c9a5b5274e09b16d9449b67ffd81bee761162574\",\n                \"size\": 11190,\n                \"url\": \"https://api.github.com/repos/davidpovarsky/hanlin-ai/git/blobs/c9a5b5274e09b16d9449b67ffd81bee761162574\"\n              },\n              {\n                \"path\": \"build_manifest.py\",\n                \"mode\": \"100644\",\n                \"type\": \"blob\",\n                \"sha\": \"14100f640c4dbd62149bbeeaefdbe2a88e2bea03\",\n                \"size\": 15591,\n                \"url\": \"https://api.github.com/repos/davidpovarsky/hanlin-ai/git/blobs/14100f640c4dbd62149bbeeaefdbe2a88e2bea03\"\n              },\n              {\n                \"path\": \"check_composer_domain.py\",\n                \"mode\": \"100644\",\n                \"type\": \"blob\",\n                \"sha\": \"fa773703df201af347b6d24fcd4b61ca9b67d124\",\n                \"size\": 8381,\n                \"url\": \"https://api.github.com/repos/davidpovarsky/hanlin-ai/git/blobs/fa773703df201af347b6d24fcd4b61ca9b67d124\"\n              },\n              {\n                \"path\": \"check_composer_layout.py\",\n                \"mode\": \"100644\",\n                \"type\": \"blob\",\n                \"sha\": \"c80b1fd262f8f72ec7a432f76bac8c86464efd16\",\n                \"size\": 10457,\n                \"url\": \"https://api.github.com/repos/davidpovarsky/hanlin-ai/git/blobs/c80b1fd262f8f72ec7a432f76bac8c86464efd16\"\n              },\n              {\n                \"path\": \"check_source_hygiene.py\",\n                \"mode\": \"100755\",\n                \"type\": \"blob\",\n                \"sha\": \"b9d66b57ee23c8b657002b9e7e7a2e89df328b14\",\n                \"size\": 10619,\n                \"url\": \"https://api.github.com/repos/davidpovarsky/hanlin-ai/git/blobs/b9d66b57ee23c8b657002b9e7e7a2e89df328b14\"\n              },\n              {\n                \"path\": \"create_scriptui_fixtures.py\",\n                \"mode\": \"100644\",\n                \"type\": \"blob\",\n                \"sha\": \"520cad764f4dc9b320e48b65247f385989a4f93f\",\n                \"size\": 3053,\n                \"url\": \"https://api.github.com/repos/davidpovarsky/hanlin-ai/git/blobs/520cad764f4dc9b320e48b65247f385989a4f93f\"\n              },\n              {\n                \"path\": \"current_unit_xctestrun.py\",\n                \"mode\": \"100644\",\n                \"type\": \"blob\",\n                \"sha\": \"21af208a965ea8081019289a640eff488ec104c0\",\n                \"size\": 21135,\n                \"url\": \"https://api.github.com/repos/davidpovarsky/hanlin-ai/git/blobs/21af208a965ea8081019289a640eff488ec104c0\"\n              },\n              {\n                \"path\": \"generate_performance_report.py\",\n                \"mode\": \"100644\",\n                \"type\": \"blob\",\n                \"sha\": \"8d740a17a5f86e4be30eb977c29c1508307513cc\",\n                \"size\": 22940,\n                \"url\": \"https://api.github.com/repos/davidpovarsky/hanlin-ai/git/blobs/8d740a17a5f86e4be30eb977c29c1508307513cc\"\n              },\n              {\n                \"path\": \"generate_provider_conformance_summary.py\",\n                \"mode\": \"100644\",\n                \"type\": \"blob\",\n                \"sha\": \"1802650c011c1414b73212615cef8c8c65c3d35d\",\n                \"size\": 17552,\n                \"url\": \"https://api.github.com/repos/davidpovarsky/hanlin-ai/git/blobs/1802650c011c1414b73212615cef8c8c65c3d35d\"\n              },\n              {\n                \"path\": \"inspect_foundation_models_interface.py\",\n                \"mode\": \"100644\",\n                \"type\": \"blob\",\n                \"sha\": \"33d0680a7cef00840689ae25913c0154406a53d6\",\n                \"size\": 13922,\n                \"url\": \"https://api.github.com/repos/davidpovarsky/hanlin-ai/git/blobs/33d0680a7cef00840689ae25913c0154406a53d6\"\n              },\n              {\n                \"path\": \"inspect_native_result.py\",\n                \"mode\": \"100644\",\n                \"type\": \"blob\",\n                \"sha\": \"b9238f64263e89f518103bc66bc8e484aaa0339d\",\n                \"size\": 6952,\n                \"url\": \"https://api.github.com/repos/davidpovarsky/hanlin-ai/git/blobs/b9238f64263e89f518103bc66bc8e484aaa0339d\"\n              },\n              {\n                \"path\": \"observe_notification_os_delivery.py\",\n                \"mode\": \"100644\",\n                \"type\": \"blob\",\n                \"sha\": \"b2fa8058be79f96bd044bcb39e6ee18fa976f33e\",\n                \"size\": 18899,\n                \"url\": \"https://api.github.com/repos/davidpovarsky/hanlin-ai/git/blobs/b2fa8058be79f96bd044bcb39e6ee18fa976f33e\"\n              },\n              {\n                \"path\": \"original-source-fixtures.xcfilelist\",\n                \"mode\": \"100644\",\n                \"type\": \"blob\",\n                \"sha\": \"628f9974d75ffd10137d54e259f44b97608e9241\",\n                \"size\": 2482,\n                \"url\": \"https://api.github.com/repos/davidpovarsky/hanlin-ai/git/blobs/628f9974d75ffd10137d54e259f44b97608e9241\"\n              },\n              {\n                \"path\": \"owned_simulator_receipts.py\",\n                \"mode\": \"100644\",\n                \"type\": \"blob\",\n                \"sha\": \"5916371131f92b62d759ccb4aaca173d4c39b7c0\",\n                \"size\": 12380,\n                \"url\": \"https://api.github.com/repos/davidpovarsky/hanlin-ai/git/blobs/5916371131f92b62d759ccb4aaca173d4c39b7c0\"\n              },\n              {\n                \"path\": \"plan_affected_validation.py\",\n                \"mode\": \"100644\",\n                \"type\": \"blob\",\n                \"sha\": \"f9363862414865316ae83288da3eb53fb64ca6cd\",\n                \"size\": 84434,\n                \"url\": \"https://api.github.com/repos/davidpovarsky/hanlin-ai/git/blobs/f9363862414865316ae83288da3eb53fb64ca6cd\"\n              },\n              {\n                \"path\": \"prepare_calendar_acceptance.py\",\n                \"mode\": \"100644\",\n                \"type\": \"blob\",\n                \"sha\": \"508409661fe475806162221c258d98ce0558c88e\",\n                \"size\": 4558,\n                \"url\": \"https://api.github.com/repos/davidpovarsky/hanlin-ai/git/blobs/508409661fe475806162221c258d98ce0558c88e\"\n              },\n              {\n                \"path\": \"prepare_markdown_consumer_closure.py\",\n                \"mode\": \"100644\",\n                \"type\": \"blob\",\n                \"sha\": \"b6b83a30bc363cc1fa988744e94e86eb05025f6d\",\n                \"size\": 5237,\n                \"url\": \"https://api.github.com/repos/davidpovarsky/hanlin-ai/git/blobs/b6b83a30bc363cc1fa988744e94e86eb05025f6d\"\n              },\n              {\n                \"path\": \"prepare_original_source_fixtures.py\",\n                \"mode\": \"100644\",\n                \"type\": \"blob\",\n                \"sha\": \"748ac07572b5d0b28c157c8478aab3dc92ee9d47\",\n                \"size\": 3828,\n                \"url\": \"https://api.github.com/repos/davidpovarsky/hanlin-ai/git/blobs/748ac07572b5d0b28c157c8478aab3dc92ee9d47\"\n              },\n              {\n                \"path\": \"probe_simulator_environment.py\",\n                \"mode\": \"100644\",\n                \"type\": \"blob\",\n                \"sha\": \"3ee8cf3b38a87c904316b7d4de760b7be1356672\",\n                \"size\": 1985,\n                \"url\": \"https://api.github.com/repos/davidpovarsky/hanlin-ai/git/blobs/3ee8cf3b38a87c904316b7d4de760b7be1356672\"\n              },\n              {\n                \"path\": \"retain_app_intents_metadata.py\",\n                \"mode\": \"100644\",\n                \"type\": \"blob\",\n                \"sha\": \"12a580bcaf87c98fb5da8f2c76b262b1f27f9f05\",\n                \"size\": 1884,\n                \"url\": \"https://api.github.com/repos/davidpovarsky/hanlin-ai/git/blobs/12a580bcaf87c98fb5da8f2c76b262b1f27f9f05\"\n              },\n              {\n                \"path\": \"runtime-command-coverage-manifest.json\",\n                \"mode\": \"100644\",\n                \"type\": \"blob\",\n                \"sha\": \"13e0c9266890aa525b78c2c0db0cdf4091e155a0\",\n                \"size\": 47184,\n                \"url\": \"https://api.github.com/repos/davidpovarsky/hanlin-ai/git/blobs/13e0c9266890aa525b78c2c0db0cdf4091e155a0\"\n              },\n              {\n                \"path\": \"select_installed_simulator.py\",\n                \"mode\": \"100644\",\n                \"type\": \"blob\",\n                \"sha\": \"5136693ca97a7c2daf9425f56194b78111788b0c\",\n                \"size\": 5501,\n                \"url\": \"https://api.github.com/repos/davidpovarsky/hanlin-ai/git/blobs/5136693ca97a7c2daf9425f56194b78111788b0c\"\n              },\n              {\n                \"path\": \"select_stable_xcode.py\",\n                \"mode\": \"100644\",\n                \"type\": \"blob\",\n                \"sha\": \"dae108410eb539603159e45e29e45d4f6cf80a91\",\n                \"size\": 1605,\n                \"url\": \"https://api.github.com/repos/davidpovarsky/hanlin-ai/git/blobs/dae108410eb539603159e45e29e45d4f6cf80a91\"\n              },\n              {\n                \"path\": \"simulator_test_allowance.py\",\n                \"mode\": \"100644\",\n                \"type\": \"blob\",\n                \"sha\": \"44f2b71c0befe0e954af6461a1c7ad1a647cebc3\",\n                \"size\": 670,\n                \"url\": \"https://api.github.com/repos/davidpovarsky/hanlin-ai/git/blobs/44f2b71c0befe0e954af6461a1c7ad1a647cebc3\"\n              },\n              {\n                \"path\": \"skill_runtime_contract_checks.py\",\n                \"mode\": \"100644\",\n                \"type\": \"blob\",\n                \"sha\": \"dd23e275187fb0c197a723ef84d38bc7aac35677\",\n                \"size\": 4564,\n                \"url\": \"https://api.github.com/repos/davidpovarsky/hanlin-ai/git/blobs/dd23e275187fb0c197a723ef84d38bc7aac35677\"\n              },\n              {\n                \"path\": \"stage_a2ui_schemas.py\",\n                \"mode\": \"100644\",\n                \"type\": \"blob\",\n                \"sha\": \"ee9ce2c26dd7c60ae107da06eef7990cd8fded0b\",\n                \"size\": 4080,\n                \"url\": \"https://api.github.com/repos/davidpovarsky/hanlin-ai/git/blobs/ee9ce2c26dd7c60ae107da06eef7990cd8fded0b\"\n              },\n              {\n                \"path\": \"stage_chat_code_fence_proof.py\",\n                \"mode\": \"100644\",\n                \"type\": \"blob\",\n                \"sha\": \"360146784bf7a666e95b832627871bae4c660ccb\",\n                \"size\": 4261,\n                \"url\": \"https://api.github.com/repos/davidpovarsky/hanlin-ai/git/blobs/360146784bf7a666e95b832627871bae4c660ccb\"\n              },\n              {\n                \"path\": \"stage_chat_diagnostics_proof.py\",\n                \"mode\": \"100644\",\n                \"type\": \"blob\",\n                \"sha\": \"eb772631ca09eac3bf2503527ba40f78cff4f27e\",\n                \"size\": 2781,\n                \"url\": \"https://api.github.com/repos/davidpovarsky/hanlin-ai/git/blobs/eb772631ca09eac3bf2503527ba40f78cff4f27e\"\n              },\n              {\n                \"path\": \"stage_live_provider_acceptance.py\",\n                \"mode\": \"100644\",\n                \"type\": \"blob\",\n                \"sha\": \"a1afe5e5bc0a81886e22ac94f4a1955f18c77f95\",\n                \"size\": 10188,\n                \"url\": \"https://api.github.com/repos/davidpovarsky/hanlin-ai/git/blobs/a1afe5e5bc0a81886e22ac94f4a1955f18c77f95\"\n              },\n              {\n                \"path\": \"stage_modular_headers.py\",\n                \"mode\": \"100644\",\n                \"type\": \"blob\",\n                \"sha\": \"a9054b6746e55f475e2e36e88b58fb2a801639e6\",\n                \"size\": 27878,\n                \"url\": \"https://api.github.com/repos/davidpovarsky/hanlin-ai/git/blobs/a9054b6746e55f475e2e36e88b58fb2a801639e6\"\n              },\n              {\n                \"path\": \"stage_scriptui_fixtures.py\",\n                \"mode\": \"100644\",\n                \"type\": \"blob\",\n                \"sha\": \"0fee361a30870bb93ca7441e86bd2b3382194304\",\n                \"size\": 8377,\n                \"url\": \"https://api.github.com/repos/davidpovarsky/hanlin-ai/git/blobs/0fee361a30870bb93ca7441e86bd2b3382194304\"\n              },\n              {\n                \"path\": \"stage_simulator_fixtures.py\",\n                \"mode\": \"100644\",\n                \"type\": \"blob\",\n                \"sha\": \"6a4f020b96b76e73cdb250278ecf569d52f5815e\",\n                \"size\": 12458,\n                \"url\": \"https://api.github.com/repos/davidpovarsky/hanlin-ai/git/blobs/6a4f020b96b76e73cdb250278ecf569d52f5815e\"\n              },\n              {\n                \"path\": \"test_foundation_models_availability_inspector.py\",\n                \"mode\": \"100644\",\n                \"type\": \"blob\",\n                \"sha\": \"f29a1530f0c0ceaf0c60ae54fdffdffb157cb44f\",\n                \"size\": 5213,\n                \"url\": \"https://api.github.com/repos/davidpovarsky/hanlin-ai/git/blobs/f29a1530f0c0ceaf0c60ae54fdffdffb157cb44f\"\n              },\n              {\n                \"path\": \"test_generate_provider_conformance_summary.py\",\n                \"mode\": \"100644\",\n                \"type\": \"blob\",\n                \"sha\": \"b37f43f7962d6fee14cef4f384321253ffec790f\",\n                \"size\": 17442,\n                \"url\": \"https://api.github.com/repos/davidpovarsky/hanlin-ai/git/blobs/b37f43f7962d6fee14cef4f384321253ffec790f\"\n              },\n              {\n                \"path\": \"test_prepare_calendar_acceptance.py\",\n                \"mode\": \"100644\",\n                \"type\": \"blob\",\n                \"sha\": \"e98225f8615ddcc633f14cb1041dcb0c040b4f0e\",\n                \"size\": 1077,\n                \"url\": \"https://api.github.com/repos/davidpovarsky/hanlin-ai/git/blobs/e98225f8615ddcc633f14cb1041dcb0c040b4f0e\"\n              },\n              {\n                \"path\": \"ui_viewport_cohorts.json\",\n                \"mode\": \"100644\",\n                \"type\": \"blob\",\n                \"sha\": \"346a8e7ddd7e145fb583a95954f58626a1b53e0e\",\n                \"size\": 1311,\n                \"url\": \"https://api.github.com/repos/davidpovarsky/hanlin-ai/git/blobs/346a8e7ddd7e145fb583a95954f58626a1b53e0e\"\n              },\n              {\n                \"path\": \"ui_viewport_cohorts.py\",\n                \"mode\": \"100644\",\n                \"type\": \"blob\",\n                \"sha\": \"1ceb9c024267e6a1e88e61487507140b155a6a93\",\n                \"size\": 9881,\n                \"url\": \"https://api.github.com/repos/davidpovarsky/hanlin-ai/git/blobs/1ceb9c024267e6a1e88e61487507140b155a6a93\"\n              },\n              {\n                \"path\": \"validate_chat_localization.py\",\n                \"mode\": \"100644\",\n                \"type\": \"blob\",\n                \"sha\": \"5ff7dc48807f2497fb554022c9f4a88b10dfae5d\",\n                \"size\": 9246,\n                \"url\": \"https://api.github.com/repos/davidpovarsky/hanlin-ai/git/blobs/5ff7dc48807f2497fb554022c9f4a88b10dfae5d\"\n              },\n              {\n                \"path\": \"validate_command_coverage.py\",\n                \"mode\": \"100644\",\n                \"type\": \"blob\",\n                \"sha\": \"f81c8f6b075e3293260420983cc178d4209b11f0\",\n                \"size\": 12667,\n                \"url\": \"https://api.github.com/repos/davidpovarsky/hanlin-ai/git/blobs/f81c8f6b075e3293260420983cc178d4209b11f0\"\n              },\n              {\n                \"path\": \"verify_agent_run_read_cache.py\",\n                \"mode\": \"100644\",\n                \"type\": \"blob\",\n                \"sha\": \"52088d0b0de82bb6d5e25e0e1fd0fe326031fd36\",\n                \"size\": 5819,\n                \"url\": \"https://api.github.com/repos/davidpovarsky/hanlin-ai/git/blobs/52088d0b0de82bb6d5e25e0e1fd0fe326031fd36\"\n              },\n              {\n                \"path\": \"verify_chat_stream_buffer.py\",\n                \"mode\": \"100644\",\n                \"type\": \"blob\",\n                \"sha\": \"1aec46c27eb536f5727393c5d7c4c4eff56bb775\",\n                \"size\": 1922,\n                \"url\": \"https://api.github.com/repos/davidpovarsky/hanlin-ai/git/blobs/1aec46c27eb536f5727393c5d7c4c4eff56bb775\"\n              },\n              {\n                \"path\": \"verify_exact_json_vendor.py\",\n                \"mode\": \"100644\",\n                \"type\": \"blob\",\n                \"sha\": \"a220077dfe1121570b709809f392207ed530d364\",\n                \"size\": 2387,\n                \"url\": \"https://api.github.com/repos/davidpovarsky/hanlin-ai/git/blobs/a220077dfe1121570b709809f392207ed530d364\"\n              },\n              {\n                \"path\": \"verify_nativescript_test_log.py\",\n                \"mode\": \"100644\",\n                \"type\": \"blob\",\n                \"sha\": \"f66555b4509762d0e3dbdba46b617f8444f82d6d\",\n                \"size\": 2641,\n                \"url\": \"https://api.github.com/repos/davidpovarsky/hanlin-ai/git/blobs/f66555b4509762d0e3dbdba46b617f8444f82d6d\"\n              },\n              {\n                \"path\": \"verify_runtime_memory_entitlements.py\",\n                \"mode\": \"100644\",\n                \"type\": \"blob\",\n                \"sha\": \"115eb8ab8d449ae0adb99be57bc613e9531c78b2\",\n                \"size\": 2498,\n                \"url\": \"https://api.github.com/repos/davidpovarsky/hanlin-ai/git/blobs/115eb8ab8d449ae0adb99be57bc613e9531c78b2\"\n              },\n              {\n                \"path\": \"verify_sdk_native_locked_inputs.py\",\n                \"mode\": \"100644\",\n                \"type\": \"blob\",\n                \"sha\": \"1d4773e2a74f8d7fef689e5a90dcc7d939682f05\",\n                \"size\": 6691,\n                \"url\": \"https://api.github.com/repos/davidpovarsky/hanlin-ai/git/blobs/1d4773e2a74f8d7fef689e5a90dcc7d939682f05\"\n              },\n              {\n                \"path\": \"verify_selected_tests.py\",\n                \"mode\": \"100644\",\n                \"type\": \"blob\",\n                \"sha\": \"b19ac545b8ef1310456318c3b47076e01fa01779\",\n                \"size\": 2000,\n                \"url\": \"https://api.github.com/repos/davidpovarsky/hanlin-ai/git/blobs/b19ac545b8ef1310456318c3b47076e01fa01779\"\n              },\n              {\n                \"path\": \"verify_signed_release.sh\",\n                \"mode\": \"100644\",\n                \"type\": \"blob\",\n                \"sha\": \"d23b1c487529130a4b347e56ec30e814c37c637b\",\n                \"size\": 10075,\n                \"url\": \"https://api.github.com/repos/davidpovarsky/hanlin-ai/git/blobs/d23b1c487529130a4b347e56ec30e814c37c637b\"\n              },\n              {\n                \"path\": \"verify_testflight_build.py\",\n                \"mode\": \"100644\",\n                \"type\": \"blob\",\n                \"sha\": \"24526417d1073de7ced96cf9d3963dbef1887a7d\",\n                \"size\": 9078,\n                \"url\": \"https://api.github.com/repos/davidpovarsky/hanlin-ai/git/blobs/24526417d1073de7ced96cf9d3963dbef1887a7d\"\n              },\n              {\n                \"path\": \"write_diagnostics_build_provenance.py\",\n                \"mode\": \"100644\",\n                \"type\": \"blob\",\n                \"sha\": \"0fcf14a0e7e4855123937600d91dab41223bfa8c\",\n                \"size\": 3893,\n                \"url\": \"https://api.github.com/repos/davidpovarsky/hanlin-ai/git/blobs/0fcf14a0e7e4855123937600d91dab41223bfa8c\"\n              },\n              {\n                \"path\": \"xcode_cache_inputs.py\",\n                \"mode\": \"100644\",\n                \"type\": \"blob\",\n                \"sha\": \"ede9452251e82eab7cbd3b98951b4f1dd6472c55\",\n                \"size\": 10059,\n                \"url\": \"https://api.github.com/repos/davidpovarsky/hanlin-ai/git/blobs/ede9452251e82eab7cbd3b98951b4f1dd6472c55\"\n              }\n            ],\n            \"truncated\": false\n          }\n        }\n"
+          }
+        ],
+        "wholeForward": true,
+        "wholeReverse": true
+      },
+      {
+        "before": {
+          "git": "80ca18abe7a28b29deb7225895f8e6a1a75e4a7b",
+          "bytes": 12658,
+          "sha256": "1906338e7ee5411fc183f7d2c32f884c6e916602f6b642263c1f329a2eef461e"
+        },
+        "after": {
+          "git": "04bd1e6208d3e6fbbff03fbedbad5f4d34621cf5",
+          "bytes": 13137,
+          "sha256": "6f60e28da5b90f523c34491174ff43b82464213a4da1b27527544254188b969b"
+        },
+        "groups": [
+          {
+            "oldLine": 73,
+            "newLine": 73,
+            "oldOffset": 9284,
+            "newOffset": 9284,
+            "before": "| Function / dependency / protocol map | 103943edcfb5700910946e1d91abbcc9d2411466 | 91654 |\n",
+            "after": "| Function / dependency / protocol map | 808b11618646e151d0532501a537fe71ff4de415 | 116790 |\n"
+          },
+          {
+            "oldLine": 107,
+            "newLine": 107,
+            "oldOffset": 12658,
+            "newOffset": 12659,
+            "before": "",
+            "after": "\n## Documentation correction\n\nThe initial readset row mislocated unchanged verifier b19ac545b8ef1310456318c3b47076e01fa01779 under Scripts/ProductSplit. Its actual current path is Scripts/CI/verify_selected_tests.py. The corrected map joins the original exact file-API URL and the complete current CI tree efb3f7484204ae8e31b6a9e2c5dbdc6c9e41961a. All five operative bodies, inverse, patch and operative tree proof remain unchanged; no syntax or execution result is introduced.\n"
+          }
+        ],
+        "wholeForward": true,
+        "wholeReverse": true
+      }
+    ],
+    "actualVerifierPath": "Scripts/CI/verify_selected_tests.py",
+    "actualVerifierGit": "b19ac545b8ef1310456318c3b47076e01fa01779",
+    "actualCITree": "efb3f7484204ae8e31b6a9e2c5dbdc6c9e41961a",
+    "wholeCITreeRehash": true,
+    "sourceExecutionOrNativeChange": false
+  }
+}

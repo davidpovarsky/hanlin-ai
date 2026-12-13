@@ -950,6 +950,464 @@ def load_system_inputs(path, evidence):
     return document
 
 
+
+# Run Snippet uses this same read-only observer and XCTest exchange. It does not
+# enter the legacy five-runtime queue completion path or manufacture session state.
+def native_snippet_file(path, root, *, json_value=False):
+    from observe_share_translation_surfaces import raw_file
+    path = Path(path)
+    before = path.lstat()
+    observed = raw_file(path, root)
+    after = path.lstat()
+    fields = ("st_dev", "st_ino", "st_mode", "st_uid", "st_gid", "st_nlink",
+              "st_size", "st_mtime_ns", "st_ctime_ns")
+    require(all(getattr(before, key) == getattr(after, key) for key in fields)
+            and observed["bytes"] == after.st_size,
+            "Native Snippet observation changed while reading")
+    result = {key: observed[key] for key in ("path", "sha256", "bytes")}
+    result["physical"] = {key: getattr(after, key) for key in fields}
+    if json_value:
+        result["value"] = parse_json(observed["raw"])
+    return result
+
+
+def load_native_snippet_contract(path, expected_sha256):
+    require(isinstance(expected_sha256, str)
+            and re.fullmatch(r"[0-9a-f]{64}", expected_sha256) is not None,
+            "A whole actual public AX qualification hash is required")
+    source = Path(path)
+    require(source.is_absolute(), "The actual AX qualification path must be explicit and absolute")
+    document = native_snippet_file(source, source.parent, json_value=True)
+    require(document["sha256"] == expected_sha256, "The actual public AX qualification changed")
+    value = document["value"]
+    require(isinstance(value, dict) and type(value.get("schema")) is int and value["schema"] == 1
+            and value.get("kind") == "nativeSnippetSystemAX"
+            and value.get("status") == "OBSERVED_PUBLIC_AX",
+            "An actual observation is required, not an authored selector default")
+    runtime = value.get("runtime")
+    require(isinstance(runtime, dict) and set(runtime) == {"identifier", "version", "buildversion"}
+            and all(isinstance(item, str) and item for item in runtime.values())
+            and runtime["identifier"].startswith("com.apple.CoreSimulator.SimRuntime.iOS-")
+            and isinstance(value.get("sdkVersion"), str) and value["sdkVersion"].startswith("27.")
+            and isinstance(value.get("deviceTypeIdentifier"), str)
+            and value["deviceTypeIdentifier"].startswith("com.apple.CoreSimulator.SimDeviceType."),
+            "The public AX observation must bind the actual SDK, runtime and device type")
+    bundle = value.get("carrierBundleIdentifier", "")
+    require(isinstance(bundle, str) and re.fullmatch(r"com\.apple\.[A-Za-z0-9.-]+", bundle)
+            and re.fullmatch(r"[0-9a-f]{64}", value.get("carrierInfoSHA256", "")),
+            "The system carrier and actual Info.plist identity are unqualified")
+    row = value.get("observation")
+    require(isinstance(row, dict) and set(row) == {"path", "bytes", "sha256"},
+            "The original full public AX observation must be retained")
+    observation_path = Path(row["path"])
+    observation = native_snippet_file(observation_path, source.parent, json_value=True)
+    require(all(observation[key] == row[key] for key in row), "Public AX observation bytes changed")
+    observed = observation["value"]
+    require(type(observed.get("schema")) is int and observed["schema"] == 1
+            and observed.get("bundleIdentifier") == bundle
+            and type(observed.get("processID")) is int and observed["processID"] > 0
+            and isinstance(observed.get("nodes"), list) and observed["nodes"]
+            and isinstance(observed.get("observedAt"), str) and observed["observedAt"],
+            "The original public snapshot has no actual carrier/process/node observation")
+    controls = []
+    for decision in ("confirm", "cancel"):
+        control = value.get(decision)
+        require(isinstance(control, dict) and set(control) == {"type", "identifier", "label"}
+                and type(control["type"]) is int
+                and all(isinstance(control[key], str) and len(control[key].encode()) <= 4096
+                        for key in ("identifier", "label"))
+                and (control["identifier"] or control["label"]),
+                "No guessed, empty or coordinate confirmation selector is allowed")
+        matches = [node for node in observed["nodes"] if isinstance(node, dict)
+                   and all(equal_typed_json(node.get(key), control[key]) for key in control)]
+        require(len(matches) == 1 and matches[0].get("enabled") is True,
+                "The proposed decision was not uniquely present in the original public snapshot")
+        controls.append((control["type"], control["identifier"], control["label"]))
+    require(controls[0] != controls[1], "Confirm and cancel must be different observed system controls")
+    document["observation"] = observation
+    return document
+
+
+def create_native_snippet_inputs(root, evidence, runner, test, state, device):
+    """Bind actual original build/import inputs; this never writes a product store."""
+    root, evidence = Path(root).resolve(strict=True), Path(evidence).resolve(strict=True)
+    qualification = state["native_snippet_qualification"]
+    current = load_native_snippet_contract(qualification["path"], qualification["sha256"])
+    require(equal_typed_json(current, qualification), "The admitted public AX qualification changed")
+    value = current["value"]
+    selection = state["native_snippet_host_selection"]
+    require(equal_typed_json(value["runtime"], selection["runtime"])
+            and value["sdkVersion"] == selection["sdkVersion"]
+            and value["deviceTypeIdentifier"] == selection["deviceTypeIdentifier"],
+            "The actual selected native venue differs from the prior public AX observation")
+    carrier = os_container(device, value["carrierBundleIdentifier"], "app")
+    carrier_info = native_snippet_file(carrier / "Info.plist", carrier)
+    require(carrier_info["sha256"] == value["carrierInfoSHA256"],
+            "The actual system carrier differs from the observed confirmation host")
+    names = (
+        "AI_HLYUITests/HanlinEntrypointSystemSurfaceUITests.swift",
+        "Scripts/ProductSplit/run_paired_acceptance.py",
+        "Scripts/ProductSplit/observe_shortcut_surfaces.py",
+        "Scripts/ProductSplit/observe_share_translation_surfaces.py",
+        "Fixtures/HostActionSurfaces/expo/script.json",
+        "Fixtures/HostActionSurfaces/expo/native/snippet.json",
+        "Packages/HanlinAppExtensionsSDK/Sources/HanlinTranslationUI/HanlinNativePresentationView.swift",
+        "Packages/HanlinPlatform/Sources/HanlinScriptExtensions/HanlinNativePresentation.swift",
+        "Packages/HanlinPlatform/Sources/HanlinScriptExtensions/HanlinInvocationResultFile.swift",
+        "Packages/HanlinPlatform/Sources/HanlinPlatformContracts/HanlinShortcutValueCodec.swift",
+        "Packages/HanlinPlatform/Sources/HanlinWidgetCompiler/HanlinWidgetCompiler.swift",
+    )
+    sources = {name: native_snippet_file(root / name, root) for name in names}
+    producer = state["shortcut_surface_inputs"]
+    require(producer["status"] == "BUILT_AND_STAGED_INPUTS_ONLY"
+            and producer["sourceFiles"]["Fixtures/HostActionSurfaces/expo/native/snippet.json"]
+                == sources["Fixtures/HostActionSurfaces/expo/native/snippet.json"]["sha256"]
+            and producer["sourceFiles"]["Fixtures/HostActionSurfaces/expo/script.json"]
+                == sources["Fixtures/HostActionSurfaces/expo/script.json"]["sha256"],
+            "The actual original authoring/import inputs differ")
+    archives = [row for row in producer["archives"] if row["engine"] == "expo"]
+    require(len(archives) == 1, "Exactly one original Expo producer archive is required")
+    archive_path = evidence / "shortcut-surface-fixtures" / archives[0]["archive"]
+    archive = native_snippet_file(archive_path, evidence)
+    require(archive["sha256"] == archives[0]["archiveSHA256"], "The actual Expo archive changed")
+    runner_info = native_snippet_file(Path(runner) / "Info.plist", Path(runner))
+    test_info = native_snippet_file(Path(test) / "Info.plist", Path(test))
+    runner_bundle = plistlib.loads((Path(runner) / "Info.plist").read_bytes())["CFBundleIdentifier"]
+    require(runner_bundle.endswith(".xctrunner"), "An actual original XCTest runner is required")
+    commit = command(["git", "rev-parse", "HEAD"]).decode().strip()
+    require(re.fullmatch(r"[0-9a-f]{40}", commit), "The actual source checkout has no commit identity")
+    body = {
+        "schema": 1, "kind": "nativeSnippetInputs", "seed": str(uuid.uuid4()),
+        "device": device, "runnerBundleID": runner_bundle, "bundleID": "com.itorah.hanlinminiapps",
+        "sourceRoot": str(root), "sourceCommit": commit, "sourceFiles": sources,
+        "systemAXQualification": current, "actualHostSelection": selection,
+        "carrierInfo": carrier_info, "runnerInfo": runner_info, "testInfo": test_info,
+        "archive": {key: archive[key] for key in ("path", "bytes", "sha256")},
+        "authoring": producer, "productIdentity": state["product_identity"]["com.itorah.hanlinminiapps"],
+        "appIntentsMetadata": state["app_intents_metadata"]["com.itorah.hanlinminiapps"],
+        "scope": "Original two public Run Snippet cases; no expected session, output or terminal was published"
+    }
+    target = evidence / "native-snippet-inputs.json"
+    require(not target.exists(), "The owned Snippet input manifest already exists")
+    target.write_text(json.dumps(body, ensure_ascii=False, sort_keys=True, indent=2) + "\n")
+    return read_document(target, evidence)
+
+
+def native_snippet_sessions(root, identity):
+    installed = identity["installedPackageID"]
+    require(Path(installed).name == installed and installed not in (".", "..")
+            and all(isinstance(identity[key], str) and identity[key].isascii()
+                    for key in ("installedPackageID", "packageID", "entrypointID", "variantID")),
+            "The original fixture must have its exact ASCII native identity components")
+    encoded = json.dumps(identity, ensure_ascii=False, sort_keys=True, separators=(",", ":")).encode()
+    directory = root / "Packages" / installed / "generations" / str(identity["generation"]) / "presentations" / digest(encoded)
+    cursor = root
+    for part in directory.relative_to(root).parts:
+        cursor /= part
+        require(not cursor.is_symlink(), "The native presentation path contains a link")
+    if not directory.exists():
+        return {"path": str(directory), "files": {}}
+    require(directory.is_dir(), "The actual native presentation directory is not a directory")
+    files, total = {}, 0
+    for path in sorted(directory.iterdir()):
+        require(path.suffix == ".json" and str(uuid.UUID(path.stem)).upper() == path.stem,
+                "The actual presentation directory has an unexpected member")
+        document = native_snippet_file(path, root, json_value=True)
+        total += document["bytes"]
+        require(total <= MAX_OBSERVATION_BYTES, "The selected native sessions exceed the observation byte bound")
+        files[path.name] = document
+    return {"path": str(directory), "files": files}
+
+
+def native_snippet_output(request, session_id):
+    return {"surface": "nativeSnippet", "sessionID": session_id, "challenge": request["challenge"],
+            "parameters": request["configuredParameters"],
+            "selection": {"text": "שלום עולם", "count": 1, "integer": 42,
+                          "enabled": True, "empty": None}}
+
+
+def native_snippet_current(request, roots, inputs):
+    snapshot = snapshot_document(roots["extensions"])
+    identity = action_identity(request, snapshot)
+    catalog = installed_catalog(roots["data"], identity)
+    row = next(item for item in snapshot["value"]["snapshot"]["intentEntities"]
+               if item.get("identity") == identity["identity"] and item.get("id") == identity["actionID"])
+    descriptor = row.get("nativePresentation")
+    require(isinstance(descriptor, dict) and descriptor.get("engine") == "expo"
+            and descriptor.get("outputSchema") is None and row.get("richPresentation") is None
+            and identity["identity"]["installedPackageID"]
+                not in snapshot["value"]["snapshot"].get("inactiveWidgetInstallations", []),
+            "The current enabled action must expose the original native Expo presentation")
+    labels = [item for item in snapshot["value"]["snapshot"]["intentEntities"]
+              if item.get("nativePresentation") is not None
+              and item.get("identity", {}).get("installedPackageID")
+                not in snapshot["value"]["snapshot"].get("inactiveWidgetInstallations", [])
+              and item.get("displayName") == identity["actionDisplayName"]]
+    require(len(labels) == 1, "The title-only public Snippet entity is ambiguous")
+    program = widget_artifact(roots["extensions"], identity["identity"],
+                              descriptor["programRef"], descriptor["programSHA256"])
+    value = program["value"]
+    source = inputs["value"]["sourceFiles"]["Fixtures/HostActionSurfaces/expo/native/snippet.json"]
+    require(type(value.get("abiVersion")) is int and value["abiVersion"] == 1
+            and value.get("engine") == "expo"
+            and value.get("upstreamCommit") == "917a61b581baeb852aa4fe331da2c1395d824351"
+            and value.get("sourceSHA256") == source["sha256"]
+            and re.fullmatch(r"[0-9a-f]{64}", value.get("compilerSHA256", ""))
+            and isinstance(value.get("javaScript"), str) and value["javaScript"]
+            and equal_typed_json(value.get("actions"), [{"id": "choose", "kind": "expoCallback"}])
+            and value.get("families") == ["systemLarge"],
+            "The installed native program is not the original compiled fixture and local action")
+    return {"identity": identity, "catalog": catalog, "descriptor": descriptor, "program": program}
+
+
+
+def native_snippet_capture_case(case, request, directory, inputs):
+    """Retain the bytes that the original capture() both attached and wrote."""
+    proof = native_snippet_file(directory / "native-snippet-ui.json", directory, json_value=True)
+    value = proof["value"]
+    method = ("testExpoRunMiniAppSnippetSavedConfirmationReturnsTypedResult"
+              if request["decision"] == "confirm"
+              else "testExpoRunMiniAppSnippetSavedCancellationDoesNotRunResultChain")
+    selector = "AI_HLYUITests/HanlinEntrypointSystemSurfaceUITests/" + method
+    require(value.get("publicConfirmationAcceptance") == "UI_ORACLES_SATISFIED_XCTEST_FINAL_PENDING"
+            and value.get("selectedMethod") == request.get("selectedMethod") == selector
+            and isinstance(value.get("test"), str) and method in value["test"]
+            and value.get("runID") == request["runID"] and value.get("sessionID") == case["sessionID"]
+            and value.get("decision") == request["decision"] and value.get("systemDecisionTapObserved") is True
+            and equal_typed_json(value.get("expectedOutput"), native_snippet_output(request, case["sessionID"])),
+            "The screenshot/AX case binding differs from the actual selected test or terminal session")
+    if request["decision"] == "confirm":
+        require(equal_typed_json(value.get("systemChainedResult"), value["expectedOutput"]),
+                "The actual following-action UI result was not independently verified")
+    else:
+        absence = value.get("cancelledResultObservation", {})
+        require(absence.get("matchingResultObserved") is False
+                and type(absence.get("seconds")) in (int, float) and 8 <= absence["seconds"] < 60
+                and type(absence.get("samples")) is int and absence["samples"] > 0
+                and "systemChainedResult" not in value,
+                "The positive cancellation has no complete bounded following-action observation")
+    labels = ["snippet-mounted-initial", "snippet-local-choice", "snippet-before-" + request["decision"],
+              "snippet-confirmed-chained-json" if request["decision"] == "confirm"
+              else "snippet-cancelled-no-chained-result"]
+    from observe_share_translation_surfaces import raw_file
+    retained = []
+    for label in labels:
+        for suffix, kind in ((".png", "PNG"), ("-accessibility.txt", "AX")):
+            name = label + suffix
+            source = native_snippet_file(directory / name, directory)
+            raw = raw_file(directory / name, directory)["raw"]
+            require(digest(raw) == source["sha256"] and len(raw) == source["bytes"]
+                    and source["bytes"] > 0
+                    and (kind != "PNG" or raw.startswith(b"\x89PNG\r\n\x1a\n")),
+                    "The original case capture is absent, changed or not a complete PNG/AX body")
+            destination = case["output"] / name
+            require(not destination.exists(), "The case-owned evidence capture already exists")
+            destination.write_bytes(raw)
+            copied = native_snippet_file(destination, case["output"])
+            require(copied["sha256"] == source["sha256"] and copied["bytes"] == source["bytes"],
+                    "The retained case capture differs from the actual XCTest-written bytes")
+            retained.append({"label": label, "kind": kind, "source": source, "retained": copied})
+    case_record = case["output"] / "native-snippet-ui.json"
+    require(not case_record.exists(), "The owned native case record already exists")
+    raw = raw_file(directory / "native-snippet-ui.json", directory)["raw"]
+    require(digest(raw) == proof["sha256"], "The actual case record changed during capture retention")
+    case_record.write_bytes(raw)
+    result = {"schema": 1, "runID": request["runID"], "sessionID": case["sessionID"],
+              "decision": request["decision"], "selectedMethod": selector, "test": value["test"],
+              "status": "CASE_CAPTURES_RETAINED_XCTEST_FINAL_PENDING",
+              "caseRecord": native_snippet_file(case_record, case["output"], json_value=True),
+              "captures": retained, "inputManifestSHA256": inputs["sha256"],
+              "associationBasis": "Original capture() attaches the same screenshot/AX it writes in this actual runID directory; final runner requires exact bytes in this run's successful Paired export"}
+    target = case["output"] / "capture-binding.json"
+    require(not target.exists(), "The owned case capture binding already exists")
+    target.write_text(json.dumps(result, ensure_ascii=False, sort_keys=True, indent=2) + "\n")
+    return result
+
+
+def observe_native_snippet_case(args, request, directory, evidence, seen, apps):
+    require(args.snippet_inputs is not None, "The separate native Snippet input manifest is missing")
+    inputs = native_snippet_file(args.snippet_inputs, args.snippet_inputs.parent, json_value=True)
+    value = inputs["value"]
+    require(type(value.get("schema")) is int and value["schema"] == 1
+            and value.get("kind") == "nativeSnippetInputs" and value.get("device") == args.device
+            and value.get("runnerBundleID") == args.runner_bundle_id and value.get("bundleID") == args.bundle_id,
+            "The original native Snippet input/runner/device binding differs")
+    qualification = value["systemAXQualification"]
+    require(equal_typed_json(load_native_snippet_contract(qualification["path"], qualification["sha256"]),
+                             qualification), "The actual public AX evidence changed")
+    source_root = Path(value["sourceRoot"])
+    for name, source in value["sourceFiles"].items():
+        require(equal_typed_json(native_snippet_file(source_root / name, source_root), source),
+                "An original Snippet source input changed after the actual build")
+    run_id = request.get("runID", "")
+    require(type(request.get("schema")) is int and request["schema"] == 1
+            and str(uuid.UUID(run_id)) == run_id and request.get("engine") == "expo"
+            and request.get("surface") == "nativeSnippet" and request.get("fixtureAppID") == "hanlin.surface.expo"
+            and request.get("shortcutIntent") == "Run MiniApp Snippet"
+            and request.get("decision") in ("confirm", "cancel")
+            and type(request.get("baselineCounter")) is int and request["baselineCounter"] == 0
+            and isinstance(request.get("challenge"), str)
+            and re.fullmatch(r"[a-z0-9]+-[a-z0-9]+-[a-z0-9]+", request["challenge"]),
+            "The original native Snippet UI request is invalid")
+    expected_parameters = {
+        "runID": run_id, "decision": request["decision"],
+        "typed": {"text": "שלום עולם", "integer": 42, "enabled": True, "empty": None}
+    }
+    require(equal_typed_json(request.get("configuredParameters"), expected_parameters)
+            and equal_typed_json(parse_json(request["configuredParametersJSON"]), expected_parameters),
+            "The actual saved Snippet parameters differ from the independent typed oracle")
+    phase = request.get("phase")
+    case = seen.get(run_id)
+    if case is None:
+        require(phase == "prepared", "The native session baseline must precede system execution")
+        roots = product_roots(args.device, args.bundle_id)
+    else:
+        roots = case["roots"]
+        require(equal_typed_json({key: request[key] for key in case["request"]}, case["request"])
+                and inputs["sha256"] == case["inputsSHA256"],
+                "The prepared native Snippet identity or input manifest changed")
+        if phase != case["phase"]:
+            actual_roots = product_roots(args.device, args.bundle_id)
+            require(all(actual_roots[key] == roots[key] for key in ("app", "data", "group", "extensions")),
+                    "An actual MCM container changed during native confirmation")
+            case["phase"] = phase
+    require(roots["infoSHA256"] == value["productIdentity"]["info_plist_sha256"],
+            "The actual installed MiniApps product differs from the original built product")
+    current = native_snippet_current(request, roots, inputs)
+    identity = current["identity"]
+    proofs = proof_documents(roots["data"], request["fixtureAppID"],
+                             expo_installed_package_id=identity["identity"]["installedPackageID"])
+    private = prepared_proof(request, proofs)
+    queues = queue_documents(roots["extensions"])
+    sessions = native_snippet_sessions(roots["extensions"], identity["identity"])
+    if case is None:
+        from observe_share_translation_surfaces import verify_installed_fixture_archive
+        installed = verify_installed_fixture_archive(
+            roots["data"], identity["identity"], current["catalog"], value["archive"], args.snippet_inputs.parent)
+        declared = installed["authorManifest"].get("nativePresentations", {}).get("surface-intent")
+        require(equal_typed_json(declared, {"engine": "expo", "sourcePath": "native/snippet.json",
+                    "sourceFormat": "expo-layout", "actions": [{"id": "choose", "kind": "expoCallback"}]}),
+                "The actual imported archive did not declare the original fixture presentation")
+        retained_source = installed["installedSources"].get("source/native/snippet.json")
+        require(isinstance(retained_source, dict) and retained_source["sha256"]
+                == value["sourceFiles"]["Fixtures/HostActionSurfaces/expo/native/snippet.json"]["sha256"],
+                "The current generation did not retain the exact native source")
+        contract = {key: qualification["value"][key] for key in
+                    ("carrierBundleIdentifier", "confirm", "cancel", "runtime", "deviceTypeIdentifier")}
+        contract["qualificationSHA256"] = qualification["sha256"]
+        response = {"schema": 1, "runID": run_id, "status": "READY", **identity,
+                    "systemApps": apps, "systemAXContract": contract,
+                    "nativePresentation": current["descriptor"], "program": current["program"],
+                    "preparedProof": private, "installedFixture": installed,
+                    "inputManifest": inputs, "sessionBaseline": sessions,
+                    "actualContainers": {key: str(roots[key]) for key in ("app", "data", "group", "extensions")}}
+        output = evidence / run_id
+        output.mkdir(exist_ok=False)
+        write_response(directory, "identity.json", response)
+        (output / "identity.json").write_text(json.dumps(response, ensure_ascii=False, sort_keys=True, indent=2) + "\n")
+        case = {"kind": "nativeSnippet", "finished": False, "roots": roots, "phase": phase,
+                "request": {key: request[key] for key in ("schema", "runID", "engine", "surface",
+                    "fixtureAppID", "fixtureTitle", "decision", "shortcutIntent", "challenge",
+                    "baselineCounter", "configuredParameters", "configuredParametersJSON", "startedAt", "selectedMethod", "test")},
+                "inputsSHA256": inputs["sha256"], "identity": identity, "catalogSHA256": current["catalog"]["sha256"],
+                "descriptor": current["descriptor"], "programSHA256": current["program"]["sha256"],
+                "privateSHA256": private["sha256"], "queueIDs": set(queues), "baseline": sessions["files"],
+                "output": output, "initial": None, "draft": None, "terminal": None}
+        seen[run_id] = case
+        return
+    require(identity["identity"] == case["identity"]["identity"]
+            and identity["actionID"] == case["identity"]["actionID"]
+            and identity["actionDisplayName"] == case["identity"]["actionDisplayName"]
+            and identity["hostActionHandler"] == case["identity"]["hostActionHandler"]
+            and current["catalog"]["sha256"] == case["catalogSHA256"]
+            and equal_typed_json(current["descriptor"], case["descriptor"])
+            and current["program"]["sha256"] == case["programSHA256"]
+            and private["sha256"] == case["privateSHA256"] and set(queues) == case["queueIDs"],
+            "The actual installed native route changed or entered the legacy Host invocation path")
+    for filename, before in case["baseline"].items():
+        require(filename in sessions["files"] and sessions["files"][filename]["sha256"] == before["sha256"],
+                "The Run Snippet changed an unrelated retained native session")
+    if phase not in ("snippet-rendered", "snippet-choice-sent", "system-decision-sent", "snippet-ui-verified"):
+        return
+    session_id = request.get("sessionID", "")
+    require(isinstance(session_id, str) and str(uuid.UUID(session_id)).upper() == session_id
+            and request.get("systemLaunchObserved") is True and request.get("savedParametersVerified") is True,
+            "The genuine saved system execution/session was not observed")
+    filename = session_id + ".json"
+    require(filename not in case["baseline"]
+            and set(sessions["files"]) - set(case["baseline"]) == {filename},
+            "Exactly one fresh native session must match the mounted system snippet")
+    document = sessions["files"][filename]
+    state = document["value"]
+    require(isinstance(state, dict) and state.get("requiresConfirmation") is True
+            and re.fullmatch(r"[0-9a-f]{64}", state.get("inputSHA256", ""))
+            and state.get("artifactSHA256") == case["programSHA256"]
+            and state.get("contentBindingSHA256") is None
+            and type(state.get("revision")) is int and state["revision"] > 0
+            and isinstance(state.get("values"), dict) and isinstance(state.get("committedNonces"), list),
+            "The actual session is not bound to the installed confirmed native program")
+    decoded_values = {key: decode_value(item) for key, item in state["values"].items()}
+    def emit(name, response):
+        write_response(directory, name, response)
+        (case["output"] / name).write_text(json.dumps(response, ensure_ascii=False, sort_keys=True, indent=2) + "\n")
+    if phase == "snippet-rendered" and case["initial"] is None:
+        require(state.get("terminal") is None and state.get("output") is None
+                and state["revision"] == 1 and decoded_values == {} and state["committedNonces"] == [],
+                "A genuine new confirmed session must start without output or committed local action")
+        case["sessionID"] = session_id
+        case["initial"] = document
+        emit("presentation-0.json", {"schema": 1, "runID": run_id, "status": "INITIAL_DRAFT",
+             "sessionID": session_id, "outputPresent": False, "state": document})
+    elif phase == "snippet-choice-sent" and case["draft"] is None:
+        require(case["initial"] is not None and session_id == case["sessionID"],
+                "The original initial native session was not retained before the local action")
+        initial = case["initial"]["value"]
+        require(state["inputSHA256"] == initial["inputSHA256"]
+                and state["artifactSHA256"] == initial["artifactSHA256"]
+                and state["revision"] == initial["revision"] + 1 and state.get("terminal") is None
+                and equal_typed_json(decoded_values, {"count": 1})
+                and len(state["committedNonces"]) == 1
+                and isinstance(state["committedNonces"][0], str) and state["committedNonces"][0]
+                and equal_typed_json(decode_value(state["output"]), native_snippet_output(request, session_id)),
+                "One actual local action must acknowledge one new nonce/revision and the exact typed draft")
+        case["draft"] = document
+        emit("presentation-1.json", {"schema": 1, "runID": run_id, "status": "LOCAL_DRAFT_ACK",
+             "sessionID": session_id, "output": decode_value(state["output"]), "state": document})
+    elif phase == "system-decision-sent" and case["terminal"] is None:
+        require(case["draft"] is not None and session_id == case["sessionID"]
+                and request.get("systemDecisionTapObserved") is True,
+                "The original acknowledged draft and positive system decision tap are required")
+        binding = request.get("systemDecisionControl", {})
+        expected_control = qualification["value"][request["decision"]]
+        require(binding.get("decision") == request["decision"]
+                and binding.get("carrierBundleIdentifier") == qualification["value"]["carrierBundleIdentifier"]
+                and binding.get("qualificationSHA256") == qualification["sha256"]
+                and type(binding.get("processID")) is int and binding["processID"] > 0
+                and all(binding.get(key) == expected_control[key] for key in ("identifier", "label")),
+                "The actual decision is not the qualified public system control")
+        draft = case["draft"]["value"]
+        terminal = "completed" if request["decision"] == "confirm" else "cancelled"
+        require(state.get("terminal") == terminal
+                and all(equal_typed_json(state.get(key), draft.get(key)) for key in
+                        ("inputSHA256", "artifactSHA256", "revision", "values", "committedNonces",
+                         "output", "requiresConfirmation", "contentBindingSHA256"))
+                and equal_typed_json(decode_value(state["output"]), native_snippet_output(request, session_id)),
+                "The genuine terminal must preserve the exact displayed revision/draft and local acknowledgement")
+        emit("completion.json", {"schema": 1, "runID": run_id, "status": "NATIVE_TERMINAL_OBSERVED",
+             "sessionID": session_id, "terminal": terminal, "output": decode_value(state["output"]),
+             "state": document, "systemDecisionControl": binding,
+             "scope": "Actual native terminal only; XCTest separately verifies the real next-action UI"})
+        case["terminal"] = document
+    elif phase == "snippet-ui-verified" and not case["finished"]:
+        require(case["terminal"] is not None and session_id == case["sessionID"]
+                and document["sha256"] == case["terminal"]["sha256"],
+                "The actual native terminal changed before the UI/capture acknowledgement")
+        captured = native_snippet_capture_case(case, request, directory, inputs)
+        emit("presentation-2.json", {"schema": 1, "runID": run_id, "status": "CASE_CAPTURES_RETAINED",
+             "sessionID": session_id, "captureBinding": captured})
+        case["finished"] = True
+
+
 def observe(args, stopping=lambda: False):
     evidence = Path(args.output).resolve()
     roots = product_roots(args.device, args.bundle_id)
@@ -977,6 +1435,11 @@ def observe(args, stopping=lambda: False):
                     and request.get("surface") == active.get("surface"),
                     "Active and per-run observation requests differ")
             if request.get("phase") in ("preparing", "finished"):
+                time.sleep(0.25)
+                continue
+            if request.get("surface") == "nativeSnippet":
+                observe_native_snippet_case(args, request, directory, evidence, seen, apps)
+                last_error = None
                 time.sleep(0.25)
                 continue
             if request.get("surface") == "shortcutMigration":
@@ -1189,6 +1652,8 @@ def main():
                         help="Current original source/product/fixture and exact iPhone admission for one ActivityKit lifecycle pilot")
     parser.add_argument("--native-list-inputs", type=Path,
                         help="Current source/product/fixture manifest for four saved NativeScript native-list cases")
+    parser.add_argument("--snippet-inputs", type=Path,
+                        help="Actual original archive/build and matched-host public system-confirmation AX evidence")
     parser.add_argument("--system-inputs", type=Path,
                         help="Original runner input manifest, only for the original ten system-surface methods")
     parser.add_argument("--studio-inputs", type=Path,
