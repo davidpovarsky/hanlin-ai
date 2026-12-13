@@ -700,6 +700,58 @@ def verify_installed_source(catalog: dict, root: Path, targets: list[str] | None
             "nodeHostSourceValidated": node, "selectedRecords": [item["target"] for item in records]}
 
 
+
+def cached_xcframework_complete(root: Path, revision: str, item: dict, cache: Path) -> bool:
+    """Check cached trees that Git sparse materialization can prune.
+
+    Git-ignored native payloads survive sparse checkout, but tracked metadata
+    and headers in the same tree can disappear while its root and receipt stay.
+    Reuse the immutable published archive to distinguish missing original nodes
+    from edits. Only an exact remaining subset may enter the original repair
+    path; never replace edited members or discard additional local inputs.
+    """
+    tracked = subprocess.check_output(["git", "-C", str(root), "ls-tree", "-r", "-z",
+                                       revision, "--", item["installPath"]])
+    if not tracked:
+        return True  # Sparse checkout cannot prune a wholly untracked artifact.
+    destination = root / item["installPath"]
+    inside(root, destination)
+    archive_path = download(item, cache)
+    missing, expected = [], set()
+    with zipfile.ZipFile(archive_path) as archive:
+        for member in archive_members(archive, item["root"]):
+            name = PurePosixPath(*PurePosixPath(member.filename.rstrip("/")).parts[1:])
+            expected.add(str(name))
+            path = destination / name
+            inside(destination, path)
+            try:
+                actual = path.lstat()
+            except FileNotFoundError:
+                missing.append(str(name))
+                continue
+            mode = member.external_attr >> 16
+            if member.is_dir():
+                matches = stat.S_ISDIR(actual.st_mode)
+                if stat.S_IFMT(mode):
+                    matches = matches and stat.S_IMODE(actual.st_mode) == stat.S_IMODE(mode)
+            elif stat.S_ISLNK(mode):
+                matches = stat.S_ISLNK(actual.st_mode) and os.readlink(path).encode() == archive.read(member)
+            else:
+                matches = (stat.S_ISREG(actual.st_mode) and actual.st_size == member.file_size
+                           and stat.S_IMODE(actual.st_mode) == ((mode & 0o777) or 0o644))
+                if matches:
+                    with archive.open(member) as source:
+                        matches = digest(path) == hashlib.file_digest(source, "sha256").hexdigest()
+            if not matches:
+                raise ValueError(f"Cached native artifact member differs from published archive: {path}")
+    if not missing:
+        return True
+    present = {".", *(str(path.relative_to(destination)) for path in destination.rglob("*"))}
+    if present - expected:
+        raise ValueError("Refusing to replace incomplete cached native artifact with additional inputs")
+    return False
+
+
 def install(catalog: dict, root: Path, cache: Path, targets: list[str] | None, support: bool) -> None:
     if catalog["state"] != "published":
         raise ValueError("Only a published, readback-verified catalog can be installed")
@@ -710,6 +762,8 @@ def install(catalog: dict, root: Path, cache: Path, targets: list[str] | None, s
     for item in records:
         names = [item["installPath"]] if item["kind"] == "xcframework" else item["installPaths"]
         cached = all(receipt["paths"].get(name) == item["checksum"] and (root / name).exists() for name in names)
+        if cached and item["kind"] == "xcframework":
+            cached = cached_xcframework_complete(root, revision, item, cache)
         widget = item["target"] == "HanlinExpoWidgetRuntimeSupport"
         legacy_widget = cached and widget and not receipt.get("preparedSourceSHA256")
         if cached and widget:

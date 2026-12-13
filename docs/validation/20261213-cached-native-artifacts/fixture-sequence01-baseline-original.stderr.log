@@ -1,0 +1,14 @@
+test_original_sparse_bootstrap_restores_five_tracked_files_and_two_header_directories (__main__.CachedNativeArtifactsTests.test_original_sparse_bootstrap_restores_five_tracked_files_and_two_header_directories) ... FAIL
+
+======================================================================
+FAIL: test_original_sparse_bootstrap_restores_five_tracked_files_and_two_header_directories (__main__.CachedNativeArtifactsTests.test_original_sparse_bootstrap_restores_five_tracked_files_and_two_header_directories)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/scratch/8c97b899117e/noga-recovery/sdk-cache-recovery-baseline/Scripts/SDK/tests/test_cached_native_artifacts.py", line 131, in test_original_sparse_bootstrap_restores_five_tracked_files_and_two_header_directories
+    self.assertFalse(fixture.metadata.exists())
+AssertionError: True is not false
+
+----------------------------------------------------------------------
+Ran 1 test in 0.104s
+
+FAILED (failures=1)

@@ -1,0 +1,49 @@
+{
+  "appleBuild": false,
+  "base": "8744493eb41adccf28b6ed473f796aa5faa180b4",
+  "cases": [
+    {
+      "argv": [
+        "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3",
+        "-B",
+        "/workspace/scratch/8c97b899117e/noga-recovery/sdk-cache-recovery-baseline02/Scripts/SDK/tests/test_cached_native_artifacts.py",
+        "CachedNativeArtifactsTests.test_original_sparse_bootstrap_restores_five_tracked_files_and_two_header_directories",
+        "-v"
+      ],
+      "exit": 1,
+      "label": "baseline-original",
+      "seconds": 0.7762725353240967,
+      "source": {
+        "Scripts/SDK/install.py": "783e10837e4203056b0505104fae75d2debb77fc793ae4a538a419bb6a321076",
+        "Scripts/SDK/native_artifacts.py": "c575f418c05bbf2f5f6b05110274045441cab1548eb9931406b907d31164c650",
+        "Scripts/SDK/tests/test_cached_native_artifacts.py": "79672587b6900d96e7faf0b185d407b0bbc6887aa340bce35dbb1256dbd78d0f"
+      },
+      "sourceAfterExact": true,
+      "stderrSHA256": "0bdba205b83307f19110637182e2bcd6662378f65e78a2127318d199be05179c",
+      "stdoutSHA256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "argv": [
+        "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3",
+        "-B",
+        "/workspace/scratch/8c97b899117e/noga-recovery/sdk-cache-recovery-work/Scripts/SDK/tests/test_cached_native_artifacts.py",
+        "-v"
+      ],
+      "exit": 0,
+      "label": "candidate",
+      "seconds": 2.1917736530303955,
+      "source": {
+        "Scripts/SDK/install.py": "783e10837e4203056b0505104fae75d2debb77fc793ae4a538a419bb6a321076",
+        "Scripts/SDK/native_artifacts.py": "41fc849f94112e80ecf8294fe3777c4abaa2d88559bcd691e5e3f8e3d321e587",
+        "Scripts/SDK/tests/test_cached_native_artifacts.py": "79672587b6900d96e7faf0b185d407b0bbc6887aa340bce35dbb1256dbd78d0f"
+      },
+      "sourceAfterExact": true,
+      "stderrSHA256": "7d327c0d71f826a2f4cdfd3e0629514ec4542dab394d453b0dd534f978ce363f",
+      "stdoutSHA256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    }
+  ],
+  "fixtureSequence01": "Preserved FAIL before sparse precondition: fixture omitted original verify_owned_changes/reset_generated. Added those actual original prepare_checkout steps; assertions unchanged.",
+  "liveSDKChanged": false,
+  "nativeRuntime": false,
+  "scope": "ACTUAL_GIT_SPARSE_PACKAGING_CONTROLS_NOT_NATIVE_ACCEPTANCE"
+}

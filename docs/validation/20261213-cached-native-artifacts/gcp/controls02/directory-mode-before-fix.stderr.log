@@ -1,0 +1,21 @@
+test_original_directory_permissions_survive_extract_and_cached_reuse (__main__.CachedNativeArtifactsTests.test_original_directory_permissions_survive_extract_and_cached_reuse) ... ERROR
+
+======================================================================
+ERROR: test_original_directory_permissions_survive_extract_and_cached_reuse (__main__.CachedNativeArtifactsTests.test_original_directory_permissions_survive_extract_and_cached_reuse)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/mnt/development/projects/hanlin-pinkha-v3-noga-local-activity-49d39a71/Scripts/SDK/tests/test_cached_native_artifacts.py", line 207, in test_original_directory_permissions_survive_extract_and_cached_reuse
+    fixture.install()
+  File "/mnt/development/projects/hanlin-pinkha-v3-noga-local-activity-49d39a71/Scripts/SDK/tests/test_cached_native_artifacts.py", line 108, in install
+    native.install(self.catalog, self.sdk, self.cache, ["Libffi"], False)
+  File "/mnt/development/projects/hanlin-pinkha-v3-noga-local-activity-49d39a71/Scripts/SDK/native_artifacts.py", line 765, in install
+    cached = cached_xcframework_complete(root, revision, item, cache)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/mnt/development/projects/hanlin-pinkha-v3-noga-local-activity-49d39a71/Scripts/SDK/native_artifacts.py", line 745, in cached_xcframework_complete
+    raise ValueError(f"Cached native artifact member differs from published archive: {path}")
+ValueError: Cached native artifact member differs from published archive: /tmp/hanlin-cached-libffi-iii3_nxe/sdk/Packages/HanlinExpoNativeAPI/Artifacts/Libffi.xcframework
+
+----------------------------------------------------------------------
+Ran 1 test in 0.168s
+
+FAILED (errors=1)

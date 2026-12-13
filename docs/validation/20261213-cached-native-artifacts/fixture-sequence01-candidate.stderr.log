@@ -1,0 +1,18 @@
+test_complete_cached_tree_reuses_existing_members_and_preserves_extra_inputs (__main__.CachedNativeArtifactsTests.test_complete_cached_tree_reuses_existing_members_and_preserves_extra_inputs) ... ok
+test_modified_member_rejects_before_replacing_any_cached_bytes (__main__.CachedNativeArtifactsTests.test_modified_member_rejects_before_replacing_any_cached_bytes) ... ok
+test_original_sparse_bootstrap_restores_five_tracked_files_and_two_header_directories (__main__.CachedNativeArtifactsTests.test_original_sparse_bootstrap_restores_five_tracked_files_and_two_header_directories) ... FAIL
+test_partial_tree_with_additional_inputs_is_preserved_instead_of_discarded (__main__.CachedNativeArtifactsTests.test_partial_tree_with_additional_inputs_is_preserved_instead_of_discarded) ... ok
+test_single_missing_header_is_restored_even_when_info_and_receipt_exist (__main__.CachedNativeArtifactsTests.test_single_missing_header_is_restored_even_when_info_and_receipt_exist) ... ok
+
+======================================================================
+FAIL: test_original_sparse_bootstrap_restores_five_tracked_files_and_two_header_directories (__main__.CachedNativeArtifactsTests.test_original_sparse_bootstrap_restores_five_tracked_files_and_two_header_directories)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/scratch/8c97b899117e/noga-recovery/sdk-cache-recovery-work/Scripts/SDK/tests/test_cached_native_artifacts.py", line 131, in test_original_sparse_bootstrap_restores_five_tracked_files_and_two_header_directories
+    self.assertFalse(fixture.metadata.exists())
+AssertionError: True is not false
+
+----------------------------------------------------------------------
+Ran 5 tests in 2.155s
+
+FAILED (failures=1)

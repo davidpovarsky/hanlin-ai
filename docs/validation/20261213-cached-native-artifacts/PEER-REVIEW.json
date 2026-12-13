@@ -1,0 +1,18 @@
+{
+  "capturedAtUTC": "2026-12-13T18:53:57.897564+00:00",
+  "finalOutcome": "SOURCE_CLEAR: no additional blocking finding",
+  "finding": "Initial directory comparison differed from original extractor for special/zero permission bits.",
+  "nativeAccepted": false,
+  "product": {
+    "bytes": 54014,
+    "sha256": "3be2e313972582c0609ef3dc1a5c8de13ba1222659426eeb67f55ce50cc0b450"
+  },
+  "receivedIn": "active collaboration thread of conv-49d39a71127443fc99200a3cd6820598",
+  "resolution": "Final directory comparison matches stat.S_IFMT/stat.S_IMODE rule of original extract_verified; 02750 regression failed before correction and passed after.",
+  "reviewer": "Ayala / \u05d0\u05d9\u05d9\u05dc\u05d4 / /root/ayala_ui",
+  "scope": "SOURCE_CLEAR only; no reviewer execution or native claim",
+  "tests": {
+    "bytes": 11058,
+    "sha256": "88efa1f0456c8ba54269b91069620587394d3484b486b3de9337f902356ae366"
+  }
+}

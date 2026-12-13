@@ -1,0 +1,15 @@
+test_original_sparse_bootstrap_restores_five_tracked_files_and_two_header_directories (__main__.CachedNativeArtifactsTests.test_original_sparse_bootstrap_restores_five_tracked_files_and_two_header_directories) ... FAIL
+
+======================================================================
+FAIL: test_original_sparse_bootstrap_restores_five_tracked_files_and_two_header_directories (__main__.CachedNativeArtifactsTests.test_original_sparse_bootstrap_restores_five_tracked_files_and_two_header_directories)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/scratch/8c97b899117e/noga-recovery/sdk-cache-recovery-baseline02/Scripts/SDK/tests/test_cached_native_artifacts.py", line 145, in test_original_sparse_bootstrap_restores_five_tracked_files_and_two_header_directories
+    self.assertEqual(tree(fixture.destination), fixture.original_tree)
+AssertionError: {'.':[27 chars]4}, 'ios-arm64': {'mode': 493, 'kind': 16384},[332 chars]d3'}} != {'.':[27 chars]4}, 'Info.plist': {'mode': 420, 'kind': 32768,[1159 chars]d3'}}
+Diff is 1792 characters long. Set self.maxDiff to None to see it.
+
+----------------------------------------------------------------------
+Ran 1 test in 0.304s
+
+FAILED (failures=1)

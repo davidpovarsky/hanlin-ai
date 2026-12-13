@@ -1,0 +1,100 @@
+{
+  "files": {
+    "base-identity/Package.swift": {
+      "bytes": 93719,
+      "gitBlob": "27823e5c46d32b8f763f710079d628b00222896d",
+      "sha256": "781aab512c2a03884cb34eb798d8ede41bd13a4b39a40e39b328961ad776b778"
+    },
+    "base-identity/Scripts/SDK/generate_manifest.py": {
+      "bytes": 26719,
+      "gitBlob": "0c42f1014254f6d246a442ee4c6d7f3708d393ff",
+      "sha256": "edf657f0ddf9db379a3a1ce82f8e19076a44d6c347bb4cd02da895cb7c4a4bd3"
+    },
+    "base-identity/Scripts/SDK/install.py": {
+      "bytes": 27917,
+      "gitBlob": "019f556042a1bc44a934657a7def750649e7022d",
+      "sha256": "783e10837e4203056b0505104fae75d2debb77fc793ae4a538a419bb6a321076"
+    },
+    "base-identity/Scripts/SDK/native_artifacts.py": {
+      "bytes": 51216,
+      "gitBlob": "f97fc6671262e81379088c9c773f66bae7c79f52",
+      "sha256": "c575f418c05bbf2f5f6b05110274045441cab1548eb9931406b907d31164c650"
+    },
+    "base-identity/docs/agent-sdk/unified-package-manifest.json": {
+      "bytes": 6645,
+      "gitBlob": "dba4c7d3873c4c48bff2c6a6b282876cf74f036d",
+      "sha256": "e77b42ca4552d234db7f9d3df9aed665d6adbddec4cf1200ad851c5354da99e8"
+    },
+    "base-identity/docs/native-artifacts.json": {
+      "bytes": 29918,
+      "gitBlob": "94df60c2e4d7f02e4748c03fcac2a1f4bc2ac987",
+      "sha256": "c43be9d4b0558cac48e460243a696d06edd60c26a6ba427188528ecaa2ea591b"
+    },
+    "controls01/RESULT.json": {
+      "bytes": 4279,
+      "sha256": "b514500fb2d7c89b05e57fc14c45275b09b7974cac1da0094f1679a35f4e7bfc"
+    },
+    "controls01/test_cached_native_artifacts.py.stderr.log": {
+      "bytes": 1069,
+      "sha256": "c5ffb5a30610b7efe821a06b44c14195eff73d0bb90b7cd64ba9af2d571b82aa"
+    },
+    "controls01/test_cached_native_artifacts.py.stdout.log": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "controls01/test_native_artifacts.py.stderr.log": {
+      "bytes": 2109,
+      "sha256": "72d08d82e60bb49ef92d3f54536e968da707f52f18d4beed4a6b35832d630bf1"
+    },
+    "controls01/test_native_artifacts.py.stdout.log": {
+      "bytes": 65,
+      "sha256": "4c9d4a5204d1cbac0f74163fc660f12c97db3b8c023041f4855974835bff7a86"
+    },
+    "controls01/test_native_provenance.py.stderr.log": {
+      "bytes": 826,
+      "sha256": "342a1fb523b5c94cec615db8f06ab1b54f6143d2a09fdeeb4d0cfc5860452a39"
+    },
+    "controls01/test_native_provenance.py.stdout.log": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "controls02/RESULT.json": {
+      "bytes": 5789,
+      "sha256": "91d291f933326c75e35408d1d21f2d3ca0a1535f6e326b693af95cf65bd5d2f0"
+    },
+    "controls02/directory-mode-before-fix.stderr.log": {
+      "bytes": 1817,
+      "sha256": "d826868a7bfcad67191333deeea200a290ae5593b83eae4cfdf54460c682b1c2"
+    },
+    "controls02/directory-mode-before-fix.stdout.log": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "controls02/test_cached_native_artifacts.py.stderr.log": {
+      "bytes": 1252,
+      "sha256": "e435a9e001e3c66eb0d617b9a3e742238c5bbf5a2634344ea182d316d04073f7"
+    },
+    "controls02/test_cached_native_artifacts.py.stdout.log": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "controls02/test_native_artifacts.py.stderr.log": {
+      "bytes": 2109,
+      "sha256": "6ff08a8d82e6f0fa139d1da0250990a1aeb59fc43ef642bb454a096d5e77d309"
+    },
+    "controls02/test_native_artifacts.py.stdout.log": {
+      "bytes": 65,
+      "sha256": "4c9d4a5204d1cbac0f74163fc660f12c97db3b8c023041f4855974835bff7a86"
+    },
+    "controls02/test_native_provenance.py.stderr.log": {
+      "bytes": 826,
+      "sha256": "508993c4587e0a83e48a266f97d80b3ceb127efedf5bcb34ab03b046f3e1987b"
+    },
+    "controls02/test_native_provenance.py.stdout.log": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    }
+  },
+  "productGitBlob": "24fed71bf5d7fecab66e8b794a71e8a73c1c8ee0",
+  "sourceDiff": "54\t0\tScripts/SDK/native_artifacts.py\n"
+}

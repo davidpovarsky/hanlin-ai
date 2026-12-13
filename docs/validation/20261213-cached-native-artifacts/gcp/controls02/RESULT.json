@@ -1,0 +1,146 @@
+{
+  "appleBuild": false,
+  "base": "8744493eb41adccf28b6ed473f796aa5faa180b4",
+  "directoryRegressionBeforeFix": {
+    "argv": [
+      "/usr/bin/python3",
+      "-B",
+      "/mnt/development/projects/hanlin-pinkha-v3-noga-local-activity-49d39a71/Scripts/SDK/tests/test_cached_native_artifacts.py",
+      "CachedNativeArtifactsTests.test_original_directory_permissions_survive_extract_and_cached_reuse",
+      "-v"
+    ],
+    "exit": 1,
+    "label": "directory-mode-before-fix",
+    "seconds": 0.47037696838378906,
+    "stderrSHA256": "d826868a7bfcad67191333deeea200a290ae5593b83eae4cfdf54460c682b1c2",
+    "stdoutSHA256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "summary": [
+      "ValueError: Cached native artifact member differs from published archive: /tmp/hanlin-cached-libffi-iii3_nxe/sdk/Packages/HanlinExpoNativeAPI/Artifacts/Libffi.xcframework",
+      "",
+      "----------------------------------------------------------------------",
+      "Ran 1 test in 0.168s",
+      "",
+      "FAILED (errors=1)"
+    ]
+  },
+  "nativeRuntime": false,
+  "originalControlsUnchanged": true,
+  "results": [
+    {
+      "argv": [
+        "/usr/bin/python3",
+        "-B",
+        "/mnt/development/projects/hanlin-pinkha-v3-noga-local-activity-49d39a71/Scripts/SDK/tests/test_native_artifacts.py",
+        "-v"
+      ],
+      "exit": 0,
+      "label": "test_native_artifacts.py",
+      "seconds": 0.8310995101928711,
+      "stderrSHA256": "6ff08a8d82e6f0fa139d1da0250990a1aeb59fc43ef642bb454a096d5e77d309",
+      "stdoutSHA256": "4c9d4a5204d1cbac0f74163fc660f12c97db3b8c023041f4855974835bff7a86",
+      "summary": [
+        "test_versioned_framework_rejects_foreign_binary_metadata_and_missing_platform (__main__.NativeArtifactsTests.test_versioned_framework_rejects_foreign_binary_metadata_and_missing_platform) ... ok",
+        "",
+        "----------------------------------------------------------------------",
+        "Ran 12 tests in 0.585s",
+        "",
+        "OK"
+      ]
+    },
+    {
+      "argv": [
+        "/usr/bin/python3",
+        "-B",
+        "/mnt/development/projects/hanlin-pinkha-v3-noga-local-activity-49d39a71/Scripts/SDK/tests/test_native_provenance.py",
+        "-v"
+      ],
+      "exit": 0,
+      "label": "test_native_provenance.py",
+      "seconds": 3.380880355834961,
+      "stderrSHA256": "508993c4587e0a83e48a266f97d80b3ceb127efedf5bcb34ab03b046f3e1987b",
+      "stdoutSHA256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "summary": [
+        "test_stale_host_is_rejected_before_existing_or_new_support_is_committed (__main__.NativeProvenanceTests.test_stale_host_is_rejected_before_existing_or_new_support_is_committed) ... ok",
+        "",
+        "----------------------------------------------------------------------",
+        "Ran 4 tests in 3.123s",
+        "",
+        "OK"
+      ]
+    },
+    {
+      "argv": [
+        "/usr/bin/python3",
+        "-B",
+        "/mnt/development/projects/hanlin-pinkha-v3-noga-local-activity-49d39a71/Scripts/SDK/tests/test_cached_native_artifacts.py",
+        "-v"
+      ],
+      "exit": 0,
+      "label": "test_cached_native_artifacts.py",
+      "seconds": 2.2754437923431396,
+      "stderrSHA256": "e435a9e001e3c66eb0d617b9a3e742238c5bbf5a2634344ea182d316d04073f7",
+      "stdoutSHA256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "summary": [
+        "test_single_missing_header_is_restored_even_when_info_and_receipt_exist (__main__.CachedNativeArtifactsTests.test_single_missing_header_is_restored_even_when_info_and_receipt_exist) ... ok",
+        "",
+        "----------------------------------------------------------------------",
+        "Ran 6 tests in 2.004s",
+        "",
+        "OK"
+      ]
+    }
+  ],
+  "scope": "ACTUAL_GIT_PYTHON_PACKAGING_ONLY",
+  "sourceAfter": {
+    "Scripts/Runtime/runtime_host_archive.py": {
+      "bytes": 11341,
+      "sha256": "c446a8bcd0bebb30193eab35e6588662d9c989c4e656be020259a94428c0c8c6"
+    },
+    "Scripts/SDK/install.py": {
+      "bytes": 27917,
+      "sha256": "783e10837e4203056b0505104fae75d2debb77fc793ae4a538a419bb6a321076"
+    },
+    "Scripts/SDK/native_artifacts.py": {
+      "bytes": 54014,
+      "sha256": "3be2e313972582c0609ef3dc1a5c8de13ba1222659426eeb67f55ce50cc0b450"
+    },
+    "Scripts/SDK/tests/test_cached_native_artifacts.py": {
+      "bytes": 11058,
+      "sha256": "88efa1f0456c8ba54269b91069620587394d3484b486b3de9337f902356ae366"
+    },
+    "Scripts/SDK/tests/test_native_artifacts.py": {
+      "bytes": 20526,
+      "sha256": "7b4009588d9807b8903b5179b4f166ef468f42473282fb1148c48f1861ea633e"
+    },
+    "Scripts/SDK/tests/test_native_provenance.py": {
+      "bytes": 13780,
+      "sha256": "846962632d72ddd4165c7719ac74c3fc7983f65c590e346f8e97414469758e2f"
+    }
+  },
+  "sourceBefore": {
+    "Scripts/Runtime/runtime_host_archive.py": {
+      "bytes": 11341,
+      "sha256": "c446a8bcd0bebb30193eab35e6588662d9c989c4e656be020259a94428c0c8c6"
+    },
+    "Scripts/SDK/install.py": {
+      "bytes": 27917,
+      "sha256": "783e10837e4203056b0505104fae75d2debb77fc793ae4a538a419bb6a321076"
+    },
+    "Scripts/SDK/native_artifacts.py": {
+      "bytes": 54014,
+      "sha256": "3be2e313972582c0609ef3dc1a5c8de13ba1222659426eeb67f55ce50cc0b450"
+    },
+    "Scripts/SDK/tests/test_cached_native_artifacts.py": {
+      "bytes": 11058,
+      "sha256": "88efa1f0456c8ba54269b91069620587394d3484b486b3de9337f902356ae366"
+    },
+    "Scripts/SDK/tests/test_native_artifacts.py": {
+      "bytes": 20526,
+      "sha256": "7b4009588d9807b8903b5179b4f166ef468f42473282fb1148c48f1861ea633e"
+    },
+    "Scripts/SDK/tests/test_native_provenance.py": {
+      "bytes": 13780,
+      "sha256": "846962632d72ddd4165c7719ac74c3fc7983f65c590e346f8e97414469758e2f"
+    }
+  }
+}
