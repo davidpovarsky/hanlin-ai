@@ -1,0 +1,33 @@
+{
+  "schema": "pinkha-original-sdk-publisher-adoption-v1",
+  "base": "58a3ade7353cc083263124730e246560eeb14daa",
+  "originalFix": "0d17f4c2a3b11bc0338e28a2a1bae96fe128418a",
+  "originalFixParent": "0da39210a607792feb67ebfd3a25da7a1ec0c548",
+  "originalModeRestoration": "32c691bb313b44f6583e0a2d7d713fcfae36c5c2",
+  "exporterModeBefore": "100755",
+  "exporterModeAfter": "100755",
+  "modeStatus": "ALREADY_RETAINED",
+  "exactOriginalPatchSHA256": "b2a585c0d7790798ae8f0b4f8f9ea366848ef96853f29b135c8156a8b2df54e5",
+  "exactOriginalPatchApplied": true,
+  "changedSourcePaths": [
+    "Scripts/SDK/native_artifacts.py",
+    "Scripts/SDK/tests/test_native_artifacts.py"
+  ],
+  "originalRegressionResultSHA256": "91d8d124d096bb8d773c3fb600a7c458a2a8d4005635d3dd8d4368d996b9c760",
+  "originalRegressionTests": 12,
+  "nativeAcceptance": "NOT_RUN",
+  "generatedManifestChanged": false,
+  "canonicalManifestInputsChanged": false,
+  "localActivitySourceChanged": false,
+  "contractDeltaRequired": {
+    "revision": "resulting SDK source commit",
+    "bootstrap": {
+      "Scripts/SDK/native_artifacts.py": {
+        "gitBlob": "f97fc6671262e81379088c9c773f66bae7c79f52",
+        "bytes": 51216,
+        "sha256": "c575f418c05bbf2f5f6b05110274045441cab1548eb9931406b907d31164c650"
+      }
+    }
+  },
+  "boundary": "Original Linux Python packaging regressions, including exact prepared manifest/seal retention and extract/re-export. Does not qualify a newly exported production framework, codesign, installed Mac SDK, App or release."
+}

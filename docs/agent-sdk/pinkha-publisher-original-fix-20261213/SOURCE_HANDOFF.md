@@ -1,0 +1,7 @@
+# Original sealed-manifest publisher correction
+
+This candidate applies the exact two-file correction from original Hanlin commit `0d17f4c2a3b11bc0338e28a2a1bae96fe128418a` on top of published Pinkha SDK `58a3ade7353cc083263124730e246560eeb14daa`. Both preimages matched the original fix parent in bytes, Git blob and mode. No competing fix was authored. The exporter was already mode100755; the original mode restoration therefore needs no second change here.
+
+The original 12-test native-artifact packaging suite passed on Linux with unchanged source before/after. Raw environment/output and exact original provenance are retained. It checks original prepared manifest and CodeResources bytes, SHA256 seal correspondence, archive equality, modes, internal symlinks, selected installs and refusal of changed or escaping archives. Small fixture bytes are packaging evidence only. No genuine signed production archive was exported and no Apple codesign, native build, installation, UI or release ran. Historical ten-manifest consumer recovery remains distinct.
+
+The generator, canonical manifests, generated root Package/graph, local activity/model-dismissal source and all other SDK bytes remain unchanged. A future Pinkha consumer must bind the resulting SDK revision and only the native_artifacts.py bootstrap record to blob f97fc667/51216B/SHA c575f418. The live App c821 and SDK58 pin were not changed here. Original installer/export and downstream native gates remain required.

@@ -1,0 +1,58 @@
+{
+  "at": "2026-12-13T17:36:47.662740+00:00",
+  "exitCode": 0,
+  "sourceInputsUnchanged": true,
+  "stdoutSHA256": "4c9d4a5204d1cbac0f74163fc660f12c97db3b8c023041f4855974835bff7a86",
+  "stderrSHA256": "b206ec9d8692898feabc72590318d76d1846056c97b5263f6e05c9a645c0b887",
+  "stderr": "test_archive_paths_and_symlinks_cannot_escape_installation (__main__.NativeArtifactsTests.test_archive_paths_and_symlinks_cannot_escape_installation) ... ok\ntest_archive_roundtrip_preserves_bytes_permissions_and_internal_symlinks (__main__.NativeArtifactsTests.test_archive_roundtrip_preserves_bytes_permissions_and_internal_symlinks) ... ok\ntest_catalog_rejects_retargeted_url_and_changed_content_identity (__main__.NativeArtifactsTests.test_catalog_rejects_retargeted_url_and_changed_content_identity) ... ok\ntest_corrupt_checksum_stops_before_installing_any_file (__main__.NativeArtifactsTests.test_corrupt_checksum_stops_before_installing_any_file) ... ok\ntest_deferred_internal_links_still_reject_a_resolved_escape (__main__.NativeArtifactsTests.test_deferred_internal_links_still_reject_a_resolved_escape) ... ok\ntest_directory_mode_restoration_failure_is_refused (__main__.NativeArtifactsTests.test_directory_mode_restoration_failure_is_refused) ... ok\ntest_extract_reexport_preserves_every_unix_member_and_archive_digest (__main__.NativeArtifactsTests.test_extract_reexport_preserves_every_unix_member_and_archive_digest) ... ok\ntest_extract_restores_directory_modes_independently_of_umask (__main__.NativeArtifactsTests.test_extract_restores_directory_modes_independently_of_umask) ... ok\ntest_missing_or_non_native_slices_are_not_publishable (__main__.NativeArtifactsTests.test_missing_or_non_native_slices_are_not_publishable) ... ok\ntest_selected_install_does_not_download_unrelated_runtime_or_host_support (__main__.NativeArtifactsTests.test_selected_install_does_not_download_unrelated_runtime_or_host_support) ... ok\ntest_versioned_framework_metadata_binary_paths_and_link_chain_roundtrip (__main__.NativeArtifactsTests.test_versioned_framework_metadata_binary_paths_and_link_chain_roundtrip) ... ok\ntest_versioned_framework_rejects_foreign_binary_metadata_and_missing_platform (__main__.NativeArtifactsTests.test_versioned_framework_rejects_foreign_binary_metadata_and_missing_platform) ... ok\n\n----------------------------------------------------------------------\nRan 12 tests in 0.776s\n\nOK\n",
+  "sourceBefore": [
+    {
+      "path": "Scripts/SDK/native_artifacts.py",
+      "gitBlob": "f97fc6671262e81379088c9c773f66bae7c79f52",
+      "bytes": 51216,
+      "sha256": "c575f418c05bbf2f5f6b05110274045441cab1548eb9931406b907d31164c650",
+      "mode": "100755",
+      "source": "0d17f4c2a3b11bc0338e28a2a1bae96fe128418a"
+    },
+    {
+      "path": "Scripts/SDK/tests/test_native_artifacts.py",
+      "gitBlob": "51ae77bb6fe08b76705c5237a40e7c227e6008ee",
+      "bytes": 20526,
+      "sha256": "7b4009588d9807b8903b5179b4f166ef468f42473282fb1148c48f1861ea633e",
+      "mode": "100644",
+      "source": "0d17f4c2a3b11bc0338e28a2a1bae96fe128418a"
+    },
+    {
+      "path": "Scripts/SDK/install.py",
+      "gitBlob": "019f556042a1bc44a934657a7def750649e7022d",
+      "bytes": 27917,
+      "sha256": "783e10837e4203056b0505104fae75d2debb77fc793ae4a538a419bb6a321076",
+      "mode": "100755",
+      "source": "58a3ade7353cc083263124730e246560eeb14daa"
+    },
+    {
+      "path": "Scripts/SDK/tests/test_native_provenance.py",
+      "gitBlob": "005eb77a239bb35a3dff414e1061aedb7c3fca40",
+      "bytes": 13780,
+      "sha256": "846962632d72ddd4165c7719ac74c3fc7983f65c590e346f8e97414469758e2f",
+      "mode": "100644",
+      "source": "58a3ade7353cc083263124730e246560eeb14daa"
+    },
+    {
+      "path": "Scripts/Runtime/runtime_host_archive.py",
+      "gitBlob": "22e41aecb0e080c6c47af756f33a35b59929d531",
+      "bytes": 11341,
+      "sha256": "c446a8bcd0bebb30193eab35e6588662d9c989c4e656be020259a94428c0c8c6",
+      "mode": "100644",
+      "source": "58a3ade7353cc083263124730e246560eeb14daa"
+    }
+  ],
+  "originalFixParent": "0da39210a607792feb67ebfd3a25da7a1ec0c548",
+  "currentPreimagesExact": true,
+  "exporterMode": "100755",
+  "modeFix": "32c691bb313b44f6583e0a2d7d713fcfae36c5c2",
+  "modeStatus": "ALREADY_RETAINED_FROM_58a",
+  "scope": "Original Python packaging regressions on Linux; not genuine native signed archive acceptance",
+  "nativeArchiveExport": "NOT_RUN",
+  "codesign": "NOT_RUN"
+}

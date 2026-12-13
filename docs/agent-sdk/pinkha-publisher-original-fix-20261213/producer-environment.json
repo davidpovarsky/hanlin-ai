@@ -1,0 +1,58 @@
+{
+  "command": [
+    "/usr/bin/python3",
+    "-B",
+    "Scripts/SDK/tests/test_native_artifacts.py",
+    "-v"
+  ],
+  "cwd": "/mnt/development/projects/hanlin-pinkha-v3-noga-local-activity-49d39a71",
+  "python": "3.12.3 (main, Nov 25 2026, 18:13:16) [GCC 13.3.0]",
+  "executable": "/usr/bin/python3",
+  "platform": "Linux-7.0.0-1021-gcp-x86_64-with-glibc2.39",
+  "base": "58a3ade7353cc083263124730e246560eeb14daa",
+  "originalFix": "0d17f4c2a3b11bc0338e28a2a1bae96fe128418a",
+  "sourceBefore": [
+    {
+      "path": "Scripts/SDK/native_artifacts.py",
+      "gitBlob": "f97fc6671262e81379088c9c773f66bae7c79f52",
+      "bytes": 51216,
+      "sha256": "c575f418c05bbf2f5f6b05110274045441cab1548eb9931406b907d31164c650",
+      "mode": "100755",
+      "source": "0d17f4c2a3b11bc0338e28a2a1bae96fe128418a"
+    },
+    {
+      "path": "Scripts/SDK/tests/test_native_artifacts.py",
+      "gitBlob": "51ae77bb6fe08b76705c5237a40e7c227e6008ee",
+      "bytes": 20526,
+      "sha256": "7b4009588d9807b8903b5179b4f166ef468f42473282fb1148c48f1861ea633e",
+      "mode": "100644",
+      "source": "0d17f4c2a3b11bc0338e28a2a1bae96fe128418a"
+    },
+    {
+      "path": "Scripts/SDK/install.py",
+      "gitBlob": "019f556042a1bc44a934657a7def750649e7022d",
+      "bytes": 27917,
+      "sha256": "783e10837e4203056b0505104fae75d2debb77fc793ae4a538a419bb6a321076",
+      "mode": "100755",
+      "source": "58a3ade7353cc083263124730e246560eeb14daa"
+    },
+    {
+      "path": "Scripts/SDK/tests/test_native_provenance.py",
+      "gitBlob": "005eb77a239bb35a3dff414e1061aedb7c3fca40",
+      "bytes": 13780,
+      "sha256": "846962632d72ddd4165c7719ac74c3fc7983f65c590e346f8e97414469758e2f",
+      "mode": "100644",
+      "source": "58a3ade7353cc083263124730e246560eeb14daa"
+    },
+    {
+      "path": "Scripts/Runtime/runtime_host_archive.py",
+      "gitBlob": "22e41aecb0e080c6c47af756f33a35b59929d531",
+      "bytes": 11341,
+      "sha256": "c446a8bcd0bebb30193eab35e6588662d9c989c4e656be020259a94428c0c8c6",
+      "mode": "100644",
+      "source": "58a3ade7353cc083263124730e246560eeb14daa"
+    }
+  ],
+  "startedAt": "2026-12-13T17:36:46.425065+00:00",
+  "scope": "Original Python packaging regressions on Linux; not genuine native signed archive acceptance"
+}
