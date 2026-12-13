@@ -1,0 +1,1101 @@
+{
+  "schema": "HANLIN_ORIGINAL_ONE_VALIDATOR_ACTUAL_STAGE_INDEPENDENT_PEER_V1",
+  "repository": "davidpovarsky/hanlin-ai",
+  "reviewer": "/root/presentation_sdk",
+  "verdict": "CLEAR_ACTUAL_EXACT11_MATERIALIZATION_AND_OWNED_RETURN_METHOD_NOT_RUN",
+  "findings": [],
+  "scope": "Independent review of Root's real source materialization, full immutable receipt/provider and Root's subsequent own-scope physical return. No original unittest method, compiler, application-host or native acceptance is included.",
+  "authority": {
+    "controlSource": "d2e9905a02eb8dfabbb9b4e58f830f4b410103f6",
+    "controlPeer": "ada633890cf002ea213cdb25fa1d90763cb439a2",
+    "inputs": {
+      "bytes": 16043,
+      "sha256": "2cc909790de98a6e788fe53fddcad2ed5d1c8977b7f87c59fa689d07fd3d5c83",
+      "gitBlob": "4527b47002ff11fe080b2e4c148ca8ca8d5f14dd"
+    },
+    "stager": {
+      "bytes": 74321,
+      "sha256": "61d966b9055ab87caad7ad1d88fde1e30d18652da7ed54dc248d91c2994ee6a1",
+      "gitBlob": "b0830f520bebd58993e73361d16907ad522b9cb5"
+    },
+    "inertRunner": {
+      "bytes": 24926,
+      "sha256": "89cc29e6d562525f07012371d756fbf316565a0e8204e20c656c72490d6c82f1",
+      "gitBlob": "96299c853ce0fa7391c60c960a0f72fd4559832e"
+    },
+    "currentReceivingCommit": "60507b10d2c8205d8ec32a9753d908ebc37d618b",
+    "currentReceivingTree": "1656c2ead0c5fddac0d3c35ad671cb1edad2d46b",
+    "currentSourceJoin": "09fdb969c5158ed8a5088e62e2de4a9b981e5265",
+    "onlyCandidateOverlay": "Scripts/SDK/tests/test_system_extension_targets.py @ c40ec3862b79c61d215af7c7f2c6a3435febc7f0"
+  },
+  "actualEvidence": [
+    {
+      "role": "receipt",
+      "bytes": 65388,
+      "sha256": "97e8398f633c5ee6bc23d9cce8fcb2702f1508301a0e9a47de207d0beacce173",
+      "gitBlob": "526f0887b8cc04bef11e1328cb46743050fe417c",
+      "wholeBodyReadAndIdentityVerified": true
+    },
+    {
+      "role": "return",
+      "bytes": 30019,
+      "sha256": "bcf5c19e1fae2468ba428fd519a5b602585bec52f30f8b8cea9aee828873b860",
+      "gitBlob": "67fe9dad1aaff1053f62dccf189fd26c0300597c",
+      "wholeBodyReadAndIdentityVerified": true
+    },
+    {
+      "role": "provider",
+      "bytes": 2189,
+      "sha256": "920aeacee99758923449bb39b2d78541741fe49906a462905ba2c5ef44ff3172",
+      "gitBlob": "32dd8faed6cd2f693a0797dd19b35c8140b56441",
+      "wholeBodyReadAndIdentityVerified": true
+    },
+    {
+      "role": "observer",
+      "bytes": 11731,
+      "sha256": "35260ec0241ca5451d94930c250a43be5f0c6273a1f8e8f77ac042bf3192e2b2",
+      "gitBlob": "38dd59d22c523fba434273178316f2a028ac8816",
+      "wholeBodyReadAndIdentityVerified": true
+    },
+    {
+      "role": "syntax",
+      "bytes": 1710,
+      "sha256": "2637b36cfb91e2b315a1c5a49ed699d9ca884c9733fb838dafb155f1c40bb7e2",
+      "gitBlob": "be70e398c987793e915826c7ebb207ba715781f5",
+      "wholeBodyReadAndIdentityVerified": true
+    }
+  ],
+  "rawPreservation": {
+    "allRawGitAndSHA256AndUTF8LengthsVerified": true,
+    "rawReceiptOrProviderRewritten": false,
+    "nanosecondValuesPreservedAsOriginalDecimalStrings": true,
+    "originalRawBodiesNotJSONRoundtrippedForPublication": true
+  },
+  "provider": {
+    "job": "job_f0511155a344",
+    "started": "2026-12-13T12:41:21.826378+00:00",
+    "finished": "2026-12-13T12:41:25.196261+00:00",
+    "durationSeconds": 3.37,
+    "exitCode": 0,
+    "error": null,
+    "outputTruncated": false,
+    "invocation": {
+      "link_id": "link_6b037fa8537081919acb0c7a2cb11e3e",
+      "host_id": "host_d9371d7904a92eba",
+      "interpreter": "python3",
+      "sudo": false,
+      "timeout": 60,
+      "cleanup": true,
+      "filename": "one_validator_materialize_01.py",
+      "background": true,
+      "notify_resend": false,
+      "notify_telegram": false
+    },
+    "submittedSourceGit": "b0830f520bebd58993e73361d16907ad522b9cb5",
+    "attribution": "Exact API submitted control; no independent physical provider-script hash claimed.",
+    "providerOutputReceiptDigestMatchesWholeRaw": true,
+    "independentServerSideScriptHashClaim": false
+  },
+  "materialization": {
+    "status": "MATERIALIZED_EXACT11_ORIGINAL_ONE_NOT_RUN",
+    "phaseElapsedSeconds": 2.9341677789998357,
+    "uid": 999,
+    "euid": 999,
+    "root": "/mnt/development/projects/worktrees/hanlin-validator-publication-one-uid999-3be487f3-01",
+    "sourceRoot": "/mnt/development/projects/worktrees/hanlin-validator-publication-one-uid999-3be487f3-01/source",
+    "rootIdentity": {
+      "dev": 2049,
+      "gid": 1003,
+      "inode": 5331971,
+      "mode": "0o2700",
+      "uid": 999
+    },
+    "evidenceIdentity": {
+      "dev": 2049,
+      "gid": 1003,
+      "inode": 5331984,
+      "mode": "0o2700",
+      "uid": 999
+    },
+    "rootIdentityPreserved": true,
+    "receiptPhysical": {
+      "allocatedBytes": 65536,
+      "bytes": 65388,
+      "ctime_ns": "1797165685179825419",
+      "dev": 2049,
+      "gid": 1003,
+      "git": "526f0887b8cc04bef11e1328cb46743050fe417c",
+      "inode": 5332811,
+      "mode": "0o600",
+      "mtime_ns": "1797165685179825419",
+      "sha256": "97e8398f633c5ee6bc23d9cce8fcb2702f1508301a0e9a47de207d0beacce173",
+      "uid": 999
+    },
+    "sourceFiles": 11,
+    "sourceBytes": 664665,
+    "nonrootSourceMembers": 21,
+    "sourceRows": [
+      {
+        "path": "Scripts/SDK/tests/test_system_extension_targets.py",
+        "mode": "100644",
+        "origin": "EXACT_REVIEWED_FIXTURE_GIT",
+        "physical": {
+          "allocatedBytes": 20480,
+          "bytes": 16446,
+          "ctime_ns": "1797165683247580217",
+          "dev": 2049,
+          "gid": 1003,
+          "git": "c40ec3862b79c61d215af7c7f2c6a3435febc7f0",
+          "inode": 5332087,
+          "mode": "0o600",
+          "mtime_ns": "1797165683247580217",
+          "sha256": "41e55e161b793c9cc2916d485ada3080ffff465e06ab952a5b08e3cdba627aa5",
+          "uid": 999
+        },
+        "materializationAndIndependentReturnExact": true
+      },
+      {
+        "path": "Scripts/SDK/update_project.py",
+        "mode": "100644",
+        "origin": "EXACT_RETAINED_ORIGINAL_COPY",
+        "physical": {
+          "allocatedBytes": 45056,
+          "bytes": 43612,
+          "ctime_ns": "1797165683264432040",
+          "dev": 2049,
+          "gid": 1003,
+          "git": "47db0d76467d53c62b8ba96d6d4decc3f5aeaf03",
+          "inode": 5332113,
+          "mode": "0o600",
+          "mtime_ns": "1797165683264432040",
+          "sha256": "c526b8a168a34d6ee0ee730ff64f373f97e0659f97952d3d9be0f5502dc2d56c",
+          "uid": 999
+        },
+        "materializationAndIndependentReturnExact": true
+      },
+      {
+        "path": "Scripts/ProductSplit/extension_inventory.py",
+        "mode": "100644",
+        "origin": "EXACT_RETAINED_ORIGINAL_COPY",
+        "physical": {
+          "allocatedBytes": 8192,
+          "bytes": 4427,
+          "ctime_ns": "1797165683278028488",
+          "dev": 2049,
+          "gid": 1003,
+          "git": "f13116eae553fe5bca6ed98bd12dbf8b6c0588d0",
+          "inode": 5332114,
+          "mode": "0o600",
+          "mtime_ns": "1797165683278028488",
+          "sha256": "020031dea84ec3e5b5f09e399807b9fc1ea594c5bc0b7053b1fcade17cf4e3b0",
+          "uid": 999
+        },
+        "materializationAndIndependentReturnExact": true
+      },
+      {
+        "path": "Scripts/CI/IntegrationValidation/project_graph.py",
+        "mode": "100644",
+        "origin": "EXACT_RETAINED_ORIGINAL_COPY",
+        "physical": {
+          "allocatedBytes": 28672,
+          "bytes": 26577,
+          "ctime_ns": "1797165683291295218",
+          "dev": 2049,
+          "gid": 1003,
+          "git": "4c9f175b12098eb488ec23968073a28d89072d9c",
+          "inode": 5332293,
+          "mode": "0o600",
+          "mtime_ns": "1797165683291295218",
+          "sha256": "220b74fb2a866067c6427ac085612d9baa47cf741fd687078bd7f0fce0c8dcb6",
+          "uid": 999
+        },
+        "materializationAndIndependentReturnExact": true
+      },
+      {
+        "path": "Scripts/ProductSplit/register_miniapps_bundle.py",
+        "mode": "100644",
+        "origin": "EXACT_RETAINED_ORIGINAL_COPY",
+        "physical": {
+          "allocatedBytes": 12288,
+          "bytes": 11848,
+          "ctime_ns": "1797165683304183229",
+          "dev": 2049,
+          "gid": 1003,
+          "git": "09596fadb119ee3374083d22373750d4ff62ed02",
+          "inode": 5332336,
+          "mode": "0o600",
+          "mtime_ns": "1797165683304183229",
+          "sha256": "7bb770d5e0dd30e1db9e1744a217ff66873c5a199a856e77a24b12ec1271e45a",
+          "uid": 999
+        },
+        "materializationAndIndependentReturnExact": true
+      },
+      {
+        "path": "Scripts/ProductSplit/verify_targets.py",
+        "mode": "100644",
+        "origin": "EXACT_RETAINED_ORIGINAL_COPY",
+        "physical": {
+          "allocatedBytes": 16384,
+          "bytes": 15726,
+          "ctime_ns": "1797165683316402289",
+          "dev": 2049,
+          "gid": 1003,
+          "git": "d9d7092c8fc4ffc8b606d48218b232e6070a6b26",
+          "inode": 5332364,
+          "mode": "0o600",
+          "mtime_ns": "1797165683316402289",
+          "sha256": "8aeb6df89e6a161718740e4df2b3c04e43c0361ae5c6bdfb870440785f599a99",
+          "uid": 999
+        },
+        "materializationAndIndependentReturnExact": true
+      },
+      {
+        "path": "AI_HLY.xcodeproj/project.pbxproj",
+        "mode": "100644",
+        "origin": "EXACT_RETAINED_ORIGINAL_COPY",
+        "physical": {
+          "allocatedBytes": 294912,
+          "bytes": 292726,
+          "ctime_ns": "1797165683330013276",
+          "dev": 2049,
+          "gid": 1003,
+          "git": "f8b85a27b995bd8aebd2560f95725a25cd4195bc",
+          "inode": 5332379,
+          "mode": "0o600",
+          "mtime_ns": "1797165683330013276",
+          "sha256": "9df8ddf4419df71b8eef31e29fa399b907324c025cfdb5c8ec6791187c9687d8",
+          "uid": 999
+        },
+        "materializationAndIndependentReturnExact": true
+      },
+      {
+        "path": "AI_HLY/Downstream/ScriptingPlatform/HanlinMiniAppSpotlightIndex.swift",
+        "mode": "100644",
+        "origin": "EXACT_RETAINED_ORIGINAL_COPY",
+        "physical": {
+          "allocatedBytes": 20480,
+          "bytes": 18547,
+          "ctime_ns": "1797165683349396799",
+          "dev": 2049,
+          "gid": 1003,
+          "git": "261f6dcda198282dacc02952277e949c5bf13fbd",
+          "inode": 5332503,
+          "mode": "0o600",
+          "mtime_ns": "1797165683349396799",
+          "sha256": "f2ca8b3b2452d1791fc407b21edb300a529f601f75be2401351d3bd2aed0b1a9",
+          "uid": 999
+        },
+        "materializationAndIndependentReturnExact": true
+      },
+      {
+        "path": "AI_HLY/Downstream/ScriptingPlatform/HanlinScriptingPlatform.swift",
+        "mode": "100644",
+        "origin": "EXACT_CURRENT_SOURCE_GIT",
+        "physical": {
+          "allocatedBytes": 188416,
+          "bytes": 187516,
+          "ctime_ns": "1797165684543183822",
+          "dev": 2049,
+          "gid": 1003,
+          "git": "6a461028a26706e67961a235f4c4cc7678762e39",
+          "inode": 5332633,
+          "mode": "0o600",
+          "mtime_ns": "1797165684543183822",
+          "sha256": "2cbdec05f34ffe5a9e7926eb5c3f9b7449f4902d720398f68f74bea739bdc942",
+          "uid": 999
+        },
+        "materializationAndIndependentReturnExact": true
+      },
+      {
+        "path": "AI_HLY/Downstream/ScriptingPlatform/ScriptingPackageCenterViews.swift",
+        "mode": "100644",
+        "origin": "EXACT_RETAINED_ORIGINAL_COPY",
+        "physical": {
+          "allocatedBytes": 36864,
+          "bytes": 36357,
+          "ctime_ns": "1797165684559511629",
+          "dev": 2049,
+          "gid": 1003,
+          "git": "e4ca3e88a7de86e126f75a7dc43cd2ad91ed5de2",
+          "inode": 5332735,
+          "mode": "0o600",
+          "mtime_ns": "1797165684559511629",
+          "sha256": "7a1871d65cfd56da3a3dee56bdb620cb5ba0b77b4b613c5216b12e10e666dcff",
+          "uid": 999
+        },
+        "materializationAndIndependentReturnExact": true
+      },
+      {
+        "path": "AI_HLY/Downstream/ScriptingPlatform/HanlinMiniAppSystemEntrypointsView.swift",
+        "mode": "100644",
+        "origin": "EXACT_RETAINED_ORIGINAL_COPY",
+        "physical": {
+          "allocatedBytes": 12288,
+          "bytes": 10883,
+          "ctime_ns": "1797165684572118295",
+          "dev": 2049,
+          "gid": 1003,
+          "git": "a08a9a77c57e9ce36bc8d88c407dc73448ce2d4a",
+          "inode": 5332750,
+          "mode": "0o600",
+          "mtime_ns": "1797165684572118295",
+          "sha256": "c1a226e995240acf6c200faf15d10cbcb391c0b702f6bc3e77bc25842494a83b",
+          "uid": 999
+        },
+        "materializationAndIndependentReturnExact": true
+      }
+    ],
+    "sourceInventory": [
+      {
+        "kind": "directory",
+        "nlink": 3,
+        "path": "AI_HLY",
+        "symlink": false,
+        "uid": 999
+      },
+      {
+        "kind": "directory",
+        "nlink": 2,
+        "path": "AI_HLY.xcodeproj",
+        "symlink": false,
+        "uid": 999
+      },
+      {
+        "kind": "file",
+        "nlink": 1,
+        "path": "AI_HLY.xcodeproj/project.pbxproj",
+        "symlink": false,
+        "uid": 999
+      },
+      {
+        "kind": "directory",
+        "nlink": 3,
+        "path": "AI_HLY/Downstream",
+        "symlink": false,
+        "uid": 999
+      },
+      {
+        "kind": "directory",
+        "nlink": 2,
+        "path": "AI_HLY/Downstream/ScriptingPlatform",
+        "symlink": false,
+        "uid": 999
+      },
+      {
+        "kind": "file",
+        "nlink": 1,
+        "path": "AI_HLY/Downstream/ScriptingPlatform/HanlinMiniAppSpotlightIndex.swift",
+        "symlink": false,
+        "uid": 999
+      },
+      {
+        "kind": "file",
+        "nlink": 1,
+        "path": "AI_HLY/Downstream/ScriptingPlatform/HanlinMiniAppSystemEntrypointsView.swift",
+        "symlink": false,
+        "uid": 999
+      },
+      {
+        "kind": "file",
+        "nlink": 1,
+        "path": "AI_HLY/Downstream/ScriptingPlatform/HanlinScriptingPlatform.swift",
+        "symlink": false,
+        "uid": 999
+      },
+      {
+        "kind": "file",
+        "nlink": 1,
+        "path": "AI_HLY/Downstream/ScriptingPlatform/ScriptingPackageCenterViews.swift",
+        "symlink": false,
+        "uid": 999
+      },
+      {
+        "kind": "directory",
+        "nlink": 5,
+        "path": "Scripts",
+        "symlink": false,
+        "uid": 999
+      },
+      {
+        "kind": "directory",
+        "nlink": 3,
+        "path": "Scripts/CI",
+        "symlink": false,
+        "uid": 999
+      },
+      {
+        "kind": "directory",
+        "nlink": 2,
+        "path": "Scripts/CI/IntegrationValidation",
+        "symlink": false,
+        "uid": 999
+      },
+      {
+        "kind": "file",
+        "nlink": 1,
+        "path": "Scripts/CI/IntegrationValidation/project_graph.py",
+        "symlink": false,
+        "uid": 999
+      },
+      {
+        "kind": "directory",
+        "nlink": 2,
+        "path": "Scripts/ProductSplit",
+        "symlink": false,
+        "uid": 999
+      },
+      {
+        "kind": "file",
+        "nlink": 1,
+        "path": "Scripts/ProductSplit/extension_inventory.py",
+        "symlink": false,
+        "uid": 999
+      },
+      {
+        "kind": "file",
+        "nlink": 1,
+        "path": "Scripts/ProductSplit/register_miniapps_bundle.py",
+        "symlink": false,
+        "uid": 999
+      },
+      {
+        "kind": "file",
+        "nlink": 1,
+        "path": "Scripts/ProductSplit/verify_targets.py",
+        "symlink": false,
+        "uid": 999
+      },
+      {
+        "kind": "directory",
+        "nlink": 3,
+        "path": "Scripts/SDK",
+        "symlink": false,
+        "uid": 999
+      },
+      {
+        "kind": "directory",
+        "nlink": 2,
+        "path": "Scripts/SDK/tests",
+        "symlink": false,
+        "uid": 999
+      },
+      {
+        "kind": "file",
+        "nlink": 1,
+        "path": "Scripts/SDK/tests/test_system_extension_targets.py",
+        "symlink": false,
+        "uid": 999
+      },
+      {
+        "kind": "file",
+        "nlink": 1,
+        "path": "Scripts/SDK/update_project.py",
+        "symlink": false,
+        "uid": 999
+      }
+    ],
+    "allWrittenTuplesAndIndependentReturnExact": true,
+    "embeddedInertControl": {
+      "allocatedBytes": 28672,
+      "bytes": 24926,
+      "ctime_ns": "1797165682263837300",
+      "dev": 2049,
+      "gid": 1003,
+      "git": "96299c853ce0fa7391c60c960a0f72fd4559832e",
+      "inode": 5332074,
+      "mode": "0o600",
+      "mtime_ns": "1797165682263837300",
+      "sha256": "89cc29e6d562525f07012371d756fbf316565a0e8204e20c656c72490d6c82f1",
+      "uid": 999
+    },
+    "inputsPhysical": {
+      "allocatedBytes": 16384,
+      "bytes": 16043,
+      "ctime_ns": "1797165682258140906",
+      "dev": 2049,
+      "gid": 1003,
+      "git": "4527b47002ff11fe080b2e4c148ca8ca8d5f14dd",
+      "inode": 5332070,
+      "mode": "0o600",
+      "mtime_ns": "1797165682258140906",
+      "sha256": "2cc909790de98a6e788fe53fddcad2ed5d1c8977b7f87c59fa689d07fd3d5c83",
+      "uid": 999
+    },
+    "fullControlsAndInputsPreserved": true,
+    "testsExecuted": false,
+    "compilerExecuted": false,
+    "productProducerExecuted": false,
+    "checkoutOrIndexClaim": false
+  },
+  "retainedSource": {
+    "root": {
+      "path": "/mnt/development/projects/worktrees/hanlin-share-validator-ten-uid999-3be487f3-01",
+      "identity": {
+        "dev": 2049,
+        "inode": 5330216,
+        "uid": 999,
+        "gid": 1003,
+        "mode": "0o2700"
+      },
+      "sourceRoot": "/mnt/development/projects/worktrees/hanlin-share-validator-ten-uid999-3be487f3-01/source"
+    },
+    "closedOriginalExecution": "4209b05fbcda79499ec6f15f76a997c0799d398e",
+    "closedIndependentReturn": "98f483f299ce3166985adffb646a1eb076786d8d",
+    "copies": 9,
+    "bytes": 460703,
+    "allPhysicalTuplesAndObservedParentIdentitiesExactBeforeAfterAndIndependentReturn": true,
+    "rows": [
+      {
+        "path": "Scripts/SDK/update_project.py",
+        "physical": {
+          "allocatedBytes": 45056,
+          "bytes": 43612,
+          "ctime_ns": "1797157817056179481",
+          "dev": 2049,
+          "gid": 1003,
+          "git": "47db0d76467d53c62b8ba96d6d4decc3f5aeaf03",
+          "inode": 9024779,
+          "mode": "0o600",
+          "mtime_ns": "1797157817056179481",
+          "sha256": "c526b8a168a34d6ee0ee730ff64f373f97e0659f97952d3d9be0f5502dc2d56c",
+          "uid": 999
+        },
+        "observedParentCount": 4,
+        "observedParentVector": {
+          "bytes": 723,
+          "sha256": "7c6e993c65f8af4c9126036501a479ca80979220718a48688ec1be3cbd3e91be",
+          "gitBlob": "a0f3cf724f069e766693a47d7a69eda47ad9778b"
+        },
+        "beforeAfterAndIndependentReturnWholeEqual": true
+      },
+      {
+        "path": "Scripts/ProductSplit/extension_inventory.py",
+        "physical": {
+          "allocatedBytes": 8192,
+          "bytes": 4427,
+          "ctime_ns": "1797157816931670807",
+          "dev": 2049,
+          "gid": 1003,
+          "git": "f13116eae553fe5bca6ed98bd12dbf8b6c0588d0",
+          "inode": 9024775,
+          "mode": "0o600",
+          "mtime_ns": "1797157816931670807",
+          "sha256": "020031dea84ec3e5b5f09e399807b9fc1ea594c5bc0b7053b1fcade17cf4e3b0",
+          "uid": 999
+        },
+        "observedParentCount": 4,
+        "observedParentVector": {
+          "bytes": 732,
+          "sha256": "48b67e82208cc866364043058372452112a2300d082b777554e40462e107ac52",
+          "gitBlob": "fc36d9c4d19ebe0b3b7cfa9fff6d14cfda5c10a7"
+        },
+        "beforeAfterAndIndependentReturnWholeEqual": true
+      },
+      {
+        "path": "Scripts/CI/IntegrationValidation/project_graph.py",
+        "physical": {
+          "allocatedBytes": 28672,
+          "bytes": 26577,
+          "ctime_ns": "1797157836476678104",
+          "dev": 2049,
+          "gid": 1003,
+          "git": "4c9f175b12098eb488ec23968073a28d89072d9c",
+          "inode": 9800386,
+          "mode": "0o600",
+          "mtime_ns": "1797157836476678104",
+          "sha256": "220b74fb2a866067c6427ac085612d9baa47cf741fd687078bd7f0fce0c8dcb6",
+          "uid": 999
+        },
+        "observedParentCount": 5,
+        "observedParentVector": {
+          "bytes": 932,
+          "sha256": "690546ca62592c63caef88a99cb38d73e99c8b458737bd7a71386cd893a5a023",
+          "gitBlob": "3caf300ee4cfd86b88be7d12fe88955321dd1dbc"
+        },
+        "beforeAfterAndIndependentReturnWholeEqual": true
+      },
+      {
+        "path": "Scripts/ProductSplit/register_miniapps_bundle.py",
+        "physical": {
+          "allocatedBytes": 12288,
+          "bytes": 11848,
+          "ctime_ns": "1797157837688566442",
+          "dev": 2049,
+          "gid": 1003,
+          "git": "09596fadb119ee3374083d22373750d4ff62ed02",
+          "inode": 9024823,
+          "mode": "0o600",
+          "mtime_ns": "1797157837688566442",
+          "sha256": "7bb770d5e0dd30e1db9e1744a217ff66873c5a199a856e77a24b12ec1271e45a",
+          "uid": 999
+        },
+        "observedParentCount": 4,
+        "observedParentVector": {
+          "bytes": 732,
+          "sha256": "48b67e82208cc866364043058372452112a2300d082b777554e40462e107ac52",
+          "gitBlob": "fc36d9c4d19ebe0b3b7cfa9fff6d14cfda5c10a7"
+        },
+        "beforeAfterAndIndependentReturnWholeEqual": true
+      },
+      {
+        "path": "Scripts/ProductSplit/verify_targets.py",
+        "physical": {
+          "allocatedBytes": 16384,
+          "bytes": 15726,
+          "ctime_ns": "1797157838856899338",
+          "dev": 2049,
+          "gid": 1003,
+          "git": "d9d7092c8fc4ffc8b606d48218b232e6070a6b26",
+          "inode": 9024825,
+          "mode": "0o600",
+          "mtime_ns": "1797157838856899338",
+          "sha256": "8aeb6df89e6a161718740e4df2b3c04e43c0361ae5c6bdfb870440785f599a99",
+          "uid": 999
+        },
+        "observedParentCount": 4,
+        "observedParentVector": {
+          "bytes": 732,
+          "sha256": "48b67e82208cc866364043058372452112a2300d082b777554e40462e107ac52",
+          "gitBlob": "fc36d9c4d19ebe0b3b7cfa9fff6d14cfda5c10a7"
+        },
+        "beforeAfterAndIndependentReturnWholeEqual": true
+      },
+      {
+        "path": "AI_HLY.xcodeproj/project.pbxproj",
+        "physical": {
+          "allocatedBytes": 294912,
+          "bytes": 292726,
+          "ctime_ns": "1797157782286049570",
+          "dev": 2049,
+          "gid": 1003,
+          "git": "f8b85a27b995bd8aebd2560f95725a25cd4195bc",
+          "inode": 7712636,
+          "mode": "0o600",
+          "mtime_ns": "1797157782286049570",
+          "sha256": "9df8ddf4419df71b8eef31e29fa399b907324c025cfdb5c8ec6791187c9687d8",
+          "uid": 999
+        },
+        "observedParentCount": 3,
+        "observedParentVector": {
+          "bytes": 543,
+          "sha256": "657e91ed4de80c0291c0981efdef80d31f9bc3da8bf4e274d4995e56bfd10d8b",
+          "gitBlob": "e241d52e2532293e84e2ae4808288323fe31dfb7"
+        },
+        "beforeAfterAndIndependentReturnWholeEqual": true
+      },
+      {
+        "path": "AI_HLY/Downstream/ScriptingPlatform/HanlinMiniAppSpotlightIndex.swift",
+        "physical": {
+          "allocatedBytes": 20480,
+          "bytes": 18547,
+          "ctime_ns": "1797157805436266240",
+          "dev": 2049,
+          "gid": 1003,
+          "git": "261f6dcda198282dacc02952277e949c5bf13fbd",
+          "inode": 9800134,
+          "mode": "0o600",
+          "mtime_ns": "1797157805436266240",
+          "sha256": "f2ca8b3b2452d1791fc407b21edb300a529f601f75be2401351d3bd2aed0b1a9",
+          "uid": 999
+        },
+        "observedParentCount": 5,
+        "observedParentVector": {
+          "bytes": 941,
+          "sha256": "16356a7b16add066596be0adc787d3f246ea01bbb635b04dde97da310f154c4d",
+          "gitBlob": "025b0ae5d04677df25081c0fa976868ec96dfedc"
+        },
+        "beforeAfterAndIndependentReturnWholeEqual": true
+      },
+      {
+        "path": "AI_HLY/Downstream/ScriptingPlatform/ScriptingPackageCenterViews.swift",
+        "physical": {
+          "allocatedBytes": 36864,
+          "bytes": 36357,
+          "ctime_ns": "1797157806054884624",
+          "dev": 2049,
+          "gid": 1003,
+          "git": "e4ca3e88a7de86e126f75a7dc43cd2ad91ed5de2",
+          "inode": 9800148,
+          "mode": "0o600",
+          "mtime_ns": "1797157806054884624",
+          "sha256": "7a1871d65cfd56da3a3dee56bdb620cb5ba0b77b4b613c5216b12e10e666dcff",
+          "uid": 999
+        },
+        "observedParentCount": 5,
+        "observedParentVector": {
+          "bytes": 941,
+          "sha256": "16356a7b16add066596be0adc787d3f246ea01bbb635b04dde97da310f154c4d",
+          "gitBlob": "025b0ae5d04677df25081c0fa976868ec96dfedc"
+        },
+        "beforeAfterAndIndependentReturnWholeEqual": true
+      },
+      {
+        "path": "AI_HLY/Downstream/ScriptingPlatform/HanlinMiniAppSystemEntrypointsView.swift",
+        "physical": {
+          "allocatedBytes": 12288,
+          "bytes": 10883,
+          "ctime_ns": "1797157805525178182",
+          "dev": 2049,
+          "gid": 1003,
+          "git": "a08a9a77c57e9ce36bc8d88c407dc73448ce2d4a",
+          "inode": 9800136,
+          "mode": "0o600",
+          "mtime_ns": "1797157805525178182",
+          "sha256": "c1a226e995240acf6c200faf15d10cbcb391c0b702f6bc3e77bc25842494a83b",
+          "uid": 999
+        },
+        "observedParentCount": 5,
+        "observedParentVector": {
+          "bytes": 941,
+          "sha256": "16356a7b16add066596be0adc787d3f246ea01bbb635b04dde97da310f154c4d",
+          "gitBlob": "025b0ae5d04677df25081c0fa976868ec96dfedc"
+        },
+        "beforeAfterAndIndependentReturnWholeEqual": true
+      }
+    ],
+    "oldRootWrites": false,
+    "oldLockOpened": false,
+    "wholeOld811CurrentRevalidationClaim": false,
+    "oldFailedResultStillFailed": true,
+    "parentVectorSerialization": "JSON.stringify(Object.keys(parents).sort().map(path=>({path,identity:parents[path]}))) + LF; complete parent map remains in original raw526f/67fe."
+  },
+  "deliveries": {
+    "count": 2,
+    "bytes": 203962,
+    "rows": [
+      {
+        "git": "c40ec3862b79c61d215af7c7f2c6a3435febc7f0",
+        "payload": {
+          "bytes": 16446,
+          "git": "c40ec3862b79c61d215af7c7f2c6a3435febc7f0",
+          "sha256": "41e55e161b793c9cc2916d485ada3080ffff465e06ab952a5b08e3cdba627aa5"
+        },
+        "argv": [
+          "/usr/bin/gh",
+          "api",
+          "repos/davidpovarsky/hanlin-ai/git/blobs/c40ec3862b79c61d215af7c7f2c6a3435febc7f0"
+        ],
+        "returncode": 0,
+        "elapsedSeconds": 0.8320288260001689,
+        "directIdentity": {
+          "pgid": 692651,
+          "pid": 692651,
+          "ppid": 692650,
+          "rssBytes": 5771264,
+          "sid": 692651,
+          "startTicks": 5502803,
+          "state": "R"
+        },
+        "streams": [
+          {
+            "kind": "stdout",
+            "path": "/mnt/development/projects/worktrees/hanlin-validator-publication-one-uid999-3be487f3-01/evidence/fetch/c40ec3862b79c61d215af7c7f2c6a3435febc7f0.json",
+            "physical": {
+              "allocatedBytes": 24576,
+              "bytes": 22950,
+              "ctime_ns": "1797165682792967869",
+              "dev": 2049,
+              "gid": 1003,
+              "git": "d6808a4f3d3e66b6e60beef1ab7ec52aa7d5f3c6",
+              "inode": 5332077,
+              "mode": "0o600",
+              "mtime_ns": "1797165682792967869",
+              "sha256": "b5c2e9d86ddac7dd670c4c8b06c7b44ad3e760c5089ec0980128af693dcda0f1",
+              "uid": 999
+            }
+          },
+          {
+            "kind": "stderr",
+            "path": "/mnt/development/projects/worktrees/hanlin-validator-publication-one-uid999-3be487f3-01/evidence/fetch/c40ec3862b79c61d215af7c7f2c6a3435febc7f0.stderr",
+            "physical": {
+              "allocatedBytes": 0,
+              "bytes": 0,
+              "ctime_ns": "1797165682409935483",
+              "dev": 2049,
+              "gid": 1003,
+              "git": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+              "inode": 5332080,
+              "mode": "0o600",
+              "mtime_ns": "1797165682409935483",
+              "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+              "uid": 999
+            }
+          }
+        ]
+      },
+      {
+        "git": "6a461028a26706e67961a235f4c4cc7678762e39",
+        "payload": {
+          "bytes": 187516,
+          "git": "6a461028a26706e67961a235f4c4cc7678762e39",
+          "sha256": "2cbdec05f34ffe5a9e7926eb5c3f9b7449f4902d720398f68f74bea739bdc942"
+        },
+        "argv": [
+          "/usr/bin/gh",
+          "api",
+          "repos/davidpovarsky/hanlin-ai/git/blobs/6a461028a26706e67961a235f4c4cc7678762e39"
+        ],
+        "returncode": 0,
+        "elapsedSeconds": 1.0393829189997632,
+        "directIdentity": {
+          "pgid": 692657,
+          "pid": 692657,
+          "ppid": 692650,
+          "rssBytes": 5185536,
+          "sid": 692657,
+          "startTicks": 5502912,
+          "state": "R"
+        },
+        "streams": [
+          {
+            "kind": "stdout",
+            "path": "/mnt/development/projects/worktrees/hanlin-validator-publication-one-uid999-3be487f3-01/evidence/fetch/6a461028a26706e67961a235f4c4cc7678762e39.json",
+            "physical": {
+              "allocatedBytes": 262144,
+              "bytes": 258651,
+              "ctime_ns": "1797165683946065364",
+              "dev": 2049,
+              "gid": 1003,
+              "git": "6ac7e59bbb8dc248c7a5be4dc65b6a0aa7585b8b",
+              "inode": 5332518,
+              "mode": "0o600",
+              "mtime_ns": "1797165683946065364",
+              "sha256": "3c226df82e5c7ccc3301f21e1a5b5a0f167eb40674e068532f173729a62c6467",
+              "uid": 999
+            }
+          },
+          {
+            "kind": "stderr",
+            "path": "/mnt/development/projects/worktrees/hanlin-validator-publication-one-uid999-3be487f3-01/evidence/fetch/6a461028a26706e67961a235f4c4cc7678762e39.stderr",
+            "physical": {
+              "allocatedBytes": 0,
+              "bytes": 0,
+              "ctime_ns": "1797165683499027565",
+              "dev": 2049,
+              "gid": 1003,
+              "git": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+              "inode": 5332631,
+              "mode": "0o600",
+              "mtime_ns": "1797165683499027565",
+              "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+              "uid": 999
+            }
+          }
+        ]
+      }
+    ],
+    "sourcePayloadDigestsMatchIndependentlyReadCompleteGitSourceBodies": true,
+    "fourStreamFullStablePhysicalIdentitiesRecheckedByRootReturn": true,
+    "rawGitStdoutBodiesNotSeparatelyTransferredToReviewer": true,
+    "noCredentialCopyOrAuthMutation": true
+  },
+  "tools": {
+    "python": {
+      "bytes": 8025024,
+      "ctime_ns": "1796191442105927517",
+      "dev": 2049,
+      "gid": 0,
+      "inode": 4291,
+      "mode": "0o755",
+      "mtime_ns": "1795630396000000000",
+      "path": "/usr/bin/python3",
+      "resolved": "/usr/bin/python3.12",
+      "sha256": "6aadb2fdb67d93edade833a074619e6be6b060d25ef47b0cebb6f0aa952bd410",
+      "uid": 0
+    },
+    "gh": {
+      "bytes": 41373856,
+      "ctime_ns": "1796067718746359206",
+      "dev": 2049,
+      "gid": 0,
+      "inode": 60807,
+      "mode": "0o755",
+      "mtime_ns": "1795646527000000000",
+      "path": "/usr/bin/gh",
+      "resolved": "/usr/bin/gh",
+      "sha256": "8b9e0e460b7373a42296b83d2683b12af7f2c6e0c7007d01252fc066acbf83cb",
+      "uid": 0
+    },
+    "fullBinaryTupleAndSHAUnchangedAcrossStageAndReturn": true,
+    "pythonVersion": "3.12.3 (main, Nov 25 2026, 18:13:16) [GCC 13.3.0]",
+    "pythonOptimize": 0,
+    "HOMEReassigned": false,
+    "stageEnvironment": {
+      "GH_HOST": "github.com",
+      "GH_PROMPT_DISABLED": "1",
+      "NO_COLOR": "1",
+      "TMPDIR": "/mnt/development/projects/worktrees/hanlin-validator-publication-one-uid999-3be487f3-01/delivery-tmp",
+      "XDG_CACHE_HOME": "/mnt/development/projects/worktrees/hanlin-validator-publication-one-uid999-3be487f3-01/delivery-cache"
+    },
+    "ordinaryInterpreterStartupNotOSSandbox": true
+  },
+  "resources": {
+    "entry": {
+      "freeBytes": 31681024000,
+      "memoryAvailableBytes": 11509161984
+    },
+    "checkpoints": 29,
+    "phaseElapsedSeconds": 2.9341677789998357,
+    "providerSeconds": 3.37,
+    "maxSampledControllerAndFamilyRSSBytes": 39530496,
+    "maxObservedPreReceiptAllocatedBytes": 1089536,
+    "receiptAllocatedBytes": 65536,
+    "retainedAllocatedBytesBeforeReturn": 1155072,
+    "returnLogicalBytes": 30019,
+    "retainedPostReturnAllocationNotReconstructed": true,
+    "hardQuota": false,
+    "hardWholeDeadline": false
+  },
+  "processReturn": {
+    "controller": {
+      "pgid": 692650,
+      "pid": 692650,
+      "ppid": 512,
+      "pythonOptimize": 0,
+      "pythonVersion": "3.12.3 (main, Nov 25 2026, 18:13:16) [GCC 13.3.0]",
+      "rssBytes": 20688896,
+      "sid": 692650,
+      "startTicks": 5502745,
+      "state": "R",
+      "subreaper": true
+    },
+    "knownBirths": [
+      {
+        "pid": 692650,
+        "startTicks": 5502745,
+        "pgid": 692650,
+        "sid": 692650
+      },
+      {
+        "pid": 692651,
+        "startTicks": 5502803,
+        "pgid": 692651,
+        "sid": 692651
+      },
+      {
+        "pid": 692657,
+        "startTicks": 5502912,
+        "pgid": 692657,
+        "sid": 692657
+      }
+    ],
+    "processGroups": [
+      692650,
+      692651,
+      692657
+    ],
+    "sessions": [
+      692650,
+      692651,
+      692657
+    ],
+    "stageFinalSamples": [
+      {
+        "at": "2026-12-13T12:41:24.582609+00:00",
+        "members": []
+      },
+      {
+        "at": "2026-12-13T12:41:24.786095+00:00",
+        "members": []
+      }
+    ],
+    "independentSamples": [
+      {
+        "UTC": "2026-12-13T12:44:40.957760+00:00",
+        "exactBirthMatches": [],
+        "namespaceMatches": [],
+        "processGroupMatches": [],
+        "sessionMatches": [],
+        "unresolved": []
+      },
+      {
+        "UTC": "2026-12-13T12:44:41.211080+00:00",
+        "exactBirthMatches": [],
+        "namespaceMatches": [],
+        "processGroupMatches": [],
+        "sessionMatches": [],
+        "unresolved": []
+      }
+    ],
+    "allMatchArraysAndUnresolvedEmpty": true,
+    "independentLock": {
+      "availableWithoutCreation": true,
+      "bytes": 0,
+      "dev": 2049,
+      "gid": 1003,
+      "inode": 5332073,
+      "mode": "0o600",
+      "path": "/mnt/development/projects/worktrees/hanlin-validator-publication-one-uid999-3be487f3-01/evidence/materialization.lock",
+      "uid": 999
+    },
+    "temporaryDirectories": {
+      "delivery-cache": [],
+      "delivery-tmp": [],
+      "tmp": []
+    },
+    "ownFutureAllocation": {
+      "RAMBytes": 0,
+      "ownedRootGrowthBytes": 0,
+      "priorOwnedRootBytes": 16777216,
+      "priorProviderAllowanceBytes": 16777216,
+      "priorRAMBytes": 268435456,
+      "providerAllowanceBytes": 0,
+      "retainedBytesNotFreed": true
+    },
+    "noRetainedDataFreed": true,
+    "ownScopeOnly": true,
+    "globalIdleOrGlobalMemoryAvailabilityClaim": false
+  },
+  "observerQualification": {
+    "source": {
+      "bytes": 11731,
+      "sha256": "35260ec0241ca5451d94930c250a43be5f0c6273a1f8e8f77ac042bf3192e2b2",
+      "gitBlob": "38dd59d22c523fba434273178316f2a028ac8816"
+    },
+    "wholeSourceRead": true,
+    "exactObservedRootEvidenceAndReceiptParametersMatch": true,
+    "originalControlMethodsReusedAsText": true,
+    "fixed11And9And4StreamLoopScope": true,
+    "afterProviderTerminal": true,
+    "noSourceFilesWrittenOrProductTestsExecuted": true,
+    "ownExistingLockOnlyNoCreation": true,
+    "independentReturnReportSourceAttribution": "Root-supplied actual physical observation; reviewer performed no host call and makes no independent server-side observer-script hash claim.",
+    "exactOriginalHelperNames": [
+      "now",
+      "digest",
+      "filehash",
+      "read_owned_payload",
+      "directory_identity",
+      "source_inventory",
+      "allocated",
+      "executable_observation",
+      "create"
+    ]
+  },
+  "syntaxBoundary": {
+    "record": {
+      "bytes": 1710,
+      "sha256": "2637b36cfb91e2b315a1c5a49ed699d9ca884c9733fb838dafb155f1c40bb7e2",
+      "gitBlob": "be70e398c987793e915826c7ebb207ba715781f5"
+    },
+    "attribution": "Separate Root actual AST report; 43 intervals,35 original functions and2 abort spans; no product/control body execution during syntax check. Reviewer did not rerun it."
+  },
+  "qualifiedNextBinding": {
+    "ROOT_DEVICE": 2049,
+    "ROOT_INODE": 5331971,
+    "MATERIALIZATION_GIT": "526f0887b8cc04bef11e1328cb46743050fe417c",
+    "meaning": "Observed values for Root's separate three-literal bound copy only. The original inert96299 source and its materialized file remain unchanged. No bound source or method execution is supplied by this peer."
+  },
+  "unperformed": {
+    "originalSelectedMethod": "NOT_RUN",
+    "fullTenRerun": false,
+    "currentWholeSuitePass": false,
+    "configuredHostPublication": false,
+    "AppleCompilationOrRuntime": false,
+    "MainSQCAdoption": false,
+    "reviewerHostCalls": 0,
+    "reviewerSyntaxOrTests": 0,
+    "reviewerSourceTreeRefMutation": 0
+  },
+  "preservedHistory": "Original ten-test outcome remains FAILED_9_PASS_1_ERROR. This accepted stage cannot replace the pending exact one-method full raw log, subsequent source/tool preservation, or independent execution return."
+}

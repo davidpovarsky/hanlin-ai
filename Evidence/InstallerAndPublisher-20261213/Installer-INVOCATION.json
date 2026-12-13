@@ -1,0 +1,119 @@
+{
+  "schema": "hanlin-original-installer-two-invocation.v1",
+  "boundAPIContent": {
+    "git": "a3bdb53e6270139d29a3b508e0b7b211772bf89d",
+    "bytes": 27260,
+    "sha256": "78851c8b9f2f810e2a33d053356dd747ded1c5080bb5591ff6f8b34d19a4e642"
+  },
+  "providerDispatch": {
+    "ok": true,
+    "job_id": "job_f7323ba5632e",
+    "status": "running",
+    "tool": "script_run",
+    "host": "host_d9371d7904a92eba",
+    "message": "Task started in background as job_f7323ba5632e. It will not block. When you next need its result — or when the user asks if it finished — call notifications_check to see completed jobs, then notifications_get(job_id=\"job_f7323ba5632e\") for the full output. IMPORTANT: this is event-driven, NOT a polling loop — check when the user asks or when you actually need the result, never repeatedly in a loop (each check is a full turn and there is no sleep between checks, so looping just burns turns for nothing). If you want to be pinged the moment it finishes, relaunch with notify_telegram.",
+    "poll_hint": "notifications_check"
+  },
+  "entry": {
+    "schema": "hanlin-installer-two-fresh-entry.v1",
+    "UTC": "2026-12-13T11:54:31.340810+00:00",
+    "uid": 999,
+    "rootDev": 2049,
+    "rootInode": 5330502,
+    "phaseAndLockAbsent": true,
+    "freshNamespacesEmpty": true,
+    "MemAvailableBytes": 11453628416,
+    "freeBytes": 33102229504,
+    "requiredRAMBytes": 10737418240,
+    "requiredDiskBytes": 10737418240,
+    "namedForecasts": [
+      {
+        "name": "Root original installer2 new family+controller",
+        "ramBytes": 2415919104,
+        "newBytes": 2164260864
+      },
+      {
+        "name": "Core original system crypto shared group unresolved",
+        "ramBytes": 268435456,
+        "newBytes": 2097152
+      },
+      {
+        "name": "Core separate private crypto51 new admission",
+        "ramBytes": 268435456,
+        "newBytes": 2097152
+      },
+      {
+        "name": "Nadav Docs01 return reported; conservatively retained until physical join",
+        "ramBytes": 1073741824,
+        "newBytes": 1073741824
+      },
+      {
+        "name": "Notebook historical902 unresolved",
+        "ramBytes": 268435456,
+        "newBytes": 16777216
+      },
+      {
+        "name": "Notebook privatePR16 historical unresolved",
+        "ramBytes": 268435456,
+        "newBytes": 134217728
+      },
+      {
+        "name": "Historical accounting unresolved",
+        "ramBytes": 134217728,
+        "newBytes": 1073741824
+      },
+      {
+        "name": "Yonatan manifest archive return reported; conservative retained",
+        "ramBytes": 536870912,
+        "newBytes": 134217728
+      },
+      {
+        "name": "Ordinary activity reserve",
+        "ramBytes": 536870912,
+        "newBytes": 134217728
+      }
+    ],
+    "ownPastStagesAndValidatorReturned": true,
+    "originalTestsEntered": false,
+    "genuineToolRecheck": "unchanged original bound runner rechecks exact Git and five Swift tools before invoking the original class"
+  },
+  "priorEntryRefusal": "c8b9fb6c3960a7f3b3a7edf6df5dce728a5c6238",
+  "concreteMemoryRecovery": {
+    "UTC": "2026-12-13T11:54:04.615380+00:00",
+    "memory": {
+      "MemFree": 5114044416,
+      "MemAvailable": 11512102912,
+      "Cached": 3945512960,
+      "SwapFree": 0,
+      "Shmem": 3542147072
+    },
+    "largestRSS": [
+      {
+        "pid": 1049,
+        "uid": 0,
+        "comm": "otelopscol",
+        "rssBytes": 89899008,
+        "startTicks": 1750
+      },
+      {
+        "pid": 512,
+        "uid": 999,
+        "comm": "sentinelx-cloud",
+        "rssBytes": 68976640,
+        "startTicks": 1107
+      },
+      {
+        "pid": 545,
+        "uid": 0,
+        "comm": "MainThread",
+        "rssBytes": 68161536,
+        "startTicks": 1124
+      }
+    ],
+    "observationOnly": true
+  },
+  "boundPhysical": "4d9ce8a303216fdba6c12d6313aefba776e5348d",
+  "stagePeer": "32b8b9544c0004a13aac5a4098f7c57ad19ad3ee",
+  "originalOracle": "b4d0455f34a7bf2005490de296ac34cf20f74973",
+  "limitation": "Root attributes exact API content to returned provider job. The provider does not expose an independently observed temporary script-file hash. First actual two-method execution; earlier failed resource entry invoked no tests."
+}

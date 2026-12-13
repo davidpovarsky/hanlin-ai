@@ -1,0 +1,20 @@
+{
+  "schema": "hanlin-root-installer-ast-observer-history.v1",
+  "initialProvider": {
+    "ok": false,
+    "interpreter": "python3",
+    "sudo": false,
+    "cwd": null,
+    "cleanup": true,
+    "command": [
+      "python3",
+      "/var/lib/sentinelx/uploads/.sentinelx_uploads/script_job_ca6a5dd93f8247288d74702754aa931f/shortcuts-installer-controls-and-validator-fixture-ast01.py"
+    ],
+    "output": "Traceback (most recent call last):\n  File \"/var/lib/sentinelx/uploads/.sentinelx_uploads/script_job_ca6a5dd93f8247288d74702754aa931f/shortcuts-installer-controls-and-validator-fixture-ast01.py\", line 7, in <module>\n    assert len(d)==18 and len(c)==20 and all(c[k]==v for k,v in d.items())\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nAssertionError",
+    "duration": 0.37,
+    "returncode": 1,
+    "hub_request_id": "hreq_3a4ae2fdaf1348ad"
+  },
+  "reason": "Initial Root observer incorrectly expected18 functions in the original validator runner. The original contains19; the installer adaptation preserves18, removes the validator-only app_source_inventory and reuses two already reviewed helpers, totaling20. Only the observer expectation was corrected; candidate control/source bytes and original product tests were not changed or executed by this AST check.",
+  "correctedAST": "30524994aa83c683b5d94153f314b3df19a349d7"
+}

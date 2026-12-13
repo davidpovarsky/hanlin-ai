@@ -1,0 +1,90 @@
+{
+  "schema": "hanlin-ts-phase02-root-source-review.v1",
+  "UTC": "2026-12-13T10:15:30Z",
+  "status": "ROOT_SOURCE_REVIEW_CLEAR_FRESH_ADMISSION_REQUIRED",
+  "source": "33834f3162b23f52b6a49223a6e0aa20581069dd",
+  "author": "0efeaad758ef02b958ab47537b4dd95983407413",
+  "members": [
+    {
+      "git": "af60df89404c280a818ceb418519c46e6d3bbe81",
+      "bytes": 35415,
+      "sha256": "4712586d6a8aea67ed74236b6ae278843c0dc67cf8bbf310076bed33180782a0"
+    },
+    {
+      "git": "90679a61a5a336fb739a3be39fd7194febd518f7",
+      "bytes": 16429,
+      "sha256": "55eebb454ebe21087567fd674312c98f41fdd57032487e4f8f59739cc5023cdd"
+    },
+    {
+      "git": "0f20c28d1e92fd3b440733ae51749c07afe319b8",
+      "bytes": 12801,
+      "sha256": "3b3a51295e0bbdcd6945fa537b4da9715d1aa0bb5ec733f05734de9799df6cd3"
+    },
+    {
+      "git": "ec8962930078af7e0c40b8f8e414577bbc57d414",
+      "bytes": 6389,
+      "sha256": "5a7f7f9b21c7da44ca5d60ec175c99b4aa3417b4426e64db89f913fa807dd497"
+    },
+    {
+      "git": "33834f3162b23f52b6a49223a6e0aa20581069dd",
+      "bytes": 16474,
+      "sha256": "fa64f802ce277e7493fa3e6e5f3eb745895eb166fe5d01c3664b724f09467b7a"
+    },
+    {
+      "git": "0efeaad758ef02b958ab47537b4dd95983407413",
+      "bytes": 3636,
+      "sha256": "c70b687477b9e2de9aaabc9848391dfa11084439d86e98f5926fc8310703d437"
+    }
+  ],
+  "totalBytes": 91144,
+  "groupCount": 7,
+  "forwardAllWholeHashesExact": true,
+  "reverseAllWholeHashesExact": true,
+  "helperAndCommandComparison": {
+    "sourceBefore": "996da851726568ce8b9ebb39a7753caacd6b4685",
+    "sourceAfter": "af60df89404c280a818ceb418519c46e6d3bbe81",
+    "functionsBefore": 20,
+    "preserved": [
+      "now",
+      "digest",
+      "filehash",
+      "identity",
+      "bounded_identity",
+      "create",
+      "allocated",
+      "procrows",
+      "family",
+      "reap_adopted",
+      "signal_owned",
+      "safe_config_fingerprint",
+      "capture157",
+      "source_inventory",
+      "membership_matches",
+      "temporary_state",
+      "tool_observation",
+      "capture_log",
+      "require_budget"
+    ],
+    "changed": [
+      "compiler_observation"
+    ],
+    "added": [],
+    "originalCompilerGuardSpanExact": true,
+    "guardSpanBytes": 994,
+    "tailExact": true,
+    "tailBytes": 12019,
+    "limitsExact": true,
+    "originalFourCommandsExact": true
+  },
+  "actualReadOnlyQualification": "10c79b6f7b31c2326cfa65c8c48276a6d6413115",
+  "preservedFailure": {
+    "job": "job_4947370151c5",
+    "provider": "2591ea9cdbe6bae6e554bc71d9343e10ecaf13a6",
+    "physical": "2d68525c0b1ae6a1a66a495c982861f6d10e9abc"
+  },
+  "supplement": "341abd2377ba24db04c6417a3677441cc7083595",
+  "actualPhase02": "NOT_RUN",
+  "originalFourCommands": "NOT_RUN",
+  "branchMutation": false,
+  "notes": "Independent Root review of Share-authored source. Real qualified defect correction, no same-source retry. Original assertions,4commands,180/650/720bounds,2GiBsampledfamily/fullnamespace,10GiBfloor retained; .25GiBcontroller forecast external. No original testPASS transferred."
+}

@@ -1,0 +1,87 @@
+{
+  "schema": "root.original-one-validator-exact-outcome.v1",
+  "sourceReceiving": "60507b10d2c8205d8ec32a9753d908ebc37d618b",
+  "fixture": "c40ec3862b79c61d215af7c7f2c6a3435febc7f0",
+  "actualRaw": "bd07c386e96a32bf42c3cc1dbec85113882f801c",
+  "actualRawLog": "50aa7b5497b9a27d9c8fd1f25ee2ae4e216bdb7c",
+  "providerJob": "job_be1afbc6b689",
+  "selectedOriginalMethod": "test_system_extension_targets.SystemExtensionTargetsTests.test_shared_publication_and_camera_ui_are_gated_to_standalone_miniapps",
+  "argv": [
+    "/usr/bin/python3",
+    "-B",
+    "-m",
+    "unittest",
+    "-v",
+    "test_system_extension_targets.SystemExtensionTargetsTests.test_shared_publication_and_camera_ui_are_gated_to_standalone_miniapps"
+  ],
+  "cwd": "/mnt/development/projects/worktrees/hanlin-validator-publication-one-uid999-3be487f3-01/source/Scripts/SDK/tests",
+  "result": {
+    "tests": 1,
+    "passed": 1,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0,
+    "expectedFailures": 0,
+    "unexpectedSuccesses": 0,
+    "unittestSeconds": 0.036,
+    "returncode": 0
+  },
+  "completeRawLog": "test_shared_publication_and_camera_ui_are_gated_to_standalone_miniapps (test_system_extension_targets.SystemExtensionTargetsTests.test_shared_publication_and_camera_ui_are_gated_to_standalone_miniapps) ... ok\n\n----------------------------------------------------------------------\nRan 1 test in 0.036s\n\nOK\n",
+  "rawLogMatchedWhole": true,
+  "all11OriginalInputsPreserved": true,
+  "all21SourceEntriesPreserved": true,
+  "controlsAndPythonPreserved": true,
+  "originalTenOutcome": "UNCHANGED_FAILED_9_PASS_1_ERROR",
+  "ninePreviouslyPassedMethodsReplayed": false,
+  "aggregateTenRunPASSClaim": false,
+  "nativeAppleOrConfiguredHostAcceptance": false,
+  "independentProcessReturn": {
+    "git": "b27038af39718700d2347b345fe7512d421f1f3c",
+    "bytes": 14570,
+    "sha256": "66b88224909320448db291a4dac0920ec9d47ac31427b71a891775538f927347",
+    "status": "QUALIFIED_ORIGINAL_ONE_PASS_AND_OWNED_EXECUTION_RETURN",
+    "samples": [
+      {
+        "UTC": "2026-12-13T12:57:50.722485+00:00",
+        "exactBirthMatches": [],
+        "namespaceMatches": [],
+        "processGroupMatches": [],
+        "sessionMatches": [],
+        "unresolved": []
+      },
+      {
+        "UTC": "2026-12-13T12:57:50.975283+00:00",
+        "exactBirthMatches": [],
+        "namespaceMatches": [],
+        "processGroupMatches": [],
+        "sessionMatches": [],
+        "unresolved": []
+      }
+    ],
+    "processBirths": 2,
+    "groups": 2,
+    "sessions": 2,
+    "lock": {
+      "availableWithoutCreation": true,
+      "bytes": 0,
+      "dev": 2049,
+      "gid": 1003,
+      "inode": 5333009,
+      "mode": "0o600",
+      "path": "/mnt/development/projects/worktrees/hanlin-validator-publication-one-uid999-3be487f3-01/evidence/original-one-validator-01.lock",
+      "uid": 999
+    },
+    "retainedAllocatedBytesBeforeReturn": 1249280,
+    "returnAllocatedBytes": 16384,
+    "ownFuture": {
+      "RAMBytes": 0,
+      "ownedRootGrowthBytes": 0,
+      "priorOwnedRootBytes": 16777216,
+      "priorProviderAllowanceBytes": 16777216,
+      "priorRAMBytes": 268435456,
+      "providerAllowanceBytes": 0,
+      "retainedBytesNotFreed": true
+    }
+  },
+  "actualPeer": "PENDING_SEPARATE_SOLE_REVIEW"
+}

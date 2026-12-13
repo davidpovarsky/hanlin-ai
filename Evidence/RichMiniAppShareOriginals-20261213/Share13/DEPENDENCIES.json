@@ -1,0 +1,1543 @@
+{
+  "schemaVersion": 1,
+  "status": "ORIGINAL_FIXTURE_DEPENDENCIES_SOURCE_ONLY_NOT_RUN",
+  "repository": "davidpovarsky/hanlin-ai",
+  "base": {
+    "commit": "e46f792c95dd76c03a966c54d1fa1b260ccc0b1f",
+    "tree": "7a2dffaefc515be1a75c62b66ddc1f271cdc754c",
+    "parent": "59f98710355a5c1cb395f5f1c7cdb0c2be6e97bd"
+  },
+  "donor": {
+    "commit": "48f747530cf03290b1a72fce9a4b0ecbbb940050",
+    "tree": "d5fef7333fbcc36da577350da37462635247cd85"
+  },
+  "currentPackage": {
+    "path": "Packages/HanlinPlatform/Package.swift",
+    "git": "2a948c9bea501e20cce094a6d906f3baffc2f9bd",
+    "bytes": 11187,
+    "sha256": "b9a0f78cdd43aab5af95e5fb2923fad23b6876e94c71b714e5493a394d002b82",
+    "spans": [
+      {
+        "firstLine": 5,
+        "lastLine": 10,
+        "body": "let package = Package(\n    name: \"HanlinPlatform\",\n    platforms: [\n        .macOS(.v26),\n        .iOS(\"27.0\")\n    ],\n"
+      },
+      {
+        "firstLine": 102,
+        "lastLine": 112,
+        "body": "            dependencies: [\"HanlinMiniAppCore\", \"HanlinPlatformContracts\"]\n        ),\n        .target(\n            name: \"HanlinScriptContracts\",\n            dependencies: [\"HanlinPlatformContracts\"],\n            resources: [.process(\"Resources\")]\n        ),\n        .testTarget(\n            name: \"HanlinScriptContractsTests\",\n            dependencies: [\"HanlinScriptContracts\"]\n        ),\n"
+      },
+      {
+        "firstLine": 136,
+        "lastLine": 148,
+        "body": "        .target(\n            name: \"HanlinScriptStore\",\n            dependencies: [\n                \"HanlinPlatformContracts\",\n                \"HanlinScriptContracts\",\n                \"HanlinMiniAppCore\"\n            ]\n        ),\n        .testTarget(\n            name: \"HanlinScriptStoreTests\",\n            dependencies: [\"HanlinScriptStore\", \"HanlinMiniAppCore\"]\n        ),\n        .target(\n"
+      },
+      {
+        "firstLine": 250,
+        "lastLine": 278,
+        "body": "        ),\n        .target(\n            name: \"HanlinScriptExtensions\",\n            dependencies: [\n                \"HanlinScriptWidgetOriginal\",\n                \"HanlinExtensionContracts\",\n                .product(name: \"SwiftyJSON\", package: \"SwiftyJSON\"),\n                \"HanlinPlatformContracts\",\n                \"HanlinScriptContracts\",\n                \"HanlinScriptStore\",\n                \"HanlinScriptUI\",\n                \"HanlinChatCore\"\n            ],\n            exclude: [\"ScriptWidget/Original/MIT-previous.txt\", \"ScriptWidget/Original/LICENSE.txt\", \"ScriptWidget/Original/NOTICE.txt\", \"ScriptWidget/Original/Component/Attributes/Animation/ClockHandKit-LICENSE.txt\"],\n            resources: [\n                .copy(\"Resources/support.bundle\"),\n                .copy(\"Resources/ExpoWidgets.bundle\")\n            ],\n            linkerSettings: [\n                .linkedFramework(\"JavaScriptCore\")\n            ]\n        ),\n        .testTarget(\n            name: \"HanlinScriptExtensionsTests\",\n            dependencies: [\"HanlinScriptExtensions\", \"HanlinChatCore\", \"HanlinScriptCompiler\", \"HanlinScriptStore\", \"HanlinLegacyWidgetStoreFixture\"]\n        ),\n        .target(name: \"HanlinLegacyWidgetStoreFixture\", dependencies: [\"HanlinPlatformContracts\", \"HanlinScriptUI\"],\n            path: \"Tests/Fixtures/LegacyWidgetStore\", exclude: [\"PROVENANCE.txt\"]),\n        .target(\n"
+      }
+    ]
+  },
+  "targets": [
+    {
+      "name": "HanlinScriptExtensionsTests",
+      "path": "Packages/HanlinPlatform/Tests/HanlinScriptExtensionsTests",
+      "files": 9,
+      "dependencies": [
+        "HanlinScriptExtensions",
+        "HanlinChatCore",
+        "HanlinScriptCompiler",
+        "HanlinScriptStore",
+        "HanlinLegacyWidgetStoreFixture"
+      ]
+    },
+    {
+      "name": "HanlinScriptContractsTests",
+      "path": "Packages/HanlinPlatform/Tests/HanlinScriptContractsTests",
+      "files": 1,
+      "dependencies": [
+        "HanlinScriptContracts"
+      ]
+    },
+    {
+      "name": "HanlinScriptStoreTests",
+      "path": "Packages/HanlinPlatform/Tests/HanlinScriptStoreTests",
+      "files": 1,
+      "dependencies": [
+        "HanlinScriptStore",
+        "HanlinMiniAppCore"
+      ]
+    }
+  ],
+  "originalHelperSharing": [
+    {
+      "provider": "Packages/HanlinPlatform/Tests/HanlinScriptExtensionsTests/HanlinSharedMiniAppRequestTests.swift",
+      "git": "1ba92afcb61a54582e4e8da3596f3abd1c137a7a",
+      "helper": "HanlinSharedMiniAppRequestTests.Fixture",
+      "consumers": [
+        "HanlinSharedMiniAppRequestFileTests.swift",
+        "HanlinSharedMiniAppIngressTests.swift",
+        "HanlinPreparedRequestStorageBudgetTests.swift"
+      ],
+      "behavior": "Fresh UUID temporary root; explicit HanlinScriptExtensionStore(root:); original installed publication/program fixture; remove() retained. It is not a duplicate app store or executable framework."
+    },
+    {
+      "provider": "HanlinGetInvocationResultTests.swift / HanlinInvocationQueueTests.swift / HanlinInvocationOutcomeTests.swift",
+      "behavior": "Each file retains its existing UUID temporary-root helpers and defer cleanup. Store-backed result/cancellation tests pass the explicit temporary store. Existing async signal actors, deadlines and sleep values are unchanged."
+    },
+    {
+      "provider": "HanlinNativeSnippetConfirmationTests.swift / HanlinRichPresentationStateTests.swift",
+      "behavior": "Original own temporary stores, published fixture descriptors and original executor/state APIs; no app-host injection or mounted UIKit driver added."
+    }
+  ],
+  "original28PrerequisiteMap": {
+    "git": "533d50388b7441324a8e92febb463c756c925044",
+    "source": "3c869f72cbf76f23eeb1dd0c7351f8beef74107f",
+    "peer": "feb677fa47e9aeb394a5d4fd76223738c579051a",
+    "bodyAlreadyQualified": true,
+    "rows": [
+      {
+        "path": "Packages/HanlinPlatform/Sources/HanlinScriptContracts/HanlinOpenUIPresentationMetadata.swift",
+        "git": "e3ed79b8794c1de9e2e9b299f04d9a1181327bd5",
+        "bytes": 4572,
+        "sha256": "592ce6d2ac86fdd17f6d5667963c0b2e403414e52081bffb9e809b776162be11",
+        "behavior": "Add original widget/OpenUI discriminator and original profile/result-state metadata."
+      },
+      {
+        "path": "Packages/HanlinPlatform/Sources/HanlinScriptExtensions/HanlinPreparedRequestStorageBudget.swift",
+        "git": "2863ec07469cb73410dcc35424df8123d3a66ad8",
+        "bytes": 1255,
+        "sha256": "a2fbadb5dc23ff1840a7ebe54d698e2c0e760963d20945d5e09752421b33f2e7",
+        "behavior": "Reuse original appIntent byte policy and canonical object count."
+      },
+      {
+        "path": "Packages/HanlinPlatform/Sources/HanlinScriptExtensions/HanlinSharedMiniAppRequest.swift",
+        "git": "dea86bedee01f811356a73cc16855089f135e9e0",
+        "bytes": 8857,
+        "sha256": "35e9dcd11372970ca54ef2a67c7440596ac834cdb1b3ff6e0e7b10453a56e753",
+        "behavior": "Add original versioned request; invocationID is command.id; current installed identity/generation/artifact and explicit confirmation."
+      },
+      {
+        "path": "Packages/HanlinPlatform/Sources/HanlinScriptExtensions/HanlinSharedMiniAppIngress.swift",
+        "git": "38b03ba11e66e93fbac7b9d6f1b6312fb3c3d399",
+        "bytes": 6490,
+        "sha256": "1f55096bcbf048a5741be3464c1887931ebbcc72c92f699f0059fa656fcea337",
+        "behavior": "Classify only exact committed batch; ordinary data never initializes execution store; reject malformed or multiple request files."
+      },
+      {
+        "path": "Packages/HanlinPlatform/Sources/HanlinScriptExtensions/HanlinSharedMiniAppRequestFile.swift",
+        "git": "950a58155bf5b27716a54f1ba8d540f21a8f229e",
+        "bytes": 1760,
+        "sha256": "4f0cfd63d673ceaf85e24e6c8b8dddeadff4fcd0f045d35fe654dee0b2b9aeb0",
+        "behavior": "Use original store materializePreparedRequestArtifact and storage budget, original filename/type."
+      },
+      {
+        "path": "Packages/HanlinPlatform/Sources/HanlinScriptExtensions/HanlinInvocationResultFile.swift",
+        "git": "96ff0d2f6f71c7d251f8a94ccf2a6f9ee765793e",
+        "bytes": 3619,
+        "sha256": "1b3e58a2a1612eb9f0bdbd39bc2182b99225419a5ca93c0057f3c8678d66a97a",
+        "behavior": "Use exact UUID receipt; preserve native bytes and lossless JSON/null; no latest/read-ACK/replay."
+      },
+      {
+        "path": "Packages/HanlinPlatform/Sources/HanlinScriptExtensions/HanlinGetInvocationResultIntent.swift",
+        "git": "f40e47bd73f7f87cb0085b8f5efabe9ff91dc9f8",
+        "bytes": 1498,
+        "sha256": "a9608d0b5e21f2049f471ac0a25e7c8fb928ec6ec38fb919f0f2caf4b740696d",
+        "behavior": "Add original background Get MiniApp Result; actual Apple Shortcuts availability remains unqualified."
+      },
+      {
+        "path": "Packages/HanlinPlatform/Sources/HanlinScriptExtensions/HanlinRichPresentation.swift",
+        "git": "895f80c02a8bb24abce5f4cdfe12c9baceb8e0c8",
+        "bytes": 6479,
+        "sha256": "387351a7448edc20cb5becdd149dfb7e7c3ac269d0241233fea0cbc782603366",
+        "behavior": "Add original content descriptor, action schema binding, prepared rich state and output-validation contract."
+      },
+      {
+        "path": "Packages/HanlinPlatform/Sources/HanlinScriptExtensions/HanlinNativePresentation.swift",
+        "git": "b0ad267814890d693e43e531c5f2859bf1e34b5e",
+        "bytes": 40618,
+        "sha256": "339db3530139c87bea2b6cecece718418e57cee2e9eccb56225d0249f7feb7d8",
+        "behavior": "Reuse original .share kind, explicit output/null, requiresConfirmation, revision, prepareRich/stageRich/validateRich and terminal confirm/cancel with original compatibility."
+      },
+      {
+        "path": "Packages/HanlinPlatform/Sources/HanlinScriptExtensions/HanlinPreparedWidget.swift",
+        "git": "1f425879b377f498d87b0a003beb76a20df2176c",
+        "bytes": 22385,
+        "sha256": "2f5d6bb254f929c68f762120332ac8b6980b62192b21a16b438ba3f13586a777",
+        "behavior": "Add original optional presentationRevision property, defaulted initializer argument and assignment only."
+      },
+      {
+        "path": "Packages/HanlinPlatform/Sources/HanlinScriptExtensions/HanlinScriptExtensionContracts.swift",
+        "git": "2b2de911a9885fa425a789a51a4f224c0c44eb9c",
+        "bytes": 31860,
+        "sha256": "a3e52795996881112c2936773d1880581e091d4591a5d560a5b61d3e19e18bb2",
+        "behavior": "Add original optional richPresentation field/default/init assignment only."
+      },
+      {
+        "path": "Packages/HanlinPlatform/Sources/HanlinScriptExtensions/HanlinScriptExtensionStore.swift",
+        "git": "49de70dad6ea7f76c096a690abfedca1fc48aca2",
+        "bytes": 71534,
+        "sha256": "274faf160f86410a5c321eb5e26e32f849d84653671ea66698a52916b9aa280d",
+        "behavior": "Reuse original bounded artifact read/materialization/reservation methods; do not add another store or catalogue."
+      },
+      {
+        "path": "Packages/HanlinPlatform/Sources/HanlinScriptExtensions/HanlinInvocationExecutor.swift",
+        "git": "979bc9fde3703a9813044b83195caf1ddfc08496",
+        "bytes": 6528,
+        "sha256": "038a8321814cb3924c18ec61304d5e32e3ff6e0dd8e19f0e5fb0a10e4f8a2aaf",
+        "behavior": "Reuse original pre-cancellation checks and recording Result rather than success-only handler value; durable success and cancellation-write failure remain factual outcomes."
+      },
+      {
+        "path": "Packages/HanlinPlatform/Sources/HanlinScriptExtensions/HanlinWidgetHostAction.swift",
+        "git": "19ee4c67491ff3be061f85b551306473b06a786f",
+        "bytes": 15077,
+        "sha256": "be6dc05655572a282c60899858208fd49756473595de2852f274a8be3763625b",
+        "behavior": "Add original richPresentation == nil companion guard so a UI-only action is not run as an ordinary headless widget action."
+      },
+      {
+        "path": "Packages/HanlinPlatform/Sources/HanlinScriptExtensions/HanlinWidgetInstance.swift",
+        "git": "45f40300d9094190b76943fd28ca763f8b5ff96e",
+        "bytes": 17644,
+        "sha256": "48964d94564682a653ed7dd4e7189c4fc64ccccd5b1c3d760c5fa3d545f7cf8d",
+        "behavior": "Add original richPresentation presence to activePresentationIDs to preserve current rich sessions during installed-record reconciliation."
+      },
+      {
+        "path": "Packages/HanlinPlatform/Sources/HanlinScriptCompiler/HanlinScriptAnalyzer.swift",
+        "git": "9b2eaae3b1379e8235f4d008f9574e544bbd6e46",
+        "bytes": 60765,
+        "sha256": "f8aa0682f9a3deb48379c9186f4bc06689eb43b092a1e228ac506a5db7612ed6",
+        "behavior": "Reuse only original native declaration union and prepareNativePresentation routing; preserve unrelated analyzer behavior."
+      },
+      {
+        "path": "Packages/HanlinPlatform/Sources/HanlinScriptCompiler/HanlinWidgetPackagePreparation.swift",
+        "git": "21d376339d7b6ba6f142147a6804e5276b71ee08",
+        "bytes": 4903,
+        "sha256": "6637839b6451388dab90e702e67a1a5a7e8c8cecb88641f2b37e972b8f58ca12",
+        "behavior": "Reuse original widget/OpenUI preparation; installed path, source checks and original widget compiler stay."
+      },
+      {
+        "path": "Packages/HanlinPlatform/Sources/HanlinScriptStore/HanlinStoredPackageSnapshot+MiniAppRegistration.swift",
+        "git": "e5a10f8ba31219c85ecc29bfda779e665cb86884",
+        "bytes": 18734,
+        "sha256": "59c2bbe507c08be2e872fb2cd81645c7ba42f7ce15179c9513644160e8a2739e",
+        "behavior": "Reuse original actions[].inputSchema/outputSchema extraction into existing action descriptors; no new action catalogue."
+      },
+      {
+        "path": "Packages/HanlinPlatform/Sources/HanlinScriptStore/HanlinShareItemLoader.swift",
+        "git": "4e9bdea136254215526f9a95fa42cb370b259d53",
+        "bytes": 10095,
+        "sha256": "559397402995fd72c3d5eb862c3150328d738add7b6d6c96c919a63a0c2123e4",
+        "behavior": "Reuse original two-line suggestedName capture/pass-through in existing sanitized copy path; preserve ordinary/fallback cases."
+      }
+    ]
+  },
+  "newlyIncludedPrerequisites": [
+    {
+      "path": "Packages/HanlinPlatform/Sources/HanlinScriptExtensions/HanlinCancelInvocationIntent.swift",
+      "before": null,
+      "after": {
+        "git": "45d525c33b6c5c6fbf4ef60ee3016d122d331981",
+        "bytes": 2040,
+        "sha256": "11bc7d5d57bfa0ac8d6b7b234e7b6e38494f1b3afc0a03b144c65c8dd62634f3"
+      },
+      "exactDonor": true
+    },
+    {
+      "path": "Packages/HanlinPlatform/Sources/HanlinScriptExtensions/HanlinInvocationSnippet.swift",
+      "before": {
+        "git": "3d72f3c82250aabc2084a5d3d431157721a39c22",
+        "bytes": 8677,
+        "sha256": "93b2d3061d90c413c1119a711d01a07dcc095df579a0eb14aa561c95bc753b10"
+      },
+      "after": {
+        "git": "7d52f9b129327304369a2ecc20f31664e7602b68",
+        "bytes": 8988,
+        "sha256": "a78229dc9ecf332396cb7449d688fe09eddb99f57069760670d88eee1d503c2e"
+      },
+      "exactDonor": true
+    }
+  ],
+  "semanticBoundaries": {
+    "wait": "UUID syntax still precedes cancellation and host resolution. A pre-cancelled public caller stops before HanlinScriptExtensionStore(). Existing receipt loop is extracted to waitForResult(_:from:). The polling/deadline/result serialization remain original. A recorded cancelled terminal receipt becomes CancellationError; succeeded data/text/JSON and recorded deadlines retain original priority. Reading never starts/replays an invocation.",
+    "cancel": "The original intent parses one exact UUID, checks task cancellation, opens only the current host store, and requests cancellation from the original queue. Its result is the recorded status snapshot, not proof that running work has stopped. The static helper maps original missingCommand to the existing exact-result missing error. No latest/global fallback, user-store test fixture or new queue is added.",
+    "registration": "Only the four schema methods and the optional actions parameter/fallback of preparedActionSnapshot are imported. Eighteen existing tests and preparedAssistantSnapshot remain exact. The absent argument retains the existing actionIDs map. No plural-capabilities feature/tests are imported.",
+    "runtimeTarget": "The existing Package declares macOS 26 and iOS 27. The AppIntents cancellation source retains its compiler>=6.4 and OS-27 availability conditions. This is source membership, not qualified compiler or deployment acceptance.",
+    "publicIntentFixture": "The Get, legacy Wait and Cancel public-entry fixtures explicitly require that Bundle.main has no HanlinExtensionHostConfiguration key. They make an ordinary valid-ID call expecting genuine notConfigured, then self-cancel before the public perform await to verify UUID/cancellation ordering. They must not be run in a configured application/AppGroup host and do not prove a configured public perform success.",
+    "permissionFixture": "The storage-budget suite imports Darwin and uses a real 0500 directory to require a permission-denied write while preserving reservation state. Its meaningful oracle requires an ordinary non-root Apple process and the original fixture cleanup; no permission weakening or root execution is proposed.",
+    "mountedBoundary": "These Platform tests do not supply the separate mounted UIKit/WebKit Share driver, configured AppIntents host, Apple Shortcuts, physical device, Application20 or external SQC acceptance. The separately frozen UI fixtures keep their own original conditions.",
+    "historicalBoundary": "No historical ingress 28-case/Node9, hosted workflow, native or schema result is inherited by this receiving composition."
+  },
+  "tests": [
+    {
+      "path": "Packages/HanlinPlatform/Tests/HanlinScriptContractsTests/HanlinOpenUIPresentationMetadataTests.swift",
+      "beforeMethodCount": 0,
+      "afterMethodCount": 7,
+      "addedMethodNames": [
+        "originalWidgetDeclarationKeepsItsWireContract",
+        "openUIDeclarationRetainsExplicitProfileAndResult",
+        "unsupportedContentTypeDoesNotBecomeAWidget",
+        "invalidResultVariableIsRejected",
+        "ordinaryFormResultKeyIsAcceptedButNullDiscriminatorIsRejected",
+        "unpinnedProfileIsRejected",
+        "invalidUTF8AndEmptyProgramsAreRejected"
+      ],
+      "preservedMethods": [],
+      "allMethodNames": [
+        "originalWidgetDeclarationKeepsItsWireContract",
+        "openUIDeclarationRetainsExplicitProfileAndResult",
+        "unsupportedContentTypeDoesNotBecomeAWidget",
+        "invalidResultVariableIsRejected",
+        "ordinaryFormResultKeyIsAcceptedButNullDiscriminatorIsRejected",
+        "unpinnedProfileIsRejected",
+        "invalidUTF8AndEmptyProgramsAreRejected"
+      ],
+      "sourceDeclaredOnly": true
+    },
+    {
+      "path": "Packages/HanlinPlatform/Tests/HanlinScriptExtensionsTests/HanlinGetInvocationResultTests.swift",
+      "beforeMethodCount": 0,
+      "afterMethodCount": 12,
+      "addedMethodNames": [
+        "actionDeclaresBackgroundExecutionAndRetainsTheExactIdentifier",
+        "originalReceiptReturnsNativeBytesOrLosslessJSON",
+        "aSuccessfulEmptyResultIsJSONNullAndNestedBinaryIsNotSilentlyEncoded",
+        "pendingAndAcknowledgedInvocationsDoNotBecomeSuccessfulResults",
+        "terminalFailuresNeverExposeAValue",
+        "realCancellationAndSuccessfulCompletionKeepTheirOriginalOutcomes",
+        "parallelReadsUseOnlyTheirOwnUUIDWithoutReplayOrNamespaceFallback",
+        "preCancelledReaderTaskPreservesBothInvocationsAndAllowsAnExactRetry",
+        "legacyWaitPreservesARealCancelledReceiptAndTheOtherInvocation",
+        "legacyWaitKeepsSucceededValuesAfterCancellationRequestAndTheOriginalDeadline",
+        "preCancelledPublicGetPreservesUUIDValidationBeforeHostResolution",
+        "preCancelledPublicWaitStopsBeforeHostResolution"
+      ],
+      "preservedMethods": [],
+      "allMethodNames": [
+        "actionDeclaresBackgroundExecutionAndRetainsTheExactIdentifier",
+        "originalReceiptReturnsNativeBytesOrLosslessJSON",
+        "aSuccessfulEmptyResultIsJSONNullAndNestedBinaryIsNotSilentlyEncoded",
+        "pendingAndAcknowledgedInvocationsDoNotBecomeSuccessfulResults",
+        "terminalFailuresNeverExposeAValue",
+        "realCancellationAndSuccessfulCompletionKeepTheirOriginalOutcomes",
+        "parallelReadsUseOnlyTheirOwnUUIDWithoutReplayOrNamespaceFallback",
+        "preCancelledReaderTaskPreservesBothInvocationsAndAllowsAnExactRetry",
+        "legacyWaitPreservesARealCancelledReceiptAndTheOtherInvocation",
+        "legacyWaitKeepsSucceededValuesAfterCancellationRequestAndTheOriginalDeadline",
+        "preCancelledPublicGetPreservesUUIDValidationBeforeHostResolution",
+        "preCancelledPublicWaitStopsBeforeHostResolution"
+      ],
+      "sourceDeclaredOnly": true
+    },
+    {
+      "path": "Packages/HanlinPlatform/Tests/HanlinScriptExtensionsTests/HanlinInvocationOutcomeTests.swift",
+      "beforeMethodCount": 2,
+      "afterMethodCount": 3,
+      "addedMethodNames": [
+        "actualHandlerFailureAfterCancellationKeepsItsOriginalMapping"
+      ],
+      "preservedMethods": [
+        {
+          "name": "actualSuccessfulHandlerResultSurvivesCancellationRequest",
+          "beforeStartLine": 8,
+          "afterStartLine": 8,
+          "bytes": 3644,
+          "sha256": "76ba481bec156afb3ddb97571266ce7057671b0fb6dd8bd87195701065e6dbf0",
+          "wholeMethodExact": true
+        },
+        {
+          "name": "deadlineRemainsExpiredAfterTheActualHandlerDrains",
+          "beforeStartLine": 79,
+          "afterStartLine": 188,
+          "bytes": 2537,
+          "sha256": "3eb694e1c0ebc700544af427ba557811785fc92175bf1b12a5e4fd729d8c0090",
+          "wholeMethodExact": true
+        }
+      ],
+      "allMethodNames": [
+        "actualSuccessfulHandlerResultSurvivesCancellationRequest",
+        "actualHandlerFailureAfterCancellationKeepsItsOriginalMapping",
+        "deadlineRemainsExpiredAfterTheActualHandlerDrains"
+      ],
+      "sourceDeclaredOnly": true
+    },
+    {
+      "path": "Packages/HanlinPlatform/Tests/HanlinScriptExtensionsTests/HanlinInvocationQueueTests.swift",
+      "beforeMethodCount": 19,
+      "afterMethodCount": 26,
+      "addedMethodNames": [
+        "cancellationIntentRejectsMalformedIDsBeforeOpeningTheStore",
+        "cancellationIntentReportsAnExactMissingInvocationWithoutSelectingAnother",
+        "cancellationIntentReturnsTheRecordedStatusForOnlyTheSelectedStoreAndID",
+        "cancellationIntentPreservesACompletedResultDespiteAnEarlierCancellationRequest",
+        "cancellationIntentDoesNotWriteFromAnAlreadyCancelledTask",
+        "preCancelledExecutorAdmissionDoesNotMutateAndCanRetry",
+        "preCancelledPublicCancellationPreservesUUIDValidationBeforeHostResolution"
+      ],
+      "preservedMethods": [
+        {
+          "name": "busyAdmissionCanQueueAgainOnlyBeforeActionExecutionAndWithoutConsumingAnAttempt",
+          "beforeStartLine": 8,
+          "afterStartLine": 10,
+          "bytes": 1172,
+          "sha256": "29c1f89f129063af26ceeb688125a3d10e8d02784e2f96d60a0fffc78b85d5c9",
+          "wholeMethodExact": true
+        },
+        {
+          "name": "unstartedReleaseRetainsCancellationExpiryAndFencesOldLeases",
+          "beforeStartLine": 23,
+          "afterStartLine": 25,
+          "bytes": 1495,
+          "sha256": "17c8b2e27d3b3c74a74b27fae5557787a5261e254a76df818fbcaad4569584dc",
+          "wholeMethodExact": true
+        },
+        {
+          "name": "damagedItemsDoNotBlockHealthyDeliveryOrEraseTheirOriginalBytes",
+          "beforeStartLine": 41,
+          "afterStartLine": 43,
+          "bytes": 2458,
+          "sha256": "198daa66453bb127b5b13caf35c521966ed65bda3c994774aed7b18becbc3d36",
+          "wholeMethodExact": true
+        },
+        {
+          "name": "unreadableRecordsCannotBlockAdmissionAndRetainTheirOriginalBytes",
+          "beforeStartLine": 73,
+          "afterStartLine": 75,
+          "bytes": 1333,
+          "sha256": "09248faceea8c5b8d2fb7dc4c5971486ba376f350f97b4599ee024f2337f9d36",
+          "wholeMethodExact": true
+        },
+        {
+          "name": "atomicOwnedAdmissionHasOneLeaseAndPreservesExactRetriesAndConflicts",
+          "beforeStartLine": 97,
+          "afterStartLine": 99,
+          "bytes": 1788,
+          "sha256": "d6ab3bc792c840dbeed222721167843b150af5c1643dd345656cb7f55531cd54",
+          "wholeMethodExact": true
+        },
+        {
+          "name": "lostOwnedAdmissionIsDeferredAndCannotReplayAfterAProcessRestart",
+          "beforeStartLine": 127,
+          "afterStartLine": 129,
+          "bytes": 1324,
+          "sha256": "62af889e28014843acd07276321e4cbbdb7cc08339dcb323b68049d7f0206d95",
+          "wholeMethodExact": true
+        },
+        {
+          "name": "ownedExecutorKeepsForegroundDrainsOutAndReturnsTheOriginalReceiptOnRetry",
+          "beforeStartLine": 146,
+          "afterStartLine": 148,
+          "bytes": 1580,
+          "sha256": "e89d1da506a86a8f76404c9744a19ef8b47887e7a2463ea680f1e29fd2d14efd",
+          "wholeMethodExact": true
+        },
+        {
+          "name": "ownedAdmissionFailureIsTerminalWhileLegacyQueuedAdmissionRemainsRetryable",
+          "beforeStartLine": 177,
+          "afterStartLine": 179,
+          "bytes": 1422,
+          "sha256": "7f0768ecd330a0df9f671997e82b567c40a8a8a9f5a1427351dcbc5e0eb69d5d",
+          "wholeMethodExact": true
+        },
+        {
+          "name": "ownedCancellationDrainsTheActualHandlerBeforeKeepingItsTerminalReceipt",
+          "beforeStartLine": 198,
+          "afterStartLine": 200,
+          "bytes": 1324,
+          "sha256": "2e03632b22cc12181050f49e1dcfea70536de68737859f39703d736b58dcb22c",
+          "wholeMethodExact": true
+        },
+        {
+          "name": "legacyEnvelopeAndBinaryValuesRoundTripThroughTheSameQueue",
+          "beforeStartLine": 241,
+          "afterStartLine": 243,
+          "bytes": 1924,
+          "sha256": "1b875b92d27177e59daff0e501e0cc3427371f497547a215e8b70a7e8c471f13",
+          "wholeMethodExact": true
+        },
+        {
+          "name": "duplicateDeliveryNeverOverwritesACompletedReceiptOrPayload",
+          "beforeStartLine": 265,
+          "afterStartLine": 267,
+          "bytes": 856,
+          "sha256": "9e9f3d8ad34614a83e1805532314c4f6764223f5d0a012c28c3c9c27ce34a712",
+          "wholeMethodExact": true
+        },
+        {
+          "name": "concurrentClaimsAcrossStoreInstancesHaveOnlyOneOwner",
+          "beforeStartLine": 280,
+          "afterStartLine": 282,
+          "bytes": 725,
+          "sha256": "5f09c3fa0992c7e378fa6f70230132729f1362b1c829dab372b49b1e62f870f0",
+          "wholeMethodExact": true
+        },
+        {
+          "name": "interruptedNonIdempotentWorkIsDeferredWithoutReplay",
+          "beforeStartLine": 293,
+          "afterStartLine": 295,
+          "bytes": 815,
+          "sha256": "29f811ec3eaa7f5e19efd6ec2754d64bbc72db3062bc75b6cb7647622bbf1221",
+          "wholeMethodExact": true
+        },
+        {
+          "name": "registeredIdempotentRecoveryFencesOutTheOriginalOwner",
+          "beforeStartLine": 305,
+          "afterStartLine": 307,
+          "bytes": 1030,
+          "sha256": "d82c2e4679b621e218fd1c64b0e08117968ceed223f64413b1bec2fa8356005a",
+          "wholeMethodExact": true
+        },
+        {
+          "name": "expiredQueuedAndCancelledQueuedCommandsNeverStart",
+          "beforeStartLine": 320,
+          "afterStartLine": 322,
+          "bytes": 781,
+          "sha256": "b040c35e7c7f51d7d90ff90001ef29e655f6b2254b75e0741e5c279fd56b8762",
+          "wholeMethodExact": true
+        },
+        {
+          "name": "runningCancellationIsARequestUntilTheActualExecutorReturns",
+          "beforeStartLine": 332,
+          "afterStartLine": 334,
+          "bytes": 754,
+          "sha256": "0769e15b3c0214132ec7f41f979f776fdcc712a1a102afe743df3413ffa9c5f0",
+          "wholeMethodExact": true
+        },
+        {
+          "name": "malformedAndPoisonedRecordsFailWithoutReadingOutsideTheStore",
+          "beforeStartLine": 344,
+          "afterStartLine": 346,
+          "bytes": 1343,
+          "sha256": "95082e9de9e60cf98c7d6c97e55e25b9c72d34c26a8274d7a8d5657672fb1982",
+          "wholeMethodExact": true
+        },
+        {
+          "name": "twoPackagesReceiveTheirOwnDurableResultsAndFailures",
+          "beforeStartLine": 362,
+          "afterStartLine": 364,
+          "bytes": 918,
+          "sha256": "e69453881a7dfe8f881b6c036fee28b73ce70e95ed37899ee74647dde0e27230",
+          "wholeMethodExact": true
+        },
+        {
+          "name": "actualAsyncHandlerIsCancelledBeforeItsTerminalReceipt",
+          "beforeStartLine": 374,
+          "afterStartLine": 376,
+          "bytes": 897,
+          "sha256": "61a1f5f3241802d1648228049589f9035c7e2170b1dcf51a8e508cc367d209f0",
+          "wholeMethodExact": true
+        }
+      ],
+      "allMethodNames": [
+        "busyAdmissionCanQueueAgainOnlyBeforeActionExecutionAndWithoutConsumingAnAttempt",
+        "unstartedReleaseRetainsCancellationExpiryAndFencesOldLeases",
+        "damagedItemsDoNotBlockHealthyDeliveryOrEraseTheirOriginalBytes",
+        "unreadableRecordsCannotBlockAdmissionAndRetainTheirOriginalBytes",
+        "atomicOwnedAdmissionHasOneLeaseAndPreservesExactRetriesAndConflicts",
+        "lostOwnedAdmissionIsDeferredAndCannotReplayAfterAProcessRestart",
+        "ownedExecutorKeepsForegroundDrainsOutAndReturnsTheOriginalReceiptOnRetry",
+        "ownedAdmissionFailureIsTerminalWhileLegacyQueuedAdmissionRemainsRetryable",
+        "ownedCancellationDrainsTheActualHandlerBeforeKeepingItsTerminalReceipt",
+        "legacyEnvelopeAndBinaryValuesRoundTripThroughTheSameQueue",
+        "duplicateDeliveryNeverOverwritesACompletedReceiptOrPayload",
+        "concurrentClaimsAcrossStoreInstancesHaveOnlyOneOwner",
+        "interruptedNonIdempotentWorkIsDeferredWithoutReplay",
+        "registeredIdempotentRecoveryFencesOutTheOriginalOwner",
+        "expiredQueuedAndCancelledQueuedCommandsNeverStart",
+        "runningCancellationIsARequestUntilTheActualExecutorReturns",
+        "malformedAndPoisonedRecordsFailWithoutReadingOutsideTheStore",
+        "twoPackagesReceiveTheirOwnDurableResultsAndFailures",
+        "actualAsyncHandlerIsCancelledBeforeItsTerminalReceipt",
+        "cancellationIntentRejectsMalformedIDsBeforeOpeningTheStore",
+        "cancellationIntentReportsAnExactMissingInvocationWithoutSelectingAnother",
+        "cancellationIntentReturnsTheRecordedStatusForOnlyTheSelectedStoreAndID",
+        "cancellationIntentPreservesACompletedResultDespiteAnEarlierCancellationRequest",
+        "cancellationIntentDoesNotWriteFromAnAlreadyCancelledTask",
+        "preCancelledExecutorAdmissionDoesNotMutateAndCanRetry",
+        "preCancelledPublicCancellationPreservesUUIDValidationBeforeHostResolution"
+      ],
+      "sourceDeclaredOnly": true
+    },
+    {
+      "path": "Packages/HanlinPlatform/Tests/HanlinScriptExtensionsTests/HanlinNativeSnippetConfirmationTests.swift",
+      "beforeMethodCount": 0,
+      "afterMethodCount": 20,
+      "addedMethodNames": [
+        "expoOutputRoundTrip",
+        "displayedRevisionFencesCallbacks",
+        "cancellationTombstone",
+        "cancellationAfterInteraction",
+        "explicitOutputOnly",
+        "immutableSessionRequest",
+        "backwardsCompatibleEncoding",
+        "oldPersistedSessionMigration",
+        "missingRevisionCannotInvokeConfirmedAction",
+        "scriptWidgetOutput",
+        "scriptWidgetRejectsNonJSON",
+        "shareUsesOriginalSession",
+        "shareOutputAdmission",
+        "ordinaryOutputCodec",
+        "declaredSchemaKeepsRejectedDraftCorrectable",
+        "nativeSchemaChangesFenceDisplayedState",
+        "nativeSchemaOmissionRetainsLegacyDescriptor",
+        "nativeActionAuthorityMismatchCannotDropSchema",
+        "nativeActionSchemaBindingUsesTheOriginalDeclaration",
+        "nativeValidatorCancellationDoesNotCommit"
+      ],
+      "preservedMethods": [],
+      "allMethodNames": [
+        "expoOutputRoundTrip",
+        "displayedRevisionFencesCallbacks",
+        "cancellationTombstone",
+        "cancellationAfterInteraction",
+        "explicitOutputOnly",
+        "immutableSessionRequest",
+        "backwardsCompatibleEncoding",
+        "oldPersistedSessionMigration",
+        "missingRevisionCannotInvokeConfirmedAction",
+        "scriptWidgetOutput",
+        "scriptWidgetRejectsNonJSON",
+        "shareUsesOriginalSession",
+        "shareOutputAdmission",
+        "ordinaryOutputCodec",
+        "declaredSchemaKeepsRejectedDraftCorrectable",
+        "nativeSchemaChangesFenceDisplayedState",
+        "nativeSchemaOmissionRetainsLegacyDescriptor",
+        "nativeActionAuthorityMismatchCannotDropSchema",
+        "nativeActionSchemaBindingUsesTheOriginalDeclaration",
+        "nativeValidatorCancellationDoesNotCommit"
+      ],
+      "sourceDeclaredOnly": true
+    },
+    {
+      "path": "Packages/HanlinPlatform/Tests/HanlinScriptExtensionsTests/HanlinPreparedRequestStorageBudgetTests.swift",
+      "beforeMethodCount": 0,
+      "afterMethodCount": 15,
+      "addedMethodNames": [
+        "defaultsComeFromTheOriginalAppIntentAndCanonicalMapPolicies",
+        "invalidHostBudgetsAreRejected",
+        "independentStoreInstancesKeepOneChargeAndRejectNewGrowthWithoutTouchingGenericArtifacts",
+        "concurrentNewRequestsCannotBothSpendTheLastAdmission",
+        "concurrentIdenticalBytesAreMaterializedOnceAcrossStoreInstances",
+        "aVerifiedLegacyArtifactIsFreeWithoutCreatingAccountingMetadata",
+        "changingGenerationDoesNotResetTheInstalledPackageBudget",
+        "anotherInstalledPackageHasItsOwnPreparedAdmissionBudget",
+        "theCountLimitCanRejectGrowthBeforeTheByteLimit",
+        "anOversizedExpectedArtifactFailsBeforeReadingOrChangingAccounting",
+        "aPartiallyRemovedAccountingWitnessCannotResetAnExistingCharge",
+        "malformedAccountingFailsClosedEvenForVerifiedExistingBytes",
+        "aRealArtifactWriteFailureRetainsItsReservationAcrossReopenAndExactRetry",
+        "anInterruptedInitializationRequiresExplicitFutureReconciliation",
+        "directoryAccountingLeavesAreRejectedWithoutChangingRetainedRequests"
+      ],
+      "preservedMethods": [],
+      "allMethodNames": [
+        "defaultsComeFromTheOriginalAppIntentAndCanonicalMapPolicies",
+        "invalidHostBudgetsAreRejected",
+        "independentStoreInstancesKeepOneChargeAndRejectNewGrowthWithoutTouchingGenericArtifacts",
+        "concurrentNewRequestsCannotBothSpendTheLastAdmission",
+        "concurrentIdenticalBytesAreMaterializedOnceAcrossStoreInstances",
+        "aVerifiedLegacyArtifactIsFreeWithoutCreatingAccountingMetadata",
+        "changingGenerationDoesNotResetTheInstalledPackageBudget",
+        "anotherInstalledPackageHasItsOwnPreparedAdmissionBudget",
+        "theCountLimitCanRejectGrowthBeforeTheByteLimit",
+        "anOversizedExpectedArtifactFailsBeforeReadingOrChangingAccounting",
+        "aPartiallyRemovedAccountingWitnessCannotResetAnExistingCharge",
+        "malformedAccountingFailsClosedEvenForVerifiedExistingBytes",
+        "aRealArtifactWriteFailureRetainsItsReservationAcrossReopenAndExactRetry",
+        "anInterruptedInitializationRequiresExplicitFutureReconciliation",
+        "directoryAccountingLeavesAreRejectedWithoutChangingRetainedRequests"
+      ],
+      "sourceDeclaredOnly": true
+    },
+    {
+      "path": "Packages/HanlinPlatform/Tests/HanlinScriptExtensionsTests/HanlinRichPresentationStateTests.swift",
+      "beforeMethodCount": 0,
+      "afterMethodCount": 15,
+      "addedMethodNames": [
+        "draftResumesWithoutReplacingEditsAndSessionsStayIsolated",
+        "exactResultAndNullUseOriginalDurableConfirmation",
+        "staleCallbackCannotOverwriteNewerDraft",
+        "profileChangeWithoutGenerationChangeInvalidatesExistingRenderer",
+        "cancellationBeforeMountPreventsLatePreparation",
+        "cancellationAfterDraftFencesAcknowledgementAndConfirmation",
+        "resultSelectionDoesNotNormalizeUnicodeKeys",
+        "snippetCannotConsumeShareOnlyRichProgram",
+        "removedInstallationAndBinaryDraftAreRejected",
+        "unchangedDraftKeepsItsAcknowledgedRevision",
+        "declaredSchemaRequiresAValidatorBeforeTheTerminalWrite",
+        "rejectedOutputRemainsCorrectableAndTheCommittedWinnerIsDurable",
+        "schemaBindingUsesContentsInsteadOfTheClaimedHash",
+        "declaredActionAuthorityMismatchCannotRemoveItsSchema",
+        "exactActionSchemaAndGenuineLegacyPresentationRemainDistinct"
+      ],
+      "preservedMethods": [],
+      "allMethodNames": [
+        "draftResumesWithoutReplacingEditsAndSessionsStayIsolated",
+        "exactResultAndNullUseOriginalDurableConfirmation",
+        "staleCallbackCannotOverwriteNewerDraft",
+        "profileChangeWithoutGenerationChangeInvalidatesExistingRenderer",
+        "cancellationBeforeMountPreventsLatePreparation",
+        "cancellationAfterDraftFencesAcknowledgementAndConfirmation",
+        "resultSelectionDoesNotNormalizeUnicodeKeys",
+        "snippetCannotConsumeShareOnlyRichProgram",
+        "removedInstallationAndBinaryDraftAreRejected",
+        "unchangedDraftKeepsItsAcknowledgedRevision",
+        "declaredSchemaRequiresAValidatorBeforeTheTerminalWrite",
+        "rejectedOutputRemainsCorrectableAndTheCommittedWinnerIsDurable",
+        "schemaBindingUsesContentsInsteadOfTheClaimedHash",
+        "declaredActionAuthorityMismatchCannotRemoveItsSchema",
+        "exactActionSchemaAndGenuineLegacyPresentationRemainDistinct"
+      ],
+      "sourceDeclaredOnly": true
+    },
+    {
+      "path": "Packages/HanlinPlatform/Tests/HanlinScriptExtensionsTests/HanlinSharedMiniAppIngressTests.swift",
+      "beforeMethodCount": 0,
+      "afterMethodCount": 14,
+      "addedMethodNames": [
+        "aRetainedBatchCannotSelectANewerRequest",
+        "ordinaryJSONRemainsInTheInboxWithoutOpeningAnExecutionStore",
+        "anExplicitRequestFilenameCannotDowngradeToOrdinarySharing",
+        "malformedExplicitFilesFailBeforeExecutionStoreInitialization",
+        "aMalformedLiteralMarkerInTextCannotBecomeOrdinarySharing",
+        "twoMarkedRequestsAreAmbiguousEvenWhenTheUUIDMatches",
+        "anOversizedDeclaredRequestIsRejectedBeforeOpeningTheStore",
+        "aLargeOrdinaryAttachmentIsPreservedWithoutReadingItAsARequest",
+        "aModifiedOwnedFileFailsTheOriginalInboxIntegrityCheck",
+        "aSuppliedSnapshotCannotSubstituteAnotherBatchsItems",
+        "aURLItemIsNeverFetchedOrReinterpretedAsInlineRequestData",
+        "ordinaryAttachmentsAlongsideOneRequestAreRetained",
+        "aValidRequestCannotHideAMalformedMarkedCompanion",
+        "preparedProvidersKeepTheCommittedRequestAndExactResultIdentity"
+      ],
+      "preservedMethods": [],
+      "allMethodNames": [
+        "aRetainedBatchCannotSelectANewerRequest",
+        "ordinaryJSONRemainsInTheInboxWithoutOpeningAnExecutionStore",
+        "anExplicitRequestFilenameCannotDowngradeToOrdinarySharing",
+        "malformedExplicitFilesFailBeforeExecutionStoreInitialization",
+        "aMalformedLiteralMarkerInTextCannotBecomeOrdinarySharing",
+        "twoMarkedRequestsAreAmbiguousEvenWhenTheUUIDMatches",
+        "anOversizedDeclaredRequestIsRejectedBeforeOpeningTheStore",
+        "aLargeOrdinaryAttachmentIsPreservedWithoutReadingItAsARequest",
+        "aModifiedOwnedFileFailsTheOriginalInboxIntegrityCheck",
+        "aSuppliedSnapshotCannotSubstituteAnotherBatchsItems",
+        "aURLItemIsNeverFetchedOrReinterpretedAsInlineRequestData",
+        "ordinaryAttachmentsAlongsideOneRequestAreRetained",
+        "aValidRequestCannotHideAMalformedMarkedCompanion",
+        "preparedProvidersKeepTheCommittedRequestAndExactResultIdentity"
+      ],
+      "sourceDeclaredOnly": true
+    },
+    {
+      "path": "Packages/HanlinPlatform/Tests/HanlinScriptExtensionsTests/HanlinSharedMiniAppRequestFileTests.swift",
+      "beforeMethodCount": 0,
+      "afterMethodCount": 9,
+      "addedMethodNames": [
+        "theOriginalFileSurvivesItsIntentFileAndReopensWithTheSameWire",
+        "anAlreadyCancelledCallerDoesNotMaterializeOrQueueARequest",
+        "concurrentInvocationsWithTheSamePublicFilenameKeepSeparateBytes",
+        "repeatedMaterializationKeepsTheOriginalArtifactWithoutQueueAdmission",
+        "aCorruptedExistingRequestArtifactFailsWithoutBeingOverwritten",
+        "unavailableRequestsDoNotMaterializeNewFiles",
+        "theOriginalPayloadBudgetIsAppliedBeforeMaterializing",
+        "theOriginalRetainedInboxAcceptsTheUnchangedLegacyJSONWire",
+        "changedBytesForTheSameUUIDStillFailTheOriginalQueueIdentityCheck"
+      ],
+      "preservedMethods": [],
+      "allMethodNames": [
+        "theOriginalFileSurvivesItsIntentFileAndReopensWithTheSameWire",
+        "anAlreadyCancelledCallerDoesNotMaterializeOrQueueARequest",
+        "concurrentInvocationsWithTheSamePublicFilenameKeepSeparateBytes",
+        "repeatedMaterializationKeepsTheOriginalArtifactWithoutQueueAdmission",
+        "aCorruptedExistingRequestArtifactFailsWithoutBeingOverwritten",
+        "unavailableRequestsDoNotMaterializeNewFiles",
+        "theOriginalPayloadBudgetIsAppliedBeforeMaterializing",
+        "theOriginalRetainedInboxAcceptsTheUnchangedLegacyJSONWire",
+        "changedBytesForTheSameUUIDStillFailTheOriginalQueueIdentityCheck"
+      ],
+      "sourceDeclaredOnly": true
+    },
+    {
+      "path": "Packages/HanlinPlatform/Tests/HanlinScriptExtensionsTests/HanlinSharedMiniAppRequestTests.swift",
+      "beforeMethodCount": 0,
+      "afterMethodCount": 13,
+      "addedMethodNames": [
+        "prepareAndDecodePreserveTheInputWithoutQueueingOrRunningTheProgram",
+        "changedTextForTheSameUUIDIsRejectedByTheOriginalQueue",
+        "repeatedDeliveryOfTheSameFileKeepsTheOriginalExecutorReceipt",
+        "futureCreationIsRejectedBeforeAnyQueueAdmission",
+        "expiryAndTheOriginalMaximumLifetimeAreEnforced",
+        "theCurrentInstalledPublicationOwnsAdmission",
+        "duplicateKeysUseTheOriginalStrictParser",
+        "encodedByteBudgetIsCheckedBeforeAdmission",
+        "ordinaryJSONIsNotAMiniAppRequest",
+        "unknownSchemaDoesNotExecuteOrMigrateTheRequest",
+        "shareDeliveryCannotBecomeAnImplicitForegroundRequest",
+        "anUnboundInputPayloadCannotReachTheNativePresentation",
+        "aChangedImmutableProgramIsRejectedByTheOriginalArtifactVerifier"
+      ],
+      "preservedMethods": [],
+      "allMethodNames": [
+        "prepareAndDecodePreserveTheInputWithoutQueueingOrRunningTheProgram",
+        "changedTextForTheSameUUIDIsRejectedByTheOriginalQueue",
+        "repeatedDeliveryOfTheSameFileKeepsTheOriginalExecutorReceipt",
+        "futureCreationIsRejectedBeforeAnyQueueAdmission",
+        "expiryAndTheOriginalMaximumLifetimeAreEnforced",
+        "theCurrentInstalledPublicationOwnsAdmission",
+        "duplicateKeysUseTheOriginalStrictParser",
+        "encodedByteBudgetIsCheckedBeforeAdmission",
+        "ordinaryJSONIsNotAMiniAppRequest",
+        "unknownSchemaDoesNotExecuteOrMigrateTheRequest",
+        "shareDeliveryCannotBecomeAnImplicitForegroundRequest",
+        "anUnboundInputPayloadCannotReachTheNativePresentation",
+        "aChangedImmutableProgramIsRejectedByTheOriginalArtifactVerifier"
+      ],
+      "sourceDeclaredOnly": true
+    },
+    {
+      "path": "Packages/HanlinPlatform/Tests/HanlinScriptStoreTests/HanlinScriptMiniAppRegistrationTests.swift",
+      "beforeMethodCount": 18,
+      "afterMethodCount": 22,
+      "addedMethodNames": [
+        "preparedActionSchemasRemainExact",
+        "absentPreparedActionSchemasRetainLegacyDefaults",
+        "preparedActionSchemasPreserveDeclaredDialect",
+        "malformedPreparedActionSchemasAreRejected"
+      ],
+      "preservedMethods": [
+        {
+          "name": "storedPackageProducesValidDescriptor",
+          "beforeStartLine": 13,
+          "afterStartLine": 13,
+          "bytes": 3675,
+          "sha256": "8c7ae4320b8b9488728de982ee53f1bf107ff1256b50ff72a0bd438ba5296799",
+          "wholeMethodExact": true
+        },
+        {
+          "name": "entrypointKindBridging",
+          "beforeStartLine": 106,
+          "afterStartLine": 106,
+          "bytes": 1813,
+          "sha256": "adf90b714e97d3e6741fbbeac3bda8e2c396d9b7160aca94cbe5ceb89a694142",
+          "wholeMethodExact": true
+        },
+        {
+          "name": "scriptPackageDiscovery",
+          "beforeStartLine": 133,
+          "afterStartLine": 133,
+          "bytes": 2105,
+          "sha256": "049591849a143dc282a425db5cd7c5a295c08718be96278dab6162f130f18f7d",
+          "wholeMethodExact": true
+        },
+        {
+          "name": "nativeScriptPreservesExecutionIdentityAndExposures",
+          "beforeStartLine": 184,
+          "afterStartLine": 184,
+          "bytes": 3939,
+          "sha256": "328943e7c0365980e549497b975ffe62a0cda220f35db00b22a30cf947df0a90",
+          "wholeMethodExact": true
+        },
+        {
+          "name": "exposureOnlyPackageDoesNotFabricateApp",
+          "beforeStartLine": 277,
+          "afterStartLine": 277,
+          "bytes": 2522,
+          "sha256": "3938211816da57890963fbe75aecbe178c58c38e0ce69b0c3fb8acd5fe653a3e",
+          "wholeMethodExact": true
+        },
+        {
+          "name": "legacyForegroundScriptPackageGetsDefaultApp",
+          "beforeStartLine": 335,
+          "afterStartLine": 335,
+          "bytes": 1673,
+          "sha256": "abcbd289f2cdfcb106a1086abdf89dce887b3105a37467c4cb8fae781e7c7888",
+          "wholeMethodExact": true
+        },
+        {
+          "name": "unknownExposureRawValueSurvivesCodable",
+          "beforeStartLine": 373,
+          "afterStartLine": 373,
+          "bytes": 1891,
+          "sha256": "515f0a0f904b3aaead55a389b3b4cd4863c1020fb805e27294e8c6ca8bb74e67",
+          "wholeMethodExact": true
+        },
+        {
+          "name": "legacyDescriptorWithoutSupportedExposuresDecodes",
+          "beforeStartLine": 414,
+          "afterStartLine": 414,
+          "bytes": 1838,
+          "sha256": "138955b1c1c0ea4964f18aa5b988626cf954d7f9ded29b0e8cdca2b350534831",
+          "wholeMethodExact": true
+        },
+        {
+          "name": "legacyFormatNativeScriptPackageResolvesProperly",
+          "beforeStartLine": 451,
+          "afterStartLine": 451,
+          "bytes": 1858,
+          "sha256": "21c34690578d6966ac5babaea27d43bc7ed7a1073152b2d15656f34b8a64c652",
+          "wholeMethodExact": true
+        },
+        {
+          "name": "manifestDeclaredSupportedExposures",
+          "beforeStartLine": 497,
+          "afterStartLine": 497,
+          "bytes": 2433,
+          "sha256": "fa46721df3c4039276ccad3352580f25b7d2ce5ce5ec4bc21c80ff2c4d2baebc",
+          "wholeMethodExact": true
+        },
+        {
+          "name": "preparedActionHandlersUseInstalledEntrypointPath",
+          "beforeStartLine": 551,
+          "afterStartLine": 551,
+          "bytes": 1543,
+          "sha256": "5ab2402acac60d2aca9c8e5070034cef05483a42e96b996e590c977ce878decd",
+          "wholeMethodExact": true
+        },
+        {
+          "name": "preparedActionExportsShareCanonicalBridge",
+          "beforeStartLine": 575,
+          "afterStartLine": 575,
+          "bytes": 2080,
+          "sha256": "383340b00bd43354e112ce751f5df287f2cb6896b4cbbf575d4b46ca25eada58",
+          "wholeMethodExact": true
+        },
+        {
+          "name": "conflictingAppIntentBridgesRemainInvalid",
+          "beforeStartLine": 607,
+          "afterStartLine": 607,
+          "bytes": 1963,
+          "sha256": "cf7f187c0ef690e824dc48a5a19d75d752f7bf3b15d156fdd429fd3ffb91b8ef",
+          "wholeMethodExact": true
+        },
+        {
+          "name": "duplicateForegroundEntrypointsRemainInvalid",
+          "beforeStartLine": 638,
+          "afterStartLine": 638,
+          "bytes": 793,
+          "sha256": "7edd4f34a541a37e6bb86eafc81c160f4009be6279a664fcdb50bf6dba0eb576",
+          "wholeMethodExact": true
+        },
+        {
+          "name": "preparedActionIdentifiersPreserveCaseAndRejectMalformedValues",
+          "beforeStartLine": 653,
+          "afterStartLine": 653,
+          "bytes": 2459,
+          "sha256": "5f8387dde45d4dccddccf103d296383e59812e8fbab9e1b0f14049d6199c90a1",
+          "wholeMethodExact": true
+        },
+        {
+          "name": "preparedAssistantEntrypointsRemainDistinctInCatalog",
+          "beforeStartLine": 694,
+          "afterStartLine": 694,
+          "bytes": 1869,
+          "sha256": "6297bc6bfc531f2754a54c615ab747697d7e5b4f54d8387194577599c5a6de96",
+          "wholeMethodExact": true
+        },
+        {
+          "name": "assistantEntrypointResolutionRequiresExactHandler",
+          "beforeStartLine": 722,
+          "afterStartLine": 722,
+          "bytes": 2111,
+          "sha256": "d56b65639001bcce75e8fa6b5f2844d2febbdd0725e2579bb61739f11f781ef7",
+          "wholeMethodExact": true
+        },
+        {
+          "name": "duplicateAssistantHandlersRemainInvalid",
+          "beforeStartLine": 755,
+          "afterStartLine": 755,
+          "bytes": 526,
+          "sha256": "677c1e77de605228d70160bd60cfa25a77b2ae791184320b4ab8abf21e8cd0ac",
+          "wholeMethodExact": true
+        }
+      ],
+      "allMethodNames": [
+        "storedPackageProducesValidDescriptor",
+        "entrypointKindBridging",
+        "scriptPackageDiscovery",
+        "nativeScriptPreservesExecutionIdentityAndExposures",
+        "exposureOnlyPackageDoesNotFabricateApp",
+        "legacyForegroundScriptPackageGetsDefaultApp",
+        "unknownExposureRawValueSurvivesCodable",
+        "legacyDescriptorWithoutSupportedExposuresDecodes",
+        "legacyFormatNativeScriptPackageResolvesProperly",
+        "manifestDeclaredSupportedExposures",
+        "preparedActionHandlersUseInstalledEntrypointPath",
+        "preparedActionExportsShareCanonicalBridge",
+        "conflictingAppIntentBridgesRemainInvalid",
+        "duplicateForegroundEntrypointsRemainInvalid",
+        "preparedActionIdentifiersPreserveCaseAndRejectMalformedValues",
+        "preparedAssistantEntrypointsRemainDistinctInCatalog",
+        "assistantEntrypointResolutionRequiresExactHandler",
+        "duplicateAssistantHandlersRemainInvalid",
+        "preparedActionSchemasRemainExact",
+        "absentPreparedActionSchemasRetainLegacyDefaults",
+        "preparedActionSchemasPreserveDeclaredDialect",
+        "malformedPreparedActionSchemasAreRejected"
+      ],
+      "sourceDeclaredOnly": true
+    }
+  ],
+  "sourceReferences": [
+    {
+      "path": "Packages/HanlinPlatform/Tests/HanlinScriptContractsTests/HanlinOpenUIPresentationMetadataTests.swift",
+      "helpersAndPlatform": []
+    },
+    {
+      "path": "Packages/HanlinPlatform/Tests/HanlinScriptExtensionsTests/HanlinGetInvocationResultTests.swift",
+      "helpersAndPlatform": [
+        {
+          "line": 299,
+          "text": "        try #require(Bundle.main.object("
+        },
+        {
+          "line": 350,
+          "text": "        FileManager.default.temporaryDirectory.appendingPathComponent("
+        },
+        {
+          "line": 371,
+          "text": "        try #require(Bundle.main.object("
+        }
+      ]
+    },
+    {
+      "path": "Packages/HanlinPlatform/Tests/HanlinScriptExtensionsTests/HanlinInvocationOutcomeTests.swift",
+      "helpersAndPlatform": [
+        {
+          "line": 238,
+          "text": "        FileManager.default.temporaryDirectory.appendingPathComponent("
+        },
+        {
+          "line": 274,
+          "text": "            do { try await Task.sleep(for: .milliseconds(5)) }"
+        }
+      ]
+    },
+    {
+      "path": "Packages/HanlinPlatform/Tests/HanlinScriptExtensionsTests/HanlinInvocationQueueTests.swift",
+      "helpersAndPlatform": [
+        {
+          "line": 208,
+          "text": "                    try await Task.sleep(for: .seconds(30))"
+        },
+        {
+          "line": 230,
+          "text": "        FileManager.default.temporaryDirectory.appending(path: \"hanlin-invocations-\\(UUID().uuidString)\", directoryHint: .isDirectory)"
+        },
+        {
+          "line": 384,
+          "text": "                try await Task.sleep(for: .seconds(30))"
+        },
+        {
+          "line": 566,
+          "text": "        try #require(Bundle.main.object("
+        }
+      ]
+    },
+    {
+      "path": "Packages/HanlinPlatform/Tests/HanlinScriptExtensionsTests/HanlinNativeSnippetConfirmationTests.swift",
+      "helpersAndPlatform": [
+        {
+          "line": 11,
+          "text": "        let fixture = try Fixture()"
+        },
+        {
+          "line": 35,
+          "text": "        let fixture = try Fixture()"
+        },
+        {
+          "line": 59,
+          "text": "        let fixture = try Fixture()"
+        },
+        {
+          "line": 77,
+          "text": "        let fixture = try Fixture()"
+        },
+        {
+          "line": 92,
+          "text": "        let missing = try Fixture(output: nil)"
+        },
+        {
+          "line": 100,
+          "text": "        let null = try Fixture(output: \"null\")"
+        },
+        {
+          "line": 110,
+          "text": "        let fixture = try Fixture()"
+        },
+        {
+          "line": 127,
+          "text": "        let fixture = try Fixture(confirmed: false)"
+        },
+        {
+          "line": 155,
+          "text": "        let fixture = try Fixture(confirmed: false)"
+        },
+        {
+          "line": 173,
+          "text": "        let fixture = try Fixture()"
+        },
+        {
+          "line": 188,
+          "text": "        let fixture = try Fixture(script: #\"$presentation.setResult({label: 'שלום', selected: [true, null, 3]});\"#)"
+        },
+        {
+          "line": 199,
+          "text": "        let fixture = try Fixture(script: \"$presentation.setResult(\" + expression + \");\")"
+        },
+        {
+          "line": 206,
+          "text": "        let fixture = try Fixture(script: scriptWidget ? \"$presentation.setResult({selected: true});\" : nil, kind: .share)"
+        },
+        {
+          "line": 229,
+          "text": "        let fixture = try Fixture(kind: .share)"
+        },
+        {
+          "line": 276,
+          "text": "        let fixture = try Fixture(kind: kind, outputSchema: schema)"
+        },
+        {
+          "line": 324,
+          "text": "        let fixture = try Fixture(kind: .share, outputSchema: change == \"add\" ? nil : original)"
+        },
+        {
+          "line": 359,
+          "text": "        let fixture = try Fixture()"
+        },
+        {
+          "line": 376,
+          "text": "        let fixture = try Fixture()"
+        },
+        {
+          "line": 391,
+          "text": "        let fixture = try Fixture(outputSchema: schema)"
+        },
+        {
+          "line": 416,
+          "text": "        let fixture = try Fixture(outputSchema: schema)"
+        },
+        {
+          "line": 447,
+          "text": "    private struct Fixture {"
+        },
+        {
+          "line": 456,
+          "text": "            root = FileManager.default.temporaryDirectory.appending(path: \"hanlin-snippet-confirmation-\" + UUID().uuidString)"
+        }
+      ]
+    },
+    {
+      "path": "Packages/HanlinPlatform/Tests/HanlinScriptExtensionsTests/HanlinPreparedRequestStorageBudgetTests.swift",
+      "helpersAndPlatform": [
+        {
+          "line": 3,
+          "text": "import Darwin"
+        },
+        {
+          "line": 12,
+          "text": "    private typealias Fixture = HanlinSharedMiniAppRequestTests.Fixture"
+        },
+        {
+          "line": 34,
+          "text": "        let fixture = try Fixture()"
+        },
+        {
+          "line": 71,
+          "text": "        let fixture = try Fixture()"
+        },
+        {
+          "line": 120,
+          "text": "        let fixture = try Fixture()"
+        },
+        {
+          "line": 148,
+          "text": "        let fixture = try Fixture()"
+        },
+        {
+          "line": 163,
+          "text": "        let fixture = try Fixture()"
+        },
+        {
+          "line": 173,
+          "text": "        let second = try HanlinSharedMiniAppRequest.prepare(identity: identity, actionID: Fixture.actionID,"
+        },
+        {
+          "line": 185,
+          "text": "        let fixture = try Fixture()"
+        },
+        {
+          "line": 200,
+          "text": "            intentEntities: [.init(identity: identity, id: Fixture.actionID, displayName: \"Second installed fixture\","
+        },
+        {
+          "line": 203,
+          "text": "        let second = try HanlinSharedMiniAppRequest.prepare(identity: identity, actionID: Fixture.actionID,"
+        },
+        {
+          "line": 222,
+          "text": "        let fixture = try Fixture()"
+        },
+        {
+          "line": 239,
+          "text": "        let fixture = try Fixture()"
+        },
+        {
+          "line": 283,
+          "text": "        let fixture = try Fixture()"
+        },
+        {
+          "line": 304,
+          "text": "        let fixture = try Fixture()"
+        },
+        {
+          "line": 343,
+          "text": "        let fixture = try Fixture()"
+        },
+        {
+          "line": 349,
+          "text": "        let permissions = try #require(FileManager.default.attributesOfItem(atPath: artifactDirectory.path)[.posixPermissions])"
+        },
+        {
+          "line": 350,
+          "text": "        try FileManager.default.setAttributes([.posixPermissions: 0o500], ofItemAtPath: artifactDirectory.path)"
+        },
+        {
+          "line": 351,
+          "text": "        defer { try? FileManager.default.setAttributes([.posixPermissions: permissions], ofItemAtPath: artifactDirectory.path) }"
+        },
+        {
+          "line": 362,
+          "text": "        try FileManager.default.setAttributes([.posixPermissions: permissions], ofItemAtPath: artifactDirectory.path)"
+        },
+        {
+          "line": 384,
+          "text": "        let fixture = try Fixture()"
+        },
+        {
+          "line": 404,
+          "text": "        let fixture = try Fixture()"
+        },
+        {
+          "line": 455,
+          "text": "    private func make(_ request: HanlinSharedMiniAppRequest, _ fixture: Fixture,"
+        },
+        {
+          "line": 461,
+          "text": "    private func ledgerURL(_ fixture: Fixture) -> URL {"
+        },
+        {
+          "line": 465,
+          "text": "    private func markerURL(_ fixture: Fixture) -> URL {"
+        },
+        {
+          "line": 469,
+          "text": "    private func reference(_ request: HanlinSharedMiniAppRequest, _ fixture: Fixture) throws -> String {"
+        },
+        {
+          "line": 476,
+          "text": "    private func artifactURL(_ request: HanlinSharedMiniAppRequest, _ fixture: Fixture) throws -> URL {"
+        },
+        {
+          "line": 480,
+          "text": "    private func reservations(_ fixture: Fixture) throws -> [String: Int64] {"
+        }
+      ]
+    },
+    {
+      "path": "Packages/HanlinPlatform/Tests/HanlinScriptExtensionsTests/HanlinRichPresentationStateTests.swift",
+      "helpersAndPlatform": [
+        {
+          "line": 9,
+          "text": "        try withFixture { store, request, _ in"
+        },
+        {
+          "line": 33,
+          "text": "        try withFixture { store, request, _ in"
+        },
+        {
+          "line": 52,
+          "text": "        try withFixture { store, request, _ in"
+        },
+        {
+          "line": 68,
+          "text": "        try withFixture { store, request, descriptor in"
+        },
+        {
+          "line": 86,
+          "text": "        try withFixture { store, request, _ in"
+        },
+        {
+          "line": 96,
+          "text": "        try withFixture { store, request, _ in"
+        },
+        {
+          "line": 113,
+          "text": "        try withFixture(resultKey: \"$é\") { store, request, _ in"
+        },
+        {
+          "line": 125,
+          "text": "        try withFixture { store, request, _ in"
+        },
+        {
+          "line": 136,
+          "text": "        try withFixture { store, request, _ in"
+        },
+        {
+          "line": 159,
+          "text": "        try withFixture { store, request, _ in"
+        },
+        {
+          "line": 171,
+          "text": "        try withFixture(outputSchema: schema) { store, request, _ in"
+        },
+        {
+          "line": 187,
+          "text": "        try withFixture(outputSchema: schema) { store, request, _ in"
+        },
+        {
+          "line": 225,
+          "text": "        try withFixture(outputSchema: schema) { store, request, descriptor in"
+        },
+        {
+          "line": 256,
+          "text": "        try withFixture { _, _, descriptor in"
+        },
+        {
+          "line": 271,
+          "text": "        try withFixture(outputSchema: schema) { _, _, descriptor in"
+        },
+        {
+          "line": 296,
+          "text": "    private func withFixture(resultKey: String = \"$result\", outputSchema: HanlinJSONSchemaDocument? = nil,"
+        },
+        {
+          "line": 299,
+          "text": "        let root = FileManager.default.temporaryDirectory.appendingPathComponent(UUID().uuidString)"
+        },
+        {
+          "line": 307,
+          "text": "        let artifact = try store.storeArtifact(data: Data(#\"root = Text(\"Fixture\");\"#.utf8),"
+        }
+      ]
+    },
+    {
+      "path": "Packages/HanlinPlatform/Tests/HanlinScriptExtensionsTests/HanlinSharedMiniAppIngressTests.swift",
+      "helpersAndPlatform": [
+        {
+          "line": 14,
+          "text": "        let fixture = try Fixture()"
+        },
+        {
+          "line": 41,
+          "text": "        let fixture = try Fixture()"
+        },
+        {
+          "line": 63,
+          "text": "        let fixture = try Fixture()"
+        },
+        {
+          "line": 80,
+          "text": "        let fixture = try Fixture()"
+        },
+        {
+          "line": 96,
+          "text": "        let fixture = try Fixture()"
+        },
+        {
+          "line": 109,
+          "text": "        let fixture = try Fixture()"
+        },
+        {
+          "line": 127,
+          "text": "        let fixture = try Fixture()"
+        },
+        {
+          "line": 146,
+          "text": "        let fixture = try Fixture()"
+        },
+        {
+          "line": 161,
+          "text": "        let fixture = try Fixture()"
+        },
+        {
+          "line": 180,
+          "text": "        let fixture = try Fixture()"
+        },
+        {
+          "line": 201,
+          "text": "        let fixture = try Fixture()"
+        },
+        {
+          "line": 213,
+          "text": "        let fixture = try Fixture()"
+        },
+        {
+          "line": 234,
+          "text": "        let fixture = try Fixture()"
+        },
+        {
+          "line": 266,
+          "text": "    private struct Fixture {"
+        },
+        {
+          "line": 267,
+          "text": "        let execution: HanlinSharedMiniAppRequestTests.Fixture"
+        },
+        {
+          "line": 303,
+          "text": "    @MainActor"
+        },
+        {
+          "line": 306,
+          "text": "        let fixture = try HanlinSharedMiniAppRequestTests.Fixture(now: .now)"
+        }
+      ]
+    },
+    {
+      "path": "Packages/HanlinPlatform/Tests/HanlinScriptExtensionsTests/HanlinSharedMiniAppRequestFileTests.swift",
+      "helpersAndPlatform": [
+        {
+          "line": 11,
+          "text": "    private typealias Fixture = HanlinSharedMiniAppRequestTests.Fixture"
+        },
+        {
+          "line": 14,
+          "text": "        let fixture = try Fixture()"
+        },
+        {
+          "line": 43,
+          "text": "        let fixture = try Fixture()"
+        },
+        {
+          "line": 71,
+          "text": "        let fixture = try Fixture()"
+        },
+        {
+          "line": 110,
+          "text": "        let fixture = try Fixture()"
+        },
+        {
+          "line": 124,
+          "text": "        let fixture = try Fixture()"
+        },
+        {
+          "line": 142,
+          "text": "        let fixture = try Fixture()"
+        },
+        {
+          "line": 170,
+          "text": "        let fixture = try Fixture()"
+        },
+        {
+          "line": 188,
+          "text": "        let fixture = try Fixture()"
+        },
+        {
+          "line": 216,
+          "text": "        let fixture = try Fixture()"
+        }
+      ]
+    },
+    {
+      "path": "Packages/HanlinPlatform/Tests/HanlinScriptExtensionsTests/HanlinSharedMiniAppRequestTests.swift",
+      "helpersAndPlatform": [
+        {
+          "line": 10,
+          "text": "        let fixture = try Fixture()"
+        },
+        {
+          "line": 25,
+          "text": "        #expect(presentation.actionName == Fixture.actionID)"
+        },
+        {
+          "line": 39,
+          "text": "        let fixture = try Fixture()"
+        },
+        {
+          "line": 58,
+          "text": "        let fixture = try Fixture(now: .now)"
+        },
+        {
+          "line": 79,
+          "text": "        let fixture = try Fixture()"
+        },
+        {
+          "line": 92,
+          "text": "        let fixture = try Fixture()"
+        },
+        {
+          "line": 111,
+          "text": "        let fixture = try Fixture()"
+        },
+        {
+          "line": 138,
+          "text": "        let fixture = try Fixture()"
+        },
+        {
+          "line": 153,
+          "text": "        let fixture = try Fixture()"
+        },
+        {
+          "line": 171,
+          "text": "        let fixture = try Fixture()"
+        },
+        {
+          "line": 180,
+          "text": "        let fixture = try Fixture()"
+        },
+        {
+          "line": 192,
+          "text": "        let fixture = try Fixture()"
+        },
+        {
+          "line": 215,
+          "text": "        let fixture = try Fixture()"
+        },
+        {
+          "line": 229,
+          "text": "        let fixture = try Fixture()"
+        },
+        {
+          "line": 284,
+          "text": "    struct Fixture {"
+        },
+        {
+          "line": 294,
+          "text": "            root = FileManager.default.temporaryDirectory"
+        }
+      ]
+    },
+    {
+      "path": "Packages/HanlinPlatform/Tests/HanlinScriptStoreTests/HanlinScriptMiniAppRegistrationTests.swift",
+      "helpersAndPlatform": []
+    }
+  ],
+  "excludedExistingExact": {
+    "path": "Packages/HanlinPresentationSDK/Tests/HanlinChatUITests/OpenUIInputCommitPublicTests.swift",
+    "git": "0c8e299c305f73f7bdc36f4c0ddf8df7940def0a",
+    "unchanged": true
+  },
+  "externalPending": [
+    "Root/Main coherent receiving composition and independent source acceptance.",
+    "Existing graph and resource generation including Source-owned AppIntents projector/catalog work.",
+    "Compile and complete original discovery in the appropriately unconfigured Apple package test host.",
+    "Separate configured-host/native Share and Shortcuts/physical acceptance; no runner or resource grant is supplied here."
+  ],
+  "execution": {
+    "all": "NOT_RUN",
+    "newTestHarness": false,
+    "modifiedExistingAssertions": false,
+    "deletedTests": false,
+    "changedOriginalTimeouts": false
+  },
+  "externalSourceHandoff": {
+    "agent": "/root/shortcuts_source",
+    "source": "fe6c69f9e72c2bdf71f3767eba4c50d082427822",
+    "catalog": "9de4adaf7d5559f797c45a19eb2451c3cf2f5597",
+    "catalogParent": "93790f77fec58b55dc38edd2f2cd3624004f95c1",
+    "scope": "Original 34 projector keys including Get/Cancel/Snippet and 31 missing exact donor catalog entries; three existing entries retained.",
+    "qualification": "Pointer-only sibling handoff; not independently re-reviewed by this packet. Generated outputs/execution remain pending."
+  }
+}

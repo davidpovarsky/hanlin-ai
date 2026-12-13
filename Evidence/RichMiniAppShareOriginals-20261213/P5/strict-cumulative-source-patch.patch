@@ -1,0 +1,384 @@
+diff --git a/Packages/HanlinAppExtensionsSDK/Sources/HanlinTranslationUI/HanlinNativePresentationView.swift b/Packages/HanlinAppExtensionsSDK/Sources/HanlinTranslationUI/HanlinNativePresentationView.swift
+index f227999eebc3f0df3c407e9135e5c5bb0d412f86..5268b11aafe0a886cf05a8254dbe2d32505f8cac 100644
+--- a/Packages/HanlinAppExtensionsSDK/Sources/HanlinTranslationUI/HanlinNativePresentationView.swift
++++ b/Packages/HanlinAppExtensionsSDK/Sources/HanlinTranslationUI/HanlinNativePresentationView.swift
+@@ -54,21 +54,42 @@
+     public let request: HanlinNativePresentationRequest
+     public let store: HanlinScriptExtensionStore
+     public let storage: HanlinNativePresentationStorage
+     public let onEffect: (HanlinNativePresentationEffect) -> Void
++    /// Called after the original executor acknowledges the persisted revision.
++    public let onExecution: (HanlinNativePresentationExecution) -> Void
++    /// Clear any prior confirmation candidate when true; only onExecution
++    /// supplies a new acknowledged candidate. Failures do not publish one.
++    public let onLoadingChanged: (Bool) -> Void
+     @State private var prepared: HanlinPreparedWidget?
+     @State private var isLoading = false
+     @State private var executingRequest: HanlinNativePresentationRequest?
+     @State private var executionID: UUID?
++    @State private var lifetimeID: UUID?
++    @State private var actionTask: Task<Void, Never>?
+     @State private var error: String?
+ 
++    /// Preserves the original trailing-closure API for all existing surfaces.
+     public init(request: HanlinNativePresentationRequest, store: HanlinScriptExtensionStore,
+                 storage: HanlinNativePresentationStorage = .shared,
+                 onEffect: @escaping (HanlinNativePresentationEffect) -> Void = { _ in }) {
++        self.init(request: request, store: store, storage: storage,
++                  onExecution: { _ in }, onLoadingChanged: { _ in }, onEffect: onEffect)
++    }
++
++    /// Hosts that commit results must explicitly observe both acknowledgement
++    /// and loading transitions; optional closures would change legacy binding.
++    public init(request: HanlinNativePresentationRequest, store: HanlinScriptExtensionStore,
++                storage: HanlinNativePresentationStorage = .shared,
++                onExecution: @escaping (HanlinNativePresentationExecution) -> Void,
++                onLoadingChanged: @escaping (Bool) -> Void,
++                onEffect: @escaping (HanlinNativePresentationEffect) -> Void = { _ in }) {
+         self.request = request
+         self.store = store
+         self.storage = storage
+         self.onEffect = onEffect
++        self.onExecution = onExecution
++        self.onLoadingChanged = onLoadingChanged
+     }
+ 
+     public var body: some View {
+         VStack(alignment: .leading, spacing: 12) {
+@@ -77,35 +98,66 @@
+             }
+             if let error {
+                 Text(error).foregroundStyle(.red)
+                     .accessibilityIdentifier("hanlin.nativePresentation.error")
+-                Button("Try again") { Task { await execute() } }
++                Button("Try again") { startAction() }
+                     .disabled(isLoading)
+             }
+             if let prepared {
+                 HanlinNativePresentationView(prepared: prepared) { command, role, label in
+                     if let desired = command.desiredValue {
+                         return AnyView(Toggle(isOn: Binding(get: { !desired }, set: { value in
+                             var update = command
+                             update.desiredValue = value
+-                            Task { await execute(update) }
++                            startAction(update)
+                         })) { label }
+                         .disabled(isLoading)
+                         .accessibilityIdentifier("hanlin.nativePresentation.action." + command.actionID))
+                     }
+                     return AnyView(Button(role: role) {
+-                        Task { await execute(command) }
++                        startAction(command)
+                     } label: { label }
+                     .disabled(isLoading)
+                     .accessibilityIdentifier("hanlin.nativePresentation.action." + command.actionID))
+                 }
+                 .accessibilityIdentifier("hanlin.nativePresentation.content")
+             }
+         }
+-        .task(id: request) { await execute() }
++        .task(id: request) {
++            guard !Task.isCancelled else { return }
++            retireExecution()
++            let currentLifetime = UUID()
++            lifetimeID = currentLifetime
++            defer {
++                if Task.isCancelled, lifetimeID == currentLifetime {
++                    retireExecution()
++                }
++            }
++            await execute(in: currentLifetime)
++        }
++        .onDisappear { retireExecution() }
+     }
+ 
+-    @MainActor private func execute(_ command: HanlinWidgetActionCommand? = nil) async {
++    @MainActor private func startAction(_ command: HanlinWidgetActionCommand? = nil) {
++        guard let currentLifetime = lifetimeID, !isLoading else { return }
++        actionTask?.cancel()
++        actionTask = Task { await execute(command, in: currentLifetime) }
++    }
++
++    @MainActor private func retireExecution() {
++        // Invalidate publication before requesting cancellation: original work
++        // may finish after the view has disappeared or its request was replaced.
++        lifetimeID = nil
++        executionID = nil
++        executingRequest = nil
++        isLoading = false
++        actionTask?.cancel()
++        actionTask = nil
++    }
++
++    @MainActor private func execute(_ command: HanlinWidgetActionCommand? = nil,
++                                    in currentLifetime: UUID) async {
++        guard !Task.isCancelled, lifetimeID == currentLifetime else { return }
+         let currentRequest = request
+         // A new .task(id:) must replace an in-flight older request. Blocking it
+         // on a shared loading flag otherwise drops the user's new input.
+         guard !isLoading || executingRequest != currentRequest else { return }
+@@ -115,14 +167,19 @@
+         isLoading = true
+         error = nil
+         if command == nil { prepared = nil }
+         defer {
+-            if executionID == currentExecution {
++            if lifetimeID == currentLifetime, executionID == currentExecution {
+                 executionID = nil
+                 executingRequest = nil
+                 isLoading = false
++                actionTask = nil
++                onLoadingChanged(false)
+             }
+         }
++        onLoadingChanged(true)
++        guard !Task.isCancelled, lifetimeID == currentLifetime,
++              executionID == currentExecution else { return }
+         let currentStore = store
+         let currentStorage = storage
+         let worker = Task.detached(priority: .userInitiated) {
+             try Task.checkCancellation()
+@@ -134,15 +191,19 @@
+             } onCancel: {
+                 worker.cancel()
+             }
+             try Task.checkCancellation()
+-            guard executionID == currentExecution else { return }
++            guard lifetimeID == currentLifetime, executionID == currentExecution else { return }
+             prepared = result.prepared
++            onExecution(result)
++            guard !Task.isCancelled, lifetimeID == currentLifetime,
++                  executionID == currentExecution else { return }
+             onEffect(result.effect)
+         } catch is CancellationError {
+             return
+         } catch {
+-            guard !Task.isCancelled, executionID == currentExecution else { return }
++            guard !Task.isCancelled, lifetimeID == currentLifetime,
++                  executionID == currentExecution else { return }
+             self.error = error.localizedDescription
+         }
+     }
+ }
+diff --git a/Packages/HanlinPresentationSDK/Sources/HanlinRichUI/OpenUICommitScope.swift b/Packages/HanlinPresentationSDK/Sources/HanlinRichUI/OpenUICommitScope.swift
+index ba19272562fb3dae04da22b1c27b40eabe28ce22..17754de0fb00194f7a9bb0aa9c8f3d81184dc64c 100644
+--- a/Packages/HanlinPresentationSDK/Sources/HanlinRichUI/OpenUICommitScope.swift
++++ b/Packages/HanlinPresentationSDK/Sources/HanlinRichUI/OpenUICommitScope.swift
+@@ -6,8 +6,9 @@
+ 
+ package enum OpenUICommitError: Error, LocalizedError {
+     case notReady, closed, replaced, changedDuringCommit, actionInProgress, alreadyCommitting, timedOut
+     case invalidState(String)
++    case formValidationFailed, formValidationUnavailable
+     package var errorDescription: String? {
+         switch self {
+         case .notReady: String(localized: HanlinLocalization.resource("The content is still loading. Your edits have been kept. Try saving again.", table: "RichDocumentLocalizable"))
+         case .closed: String(localized: HanlinLocalization.resource("The content was closed before its edits could be saved.", table: "RichDocumentLocalizable"))
+@@ -16,8 +17,10 @@
+         case .actionInProgress: String(localized: HanlinLocalization.resource("An action is still running. Wait for it to finish before saving.", table: "RichDocumentLocalizable"))
+         case .alreadyCommitting: String(localized: HanlinLocalization.resource("The content is already being saved.", table: "RichDocumentLocalizable"))
+         case .timedOut: String(localized: HanlinLocalization.resource("The content did not confirm its edits. Your draft is still open. Try saving again.", table: "RichDocumentLocalizable"))
+         case .invalidState(let reason): reason
++        case .formValidationFailed: String(localized: HanlinLocalization.resource("Check the highlighted form fields and try again.", table: "RichDocumentLocalizable"))
++        case .formValidationUnavailable: String(localized: HanlinLocalization.resource("Form validation is unavailable for this content. Your edits have been kept.", table: "RichDocumentLocalizable"))
+         }
+     }
+ }
+ 
+@@ -37,9 +40,9 @@
+     var hasPendingInput: Bool { get }
+     var hostActionCount: Int { get }
+     var isReadyForCommit: Bool { get }
+     var commitReadinessError: String? { get }
+-    func commitPendingInput(until deadline: ContinuousClock.Instant) async throws
++    func commitPendingInput(until deadline: ContinuousClock.Instant, validatingFormRules: Bool) async throws
+     func discardPendingInput()
+ }
+ 
+ /// Transport coordination for the original mounted interpreters. It never
+@@ -87,13 +90,24 @@
+     /// A failure leaves the original state and pending input available to the host;
+     /// it does not authorize persistence, discard, reload or action replay.
+     public func commitPendingChanges(for parts: [MessageRichPart],
+         validating validate: @escaping @MainActor () throws -> Void) async throws {
++        try await commitPendingChanges(for: parts, validatingFormRules: false, validating: validate)
++    }
++
++    /// Optionally validates every named Form in the original native interpreter
++    /// after its input ACK and before the host confirms a result. The ACK may
++    /// already have persisted the host's editable draft.
++    /// This does not submit a Form action. Invalid fields remain editable; an
++    /// unsupported renderer or missing validation reply cannot authorize Done.
++    /// Existing ACK-only callers keep using the overload above.
++    public func commitPendingChanges(for parts: [MessageRichPart], validatingFormRules: Bool,
++        validating validate: @escaping @MainActor () throws -> Void) async throws {
+         let expected = Set(parts.compactMap { part -> OpenUICommitPart? in
+             guard case .openUI = part.payload else { return nil }
+             return .init(identity: part.identity, partID: part.id)
+         })
+-        try await commitPendingChanges(expectedParts: expected, validating: validate)
++        try await commitPendingChanges(expectedParts: expected, validatingFormRules: validatingFormRules, validating: validate)
+     }
+ 
+     package var registeredParts: Set<OpenUICommitPart> {
+         Set(entries.values.compactMap { $0.participant?.commitPart })
+@@ -136,8 +150,9 @@
+     /// for their readiness events, then freeze membership and generations. The
+     /// same deadline bounds registration, loading and every acknowledgement.
+     package func commitPendingChanges(expectedParts: Set<OpenUICommitPart> = [],
+         until deadline: ContinuousClock.Instant = ContinuousClock().now.advanced(by: .seconds(15)),
++        validatingFormRules: Bool = false,
+         validating validate: @escaping @MainActor () throws -> Void = {}) async throws {
+         guard !isCommitting else { throw OpenUICommitError.alreadyCommitting }
+         guard detachedPendingParts.isEmpty, !hasUnscopedDetachedInput else { throw OpenUICommitError.closed }
+         // In particular, do not wait on the JS action whose perform callback is
+@@ -153,9 +168,9 @@
+             try Task.checkCancellation()
+             guard ContinuousClock().now < deadline else { throw OpenUICommitError.timedOut }
+             try validate()
+             try validateSnapshot(snapshot)
+-            try await participant.commitPendingInput(until: deadline)
++            try await participant.commitPendingInput(until: deadline, validatingFormRules: validatingFormRules)
+             guard ContinuousClock().now < deadline else { throw OpenUICommitError.timedOut }
+         }
+         try Task.checkCancellation()
+         try validate()
+diff --git a/Packages/HanlinPresentationSDK/Sources/HanlinRichUI/OpenUIBlock.swift b/Packages/HanlinPresentationSDK/Sources/HanlinRichUI/OpenUIBlock.swift
+index d4c551c964cb3b9e39148e8e7dcd8079eb3186c3..dd89a6cbcd13d39db949aafa7238ac68173ae1af 100644
+--- a/Packages/HanlinPresentationSDK/Sources/HanlinRichUI/OpenUIBlock.swift
++++ b/Packages/HanlinPresentationSDK/Sources/HanlinRichUI/OpenUIBlock.swift
+@@ -384,9 +384,9 @@
+             }
+         }
+     }
+ 
+-    func commitPendingInput(until deadline: ContinuousClock.Instant) async throws {
++    func commitPendingInput(until deadline: ContinuousClock.Instant, validatingFormRules: Bool = false) async throws {
+         guard isReadyForCommit else { throw OpenUICommitError.notReady }
+         guard ContinuousClock().now < deadline else { throw OpenUICommitError.timedOut }
+         guard hostActionCount == 0 else { throw OpenUICommitError.actionInProgress }
+         let generation = nativeInput.generation
+@@ -400,18 +400,25 @@
+                     catch { return }
+                     self?.finishCommit(id, .failure(OpenUICommitError.timedOut))
+                 }
+                 commits[id] = .init(continuation: continuation, timeout: timeout)
+-                invoke("return await window.hanlinOpenUI.commit(generation, editSequence)",
+-                    arguments: ["generation": generation, "editSequence": sequence]) { [weak self] result in
++                invoke("return await window.hanlinOpenUI.commit(generation, editSequence, validatingFormRules)",
++                    arguments: ["generation": generation, "editSequence": sequence,
++                                "validatingFormRules": validatingFormRules]) { [weak self] result in
+                         guard let self else { return }
+                         do {
+                             let value = try result.get() as? [String: Any]
+                             guard nativeInput.generation == generation,
+                                   value?["generation"] as? Int == generation else { throw OpenUICommitError.replaced }
+                             guard value?["editSequence"] as? Int == sequence,
+                                   nativeInput.latestEditSequence == sequence,
+                                   nativeInput.acknowledgedEditSequence >= sequence else { throw OpenUICommitError.changedDuringCommit }
++                            if validatingFormRules {
++                                guard let valid = value?["formsValid"] as? Bool else { throw OpenUICommitError.formValidationUnavailable }
++                                guard valid else { throw OpenUICommitError.formValidationFailed }
++                            }
++                            // A rule rejection belongs to this commit completion,
++                            // not invoke's transport error/readiness state.
+                             finishCommit(id, .success(()))
+                         } catch { finishCommit(id, .failure(error)) }
+                     }
+             }
+diff --git a/Scripts/OpenUI/bridge.jsx b/Scripts/OpenUI/bridge.jsx
+index ec63e8bd231c29917d634bcea7e1bdab7dceedf8..f490e691c3aaecb99766ef8957b1bb367206290f 100644
+--- a/Scripts/OpenUI/bridge.jsx
++++ b/Scripts/OpenUI/bridge.jsx
+@@ -171,28 +171,39 @@
+   action(id, generation) {
+     const channel = nativeChannel;
+     if (channel?.generation === generation) native?.act(id).catch(error => reportNative(channel, error));
+   },
+-  async commit(generation, editSequence) {
++  async commit(generation, editSequence, validateForms = false) {
+     if (!current || current.generation !== generation) throw new Error('Presentation replaced');
++    // null explicitly means this renderer cannot validate native Form rules.
++    // Ordinary ACK-only callers retain their original reply and behavior.
++    let formsValid = null;
+     if (current.target === 'swiftui') {
+       const channel = nativeChannel;
+       if (!native || !channel || channel.generation !== generation) throw new Error('Presentation replaced');
+       if (channel.editSequence !== editSequence) throw new Error('Native input changed during commit');
+       // The reply resolves only after the native state store and the document's
+       // synchronous onChange have accepted the full original-interpreter value.
++      const acknowledgedState = validateForms ? JSON.stringify(encodeState(native.lastState)) : null;
+       await channel.state(native.lastState, true);
+       if (nativeChannel !== channel) throw new Error('Presentation replaced');
+       if (channel.editSequence !== editSequence) throw new Error('Native input changed during commit');
++      if (validateForms) {
++        // Local Set/Reset or host updates can change state without a native edit
++        // sequence. Rules must describe the same state that crossed this ACK.
++        if (JSON.stringify(encodeState(native.lastState)) !== acknowledgedState) throw new Error('Form state changed during commit');
++        formsValid = native.validateFormRules();
++        if (JSON.stringify(encodeState(native.lastState)) !== acknowledgedState) throw new Error('Form state changed during commit');
++      }
+     } else {
+       // An explicit external save boundary is a supported React integration
+       // point. Blur uses the original component's editing behavior; no action
+       // button, canonical mutation or second table implementation is invoked.
+       flushSync(() => document.activeElement?.blur());
+       await reactStateAcknowledgement;
+     }
+     if (!current || current.generation !== generation) throw new Error('Presentation replaced');
+-    return { generation, editSequence };
++    return validateForms ? { generation, editSequence, formsValid } : { generation, editSequence };
+   },
+   dispose() { native?.dispose(); native = undefined; nativeChannel = undefined; reactChannel = undefined; current = undefined; mounted?.unmount(); },
+ };
+ new ResizeObserver(() => {
+diff --git a/Scripts/OpenUI/native-runtime.mjs b/Scripts/OpenUI/native-runtime.mjs
+index 497ff42b64697df81dfe033f6e3aa5048963d39a..66916518e37b95adb62c3cd920f42a2f8195eee8 100644
+--- a/Scripts/OpenUI/native-runtime.mjs
++++ b/Scripts/OpenUI/native-runtime.mjs
+@@ -207,8 +207,26 @@
+       this.schedule();
+     }
+   }
+ 
++  // The explicit host Done boundary and the original primary Form button use
++  // the same field frontier and lang-core validators. This only updates the
++  // existing field errors and schedules their normal projection. It does not
++  // render to refresh fields, change values or invoke actions.
++  // Without a form name, validate every named Form in this mounted part.
++  validateFormRules(formName) {
++    if (this.disposed || this.stream) return null;
++    let valid = true;
++    for (const [fieldID, field] of this.fields) {
++      if (!field.formName || (formName !== undefined && field.formName !== formName) || !field.rules?.length) continue;
++      const error = validate(validationValue(field, field.value, true), field.rules);
++      if (error) { this.errors.set(fieldID, error); valid = false; }
++      else this.errors.delete(fieldID);
++    }
++    this.schedule();
++    return valid;
++  }
++
+   // Classify the complete plan produced by the original evaluator before its
+   // first step. A mixed Set/OpenUrl or Set/Run plan must not partly mutate state.
+   permitsAction(action) {
+     if (!this.localPreview) return true;
+@@ -240,17 +258,9 @@
+     const needsValidation = !action?.steps || action.steps.some(step =>
+       step.type === 'continue_conversation' || step.type === 'custom_action' ||
+       (step.type === 'run' && step.refType === 'mutation'));
+     if (formName && entry.primaryButton && needsValidation) {
+-      let valid = true;
+-      for (const [fieldID, field] of this.fields) {
+-        if (field.formName !== formName || !field.rules?.length) continue;
+-        const error = validate(validationValue(field, field.value, true), field.rules);
+-        if (error) { this.errors.set(fieldID, error); valid = false; }
+-        else this.errors.delete(fieldID);
+-      }
+-      this.schedule();
+-      if (!valid) return;
++      if (!this.validateFormRules(formName)) return;
+     }
+     const formPayload = () => {
+       const form = formName ? this.store.get(formName) : undefined;
+       return form && typeof form === 'object' && !Array.isArray(form)

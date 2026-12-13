@@ -1,0 +1,111 @@
+{
+  "schema": "ORIGINAL_PROJECT_ACTUAL_COMPLETE_DIFF_V1",
+  "preimage": {
+    "git": "72382449951b894235b33df3b2c301bdce6b76ee",
+    "bytes": 292514,
+    "sha256": "e22e20829ef59cadba47422906ea1ae23cda2e08a44f859d9cee5caca6c2c83b"
+  },
+  "postimage": {
+    "role": "project",
+    "git": "f8b85a27b995bd8aebd2560f95725a25cd4195bc",
+    "bytes": 292726,
+    "sha256": "9df8ddf4419df71b8eef31e29fa399b907324c025cfdb5c8ec6791187c9687d8"
+  },
+  "groups": [
+    {
+      "label": "MiniApps Share framework productRef",
+      "before": "\t\tAC1A2FD9C72C61B8DF6EAB53 = {\n\t\t\t\"isa\" = \"PBXBuildFile\";\n\t\t\t\"productRef\" = \"AC1900000000000000000041\";\n\t\t};\n",
+      "after": "\t\tAC1A2FD9C72C61B8DF6EAB53 = {\n\t\t\t\"isa\" = \"PBXBuildFile\";\n\t\t\t\"productRef\" = \"AC1FFA1F42462B3BE19E1A6A\";\n\t\t};\n",
+      "beforeBytes": 109,
+      "afterBytes": 109,
+      "beforeSHA256": "626518d3d73d6013af2c38a638927a05b0d0b4309520b97b5738a5014371b52a",
+      "afterSHA256": "1c6fb983980e45efff1b68477f3a00c95050019a61ed6ee841005417319d4fd8"
+    },
+    {
+      "label": "Original source-ownership exception for existing Lifetime source",
+      "before": "\t\t\t\t\"Downstream/SDK/HanlinConversationController.swift\" ,\n\t\t\t\t\"Downstream/SDK/HanlinConversationMessageSnapshot.swift\" ,\n",
+      "after": "\t\t\t\t\"Downstream/SDK/HanlinConversationController.swift\" ,\n\t\t\t\t\"Downstream/SDK/HanlinConversationLifetime.swift\" ,\n\t\t\t\t\"Downstream/SDK/HanlinConversationMessageSnapshot.swift\" ,\n",
+      "beforeBytes": 121,
+      "afterBytes": 177,
+      "beforeSHA256": "55dfb70e35b97c80ed1b33f9888f2000fd3d129ad851add82aeb22a2f6448802",
+      "afterSHA256": "3f72d81a3ebe549e0b734224e1a815cf92344d8f1ce1aa4b9fb90f8b2345e69b"
+    },
+    {
+      "label": "Original sorted membership normalization",
+      "before": "\t\t\t\t\"Downstream/ScriptingPlatform/HanlinScriptingPlatform.swift\" ,\n\t\t\t\t\"Downstream/ScriptingPlatform/HanlinScriptingPlatform+PackageBundles.swift\" ,\n\t\t\t\t\"Downstream/ScriptingPlatform/HanlinScriptingPlatform+SystemOperations.swift\" ,\n",
+      "after": "\t\t\t\t\"Downstream/ScriptingPlatform/HanlinScriptingPlatform+PackageBundles.swift\" ,\n\t\t\t\t\"Downstream/ScriptingPlatform/HanlinScriptingPlatform+SystemOperations.swift\" ,\n\t\t\t\t\"Downstream/ScriptingPlatform/HanlinScriptingPlatform.swift\" ,\n",
+      "beforeBytes": 233,
+      "afterBytes": 233,
+      "beforeSHA256": "74f946759c8896829ebca8d5c2ab43ea53980ee2ae7e671dde6aa79de7badacd",
+      "afterSHA256": "89c7b1221bf72f063904456ab5aa780c23845919e9368c2befd4de43accd2639"
+    },
+    {
+      "label": "MiniApps Share target productRef",
+      "before": "\t\tAC1AF61019ACF70564084A0F = {\n\t\t\t\"isa\" = \"PBXNativeTarget\";\n\t\t\t\"buildConfigurationList\" = \"AC1A4D123140D10459C4E4F5\";\n\t\t\t\"buildPhases\" = (\n\t\t\t\t\"AC1AD39393ABE95B7DB8DF84\",\n\t\t\t\t\"AC1AFBECDAA5DDD290C91415\",\n\t\t\t\t\"AC1AA629E1EFA5211DD3FE6A\",\n\t\t\t);\n\t\t\t\"buildRules\" = (\n\t\t\t);\n\t\t\t\"dependencies\" = (\n\t\t\t);\n\t\t\t\"fileSystemSynchronizedGroups\" = (\n\t\t\t\t\"AC1AEC849494086A29AC7660\",\n\t\t\t);\n\t\t\t\"name\" = \"HanlinMiniAppsShare\";\n\t\t\t\"packageProductDependencies\" = (\n\t\t\t\t\"C10000000000000000000019\",\n\t\t\t\t\"AC1900000000000000000041\",\n\t\t\t\t\"AC1900000000000000000040\",\n\t\t\t);\n\t\t\t\"productName\" = \"HanlinMiniAppsShare\";\n\t\t\t\"productReference\" = \"AC1A7440D7F7BFC2A59D0385\";\n\t\t\t\"productType\" = \"com.apple.product-type.app-extension\";\n\t\t};\n",
+      "after": "\t\tAC1AF61019ACF70564084A0F = {\n\t\t\t\"isa\" = \"PBXNativeTarget\";\n\t\t\t\"buildConfigurationList\" = \"AC1A4D123140D10459C4E4F5\";\n\t\t\t\"buildPhases\" = (\n\t\t\t\t\"AC1AD39393ABE95B7DB8DF84\",\n\t\t\t\t\"AC1AFBECDAA5DDD290C91415\",\n\t\t\t\t\"AC1AA629E1EFA5211DD3FE6A\",\n\t\t\t);\n\t\t\t\"buildRules\" = (\n\t\t\t);\n\t\t\t\"dependencies\" = (\n\t\t\t);\n\t\t\t\"fileSystemSynchronizedGroups\" = (\n\t\t\t\t\"AC1AEC849494086A29AC7660\",\n\t\t\t);\n\t\t\t\"name\" = \"HanlinMiniAppsShare\";\n\t\t\t\"packageProductDependencies\" = (\n\t\t\t\t\"C10000000000000000000019\",\n\t\t\t\t\"AC1FFA1F42462B3BE19E1A6A\",\n\t\t\t\t\"AC1900000000000000000040\",\n\t\t\t);\n\t\t\t\"productName\" = \"HanlinMiniAppsShare\";\n\t\t\t\"productReference\" = \"AC1A7440D7F7BFC2A59D0385\";\n\t\t\t\"productType\" = \"com.apple.product-type.app-extension\";\n\t\t};\n",
+      "beforeBytes": 703,
+      "afterBytes": 703,
+      "beforeSHA256": "682f9703feab5ca60e1e4357532a3229e29d0bc946f6f611614c10bbb228b1a3",
+      "afterSHA256": "c46fb361ffb3128c290dd2e5b09c0681980f01770582cfe164cca1541a2ab66f"
+    },
+    {
+      "label": "Original local-package MiniAppShareUI product object",
+      "before": "/* End XCSwiftPackageProductDependency section */\n",
+      "after": "\t\tAC1FFA1F42462B3BE19E1A6A = {\n\t\t\tisa = XCSwiftPackageProductDependency;\n\t\t\tpackage = AC1900000000000000000001;\n\t\t\tproductName = HanlinMiniAppShareUI;\n\t\t};\n/* End XCSwiftPackageProductDependency section */\n",
+      "beforeBytes": 50,
+      "afterBytes": 206,
+      "beforeSHA256": "7bc383dc17550ef9614259a02e970cc026c6db0b5502df5d41c28efb7a71393a",
+      "afterSHA256": "42bda51ccc93a9e047d78c7625ecebdba3e6c3d72f253bb05db4da83384adc47"
+    }
+  ],
+  "forwardWholeExact": true,
+  "reverseWholeExact": true,
+  "strictPatch": {
+    "hunks": 5,
+    "added": 9,
+    "removed": 3,
+    "wholeForwardExact": true,
+    "wholeReverseExact": true
+  },
+  "objects": {
+    "added": [
+      "AC1FFA1F42462B3BE19E1A6A"
+    ],
+    "modified": [
+      "AC1A2FD9C72C61B8DF6EAB53",
+      "A10000000000000000000030",
+      "AC1AF61019ACF70564084A0F"
+    ],
+    "deleted": [],
+    "oldCount": 732,
+    "newCount": 733,
+    "unchangedOldObjects": 729
+  },
+  "membershipException": {
+    "oldCount": 862,
+    "actualCount": 863,
+    "newEntries": [
+      "Downstream/SDK/HanlinConversationLifetime.swift"
+    ],
+    "removed": [],
+    "originalProducerSortedUnionExact": true,
+    "currentObservedSourceMembers": 775,
+    "existingReorderWindows": [
+      {
+        "oldIndex": 627,
+        "before": [
+          "Downstream/ScriptingPlatform/HanlinScriptingPlatform.swift",
+          "Downstream/ScriptingPlatform/HanlinScriptingPlatform+PackageBundles.swift",
+          "Downstream/ScriptingPlatform/HanlinScriptingPlatform+SystemOperations.swift"
+        ],
+        "after": [
+          "Downstream/ScriptingPlatform/HanlinScriptingPlatform+PackageBundles.swift",
+          "Downstream/ScriptingPlatform/HanlinScriptingPlatform+SystemOperations.swift",
+          "Downstream/ScriptingPlatform/HanlinScriptingPlatform.swift"
+        ]
+      }
+    ],
+    "allOldEntriesPreserved": true
+  },
+  "sourceOfActualResult": "Root original update_project.py and --check; no producer execution or postimage authoring by reviewer."
+}

@@ -1,0 +1,128 @@
+{
+  "schema": "hanlin-one-validator-controls-author-readback.v1",
+  "status": "COMPLETE_SOURCE_OBJECT_READBACK_NO_HOST_OR_TEST",
+  "repository": "davidpovarsky/hanlin-ai",
+  "authorLane": "/root/miniapps_share",
+  "sourceReceipt": {
+    "git": "d2e9905a02eb8dfabbb9b4e58f830f4b410103f6",
+    "bytes": 37740,
+    "sha256": "f391ad07bbbd8e7c0483f4fb13a696a18b7ce196f995a8f7a0fc25678ef10e56"
+  },
+  "members": [
+    {
+      "role": "inputs",
+      "git": "4527b47002ff11fe080b2e4c148ca8ca8d5f14dd",
+      "bytes": 16043,
+      "sha256": "2cc909790de98a6e788fe53fddcad2ed5d1c8977b7f87c59fa689d07fd3d5c83",
+      "fullWholeBodyReadback": true
+    },
+    {
+      "role": "currentJoin",
+      "git": "7aa699b2484b3c432a5c51504bcccfc746a6454f",
+      "bytes": 129696,
+      "sha256": "a901a66e96c2cf0d3703b5ea354f0fa7a3dae40df793e4d971cc5c6096ce59c3",
+      "fullWholeBodyReadback": true
+    },
+    {
+      "role": "stager",
+      "git": "b0830f520bebd58993e73361d16907ad522b9cb5",
+      "bytes": 74321,
+      "sha256": "61d966b9055ab87caad7ad1d88fde1e30d18652da7ed54dc248d91c2994ee6a1",
+      "fullWholeBodyReadback": true
+    },
+    {
+      "role": "runner",
+      "git": "96299c853ce0fa7391c60c960a0f72fd4559832e",
+      "bytes": 24926,
+      "sha256": "89cc29e6d562525f07012371d756fbf316565a0e8204e20c656c72490d6c82f1",
+      "fullWholeBodyReadback": true
+    },
+    {
+      "role": "inverse",
+      "git": "68a0be427829c4f13678b57bd4606240da7ce960",
+      "bytes": 162471,
+      "sha256": "95f35b3ac64b615785a37163ed55a447f95686c35dcd5a833227d31c96424472",
+      "fullWholeBodyReadback": true
+    },
+    {
+      "role": "patch",
+      "git": "c138a5b7e0ff5f0815c64981ada8299f12d3eca5",
+      "bytes": 132708,
+      "sha256": "d0195e563c113fe818958217811df3325c133265ea984cb3a1c27cb3f7503db4",
+      "fullWholeBodyReadback": true
+    },
+    {
+      "role": "functionMap",
+      "git": "1aa83495432cd831de291012ee3ad92a73266c70",
+      "bytes": 23251,
+      "sha256": "acaaa9b30dbdb50a351bc72f346b62d5f7cbf139af90ecf4e77a4b8fc102b4dd",
+      "fullWholeBodyReadback": true
+    },
+    {
+      "role": "readme",
+      "git": "767a3e0bb069be6c37935d20cd48d9232985cb39",
+      "bytes": 9450,
+      "sha256": "99a1ec5b8556594ef5c14012b4afb0629d05da8d24326f0345d5ace97423bbb2",
+      "fullWholeBodyReadback": true
+    },
+    {
+      "role": "source",
+      "git": "d2e9905a02eb8dfabbb9b4e58f830f4b410103f6",
+      "bytes": 37740,
+      "sha256": "f391ad07bbbd8e7c0483f4fb13a696a18b7ce196f995a8f7a0fc25678ef10e56",
+      "fullWholeBodyReadback": true
+    }
+  ],
+  "counts": {
+    "payloadObjects": 9,
+    "payloadBytes": 610606,
+    "authorSelfExcludedFromPayloadSum": true
+  },
+  "orderedMembershipVector": {
+    "serialization": "JSON.stringify([{role,git,bytes,sha256},...]) + LF; listed order; UTF-8",
+    "bytes": 1427,
+    "sha256": "c7ef62a1afd355132bff98b42ff3da7eabdc97e4b019b6445adb470ed4b36419"
+  },
+  "checks": {
+    "allFetchedWholeBodyMatchesCreatedBody": true,
+    "allGitObjectIDsRecomputed": true,
+    "allSHA256Recomputed": true,
+    "allUTF8ByteCountsRecomputed": true,
+    "stagerEmbeddedInputsAndRunnerExact": true,
+    "completeForwardReverseGroups": 26,
+    "strictHunks": 17,
+    "current605ElevenPathModeMembership": true,
+    "nineRetainedSourcePhysicalTupleBindingsExact": true,
+    "currentPublisherInverseAndProtectedIntervalJoins": true,
+    "noSourceOrTestAssertionWeakening": true
+  },
+  "operative": {
+    "inputs": "4527b47002ff11fe080b2e4c148ca8ca8d5f14dd",
+    "currentReceivingJoin": "7aa699b2484b3c432a5c51504bcccfc746a6454f",
+    "stager": "b0830f520bebd58993e73361d16907ad522b9cb5",
+    "inertRunner": "96299c853ce0fa7391c60c960a0f72fd4559832e",
+    "README": "767a3e0bb069be6c37935d20cd48d9232985cb39"
+  },
+  "actualBoundary": {
+    "syntax": "NOT_RUN",
+    "materialization": "NOT_RUN",
+    "selectedMethod": "NOT_RUN",
+    "physicalAdmission": null,
+    "newRootIdentity": null,
+    "materializationGit": null,
+    "runnerBindings": [
+      null,
+      null,
+      null
+    ],
+    "hostCalls": 0,
+    "treeCommitRefMutations": 0,
+    "originalTenOutcome": "FAILED_9_PASS_1_ERROR_RETAINED",
+    "newAggregateTenPassClaim": false,
+    "MainSQCAdoption": false
+  },
+  "peer": {
+    "lane": "/root/presentation_sdk",
+    "status": "OPERATIVE_AND_MECHANICAL_CLEAR_REPORTED; FINAL_DURABLE_MEMBERSHIP_REVIEW_PENDING"
+  }
+}

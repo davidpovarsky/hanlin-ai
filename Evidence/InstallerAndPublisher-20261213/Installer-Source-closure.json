@@ -1,0 +1,222 @@
+{
+  "schema": "APPINTENTS_INSTALL_ORIGINAL_TWO_TESTS_SEVEN_FILE_CLOSURE_V1",
+  "repository": "davidpovarsky/hanlin-ai",
+  "baseCommit": "860264fc9331cd5cad4a6b785cb6c3d53f3d1dbc",
+  "baseTree": "4cbd8683b8e8731693ca6e50e2a6e3f60f4f6ad0",
+  "computedSourceOnlyTree": "eeafc8459b7d59d3b2490b29cd7ce6b11fb39948",
+  "actualSourceProposalCommit": null,
+  "candidate": {
+    "files": [
+      {
+        "path": "Scripts/SDK/install.py",
+        "mode": "100644",
+        "role": "selected installer",
+        "git": "591fc538e3718f4d13a7976aee41b5e5f20c2b44",
+        "bytes": 28245,
+        "sha256": "3b9a0fb22b96842b15a41e1dfae0caf1a3d3e6a944ce725112cf574945b8e6c7",
+        "bodyQualified": true
+      },
+      {
+        "path": "Scripts/SDK/tests/test_app_intents_install.py",
+        "mode": "100644",
+        "role": "only selected AppIntents test class",
+        "git": "f768d453f4260ea36d813ab8ea3ff425549fc6e0",
+        "bytes": 7715,
+        "sha256": "46a602cc2dbac4bcb9a8d4fe0c265c3472f0024a518884dd8b30d60ef9c6bf8b",
+        "bodyQualified": true
+      },
+      {
+        "path": "Scripts/SDK/tests/test_install.py",
+        "mode": "100644",
+        "role": "existing real-Git setup/helpers; its14 methods not selected",
+        "git": "0ed534a534762aa3e216d42d69dd50b3b5f5ada6",
+        "bytes": 22628,
+        "sha256": "53a5880957da16c41ed37129aa3661c6b0cd1ddd3d12e5986e740a380f3a0cc1",
+        "bodyQualified": true
+      },
+      {
+        "path": "Scripts/SDK/generate_app_intents_resources.py",
+        "mode": "100644",
+        "role": "unchanged current160-key producer",
+        "git": "3ee32a5a6f2fea36fe310db8f439da0916ea29fa",
+        "bytes": 10559,
+        "sha256": "ce9286ea625ccc654396d697a847cca76adedaee2024170f583faedaa80a31c6",
+        "bodyQualified": true
+      },
+      {
+        "path": "Scripts/SDK/native_artifacts.py",
+        "mode": "100644",
+        "role": "original import and managed_source_outputs early empty-receipt branch; no native handler execution",
+        "git": "1452ae391816d1b35fe20818816bf3df87889cb6",
+        "bytes": 57346,
+        "sha256": "08b6e367c2deb42c460656c478af66283e375b18b9fd6d50a44a027e239c3fb2",
+        "bodyQualified": true
+      },
+      {
+        "path": "AI_HLY/Downstream/SystemIntegrations/ChavrusaSystemIntegrations.swift",
+        "mode": "100644",
+        "role": "genuine original provider data copied into temporary canonical fixture",
+        "git": "65456fe83ed004674507fda5387635e9cdd264d9",
+        "bytes": 5565,
+        "sha256": "814e75f97254f27e0b1d0b5f16d39e8a09a5b642dbd83b5fbbe6ff8978e995f0",
+        "bodyQualified": true
+      },
+      {
+        "path": "AI_HLY/AI_HLY.swift",
+        "mode": "100644",
+        "role": "genuine original host input/output preimage copied into temporary canonical fixture",
+        "git": "60534af2366820d04daed2da519f5817274a570d",
+        "bytes": 2548,
+        "sha256": "322b51aeded35c63b248a8e981eb18a47d66dff4c6ddc65ff1a8519f18866365",
+        "bodyQualified": true
+      }
+    ],
+    "filesCount": 7,
+    "logicalBytes": 134606
+  },
+  "sameFinalFixtureBaseline": {
+    "selection": "OPTIONAL_ROOT_DECISION_NOT_QUEUED",
+    "onlyDifferentPath": "Scripts/SDK/install.py",
+    "installer": {
+      "git": "57da54ad1bf5fbb3e61d50279861a0f3c290b872",
+      "bytes": 28012,
+      "sha256": "5af797117070e63f31e8e7bca8b451d2f7e0f902e0775b31d160060cd5125301"
+    },
+    "otherSixRowsIdentical": true,
+    "logicalBytes": 134373,
+    "status": "NOT_RUN"
+  },
+  "originalTest": {
+    "argv": [
+      "/usr/bin/python3",
+      "-B",
+      "-m",
+      "unittest",
+      "-v",
+      "Scripts.SDK.tests.test_app_intents_install.AppIntentsHostResourceInstallTests"
+    ],
+    "cwd": "<Root-admitted fresh source root containing these seven exact relative paths>",
+    "className": "AppIntentsHostResourceInstallTests",
+    "methodNamesInDeclarationOrder": [
+      "test_selected_widget_and_application_table_is_installed_and_updates_from_pin",
+      "test_unselected_table_is_absent_and_stale_selected_projection_is_rejected"
+    ],
+    "methodNamesInDefaultUnittestOrder": [
+      "test_selected_widget_and_application_table_is_installed_and_updates_from_pin",
+      "test_unselected_table_is_absent_and_stale_selected_projection_is_rejected"
+    ],
+    "topLevelCases": 2,
+    "selectedProductSubtests": [
+      "HanlinWidgetUI",
+      "HanlinApplication"
+    ],
+    "originalAssertionSites": 14,
+    "newAssertionSites": 4,
+    "finalAssertionSites": 18,
+    "sharedFixtureNotInherited": true,
+    "sharedFixtureTestMethodsNotSelected": 14,
+    "moduleDiscoveryCaveat": "Selecting the whole module would also discover the imported SDKInstallTests class. Use the explicit existing AppIntentsHostResourceInstallTests class; no alternate runner or selector code is added.",
+    "genuineSwiftRequired": true,
+    "originalSwiftArgv": [
+      "swift",
+      "package",
+      "--package-path",
+      "<actual temporary installed SDK root>",
+      "dump-package"
+    ],
+    "originalSwiftTimeoutSeconds": null,
+    "timeoutMeaning": "Original install.run/subprocess calls have no timeout argument. Do not borrow the separate ten-validator fixture's120s timeout; any actual outer custody bound is a future Root-controlled operation.",
+    "SwiftFixtureToolsVersion": "6.2",
+    "originalWIDGET_GENERATORPreserved": true,
+    "fixtureManifestMeaning": "The original fixture writes its existing reduced Package.swift string and executes genuine SwiftPM to evaluate it. This is the unchanged original install fixture, not full Hanlin/native app acceptance.",
+    "checks": [
+      "Real local Git canonical fixture and sparse clone/pinned update",
+      "Real original projector generation/check on both genuine provider and host data",
+      "Exact canonical table bytes and generated-profile ownership",
+      "Exact selected input sourcePaths/bytes",
+      "Core-only unselected table/catalog/two-input absence",
+      "Original stale selected-projection RuntimeError and noninstalled receipt",
+      "Original external source-edit refusal after table deletion"
+    ]
+  },
+  "dependencyEdges": [
+    {
+      "from": "test_app_intents_install.py",
+      "to": "test_install.py",
+      "action": "Import SDKInstallTests, installer and SCRIPT; instantiate shared setup without selecting its test methods."
+    },
+    {
+      "from": "test_install.py",
+      "to": "install.py",
+      "action": "Import exact installer through importlib; real Git setup and helpers remain."
+    },
+    {
+      "from": "test_app_intents_install.py",
+      "to": "generate_app_intents_resources.py",
+      "action": "Import constants; copy unchanged producer into fixture; original subprocess generation and --check execute there."
+    },
+    {
+      "from": "test_app_intents_install.py",
+      "to": "SHORTCUT_SOURCE/HOST_SOURCE",
+      "action": "Read the two genuine current Swift source bodies once into temporary canonical fixture before original render_table."
+    },
+    {
+      "from": "install.py",
+      "to": "native_artifacts.py",
+      "action": "Import actual helper for generated-file ownership resets/checks; no native receipt exists in these selected source-only fixtures, so managed_source_outputs returns{}."
+    }
+  ],
+  "notAdditionalSourceInputs": [
+    "The actual repository generate_manifest.py body is not read by these two tests: the unchanged WIDGET_GENERATOR/GENERATOR literal creates the original fixture producer.",
+    "The current full Localizable and generated AppIntents table are not copied as acceptance substitutes: the original fixture builds its canonical translated entries from current KEYS and invokes the original projector.",
+    "Unselected SDKInstallTests methods, dynamic-boundary fixture imports, original app/native bundles and full project graph are outside the explicit two-case selection."
+  ],
+  "realFixtureWrites": {
+    "root": "New tempfile.TemporaryDirectory(prefix='hanlin-sdk-install-test-', dir=HANLIN_SDK_TEST_ROOT) per selected test.",
+    "canonicalFiles": [
+      ".gitignore",
+      "Package.swift",
+      "Scripts/SDK/generate_manifest.py",
+      "Scripts/SDK/native_artifacts.py",
+      "Sources/CanonicalCore/Value.swift",
+      "docs/agent-sdk/unified-package-manifest.json",
+      "docs/native-artifacts.json",
+      "Packages/HanlinPresentationSDK/Sources/HanlinLocalization/Resources/Localizable.xcstrings",
+      "Scripts/SDK/generate_app_intents_resources.py",
+      "Packages/HanlinWidgetSDK/Sources/HanlinScriptingWidgets/Value.swift",
+      "Packages/HanlinPresentationSDK/Sources/HanlinLocalization/Value.swift",
+      "AI_HLY/Downstream/SystemIntegrations/ChavrusaSystemIntegrations.swift",
+      "AI_HLY/AI_HLY.swift",
+      "Packages/HanlinWidgetSDK/HostResources/HanlinAppIntents.xcstrings"
+    ],
+    "hostFiles": "Original HanlinSDK.lock.json, .gitignore and real Vendor/HanlinSDK sparse checkout with generated Package/provenance/.hanlin-sdk receipts.",
+    "gitOperations": "Original local init/add/commit/clone/checkouts/sparse patterns/status/checks; no external canonical repository checkout is substituted for the fixture.",
+    "cleanup": "Existing addCleanup(self.fixture.doCleanups) and TemporaryDirectory.cleanup remain. The test owns and removes its temporary fixture; no claim that failed fixture directories survive original cleanup.",
+    "SwiftScratch": "Genuine SwiftPM may write .build and other original scratch under the temporary installed source root; owned cache/config/tmp isolation requires fresh Root qualification."
+  },
+  "environment": {
+    "Python": "Original nonoptimized Python3 with standard library; -B suppresses bytecode in source inputs.",
+    "Git": "Real Git available on PATH; original local Git operations, per-command fixture author config and normal global/config read behavior retained.",
+    "Swift": "Real tools-version6.2-compatible Swift required. Existing authorized Maya Swift6.3.3 can be freshly qualified by Root; this receipt does not grant or assert current availability.",
+    "supportedTestRootVariable": "HANLIN_SDK_TEST_ROOT must name a fresh owned existing parent; no public/shared host used.",
+    "knownSwiftEnvironmentSource": "1d862e14adbbbb5fa45ead318feb82cd3341a813",
+    "HOMEReassignment": false,
+    "toolchainCopyOrInstall": false,
+    "sourceOnlyStaticChecksNotEquivalentToTwoTestAcceptance": true
+  },
+  "fixtureOutcomePredictions": {
+    "baseline": "With same repaired fixture and old57da installer, selected sparse source lacks provider/host; an actual missing-input failure is predicted, not reproduced here.",
+    "candidate": "The exact input leaves are selected only with the existing widget owner, preserving real checks. Expected original two-test success remains a prediction until actual qualified execution."
+  },
+  "currentOutcomes": {
+    "syntax": "NOT_RUN",
+    "candidateTwo": "NOT_RUN",
+    "baselineTwo": "NOT_RUN",
+    "genuineSwiftInvocation": "NOT_RUN",
+    "native": "NOT_RUN",
+    "hostCalls": false
+  },
+  "actualAdmission": null,
+  "actualToolCustody": null,
+  "actualNamespace": null
+}

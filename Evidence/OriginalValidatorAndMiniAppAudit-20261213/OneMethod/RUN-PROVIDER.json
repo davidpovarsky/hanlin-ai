@@ -1,0 +1,48 @@
+{
+  "schema": "root.original-one-validator-provider-envelope.v1",
+  "invocation": {
+    "link_id": "link_6b037fa8537081919acb0c7a2cb11e3e",
+    "host_id": "host_d9371d7904a92eba",
+    "interpreter": "python3",
+    "sudo": false,
+    "timeout": 60,
+    "cleanup": true,
+    "filename": "one_validator_execution_01.py",
+    "background": true,
+    "notify_resend": false,
+    "notify_telegram": false
+  },
+  "submittedSource": {
+    "git": "8caf7a8716d55e902b0d516cfea8b0c882a9e7d1",
+    "bytes": 24967,
+    "sha256": "3cf44e9029629e37a0064da25efeef83197c8be61313ef642d56177fe560bfbf"
+  },
+  "provider": {
+    "ok": true,
+    "job": {
+      "id": "job_be1afbc6b689",
+      "type": "job_result",
+      "source": "script_run@host_d9371d7904a92eba",
+      "severity": "info",
+      "tool": "script_run",
+      "host": "host_d9371d7904a92eba",
+      "status": "succeeded",
+      "exit_code": 0,
+      "created_at": 1797166392.7379384,
+      "started_at": "2026-12-13T12:53:13.447604+00:00",
+      "finished_at": "2026-12-13T12:53:14.887940+00:00",
+      "duration_s": 1.44,
+      "error": null,
+      "output_truncated": false,
+      "timeout_s": 60,
+      "read": false,
+      "notified": {
+        "telegram": null,
+        "resend": null
+      },
+      "notify_spec": {},
+      "output": "{\"receiptPath\": \"/mnt/development/projects/worktrees/hanlin-validator-publication-one-uid999-3be487f3-01/evidence/original-one-validator-01.json\", \"receiptIdentity\": {\"bytes\": 27856, \"git\": \"bd07c386e96a32bf42c3cc1dbec85113882f801c\", \"sha256\": \"79996731fde4e3b0f923a86a0f3ab3bc7e593541f90110fdfeddaff4905037ca\"}, \"status\": \"ORIGINAL_ONE_COMMAND_AND_CUSTODY_COMPLETE_UNITTEST_LOG_REVIEW_PENDING\", \"commands\": [{\"label\": \"original-one\", \"returncode\": 0, \"elapsedSeconds\": 0.8255952780018561, \"log\": {\"capture\": \"COMPLETE_STABLE\", \"dev\": 2049, \"inode\": 5333010, \"uid\": 999, \"gid\": 1003, \"mode\": \"0o600\", \"mtime_ns\": \"1797166393824085182\", \"ctime_ns\": \"1797166393824085182\", \"allocatedBytes\": 4096, \"bytes\": 306, \"git\": \"50aa7b5497b9a27d9c8fd1f25ee2ae4e216bdb7c\", \"sha256\": \"140534cb3bebf42522e603b26e7b125c30f5c2ea610c9432279583ef733b78db\"}}], \"outputs\": {}, \"elapsedSeconds\": 1.2809494280008948, \"maxSampledControllerAndFamilyRSSBytes\": 49143808, \"allocatedBytesBeforeReceipt\": 1220608, \"errors\": []}"
+    }
+  },
+  "attribution": "Exact Root API-submitted bound control; independently retained physical bound file is separately qualified. No server-side ephemeral script hash is claimed."
+}

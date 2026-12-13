@@ -1,0 +1,805 @@
+{
+  "schema": "PR71_ORIGINAL_MANIFEST_PRODUCER_SOURCE_QUALIFICATION_V1",
+  "repository": "davidpovarsky/hanlin-ai",
+  "author": "/root/miniapps_share",
+  "status": "SOURCE_INPUT_CLOSURE_QUALIFIED_GENERATION_CHECK_AND_TESTS_NOT_RUN",
+  "receiving": {
+    "PR": 71,
+    "ref": "refs/heads/proposal/rich-share-original-source-20261213-3be487f3",
+    "head": "0c7e2eaef37f6e3e675a5fc0a8ae063812433885",
+    "tree": "1204ff24d1e8c0cb53932a64358f2c466e92b22b",
+    "soleParent": "b998238509685b4f93a49596b973ed67f0cdf29b",
+    "originalReceiver": "e46f792c95dd76c03a966c54d1fa1b260ccc0b1f",
+    "freshPRCommitAndScopedTreeReadbacks": true,
+    "inputPreservation": {
+      "head": "0c7e2eaef37f6e3e675a5fc0a8ae063812433885",
+      "tree": "1204ff24d1e8c0cb53932a64358f2c466e92b22b",
+      "soleParent": "b998238509685b4f93a49596b973ed67f0cdf29b",
+      "unchangedInputRootEntries": [
+        "AI_HLY",
+        "AI_HLY.xcodeproj",
+        "Package.swift",
+        "Scripts",
+        "Vendor",
+        "docs"
+      ],
+      "unchangedPackageDirectories": 24,
+      "onlyChangedPackageDirectory": {
+        "path": "HanlinWidgetSDK",
+        "mode": "040000",
+        "type": "tree",
+        "sha": "362a9f3762145844580549156402cf899827bedf",
+        "url": "https://api.github.com/repos/davidpovarsky/hanlin-ai/git/trees/362a9f3762145844580549156402cf899827bedf"
+      },
+      "currentWidgetManifest": {
+        "path": "Package.swift",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "97b9cd8dfbfa28525ed03a6970ecea1eafd7b77b",
+        "size": 1591,
+        "url": "https://api.github.com/repos/davidpovarsky/hanlin-ai/git/blobs/97b9cd8dfbfa28525ed03a6970ecea1eafd7b77b"
+      },
+      "all834ProducerInputsUnchanged": true,
+      "AppIntentsGeneratedTableIsNotManifestInput": true
+    }
+  },
+  "scope": "One next original producer: default generate_manifest.py and its unchanged --check. AppIntents and OpenUI remain Root/P-owned. Project wiring is identified as the downstream original consumer, not executed here.",
+  "producer": {
+    "path": "Scripts/SDK/generate_manifest.py",
+    "git": "64082e5c9d42031335e609381aee48f329b3671c",
+    "bytes": 27167,
+    "sha256": "9a7dd1f7f4d8ac3cb1234299a8cd02d0ca196025023bdaf542a5c88dccab3448",
+    "firstCommand": {
+      "cwd": "A future fresh Root-owned source-copy root; physical path unbound",
+      "argv": [
+        "python3",
+        "Scripts/SDK/generate_manifest.py"
+      ]
+    },
+    "unchangedCheck": {
+      "argv": [
+        "python3",
+        "Scripts/SDK/generate_manifest.py",
+        "--check"
+      ],
+      "meaning": "Re-evaluate real manifests/presence; compare whole Package.swift text and complete parsed provenance receipt."
+    },
+    "profile": "default",
+    "selectedProducts": null,
+    "excludedAlternatives": [
+      "--products",
+      "--profile application-coreai27",
+      "a text interpreter substituting for Swift dump-package"
+    ],
+    "readsGit": false,
+    "readsGitIndex": false,
+    "invokesGit": false,
+    "rootExpression": "ROOT = Path(__file__).resolve().parents[2]",
+    "relocation": "A fresh direct copy of these genuine regular files at the same relative paths supports the Python producer without .git or a Git index. The statement concerns the original explicit source reads; external SwiftPM execution remains unqualified.",
+    "auditBoundary": "The input-only copy is not a build/test checkout or a replacement authority for original Git-backed audits. The recorded e46 audit root, its full index and four actual outputs must remain unchanged.",
+    "physicalRoot": null,
+    "physicalOwner": null,
+    "physicalInputReadback": null,
+    "actualSwiftTool": null,
+    "resourceAdmission": null
+  },
+  "inputs": {
+    "rowsBlob": {
+      "git": "d01f5bf43936b611335ef43980a90b05f45c6d84",
+      "bytes": 128556,
+      "sha256": "ce6067dd5295a752ac675cb3ee64aeb1cf7c1a24deb19a7bb08d4b5d714ce2af"
+    },
+    "canonicalFormat": "Compact JSON [{path,mode,git,bytes},...] plus LF; the published body is authoritative.",
+    "files": 834,
+    "logicalBytes": 10643312,
+    "allModes": "100644",
+    "directoriesFromRows": 158,
+    "roleCounts": {
+      "directCodeConfigurationAndProject": 6,
+      "evaluatedManifests": 26,
+      "applicationSwiftPresence": 766,
+      "applicationResourcePresence": 36
+    },
+    "directFiles": [
+      {
+        "path": "Scripts/SDK/generate_manifest.py",
+        "mode": "100644",
+        "git": "64082e5c9d42031335e609381aee48f329b3671c",
+        "bytes": 27167,
+        "sha256": "9a7dd1f7f4d8ac3cb1234299a8cd02d0ca196025023bdaf542a5c88dccab3448",
+        "fullBodyFetchedAndHashed": true
+      },
+      {
+        "path": "Scripts/ProductSplit/extension_inventory.py",
+        "mode": "100644",
+        "git": "f13116eae553fe5bca6ed98bd12dbf8b6c0588d0",
+        "bytes": 4427,
+        "sha256": "020031dea84ec3e5b5f09e399807b9fc1ea594c5bc0b7053b1fcade17cf4e3b0",
+        "fullBodyFetchedAndHashed": true
+      },
+      {
+        "path": "Scripts/CI/IntegrationValidation/project_graph.py",
+        "mode": "100644",
+        "git": "08ab287e0d49e22c352cca925bc63a98bef42f73",
+        "bytes": 26057,
+        "sha256": "a80e03c068c6b54a2a53cd6ac1b6aaf5489004f2f436c83aaa726e6586ff4310",
+        "fullBodyFetchedAndHashed": true
+      },
+      {
+        "path": "Scripts/SDK/application_products.json",
+        "mode": "100644",
+        "git": "c3103d3c970222c6528cf14433d2c4570c2fd384",
+        "bytes": 4855,
+        "sha256": "4b6456ae89317c0802fe3d3768c01955b4b03cec2edf711312e17c5bbf4eeb25",
+        "fullBodyFetchedAndHashed": true
+      },
+      {
+        "path": "AI_HLY.xcodeproj/project.pbxproj",
+        "mode": "100644",
+        "git": "72382449951b894235b33df3b2c301bdce6b76ee",
+        "bytes": 292514,
+        "sha256": "e22e20829ef59cadba47422906ea1ae23cda2e08a44f859d9cee5caca6c2c83b",
+        "fullBodyFetchedAndHashed": true
+      },
+      {
+        "path": "AI_HLY.xcodeproj/project.xcworkspace/xcshareddata/swiftpm/Package.resolved",
+        "mode": "100644",
+        "git": "469feea120e1311eb05d50adc6102ad9dc915089",
+        "bytes": 11530,
+        "sha256": "f1acadd0a380a09a02a37397e03778d0008a17ce256621e81fdc8b229d7f07dd",
+        "fullBodyFetchedAndHashed": true
+      }
+    ],
+    "currentManifestBodies": [
+      {
+        "path": "Packages/HanlinAgentSDK/Package.swift",
+        "mode": "100644",
+        "git": "c4d326dea298a087184c2c636ecbdc7312546171",
+        "bytes": 3866,
+        "sha256": "cbe316fc6ebb5a8bbafdbc9933c75bf7edb30d86147214f9b72812b23dc29ca6",
+        "fullCurrentBodyReadback": true,
+        "toolsVersion": "6.2"
+      },
+      {
+        "path": "Packages/HanlinAppExtensionsSDK/Package.swift",
+        "mode": "100644",
+        "git": "5d6981e20ffb710ef2610d767dc599dd75552a07",
+        "bytes": 4990,
+        "sha256": "d2ce9ce9ca4c7c824d4e77fa5dc21a2ec78d691f25b0133a8561f15643f348bd",
+        "fullCurrentBodyReadback": true,
+        "toolsVersion": "6.2"
+      },
+      {
+        "path": "Packages/HanlinExpoNativeAPI/Package.swift",
+        "mode": "100644",
+        "git": "208c283a036b8ae6312089a7946416f78de0c5c9",
+        "bytes": 1018,
+        "sha256": "0bc33cff1bb8c3bb532926e90b718cd7655500ba4acffce125307f361dbade3c",
+        "fullCurrentBodyReadback": true,
+        "toolsVersion": "6.2"
+      },
+      {
+        "path": "Packages/HanlinExpoRuntime/Package.swift",
+        "mode": "100644",
+        "git": "1c9df26718e8430f70f337569f381da515032f49",
+        "bytes": 10403,
+        "sha256": "b9613156b0b047e2afede71761043e1ccfe661f557fc232abc8bc207cca40490",
+        "fullCurrentBodyReadback": true,
+        "toolsVersion": "6.2"
+      },
+      {
+        "path": "Packages/HanlinExpoWidgetSubset/Package.swift",
+        "mode": "100644",
+        "git": "05204c9073a8055af74e591fc1ecfa59f3e822af",
+        "bytes": 381,
+        "sha256": "ed50b8b4f6ee4532ff3ed2af82d7994c7718e958387495280f9a939218323a41",
+        "fullCurrentBodyReadback": true,
+        "toolsVersion": "6.2"
+      },
+      {
+        "path": "Packages/HanlinExternalBridge/Package.swift",
+        "mode": "100644",
+        "git": "d512c70bac2bf8f442dc1914155af3cada763b8a",
+        "bytes": 1364,
+        "sha256": "077e203d5d653c73dea2a9208f68672480afb7f4dae341fabce5e38405f0df67",
+        "fullCurrentBodyReadback": true,
+        "toolsVersion": "6.2"
+      },
+      {
+        "path": "Packages/HanlinMiniAppsBridge/Package.swift",
+        "mode": "100644",
+        "git": "927b2801029268b21f42b663452ee4a9f6f2876b",
+        "bytes": 711,
+        "sha256": "579cdb6febf974d7f463aee0cd6592cdf0cfd5a4c8e53840009ff170e52b6e2e",
+        "fullCurrentBodyReadback": true,
+        "toolsVersion": "6.2"
+      },
+      {
+        "path": "Packages/HanlinNativeScriptRuntime/Package.swift",
+        "mode": "100644",
+        "git": "7f20d5e4b9d025814ccc4ba7b6bad3559a154335",
+        "bytes": 1217,
+        "sha256": "1b4a504c4388225368ce26f74525bc25d236ea605f270339cfe040a3f080ccf7",
+        "fullCurrentBodyReadback": true,
+        "toolsVersion": "6.2"
+      },
+      {
+        "path": "Packages/HanlinParityMiniApp/Package.swift",
+        "mode": "100644",
+        "git": "f386bbb65ce30d87148590515b3f089b9b72480c",
+        "bytes": 865,
+        "sha256": "66025f0b1fb7db7db9b8a24426319b651858f3454295780ee807edd335cec90b",
+        "fullCurrentBodyReadback": true,
+        "toolsVersion": "6.2"
+      },
+      {
+        "path": "Packages/HanlinPlatform/Package.swift",
+        "mode": "100644",
+        "git": "2a948c9bea501e20cce094a6d906f3baffc2f9bd",
+        "bytes": 11187,
+        "sha256": "b9a0f78cdd43aab5af95e5fb2923fad23b6876e94c71b714e5493a394d002b82",
+        "fullCurrentBodyReadback": true,
+        "toolsVersion": "6.2"
+      },
+      {
+        "path": "Packages/HanlinPresentationSDK/Package.swift",
+        "mode": "100644",
+        "git": "c0e7dd3ccb68102040d047e736f75819bb253407",
+        "bytes": 6639,
+        "sha256": "0642766cf6135ed0a6f5026709bac414b085f91fd7a9a319ba5401c999956f8c",
+        "fullCurrentBodyReadback": true,
+        "toolsVersion": "6.2"
+      },
+      {
+        "path": "Packages/HanlinProductSplit/Package.swift",
+        "mode": "100644",
+        "git": "7370c6ac9985a9d742f3480ba625e1bc357114a1",
+        "bytes": 1161,
+        "sha256": "31234398119e82e9895391040f281e9c9895c2cc73f962c12f1b37489e7f5e3a",
+        "fullCurrentBodyReadback": true,
+        "toolsVersion": "6.2"
+      },
+      {
+        "path": "Packages/HanlinQuickJS/Package.swift",
+        "mode": "100644",
+        "git": "6a990d95667d48623345b71c2d264ce134cb565f",
+        "bytes": 624,
+        "sha256": "3b3e64732c71724b027fd28236f635073d02a3c208cbd9060fafaf802a47480e",
+        "fullCurrentBodyReadback": true,
+        "toolsVersion": "6.2"
+      },
+      {
+        "path": "Packages/HanlinSefariaMiniApp/Package.swift",
+        "mode": "100644",
+        "git": "a5f480efe99f6391169adc2143d37d15d02ae3ee",
+        "bytes": 794,
+        "sha256": "7ac94c46688313d32e03c2ffa3bb74c1f1dc00fc8b0b8b7322ae1286b918d50c",
+        "fullCurrentBodyReadback": true,
+        "toolsVersion": "6.2"
+      },
+      {
+        "path": "Packages/HanlinSkillFormat/Package.swift",
+        "mode": "100644",
+        "git": "3d27a293e5864b3f13cb9b4d21503433a19bf5d7",
+        "bytes": 662,
+        "sha256": "3878f654329884843943a463a901537c45f894b198a4bc9b9b9169410dc66741",
+        "fullCurrentBodyReadback": true,
+        "toolsVersion": "6.2"
+      },
+      {
+        "path": "Packages/HanlinTextStudioMiniApp/Package.swift",
+        "mode": "100644",
+        "git": "daea340da811a55e1562077f0da7be130a09b231",
+        "bytes": 812,
+        "sha256": "d2049eb9401b85c9ab1734a369b818f930db964aee7ce7bb7bf865ec21af291d",
+        "fullCurrentBodyReadback": true,
+        "toolsVersion": "6.2"
+      },
+      {
+        "path": "Packages/HanlinTorahTools/Package.swift",
+        "mode": "100644",
+        "git": "1388ecd98e8bf29d26543b1a85b8d8d60074197c",
+        "bytes": 1727,
+        "sha256": "3dbd7dc864bf80458a480742f87912385981cdd2a5136b362d7af8ca50cd113a",
+        "fullCurrentBodyReadback": true,
+        "toolsVersion": "6.2"
+      },
+      {
+        "path": "Packages/HanlinWidgetSDK/Package.swift",
+        "mode": "100644",
+        "git": "97b9cd8dfbfa28525ed03a6970ecea1eafd7b77b",
+        "bytes": 1591,
+        "sha256": "e904096c9681b865223482549521137854e5da1c9a69cb0e7100760a592f1658",
+        "fullCurrentBodyReadback": true,
+        "toolsVersion": "6.2"
+      },
+      {
+        "path": "Packages/HanlinWikipediaMiniApp/Package.swift",
+        "mode": "100644",
+        "git": "4fccbd0f6bc6bd8b799f9753eaf9338246c68fe1",
+        "bytes": 806,
+        "sha256": "01b8cc014f8a5e853b644947fd6684df56b65b37feb08ef23f410fb56c902d8e",
+        "fullCurrentBodyReadback": true,
+        "toolsVersion": "6.2"
+      },
+      {
+        "path": "Packages/IOSSystemLite/Package.swift",
+        "mode": "100644",
+        "git": "892476c3903394cc69a26d7c2e088cd5757a8125",
+        "bytes": 2350,
+        "sha256": "06c6721c4b59328ba4f78997c9a8b23330357db12d3a619207dc1bac8cb76bab",
+        "fullCurrentBodyReadback": true,
+        "toolsVersion": "6.2"
+      },
+      {
+        "path": "Packages/TorahLibraryKit/Package.swift",
+        "mode": "100644",
+        "git": "87c22b244c378b1ad2583875f1e86a9ba7ad2412",
+        "bytes": 654,
+        "sha256": "4423074f870fe146b8914dc275db77aedef4cc1b6c0b856dfad844b65c3a21d6",
+        "fullCurrentBodyReadback": true,
+        "toolsVersion": "6.2"
+      },
+      {
+        "path": "AI_HLY/Downstream/RuntimeCore/Node/Package.swift",
+        "mode": "100644",
+        "git": "ec5dbc65e9628a2b34e060d76cb4359157f2f185",
+        "bytes": 882,
+        "sha256": "ec559b80d6970b3c9487a7171c752d0c9184efae1dfc0c7b2181c7a23a185e8f",
+        "fullCurrentBodyReadback": true,
+        "toolsVersion": "6.2"
+      },
+      {
+        "path": "Packages/HanlinExpoNativeAPI/Artifacts/Package.swift",
+        "mode": "100644",
+        "git": "5b34d004d29c07bb5e54e274d5ac6e950a92d26e",
+        "bytes": 316,
+        "sha256": "fbecda25b56a15e366ea3743fc7d59c8bf9fa52b2614735ed99e988a7fcdbca4",
+        "fullCurrentBodyReadback": true,
+        "toolsVersion": "6.2"
+      },
+      {
+        "path": "Packages/HanlinExpoNativeAPI/Sources/Package.swift",
+        "mode": "100644",
+        "git": "36b77ae20959666bf2b714a08284e9fa3ce35a31",
+        "bytes": 6428,
+        "sha256": "e8b1e3ffb8098f08dd99298df5c548caaef5e6e69ce92ae53d1e0f8c62370b02",
+        "fullCurrentBodyReadback": true,
+        "toolsVersion": "6.2"
+      },
+      {
+        "path": "Packages/HanlinNativeScriptRuntime/Sources/HanlinNativeScriptCoreSupport/Package.swift",
+        "mode": "100644",
+        "git": "35bd6eb631b8c634faa3fead828b721082b6ba64",
+        "bytes": 1439,
+        "sha256": "ef8c30980e8b21a6a5ec6e7a39dfb71a4a0d644c70e9a2892b6dc9d0b7038936",
+        "fullCurrentBodyReadback": true,
+        "toolsVersion": "6.2"
+      },
+      {
+        "path": "Vendor/NodeMobile/Package.swift",
+        "mode": "100644",
+        "git": "698aeb439b713d6184c85c1f69f2d228aeba7e6f",
+        "bytes": 342,
+        "sha256": "3a62865fa76b8d306e37702c5964920492c9b0a2abcdd478258948a944049d61",
+        "fullCurrentBodyReadback": true,
+        "toolsVersion": "6.2"
+      }
+    ],
+    "topLevelEnumeration": {
+      "currentPackageDirectories": 25,
+      "evaluated": 21,
+      "excludedByOriginalDefault": [
+        "HanlinCoreAI",
+        "HanlinSwiftUIBridgeGenerator"
+      ],
+      "withoutPackageSwift": [
+        "HanlinExpoNativeAPIJS",
+        "HanlinExpoUI"
+      ],
+      "fourExceptionalDirectoryBodiesFullyRead": true
+    },
+    "nestedManifestCount": 5,
+    "originalUnion": {
+      "git": "01ce980f7783ec3ce93df001eb1ffca54a90b339",
+      "bytes": 137208,
+      "sha256": "3962fdaf7b7c33576c68698e69ebd675096e639740862f1d393cd48eb5d43cb6",
+      "rows": 894,
+      "logicalBytes": 16490275
+    },
+    "originalAppSwiftPresence": {
+      "count": 766,
+      "logicalBytes": 8978706,
+      "canonicalRowsSHA256": "5687cd29e0668b3f9c9ccd5cf07840ea3f65e9e78551eaa7b789d4cea84aa3b9",
+      "canonicalFormat": "JSON.stringify([{path,mode,git,bytes},...]) plus LF; path-order inherited from complete current tree"
+    },
+    "originalAppResourcePresence": {
+      "count": 36,
+      "logicalBytes": 1234827,
+      "canonicalRowsSHA256": "2ab36bba1a12eb8ad26bf091649a3ebeedc1742b3ade7c37f56af77500062adf",
+      "canonicalFormat": "JSON.stringify([{path,mode,git,bytes},...]) plus LF; path-order inherited from complete current tree"
+    },
+    "presenceProof": "Both original presence vectors were recovered from the complete retained894 snapshot and their original canonical hashes reverified. Exact unchanged AI_HLY tree7d2ee488cc9767e104b6410f275c83889a00e126 binds all802 rows through e46 -> b998 -> 0c7e; their802 bodies were not redundantly downloaded here.",
+    "currentChangesFromE46": [
+      {
+        "path": "Packages/HanlinAgentSDK/Package.swift",
+        "before": {
+          "path": "Packages/HanlinAgentSDK/Package.swift",
+          "mode": "100644",
+          "git": "6d2262bd483772180516f033e8f461ab7ec690cc",
+          "bytes": 3581
+        },
+        "after": {
+          "path": "Packages/HanlinAgentSDK/Package.swift",
+          "mode": "100644",
+          "git": "c4d326dea298a087184c2c636ecbdc7312546171",
+          "bytes": 3866
+        }
+      },
+      {
+        "path": "Packages/HanlinAppExtensionsSDK/Package.swift",
+        "before": {
+          "path": "Packages/HanlinAppExtensionsSDK/Package.swift",
+          "mode": "100644",
+          "git": "f21ec18f4d995dff7320395fadc3fa619d71c765",
+          "bytes": 3395
+        },
+        "after": {
+          "path": "Packages/HanlinAppExtensionsSDK/Package.swift",
+          "mode": "100644",
+          "git": "5d6981e20ffb710ef2610d767dc599dd75552a07",
+          "bytes": 4990
+        }
+      },
+      {
+        "path": "Scripts/ProductSplit/extension_inventory.py",
+        "before": {
+          "path": "Scripts/ProductSplit/extension_inventory.py",
+          "mode": "100644",
+          "git": "c9d999f03373778da87bf19f28df5ca5428f2426",
+          "bytes": 4263
+        },
+        "after": {
+          "path": "Scripts/ProductSplit/extension_inventory.py",
+          "mode": "100644",
+          "git": "f13116eae553fe5bca6ed98bd12dbf8b6c0588d0",
+          "bytes": 4427
+        }
+      }
+    ],
+    "genuineBytesRequired": true,
+    "noPlaceholderFiles": true,
+    "dynamicManifestReview": "All26 current manifest bodies were fetched and hashed, all tools6.2. The original get_manifests removes TORAH_INSPECTOR_KIT_PATH for the sole retained TorahTools environment branch. No new manifest evaluator is supplied.",
+    "sourcePresence": "Original AI_HLY/**/*.swift, excluding basename AI_HLY.swift and exact Node/Package.swift; all766 paths.",
+    "resourcePresence": "Original AI_HLY/Resource/*.json, immediate AgentSkills/Analysis/Resources files, recursive RuntimeCore/Python/Resources files, and three explicit runtime/provenance paths; all36 files.",
+    "runtimeZIPBoundary": "RuntimeHostResources.zip is an unconditional generated copy literal, not an explicit file read by this producer. Binary custody/build validity is not supplied by this closure."
+  },
+  "outputPreimages": [
+    {
+      "path": "Package.swift",
+      "git": "d1ef4fa493225e50202b9cc230ecda236214d6c8",
+      "bytes": 103904,
+      "sha256": "6c19a4216e9dc38fe3aa6038dc4d29b88b84f9e2938daa1f0aec2788350e69b1",
+      "newGit": null,
+      "newSHA256": null
+    },
+    {
+      "path": "docs/agent-sdk/unified-package-manifest.json",
+      "git": "c7e0bb4822134794b7293303379d867eb776a29a",
+      "bytes": 7353,
+      "sha256": "9e0b1bd0b0835e8c4074f5ac59deb89558a0e1f09addc3cdbdd4b58dfca73ae8",
+      "newGit": null,
+      "newSHA256": null
+    }
+  ],
+  "outputContract": {
+    "completePreimageBytes": 111257,
+    "inputPlusPreimageFiles": 836,
+    "inputPlusPreimageLogicalBytes": 10754569,
+    "preimageCustody": "Retain these two exact current preimages in the new owned copy before the original writer; they are outside834 producer input rows.",
+    "writeOrder": "Package.swift first, provenance JSON second; sequential, not transactional.",
+    "check": "Exact complete Package text plus parsed whole receipt equality. Check mode does not write either output.",
+    "noOutputFabrication": true,
+    "cacheBoundary": "Python/Swift may create bytecode or manifest/tool caches. The input byte total is not a hard aggregate disk or RSS cap."
+  },
+  "concreteSourceStaleness": {
+    "absentFromCurrentRootPackage": [
+      "HanlinMiniAppShareUI",
+      "HanlinSchemaValidation",
+      "HanlinMiniAppShareUITests",
+      "HanlinSchemaValidationTests"
+    ],
+    "presentInActualModuleManifests": true,
+    "exactThreeStaleReceiptInputs": [
+      {
+        "path": "Packages/HanlinAgentSDK/Package.swift",
+        "recorded": "e3fd67bdf7296b35d72340557fb433aec5cb977c0f49c95048f8b2198f962b6c",
+        "current": "cbe316fc6ebb5a8bbafdbc9933c75bf7edb30d86147214f9b72812b23dc29ca6"
+      },
+      {
+        "path": "Packages/HanlinAppExtensionsSDK/Package.swift",
+        "recorded": "f4dab0e973b57ead0d7092aa392cbda81904ffd0eed4c3a3f847bb6e30ce83c9",
+        "current": "d2ce9ce9ca4c7c824d4e77fa5dc21a2ec78d691f25b0133a8561f15643f348bd"
+      },
+      {
+        "path": "Packages/HanlinPresentationSDK/Package.swift",
+        "recorded": "d475bece1bb0b82476691445438a6bb0715de5a18322ef6f136247d163f7d654",
+        "current": "0642766cf6135ed0a6f5026709bac414b085f91fd7a9a319ba5401c999956f8c"
+      }
+    ],
+    "actualCommandFailureNotClaimed": true
+  },
+  "swiftAndBounds": {
+    "actualArgv": [
+      "swift",
+      "package",
+      "--package-path",
+      "<actual canonical package directory>",
+      "dump-package"
+    ],
+    "topLevelInvocations": 21,
+    "topLevelConcurrency": 2,
+    "nestedInvocations": 5,
+    "originalPerChildTimeout": null,
+    "originalWholeDeadline": null,
+    "originalMemoryQuota": null,
+    "requirement": "Real Swift accepting all tools6.2 manifests and PackageDescription APIs; Root must bind executable/environment, ordinary ownership, caches, finite outer time/resource/capture.",
+    "currentHostAvailability": "UNQUALIFIED_HERE. The original recipe's old PATH-absent observation is historical, not a fresh resource/tool measurement.",
+    "noBuildResolveOrNativeExecutionByThisLane": true,
+    "noBorrowedAdmission": "No Actions runtime, simulator, hosted focused-pair floor or Mac reservation is inherited.",
+    "failureHandling": "Retain actual original failure/partial outputs. No retry loop, weakened gate or replacement producer."
+  },
+  "originalUnit": {
+    "path": "Scripts/SDK/tests/test_manifest_receipt.py",
+    "git": "f4100435c07c2ea78894da111cc252eccebe6936",
+    "bytes": 3418,
+    "sha256": "e10bb9eb9af8dd9346567db6f17977dc07d89a48d17587723c6cf6f50dd38dda",
+    "argv": [
+      "python3",
+      "-B",
+      "-m",
+      "unittest",
+      "discover",
+      "-s",
+      "Scripts/SDK/tests",
+      "-p",
+      "test_manifest_receipt.py",
+      "-v"
+    ],
+    "declaredMethods": 5,
+    "closure": [
+      {
+        "path": "Scripts/SDK/generate_manifest.py",
+        "mode": "100644",
+        "git": "64082e5c9d42031335e609381aee48f329b3671c",
+        "bytes": 27167,
+        "sha256": "9a7dd1f7f4d8ac3cb1234299a8cd02d0ca196025023bdaf542a5c88dccab3448",
+        "fullBodyFetchedAndHashed": true
+      },
+      {
+        "path": "Scripts/ProductSplit/extension_inventory.py",
+        "mode": "100644",
+        "git": "f13116eae553fe5bca6ed98bd12dbf8b6c0588d0",
+        "bytes": 4427,
+        "sha256": "020031dea84ec3e5b5f09e399807b9fc1ea594c5bc0b7053b1fcade17cf4e3b0",
+        "fullBodyFetchedAndHashed": true
+      },
+      {
+        "path": "Scripts/CI/IntegrationValidation/project_graph.py",
+        "mode": "100644",
+        "git": "08ab287e0d49e22c352cca925bc63a98bef42f73",
+        "bytes": 26057,
+        "sha256": "a80e03c068c6b54a2a53cd6ac1b6aaf5489004f2f436c83aaa726e6586ff4310",
+        "fullBodyFetchedAndHashed": true
+      },
+      {
+        "path": "Scripts/SDK/tests/test_manifest_receipt.py",
+        "mode": "100644",
+        "git": "f4100435c07c2ea78894da111cc252eccebe6936",
+        "bytes": 3418,
+        "sha256": "e10bb9eb9af8dd9346567db6f17977dc07d89a48d17587723c6cf6f50dd38dda",
+        "fullBodyFetchedAndHashed": true
+      }
+    ],
+    "closureFiles": 4,
+    "closureBytes": 61069,
+    "isolation": "Existing TemporaryDirectory(prefix='hanlin-manifest-receipt-') per case plus registered cleanup; existing file-byte/nsmtime snapshots. -B prevents source-tree Python bytecode writes.",
+    "assertions": [
+      "Complete semantically equal receipt accepts alternate formatting without writes.",
+      "Unchanged Package does not conceal a changed source hash.",
+      "Missing receipt rejects without creating it.",
+      "Malformed receipt rejects without rewriting it.",
+      "Original stale-Package rejection remains read-only."
+    ],
+    "actualCode": "The original check_generated_outputs helper is imported and called; no new helper or mirrored fixture.",
+    "sideEffects": "The five methods use only their original temporary fixture files. They do not invoke Git, Swift, npm, an application, simulator, AppGroup/user store or native target.",
+    "limit": "Original synthetic generated text/receipt is a unit fixture, not real current-manifest generation. Passing it cannot satisfy the834-input producer gate.",
+    "status": "NOT_RUN"
+  },
+  "downstream": {
+    "updater": {
+      "path": "Scripts/SDK/update_project.py",
+      "git": "47db0d76467d53c62b8ba96d6d4decc3f5aeaf03",
+      "bytes": 43612,
+      "sha256": "c526b8a168a34d6ee0ee730ff64f373f97e0659f97952d3d9be0f5502dc2d56c"
+    },
+    "helper": {
+      "path": "Scripts/ProductSplit/miniapps_extensions.py",
+      "git": "09e05621651e6d3fd74e8c3fa83fa0a80836f39f",
+      "bytes": 9346,
+      "sha256": "f36059adddbfed78c83153a4aec9f87bc526995591ff65883e66d48e0b341ec3"
+    },
+    "inventory": {
+      "path": "Scripts/ProductSplit/extension_inventory.py",
+      "git": "f13116eae553fe5bca6ed98bd12dbf8b6c0588d0",
+      "bytes": 4427,
+      "sha256": "020031dea84ec3e5b5f09e399807b9fc1ea594c5bc0b7053b1fcade17cf4e3b0"
+    },
+    "helperEntryBoundary": "miniapps_extensions.py has imported helper definitions and no standalone CLI entry.",
+    "originalGenerate": [
+      "python3",
+      "Scripts/SDK/update_project.py"
+    ],
+    "originalCheck": [
+      "python3",
+      "Scripts/SDK/update_project.py",
+      "--check"
+    ],
+    "outputPreimage": {
+      "path": "AI_HLY.xcodeproj/project.pbxproj",
+      "git": "72382449951b894235b33df3b2c301bdce6b76ee",
+      "bytes": 292514,
+      "sha256": "e22e20829ef59cadba47422906ea1ae23cda2e08a44f859d9cee5caca6c2c83b"
+    },
+    "realRootManifestDumpTimeoutSeconds": 120,
+    "prerequisites": "Actual generated root Package; original AppIntents render equality; actual AI_HLY native/Swift paths; original source-fixture producer/list; project parser. Current actual AppIntents output is Root/P custody, not this lane's execution.",
+    "effect": "Registers HanlinMiniAppShareUI at AC1FFA1F42462B3BE19E1A6A, selects it only for the MiniApps Share clone, and remaps both declared product IDs and cloned framework productRefs.",
+    "originalFinalManifestCheck": [
+      "python3",
+      "Scripts/SDK/generate_manifest.py",
+      "--check"
+    ],
+    "sequence": "When Root authorizes the later project phase, retain original manifest -> project -> manifest --check -> project --check. Do not hand-edit outputs to force checks.",
+    "separateValidatorScope": {
+      "git": "197ff84e55ae187f79e94c6a54ea2f66b075d65c",
+      "bytes": 5581,
+      "sha256": "f700765377c1661baa1281cacb320441bfa0112c975c9d127c2528c1aa237344"
+    },
+    "validatorStatus": "Current08ab expects old template linkage; original donor8cf contains three matching groups. Separate exact current-preimage scope, no production postimage authored.",
+    "originalSystemFixture": {
+      "path": "Scripts/SDK/tests/test_system_extension_targets.py",
+      "git": "a1b9359d07bc299bd1100ae6eff1eb7f7aa99bc2",
+      "bytes": 14930,
+      "sha256": "959f0d685856fb2a52987f1ab2efeb03541a4dfb5d9ed5475a4e4f6fee9cf0f8",
+      "methods": [
+        "test_complete_actual_shipping_graph_and_source_metadata",
+        "test_generation_is_idempotent_and_preserves_native_shell_phases"
+      ],
+      "status": "NOT_RUN",
+      "boundary": "The idempotence case uses real root Swift dump with120s timeout, a TemporaryDirectory project copy via patch.object(update_project,FILE), and actual source/AppIntents inputs. It is not the four-file pure-Python unit and must not use a fake package."
+    }
+  },
+  "fetchedSourceAndPreimageReadset": [
+    {
+      "path": "Scripts/SDK/generate_manifest.py",
+      "mode": "100644",
+      "git": "64082e5c9d42031335e609381aee48f329b3671c",
+      "bytes": 27167,
+      "sha256": "9a7dd1f7f4d8ac3cb1234299a8cd02d0ca196025023bdaf542a5c88dccab3448",
+      "fullBodyFetchedAndHashed": true
+    },
+    {
+      "path": "Scripts/SDK/update_project.py",
+      "mode": "100644",
+      "git": "47db0d76467d53c62b8ba96d6d4decc3f5aeaf03",
+      "bytes": 43612,
+      "sha256": "c526b8a168a34d6ee0ee730ff64f373f97e0659f97952d3d9be0f5502dc2d56c",
+      "fullBodyFetchedAndHashed": true
+    },
+    {
+      "path": "Scripts/ProductSplit/extension_inventory.py",
+      "mode": "100644",
+      "git": "f13116eae553fe5bca6ed98bd12dbf8b6c0588d0",
+      "bytes": 4427,
+      "sha256": "020031dea84ec3e5b5f09e399807b9fc1ea594c5bc0b7053b1fcade17cf4e3b0",
+      "fullBodyFetchedAndHashed": true
+    },
+    {
+      "path": "Scripts/ProductSplit/miniapps_extensions.py",
+      "mode": "100644",
+      "git": "09e05621651e6d3fd74e8c3fa83fa0a80836f39f",
+      "bytes": 9346,
+      "sha256": "f36059adddbfed78c83153a4aec9f87bc526995591ff65883e66d48e0b341ec3",
+      "fullBodyFetchedAndHashed": true
+    },
+    {
+      "path": "Scripts/CI/IntegrationValidation/project_graph.py",
+      "mode": "100644",
+      "git": "08ab287e0d49e22c352cca925bc63a98bef42f73",
+      "bytes": 26057,
+      "sha256": "a80e03c068c6b54a2a53cd6ac1b6aaf5489004f2f436c83aaa726e6586ff4310",
+      "fullBodyFetchedAndHashed": true
+    },
+    {
+      "path": "Scripts/SDK/application_products.json",
+      "mode": "100644",
+      "git": "c3103d3c970222c6528cf14433d2c4570c2fd384",
+      "bytes": 4855,
+      "sha256": "4b6456ae89317c0802fe3d3768c01955b4b03cec2edf711312e17c5bbf4eeb25",
+      "fullBodyFetchedAndHashed": true
+    },
+    {
+      "path": "AI_HLY.xcodeproj/project.pbxproj",
+      "mode": "100644",
+      "git": "72382449951b894235b33df3b2c301bdce6b76ee",
+      "bytes": 292514,
+      "sha256": "e22e20829ef59cadba47422906ea1ae23cda2e08a44f859d9cee5caca6c2c83b",
+      "fullBodyFetchedAndHashed": true
+    },
+    {
+      "path": "AI_HLY.xcodeproj/project.xcworkspace/xcshareddata/swiftpm/Package.resolved",
+      "mode": "100644",
+      "git": "469feea120e1311eb05d50adc6102ad9dc915089",
+      "bytes": 11530,
+      "sha256": "f1acadd0a380a09a02a37397e03778d0008a17ce256621e81fdc8b229d7f07dd",
+      "fullBodyFetchedAndHashed": true
+    },
+    {
+      "path": "Package.swift",
+      "mode": "100644",
+      "git": "d1ef4fa493225e50202b9cc230ecda236214d6c8",
+      "bytes": 103904,
+      "sha256": "6c19a4216e9dc38fe3aa6038dc4d29b88b84f9e2938daa1f0aec2788350e69b1",
+      "fullBodyFetchedAndHashed": true
+    },
+    {
+      "path": "docs/agent-sdk/unified-package-manifest.json",
+      "mode": "100644",
+      "git": "c7e0bb4822134794b7293303379d867eb776a29a",
+      "bytes": 7353,
+      "sha256": "9e0b1bd0b0835e8c4074f5ac59deb89558a0e1f09addc3cdbdd4b58dfca73ae8",
+      "fullBodyFetchedAndHashed": true
+    },
+    {
+      "path": "Scripts/SDK/tests/test_manifest_receipt.py",
+      "mode": "100644",
+      "git": "f4100435c07c2ea78894da111cc252eccebe6936",
+      "bytes": 3418,
+      "sha256": "e10bb9eb9af8dd9346567db6f17977dc07d89a48d17587723c6cf6f50dd38dda",
+      "fullBodyFetchedAndHashed": true
+    },
+    {
+      "path": "Scripts/SDK/tests/test_system_extension_targets.py",
+      "mode": "100644",
+      "git": "a1b9359d07bc299bd1100ae6eff1eb7f7aa99bc2",
+      "bytes": 14930,
+      "sha256": "959f0d685856fb2a52987f1ab2efeb03541a4dfb5d9ed5475a4e4f6fee9cf0f8",
+      "fullBodyFetchedAndHashed": true
+    }
+  ],
+  "prior": {
+    "generatorRecipe": "c3972a685203a52e62253de73413b0525754b7f1",
+    "graph5Source": "701a85e75e66200de1ad4a1b828cd403976fabd8",
+    "combined51Map": "9084b351adb2bc7a2b4213c2aea03fcf468ee2de",
+    "PR70": "Earlier actual inventory/reachability accepted e46 only, not currentPR71. The original audit root/index/output custody remains unchanged."
+  },
+  "actual": {
+    "hostCalls": 0,
+    "sourceChanges": 0,
+    "generatedWrites": 0,
+    "testsRun": 0,
+    "npmOperations": 0,
+    "SwiftOperations": 0,
+    "nativeOperations": 0,
+    "treeOrCommitCreations": 0,
+    "refMutations": 0,
+    "evidenceTextBlobsOnly": true
+  },
+  "remainingGates": [
+    "Root qualifies a fresh ordinary-owned source copy and exact physical834 inputs plus two output preimages; preserve the e46 audit source.",
+    "Root qualifies genuine Swift and finite outer resources/time/capture, retaining the original producer.",
+    "Run the original generator/check only when authorized; capture full exit/stdout/stderr and both output identities.",
+    "Resolve the separate original validator owner scope before claiming downstream project validation.",
+    "Future Git-backed audits retain their real current source/index contract; input-only generation or old PR70 is not a substitute."
+  ]
+}

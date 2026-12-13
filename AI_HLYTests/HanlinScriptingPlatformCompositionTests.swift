@@ -1,3 +1,7 @@
+import CryptoKit
+import HanlinScriptContracts
+import HanlinScriptStore
+import ZIPFoundation
 import Foundation
 import HanlinExpoRuntime
 import HanlinMiniAppCore
@@ -280,6 +284,263 @@ struct HanlinScriptingPlatformCompositionTests {
         #expect(second.resolveResourceURL(packageID: package.record.packageID,
                                           relativePath: entry.sourcePath) != nil)
         #expect(owner.activity == .idle && second.activity == .idle)
+    }
+
+    // This application-host fixture requires separately admitted private Expo,
+    // Live Activity, App Group and compiled Mini App data. UnitExtensions alone
+    // does not isolate the original compiled application-support storage.
+    @Test(.timeLimit(.minutes(4)))
+    func installedAppIntentPresentationsPublishExactArtifactsAndSchemas() async throws {
+        let (root, owner, _) = makePlatform()
+        defer { try? FileManager.default.removeItem(at: root) }
+        let extensionRoot = root.appending(path: "UnitExtensions", directoryHint: .isDirectory)
+        #expect(try HanlinScriptExtensionStore(root: extensionRoot).loadReadOnly() == nil)
+        try #require(owner.installedPackages.isEmpty)
+        // Observe the real publisher's compiled exposures before installing this
+        // fixture. No expected records or artifacts are written by the test.
+        try await owner.refreshExtensionSnapshot()
+        let unrelatedBaseline = try #require(
+            try HanlinScriptExtensionStore(root: extensionRoot).loadReadOnly())
+        let parityRecords = unrelatedBaseline.intentEntities.filter {
+            $0.identity.installedPackageID.rawValue == "compiled.hanlin.demo.swift-parity"
+        }
+        try #require(parityRecords.count == 1)
+        let parityRecord = try #require(parityRecords.first)
+        #expect(parityRecord.identity.packageID.rawValue == "hanlin.demo.swift-parity")
+        #expect(parityRecord.identity.generation == 0 && parityRecord.identity.variantID == "default")
+        #expect(parityRecord.identity.entrypointID == "SwiftParityMiniAppExposures.performIntent")
+        #expect(parityRecord.id == "ReadSwiftParityState" && parityRecord.appID?.rawValue == "hanlin.demo.swift-parity")
+        #expect(parityRecord.hostActionHandler == nil && parityRecord.nativePresentation == nil &&
+                parityRecord.richPresentation == nil)
+
+        let nativeOutput = Data(
+            #"{"$schema":"https://json-schema.org/draft/2020-12/schema","additionalProperties":false,"properties":{"receipt":{"const":9007199254740993}},"required":["receipt"],"type":"object"}"#.utf8)
+        let richOutput = Data(
+            #"{"$schema":"https://json-schema.org/draft/2020-12/schema","additionalProperties":false,"properties":{"amount":{"minimum":0.125,"type":"number"}},"required":["amount"],"type":"object"}"#.utf8)
+        let nativeSource = Data(#"props => ({ type: "TextView", props: { text: props.label } })"#.utf8)
+        let richSource = Data("""
+            $result = "Initial draft"
+            root = Input("shareDraft", "Share draft", "text", null, $result)
+            """.utf8)
+        let manifest: HanlinJSONValue = .object([
+            "name": .string("Publisher fixture " + UUID().uuidString.lowercased()),
+            "version": .string("1.0.0"), "entry": .string("bundle.js"),
+            "hanlinRuntime": .string("hanlin-expo"),
+            "entrypoints": .array([
+                .object(["id": .string("native"), "kind": .string("appIntent"),
+                         "sourcePath": .string("bundle.js"), "exportedSymbol": .string("nativeResult")]),
+                .object(["id": .string("rich"), "kind": .string("appIntent"),
+                         "sourcePath": .string("bundle.js"), "exportedSymbol": .string("richResult")])
+            ]),
+            "nativePresentations": .object([
+                "native": .object(["engine": .string("expo"), "sourcePath": .string("native/layout.json"),
+                    "sourceFormat": .string("expo-layout"), "input": .object([
+                        "title": .string("Receipt"), "placeholder": .string("Enter receipt"),
+                        "submitTitle": .string("Return receipt")])]),
+                "rich": .object(["contentType": .string("openUI"), "sourcePath": .string("native/share.openui"),
+                    "profileID": .string("hanlin.standard"), "profileVersion": .integer(1),
+                    "resultStateKey": .string("$result")])
+            ]),
+            "actions": .array([
+                .object(["id": .string("nativeResult"), "handler": .string("bundle.js"),
+                    "capability": .string("inter-app.share"), "inputSchema": .object(["type": .string("object")]),
+                    "outputSchema": try HanlinJSONValue.decodeCanonicalJSON(nativeOutput)]),
+                .object(["id": .string("richResult"), "handler": .string("bundle.js"),
+                    "capability": .string("inter-app.share"), "inputSchema": .object(["type": .string("object")]),
+                    "outputSchema": try HanlinJSONValue.decodeCanonicalJSON(richOutput)])
+            ])
+        ])
+        let archive = root.appending(path: "publisher.hanlinExpo", directoryHint: .notDirectory)
+        try makePublicationArchive(at: archive, files: [
+            "script.json": try manifest.canonicalJSONData(limits: .unbounded),
+            "package.json": Data(#"{"name":"fixture","main":"bundle.js","hanlinRuntime":"hanlin-expo"}"#.utf8),
+            "bundle.js": Data("console.log('prepared')".utf8),
+            "native/layout.json": nativeSource, "native/share.openui": richSource
+        ])
+        // Import Preview and installation must prepare and verify both artifacts.
+        // The fixture never prepublishes an expected record or artifact.
+        await owner.importPackage(from: archive)
+        try #require(owner.canInstallPreview)
+        let preview = try #require(owner.preview)
+        let previewIntents = preview.entrypoints.filter { $0.kind == .appIntent }
+        #expect(Set(previewIntents.map(\.id)) == ["native", "rich"])
+        #expect(previewIntents.count == 2)
+        #expect(previewIntents.allSatisfy {
+            $0.runtimePolicyID == "prepared-foreground-action-v1" && $0.sourcePath == "bundle.js"
+        })
+        guard case let .installed(id) = await owner.installPreview() else {
+            Issue.record("The original importer, preparation and atomic installation must succeed")
+            return
+        }
+        let installed = try #require(owner.installedPackages.first { $0.record.installedPackageID == id })
+        #expect(installed.enabled)
+        #expect(installed.entrypoints.filter { $0.kind == .appIntent }.allSatisfy {
+            $0.sourcePath == "source/bundle.js" && $0.runtimePolicyID == "prepared-foreground-action-v1"
+        })
+        let installedStore = try HanlinAtomicScriptStore(
+            root: root.appending(path: "Installed", directoryHint: .isDirectory))
+        let artifactRoot = try await installedStore.activeArtifactURL(for: id)
+        let artifactManifestBytes = try Data(contentsOf: artifactRoot.appending(path: "artifact-manifest.json"))
+        let artifactManifest = try JSONDecoder().decode(HanlinPackageArtifactManifest.self, from: artifactManifestBytes)
+        let nativeArtifact = try Data(contentsOf: artifactRoot.appending(
+            path: HanlinNativePresentationMetadata.artifactPath(for: "native")))
+        let richArtifact = try Data(contentsOf: artifactRoot.appending(
+            path: HanlinNativePresentationMetadata.artifactPath(for: "rich")))
+        let nativeProgram = try JSONDecoder().decode(HanlinWidgetProgram.self, from: nativeArtifact)
+        try nativeProgram.validate(engine: .expo)
+        #expect(nativeProgram.sourceSHA256 == SHA256.hash(data: nativeSource).map { String(format: "%02x", $0) }.joined())
+        #expect(richArtifact == richSource)
+        #expect(artifactManifest.packageContentDigest == installed.record.sourceDigest)
+        #expect(artifactManifest.cacheFingerprint == installed.record.artifactDigest)
+
+        @MainActor
+        func verifyUnrelatedPublication(_ snapshot: HanlinScriptExtensionSnapshot) throws {
+            #expect(snapshot.intentEntities.filter { $0.identity.installedPackageID != id } ==
+                    unrelatedBaseline.intentEntities)
+            #expect(snapshot.widgets.filter { $0.identity.installedPackageID == id }.isEmpty)
+            #expect(snapshot.widgetInstances.filter { $0.identity.installedPackageID == id }.isEmpty)
+            #expect(snapshot.translationApps.filter { $0.identity.installedPackageID == id }.isEmpty)
+            #expect(snapshot.nativePresentations.filter { $0.identity.installedPackageID == id }.isEmpty)
+            #expect(snapshot.widgetInstances.filter { $0.identity.installedPackageID != id } ==
+                    unrelatedBaseline.widgetInstances)
+            #expect(snapshot.translationApps.filter { $0.identity.installedPackageID != id } ==
+                    unrelatedBaseline.translationApps)
+            #expect(snapshot.nativePresentations.filter { $0.identity.installedPackageID != id } ==
+                    unrelatedBaseline.nativePresentations)
+            let unrelatedWidgets = snapshot.widgets.filter { $0.identity.installedPackageID != id }
+            #expect(unrelatedWidgets.count == unrelatedBaseline.widgets.count)
+            for expected in unrelatedBaseline.widgets {
+                let matches = unrelatedWidgets.filter {
+                    $0.identity == expected.identity && $0.family == expected.family
+                }
+                #expect(matches.count == 1)
+                let actual = try #require(matches.first)
+                #expect(actual.displayName == expected.displayName && actual.actionIdentity == expected.actionIdentity)
+                #expect(actual.relevance == expected.relevance && actual.engine == expected.engine)
+                #expect(actual.payload == expected.payload && actual.root == expected.root)
+                #expect(actual.deepLink == expected.deepLink)
+                // The original publisher refreshes validUntil and generatedAt;
+                // all stable public widget content above must remain unchanged.
+            }
+        }
+
+        @MainActor
+        func verifyPublication(_ package: HanlinStoredPackageSnapshot,
+                               expectedHandler: String?) throws -> [HanlinScriptIntentEntityRecord] {
+            // Reopen the original read-only store instead of using an in-memory
+            // record assembled by this fixture.
+            let store = HanlinScriptExtensionStore(root: extensionRoot)
+            let snapshot = try #require(try store.loadReadOnly())
+            let records = snapshot.intentEntities.filter { $0.identity.installedPackageID == id }
+            #expect(records.count == 2)
+            #expect(Set(records.map(\.id)) == ["nativeResult", "richResult"])
+            try verifyUnrelatedPublication(snapshot)
+            let currentArtifactRoot = try #require(owner.activeArtifactURL(for: package))
+            #expect(try Data(contentsOf: currentArtifactRoot.appending(path: "artifact-manifest.json")) == artifactManifestBytes)
+            for (entryID, actionID, expectedBytes, expectedSchema) in [
+                ("native", "nativeResult", nativeArtifact, nativeOutput),
+                ("rich", "richResult", richArtifact, richOutput)
+            ] {
+                let matches = records.filter { $0.identity.entrypointID == entryID }
+                #expect(matches.count == 1)
+                let record = try #require(matches.first)
+                #expect(record.identity.installedPackageID == id)
+                #expect(record.identity.packageID == package.record.packageID)
+                #expect(record.identity.generation == package.record.activeGeneration)
+                #expect(record.identity.variantID == "default")
+                #expect(record.id == actionID && record.appID == package.appID)
+                #expect(record.hostActionHandler == expectedHandler)
+                let programRef: String
+                let programSHA256: String
+                if entryID == "native" {
+                    #expect(record.richPresentation == nil)
+                    let descriptor = try #require(record.nativePresentation)
+                    #expect(descriptor.engine == .expo)
+                    #expect(descriptor.input == .init(title: "Receipt", placeholder: "Enter receipt",
+                                                       submitTitle: "Return receipt"))
+                    #expect(try #require(descriptor.outputSchema).canonicalJSONData() == expectedSchema)
+                    programRef = descriptor.programRef
+                    programSHA256 = descriptor.programSHA256
+                } else {
+                    #expect(record.nativePresentation == nil)
+                    let descriptor = try #require(record.richPresentation)
+                    #expect(descriptor.profileID == "hanlin.standard" && descriptor.profileVersion == 1)
+                    #expect(descriptor.resultStateKey == "$result" && descriptor.allowedKinds == [.share])
+                    #expect(try #require(descriptor.outputSchema).canonicalJSONData() == expectedSchema)
+                    programRef = descriptor.programRef
+                    programSHA256 = descriptor.programSHA256
+                }
+                let expectedSHA256 = SHA256.hash(data: expectedBytes).map { String(format: "%02x", $0) }.joined()
+                let path = HanlinNativePresentationMetadata.artifactPath(for: entryID)
+                let manifestMatches = artifactManifest.files.filter { $0.logicalPath == path }
+                #expect(manifestMatches.count == 1)
+                let file = try #require(manifestMatches.first)
+                #expect(file.sha256 == expectedSHA256 && file.byteCount == Int64(expectedBytes.count))
+                #expect(file.context == .appIntent)
+                #expect(try Data(contentsOf: currentArtifactRoot.appending(path: path)) == expectedBytes)
+                #expect(programSHA256 == expectedSHA256)
+                #expect(programRef == "Packages/\(id.rawValue)/generations/\(package.record.activeGeneration)/artifacts/\(expectedSHA256)")
+                #expect(try store.loadVerifiedArtifact(ref: programRef, sha256: programSHA256,
+                    installedPackageID: id, generation: package.record.activeGeneration) == expectedBytes)
+            }
+            #expect(owner.widgetPublicationDiagnostics[id] == nil)
+            #expect(owner.lastWidgetStorageDiagnostic == nil)
+            #expect(owner.activity == .idle)
+            return records
+        }
+
+        let preparedRecords = try verifyPublication(installed, expectedHandler: "source/bundle.js")
+        await owner.setEnabled(false, for: id)
+        let disabled = try #require(owner.installedPackages.first { $0.record.installedPackageID == id })
+        #expect(!disabled.enabled && disabled.record.activeGeneration == installed.record.activeGeneration)
+        let disabledSnapshot = try #require(try HanlinScriptExtensionStore(root: extensionRoot).loadReadOnly())
+        #expect(disabledSnapshot.intentEntities.filter { $0.identity.installedPackageID == id }.isEmpty)
+        try verifyUnrelatedPublication(disabledSnapshot)
+        #expect(owner.widgetPublicationDiagnostics[id] == nil && owner.lastWidgetStorageDiagnostic == nil)
+        #expect(owner.activity == .idle)
+        await owner.setEnabled(true, for: id)
+        let enabled = try #require(owner.installedPackages.first { $0.record.installedPackageID == id })
+        #expect(enabled.enabled && enabled.record.activeGeneration == installed.record.activeGeneration)
+        #expect(try verifyPublication(enabled, expectedHandler: "source/bundle.js") == preparedRecords)
+
+        // The current analyzer emits prepared-foreground-action-v1 for AppIntent
+        // entries. Exercise the separate publisher policy using the same genuine
+        // installed artifacts and original atomic update, changing only that
+        // typed entrypoint field. This is not an Import Preview policy claim.
+        _ = try await installedStore.restore()
+        let presentationEntries = installed.entrypoints.map { entry in
+            guard entry.kind == .appIntent else { return entry }
+            return HanlinPackageEntrypointDescriptor(
+                id: entry.id, kind: entry.kind, sourcePath: entry.sourcePath,
+                exportedSymbol: entry.exportedSymbol, supportedContexts: entry.supportedContexts,
+                requiredCapabilities: entry.requiredCapabilities, runtimePolicyID: "native-presentation-v1",
+                runtimeProfile: entry.runtimeProfile, artifactDigest: entry.artifactDigest,
+                compatibility: entry.compatibility, widgetEngine: entry.widgetEngine,
+                assistantTool: entry.assistantTool)
+        }
+        let updated = try await installedStore.update(plan: .init(
+            installedPackageID: id, packageID: installed.record.packageID, version: installed.record.version,
+            sourceDigest: installed.record.sourceDigest, entrypoints: presentationEntries,
+            requestedCapabilities: preview.requestedCapabilities, grantedCapabilities: installed.grantedCapabilities,
+            manifest: installed.manifest), artifactDirectory: artifactRoot, artifactManifest: artifactManifest)
+        #expect(updated.activeGeneration == installed.record.activeGeneration + 1)
+        #expect(updated.sourceDigest == installed.record.sourceDigest && updated.artifactDigest == installed.record.artifactDigest)
+        // A separate writer does not refresh the owner's cached store. The real
+        // session restore reloads that shared store and returns before queue work.
+        let reloader = owner.makeMiniAppSession()
+        await reloader.restore()
+        #expect(reloader.bootstrapError == nil)
+        let reloaded = try #require(owner.installedPackages.first { $0.record.installedPackageID == id })
+        try #require(reloaded.record.activeGeneration == updated.activeGeneration)
+        #expect(reloaded.entrypoints == presentationEntries)
+        await owner.setEnabled(true, for: id)
+        let presentationPackage = try #require(owner.installedPackages.first { $0.record.installedPackageID == id })
+        #expect(presentationPackage.enabled)
+        #expect(presentationPackage.record.activeGeneration == updated.activeGeneration)
+        let presentationRecords = try verifyPublication(presentationPackage, expectedHandler: nil)
+        #expect(presentationRecords.allSatisfy { $0.identity.generation != installed.record.activeGeneration })
+        #expect(owner.activeApplicationID == nil && owner.activeExpoController == nil)
+        #expect(owner.activeNativeScriptController == nil)
     }
 
     @Test(.timeLimit(.minutes(4)))
@@ -684,6 +945,23 @@ struct HanlinScriptingPlatformCompositionTests {
             }
             defer { group.cancelAll() }
             return try #require(try await group.next())
+        }
+    }
+
+    private func makePublicationArchive(at url: URL, files: [String: Data]) throws {
+        let archive = try Archive(url: url, accessMode: .create)
+        for (path, data) in files.sorted(by: { $0.key < $1.key }) {
+            try archive.addEntry(
+                with: path,
+                type: .file,
+                uncompressedSize: Int64(data.count),
+                compressionMethod: .deflate,
+                provider: { position, size in
+                    let start = Int(position)
+                    let end = min(start + size, data.count)
+                    return data.subdata(in: start ..< end)
+                }
+            )
         }
     }
 

@@ -1,0 +1,37 @@
+{
+  "schema": "hanlin.validator.selected811.current979.join.v1",
+  "frozenCommit": "860264fc9331cd5cad4a6b785cb6c3d53f3d1dbc",
+  "frozenTree": "4cbd8683b8e8731693ca6e50e2a6e3f60f4f6ad0",
+  "frozenInput": "f99e7354dc767a3104a0a93e7399fab856cf912d",
+  "originalJoin": "4734fba8384d3084142c876fc75fc4755245c477",
+  "current": {
+    "commit": "979c6eefdd67157100e53a30a1a37e9e521b3d76",
+    "tree": "35a8e986c79fe551525bd9fe382304f738922c07",
+    "parent": "860264fc9331cd5cad4a6b785cb6c3d53f3d1dbc",
+    "productPaths": 10,
+    "evidencePaths": 73,
+    "all14TreesVerified": true,
+    "wholeInverse": "4cbd8683b8e8731693ca6e50e2a6e3f60f4f6ad0",
+    "README": "7cc7d6b4d569cf8259600a238a37d1a2d4d8151b",
+    "integration": "0581f81724551d50cede74fa53bfd5ceedff9884"
+  },
+  "selectedFiles": 811,
+  "selectedBytes": 10472340,
+  "sourceIntersectionWithNewTenPaths": [],
+  "productPaths": [
+    "Packages/HanlinPlatform/Sources/HanlinScriptExtensions/ScriptWidget/HanlinScriptWidgetRuntime.swift",
+    "Scripts/MiniApps/Tests/scriptwidget-services.test.mjs",
+    "Scripts/MiniApps/generate-scriptwidget-service-types.mjs",
+    "Scripts/MiniApps/native-presentations.d.ts",
+    "Scripts/MiniApps/scriptwidget/native-api.json",
+    "Scripts/MiniApps/scriptwidget/original-api.d.ts",
+    "Scripts/MiniApps/scriptwidget/service-shapes.mjs",
+    "Scripts/MiniApps/scriptwidget/service-types.d.ts",
+    "Scripts/MiniApps/test-native-presentations.mjs",
+    "docs/miniapp-sdk/SYSTEM_SURFACE_ACTIONS.md"
+  ],
+  "completeCombinedInverseToFrozenBase": true,
+  "allOtherSubtreeIdentitiesPreserved": true,
+  "executionProvenanceRemainsFrozen860": true,
+  "wholeRepositoryNativeAcceptance": false
+}

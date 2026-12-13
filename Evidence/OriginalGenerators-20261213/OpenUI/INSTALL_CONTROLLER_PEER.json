@@ -1,0 +1,593 @@
+{
+  "schema": "hanlin.openui.original.npm-ci-controller.independent-peer.v1",
+  "status": "CLEAR_SOURCE_ONLY_NORMAL_NONOPTIMIZED_PYTHON_INSTALL_NOT_RUN",
+  "repository": "davidpovarsky/hanlin-ai",
+  "reviewer": "/root/presentation_sdk",
+  "authorship": {
+    "controller": "Root authored the outer custody/control source. This lane reviewed it and requested narrow failure-path corrections.",
+    "originalProducer": "The original npm ci argv, package/lock, lifecycle behavior and subsequent OpenUI producer/tests are unchanged.",
+    "reviewerExecutedCandidate": false
+  },
+  "operative": {
+    "bytes": 15055,
+    "sha256": "eab64db8fa0161af9ba79e621687bb0fa00b8c6fdbb0a246611f307e093483d6",
+    "gitBlob": "7d0fe547e6a865d7a8de9beedacc104ff2c8d260"
+  },
+  "history": [
+    {
+      "identity": {
+        "bytes": 10491,
+        "sha256": "e3395307d618c10c55bba73f0c52169b4e8ce3542af326c30e934968ce039b49",
+        "gitBlob": "e879f195198a77c2b8df9a49747841b3f1bd5c42"
+      },
+      "status": "SUPERSEDED_NOT_RUN",
+      "findings": [
+        "Unbounded final log read after possible oversize failure",
+        "After-source/config capture absent on failure",
+        "Capture exceptions could skip explicit lock close",
+        "Two child-return samples absent on abort path",
+        "Time sample stale after allocation scan"
+      ]
+    },
+    {
+      "identity": {
+        "bytes": 13839,
+        "sha256": "e46547fb93107ab3e7c72a212b50a86cd6d1e05a3db17e878ad11bbdbe469073",
+        "gitBlob": "5c91e9846a1c736526101a62283df4cc2fdbbe97"
+      },
+      "status": "SUPERSEDED_NOT_RUN",
+      "findings": [
+        "The new bounded_identity checked size then delegated to unbounded identity/read_bytes; fixed by final7f801 helper."
+      ]
+    },
+    {
+      "identity": {
+        "bytes": 14729,
+        "sha256": "24aa66c7a03b3381c159be212aef13d0c3cf42c15a9f169382c2339067d7cf4a",
+        "gitBlob": "7f8010e6f75fef9bc4f3f191fdee1bba6a74a8c2"
+      },
+      "status": "SUPERSEDED_NOT_RUN",
+      "reason": "Final intended controller raises entry floor to10GiB, explicitly rejects optimized Python and records current conservative peer reservations."
+    }
+  ],
+  "scope": {
+    "phase": "install-01",
+    "root": "/mnt/development/projects/worktrees/hanlin-openui-original65-uid999-3be487f3-01",
+    "sourceRoot": "/mnt/development/projects/worktrees/hanlin-openui-original65-uid999-3be487f3-01/source",
+    "cwd": "/mnt/development/projects/worktrees/hanlin-openui-original65-uid999-3be487f3-01/source/Scripts/OpenUI",
+    "uid": 999,
+    "argv": [
+      "/usr/local/bin/npm",
+      "ci",
+      "--no-audit",
+      "--no-fund"
+    ],
+    "subsequentDistributionBuildTests": "SEPARATE_NOT_RUN",
+    "fullHistoricalGitWorkflow": "NOT_RUN",
+    "native": "NOT_RUN"
+  },
+  "dependencies": {
+    "materialization": {
+      "bytes": 36185,
+      "sha256": "daca0c7e91f5db5c5368c936ad8397545618e0f10a4f30f3deb5ec5f11e4fbd0",
+      "gitBlob": "83588baba1076aab9ab3f64e8ef488a38fd78fcc"
+    },
+    "tools": {
+      "bytes": 3523,
+      "sha256": "9348d88cf2d35f68a270ffaa0e96746a42b5b070f4bf1a3823bf66a9e6de75f2",
+      "gitBlob": "7ce9a07c3ada415ffcae4bce5a973cb738b051a6"
+    },
+    "exact32Map": {
+      "bytes": 17055,
+      "sha256": "0357c9b84f806dabc854cb28cddd706fcd75170e314b0bc9a212fd534e666861",
+      "gitBlob": "c17c22fc22f2ebce53a023cf9d5f3403f05ee54a"
+    },
+    "acceptancePlan": {
+      "bytes": 43835,
+      "sha256": "feb25eba7880fd5500060f65cf3042e149f0fcafc07a1bfbe426ee4b62e4f8ab",
+      "gitBlob": "e539b82fc7a4d98231fedac68ffc26bddd36c5a0"
+    },
+    "join": {
+      "exact32Join": true,
+      "errors": [],
+      "materializedCommit": "0c7e2eaef37f6e3e675a5fc0a8ae063812433885",
+      "materializedTree": "1204ff24d1e8c0cb53932a64358f2c466e92b22b",
+      "sourceRoot": "/mnt/development/projects/worktrees/hanlin-openui-original65-uid999-3be487f3-01/source",
+      "sourceFiles": 32,
+      "logicalBytes": 4837793,
+      "trackedModes": [
+        "100644"
+      ],
+      "physicalModes": [
+        "0o600"
+      ],
+      "physicalUIDs": [
+        999
+      ],
+      "toolMaterializationJoin": true,
+      "toolSourceJoin": true,
+      "commands": [
+        [
+          "/usr/local/bin/node",
+          "--version"
+        ],
+        [
+          "/usr/local/bin/npm",
+          "--version"
+        ],
+        [
+          "/usr/local/bin/node",
+          "-p",
+          "JSON.stringify({node:process.versions.node,platform:process.platform,arch:process.arch})"
+        ],
+        [
+          "/usr/local/bin/npm",
+          "config",
+          "get",
+          "registry",
+          "userconfig",
+          "globalconfig",
+          "cache",
+          "omit",
+          "include",
+          "ignore-scripts",
+          "optional",
+          "script-shell",
+          "install-strategy",
+          "bin-links",
+          "strict-allow-scripts",
+          "allow-scripts"
+        ]
+      ],
+      "effectiveConfig": "registry=https://registry.npmjs.org/\nuserconfig=/opt/sentinelx-cloud-core/.npmrc\nglobalconfig=/opt/nodejs/etc/npmrc\ncache=/mnt/development/projects/worktrees/hanlin-openui-original65-uid999-3be487f3-01/npm-cache\nomit=\ninclude=\nignore-scripts=false\noptional=null\nscript-shell=null\ninstall-strategy=hoisted\nbin-links=true\nstrict-allow-scripts=false\nallow-scripts=\n"
+    },
+    "physicalReceiptPrecision": "Nanosecond values remain strings. All32 physical files are0600/UID999; tracked100644 is distinct. These are recorded prior materialization facts, not fresh install admission."
+  },
+  "completeCorrectionProof": {
+    "schema": "source-only-exact-correction-proof.v1",
+    "original": {
+      "bytes": 10491,
+      "sha256": "e3395307d618c10c55bba73f0c52169b4e8ce3542af326c30e934968ce039b49",
+      "gitBlob": "e879f195198a77c2b8df9a49747841b3f1bd5c42"
+    },
+    "final": {
+      "bytes": 14729,
+      "sha256": "24aa66c7a03b3381c159be212aef13d0c3cf42c15a9f169382c2339067d7cf4a",
+      "gitBlob": "7f8010e6f75fef9bc4f3f191fdee1bba6a74a8c2"
+    },
+    "groups": [
+      {
+        "label": "insert actually bounded stable source observation helper",
+        "byteOffset": 1130,
+        "before": "",
+        "after": "def bounded_identity(p,maximum_bytes):\n try:\n  s=p.lstat()\n  if not stat.S_ISREG(s.st_mode) or p.is_symlink() or s.st_size>maximum_bytes:\n   return {\"capture\":\"NONREGULAR_SYMLINK_OR_OVERSIZED_RETAINED\",\"bytes\":s.st_size,\"mode\":oct(stat.S_IMODE(s.st_mode)),\"uid\":s.st_uid,\"mtime_ns\":str(s.st_mtime_ns),\"ctime_ns\":str(s.st_ctime_ns)}\n  def stable_tuple(x):return (x.st_dev,x.st_ino,x.st_uid,x.st_gid,x.st_mode,x.st_size,x.st_mtime_ns,x.st_ctime_ns,x.st_blocks)\n  fd=os.open(p,os.O_RDONLY|os.O_NOFOLLOW)\n  with os.fdopen(fd,\"rb\") as f:\n   opened=os.fstat(f.fileno())\n   if stable_tuple(opened)!=stable_tuple(s):return {\"capture\":\"CHANGED_BEFORE_OPEN_RETAINED\"}\n   b=f.read(maximum_bytes+1);after_fd=os.fstat(f.fileno())\n  after_path=p.lstat()\n  if len(b)>maximum_bytes or len(b)!=s.st_size or stable_tuple(s)!=stable_tuple(after_fd) or stable_tuple(s)!=stable_tuple(after_path):\n   return {\"capture\":\"CHANGED_DURING_BOUNDED_READ_OR_OVERSIZED_RETAINED\",\"beforeBytes\":s.st_size,\"afterBytes\":after_path.st_size,\"capturedBytes\":len(b)}\n  return {\"dev\":s.st_dev,\"inode\":s.st_ino,\"uid\":s.st_uid,\"gid\":s.st_gid,\"mode\":oct(stat.S_IMODE(s.st_mode)),\"mtime_ns\":str(s.st_mtime_ns),\"ctime_ns\":str(s.st_ctime_ns),\"allocatedBytes\":s.st_blocks*512,**digest(b)}\n except (OSError,AssertionError) as exc:return {\"capture\":\"UNAVAILABLE\",\"error\":type(exc).__name__+\": \"+str(exc)}\n",
+        "beforeSpan": {
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "gitBlob": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391"
+        },
+        "afterSpan": {
+          "bytes": 1357,
+          "sha256": "061b37b582f29ff88a4e129e3ff09ef383b5dcb0adc714806931e6c1355d3f5c",
+          "gitBlob": "58abd8b8a4c533a2b19f96ac6a9b93915132b5f6"
+        },
+        "sourceBefore": {
+          "bytes": 10491,
+          "sha256": "e3395307d618c10c55bba73f0c52169b4e8ce3542af326c30e934968ce039b49",
+          "gitBlob": "e879f195198a77c2b8df9a49747841b3f1bd5c42"
+        },
+        "sourceAfter": {
+          "bytes": 11848,
+          "sha256": "b86c84a13ef06df619896748b612ebc79ea9743743175404150c6b87162569cc",
+          "gitBlob": "3cccceb8472d1b320a748eefeabc7203363bbad3"
+        }
+      },
+      {
+        "label": "refresh elapsed after sampled allocation before300s decision",
+        "byteOffset": 8712,
+        "before": "   if elapsed>WORK_SECONDS:r[\"timedOut\"]=True;raise TimeoutError(\"original npm ci300s limit\")",
+        "after": "   elapsed=time.monotonic()-t0\n   if elapsed>WORK_SECONDS:r[\"timedOut\"]=True;raise TimeoutError(\"original npm ci300s limit\")",
+        "beforeSpan": {
+          "bytes": 93,
+          "sha256": "935ab27132dc6306387ba95aaccc3cd5276a1df30862b72f7e8587a5b44b238d",
+          "gitBlob": "ad641673187ae23ed31ac588d64f85f3adf4ca83"
+        },
+        "afterSpan": {
+          "bytes": 124,
+          "sha256": "5ee3bfa455c928e6bc9cb6542f0282dba04808b8b593769d0a3e143736be652b",
+          "gitBlob": "c4c609c330e93ce1d4a821da771c362d0f734a45"
+        },
+        "sourceBefore": {
+          "bytes": 11848,
+          "sha256": "b86c84a13ef06df619896748b612ebc79ea9743743175404150c6b87162569cc",
+          "gitBlob": "3cccceb8472d1b320a748eefeabc7203363bbad3"
+        },
+        "sourceAfter": {
+          "bytes": 11879,
+          "sha256": "5967ea97b390c5405a3bc131c3a2c665ccc3d03a1b02e79940d7cde6b2aed081",
+          "gitBlob": "ae4de583622de987f71eba129f3430bee93643b9"
+        }
+      },
+      {
+        "label": "defer success verdict until shared final custody",
+        "byteOffset": 9478,
+        "before": "  after={path:identity(SRC/path) for path in before};r[\"after\"]=after\n  if after!=before:raise RuntimeError(\"original32 source/resource preimages changed during install\")\n  r[\"configAfter\"]=[safe_config_fingerprint(p) for p in config_paths]\n  if r[\"configAfter\"]!=config_before:raise RuntimeError(\"npm user/global config changed\")\n  r[\"status\"]=\"ORIGINAL_NPM_CI_PASS_DISTRIBUTION_AND_BUILD_QUALIFICATION_PENDING\"",
+        "after": "  r[\"status\"]=\"ORIGINAL_NPM_CI_RETURNED_ZERO_FINAL_CUSTODY_PENDING\"",
+        "beforeSpan": {
+          "bytes": 412,
+          "sha256": "4ab1dee29f4baadbac75d2fc923c347a0837335715bc8d50de590f03ee740e01",
+          "gitBlob": "a5d2dc74722a84a48245f3ad48370d7d01588b33"
+        },
+        "afterSpan": {
+          "bytes": 67,
+          "sha256": "5268b19c0b5d79ad4f5787611d3acd31c4a4148dcbdbe34a2943827151fdd7b4",
+          "gitBlob": "e16d6cdc3ad5fc6cf3452a76b0e7f71336464420"
+        },
+        "sourceBefore": {
+          "bytes": 11879,
+          "sha256": "5967ea97b390c5405a3bc131c3a2c665ccc3d03a1b02e79940d7cde6b2aed081",
+          "gitBlob": "ae4de583622de987f71eba129f3430bee93643b9"
+        },
+        "sourceAfter": {
+          "bytes": 11534,
+          "sha256": "8548d0c4dcdea27f800a6eefcab01ed00028d53ecf7b6a07678ee6b1fa91ea1e",
+          "gitBlob": "d0ed1236f34825cf2a587e915378eadd820e6328"
+        }
+      },
+      {
+        "label": "bounded common final custody and unconditional explicit lock return",
+        "byteOffset": 10203,
+        "before": "\nfinally:\n if proc is not None:reap_adopted(proc.pid)\n r[\"finished\"]=now();r[\"elapsedSeconds\"]=time.monotonic()-t0\n r[\"knownProcessIdentities\"]=[{\"pid\":pid,\"startTicks\":ticks,\"last\":v} for (pid,ticks),v in known.items()]\n r[\"descendantReturnSamples\"]=samples\n r[\"remainingOwnedDescendants\"]=family()\n r[\"wholeFamilyCurrentlyAbsent\"]=not r[\"remainingOwnedDescendants\"]\n r[\"childrenMaximumRSSKiB\"]=resource.getrusage(resource.RUSAGE_CHILDREN).ru_maxrss\n r[\"allocatedBytesBeforeReceipt\"]=allocated(ROOT)\n r[\"log\"]=digest(LOG.read_bytes()) if LOG.exists() else None\n r[\"controllerReturn\"]=\"REQUIRES_INDEPENDENT_POSTFLIGHT\"\n fcntl.flock(lockfd,fcntl.LOCK_UN);os.close(lockfd);r[\"ownLockReleased\"]=True\n body=(json.dumps(r,ensure_ascii=False,indent=2,sort_keys=True)+\"\\n\").encode();create(RESULT,body)\n print(json.dumps({\"receiptPath\":str(RESULT),\"receiptIdentity\":digest(body),\"status\":r[\"status\"],\"returncode\":r.get(\"returncode\"),\"elapsedSeconds\":r[\"elapsedSeconds\"],\"familyAbsent\":r[\"wholeFamilyCurrentlyAbsent\"],\"maxSampledFamilyRSSBytes\":r[\"maxSampledFamilyRSSBytes\"],\"allocatedBytesBeforeReceipt\":r[\"allocatedBytesBeforeReceipt\"],\"log\":r[\"log\"],\"errors\":r[\"errors\"]},ensure_ascii=False))\nif r[\"status\"]!=\"ORIGINAL_NPM_CI_PASS_DISTRIBUTION_AND_BUILD_QUALIFICATION_PENDING\" or not r[\"wholeFamilyCurrentlyAbsent\"]:raise SystemExit(1)\n",
+        "after": "\nfinally:\n def capture_error(stage,exc):\n  r[\"errors\"].append(stage+\": \"+type(exc).__name__+\": \"+str(exc));r[\"status\"]=\"INSTALL_FAILED_OR_CUSTODY_INCOMPLETE\"\n r[\"ownLockReleased\"]=False;r[\"lockDescriptorClosed\"]=False;r[\"wholeFamilyCurrentlyAbsent\"]=False\n try:\n  try:\n   if proc is not None:reap_adopted(proc.pid)\n   final_samples=[]\n   for _ in range(2):\n    if proc is not None:reap_adopted(proc.pid)\n    members=family();final_samples.append({\"at\":now(),\"members\":members,\"phase\":\"POST_COMMAND_OR_ABORT_CLEANUP\"})\n    time.sleep(.2)\n   r[\"finalDescendantReturnSamples\"]=final_samples\n   r[\"remainingOwnedDescendants\"]=family()\n   r[\"wholeFamilyCurrentlyAbsent\"]=all(not x[\"members\"] for x in final_samples) and not r[\"remainingOwnedDescendants\"]\n   if not r[\"wholeFamilyCurrentlyAbsent\"]:r[\"errors\"].append(\"owned descendants not proven absent\")\n  except BaseException as exc:capture_error(\"final process observation\",exc)\n  try:\n   r[\"after\"]={path:bounded_identity(SRC/path,before[path][\"bytes\"]+1048576) for path in before}\n   r[\"all32SourceAndResourceIdentitiesPreserved\"]=r[\"after\"]==before\n   if not r[\"all32SourceAndResourceIdentitiesPreserved\"]:r[\"errors\"].append(\"original32 source/resource identities changed or unavailable\")\n  except BaseException as exc:capture_error(\"final source observation\",exc)\n  try:\n   r[\"configAfter\"]=[safe_config_fingerprint(p) for p in config_paths]\n   r[\"userAndGlobalConfigPreserved\"]=r[\"configAfter\"]==config_before\n   if not r[\"userAndGlobalConfigPreserved\"]:r[\"errors\"].append(\"npm user/global configuration changed\")\n  except BaseException as exc:capture_error(\"final configuration observation\",exc)\n  try:\n   r[\"allocatedBytesBeforeReceipt\"]=allocated(ROOT)\n   r[\"childrenMaximumRSSKiB\"]=resource.getrusage(resource.RUSAGE_CHILDREN).ru_maxrss\n  except BaseException as exc:capture_error(\"final resource observation\",exc)\n  try:\n   if not LOG.exists():r[\"log\"]={\"capture\":\"MISSING\"}\n   else:\n    ls=LOG.lstat()\n    if not stat.S_ISREG(ls.st_mode) or LOG.is_symlink() or ls.st_size>16777216 or not r[\"wholeFamilyCurrentlyAbsent\"]:\n     r[\"log\"]={\"capture\":\"RETAINED_WITHOUT_FULL_CAPTURE\",\"bytes\":ls.st_size,\"reason\":\"nonregular/oversized/or descendant closure incomplete\"}\n     r[\"errors\"].append(\"original merged log not fully captured; physical bytes retained\")\n    else:\n     with LOG.open(\"rb\") as f:log_bytes=f.read(16777217)\n     le=LOG.lstat()\n     if len(log_bytes)>16777216 or len(log_bytes)!=ls.st_size or (ls.st_dev,ls.st_ino,ls.st_size,ls.st_mtime_ns,ls.st_ctime_ns)!=(le.st_dev,le.st_ino,le.st_size,le.st_mtime_ns,le.st_ctime_ns):\n      r[\"log\"]={\"capture\":\"UNSTABLE_OR_OVERSIZED_RETAINED\",\"beforeBytes\":ls.st_size,\"afterBytes\":le.st_size}\n      r[\"errors\"].append(\"original merged log changed during bounded capture\")\n     else:r[\"log\"]={\"capture\":\"COMPLETE_STABLE\",**digest(log_bytes)}\n  except BaseException as exc:capture_error(\"final bounded log observation\",exc)\n finally:\n  try:fcntl.flock(lockfd,fcntl.LOCK_UN);r[\"ownLockReleased\"]=True\n  except BaseException as exc:capture_error(\"unlock\",exc)\n  finally:\n   try:os.close(lockfd);r[\"lockDescriptorClosed\"]=True\n   except BaseException as exc:capture_error(\"close lock descriptor\",exc)\n r[\"finished\"]=now();r[\"elapsedSeconds\"]=time.monotonic()-t0\n r[\"knownProcessIdentities\"]=[{\"pid\":pid,\"startTicks\":ticks,\"last\":v} for (pid,ticks),v in known.items()]\n r[\"initialDescendantReturnSamples\"]=samples;r[\"controllerReturn\"]=\"REQUIRES_INDEPENDENT_POSTFLIGHT\"\n if r.get(\"returncode\")==0 and not r[\"aborted\"] and not r[\"errors\"] and r[\"wholeFamilyCurrentlyAbsent\"] and r.get(\"all32SourceAndResourceIdentitiesPreserved\") and r.get(\"userAndGlobalConfigPreserved\") and r[\"ownLockReleased\"] and r[\"lockDescriptorClosed\"] and r.get(\"log\",{}).get(\"capture\")==\"COMPLETE_STABLE\":\n  r[\"status\"]=\"ORIGINAL_NPM_CI_PASS_DISTRIBUTION_AND_BUILD_QUALIFICATION_PENDING\"\n else:r[\"status\"]=\"INSTALL_FAILED_OR_CUSTODY_INCOMPLETE\"\n body=(json.dumps(r,ensure_ascii=False,indent=2,sort_keys=True)+\"\\n\").encode();create(RESULT,body)\n print(json.dumps({\"receiptPath\":str(RESULT),\"receiptIdentity\":digest(body),\"status\":r[\"status\"],\"returncode\":r.get(\"returncode\"),\"elapsedSeconds\":r[\"elapsedSeconds\"],\"familyAbsent\":r[\"wholeFamilyCurrentlyAbsent\"],\"maxSampledFamilyRSSBytes\":r[\"maxSampledFamilyRSSBytes\"],\"allocatedBytesBeforeReceipt\":r.get(\"allocatedBytesBeforeReceipt\"),\"log\":r.get(\"log\"),\"errors\":r[\"errors\"]},ensure_ascii=False))\nif r[\"status\"]!=\"ORIGINAL_NPM_CI_PASS_DISTRIBUTION_AND_BUILD_QUALIFICATION_PENDING\":raise SystemExit(1)\n",
+        "beforeSpan": {
+          "bytes": 1331,
+          "sha256": "a854851e02e95bf5bf30be88d211846249e5f06c9202878b93e131a81d129574",
+          "gitBlob": "47e9e8e7b8b454b0035779eb0d3963a66d8a15b2"
+        },
+        "afterSpan": {
+          "bytes": 4526,
+          "sha256": "f2393408a3676d209d77124dae6798c5c84c8b019e3de9d1114f1480d1842768",
+          "gitBlob": "44bb9311ec3e502271fc21031bdb25f1cdf1466d"
+        },
+        "sourceBefore": {
+          "bytes": 11534,
+          "sha256": "8548d0c4dcdea27f800a6eefcab01ed00028d53ecf7b6a07678ee6b1fa91ea1e",
+          "gitBlob": "d0ed1236f34825cf2a587e915378eadd820e6328"
+        },
+        "sourceAfter": {
+          "bytes": 14729,
+          "sha256": "24aa66c7a03b3381c159be212aef13d0c3cf42c15a9f169382c2339067d7cf4a",
+          "gitBlob": "7f8010e6f75fef9bc4f3f191fdee1bba6a74a8c2"
+        }
+      }
+    ],
+    "wholeForwardExact": true,
+    "wholeReverseExact": true,
+    "finalHelperRefinement": {
+      "before": {
+        "bytes": 13839,
+        "sha256": "e46547fb93107ab3e7c72a212b50a86cd6d1e05a3db17e878ad11bbdbe469073",
+        "gitBlob": "5c91e9846a1c736526101a62283df4cc2fdbbe97"
+      },
+      "after": {
+        "bytes": 14729,
+        "sha256": "24aa66c7a03b3381c159be212aef13d0c3cf42c15a9f169382c2339067d7cf4a",
+        "gitBlob": "7f8010e6f75fef9bc4f3f191fdee1bba6a74a8c2"
+      },
+      "byteOffset": 1130,
+      "oldSpan": {
+        "bytes": 467,
+        "sha256": "04e7f11393bd5912e5cadab5957409566846eeef1c7c171acf59b532b4c57c70",
+        "gitBlob": "f42981349d82df7ea69f6c6c42b5578cb6026215"
+      },
+      "newSpan": {
+        "bytes": 1357,
+        "sha256": "061b37b582f29ff88a4e129e3ff09ef383b5dcb0adc714806931e6c1355d3f5c",
+        "gitBlob": "58abd8b8a4c533a2b19f96ac6a9b93915132b5f6"
+      },
+      "beforeText": "def bounded_identity(p,maximum_bytes):\n try:\n  s=p.lstat()\n  if not stat.S_ISREG(s.st_mode) or p.is_symlink() or s.st_size>maximum_bytes:\n   return {\"capture\":\"NONREGULAR_SYMLINK_OR_OVERSIZED_RETAINED\",\"bytes\":s.st_size,\"mode\":oct(stat.S_IMODE(s.st_mode)),\"uid\":s.st_uid,\"mtime_ns\":str(s.st_mtime_ns),\"ctime_ns\":str(s.st_ctime_ns)}\n  return identity(p)\n except (OSError,AssertionError) as exc:return {\"capture\":\"UNAVAILABLE\",\"error\":type(exc).__name__+\": \"+str(exc)}\n",
+      "afterText": "def bounded_identity(p,maximum_bytes):\n try:\n  s=p.lstat()\n  if not stat.S_ISREG(s.st_mode) or p.is_symlink() or s.st_size>maximum_bytes:\n   return {\"capture\":\"NONREGULAR_SYMLINK_OR_OVERSIZED_RETAINED\",\"bytes\":s.st_size,\"mode\":oct(stat.S_IMODE(s.st_mode)),\"uid\":s.st_uid,\"mtime_ns\":str(s.st_mtime_ns),\"ctime_ns\":str(s.st_ctime_ns)}\n  def stable_tuple(x):return (x.st_dev,x.st_ino,x.st_uid,x.st_gid,x.st_mode,x.st_size,x.st_mtime_ns,x.st_ctime_ns,x.st_blocks)\n  fd=os.open(p,os.O_RDONLY|os.O_NOFOLLOW)\n  with os.fdopen(fd,\"rb\") as f:\n   opened=os.fstat(f.fileno())\n   if stable_tuple(opened)!=stable_tuple(s):return {\"capture\":\"CHANGED_BEFORE_OPEN_RETAINED\"}\n   b=f.read(maximum_bytes+1);after_fd=os.fstat(f.fileno())\n  after_path=p.lstat()\n  if len(b)>maximum_bytes or len(b)!=s.st_size or stable_tuple(s)!=stable_tuple(after_fd) or stable_tuple(s)!=stable_tuple(after_path):\n   return {\"capture\":\"CHANGED_DURING_BOUNDED_READ_OR_OVERSIZED_RETAINED\",\"beforeBytes\":s.st_size,\"afterBytes\":after_path.st_size,\"capturedBytes\":len(b)}\n  return {\"dev\":s.st_dev,\"inode\":s.st_ino,\"uid\":s.st_uid,\"gid\":s.st_gid,\"mode\":oct(stat.S_IMODE(s.st_mode)),\"mtime_ns\":str(s.st_mtime_ns),\"ctime_ns\":str(s.st_ctime_ns),\"allocatedBytes\":s.st_blocks*512,**digest(b)}\n except (OSError,AssertionError) as exc:return {\"capture\":\"UNAVAILABLE\",\"error\":type(exc).__name__+\": \"+str(exc)}\n",
+      "wholeInverse": true,
+      "wholeForward": true
+    },
+    "original11FunctionBodies": [
+      {
+        "name": "now",
+        "startByte": 446,
+        "bytes": 74,
+        "sha256": "2970bfe9e0cd8a324d96e47dc9bf3d6f3c58e89aab4e04bb7588c9011f45afa9",
+        "gitBlob": "9eb4453c692521af96bf50702228a16597b5015c",
+        "wholeBodyOccurrences": 1,
+        "exact": true
+      },
+      {
+        "name": "digest",
+        "startByte": 520,
+        "bytes": 152,
+        "sha256": "922aaea6b734fa45d7a9d4794cf2e0546b30ce19fed2ef608fb016fb814d9d71",
+        "gitBlob": "ab1b20e261737d5f7d9e9daac44d2f5e7bdb762c",
+        "wholeBodyOccurrences": 1,
+        "exact": true
+      },
+      {
+        "name": "filehash",
+        "startByte": 672,
+        "bytes": 148,
+        "sha256": "f7f67c470ee46acd43832ea90b7371fbca4cddc594ce67b8f600d595b4671e4d",
+        "gitBlob": "df84e1f89a2d433de01db9929d8cfd97cee5fa12",
+        "wholeBodyOccurrences": 1,
+        "exact": true
+      },
+      {
+        "name": "identity",
+        "startByte": 820,
+        "bytes": 310,
+        "sha256": "94e9d35debc52502a3eb9a5d92c1da1740e113f908313fcbf2a206ed12d94aae",
+        "gitBlob": "8e5ee922e2032aa49177d1412c8ab475b5b25ae4",
+        "wholeBodyOccurrences": 1,
+        "exact": true
+      },
+      {
+        "name": "create",
+        "startByte": 1130,
+        "bytes": 157,
+        "sha256": "79532ec73a4e696baab87ab5b7c53178fb39753f66b4a40890726f820ce12522",
+        "gitBlob": "d99cd6a44b932bc82a98fd381f0d388ea2aefd0f",
+        "wholeBodyOccurrences": 1,
+        "exact": true
+      },
+      {
+        "name": "allocated",
+        "startByte": 1287,
+        "bytes": 360,
+        "sha256": "874338ae1c6eb35d52e3e886ff98f504cb917ca4724d7a18e7bcd7cff0e9a2c1",
+        "gitBlob": "2897024117a9ca1bdac18d9321290c1aa61f9bd5",
+        "wholeBodyOccurrences": 1,
+        "exact": true
+      },
+      {
+        "name": "procrows",
+        "startByte": 1647,
+        "bytes": 506,
+        "sha256": "d92c1517e0b990ff013ed08c9a40c60df13dffab0bbaa9a5977e7e1b102e8cd2",
+        "gitBlob": "b0d4d0485eeec8af9e74d334c5bf7ed189707631",
+        "wholeBodyOccurrences": 1,
+        "exact": true
+      },
+      {
+        "name": "family",
+        "startByte": 2178,
+        "bytes": 402,
+        "sha256": "18eee56878342404a0029376af83aff561a5b6e27df402b8703695a956afad9a",
+        "gitBlob": "6f61a4be3e8b5d5d2e17aecaa856094727365ac0",
+        "wholeBodyOccurrences": 1,
+        "exact": true
+      },
+      {
+        "name": "reap_adopted",
+        "startByte": 2580,
+        "bytes": 205,
+        "sha256": "f058867d5b3dc3013043f8e5f0a8cd7f0cc38e0eb74b0bcfbd63dd15bdbe65eb",
+        "gitBlob": "41291bf24773afc5814d10fab7bb862660a6aa7d",
+        "wholeBodyOccurrences": 1,
+        "exact": true
+      },
+      {
+        "name": "signal_owned",
+        "startByte": 2785,
+        "bytes": 239,
+        "sha256": "7c0c14d434c614cb2a2d178a2d698b757f0599b54793447fb77d1017ba959800",
+        "gitBlob": "ea060cac42cfc693429dae9228493e72ad13fa69",
+        "wholeBodyOccurrences": 1,
+        "exact": true
+      },
+      {
+        "name": "safe_config_fingerprint",
+        "startByte": 3024,
+        "bytes": 349,
+        "sha256": "e4eccba873ab3524fb0ea1d4324f33a5f52176877d7f6f895ffdce477d5ee1fa",
+        "gitBlob": "180e65a14017461147902b058e3b40310bf18e6f",
+        "wholeBodyOccurrences": 1,
+        "exact": true
+      }
+    ],
+    "originalPreflightInitialization": {
+      "bytes": 3073,
+      "sha256": "2671c0571ef5814ea27e899faa1d6a9f8f09eef71b0a3ea0fb8f60f60dbad83f",
+      "gitBlob": "eb7ba14a887d2adfe6030cce5f22a66a5ffed85c",
+      "wholeEqual": true
+    }
+  },
+  "findingsResolved": [
+    {
+      "id": "F1",
+      "result": "Final log capture reads at most16MiB+1 and accepts complete digest only for regular non-symlink <=16MiB, observed family closure, exact read length and unchanged before/after identity/size/times. Oversized/active-writer/unstable/missing cases do not receive a full capture claim; actual physical bytes remain for Root."
+    },
+    {
+      "id": "F2",
+      "result": "All32 post-source observations and both config fingerprints are attempted from the common finally on success and failure. Final bounded_identity opens O_NOFOLLOW, checks initial descriptor/path tuple, reads maximum_bytes+1, compares stable descriptor/path tuples and actual length, hashes only bounded stable bytes, otherwise returns explicit unavailable/retained status. Each per-file cap is its original bytes+1MiB; these are observed source-preservation checks, not permission to mutate files."
+    },
+    {
+      "id": "F3",
+      "result": "Capture sections retain their exceptions as custody errors. A nested finally attempts actual flock unlock and then descriptor close regardless of those capture errors. The two flags become true only after their corresponding operations succeed. Final success requires both flags and no errors; Root independently verifies actual lock return after terminal."
+    },
+    {
+      "id": "F4",
+      "result": "Common finalization records two separate labeled POST_COMMAND_OR_ABORT_CLEANUP family samples plus a final family read. Absence is true only if both samples and final read are empty. Any remaining member or observation error prevents the final success conjunction."
+    },
+    {
+      "id": "F5",
+      "result": "The loop refreshes monotonic elapsed after the allocation/log observation and before the300second branch. This resolves stale elapsed at that decision while retaining the explicit prospective—not hard—whole deadline."
+    },
+    {
+      "id": "F6",
+      "result": "Final7f801 changes only the467→1357byte bounded_identity helper at UTF8offset1130 relative to5c91. Whole forward/reverse is exact. It no longer delegates to unbounded identity/read_bytes."
+    },
+    {
+      "id": "F7",
+      "result": "Final7d0fe explicitly rejects optimized Python before assertions; records actual Python flags/version; raises8GiB entry to10GiB and records Ariel/Tamar conservative allowances. All process/capture code is byte-exact from7f801, and complete three-group forward/reverse passes."
+    }
+  ],
+  "processReview": {
+    "normalInterpreterPrecondition": "Final7d0fe unconditionally rejects sys.flags.optimize!=0 before all preflight assertions, including PR_SET/GET assertion expressions. Actual recorded pythonOptimize and pythonVersion are part of the receipt. No interpreter or source execution was performed by this reviewer.",
+    "subreaper": "Under the reviewed normal interpreter path, process-local PR_SET_CHILD_SUBREAPER(36,1) and PR_GET_CHILD_SUBREAPER(37) are checked before the installer is launched.",
+    "identityAndOwnership": "procrows limits rows to UID999 and reads PID/PPID/PGID/SID/startTicks/RSS from /proc. family starts with the current controller, expands observed PPID descendants and retains matching known(PID,startTicks) identities. Descendant signals target individual verified PIDs, excluding the controller; there is no killpg/all-process/stale-PID fallback.",
+    "reaping": "The direct npm child is polled/waited by its Popen object. Observed adopted direct zombie children other than that main PID are reaped with waitpid(WNOHANG). This avoids consuming the Popen-owned direct child in the adopted-child loop.",
+    "cleanup": "On command/custody failure, attempt SIGTERM to the owned observed family, poll/reap for5s, then SIGKILL if still present and poll/reap for5s, then direct wait up to1s. Unresolved identities remain visible and cannot produce PASS. This is bounded best-effort cleanup plus observed closure, not a proof that every process ever created was sampled.",
+    "controllerReturn": "Receipt includes actual controller PID/startTicks and leaves controllerReturn=REQUIRES_INDEPENDENT_POSTFLIGHT. Root remains sole operator of that external exact identity/lock postflight.",
+    "preflightBoundary": "The existing8second effective-config probe and all preflight hash reads precede the measured install phase. Early preflight failure can have no phase receipt and must be retained through the original external provider. This peer does not claim a universal hard whole deadline or always-successful receipt write."
+  },
+  "resourceReview": {
+    "originalCommandSeconds": 300,
+    "prospectiveWholeSeconds": 335,
+    "hardWholeDeadline": false,
+    "kernelQuota": false,
+    "ramForecastAndSampledDescendantAbortBytes": 2147483648,
+    "newForecastAndSampledNamespaceAbortBytes": 2147483648,
+    "freshEntryMemoryFloorBytes": 10737418240,
+    "entryDiskMinimumBytes": 6442450944,
+    "diskMarginBytes": 4294967296,
+    "retainedPeerReservations": {
+      "NotebookProspectiveRAM": 2147483648,
+      "NotebookProspectiveNEW": 1073741824,
+      "NotebookReconciliationRAM": 268435456,
+      "oldP2RAM": 268435456,
+      "ordinaryUnknownRAM": 536870912,
+      "conservativeArielPendingReturnRAM": 1073741824,
+      "conservativeArielPendingReturnNEW": 134217728,
+      "conservativeTamarRAM": 1073741824,
+      "conservativeTamarNEW": 134217728
+    },
+    "precision": [
+      "The2GiB RSS abort sample is a sum of observed selected descendants, excluding controller RSS; it is not a global reservation or a continuous peak measurement.",
+      "Allocation is sampled by walking the owned root with deduplicated device/inode blocks. A scan can take time; elapsed is refreshed afterward. Observed2GiB growth and16MiB log thresholds are not filesystem quotas.",
+      "335s is a prospective envelope measured from t0 after preflight, not a kernel-enforced hard deadline for setup, scanning, cleanup and receipt writes.",
+      "allocatedBytesBeforeReceipt excludes receipt creation. RUSAGE_CHILDREN maximum RSS is a separate child high-water observation, not a sum or a substitute for live sampled family RSS.",
+      "Prior materialization admission does not authorize installation. Fresh actual admission remains Root's next gate."
+    ]
+  },
+  "verdict": {
+    "sourceClear": true,
+    "remainingSourceCorrection": null,
+    "finalSuccessConjunction": [
+      "direct returncode0",
+      "not aborted",
+      "no errors",
+      "two empty final descendant samples and final absence",
+      "all32 source/resource identities preserved",
+      "both user/global configuration fingerprints preserved",
+      "actual own-lock unlock and descriptor close",
+      "complete stable bounded merged-log digest"
+    ],
+    "installAcceptanceLabel": "ORIGINAL_NPM_CI_PASS_DISTRIBUTION_AND_BUILD_QUALIFICATION_PENDING",
+    "boundary": "Even a future success with this label is only original npm-ci plus scoped custody. Exact installed distribution/maps/licenses/esbuild and actual build/generated-output/tests remain later checks in e539. No historical checkout/index/workflow, product adoption, native result or global host-idle claim is supplied.",
+    "rootReportedSyntax": "Root reports ast.parse PASS on intermediate5c91 only in the handoff available here; final7d0fe syntax/execution receipts have not been provided to this reviewer. This review is pure source/data verification, not a syntax or runtime result.",
+    "actualInstallResult": null,
+    "actualControllerReturn": null
+  },
+  "actions": {
+    "hostCalls": 0,
+    "npm": 0,
+    "builds": 0,
+    "tests": 0,
+    "candidateExecution": 0,
+    "syntaxExecution": 0,
+    "artifactGET": 0,
+    "sourceEdits": 0,
+    "treeCreations": 0,
+    "commits": 0,
+    "refs": 0,
+    "createdArtifact": "This independent source-review JSON only"
+  },
+  "cumulativeRoute": [
+    {
+      "bytes": 10491,
+      "sha256": "e3395307d618c10c55bba73f0c52169b4e8ce3542af326c30e934968ce039b49",
+      "gitBlob": "e879f195198a77c2b8df9a49747841b3f1bd5c42"
+    },
+    {
+      "bytes": 14729,
+      "sha256": "24aa66c7a03b3381c159be212aef13d0c3cf42c15a9f169382c2339067d7cf4a",
+      "gitBlob": "7f8010e6f75fef9bc4f3f191fdee1bba6a74a8c2"
+    },
+    {
+      "bytes": 15055,
+      "sha256": "eab64db8fa0161af9ba79e621687bb0fa00b8c6fdbb0a246611f307e093483d6",
+      "gitBlob": "7d0fe547e6a865d7a8de9beedacc104ff2c8d260"
+    }
+  ],
+  "stricterAdmissionProof": {
+    "from": {
+      "bytes": 14729,
+      "sha256": "24aa66c7a03b3381c159be212aef13d0c3cf42c15a9f169382c2339067d7cf4a",
+      "gitBlob": "7f8010e6f75fef9bc4f3f191fdee1bba6a74a8c2"
+    },
+    "to": {
+      "bytes": 15055,
+      "sha256": "eab64db8fa0161af9ba79e621687bb0fa00b8c6fdbb0a246611f307e093483d6",
+      "gitBlob": "7d0fe547e6a865d7a8de9beedacc104ff2c8d260"
+    },
+    "groups": [
+      {
+        "label": "stricter entry RAM floor",
+        "byteOffset": 367,
+        "before": "ENTRY_RAM=8589934592",
+        "after": "ENTRY_RAM=10737418240",
+        "sourceBefore": {
+          "bytes": 14729,
+          "sha256": "24aa66c7a03b3381c159be212aef13d0c3cf42c15a9f169382c2339067d7cf4a",
+          "gitBlob": "7f8010e6f75fef9bc4f3f191fdee1bba6a74a8c2"
+        },
+        "sourceAfter": {
+          "bytes": 14730,
+          "sha256": "232c11e030f71c6ebc0a08c2e002f18041804931039b430cb182d60c9239fe9c",
+          "gitBlob": "fe0a041602f6ce35795acdb5f466c3a766c1710f"
+        }
+      },
+      {
+        "label": "unconditional optimized-mode refusal before preflight asserts",
+        "byteOffset": 4731,
+        "before": "",
+        "after": "if sys.flags.optimize!=0:raise SystemExit(\"normal nonoptimized Python required\")\n",
+        "sourceBefore": {
+          "bytes": 14730,
+          "sha256": "232c11e030f71c6ebc0a08c2e002f18041804931039b430cb182d60c9239fe9c",
+          "gitBlob": "fe0a041602f6ce35795acdb5f466c3a766c1710f"
+        },
+        "sourceAfter": {
+          "bytes": 14811,
+          "sha256": "73f4f8a00cce0a6c011293133addc49f63a01b2fea1e7fcf1bb8ab08eecc8c72",
+          "gitBlob": "e6d5171a37d07580233e76b7d03fbceb1d81db62"
+        }
+      },
+      {
+        "label": "receipt Python facts and conservative peer allowances",
+        "byteOffset": 6715,
+        "before": "r={\"schema\":\"openui-original-install-execution.v1\",\"phase\":PHASE,\"status\":\"IN_PROGRESS\",\"started\":now(),\"sourceCommit\":m[\"sourceCommit\"],\"sourceTree\":m[\"sourceTree\"],\"sourceRoot\":str(SRC),\"cwd\":str(CWD),\"argv\":argv,\"explicitEnvironment\":tools[\"explicitEnvironment\"],\"materialization\":digest(mraw),\"tools\":digest(traw),\"before\":before,\"controller\":{**procrows()[OWN],\"subreaper\":True},\"entry\":{\"memoryAvailableBytes\":mem,\"freeBytes\":free,\"allocatedBytes\":start_alloc},\"forecast\":{\"RAMBytes\":RAM,\"NEWBytes\":NEW,\"entryFloorBytes\":ENTRY_RAM,\"diskMarginBytes\":DISK_MARGIN,\"knownNotebookProspectiveRAMBytes\":2147483648,\"knownNotebookProspectiveNEWBytes\":1073741824,\"knownNotebookReconciliationRAMBytes\":268435456,\"knownOldP2RAMBytes\":268435456,\"unknownWorkAllowanceRAMBytes\":536870912},\"limits\":{\"originalCommandSeconds\":WORK_SECONDS,\"prospectiveWholeSeconds\":WHOLE_SECONDS,\"hardWholeDeadline\":False,\"observedFamilyRSSAbortBytes\":RAM,\"observedNamespaceNEWAbortBytes\":NEW,\"kernelHardQuota\":False,\"sampledNotContinuousPeak\":True},\"configBefore\":config_before,\"timedOut\":False,\"aborted\":False,\"errors\":[],\"maxSampledFamilyRSSBytes\":0,\"maximumObservedAllocatedBytes\":start_alloc}",
+        "after": "r={\"schema\":\"openui-original-install-execution.v1\",\"phase\":PHASE,\"status\":\"IN_PROGRESS\",\"started\":now(),\"sourceCommit\":m[\"sourceCommit\"],\"sourceTree\":m[\"sourceTree\"],\"sourceRoot\":str(SRC),\"cwd\":str(CWD),\"argv\":argv,\"explicitEnvironment\":tools[\"explicitEnvironment\"],\"materialization\":digest(mraw),\"tools\":digest(traw),\"before\":before,\"controller\":{**procrows()[OWN],\"subreaper\":True,\"pythonOptimize\":sys.flags.optimize,\"pythonVersion\":sys.version},\"entry\":{\"memoryAvailableBytes\":mem,\"freeBytes\":free,\"allocatedBytes\":start_alloc},\"forecast\":{\"RAMBytes\":RAM,\"NEWBytes\":NEW,\"entryFloorBytes\":ENTRY_RAM,\"diskMarginBytes\":DISK_MARGIN,\"knownNotebookProspectiveRAMBytes\":2147483648,\"knownNotebookProspectiveNEWBytes\":1073741824,\"knownNotebookReconciliationRAMBytes\":268435456,\"knownOldP2RAMBytes\":268435456,\"conservativeArielPendingReturnRAMBytes\":1073741824,\"conservativeArielPendingReturnNEWBytes\":134217728,\"conservativeTamarRAMBytes\":1073741824,\"conservativeTamarNEWBytes\":134217728,\"unknownWorkAllowanceRAMBytes\":536870912},\"limits\":{\"originalCommandSeconds\":WORK_SECONDS,\"prospectiveWholeSeconds\":WHOLE_SECONDS,\"hardWholeDeadline\":False,\"observedFamilyRSSAbortBytes\":RAM,\"observedNamespaceNEWAbortBytes\":NEW,\"kernelHardQuota\":False,\"sampledNotContinuousPeak\":True},\"configBefore\":config_before,\"timedOut\":False,\"aborted\":False,\"errors\":[],\"maxSampledFamilyRSSBytes\":0,\"maximumObservedAllocatedBytes\":start_alloc}",
+        "sourceBefore": {
+          "bytes": 14811,
+          "sha256": "73f4f8a00cce0a6c011293133addc49f63a01b2fea1e7fcf1bb8ab08eecc8c72",
+          "gitBlob": "e6d5171a37d07580233e76b7d03fbceb1d81db62"
+        },
+        "sourceAfter": {
+          "bytes": 15055,
+          "sha256": "eab64db8fa0161af9ba79e621687bb0fa00b8c6fdbb0a246611f307e093483d6",
+          "gitBlob": "7d0fe547e6a865d7a8de9beedacc104ff2c8d260"
+        }
+      }
+    ],
+    "wholeForwardExact": true,
+    "wholeReverseExact": true,
+    "all11OriginalHelpersExact": true,
+    "processAndCaptureTailExact": true
+  },
+  "supersededPeer": {
+    "identity": {
+      "bytes": 31881,
+      "sha256": "e459fdc2805c02ec16418c076b2f9f52f25026b91496c93fa6b4c54ac9382318",
+      "gitBlob": "39ea1a77df9520ebce06e9b97ab02110533196ca"
+    },
+    "status": "SUPERSEDED_7F801_SOURCE_REVIEW_NOT_OPERATIVE"
+  }
+}

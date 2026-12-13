@@ -25,6 +25,7 @@ public actor HanlinInvocationExecutor {
     public init(store: HanlinScriptExtensionStore) { self.store = store }
 
     public func execute(_ invocationID: UUID, handler: @escaping Handler) async throws -> HanlinInvocationReceipt? {
+        try Task.checkCancellation()
         if let task = active[invocationID] { return try await task.value }
         // No automatic replay is enabled here. A future registered action may
         // opt in only after its installed idempotency declaration is verified.
@@ -36,6 +37,7 @@ public actor HanlinInvocationExecutor {
     /// fenced lease. Exact retries retain their original command and receipt.
     public func execute(_ command: HanlinScriptResumeCommand,
                         handler: @escaping Handler) async throws -> HanlinInvocationReceipt? {
+        try Task.checkCancellation()
         guard let claim = try store.enqueueAndClaim(command) else {
             if let task = active[command.id] { return try await task.value }
             return try store.receipt(for: command.id)
@@ -54,10 +56,15 @@ public actor HanlinInvocationExecutor {
                 do {
                     value = try await withThrowingTaskGroup(of: HanlinValue.self) { group in
                         group.addTask {
-                            try Task.checkCancellation()
-                            let result = try await handler(claim.command)
-                            await handlerResult.record(result)
-                            return result
+                            do {
+                                try Task.checkCancellation()
+                                let result = try await handler(claim.command)
+                                await handlerResult.record(.success(result))
+                                return result
+                            } catch {
+                                await handlerResult.record(.failure(error))
+                                throw error
+                            }
                         }
                         group.addTask {
                             while true {
@@ -78,9 +85,10 @@ public actor HanlinInvocationExecutor {
                     }
                 } catch is CancellationError {
                     // The group has drained the actual handler before this catch.
-                    // A cancellation request must not erase its successful result.
-                    guard let result = await handlerResult.value else { throw CancellationError() }
-                    value = result
+                    // Preserve its actual outcome: cancellation must not erase
+                    // a committed success or hide a failed cancellation/cleanup.
+                    guard let result = await handlerResult.result else { throw CancellationError() }
+                    value = try result.get()
                 }
                 try store.complete(claim, status: .succeeded, value: value)
             } catch is CancellationError {
@@ -109,7 +117,7 @@ public actor HanlinInvocationExecutor {
 }
 
 private actor HanlinInvocationHandlerResult {
-    var value: HanlinValue?
+    var result: Result<HanlinValue, any Error>?
 
-    func record(_ value: HanlinValue) { self.value = value }
+    func record(_ result: Result<HanlinValue, any Error>) { self.result = result }
 }

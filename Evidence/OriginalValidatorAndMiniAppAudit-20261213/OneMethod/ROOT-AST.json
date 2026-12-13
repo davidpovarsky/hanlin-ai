@@ -1,0 +1,47 @@
+{
+  "schema": "root.one-validator-ast-provider-envelope.v1",
+  "sourceDigest": {
+    "git": "c1d3b470ed0ddfdab3efdc59da0405c6b7e3844a",
+    "bytes": 244248,
+    "sha256": "06f7d2b9ee621d0e3c5410192667ba68d6e6f3a18d11a29955c2b4af6ffb8d0c"
+  },
+  "provider": {
+    "ok": true,
+    "interpreter": "python3",
+    "sudo": false,
+    "cwd": null,
+    "cleanup": true,
+    "command": [
+      "python3",
+      "/var/lib/sentinelx/uploads/.sentinelx_uploads/script_job_ddbc7f1987804719ab35c143d98efc22/one_validator_controls_ast1238.py"
+    ],
+    "output": "{\"schema\": \"root.original-one-validator-controls-ast.v1\", \"UTC\": \"2026-12-13T12:37:45.125532+00:00\", \"uid\": 999, \"status\": \"PARSED_AND_ALL_FUNCTION_INTERVALS_EXACT\", \"checkedFunctionIntervals\": 43, \"wholeOriginalFunctions\": 35, \"controls\": [{\"role\": \"stager\", \"parentFunctions\": 19, \"candidateFunctions\": 22}, {\"role\": \"runner\", \"parentFunctions\": 20, \"candidateFunctions\": 21}], \"embeddedInputsExact\": true, \"embeddedInertRunnerExact\": true, \"threeNullBindings\": true, \"protectedAbortSpans\": 2, \"productOrControlExecuted\": false, \"physicalRootCreated\": false}",
+    "duration": 0.17,
+    "returncode": 0
+  },
+  "rootWholeInverseReview": {
+    "groups": 26,
+    "proofs": [
+      {
+        "role": "stager",
+        "groups": 12,
+        "wholeForward": true,
+        "wholeInverse": true
+      },
+      {
+        "role": "runner",
+        "groups": 13,
+        "wholeForward": true,
+        "wholeInverse": true
+      },
+      {
+        "role": "inputs",
+        "groups": 1,
+        "wholeForward": true,
+        "wholeInverse": true
+      }
+    ],
+    "embeddedInputs": true,
+    "embeddedRunner": true
+  }
+}

@@ -7,6 +7,7 @@ import HanlinLocalization
 package enum OpenUICommitError: Error, LocalizedError {
     case notReady, closed, replaced, changedDuringCommit, actionInProgress, alreadyCommitting, timedOut
     case invalidState(String)
+    case formValidationFailed, formValidationUnavailable
     package var errorDescription: String? {
         switch self {
         case .notReady: String(localized: HanlinLocalization.resource("The content is still loading. Your edits have been kept. Try saving again.", table: "RichDocumentLocalizable"))
@@ -17,6 +18,8 @@ package enum OpenUICommitError: Error, LocalizedError {
         case .alreadyCommitting: String(localized: HanlinLocalization.resource("The content is already being saved.", table: "RichDocumentLocalizable"))
         case .timedOut: String(localized: HanlinLocalization.resource("The content did not confirm its edits. Your draft is still open. Try saving again.", table: "RichDocumentLocalizable"))
         case .invalidState(let reason): reason
+        case .formValidationFailed: String(localized: HanlinLocalization.resource("Check the highlighted form fields and try again.", table: "RichDocumentLocalizable"))
+        case .formValidationUnavailable: String(localized: HanlinLocalization.resource("Form validation is unavailable for this content. Your edits have been kept.", table: "RichDocumentLocalizable"))
         }
     }
 }
@@ -38,7 +41,7 @@ package protocol OpenUICommitParticipant: AnyObject {
     var hostActionCount: Int { get }
     var isReadyForCommit: Bool { get }
     var commitReadinessError: String? { get }
-    func commitPendingInput(until deadline: ContinuousClock.Instant) async throws
+    func commitPendingInput(until deadline: ContinuousClock.Instant, validatingFormRules: Bool) async throws
     func discardPendingInput()
 }
 
@@ -88,11 +91,22 @@ public final class OpenUICommitScope {
     /// it does not authorize persistence, discard, reload or action replay.
     public func commitPendingChanges(for parts: [MessageRichPart],
         validating validate: @escaping @MainActor () throws -> Void) async throws {
+        try await commitPendingChanges(for: parts, validatingFormRules: false, validating: validate)
+    }
+
+    /// Optionally validates every named Form in the original native interpreter
+    /// after its input ACK and before the host confirms a result. The ACK may
+    /// already have persisted the host's editable draft.
+    /// This does not submit a Form action. Invalid fields remain editable; an
+    /// unsupported renderer or missing validation reply cannot authorize Done.
+    /// Existing ACK-only callers keep using the overload above.
+    public func commitPendingChanges(for parts: [MessageRichPart], validatingFormRules: Bool,
+        validating validate: @escaping @MainActor () throws -> Void) async throws {
         let expected = Set(parts.compactMap { part -> OpenUICommitPart? in
             guard case .openUI = part.payload else { return nil }
             return .init(identity: part.identity, partID: part.id)
         })
-        try await commitPendingChanges(expectedParts: expected, validating: validate)
+        try await commitPendingChanges(expectedParts: expected, validatingFormRules: validatingFormRules, validating: validate)
     }
 
     package var registeredParts: Set<OpenUICommitPart> {
@@ -137,6 +151,7 @@ public final class OpenUICommitScope {
     /// same deadline bounds registration, loading and every acknowledgement.
     package func commitPendingChanges(expectedParts: Set<OpenUICommitPart> = [],
         until deadline: ContinuousClock.Instant = ContinuousClock().now.advanced(by: .seconds(15)),
+        validatingFormRules: Bool = false,
         validating validate: @escaping @MainActor () throws -> Void = {}) async throws {
         guard !isCommitting else { throw OpenUICommitError.alreadyCommitting }
         guard detachedPendingParts.isEmpty, !hasUnscopedDetachedInput else { throw OpenUICommitError.closed }
@@ -154,7 +169,7 @@ public final class OpenUICommitScope {
             guard ContinuousClock().now < deadline else { throw OpenUICommitError.timedOut }
             try validate()
             try validateSnapshot(snapshot)
-            try await participant.commitPendingInput(until: deadline)
+            try await participant.commitPendingInput(until: deadline, validatingFormRules: validatingFormRules)
             guard ContinuousClock().now < deadline else { throw OpenUICommitError.timedOut }
         }
         try Task.checkCancellation()

@@ -1,0 +1,526 @@
+{
+  "AppleOrConfiguredHostAcceptance": false,
+  "actualReceipt": {
+    "allocatedBytes": 28672,
+    "bytes": 27856,
+    "ctime_ns": "1797166394870763893",
+    "dev": 2049,
+    "gid": 1003,
+    "git": "bd07c386e96a32bf42c3cc1dbec85113882f801c",
+    "inode": 5333108,
+    "mode": "0o600",
+    "mtime_ns": "1797166394870763893",
+    "sha256": "79996731fde4e3b0f923a86a0f3ab3bc7e593541f90110fdfeddaff4905037ca",
+    "uid": 999
+  },
+  "aggregateNewTenPASS": false,
+  "boundWholeInverseExact": true,
+  "controls": {
+    "EXECUTION-INPUTS.json": {
+      "allocatedBytes": 16384,
+      "bytes": 16043,
+      "ctime_ns": "1797165682258140906",
+      "dev": 2049,
+      "gid": 1003,
+      "git": "4527b47002ff11fe080b2e4c148ca8ca8d5f14dd",
+      "inode": 5332070,
+      "mode": "0o600",
+      "mtime_ns": "1797165682258140906",
+      "sha256": "2cc909790de98a6e788fe53fddcad2ed5d1c8977b7f87c59fa689d07fd3d5c83",
+      "uid": 999
+    },
+    "controllers/run_original_validator_one.py": {
+      "allocatedBytes": 28672,
+      "bytes": 24926,
+      "ctime_ns": "1797165682263837300",
+      "dev": 2049,
+      "gid": 1003,
+      "git": "96299c853ce0fa7391c60c960a0f72fd4559832e",
+      "inode": 5332074,
+      "mode": "0o600",
+      "mtime_ns": "1797165682263837300",
+      "sha256": "89cc29e6d562525f07012371d756fbf316565a0e8204e20c656c72490d6c82f1",
+      "uid": 999
+    },
+    "controllers/run_original_validator_one_bound01.py": {
+      "allocatedBytes": 28672,
+      "bytes": 24967,
+      "ctime_ns": "1797166299070241105",
+      "dev": 2049,
+      "gid": 1003,
+      "git": "8caf7a8716d55e902b0d516cfea8b0c882a9e7d1",
+      "inode": 5332928,
+      "mode": "0o600",
+      "mtime_ns": "1797166299070241105",
+      "sha256": "3cf44e9029629e37a0064da25efeef83197c8be61313ef642d56177fe560bfbf",
+      "uid": 999
+    },
+    "evidence/independent-materialization-return-01.json": {
+      "allocatedBytes": 32768,
+      "bytes": 30019,
+      "ctime_ns": "1797165881217744525",
+      "dev": 2049,
+      "gid": 1003,
+      "git": "67fe9dad1aaff1053f62dccf189fd26c0300597c",
+      "inode": 5332895,
+      "mode": "0o600",
+      "mtime_ns": "1797165881217744525",
+      "sha256": "bcf5c19e1fae2468ba428fd519a5b602585bec52f30f8b8cea9aee828873b860",
+      "uid": 999
+    },
+    "materialization.json": {
+      "allocatedBytes": 65536,
+      "bytes": 65388,
+      "ctime_ns": "1797165685179825419",
+      "dev": 2049,
+      "gid": 1003,
+      "git": "526f0887b8cc04bef11e1328cb46743050fe417c",
+      "inode": 5332811,
+      "mode": "0o600",
+      "mtime_ns": "1797165685179825419",
+      "sha256": "97e8398f633c5ee6bc23d9cce8fcb2702f1508301a0e9a47de207d0beacce173",
+      "uid": 999
+    }
+  },
+  "evidence": {
+    "dev": 2049,
+    "gid": 1003,
+    "inode": 5331984,
+    "mode": "0o2700",
+    "uid": 999
+  },
+  "finished": "2026-12-13T12:57:50.978832+00:00",
+  "ninePriorMethodsReplayed": false,
+  "observedOriginalIdentities": [
+    {
+      "last": {
+        "pgid": 696761,
+        "pid": 696761,
+        "ppid": 512,
+        "pythonOptimize": 0,
+        "pythonVersion": "3.12.3 (main, Nov 25 2026, 18:13:16) [GCC 13.3.0]",
+        "rssBytes": 20340736,
+        "sid": 696761,
+        "startTicks": 5573907,
+        "state": "R",
+        "subreaper": true
+      },
+      "pid": 696761,
+      "startTicks": 5573907
+    },
+    {
+      "last": {
+        "pgid": 696762,
+        "pid": 696762,
+        "ppid": 696761,
+        "rssBytes": 0,
+        "sid": 696762,
+        "startTicks": 5573921,
+        "state": "Z"
+      },
+      "pid": 696762,
+      "startTicks": 5573921
+    }
+  ],
+  "originalOutcome": {
+    "errors": 0,
+    "expectedFailures": 0,
+    "failures": 0,
+    "passed": 1,
+    "skipped": 0,
+    "tests": 1,
+    "unexpectedSuccesses": 0,
+    "unittestSeconds": 0.036,
+    "wholeLogExact": true
+  },
+  "originalProcessGroups": [
+    696761,
+    696762
+  ],
+  "originalSessions": [
+    696761,
+    696762
+  ],
+  "originalTenOutcome": "UNCHANGED_FAILED_9_PASS_1_ERROR",
+  "ownFutureAllocation": {
+    "RAMBytes": 0,
+    "ownedRootGrowthBytes": 0,
+    "priorOwnedRootBytes": 16777216,
+    "priorProviderAllowanceBytes": 16777216,
+    "priorRAMBytes": 268435456,
+    "providerAllowanceBytes": 0,
+    "retainedBytesNotFreed": true
+  },
+  "ownObservedLock": {
+    "availableWithoutCreation": true,
+    "bytes": 0,
+    "dev": 2049,
+    "gid": 1003,
+    "inode": 5333009,
+    "mode": "0o600",
+    "path": "/mnt/development/projects/worktrees/hanlin-validator-publication-one-uid999-3be487f3-01/evidence/original-one-validator-01.lock",
+    "uid": 999
+  },
+  "privateTemporaryEntries": [],
+  "productOrTestExecutedByObserver": false,
+  "provider": {
+    "error": null,
+    "exitCode": 0,
+    "finished": "2026-12-13T12:53:14.887940+00:00",
+    "job": "job_be1afbc6b689",
+    "outputTruncated": false,
+    "started": "2026-12-13T12:53:13.447604+00:00"
+  },
+  "python": {
+    "bytes": 8025024,
+    "ctime_ns": "1796191442105927517",
+    "dev": 2049,
+    "gid": 0,
+    "inode": 4291,
+    "mode": "0o755",
+    "mtime_ns": "1795630396000000000",
+    "path": "/usr/bin/python3",
+    "resolved": "/usr/bin/python3.12",
+    "sha256": "6aadb2fdb67d93edade833a074619e6be6b060d25ef47b0cebb6f0aa952bd410",
+    "uid": 0
+  },
+  "rawLog": {
+    "allocatedBytes": 4096,
+    "bytes": 306,
+    "ctime_ns": "1797166393824085182",
+    "dev": 2049,
+    "gid": 1003,
+    "git": "50aa7b5497b9a27d9c8fd1f25ee2ae4e216bdb7c",
+    "inode": 5333010,
+    "mode": "0o600",
+    "mtime_ns": "1797166393824085182",
+    "sha256": "140534cb3bebf42522e603b26e7b125c30f5c2ea610c9432279583ef733b78db",
+    "uid": 999
+  },
+  "retainedAllocatedBytesBeforeReturn": 1249280,
+  "root": {
+    "dev": 2049,
+    "gid": 1003,
+    "inode": 5331971,
+    "mode": "0o2700",
+    "uid": 999
+  },
+  "samples": [
+    {
+      "UTC": "2026-12-13T12:57:50.722485+00:00",
+      "exactBirthMatches": [],
+      "namespaceMatches": [],
+      "processGroupMatches": [],
+      "sessionMatches": [],
+      "unresolved": []
+    },
+    {
+      "UTC": "2026-12-13T12:57:50.975283+00:00",
+      "exactBirthMatches": [],
+      "namespaceMatches": [],
+      "processGroupMatches": [],
+      "sessionMatches": [],
+      "unresolved": []
+    }
+  ],
+  "schema": "root.original-one-validator-independent-execution-return.v1",
+  "sourceAfter": {
+    "AI_HLY.xcodeproj/project.pbxproj": {
+      "allocatedBytes": 294912,
+      "bytes": 292726,
+      "ctime_ns": "1797165683330013276",
+      "dev": 2049,
+      "gid": 1003,
+      "git": "f8b85a27b995bd8aebd2560f95725a25cd4195bc",
+      "inode": 5332379,
+      "mode": "0o600",
+      "mtime_ns": "1797165683330013276",
+      "sha256": "9df8ddf4419df71b8eef31e29fa399b907324c025cfdb5c8ec6791187c9687d8",
+      "uid": 999
+    },
+    "AI_HLY/Downstream/ScriptingPlatform/HanlinMiniAppSpotlightIndex.swift": {
+      "allocatedBytes": 20480,
+      "bytes": 18547,
+      "ctime_ns": "1797165683349396799",
+      "dev": 2049,
+      "gid": 1003,
+      "git": "261f6dcda198282dacc02952277e949c5bf13fbd",
+      "inode": 5332503,
+      "mode": "0o600",
+      "mtime_ns": "1797165683349396799",
+      "sha256": "f2ca8b3b2452d1791fc407b21edb300a529f601f75be2401351d3bd2aed0b1a9",
+      "uid": 999
+    },
+    "AI_HLY/Downstream/ScriptingPlatform/HanlinMiniAppSystemEntrypointsView.swift": {
+      "allocatedBytes": 12288,
+      "bytes": 10883,
+      "ctime_ns": "1797165684572118295",
+      "dev": 2049,
+      "gid": 1003,
+      "git": "a08a9a77c57e9ce36bc8d88c407dc73448ce2d4a",
+      "inode": 5332750,
+      "mode": "0o600",
+      "mtime_ns": "1797165684572118295",
+      "sha256": "c1a226e995240acf6c200faf15d10cbcb391c0b702f6bc3e77bc25842494a83b",
+      "uid": 999
+    },
+    "AI_HLY/Downstream/ScriptingPlatform/HanlinScriptingPlatform.swift": {
+      "allocatedBytes": 188416,
+      "bytes": 187516,
+      "ctime_ns": "1797165684543183822",
+      "dev": 2049,
+      "gid": 1003,
+      "git": "6a461028a26706e67961a235f4c4cc7678762e39",
+      "inode": 5332633,
+      "mode": "0o600",
+      "mtime_ns": "1797165684543183822",
+      "sha256": "2cbdec05f34ffe5a9e7926eb5c3f9b7449f4902d720398f68f74bea739bdc942",
+      "uid": 999
+    },
+    "AI_HLY/Downstream/ScriptingPlatform/ScriptingPackageCenterViews.swift": {
+      "allocatedBytes": 36864,
+      "bytes": 36357,
+      "ctime_ns": "1797165684559511629",
+      "dev": 2049,
+      "gid": 1003,
+      "git": "e4ca3e88a7de86e126f75a7dc43cd2ad91ed5de2",
+      "inode": 5332735,
+      "mode": "0o600",
+      "mtime_ns": "1797165684559511629",
+      "sha256": "7a1871d65cfd56da3a3dee56bdb620cb5ba0b77b4b613c5216b12e10e666dcff",
+      "uid": 999
+    },
+    "Scripts/CI/IntegrationValidation/project_graph.py": {
+      "allocatedBytes": 28672,
+      "bytes": 26577,
+      "ctime_ns": "1797165683291295218",
+      "dev": 2049,
+      "gid": 1003,
+      "git": "4c9f175b12098eb488ec23968073a28d89072d9c",
+      "inode": 5332293,
+      "mode": "0o600",
+      "mtime_ns": "1797165683291295218",
+      "sha256": "220b74fb2a866067c6427ac085612d9baa47cf741fd687078bd7f0fce0c8dcb6",
+      "uid": 999
+    },
+    "Scripts/ProductSplit/extension_inventory.py": {
+      "allocatedBytes": 8192,
+      "bytes": 4427,
+      "ctime_ns": "1797165683278028488",
+      "dev": 2049,
+      "gid": 1003,
+      "git": "f13116eae553fe5bca6ed98bd12dbf8b6c0588d0",
+      "inode": 5332114,
+      "mode": "0o600",
+      "mtime_ns": "1797165683278028488",
+      "sha256": "020031dea84ec3e5b5f09e399807b9fc1ea594c5bc0b7053b1fcade17cf4e3b0",
+      "uid": 999
+    },
+    "Scripts/ProductSplit/register_miniapps_bundle.py": {
+      "allocatedBytes": 12288,
+      "bytes": 11848,
+      "ctime_ns": "1797165683304183229",
+      "dev": 2049,
+      "gid": 1003,
+      "git": "09596fadb119ee3374083d22373750d4ff62ed02",
+      "inode": 5332336,
+      "mode": "0o600",
+      "mtime_ns": "1797165683304183229",
+      "sha256": "7bb770d5e0dd30e1db9e1744a217ff66873c5a199a856e77a24b12ec1271e45a",
+      "uid": 999
+    },
+    "Scripts/ProductSplit/verify_targets.py": {
+      "allocatedBytes": 16384,
+      "bytes": 15726,
+      "ctime_ns": "1797165683316402289",
+      "dev": 2049,
+      "gid": 1003,
+      "git": "d9d7092c8fc4ffc8b606d48218b232e6070a6b26",
+      "inode": 5332364,
+      "mode": "0o600",
+      "mtime_ns": "1797165683316402289",
+      "sha256": "8aeb6df89e6a161718740e4df2b3c04e43c0361ae5c6bdfb870440785f599a99",
+      "uid": 999
+    },
+    "Scripts/SDK/tests/test_system_extension_targets.py": {
+      "allocatedBytes": 20480,
+      "bytes": 16446,
+      "ctime_ns": "1797165683247580217",
+      "dev": 2049,
+      "gid": 1003,
+      "git": "c40ec3862b79c61d215af7c7f2c6a3435febc7f0",
+      "inode": 5332087,
+      "mode": "0o600",
+      "mtime_ns": "1797165683247580217",
+      "sha256": "41e55e161b793c9cc2916d485ada3080ffff465e06ab952a5b08e3cdba627aa5",
+      "uid": 999
+    },
+    "Scripts/SDK/update_project.py": {
+      "allocatedBytes": 45056,
+      "bytes": 43612,
+      "ctime_ns": "1797165683264432040",
+      "dev": 2049,
+      "gid": 1003,
+      "git": "47db0d76467d53c62b8ba96d6d4decc3f5aeaf03",
+      "inode": 5332113,
+      "mode": "0o600",
+      "mtime_ns": "1797165683264432040",
+      "sha256": "c526b8a168a34d6ee0ee730ff64f373f97e0659f97952d3d9be0f5502dc2d56c",
+      "uid": 999
+    }
+  },
+  "sourceFilesWrittenByObserver": false,
+  "sourceInventory": [
+    {
+      "kind": "directory",
+      "nlink": 3,
+      "path": "AI_HLY",
+      "symlink": false,
+      "uid": 999
+    },
+    {
+      "kind": "directory",
+      "nlink": 2,
+      "path": "AI_HLY.xcodeproj",
+      "symlink": false,
+      "uid": 999
+    },
+    {
+      "kind": "file",
+      "nlink": 1,
+      "path": "AI_HLY.xcodeproj/project.pbxproj",
+      "symlink": false,
+      "uid": 999
+    },
+    {
+      "kind": "directory",
+      "nlink": 3,
+      "path": "AI_HLY/Downstream",
+      "symlink": false,
+      "uid": 999
+    },
+    {
+      "kind": "directory",
+      "nlink": 2,
+      "path": "AI_HLY/Downstream/ScriptingPlatform",
+      "symlink": false,
+      "uid": 999
+    },
+    {
+      "kind": "file",
+      "nlink": 1,
+      "path": "AI_HLY/Downstream/ScriptingPlatform/HanlinMiniAppSpotlightIndex.swift",
+      "symlink": false,
+      "uid": 999
+    },
+    {
+      "kind": "file",
+      "nlink": 1,
+      "path": "AI_HLY/Downstream/ScriptingPlatform/HanlinMiniAppSystemEntrypointsView.swift",
+      "symlink": false,
+      "uid": 999
+    },
+    {
+      "kind": "file",
+      "nlink": 1,
+      "path": "AI_HLY/Downstream/ScriptingPlatform/HanlinScriptingPlatform.swift",
+      "symlink": false,
+      "uid": 999
+    },
+    {
+      "kind": "file",
+      "nlink": 1,
+      "path": "AI_HLY/Downstream/ScriptingPlatform/ScriptingPackageCenterViews.swift",
+      "symlink": false,
+      "uid": 999
+    },
+    {
+      "kind": "directory",
+      "nlink": 5,
+      "path": "Scripts",
+      "symlink": false,
+      "uid": 999
+    },
+    {
+      "kind": "directory",
+      "nlink": 3,
+      "path": "Scripts/CI",
+      "symlink": false,
+      "uid": 999
+    },
+    {
+      "kind": "directory",
+      "nlink": 2,
+      "path": "Scripts/CI/IntegrationValidation",
+      "symlink": false,
+      "uid": 999
+    },
+    {
+      "kind": "file",
+      "nlink": 1,
+      "path": "Scripts/CI/IntegrationValidation/project_graph.py",
+      "symlink": false,
+      "uid": 999
+    },
+    {
+      "kind": "directory",
+      "nlink": 2,
+      "path": "Scripts/ProductSplit",
+      "symlink": false,
+      "uid": 999
+    },
+    {
+      "kind": "file",
+      "nlink": 1,
+      "path": "Scripts/ProductSplit/extension_inventory.py",
+      "symlink": false,
+      "uid": 999
+    },
+    {
+      "kind": "file",
+      "nlink": 1,
+      "path": "Scripts/ProductSplit/register_miniapps_bundle.py",
+      "symlink": false,
+      "uid": 999
+    },
+    {
+      "kind": "file",
+      "nlink": 1,
+      "path": "Scripts/ProductSplit/verify_targets.py",
+      "symlink": false,
+      "uid": 999
+    },
+    {
+      "kind": "directory",
+      "nlink": 3,
+      "path": "Scripts/SDK",
+      "symlink": false,
+      "uid": 999
+    },
+    {
+      "kind": "directory",
+      "nlink": 2,
+      "path": "Scripts/SDK/tests",
+      "symlink": false,
+      "uid": 999
+    },
+    {
+      "kind": "file",
+      "nlink": 1,
+      "path": "Scripts/SDK/tests/test_system_extension_targets.py",
+      "symlink": false,
+      "uid": 999
+    },
+    {
+      "kind": "file",
+      "nlink": 1,
+      "path": "Scripts/SDK/update_project.py",
+      "symlink": false,
+      "uid": 999
+    }
+  ],
+  "stagePeer": "183e0ba6d59ad6f66d41307c9651353e3b53f337",
+  "started": "2026-12-13T12:57:50.645590+00:00",
+  "status": "QUALIFIED_ORIGINAL_ONE_PASS_AND_OWNED_EXECUTION_RETURN",
+  "uid": 999
+}

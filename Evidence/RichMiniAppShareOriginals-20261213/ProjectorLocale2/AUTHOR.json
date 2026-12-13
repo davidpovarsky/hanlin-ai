@@ -1,0 +1,93 @@
+{
+  "schema": "ORIGINAL_RICH_SHARE_PROJECTOR_AND_CATALOG_AUTHOR_READBACK_V1",
+  "repository": "davidpovarsky/hanlin-ai",
+  "sourceReceipt": {
+    "git": "fe6c69f9e72c2bdf71f3767eba4c50d082427822",
+    "bytes": 13241,
+    "sha256": "bd080e6ff63fbbc6e71a9e4fb1b21482f40d7d5e456224002cc15040c2e58fd0"
+  },
+  "members": [
+    {
+      "name": "projector",
+      "git": "1782c5ab16191537e5692bf27b64ffcffee1a6a8",
+      "bytes": 10535,
+      "sha256": "17cf42a29e46d506e9f40ddbf9ec33eb8ebd1681f6810fd9b623f750989fef7b",
+      "wholeReadback": true
+    },
+    {
+      "name": "catalog",
+      "git": "9de4adaf7d5559f797c45a19eb2451c3cf2f5597",
+      "bytes": 799325,
+      "sha256": "dbdf09e8596891e9a0c23ca92eb4505bad186c1e4ff21f3d365e0a672df83709",
+      "wholeReadback": true
+    },
+    {
+      "name": "inverse",
+      "git": "fb80af0a1df009706379a6a9f1f8e5d8cb381cca",
+      "bytes": 56681,
+      "sha256": "c555e63e5101713b8894cc73563dd04c2b6a5f19e3e614e09c681504cb3cf5b3",
+      "wholeReadback": true
+    },
+    {
+      "name": "patch",
+      "git": "6c2eefef853cd8841aed722af97bb6f355a9814c",
+      "bytes": 25432,
+      "sha256": "6e97d32f83a6352c4a78522f3749f98edcd97b905da792248aa3d44d18288570",
+      "wholeReadback": true
+    },
+    {
+      "name": "README",
+      "git": "6fb8fe533d2bf4ec1856c44855f75bf2da47936a",
+      "bytes": 4708,
+      "sha256": "a210c928b69d327f12d886e4608719427a333e8af88ee4861756e6fb3d0ef487",
+      "wholeReadback": true
+    },
+    {
+      "name": "SOURCE",
+      "git": "fe6c69f9e72c2bdf71f3767eba4c50d082427822",
+      "bytes": 13241,
+      "sha256": "bd080e6ff63fbbc6e71a9e4fb1b21482f40d7d5e456224002cc15040c2e58fd0",
+      "wholeReadback": true
+    }
+  ],
+  "payloadCount": 6,
+  "payloadBytes": 909922,
+  "actualSourceChecks": {
+    "projectorOld": 125,
+    "projectorNew": 159,
+    "catalogOld": 1504,
+    "catalogNew": 1535,
+    "currentRawEntriesPreserved": 1504,
+    "allRequiredTranslationsPresent": true,
+    "originalHelperTail": {
+      "bytes": 3174,
+      "sha256": "973edc2c5369a9d49f4fcc37b5ee4eadcfb328a2300333ddceed29e0a778b155",
+      "exact": true
+    },
+    "patch": [
+      {
+        "path": "Scripts/SDK/generate_app_intents_resources.py",
+        "oldStart": 143,
+        "oldCount": 6,
+        "newStart": 143,
+        "newCount": 44,
+        "added": 38,
+        "removed": 0
+      },
+      {
+        "path": "Packages/HanlinPresentationSDK/Sources/HanlinLocalization/Resources/Localizable.xcstrings",
+        "oldStart": 30354,
+        "oldCount": 6,
+        "newStart": 30354,
+        "newCount": 704,
+        "added": 698,
+        "removed": 0
+      }
+    ]
+  },
+  "scope": "Two immutable source proposal blobs, no tree/ref/checkout mutation. Exact current c685 and separately reviewed proposed93790 preimages. Main/SQC adoption and original generation remain pending; no host or original source execution here.",
+  "originalDonor": "48f747530cf03290b1a72fce9a4b0ecbbb940050",
+  "proof": "Two complete insertion inverses and strict hunks verified whole forward/reverse; all125 old keys/all1504 raw entries/all3 helper functions exact; original34 literals/31 raw translation entries copied from the fixed donor.",
+  "allNewExecution": "NOT_RUN",
+  "futurePeer": null
+}

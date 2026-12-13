@@ -1,0 +1,1195 @@
+{
+  "schemaVersion": 1,
+  "status": "ORIGINAL_TEST_CLOSURE_HANDOFF_NOT_EXECUTED",
+  "repository": "davidpovarsky/hanlin-ai",
+  "receiverCommit": "e46f792c95dd76c03a966c54d1fa1b260ccc0b1f",
+  "donorCommit": "48f747530cf03290b1a72fce9a4b0ecbbb940050",
+  "candidateMap": {
+    "git": "533d50388b7441324a8e92febb463c756c925044",
+    "bytes": 43331,
+    "sha256": "518ef0382d41219b0584a2ff0a1c0c5da30bd4bf6e1389ffb13e941d81b4a476"
+  },
+  "counts": {
+    "sourceFiles": 17,
+    "fullBodyBytes": 350336,
+    "declaredMethodsAcrossWholeFiles": 216,
+    "notExpandedOrExecutedCount": true,
+    "receiverFilesPresent": 4,
+    "receiverFilesAbsent": 13
+  },
+  "fixtures": [
+    {
+      "path": "Packages/HanlinPlatform/Tests/HanlinScriptExtensionsTests/HanlinSharedMiniAppRequestTests.swift",
+      "mode": "100644",
+      "donor": {
+        "git": "1ba92afcb61a54582e4e8da3596f3abd1c137a7a",
+        "bytes": 17370,
+        "sha256": "2dfbe168fa6e8d08af6618d396ba29d524d288359ed86f0c63fda11c4598ae9a"
+      },
+      "receiver": null,
+      "receiverPresence": "absent in complete receiving index",
+      "wholeBodyRead": true,
+      "imports": [
+        "import Foundation",
+        "import HanlinPlatformContracts",
+        "import HanlinScriptContracts",
+        "@testable import HanlinScriptExtensions",
+        "import Testing"
+      ],
+      "conditionalCompilation": [],
+      "declaredTestMethods": [
+        "prepareAndDecodePreserveTheInputWithoutQueueingOrRunningTheProgram",
+        "changedTextForTheSameUUIDIsRejectedByTheOriginalQueue",
+        "repeatedDeliveryOfTheSameFileKeepsTheOriginalExecutorReceipt",
+        "futureCreationIsRejectedBeforeAnyQueueAdmission",
+        "expiryAndTheOriginalMaximumLifetimeAreEnforced",
+        "theCurrentInstalledPublicationOwnsAdmission",
+        "duplicateKeysUseTheOriginalStrictParser",
+        "encodedByteBudgetIsCheckedBeforeAdmission",
+        "ordinaryJSONIsNotAMiniAppRequest",
+        "unknownSchemaDoesNotExecuteOrMigrateTheRequest",
+        "shareDeliveryCannotBecomeAnImplicitForegroundRequest",
+        "anUnboundInputPayloadCannotReachTheNativePresentation",
+        "aChangedImmutableProgramIsRejectedByTheOriginalArtifactVerifier"
+      ],
+      "declaredMethodCount": 13,
+      "selectedMethods": [
+        "prepareAndDecodePreserveTheInputWithoutQueueingOrRunningTheProgram",
+        "changedTextForTheSameUUIDIsRejectedByTheOriginalQueue",
+        "repeatedDeliveryOfTheSameFileKeepsTheOriginalExecutorReceipt",
+        "futureCreationIsRejectedBeforeAnyQueueAdmission",
+        "expiryAndTheOriginalMaximumLifetimeAreEnforced",
+        "theCurrentInstalledPublicationOwnsAdmission",
+        "duplicateKeysUseTheOriginalStrictParser",
+        "encodedByteBudgetIsCheckedBeforeAdmission",
+        "ordinaryJSONIsNotAMiniAppRequest",
+        "unknownSchemaDoesNotExecuteOrMigrateTheRequest",
+        "shareDeliveryCannotBecomeAnImplicitForegroundRequest",
+        "anUnboundInputPayloadCannotReachTheNativePresentation",
+        "aChangedImmutableProgramIsRejectedByTheOriginalArtifactVerifier"
+      ],
+      "status": "NOT_RUN",
+      "note": "Reuse the original fixture and its existing helpers; no mirrored runner or fixture authored here."
+    },
+    {
+      "path": "Packages/HanlinPlatform/Tests/HanlinScriptExtensionsTests/HanlinSharedMiniAppRequestFileTests.swift",
+      "mode": "100644",
+      "donor": {
+        "git": "fd8d41edd1b6ef67090182ec9715ef8d51e9e6ff",
+        "bytes": 13616,
+        "sha256": "197401442ae3198702429b40a4c906889300c1f9af354ddfe63a66db41c92e5f"
+      },
+      "receiver": null,
+      "receiverPresence": "absent in complete receiving index",
+      "wholeBodyRead": true,
+      "imports": [
+        "import AppIntents",
+        "import Foundation",
+        "import HanlinPlatformContracts",
+        "import HanlinScriptStore",
+        "@testable import HanlinScriptExtensions",
+        "import Testing",
+        "import UniformTypeIdentifiers"
+      ],
+      "conditionalCompilation": [],
+      "declaredTestMethods": [
+        "theOriginalFileSurvivesItsIntentFileAndReopensWithTheSameWire",
+        "anAlreadyCancelledCallerDoesNotMaterializeOrQueueARequest",
+        "concurrentInvocationsWithTheSamePublicFilenameKeepSeparateBytes",
+        "repeatedMaterializationKeepsTheOriginalArtifactWithoutQueueAdmission",
+        "aCorruptedExistingRequestArtifactFailsWithoutBeingOverwritten",
+        "unavailableRequestsDoNotMaterializeNewFiles",
+        "theOriginalPayloadBudgetIsAppliedBeforeMaterializing",
+        "theOriginalRetainedInboxAcceptsTheUnchangedLegacyJSONWire",
+        "changedBytesForTheSameUUIDStillFailTheOriginalQueueIdentityCheck"
+      ],
+      "declaredMethodCount": 9,
+      "selectedMethods": [
+        "theOriginalFileSurvivesItsIntentFileAndReopensWithTheSameWire",
+        "anAlreadyCancelledCallerDoesNotMaterializeOrQueueARequest",
+        "concurrentInvocationsWithTheSamePublicFilenameKeepSeparateBytes",
+        "repeatedMaterializationKeepsTheOriginalArtifactWithoutQueueAdmission",
+        "aCorruptedExistingRequestArtifactFailsWithoutBeingOverwritten",
+        "unavailableRequestsDoNotMaterializeNewFiles",
+        "theOriginalPayloadBudgetIsAppliedBeforeMaterializing",
+        "theOriginalRetainedInboxAcceptsTheUnchangedLegacyJSONWire",
+        "changedBytesForTheSameUUIDStillFailTheOriginalQueueIdentityCheck"
+      ],
+      "status": "NOT_RUN",
+      "note": "Reuse the original fixture and its existing helpers; no mirrored runner or fixture authored here."
+    },
+    {
+      "path": "Packages/HanlinPlatform/Tests/HanlinScriptExtensionsTests/HanlinSharedMiniAppIngressTests.swift",
+      "mode": "100644",
+      "donor": {
+        "git": "c12916ebb40c9d93dd5a2784f3166afb874498a2",
+        "bytes": 22941,
+        "sha256": "145dfa3dfd1e23d6656a2f58623978de6d2dbdde678c91f71093a69897a59778"
+      },
+      "receiver": null,
+      "receiverPresence": "absent in complete receiving index",
+      "wholeBodyRead": true,
+      "imports": [
+        "import AppIntents",
+        "import UniformTypeIdentifiers",
+        "import Foundation",
+        "import HanlinPlatformContracts",
+        "import HanlinScriptStore",
+        "@testable import HanlinScriptExtensions",
+        "import Testing"
+      ],
+      "conditionalCompilation": [],
+      "declaredTestMethods": [
+        "aRetainedBatchCannotSelectANewerRequest",
+        "ordinaryJSONRemainsInTheInboxWithoutOpeningAnExecutionStore",
+        "anExplicitRequestFilenameCannotDowngradeToOrdinarySharing",
+        "malformedExplicitFilesFailBeforeExecutionStoreInitialization",
+        "aMalformedLiteralMarkerInTextCannotBecomeOrdinarySharing",
+        "twoMarkedRequestsAreAmbiguousEvenWhenTheUUIDMatches",
+        "anOversizedDeclaredRequestIsRejectedBeforeOpeningTheStore",
+        "aLargeOrdinaryAttachmentIsPreservedWithoutReadingItAsARequest",
+        "aModifiedOwnedFileFailsTheOriginalInboxIntegrityCheck",
+        "aSuppliedSnapshotCannotSubstituteAnotherBatchsItems",
+        "aURLItemIsNeverFetchedOrReinterpretedAsInlineRequestData",
+        "ordinaryAttachmentsAlongsideOneRequestAreRetained",
+        "aValidRequestCannotHideAMalformedMarkedCompanion",
+        "preparedProvidersKeepTheCommittedRequestAndExactResultIdentity"
+      ],
+      "declaredMethodCount": 14,
+      "selectedMethods": [
+        "aRetainedBatchCannotSelectANewerRequest",
+        "ordinaryJSONRemainsInTheInboxWithoutOpeningAnExecutionStore",
+        "anExplicitRequestFilenameCannotDowngradeToOrdinarySharing",
+        "malformedExplicitFilesFailBeforeExecutionStoreInitialization",
+        "aMalformedLiteralMarkerInTextCannotBecomeOrdinarySharing",
+        "twoMarkedRequestsAreAmbiguousEvenWhenTheUUIDMatches",
+        "anOversizedDeclaredRequestIsRejectedBeforeOpeningTheStore",
+        "aLargeOrdinaryAttachmentIsPreservedWithoutReadingItAsARequest",
+        "aModifiedOwnedFileFailsTheOriginalInboxIntegrityCheck",
+        "aSuppliedSnapshotCannotSubstituteAnotherBatchsItems",
+        "aURLItemIsNeverFetchedOrReinterpretedAsInlineRequestData",
+        "ordinaryAttachmentsAlongsideOneRequestAreRetained",
+        "aValidRequestCannotHideAMalformedMarkedCompanion",
+        "preparedProvidersKeepTheCommittedRequestAndExactResultIdentity"
+      ],
+      "status": "NOT_RUN",
+      "note": "Reuse the original fixture and its existing helpers; no mirrored runner or fixture authored here."
+    },
+    {
+      "path": "Packages/HanlinPlatform/Tests/HanlinScriptExtensionsTests/HanlinPreparedRequestStorageBudgetTests.swift",
+      "mode": "100644",
+      "donor": {
+        "git": "168d347807031ef2df24bf7e008c16828c7052eb",
+        "bytes": 28317,
+        "sha256": "2aed590d62aec586c88f8e5e26f0b014c5d6369a183b9d1d2ea35b466fb08297"
+      },
+      "receiver": null,
+      "receiverPresence": "absent in complete receiving index",
+      "wholeBodyRead": true,
+      "imports": [
+        "import AppIntents",
+        "import CryptoKit",
+        "import Darwin",
+        "import Foundation",
+        "import HanlinPlatformContracts",
+        "import HanlinScriptContracts",
+        "@testable import HanlinScriptExtensions",
+        "import Testing"
+      ],
+      "conditionalCompilation": [],
+      "declaredTestMethods": [
+        "defaultsComeFromTheOriginalAppIntentAndCanonicalMapPolicies",
+        "invalidHostBudgetsAreRejected",
+        "independentStoreInstancesKeepOneChargeAndRejectNewGrowthWithoutTouchingGenericArtifacts",
+        "concurrentNewRequestsCannotBothSpendTheLastAdmission",
+        "concurrentIdenticalBytesAreMaterializedOnceAcrossStoreInstances",
+        "aVerifiedLegacyArtifactIsFreeWithoutCreatingAccountingMetadata",
+        "changingGenerationDoesNotResetTheInstalledPackageBudget",
+        "anotherInstalledPackageHasItsOwnPreparedAdmissionBudget",
+        "theCountLimitCanRejectGrowthBeforeTheByteLimit",
+        "anOversizedExpectedArtifactFailsBeforeReadingOrChangingAccounting",
+        "aPartiallyRemovedAccountingWitnessCannotResetAnExistingCharge",
+        "malformedAccountingFailsClosedEvenForVerifiedExistingBytes",
+        "aRealArtifactWriteFailureRetainsItsReservationAcrossReopenAndExactRetry",
+        "anInterruptedInitializationRequiresExplicitFutureReconciliation",
+        "directoryAccountingLeavesAreRejectedWithoutChangingRetainedRequests"
+      ],
+      "declaredMethodCount": 15,
+      "selectedMethods": [
+        "defaultsComeFromTheOriginalAppIntentAndCanonicalMapPolicies",
+        "invalidHostBudgetsAreRejected",
+        "independentStoreInstancesKeepOneChargeAndRejectNewGrowthWithoutTouchingGenericArtifacts",
+        "concurrentNewRequestsCannotBothSpendTheLastAdmission",
+        "concurrentIdenticalBytesAreMaterializedOnceAcrossStoreInstances",
+        "aVerifiedLegacyArtifactIsFreeWithoutCreatingAccountingMetadata",
+        "changingGenerationDoesNotResetTheInstalledPackageBudget",
+        "anotherInstalledPackageHasItsOwnPreparedAdmissionBudget",
+        "theCountLimitCanRejectGrowthBeforeTheByteLimit",
+        "anOversizedExpectedArtifactFailsBeforeReadingOrChangingAccounting",
+        "aPartiallyRemovedAccountingWitnessCannotResetAnExistingCharge",
+        "malformedAccountingFailsClosedEvenForVerifiedExistingBytes",
+        "aRealArtifactWriteFailureRetainsItsReservationAcrossReopenAndExactRetry",
+        "anInterruptedInitializationRequiresExplicitFutureReconciliation",
+        "directoryAccountingLeavesAreRejectedWithoutChangingRetainedRequests"
+      ],
+      "status": "NOT_RUN",
+      "note": "Reuse the original fixture and its existing helpers; no mirrored runner or fixture authored here."
+    },
+    {
+      "path": "Packages/HanlinPlatform/Tests/HanlinScriptExtensionsTests/HanlinRichPresentationStateTests.swift",
+      "mode": "100644",
+      "donor": {
+        "git": "5b522638197a53faaced93454439cdfd89db3db5",
+        "bytes": 20287,
+        "sha256": "dcdf4ed6e2bac722e691d53e6f41c29661c461b92223c600693f975fb35932c6"
+      },
+      "receiver": null,
+      "receiverPresence": "absent in complete receiving index",
+      "wholeBodyRead": true,
+      "imports": [
+        "import Foundation",
+        "import HanlinPlatformContracts",
+        "import HanlinScriptContracts",
+        "import HanlinScriptExtensions",
+        "import Testing"
+      ],
+      "conditionalCompilation": [],
+      "declaredTestMethods": [
+        "draftResumesWithoutReplacingEditsAndSessionsStayIsolated",
+        "exactResultAndNullUseOriginalDurableConfirmation",
+        "staleCallbackCannotOverwriteNewerDraft",
+        "profileChangeWithoutGenerationChangeInvalidatesExistingRenderer",
+        "cancellationBeforeMountPreventsLatePreparation",
+        "cancellationAfterDraftFencesAcknowledgementAndConfirmation",
+        "resultSelectionDoesNotNormalizeUnicodeKeys",
+        "snippetCannotConsumeShareOnlyRichProgram",
+        "removedInstallationAndBinaryDraftAreRejected",
+        "unchangedDraftKeepsItsAcknowledgedRevision",
+        "declaredSchemaRequiresAValidatorBeforeTheTerminalWrite",
+        "rejectedOutputRemainsCorrectableAndTheCommittedWinnerIsDurable",
+        "schemaBindingUsesContentsInsteadOfTheClaimedHash",
+        "declaredActionAuthorityMismatchCannotRemoveItsSchema",
+        "exactActionSchemaAndGenuineLegacyPresentationRemainDistinct"
+      ],
+      "declaredMethodCount": 15,
+      "selectedMethods": [
+        "draftResumesWithoutReplacingEditsAndSessionsStayIsolated",
+        "exactResultAndNullUseOriginalDurableConfirmation",
+        "staleCallbackCannotOverwriteNewerDraft",
+        "profileChangeWithoutGenerationChangeInvalidatesExistingRenderer",
+        "cancellationBeforeMountPreventsLatePreparation",
+        "cancellationAfterDraftFencesAcknowledgementAndConfirmation",
+        "resultSelectionDoesNotNormalizeUnicodeKeys",
+        "snippetCannotConsumeShareOnlyRichProgram",
+        "removedInstallationAndBinaryDraftAreRejected",
+        "unchangedDraftKeepsItsAcknowledgedRevision",
+        "declaredSchemaRequiresAValidatorBeforeTheTerminalWrite",
+        "rejectedOutputRemainsCorrectableAndTheCommittedWinnerIsDurable",
+        "schemaBindingUsesContentsInsteadOfTheClaimedHash",
+        "declaredActionAuthorityMismatchCannotRemoveItsSchema",
+        "exactActionSchemaAndGenuineLegacyPresentationRemainDistinct"
+      ],
+      "status": "NOT_RUN",
+      "note": "Reuse the original fixture and its existing helpers; no mirrored runner or fixture authored here."
+    },
+    {
+      "path": "Packages/HanlinPlatform/Tests/HanlinScriptExtensionsTests/HanlinNativeSnippetConfirmationTests.swift",
+      "mode": "100644",
+      "donor": {
+        "git": "9a710f36a59a0e5d76384b2794ddf37c2a5f1362",
+        "bytes": 30563,
+        "sha256": "f2d2a9be9ebd739d189ca24f7dfcf1966bd31fd3d199c2fc7e9675c3600d407a"
+      },
+      "receiver": null,
+      "receiverPresence": "absent in complete receiving index",
+      "wholeBodyRead": true,
+      "imports": [
+        "import Foundation",
+        "import HanlinPlatformContracts",
+        "import HanlinScriptContracts",
+        "import HanlinScriptExtensions",
+        "import Testing"
+      ],
+      "conditionalCompilation": [],
+      "declaredTestMethods": [
+        "expoOutputRoundTrip",
+        "displayedRevisionFencesCallbacks",
+        "cancellationTombstone",
+        "cancellationAfterInteraction",
+        "explicitOutputOnly",
+        "immutableSessionRequest",
+        "backwardsCompatibleEncoding",
+        "oldPersistedSessionMigration",
+        "missingRevisionCannotInvokeConfirmedAction",
+        "scriptWidgetOutput",
+        "scriptWidgetRejectsNonJSON",
+        "shareUsesOriginalSession",
+        "shareOutputAdmission",
+        "ordinaryOutputCodec",
+        "declaredSchemaKeepsRejectedDraftCorrectable",
+        "nativeSchemaChangesFenceDisplayedState",
+        "nativeSchemaOmissionRetainsLegacyDescriptor",
+        "nativeActionAuthorityMismatchCannotDropSchema",
+        "nativeActionSchemaBindingUsesTheOriginalDeclaration",
+        "nativeValidatorCancellationDoesNotCommit"
+      ],
+      "declaredMethodCount": 20,
+      "selectedMethods": [
+        "expoOutputRoundTrip",
+        "displayedRevisionFencesCallbacks",
+        "cancellationTombstone",
+        "cancellationAfterInteraction",
+        "explicitOutputOnly",
+        "immutableSessionRequest",
+        "backwardsCompatibleEncoding",
+        "oldPersistedSessionMigration",
+        "missingRevisionCannotInvokeConfirmedAction",
+        "scriptWidgetOutput",
+        "scriptWidgetRejectsNonJSON",
+        "shareUsesOriginalSession",
+        "shareOutputAdmission",
+        "ordinaryOutputCodec",
+        "declaredSchemaKeepsRejectedDraftCorrectable",
+        "nativeSchemaChangesFenceDisplayedState",
+        "nativeSchemaOmissionRetainsLegacyDescriptor",
+        "nativeActionAuthorityMismatchCannotDropSchema",
+        "nativeActionSchemaBindingUsesTheOriginalDeclaration",
+        "nativeValidatorCancellationDoesNotCommit"
+      ],
+      "status": "NOT_RUN",
+      "note": "Reuse the original fixture and its existing helpers; no mirrored runner or fixture authored here."
+    },
+    {
+      "path": "Packages/HanlinPlatform/Tests/HanlinScriptExtensionsTests/HanlinGetInvocationResultTests.swift",
+      "mode": "100644",
+      "donor": {
+        "git": "9e95aaa5cd6034b0b6f561acbdca29da2fe5d576",
+        "bytes": 21127,
+        "sha256": "93324938a179a602b4cc568ff71c1a938611afc1304da66db9f7ca85e576de0e"
+      },
+      "receiver": null,
+      "receiverPresence": "absent in complete receiving index",
+      "wholeBodyRead": true,
+      "imports": [
+        "import AppIntents",
+        "import Foundation",
+        "import HanlinExtensionContracts",
+        "import HanlinPlatformContracts",
+        "@testable import HanlinScriptExtensions",
+        "import Testing",
+        "import UniformTypeIdentifiers"
+      ],
+      "conditionalCompilation": [],
+      "declaredTestMethods": [
+        "actionDeclaresBackgroundExecutionAndRetainsTheExactIdentifier",
+        "originalReceiptReturnsNativeBytesOrLosslessJSON",
+        "aSuccessfulEmptyResultIsJSONNullAndNestedBinaryIsNotSilentlyEncoded",
+        "pendingAndAcknowledgedInvocationsDoNotBecomeSuccessfulResults",
+        "terminalFailuresNeverExposeAValue",
+        "realCancellationAndSuccessfulCompletionKeepTheirOriginalOutcomes",
+        "parallelReadsUseOnlyTheirOwnUUIDWithoutReplayOrNamespaceFallback",
+        "preCancelledReaderTaskPreservesBothInvocationsAndAllowsAnExactRetry",
+        "legacyWaitPreservesARealCancelledReceiptAndTheOtherInvocation",
+        "legacyWaitKeepsSucceededValuesAfterCancellationRequestAndTheOriginalDeadline",
+        "preCancelledPublicGetPreservesUUIDValidationBeforeHostResolution",
+        "preCancelledPublicWaitStopsBeforeHostResolution"
+      ],
+      "declaredMethodCount": 12,
+      "selectedMethods": [
+        "actionDeclaresBackgroundExecutionAndRetainsTheExactIdentifier",
+        "originalReceiptReturnsNativeBytesOrLosslessJSON",
+        "aSuccessfulEmptyResultIsJSONNullAndNestedBinaryIsNotSilentlyEncoded",
+        "pendingAndAcknowledgedInvocationsDoNotBecomeSuccessfulResults",
+        "terminalFailuresNeverExposeAValue",
+        "realCancellationAndSuccessfulCompletionKeepTheirOriginalOutcomes",
+        "parallelReadsUseOnlyTheirOwnUUIDWithoutReplayOrNamespaceFallback",
+        "preCancelledReaderTaskPreservesBothInvocationsAndAllowsAnExactRetry",
+        "legacyWaitPreservesARealCancelledReceiptAndTheOtherInvocation",
+        "legacyWaitKeepsSucceededValuesAfterCancellationRequestAndTheOriginalDeadline",
+        "preCancelledPublicGetPreservesUUIDValidationBeforeHostResolution",
+        "preCancelledPublicWaitStopsBeforeHostResolution"
+      ],
+      "status": "NOT_RUN",
+      "note": "Whole donor fixture's legacy-wait methods need HanlinAwaitInvocationResultIntent.waitForResult in the original HanlinInvocationSnippet.swift successor, outside this candidate. The core exact-result file/intent and direct reader cases are in this scope."
+    },
+    {
+      "path": "Packages/HanlinPlatform/Tests/HanlinScriptExtensionsTests/HanlinInvocationOutcomeTests.swift",
+      "mode": "100644",
+      "donor": {
+        "git": "814ec0f05cfe59eb46a1dd9dc35be7b8bf77f5a1",
+        "bytes": 14103,
+        "sha256": "e4acf2a9cd912da798de1c4c8b884fe67c23c07c23bde973f0a090416a54f730"
+      },
+      "receiver": {
+        "git": "23d3a7a6cee90ec04f43ebbb57aa159c3ab6c77b",
+        "bytes": 8169,
+        "mode": "100644"
+      },
+      "receiverPresence": "present",
+      "wholeBodyRead": true,
+      "imports": [
+        "import Foundation",
+        "import HanlinPlatformContracts",
+        "@testable import HanlinScriptExtensions",
+        "import Testing"
+      ],
+      "conditionalCompilation": [],
+      "declaredTestMethods": [
+        "actualSuccessfulHandlerResultSurvivesCancellationRequest",
+        "actualHandlerFailureAfterCancellationKeepsItsOriginalMapping",
+        "deadlineRemainsExpiredAfterTheActualHandlerDrains"
+      ],
+      "declaredMethodCount": 3,
+      "selectedMethods": [
+        "actualSuccessfulHandlerResultSurvivesCancellationRequest",
+        "actualHandlerFailureAfterCancellationKeepsItsOriginalMapping",
+        "deadlineRemainsExpiredAfterTheActualHandlerDrains"
+      ],
+      "status": "NOT_RUN",
+      "note": "Reuse the original fixture and its existing helpers; no mirrored runner or fixture authored here."
+    },
+    {
+      "path": "Packages/HanlinPlatform/Tests/HanlinScriptExtensionsTests/HanlinInvocationQueueTests.swift",
+      "mode": "100644",
+      "donor": {
+        "git": "e0a25d58fce3be8e11dd915a4998b1e2f7b52116",
+        "bytes": 36601,
+        "sha256": "2850b75210e443f3cd7bf490a7fcb5edfe290596f8f591201f4644a58e282fc6"
+      },
+      "receiver": {
+        "git": "477b432835a9dba0c0b9aa4220604845d61efba2",
+        "bytes": 25447,
+        "mode": "100644"
+      },
+      "receiverPresence": "present",
+      "wholeBodyRead": true,
+      "imports": [
+        "import AppIntents",
+        "import Foundation",
+        "import HanlinExtensionContracts",
+        "import HanlinPlatformContracts",
+        "@testable import HanlinScriptExtensions",
+        "import Testing"
+      ],
+      "conditionalCompilation": [],
+      "declaredTestMethods": [
+        "busyAdmissionCanQueueAgainOnlyBeforeActionExecutionAndWithoutConsumingAnAttempt",
+        "unstartedReleaseRetainsCancellationExpiryAndFencesOldLeases",
+        "damagedItemsDoNotBlockHealthyDeliveryOrEraseTheirOriginalBytes",
+        "unreadableRecordsCannotBlockAdmissionAndRetainTheirOriginalBytes",
+        "atomicOwnedAdmissionHasOneLeaseAndPreservesExactRetriesAndConflicts",
+        "lostOwnedAdmissionIsDeferredAndCannotReplayAfterAProcessRestart",
+        "ownedExecutorKeepsForegroundDrainsOutAndReturnsTheOriginalReceiptOnRetry",
+        "ownedAdmissionFailureIsTerminalWhileLegacyQueuedAdmissionRemainsRetryable",
+        "ownedCancellationDrainsTheActualHandlerBeforeKeepingItsTerminalReceipt",
+        "legacyEnvelopeAndBinaryValuesRoundTripThroughTheSameQueue",
+        "duplicateDeliveryNeverOverwritesACompletedReceiptOrPayload",
+        "concurrentClaimsAcrossStoreInstancesHaveOnlyOneOwner",
+        "interruptedNonIdempotentWorkIsDeferredWithoutReplay",
+        "registeredIdempotentRecoveryFencesOutTheOriginalOwner",
+        "expiredQueuedAndCancelledQueuedCommandsNeverStart",
+        "runningCancellationIsARequestUntilTheActualExecutorReturns",
+        "malformedAndPoisonedRecordsFailWithoutReadingOutsideTheStore",
+        "twoPackagesReceiveTheirOwnDurableResultsAndFailures",
+        "actualAsyncHandlerIsCancelledBeforeItsTerminalReceipt",
+        "cancellationIntentRejectsMalformedIDsBeforeOpeningTheStore",
+        "cancellationIntentReportsAnExactMissingInvocationWithoutSelectingAnother",
+        "cancellationIntentReturnsTheRecordedStatusForOnlyTheSelectedStoreAndID",
+        "cancellationIntentPreservesACompletedResultDespiteAnEarlierCancellationRequest",
+        "cancellationIntentDoesNotWriteFromAnAlreadyCancelledTask",
+        "preCancelledExecutorAdmissionDoesNotMutateAndCanRetry",
+        "preCancelledPublicCancellationPreservesUUIDValidationBeforeHostResolution"
+      ],
+      "declaredMethodCount": 26,
+      "selectedMethods": [
+        "busyAdmissionCanQueueAgainOnlyBeforeActionExecutionAndWithoutConsumingAnAttempt",
+        "unstartedReleaseRetainsCancellationExpiryAndFencesOldLeases",
+        "damagedItemsDoNotBlockHealthyDeliveryOrEraseTheirOriginalBytes",
+        "unreadableRecordsCannotBlockAdmissionAndRetainTheirOriginalBytes",
+        "atomicOwnedAdmissionHasOneLeaseAndPreservesExactRetriesAndConflicts",
+        "lostOwnedAdmissionIsDeferredAndCannotReplayAfterAProcessRestart",
+        "ownedExecutorKeepsForegroundDrainsOutAndReturnsTheOriginalReceiptOnRetry",
+        "ownedAdmissionFailureIsTerminalWhileLegacyQueuedAdmissionRemainsRetryable",
+        "ownedCancellationDrainsTheActualHandlerBeforeKeepingItsTerminalReceipt",
+        "legacyEnvelopeAndBinaryValuesRoundTripThroughTheSameQueue",
+        "duplicateDeliveryNeverOverwritesACompletedReceiptOrPayload",
+        "concurrentClaimsAcrossStoreInstancesHaveOnlyOneOwner",
+        "interruptedNonIdempotentWorkIsDeferredWithoutReplay",
+        "registeredIdempotentRecoveryFencesOutTheOriginalOwner",
+        "expiredQueuedAndCancelledQueuedCommandsNeverStart",
+        "runningCancellationIsARequestUntilTheActualExecutorReturns",
+        "malformedAndPoisonedRecordsFailWithoutReadingOutsideTheStore",
+        "twoPackagesReceiveTheirOwnDurableResultsAndFailures",
+        "actualAsyncHandlerIsCancelledBeforeItsTerminalReceipt",
+        "cancellationIntentRejectsMalformedIDsBeforeOpeningTheStore",
+        "cancellationIntentReportsAnExactMissingInvocationWithoutSelectingAnother",
+        "cancellationIntentReturnsTheRecordedStatusForOnlyTheSelectedStoreAndID",
+        "cancellationIntentPreservesACompletedResultDespiteAnEarlierCancellationRequest",
+        "cancellationIntentDoesNotWriteFromAnAlreadyCancelledTask",
+        "preCancelledExecutorAdmissionDoesNotMutateAndCanRetry",
+        "preCancelledPublicCancellationPreservesUUIDValidationBeforeHostResolution"
+      ],
+      "status": "NOT_RUN",
+      "note": "Whole donor fixture needs the separate original HanlinCancelInvocationIntent source. That source is absent from the 28-path candidate and is not authorized by this packet."
+    },
+    {
+      "path": "Packages/HanlinAppExtensionsSDK/Tests/HanlinMiniAppShareUITests/HanlinMiniAppShareProviderTests.swift",
+      "mode": "100644",
+      "donor": {
+        "git": "c2aa47202e730603b44382e57b895bcb990c46b1",
+        "bytes": 4202,
+        "sha256": "1a36e1d8c39ac68f3fc18586c20656918b9722eaa784cce31696ea3346fdb18a"
+      },
+      "receiver": null,
+      "receiverPresence": "absent in complete receiving index",
+      "wholeBodyRead": true,
+      "imports": [
+        "import Foundation",
+        "import HanlinScriptExtensions",
+        "import HanlinScriptStore",
+        "import Testing",
+        "import UniformTypeIdentifiers"
+      ],
+      "conditionalCompilation": [
+        "#if canImport(UIKit)"
+      ],
+      "declaredTestMethods": [
+        "fileURLProviderPreservesItsSuggestedNameBeforeRequestClassification",
+        "fileURLWithoutSuggestedNameKeepsTheOriginalFilenameFallback"
+      ],
+      "declaredMethodCount": 2,
+      "selectedMethods": [
+        "fileURLProviderPreservesItsSuggestedNameBeforeRequestClassification",
+        "fileURLWithoutSuggestedNameKeepsTheOriginalFilenameFallback"
+      ],
+      "status": "NOT_RUN",
+      "note": "Reuse the original fixture and its existing helpers; no mirrored runner or fixture authored here."
+    },
+    {
+      "path": "Packages/HanlinAppExtensionsSDK/Tests/HanlinMiniAppShareUITests/HanlinMiniAppShareSessionTests.swift",
+      "mode": "100644",
+      "donor": {
+        "git": "a43d68223c9d61efc60e1690dacc818885d83f54",
+        "bytes": 14720,
+        "sha256": "8b2443330a8016cac0ae2bd0525deb78867f09bc391c942433d24bf6a5bb03aa"
+      },
+      "receiver": null,
+      "receiverPresence": "absent in complete receiving index",
+      "wholeBodyRead": true,
+      "imports": [
+        "import Foundation",
+        "import HanlinPlatformContracts",
+        "import HanlinScriptContracts",
+        "import HanlinScriptExtensions",
+        "@testable import HanlinMiniAppShareUI",
+        "import Testing"
+      ],
+      "conditionalCompilation": [
+        "#if canImport(UIKit)"
+      ],
+      "declaredTestMethods": [
+        "confirmationRequiresAnExplicitOutputAndTheLoadingAcknowledgement",
+        "refreshRejectsCallbacksFromTheReplacedViewGeneration",
+        "confirmedOutputIsDurableBeforeTheSessionReturns",
+        "cancellationBeforeWaitPersistsATombstoneAndNeverPresents",
+        "cancellationWhilePresentingSealsTheSessionBeforeWaitReturns",
+        "cancellationAfterOutputRejectsLateCallbacksAndConfirmation",
+        "aFailedCancellationWriteIsReportedAsFailureRatherThanCancellation",
+        "aStaleConfirmationMustRefreshBeforeReturningTheNewRevision",
+        "aPresentationFailureCannotBecomeAResultOrPresentTwice"
+      ],
+      "declaredMethodCount": 9,
+      "selectedMethods": [
+        "confirmationRequiresAnExplicitOutputAndTheLoadingAcknowledgement",
+        "refreshRejectsCallbacksFromTheReplacedViewGeneration",
+        "confirmedOutputIsDurableBeforeTheSessionReturns",
+        "cancellationBeforeWaitPersistsATombstoneAndNeverPresents",
+        "cancellationWhilePresentingSealsTheSessionBeforeWaitReturns",
+        "cancellationAfterOutputRejectsLateCallbacksAndConfirmation",
+        "aFailedCancellationWriteIsReportedAsFailureRatherThanCancellation",
+        "aStaleConfirmationMustRefreshBeforeReturningTheNewRevision",
+        "aPresentationFailureCannotBecomeAResultOrPresentTwice"
+      ],
+      "status": "NOT_RUN",
+      "note": "Reuse the original fixture and its existing helpers; no mirrored runner or fixture authored here."
+    },
+    {
+      "path": "Packages/HanlinAppExtensionsSDK/Tests/HanlinMiniAppShareUITests/HanlinMiniAppOutputSchemaValidationTests.swift",
+      "mode": "100644",
+      "donor": {
+        "git": "656ce5432231330889ca1cbf8409764884d942d9",
+        "bytes": 6850,
+        "sha256": "11f76d896640475de2f8aec643d0af0b40d9fead418b05155cd4928e63fc5c3f"
+      },
+      "receiver": null,
+      "receiverPresence": "absent in complete receiving index",
+      "wholeBodyRead": true,
+      "imports": [
+        "import Foundation",
+        "import HanlinPlatformContracts",
+        "import HanlinScriptContracts",
+        "import HanlinScriptExtensions",
+        "import Testing",
+        "@testable import HanlinMiniAppShareUI"
+      ],
+      "conditionalCompilation": [],
+      "declaredTestMethods": [
+        "theOriginalEngineValidatesTheExactSelectedOutput",
+        "unsupportedSchemasCannotBeConfirmedByIgnoringTheirAssertions",
+        "nativeIntegerAssertionsUseExactJSON",
+        "nativeSchemaAdapterRetainsOfflineFailureMapping",
+        "persistedInt64ConfirmsWithoutANumberConversion"
+      ],
+      "declaredMethodCount": 5,
+      "selectedMethods": [
+        "theOriginalEngineValidatesTheExactSelectedOutput",
+        "unsupportedSchemasCannotBeConfirmedByIgnoringTheirAssertions",
+        "nativeIntegerAssertionsUseExactJSON",
+        "nativeSchemaAdapterRetainsOfflineFailureMapping",
+        "persistedInt64ConfirmsWithoutANumberConversion"
+      ],
+      "status": "NOT_RUN",
+      "note": "Reuse the original fixture and its existing helpers; no mirrored runner or fixture authored here."
+    },
+    {
+      "path": "Packages/HanlinAppExtensionsSDK/Tests/HanlinMiniAppShareUITests/HanlinMiniAppOpenUIPresentationTests.swift",
+      "mode": "100644",
+      "donor": {
+        "git": "780c934cac9fecb604dd5aedd5e4944203cd8e50",
+        "bytes": 42465,
+        "sha256": "b948b5398ccadffeb71fa5bb21e16467b438ac8a677e144b56dfff101764f4c1"
+      },
+      "receiver": null,
+      "receiverPresence": "absent in complete receiving index",
+      "wholeBodyRead": true,
+      "imports": [
+        "import Foundation",
+        "import HanlinPlatformContracts",
+        "import HanlinPresentationKit",
+        "import HanlinRichUI",
+        "import HanlinScriptExtensions",
+        "import Testing",
+        "import SwiftUI",
+        "import UIKit",
+        "import WebKit",
+        "@testable import HanlinMiniAppShareUI"
+      ],
+      "conditionalCompilation": [
+        "#if canImport(UIKit) && canImport(WebKit)"
+      ],
+      "declaredTestMethods": [
+        "resultSelectsOnlyTheDeclaredKey",
+        "stateKeyDoesNotIntroduceAliasOrPathSyntax",
+        "canonicallyEquivalentKeyCannotSelectAnotherSpelling",
+        "presentNullRemainsAConfirmedValue",
+        "falseAndEmptyTextAreNotMissing",
+        "ordinaryFormKeyReturnsItsOriginalMap",
+        "originalDateWireAndNegativeZeroSurviveTheOutputBoundary",
+        "lowerStateIsConvertedWithoutReseedingResumedValues",
+        "unsafeInputIntegerUsesTheOriginalBinary64Rejection",
+        "inputUnicodeCollisionUsesTheOriginalPresentationBridge",
+        "fullStateUsesOneAggregatePlainJSONBudget",
+        "nonfinitePresentationStateCannotBecomeJSON",
+        "profileUsesOnlyOriginalInstalledCatalogAndNativeTarget",
+        "unavailablePinnedProfileDoesNotFallBack",
+        "retiredMountCallbacksCannotRegainAuthorityAfterTheSameOwnerRemounts",
+        "explicitRetirementRejectsRetainedCallbacksAndALateRemountWithoutWritingAnOutcome",
+        "invalidationBeforeMountCannotReviveARetiredRenderer",
+        "resumedOriginalRevisionPreservesEditsAndRejectsTheSupersededOwner",
+        "cancelledOriginalSessionCannotBeReauthorizedByMountingAgain",
+        "anUnmountedOwnerCannotEndInputOrReturnAnOutput",
+        "rendererCannotSubstituteAnotherInvocationOrProfile",
+        "originalHostActionsHaveNoImplicitShareAuthority",
+        "originalCommitACKPrecedesConfirmationAndRechecksCurrentAuthority",
+        "rejectedCandidateConversionCannotReplaceTheAcceptedStateOrRevision",
+        "schemaRejectionKeepsNativeTypingAndACorrectedDoneCommits",
+        "formRulesKeepTheOriginalDraftEditableUntilValidDone",
+        "missingDeclaredResultAtDonePreservesTheAlreadyAcceptedOriginalDraft",
+        "originalRendererRejectionKeepsPriorAcceptedStateAndPendingText"
+      ],
+      "declaredMethodCount": 28,
+      "selectedMethods": [
+        "resultSelectsOnlyTheDeclaredKey",
+        "stateKeyDoesNotIntroduceAliasOrPathSyntax",
+        "canonicallyEquivalentKeyCannotSelectAnotherSpelling",
+        "presentNullRemainsAConfirmedValue",
+        "falseAndEmptyTextAreNotMissing",
+        "ordinaryFormKeyReturnsItsOriginalMap",
+        "originalDateWireAndNegativeZeroSurviveTheOutputBoundary",
+        "lowerStateIsConvertedWithoutReseedingResumedValues",
+        "unsafeInputIntegerUsesTheOriginalBinary64Rejection",
+        "inputUnicodeCollisionUsesTheOriginalPresentationBridge",
+        "fullStateUsesOneAggregatePlainJSONBudget",
+        "nonfinitePresentationStateCannotBecomeJSON",
+        "profileUsesOnlyOriginalInstalledCatalogAndNativeTarget",
+        "unavailablePinnedProfileDoesNotFallBack",
+        "retiredMountCallbacksCannotRegainAuthorityAfterTheSameOwnerRemounts",
+        "explicitRetirementRejectsRetainedCallbacksAndALateRemountWithoutWritingAnOutcome",
+        "invalidationBeforeMountCannotReviveARetiredRenderer",
+        "resumedOriginalRevisionPreservesEditsAndRejectsTheSupersededOwner",
+        "cancelledOriginalSessionCannotBeReauthorizedByMountingAgain",
+        "anUnmountedOwnerCannotEndInputOrReturnAnOutput",
+        "rendererCannotSubstituteAnotherInvocationOrProfile",
+        "originalHostActionsHaveNoImplicitShareAuthority",
+        "originalCommitACKPrecedesConfirmationAndRechecksCurrentAuthority",
+        "rejectedCandidateConversionCannotReplaceTheAcceptedStateOrRevision",
+        "schemaRejectionKeepsNativeTypingAndACorrectedDoneCommits",
+        "formRulesKeepTheOriginalDraftEditableUntilValidDone",
+        "missingDeclaredResultAtDonePreservesTheAlreadyAcceptedOriginalDraft",
+        "originalRendererRejectionKeepsPriorAcceptedStateAndPendingText"
+      ],
+      "status": "NOT_RUN",
+      "note": "Reuse the original fixture and its existing helpers; no mirrored runner or fixture authored here."
+    },
+    {
+      "path": "Packages/HanlinPresentationSDK/Tests/HanlinChatUITests/OpenUIInputCommitPublicTests.swift",
+      "mode": "100644",
+      "donor": {
+        "git": "0c8e299c305f73f7bdc36f4c0ddf8df7940def0a",
+        "bytes": 12172,
+        "sha256": "2a629896a1cb67086c0c413339916ac2415f7a79ee4392b3c770d62cbd998c88"
+      },
+      "receiver": {
+        "git": "0c8e299c305f73f7bdc36f4c0ddf8df7940def0a",
+        "bytes": 12172,
+        "mode": "100644"
+      },
+      "receiverPresence": "present",
+      "wholeBodyRead": true,
+      "imports": [
+        "import Foundation",
+        "import SwiftUI",
+        "import Testing",
+        "import WebKit",
+        "import HanlinPresentationKit",
+        "import HanlinRichUI",
+        "import UIKit"
+      ],
+      "conditionalCompilation": [
+        "#if canImport(SwiftUI) && canImport(WebKit) && (canImport(UIKit) || canImport(AppKit))",
+        "#if canImport(UIKit)",
+        "    #if canImport(UIKit)"
+      ],
+      "declaredTestMethods": [
+        "publicCommitCannotPersistAnExpectedPartBeforeItsOriginalMount",
+        "publicCommitPersistsOnlyAcknowledgedOriginalInput",
+        "publicValidationAfterOriginalACKPreventsStalePersistenceWithoutDiscardingInput"
+      ],
+      "declaredMethodCount": 3,
+      "selectedMethods": [
+        "publicCommitCannotPersistAnExpectedPartBeforeItsOriginalMount",
+        "publicCommitPersistsOnlyAcknowledgedOriginalInput",
+        "publicValidationAfterOriginalACKPreventsStalePersistenceWithoutDiscardingInput"
+      ],
+      "status": "NOT_RUN",
+      "note": "Reuse the original fixture and its existing helpers; no mirrored runner or fixture authored here."
+    },
+    {
+      "path": "Packages/HanlinPlatform/Tests/HanlinScriptContractsTests/HanlinOpenUIPresentationMetadataTests.swift",
+      "mode": "100644",
+      "donor": {
+        "git": "4435df1e691856a04a228eb26098a90e324221c6",
+        "bytes": 3231,
+        "sha256": "539f747f3821d3a9ca8e7e0dbd70c90cbeb2964218e8f94050c88863f5b04552"
+      },
+      "receiver": null,
+      "receiverPresence": "absent in complete receiving index",
+      "wholeBodyRead": true,
+      "imports": [
+        "import Foundation",
+        "import HanlinPlatformContracts",
+        "import HanlinScriptContracts",
+        "import Testing"
+      ],
+      "conditionalCompilation": [],
+      "declaredTestMethods": [
+        "originalWidgetDeclarationKeepsItsWireContract",
+        "openUIDeclarationRetainsExplicitProfileAndResult",
+        "unsupportedContentTypeDoesNotBecomeAWidget",
+        "invalidResultVariableIsRejected",
+        "ordinaryFormResultKeyIsAcceptedButNullDiscriminatorIsRejected",
+        "unpinnedProfileIsRejected",
+        "invalidUTF8AndEmptyProgramsAreRejected"
+      ],
+      "declaredMethodCount": 7,
+      "selectedMethods": [
+        "originalWidgetDeclarationKeepsItsWireContract",
+        "openUIDeclarationRetainsExplicitProfileAndResult",
+        "unsupportedContentTypeDoesNotBecomeAWidget",
+        "invalidResultVariableIsRejected",
+        "ordinaryFormResultKeyIsAcceptedButNullDiscriminatorIsRejected",
+        "unpinnedProfileIsRejected",
+        "invalidUTF8AndEmptyProgramsAreRejected"
+      ],
+      "status": "NOT_RUN",
+      "note": "Reuse the original fixture and its existing helpers; no mirrored runner or fixture authored here."
+    },
+    {
+      "path": "Packages/HanlinPlatform/Tests/HanlinScriptStoreTests/HanlinScriptMiniAppRegistrationTests.swift",
+      "mode": "100644",
+      "donor": {
+        "git": "f88ddd6b09d1373408d434b1f44458612d13d596",
+        "bytes": 58838,
+        "sha256": "5d44a7a4e2cec1773a6fc1faa6774a6a340077b63c34718d1d555f647590d4b1"
+      },
+      "receiver": {
+        "git": "0c78fb55f9afdc694d773cbbecbb2c80e62c11fc",
+        "bytes": 40853,
+        "mode": "100644"
+      },
+      "receiverPresence": "present",
+      "wholeBodyRead": true,
+      "imports": [
+        "import Foundation",
+        "import HanlinMiniAppCore",
+        "import HanlinPlatformContracts",
+        "import HanlinScriptContracts",
+        "import HanlinScriptStore",
+        "import Testing"
+      ],
+      "conditionalCompilation": [],
+      "declaredTestMethods": [
+        "storedPackageProducesValidDescriptor",
+        "entrypointKindBridging",
+        "scriptPackageDiscovery",
+        "nativeScriptPreservesExecutionIdentityAndExposures",
+        "exposureOnlyPackageDoesNotFabricateApp",
+        "legacyForegroundScriptPackageGetsDefaultApp",
+        "unknownExposureRawValueSurvivesCodable",
+        "legacyDescriptorWithoutSupportedExposuresDecodes",
+        "legacyFormatNativeScriptPackageResolvesProperly",
+        "manifestDeclaredSupportedExposures",
+        "preparedActionHandlersUseInstalledEntrypointPath",
+        "preparedActionExportsShareCanonicalBridge",
+        "conflictingAppIntentBridgesRemainInvalid",
+        "duplicateForegroundEntrypointsRemainInvalid",
+        "preparedActionIdentifiersPreserveCaseAndRejectMalformedValues",
+        "preparedAssistantEntrypointsRemainDistinctInCatalog",
+        "assistantEntrypointResolutionRequiresExactHandler",
+        "duplicateAssistantHandlersRemainInvalid",
+        "preparedActionSchemasRemainExact",
+        "absentPreparedActionSchemasRetainLegacyDefaults",
+        "preparedActionSchemasPreserveDeclaredDialect",
+        "malformedPreparedActionSchemasAreRejected",
+        "preparedActionPluralCapabilitiesPreserveContracts",
+        "preparedActionPluralCapabilitiesTakePrecedence",
+        "preparedActionLegacyCapabilitySingletonsRemainExact",
+        "preparedActionLegacyCapabilityFallbacksRemainExact",
+        "preparedActionPluralCapabilityContainersRejectMalformedValues",
+        "preparedActionPluralCapabilityMembersRejectMalformedValues",
+        "preparedActionPluralCapabilityIdentifiersPreserveErrors",
+        "preparedActionIgnoredMalformedEntriesRemainIgnored"
+      ],
+      "declaredMethodCount": 30,
+      "selectedMethods": [
+        "preparedActionSchemasRemainExact",
+        "absentPreparedActionSchemasRetainLegacyDefaults",
+        "preparedActionSchemasPreserveDeclaredDialect",
+        "malformedPreparedActionSchemasAreRejected"
+      ],
+      "status": "NOT_RUN",
+      "note": "Only the four original schema methods and preparedActionSnapshot helper are proposed for later targeted test composition. Preserve current legacy tests; do not import the donor plural-capabilities feature/tests or wholesale overwrite the current test file."
+    },
+    {
+      "path": "Packages/HanlinAgentSDK/Tests/HanlinSchemaValidationTests/HanlinSchemaValidationTests.swift",
+      "mode": "100644",
+      "donor": {
+        "git": "bde61912691bb184c729d19fa1ce860cd9a17299",
+        "bytes": 2933,
+        "sha256": "218dddb0bb69c9b440d17d81e17fe6f0fee1c62631cf4d545326deb29d0f7cdf"
+      },
+      "receiver": null,
+      "receiverPresence": "absent in complete receiving index",
+      "wholeBodyRead": true,
+      "imports": [
+        "import Foundation",
+        "import HanlinSchemaValidation",
+        "import Testing"
+      ],
+      "conditionalCompilation": [],
+      "declaredTestMethods": [
+        "exactNumbersAndOriginalAssertionsRemainExact",
+        "invalidResultsFailTheOriginalAssertions",
+        "originalOfflineRegistryDoesNotFetchOrWeakenUnsupportedSchemas",
+        "originalByteLimitsRemainOnBothDocuments",
+        "cancellationCannotProduceAValidationVerdict"
+      ],
+      "declaredMethodCount": 5,
+      "selectedMethods": [
+        "exactNumbersAndOriginalAssertionsRemainExact",
+        "invalidResultsFailTheOriginalAssertions",
+        "originalOfflineRegistryDoesNotFetchOrWeakenUnsupportedSchemas",
+        "originalByteLimitsRemainOnBothDocuments",
+        "cancellationCannotProduceAValidationVerdict"
+      ],
+      "status": "NOT_RUN",
+      "note": "Reuse the original fixture and its existing helpers; no mirrored runner or fixture authored here."
+    }
+  ],
+  "existingManifestDefinitions": [
+    {
+      "path": "Packages/HanlinAppExtensionsSDK/Package.swift",
+      "identity": {
+        "git": "5d6981e20ffb710ef2610d767dc599dd75552a07",
+        "bytes": 4990,
+        "sha256": "d2ce9ce9ca4c7c824d4e77fa5dc21a2ec78d691f25b0133a8561f15643f348bd"
+      },
+      "lines": [
+        23,
+        48
+      ],
+      "body": "        .testTarget(name: \"HanlinNotificationExtensionTests\", dependencies: [\"HanlinNotificationExtension\"]),\n        .testTarget(name: \"HanlinMiniAppShareUITests\", dependencies: [\n            \"HanlinMiniAppShareUI\",\n            \"HanlinShareExtensionUI\",\n            .product(name: \"HanlinScriptStore\", package: \"HanlinPlatform\"),\n            .product(name: \"HanlinScriptExtensions\", package: \"HanlinPlatform\"),\n            .product(name: \"HanlinScriptContracts\", package: \"HanlinPlatform\"),\n            .product(name: \"HanlinPlatformContracts\", package: \"HanlinPlatform\"),\n            .product(name: \"HanlinRichUI\", package: \"HanlinPresentationSDK\"),\n            .product(name: \"HanlinPresentationKit\", package: \"HanlinPresentationSDK\")\n        ], exclude: [\"SystemFixtures\"]),\n        .target(name: \"HanlinCameraCaptureUI\"),\n        .target(name: \"HanlinShareExtensionUI\", dependencies: [\n            .product(name: \"HanlinExtensionContracts\", package: \"HanlinPlatform\"),\n            .product(name: \"HanlinScriptStore\", package: \"HanlinPlatform\"),\n            .product(name: \"HanlinLocalization\", package: \"HanlinPresentationSDK\")\n        ]),\n        .target(name: \"HanlinMiniAppShareUI\", dependencies: [\n            \"HanlinShareExtensionUI\",\n            \"HanlinTranslationUI\",\n            .product(name: \"HanlinExtensionContracts\", package: \"HanlinPlatform\"),\n            .product(name: \"HanlinScriptStore\", package: \"HanlinPlatform\"),\n            .product(name: \"HanlinScriptExtensions\", package: \"HanlinPlatform\"),\n            .product(name: \"HanlinPlatformContracts\", package: \"HanlinPlatform\"),\n            .product(name: \"HanlinLocalization\", package: \"HanlinPresentationSDK\"),\n            .product(name: \"HanlinRichUI\", package: \"HanlinPresentationSDK\"),\n"
+    },
+    {
+      "path": "Packages/HanlinAppExtensionsSDK/Package.swift",
+      "identity": {
+        "git": "5d6981e20ffb710ef2610d767dc599dd75552a07",
+        "bytes": 4990,
+        "sha256": "d2ce9ce9ca4c7c824d4e77fa5dc21a2ec78d691f25b0133a8561f15643f348bd"
+      },
+      "lines": [
+        69,
+        80
+      ],
+      "body": "        .target(name: \"HanlinTranslationUI\", dependencies: [\n            .product(name: \"HanlinSchemaValidation\", package: \"HanlinAgentSDK\"),\n            .product(name: \"HanlinExpoWidgetNative\", package: \"HanlinExpoRuntime\"),\n            .product(name: \"HanlinScriptContracts\", package: \"HanlinPlatform\"),\n            .product(name: \"HanlinExtensionContracts\", package: \"HanlinPlatform\"),\n            .product(name: \"HanlinPlatformContracts\", package: \"HanlinPlatform\"),\n            .product(name: \"HanlinScriptExtensions\", package: \"HanlinPlatform\"),\n            .product(name: \"HanlinScriptUI\", package: \"HanlinPlatform\"),\n            .product(name: \"HanlinChatCore\", package: \"HanlinPlatform\"),\n            .product(name: \"HanlinChatUI\", package: \"HanlinPresentationSDK\"),\n            .product(name: \"HanlinPresentationKit\", package: \"HanlinPresentationSDK\"),\n            .product(name: \"HanlinLocalization\", package: \"HanlinPresentationSDK\")\n"
+    },
+    {
+      "path": "Packages/HanlinAgentSDK/Package.swift",
+      "identity": {
+        "git": "d3f37de44ec166d13d8cd687b92177c47f2a18d1",
+        "bytes": 3867,
+        "sha256": "ac6f005d63b884d38699b1d24ad2fa3c9265e51b639aaacef2b5fcc2d547af71"
+      },
+      "lines": [
+        20,
+        26
+      ],
+      "body": "        // Original pinned Swift-JSON sources, with a unique schema module in the A2UI app graph.\n        // See Vendor/Swift-JSON/PROVENANCE.json for byte identity and the resource-name adaptation.\n        .target(name: \"JSON\", path: \"Vendor/Swift-JSON/Sources/JSON\"),\n        .target(name: \"JSONRegexRuntime\", dependencies: [\"JSON\"], path: \"Vendor/Swift-JSON/Sources/JSONRegexRuntime\"),\n        .target(name: \"HanlinExactJSONSchema\", dependencies: [\"JSON\", \"JSONRegexRuntime\"],\n                path: \"Vendor/Swift-JSON/Sources/JSONSchema\", resources: [.copy(\"Resources/Draft2020-12\")]),\n        .target(name: \"HanlinSchemaValidation\", dependencies: [\"JSON\", \"HanlinExactJSONSchema\"]),\n"
+    },
+    {
+      "path": "Packages/HanlinAgentSDK/Package.swift",
+      "identity": {
+        "git": "d3f37de44ec166d13d8cd687b92177c47f2a18d1",
+        "bytes": 3867,
+        "sha256": "ac6f005d63b884d38699b1d24ad2fa3c9265e51b639aaacef2b5fcc2d547af71"
+      },
+      "lines": [
+        42,
+        42
+      ],
+      "body": "        .testTarget(name: \"HanlinSchemaValidationTests\", dependencies: [\"HanlinSchemaValidation\"]),\n"
+    },
+    {
+      "path": "Packages/HanlinPlatform/Package.swift",
+      "identity": {
+        "git": "2a948c9bea501e20cce094a6d906f3baffc2f9bd",
+        "bytes": 11187,
+        "sha256": "b9a0f78cdd43aab5af95e5fb2923fad23b6876e94c71b714e5493a394d002b82"
+      },
+      "lines": [
+        272,
+        275
+      ],
+      "body": "        .testTarget(\n            name: \"HanlinScriptExtensionsTests\",\n            dependencies: [\"HanlinScriptExtensions\", \"HanlinChatCore\", \"HanlinScriptCompiler\", \"HanlinScriptStore\", \"HanlinLegacyWidgetStoreFixture\"]\n        ),\n"
+    }
+  ],
+  "additionalWholeFixtureDependencies": [
+    {
+      "path": "Packages/HanlinPlatform/Sources/HanlinScriptExtensions/HanlinInvocationSnippet.swift",
+      "current": {
+        "git": "3d72f3c82250aabc2084a5d3d431157721a39c22",
+        "bytes": 8677,
+        "sha256": "93b2d3061d90c413c1119a711d01a07dcc095df579a0eb14aa561c95bc753b10"
+      },
+      "donor": {
+        "git": "7d52f9b129327304369a2ecc20f31664e7602b68",
+        "bytes": 8988,
+        "sha256": "a78229dc9ecf332396cb7449d688fe09eddb99f57069760670d88eee1d503c2e"
+      },
+      "requiredFor": "Whole HanlinGetInvocationResultTests legacy-wait cases; original HanlinAwaitInvocationResultIntent.waitForResult",
+      "included": false,
+      "owner": "Root separate existing source scope"
+    },
+    {
+      "path": "Packages/HanlinPlatform/Sources/HanlinScriptExtensions/HanlinCancelInvocationIntent.swift",
+      "current": null,
+      "donor": {
+        "git": "45d525c33b6c5c6fbf4ef60ee3016d122d331981",
+        "bytes": 2040,
+        "sha256": "11bc7d5d57bfa0ac8d6b7b234e7b6e38494f1b3afc0a03b144c65c8dd62634f3"
+      },
+      "requiredFor": "Whole original HanlinInvocationQueueTests public-cancellation cases",
+      "included": false,
+      "owner": "Root separate existing source scope",
+      "identityNote": "Complete original source fetched at the fixed donor commit and rehashed. Original body retained for separate Root scope; not imported or executed here."
+    },
+    {
+      "path": "Packages/HanlinPresentationSDK/Tests/HanlinChatUITests/HanlinRichDocumentCommitTests.swift",
+      "current": {
+        "git": "9f27312c83ce98f5e214523ee48c7c7910ad5b40"
+      },
+      "requiredFor": "The actual current private Participant conformer uses commitPendingInput(until:); the separate protocol validation parameter needs its original test-signature delta.",
+      "included": false,
+      "owner": "P/Main pending exact additional path join",
+      "evidence": "P full-read source handoff; this lane did not edit or independently re-review that fixture."
+    }
+  ],
+  "rootAndUiIntegrationRequired": [
+    {
+      "path": "Package.swift",
+      "current": {
+        "git": "d1ef4fa493225e50202b9cc230ecda236214d6c8",
+        "bytes": 103904
+      },
+      "donor": {
+        "git": "eb8bb281266014055d8834abf2ae988ad09457c2",
+        "bytes": 106230,
+        "sha256": "99449041e6c872eff75a4552d619f0d64ab2cb6534efcdcf37800ef1b6a549a6"
+      },
+      "boundary": "Root-owned existing generator/output. Do not copy old output or whole old generator; no generator invocation in this task."
+    },
+    {
+      "path": "AI_HLY.xcodeproj/project.pbxproj",
+      "current": {
+        "git": "72382449951b894235b33df3b2c301bdce6b76ee",
+        "bytes": 292514
+      },
+      "donor": {
+        "git": "fda22e5f759624246867f6b771e59ac2717a1fd6",
+        "bytes": 343399,
+        "sha256": "4dd3a3136f41043efa7c68198289225969f7e3f46f3c642e280052290a82b22d"
+      },
+      "boundary": "Root-owned existing generator/output. Do not copy old output or whole old generator; no generator invocation in this task."
+    },
+    {
+      "path": "Scripts/SDK/generate_manifest.py",
+      "current": {
+        "git": "64082e5c9d42031335e609381aee48f329b3671c",
+        "bytes": 27167
+      },
+      "donor": {
+        "git": "4ce7600dd04db2e1dd859d73adcc0d57db2379dd",
+        "bytes": 31443,
+        "sha256": "1ab2d1c9d3ace5f9aad739d2bda09f3cdf355931f2faf52d7b6608907dacd0be"
+      },
+      "boundary": "Root-owned existing generator/output. Do not copy old output or whole old generator; no generator invocation in this task."
+    },
+    {
+      "path": "Scripts/SDK/generate_app_intents_resources.py",
+      "current": {
+        "git": "c685d1b7e59a15f42f104ae3cf36e6e8cf0a1750",
+        "bytes": 8492
+      },
+      "donor": null,
+      "boundary": "Root-owned existing generator/output. Do not copy old output or whole old generator; no generator invocation in this task."
+    },
+    {
+      "path": "Scripts/OpenUI/build.mjs",
+      "current": {
+        "git": "9c2d8257169995c151f38edacaccfedea7455976",
+        "bytes": 6570
+      },
+      "donor": {
+        "git": "f50c533f122cf1cafd9119a747c223a95c44e468",
+        "bytes": 5354,
+        "sha256": "50364e39c6bf590c9f476f30d93c197fd3555858ca4b3ef885766e3ade41d4fa"
+      },
+      "boundary": "Root-owned existing generator/output. Do not copy old output or whole old generator; no generator invocation in this task."
+    },
+    {
+      "path": "Scripts/OpenUI/package.json",
+      "current": {
+        "git": "36a3e12067f6bd83f6a20ecf6c9f19ea52205226",
+        "bytes": 548
+      },
+      "donor": {
+        "name": "package.json",
+        "path": "Scripts/OpenUI/package.json",
+        "sha": "36a3e12067f6bd83f6a20ecf6c9f19ea52205226",
+        "size": 548,
+        "url": "https://api.github.com/repos/davidpovarsky/hanlin-ai/contents/Scripts/OpenUI/package.json?ref=48f747530cf03290b1a72fce9a4b0ecbbb940050",
+        "html_url": "https://github.com/davidpovarsky/hanlin-ai/blob/48f747530cf03290b1a72fce9a4b0ecbbb940050/Scripts/OpenUI/package.json",
+        "git_url": "https://api.github.com/repos/davidpovarsky/hanlin-ai/git/blobs/36a3e12067f6bd83f6a20ecf6c9f19ea52205226",
+        "download_url": "https://raw.githubusercontent.com/davidpovarsky/hanlin-ai/48f747530cf03290b1a72fce9a4b0ecbbb940050/Scripts/OpenUI/package.json",
+        "type": "file",
+        "_links": {
+          "self": "https://api.github.com/repos/davidpovarsky/hanlin-ai/contents/Scripts/OpenUI/package.json?ref=48f747530cf03290b1a72fce9a4b0ecbbb940050",
+          "git": "https://api.github.com/repos/davidpovarsky/hanlin-ai/git/blobs/36a3e12067f6bd83f6a20ecf6c9f19ea52205226",
+          "html": "https://github.com/davidpovarsky/hanlin-ai/blob/48f747530cf03290b1a72fce9a4b0ecbbb940050/Scripts/OpenUI/package.json"
+        }
+      },
+      "boundary": "Root-owned existing generator/output. Do not copy old output or whole old generator; no generator invocation in this task."
+    },
+    {
+      "path": "Scripts/OpenUI/package-lock.json",
+      "current": {
+        "git": "b3dbbb7a9badb5f9c291f35d8c270a35e6c6b7ad",
+        "bytes": 156284
+      },
+      "donor": {
+        "name": "package-lock.json",
+        "path": "Scripts/OpenUI/package-lock.json",
+        "sha": "b3dbbb7a9badb5f9c291f35d8c270a35e6c6b7ad",
+        "size": 156284,
+        "url": "https://api.github.com/repos/davidpovarsky/hanlin-ai/contents/Scripts/OpenUI/package-lock.json?ref=48f747530cf03290b1a72fce9a4b0ecbbb940050",
+        "html_url": "https://github.com/davidpovarsky/hanlin-ai/blob/48f747530cf03290b1a72fce9a4b0ecbbb940050/Scripts/OpenUI/package-lock.json",
+        "git_url": "https://api.github.com/repos/davidpovarsky/hanlin-ai/git/blobs/b3dbbb7a9badb5f9c291f35d8c270a35e6c6b7ad",
+        "download_url": "https://raw.githubusercontent.com/davidpovarsky/hanlin-ai/48f747530cf03290b1a72fce9a4b0ecbbb940050/Scripts/OpenUI/package-lock.json",
+        "type": "file",
+        "_links": {
+          "self": "https://api.github.com/repos/davidpovarsky/hanlin-ai/contents/Scripts/OpenUI/package-lock.json?ref=48f747530cf03290b1a72fce9a4b0ecbbb940050",
+          "git": "https://api.github.com/repos/davidpovarsky/hanlin-ai/git/blobs/b3dbbb7a9badb5f9c291f35d8c270a35e6c6b7ad",
+          "html": "https://github.com/davidpovarsky/hanlin-ai/blob/48f747530cf03290b1a72fce9a4b0ecbbb940050/Scripts/OpenUI/package-lock.json"
+        }
+      },
+      "boundary": "Root-owned existing generator/output. Do not copy old output or whole old generator; no generator invocation in this task."
+    },
+    {
+      "path": "Packages/HanlinPresentationSDK/Sources/HanlinRichUI/Resources/OpenUI/bridge.js",
+      "current": {
+        "git": "0914c6797649f2cac47813fdc0234a9b7c685885",
+        "bytes": 3594914
+      },
+      "donor": {
+        "name": "bridge.js",
+        "path": "Packages/HanlinPresentationSDK/Sources/HanlinRichUI/Resources/OpenUI/bridge.js",
+        "sha": "c432d85d52f01480ba177fc23a3ecb44d696a2ba",
+        "size": 3590188,
+        "url": "https://api.github.com/repos/davidpovarsky/hanlin-ai/contents/Packages/HanlinPresentationSDK/Sources/HanlinRichUI/Resources/OpenUI/bridge.js?ref=48f747530cf03290b1a72fce9a4b0ecbbb940050",
+        "html_url": "https://github.com/davidpovarsky/hanlin-ai/blob/48f747530cf03290b1a72fce9a4b0ecbbb940050/Packages/HanlinPresentationSDK/Sources/HanlinRichUI/Resources/OpenUI/bridge.js",
+        "git_url": "https://api.github.com/repos/davidpovarsky/hanlin-ai/git/blobs/c432d85d52f01480ba177fc23a3ecb44d696a2ba",
+        "download_url": "https://raw.githubusercontent.com/davidpovarsky/hanlin-ai/48f747530cf03290b1a72fce9a4b0ecbbb940050/Packages/HanlinPresentationSDK/Sources/HanlinRichUI/Resources/OpenUI/bridge.js",
+        "type": "file",
+        "_links": {
+          "self": "https://api.github.com/repos/davidpovarsky/hanlin-ai/contents/Packages/HanlinPresentationSDK/Sources/HanlinRichUI/Resources/OpenUI/bridge.js?ref=48f747530cf03290b1a72fce9a4b0ecbbb940050",
+          "git": "https://api.github.com/repos/davidpovarsky/hanlin-ai/git/blobs/c432d85d52f01480ba177fc23a3ecb44d696a2ba",
+          "html": "https://github.com/davidpovarsky/hanlin-ai/blob/48f747530cf03290b1a72fce9a4b0ecbbb940050/Packages/HanlinPresentationSDK/Sources/HanlinRichUI/Resources/OpenUI/bridge.js"
+        }
+      },
+      "boundary": "Root-owned existing generator/output. Do not copy old output or whole old generator; no generator invocation in this task."
+    }
+  ],
+  "oracles": [
+    "Existing exact committed-batch ingestion tests, including preserved 28-case PR60 source and prior real28+Node9 acceptance on its actual historical head, are not rerun here.",
+    "Original Share provider tests preserve declared request suggestedName, ordinary filename and missing-name fallback.",
+    "Original native session fixture tests explicit output/ACK, stale generation, null, durable success, cancellation tombstone and cancellation-write failure.",
+    "Original rich state tests preserve exact Unicode keys, null, current profile/generation, schema-before-terminal and editable rejected drafts.",
+    "Original mounted OpenUI fixture formRulesKeepTheOriginalDraftEditableUntilValidDone and originalCommitACKPrecedesConfirmationAndRechecksCurrentAuthority verify the actual missing form-validation dependency.",
+    "Original exact Get fixture checks parallel UUID isolation, pending/failure/cancelled distinctions, byte/JSON fidelity and pre-cancelled readers; its legacy-wait cases need the already-existing original wait helper.",
+    "Use original source generator and product-boundary checks to prove ordinary Share target unchanged and MiniApps-only product swap. No new test harness.",
+    "Original HanlinOpenUIPresentationMetadataTests checks the existing widget wire, explicit pinned OpenUI declaration, invalid/null discriminator, form-result keys, and strict UTF-8/nonempty program.",
+    "The original four registration schema methods cover exact JSON integers/decimals, absent legacy defaults, declared dialect metadata and malformed schema rejection; plural action capabilities remain outside this source change.",
+    "Original HanlinSchemaValidationTests uses the existing offline plan and checks exact numbers, original assertions, unsupported reference/dialect rejection, original document limits and cancellation."
+  ],
+  "testHostBoundaries": [
+    "Package graph/source registration is pending. The 28-path source overlay alone is not a compiling application/extension graph.",
+    "Provider/session tests compile only under UIKit; mounted OpenUI tests additionally require WebKit and a real app-hosted UIWindowScene.",
+    "The schema adapter fixture is unguarded source, but target/dependency availability is still required; a macOS schema result would not qualify UIKit Share.",
+    "Original Platform fixture requires its actual AppIntents/Foundation/crypto/platform dependencies and the unchanged test target's original dependency graph.",
+    "Use existing test discovery and runners only after Root/Main coherent source composition and independent acceptance; no invocation or resource authority is provided here.",
+    "No inherited native 104, Share OS historical fixture, 28-case ingress, Node9, actual Shortcuts, physical or Application20 result applies to this new candidate."
+  ],
+  "testsModified": 0,
+  "testsRun": 0,
+  "newHarness": false
+}

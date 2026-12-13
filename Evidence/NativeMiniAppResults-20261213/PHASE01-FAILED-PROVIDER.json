@@ -1,0 +1,27 @@
+{
+  "ok": true,
+  "job": {
+    "id": "job_4947370151c5",
+    "type": "job_result",
+    "source": "script_run@host_d9371d7904a92eba",
+    "severity": "warning",
+    "tool": "script_run",
+    "host": "host_d9371d7904a92eba",
+    "status": "failed",
+    "exit_code": 1,
+    "created_at": 1797155434.1825156,
+    "started_at": "2026-12-13T09:50:34.211381+00:00",
+    "finished_at": "2026-12-13T09:50:35.814785+00:00",
+    "duration_s": 1.6,
+    "error": null,
+    "output_truncated": false,
+    "timeout_s": 720,
+    "read": false,
+    "notified": {
+      "telegram": null,
+      "resend": null
+    },
+    "notify_spec": {},
+    "output": "Traceback (most recent call last):\n  File \"/var/lib/sentinelx/uploads/.sentinelx_uploads/script_job_271bbabc230f46eca8477d5a8942014d/shortcuts-ts157-original-run-bound-01.py\", line 228, in <module>\n    tools_before=tool_observation();compiler_before=compiler_observation()\n                                                    ^^^^^^^^^^^^^^^^^^^^^^\n  File \"/var/lib/sentinelx/uploads/.sentinelx_uploads/script_job_271bbabc230f46eca8477d5a8942014d/shortcuts-ts157-original-run-bound-01.py\", line 130, in compiler_observation\n    assert found==expected_members,\"original compiler namespace membership changed\"\n           ^^^^^^^^^^^^^^^^^^^^^^^\nAssertionError: original compiler namespace membership changed"
+  }
+}

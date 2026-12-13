@@ -1,0 +1,3411 @@
+diff --git a/Packages/HanlinPlatform/Sources/HanlinScriptExtensions/HanlinCancelInvocationIntent.swift b/Packages/HanlinPlatform/Sources/HanlinScriptExtensions/HanlinCancelInvocationIntent.swift
+new file mode 100644
+--- /dev/null
++++ b/Packages/HanlinPlatform/Sources/HanlinScriptExtensions/HanlinCancelInvocationIntent.swift
+@@ -0,0 +1,41 @@
++import AppIntents
++import Foundation
++
++/// Requests cancellation for one exact invocation in the current host's store.
++/// The recorded status is a snapshot, not a promise that running work has stopped.
++public struct HanlinCancelInvocationIntent: AppIntent {
++    #if compiler(>=6.4)
++    @available(iOS 27.0, macOS 27.0, macCatalyst 27.0, tvOS 27.0, watchOS 27.0, visionOS 27.0, *)
++    public static var allowedExecutionTargets: IntentExecutionTargets {
++        [.main, .appIntentsExtension]
++    }
++    #endif
++
++    public static let title = LocalizedStringResource("Request MiniApp Cancellation", table: "HanlinAppIntents")
++    public static let description = IntentDescription(LocalizedStringResource("Requests cancellation for an exact MiniApp invocation without opening the app. Returns its recorded status; running work may still finish.", table: "HanlinAppIntents"))
++    public static let supportedModes: IntentModes = [.background]
++
++    @Parameter(title: LocalizedStringResource("Invocation", table: "HanlinAppIntents"))
++    public var invocationID: String
++
++    public init() { invocationID = "" }
++    public init(invocationID: UUID) { self.invocationID = invocationID.uuidString }
++
++    public func perform() async throws -> some IntentResult & ReturnsValue<String> {
++        let id = try HanlinInvocationResultFile.invocationID(from: invocationID)
++        try Task.checkCancellation()
++        let store = try HanlinScriptExtensionStore()
++        return .result(value: try Self.requestCancellation(id, from: store))
++    }
++
++    static func requestCancellation(_ id: UUID, from store: HanlinScriptExtensionStore) throws -> String {
++        try Task.checkCancellation()
++        do {
++            // The original store cancels queued work, requests cancellation of
++            // running work, and leaves every terminal receipt unchanged.
++            return try store.requestCancellation(id).status.rawValue
++        } catch HanlinInvocationQueueError.missingCommand {
++            throw HanlinGetInvocationResultError.missing
++        }
++    }
++}
+diff --git a/Packages/HanlinPlatform/Sources/HanlinScriptExtensions/HanlinInvocationSnippet.swift b/Packages/HanlinPlatform/Sources/HanlinScriptExtensions/HanlinInvocationSnippet.swift
+--- a/Packages/HanlinPlatform/Sources/HanlinScriptExtensions/HanlinInvocationSnippet.swift
++++ b/Packages/HanlinPlatform/Sources/HanlinScriptExtensions/HanlinInvocationSnippet.swift
+@@ -149,7 +149,13 @@
+         guard let id = UUID(uuidString: invocationID) else {
+             throw HanlinInvocationSnippetError.invalidInvocation
+         }
++        try Task.checkCancellation()
+         let store = try HanlinScriptExtensionStore()
++        let result = try await Self.waitForResult(id, from: store)
++        return .result(value: result, snippetIntent: HanlinInvocationSnippetIntent(invocationID: id))
++    }
++
++    static func waitForResult(_ id: UUID, from store: HanlinScriptExtensionStore) async throws -> String {
+         guard let command = try store.command(for: id) else {
+             throw HanlinInvocationResultError.missing
+         }
+@@ -169,10 +175,12 @@
+                 case .data(let data): result = data.base64EncodedString()
+                 default: result = String(decoding: try value.jsonValue().canonicalJSONData(), as: UTF8.self)
+                 }
+-                return .result(value: result, snippetIntent: HanlinInvocationSnippetIntent(invocationID: id))
++                return result
+             case .queued, .running:
+                 guard expiresAt > .now else { throw HanlinInvocationResultError.finished(.expired) }
+                 try await Task.sleep(for: .milliseconds(100))
++            case .cancelled:
++                throw CancellationError()
+             default:
+                 throw HanlinInvocationResultError.finished(receipt.status)
+             }
+diff --git a/Packages/HanlinPlatform/Tests/HanlinScriptContractsTests/HanlinOpenUIPresentationMetadataTests.swift b/Packages/HanlinPlatform/Tests/HanlinScriptContractsTests/HanlinOpenUIPresentationMetadataTests.swift
+new file mode 100644
+--- /dev/null
++++ b/Packages/HanlinPlatform/Tests/HanlinScriptContractsTests/HanlinOpenUIPresentationMetadataTests.swift
+@@ -0,0 +1,64 @@
++import Foundation
++import HanlinPlatformContracts
++import HanlinScriptContracts
++import Testing
++
++struct HanlinOpenUIPresentationMetadataTests {
++    @Test func originalWidgetDeclarationKeepsItsWireContract() throws {
++        let original = HanlinNativePresentationMetadata(engine: .scriptwidget,
++            sourcePath: "native/panel.tsx", sourceFormat: "tsx")
++        let encoder = JSONEncoder()
++        encoder.outputFormatting = [.sortedKeys]
++        let bytes = try encoder.encode(original)
++        let declared = try JSONDecoder().decode(HanlinNativePresentationDeclaration.self, from: bytes)
++        #expect(declared == .widget(original))
++        #expect(try encoder.encode(declared) == bytes)
++    }
++
++    @Test func openUIDeclarationRetainsExplicitProfileAndResult() throws {
++        let bytes = Data(#"{"contentType":"openUI","sourcePath":"native/form.openui","profileID":"hanlin.standard","profileVersion":1,"resultStateKey":"$result"}"#.utf8)
++        let declared = try JSONDecoder().decode(HanlinNativePresentationDeclaration.self, from: bytes)
++        #expect(declared == .openUI(.init(sourcePath: "native/form.openui",
++            profileID: "hanlin.standard", profileVersion: 1, resultStateKey: "$result")))
++        #expect(try JSONDecoder().decode(HanlinNativePresentationDeclaration.self,
++            from: JSONEncoder().encode(declared)) == declared)
++    }
++
++    @Test func unsupportedContentTypeDoesNotBecomeAWidget() {
++        let bytes = Data(#"{"contentType":"unknown","engine":"scriptwidget","sourcePath":"a.tsx","sourceFormat":"tsx"}"#.utf8)
++        #expect(throws: (any Error).self) {
++            try JSONDecoder().decode(HanlinNativePresentationDeclaration.self, from: bytes)
++        }
++    }
++
++    @Test(arguments: ["", "bad\tkey", "$\nresult"])
++    func invalidResultVariableIsRejected(_ key: String) {
++        #expect(throws: HanlinOpenUIPresentationMetadataError.self) {
++            try HanlinOpenUIPresentationMetadata(sourcePath: "native/form.openui",
++                profileID: "hanlin.standard", profileVersion: 1, resultStateKey: key).validate()
++        }
++    }
++
++    @Test func ordinaryFormResultKeyIsAcceptedButNullDiscriminatorIsRejected() throws {
++        try HanlinOpenUIPresentationMetadata(sourcePath: "native/form.openui",
++            profileID: "hanlin.standard", profileVersion: 1, resultStateKey: "contact").validate()
++        let bytes = Data(#"{"contentType":null,"engine":"scriptwidget","sourcePath":"a.tsx","sourceFormat":"tsx"}"#.utf8)
++        #expect(throws: (any Error).self) {
++            try JSONDecoder().decode(HanlinNativePresentationDeclaration.self, from: bytes)
++        }
++    }
++
++    @Test func unpinnedProfileIsRejected() {
++        #expect(throws: HanlinOpenUIPresentationMetadataError.self) {
++            try HanlinOpenUIPresentationMetadata(sourcePath: "native/form.openui",
++                profileID: "hanlin.standard", profileVersion: 0, resultStateKey: "$result").validate()
++        }
++    }
++
++    @Test(arguments: [Data([0xff]), Data(" \n\t".utf8)])
++    func invalidUTF8AndEmptyProgramsAreRejected(_ bytes: Data) {
++        #expect(throws: HanlinOpenUIPresentationMetadataError.self) {
++            try HanlinOpenUIPresentationMetadata.validatedProgram(bytes)
++        }
++    }
++}
+diff --git a/Packages/HanlinPlatform/Tests/HanlinScriptExtensionsTests/HanlinGetInvocationResultTests.swift b/Packages/HanlinPlatform/Tests/HanlinScriptExtensionsTests/HanlinGetInvocationResultTests.swift
+new file mode 100644
+--- /dev/null
++++ b/Packages/HanlinPlatform/Tests/HanlinScriptExtensionsTests/HanlinGetInvocationResultTests.swift
+@@ -0,0 +1,396 @@
++import AppIntents
++import Foundation
++import HanlinExtensionContracts
++import HanlinPlatformContracts
++@testable import HanlinScriptExtensions
++import Testing
++import UniformTypeIdentifiers
++
++@Suite("Exact background MiniApp result")
++struct HanlinGetInvocationResultTests {
++    @Test func actionDeclaresBackgroundExecutionAndRetainsTheExactIdentifier() throws {
++        #expect(HanlinGetInvocationResultIntent.supportedModes == [.background])
++        let id = UUID()
++        let intent = HanlinGetInvocationResultIntent(invocationID: id)
++        #expect(try HanlinInvocationResultFile.invocationID(from: intent.invocationID) == id)
++        #expect(try HanlinInvocationResultFile.invocationID(from: id.uuidString.lowercased()) == id)
++        for invalid in ["", "latest", "../ResumeQueue", id.uuidString + "/result"] {
++            #expect(throws: HanlinGetInvocationResultError.invalidInvocation) {
++                try HanlinInvocationResultFile.invocationID(from: invalid)
++            }
++        }
++    }
++
++    @Test(arguments: [
++        HanlinValue.string("שלום MiniApps\nשורה שנייה — exact input"),
++        .data(Data([0, 255, 128, 10, 42])),
++        .object(["integer": .integer(Int64.max), "boolean": .bool(true),
++                 "nothing": .null, "nested": .array([.string("עברית"), .integer(-42)])]),
++        .array([.integer(9_007_199_254_740_993), .bool(false), .null]),
++    ])
++    func originalReceiptReturnsNativeBytesOrLosslessJSON(value: HanlinValue) async throws {
++        let root = temporaryRoot()
++        defer { try? FileManager.default.removeItem(at: root) }
++        let store = HanlinScriptExtensionStore(root: root)
++        let input = try command()
++        let receipt = try #require(try await HanlinInvocationExecutor(store: store).execute(input) { _ in value })
++        #expect(receipt.status == .succeeded)
++        let reopened = HanlinScriptExtensionStore(root: root)
++        let output = try HanlinInvocationResultFile.read(input.id, from: reopened)
++        switch value {
++        case .string(let text):
++            #expect(output.data == Data(text.utf8))
++            #expect(output.type == .plainText && output.filename == "MiniApp Result.txt")
++        case .data(let bytes):
++            #expect(output.data == bytes)
++            #expect(output.type == .data && output.filename == "MiniApp Result")
++        default:
++            #expect(output.type == .json && output.filename == "MiniApp Result.json")
++            #expect(try HanlinShortcutValueCodec.decode(String(decoding: output.data, as: UTF8.self),
++                                                       as: .json) == value)
++        }
++        #expect(try reopened.receipt(for: input.id) == receipt)
++        #expect(try reopened.pendingCommands().isEmpty)
++    }
++
++    @Test func aSuccessfulEmptyResultIsJSONNullAndNestedBinaryIsNotSilentlyEncoded() throws {
++        let root = temporaryRoot()
++        defer { try? FileManager.default.removeItem(at: root) }
++        let store = HanlinScriptExtensionStore(root: root)
++        let empty = try command(), nested = try command()
++        let emptyClaim = try store.enqueueAndClaim(empty)
++        try store.complete(try #require(emptyClaim), status: .succeeded)
++        let output = try HanlinInvocationResultFile.read(empty.id, from: store)
++        #expect(output.type == .json && output.data == Data("null".utf8))
++
++        let nestedClaim = try store.enqueueAndClaim(nested)
++        try store.complete(try #require(nestedClaim), status: .succeeded,
++                           value: .object(["bytes": .data(Data([0, 255]))]))
++        let before = try store.receipt(for: nested.id)
++        #expect(throws: HanlinContractError.binaryNotRepresentable(destination: "json", path: "/bytes")) {
++            try HanlinInvocationResultFile.read(nested.id, from: store)
++        }
++        #expect(try store.receipt(for: nested.id) == before)
++    }
++
++    @Test func pendingAndAcknowledgedInvocationsDoNotBecomeSuccessfulResults() throws {
++        let root = temporaryRoot()
++        defer { try? FileManager.default.removeItem(at: root) }
++        let store = HanlinScriptExtensionStore(root: root)
++        let input = try command()
++        try store.enqueue(input)
++        for status in [HanlinInvocationReceipt.Status.queued, .running] {
++            if status == .running { _ = try #require(try store.claim(input.id)) }
++            let before = try #require(try store.receipt(for: input.id))
++            #expect(before.status == status)
++            #expect(throws: HanlinGetInvocationResultError.notFinished) {
++                try HanlinInvocationResultFile.read(input.id, from: store)
++            }
++            #expect(try store.receipt(for: input.id) == before)
++        }
++
++        let acknowledged = try command()
++        try store.enqueue(acknowledged)
++        try store.acknowledge(acknowledged.id)
++        let before = try store.receipt(for: acknowledged.id)
++        #expect(throws: HanlinGetInvocationResultError.unsuccessful(.acknowledged)) {
++            try HanlinInvocationResultFile.read(acknowledged.id, from: store)
++        }
++        #expect(try store.receipt(for: acknowledged.id) == before)
++    }
++
++    @Test(arguments: [HanlinInvocationReceipt.Status.failed, .stale, .expired, .deferred, .needsForeground])
++    func terminalFailuresNeverExposeAValue(status: HanlinInvocationReceipt.Status) throws {
++        let root = temporaryRoot()
++        defer { try? FileManager.default.removeItem(at: root) }
++        let store = HanlinScriptExtensionStore(root: root)
++        let input = try command()
++        let claim = try #require(try store.enqueueAndClaim(input))
++        try store.complete(claim, status: status, value: .string("MUST_NOT_BE_RETURNED"), failure: .actionFailed)
++        let before = try store.receipt(for: input.id)
++        #expect(throws: HanlinGetInvocationResultError.unsuccessful(status)) {
++            try HanlinInvocationResultFile.read(input.id, from: store)
++        }
++        #expect(try store.receipt(for: input.id) == before)
++    }
++
++    @Test func realCancellationAndSuccessfulCompletionKeepTheirOriginalOutcomes() throws {
++        let root = temporaryRoot()
++        defer { try? FileManager.default.removeItem(at: root) }
++        let store = HanlinScriptExtensionStore(root: root)
++        let cancelled = try command()
++        try store.enqueue(cancelled)
++        let cancelledReceipt = try store.requestCancellation(cancelled.id)
++        #expect(cancelledReceipt.invocationID == cancelled.id)
++        #expect(cancelledReceipt.status == .cancelled && cancelledReceipt.cancellationRequested)
++        #expect(cancelledReceipt.value == nil && cancelledReceipt.failure == nil)
++        #expect(cancelledReceipt.attempt == 0 && cancelledReceipt.leaseID == nil)
++        let persistedCancellation = try #require(try store.receipt(for: cancelled.id))
++        // The original milliseconds-since-1970 codec can normalize a Date's
++        // binary precision. Compare its complete canonical receipt, then prove
++        // the lookup leaves both the decoded receipt and exact record bytes unchanged.
++        let canonicalCancellation = try HanlinScriptExtensionStore.decoded(
++            HanlinInvocationReceipt.self, from: HanlinScriptExtensionStore.encoded(cancelledReceipt))
++        #expect(persistedCancellation == canonicalCancellation)
++        let cancelledBytes = try recordBytes(in: store)
++        #expect(!cancelledBytes.isEmpty)
++        #expect(throws: CancellationError.self) {
++            try HanlinInvocationResultFile.read(cancelled.id, from: store)
++        }
++        #expect(try store.receipt(for: cancelled.id) == persistedCancellation)
++        #expect(try recordBytes(in: store) == cancelledBytes)
++
++        let completed = try command()
++        let claim = try #require(try store.enqueueAndClaim(completed))
++        _ = try store.requestCancellation(completed.id)
++        try store.complete(claim, status: .succeeded, value: .string("ACTUAL_COMPLETED_RESULT"))
++        let before = try #require(try store.receipt(for: completed.id))
++        #expect(before.status == .succeeded && before.cancellationRequested)
++        let completedBytes = try recordBytes(in: store)
++        #expect(try HanlinInvocationResultFile.read(completed.id, from: store).data == Data("ACTUAL_COMPLETED_RESULT".utf8))
++        #expect(try store.receipt(for: completed.id) == before)
++        #expect(try recordBytes(in: store) == completedBytes)
++    }
++
++    @Test func parallelReadsUseOnlyTheirOwnUUIDWithoutReplayOrNamespaceFallback() async throws {
++        let root = temporaryRoot(), otherRoot = temporaryRoot()
++        defer {
++            try? FileManager.default.removeItem(at: root)
++            try? FileManager.default.removeItem(at: otherRoot)
++        }
++        let store = HanlinScriptExtensionStore(root: root)
++        let first = try command(), second = try command()
++        let executor = HanlinInvocationExecutor(store: store)
++        async let one = executor.execute(first) { _ in .string("FIRST_ACTUAL_RESULT") }
++        async let two = executor.execute(second) { _ in .string("SECOND_ACTUAL_RESULT") }
++        let receipts = try await (one, two)
++        #expect(receipts.0?.attempt == 1 && receipts.1?.attempt == 1)
++        let cold = HanlinScriptExtensionStore(root: root)
++        try await withThrowingTaskGroup(of: Void.self) { group in
++            for _ in 0..<8 {
++                for (id, expected) in [(first.id, "FIRST_ACTUAL_RESULT"), (second.id, "SECOND_ACTUAL_RESULT")] {
++                    group.addTask {
++                        let output = try HanlinInvocationResultFile.read(id, from: cold)
++                        #expect(output.data == Data(expected.utf8))
++                    }
++                }
++            }
++            try await group.waitForAll()
++        }
++        #expect(try cold.receipt(for: first.id) == receipts.0)
++        #expect(try cold.receipt(for: second.id) == receipts.1)
++        #expect(try cold.pendingCommands().isEmpty)
++        #expect(throws: HanlinGetInvocationResultError.missing) {
++            try HanlinInvocationResultFile.read(UUID(), from: cold)
++        }
++        #expect(throws: HanlinGetInvocationResultError.missing) {
++            try HanlinInvocationResultFile.read(first.id, from: HanlinScriptExtensionStore(root: otherRoot))
++        }
++    }
++
++    @Test func preCancelledReaderTaskPreservesBothInvocationsAndAllowsAnExactRetry() async throws {
++        let root = temporaryRoot()
++        defer { try? FileManager.default.removeItem(at: root) }
++        let store = HanlinScriptExtensionStore(root: root)
++        let selected = try command(), other = try command()
++        #expect(selected.id != other.id)
++        let selectedClaim = try #require(try store.enqueueAndClaim(selected))
++        let otherClaim = try #require(try store.enqueueAndClaim(other))
++        try store.complete(selectedClaim, status: .succeeded, value: .string("SELECTED_RESULT"))
++        try store.complete(otherClaim, status: .succeeded, value: .string("OTHER_RESULT"))
++        let selectedBefore = try #require(try store.receipt(for: selected.id))
++        let otherBefore = try #require(try store.receipt(for: other.id))
++        #expect(selectedBefore.status == .succeeded && otherBefore.status == .succeeded)
++        let recordsBefore = try recordBytes(in: store)
++        #expect(!recordsBefore.isEmpty)
++
++        let selectedID = selected.id
++        let reader = Task<Void, Error> {
++            // Self-cancellation precedes the original synchronous read; no scheduling race.
++            withUnsafeCurrentTask { $0?.cancel() }
++            #expect(Task.isCancelled)
++            _ = try HanlinInvocationResultFile.read(selectedID, from: store)
++        }
++        do {
++            try await reader.value
++            Issue.record("A pre-cancelled result reader returned a file.")
++        } catch is CancellationError {}
++
++        #expect(!Task.isCancelled)
++        #expect(try store.receipt(for: selected.id) == selectedBefore)
++        #expect(try store.receipt(for: other.id) == otherBefore)
++        #expect(try recordBytes(in: store) == recordsBefore)
++        #expect(try HanlinInvocationResultFile.read(selected.id, from: store).data == Data("SELECTED_RESULT".utf8))
++        #expect(try HanlinInvocationResultFile.read(other.id, from: store).data == Data("OTHER_RESULT".utf8))
++        #expect(try store.receipt(for: selected.id) == selectedBefore)
++        #expect(try store.receipt(for: other.id) == otherBefore)
++        #expect(try recordBytes(in: store) == recordsBefore)
++    }
++
++    @Test func legacyWaitPreservesARealCancelledReceiptAndTheOtherInvocation() async throws {
++        let root = temporaryRoot()
++        defer { try? FileManager.default.removeItem(at: root) }
++        let store = HanlinScriptExtensionStore(root: root)
++        let cancelled = try command(), other = try command()
++        try store.enqueue(cancelled)
++        _ = try store.requestCancellation(cancelled.id)
++        let otherClaim = try #require(try store.enqueueAndClaim(other))
++        try store.complete(otherClaim, status: .succeeded, value: .string("OTHER_WAIT_RESULT"))
++        let cancelledBefore = try #require(try store.receipt(for: cancelled.id))
++        let otherBefore = try #require(try store.receipt(for: other.id))
++        #expect(cancelledBefore.status == .cancelled && cancelledBefore.cancellationRequested)
++        #expect(otherBefore.status == .succeeded)
++        let beforeBytes = try recordBytes(in: store)
++        #expect(!beforeBytes.isEmpty && !Task.isCancelled)
++
++        do {
++            _ = try await HanlinAwaitInvocationResultIntent.waitForResult(cancelled.id, from: store)
++            Issue.record("A cancelled invocation returned a legacy Wait result.")
++        } catch is CancellationError {}
++        #expect(try store.receipt(for: cancelled.id) == cancelledBefore)
++        #expect(try store.receipt(for: other.id) == otherBefore)
++        #expect(try recordBytes(in: store) == beforeBytes)
++
++        let result = try await HanlinAwaitInvocationResultIntent.waitForResult(other.id, from: store)
++        #expect(result == "OTHER_WAIT_RESULT")
++        #expect(try store.receipt(for: cancelled.id) == cancelledBefore)
++        #expect(try store.receipt(for: other.id) == otherBefore)
++        #expect(try recordBytes(in: store) == beforeBytes)
++    }
++
++    @Test(arguments: ["text", "data", "json"])
++    func legacyWaitKeepsSucceededValuesAfterCancellationRequestAndTheOriginalDeadline(format: String) async throws {
++        let root = temporaryRoot()
++        defer { try? FileManager.default.removeItem(at: root) }
++        let store = HanlinScriptExtensionStore(root: root)
++        let fixtures: [String: (HanlinValue, String)] = [
++            "text": (.string("תוצאה מקורית"), "תוצאה מקורית"),
++            "data": (.data(Data([0, 255, 10])), "AP8K"),
++            "json": (.object(["a": .integer(7), "b": .bool(true)]), #"{"a":7,"b":true}"#)
++        ]
++        let (value, expected) = try #require(fixtures[format])
++        let original = try command()
++        let delivery = try #require(original.invocation.delivery)
++        let createdAt = Date(timeIntervalSince1970: 1_700_000_000)
++        let expiresAt = createdAt.addingTimeInterval(600)
++        let historical = HanlinScriptResumeCommand(
++            id: original.id, createdAt: createdAt,
++            invocation: .init(identity: original.invocation.identity,
++                entityID: original.invocation.entityID, parameters: original.invocation.parameters,
++                delivery: .init(appID: delivery.appID, source: .shortcuts, expiresAt: expiresAt)))
++        let claim = try #require(try store.enqueueAndClaim(historical, now: createdAt.addingTimeInterval(1)))
++        _ = try store.requestCancellation(historical.id, now: createdAt.addingTimeInterval(2))
++        try store.complete(claim, status: .succeeded, value: value, now: createdAt.addingTimeInterval(3))
++        let before = try #require(try store.receipt(for: historical.id))
++        #expect(before.status == .succeeded && before.cancellationRequested)
++        #expect(expiresAt < .now && !Task.isCancelled)
++        let beforeBytes = try recordBytes(in: store)
++        #expect(!beforeBytes.isEmpty)
++
++        let result = try await HanlinAwaitInvocationResultIntent.waitForResult(historical.id, from: store)
++        #expect(result == expected)
++        #expect(try store.receipt(for: historical.id) == before)
++        #expect(try recordBytes(in: store) == beforeBytes)
++    }
++
++    @Test func preCancelledPublicGetPreservesUUIDValidationBeforeHostResolution() async throws {
++        try #require(!Task.isCancelled)
++        // The original package test process has no app-owned host configuration.
++        try #require(Bundle.main.object(
++            forInfoDictionaryKey: HanlinExtensionHostConfiguration.infoDictionaryKey) == nil)
++        let validID = UUID()
++        do {
++            _ = try await HanlinGetInvocationResultIntent(invocationID: validID).perform()
++            Issue.record("An unconfigured package test host unexpectedly returned a public Get result.")
++            return
++        } catch HanlinExtensionConfigurationError.notConfigured {}
++
++        for invalid in ["", "latest", "../ResumeQueue", validID.uuidString + "/result"] {
++            let invalidReader = Task<Void, Error> {
++                var intent = HanlinGetInvocationResultIntent()
++                intent.invocationID = invalid
++                withUnsafeCurrentTask { $0?.cancel() }
++                try #require(Task.isCancelled)
++                _ = try await intent.perform()
++            }
++            do {
++                try await invalidReader.value
++                Issue.record("A pre-cancelled public Get accepted an invalid invocation identifier.")
++            } catch HanlinGetInvocationResultError.invalidInvocation {}
++            try #require(!Task.isCancelled)
++        }
++
++        let reader = Task<Void, Error> {
++            let intent = HanlinGetInvocationResultIntent(invocationID: validID)
++            // Cancel this task before its first public perform await; no scheduling race.
++            withUnsafeCurrentTask { $0?.cancel() }
++            try #require(Task.isCancelled)
++            _ = try await intent.perform()
++        }
++        do {
++            try await reader.value
++            Issue.record("A pre-cancelled public Get returned a file.")
++        } catch is CancellationError {}
++        #expect(!Task.isCancelled)
++    }
++
++    private func recordBytes(in store: HanlinScriptExtensionStore) throws -> [String: Data] {
++        let files = try #require(FileManager.default.enumerator(
++            at: store.commandRoot, includingPropertiesForKeys: [.isRegularFileKey]))
++        var result: [String: Data] = [:]
++        for case let file as URL in files {
++            if try file.resourceValues(forKeys: [.isRegularFileKey]).isRegularFile == true {
++                result[file.path] = try Data(contentsOf: file)
++            }
++        }
++        return result
++    }
++
++    private func temporaryRoot() -> URL {
++        FileManager.default.temporaryDirectory.appendingPathComponent(
++            "hanlin-get-invocation-result-" + UUID().uuidString, isDirectory: true)
++    }
++
++    private func command() throws -> HanlinScriptResumeCommand {
++        let now = Date.now
++        return .init(id: UUID(), createdAt: now, invocation: .init(identity: .init(
++            installedPackageID: try .init(validating: "installed.result-test"),
++            packageID: try .init(validating: "package.result-test"),
++            generation: 7, entrypointID: "intents.main"),
++            entityID: "action.run", parameters: .string("original input"),
++            delivery: .init(appID: try .init(validating: "app.result-test"),
++                            source: .shortcuts, expiresAt: now.addingTimeInterval(600))))
++    }
++}
++
++extension HanlinGetInvocationResultTests {
++    @Test func preCancelledPublicWaitStopsBeforeHostResolution() async throws {
++        try #require(!Task.isCancelled)
++        #expect(HanlinAwaitInvocationResultIntent.openAppWhenRun)
++        // The original package test process has no app-owned host configuration.
++        try #require(Bundle.main.object(
++            forInfoDictionaryKey: HanlinExtensionHostConfiguration.infoDictionaryKey) == nil)
++        let id = UUID().uuidString
++        var ordinary = HanlinAwaitInvocationResultIntent()
++        ordinary.invocationID = id
++        do {
++            _ = try await ordinary.perform()
++            Issue.record("An unconfigured package test host unexpectedly returned a public wait result.")
++            return
++        } catch HanlinExtensionConfigurationError.notConfigured {}
++
++        let request = Task<Void, Error> {
++            var intent = HanlinAwaitInvocationResultIntent()
++            intent.invocationID = id
++            // Cancel before the public perform await; no scheduling race or host injection.
++            withUnsafeCurrentTask { $0?.cancel() }
++            try #require(Task.isCancelled)
++            _ = try await intent.perform()
++        }
++        do {
++            try await request.value
++            Issue.record("A pre-cancelled public wait returned a result.")
++        } catch is CancellationError {}
++        #expect(!Task.isCancelled)
++    }
++}
+diff --git a/Packages/HanlinPlatform/Tests/HanlinScriptExtensionsTests/HanlinInvocationOutcomeTests.swift b/Packages/HanlinPlatform/Tests/HanlinScriptExtensionsTests/HanlinInvocationOutcomeTests.swift
+--- a/Packages/HanlinPlatform/Tests/HanlinScriptExtensionsTests/HanlinInvocationOutcomeTests.swift
++++ b/Packages/HanlinPlatform/Tests/HanlinScriptExtensionsTests/HanlinInvocationOutcomeTests.swift
+@@ -76,6 +76,115 @@
+         }
+     }
+ 
++
++    @Test(arguments: [false, true], ["cleanup", "dispatch", "cancelled", "notStarted"])
++    func actualHandlerFailureAfterCancellationKeepsItsOriginalMapping(
++        ownedAdmission: Bool, outcome: String
++    ) async throws {
++        let root = temporaryRoot()
++        try FileManager.default.createDirectory(at: root, withIntermediateDirectories: true)
++        defer { try? FileManager.default.removeItem(at: root) }
++        let store = HanlinScriptExtensionStore(root: root)
++        let input = try command()
++        if !ownedAdmission { try store.enqueue(input) }
++        let executor = HanlinInvocationExecutor(store: store)
++        let entered = InvocationOutcomeSignal()
++        let cancelled = InvocationOutcomeSignal()
++        let release = InvocationOutcomeSignal()
++        let calls = InvocationOutcomeCounter()
++        let privateMarker = "PRIVATE_HANDLER_ERROR_MUST_NOT_BE_PERSISTED"
++        let blockedParent = root.appendingPathComponent("owned-file-not-a-directory")
++        try Data("retained original file".utf8).write(to: blockedParent)
++
++        let handler: HanlinInvocationExecutor.Handler = { _ in
++            await calls.increment()
++            await entered.signal()
++            return try await withTaskCancellationHandler {
++                await release.wait()
++                #expect(Task.isCancelled)
++                switch outcome {
++                case "cleanup":
++                    // The actual filesystem rejects a child beneath a regular
++                    // file. This is a real handler failure after cancellation.
++                    do {
++                        try Data("uncommitted state".utf8).write(
++                            to: blockedParent.appendingPathComponent(privateMarker), options: .atomic)
++                        Issue.record("The filesystem failure fixture unexpectedly wrote a child")
++                        return .null
++                    } catch {
++                        #expect((error as NSError).domain == NSCocoaErrorDomain)
++                        #expect(!(error is CancellationError))
++                        throw error
++                    }
++                case "dispatch":
++                    throw HanlinInvocationDispatchError(.stale, .staleGeneration)
++                case "cancelled":
++                    throw CancellationError()
++                case "notStarted":
++                    // Trusted admission performed no package action.
++                    throw HanlinInvocationNotStarted()
++                default:
++                    Issue.record("Unknown outcome fixture")
++                    throw CancellationError()
++                }
++            } onCancel: {
++                Task { await cancelled.signal() }
++            }
++        }
++        let execution = Task {
++            if ownedAdmission { return try await executor.execute(input, handler: handler) }
++            return try await executor.execute(input.id, handler: handler)
++        }
++        do {
++            try #require(await entered.waitForSignal(timeout: .seconds(5)),
++                         "The original executor must enter its handler.")
++            let requested = try store.requestCancellation(input.id)
++            #expect(requested.status == .running && requested.cancellationRequested)
++            try #require(await cancelled.waitForSignal(timeout: .seconds(5)),
++                         "The original monitor must win and cancel the blocked handler.")
++            let draining = try #require(try store.receipt(for: input.id))
++            #expect(draining.status == .running && draining.value == nil && draining.failure == nil)
++            await release.signal()
++            let result = try #require(try await execution.value)
++            let expectedStatus: HanlinInvocationReceipt.Status
++            let expectedFailure: HanlinInvocationReceipt.Failure?
++            switch outcome {
++            case "cleanup": expectedStatus = .failed; expectedFailure = .actionFailed
++            case "dispatch": expectedStatus = .stale; expectedFailure = .staleGeneration
++            case "notStarted" where ownedAdmission:
++                expectedStatus = .needsForeground; expectedFailure = .unavailableHost
++            default: expectedStatus = .cancelled; expectedFailure = nil
++            }
++            #expect(result.status == expectedStatus && result.failure == expectedFailure,
++                    "A monitor cancellation must preserve the drained handler's real error mapping.")
++            #expect(result.value == nil && result.cancellationRequested)
++            #expect(result.attempt == (outcome == "notStarted" && !ownedAdmission ? 0 : 1))
++            #expect(result.leaseID == nil && result.leaseExpiresAt == nil)
++            #expect(try Data(contentsOf: blockedParent) == Data("retained original file".utf8))
++            let cold = HanlinScriptExtensionStore(root: root)
++            #expect(try cold.receipt(for: input.id) == result)
++            #expect(try cold.pendingCommands().isEmpty)
++            let record = root.appendingPathComponent("ResumeQueue/Receipts")
++                .appendingPathComponent(input.id.uuidString.lowercased() + ".json")
++            let persisted = try Data(contentsOf: record)
++            #expect(!String(decoding: persisted, as: UTF8.self).contains(privateMarker),
++                    "Arbitrary handler error descriptions and paths must not enter durable receipts.")
++            let retry = try await HanlinInvocationExecutor(store: cold).execute(input.id) { _ in
++                await calls.increment()
++                Issue.record("A terminal failed or cancelled action replayed")
++                return .null
++            }
++            #expect(retry == result)
++            #expect(await calls.value() == 1)
++            #expect(try Data(contentsOf: record) == persisted)
++        } catch {
++            await release.signal()
++            execution.cancel()
++            _ = try? await execution.value
++            throw error
++        }
++    }
++
+     @Test func deadlineRemainsExpiredAfterTheActualHandlerDrains() async throws {
+         let root = temporaryRoot()
+         try FileManager.default.createDirectory(at: root, withIntermediateDirectories: true)
+diff --git a/Packages/HanlinPlatform/Tests/HanlinScriptExtensionsTests/HanlinInvocationQueueTests.swift b/Packages/HanlinPlatform/Tests/HanlinScriptExtensionsTests/HanlinInvocationQueueTests.swift
+--- a/Packages/HanlinPlatform/Tests/HanlinScriptExtensionsTests/HanlinInvocationQueueTests.swift
++++ b/Packages/HanlinPlatform/Tests/HanlinScriptExtensionsTests/HanlinInvocationQueueTests.swift
+@@ -1,4 +1,6 @@
++import AppIntents
+ import Foundation
++import HanlinExtensionContracts
+ import HanlinPlatformContracts
+ @testable import HanlinScriptExtensions
+ import Testing
+@@ -388,6 +390,102 @@
+         let result = try await execution.value
+         #expect(result?.status == .cancelled && result?.value == nil && result?.cancellationRequested == true)
+     }
++
++    @Test(arguments: ["", "latest", "../ResumeQueue"])
++    func cancellationIntentRejectsMalformedIDsBeforeOpeningTheStore(value: String) async throws {
++        var intent = HanlinCancelInvocationIntent()
++        intent.invocationID = value
++        do {
++            _ = try await intent.perform()
++            Issue.record("An invalid exact invocation identifier was accepted.")
++        } catch {
++            #expect(error as? HanlinGetInvocationResultError == .invalidInvocation)
++        }
++    }
++
++    @Test func cancellationIntentReportsAnExactMissingInvocationWithoutSelectingAnother() throws {
++        let root = temporaryRoot(); defer { try? FileManager.default.removeItem(at: root) }
++        let store = HanlinScriptExtensionStore(root: root), other = try command()
++        try store.enqueue(other)
++        let missing = UUID()
++        #expect(missing != other.id)
++        let otherFile = root.appending(path: "ResumeQueue/\(other.id.uuidString.lowercased()).json")
++        let original = try Data(contentsOf: otherFile)
++        #expect(throws: HanlinGetInvocationResultError.missing) {
++            try HanlinCancelInvocationIntent.requestCancellation(missing, from: store)
++        }
++        #expect(try store.receipt(for: missing) == nil)
++        #expect(try Data(contentsOf: otherFile) == original)
++    }
++
++    @Test(arguments: [false, true])
++    func cancellationIntentReturnsTheRecordedStatusForOnlyTheSelectedStoreAndID(running: Bool) throws {
++        let root = temporaryRoot(), separateRoot = temporaryRoot()
++        defer {
++            try? FileManager.default.removeItem(at: root)
++            try? FileManager.default.removeItem(at: separateRoot)
++        }
++        let store = HanlinScriptExtensionStore(root: root)
++        let separate = HanlinScriptExtensionStore(root: separateRoot)
++        let selected = try command(), other = try command(app: "demo.two")
++        try store.enqueue(selected); try store.enqueue(other)
++        try separate.enqueue(selected)
++        if running { _ = try #require(try store.claim(selected.id)) }
++        let before = try #require(try store.receipt(for: selected.id))
++        let otherFile = root.appending(path: "ResumeQueue/\(other.id.uuidString.lowercased()).json")
++        let separateFile = separateRoot.appending(path: "ResumeQueue/\(selected.id.uuidString.lowercased()).json")
++        let otherBytes = try Data(contentsOf: otherFile), separateBytes = try Data(contentsOf: separateFile)
++        let intent = HanlinCancelInvocationIntent(invocationID: selected.id)
++        #expect(intent.invocationID == selected.id.uuidString)
++        #expect(HanlinCancelInvocationIntent.supportedModes == [.background])
++        #expect(try HanlinCancelInvocationIntent.requestCancellation(selected.id, from: store)
++                == (running ? "running" : "cancelled"))
++        let recorded = try #require(try HanlinScriptExtensionStore(root: root).receipt(for: selected.id))
++        #expect(recorded.invocationID == selected.id && recorded.cancellationRequested)
++        #expect(recorded.status == (running ? .running : .cancelled))
++        #expect(recorded.leaseID == before.leaseID && recorded.leaseExpiresAt == before.leaseExpiresAt)
++        #expect(recorded.attempt == before.attempt && recorded.value == before.value && recorded.failure == before.failure)
++        #expect(try Data(contentsOf: otherFile) == otherBytes)
++        #expect(try Data(contentsOf: separateFile) == separateBytes)
++    }
++
++    @Test func cancellationIntentPreservesACompletedResultDespiteAnEarlierCancellationRequest() throws {
++        let root = temporaryRoot(); defer { try? FileManager.default.removeItem(at: root) }
++        let store = HanlinScriptExtensionStore(root: root), selected = try command()
++        let claim = try #require(try store.enqueueAndClaim(selected))
++        _ = try store.requestCancellation(selected.id)
++        let value = HanlinValue.string("Original owner result after a cancellation request")
++        try store.complete(claim, status: .succeeded, value: value)
++        let receipt = try #require(try store.receipt(for: selected.id))
++        #expect(receipt.status == .succeeded && receipt.cancellationRequested && receipt.value == value)
++        let record = root.appending(path: "ResumeQueue/Receipts/\(selected.id.uuidString.lowercased()).json")
++        let bytes = try Data(contentsOf: record)
++        #expect(try HanlinCancelInvocationIntent.requestCancellation(selected.id, from: store) == "succeeded")
++        #expect(try store.receipt(for: selected.id) == receipt)
++        #expect(try Data(contentsOf: record) == bytes)
++    }
++
++    @Test func cancellationIntentDoesNotWriteFromAnAlreadyCancelledTask() async throws {
++        let root = temporaryRoot(); defer { try? FileManager.default.removeItem(at: root) }
++        let store = HanlinScriptExtensionStore(root: root), selected = try command()
++        try store.enqueue(selected)
++        let record = root.appending(path: "ResumeQueue/\(selected.id.uuidString.lowercased()).json")
++        let bytes = try Data(contentsOf: record)
++        let receipt = try #require(try store.receipt(for: selected.id))
++        let request = Task<Void, Error> {
++            // The existing reader test uses the same deterministic self-cancellation.
++            withUnsafeCurrentTask { $0?.cancel() }
++            #expect(Task.isCancelled)
++            _ = try HanlinCancelInvocationIntent.requestCancellation(selected.id, from: store)
++        }
++        do {
++            try await request.value
++            Issue.record("A pre-cancelled task requested invocation cancellation.")
++        } catch is CancellationError {}
++        #expect(!Task.isCancelled)
++        #expect(try store.receipt(for: selected.id) == receipt)
++        #expect(try Data(contentsOf: record) == bytes)
++    }
+ }
+ 
+ private actor InvocationStartSignal {
+@@ -399,3 +497,107 @@
+         await withCheckedContinuation { continuation = $0 }
+     }
+ }
++
++extension HanlinInvocationQueueTests {
++    @Test(arguments: [false, true])
++    func preCancelledExecutorAdmissionDoesNotMutateAndCanRetry(queued: Bool) async throws {
++        let root = temporaryRoot(); defer { try? FileManager.default.removeItem(at: root) }
++        let store = HanlinScriptExtensionStore(root: root), executor = HanlinInvocationExecutor(store: store)
++        let selected = try command(), other = try command(app: "demo.two")
++        try store.enqueue(other)
++        if queued { try store.enqueue(selected) }
++        let selectedFile = root.appending(path: "ResumeQueue/\(selected.id.uuidString.lowercased()).json")
++        let terminalFile = root.appending(path: "ResumeQueue/Receipts/\(selected.id.uuidString.lowercased()).json")
++        let otherFile = root.appending(path: "ResumeQueue/\(other.id.uuidString.lowercased()).json")
++        let otherBytes = try Data(contentsOf: otherFile)
++        let originalCommand = try store.command(for: selected.id)
++        let originalReceipt = try store.receipt(for: selected.id)
++        let selectedBytes: Data?
++        if queued { selectedBytes = try Data(contentsOf: selectedFile) } else { selectedBytes = nil }
++        let request = Task<Void, Error> {
++            withUnsafeCurrentTask { $0?.cancel() }
++            #expect(Task.isCancelled)
++            let handler: HanlinInvocationExecutor.Handler = { _ in
++                Issue.record("A pre-cancelled caller started an invocation handler.")
++                return .null
++            }
++            if queued {
++                _ = try await executor.execute(selected.id, handler: handler)
++            } else {
++                _ = try await executor.execute(selected, handler: handler)
++            }
++        }
++        do {
++            try await request.value
++            Issue.record("A pre-cancelled caller was admitted by the executor.")
++        } catch is CancellationError {}
++        #expect(!Task.isCancelled)
++        #expect(try store.command(for: selected.id) == originalCommand)
++        #expect(try store.receipt(for: selected.id) == originalReceipt)
++        #expect(!FileManager.default.fileExists(atPath: terminalFile.path))
++        if let selectedBytes {
++            #expect(try Data(contentsOf: selectedFile) == selectedBytes)
++        } else {
++            #expect(!FileManager.default.fileExists(atPath: selectedFile.path))
++        }
++        #expect(try Data(contentsOf: otherFile) == otherBytes)
++
++        let completed = try await executor.execute(selected) { command in
++            #expect(command.id == selected.id && command.invocation.parameters == selected.invocation.parameters)
++            return .string("EXECUTED_AFTER_PRE_CANCELLED_CALLER")
++        }
++        #expect(completed?.invocationID == selected.id && completed?.status == .succeeded && completed?.attempt == 1)
++        #expect(completed?.value == .string("EXECUTED_AFTER_PRE_CANCELLED_CALLER"))
++        let terminalBytes = try Data(contentsOf: terminalFile)
++        let repeated = try await executor.execute(selected.id) { _ in
++            Issue.record("The completed invocation executed again after its valid retry.")
++            return .null
++        }
++        #expect(repeated == completed)
++        #expect(try Data(contentsOf: terminalFile) == terminalBytes)
++        #expect(try Data(contentsOf: otherFile) == otherBytes)
++    }
++}
++
++extension HanlinInvocationQueueTests {
++    @Test func preCancelledPublicCancellationPreservesUUIDValidationBeforeHostResolution() async throws {
++        try #require(!Task.isCancelled)
++        // The original package test process has no app-owned host configuration.
++        try #require(Bundle.main.object(
++            forInfoDictionaryKey: HanlinExtensionHostConfiguration.infoDictionaryKey) == nil)
++        let validID = UUID()
++        do {
++            _ = try await HanlinCancelInvocationIntent(invocationID: validID).perform()
++            Issue.record("An unconfigured package test host unexpectedly returned a cancellation status.")
++            return
++        } catch HanlinExtensionConfigurationError.notConfigured {}
++
++        for invalid in ["", "latest", "../ResumeQueue", validID.uuidString + "/result"] {
++            let invalidRequest = Task<Void, Error> {
++                var intent = HanlinCancelInvocationIntent()
++                intent.invocationID = invalid
++                withUnsafeCurrentTask { $0?.cancel() }
++                try #require(Task.isCancelled)
++                _ = try await intent.perform()
++            }
++            do {
++                try await invalidRequest.value
++                Issue.record("A pre-cancelled public cancellation accepted an invalid invocation identifier.")
++            } catch HanlinGetInvocationResultError.invalidInvocation {}
++            try #require(!Task.isCancelled)
++        }
++
++        let request = Task<Void, Error> {
++            let intent = HanlinCancelInvocationIntent(invocationID: validID)
++            // Cancel this task before its first public perform await; no scheduling race.
++            withUnsafeCurrentTask { $0?.cancel() }
++            try #require(Task.isCancelled)
++            _ = try await intent.perform()
++        }
++        do {
++            try await request.value
++            Issue.record("A pre-cancelled public cancellation returned a status.")
++        } catch is CancellationError {}
++        #expect(!Task.isCancelled)
++    }
++}
+diff --git a/Packages/HanlinPlatform/Tests/HanlinScriptExtensionsTests/HanlinNativeSnippetConfirmationTests.swift b/Packages/HanlinPlatform/Tests/HanlinScriptExtensionsTests/HanlinNativeSnippetConfirmationTests.swift
+new file mode 100644
+--- /dev/null
++++ b/Packages/HanlinPlatform/Tests/HanlinScriptExtensionsTests/HanlinNativeSnippetConfirmationTests.swift
+@@ -0,0 +1,517 @@
++import Foundation
++import HanlinPlatformContracts
++import HanlinScriptContracts
++import HanlinScriptExtensions
++import Testing
++
++@Suite("Confirmed native MiniApp snippet lifecycle", .serialized)
++struct HanlinNativeSnippetConfirmationTests {
++    @Test("Expo callback output survives reopen and is the exact confirmed result")
++    func expoOutputRoundTrip() throws {
++        let fixture = try Fixture()
++        defer { fixture.remove() }
++        let initial = try fixture.prepare()
++        let action = try command(initial, nonce: "choose")
++        let updated = try fixture.prepare(action: action)
++        let reopened = try HanlinNativePresentationExecutor.prepare(fixture.request,
++            store: .init(root: fixture.root))
++        #expect(reopened.revision == updated.revision)
++        let output = try HanlinNativePresentationExecutor.confirm(fixture.request,
++            revision: reopened.revision, store: .init(root: fixture.root))
++        #expect(output == .object(["count": .integer(1), "label": .string("שלום")]))
++        #expect(String(decoding: try HanlinShortcutValueCodec.encodeJSON(output), as: UTF8.self)
++            == #"{"count":1,"label":"שלום"}"#)
++        // Confirmation is idempotent, but later callbacks cannot mutate its result.
++        #expect(try HanlinNativePresentationExecutor.confirm(fixture.request,
++            revision: reopened.revision, store: fixture.store) == output)
++        #expect(throws: HanlinNativePresentationError.self) { _ = try fixture.prepare(action: action) }
++        try HanlinNativePresentationExecutor.cancel(fixture.request, store: fixture.store)
++        #expect(try HanlinNativePresentationExecutor.confirm(fixture.request,
++            revision: reopened.revision, store: fixture.store) == output)
++    }
++
++    @Test("Re-renders retain a revision; old controls and old confirmations are rejected")
++    func displayedRevisionFencesCallbacks() throws {
++        let fixture = try Fixture()
++        defer { fixture.remove() }
++        let initial = try fixture.prepare()
++        #expect(try fixture.prepare().revision == initial.revision)
++        let first = try command(initial, nonce: "one")
++        let next = try fixture.prepare(action: first)
++        #expect(next.revision == initial.revision + 1)
++        // An acknowledged retry cannot repeat the callback or advance its revision.
++        #expect(try fixture.prepare(action: first).revision == next.revision)
++        let stale = try command(initial, nonce: "different-old-event")
++        #expect(throws: HanlinNativePresentationError.self) { _ = try fixture.prepare(action: stale) }
++        #expect(throws: HanlinNativePresentationError.self) {
++            _ = try HanlinNativePresentationExecutor.confirm(fixture.request,
++                revision: initial.revision, store: fixture.store)
++        }
++        let current = try fixture.prepare()
++        #expect(current.revision == next.revision)
++        #expect(try HanlinNativePresentationExecutor.confirm(fixture.request,
++            revision: current.revision, store: fixture.store)
++            == .object(["count": .integer(1), "label": .string("שלום")]))
++    }
++
++    @Test("Cancellation before the first render seals that exact session")
++    func cancellationTombstone() throws {
++        let fixture = try Fixture()
++        defer { fixture.remove() }
++        try HanlinNativePresentationExecutor.cancel(fixture.request, store: fixture.store)
++        try HanlinNativePresentationExecutor.cancel(fixture.request, store: .init(root: fixture.root))
++        #expect(throws: HanlinNativePresentationError.self) { _ = try fixture.prepare() }
++        #expect(throws: HanlinNativePresentationError.self) {
++            _ = try HanlinNativePresentationExecutor.confirm(fixture.request, revision: 1, store: fixture.store)
++        }
++        let sibling = fixture.sibling()
++        let initial = try HanlinNativePresentationExecutor.prepare(sibling, store: fixture.store)
++        let updated = try HanlinNativePresentationExecutor.prepare(sibling, store: fixture.store,
++            action: command(initial, nonce: "sibling"))
++        #expect(try HanlinNativePresentationExecutor.confirm(sibling, revision: updated.revision,
++            store: fixture.store) == .object(["count": .integer(1), "label": .string("שלום")]))
++    }
++
++    @Test("Cancellation after output prevents both confirmation and stale callbacks")
++    func cancellationAfterInteraction() throws {
++        let fixture = try Fixture()
++        defer { fixture.remove() }
++        let initial = try fixture.prepare()
++        let updated = try fixture.prepare(action: command(initial, nonce: "first"))
++        let pending = try command(updated, nonce: "pending")
++        try HanlinNativePresentationExecutor.cancel(fixture.request, store: fixture.store)
++        #expect(throws: HanlinNativePresentationError.self) { _ = try fixture.prepare(action: pending) }
++        #expect(throws: HanlinNativePresentationError.self) {
++            _ = try HanlinNativePresentationExecutor.confirm(fixture.request,
++                revision: updated.revision, store: fixture.store)
++        }
++    }
++
++    @Test("Internal state is not an implicit output; explicit JSON null remains a result")
++    func explicitOutputOnly() throws {
++        let missing = try Fixture(output: nil)
++        defer { missing.remove() }
++        let first = try missing.prepare()
++        let updated = try missing.prepare(action: command(first, nonce: "internal-only"))
++        #expect(throws: HanlinNativePresentationError.self) {
++            _ = try HanlinNativePresentationExecutor.confirm(missing.request,
++                revision: updated.revision, store: missing.store)
++        }
++        let null = try Fixture(output: "null")
++        defer { null.remove() }
++        let start = try null.prepare()
++        let result = try null.prepare(action: command(start, nonce: "null"))
++        #expect(try HanlinNativePresentationExecutor.confirm(null.request,
++            revision: result.revision, store: null.store) == .null)
++    }
++
++    @Test("A reused UUID with changed input cannot reset or downgrade a confirmed session")
++    func immutableSessionRequest() throws {
++        let fixture = try Fixture()
++        defer { fixture.remove() }
++        let initial = try fixture.prepare()
++        let updated = try fixture.prepare(action: command(initial, nonce: "first"))
++        for confirmation in [true, false] {
++            let altered = HanlinNativePresentationRequest(identity: fixture.request.identity, kind: .snippet,
++                sessionID: fixture.request.sessionID, actionName: "present", inputText: "different",
++                requiresConfirmation: confirmation ? true : nil)
++            #expect(throws: HanlinNativePresentationError.self) {
++                _ = try HanlinNativePresentationExecutor.prepare(altered, store: fixture.store)
++            }
++        }
++        #expect(try fixture.prepare().revision == updated.revision)
++    }
++
++    @Test("Old requests, effects and action contexts decode without requiring new fields")
++    func backwardsCompatibleEncoding() throws {
++        let fixture = try Fixture(confirmed: false)
++        defer { fixture.remove() }
++        let data = try JSONEncoder().encode(fixture.request)
++        let object = try #require(JSONSerialization.jsonObject(with: data) as? [String: Any])
++        #expect(object["requiresConfirmation"] == nil)
++        #expect(try JSONDecoder().decode(HanlinNativePresentationRequest.self, from: data).requiresConfirmation == nil)
++        let execution = try fixture.prepare()
++        guard case let .expo(_, context) = execution.prepared else { throw HanlinNativePresentationError.invalidState }
++        let contextData = try JSONEncoder().encode(context)
++        let contextObject = try #require(JSONSerialization.jsonObject(with: contextData) as? [String: Any])
++        #expect(contextObject["presentationRevision"] == nil)
++        #expect(try JSONDecoder().decode(HanlinWidgetActionContext.self, from: contextData).presentationRevision == nil)
++        let effect = try JSONDecoder().decode(HanlinNativePresentationEffect.self, from: Data("{}".utf8))
++        #expect(effect.output == nil)
++        #expect(effect.keyboardEdits.isEmpty)
++        let explicitNull = try JSONDecoder().decode(HanlinNativePresentationEffect.self,
++            from: Data(#"{"output":null}"#.utf8))
++        #expect(explicitNull.output == .null)
++        #expect(try JSONDecoder().decode(HanlinNativePresentationEffect.self,
++            from: JSONEncoder().encode(explicitNull)).output == .null)
++        // The original unconfirmed Show path retains its repeat/render behavior.
++        let action = try command(execution, nonce: "legacy")
++        _ = try fixture.prepare(action: action)
++        _ = try fixture.prepare(action: action)
++    }
++
++    @Test("A persisted session written before output and terminal fields still reopens")
++    func oldPersistedSessionMigration() throws {
++        let fixture = try Fixture(confirmed: false)
++        defer { fixture.remove() }
++        let initial = try fixture.prepare()
++        _ = try fixture.prepare(action: command(initial, nonce: "legacy"))
++        let files = try #require(FileManager.default.enumerator(at: fixture.root,
++            includingPropertiesForKeys: nil)?.allObjects as? [URL])
++        let stateURL = try #require(files.first { $0.lastPathComponent == fixture.request.sessionID.uuidString + ".json" })
++        var object = try #require(JSONSerialization.jsonObject(with: Data(contentsOf: stateURL)) as? [String: Any])
++        object.removeValue(forKey: "output")
++        object.removeValue(forKey: "terminal")
++        object.removeValue(forKey: "requiresConfirmation")
++        try JSONSerialization.data(withJSONObject: object, options: [.sortedKeys]).write(to: stateURL)
++        let reopened = try fixture.prepare()
++        #expect(reopened.revision > initial.revision)
++    }
++
++    @Test("Confirmed sessions reject a command without the displayed revision")
++    func missingRevisionCannotInvokeConfirmedAction() throws {
++        let fixture = try Fixture()
++        defer { fixture.remove() }
++        let initial = try fixture.prepare()
++        guard case let .expo(_, context) = initial.prepared else { throw HanlinNativePresentationError.invalidState }
++        let old = HanlinWidgetActionContext(identity: context.identity, engine: context.engine,
++            artifactSHA256: context.artifactSHA256, family: context.family, environment: context.environment,
++            actions: context.actions, resources: context.resources, presentation: context.presentation)
++        #expect(throws: HanlinNativePresentationError.self) {
++            _ = try fixture.prepare(action: .init(context: old, actionID: "choose", nonce: "old"))
++        }
++        #expect(try fixture.prepare().revision == initial.revision)
++    }
++
++    @Test("The original ScriptWidget runtime commits JSON output through its installed API")
++    func scriptWidgetOutput() throws {
++        let fixture = try Fixture(script: #"$presentation.setResult({label: 'שלום', selected: [true, null, 3]});"#)
++        defer { fixture.remove() }
++        let result = try fixture.prepare()
++        #expect(try HanlinNativePresentationExecutor.confirm(fixture.request,
++            revision: result.revision, store: fixture.store)
++            == .object(["label": .string("שלום"), "selected": .array([.bool(true), .null, .integer(3)])]))
++    }
++
++    @Test("ScriptWidget rejects non-JSON results instead of silently dropping values",
++          arguments: ["undefined", "{value: undefined}", "NaN", "{value: Infinity}", "() => 1"])
++    func scriptWidgetRejectsNonJSON(expression: String) throws {
++        let fixture = try Fixture(script: "$presentation.setResult(" + expression + ");")
++        defer { fixture.remove() }
++        #expect(throws: (any Error).self) { _ = try fixture.prepare() }
++    }
++
++    @Test("Share uses the same installed action, durable output and cancellation", arguments: [false, true])
++    func shareUsesOriginalSession(scriptWidget: Bool) throws {
++        let fixture = try Fixture(script: scriptWidget ? "$presentation.setResult({selected: true});" : nil, kind: .share)
++        defer { fixture.remove() }
++        let initial = try fixture.prepare()
++        #expect(initial.hasOutput == scriptWidget)
++        let result = scriptWidget ? initial : try fixture.prepare(action: command(initial, nonce: "share-select"))
++        #expect(result.hasOutput)
++        let reopened = try fixture.prepare()
++        #expect(reopened.hasOutput)
++        #expect(reopened.revision == result.revision)
++        let output = try HanlinNativePresentationExecutor.confirm(fixture.request,
++            revision: reopened.revision, store: fixture.store)
++        #expect(output == (scriptWidget
++            ? .object(["selected": .bool(true)])
++            : .object(["count": .integer(1), "label": .string("שלום")])))
++        let sibling = fixture.sibling()
++        try HanlinNativePresentationExecutor.cancel(sibling, store: fixture.store)
++        #expect(throws: HanlinNativePresentationError.self) {
++            _ = try HanlinNativePresentationExecutor.prepare(sibling, store: fixture.store)
++        }
++    }
++
++    @Test("Share output does not alter the translation, keyboard or notification effect contract")
++    func shareOutputAdmission() throws {
++        let fixture = try Fixture(kind: .share)
++        defer { fixture.remove() }
++        var effect = HanlinNativePresentationEffect()
++        effect.output = .null
++        try effect.validate(for: fixture.request)
++        for kind in [HanlinNativePresentationKind.translationUI, .keyboard, .notificationUI] {
++            let request = HanlinNativePresentationRequest(identity: fixture.request.identity, kind: kind)
++            #expect(throws: HanlinNativePresentationError.self) { try effect.validate(for: request) }
++        }
++    }
++
++    @Test("The original ordinary-JSON adapter preserves output types and tagged persistence")
++    func ordinaryOutputCodec() throws {
++        let samples: [HanlinValue] = [
++            .null, .bool(true), .bool(false), .integer(Int64.max),
++            .integer(9_007_199_254_740_993), .string("שלום"),
++            .object(["nested": .array([.null, .bool(true), .integer(-42)])])
++        ]
++        for output in samples {
++            var effect = HanlinNativePresentationEffect()
++            effect.output = output
++            let data = try JSONEncoder().encode(effect)
++            let plain = try HanlinJSONValue.decodeCanonicalJSON(data)
++            guard case .object(let members) = plain else {
++                Issue.record("Effect was not an ordinary JSON object")
++                continue
++            }
++            let expected = try output.jsonValue()
++            #expect(members["output"] == expected)
++            let decoded = try JSONDecoder().decode(HanlinNativePresentationEffect.self, from: data)
++            #expect(decoded.output == output)
++            // Persisted native values keep their original tagged representation.
++            let tagged = try JSONEncoder().encode(output)
++            let persisted = try JSONDecoder().decode(HanlinValue.self, from: tagged)
++            #expect(persisted == output)
++        }
++    }
++
++
++    @Test("Declared native schemas validate the exact draft before a terminal write",
++          arguments: [HanlinNativePresentationKind.snippet, .share])
++    func declaredSchemaKeepsRejectedDraftCorrectable(kind: HanlinNativePresentationKind) throws {
++        // This exercises the shared core. RunSnippet's outer error handler cancels
++        // its session, so it is not evidence of same-session retry in Apple UI.
++        let schema = try HanlinJSONSchemaDocument.decodeCanonicalJSON(
++            Data(#"{"type":"object","properties":{"count":{"const":2},"label":{"type":"string"}},"required":["count","label"],"additionalProperties":false}"#.utf8),
++            defaultDialect: .draft2020_12)
++        let fixture = try Fixture(kind: kind, outputSchema: schema)
++        defer { fixture.remove() }
++        let initial = try fixture.prepare()
++        let draft = try fixture.prepare(action: command(initial, nonce: "schema-draft"))
++        let retainedBytes = try fixture.stateData()
++        #expect(throws: HanlinNativePresentationError.outputSchemaUnavailable) {
++            try HanlinNativePresentationExecutor.confirm(fixture.request,
++                revision: draft.revision, store: fixture.store)
++        }
++        #expect(try fixture.stateData() == retainedBytes)
++        #expect(throws: HanlinNativePresentationError.outputSchemaRejected) {
++            try HanlinNativePresentationExecutor.confirm(fixture.request,
++                revision: draft.revision, store: fixture.store) { received, output in
++                let receivedJSON = try received.canonicalJSONData()
++                let expectedJSON = try schema.canonicalJSONData()
++                #expect(receivedJSON == expectedJSON)
++                #expect(output == .object(["count": .integer(1), "label": .string("שלום")]))
++                throw HanlinNativePresentationError.outputSchemaRejected
++            }
++        }
++        #expect(try fixture.stateData() == retainedBytes)
++        let reopened = try HanlinNativePresentationExecutor.prepare(fixture.request,
++            store: .init(root: fixture.root))
++        #expect(reopened.revision == draft.revision && reopened.hasOutput)
++        let corrected = try fixture.prepare(action: command(reopened, nonce: "schema-corrected"))
++        #expect(corrected.revision == draft.revision + 1)
++        let accepted = try HanlinNativePresentationExecutor.confirm(fixture.request,
++            revision: corrected.revision, store: .init(root: fixture.root)) { received, output in
++            let receivedJSON = try received.canonicalJSONData()
++            let expectedJSON = try schema.canonicalJSONData()
++            #expect(receivedJSON == expectedJSON)
++            #expect(output == .object(["count": .integer(2), "label": .string("שלום")]))
++        }
++        #expect(accepted == .object(["count": .integer(2), "label": .string("שלום")]))
++        #expect(try HanlinNativePresentationExecutor.confirm(fixture.request,
++            revision: corrected.revision, store: fixture.store) == accepted)
++        try HanlinNativePresentationExecutor.cancel(fixture.request, store: fixture.store)
++        #expect(try HanlinNativePresentationExecutor.confirm(fixture.request,
++            revision: corrected.revision, store: fixture.store) == accepted)
++        let sibling = try HanlinNativePresentationExecutor.prepare(fixture.sibling(), store: fixture.store)
++        #expect(!sibling.hasOutput)
++    }
++
++    @Test("Native content binding tracks schema bytes, addition and removal",
++          arguments: ["content", "claimed-hash", "add", "remove"])
++    func nativeSchemaChangesFenceDisplayedState(change: String) throws {
++        let original = try HanlinJSONSchemaDocument(dialect: .draft2020_12,
++            root: .object(["type": .string("object")]), contentHash: String(repeating: "0", count: 64))
++        let fixture = try Fixture(kind: .share, outputSchema: change == "add" ? nil : original)
++        defer { fixture.remove() }
++        let initial = try fixture.prepare()
++        let draft = try fixture.prepare(action: command(initial, nonce: "before-publication"))
++        let pending = try command(draft, nonce: "old-displayed-control")
++        let retainedBytes = try fixture.stateData()
++        let replacement = try HanlinJSONSchemaDocument(dialect: .draft2020_12,
++            root: .object(["type": .string(change == "content" ? "string" : "object")]),
++            contentHash: String(repeating: change == "claimed-hash" ? "1" : "0", count: 64))
++        try fixture.replaceOutputSchema(change == "remove" ? nil : replacement)
++        if change == "claimed-hash" {
++            let reopened = try fixture.prepare()
++            #expect(reopened.revision == draft.revision && reopened.hasOutput)
++            let output = try HanlinNativePresentationExecutor.confirm(fixture.request,
++                revision: draft.revision, store: fixture.store) { received, _ in
++                let actual = try received.canonicalJSONData()
++                let expected = try original.canonicalJSONData()
++                #expect(actual == expected)
++            }
++            #expect(output == .object(["count": .integer(1), "label": .string("שלום")]))
++        } else {
++            #expect(throws: HanlinNativePresentationError.staleProgram) { try fixture.prepare() }
++            #expect(throws: HanlinNativePresentationError.staleProgram) { try fixture.prepare(action: pending) }
++            #expect(throws: HanlinNativePresentationError.staleProgram) {
++                try HanlinNativePresentationExecutor.confirm(fixture.request,
++                    revision: draft.revision, store: fixture.store)
++            }
++            #expect(try fixture.stateData() == retainedBytes)
++            // A newly identified invocation can use the current declaration.
++            _ = try HanlinNativePresentationExecutor.prepare(fixture.sibling(), store: fixture.store)
++        }
++    }
++
++    @Test("A native descriptor without a schema retains its original wire and state contract")
++    func nativeSchemaOmissionRetainsLegacyDescriptor() throws {
++        let fixture = try Fixture()
++        defer { fixture.remove() }
++        let data = try JSONEncoder().encode(fixture.descriptor)
++        let object = try #require(JSONSerialization.jsonObject(with: data) as? [String: Any])
++        #expect(object["outputSchema"] == nil)
++        let decoded = try JSONDecoder().decode(HanlinNativePresentationDescriptor.self, from: data)
++        #expect(decoded == fixture.descriptor && decoded.outputSchema == nil)
++        _ = try fixture.prepare()
++        let state = try #require(JSONSerialization.jsonObject(with: fixture.stateData()) as? [String: Any])
++        #expect(state["contentBindingSHA256"] == nil)
++    }
++
++    @Test(arguments: [false, true], [false, true])
++    func nativeActionAuthorityMismatchCannotDropSchema(hasSchema: Bool, handlerMismatch: Bool) throws {
++        let schema = try HanlinJSONSchemaDocument.decodeCanonicalJSON(
++            Data(#"{"type":"object"}"#.utf8), defaultDialect: .draft2020_12)
++        let action = try declaredNativeAction(outputSchema: hasSchema ? schema : nil)
++        let fixture = try Fixture()
++        defer { fixture.remove() }
++        #expect(throws: HanlinNativePresentationError.invalidAction) {
++            try fixture.descriptor.bindingActionOutputSchema(actionID: "present",
++                exportedSymbol: handlerMismatch ? "present" : "different.action",
++                requiredHandler: handlerMismatch ? "actions/different.json" : "actions/present.json",
++                declaredActions: [action])
++        }
++    }
++
++    @Test("Exact native action authority and legacy declarations remain distinct")
++    func nativeActionSchemaBindingUsesTheOriginalDeclaration() throws {
++        let schema = try HanlinJSONSchemaDocument.decodeCanonicalJSON(
++            Data(#"{"type":"object"}"#.utf8), defaultDialect: .draft2020_12)
++        let action = try declaredNativeAction(outputSchema: schema)
++        let fixture = try Fixture(outputSchema: schema)
++        defer { fixture.remove() }
++        let bound = try fixture.descriptor.bindingActionOutputSchema(actionID: "present",
++            exportedSymbol: "present", requiredHandler: "actions/present.json", declaredActions: [action])
++        let boundSchema = try #require(bound.outputSchema)
++        let boundJSON = try boundSchema.canonicalJSONData()
++        let expectedJSON = try schema.canonicalJSONData()
++        #expect(boundJSON == expectedJSON)
++        #expect(throws: HanlinNativePresentationError.invalidAction) {
++            try fixture.descriptor.bindingActionOutputSchema(actionID: "present",
++                exportedSymbol: "present", requiredHandler: nil, declaredActions: [action, action])
++        }
++        let undeclared = try fixture.descriptor.bindingActionOutputSchema(actionID: "legacy",
++            exportedSymbol: "legacy", requiredHandler: nil, declaredActions: [action])
++        #expect(undeclared.outputSchema == nil)
++        let schemaLess = try declaredNativeAction(outputSchema: nil)
++        let omitted = try fixture.descriptor.bindingActionOutputSchema(actionID: "present",
++            exportedSymbol: "present", requiredHandler: "actions/present.json", declaredActions: [schemaLess])
++        #expect(omitted.outputSchema == nil)
++    }
++
++    @Test("Validator cancellation propagates without committing or discarding the native draft")
++    func nativeValidatorCancellationDoesNotCommit() throws {
++        let schema = try HanlinJSONSchemaDocument.decodeCanonicalJSON(
++            Data(#"{"type":"object"}"#.utf8), defaultDialect: .draft2020_12)
++        let fixture = try Fixture(outputSchema: schema)
++        defer { fixture.remove() }
++        let initial = try fixture.prepare()
++        let draft = try fixture.prepare(action: command(initial, nonce: "cancellable-schema"))
++        let bytes = try fixture.stateData()
++        #expect(throws: CancellationError.self) {
++            try HanlinNativePresentationExecutor.confirm(fixture.request,
++                revision: draft.revision, store: fixture.store) { _, _ in throw CancellationError() }
++        }
++        #expect(try fixture.stateData() == bytes)
++        try HanlinNativePresentationExecutor.cancel(fixture.request, store: fixture.store)
++        #expect(throws: HanlinNativePresentationError.sessionEnded) {
++            try HanlinNativePresentationExecutor.confirm(fixture.request,
++                revision: draft.revision, store: fixture.store)
++        }
++    }
++
++    private func declaredNativeAction(outputSchema: HanlinJSONSchemaDocument?) throws -> HanlinActionDescriptor {
++        try HanlinActionDescriptor(id: .init(validating: "present"),
++            title: .init(["en": "Present", "he": "הצגה"]),
++            inputSchema: .init(dialect: .draft2020_12, root: .object([:])),
++            outputSchema: outputSchema, handler: "actions/present.json", risk: .write)
++    }
++
++    private func command(_ execution: HanlinNativePresentationExecution,
++                         nonce: String) throws -> HanlinWidgetActionCommand {
++        guard case let .expo(_, context) = execution.prepared else { throw HanlinNativePresentationError.invalidState }
++        let action = HanlinWidgetActionCommand(context: context, actionID: "choose", nonce: nonce)
++        return try JSONDecoder().decode(HanlinWidgetActionCommand.self, from: JSONEncoder().encode(action))
++    }
++
++    private struct Fixture {
++        let root: URL
++        let store: HanlinScriptExtensionStore
++        let request: HanlinNativePresentationRequest
++        let descriptor: HanlinNativePresentationDescriptor
++
++        init(output: String? = #"{count: count, label: "שלום"}"#,
++             confirmed: Bool = true, script: String? = nil, kind: HanlinNativePresentationKind = .snippet,
++             outputSchema: HanlinJSONSchemaDocument? = nil) throws {
++            root = FileManager.default.temporaryDirectory.appending(path: "hanlin-snippet-confirmation-" + UUID().uuidString)
++                .resolvingSymlinksInPath()
++            store = .init(root: root)
++            let identity = HanlinScriptExtensionIdentity(
++                installedPackageID: try .init(validating: "installed.snippet.confirmation"),
++                packageID: try .init(validating: "package.snippet.confirmation"),
++                generation: 1, entrypointID: "panel")
++            request = .init(identity: identity, kind: kind, actionName: "present",
++                requiresConfirmation: confirmed ? true : nil)
++            let engine: HanlinWidgetEngine = script == nil ? .expo : .scriptwidget
++            let effect = output.map { ", __hanlinPresentationEffect: { output: " + $0 + " }" } ?? ""
++            let javaScript = script.map {
++                "async function $main() { " + $0
++                    + " $render(ScriptWidget.createElement('text', {}, 'Result')); }"
++            } ?? """
++            (props, environment) => React.createElement(VStack, {},
++              React.createElement(Button, { target: "choose", onPress: () => {
++                const count = (props.count || 0) + 1;
++                return { ...props, count: count\(effect) };
++              }}, React.createElement(Text, {}, "בחירה")),
++              React.createElement(Text, {}, String(props.count || 0))
++            )
++            """
++            let program = HanlinWidgetProgram(engine: engine,
++                sourceSHA256: String(repeating: "a", count: 64), compilerSHA256: String(repeating: "b", count: 64),
++                javaScript: javaScript, actions: script == nil ? [.init(id: "choose", kind: .expoCallback)] : [],
++                families: ["systemLarge"])
++            let artifact = try store.storeArtifact(data: JSONEncoder().encode(program),
++                installedPackageID: identity.installedPackageID, generation: identity.generation)
++            descriptor = .init(engine: engine, programRef: artifact.ref, programSHA256: artifact.sha256,
++                outputSchema: outputSchema)
++            try store.save(.init(schemaVersion: 2, generatedAt: .now,
++                intentEntities: [.init(identity: identity, id: "present", displayName: "Confirmed snippet",
++                    nativePresentation: descriptor)]))
++        }
++
++
++        func replaceOutputSchema(_ schema: HanlinJSONSchemaDocument?) throws {
++            let bound = try descriptor.bindingOutputSchema(schema)
++            try store.save(.init(schemaVersion: 2, generatedAt: .now,
++                intentEntities: [.init(identity: request.identity, id: "present", displayName: "Confirmed snippet",
++                    nativePresentation: bound)]))
++        }
++
++        func stateData() throws -> Data {
++            let files = try #require(FileManager.default.enumerator(at: root,
++                includingPropertiesForKeys: nil)?.allObjects as? [URL])
++            let url = try #require(files.first { $0.lastPathComponent == request.sessionID.uuidString + ".json" })
++            return try Data(contentsOf: url)
++        }
++
++        func prepare(action: HanlinWidgetActionCommand? = nil) throws -> HanlinNativePresentationExecution {
++            try HanlinNativePresentationExecutor.prepare(request, store: store, action: action)
++        }
++
++        func sibling() -> HanlinNativePresentationRequest {
++            .init(identity: request.identity, kind: request.kind, actionName: request.actionName, requiresConfirmation: true)
++        }
++
++        func remove() { try? FileManager.default.removeItem(at: root) }
++    }
++}
+diff --git a/Packages/HanlinPlatform/Tests/HanlinScriptExtensionsTests/HanlinPreparedRequestStorageBudgetTests.swift b/Packages/HanlinPlatform/Tests/HanlinScriptExtensionsTests/HanlinPreparedRequestStorageBudgetTests.swift
+new file mode 100644
+--- /dev/null
++++ b/Packages/HanlinPlatform/Tests/HanlinScriptExtensionsTests/HanlinPreparedRequestStorageBudgetTests.swift
+@@ -0,0 +1,502 @@
++import AppIntents
++import CryptoKit
++import Darwin
++import Foundation
++import HanlinPlatformContracts
++import HanlinScriptContracts
++@testable import HanlinScriptExtensions
++import Testing
++
++@Suite("Original prepared-request artifact admission budget")
++struct HanlinPreparedRequestStorageBudgetTests {
++    private typealias Fixture = HanlinSharedMiniAppRequestTests.Fixture
++
++    @Test func defaultsComeFromTheOriginalAppIntentAndCanonicalMapPolicies() throws {
++        let budget = try HanlinPreparedRequestStorageBudget.appIntent()
++        let policy = try HanlinScriptExecutionPolicy.standard(for: .appIntent)
++        #expect(budget.maximumStorageBytes == policy.maximumStorageBytes)
++        #expect(budget.maximumStorageBytes == 1_048_576)
++        #expect(budget.maximumArtifacts == HanlinValueLimits.canonical.maximumObjectMembers)
++        #expect(budget.maximumArtifacts == 4_096)
++    }
++
++    @Test(arguments: ["negativeBytes", "negativeCount", "tooManyMembers"])
++    func invalidHostBudgetsAreRejected(reason: String) {
++        let bytes: Int64 = reason == "negativeBytes" ? -1 : 1
++        let count = reason == "negativeCount" ? -1 :
++            (reason == "tooManyMembers" ? HanlinValueLimits.canonical.maximumObjectMembers + 1 : 1)
++        #expect(throws: HanlinScriptExtensionStoreError.invalidPreparedRequestBudget) {
++            try HanlinPreparedRequestStorageBudget(maximumStorageBytes: bytes, maximumArtifacts: count)
++        }
++    }
++
++    @Test func independentStoreInstancesKeepOneChargeAndRejectNewGrowthWithoutTouchingGenericArtifacts() throws {
++        let fixture = try Fixture()
++        defer { fixture.remove() }
++        let first = try fixture.request(text: "first request")
++        let bytes = try first.encoded()
++        let budget = try HanlinPreparedRequestStorageBudget(maximumStorageBytes: Int64(bytes.count), maximumArtifacts: 1)
++        let file = try make(first, fixture, budget: budget)
++        let url = try #require(file.fileURL)
++        let beforeLedger = try Data(contentsOf: ledgerURL(fixture))
++        let genericRef = try fixture.store.storeArtifact(data: Data("unrelated original program resource".utf8),
++            installedPackageID: fixture.identity.installedPackageID, generation: fixture.identity.generation)
++        let genericBytes = try fixture.store.loadVerifiedArtifact(ref: genericRef.ref, sha256: genericRef.sha256,
++            installedPackageID: fixture.identity.installedPackageID, generation: fixture.identity.generation)
++
++        let reopened = HanlinScriptExtensionStore(root: fixture.root)
++        let reuse = try HanlinSharedMiniAppRequestFile.make(first, store: reopened, now: fixture.now,
++            storageBudget: .init(maximumStorageBytes: 0, maximumArtifacts: 0))
++        #expect(reuse.fileURL == url)
++        let next = try fixture.request(text: "new request")
++        #expect(throws: HanlinScriptExtensionStoreError.preparedRequestBudgetExceeded) {
++            try HanlinSharedMiniAppRequestFile.make(next, store: reopened, now: fixture.now, storageBudget: budget)
++        }
++        #expect(try Data(contentsOf: url) == bytes)
++        #expect(try Data(contentsOf: ledgerURL(fixture)) == beforeLedger)
++        let map = try reservations(fixture)
++        let firstReference = try reference(first, fixture)
++        #expect(map == [firstReference: Int64(bytes.count)])
++        let genericAfter = try reopened.loadVerifiedArtifact(ref: genericRef.ref, sha256: genericRef.sha256,
++            installedPackageID: fixture.identity.installedPackageID, generation: fixture.identity.generation)
++        #expect(genericAfter == genericBytes)
++        let nextURL = try artifactURL(next, fixture)
++        #expect(!FileManager.default.fileExists(atPath: nextURL.path))
++        #expect(try reopened.pendingCommands().isEmpty)
++        #expect(try reopened.receipt(for: first.invocationID) == nil)
++        #expect(try reopened.receipt(for: next.invocationID) == nil)
++    }
++
++    @Test func concurrentNewRequestsCannotBothSpendTheLastAdmission() async throws {
++        let fixture = try Fixture()
++        defer { fixture.remove() }
++        let requests = try [fixture.request(text: "one"), fixture.request(text: "two")]
++        let sizes = try requests.map { try $0.encoded().count }
++        let budget = try HanlinPreparedRequestStorageBudget(maximumStorageBytes: Int64(try #require(sizes.max())), maximumArtifacts: 1)
++        let root = fixture.root
++        let now = fixture.now
++        let gate = PairGate()
++        let outcomes = try await withThrowingTaskGroup(of: Outcome.self) { group in
++            for request in requests {
++                group.addTask {
++                    await gate.arrive()
++                    let store = HanlinScriptExtensionStore(root: root)
++                    do {
++                        let file = try HanlinSharedMiniAppRequestFile.make(request, store: store, now: now, storageBudget: budget)
++                        return .admitted(request.invocationID, try #require(file.fileURL))
++                    } catch let error as HanlinScriptExtensionStoreError {
++                        return .rejected(request.invocationID, error)
++                    }
++                }
++            }
++            var outcomes: [Outcome] = []
++            for try await outcome in group { outcomes.append(outcome) }
++            return outcomes
++        }
++        var accepted = 0
++        var rejected = 0
++        for outcome in outcomes {
++            switch outcome {
++            case let .admitted(id, url):
++                accepted += 1
++                let request = try #require(requests.first { $0.invocationID == id })
++                let expected = try request.encoded()
++                let actual = try Data(contentsOf: url)
++                #expect(actual == expected)
++            case let .rejected(id, error):
++                rejected += 1
++                #expect(error == .preparedRequestBudgetExceeded)
++                let request = try #require(requests.first { $0.invocationID == id })
++                let rejectedURL = try artifactURL(request, fixture)
++                #expect(!FileManager.default.fileExists(atPath: rejectedURL.path))
++            }
++        }
++        #expect(accepted == 1 && rejected == 1)
++        #expect(try reservations(fixture).count == 1)
++        #expect(try fixture.store.pendingCommands().isEmpty)
++    }
++
++    @Test func concurrentIdenticalBytesAreMaterializedOnceAcrossStoreInstances() async throws {
++        let fixture = try Fixture()
++        defer { fixture.remove() }
++        let request = try fixture.request(text: "same immutable request")
++        let bytes = try request.encoded()
++        let budget = try HanlinPreparedRequestStorageBudget(maximumStorageBytes: Int64(bytes.count), maximumArtifacts: 1)
++        let root = fixture.root
++        let now = fixture.now
++        let gate = PairGate()
++        let urls = try await withThrowingTaskGroup(of: URL.self) { group in
++            for _ in 0..<2 {
++                group.addTask {
++                    await gate.arrive()
++                    let file = try HanlinSharedMiniAppRequestFile.make(request,
++                        store: HanlinScriptExtensionStore(root: root), now: now, storageBudget: budget)
++                    return try #require(file.fileURL)
++                }
++            }
++            var urls: [URL] = []
++            for try await url in group { urls.append(url) }
++            return urls
++        }
++        #expect(urls.count == 2 && urls[0] == urls[1])
++        #expect(try Data(contentsOf: urls[0]) == bytes)
++        let expectedReference = try reference(request, fixture)
++        #expect(try reservations(fixture) == [expectedReference: Int64(bytes.count)])
++    }
++
++    @Test func aVerifiedLegacyArtifactIsFreeWithoutCreatingAccountingMetadata() throws {
++        let fixture = try Fixture()
++        defer { fixture.remove() }
++        let request = try fixture.request(text: "existing before prepared admission")
++        let bytes = try request.encoded()
++        let legacy = try fixture.store.materializeResources(
++            [HanlinSharedMiniAppRequest.filename: bytes], identity: fixture.identity)
++        let file = try make(request, fixture,
++            budget: .init(maximumStorageBytes: 0, maximumArtifacts: 0))
++        #expect(file.fileURL == legacy[HanlinSharedMiniAppRequest.filename])
++        #expect(!FileManager.default.fileExists(atPath: ledgerURL(fixture).deletingLastPathComponent().path))
++        #expect(!FileManager.default.fileExists(atPath: markerURL(fixture).path))
++        #expect(try fixture.store.pendingCommands().isEmpty)
++    }
++
++    @Test func changingGenerationDoesNotResetTheInstalledPackageBudget() throws {
++        let fixture = try Fixture()
++        defer { fixture.remove() }
++        let first = try fixture.request(text: "generation one")
++        let bytes = try first.encoded()
++        let budget = try HanlinPreparedRequestStorageBudget(maximumStorageBytes: Int64(bytes.count), maximumArtifacts: 1)
++        let original = try #require(make(first, fixture, budget: budget).fileURL)
++        let before = try Data(contentsOf: ledgerURL(fixture))
++        try fixture.publish(generation: 2)
++        let identity = HanlinScriptExtensionIdentity(installedPackageID: fixture.identity.installedPackageID,
++            packageID: fixture.identity.packageID, generation: 2, entrypointID: fixture.identity.entrypointID)
++        let second = try HanlinSharedMiniAppRequest.prepare(identity: identity, actionID: Fixture.actionID,
++            inputText: "generation two", store: fixture.store, now: fixture.now,
++            expiresAt: fixture.now.addingTimeInterval(600))
++        #expect(throws: HanlinScriptExtensionStoreError.preparedRequestBudgetExceeded) {
++            try make(second, fixture, budget: budget)
++        }
++        #expect(try Data(contentsOf: ledgerURL(fixture)) == before)
++        #expect(try Data(contentsOf: original) == bytes)
++        #expect(try fixture.store.receipt(for: second.invocationID) == nil)
++    }
++
++    @Test func anotherInstalledPackageHasItsOwnPreparedAdmissionBudget() throws {
++        let fixture = try Fixture()
++        defer { fixture.remove() }
++        let first = try fixture.request(text: "first installation")
++        let firstBytes = try first.encoded()
++        _ = try make(first, fixture,
++            budget: .init(maximumStorageBytes: Int64(firstBytes.count), maximumArtifacts: 1))
++        let firstLedger = try Data(contentsOf: ledgerURL(fixture))
++
++        let identity = HanlinScriptExtensionIdentity(
++            installedPackageID: try .init(validating: "installed.second-budget"),
++            packageID: try .init(validating: "package.second-budget"),
++            generation: 1, entrypointID: fixture.identity.entrypointID)
++        let artifact = try fixture.store.storeArtifact(data: fixture.programData,
++            installedPackageID: identity.installedPackageID, generation: identity.generation)
++        try fixture.store.save(.init(schemaVersion: 2, generatedAt: fixture.now,
++            intentEntities: [.init(identity: identity, id: Fixture.actionID, displayName: "Second installed fixture",
++                appID: try .init(validating: "app.second-budget"),
++                nativePresentation: .init(engine: .expo, programRef: artifact.ref, programSHA256: artifact.sha256))]))
++        let second = try HanlinSharedMiniAppRequest.prepare(identity: identity, actionID: Fixture.actionID,
++            inputText: "second installation", store: fixture.store, now: fixture.now,
++            expiresAt: fixture.now.addingTimeInterval(600))
++        let secondBytes = try second.encoded()
++        let file = try make(second, fixture,
++            budget: .init(maximumStorageBytes: Int64(secondBytes.count), maximumArtifacts: 1))
++        let url = try #require(file.fileURL)
++        #expect(try Data(contentsOf: url) == secondBytes)
++        #expect(try Data(contentsOf: ledgerURL(fixture)) == firstLedger)
++        let secondLedger = fixture.root.appending(
++            path: "Packages/\(identity.installedPackageID.rawValue)/PreparedShareAdmission/reservations-v1.json")
++        let raw = try #require(try JSONSerialization.jsonObject(with: Data(contentsOf: secondLedger)) as? [String: Any])
++        let map = try #require(raw["artifacts"] as? [String: NSNumber])
++        let ref = try reference(second, fixture)
++        #expect(map.count == 1 && map[ref]?.int64Value == Int64(secondBytes.count))
++        #expect(try fixture.store.pendingCommands().isEmpty)
++    }
++
++    @Test func theCountLimitCanRejectGrowthBeforeTheByteLimit() throws {
++        let fixture = try Fixture()
++        defer { fixture.remove() }
++        let first = try fixture.request(text: "count one")
++        let second = try fixture.request(text: "count two")
++        let budget = try HanlinPreparedRequestStorageBudget(maximumStorageBytes: 1_048_576, maximumArtifacts: 1)
++        _ = try make(first, fixture, budget: budget)
++        let before = try Data(contentsOf: ledgerURL(fixture))
++        #expect(throws: HanlinScriptExtensionStoreError.preparedRequestBudgetExceeded) {
++            try make(second, fixture, budget: budget)
++        }
++        #expect(try Data(contentsOf: ledgerURL(fixture)) == before)
++        let rejectedURL = try artifactURL(second, fixture)
++        #expect(!FileManager.default.fileExists(atPath: rejectedURL.path))
++    }
++
++    @Test(arguments: [false, true])
++    func anOversizedExpectedArtifactFailsBeforeReadingOrChangingAccounting(alreadyCharged: Bool) throws {
++        let fixture = try Fixture()
++        defer { fixture.remove() }
++        let request = try fixture.request(text: "bounded existing artifact read")
++        let expected = try request.encoded()
++        let url: URL
++        if alreadyCharged {
++            let file = try make(request, fixture, budget: .appIntent())
++            url = try #require(file.fileURL)
++        } else {
++            let stored = try fixture.store.storeArtifact(data: expected,
++                installedPackageID: fixture.identity.installedPackageID,
++                generation: fixture.identity.generation)
++            url = fixture.root.appending(path: stored.ref)
++        }
++        let accountingURLs = [markerURL(fixture), ledgerURL(fixture)]
++        let before = try accountingURLs.map { path -> Data? in
++            if FileManager.default.fileExists(atPath: path.path) { return try Data(contentsOf: path) }
++            return nil
++        }
++        let oversized = Data(repeating: 0x61, count: expected.count + 1)
++        try oversized.write(to: url, options: .atomic)
++        // Public legacy behavior remains unbounded and reports digest mismatch.
++        // The new prepared path has the stricter expected-byte read bound.
++        #expect(throws: HanlinScriptExtensionStoreError.integrityMismatch) {
++            try fixture.store.storeArtifact(data: expected,
++                installedPackageID: fixture.identity.installedPackageID,
++                generation: fixture.identity.generation)
++        }
++        #expect(throws: HanlinScriptExtensionStoreError.artifactTooLarge) {
++            try make(request, fixture, budget: .appIntent())
++        }
++        let after = try accountingURLs.map { path -> Data? in
++            if FileManager.default.fileExists(atPath: path.path) { return try Data(contentsOf: path) }
++            return nil
++        }
++        #expect(after == before)
++        let retainedCorruptBytes = try Data(contentsOf: url)
++        #expect(retainedCorruptBytes == oversized)
++        #expect(try fixture.store.pendingCommands().isEmpty)
++        #expect(try fixture.store.receipt(for: request.invocationID) == nil)
++    }
++
++    @Test(arguments: ["ledger", "directory", "marker"])
++    func aPartiallyRemovedAccountingWitnessCannotResetAnExistingCharge(missing: String) throws {
++        let fixture = try Fixture()
++        defer { fixture.remove() }
++        let request = try fixture.request(text: "retained existing request")
++        let file = try make(request, fixture, budget: .appIntent())
++        let url = try #require(file.fileURL)
++        let expected = try Data(contentsOf: url)
++        let removed = missing == "marker" ? markerURL(fixture) :
++            (missing == "directory" ? ledgerURL(fixture).deletingLastPathComponent() : ledgerURL(fixture))
++        try FileManager.default.removeItem(at: removed)
++        #expect(throws: HanlinScriptExtensionStoreError.invalidPreparedRequestAccounting) {
++            try make(request, fixture, budget: .appIntent())
++        }
++        #expect(!FileManager.default.fileExists(atPath: removed.path))
++        #expect(try Data(contentsOf: url) == expected)
++        // Removing ALL witnesses externally cannot be distinguished from first
++        // use. This test does not claim tamper-proof accounting or recovery.
++    }
++
++    @Test(arguments: ["duplicateKey", "schema", "foreignReference", "negativeBytes",
++                      "sumOverflow", "oversized", "wrongExistingCount", "noncanonical"])
++    func malformedAccountingFailsClosedEvenForVerifiedExistingBytes(change: String) throws {
++        let fixture = try Fixture()
++        defer { fixture.remove() }
++        let request = try fixture.request(text: "existing must not reset bad accounting")
++        let bytes = try request.encoded()
++        let file = try make(request, fixture, budget: .appIntent())
++        let url = try #require(file.fileURL)
++        var object = try #require(try JSONSerialization.jsonObject(with: Data(contentsOf: ledgerURL(fixture))) as? [String: Any])
++        var artifacts = try #require(object["artifacts"] as? [String: Any])
++        let ref = try reference(request, fixture)
++        switch change {
++        case "schema": object["schemaVersion"] = 2
++        case "foreignReference":
++            artifacts = [ref.replacingOccurrences(of: fixture.identity.installedPackageID.rawValue, with: "installed.foreign"): bytes.count]
++        case "negativeBytes": artifacts[ref] = -1
++        case "sumOverflow":
++            artifacts[ref] = Int64.max
++            let other = "Packages/\(fixture.identity.installedPackageID.rawValue)/generations/2/artifacts/" + String(repeating: "b", count: 64)
++            artifacts[other] = 1
++        case "wrongExistingCount": artifacts[ref] = bytes.count - 1
++        default: break
++        }
++        object["artifacts"] = artifacts
++        var corrupt = try JSONSerialization.data(withJSONObject: object, options: [.sortedKeys, .withoutEscapingSlashes])
++        if change == "duplicateKey" {
++            corrupt.removeLast()
++            corrupt.append(Data(",\"schemaVersion\":1}".utf8))
++        }
++        if change == "noncanonical" { corrupt.append(0x20) }
++        if change == "oversized" { corrupt = Data(repeating: 0x20, count: HanlinValueLimits.canonical.maximumPayloadBytes + 1) }
++        try corrupt.write(to: ledgerURL(fixture), options: .atomic)
++        #expect(throws: HanlinScriptExtensionStoreError.invalidPreparedRequestAccounting) {
++            try make(request, fixture, budget: .appIntent())
++        }
++        #expect(try Data(contentsOf: ledgerURL(fixture)) == corrupt)
++        #expect(try Data(contentsOf: url) == bytes)
++        #expect(try fixture.store.pendingCommands().isEmpty)
++    }
++
++    @Test func aRealArtifactWriteFailureRetainsItsReservationAcrossReopenAndExactRetry() throws {
++        let fixture = try Fixture()
++        defer { fixture.remove() }
++        let request = try fixture.request(text: "reserve before actual filesystem failure")
++        let bytes = try request.encoded()
++        let budget = try HanlinPreparedRequestStorageBudget(maximumStorageBytes: Int64(bytes.count), maximumArtifacts: 1)
++        let artifactDirectory = try artifactURL(request, fixture).deletingLastPathComponent()
++        let permissions = try #require(FileManager.default.attributesOfItem(atPath: artifactDirectory.path)[.posixPermissions])
++        try FileManager.default.setAttributes([.posixPermissions: 0o500], ofItemAtPath: artifactDirectory.path)
++        defer { try? FileManager.default.setAttributes([.posixPermissions: permissions], ofItemAtPath: artifactDirectory.path) }
++        do {
++            _ = try make(request, fixture, budget: budget)
++            Issue.record("Expected the real artifact write to fail under its read-only directory.")
++        } catch {
++            let cocoa = error as NSError
++            let underlying = cocoa.userInfo[NSUnderlyingErrorKey] as? NSError
++            #expect((cocoa.domain == NSCocoaErrorDomain && cocoa.code == CocoaError.fileWriteNoPermission.rawValue) ||
++                    (cocoa.domain == NSPOSIXErrorDomain && cocoa.code == Int(EACCES)) ||
++                    (underlying?.domain == NSPOSIXErrorDomain && underlying?.code == Int(EACCES)))
++        }
++        try FileManager.default.setAttributes([.posixPermissions: permissions], ofItemAtPath: artifactDirectory.path)
++        let reservedURL = try artifactURL(request, fixture)
++        #expect(!FileManager.default.fileExists(atPath: reservedURL.path))
++        let charged = try reservations(fixture)
++        let expectedReference = try reference(request, fixture)
++        #expect(charged == [expectedReference: Int64(bytes.count)])
++        let retainedLedger = try Data(contentsOf: ledgerURL(fixture))
++        let reopened = HanlinScriptExtensionStore(root: fixture.root)
++        let different = try fixture.request(text: "must not spend the reserved budget")
++        #expect(throws: HanlinScriptExtensionStoreError.preparedRequestBudgetExceeded) {
++            try HanlinSharedMiniAppRequestFile.make(different, store: reopened, now: fixture.now, storageBudget: budget)
++        }
++        let retry = try HanlinSharedMiniAppRequestFile.make(request, store: reopened, now: fixture.now, storageBudget: budget)
++        let url = try #require(retry.fileURL)
++        #expect(try Data(contentsOf: url) == bytes)
++        #expect(try Data(contentsOf: ledgerURL(fixture)) == retainedLedger)
++        #expect(try reopened.pendingCommands().isEmpty)
++        #expect(try reopened.receipt(for: request.invocationID) == nil)
++    }
++
++    @Test(arguments: ["markerOnly", "directoryOnly"])
++    func anInterruptedInitializationRequiresExplicitFutureReconciliation(state: String) throws {
++        let fixture = try Fixture()
++        defer { fixture.remove() }
++        let request = try fixture.request(text: "ambiguous initialization must stay closed")
++        if state == "markerOnly" {
++            try Data("{\"schemaVersion\":1}".utf8).write(to: markerURL(fixture), options: .atomic)
++        } else {
++            try FileManager.default.createDirectory(at: ledgerURL(fixture).deletingLastPathComponent(),
++                                                   withIntermediateDirectories: true)
++        }
++        #expect(throws: HanlinScriptExtensionStoreError.invalidPreparedRequestAccounting) {
++            try make(request, fixture, budget: .appIntent())
++        }
++        let reservedURL = try artifactURL(request, fixture)
++        #expect(!FileManager.default.fileExists(atPath: reservedURL.path))
++        #expect(!FileManager.default.fileExists(atPath: ledgerURL(fixture).path))
++    }
++
++
++    @Test(arguments: ["marker", "ledger"])
++    func directoryAccountingLeavesAreRejectedWithoutChangingRetainedRequests(leaf: String) throws {
++        let fixture = try Fixture()
++        defer { fixture.remove() }
++        let request = try fixture.request(text: "retained request before input-kind rejection")
++        let bytes = try request.encoded()
++        let budget = try HanlinPreparedRequestStorageBudget(maximumStorageBytes: Int64(bytes.count), maximumArtifacts: 1)
++        let file = try make(request, fixture, budget: budget)
++        let url = try #require(file.fileURL)
++        let beforeMarker = try Data(contentsOf: markerURL(fixture))
++        let beforeLedger = try Data(contentsOf: ledgerURL(fixture))
++        let next = try fixture.request(text: "must not reset existing accounting")
++        let nextURL = try artifactURL(next, fixture)
++        let replaced = leaf == "marker" ? markerURL(fixture) : ledgerURL(fixture)
++        let retained = leaf == "marker" ? beforeMarker : beforeLedger
++        let other = leaf == "marker" ? ledgerURL(fixture) : markerURL(fixture)
++        let otherBytes = leaf == "marker" ? beforeLedger : beforeMarker
++
++        try FileManager.default.removeItem(at: replaced)
++        try FileManager.default.createDirectory(at: replaced, withIntermediateDirectories: false)
++        let sentinel = replaced.appending(path: "private-fixture.txt")
++        let sentinelBytes = Data("retain the rejected directory".utf8)
++        try sentinelBytes.write(to: sentinel, options: .atomic)
++        #expect(throws: HanlinScriptExtensionStoreError.invalidArtifactReference) {
++            try make(next, fixture, budget: budget)
++        }
++        #expect(try replaced.resourceValues(forKeys: [.isDirectoryKey]).isDirectory == true)
++        #expect(try Data(contentsOf: sentinel) == sentinelBytes)
++        #expect(try Data(contentsOf: other) == otherBytes)
++        #expect(try Data(contentsOf: url) == bytes)
++        #expect(!FileManager.default.fileExists(atPath: nextURL.path))
++        #expect(try fixture.store.pendingCommands().isEmpty)
++        #expect(try fixture.store.receipt(for: next.invocationID) == nil)
++
++        // Restore only this private fixture's exact original bytes, then prove
++        // ordinary reuse and its retained admission charge still have their contract.
++        try FileManager.default.removeItem(at: replaced)
++        try retained.write(to: replaced, options: .atomic)
++        let reuse = try make(request, fixture,
++            budget: .init(maximumStorageBytes: 0, maximumArtifacts: 0))
++        #expect(reuse.fileURL == url)
++        #expect(throws: HanlinScriptExtensionStoreError.preparedRequestBudgetExceeded) {
++            try make(next, fixture, budget: budget)
++        }
++        #expect(try Data(contentsOf: markerURL(fixture)) == beforeMarker)
++        #expect(try Data(contentsOf: ledgerURL(fixture)) == beforeLedger)
++        #expect(try Data(contentsOf: url) == bytes)
++        #expect(!FileManager.default.fileExists(atPath: nextURL.path))
++        #expect(try fixture.store.pendingCommands().isEmpty)
++        #expect(try fixture.store.receipt(for: request.invocationID) == nil)
++        #expect(try fixture.store.receipt(for: next.invocationID) == nil)
++    }
++
++    private func make(_ request: HanlinSharedMiniAppRequest, _ fixture: Fixture,
++                      budget: HanlinPreparedRequestStorageBudget) throws -> IntentFile {
++        try HanlinSharedMiniAppRequestFile.make(request, store: fixture.store,
++                                               now: fixture.now, storageBudget: budget)
++    }
++
++    private func ledgerURL(_ fixture: Fixture) -> URL {
++        fixture.root.appending(path: "Packages/\(fixture.identity.installedPackageID.rawValue)/PreparedShareAdmission/reservations-v1.json")
++    }
++
++    private func markerURL(_ fixture: Fixture) -> URL {
++        fixture.root.appending(path: "Packages/\(fixture.identity.installedPackageID.rawValue)/prepared-share-admission-v1.json")
++    }
++
++    private func reference(_ request: HanlinSharedMiniAppRequest, _ fixture: Fixture) throws -> String {
++        let bytes = try request.encoded()
++        let digest = SHA256.hash(data: bytes).map { String(format: "%02x", $0) }.joined()
++        let identity = request.command.invocation.identity
++        return "Packages/\(identity.installedPackageID.rawValue)/generations/\(identity.generation)/artifacts/\(digest)"
++    }
++
++    private func artifactURL(_ request: HanlinSharedMiniAppRequest, _ fixture: Fixture) throws -> URL {
++        fixture.root.appending(path: try reference(request, fixture))
++    }
++
++    private func reservations(_ fixture: Fixture) throws -> [String: Int64] {
++        let object = try #require(try JSONSerialization.jsonObject(with: Data(contentsOf: ledgerURL(fixture))) as? [String: Any])
++        let map = try #require(object["artifacts"] as? [String: NSNumber])
++        return map.mapValues(\.int64Value)
++    }
++
++    private enum Outcome: Sendable {
++        case admitted(UUID, URL)
++        case rejected(UUID, HanlinScriptExtensionStoreError)
++    }
++
++    private actor PairGate {
++        private var first: CheckedContinuation<Void, Never>?
++        func arrive() async {
++            if let first {
++                self.first = nil
++                first.resume()
++            } else {
++                await withCheckedContinuation { first = $0 }
++            }
++        }
++    }
++}
+diff --git a/Packages/HanlinPlatform/Tests/HanlinScriptExtensionsTests/HanlinRichPresentationStateTests.swift b/Packages/HanlinPlatform/Tests/HanlinScriptExtensionsTests/HanlinRichPresentationStateTests.swift
+new file mode 100644
+--- /dev/null
++++ b/Packages/HanlinPlatform/Tests/HanlinScriptExtensionsTests/HanlinRichPresentationStateTests.swift
+@@ -0,0 +1,326 @@
++import Foundation
++import HanlinPlatformContracts
++import HanlinScriptContracts
++import HanlinScriptExtensions
++import Testing
++
++struct HanlinRichPresentationStateTests {
++    @Test func draftResumesWithoutReplacingEditsAndSessionsStayIsolated() throws {
++        try withFixture { store, request, _ in
++            let first = try HanlinNativePresentationExecutor.prepareRich(request, store: store)
++            #expect(first.values["$input"] == request.parameters)
++            #expect(first.values["$inputText"] == .string("מקור"))
++            var values = first.values
++            values["$draft"] = .string("typed but not submitted")
++            let staged = try HanlinNativePresentationExecutor.stageRich(first, values: values, store: store)
++            let reopened = HanlinScriptExtensionStore(root: store.root)
++            let resumed = try HanlinNativePresentationExecutor.prepareRich(request, store: reopened)
++            #expect(resumed.values["$draft"] == .string("typed but not submitted"))
++            #expect(resumed.revision == staged.revision)
++            let second = HanlinNativePresentationRequest(identity: request.identity, kind: .share,
++                actionName: "edit", inputText: "second", requiresConfirmation: true)
++            let isolated = try HanlinNativePresentationExecutor.prepareRich(second, store: reopened)
++            #expect(isolated.values["$draft"] == nil)
++            #expect(isolated.values["$inputText"] == .string("second"))
++            do {
++                _ = try HanlinNativePresentationExecutor.confirm(request, revision: resumed.revision, store: reopened)
++                Issue.record("A draft without its explicit result must not complete.")
++            } catch HanlinNativePresentationError.outputUnavailable {}
++        }
++    }
++
++    @Test func exactResultAndNullUseOriginalDurableConfirmation() throws {
++        try withFixture { store, request, _ in
++            let prepared = try HanlinNativePresentationExecutor.prepareRich(request, store: store)
++            var values = prepared.values
++            values["$private"] = .string("must not escape")
++            values["$result"] = .null
++            let staged = try HanlinNativePresentationExecutor.stageRich(prepared, values: values, store: store)
++            let reopened = HanlinScriptExtensionStore(root: store.root)
++            #expect(try HanlinNativePresentationExecutor.confirm(request, revision: staged.revision, store: reopened) == .null)
++            #expect(try HanlinNativePresentationExecutor.confirm(request, revision: staged.revision, store: reopened) == .null)
++            try HanlinNativePresentationExecutor.cancel(request, store: reopened)
++            #expect(try HanlinNativePresentationExecutor.confirm(request, revision: staged.revision, store: reopened) == .null)
++            do {
++                _ = try HanlinNativePresentationExecutor.stageRich(staged, values: values, store: reopened)
++                Issue.record("No edit may follow the committed winner.")
++            } catch HanlinNativePresentationError.sessionEnded {}
++        }
++    }
++
++    @Test func staleCallbackCannotOverwriteNewerDraft() throws {
++        try withFixture { store, request, _ in
++            let original = try HanlinNativePresentationExecutor.prepareRich(request, store: store)
++            var newerValues = original.values
++            newerValues["$draft"] = .string("newer")
++            let newer = try HanlinNativePresentationExecutor.stageRich(original, values: newerValues, store: store)
++            do {
++                _ = try HanlinNativePresentationExecutor.stageRich(original,
++                    values: ["$result": .string("old callback")], store: store)
++                Issue.record("A stale revision must be rejected.")
++            } catch HanlinNativePresentationError.staleAction {}
++            try HanlinNativePresentationExecutor.validateRich(newer, store: store)
++            #expect(try HanlinNativePresentationExecutor.prepareRich(request, store: store).values == newerValues)
++        }
++    }
++
++    @Test func profileChangeWithoutGenerationChangeInvalidatesExistingRenderer() throws {
++        try withFixture { store, request, descriptor in
++            let prepared = try HanlinNativePresentationExecutor.prepareRich(request, store: store)
++            let changed = HanlinRichPresentationDescriptor(programRef: descriptor.programRef,
++                programSHA256: descriptor.programSHA256, profileID: descriptor.profileID,
++                profileVersion: 2, resultStateKey: descriptor.resultStateKey)
++            try publish(changed, identity: request.identity, store: store)
++            do {
++                try HanlinNativePresentationExecutor.validateRich(prepared, store: store)
++                Issue.record("A changed profile must not retain the renderer lease.")
++            } catch HanlinNativePresentationError.staleProgram {}
++            do {
++                _ = try HanlinNativePresentationExecutor.prepareRich(request, store: store)
++                Issue.record("Reopening cannot erase a draft after its binding changed.")
++            } catch HanlinNativePresentationError.staleProgram {}
++        }
++    }
++
++    @Test func cancellationBeforeMountPreventsLatePreparation() throws {
++        try withFixture { store, request, _ in
++            try HanlinNativePresentationExecutor.cancel(request, store: store)
++            do {
++                _ = try HanlinNativePresentationExecutor.prepareRich(request, store: store)
++                Issue.record("A cancelled invocation cannot mount later.")
++            } catch HanlinNativePresentationError.sessionEnded {}
++        }
++    }
++
++    @Test func cancellationAfterDraftFencesAcknowledgementAndConfirmation() throws {
++        try withFixture { store, request, _ in
++            let prepared = try HanlinNativePresentationExecutor.prepareRich(request, store: store)
++            let staged = try HanlinNativePresentationExecutor.stageRich(prepared,
++                values: ["$result": .string("value")], store: store)
++            try HanlinNativePresentationExecutor.cancel(request, store: store)
++            do {
++                try HanlinNativePresentationExecutor.validateRich(staged, store: store)
++                Issue.record("A cancelled presentation cannot acknowledge more input.")
++            } catch HanlinNativePresentationError.sessionEnded {}
++            do {
++                _ = try HanlinNativePresentationExecutor.confirm(request, revision: staged.revision, store: store)
++                Issue.record("A cancelled presentation cannot return a result.")
++            } catch HanlinNativePresentationError.sessionEnded {}
++        }
++    }
++
++    @Test func resultSelectionDoesNotNormalizeUnicodeKeys() throws {
++        try withFixture(resultKey: "$é") { store, request, _ in
++            let prepared = try HanlinNativePresentationExecutor.prepareRich(request, store: store)
++            let staged = try HanlinNativePresentationExecutor.stageRich(prepared,
++                values: ["$e\u{301}": .string("different UTF-8 key")], store: store)
++            do {
++                _ = try HanlinNativePresentationExecutor.confirm(request, revision: staged.revision, store: store)
++                Issue.record("A canonically equivalent key is not the declared byte identity.")
++            } catch HanlinNativePresentationError.outputUnavailable {}
++        }
++    }
++
++    @Test func snippetCannotConsumeShareOnlyRichProgram() throws {
++        try withFixture { store, request, _ in
++            let snippet = HanlinNativePresentationRequest(identity: request.identity, kind: .snippet,
++                actionName: "edit", requiresConfirmation: true)
++            do {
++                _ = try HanlinNativePresentationExecutor.prepareRich(snippet, store: store)
++                Issue.record("OpenUI has no claimed Snippet renderer.")
++            } catch HanlinNativePresentationError.unavailable {}
++        }
++    }
++
++    @Test func removedInstallationAndBinaryDraftAreRejected() throws {
++        try withFixture { store, request, _ in
++            let prepared = try HanlinNativePresentationExecutor.prepareRich(request, store: store)
++            do {
++                _ = try HanlinNativePresentationExecutor.stageRich(prepared,
++                    values: ["$result": .data(Data([1, 2]))], store: store)
++                Issue.record("A binary draft must fail the exact JSON value boundary.")
++            } catch let HanlinContractError.binaryNotRepresentable(destination, path) {
++                #expect(destination == HanlinNumericDestination.javaScriptBinary64.rawValue)
++                #expect(path == "/$result")
++            }
++            try HanlinNativePresentationExecutor.validateRich(prepared, store: store)
++            let reopened = try HanlinNativePresentationExecutor.prepareRich(request, store: store)
++            #expect(reopened.revision == prepared.revision)
++            #expect(reopened.values == prepared.values)
++            try store.save(.init(schemaVersion: 2, generatedAt: .now))
++            do {
++                try HanlinNativePresentationExecutor.validateRich(prepared, store: store)
++                Issue.record("An uninstalled action cannot accept input.")
++            } catch HanlinNativePresentationError.unavailable {}
++        }
++    }
++
++    @Test func unchangedDraftKeepsItsAcknowledgedRevision() throws {
++        try withFixture { store, request, _ in
++            let prepared = try HanlinNativePresentationExecutor.prepareRich(request, store: store)
++            let unchanged = try HanlinNativePresentationExecutor.stageRich(prepared,
++                values: prepared.values, store: store)
++            #expect(unchanged.revision == prepared.revision)
++            try HanlinNativePresentationExecutor.validateRich(prepared, store: store)
++        }
++    }
++
++    @Test func declaredSchemaRequiresAValidatorBeforeTheTerminalWrite() throws {
++        let schema = try HanlinJSONSchemaDocument.decodeCanonicalJSON(
++            Data(#"{"type":"string","minLength":5}"#.utf8), defaultDialect: .draft2020_12)
++        try withFixture(outputSchema: schema) { store, request, _ in
++            let prepared = try HanlinNativePresentationExecutor.prepareRich(request, store: store)
++            let staged = try HanlinNativePresentationExecutor.stageRich(prepared,
++                values: ["$result": .string("a draft")], store: store)
++            #expect(throws: HanlinNativePresentationError.outputSchemaUnavailable) {
++                try HanlinNativePresentationExecutor.confirm(request, revision: staged.revision, store: store)
++            }
++            let reopened = HanlinScriptExtensionStore(root: store.root)
++            let retained = try HanlinNativePresentationExecutor.prepareRich(request, store: reopened)
++            #expect(retained.revision == staged.revision && retained.values == staged.values)
++        }
++    }
++
++    @Test func rejectedOutputRemainsCorrectableAndTheCommittedWinnerIsDurable() throws {
++        let schema = try HanlinJSONSchemaDocument.decodeCanonicalJSON(
++            Data(#"{"const":"approved"}"#.utf8), defaultDialect: .draft2020_12)
++        try withFixture(outputSchema: schema) { store, request, _ in
++            let prepared = try HanlinNativePresentationExecutor.prepareRich(request, store: store)
++            let invalid = try HanlinNativePresentationExecutor.stageRich(prepared,
++                values: ["$result": .string("draft"), "$private": .string("keep my typing")], store: store)
++            #expect(throws: HanlinNativePresentationError.outputSchemaRejected) {
++                try HanlinNativePresentationExecutor.confirm(request, revision: invalid.revision, store: store) { received, output in
++                    #expect(try received.canonicalJSONData() == schema.canonicalJSONData())
++                    #expect(output == .string("draft"))
++                    throw HanlinNativePresentationError.outputSchemaRejected
++                }
++            }
++            let reopened = HanlinScriptExtensionStore(root: store.root)
++            let retained = try HanlinNativePresentationExecutor.prepareRich(request, store: reopened)
++            #expect(retained.revision == invalid.revision && retained.values == invalid.values)
++            var values = retained.values
++            values["$result"] = .string("approved")
++            let corrected = try HanlinNativePresentationExecutor.stageRich(retained, values: values, store: reopened)
++            let output = try HanlinNativePresentationExecutor.confirm(request, revision: corrected.revision, store: reopened) { received, value in
++                let receivedJSON = try received.canonicalJSONData()
++                let expectedJSON = try schema.canonicalJSONData()
++                #expect(receivedJSON == expectedJSON)
++                #expect(value == .string("approved"))
++            }
++            #expect(output == .string("approved"))
++            // A completed winner does not depend on a later validator's availability.
++            #expect(try HanlinNativePresentationExecutor.confirm(request, revision: corrected.revision, store: reopened) == output)
++            try HanlinNativePresentationExecutor.cancel(request, store: reopened)
++            #expect(try HanlinNativePresentationExecutor.confirm(request, revision: corrected.revision, store: reopened) == output)
++            #expect(throws: HanlinNativePresentationError.sessionEnded) {
++                try HanlinNativePresentationExecutor.stageRich(corrected, values: values, store: reopened)
++            }
++        }
++    }
++
++    @Test(arguments: [false, true])
++    func schemaBindingUsesContentsInsteadOfTheClaimedHash(changedContent: Bool) throws {
++        let schema = try HanlinJSONSchemaDocument(dialect: .draft2020_12,
++            root: .object(["const": .string("first")]), contentHash: String(repeating: "0", count: 64))
++        try withFixture(outputSchema: schema) { store, request, descriptor in
++            let prepared = try HanlinNativePresentationExecutor.prepareRich(request, store: store)
++            let staged = try HanlinNativePresentationExecutor.stageRich(prepared,
++                values: ["$result": .string("first")], store: store)
++            let changed = try HanlinJSONSchemaDocument(dialect: .draft2020_12,
++                root: .object(["const": .string(changedContent ? "second" : "first")]),
++                contentHash: String(repeating: changedContent ? "0" : "1", count: 64))
++            try publish(descriptor.bindingOutputSchema(changed), identity: request.identity, store: store)
++            if changedContent {
++                #expect(throws: HanlinNativePresentationError.staleProgram) {
++                    try HanlinNativePresentationExecutor.validateRich(staged, store: store)
++                }
++                #expect(throws: HanlinNativePresentationError.staleProgram) {
++                    try HanlinNativePresentationExecutor.confirm(request, revision: staged.revision, store: store)
++                }
++                #expect(throws: HanlinNativePresentationError.staleProgram) {
++                    try HanlinNativePresentationExecutor.prepareRich(request, store: store)
++                }
++            } else {
++                try HanlinNativePresentationExecutor.validateRich(staged, store: store)
++                #expect(try HanlinNativePresentationExecutor.prepareRich(request, store: store).values == staged.values)
++            }
++        }
++    }
++
++    @Test(arguments: [false, true], [false, true])
++    func declaredActionAuthorityMismatchCannotRemoveItsSchema(hasOutputSchema: Bool,
++                                                               handlerMismatch: Bool) throws {
++        let schema = try HanlinJSONSchemaDocument.decodeCanonicalJSON(
++            Data(#"{"type":"string","minLength":5}"#.utf8), defaultDialect: .draft2020_12)
++        let action = try declaredAction(outputSchema: hasOutputSchema ? schema : nil)
++        try withFixture { _, _, descriptor in
++            #expect(throws: HanlinNativePresentationError.invalidAction) {
++                try descriptor.bindingActionOutputSchema(actionID: "edit",
++                    exportedSymbol: handlerMismatch ? "edit" : "different.action",
++                    requiredHandler: handlerMismatch ? "actions/different.json" : "actions/edit.json",
++                    declaredActions: [action])
++            }
++        }
++    }
++
++    @Test func exactActionSchemaAndGenuineLegacyPresentationRemainDistinct() throws {
++        let schema = try HanlinJSONSchemaDocument.decodeCanonicalJSON(
++            Data(#"{"const":"approved"}"#.utf8), defaultDialect: .draft2020_12)
++        let action = try declaredAction(outputSchema: schema)
++        let withoutSchema = try declaredAction(outputSchema: nil)
++        try withFixture(outputSchema: schema) { _, _, descriptor in
++            let matched = try descriptor.bindingActionOutputSchema(actionID: "edit",
++                exportedSymbol: "edit", requiredHandler: "actions/edit.json", declaredActions: [action])
++            #expect(try matched.outputSchema?.canonicalJSONData() == schema.canonicalJSONData())
++            let legacy = try descriptor.bindingActionOutputSchema(actionID: "presentationOnly",
++                exportedSymbol: "presentationOnly", requiredHandler: nil, declaredActions: [action])
++            #expect(legacy.outputSchema == nil)
++            let omitted = try descriptor.bindingActionOutputSchema(actionID: "edit",
++                exportedSymbol: nil, requiredHandler: nil, declaredActions: [withoutSchema])
++            #expect(omitted.outputSchema == nil)
++            #expect(throws: HanlinNativePresentationError.invalidAction) {
++                try descriptor.bindingActionOutputSchema(actionID: "edit",
++                    exportedSymbol: "edit", requiredHandler: "actions/edit.json",
++                    declaredActions: [action, withoutSchema])
++            }
++        }
++    }
++
++    private func declaredAction(outputSchema: HanlinJSONSchemaDocument?) throws -> HanlinActionDescriptor {
++        try HanlinActionDescriptor(id: .init(validating: "edit"),
++            title: .init(["en": "Edit", "he": "עריכה"]),
++            inputSchema: .init(dialect: .draft2020_12, root: .object([:])),
++            outputSchema: outputSchema, handler: "actions/edit.json", risk: .write)
++    }
++
++    private func withFixture(resultKey: String = "$result", outputSchema: HanlinJSONSchemaDocument? = nil,
++        _ body: (HanlinScriptExtensionStore, HanlinNativePresentationRequest,
++                 HanlinRichPresentationDescriptor) throws -> Void) throws {
++        let root = FileManager.default.temporaryDirectory.appendingPathComponent(UUID().uuidString)
++        try FileManager.default.createDirectory(at: root, withIntermediateDirectories: true)
++        defer { try? FileManager.default.removeItem(at: root) }
++        let store = HanlinScriptExtensionStore(root: root)
++        let identity = HanlinScriptExtensionIdentity(
++            installedPackageID: try .init(validating: "installed.rich-presentation"),
++            packageID: try .init(validating: "package.rich-presentation"),
++            generation: 1, entrypointID: "edit")
++        let artifact = try store.storeArtifact(data: Data(#"root = Text("Fixture");"#.utf8),
++            installedPackageID: identity.installedPackageID, generation: identity.generation)
++        let descriptor = HanlinRichPresentationDescriptor(programRef: artifact.ref,
++            programSHA256: artifact.sha256, profileID: "hanlin.standard",
++            profileVersion: 1, resultStateKey: resultKey, outputSchema: outputSchema)
++        try publish(descriptor, identity: identity, store: store)
++        let request = HanlinNativePresentationRequest(identity: identity, kind: .share,
++            actionName: "edit", inputText: "מקור",
++            parameters: .object(["input": .integer(7)]), requiresConfirmation: true)
++        try body(store, request, descriptor)
++    }
++
++    private func publish(_ descriptor: HanlinRichPresentationDescriptor,
++                         identity: HanlinScriptExtensionIdentity,
++                         store: HanlinScriptExtensionStore) throws {
++        try store.save(.init(schemaVersion: 2, generatedAt: .now,
++            intentEntities: [.init(identity: identity, id: "edit", displayName: "Edit",
++                appID: try .init(validating: "fixture.rich-presentation"), richPresentation: descriptor)]))
++    }
++}
+diff --git a/Packages/HanlinPlatform/Tests/HanlinScriptExtensionsTests/HanlinSharedMiniAppIngressTests.swift b/Packages/HanlinPlatform/Tests/HanlinScriptExtensionsTests/HanlinSharedMiniAppIngressTests.swift
+new file mode 100644
+--- /dev/null
++++ b/Packages/HanlinPlatform/Tests/HanlinScriptExtensionsTests/HanlinSharedMiniAppIngressTests.swift
+@@ -0,0 +1,430 @@
++import AppIntents
++import UniformTypeIdentifiers
++
++import Foundation
++import HanlinPlatformContracts
++import HanlinScriptStore
++@testable import HanlinScriptExtensions
++import Testing
++
++@Suite("Original Share Inbox MiniApp request ingress")
++struct HanlinSharedMiniAppIngressTests {
++    @Test(arguments: [false, true])
++    func aRetainedBatchCannotSelectANewerRequest(asFile: Bool) throws {
++        let fixture = try Fixture()
++        defer { fixture.remove() }
++        let expected = try fixture.execution.request(text: "specific older request")
++        let newer = try fixture.execution.request(text: "newer request must not be selected")
++        let olderBatch = try fixture.commit([try payload(expected, asFile: asFile)])
++        let newerBatch = try fixture.commit([try payload(newer, asFile: asFile)],
++                                            createdAt: fixture.execution.now.addingTimeInterval(1))
++        let result = try HanlinSharedMiniAppRequest.fromCommittedBatch(
++            olderBatch, inbox: fixture.inbox, store: fixture.execution.store,
++            now: fixture.execution.now)
++        #expect(result?.invocationID == expected.invocationID)
++        #expect(result?.invocationID != newer.invocationID)
++        #expect(try fixture.inbox.batch(olderBatch.id) == olderBatch)
++        #expect(try fixture.inbox.batch(newerBatch.id) == newerBatch)
++        #expect(try fixture.execution.store.pendingCommands().isEmpty)
++        #expect(try fixture.execution.store.receipt(for: expected.invocationID) == nil)
++        #expect(try fixture.execution.store.receipt(for: newer.invocationID) == nil)
++    }
++
++    @Test(arguments: [
++        #"{"name":"ordinary JSON"}"#,
++        #"[1,true,null]"#,
++        #"{"format":"some-other-document"}"#,
++        #"{"document":{"format":"hanlin-miniapp-share"}}"#,
++        #""hanlin-miniapp-share""#,
++    ])
++    func ordinaryJSONRemainsInTheInboxWithoutOpeningAnExecutionStore(json: String) throws {
++        let fixture = try Fixture()
++        defer { fixture.remove() }
++        let bytes = Data(json.utf8)
++        let batch = try fixture.commit([.file(bytes, name: "ordinary.json")])
++        let item = try #require(batch.items.first)
++        let ownedURL = try fixture.inbox.ownedFile(batchID: batch.id, itemID: item.id)
++        let result = try HanlinSharedMiniAppRequest.fromCommittedBatch(
++            batch, inbox: fixture.inbox, store: unavailableStore(), now: fixture.execution.now)
++        #expect(result == nil)
++        #expect(try fixture.inbox.batch(batch.id) == batch)
++        #expect(try Data(contentsOf: ownedURL) == bytes)
++        #expect(try fixture.execution.store.pendingCommands().isEmpty)
++    }
++
++    @Test(arguments: [
++        #"{"name":"ordinary JSON"}"#,
++        #"[1,true,null]"#,
++        #"{"format":"some-other-document"}"#,
++        #"{"document":{"format":"hanlin-miniapp-share"}}"#,
++        #""hanlin-miniapp-share""#,
++    ])
++    func anExplicitRequestFilenameCannotDowngradeToOrdinarySharing(json: String) throws {
++        let fixture = try Fixture()
++        defer { fixture.remove() }
++        let bytes = Data(json.utf8)
++        let batch = try fixture.commit([.file(bytes, name: HanlinSharedMiniAppRequest.filename)])
++        #expect(throws: HanlinSharedMiniAppRequestError.invalidRequest) {
++            try HanlinSharedMiniAppRequest.fromCommittedBatch(
++                batch, inbox: fixture.inbox, store: unavailableStore(), now: fixture.execution.now)
++        }
++        #expect(try fixture.inbox.batch(batch.id) == batch)
++        let item = try #require(batch.items.first)
++        let url = try fixture.inbox.ownedFile(batchID: batch.id, itemID: item.id)
++        #expect(try Data(contentsOf: url) == bytes)
++        #expect(try fixture.execution.store.pendingCommands().isEmpty)
++    }
++
++    @Test(arguments: [false, true])
++    func malformedExplicitFilesFailBeforeExecutionStoreInitialization(invalidUTF8: Bool) throws {
++        let fixture = try Fixture()
++        defer { fixture.remove() }
++        let bytes = invalidUTF8 ? Data([0xff, 0xfe, 0x7b]) :
++            Data(#"{"format":"hanlin-miniapp-share","schemaVersion":1,"#.utf8)
++        let batch = try fixture.commit([.file(bytes, name: HanlinSharedMiniAppRequest.filename)])
++        #expect(throws: HanlinContractError.self) {
++            try HanlinSharedMiniAppRequest.fromCommittedBatch(
++                batch, inbox: fixture.inbox, store: unavailableStore(), now: fixture.execution.now)
++        }
++        #expect(try fixture.inbox.batch(batch.id) == batch)
++        let item = try #require(batch.items.first)
++        let url = try fixture.inbox.ownedFile(batchID: batch.id, itemID: item.id)
++        #expect(try Data(contentsOf: url) == bytes)
++    }
++
++    @Test func aMalformedLiteralMarkerInTextCannotBecomeOrdinarySharing() throws {
++        let fixture = try Fixture()
++        defer { fixture.remove() }
++        let text = " { \"format\" \n : \t \"hanlin-miniapp-share\","
++        let batch = try fixture.commit([.text(text)])
++        #expect(throws: HanlinContractError.self) {
++            try HanlinSharedMiniAppRequest.fromCommittedBatch(
++                batch, inbox: fixture.inbox, store: unavailableStore(), now: fixture.execution.now)
++        }
++        #expect(try fixture.inbox.batch(batch.id) == batch)
++    }
++
++    @Test(arguments: [false, true])
++    func twoMarkedRequestsAreAmbiguousEvenWhenTheUUIDMatches(repeatSameRequest: Bool) throws {
++        let fixture = try Fixture()
++        defer { fixture.remove() }
++        let first = try fixture.execution.request(text: "first")
++        let second: HanlinSharedMiniAppRequest
++        if repeatSameRequest { second = first }
++        else { second = try fixture.execution.request(text: "second") }
++        let batch = try fixture.commit([try payload(first, asFile: false),
++                                        try payload(second, asFile: true)])
++        #expect(throws: HanlinSharedMiniAppRequestError.multipleRequests) {
++            try HanlinSharedMiniAppRequest.fromCommittedBatch(
++                batch, inbox: fixture.inbox, store: unavailableStore(), now: fixture.execution.now)
++        }
++        #expect(try fixture.inbox.batch(batch.id) == batch)
++        #expect(try fixture.execution.store.pendingCommands().isEmpty)
++    }
++
++    @Test(arguments: [false, true])
++    func anOversizedDeclaredRequestIsRejectedBeforeOpeningTheStore(asFile: Bool) throws {
++        let fixture = try Fixture()
++        defer { fixture.remove() }
++        let request = try fixture.execution.request(text: String(repeating: "x", count: 300))
++        let bytes = try request.encoded()
++        let batch = try fixture.commit([try payload(request, asFile: asFile)])
++        let maximum = bytes.count - 1
++        do {
++            _ = try HanlinSharedMiniAppRequest.fromCommittedBatch(
++                batch, inbox: fixture.inbox, store: unavailableStore(),
++                now: fixture.execution.now, limits: .init(maximumPayloadBytes: maximum))
++            Issue.record("An oversized request was admitted.")
++        } catch HanlinContractError.sizeLimitExceeded(_, let measured, let actualMaximum, _) {
++            #expect(measured == bytes.count && actualMaximum == maximum)
++        }
++        #expect(try fixture.inbox.batch(batch.id) == batch)
++        #expect(try fixture.execution.store.pendingCommands().isEmpty)
++    }
++
++    @Test func aLargeOrdinaryAttachmentIsPreservedWithoutReadingItAsARequest() throws {
++        let fixture = try Fixture()
++        defer { fixture.remove() }
++        let bytes = Data(repeating: 0x41, count: 8_192)
++        let batch = try fixture.commit([.file(bytes, name: "user-document.bin")])
++        let result = try HanlinSharedMiniAppRequest.fromCommittedBatch(
++            batch, inbox: fixture.inbox, store: unavailableStore(),
++            now: fixture.execution.now, limits: .init(maximumPayloadBytes: 128))
++        #expect(result == nil)
++        #expect(try fixture.inbox.batch(batch.id) == batch)
++        let item = try #require(batch.items.first)
++        let url = try fixture.inbox.ownedFile(batchID: batch.id, itemID: item.id)
++        #expect(try Data(contentsOf: url) == bytes)
++    }
++
++    @Test func aModifiedOwnedFileFailsTheOriginalInboxIntegrityCheck() throws {
++        let fixture = try Fixture()
++        defer { fixture.remove() }
++        let request = try fixture.execution.request()
++        let batch = try fixture.commit([try payload(request, asFile: true)])
++        let item = try #require(batch.items.first)
++        let url = try fixture.inbox.ownedFile(batchID: batch.id, itemID: item.id)
++        let original = try Data(contentsOf: url)
++        var modified = original
++        modified[modified.startIndex] ^= 1
++        try modified.write(to: url)
++        #expect(throws: HanlinShareInboxError.integrityMismatch) {
++            try HanlinSharedMiniAppRequest.fromCommittedBatch(
++                batch, inbox: fixture.inbox, store: unavailableStore(), now: fixture.execution.now)
++        }
++        #expect(try fixture.inbox.batch(batch.id) == batch)
++        #expect(try fixture.execution.store.receipt(for: request.invocationID) == nil)
++    }
++
++    @Test func aSuppliedSnapshotCannotSubstituteAnotherBatchsItems() throws {
++        let fixture = try Fixture()
++        defer { fixture.remove() }
++        let ordinary = try fixture.commit([.text("retained original user text")])
++        let request = try fixture.execution.request()
++        let requestBatch = try fixture.commit([try payload(request, asFile: false)])
++        var object = try #require(try JSONSerialization.jsonObject(
++            with: JSONEncoder().encode(ordinary)) as? [String: Any])
++        let foreign = try #require(try JSONSerialization.jsonObject(
++            with: JSONEncoder().encode(requestBatch)) as? [String: Any])
++        object["items"] = foreign["items"]
++        let forged = try JSONDecoder().decode(HanlinShareBatch.self,
++            from: JSONSerialization.data(withJSONObject: object))
++        #expect(throws: HanlinShareInboxError.invalidBatch) {
++            try HanlinSharedMiniAppRequest.fromCommittedBatch(
++                forged, inbox: fixture.inbox, store: unavailableStore(), now: fixture.execution.now)
++        }
++        #expect(try fixture.inbox.batch(ordinary.id) == ordinary)
++        #expect(try fixture.inbox.batch(requestBatch.id) == requestBatch)
++    }
++
++    @Test func aURLItemIsNeverFetchedOrReinterpretedAsInlineRequestData() throws {
++        let fixture = try Fixture()
++        defer { fixture.remove() }
++        let request = try fixture.execution.request()
++        let text = String(decoding: try request.encoded(), as: UTF8.self)
++        let batch = try fixture.commit([.url(text)])
++        let result = try HanlinSharedMiniAppRequest.fromCommittedBatch(
++            batch, inbox: fixture.inbox, store: unavailableStore(), now: fixture.execution.now)
++        #expect(result == nil)
++        #expect(try fixture.inbox.batch(batch.id) == batch)
++    }
++
++    @Test func ordinaryAttachmentsAlongsideOneRequestAreRetained() throws {
++        let fixture = try Fixture()
++        defer { fixture.remove() }
++        let request = try fixture.execution.request(text: "specific request", parameters: .integer(73))
++        let attachment = Data([0, 255, 1, 128])
++        let batch = try fixture.commit([
++            .text("original user text"),
++            .file(attachment, name: "original.bin"),
++            try payload(request, asFile: true),
++        ])
++        let result = try HanlinSharedMiniAppRequest.fromCommittedBatch(
++            batch, inbox: fixture.inbox, store: fixture.execution.store, now: fixture.execution.now)
++        #expect(result?.invocationID == request.invocationID)
++        #expect(try fixture.inbox.batch(batch.id) == batch)
++        let item = try #require(batch.items.first(where: { $0.name == "original.bin" }))
++        let url = try fixture.inbox.ownedFile(batchID: batch.id, itemID: item.id)
++        #expect(try Data(contentsOf: url) == attachment)
++        #expect(try fixture.execution.store.pendingCommands().isEmpty)
++    }
++
++    @Test(arguments: [false, true])
++    func aValidRequestCannotHideAMalformedMarkedCompanion(malformedFirst: Bool) throws {
++        let fixture = try Fixture()
++        defer { fixture.remove() }
++        let request = try fixture.execution.request()
++        let good = try payload(request, asFile: true)
++        let bad = Payload.file(Data(#"{"format":"hanlin-miniapp-share","#.utf8),
++                               name: HanlinSharedMiniAppRequest.filename)
++        let batch = try fixture.commit(malformedFirst ? [bad, good] : [good, bad])
++        #expect(throws: HanlinContractError.self) {
++            try HanlinSharedMiniAppRequest.fromCommittedBatch(
++                batch, inbox: fixture.inbox, store: unavailableStore(), now: fixture.execution.now)
++        }
++        #expect(try fixture.execution.store.receipt(for: request.invocationID) == nil)
++        #expect(try fixture.inbox.batch(batch.id) == batch)
++    }
++
++    private enum StoreUnavailable: Error { case expected }
++    private func unavailableStore() throws -> HanlinScriptExtensionStore {
++        throw StoreUnavailable.expected
++    }
++
++    private func payload(_ request: HanlinSharedMiniAppRequest, asFile: Bool) throws -> Payload {
++        let bytes = try request.encoded()
++        return asFile ? .file(bytes, name: HanlinSharedMiniAppRequest.filename) :
++            .text(String(decoding: bytes, as: UTF8.self))
++    }
++
++    private enum Payload {
++        case text(String)
++        case url(String)
++        case file(Data, name: String)
++    }
++
++    private struct Fixture {
++        let execution: HanlinSharedMiniAppRequestTests.Fixture
++        let inbox: HanlinShareInboxStore
++
++        init() throws {
++            execution = try .init()
++            let container = execution.root.appending(path: "retained-share-container",
++                                                     directoryHint: .isDirectory)
++            try FileManager.default.createDirectory(at: container, withIntermediateDirectories: true)
++            inbox = try .init(container: container)
++        }
++
++        func commit(_ payloads: [Payload], createdAt: Date? = nil) throws -> HanlinShareBatch {
++            let id = try inbox.begin()
++            var items: [HanlinShareItem] = []
++            for (ordinal, payload) in payloads.enumerated() {
++                switch payload {
++                case .text(let value):
++                    items.append(.text(value, ordinal: ordinal, typeIdentifier: "public.utf8-plain-text"))
++                case .url(let value):
++                    items.append(.text(value, ordinal: ordinal, typeIdentifier: "public.url", isURL: true))
++                case .file(let bytes, let name):
++                    let provider = execution.root.appending(path: "provider-" + UUID().uuidString)
++                    try bytes.write(to: provider)
++                    defer { try? FileManager.default.removeItem(at: provider) }
++                    items.append(try inbox.copyFile(provider, batchID: id, ordinal: ordinal,
++                                                   typeIdentifier: "public.json", suggestedName: name))
++                }
++            }
++            return try inbox.commit(id, items: items, createdAt: createdAt ?? execution.now)
++        }
++
++        func remove() { execution.remove() }
++    }
++}
++
++extension HanlinSharedMiniAppIngressTests {
++    @MainActor
++    @Test(.timeLimit(.minutes(1)), arguments: [false, true])
++    func preparedProvidersKeepTheCommittedRequestAndExactResultIdentity(asFileURL: Bool) async throws {
++        let fixture = try HanlinSharedMiniAppRequestTests.Fixture(now: .now)
++        defer { fixture.remove() }
++        let container = fixture.root.appending(path: "provider-inbox", directoryHint: .isDirectory)
++        try FileManager.default.createDirectory(at: container, withIntermediateDirectories: true)
++        let inbox = try HanlinShareInboxStore(container: container)
++        let selected = try fixture.request(text: "selected שלום\né e\u{0301}",
++                                          parameters: .integer(41))
++        let newer = try fixture.request(text: "newer request must not replace the selected invocation",
++                                       parameters: .integer(99))
++        var batches: [HanlinShareBatch] = []
++        var sources: [URL] = []
++        for request in [selected, newer] {
++            let expected = try request.encoded()
++            // Retain the genuine original artifact after its IntentFile leaves scope.
++            let source = try autoreleasepool {
++                let file = try HanlinSharedMiniAppRequestFile.make(
++                    request, store: fixture.store, now: fixture.now)
++                #expect(file.filename == HanlinSharedMiniAppRequest.filename)
++                #expect(file.type == .json && !file.removedOnCompletion)
++                return try #require(file.fileURL)
++            }
++            sources.append(source)
++            let provider: NSItemProvider
++            if asFileURL {
++                provider = NSItemProvider(object: source as NSURL)
++            } else {
++                provider = NSItemProvider()
++                provider.registerFileRepresentation(
++                    forTypeIdentifier: UTType.json.identifier, visibility: .all
++                ) { completion in
++                    completion(source, false, nil)
++                    return nil
++                }
++                #expect(provider.registeredTypeIdentifiers == [UTType.json.identifier])
++            }
++            provider.suggestedName = HanlinSharedMiniAppRequest.filename
++            let input = NSExtensionItem()
++            input.attachments = [provider]
++            let batchID = try inbox.begin()
++            let items = try await HanlinShareItemLoader.load(
++                [input], store: inbox, batchID: batchID)
++            #expect(items.count == 1, "One provider must remain one request.")
++            let item = try #require(items.first)
++            #expect(item.content == .file && item.failure == nil)
++            #expect(item.typeIdentifier == (asFileURL ? UTType.fileURL.identifier : UTType.json.identifier))
++            #expect(item.name == HanlinSharedMiniAppRequest.filename)
++            #expect(item.ordinal == 0 && item.bytes == Int64(expected.count))
++            let batch = try inbox.commit(batchID, items: items, createdAt: fixture.now)
++            let owned = try inbox.ownedFile(batchID: batch.id, itemID: item.id)
++            #expect(owned != source)
++            #expect(try Data(contentsOf: owned) == expected)
++            #expect(try Data(contentsOf: source) == expected)
++            #expect(try fixture.store.receipt(for: request.invocationID) == nil)
++            batches.append(batch)
++        }
++        #expect(sources[0] != sources[1])
++        #expect(try fixture.store.pendingCommands().isEmpty)
++
++        // Reopen both original stores, then select the older retained batch.
++        let reopenedInbox = try HanlinShareInboxStore(container: container)
++        let reopenedStore = HanlinScriptExtensionStore(root: fixture.root)
++        let admitted = try #require(try HanlinSharedMiniAppRequest.fromCommittedBatch(
++            batches[0], inbox: reopenedInbox, store: reopenedStore))
++        let admittedNewer = try #require(try HanlinSharedMiniAppRequest.fromCommittedBatch(
++            batches[1], inbox: reopenedInbox, store: reopenedStore))
++        #expect(admitted.invocationID == selected.invocationID)
++        #expect(admittedNewer.invocationID == newer.invocationID)
++        #expect(admitted.invocationID != admittedNewer.invocationID)
++        #expect(try admitted.encoded() == selected.encoded())
++        #expect(try admittedNewer.encoded() == newer.encoded())
++        #expect(try reopenedStore.pendingCommands().isEmpty)
++        #expect(try reopenedStore.receipt(for: selected.invocationID) == nil)
++        #expect(try reopenedStore.receipt(for: newer.invocationID) == nil)
++
++        let selectedValue: HanlinValue = .object(["count": .integer(2), "source": .string("selected")])
++        let newerValue: HanlinValue = .object(["count": .integer(99), "source": .string("newer")])
++        let executor = HanlinInvocationExecutor(store: reopenedStore)
++        var receipts: [UUID: HanlinInvocationReceipt] = [:]
++        // Explicit fixture handlers exercise the original executor and receipt path.
++        // This does not render a MiniApp or acknowledge its native input.
++        for (request, value) in [(admitted, selectedValue), (admittedNewer, newerValue)] {
++            let receipt = try #require(try await executor.execute(request.command) { command in
++                #expect(command.id == request.invocationID)
++                #expect(command.invocation.parameters == request.command.invocation.parameters)
++                return value
++            })
++            #expect(receipt.invocationID == request.invocationID)
++            #expect(receipt.status == .succeeded && receipt.attempt == 1)
++            #expect(receipt.value == value)
++            receipts[request.invocationID] = receipt
++        }
++
++        // The newer invocation completed last; the Get reader must still use its
++        // supplied UUID. Configured-host AppIntent.perform routing is a separate gate.
++        let cold = HanlinScriptExtensionStore(root: fixture.root)
++        for (request, value) in [(selected, selectedValue), (newer, newerValue)] {
++            let intent = HanlinGetInvocationResultIntent(invocationID: request.invocationID)
++            let id = try HanlinInvocationResultFile.invocationID(from: intent.invocationID)
++            #expect(id == request.invocationID)
++            let result = try HanlinInvocationResultFile.read(id, from: cold)
++            #expect(result.filename == "MiniApp Result.json" && result.type == .json)
++            #expect(try HanlinShortcutValueCodec.decode(
++                String(decoding: result.data, as: UTF8.self), as: .json) == value)
++            #expect(try cold.receipt(for: id) == receipts[id])
++        }
++        #expect(throws: HanlinGetInvocationResultError.missing) {
++            try HanlinInvocationResultFile.read(UUID(), from: cold)
++        }
++        let repeated = try await executor.execute(admitted.command) { _ in
++            Issue.record("Repeated provider delivery must not execute a completed invocation again.")
++            return .string("MUST_NOT_RUN")
++        }
++        #expect(repeated == receipts[selected.invocationID])
++        #expect(try cold.receipt(for: newer.invocationID) == receipts[newer.invocationID])
++        #expect(try cold.pendingCommands().isEmpty)
++        for (index, request) in [selected, newer].enumerated() {
++            let batch = batches[index]
++            #expect(try reopenedInbox.batch(batch.id) == batch)
++            let item = try #require(batch.items.first)
++            let owned = try reopenedInbox.ownedFile(batchID: batch.id, itemID: item.id)
++            #expect(try Data(contentsOf: owned) == request.encoded())
++            #expect(try Data(contentsOf: sources[index]) == request.encoded())
++        }
++    }
++}
+diff --git a/Packages/HanlinPlatform/Tests/HanlinScriptExtensionsTests/HanlinSharedMiniAppRequestFileTests.swift b/Packages/HanlinPlatform/Tests/HanlinScriptExtensionsTests/HanlinSharedMiniAppRequestFileTests.swift
+new file mode 100644
+--- /dev/null
++++ b/Packages/HanlinPlatform/Tests/HanlinScriptExtensionsTests/HanlinSharedMiniAppRequestFileTests.swift
+@@ -0,0 +1,263 @@
++import AppIntents
++import Foundation
++import HanlinPlatformContracts
++import HanlinScriptStore
++@testable import HanlinScriptExtensions
++import Testing
++import UniformTypeIdentifiers
++
++@Suite("Original store-backed MiniApp Share request files")
++struct HanlinSharedMiniAppRequestFileTests {
++    private typealias Fixture = HanlinSharedMiniAppRequestTests.Fixture
++
++    @Test func theOriginalFileSurvivesItsIntentFileAndReopensWithTheSameWire() throws {
++        let fixture = try Fixture()
++        defer { fixture.remove() }
++        let request = try fixture.request(text: "שלום\né e\u{0301}",
++            parameters: .object(["exact": .integer(9_007_199_254_740_993), "flag": .bool(false)]))
++        let expected = try request.encoded()
++        let url = try autoreleasepool {
++            let file = try HanlinSharedMiniAppRequestFile.make(
++                request, store: fixture.store, now: fixture.now)
++            #expect(file.filename == HanlinSharedMiniAppRequest.filename)
++            #expect(file.type == .json)
++            #expect(!file.removedOnCompletion)
++            return try #require(file.fileURL)
++        }
++
++        // Observe actual original-store bytes after the IntentFile has left scope.
++        let reopened = HanlinScriptExtensionStore(root: fixture.root)
++        let bytes = try Data(contentsOf: url)
++        #expect(bytes == expected)
++        let decoded = try HanlinSharedMiniAppRequest.decode(bytes, store: reopened, now: fixture.now)
++        #expect(decoded.invocationID == request.invocationID)
++        #expect(try decoded.encoded() == expected)
++        let originalURLs = try reopened.materializeResources(
++            [HanlinSharedMiniAppRequest.filename: expected], identity: fixture.identity)
++        #expect(originalURLs[HanlinSharedMiniAppRequest.filename] == url)
++        #expect(try reopened.pendingCommands().isEmpty)
++        #expect(try reopened.receipt(for: request.invocationID) == nil)
++    }
++
++    @Test func anAlreadyCancelledCallerDoesNotMaterializeOrQueueARequest() async throws {
++        let fixture = try Fixture()
++        defer { fixture.remove() }
++        let request = try fixture.request(text: "must not persist a cancelled request")
++        let store = fixture.store
++        let now = fixture.now
++        let before = try files(in: fixture.root)
++        let previousBytes = try before.map { ($0, try Data(contentsOf: URL(filePath: $0))) }
++
++        await #expect(throws: CancellationError.self) {
++            try await withThrowingTaskGroup(of: Void.self) { group in
++                group.cancelAll()
++                group.addTask {
++                    #expect(Task.isCancelled)
++                    _ = try HanlinSharedMiniAppRequestFile.make(request, store: store, now: now)
++                }
++                try await group.waitForAll()
++            }
++        }
++
++        #expect(try files(in: fixture.root) == before)
++        for (path, bytes) in previousBytes {
++            #expect(try Data(contentsOf: URL(filePath: path)) == bytes)
++        }
++        #expect(try store.pendingCommands().isEmpty)
++        #expect(try store.receipt(for: request.invocationID) == nil)
++    }
++
++    @Test func concurrentInvocationsWithTheSamePublicFilenameKeepSeparateBytes() async throws {
++        let fixture = try Fixture()
++        defer { fixture.remove() }
++        let first = try fixture.request(id: #require(UUID(uuidString: "11111111-1111-4111-8111-111111111111")),
++            text: "first exact input", parameters: .integer(41))
++        let second = try fixture.request(id: #require(UUID(uuidString: "22222222-2222-4222-8222-222222222222")),
++            text: "second exact input", parameters: .integer(42))
++        let store = fixture.store
++        let now = fixture.now
++        let gate = PeerGate()
++        let results = try await withThrowingTaskGroup(of: (UUID, URL).self) { group in
++            for request in [first, second] {
++                group.addTask {
++                    await gate.arrive()
++                    let file = try HanlinSharedMiniAppRequestFile.make(request, store: store, now: now)
++                    #expect(file.filename == HanlinSharedMiniAppRequest.filename)
++                    #expect(file.type == .json && !file.removedOnCompletion)
++                    return (request.invocationID, try #require(file.fileURL))
++                }
++            }
++            var values: [UUID: URL] = [:]
++            for try await (id, url) in group { values[id] = url }
++            return values
++        }
++        let firstURL = try #require(results[first.invocationID])
++        let secondURL = try #require(results[second.invocationID])
++        #expect(firstURL != secondURL)
++        #expect(firstURL.deletingLastPathComponent() == secondURL.deletingLastPathComponent())
++        for request in [first, second] {
++            let url = try #require(results[request.invocationID])
++            let bytes = try Data(contentsOf: url)
++            #expect(bytes == (try request.encoded()))
++            #expect(try HanlinSharedMiniAppRequest.decode(bytes, store: store, now: now).invocationID
++                    == request.invocationID)
++            #expect(try store.receipt(for: request.invocationID) == nil)
++        }
++        #expect(try store.pendingCommands().isEmpty)
++    }
++
++    @Test func repeatedMaterializationKeepsTheOriginalArtifactWithoutQueueAdmission() throws {
++        let fixture = try Fixture()
++        defer { fixture.remove() }
++        let request = try fixture.request(text: "same request")
++        let first = try HanlinSharedMiniAppRequestFile.make(request, store: fixture.store, now: fixture.now)
++        let before = try files(in: fixture.root)
++        let second = try HanlinSharedMiniAppRequestFile.make(request, store: fixture.store, now: fixture.now)
++        #expect(try #require(first.fileURL) == #require(second.fileURL))
++        #expect(try files(in: fixture.root) == before)
++        #expect(try Data(contentsOf: #require(second.fileURL)) == request.encoded())
++        #expect(try fixture.store.pendingCommands().isEmpty)
++        #expect(try fixture.store.receipt(for: request.invocationID) == nil)
++    }
++
++    @Test func aCorruptedExistingRequestArtifactFailsWithoutBeingOverwritten() throws {
++        let fixture = try Fixture()
++        defer { fixture.remove() }
++        let request = try fixture.request()
++        let file = try HanlinSharedMiniAppRequestFile.make(request, store: fixture.store, now: fixture.now)
++        let url = try #require(file.fileURL)
++        let corrupt = Data("forged replacement outside the original store".utf8)
++        try corrupt.write(to: url, options: .atomic)
++
++        #expect(throws: HanlinScriptExtensionStoreError.integrityMismatch) {
++            try HanlinSharedMiniAppRequestFile.make(request, store: fixture.store, now: fixture.now)
++        }
++        #expect(try Data(contentsOf: url) == corrupt)
++        #expect(try fixture.store.pendingCommands().isEmpty)
++        #expect(try fixture.store.receipt(for: request.invocationID) == nil)
++    }
++
++    @Test(arguments: ["generation", "disabled", "expired"])
++    func unavailableRequestsDoNotMaterializeNewFiles(change: String) throws {
++        let fixture = try Fixture()
++        defer { fixture.remove() }
++        let request = try fixture.request()
++        if change == "generation" { try fixture.publish(generation: 2) }
++        if change == "disabled" { try fixture.publish(disabled: true) }
++        let before = try files(in: fixture.root)
++        switch change {
++        case "generation":
++            #expect(throws: HanlinSharedMiniAppRequestError.unavailable) {
++                try HanlinSharedMiniAppRequestFile.make(request, store: fixture.store, now: fixture.now)
++            }
++        case "disabled":
++            #expect(throws: HanlinNativePresentationError.unavailable) {
++                try HanlinSharedMiniAppRequestFile.make(request, store: fixture.store, now: fixture.now)
++            }
++        case "expired":
++            #expect(throws: HanlinSharedMiniAppRequestError.expired) {
++                try HanlinSharedMiniAppRequestFile.make(request, store: fixture.store,
++                                                        now: fixture.now.addingTimeInterval(600))
++            }
++        default: Issue.record("Unknown original admission rejection.")
++        }
++        #expect(try files(in: fixture.root) == before)
++        #expect(try fixture.store.pendingCommands().isEmpty)
++        #expect(try fixture.store.receipt(for: request.invocationID) == nil)
++    }
++
++    @Test func theOriginalPayloadBudgetIsAppliedBeforeMaterializing() throws {
++        let fixture = try Fixture()
++        defer { fixture.remove() }
++        let request = try fixture.request(text: "bounded request")
++        let bytes = try request.encoded()
++        let maximum = bytes.count - 1
++        let before = try files(in: fixture.root)
++        do {
++            _ = try HanlinSharedMiniAppRequestFile.make(request, store: fixture.store, now: fixture.now,
++                                                       limits: .init(maximumPayloadBytes: maximum))
++            Issue.record("The original request byte limit was bypassed.")
++        } catch HanlinContractError.sizeLimitExceeded(_, let measured, let actualMaximum, _) {
++            #expect(measured == bytes.count && actualMaximum == maximum)
++        }
++        #expect(try files(in: fixture.root) == before)
++        #expect(try fixture.store.pendingCommands().isEmpty)
++    }
++
++    @Test func theOriginalRetainedInboxAcceptsTheUnchangedLegacyJSONWire() throws {
++        let fixture = try Fixture()
++        defer { fixture.remove() }
++        let request = try fixture.request(text: "retained exact request", parameters: .integer(Int64.max))
++        let expected = try request.encoded()
++        let legacy = IntentFile(data: expected, filename: HanlinSharedMiniAppRequest.filename, type: .json)
++        let file = try HanlinSharedMiniAppRequestFile.make(request, store: fixture.store, now: fixture.now)
++        let source = try #require(file.fileURL)
++        #expect(file.filename == legacy.filename && file.type == legacy.type)
++        #expect(try Data(contentsOf: source) == legacy.data)
++
++        let container = fixture.root.appending(path: "retained-inbox-container", directoryHint: .isDirectory)
++        try FileManager.default.createDirectory(at: container, withIntermediateDirectories: true)
++        let inbox = try HanlinShareInboxStore(container: container)
++        let id = try inbox.begin()
++        let item = try inbox.copyFile(source, batchID: id, ordinal: 0,
++                                     typeIdentifier: "public.json", suggestedName: file.filename)
++        let batch = try inbox.commit(id, items: [item], createdAt: fixture.now)
++        let admitted = try #require(try HanlinSharedMiniAppRequest.fromCommittedBatch(
++            batch, inbox: inbox, store: fixture.store, now: fixture.now))
++        #expect(admitted.invocationID == request.invocationID)
++        #expect(try admitted.encoded() == expected)
++        #expect(try Data(contentsOf: inbox.ownedFile(batchID: id, itemID: item.id)) == expected)
++        #expect(try Data(contentsOf: source) == expected)
++        #expect(try fixture.store.pendingCommands().isEmpty)
++        #expect(try fixture.store.receipt(for: request.invocationID) == nil)
++    }
++
++    @Test func changedBytesForTheSameUUIDStillFailTheOriginalQueueIdentityCheck() throws {
++        let fixture = try Fixture()
++        defer { fixture.remove() }
++        let id = UUID()
++        let first = try fixture.request(id: id, text: "original text")
++        let changed = try fixture.request(id: id, text: "changed text")
++        let firstFile = try HanlinSharedMiniAppRequestFile.make(first, store: fixture.store, now: fixture.now)
++        let changedFile = try HanlinSharedMiniAppRequestFile.make(changed, store: fixture.store, now: fixture.now)
++        let firstURL = try #require(firstFile.fileURL)
++        let changedURL = try #require(changedFile.fileURL)
++        #expect(firstURL != changedURL)
++        let original = try HanlinSharedMiniAppRequest.decode(
++            Data(contentsOf: firstURL), store: fixture.store, now: fixture.now)
++        let replacement = try HanlinSharedMiniAppRequest.decode(
++            Data(contentsOf: changedURL), store: fixture.store, now: fixture.now)
++        _ = try #require(try fixture.store.enqueueAndClaim(original.command, now: fixture.now))
++        #expect(throws: HanlinInvocationQueueError.duplicateIdentity) {
++            try fixture.store.enqueueAndClaim(replacement.command, now: fixture.now)
++        }
++        #expect(try fixture.store.command(for: id)?.invocation.parameters == original.command.invocation.parameters)
++        #expect(try fixture.store.receipt(for: id)?.attempt == 1)
++        #expect(try Data(contentsOf: firstURL) == first.encoded())
++        #expect(try Data(contentsOf: changedURL) == changed.encoded())
++    }
++
++    private func files(in root: URL) throws -> Set<String> {
++        let enumerator = try #require(FileManager.default.enumerator(
++            at: root, includingPropertiesForKeys: [.isRegularFileKey]))
++        var result: Set<String> = []
++        for case let url as URL in enumerator {
++            if try url.resourceValues(forKeys: [.isRegularFileKey]).isRegularFile == true {
++                result.insert(url.path)
++            }
++        }
++        return result
++    }
++
++    private actor PeerGate {
++        private var first: CheckedContinuation<Void, Never>?
++        func arrive() async {
++            if let first {
++                self.first = nil
++                first.resume()
++            } else {
++                await withCheckedContinuation { first = $0 }
++            }
++        }
++    }
++}
+diff --git a/Packages/HanlinPlatform/Tests/HanlinScriptExtensionsTests/HanlinSharedMiniAppRequestTests.swift b/Packages/HanlinPlatform/Tests/HanlinScriptExtensionsTests/HanlinSharedMiniAppRequestTests.swift
+new file mode 100644
+--- /dev/null
++++ b/Packages/HanlinPlatform/Tests/HanlinScriptExtensionsTests/HanlinSharedMiniAppRequestTests.swift
+@@ -0,0 +1,336 @@
++import Foundation
++import HanlinPlatformContracts
++import HanlinScriptContracts
++@testable import HanlinScriptExtensions
++import Testing
++
++@Suite("Original MiniApp Share request admission")
++struct HanlinSharedMiniAppRequestTests {
++    @Test func prepareAndDecodePreserveTheInputWithoutQueueingOrRunningTheProgram() throws {
++        let fixture = try Fixture()
++        defer { fixture.remove() }
++        let text = "שלום\né e\u{0301} — exact text"
++        let parameters = HanlinValue.object([
++            "integer": .integer(Int64.max), "boolean": .bool(false), "nothing": .null,
++            "bytes": .data(Data([0, 255, 128])), "list": .array([.integer(-42), .string("עברית")]),
++        ])
++        let request = try fixture.request(text: text, parameters: parameters)
++        let bytes = try request.encoded()
++        let decoded = try HanlinSharedMiniAppRequest.decode(bytes, store: fixture.store, now: fixture.now)
++        let presentation = try decoded.validatedPresentation(in: fixture.store, now: fixture.now)
++        #expect(decoded.invocationID == request.invocationID)
++        #expect(try decoded.encoded() == bytes)
++        #expect(presentation.sessionID == request.invocationID && presentation.kind == .share)
++        #expect(presentation.requiresConfirmation == true)
++        #expect(presentation.actionName == Fixture.actionID)
++        #expect(presentation.inputText.utf8.elementsEqual(text.utf8))
++        #expect(try presentation.parameters.canonicalJSONData() == parameters.canonicalJSONData())
++        #expect(!request.command.invocation.continueInForeground)
++        #expect(request.command.invocation.delivery?.source == .share)
++        #expect(request.command.invocation.delivery?.canPresentUI == true)
++        #expect(try fixture.store.receipt(for: request.invocationID) == nil)
++        #expect(try fixture.store.pendingCommands().isEmpty)
++        // The fixture's actual immutable native program throws if rendered.
++        // Admission verifies its artifact but must not execute that program.
++    }
++
++    @Test(arguments: [false, true])
++    func changedTextForTheSameUUIDIsRejectedByTheOriginalQueue(canonicallyEquivalent: Bool) throws {
++        let fixture = try Fixture()
++        defer { fixture.remove() }
++        let id = UUID()
++        let originalText = canonicallyEquivalent ? "é" : "first text"
++        let changedText = canonicallyEquivalent ? "e\u{0301}" : "changed text"
++        let first = try fixture.request(id: id, text: originalText)
++        let second = try fixture.request(id: id, text: changedText)
++        let firstBytes = try HanlinScriptExtensionStore.encoded(first.command)
++        let secondBytes = try HanlinScriptExtensionStore.encoded(second.command)
++        #expect(firstBytes != secondBytes, "Every exact input byte must participate in command identity.")
++        _ = try #require(try fixture.store.enqueueAndClaim(first.command, now: fixture.now))
++        #expect(throws: HanlinInvocationQueueError.duplicateIdentity) {
++            try fixture.store.enqueueAndClaim(second.command, now: fixture.now)
++        }
++        #expect(try fixture.store.command(for: id)?.invocation.parameters == first.command.invocation.parameters)
++        #expect(try fixture.store.receipt(for: id)?.attempt == 1)
++    }
++
++    @Test func repeatedDeliveryOfTheSameFileKeepsTheOriginalExecutorReceipt() async throws {
++        let fixture = try Fixture(now: .now)
++        defer { fixture.remove() }
++        let prepared = try fixture.request(text: "actual original input")
++        let bytes = try prepared.encoded()
++        let first = try HanlinSharedMiniAppRequest.decode(bytes, store: fixture.store)
++        let second = try HanlinSharedMiniAppRequest.decode(bytes, store: fixture.store)
++        let executor = HanlinInvocationExecutor(store: fixture.store)
++        let receipt = try #require(try await executor.execute(first.command) { command in
++            #expect(command.id == prepared.invocationID)
++            return .string("ACTUAL_HANDLER_RESULT")
++        })
++        let replay = try await executor.execute(second.command) { _ in
++            Issue.record("The original executor replayed a completed Share request.")
++            return .string("MUST_NOT_RUN")
++        }
++        #expect(receipt.status == .succeeded && receipt.value == .string("ACTUAL_HANDLER_RESULT"))
++        #expect(replay == receipt)
++        #expect(try fixture.store.pendingCommands().isEmpty)
++    }
++
++    @Test func futureCreationIsRejectedBeforeAnyQueueAdmission() throws {
++        let fixture = try Fixture()
++        defer { fixture.remove() }
++        let request = try fixture.request()
++        let data = try changingCommand(request) { command in
++            command["createdAt"] = fixture.now.addingTimeInterval(1).timeIntervalSince1970 * 1_000
++        }
++        #expect(throws: HanlinSharedMiniAppRequestError.invalidRequest) {
++            try HanlinSharedMiniAppRequest.decode(data, store: fixture.store, now: fixture.now)
++        }
++        #expect(try fixture.store.receipt(for: request.invocationID) == nil)
++    }
++
++    @Test func expiryAndTheOriginalMaximumLifetimeAreEnforced() throws {
++        let fixture = try Fixture()
++        defer { fixture.remove() }
++        let request = try fixture.request()
++        #expect(throws: HanlinSharedMiniAppRequestError.expired) {
++            try HanlinSharedMiniAppRequest.decode(request.encoded(), store: fixture.store,
++                                                 now: fixture.now.addingTimeInterval(600))
++        }
++        let oversizedLifetime = try changingDelivery(request) { delivery in
++            delivery["expiresAt"] = fixture.now.addingTimeInterval(
++                HanlinInvocationDelivery.maximumLifetime + 1).timeIntervalSince1970 * 1_000
++        }
++        #expect(throws: HanlinSharedMiniAppRequestError.invalidRequest) {
++            try HanlinSharedMiniAppRequest.decode(oversizedLifetime, store: fixture.store, now: fixture.now)
++        }
++        #expect(try fixture.store.receipt(for: request.invocationID) == nil)
++    }
++
++    @Test(arguments: ["generation", "disabled", "missing-action", "legacy-engine", "app-id"])
++    func theCurrentInstalledPublicationOwnsAdmission(change: String) throws {
++        let fixture = try Fixture()
++        defer { fixture.remove() }
++        let request = try fixture.request()
++        switch change {
++        case "generation": try fixture.publish(generation: 2)
++        case "disabled": try fixture.publish(disabled: true)
++        case "missing-action": try fixture.publish(includeAction: false)
++        case "legacy-engine": try fixture.publish(engine: .legacy)
++        case "app-id": try fixture.publish(appID: .init(validating: "app.other-share"))
++        default: Issue.record("Unknown publication mutation.")
++        }
++        if change == "disabled" || change == "legacy-engine" {
++            do {
++                _ = try HanlinSharedMiniAppRequest.decode(request.encoded(), store: fixture.store, now: fixture.now)
++                Issue.record("An unavailable native descriptor was admitted.")
++            } catch HanlinNativePresentationError.unavailable {
++                // The original resolver owns this rejection.
++            }
++        } else {
++            #expect(throws: HanlinSharedMiniAppRequestError.unavailable) {
++                try HanlinSharedMiniAppRequest.decode(request.encoded(), store: fixture.store, now: fixture.now)
++            }
++        }
++        #expect(try fixture.store.receipt(for: request.invocationID) == nil)
++    }
++
++    @Test func duplicateKeysUseTheOriginalStrictParser() throws {
++        let fixture = try Fixture()
++        defer { fixture.remove() }
++        let request = try fixture.request()
++        let valid = String(decoding: try request.encoded(), as: UTF8.self)
++        let duplicate = Data(("{\"format\":\"" + HanlinSharedMiniAppRequest.formatMarker + "\"," + String(valid.dropFirst())).utf8)
++        do {
++            _ = try HanlinSharedMiniAppRequest.decode(duplicate, store: fixture.store, now: fixture.now)
++            Issue.record("A duplicate format key was admitted.")
++        } catch HanlinContractError.duplicateObjectKey(let key, _) {
++            #expect(key == "format")
++        }
++        #expect(try fixture.store.receipt(for: request.invocationID) == nil)
++    }
++
++    @Test func encodedByteBudgetIsCheckedBeforeAdmission() throws {
++        let fixture = try Fixture()
++        defer { fixture.remove() }
++        let request = try fixture.request()
++        let bytes = try request.encoded()
++        let maximum = bytes.count - 1
++        let limits = HanlinValueLimits(maximumPayloadBytes: maximum)
++        do {
++            _ = try HanlinSharedMiniAppRequest.decode(bytes, store: fixture.store, now: fixture.now, limits: limits)
++            Issue.record("An oversized marked request was admitted.")
++        } catch HanlinContractError.sizeLimitExceeded(_, let measured, let actualMaximum, _) {
++            #expect(measured == bytes.count && actualMaximum == maximum)
++        }
++        #expect(try fixture.store.receipt(for: request.invocationID) == nil)
++    }
++
++    @Test(arguments: ["{\"name\":\"ordinary JSON\"}", "[1,true,null]", "\"hanlin-miniapp-share\"",
++                      "{\"format\":\"some-other-document\"}"])
++    func ordinaryJSONIsNotAMiniAppRequest(json: String) throws {
++        let fixture = try Fixture()
++        defer { fixture.remove() }
++        #expect(throws: HanlinSharedMiniAppRequestError.notARequest) {
++            try HanlinSharedMiniAppRequest.decode(Data(json.utf8), store: fixture.store, now: fixture.now)
++        }
++        #expect(try fixture.store.pendingCommands().isEmpty)
++    }
++
++    @Test func unknownSchemaDoesNotExecuteOrMigrateTheRequest() throws {
++        let fixture = try Fixture()
++        defer { fixture.remove() }
++        let request = try fixture.request()
++        let data = try changingEnvelope(request) { $0["schemaVersion"] = 2 }
++        #expect(throws: HanlinSharedMiniAppRequestError.unsupportedSchema(2)) {
++            try HanlinSharedMiniAppRequest.decode(data, store: fixture.store, now: fixture.now)
++        }
++        #expect(try fixture.store.receipt(for: request.invocationID) == nil)
++    }
++
++    @Test(arguments: ["foreground", "source", "gesture", "presentation"])
++    func shareDeliveryCannotBecomeAnImplicitForegroundRequest(field: String) throws {
++        let fixture = try Fixture()
++        defer { fixture.remove() }
++        let request = try fixture.request()
++        let data: Data
++        if field == "foreground" {
++            data = try changingInvocation(request) { $0["continueInForeground"] = true }
++        } else {
++            data = try changingDelivery(request) { delivery in
++                switch field {
++                case "source": delivery["source"] = "foreground"
++                case "gesture": delivery["userGesturePresent"] = false
++                case "presentation": delivery["canPresentUI"] = false
++                default: Issue.record("Unknown delivery mutation.")
++                }
++            }
++        }
++        #expect(throws: HanlinSharedMiniAppRequestError.invalidRequest) {
++            try HanlinSharedMiniAppRequest.decode(data, store: fixture.store, now: fixture.now)
++        }
++        #expect(try fixture.store.receipt(for: request.invocationID) == nil)
++    }
++
++    @Test func anUnboundInputPayloadCannotReachTheNativePresentation() throws {
++        let fixture = try Fixture()
++        defer { fixture.remove() }
++        let request = try fixture.request()
++        let data = try changingInvocation(request) { invocation in
++            let unbound = try HanlinScriptExtensionStore.encoded(HanlinValue.string("missing exact text envelope"))
++            invocation["parameters"] = try JSONSerialization.jsonObject(with: unbound)
++        }
++        #expect(throws: HanlinSharedMiniAppRequestError.invalidRequest) {
++            try HanlinSharedMiniAppRequest.decode(data, store: fixture.store, now: fixture.now)
++        }
++        #expect(try fixture.store.receipt(for: request.invocationID) == nil)
++    }
++
++    @Test func aChangedImmutableProgramIsRejectedByTheOriginalArtifactVerifier() throws {
++        let fixture = try Fixture()
++        defer { fixture.remove() }
++        let request = try fixture.request()
++        let snapshot = try #require(try fixture.store.loadReadOnly())
++        let descriptor = try #require(snapshot.intentEntities.first?.nativePresentation)
++        try Data("changed outside the original publication".utf8)
++            .write(to: fixture.store.root.appending(path: descriptor.programRef), options: .atomic)
++        #expect(throws: HanlinScriptExtensionStoreError.integrityMismatch) {
++            try HanlinSharedMiniAppRequest.decode(request.encoded(), store: fixture.store, now: fixture.now)
++        }
++        #expect(try fixture.store.receipt(for: request.invocationID) == nil)
++    }
++
++    private func changingEnvelope(
++        _ request: HanlinSharedMiniAppRequest,
++        _ change: (inout [String: Any]) throws -> Void
++    ) throws -> Data {
++        var object = try #require(try JSONSerialization.jsonObject(with: request.encoded()) as? [String: Any])
++        try change(&object)
++        return try JSONSerialization.data(withJSONObject: object, options: [.sortedKeys])
++    }
++
++    private func changingCommand(
++        _ request: HanlinSharedMiniAppRequest,
++        _ change: (inout [String: Any]) throws -> Void
++    ) throws -> Data {
++        try changingEnvelope(request) { object in
++            var command = try #require(object["command"] as? [String: Any])
++            try change(&command)
++            object["command"] = command
++        }
++    }
++
++    private func changingInvocation(
++        _ request: HanlinSharedMiniAppRequest,
++        _ change: (inout [String: Any]) throws -> Void
++    ) throws -> Data {
++        try changingCommand(request) { command in
++            var invocation = try #require(command["invocation"] as? [String: Any])
++            try change(&invocation)
++            command["invocation"] = invocation
++        }
++    }
++
++    private func changingDelivery(
++        _ request: HanlinSharedMiniAppRequest,
++        _ change: (inout [String: Any]) throws -> Void
++    ) throws -> Data {
++        try changingInvocation(request) { invocation in
++            var delivery = try #require(invocation["delivery"] as? [String: Any])
++            try change(&delivery)
++            invocation["delivery"] = delivery
++        }
++    }
++
++    struct Fixture {
++        static let actionID = "action.present"
++        let root: URL
++        let store: HanlinScriptExtensionStore
++        let identity: HanlinScriptExtensionIdentity
++        let appID: HanlinAppID
++        let now: Date
++        let programData: Data
++
++        init(now: Date = Date(timeIntervalSince1970: 1_700_000_000)) throws {
++            root = FileManager.default.temporaryDirectory
++                .appending(path: "hanlin-share-request-" + UUID().uuidString)
++                .resolvingSymlinksInPath()
++            store = HanlinScriptExtensionStore(root: root)
++            identity = .init(installedPackageID: try .init(validating: "installed.share-request"),
++                             packageID: try .init(validating: "package.share-request"),
++                             generation: 1, entrypointID: "intents.main")
++            appID = try .init(validating: "app.share-request")
++            self.now = now
++            let program = HanlinWidgetProgram(engine: .expo,
++                sourceSHA256: String(repeating: "a", count: 64),
++                compilerSHA256: String(repeating: "b", count: 64),
++                javaScript: "() => { throw new Error('MUST_NOT_EXECUTE_DURING_ADMISSION'); }",
++                actions: [], families: ["systemLarge"])
++            programData = try JSONEncoder().encode(program)
++            try publish()
++        }
++
++        func publish(generation: UInt64 = 1, disabled: Bool = false,
++                     includeAction: Bool = true, engine: HanlinWidgetEngine = .expo,
++                     appID: HanlinAppID? = nil) throws {
++            let current = HanlinScriptExtensionIdentity(installedPackageID: identity.installedPackageID,
++                packageID: identity.packageID, generation: generation, entrypointID: identity.entrypointID)
++            let artifact = try store.storeArtifact(data: programData,
++                installedPackageID: current.installedPackageID, generation: current.generation)
++            let descriptor = HanlinNativePresentationDescriptor(engine: engine,
++                programRef: artifact.ref, programSHA256: artifact.sha256)
++            try store.save(.init(schemaVersion: 2, generatedAt: now,
++                intentEntities: includeAction ? [
++                    .init(identity: current, id: Self.actionID, displayName: "Original native Share action",
++                          appID: appID ?? self.appID, nativePresentation: descriptor)
++                ] : [], inactiveWidgetInstallations: disabled ? [current.installedPackageID.rawValue] : []))
++        }
++
++        func request(id: UUID = UUID(), text: String = "", parameters: HanlinValue = .null) throws -> HanlinSharedMiniAppRequest {
++            try .prepare(identity: identity, actionID: Self.actionID, inputText: text,
++                         parameters: parameters, store: store, invocationID: id,
++                         now: now, expiresAt: now.addingTimeInterval(600))
++        }
++
++        func remove() { try? FileManager.default.removeItem(at: root) }
++    }
++}
+diff --git a/Packages/HanlinPlatform/Tests/HanlinScriptStoreTests/HanlinScriptMiniAppRegistrationTests.swift b/Packages/HanlinPlatform/Tests/HanlinScriptStoreTests/HanlinScriptMiniAppRegistrationTests.swift
+--- a/Packages/HanlinPlatform/Tests/HanlinScriptStoreTests/HanlinScriptMiniAppRegistrationTests.swift
++++ b/Packages/HanlinPlatform/Tests/HanlinScriptStoreTests/HanlinScriptMiniAppRegistrationTests.swift
+@@ -796,15 +796,114 @@
+         return try preparedActionSnapshot(entrypoints: (includeApp ? [app] : []) + tools, runtime: runtime)
+     }
+ 
++    @Test("Declared action schemas preserve exact values through registration and the original catalog",
++          arguments: [HanlinRuntimeProfile.hanlinExpo, .hanlinNativeScript])
++    func preparedActionSchemasRemainExact(runtime: HanlinRuntimeProfile) async throws {
++        let input = try HanlinJSONValue.decodeCanonicalJSON(Data(
++            #"{"type":"object","properties":{"amount":{"type":"number","minimum":0.125},"reference":{"const":9007199254740993}},"required":["amount","reference"],"additionalProperties":false}"#.utf8))
++        let output = try HanlinJSONValue.decodeCanonicalJSON(Data(
++            #"{"$schema":"https://json-schema.org/draft/2020-12/schema","type":"object","properties":{"receipt":{"const":9007199254740993}},"required":["receipt"],"additionalProperties":false}"#.utf8))
++        let expectedInput = try HanlinJSONValue.decodeCanonicalJSON(Data(
++            #"{"$schema":"https://json-schema.org/draft/2020-12/schema","type":"object","properties":{"amount":{"type":"number","minimum":0.125},"reference":{"const":9007199254740993}},"required":["amount","reference"],"additionalProperties":false}"#.utf8))
++        let entrypoint = HanlinPackageEntrypointDescriptor(
++            id: "app", kind: .app, sourcePath: "source/bundle.js",
++            supportedContexts: [.mainApplication], runtimePolicyID: "foreground-app-v1",
++            runtimeProfile: runtime, compatibility: .supported)
++        let snapshot = try preparedActionSnapshot(entrypoints: [entrypoint], runtime: runtime, actions: [
++            .object(["id": .string("hostServicesEcho"), "handler": .string("bundle.js"),
++                     "capability": .string("inter-app.share"),
++                     "inputSchema": input, "outputSchema": output]),
++            .object(["id": .string("hostServicesFail"), "handler": .string("bundle.js"),
++                     "capability": .string("inter-app.share"),
++                     "inputSchema": .object(["type": .string("string")])])
++        ])
++        let descriptor = try snapshot.appDescriptor()
++        let catalog = HanlinCanonicalMiniAppCatalog(
++            discovery: HanlinScriptPackageDiscovery(snapshots: [snapshot]))
++        let items = try await catalog.items()
++        let catalogItem = try #require(items.first)
++        #expect(items.count == 1)
++        #expect(catalogItem.id == snapshot.appID)
++        let restored = try HanlinAppDescriptor.decodeAndValidate(descriptor.canonicalJSONData())
++        for actions in [descriptor.actions, catalogItem.descriptor.actions, restored.actions] {
++            #expect(actions.map(\.id.rawValue) == ["hostServicesEcho", "hostServicesFail"])
++            let first = try #require(actions.first)
++            #expect(first.handler == "source/bundle.js")
++            #expect(first.inputSchema.dialect == .draft2020_12)
++            #expect(first.inputSchema.root == expectedInput)
++            // Compare independent expected bytes as well; parsing both sides
++            // would hide an accidental numeric projection in the test itself.
++            #expect(try first.inputSchema.canonicalJSONData() == Data(
++                #"{"$schema":"https://json-schema.org/draft/2020-12/schema","additionalProperties":false,"properties":{"amount":{"minimum":0.125,"type":"number"},"reference":{"const":9007199254740993}},"required":["amount","reference"],"type":"object"}"#.utf8))
++            let actualOutput = try #require(first.outputSchema)
++            #expect(actualOutput.root == output)
++            #expect(try actualOutput.canonicalJSONData() == output.canonicalJSONData())
++            let second = try #require(actions.last)
++            #expect(second.outputSchema == nil)
++            #expect(second.inputSchema.root == .object([
++                "$schema": .string(HanlinSchemaDialect.draft2020_12.rawValue),
++                "type": .string("string")
++            ]))
++        }
++    }
++
++    @Test("Absent action schemas preserve the original input default and absent output")
++    func absentPreparedActionSchemasRetainLegacyDefaults() throws {
++        let snapshot = try preparedActionSnapshot(entrypoints: [])
++        let actions = try snapshot.appDescriptor().actions
++        #expect(actions.count == 3)
++        for action in actions {
++            #expect(action.inputSchema.dialect == .draft2020_12)
++            #expect(action.inputSchema.root == .object([
++                "$schema": .string(HanlinSchemaDialect.draft2020_12.rawValue)
++            ]))
++            #expect(action.outputSchema == nil)
++        }
++    }
++
++    @Test("Declared schema dialects are preserved as metadata without asserting engine support")
++    func preparedActionSchemasPreserveDeclaredDialect() throws {
++        let schema: HanlinJSONValue = .object([
++            "$schema": .string("https://example.test/schema/custom"),
++            "type": .string("object"), "customKeyword": .string("retained")
++        ])
++        let snapshot = try preparedActionSnapshot(entrypoints: [], actions: [
++            .object(["id": .string("hostServicesEcho"),
++                     "inputSchema": schema, "outputSchema": schema])
++        ])
++        let action = try #require(snapshot.appDescriptor().actions.first)
++        #expect(action.inputSchema.dialect.rawValue == "https://example.test/schema/custom")
++        #expect(action.inputSchema.root == schema)
++        #expect(action.outputSchema?.dialect == action.inputSchema.dialect)
++        #expect(action.outputSchema?.root == schema)
++    }
++
++    @Test("Malformed declared action schemas fail registration instead of being discarded",
++          arguments: ["inputSchema", "outputSchema"],
++          ["null", "true", "[]", #""schema""#, #"{"$schema":1}"#, #"{"$schema":"relative"}"#])
++    func malformedPreparedActionSchemasAreRejected(field: String, json: String) throws {
++        let value = try HanlinJSONValue.decodeCanonicalJSON(Data(json.utf8))
++        let snapshot = try preparedActionSnapshot(entrypoints: [], actions: [
++            .object(["id": .string("hostServicesEcho"), field: value])
++        ])
++        do {
++            _ = try snapshot.appDescriptor()
++            Issue.record("A present malformed \(field) must fail the original registration")
++        } catch HanlinContractError.invalidSchema {
++            // Expected structural rejection by the original schema contract.
++        }
++    }
++
+     private func preparedActionSnapshot(
+         entrypoints: [HanlinPackageEntrypointDescriptor],
+-        runtime: HanlinRuntimeProfile = .hanlinExpo
++        runtime: HanlinRuntimeProfile = .hanlinExpo,
++        actions: [HanlinJSONValue]? = nil
+     ) throws -> HanlinStoredPackageSnapshot {
+         let actionIDs = ["hostServicesEcho", "hostServicesFail", "hostServicesPublishWidget"]
+         let manifest = HanlinScriptingManifest(
+             name: "Expo SwiftUI Probe A", version: "1.0.0", entry: "bundle.js",
+             hanlinRuntime: runtime.rawValue,
+-            unknownFields: ["actions": .array(actionIDs.map { id in
++            unknownFields: ["actions": .array(actions ?? actionIDs.map { id in
+                 .object(["id": .string(id), "handler": .string("bundle.js"),
+                          "capability": .string("inter-app.share")])
+             })])

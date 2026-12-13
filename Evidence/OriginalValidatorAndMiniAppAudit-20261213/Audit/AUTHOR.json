@@ -1,0 +1,151 @@
+{
+  "schema": "ORIGINAL_MINIAPP_AUDIT_COMPLETION_AUTHOR_READBACK_V1",
+  "repository": "davidpovarsky/hanlin-ai",
+  "status": "ALL_ELEVEN_PAYLOADS_FRESHLY_FULL_FETCHED_AND_HASH_EXACT_SOURCE_ONLY",
+  "sourceReceipt": "2c39369e93a8e106cd49ad550cebc81ac0c02d59",
+  "baseCommit": "979c6eefdd67157100e53a30a1a37e9e521b3d76",
+  "baseTree": "35a8e986c79fe551525bd9fe382304f738922c07",
+  "computedFourPathTree": "68940f217a8e7d450cec529c9773adfb1c734f76",
+  "treeObjectCreated": false,
+  "payloadCount": 11,
+  "payloadBytes": 1690663,
+  "payloads": [
+    {
+      "label": "schema-helper",
+      "git": "f41dc3dfc30a7c71406cda680fb117f190f11a31",
+      "bytes": 45726,
+      "sha256": "949ceae808bf4e964d16599ea6ae13f0c6abc80d2c728e00ad34b84522b2cd7f",
+      "wholeReadback": true,
+      "freshWholeReadback": true
+    },
+    {
+      "label": "schema-fixture",
+      "git": "c346a16333365855538563ceb2a7c5ec8e433c2f",
+      "bytes": 14447,
+      "sha256": "6b6973b45cc646639e23747c96b5de5d18289065e71608313fcdf77ae82bfd6e",
+      "wholeReadback": true,
+      "freshWholeReadback": true
+    },
+    {
+      "label": "reachability",
+      "git": "6407d5213900117eaefa22a51b2857a13a9e4828",
+      "bytes": 76097,
+      "sha256": "a44c48e7cb560640596c75d7e6bafd52ba86591846f3c446ab47836647eb459c",
+      "wholeReadback": true,
+      "freshWholeReadback": true
+    },
+    {
+      "label": "reachability-fixture",
+      "git": "a9ec089617364746f137eae9092704c239631dd9",
+      "bytes": 5735,
+      "sha256": "d630a33bf299a7451e848c0474ab2c12cbfbc95efb8e8f1985463d43c4639c16",
+      "wholeReadback": true,
+      "freshWholeReadback": true
+    },
+    {
+      "label": "CURRENT-INPUT-COHORT.json",
+      "git": "3e3f2b8ee83bb066a41c3e7da799bf02985c8dbc",
+      "bytes": 722776,
+      "sha256": "68fd978f68aeea83d480cb88798950bb77f30d0f773dada04ce514569e6de485",
+      "wholeReadback": true,
+      "freshWholeReadback": true
+    },
+    {
+      "label": "CURRENT-TREE-JOIN.json",
+      "git": "9a3f99882d519951e2dc4d3e74ac1f9562f7d2a8",
+      "bytes": 605144,
+      "sha256": "70bbc886ec8d7e9ecd3c62925533f21a89f07c83e1fe8a3232d81415f7e048b8",
+      "wholeReadback": true,
+      "freshWholeReadback": true
+    },
+    {
+      "label": "COMPLETE-INVERSE.json",
+      "git": "55772baadba4bbc3fb6908ba4838af87e5fa4816",
+      "bytes": 35205,
+      "sha256": "0e7b5ea309a7bbfd07765a476ea274a8950fe781dba6e7b99398413e2c507e73",
+      "wholeReadback": true,
+      "freshWholeReadback": true
+    },
+    {
+      "label": "SOURCE.patch",
+      "git": "a50cbc6cff981fdbb27d1b2edf6eefc331c6da8d",
+      "bytes": 34780,
+      "sha256": "18d641119f255efba0da749f469a130e46dfc1375c3955c38ad524318cca98f8",
+      "wholeReadback": true,
+      "freshWholeReadback": true
+    },
+    {
+      "label": "REGENERATION-PLAN.json",
+      "git": "16f61a978aeaf6d4ddcb51c3159bc7d3969ac957",
+      "bytes": 59662,
+      "sha256": "093cacfd7ca032cb5d028d8029d2bbf3cc2b75eb6768f036f14ba155bae0251b",
+      "wholeReadback": true,
+      "freshWholeReadback": true
+    },
+    {
+      "label": "README.md",
+      "git": "322f2606bc04d0e5656545182cd7b4ee98d8d1be",
+      "bytes": 8386,
+      "sha256": "93f272820ed5498e27572620d66f3f64e2b08b5b0bc07a0d942374022525f2ba",
+      "wholeReadback": true,
+      "freshWholeReadback": true
+    },
+    {
+      "label": "SOURCE-RECEIPT.json",
+      "git": "2c39369e93a8e106cd49ad550cebc81ac0c02d59",
+      "bytes": 82705,
+      "sha256": "2be295a30c8a47937a08efaebc7c1e8ea8b80b679cbdd0962b61b0078a8ab68e",
+      "wholeReadback": true,
+      "freshWholeReadback": true
+    }
+  ],
+  "mechanism": "GitHub full blob fetch; exact complete content Git-blob SHA1, UTF-8 byte length and SHA256 compared to authored bodies. Pure JavaScript data checks only.",
+  "mechanical": {
+    "groups": 10,
+    "strictHunks": 8,
+    "wholeForward": true,
+    "wholeReverse": true,
+    "addedLines": 262,
+    "removedLines": 4
+  },
+  "sourceSemantics": {
+    "preservedCurrentManifestSources": 24,
+    "preservedCanonicalCells": 100,
+    "adoptedResultRoutes": 3,
+    "originalPythonMethodsSelected": 3,
+    "originalDonorSevenMethodAcceptance": false,
+    "originalCurrentNodeFixturePrefixExact": true
+  },
+  "requiredSeparatePublisher": "6a461028a26706e67961a235f4c4cc7678762e39",
+  "pendingConfirmedRunProposal": {
+    "candidate": "24749953e60e112e0676701bb3138c1930ba2a6d",
+    "incorporated": false,
+    "sourcePeerAndOwnershipPending": true
+  },
+  "independentPeer": {
+    "assigned": "presentation_sdk",
+    "verdict": null
+  },
+  "currentResults": {
+    "sourceInventoryWrite": "NOT_RUN",
+    "sourceInventoryCheck": "NOT_RUN",
+    "reachabilityGenerate": "NOT_RUN",
+    "reachabilityCheck": "NOT_RUN",
+    "nodeFixtures": "NOT_RUN",
+    "pythonFixtures": "NOT_RUN",
+    "nativeOrPublicHost": "NOT_RUN"
+  },
+  "originalPR70ResultsAreSeparate": true,
+  "actions": {
+    "host": 0,
+    "producer": 0,
+    "fixture": 0,
+    "compiler": 0,
+    "generatedOutputWrites": 0,
+    "trees": 0,
+    "commits": 0,
+    "refs": 0,
+    "immutableSourceAndEvidenceBlobsOnly": true
+  },
+  "selfReadback": "This author object is separately whole-read back after creation; its identity is reported by the source handoff rather than embedded recursively."
+}

@@ -1,0 +1,139 @@
+{
+  "schema": "appintents-original-projection-root-integration.v1",
+  "repository": "davidpovarsky/hanlin-ai",
+  "status": "ORIGINAL_SOURCE_PROJECTION_ACCEPTED_NATIVE_NOT_RUN",
+  "parent": {
+    "commit": "b998238509685b4f93a49596b973ed67f0cdf29b",
+    "tree": "2de9f696c1464bb66aed94336d512c06aef930f3",
+    "completeLeaves": 22969,
+    "completeDirectories": 7343
+  },
+  "product": {
+    "path": "Packages/HanlinWidgetSDK/HostResources/HanlinAppIntents.xcstrings",
+    "mode": "100644",
+    "type": "blob",
+    "sha": "fd818d66e3faa2797e1b93cf37d44aa73c2ca0d6",
+    "size": 94270,
+    "before": {
+      "sha": "0dc274f4eb4002eed5ed0642519ac70c644bf8e5",
+      "size": 71399,
+      "mode": "100644"
+    }
+  },
+  "evidence": [
+    {
+      "path": "Evidence/AppIntentsProjection-20261213/MATERIALIZATION.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "4c561f0fc42b47915ab604b715f63ecf247e0a3a",
+      "size": 5910,
+      "sha256": "cee7fe8edaed56460830d5c0ff042b60dfd205a0194e682c00107589837e83c8"
+    },
+    {
+      "path": "Evidence/AppIntentsProjection-20261213/GENERATION.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "66bd863c306b54e308fe45dfedbf6cc3e1ecc1b8",
+      "size": 113846,
+      "sha256": "63c6c745cdbfdcee22cd1e9d4136835204be97e1c7414c9f87b1f6a2de9b25a6"
+    },
+    {
+      "path": "Evidence/AppIntentsProjection-20261213/CHECK.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "13e0ae69246748c3b5e37554169b00a34e17fc01",
+      "size": 6002,
+      "sha256": "4fa44fbe384cdb69d6938321f972ca13d26e8a9939bd7061fee9863639081425"
+    },
+    {
+      "path": "Evidence/AppIntentsProjection-20261213/SOURCE-READINESS.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "d7d32415a013cd950eee009cd2c0cbea097e4734",
+      "size": 23875,
+      "sha256": "0ff13a73df5c83fdb2e77398a58192fea33c1d372329002ca91eebaa9132c00a"
+    },
+    {
+      "path": "Evidence/AppIntentsProjection-20261213/SOURCE-PEER.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "408ed69d615893427decd5dad8a30f4aa785d2a3",
+      "size": 24305,
+      "sha256": "848831b984e630a24991e817d1a9e38d7b697ab41820631668819054465eeecd"
+    },
+    {
+      "path": "Evidence/AppIntentsProjection-20261213/ACTUAL-PEER.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "314a55e7d5969f3feb5cfb31ea323d00a934dd36",
+      "size": 34339,
+      "sha256": "75dbab3982e8493ed3ebfdb4323333cf74a25a1d270a5f389c8218e7ed5bc169"
+    },
+    {
+      "path": "Evidence/AppIntentsProjection-20261213/FULL-INVERSE.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "d5ed75de25a4c1e645b501959b942cde8a7750b4",
+      "size": 28209,
+      "sha256": "dd2b23ec8029fecf0e5f4a1ea3e7aeec0445d63a3c376f51fe8dda2408343146"
+    },
+    {
+      "path": "Evidence/AppIntentsProjection-20261213/README.md",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "16bea1fda25555fdfe9c4fba8c9d248d67981b86",
+      "size": 4292,
+      "sha256": "7d5954c19474c20efb12dd7aa8b0b89461d5bbab9de9f35116dcb29d4503805f"
+    }
+  ],
+  "self": {
+    "path": "Evidence/AppIntentsProjection-20261213/ROOT-INTEGRATION.json",
+    "mode": "100644",
+    "identityBoundBy": "actual resulting Git tree; no self-referential digest"
+  },
+  "preservation": {
+    "allOtherInheritedLeaves": 22968,
+    "evidenceAdditionsIncludingSelf": 9,
+    "modifiedProductLeaves": 1,
+    "deletedLeaves": 0,
+    "fullInverse": "Restore the single product preimage and remove only these nine evidence additions; all original directory entries remain. The complete resulting tree must reconstruct 2de9f696c1464bb66aed94336d512c06aef930f3.",
+    "tableByteInverse": {
+      "status": "ROOT_ACTUAL_PROJECTION_REVIEW_PASS",
+      "before": "0dc274f4eb4002eed5ed0642519ac70c644bf8e5",
+      "after": "fd818d66e3faa2797e1b93cf37d44aa73c2ca0d6",
+      "beforeBytes": 71399,
+      "afterBytes": 94270,
+      "insertOffset": 71372,
+      "insertBytes": 22871,
+      "retainedOrderedWholeEntries": 125,
+      "orderedWholeCanonicalEntries": 159,
+      "translationUnits": 477,
+      "sourcePeer": "314a55e7d5969f3feb5cfb31ea323d00a934dd36",
+      "inverse": "d5ed75de25a4c1e645b501959b942cde8a7750b4",
+      "originalGeneratorReturncode": 0,
+      "originalCheckReturncode": 0,
+      "native": "NOT_RUN"
+    }
+  },
+  "actual": {
+    "generationReceipt": "66bd863c306b54e308fe45dfedbf6cc3e1ecc1b8",
+    "checkReceipt": "13e0ae69246748c3b5e37554169b00a34e17fc01",
+    "independentPeer": "314a55e7d5969f3feb5cfb31ea323d00a934dd36",
+    "originalCommands": 2,
+    "returncodes": [
+      0,
+      0
+    ],
+    "hostProductChange": false,
+    "sourceProjectionOnly": true,
+    "checkoutOrIndexClaim": false,
+    "swiftCompile": "NOT_RUN",
+    "nativeAcceptance": "NOT_RUN"
+  },
+  "publication": {
+    "ownedBranch": "proposal/rich-share-original-source-20261213-3be487f3",
+    "pullRequest": 71,
+    "expectedParentLease": "b998238509685b4f93a49596b973ed67f0cdf29b",
+    "force": false
+  }
+}

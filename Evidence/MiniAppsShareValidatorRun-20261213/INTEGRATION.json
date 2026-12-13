@@ -1,0 +1,209 @@
+{
+  "schema": "hanlin-original-validator-failed-run-publication.v1",
+  "publisher": {
+    "agent": "agent-d14b8a6f85cc47e1a22c53d1d47477a3",
+    "conversation": "conv-3be487f363704f81bcec61339386b15f"
+  },
+  "receiving": {
+    "commit": "979c6eefdd67157100e53a30a1a37e9e521b3d76",
+    "tree": "35a8e986c79fe551525bd9fe382304f738922c07",
+    "EvidenceTree": "139ad2160774e7d0abdfe0c7243c930e8c1a5a23"
+  },
+  "sourceChanges": 0,
+  "additiveEvidenceOnly": true,
+  "actual": {
+    "job": "job_3ea5c92dc973",
+    "startedUTC": "2026-12-13T11:12:32.260794+00:00",
+    "finishedUTC": "2026-12-13T11:12:48.303062+00:00",
+    "providerExit": 1,
+    "providerError": null,
+    "truncated": false,
+    "verdict": "FAILED_9_PASS_1_ERROR",
+    "originalCommand": [
+      "/usr/bin/python3",
+      "-B",
+      "-m",
+      "unittest",
+      "discover",
+      "-s",
+      "Scripts/SDK/tests",
+      "-p",
+      "test_system_extension_targets.py",
+      "-v"
+    ],
+    "testSeconds": 7.089,
+    "passedMethods": 9,
+    "errorMethods": 1,
+    "failedAssertions": 0,
+    "skips": 0,
+    "actualSourceCommit": "860264fc9331cd5cad4a6b785cb6c3d53f3d1dbc",
+    "actualSourceTree": "4cbd8683b8e8731693ca6e50e2a6e3f60f4f6ad0",
+    "currentSelectedInputJoin": "474c5154cf1d7859d63160848772f5a3be421024",
+    "claimScope": "Original selected811 sources and tests only; zero intersection with ten TS changes in receiving979. This additive evidence publication does not alter selected sources."
+  },
+  "custody": {
+    "all811OriginalSourceIdentitiesPreserved": true,
+    "all775DiscoveryPathsPreserved": true,
+    "all5RealSwiftToolsPreserved": true,
+    "all3ControlIdentitiesPreserved": true,
+    "births": 7,
+    "processGroups": 6,
+    "sessions": 2,
+    "emptySamplesUTC": [
+      "2026-12-13T11:20:18.036540+00:00",
+      "2026-12-13T11:20:18.290410+00:00"
+    ],
+    "ownLockFree": true,
+    "retainedAllocatedBytesBeforeReturn": 18182144,
+    "retainedNotFreed": true,
+    "independentReturn": "98f483f299ce3166985adffb646a1eb076786d8d",
+    "soleActualPeer": "e9d778bb5f8bfb10de31124cac0b39d89f771de0"
+  },
+  "failedMethod": {
+    "name": "test_shared_publication_and_camera_ui_are_gated_to_standalone_miniapps",
+    "line": 112,
+    "error": "ValueError: substring not found",
+    "reason": "Original fixture exact lookup uses old Self.isAvailableForCurrentProduct guard; receiving source uses captured product identifier and transfer-state guard. Failed outcome remains authoritative."
+  },
+  "proposedCorrection": {
+    "candidate": "c40ec3862b79c61d215af7c7f2c6a3435febc7f0",
+    "integrated": false,
+    "executed": false,
+    "scope": "One original fixture method only; all13008 outsidebytes and nine unchanged methods exact; original obligations retained, five extra static assertion sites.",
+    "peer": "1e206727dfbcfa5e2adb7985213fa4a3267bf7b7",
+    "AST": "30524994aa83c683b5d94153f314b3df19a349d7",
+    "acceptance": "NOT_RUN; no inferred product or whole-suite PASS"
+  },
+  "records": [
+    {
+      "name": "MATERIALIZATION.json",
+      "git": "2e389574ebf1f46745ae580398227ef6745ad49b",
+      "bytes": 2432073,
+      "sha256": "9e906306f8ea203debe8b8a1711cba37b5b91fcbbe0ed1d44c2d6ddcccd9c1df"
+    },
+    {
+      "name": "MATERIALIZATION-RETURN.json",
+      "git": "895b9860f6e026a6cee95b790cbdfdbda42209c5",
+      "bytes": 839664,
+      "sha256": "94ce1bb93b1f94c42b18508facbea9ac8493fad824f51e781972e79e1bb8e93c"
+    },
+    {
+      "name": "MATERIALIZATION-PEER.json",
+      "git": "2bd74d15d347022b98350dcc899c13c93ec66202",
+      "bytes": 44080,
+      "sha256": "899837d0ee7aa28a0063c3820ba679628379001d06c063ced46bea923673dc70"
+    },
+    {
+      "name": "MATERIALIZATION-TRANSFER.json",
+      "git": "9f95e62ec64b3f8236cca17f85d5cbbb06638d03",
+      "bytes": 159777,
+      "sha256": "9dfc1bb147178c002c046e8419296ce3203a2dc5bbb8f11da86c6387030c2d4c"
+    },
+    {
+      "name": "EXECUTION-TEMPLATE.py",
+      "git": "04da717bef82cb8463f5706b877b5ddaca3b4673",
+      "bytes": 24486,
+      "sha256": "13ddf7bcb0802c7e848ae11b477e3f03c51650ad404b29879222cecb50bdd46f"
+    },
+    {
+      "name": "BOUND-RUNNER.py",
+      "git": "0a0845e97a2330f230c0d4d78b08f949d93d5b36",
+      "bytes": 24527,
+      "sha256": "08ffb7f45225c56f4954fc83e61fad881d355a37b4e4fe1c0a95b156c70fca86"
+    },
+    {
+      "name": "BINDING-PEER.json",
+      "git": "7e91bcb177403405effdbc25344419a590191102",
+      "bytes": 8021,
+      "sha256": "caa98ee862ac08c28ae1c20971549c476532671f9ec2d83d0b6640947d19a58b"
+    },
+    {
+      "name": "BINDING-ROOT.json",
+      "git": "75f6707540108279a15e15897d8a8a9e17cd1836",
+      "bytes": 279,
+      "sha256": "628c9dd18de0e6347a04c0ca279a9710bda087f34c6d6b94b8d0641cc18c981f"
+    },
+    {
+      "name": "BOUND-AST-PHYSICAL.json",
+      "git": "06b4ba784f235642c130edb70639fa3f5d18f68d",
+      "bytes": 1241,
+      "sha256": "34b9fda2a93a4cd89ff99df8a8f46aa1f15b60264d257d5874d15ae40f7dd997"
+    },
+    {
+      "name": "EXECUTION-INVOCATION.json",
+      "git": "39914b900c044bb219cf51ac5f23818fade40260",
+      "bytes": 4721,
+      "sha256": "a3e67140f91f1de29620c6cc7b9d4a6dda7b5c020c46bce14b7f0919d5350c42"
+    },
+    {
+      "name": "ACTUAL.json",
+      "git": "4209b05fbcda79499ec6f15f76a997c0799d398e",
+      "bytes": 809018,
+      "sha256": "3f1396a64702f4b06e1399895e96fd24b7cf4ada5f5967643f8990fd39b54d0f"
+    },
+    {
+      "name": "ORIGINAL-UNITTEST.log",
+      "git": "912f86543293cd1dbf5e52bdcd069a204596088c",
+      "bytes": 2833,
+      "sha256": "a735bc3cc2f121e55611306b4f5c2b01af287bfa9d08dc17b3e89afe98f34446"
+    },
+    {
+      "name": "PROVIDER.json",
+      "git": "05cde97959112d8fb7cb16247e36ef42453675f9",
+      "bytes": 1745,
+      "sha256": "5f175538556e4dee63250d0cb38e007eb6e7d9c7538cf386c7372332d5ad7882"
+    },
+    {
+      "name": "ORACLE.json",
+      "git": "190b49e554e67edca929ac0b28a9fed1a871d5a4",
+      "bytes": 9430,
+      "sha256": "c09af0ba7c8fb4075d71642e9f8d5ff61b00841d6b7a056f80d29d0f964e65cb"
+    },
+    {
+      "name": "LOG-PEER.json",
+      "git": "cd636240172d3a772650c8e33761da425c95fbe9",
+      "bytes": 11183,
+      "sha256": "f085c0f4a44c65195b62667fe8982c8d98253d50adae174b3ae23de1b7f46e85"
+    },
+    {
+      "name": "INDEPENDENT-RETURN.json",
+      "git": "98f483f299ce3166985adffb646a1eb076786d8d",
+      "bytes": 430289,
+      "sha256": "ce8f92a9c299dca3d57efafc1376ada9a343120804bad5d4f20b8f9347d17f82"
+    },
+    {
+      "name": "RETURN-SUMMARY.json",
+      "git": "101a4f84432dec21c65b165af17f6bf99130c0ed",
+      "bytes": 2391,
+      "sha256": "e4dce55a29cb1929d4f168344ef8fd8c99ce597683c60bdb47247b7db18e7e94"
+    },
+    {
+      "name": "ACTUAL-TRANSFER.json",
+      "git": "5ee40146038405eb5dda0d6b7c40300b613c7198",
+      "bytes": 56578,
+      "sha256": "bb3f369a8c13e120ca61093ba89ec517197b07928aa37bc1f6630c0c121a1f96"
+    },
+    {
+      "name": "ACTUAL-PEER.json",
+      "git": "e9d778bb5f8bfb10de31124cac0b39d89f771de0",
+      "bytes": 29901,
+      "sha256": "de43dc6fab86c2d1d6d9b90ce620488e2835064aad88a4a4273b0aedd07d0cf7"
+    },
+    {
+      "name": "CURRENT-979-SELECTED-JOIN.json",
+      "git": "474c5154cf1d7859d63160848772f5a3be421024",
+      "bytes": 1678,
+      "sha256": "238673a5d9f09c45caed25b9d6f7dde7bc1ebdec373a5c8430e96b634f81a7ff"
+    }
+  ],
+  "rawPreservation": "Original receipt/log bodies are copied byte-for-byte, including terminal newlines and nanosecond fields. Authority records are not JSON-reserialized.",
+  "excludedClaims": [
+    "native Apple compile",
+    "AppIntentsTesting",
+    "actual system Share or Snippet",
+    "physical iPhone or iPad",
+    "notification physical acceptance",
+    "sign/archive/export/Apple validation/TestFlight",
+    "complete SDK acceptance"
+  ]
+}

@@ -1,0 +1,553 @@
+{
+  "schema": "hanlin.share.original-localization-additions.independent-peer.v1",
+  "repository": "davidpovarsky/hanlin-ai",
+  "reviewer": "/root/miniapps_share",
+  "author": "/root/presentation_sdk",
+  "verdict": "CLEAR_SOURCE_ONLY_NOT_INTEGRATED",
+  "scope": "Sole independent review of the two-resource packet da2b/d787. No operative correction required.",
+  "independence": {
+    "reviewed": "P's two catalog insertions and associated source/table/bundle/provenance joins.",
+    "disclosed": "Reviewer authored the separate lower Share caller/source-reuse proposal. Its semantics are not independently re-reviewed here; only exact caller-key/table declarations are joined. No self-review verdict is granted to that 28-path proposal.",
+    "separateFivePathPeer": "6229780290609200a9c9c10381232ee3ffcc110d"
+  },
+  "base": {
+    "commit": "e46f792c95dd76c03a966c54d1fa1b260ccc0b1f",
+    "tree": "7a2dffaefc515be1a75c62b66ddc1f271cdc754c",
+    "soleParent": "59f98710355a5c1cb395f5f1c7cdb0c2be6e97bd"
+  },
+  "donor": {
+    "commit": "48f747530cf03290b1a72fce9a4b0ecbbb940050",
+    "completeCatalogs": [
+      {
+        "path": "Packages/HanlinPresentationSDK/Sources/HanlinLocalization/Resources/RichDocumentLocalizable.xcstrings",
+        "bytes": 5035,
+        "sha256": "059a523216b6275b173cf0d350905bed14d04ec7a2a05b6e85025ab2efb9af5a",
+        "gitBlob": "b33612fd6ef59ec3abbdb03325273907d5492009",
+        "completeBodyRead": true
+      },
+      {
+        "path": "Packages/HanlinPresentationSDK/Sources/HanlinLocalization/Resources/Localizable.xcstrings",
+        "bytes": 763468,
+        "sha256": "6db891d811b5ae11d43d8db4cdaf6905380d1995cc6ddc75807003bec6fd0aaf",
+        "gitBlob": "56d0735a5dfbb78de140a9e729b88f7a633663cd",
+        "completeBodyRead": true
+      }
+    ]
+  },
+  "packet": {
+    "sourceReceipt": {
+      "role": "receipt",
+      "git": "da2b1b0e96cdbd605b617967ee62434389e08939",
+      "bytes": 24046,
+      "sha256": "03feae04bc776bbc3da5b80fc2bcc966feefde8fac59dadfbcf6b953245ad86c",
+      "fullIndependentReadback": true
+    },
+    "authorReadback": {
+      "role": "author",
+      "git": "d787010c272f500873f5a66553a3ba259de8a497",
+      "bytes": 3259,
+      "sha256": "8375f7293c0755d299af6c14c36ddf7ce26ac8106d83426fc80966ff8d5154a2",
+      "fullIndependentReadback": true
+    },
+    "members": [
+      {
+        "role": "body:rich-after-donor",
+        "git": "b33612fd6ef59ec3abbdb03325273907d5492009",
+        "bytes": 5035,
+        "sha256": "059a523216b6275b173cf0d350905bed14d04ec7a2a05b6e85025ab2efb9af5a",
+        "fullIndependentReadback": true
+      },
+      {
+        "role": "body:local-after",
+        "git": "93790f77fec58b55dc38edd2f2cd3624004f95c1",
+        "bytes": 777945,
+        "sha256": "c657a028a793e6d29553e680cffe564b9ac8e08aac0f5901687b40f0fd4c49dd",
+        "fullIndependentReadback": true
+      },
+      {
+        "role": "inverse",
+        "git": "f9535828c4394157f1d0853c423b8c08088dfc74",
+        "bytes": 12942,
+        "sha256": "645746de575198084ad938ed7b5efe395c273244179be5ac34d1a436ad17c2ef",
+        "fullIndependentReadback": true
+      },
+      {
+        "role": "patch",
+        "git": "b97a6a561aaf04dbb224bef0c4d38e9ec44b2bfe",
+        "bytes": 3521,
+        "sha256": "15a421c8abf37073e954906a8b5b525b915b5383d19d22ffc4f73163489f1fbb",
+        "fullIndependentReadback": true
+      },
+      {
+        "role": "readme",
+        "git": "0543c60df150f218b893e4be4c49e37c999b0839",
+        "bytes": 5301,
+        "sha256": "7d67605e4daba78b19217754b1c0f7d00f58a2c33a068fc88b1eafe0fb345316",
+        "fullIndependentReadback": true
+      },
+      {
+        "role": "receipt",
+        "git": "da2b1b0e96cdbd605b617967ee62434389e08939",
+        "bytes": 24046,
+        "sha256": "03feae04bc776bbc3da5b80fc2bcc966feefde8fac59dadfbcf6b953245ad86c",
+        "fullIndependentReadback": true
+      },
+      {
+        "role": "author",
+        "git": "d787010c272f500873f5a66553a3ba259de8a497",
+        "bytes": 3259,
+        "sha256": "8375f7293c0755d299af6c14c36ddf7ce26ac8106d83426fc80966ff8d5154a2",
+        "fullIndependentReadback": true
+      }
+    ],
+    "objects": 7,
+    "bytes": 832049,
+    "receiptAndAuthorMembershipExact": true
+  },
+  "catalogChecks": [
+    {
+      "path": "Packages/HanlinPresentationSDK/Sources/HanlinLocalization/Resources/RichDocumentLocalizable.xcstrings",
+      "before": {
+        "git": "b66dbc399519781ba7d2a11e1fa255fe5caab9c9",
+        "bytes": 3948,
+        "sha256": "ee960e8f1045bb7c03e0155f12fe59916416c4935725244dadda77b01e3dd898"
+      },
+      "after": {
+        "git": "b33612fd6ef59ec3abbdb03325273907d5492009",
+        "bytes": 5035,
+        "sha256": "059a523216b6275b173cf0d350905bed14d04ec7a2a05b6e85025ab2efb9af5a"
+      },
+      "donor": {
+        "git": "b33612fd6ef59ec3abbdb03325273907d5492009",
+        "bytes": 5035,
+        "sha256": "059a523216b6275b173cf0d350905bed14d04ec7a2a05b6e85025ab2efb9af5a"
+      },
+      "counts": {
+        "before": 7,
+        "after": 9,
+        "added": 2
+      },
+      "oldEntriesAllRawExact": true,
+      "orderExact": true,
+      "allNestedDuplicateKeys": 0,
+      "retainedOrderedRawSequenceSha256": "d94a2c76c38a94914bad9cc0910a68c6fd943c17b9dd75337d48a5fcc7bb1172",
+      "topLevelMetadata": [
+        {
+          "key": "sourceLanguage",
+          "raw": "  \"sourceLanguage\": \"en\""
+        },
+        {
+          "key": "version",
+          "raw": "  \"version\": \"1.0\""
+        }
+      ],
+      "addedEntries": [
+        {
+          "key": "Check the highlighted form fields and try again.",
+          "donorOffsetUTF8": 3923,
+          "identity": {
+            "bytes": 504,
+            "sha256": "82ce784482d5617a9a885524280f1c463c4f1705eb1a93038320874a80c81f4c",
+            "gitBlob": "09390bfa0a28c41653e94d31b6d288e776d99711"
+          },
+          "values": {
+            "extractionState": "manual",
+            "localizations": {
+              "en": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "Check the highlighted form fields and try again."
+                }
+              },
+              "he": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "יש לתקן את השדות המסומנים בטופס ולנסות שוב."
+                }
+              }
+            }
+          }
+        },
+        {
+          "key": "Form validation is unavailable for this content. Your edits have been kept.",
+          "donorOffsetUTF8": 4429,
+          "identity": {
+            "bytes": 579,
+            "sha256": "4899b8d8372fc1f4b2bd1078d9f5eee3a98f760f4a0bd542f7ddec70392de130",
+            "gitBlob": "0efc61c18fda93d30287b9f453dca1f9eeedbf42"
+          },
+          "values": {
+            "extractionState": "manual",
+            "localizations": {
+              "en": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "Form validation is unavailable for this content. Your edits have been kept."
+                }
+              },
+              "he": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "לא ניתן לבדוק את הטופס בתוכן הזה. העריכות נשמרו בטיוטה."
+                }
+              }
+            }
+          }
+        }
+      ],
+      "wholeForwardReverseExact": true,
+      "strictPatch": {
+        "hunks": 1,
+        "forwardExact": true,
+        "reverseExact": true
+      },
+      "insertionBytes": 1087
+    },
+    {
+      "path": "Packages/HanlinPresentationSDK/Sources/HanlinLocalization/Resources/Localizable.xcstrings",
+      "before": {
+        "git": "a52f7987f39fb43c47378d1ec7d20c00a71179ce",
+        "bytes": 776870,
+        "sha256": "0f9301988cf56ee905c7cbe26829dcaf0f396b9cc69241b067ed4c65cd8aa271"
+      },
+      "after": {
+        "git": "93790f77fec58b55dc38edd2f2cd3624004f95c1",
+        "bytes": 777945,
+        "sha256": "c657a028a793e6d29553e680cffe564b9ac8e08aac0f5901687b40f0fd4c49dd"
+      },
+      "donor": {
+        "git": "56d0735a5dfbb78de140a9e729b88f7a633663cd",
+        "bytes": 763468,
+        "sha256": "6db891d811b5ae11d43d8db4cdaf6905380d1995cc6ddc75807003bec6fd0aaf"
+      },
+      "counts": {
+        "before": 1502,
+        "after": 1504,
+        "added": 2
+      },
+      "oldEntriesAllRawExact": true,
+      "orderExact": true,
+      "allNestedDuplicateKeys": 0,
+      "retainedOrderedRawSequenceSha256": "2d0c92796a9c291d44a99edbc1cc2182cef21817b1dd3777b2b2bf053643fb0e",
+      "topLevelMetadata": [
+        {
+          "key": "sourceLanguage",
+          "raw": "  \"sourceLanguage\": \"zh-Hans\""
+        },
+        {
+          "key": "version",
+          "raw": "  \"version\": \"1.0\""
+        }
+      ],
+      "addedEntries": [
+        {
+          "key": "Waiting for a MiniApp result…",
+          "donorOffsetUTF8": 743904,
+          "identity": {
+            "bytes": 560,
+            "sha256": "ad84a29aa16004ad4635da6aeaee7dc7402b3912c6c965354633a6a2bd143e56",
+            "gitBlob": "bca4f2e105ddbf99a5eafa18e812374bc6deeafc"
+          },
+          "values": {
+            "localizations": {
+              "en": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "Waiting for a MiniApp result…"
+                }
+              },
+              "he": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "ממתינים לתוצאה מה־MiniApp…"
+                }
+              },
+              "zh-Hans": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "正在等待 MiniApp 结果…"
+                }
+              }
+            }
+          }
+        },
+        {
+          "key": "MiniApp",
+          "donorOffsetUTF8": 752661,
+          "identity": {
+            "bytes": 511,
+            "sha256": "3ca0f0f3b1842c890147fe10f6ea55fa9b95648312bb76e3010fd9d6e870c355",
+            "gitBlob": "af23598472e6e2e1ed03109f5059ab2ab38b23c2"
+          },
+          "values": {
+            "extractionState": "manual",
+            "localizations": {
+              "en": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "MiniApp"
+                }
+              },
+              "he": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "מיני־אפליקציה"
+                }
+              },
+              "zh-Hans": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "迷你应用"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "wholeForwardReverseExact": true,
+      "strictPatch": {
+        "hunks": 1,
+        "forwardExact": true,
+        "reverseExact": true
+      },
+      "insertionBytes": 1075
+    }
+  ],
+  "originalSequenceChecks": [
+    {
+      "path": "Packages/HanlinPresentationSDK/Sources/HanlinLocalization/Resources/RichDocumentLocalizable.xcstrings",
+      "count": 7,
+      "serialization": "JSON.stringify(rows.map(({key,raw}) => ({key,raw}))), no trailing LF; UTF-8",
+      "sha256": "2c3408f31732d98954254b54227c4ededf2bfc00b543d2efba422aff305a80e1",
+      "beforeAfterExact": true
+    },
+    {
+      "path": "Packages/HanlinPresentationSDK/Sources/HanlinLocalization/Resources/Localizable.xcstrings",
+      "count": 1502,
+      "serialization": "JSON.stringify(rows.map(({key,raw}) => ({key,raw}))), no trailing LF; UTF-8",
+      "sha256": "6eb416e57d47b16237fe7360f8369ad17c5e865eed7f6cea99f6154a5bac555c",
+      "beforeAfterExact": true
+    }
+  ],
+  "sourceMembership": {
+    "commitAndTree": "The fixed receiving commit and sole parent were independently fetched in immediately preceding 622978 review; complete scoped trees were rehashed again for this packet. No mutable branch claim is inferred.",
+    "trees": [
+      {
+        "path": "",
+        "sha": "7a2dffaefc515be1a75c62b66ddc1f271cdc754c",
+        "computed": "7a2dffaefc515be1a75c62b66ddc1f271cdc754c",
+        "entries": 53,
+        "truncated": false
+      },
+      {
+        "path": "Packages",
+        "sha": "2d10ea8cd8cd0877b24bdb986e7cc5c56b1d5f27",
+        "computed": "2d10ea8cd8cd0877b24bdb986e7cc5c56b1d5f27",
+        "entries": 25,
+        "truncated": false
+      },
+      {
+        "path": "Packages/HanlinPresentationSDK",
+        "sha": "74af8361e031439b47987baa522193665ee50766",
+        "computed": "74af8361e031439b47987baa522193665ee50766",
+        "entries": 4,
+        "truncated": false
+      },
+      {
+        "path": "Packages/HanlinPresentationSDK/Sources",
+        "sha": "ad6a1beb9a09fb35e530104a16cb13aa903a396a",
+        "computed": "ad6a1beb9a09fb35e530104a16cb13aa903a396a",
+        "entries": 12,
+        "truncated": false
+      },
+      {
+        "path": "Packages/HanlinPresentationSDK/Sources/HanlinLocalization",
+        "sha": "f25ce72393cc7d6c1f6dbb87d7bfe723f3cfec72",
+        "computed": "f25ce72393cc7d6c1f6dbb87d7bfe723f3cfec72",
+        "entries": 9,
+        "truncated": false
+      },
+      {
+        "path": "Packages/HanlinPresentationSDK/Sources/HanlinLocalization/Resources",
+        "sha": "62e9cd9d2ba2d5a8bba8b969fe5906309406f6f9",
+        "computed": "62e9cd9d2ba2d5a8bba8b969fe5906309406f6f9",
+        "entries": 70,
+        "truncated": false
+      }
+    ],
+    "leaves": [
+      {
+        "path": "Packages/HanlinPresentationSDK/Sources/HanlinLocalization/Resources/RichDocumentLocalizable.xcstrings",
+        "mode": "100644",
+        "git": "b66dbc399519781ba7d2a11e1fa255fe5caab9c9",
+        "bytes": 3948
+      },
+      {
+        "path": "Packages/HanlinPresentationSDK/Sources/HanlinLocalization/Resources/Localizable.xcstrings",
+        "mode": "100644",
+        "git": "a52f7987f39fb43c47378d1ec7d20c00a71179ce",
+        "bytes": 776870
+      },
+      {
+        "path": "Packages/HanlinPresentationSDK/Sources/HanlinLocalization/HanlinLocalization.swift",
+        "mode": "100644",
+        "git": "42cd9a756ffafa173c74f54e131b670428d12e19",
+        "bytes": 829
+      },
+      {
+        "path": "Packages/HanlinPresentationSDK/Package.swift",
+        "mode": "100644",
+        "git": "c0e7dd3ccb68102040d047e736f75819bb253407",
+        "bytes": 6639
+      },
+      {
+        "path": "Package.swift",
+        "mode": "100644",
+        "git": "d1ef4fa493225e50202b9cc230ecda236214d6c8",
+        "bytes": 103904
+      }
+    ],
+    "donorFileMembership": [
+      {
+        "path": "Packages/HanlinPresentationSDK/Sources/HanlinLocalization/Resources/RichDocumentLocalizable.xcstrings",
+        "commit": "48f747530cf03290b1a72fce9a4b0ecbbb940050",
+        "git": "b33612fd6ef59ec3abbdb03325273907d5492009",
+        "bytes": 5035,
+        "sha256": "059a523216b6275b173cf0d350905bed14d04ec7a2a05b6e85025ab2efb9af5a",
+        "fullFileReadAndComputedGitExact": true
+      },
+      {
+        "path": "Packages/HanlinPresentationSDK/Sources/HanlinLocalization/Resources/Localizable.xcstrings",
+        "commit": "48f747530cf03290b1a72fce9a4b0ecbbb940050",
+        "git": "56d0735a5dfbb78de140a9e729b88f7a633663cd",
+        "bytes": 763468,
+        "sha256": "6db891d811b5ae11d43d8db4cdaf6905380d1995cc6ddc75807003bec6fd0aaf",
+        "fullFileReadAndComputedGitExact": true
+      }
+    ]
+  },
+  "callerAndBundle": {
+    "callers": [
+      {
+        "key": "Check the highlighted form fields and try again.",
+        "resource": "Packages/HanlinPresentationSDK/Sources/HanlinLocalization/Resources/RichDocumentLocalizable.xcstrings",
+        "table": "RichDocumentLocalizable",
+        "callerPath": "Packages/HanlinPresentationSDK/Sources/HanlinRichUI/OpenUICommitScope.swift",
+        "callerIdentity": {
+          "bytes": 13824,
+          "sha256": "53c3be52f5de0e1d26fa37e720968a9347f348780fad02b4c52b4831543fc3a7",
+          "gitBlob": "17754de0fb00194f7a9bb0aa9c8f3d81184dc64c"
+        },
+        "exactSourceLine": "        case .formValidationFailed: String(localized: HanlinLocalization.resource(\"Check the highlighted form fields and try again.\", table: \"RichDocumentLocalizable\"))",
+        "scope": "five-path source proposal; not current receiver adoption",
+        "completeBodyIndependentlyJoined": true
+      },
+      {
+        "key": "Form validation is unavailable for this content. Your edits have been kept.",
+        "resource": "Packages/HanlinPresentationSDK/Sources/HanlinLocalization/Resources/RichDocumentLocalizable.xcstrings",
+        "table": "RichDocumentLocalizable",
+        "callerPath": "Packages/HanlinPresentationSDK/Sources/HanlinRichUI/OpenUICommitScope.swift",
+        "callerIdentity": {
+          "bytes": 13824,
+          "sha256": "53c3be52f5de0e1d26fa37e720968a9347f348780fad02b4c52b4831543fc3a7",
+          "gitBlob": "17754de0fb00194f7a9bb0aa9c8f3d81184dc64c"
+        },
+        "exactSourceLine": "        case .formValidationUnavailable: String(localized: HanlinLocalization.resource(\"Form validation is unavailable for this content. Your edits have been kept.\", table: \"RichDocumentLocalizable\"))",
+        "scope": "five-path source proposal; not current receiver adoption",
+        "completeBodyIndependentlyJoined": true
+      },
+      {
+        "key": "Waiting for a MiniApp result…",
+        "resource": "Packages/HanlinPresentationSDK/Sources/HanlinLocalization/Resources/Localizable.xcstrings",
+        "table": "Localizable (default)",
+        "callerPath": "Packages/HanlinAppExtensionsSDK/Sources/HanlinMiniAppShareUI/HanlinMiniAppShareViewController.swift",
+        "callerIdentity": {
+          "bytes": 10334,
+          "sha256": "29436a297e5ff84914ecf02783b4f51e1007f485285cdce3bd712b33566796ba",
+          "gitBlob": "de877baa299240b2cb3511f2968ff813af2a7491"
+        },
+        "exactSourceLine": "                        Text(String(localized: \"Waiting for a MiniApp result…\", bundle: HanlinLocalization.bundle))",
+        "scope": "original Share28 caller proposal; not current receiver adoption",
+        "completeBodyIndependentlyJoined": true
+      },
+      {
+        "key": "MiniApp",
+        "resource": "Packages/HanlinPresentationSDK/Sources/HanlinLocalization/Resources/Localizable.xcstrings",
+        "table": "Localizable (default)",
+        "callerPath": "Packages/HanlinAppExtensionsSDK/Sources/HanlinMiniAppShareUI/HanlinMiniAppShareViewController.swift",
+        "callerIdentity": {
+          "bytes": 10334,
+          "sha256": "29436a297e5ff84914ecf02783b4f51e1007f485285cdce3bd712b33566796ba",
+          "gitBlob": "de877baa299240b2cb3511f2968ff813af2a7491"
+        },
+        "exactSourceLine": "            .navigationTitle(String(localized: \"MiniApp\", bundle: HanlinLocalization.bundle))",
+        "scope": "original Share28 caller proposal; not current receiver adoption",
+        "completeBodyIndependentlyJoined": true
+      }
+    ],
+    "helper": {
+      "path": "Packages/HanlinPresentationSDK/Sources/HanlinLocalization/HanlinLocalization.swift",
+      "bytes": 829,
+      "sha256": "2112f0888e23a46d23b37371c14ee24ef91cf57ab412b1011aaaa64e1cb0541e",
+      "gitBlob": "42cd9a756ffafa173c74f54e131b670428d12e19",
+      "completeBodyRead": true,
+      "body": "import Foundation\n\n/// The original Hanlin translation tables and shared visual resources have one owner.\n/// A host's bundle and localization tables never shadow the SDK's original labels.\npublic enum HanlinLocalization {\n    public static var bundle: Bundle { .module }\n\n    #if canImport(Darwin)\n    /// Creates an original Hanlin title before deferred localization. Keep\n    /// interpolation, the caller's table and locale in the resource itself.\n    public static func resource(\n        _ keyAndValue: String.LocalizationValue,\n        table: String? = nil,\n        locale: Locale = .current,\n        comment: StaticString? = nil\n    ) -> LocalizedStringResource {\n        LocalizedStringResource(keyAndValue, table: table, locale: locale,\n            bundle: .atURL(bundle.bundleURL), comment: comment)\n    }\n    #endif\n}\n"
+    },
+    "canonicalManifest": {
+      "path": "Packages/HanlinPresentationSDK/Package.swift",
+      "bytes": 6639,
+      "sha256": "0642766cf6135ed0a6f5026709bac414b085f91fd7a9a319ba5401c999956f8c",
+      "gitBlob": "c0e7dd3ccb68102040d047e736f75819bb253407",
+      "completeBodyRead": true,
+      "exactTargetLine": "        .target(name: \"HanlinLocalization\", resources: [.process(\"Resources\")]),"
+    },
+    "rootManifest": {
+      "path": "Package.swift",
+      "bytes": 103904,
+      "sha256": "6c19a4216e9dc38fe3aa6038dc4d29b88b84f9e2938daa1f0aec2788350e69b1",
+      "gitBlob": "d1ef4fa493225e50202b9cc230ecda236214d6c8",
+      "completeBodyRead": true,
+      "exactTargetBlock": "        .target(\n            name: \"HanlinLocalization\",\n            path: \"Packages/HanlinPresentationSDK/Sources/HanlinLocalization\",\n            resources: [.process(\"Resources\")]\n        ),"
+    },
+    "independentCompleteBodiesJoined": true,
+    "interpretation": "HanlinLocalization.bundle is .module. Its resource helper forwards the exact supplied table and locale with the module bundle URL; form errors explicitly select RichDocumentLocalizable. The original Share caller explicitly supplies this bundle without another table, selecting the default Localizable table. Both current manifests process the same resource directory."
+  },
+  "decisions": [
+    "All 1,509 original entries retain their complete raw spans and relative order, with zero duplicate keys in every parsed object. Both sourceLanguage and version properties retain exact raw text.",
+    "The exact four additions are copied from full donor catalogs: two form error entries in RichDocumentLocalizable (English/Hebrew), and Waiting for a MiniApp result… plus MiniApp in Localizable (English/Hebrew/Simplified Chinese). No new translation, normalization or state is invented.",
+    "The Waiting entry retains the donor's absent extractionState. The other three entries retain extractionState manual. Every copied stringUnit preserves its original translated state and punctuation.",
+    "Both complete insertion inverses and both strict patch hunks reproduce the full before/after catalogs exactly. Added size is 2,162 UTF-8 bytes: 1,087 plus 1,075.",
+    "The RichDocument postimage equals the complete donor because all seven receiver entries already match. The Localizable postimage retains the full current catalog and copies only the two missing original entries; it does not substitute the older whole donor catalog.",
+    "Source call sites resolve form errors through the RichDocumentLocalizable table and Share waiting/title through the default Localizable table, all from HanlinLocalization.bundle (.module). Both current manifests process that same Resources directory.",
+    "The five frozen production postimages and the sixth current commit-test conformer remain outside this resource packet."
+  ],
+  "crossPacketDocumentationCorrection": {
+    "affectedReadme": "aa6e5aef52205d7f1b30b15389640713e5e7bf73",
+    "affectedScope": "Separate frozen 28-path source proposal, not this localization author packet",
+    "oldLabel": "current 1,498-key catalog",
+    "actualReceivingCatalog": {
+      "git": "a52f7987f39fb43c47378d1ec7d20c00a71179ce",
+      "entries": 1502
+    },
+    "correctResourceCombinedCount": 1509,
+    "consequence": "This corrects only a numeric prose label. The 28-path overlay excludes the exact a52 catalog; its source identities and preservation are unaffected. No frozen source or receipt was overwritten."
+  },
+  "limits": {
+    "sourceAndDataOnly": true,
+    "suppliedSourceExecution": 0,
+    "resourceCompiler": "NOT_RUN",
+    "localizationLookup": "NOT_RUN",
+    "unitTests": "NOT_RUN",
+    "nativeUI": "NOT_RUN",
+    "generator": "NOT_RUN",
+    "hostCalls": 0,
+    "treeCommitRefWrites": 0,
+    "currentBranchAdoption": "NOT_OBSERVED",
+    "graphComposition": "ROOT_OWNED_PENDING",
+    "sixthTestConformer": "UNCHANGED_EXTERNAL_PREREQUISITE",
+    "actualGeneratedBundle": null,
+    "actualLocaleRendering": null
+  },
+  "remainingGate": "Root's exact source/graph/resource composition and fresh integration review, followed by original resource compilation and qualified platform/UI acceptance. Source clearance does not establish rendered localization or test passage.",
+  "errors": []
+}

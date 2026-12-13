@@ -1,0 +1,365 @@
+{
+  "schema": "hanlin-appintents-original-two-execution-inputs.v1",
+  "status": "SOURCE_ONLY_INERT_PHYSICAL_BINDINGS_ORIGINAL_GIT_SWIFT_TWO_NOT_RUN",
+  "repository": "davidpovarsky/hanlin-ai",
+  "root": "/mnt/development/projects/worktrees/hanlin-appintents-install-two-uid999-3be487f3-01",
+  "sourceBasis": {
+    "baseCommit": "860264fc9331cd5cad4a6b785cb6c3d53f3d1dbc",
+    "baseTree": "4cbd8683b8e8731693ca6e50e2a6e3f60f4f6ad0",
+    "sourceOnlyTree": "eeafc8459b7d59d3b2490b29cd7ce6b11fb39948",
+    "integratedCandidateCommit": null,
+    "overlays": [
+      {
+        "path": "Scripts/SDK/install.py",
+        "mode": "100644",
+        "preimage": {
+          "git": "57da54ad1bf5fbb3e61d50279861a0f3c290b872",
+          "bytes": 28012,
+          "sha256": "5af797117070e63f31e8e7bca8b451d2f7e0f902e0775b31d160060cd5125301"
+        },
+        "postimage": {
+          "git": "591fc538e3718f4d13a7976aee41b5e5f20c2b44",
+          "bytes": 28245,
+          "sha256": "3b9a0fb22b96842b15a41e1dfae0caf1a3d3e6a944ce725112cf574945b8e6c7"
+        }
+      },
+      {
+        "path": "Scripts/SDK/tests/test_app_intents_install.py",
+        "mode": "100644",
+        "preimage": {
+          "git": "640476d0e8d5946ce1ea2ec3f10a0bd65855a08b",
+          "bytes": 6824,
+          "sha256": "f1c9903bd3cb3786102c884c4651ee6d5a14840e6c41b04b4874feeb3b8b2ffc"
+        },
+        "postimage": {
+          "git": "f768d453f4260ea36d813ab8ea3ff425549fc6e0",
+          "bytes": 7715,
+          "sha256": "46a602cc2dbac4bcb9a8d4fe0c265c3472f0024a518884dd8b30d60ef9c6bf8b"
+        }
+      }
+    ],
+    "sourceReceipt": "7124eb84ea16c9d541a104aace8973e20febd124",
+    "sourceAuthor": "6f229c2265003f66af6a9505b028d999ba5d7d6e",
+    "sourcePeer": "378be7ba9ad33ea12b502cdb0e832fa9a23459a7",
+    "originalSevenFileClosure": "49fbf8133e7e475d1fc452ec065e98488c5fa428",
+    "currentPathProof": "360849a00235e69761464c3b7fab101311caa4ed",
+    "interpretation": "Exact actual860 source plus the two independently reviewed immutable candidate blobs. No claim that unmodified860 already contains those two postimages; no source-only tree object or receiving ref is created."
+  },
+  "sourceFiles": [
+    {
+      "path": "AI_HLY/AI_HLY.swift",
+      "gitMode": "100644",
+      "git": "60534af2366820d04daed2da519f5817274a570d",
+      "bytes": 2548,
+      "sha256": "322b51aeded35c63b248a8e981eb18a47d66dff4c6ddc65ff1a8519f18866365",
+      "overlay": false
+    },
+    {
+      "path": "AI_HLY/Downstream/SystemIntegrations/ChavrusaSystemIntegrations.swift",
+      "gitMode": "100644",
+      "git": "65456fe83ed004674507fda5387635e9cdd264d9",
+      "bytes": 5565,
+      "sha256": "814e75f97254f27e0b1d0b5f16d39e8a09a5b642dbd83b5fbbe6ff8978e995f0",
+      "overlay": false
+    },
+    {
+      "path": "Scripts/SDK/generate_app_intents_resources.py",
+      "gitMode": "100644",
+      "git": "3ee32a5a6f2fea36fe310db8f439da0916ea29fa",
+      "bytes": 10559,
+      "sha256": "ce9286ea625ccc654396d697a847cca76adedaee2024170f583faedaa80a31c6",
+      "overlay": false
+    },
+    {
+      "path": "Scripts/SDK/install.py",
+      "gitMode": "100644",
+      "git": "591fc538e3718f4d13a7976aee41b5e5f20c2b44",
+      "bytes": 28245,
+      "sha256": "3b9a0fb22b96842b15a41e1dfae0caf1a3d3e6a944ce725112cf574945b8e6c7",
+      "overlay": true
+    },
+    {
+      "path": "Scripts/SDK/native_artifacts.py",
+      "gitMode": "100644",
+      "git": "1452ae391816d1b35fe20818816bf3df87889cb6",
+      "bytes": 57346,
+      "sha256": "08b6e367c2deb42c460656c478af66283e375b18b9fd6d50a44a027e239c3fb2",
+      "overlay": false
+    },
+    {
+      "path": "Scripts/SDK/tests/test_app_intents_install.py",
+      "gitMode": "100644",
+      "git": "f768d453f4260ea36d813ab8ea3ff425549fc6e0",
+      "bytes": 7715,
+      "sha256": "46a602cc2dbac4bcb9a8d4fe0c265c3472f0024a518884dd8b30d60ef9c6bf8b",
+      "overlay": true
+    },
+    {
+      "path": "Scripts/SDK/tests/test_install.py",
+      "gitMode": "100644",
+      "git": "0ed534a534762aa3e216d42d69dd50b3b5f5ada6",
+      "bytes": 22628,
+      "sha256": "53a5880957da16c41ed37129aa3661c6b0cd1ddd3d12e5986e740a380f3a0cc1",
+      "overlay": false
+    }
+  ],
+  "sourceDirectories": [
+    "",
+    "AI_HLY",
+    "AI_HLY/Downstream",
+    "AI_HLY/Downstream/SystemIntegrations",
+    "Scripts",
+    "Scripts/SDK",
+    "Scripts/SDK/tests"
+  ],
+  "totals": {
+    "sourceFiles": 7,
+    "sourceDirectoriesIncludingRoot": 7,
+    "nonrootMembershipEntries": 13,
+    "logicalBytes": 134606,
+    "uniqueSourceBlobs": 7
+  },
+  "gitDelivery": {
+    "path": "/usr/bin/gh",
+    "resolved": "/usr/bin/gh",
+    "bytes": 41373856,
+    "sha256": "8b9e0e460b7373a42296b83d2683b12af7f2c6e0c7007d01252fc066acbf83cb",
+    "actualIdentityReceipt": "aac822f2ddd9e44c04518d931a7f06a8ad453b45",
+    "argvTemplate": [
+      "/usr/bin/gh",
+      "api",
+      "repos/davidpovarsky/hanlin-ai/git/blobs/<exact-git>"
+    ],
+    "encoding": "GitHub base64, strict whole-body Git/SHA256/bytes verification",
+    "authorization": "Existing authorized account/configuration read only; no credentials copied or auth/config writes."
+  },
+  "swift": {
+    "toolRoot": "/mnt/development/projects/otz-maya-v2-6302672b/swift633-runtime02/expanded/swift-6.3.3-RELEASE-ubuntu24.04",
+    "bin": "/mnt/development/projects/otz-maya-v2-6302672b/swift633-runtime02/expanded/swift-6.3.3-RELEASE-ubuntu24.04/usr/bin",
+    "environmentSource": "1d862e14adbbbb5fa45ead318feb82cd3341a813",
+    "readOnlyOwnerReceipt": "cd25ac11fe64d8de6f710f04edf19748a30203c5",
+    "ownerRootClosure": "3bf279f679f0a9567d8e16daa6629ef9efdbc39e",
+    "actualVersionFromAcceptedPrior": "Swift version 6.3.3 (swift-6.3.3-RELEASE)\nTarget: x86_64-unknown-linux-gnu\n",
+    "selectedTools": [
+      {
+        "ctime_ns": "1797141358734383721",
+        "dev": 2049,
+        "inode": 4493734,
+        "link": "swift-driver",
+        "mode": "0o777",
+        "mtime_ns": "1797141358734383721",
+        "name": "swift",
+        "path": "/mnt/development/projects/otz-maya-v2-6302672b/swift633-runtime02/expanded/swift-6.3.3-RELEASE-ubuntu24.04/usr/bin/swift",
+        "resolved": "/mnt/development/projects/otz-maya-v2-6302672b/swift633-runtime02/expanded/swift-6.3.3-RELEASE-ubuntu24.04/usr/bin/swift-driver",
+        "resolvedBytes": 36934880,
+        "resolvedSHA256": "4cf63a7ca8a5ea0ffe881db4735f517eb1e11de6d420bb2e17d50a48318e2bea"
+      },
+      {
+        "ctime_ns": "1797141358734383721",
+        "dev": 2049,
+        "inode": 4493771,
+        "link": "swift-driver",
+        "mode": "0o777",
+        "mtime_ns": "1797141358734383721",
+        "name": "swiftc",
+        "path": "/mnt/development/projects/otz-maya-v2-6302672b/swift633-runtime02/expanded/swift-6.3.3-RELEASE-ubuntu24.04/usr/bin/swiftc",
+        "resolved": "/mnt/development/projects/otz-maya-v2-6302672b/swift633-runtime02/expanded/swift-6.3.3-RELEASE-ubuntu24.04/usr/bin/swift-driver",
+        "resolvedBytes": 36934880,
+        "resolvedSHA256": "4cf63a7ca8a5ea0ffe881db4735f517eb1e11de6d420bb2e17d50a48318e2bea"
+      },
+      {
+        "ctime_ns": "1797141324264469302",
+        "dev": 2049,
+        "inode": 4477567,
+        "link": null,
+        "mode": "0o755",
+        "mtime_ns": "1782468278000000000",
+        "name": "swift-driver",
+        "path": "/mnt/development/projects/otz-maya-v2-6302672b/swift633-runtime02/expanded/swift-6.3.3-RELEASE-ubuntu24.04/usr/bin/swift-driver",
+        "resolved": "/mnt/development/projects/otz-maya-v2-6302672b/swift633-runtime02/expanded/swift-6.3.3-RELEASE-ubuntu24.04/usr/bin/swift-driver",
+        "resolvedBytes": 36934880,
+        "resolvedSHA256": "4cf63a7ca8a5ea0ffe881db4735f517eb1e11de6d420bb2e17d50a48318e2bea"
+      },
+      {
+        "ctime_ns": "1797141331275062045",
+        "dev": 2049,
+        "inode": 4477572,
+        "link": null,
+        "mode": "0o755",
+        "mtime_ns": "1782463850000000000",
+        "name": "swift-package",
+        "path": "/mnt/development/projects/otz-maya-v2-6302672b/swift633-runtime02/expanded/swift-6.3.3-RELEASE-ubuntu24.04/usr/bin/swift-package",
+        "resolved": "/mnt/development/projects/otz-maya-v2-6302672b/swift633-runtime02/expanded/swift-6.3.3-RELEASE-ubuntu24.04/usr/bin/swift-package",
+        "resolvedBytes": 261872752,
+        "resolvedSHA256": "1383375aab25d305f0a0f4caba4a1d9437fa4afe7b9d8c55ac5b0d5c6ceeeabc"
+      },
+      {
+        "ctime_ns": "1797141327859773284",
+        "dev": 2049,
+        "inode": 4477569,
+        "link": null,
+        "mode": "0o755",
+        "mtime_ns": "1782458768000000000",
+        "name": "swift-frontend",
+        "path": "/mnt/development/projects/otz-maya-v2-6302672b/swift633-runtime02/expanded/swift-6.3.3-RELEASE-ubuntu24.04/usr/bin/swift-frontend",
+        "resolved": "/mnt/development/projects/otz-maya-v2-6302672b/swift633-runtime02/expanded/swift-6.3.3-RELEASE-ubuntu24.04/usr/bin/swift-frontend",
+        "resolvedBytes": 210559312,
+        "resolvedSHA256": "c5f39b9b571ec3772ab7da8b7023451a2fd0ba56062b7b56143e499c069d7d2d"
+      }
+    ],
+    "freshToolReadRequired": true,
+    "noToolchainCopyOrWrite": true,
+    "normalSymlinksAllowed": [
+      "swift -> swift-driver",
+      "swiftc -> swift-driver"
+    ],
+    "cachePolicy": "Use new namespace-owned XDG cache/config, Swift and Clang module caches and TMPDIR; do not copy or reuse mutable old caches. Keep HOME unchanged.",
+    "builtinScratch": "Genuine SwiftPM evaluates original reduced fixture manifests below the freshly owned HANLIN_SDK_TEST_ROOT; original .build/.swiftpm scratch and local Git/cache writes are accounted below that same new task root. The seven input files remain exact.",
+    "knownReadBoundary": "SwiftPM may read unchanged HOME .netrc; Linux sandbox is pass-through; no OS-level network/write isolation claimed"
+  },
+  "gitTool": {
+    "requestedByOriginalTests": "git",
+    "receipt": "f1e06264423570d8e74ee1cc28fe05c4b0b6ed5c",
+    "receiptBytes": 765,
+    "receiptSHA256": "80bdcee42ac472c3ca59221020c75cfaa7ffa981782f9b789ad80fd49d6f2ebb",
+    "selectedIdentity": {
+      "path": "/usr/bin/git",
+      "resolved": "/usr/bin/git",
+      "dev": 2049,
+      "inode": 64661,
+      "uid": 0,
+      "gid": 0,
+      "mode": "0o755",
+      "bytes": 4066232,
+      "mtime_ns": "1796047321000000000",
+      "ctime_ns": "1796191431160134337",
+      "sha256": "2aec6b5c6b431d8d8dee3ef02158dc01547392f57c6255a27c6d77ecacd2308a"
+    },
+    "fullBinaryGit": "3deb4188297f4d88b44650dad42941651e6201f0",
+    "binaryInvokedByObserver": false,
+    "observedUTC": "2026-12-13T10:37:06.151021+00:00",
+    "meaning": "Fresh Root stable full-body observation for forthcoming original installer fixture; not invented historical custody.",
+    "freshBeforeAndAfterWholeIdentityRequired": true,
+    "versionNotInvokedOrClaimed": true,
+    "installedGitHelperDistribution": "Original Git may use its installed helper programs; this selection pins the Git driver and records its actual before/after identity, not every installed Git helper body."
+  },
+  "environmentRefusals": [
+    "SWIFT_EXEC",
+    "SWIFT_EXEC_MANIFEST",
+    "SWIFTPM_CUSTOM_LIBS_DIR",
+    "SWIFTPM_PD_LIBS",
+    "SWIFTPM_BUILD_DIR",
+    "SWIFTPM_TESTS_MODULECACHE",
+    "SWIFTPM_MIRROR_CONFIG",
+    "GIT_DIR",
+    "GIT_WORK_TREE",
+    "GIT_INDEX_FILE",
+    "GIT_CONFIG",
+    "GIT_CONFIG_COUNT",
+    "GIT_CONFIG_GLOBAL",
+    "GIT_CONFIG_SYSTEM",
+    "PYTHONPATH",
+    "GIT_EXEC_PATH",
+    "GIT_TEMPLATE_DIR",
+    "GIT_CONFIG_PARAMETERS",
+    "GIT_COMMON_DIR",
+    "GIT_OBJECT_DIRECTORY",
+    "GIT_ALTERNATE_OBJECT_DIRECTORIES"
+  ],
+  "originalTest": {
+    "argv": [
+      "/usr/bin/python3",
+      "-B",
+      "-m",
+      "unittest",
+      "-v",
+      "Scripts.SDK.tests.test_app_intents_install.AppIntentsHostResourceInstallTests"
+    ],
+    "cwd": "<root>/source",
+    "class": "AppIntentsHostResourceInstallTests",
+    "expectedMethodNamesInUnittestDefaultOrder": [
+      "test_selected_widget_and_application_table_is_installed_and_updates_from_pin",
+      "test_unselected_table_is_absent_and_stale_selected_projection_is_rejected"
+    ],
+    "declaredMethods": 2,
+    "originalAssertionSites": 14,
+    "newAssertionSites": 4,
+    "importedParentMethodsNotSelected": 14,
+    "selectedProductSubtests": [
+      "HanlinWidgetUI",
+      "HanlinApplication"
+    ],
+    "originalChildTimeoutSeconds": null,
+    "childTimeoutMeaning": "Original fixture/installer child calls retain their absence of an internal timeout. The prospective outer controller observation is independent.",
+    "realGit": true,
+    "realSwift": true,
+    "swiftToolsVersion": "6.2",
+    "fixtureRootEnvironment": "HANLIN_SDK_TEST_ROOT",
+    "fixtureRoot": "<root>/fixtures",
+    "fixtureTemporaryPrefix": "hanlin-sdk-install-test-",
+    "fixtureCache": "Each original temporary fixture passes its own root/cache to installer.install; no shared repository/source cache is substituted.",
+    "cleanup": "Original addCleanup/TemporaryDirectory cleanup remains. Source input files and complete merged log are separately retained. Failure-time fixture residue is observed but not removed by the outer controller.",
+    "rawLogAcceptance": "One original command return code is not a test PASS claim. Root must read the complete closed unittest log, confirm both exact selected methods and successful summary, no skips/errors/failures, and separately qualify process/custody return.",
+    "optionalBaseline": "NOT_QUEUED_NOT_RUN; this packet stages and selects only the reviewed candidate."
+  },
+  "expectedWrites": {
+    "source": "No writes or extra files within the seven-file source root; -B and PYTHONDONTWRITEBYTECODE preserve the staged input namespace.",
+    "fixture": "Original local canonical Git repositories, SDK sparse checkouts, generated reduced manifests and AppIntents projections under <root>/fixtures.",
+    "caches": "Fresh owned XDG cache/config, Swift and Clang module caches, TMPDIR below the same task root.",
+    "evidence": "Exclusive phase lock/receipt and complete merged original unittest log.",
+    "HOME": "Unchanged. Ordinary Git global/system configuration and SwiftPM .netrc reads are not an OS sandbox or network prohibition."
+  },
+  "proposedBounds": {
+    "staging": {
+      "RAMBytes": 268435456,
+      "NEWBytes": 67108864,
+      "entryRAMFloorBytes": 10737418240,
+      "diskMarginBytes": 4294967296,
+      "perGitFetchSeconds": 8,
+      "checkedWholeSeconds": 240,
+      "providerSeconds": 300,
+      "stdoutBytes": 8388608,
+      "stderrBytes": 1048576,
+      "receiptReserveBytes": 8388608
+    },
+    "execution": {
+      "sampledDescendantRAMBytes": 2147483648,
+      "externalControllerAllowanceBytes": 268435456,
+      "incrementalNEWBytes": 2147483648,
+      "entryRAMFloorBytes": 10737418240,
+      "diskMarginBytes": 4294967296,
+      "outerCommandSeconds": 180,
+      "prospectiveWholeSeconds": 400,
+      "providerSeconds": 450,
+      "mergedLogBytes": 16777216,
+      "receiptReserveBytes": 8388608
+    },
+    "meanings": "Existing numerical controls are retained as prospective forecasts/checked observations, not measured two-test requirements, continuous kernel quotas or a hard whole deadline. Execution NEW is allocated(ROOT)-start_alloc plus final receipt reserve, separate from retained staging allocation.",
+    "freshActualAdmission": null,
+    "hardKernelQuota": false,
+    "hardWholeDeadline": false,
+    "sampledNotContinuous": true
+  },
+  "originalControlDonors": {
+    "stager": "9828eced057aed2210243bc5edc1ab2e2db17e90",
+    "stagerPeer": "98a9ec1241cdde8a844ae45bfacca6ef90ee5c35",
+    "runner": "04da717bef82cb8463f5706b877b5ddaca3b4673",
+    "runnerPeer": "72de1ac149cbdd2ec84a5fcc9f145ab67214f363",
+    "originalSwiftProjectRunner": "2dbd3ce6986ec4ed1788ba4236acdc7d96533cae",
+    "scope": "Only custody materialization/data/tool binding and the selected original command are adapted; no installer/test/manifest implementation is authored here."
+  },
+  "readiness": {
+    "rootDevice": null,
+    "rootInode": null,
+    "materializationGit": null,
+    "GitExecutableIdentity": {
+      "historicalRootReceipt": "f1e06264423570d8e74ee1cc28fe05c4b0b6ed5c",
+      "freshRuntimeObservation": null
+    },
+    "admission": null,
+    "stage": "NOT_RUN",
+    "candidateTwo": "NOT_RUN",
+    "Swift": "NOT_RUN",
+    "native": "NOT_RUN"
+  }
+}

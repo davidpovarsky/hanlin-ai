@@ -1,0 +1,1116 @@
+{
+  "schema": "hanlin-original-audit-qualified-activation-independent-source-peer.v1",
+  "repository": "davidpovarsky/hanlin-ai",
+  "reviewer": "/root/shortcuts_source",
+  "author": "/root/miniapps_share",
+  "verdict": "CLEAR_SOURCE_ONLY_QUALIFIED_ACTIVATION_ORIGINAL_AUDIT_AND_FIXTURES_NOT_RUN",
+  "correctionRequired": false,
+  "scope": {
+    "operativeController": {
+      "git": "7287087a2e2af30e4fee78cf109f3468ab646b58",
+      "bytes": 84991,
+      "sha256": "9d1bfeb4f8e150fbc09e7c35575db1d85ceaf13873738ffed81d974cc71f2e86"
+    },
+    "operativeBindings": {
+      "git": "07431e9fd475e4297a160941e6f555f298adaa0d",
+      "bytes": 9255,
+      "sha256": "20d84536f95883e5eec76a52466a32d0358b0b972f23d98e2157e37516342209"
+    },
+    "exactParent": {
+      "controller": {
+        "git": "65912608c0a793de53aae03e49930638cf78cb49",
+        "bytes": 65575,
+        "sha256": "30939bfe7cb698fc27cf61b46281220f4260922a8d124dfa3c1dca81fe5215ac"
+      },
+      "input": {
+        "git": "363dc912bb98e35d4dc2a4ae3bf308fdb593f298",
+        "bytes": 14908,
+        "sha256": "7362186cf75dd545fc643d6c171465d56b8ac9b064d4b207e295b92c121063fe"
+      },
+      "source": {
+        "git": "e2a83635d412baa5724457562857776784ef04ec",
+        "bytes": 19264,
+        "sha256": "e1bb4a384889c308b0774569bec18e60f30562863587b743f0d242bafc83f4ce"
+      },
+      "author": {
+        "git": "6e7c6a637da5025c37da3843aca1e5b07aa82562",
+        "bytes": 3133,
+        "sha256": "2b9bf968d855de1b7e0073387d3d7703d2be56359100948e0704840413111f82"
+      },
+      "solePeer": {
+        "git": "3e4a1f0d10d718103e67756060edddfeadf696ec",
+        "bytes": 23359,
+        "sha256": "d45391e8a67ec6d9294eea6da6db650365b4be5ded763adfe3ad656d46590304"
+      }
+    },
+    "sourceCommit": "be0944851401f384e55a40c723e222f8d82dd298",
+    "sourceTree": "8a053bd9007e3c18772fcf39a42633f0e0d8b1e1",
+    "task": "Independent complete-source review of the separately authored activation successor, final membership, complete inverses, strict patch, preserved callable/process spans, original operations, and authentic prior actual qualification bindings.",
+    "exclusions": [
+      "No host observation or execution by reviewer.",
+      "No new producer, fixture, compiler, native engine, source worktree, tree, commit, ref, dispatch or permission change.",
+      "No fresh physical admission, Audit result, generated-output acceptance, original fixture result or Main/SQC adoption is supplied by this source review."
+    ]
+  },
+  "independence": {
+    "candidateAuthoredBy": "/root/miniapps_share",
+    "operativeCandidateAuthoredOrChangedByReviewer": false,
+    "originalObserver02SourceAuthoredByReviewer": true,
+    "observer02SourceIndependentlyReviewedBy": "/root/miniapps_share",
+    "observer02ActualExecutionAndIndependentReturnOwnedBy": "/root",
+    "soleActualReceiptPeer": {
+      "git": "0b558125df00be6d1ff957c3bbb1f27b8d4f93ed",
+      "bytes": 24690,
+      "sha256": "28a9266c53a0c77ebb014573968b5b054790194fc59ffa4d1a59e8ca5f8ef244"
+    },
+    "disclosure": "This source review uses the previously completed independent actual receipt review as an immutable authority. The reviewer did not operate the host or independently inspect its kernel/ephemeral upload. Prior observer source authorship is disclosed; this is not a second actual qualification.",
+    "historicalPacket": {
+      "git": "3e4a1f0d10d718103e67756060edddfeadf696ec",
+      "bytes": 23359,
+      "sha256": "d45391e8a67ec6d9294eea6da6db650365b4be5ded763adfe3ad656d46590304"
+    }
+  },
+  "finalMembership": {
+    "objectCount": 8,
+    "payloadCount": 7,
+    "payloadBytes": 250780,
+    "totalBytes": 256505,
+    "members": [
+      {
+        "role": "CONTROLLER",
+        "git": "7287087a2e2af30e4fee78cf109f3468ab646b58",
+        "bytes": 84991,
+        "sha256": "9d1bfeb4f8e150fbc09e7c35575db1d85ceaf13873738ffed81d974cc71f2e86"
+      },
+      {
+        "role": "BINDINGS",
+        "git": "07431e9fd475e4297a160941e6f555f298adaa0d",
+        "bytes": 9255,
+        "sha256": "20d84536f95883e5eec76a52466a32d0358b0b972f23d98e2157e37516342209"
+      },
+      {
+        "role": "INVERSE",
+        "git": "d42b3c901a6d0661d44034196cfc4cbb95128bb8",
+        "bytes": 46925,
+        "sha256": "cd072377bb5b9780093763cc56e845a0f574fc55559300f341b8df8cd61217c4"
+      },
+      {
+        "role": "PATCH",
+        "git": "4bca3884defe62e3e1bc4ab17e7ce798745616fa",
+        "bytes": 42050,
+        "sha256": "e3633c81f27aea4af52a1bd869f8d957dd3efa7e2e4d14c29dcbeece828e79a8"
+      },
+      {
+        "role": "FUNCTION-MAP",
+        "git": "9d6bdc4b761a9c26494fbfb8ad98bf7f24b84d64",
+        "bytes": 19992,
+        "sha256": "f67ea468d812579204dfd03b397cb9d89a05ff80a0f0306348a341bdaf3cf321"
+      },
+      {
+        "role": "README",
+        "git": "70d7c18f8895a62fcd5f8bf37f36097649c240e8",
+        "bytes": 7569,
+        "sha256": "7d7320289324d78414e6d53c162abed89d2598e85c7e72366cb733de5cfd9da5"
+      },
+      {
+        "role": "SOURCE",
+        "git": "9628a2687bb831e87982fad0636df03c7c6c6a61",
+        "bytes": 39998,
+        "sha256": "72dd3581458b2f246fe0ef03ca9da4fb3bd308dbd6b91e6cd7fd286b725e8332"
+      },
+      {
+        "role": "AUTHOR",
+        "git": "1adf32992f4d74c671612624970228bce07dc75a",
+        "bytes": 5725,
+        "sha256": "346a89522f4469a8b6646b81ca5e7893573ad2f8269a22faa339bef82a1e0aeb"
+      }
+    ],
+    "allFullBodiesIndependentlyFetched": true,
+    "allGitSHA256BytesIndependentlyVerified": true,
+    "sourceReceiptMembershipExact": true,
+    "authorMembershipExact": true,
+    "frozenAuthorPendingPeerIsHistorical": true
+  },
+  "mechanics": {
+    "controllerGroups": 12,
+    "bindingCreations": 1,
+    "strictHunks": 9,
+    "wholeForwardReverse": true,
+    "strictWholeForwardReverse": true,
+    "functions": [
+      {
+        "name": "now",
+        "parentOffset": 16210,
+        "candidateOffset": 25588,
+        "bytes": 74,
+        "sha256": "2970bfe9e0cd8a324d96e47dc9bf3d6f3c58e89aab4e04bb7588c9011f45afa9",
+        "wholeExact": true
+      },
+      {
+        "name": "digest",
+        "parentOffset": 16284,
+        "candidateOffset": 25662,
+        "bytes": 152,
+        "sha256": "922aaea6b734fa45d7a9d4794cf2e0546b30ce19fed2ef608fb016fb814d9d71",
+        "wholeExact": true
+      },
+      {
+        "name": "filehash",
+        "parentOffset": 16436,
+        "candidateOffset": 25814,
+        "bytes": 148,
+        "sha256": "f7f67c470ee46acd43832ea90b7371fbca4cddc594ce67b8f600d595b4671e4d",
+        "wholeExact": true
+      },
+      {
+        "name": "bounded_identity",
+        "parentOffset": 16584,
+        "candidateOffset": 25962,
+        "bytes": 1357,
+        "sha256": "061b37b582f29ff88a4e129e3ff09ef383b5dcb0adc714806931e6c1355d3f5c",
+        "wholeExact": true
+      },
+      {
+        "name": "create",
+        "parentOffset": 17941,
+        "candidateOffset": 27319,
+        "bytes": 157,
+        "sha256": "79532ec73a4e696baab87ab5b7c53178fb39753f66b4a40890726f820ce12522",
+        "wholeExact": true
+      },
+      {
+        "name": "allocated",
+        "parentOffset": 18098,
+        "candidateOffset": 27476,
+        "bytes": 360,
+        "sha256": "874338ae1c6eb35d52e3e886ff98f504cb917ca4724d7a18e7bcd7cff0e9a2c1",
+        "wholeExact": true
+      },
+      {
+        "name": "procrows",
+        "parentOffset": 18458,
+        "candidateOffset": 27836,
+        "bytes": 506,
+        "sha256": "d92c1517e0b990ff013ed08c9a40c60df13dffab0bbaa9a5977e7e1b102e8cd2",
+        "wholeExact": true
+      },
+      {
+        "name": "family",
+        "parentOffset": 18989,
+        "candidateOffset": 28367,
+        "bytes": 402,
+        "sha256": "18eee56878342404a0029376af83aff561a5b6e27df402b8703695a956afad9a",
+        "wholeExact": true
+      },
+      {
+        "name": "reap_adopted",
+        "parentOffset": 19391,
+        "candidateOffset": 28769,
+        "bytes": 205,
+        "sha256": "f058867d5b3dc3013043f8e5f0a8cd7f0cc38e0eb74b0bcfbd63dd15bdbe65eb",
+        "wholeExact": true
+      },
+      {
+        "name": "signal_owned",
+        "parentOffset": 19596,
+        "candidateOffset": 28974,
+        "bytes": 239,
+        "sha256": "7c0c14d434c614cb2a2d178a2d698b757f0599b54793447fb77d1017ba959800",
+        "wholeExact": true
+      },
+      {
+        "name": "process_memory",
+        "parentOffset": 19835,
+        "candidateOffset": 29213,
+        "bytes": 153,
+        "sha256": "f491d53824a9b2b7850b3b11e7ddcd1863f1c7808a4f555ad88cd7c7638a2642",
+        "wholeExact": true
+      },
+      {
+        "name": "owned_directory",
+        "parentOffset": 19988,
+        "candidateOffset": 29366,
+        "bytes": 129,
+        "sha256": "c9b1d715bfb033ee42c783842a7c05edc133bb441d7e17f017337f8360091f7b",
+        "wholeExact": true
+      },
+      {
+        "name": "closed_log",
+        "parentOffset": 20117,
+        "candidateOffset": 29495,
+        "bytes": 362,
+        "sha256": "c7e2e4afeaf4d76d9a74eb15c46d6703d4a354b04e89166d1928a85e195aa179",
+        "wholeExact": true
+      },
+      {
+        "name": "safe_relative",
+        "parentOffset": 20479,
+        "candidateOffset": 29857,
+        "bytes": 420,
+        "sha256": "a28c603d85b8228223c3447f34e28097f9c9ac0fd2d0f07438ef6b09898e99e9",
+        "wholeExact": true
+      },
+      {
+        "name": "parse_index",
+        "parentOffset": 20899,
+        "candidateOffset": 30277,
+        "bytes": 523,
+        "sha256": "7b0a0e7266c179fab4e4723c2cdabf7e003aea2e49e087b0ae767385e57ecf74",
+        "wholeExact": true
+      },
+      {
+        "name": "source_inventory",
+        "parentOffset": 21422,
+        "candidateOffset": 30800,
+        "bytes": 720,
+        "sha256": "55e2972aefe540315b1544c1165d5e2515aebe8e719a94af5af6ca452263c53d",
+        "wholeExact": true
+      },
+      {
+        "name": "own_git_directory",
+        "parentOffset": 22142,
+        "candidateOffset": 31520,
+        "bytes": 486,
+        "sha256": "5c8e9590c7b2375b2ee94283218a8ba6e61d11fe82eb32e08adeda4351f6801b",
+        "wholeExact": true
+      },
+      {
+        "name": "git_metadata_observation",
+        "parentOffset": 22628,
+        "candidateOffset": 32006,
+        "bytes": 720,
+        "sha256": "27e970eae5b91af6b7020a7fe67f9bac3814e632c4f336cac18b1086329ca5be",
+        "wholeExact": true
+      },
+      {
+        "name": "read_owned_payload",
+        "parentOffset": 23348,
+        "candidateOffset": 32726,
+        "bytes": 1217,
+        "sha256": "9a242b5c1a6859fb17d602766baac2404ca5f43a9c8e141eedeac0fba10c7b41",
+        "wholeExact": true
+      },
+      {
+        "name": "directory_identity",
+        "parentOffset": 24565,
+        "candidateOffset": 33943,
+        "bytes": 254,
+        "sha256": "52462fa29944003907a9fd023cef40d658326b991598f87ea02e70bd73153fc4",
+        "wholeExact": true
+      },
+      {
+        "name": "compiler_observation",
+        "parentOffset": 24819,
+        "candidateOffset": 34197,
+        "bytes": 3471,
+        "sha256": "6331cb7d00380431a72ca3c68be4e663f2bb411dc0d98f1b860f4d3f690d96bd",
+        "wholeExact": true
+      },
+      {
+        "name": "tool_observation",
+        "parentOffset": 28290,
+        "candidateOffset": 37668,
+        "bytes": 742,
+        "sha256": "b8b503781d731b416927abbe3c87f251063e44c9c74017abc380a4be4b33e95a",
+        "wholeExact": true
+      },
+      {
+        "name": "receipt_parent_is_owned",
+        "parentOffset": 29032,
+        "candidateOffset": 38410,
+        "bytes": 372,
+        "sha256": "1e3227eb0455709bf4d2fc71bf0bcd4e2ffa36583d3ecd8bd630733c108ed0c5",
+        "wholeExact": true
+      },
+      {
+        "name": "checkpoint",
+        "parentOffset": 29404,
+        "candidateOffset": 38782,
+        "bytes": 1045,
+        "sha256": "10d16f71608388938176c3bfd2301145461ebe973b9d959f63d075fd286e8011",
+        "wholeExact": true
+      },
+      {
+        "name": "run_command",
+        "parentOffset": 30449,
+        "candidateOffset": 39827,
+        "bytes": 3798,
+        "sha256": "5ddd199fc5657b51f6647a538f72c9133b0538c84150539f32ce948176d854d7",
+        "wholeExact": true
+      },
+      {
+        "name": "capture_source",
+        "parentOffset": 34247,
+        "candidateOffset": 43625,
+        "bytes": 1041,
+        "sha256": "e198efedfd3d433b5938680053d839edea5d01724e888107013464a7b12e39d2",
+        "wholeExact": true
+      },
+      {
+        "name": "verify_boundary",
+        "parentOffset": 35288,
+        "candidateOffset": 44666,
+        "bytes": 969,
+        "sha256": "6b74f14a106549dfdd50d4133e6d94e539364cea569b74133a979196d29c93b2",
+        "wholeExact": true
+      },
+      {
+        "name": "generated_output_join",
+        "parentOffset": 36257,
+        "candidateOffset": 45635,
+        "bytes": 2037,
+        "sha256": "179b81a224bc3bde50d31545d09ceae01560aafd060604808b85b7bdf54ed49f",
+        "wholeExact": true
+      }
+    ],
+    "wholeFunctionBytes": 22059,
+    "operationSpans": [
+      {
+        "name": "original-actual-root-resource-and-phase-lock-entry",
+        "bytes": 1418,
+        "sha256": "5f5cd14076c004996236c2870ec014e78d3a6d78e23044d1af64399141892bbb",
+        "oldOffsetUTF8": 41608,
+        "newOffsetUTF8": 52986,
+        "wholeExact": true
+      },
+      {
+        "name": "original-source-row-counts-and-four-output-preimages",
+        "bytes": 1335,
+        "sha256": "7500413c6dc415cc1ee153b60546be9daad62b0bd1b745ad803c93361d13ecac",
+        "oldOffsetUTF8": 43552,
+        "newOffsetUTF8": 55217,
+        "wholeExact": true
+      },
+      {
+        "name": "original-six-producer-fixture-command-sequence",
+        "bytes": 2057,
+        "sha256": "ebe24f4e2ad85d465664351d623d916c9e0e8d47f219325f5afde3a8cdba766e",
+        "oldOffsetUTF8": 55560,
+        "newOffsetUTF8": 73549,
+        "wholeExact": true
+      },
+      {
+        "name": "fresh-terminal-resource-and-receipt-reserve",
+        "bytes": 365,
+        "sha256": "4e96801b69c2100a060f483b169a6a0c046a11de7b37c6ac6324b36ddb1e02c8",
+        "oldOffsetUTF8": 62055,
+        "newOffsetUTF8": 81382,
+        "wholeExact": true
+      }
+    ],
+    "unchangedOutsideGroupsBytes": 63997,
+    "commandsOracleBoundsWholeExact": true,
+    "files": [
+      {
+        "path": "controls/run-original-audit-producers-qualified-01.py",
+        "hunks": 8
+      },
+      {
+        "path": "controls/AUDIT-QUALIFICATION-BINDINGS.json",
+        "hunks": 1
+      }
+    ],
+    "independentAdded": 345,
+    "independentRemoved": 10,
+    "controllerLineDelta": {
+      "added": 345,
+      "removed": 10
+    },
+    "bindingCreationLines": 270,
+    "wholeParentAndCandidateForwardReverse": true,
+    "independentlyAppliedStrictPatchBothDirections": true,
+    "finalEmbeddedBindingsWholeExact": {
+      "git": "07431e9fd475e4297a160941e6f555f298adaa0d",
+      "bytes": 9255,
+      "sha256": "20d84536f95883e5eec76a52466a32d0358b0b972f23d98e2157e37516342209"
+    },
+    "originalEmbeddedInputWholeExact": {
+      "git": "363dc912bb98e35d4dc2a4ae3bf308fdb593f298",
+      "bytes": 14908,
+      "sha256": "7362186cf75dd545fc643d6c171465d56b8ac9b064d4b207e295b92c121063fe"
+    },
+    "originalInputNoDataOrCommandChange": true,
+    "functionCount": 28,
+    "functionBytes": 22059,
+    "noNewCallable": true,
+    "originalAbort": {
+      "parentOffset": 57774,
+      "candidateOffset": 75763,
+      "bytes": 697,
+      "sha256": "e5b4b81663a86fafca83d9f726b48f427da31d47176298e81550241829249d09",
+      "wholeExact": true
+    },
+    "functionAndOperationSpanHashesIndependentlyVerified": true,
+    "inverseGroupSummaries": [
+      {
+        "id": "bind-actual-root-failed-acquisition-and-qualified-authority",
+        "offsetUTF8": 551,
+        "before": {
+          "git": "a4814f7dfe11c44da21253ec010db859230b9590",
+          "bytes": 54,
+          "sha256": "07ff8de877dd3853130a23dc206940814b73016471db54e9834b6a9d1d122a6d"
+        },
+        "after": {
+          "git": "ec1e27718b71f7b25741ec39e926be0db9d3ace6",
+          "bytes": 9432,
+          "sha256": "95d7712dc484bbf5cb825eab64c374d828408f7d5a3454b5f8c53eaeaeba5bcd"
+        },
+        "wholeBefore": {
+          "git": "65912608c0a793de53aae03e49930638cf78cb49",
+          "bytes": 65575,
+          "sha256": "30939bfe7cb698fc27cf61b46281220f4260922a8d124dfa3c1dca81fe5215ac"
+        },
+        "wholeAfter": {
+          "git": "e22e6a86e7be9980ee14a5582f29d7721ad66eb4",
+          "bytes": 74953,
+          "sha256": "6ade1765aecdd2dd951dc6bda38019000af5ee426b7b9c80655bdf45449969f3"
+        }
+      },
+      {
+        "id": "authenticate-additive-actual-qualification-bindings",
+        "offsetUTF8": 49348,
+        "before": {
+          "git": "b900ef2bdc04a02cd1c31cad16a26f9459dac65d",
+          "bytes": 80,
+          "sha256": "9a23673e8d1880e2975cad7ff46536100a4c7047aae6e28add6b901ea4380e37"
+        },
+        "after": {
+          "git": "e5a2dba889ad8b65d8e9a6bc2808ec2e3c2bdf6d",
+          "bytes": 1876,
+          "sha256": "2111af83255b8abcfc104423d0905f5169bc683014e6c249c6348880d3d526d5"
+        },
+        "wholeBefore": {
+          "git": "e22e6a86e7be9980ee14a5582f29d7721ad66eb4",
+          "bytes": 74953,
+          "sha256": "6ade1765aecdd2dd951dc6bda38019000af5ee426b7b9c80655bdf45449969f3"
+        },
+        "wholeAfter": {
+          "git": "0cfe772176e0127d4c1bdae121472bd681ade3dd",
+          "bytes": 76749,
+          "sha256": "0f965dc013ab34c7e753c7d606258c2c87c4c06a444b9fe4525ec8387e052dbf"
+        }
+      },
+      {
+        "id": "record-distinct-failed-and-qualified-authorities",
+        "offsetUTF8": 51766,
+        "before": {
+          "git": "2d5d6b7ec90dab5bcd51bdb6e8cd1825435c87e5",
+          "bytes": 33,
+          "sha256": "031e8c283874694bd810f2080d31d3b770bd35758c3291d6094e93673a5080a6"
+        },
+        "after": {
+          "git": "0bb4e5fa0ac5b818b4b242fd791ba110d40f974e",
+          "bytes": 237,
+          "sha256": "9c3845f28abf5e3b3a3cafa7981d48b842c33ec6bce74be48aabadeddbc988bb"
+        },
+        "wholeBefore": {
+          "git": "0cfe772176e0127d4c1bdae121472bd681ade3dd",
+          "bytes": 76749,
+          "sha256": "0f965dc013ab34c7e753c7d606258c2c87c4c06a444b9fe4525ec8387e052dbf"
+        },
+        "wholeAfter": {
+          "git": "d59639c9239724d5573fd2ec9748272d84251dc0",
+          "bytes": 76953,
+          "sha256": "673fcdd738f8795e2394926c14205088ea3893cab3b8c9b7cec781d9182d744c"
+        }
+      },
+      {
+        "id": "retain-exact-activation-control-in-owned-phase",
+        "offsetUTF8": 54456,
+        "before": {
+          "git": "d6b8e941a410d9a9d191010409b85020ae2ba175",
+          "bytes": 193,
+          "sha256": "fd93b40f2465719d2bb6003be70754af489eb02d3b52c8fd64406da9331d344a"
+        },
+        "after": {
+          "git": "a6e8d42d7b240222cf58f14f35b8265b48ed13b3",
+          "bytes": 480,
+          "sha256": "537ab7665a117b31612bc26b58b2d06738418acc4ff6ce81d04c3633b22928f8"
+        },
+        "wholeBefore": {
+          "git": "d59639c9239724d5573fd2ec9748272d84251dc0",
+          "bytes": 76953,
+          "sha256": "673fcdd738f8795e2394926c14205088ea3893cab3b8c9b7cec781d9182d744c"
+        },
+        "wholeAfter": {
+          "git": "283e675e5a1a1b9fa5a794a8dfdf936d7c3e2c66",
+          "bytes": 77240,
+          "sha256": "4e089012fcb1abbef61ee642fbd1ea42cc1ebf780f4430190c6dbe6de323b44f"
+        }
+      },
+      {
+        "id": "authenticate-preserved-failed-raw-physical-record",
+        "offsetUTF8": 56552,
+        "before": {
+          "git": "fcd81ebff1df0e0cd6978c028e111ec7828cad4e",
+          "bytes": 113,
+          "sha256": "b2ddc991b9720254672959020d78494416b9a2efa886189a02a7e9efb0941641"
+        },
+        "after": {
+          "git": "1b13695a3b78e3c5082eb7c90e085eb19dbe1892",
+          "bytes": 219,
+          "sha256": "0f94a2924ec845145cdc708a3755d8f03350d9bfc6548d42a294d4f80d97c56b"
+        },
+        "wholeBefore": {
+          "git": "283e675e5a1a1b9fa5a794a8dfdf936d7c3e2c66",
+          "bytes": 77240,
+          "sha256": "4e089012fcb1abbef61ee642fbd1ea42cc1ebf780f4430190c6dbe6de323b44f"
+        },
+        "wholeAfter": {
+          "git": "552123cfe9f45946c78eddd254b0329b8dc83029",
+          "bytes": 77346,
+          "sha256": "a5c3f0304d85f1ff38f6fae3e867dfce9a25342921635f85ca5a4432112c6064"
+        }
+      },
+      {
+        "id": "preserve-original-failure-instead-of-requiring-success",
+        "offsetUTF8": 56892,
+        "before": {
+          "git": "b5e501b927d8d2c2e594ae4f83bc28303ed57740",
+          "bytes": 206,
+          "sha256": "0189f1d4de2c268b0fa9536df6dade3aba4da42dc5d53194758c6b90229380e7"
+        },
+        "after": {
+          "git": "e18dfa5396e2a5063ff407349127e6ef8570cc12",
+          "bytes": 431,
+          "sha256": "7aa2546635e4601b96049d2ffefb511330ad3243a583bca0e413059c2f32d66e"
+        },
+        "wholeBefore": {
+          "git": "552123cfe9f45946c78eddd254b0329b8dc83029",
+          "bytes": 77346,
+          "sha256": "a5c3f0304d85f1ff38f6fae3e867dfce9a25342921635f85ca5a4432112c6064"
+        },
+        "wholeAfter": {
+          "git": "666f3dbabdb6e4c612dc032ed1a452991d50ba5a",
+          "bytes": 77571,
+          "sha256": "925bb332973e8351942b17c1e4962e896d0a4179c8fd0a39825136d23004c90b"
+        }
+      },
+      {
+        "id": "join-genuine-independent-complete-qualification-and-owned-return",
+        "offsetUTF8": 57982,
+        "before": {
+          "git": "7d5a424e3b64c35e695918b15ecd66be31341a94",
+          "bytes": 146,
+          "sha256": "7c2e09fe6da0b5727f4df1e0c801037cb068b49ec1da03789084980c47b831b4"
+        },
+        "after": {
+          "git": "0dafd79802f227a0065fe592fee08e1bf2319377",
+          "bytes": 5022,
+          "sha256": "5f4ab9c30112e8260d2147068f6f5beb4133a4221b59cd17adeb6623e14fc1f8"
+        },
+        "wholeBefore": {
+          "git": "666f3dbabdb6e4c612dc032ed1a452991d50ba5a",
+          "bytes": 77571,
+          "sha256": "925bb332973e8351942b17c1e4962e896d0a4179c8fd0a39825136d23004c90b"
+        },
+        "wholeAfter": {
+          "git": "3160384e4a7d286aac851444cb60ccd27de243e0",
+          "bytes": 82447,
+          "sha256": "44b10ac412308777039649a6d48c34f9a040e84946acee2323c507db7e7bf91a"
+        }
+      },
+      {
+        "id": "seed-metadata-from-actual-qualified-fresh-record",
+        "offsetUTF8": 63347,
+        "before": {
+          "git": "c2dbcdbdd1132e3e450f1817c62814be4d748999",
+          "bytes": 109,
+          "sha256": "ee90ed3e0b1ee93590521cbe195d4b4e10bc461937445dd290fcf929d95462c6"
+        },
+        "after": {
+          "git": "514c5405502a1d37ac8f17ef3dce0f0e0597adb2",
+          "bytes": 531,
+          "sha256": "53d77f5a5660cc6f5b204367282b1c65a48fdf3743cdabaf52695e2e1052e512"
+        },
+        "wholeBefore": {
+          "git": "3160384e4a7d286aac851444cb60ccd27de243e0",
+          "bytes": 82447,
+          "sha256": "44b10ac412308777039649a6d48c34f9a040e84946acee2323c507db7e7bf91a"
+        },
+        "wholeAfter": {
+          "git": "4b70e32ee2aa790246dc6965af8dbbb750dd7248",
+          "bytes": 82869,
+          "sha256": "0e9d3ea4fa2e83d9e0e9227a923382bd5be60d2c5068330cc9a4da2574250022"
+        }
+      },
+      {
+        "id": "seed-historical-index-stream-from-qualified-record",
+        "offsetUTF8": 70439,
+        "before": {
+          "git": "670570837928baeb030d2a5d77aabcfce1406b2f",
+          "bytes": 155,
+          "sha256": "095fb9ceeae2af528612ad6f04beca7c7ef78fa4fa8fe56e67a2a06952831108"
+        },
+        "after": {
+          "git": "989196bf7cc9208832766fcec07e14b2c5824f92",
+          "bytes": 850,
+          "sha256": "10dac0b34c9fa5bca193cff0b63661f2ac209d8a122a205b88356f56c3529707"
+        },
+        "wholeBefore": {
+          "git": "4b70e32ee2aa790246dc6965af8dbbb750dd7248",
+          "bytes": 82869,
+          "sha256": "0e9d3ea4fa2e83d9e0e9227a923382bd5be60d2c5068330cc9a4da2574250022"
+        },
+        "wholeAfter": {
+          "git": "d004fc8e9f11a7a96bbd46bdfd03ff762cf3b3a3",
+          "bytes": 83564,
+          "sha256": "4206069331d7b27d1f421dc85e7cf81cb28d00b4b7c54a0b6ae0211197cb1212"
+        }
+      },
+      {
+        "id": "preserve-ordinary-controls-and-classify-only-historical-index-as-log",
+        "offsetUTF8": 77416,
+        "before": {
+          "git": "1fcedf1526114772701d7766835653d1c7b59253",
+          "bytes": 298,
+          "sha256": "b1219eb181c8cc02f57520cd19966339d0052a87325f0ed50f48b35fb8175d50"
+        },
+        "after": {
+          "git": "b0c849241faa1f053355b7d40bc7b9dee954fb35",
+          "bytes": 1237,
+          "sha256": "4a7f92ac6703f079777ba91332bc5ac7a478d8aca6582abd95a58b257638d252"
+        },
+        "wholeBefore": {
+          "git": "d004fc8e9f11a7a96bbd46bdfd03ff762cf3b3a3",
+          "bytes": 83564,
+          "sha256": "4206069331d7b27d1f421dc85e7cf81cb28d00b4b7c54a0b6ae0211197cb1212"
+        },
+        "wholeAfter": {
+          "git": "e7d4a5c44bc7b4edfc9f6b0ab98f3746f31b50c8",
+          "bytes": 84503,
+          "sha256": "7bff1857478585f2e2d6285c5a4faf6ddcf507480ec2402ce0cdb7a5ed31ab32"
+        }
+      },
+      {
+        "id": "record-own-phase-log-allocation-separately-from-stable-identity",
+        "offsetUTF8": 80861,
+        "before": {
+          "git": "a69b21161df60128ec75af237500cd36589ac53f",
+          "bytes": 121,
+          "sha256": "a9d8bd5c4bb9d4a7be213b3d1528d2aa90ce92ce927976958cb4c62be81af15e"
+        },
+        "after": {
+          "git": "5c5e18f82d5405051501c13426e12941f23e2f87",
+          "bytes": 520,
+          "sha256": "208377bb2172028c59901df789785c90c1d3f8434afd87e1842c273a8d6b69f2"
+        },
+        "wholeBefore": {
+          "git": "e7d4a5c44bc7b4edfc9f6b0ab98f3746f31b50c8",
+          "bytes": 84503,
+          "sha256": "7bff1857478585f2e2d6285c5a4faf6ddcf507480ec2402ce0cdb7a5ed31ab32"
+        },
+        "wholeAfter": {
+          "git": "4f32c596fa59733850b70e424cc3d913e5963955",
+          "bytes": 84902,
+          "sha256": "bc157db13ea980105f1fc3d144c7dbfa79711b3883417ad04205db47e5f97a5c"
+        }
+      },
+      {
+        "id": "require-qualified-failed-history-join-alongside-original-final-gates",
+        "offsetUTF8": 82409,
+        "before": {
+          "git": "5995fefe93b6d1e527ca00d2cb4fc84d095f271d",
+          "bytes": 70,
+          "sha256": "e1576c7fffcd003021d1447b9afc0762265da217bc4db79f0c1e415fe23cdbd9"
+        },
+        "after": {
+          "git": "0ad08cdbd02e32c8c4620ed419d6874eb9aa28b0",
+          "bytes": 159,
+          "sha256": "89287e617e26d239cfdb068654bdd5d480d843977f6dd053f8f449288e796eb4"
+        },
+        "wholeBefore": {
+          "git": "4f32c596fa59733850b70e424cc3d913e5963955",
+          "bytes": 84902,
+          "sha256": "bc157db13ea980105f1fc3d144c7dbfa79711b3883417ad04205db47e5f97a5c"
+        },
+        "wholeAfter": {
+          "git": "7287087a2e2af30e4fee78cf109f3468ab646b58",
+          "bytes": 84991,
+          "sha256": "9d1bfeb4f8e150fbc09e7c35575db1d85ceaf13873738ffed81d974cc71f2e86"
+        }
+      }
+    ]
+  },
+  "authenticPriorActualAuthority": {
+    "authorities": {
+      "failedAcquisition": {
+        "git": "7bd9ab86ca03cba5388217a1c50807240c6be925",
+        "bytes": 4332084,
+        "sha256": "93a091f2dba9a8207c9253fcaf4c7d469376d0d60f99eed02c99491dec39aad4"
+      },
+      "failedObserver": {
+        "git": "6077b823cd98ee301f45a7eb7350d48625f7986b",
+        "bytes": 36827,
+        "sha256": "318a19a17c6b2bfe3181a9b7438dec5aa2970cb1535943b421f51c988ab90e8b"
+      },
+      "failedObserverProvider": {
+        "git": "b198841a7a97836167bd258d1395e9c1d3683dea",
+        "bytes": 794,
+        "sha256": "52c94f74a017bbb739cc8feb654c7613bf7431a69f893aede38051e741def8a9"
+      },
+      "fullDriftDiagnostic": {
+        "git": "ac08b46be5872d094e108e9959564104ee1e8853",
+        "bytes": 3454487,
+        "sha256": "c396bae223ed125eea817acf62d57740c98c5f390dc504923c3ee653e3972089"
+      },
+      "qualifiedObserverSource": {
+        "git": "32d828b564c177323231fbd480a58e4741b4c2f0",
+        "bytes": 42526,
+        "sha256": "3b54213073ab40a469e04e67a35b1a033ac6b0e937174fe0a279dc7e26c83b86"
+      },
+      "qualifiedObserverSourcePeer": {
+        "git": "da45b109f387cde6f91678a225e2a46b3ee34882",
+        "bytes": 19253,
+        "sha256": "459bc9c82960e8754fea97a1e574ad1ac06c5b741928fd843b958accc3e04362"
+      },
+      "qualification": {
+        "git": "130da12d02f96705207a490b13caf001994bca59",
+        "bytes": 2840177,
+        "sha256": "e60cf16adf8c653a2cbae68b0756b290a4e0729a0a893f447289a2671a592b0a"
+      },
+      "provider": {
+        "git": "b1832f1699472a4096bb0a30645a941f29ad10e7",
+        "bytes": 1392,
+        "sha256": "4b55e6001ff4d24138f99d4532565cba93b0af473886712d393935eabcd31d56"
+      },
+      "rootIndependentReturn": {
+        "git": "61ac9db05c6a8631700707a5b4769004396622b4",
+        "bytes": 2940,
+        "sha256": "b2c1582178032da6fa72154466d954ca17cdd3ceb997f040b9eecefebae9a08e"
+      },
+      "soleActualPeer": {
+        "git": "0b558125df00be6d1ff957c3bbb1f27b8d4f93ed",
+        "bytes": 24690,
+        "sha256": "28a9266c53a0c77ebb014573968b5b054790194fc59ffa4d1a59e8ca5f8ef244"
+      }
+    },
+    "priorActualPeer": {
+      "git": "0b558125df00be6d1ff957c3bbb1f27b8d4f93ed",
+      "bytes": 24690,
+      "sha256": "28a9266c53a0c77ebb014573968b5b054790194fc59ffa4d1a59e8ca5f8ef244"
+    },
+    "rawQualificationStatus": "QUALIFIED_INDEPENDENT_EXACT3103_FULL_INDEX_ALL34_LOGS_AND_RETURN_ORIGINAL_ACQUISITION_REMAINS_FAILED",
+    "sourceCohort": {
+      "files": 3103,
+      "logicalBytes": 42234097,
+      "nonrootNamespaceEntries": 3824,
+      "trackedSwift": 2971,
+      "fullIndex": 23272
+    },
+    "allSourceAndControlIdentityFieldsExactToOriginal": true,
+    "allSixMetadataRecordsStableJoined": true,
+    "all34StreamsStableJoined": true,
+    "original17CommandsCompleteStableZero": true,
+    "priorFinalStreamCaptures": 11,
+    "priorMissingFinalCaptures": 23,
+    "independentQualificationFreshAll34": true,
+    "originalAcquisitionRemainsFailed": true,
+    "originalFirstObserverRemainsFailed": true,
+    "onlyHistoricalAllocationDifferences": [
+      {
+        "path": "/mnt/development/projects/worktrees/hanlin-audit-real-git-uid999-3be487f3-01/source/.git/index",
+        "before": 4370432,
+        "qualified": 4374528
+      },
+      {
+        "path": "/mnt/development/projects/worktrees/hanlin-audit-real-git-uid999-3be487f3-01/evidence/git-commands/full-tree.stdout",
+        "before": 3735552,
+        "qualified": 3739648
+      },
+      {
+        "path": "/mnt/development/projects/worktrees/hanlin-audit-real-git-uid999-3be487f3-01/evidence/git-commands/full-stage-zero-index.stdout",
+        "before": 3665920,
+        "qualified": 3670016
+      }
+    ],
+    "allocationLabels": "Exact physical paths from the original source .git namespace and the full actual OUT-02 stream records.",
+    "originalKnownProcesses": {
+      "births": 26,
+      "groups": 18,
+      "sessions": 18
+    },
+    "rootIndependentObserverReturn": {
+      "births": 27,
+      "groups": 19,
+      "sessions": 19,
+      "twoEmptySamples": true,
+      "namespaceAbsent": true,
+      "unresolvedEmpty": true,
+      "lockAvailable": true,
+      "lockInode": 5333437
+    },
+    "priorPointInTimeOnly": true,
+    "noEphemeralUploadHashAttestation": true,
+    "noAutomaticAuditAdmission": true
+  },
+  "semanticReview": [
+    {
+      "area": "Root and authority binding",
+      "finding": "Actual ROOT dev/inode, failed acquisition Git, embedded whole binding Git and exact source commit/tree/input are checked before dependent operations. Three historical nulls are concretely bound without changing the original embedded input.",
+      "result": "CLEAR"
+    },
+    {
+      "area": "Failure preservation",
+      "finding": "Entry requires the original failed acquisition status and sole closed-log-identity error, and retains its absent terminal-budget flag. The first failed observer and complete three-delta diagnostic stay separately bound. No earlier failure is relabeled success.",
+      "result": "CLEAR"
+    },
+    {
+      "area": "Genuine independent qualification",
+      "finding": "The exact OUT-02 full content and physical tuple join the real root, input, all source files and namespace, full index/Swift count, controls/tools, 17 command records, all 34 streams, original process return, lock and fresh resource accounting. Actual provider, Root return and sole actual peer are fixed authenticated input facts.",
+      "result": "CLEAR"
+    },
+    {
+      "area": "Git metadata baseline",
+      "finding": "The full fresh before/after baseline is seeded from OUT-02 and compared in full within the new phase. Its historical join omits only allocatedBytes; every other original tuple/content field stays exact. The metadata helper itself remains byte-identical.",
+      "result": "CLEAR"
+    },
+    {
+      "area": "Historical index stdout",
+      "finding": "The exact qualified full-stage-zero-index.stdout record supplies the current baseline. Original and current content and stable physical fields must match, with allocation retained separately. No other control key is silently reclassified as a log.",
+      "result": "CLEAR"
+    },
+    {
+      "area": "New phase log closure",
+      "finding": "Cross-time closed-log comparisons separate only allocatedBytes and retain both complete observations. The unchanged within-read stable/no-follow/owner/single-link checks still include allocation. Actual aggregate allocation and original limits remain enforced.",
+      "result": "CLEAR"
+    },
+    {
+      "area": "Phase custody",
+      "finding": "One new exclusive ACTIVATION-QUALIFICATION.json is created in the original absent-only phase directory beside unchanged EXECUTION-INPUTS.json. Ordinary controls, qualification and raw bodies, source files, tools and compiler controls retain full physical comparisons. Original receipt-parent and lock finalizers remain exact.",
+      "result": "CLEAR"
+    },
+    {
+      "area": "Original operations and oracles",
+      "finding": "All six original argv, their order, four allowed output paths, 17 Node declarations, three Python methods and 13 negative subtest cases are unchanged. Raw output review remains required; successful command return codes alone cannot supply test acceptance.",
+      "result": "CLEAR"
+    },
+    {
+      "area": "Process and resource closure",
+      "finding": "All 28 functions, the complete 697-byte abort span, process birth/group/session handling, subreaper, TERM/KILL/wait, fresh allocation checkpoints and later independent controller return requirement are unchanged.",
+      "result": "CLEAR"
+    }
+  ],
+  "originalOperations": [
+    {
+      "name": "inventory-write",
+      "role": "original-producer",
+      "argv": [
+        "/usr/local/bin/node",
+        "/mnt/development/projects/worktrees/hanlin-audit-real-git-uid999-3be487f3-01/source/Scripts/Audit/audit-miniapp-sdk.mjs",
+        "--typescript-module",
+        "/mnt/development/projects/worktrees/hanlin-share-reachability-pr68-uid999-3be487f3-01/toolchain-typescript6-20261213-01/node_modules/typescript/lib/typescript.js",
+        "--write"
+      ],
+      "seconds": 60,
+      "allowedWrites": [
+        "docs/miniapp-sdk/source-inventory.json",
+        "docs/miniapp-sdk/MANIFEST_REFERENCE.md"
+      ]
+    },
+    {
+      "name": "inventory-check",
+      "role": "original-producer",
+      "argv": [
+        "/usr/local/bin/node",
+        "/mnt/development/projects/worktrees/hanlin-audit-real-git-uid999-3be487f3-01/source/Scripts/Audit/audit-miniapp-sdk.mjs",
+        "--typescript-module",
+        "/mnt/development/projects/worktrees/hanlin-share-reachability-pr68-uid999-3be487f3-01/toolchain-typescript6-20261213-01/node_modules/typescript/lib/typescript.js",
+        "--check"
+      ],
+      "seconds": 60,
+      "allowedWrites": []
+    },
+    {
+      "name": "reachability-generate",
+      "role": "original-producer",
+      "argv": [
+        "/usr/bin/python3",
+        "-B",
+        "/mnt/development/projects/worktrees/hanlin-audit-real-git-uid999-3be487f3-01/source/Scripts/Audit/audit_miniapp_reachability.py"
+      ],
+      "seconds": 60,
+      "allowedWrites": [
+        "docs/miniapp-sdk/extension-reachability.json",
+        "docs/miniapp-sdk/extension-reachability.md"
+      ]
+    },
+    {
+      "name": "reachability-check",
+      "role": "original-producer",
+      "argv": [
+        "/usr/bin/python3",
+        "-B",
+        "/mnt/development/projects/worktrees/hanlin-audit-real-git-uid999-3be487f3-01/source/Scripts/Audit/audit_miniapp_reachability.py",
+        "--check"
+      ],
+      "seconds": 60,
+      "allowedWrites": []
+    },
+    {
+      "name": "node-fixtures",
+      "role": "original-fixture",
+      "argv": [
+        "/usr/local/bin/node",
+        "--test",
+        "Scripts/Audit/Tests/expo-operation-contract.test.mjs",
+        "Scripts/Audit/Tests/manifest-contracts.test.mjs",
+        "Scripts/Audit/Tests/runtime-version-contract.test.mjs"
+      ],
+      "seconds": 120,
+      "allowedWrites": []
+    },
+    {
+      "name": "python-fixtures",
+      "role": "original-fixture",
+      "argv": [
+        "/usr/bin/python3",
+        "-B",
+        "Scripts/Audit/Tests/test_native_presentation_reachability.py",
+        "-v"
+      ],
+      "seconds": 120,
+      "allowedWrites": []
+    }
+  ],
+  "fixtureOracle": {
+    "node": [
+      {
+        "path": "Scripts/Audit/Tests/expo-operation-contract.test.mjs",
+        "git": "9423a69545751e6c29fcb26d309ac5432adfef08",
+        "bytes": 14418,
+        "sha256": "33f2680eb86fb5cff6bbd2629b2660b734b89a8f1cc17c673833cbadef04b8af",
+        "names": [
+          "actual Expo grouped cases and explicitly connected external cases cover the typed facade",
+          "a delegated prefix cannot hide a missing operation or a disconnected callback",
+          "the connected assistant factory is explicit without relaxing other constructor arguments",
+          "Shortcuts progress requires its actual validated callback and owned claimed dispatch",
+          "unconnected or dead helper validation cannot qualify the Shortcuts operation",
+          "external operations retain the actual load, request and callback connection",
+          "dead external callback helpers do not replace the connected scoped declarations"
+        ]
+      },
+      {
+        "path": "Scripts/Audit/Tests/manifest-contracts.test.mjs",
+        "git": "c346a16333365855538563ceb2a7c5ec8e433c2f",
+        "bytes": 14447,
+        "sha256": "6b6973b45cc646639e23747c96b5de5d18289065e71608313fcdf77ae82bfd6e",
+        "names": [
+          "all current manifest fields have source authorities and future reader/schema drift is visible",
+          "declared action schemas remain mapped to the original canonical reader and fail on field drift"
+        ]
+      },
+      {
+        "path": "Scripts/Audit/Tests/runtime-version-contract.test.mjs",
+        "git": "418de853342dc1ac37dee5d81c3039b5d329a477",
+        "bytes": 14539,
+        "sha256": "c22c56e849feaa95cf5c8e01303ef1f0fb3073e228f8340073c87ef6ccc97d13",
+        "names": [
+          "actual importer and sessions reconcile independent original versions and the bridge baseline",
+          "future independent Core iOS and SwiftUI updates reach both generated consumers",
+          "stale direct-session runtime and using iOS as the Core ceiling both fail the audit",
+          "original dependency drift and public runtime metadata drift remain rejected separately",
+          "Native API facade versions follow the resolved graph and reject an actual exported mismatch",
+          "Expo UI public runtime metadata follows the installed original runtime across every mirror",
+          "Worklets native compiler flags belong to the dynamic core and match the resolved original JS graph",
+          "Worklets native compiler definition follows future exact resolver selection without changing other settings"
+        ]
+      }
+    ],
+    "nodeDeclaredTests": 17,
+    "python": {
+      "path": "Scripts/Audit/Tests/test_native_presentation_reachability.py",
+      "git": "a9ec089617364746f137eae9092704c239631dd9",
+      "bytes": 5735,
+      "sha256": "d630a33bf299a7451e848c0474ab2c12cbfbc95efb8e8f1985463d43c4639c16",
+      "class": "NativePresentationReachabilityTests",
+      "methods": [
+        "test_local_results_do_not_inflate_canonical_runtime_or_os_acceptance",
+        "test_openui_draft_ack_output_and_schema_records_follow_original_source_boundaries",
+        "test_removed_native_intent_or_share_adapter_fails_source_admission"
+      ],
+      "negativeSubtestCases": 13
+    },
+    "noSkippedCancelledTodoAllowance": true,
+    "actualReporter": "Original default reporter; raw complete logs decide actual counts/names, never forced to TAP",
+    "actualOutcome": null,
+    "originalFixturesUnchanged": true
+  },
+  "resources": {
+    "proposedControllerAndFamilyRAMBytes": 536870912,
+    "proposedIncrementalOwnedNEWBytes": 134217728,
+    "entryAvailableRAMFloorBytes": 1073741824,
+    "remainingDiskMarginBytes": 1073741824,
+    "originalProducerOuterSecondsEach": 60,
+    "originalFixtureOuterSecondsEach": 120,
+    "readOnlyGitSeconds": 20,
+    "versionProbeSeconds": 5,
+    "checkedWholeSeconds": 600,
+    "providerSeconds": 660,
+    "closureReserveSeconds": 15,
+    "diagnosticStdoutStderrCapEachBytes": 4194304,
+    "fullTreeIndexObjectStdoutCapBytes": 8388608,
+    "outputFileCapBytes": 16777216,
+    "receiptReserveAndCapBytes": 8388608,
+    "sampledNotHardQuota": true,
+    "internalProducerOrFixtureTimeoutAdded": false,
+    "oneRunNoRetry": true,
+    "incrementalNEWFormula": "Fresh allocated(ROOT) - starting allocated(ROOT) + 8 MiB receipt reserve must fit within 128 MiB; existing retained data are separately present, never represented as freed.",
+    "sampledRAMScope": "Controller plus owned family; sampled 512 MiB bound, not a hard kernel guarantee.",
+    "wholeClock": "Original checked 600-second clock, prospective provider 660 seconds, 15 seconds reserved for closure.",
+    "perOperation": "Four 60-second producer allowances plus two 120-second original fixture allowances; no new internal child timeout.",
+    "aggregateLogs": "Individual stream maxima do not promise simultaneous fit within the unchanged aggregate cap; partial evidence is retained on refusal.",
+    "finalFreshAdmission": "Root still owns an actual current named ledger/capacity admission and exact physical rechecks before this controller may run."
+  },
+  "sourceReceiptAndReadme": {
+    "fullRead": true,
+    "noOperativeOrDocumentationCorrection": true,
+    "statusAndBoundariesAccurate": true,
+    "previousBindingsDraftSupersededAsDisclosed": {
+      "bindings": {
+        "git": "ff59992acfd8f092215b3538867610576dd8dd74",
+        "bytes": 9055,
+        "sha256": "b3dff99c5d1fc43569a02f9458a503e25fb2e4704fa0a0d380bb18986581b9c9"
+      },
+      "reason": "Superseded only to add the subsequently received sole actual observer peer0b558; no execution or host staging of the draft.",
+      "operative": {
+        "git": "07431e9fd475e4297a160941e6f555f298adaa0d",
+        "bytes": 9255,
+        "sha256": "20d84536f95883e5eec76a52466a32d0358b0b972f23d98e2157e37516342209"
+      }
+    },
+    "finalOnlyOperativeBinding": "07431e9fd475e4297a160941e6f555f298adaa0d"
+  },
+  "reviewActions": {
+    "fullGitReadsAndPureDataHashing": true,
+    "completeInverseAndStrictPatchReplay": true,
+    "sourceAndActualRecordJoin": true,
+    "evidenceBlobPublicationReadback": "Performed for this peer",
+    "compilerOrAST": false,
+    "hostOrSentinel": false,
+    "native": false,
+    "productOrFixtureExecution": false,
+    "treeCommitRefMutation": false
+  },
+  "outcome": {
+    "source": "CLEAR",
+    "remainingSourceCorrection": null,
+    "syntaxOrBytecode": "NOT_RUN_BY_REVIEWER",
+    "freshPhysicalAndResourceAdmission": "ROOT_OWNED_FUTURE_GATE",
+    "actualFourProducerOperations": "NOT_RUN_IN_REVIEWED_PACKET",
+    "actualNode17AndPython3": "NOT_RUN_IN_REVIEWED_PACKET",
+    "generatedOutputAcceptance": "PENDING_ORIGINAL_EXECUTION",
+    "newControllerIndependentReturn": "PENDING_ACTUAL_EXECUTION",
+    "applicationHostOrAppleNative": "NOT_RUN",
+    "MainSQCAdoption": "NOT_INFERRED"
+  },
+  "reviewDraftHistory": {
+    "superseded": {
+      "git": "ffaee87a073693ffc792338fafa7b5d0f84315d5",
+      "bytes": 43766,
+      "sha256": "6ff7f5a864b5a10b812a325f53c11c4a0cd0913cce12ead1a9227243c34000da"
+    },
+    "reason": "Before handoff, corrected two reviewer-only shorthand stream path labels to their exact evidence/git-commands paths and made the index path absolute. No source, source finding, accepted identity, or operative verdict changed.",
+    "handedOffAsFinal": false
+  }
+}

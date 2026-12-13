@@ -1,0 +1,396 @@
+{
+  "schema": "hanlin.original-publisher-seven-groups.inverse.v1",
+  "repository": "davidpovarsky/hanlin-ai",
+  "path": "AI_HLY/Downstream/ScriptingPlatform/HanlinScriptingPlatform.swift",
+  "mode": "100644",
+  "basis": {
+    "commit": "860264fc9331cd5cad4a6b785cb6c3d53f3d1dbc",
+    "tree": "4cbd8683b8e8731693ca6e50e2a6e3f60f4f6ad0"
+  },
+  "before": {
+    "git": "ef2a06c445ea6c29ff3a0f8e56e1f4bf58b953c4",
+    "bytes": 184361,
+    "sha256": "4709f2bc5d8f51d054b4feae1b4a7670efd126aaba443ebacf4b37b4ac8168f7"
+  },
+  "after": {
+    "git": "6a461028a26706e67961a235f4c4cc7678762e39",
+    "bytes": 187516,
+    "sha256": "2cbdec05f34ffe5a9e7926eb5c3f9b7449f4902d720398f68f74bea739bdc942"
+  },
+  "donor": {
+    "commit": "48f747530cf03290b1a72fce9a4b0ecbbb940050",
+    "git": "8cff6d539ade79754da66e244ee34a5a0801e9a8",
+    "bytes": 192426,
+    "sha256": "73823140fbca9793f0a91eb24c6fc078a4c09832134ed483bf4a392fd385ebd0"
+  },
+  "offsetEncoding": "UTF-8 bytes; each group offset is relative to the complete immediately preceding state; apply in order; reverse in reverse order using after as the required preimage.",
+  "groups": [
+    {
+      "index": 1,
+      "originalDiffIndex": 3,
+      "label": "Use original installed widget/OpenUI declaration union",
+      "offsetUTF8": 113011,
+      "before": "                let nativeDeclarations = try package.manifest.map(HanlinNativePresentationMetadata.declarations) ?? [:]\n",
+      "after": "                let nativeDeclarations = try package.manifest.map(HanlinNativePresentationDeclaration.declarations) ?? [:]\n",
+      "beforeWholeGit": "ef2a06c445ea6c29ff3a0f8e56e1f4bf58b953c4",
+      "afterWholeGit": "1044e3cbc00474fa6f41b36a19f66bc4a4d0562f",
+      "originalDonorOffsetUTF8": 113520,
+      "originalAfterBytesExact": true
+    },
+    {
+      "index": 2,
+      "originalDiffIndex": 4,
+      "label": "Keep widget publication explicitly on the widget variant",
+      "offsetUTF8": 113253,
+      "before": "                    guard let declaration = nativeDeclarations[entrypointID] else { return nil }\n",
+      "after": "                    guard case .widget(let declaration)? = nativeDeclarations[entrypointID] else { return nil }\n",
+      "beforeWholeGit": "1044e3cbc00474fa6f41b36a19f66bc4a4d0562f",
+      "afterWholeGit": "8b0d2647550fea93518161a6a2d12d2a6c36ae03",
+      "originalDonorOffsetUTF8": 113762,
+      "originalAfterBytesExact": true
+    },
+    {
+      "index": 3,
+      "originalDiffIndex": 5,
+      "label": "Publish the original validated OpenUI program and profile",
+      "offsetUTF8": 114110,
+      "before": "",
+      "after": "\n                func publishRichPresentation(_ entrypointID: String) throws -> HanlinRichPresentationDescriptor? {\n                    guard case .openUI(let declaration)? = nativeDeclarations[entrypointID] else { return nil }\n                    try declaration.validate()\n                    guard package.entrypoints.contains(where: {\n                        $0.id == entrypointID && $0.kind == .appIntent\n                    }) else { throw HanlinNativePresentationError.unavailable }\n                    let path = HanlinNativePresentationMetadata.artifactPath(for: entrypointID)\n                    let bytes = try Data(contentsOf: artifactRoot.appending(path: path))\n                    _ = try HanlinOpenUIPresentationMetadata.validatedProgram(bytes)\n                    let artifact = try extensionStore.storeArtifact(data: bytes,\n                        installedPackageID: package.record.installedPackageID, generation: package.record.activeGeneration)\n                    return .init(programRef: artifact.ref, programSHA256: artifact.sha256,\n                        profileID: declaration.profileID, profileVersion: declaration.profileVersion,\n                        resultStateKey: declaration.resultStateKey)\n                }\n\n",
+      "beforeWholeGit": "8b0d2647550fea93518161a6a2d12d2a6c36ae03",
+      "afterWholeGit": "55f7d3d11a464a9211cedfeacda6a4da07547dbe",
+      "originalDonorOffsetUTF8": 114619,
+      "originalAfterBytesExact": true
+    },
+    {
+      "index": 4,
+      "originalDiffIndex": 6,
+      "label": "Bind native and rich schemas to exact declared action authority",
+      "offsetUTF8": 126879,
+      "before": "                    if entrypoint.runtimePolicyID == \"native-presentation-v1\", let nativePresentation {\n",
+      "after": "                    let richPresentation = try publishRichPresentation(entrypoint.id)\n                    let presentationActions = try (nativePresentation != nil || richPresentation != nil\n                        ? package.appDescriptor().actions : [])\n                    func nativePresentationForAction(_ actionID: String) throws -> HanlinNativePresentationDescriptor? {\n                        guard let nativePresentation else { return nil }\n                        return try nativePresentation.bindingActionOutputSchema(actionID: actionID,\n                            exportedSymbol: entrypoint.exportedSymbol,\n                            requiredHandler: entrypoint.runtimePolicyID == \"prepared-foreground-action-v1\"\n                                ? entrypoint.sourcePath : nil,\n                            declaredActions: presentationActions)\n                    }\n                    func richPresentationForAction(_ actionID: String) throws -> HanlinRichPresentationDescriptor? {\n                        guard let richPresentation else { return nil }\n                        return try richPresentation.bindingActionOutputSchema(actionID: actionID,\n                            exportedSymbol: entrypoint.exportedSymbol,\n                            requiredHandler: entrypoint.runtimePolicyID == \"prepared-foreground-action-v1\"\n                                ? entrypoint.sourcePath : nil,\n                            declaredActions: presentationActions)\n                    }\n                    if entrypoint.runtimePolicyID == \"native-presentation-v1\",\n                       nativePresentation != nil || richPresentation != nil {\n",
+      "beforeWholeGit": "55f7d3d11a464a9211cedfeacda6a4da07547dbe",
+      "afterWholeGit": "c6209905f54601165aa8cb99ef5f4e569774b4f8",
+      "originalDonorOffsetUTF8": 127388,
+      "originalAfterBytesExact": true
+    },
+    {
+      "index": 5,
+      "originalDiffIndex": 7,
+      "label": "Publish both original descriptor variants for presentation-only appIntent",
+      "offsetUTF8": 128648,
+      "before": "                            displayName: displayName, appID: package.appID, nativePresentation: nativePresentation))\n",
+      "after": "                            displayName: displayName, appID: package.appID,\n                            nativePresentation: try nativePresentationForAction(entrypoint.exportedSymbol ?? entrypoint.id),\n                            richPresentation: try richPresentationForAction(entrypoint.exportedSymbol ?? entrypoint.id)))\n",
+      "beforeWholeGit": "c6209905f54601165aa8cb99ef5f4e569774b4f8",
+      "afterWholeGit": "781c61bf5b22e2ae2b59e08f45adcbb3d553d31d",
+      "originalDonorOffsetUTF8": 129157,
+      "originalAfterBytesExact": true
+    },
+    {
+      "index": 6,
+      "originalDiffIndex": 8,
+      "label": "Retain original fallback action identity for either presentation variant",
+      "offsetUTF8": 130587,
+      "before": "                        if nativePresentation != nil && actionIDs.isEmpty {\n",
+      "after": "                        if (nativePresentation != nil || richPresentation != nil) && actionIDs.isEmpty {\n",
+      "beforeWholeGit": "781c61bf5b22e2ae2b59e08f45adcbb3d553d31d",
+      "afterWholeGit": "56785a78d6120b747753f43e7209875b10b8f3ce",
+      "originalDonorOffsetUTF8": 131096,
+      "originalAfterBytesExact": true
+    },
+    {
+      "index": 7,
+      "originalDiffIndex": 9,
+      "label": "Publish per-action descriptors while preserving real hostActionHandler",
+      "offsetUTF8": 131950,
+      "before": "                                nativePresentation: nativePresentation))\n",
+      "after": "                                nativePresentation: try nativePresentationForAction(item.id),\n                                richPresentation: try richPresentationForAction(item.id)))\n",
+      "beforeWholeGit": "56785a78d6120b747753f43e7209875b10b8f3ce",
+      "afterWholeGit": "6a461028a26706e67961a235f4c4cc7678762e39",
+      "originalDonorOffsetUTF8": 132459,
+      "originalAfterBytesExact": true
+    }
+  ],
+  "verification": {
+    "completeForward": true,
+    "completeReverse": true,
+    "strictHunks": 5,
+    "addedLines": 46,
+    "removedLines": 6,
+    "changedBeforeBytes": 587,
+    "changedAfterBytes": 3742,
+    "unchangedBytes": 183774
+  },
+  "unchangedSpans": [
+    {
+      "currentOffsetUTF8": 0,
+      "candidateOffsetUTF8": 0,
+      "git": "b5fa02881f021527481e9de50a97ef2104ca1881",
+      "bytes": 113011,
+      "sha256": "401f56d20aa1ef521b4ade0c928d87c28903243fb8cc8a2c138c4818bd0b57a0"
+    },
+    {
+      "currentOffsetUTF8": 113131,
+      "candidateOffsetUTF8": 113134,
+      "git": "38cd946b943208a0088ec95dd1dd7e6609196a28",
+      "bytes": 119,
+      "sha256": "c2d94a42d5c942f174ed756282e358c9f05b90598d2fb81c729dd2178d12efe8"
+    },
+    {
+      "currentOffsetUTF8": 113347,
+      "candidateOffsetUTF8": 113365,
+      "git": "839cf0faef44ec7fb1e2d36d79159fc277c8f0a3",
+      "bytes": 745,
+      "sha256": "b95c84b32700a4fc33ea232bf4137a700fba6b8fa32af8fa39706b8b995b3fd9"
+    },
+    {
+      "currentOffsetUTF8": 114092,
+      "candidateOffsetUTF8": 115355,
+      "git": "ba49966b5d538eaf5ac782586f9e7c5890993997",
+      "bytes": 11524,
+      "sha256": "e359f82d7ede505f154540116d2fd9e4af65b4f3483f986a9fcf33030533b49b"
+    },
+    {
+      "currentOffsetUTF8": 125720,
+      "candidateOffsetUTF8": 128528,
+      "git": "daf6045de4ae122779ef0f104cc95de68bef1b26",
+      "bytes": 120,
+      "sha256": "c7cd04efdf99d6b5c1b4f4167c9f585f4320c8906ea828beb7ac807661296f52"
+    },
+    {
+      "currentOffsetUTF8": 125957,
+      "candidateOffsetUTF8": 128971,
+      "git": "f81a85668e95606856af1316c0621a63edfc915b",
+      "bytes": 1616,
+      "sha256": "a7d0b55d2cf31e41197011e0dbd141189cf181dbf7fb699aee9d1fed2003dec1"
+    },
+    {
+      "currentOffsetUTF8": 127649,
+      "candidateOffsetUTF8": 130692,
+      "git": "10acfae1ef7fbb4f7b6b4a923d26b9ab86f54e52",
+      "bytes": 1258,
+      "sha256": "6ceb88b672c7b0471e72454b7c5f1fbc4b131dfadce326808fd2d36dd69c2563"
+    },
+    {
+      "currentOffsetUTF8": 128980,
+      "candidateOffsetUTF8": 132135,
+      "git": "8f6627b6aa596fc8e818b0939328a5538559c1e7",
+      "bytes": 55381,
+      "sha256": "c64bf8e438c8f384224cff9652989b1ca7ad9c615172bdb7fb7b2aaa4c3d45b8"
+    }
+  ],
+  "protectedCurrentIntervals": [
+    {
+      "name": "existingImports",
+      "currentFirstLine": 1,
+      "currentLastLine": 24,
+      "donorFirstLine": 1,
+      "bytes": 589,
+      "sha256": "4b79574cd06a05cb1c7550675825c44d23a85824335a8bc00ada86caee3235eb",
+      "wholeCurrentIntervalAlsoExactInDonor": true,
+      "candidateOffsetUTF8": 0,
+      "wholeCurrentIntervalAlsoExactInCandidate": true
+    },
+    {
+      "name": "currentSessionOwnerConstruction",
+      "currentFirstLine": 343,
+      "currentLastLine": 464,
+      "donorFirstLine": 343,
+      "bytes": 6340,
+      "sha256": "400f636398301db97dba25cb9fef53ac72d8c90f3051e502f0a99dca315e18dd",
+      "wholeCurrentIntervalAlsoExactInDonor": true,
+      "candidateOffsetUTF8": 16228,
+      "wholeCurrentIntervalAlsoExactInCandidate": true
+    },
+    {
+      "name": "sessionAndTransferPublicationOwnership",
+      "currentFirstLine": 2207,
+      "currentLastLine": 2260,
+      "donorFirstLine": 2217,
+      "bytes": 3138,
+      "sha256": "8ec43d297c0360c6c953d1d206f73a088cca6024c8d51582102f4e376f5a55ba",
+      "wholeCurrentIntervalAlsoExactInDonor": true,
+      "candidateOffsetUTF8": 109873,
+      "wholeCurrentIntervalAlsoExactInCandidate": true
+    },
+    {
+      "name": "nativeWidgetPayloadValidation",
+      "currentFirstLine": 2264,
+      "currentLastLine": 2273,
+      "donorFirstLine": 2274,
+      "bytes": 745,
+      "sha256": "b95c84b32700a4fc33ea232bf4137a700fba6b8fa32af8fa39706b8b995b3fd9",
+      "wholeCurrentIntervalAlsoExactInDonor": true,
+      "candidateOffsetUTF8": 113365,
+      "wholeCurrentIntervalAlsoExactInCandidate": true
+    },
+    {
+      "name": "keyboardAndNotificationScope",
+      "currentFirstLine": 2275,
+      "currentLastLine": 2289,
+      "donorFirstLine": 2302,
+      "bytes": 984,
+      "sha256": "4c9121c053d98c6d6030a3343dcf80f2816ec77b93d170ccc19ed7a6012a760c",
+      "wholeCurrentIntervalAlsoExactInDonor": true,
+      "candidateOffsetUTF8": 115438,
+      "wholeCurrentIntervalAlsoExactInCandidate": true
+    },
+    {
+      "name": "translationSourceBehavior",
+      "currentFirstLine": 2291,
+      "currentLastLine": 2350,
+      "donorFirstLine": 2318,
+      "bytes": 3959,
+      "sha256": "653933c14e901b4ad460c029f565fef2c3d05bb005b4fbcccc1f461c108db3f2",
+      "wholeCurrentIntervalAlsoExactInDonor": true,
+      "candidateOffsetUTF8": 116466,
+      "wholeCurrentIntervalAlsoExactInCandidate": true
+    },
+    {
+      "name": "entrypointAndWidgetSelection",
+      "currentFirstLine": 2352,
+      "currentLastLine": 2443,
+      "donorFirstLine": 2379,
+      "bytes": 6345,
+      "sha256": "b8328430950fc44c1fa50384c26776be5726cd5f83819f6c61fcfe35e87d3e0c",
+      "wholeCurrentIntervalAlsoExactInDonor": true,
+      "candidateOffsetUTF8": 120443,
+      "wholeCurrentIntervalAlsoExactInCandidate": true
+    },
+    {
+      "name": "actionSelection",
+      "currentFirstLine": 2452,
+      "currentLastLine": 2470,
+      "donorFirstLine": 2501,
+      "bytes": 1443,
+      "sha256": "9ad24c025382f92a1999d0520a8df4f00355d4ca55133db2ef1b8e483dfa5539",
+      "wholeCurrentIntervalAlsoExactInDonor": true,
+      "candidateOffsetUTF8": 129144,
+      "wholeCurrentIntervalAlsoExactInCandidate": true
+    },
+    {
+      "name": "uniqueRealHostHandler",
+      "currentFirstLine": 2474,
+      "currentLastLine": 2487,
+      "donorFirstLine": 2523,
+      "bytes": 1117,
+      "sha256": "9814a75b24b1f9154757824c3bb6bd24ae27088579932da3eebda93fe64d9bb4",
+      "wholeCurrentIntervalAlsoExactInDonor": true,
+      "candidateOffsetUTF8": 130833,
+      "wholeCurrentIntervalAlsoExactInCandidate": true
+    },
+    {
+      "name": "legacyCompiledPublication",
+      "currentFirstLine": 2493,
+      "currentLastLine": 2558,
+      "donorFirstLine": 2543,
+      "bytes": 4172,
+      "sha256": "af8e54cffb8649e873a3c8a5e6fdbf540e1288d82190df1f42850bfbd6d1e30a",
+      "wholeCurrentIntervalAlsoExactInDonor": true,
+      "candidateOffsetUTF8": 132217,
+      "wholeCurrentIntervalAlsoExactInCandidate": true
+    },
+    {
+      "name": "packageFailureAndRetainedWidgetPublication",
+      "currentFirstLine": 2559,
+      "currentLastLine": 2704,
+      "donorFirstLine": 2609,
+      "bytes": 6737,
+      "sha256": "3cc3ad6f0377564cf332232a6b387d41bcb50028100ff62b98e45d975184ce46",
+      "wholeCurrentIntervalAlsoExactInDonor": true,
+      "candidateOffsetUTF8": 136389,
+      "wholeCurrentIntervalAlsoExactInCandidate": true
+    }
+  ],
+  "excludedDonorGroups": [
+    {
+      "index": 0,
+      "currentLine": 946,
+      "donorLine": 946,
+      "removed": 0,
+      "added": 1,
+      "status": "EXCLUDED_SEPARATE_OWNER_SCOPE",
+      "reason": "executeShortcutCommand pre-enqueue task cancellation"
+    },
+    {
+      "index": 1,
+      "currentLine": 1856,
+      "donorLine": 1857,
+      "removed": 1,
+      "added": 2,
+      "status": "EXCLUDED_SEPARATE_OWNER_SCOPE",
+      "reason": "executeHeadlessAction expectedAction signature and declared-action fence"
+    },
+    {
+      "index": 2,
+      "currentLine": 1878,
+      "donorLine": 1880,
+      "removed": 0,
+      "added": 8,
+      "status": "EXCLUDED_SEPARATE_OWNER_SCOPE",
+      "reason": "executeHeadlessAction expectedAction signature and declared-action fence"
+    },
+    {
+      "index": 10,
+      "currentLine": 2879,
+      "donorLine": 2929,
+      "removed": 0,
+      "added": 23,
+      "status": "EXCLUDED_SEPARATE_OWNER_SCOPE",
+      "reason": "direct compiled intent output validation and cancellation"
+    },
+    {
+      "index": 11,
+      "currentLine": 2903,
+      "donorLine": 2976,
+      "removed": 0,
+      "added": 5,
+      "status": "EXCLUDED_SEPARATE_OWNER_SCOPE",
+      "reason": "direct compiled intent output validation and cancellation"
+    },
+    {
+      "index": 12,
+      "currentLine": 2904,
+      "donorLine": 2982,
+      "removed": 0,
+      "added": 3,
+      "status": "EXCLUDED_SEPARATE_OWNER_SCOPE",
+      "reason": "direct compiled intent output validation and cancellation"
+    },
+    {
+      "index": 13,
+      "currentLine": 3007,
+      "donorLine": 3088,
+      "removed": 0,
+      "added": 12,
+      "status": "EXCLUDED_SEPARATE_OWNER_SCOPE",
+      "reason": "legacy direct intent validation plus post-await generation/currentness fence"
+    },
+    {
+      "index": 14,
+      "currentLine": 3008,
+      "donorLine": 3101,
+      "removed": 0,
+      "added": 33,
+      "status": "EXCLUDED_SEPARATE_OWNER_SCOPE",
+      "reason": "legacy direct intent validation plus post-await generation/currentness fence"
+    },
+    {
+      "index": 15,
+      "currentLine": 3017,
+      "donorLine": 3143,
+      "removed": 0,
+      "added": 3,
+      "status": "EXCLUDED_SEPARATE_OWNER_SCOPE",
+      "reason": "legacy direct intent validation plus post-await generation/currentness fence"
+    },
+    {
+      "index": 16,
+      "currentLine": 3019,
+      "donorLine": 3148,
+      "removed": 0,
+      "added": 1,
+      "status": "EXCLUDED_SEPARATE_OWNER_SCOPE",
+      "reason": "legacy direct intent validation plus post-await generation/currentness fence"
+    }
+  ]
+}

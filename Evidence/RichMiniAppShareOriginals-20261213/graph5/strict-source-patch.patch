@@ -1,0 +1,182 @@
+diff --git a/Packages/HanlinAppExtensionsSDK/Package.swift b/Packages/HanlinAppExtensionsSDK/Package.swift
+index f21ec18f4d995dff7320395fadc3fa619d71c765..5d6981e20ffb710ef2610d767dc599dd75552a07 100644
+--- a/Packages/HanlinAppExtensionsSDK/Package.swift
++++ b/Packages/HanlinAppExtensionsSDK/Package.swift
+@@ -5,27 +5,50 @@
+     name: "HanlinAppExtensionsSDK",
+     platforms: [.iOS("27.0"), .macOS(.v26)],
+     products: [
+         .library(name: "HanlinShareExtensionUI", targets: ["HanlinShareExtensionUI"]),
++        .library(name: "HanlinMiniAppShareUI", targets: ["HanlinMiniAppShareUI"]),
+         .library(name: "HanlinNotificationExtension", targets: ["HanlinNotificationExtension"]),
+         .library(name: "HanlinTranslationUI", targets: ["HanlinTranslationUI"]),
+         .library(name: "HanlinKeyboardUI", targets: ["HanlinKeyboardUI"]),
+         .library(name: "HanlinNotificationContentUI", targets: ["HanlinNotificationContentUI"]),
+         .library(name: "HanlinCameraCaptureUI", targets: ["HanlinCameraCaptureUI"])
+     ],
+     dependencies: [
++        .package(path: "../HanlinAgentSDK"),
+         .package(path: "../HanlinPlatform"),
+         .package(path: "../HanlinPresentationSDK"),
+         .package(path: "../HanlinExpoRuntime")
+     ],
+     targets: [
+         .testTarget(name: "HanlinNotificationExtensionTests", dependencies: ["HanlinNotificationExtension"]),
++        .testTarget(name: "HanlinMiniAppShareUITests", dependencies: [
++            "HanlinMiniAppShareUI",
++            "HanlinShareExtensionUI",
++            .product(name: "HanlinScriptStore", package: "HanlinPlatform"),
++            .product(name: "HanlinScriptExtensions", package: "HanlinPlatform"),
++            .product(name: "HanlinScriptContracts", package: "HanlinPlatform"),
++            .product(name: "HanlinPlatformContracts", package: "HanlinPlatform"),
++            .product(name: "HanlinRichUI", package: "HanlinPresentationSDK"),
++            .product(name: "HanlinPresentationKit", package: "HanlinPresentationSDK")
++        ], exclude: ["SystemFixtures"]),
+         .target(name: "HanlinCameraCaptureUI"),
+         .target(name: "HanlinShareExtensionUI", dependencies: [
+             .product(name: "HanlinExtensionContracts", package: "HanlinPlatform"),
+             .product(name: "HanlinScriptStore", package: "HanlinPlatform"),
+             .product(name: "HanlinLocalization", package: "HanlinPresentationSDK")
+         ]),
++        .target(name: "HanlinMiniAppShareUI", dependencies: [
++            "HanlinShareExtensionUI",
++            "HanlinTranslationUI",
++            .product(name: "HanlinExtensionContracts", package: "HanlinPlatform"),
++            .product(name: "HanlinScriptStore", package: "HanlinPlatform"),
++            .product(name: "HanlinScriptExtensions", package: "HanlinPlatform"),
++            .product(name: "HanlinPlatformContracts", package: "HanlinPlatform"),
++            .product(name: "HanlinLocalization", package: "HanlinPresentationSDK"),
++            .product(name: "HanlinRichUI", package: "HanlinPresentationSDK"),
++            .product(name: "HanlinPresentationKit", package: "HanlinPresentationSDK")
++        ]),
+         .target(name: "HanlinNotificationExtension", dependencies: [
+             .product(name: "HanlinExtensionContracts", package: "HanlinPlatform"),
+             .product(name: "HanlinScriptExtensions", package: "HanlinPlatform")
+         ]),
+@@ -43,8 +66,9 @@
+             .product(name: "HanlinPlatformContracts", package: "HanlinPlatform"),
+             .product(name: "HanlinExtensionContracts", package: "HanlinPlatform")
+         ]),
+         .target(name: "HanlinTranslationUI", dependencies: [
++            .product(name: "HanlinSchemaValidation", package: "HanlinAgentSDK"),
+             .product(name: "HanlinExpoWidgetNative", package: "HanlinExpoRuntime"),
+             .product(name: "HanlinScriptContracts", package: "HanlinPlatform"),
+             .product(name: "HanlinExtensionContracts", package: "HanlinPlatform"),
+             .product(name: "HanlinPlatformContracts", package: "HanlinPlatform"),
+diff --git a/Packages/HanlinAgentSDK/Package.swift b/Packages/HanlinAgentSDK/Package.swift
+index 6d2262bd483772180516f033e8f461ab7ec690cc..c4d326dea298a087184c2c636ecbdc7312546171 100644
+--- a/Packages/HanlinAgentSDK/Package.swift
++++ b/Packages/HanlinAgentSDK/Package.swift
+@@ -4,8 +4,9 @@
+ let package = Package(
+     name: "HanlinAgentSDK",
+     platforms: [.iOS("27.0"), .macOS(.v26)],
+     products: [
++        .library(name: "HanlinSchemaValidation", targets: ["HanlinSchemaValidation"]),
+         .library(name: "HanlinHostContracts", targets: ["HanlinHostContracts"]),
+         .library(name: "HanlinAgentCore", targets: ["HanlinAgentCore"]),
+         .library(name: "HanlinPersistenceAdapters", targets: ["HanlinPersistenceAdapters"]),
+         .executable(name: "HanlinFixtureHost", targets: ["HanlinFixtureHost"]),
+@@ -21,8 +22,9 @@
+         .target(name: "JSON", path: "Vendor/Swift-JSON/Sources/JSON"),
+         .target(name: "JSONRegexRuntime", dependencies: ["JSON"], path: "Vendor/Swift-JSON/Sources/JSONRegexRuntime"),
+         .target(name: "HanlinExactJSONSchema", dependencies: ["JSON", "JSONRegexRuntime"],
+                 path: "Vendor/Swift-JSON/Sources/JSONSchema", resources: [.copy("Resources/Draft2020-12")]),
++        .target(name: "HanlinSchemaValidation", dependencies: ["JSON", "HanlinExactJSONSchema"]),
+         .target(name: "HanlinHostContracts", dependencies: [.product(name: "HanlinPlatformContracts", package: "HanlinPlatform")]),
+         .target(name: "HanlinAgentCore", dependencies: [
+             "HanlinHostContracts",
+             .product(name: "HanlinChatCore", package: "HanlinPlatform"),
+@@ -36,8 +38,9 @@
+         .target(name: "HanlinSDKTestFixtures", dependencies: ["HanlinHostContracts"], path: "Tests/Fixtures"),
+         .executableTarget(name: "HanlinFixtureHost", dependencies: ["HanlinAgentCore", "HanlinPersistenceAdapters", "HanlinSDKTestFixtures"], path: "Examples/FixtureHost"),
+         .executableTarget(name: "HanlinSDKPortableProof", dependencies: ["HanlinAgentCore", "HanlinPersistenceAdapters", "HanlinSDKTestFixtures"], path: "Tests/PortableProof"),
+         .executableTarget(name: "HanlinSharedStoreProcessProof", dependencies: ["HanlinHostContracts", "HanlinPersistenceAdapters", .product(name: "HanlinPlatformContracts", package: "HanlinPlatform")], path: "Tests/SharedStoreProcessProof"),
++        .testTarget(name: "HanlinSchemaValidationTests", dependencies: ["HanlinSchemaValidation"]),
+         .testTarget(name: "HanlinHostContractsTests", dependencies: ["HanlinHostContracts"]),
+         .testTarget(name: "HanlinHostConcurrencyTests", dependencies: ["HanlinHostContracts", .product(name: "HanlinPlatformContracts", package: "HanlinPlatform")],
+                     swiftSettings: [.enableUpcomingFeature("NonisolatedNonsendingByDefault")]),
+         .testTarget(name: "HanlinAgentCoreTests", dependencies: ["HanlinAgentCore", "HanlinPersistenceAdapters", "HanlinSDKTestFixtures", .product(name: "AISDKProvider", package: "swift-ai-sdk")]),
+diff --git a/Scripts/ProductSplit/extension_inventory.py b/Scripts/ProductSplit/extension_inventory.py
+index c9d999f03373778da87bf19f28df5ca5428f2426..f13116eae553fe5bca6ed98bd12dbf8b6c0588d0 100644
+--- a/Scripts/ProductSplit/extension_inventory.py
++++ b/Scripts/ProductSplit/extension_inventory.py
+@@ -13,10 +13,15 @@
+     mini_target: str
+     mini_folder: str
+     suffix: str
+     sdk_product: str
++    mini_sdk_product: str | None = None
+ 
+     @property
++    def mini_product(self):
++        return self.mini_sdk_product or self.sdk_product
++
++    @property
+     def template_target(self):
+         if self.ai_target is not None:
+             return self.ai_target
+         return ("ChavrusaChatTranslationProvider" if self.key == "camera-capture"
+@@ -24,9 +29,9 @@
+ 
+ 
+ EXTENSIONS = (
+     ExtensionSpec("widgets", "HanlinScriptingWidgets", "HanlinMiniAppsWidgets", "Widgets", "widgets", "HanlinWidgetUI"),
+-    ExtensionSpec("share", "ChavrusaChatShare", "HanlinMiniAppsShare", "Share", "share", "HanlinShareExtensionUI"),
++    ExtensionSpec("share", "ChavrusaChatShare", "HanlinMiniAppsShare", "Share", "share", "HanlinShareExtensionUI", "HanlinMiniAppShareUI"),
+     ExtensionSpec("translation", "ChavrusaChatTranslationProvider", "HanlinMiniAppsTranslationProvider", "Translation", "translation-provider", "HanlinTranslationUI"),
+     ExtensionSpec("notification", "ChavrusaChatNotificationService", "HanlinMiniAppsNotificationService", "Notification", "notification-service", "HanlinNotificationExtension"),
+     ExtensionSpec("keyboard", None, "HanlinMiniAppsKeyboard", "Keyboard", "keyboard", "HanlinKeyboardUI"),
+     ExtensionSpec("notification-content", None, "HanlinMiniAppsNotificationContent", "NotificationContent", "notification-content", "HanlinNotificationContentUI"),
+diff --git a/Scripts/ProductSplit/miniapps_extensions.py b/Scripts/ProductSplit/miniapps_extensions.py
+index 63c48092ca2792b7a68180466115c59c52e83371..09e05621651e6d3fd74e8c3fa83fa0a80836f39f 100644
+--- a/Scripts/ProductSplit/miniapps_extensions.py
++++ b/Scripts/ProductSplit/miniapps_extensions.py
+@@ -44,11 +44,18 @@
+         name, folder, suffix = spec.mini_target, spec.mini_folder, spec.suffix
+         original = targets[spec.template_target][1]
+         new_surface = spec.ai_target is None
+         products = list(original.get("packageProductDependencies", []))
++        replacements = {}
++        if spec.mini_product != spec.sdk_product:
++            old = sdk_products[spec.sdk_product]
++            new = sdk_products[spec.mini_product]
++            assert old in products, "Missing original SDK product for MiniApps adapter"
++            replacements[old] = new
++            products = [replacements.get(key, key) for key in products]
+         additions = []
+         if new_surface:
+-            required = [spec.sdk_product] + ([] if spec.key == "camera-capture"
++            required = [spec.mini_product] + ([] if spec.key == "camera-capture"
+                                             else ["HanlinExtensionContracts"])
+             products = [sdk_products[product] for product in required]
+             additions = products
+         elif spec.key == "widgets":
+@@ -77,9 +84,12 @@
+             phase["files"] = []
+             if not new_surface:
+                 for source_file_id in original_phase["files"]:
+                     file_id = extension_id(name + ":build:" + source_file_id)
+-                    upsert(file_id, copy.deepcopy(objects[source_file_id]))
++                    build = copy.deepcopy(objects[source_file_id])
++                    if "productRef" in build:
++                        build["productRef"] = replacements.get(build["productRef"], build["productRef"])
++                    upsert(file_id, build)
+                     phase["files"].append(file_id)
+             if original_phase["isa"] == "PBXFrameworksBuildPhase":
+                 for product_ref in additions:
+                     file_id = extension_id(name + ":sdk-product:" + product_ref)
+diff --git a/Scripts/SDK/update_project.py b/Scripts/SDK/update_project.py
+index ec469e9526d34749a0e86fd57aca8288220099f2..47db0d76467d53c62b8ba96d6d4decc3f5aeaf03 100644
+--- a/Scripts/SDK/update_project.py
++++ b/Scripts/SDK/update_project.py
+@@ -14,8 +14,9 @@
+           "HanlinLocalization":"AC1900000000000000000004",
+           "HanlinAgentActivityCore":"AC1900000000000000000005",
+           "HanlinExtensionContracts":"AC1900000000000000000040",
+           "HanlinShareExtensionUI":"AC1900000000000000000041",
++          "HanlinMiniAppShareUI":"AC1FFA1F42462B3BE19E1A6A",
+           "HanlinNotificationExtension":"AC1900000000000000000042",
+           "HanlinTranslationUI":"AC1900000000000000000043",
+           "HanlinWidgetUI":"AC1900000000000000000044",
+           "HanlinExpoWidgetsOriginal":"AC1900000000000000000050",

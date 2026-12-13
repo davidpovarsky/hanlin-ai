@@ -1,0 +1,27 @@
+{
+  "schema": "hanlin-original-installer-two-provider.v1",
+  "job": {
+    "id": "job_f7323ba5632e",
+    "type": "job_result",
+    "source": "script_run@host_d9371d7904a92eba",
+    "severity": "info",
+    "tool": "script_run",
+    "host": "host_d9371d7904a92eba",
+    "status": "succeeded",
+    "exit_code": 0,
+    "created_at": 1797162876.1910942,
+    "started_at": "2026-12-13T11:54:36.213584+00:00",
+    "finished_at": "2026-12-13T11:54:50.240644+00:00",
+    "duration_s": 14.03,
+    "error": null,
+    "output_truncated": false,
+    "timeout_s": 450,
+    "read": false,
+    "notified": {
+      "telegram": null,
+      "resend": null
+    },
+    "notify_spec": {},
+    "output": "{\"receiptPath\": \"/mnt/development/projects/worktrees/hanlin-appintents-install-two-uid999-3be487f3-01/evidence/original-install-two-01.json\", \"receiptIdentity\": {\"bytes\": 35740, \"git\": \"2cef40bef5de79710255b8ed124a8e122a3c62a0\", \"sha256\": \"df37724461f2014b465674873e466b04c30d16fd2eaf19c909cc47aa1f1b15b5\"}, \"status\": \"ORIGINAL_TWO_COMMAND_AND_CUSTODY_COMPLETE_UNITTEST_LOG_REVIEW_PENDING\", \"commands\": [{\"label\": \"original-two\", \"returncode\": 0, \"elapsedSeconds\": 7.444040529997437, \"log\": {\"capture\": \"COMPLETE_STABLE\", \"dev\": 2049, \"inode\": 5331851, \"uid\": 999, \"gid\": 1003, \"mode\": \"0o600\", \"mtime_ns\": \"1797162887425620570\", \"ctime_ns\": \"1797162887425620570\", \"allocatedBytes\": 4096, \"bytes\": 574, \"git\": \"ec0d5b1bc7f888596c61dcbc0c737f484783d0cd\", \"sha256\": \"1034f269ea9d87490c215294197e1cbf9fb8d3de9956824636d52bfce521492a\"}}], \"outputs\": {}, \"elapsedSeconds\": 9.773051553995174, \"maxSampledFamilyRSSBytes\": 316506112, \"allocatedBytesBeforeReceipt\": 888832, \"errors\": []}"
+  }
+}

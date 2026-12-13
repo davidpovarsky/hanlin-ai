@@ -1,0 +1,1793 @@
+{
+  "schema": "hanlin.ts-api110-native-result.source-map.v1",
+  "status": "FROZEN_SOURCE_CANDIDATE_UNREFERENCED_NOT_RUN",
+  "repository": "davidpovarsky/hanlin-ai",
+  "base": {
+    "repository": "davidpovarsky/hanlin-ai",
+    "pr": 71,
+    "head": "0c7e2eaef37f6e3e675a5fc0a8ae063812433885",
+    "headRef": "proposal/rich-share-original-source-20261213-3be487f3",
+    "base": "e46f792c95dd76c03a966c54d1fa1b260ccc0b1f",
+    "draft": true,
+    "state": "open",
+    "tree": "1204ff24d1e8c0cb53932a64358f2c466e92b22b",
+    "soleParent": "b998238509685b4f93a49596b973ed67f0cdf29b"
+  },
+  "authority": {
+    "kind": "Root-authorized isolated source proposal preparation",
+    "scope": "Original-source reuse,8 paths; no Main workspace/ref, merge, native action or weakened assertions.",
+    "MainOriginalAndAmended": "Root reports Main A/B/C current original and amended literal ownership joins. Held actual Main messages are separately preserved in9ee6c55ac3f5855cfc6c0a0311a67da7e817d1ef.",
+    "SQC": "Review courier remains unanswered at this author boundary; not treated as approval. Stop integration if a concrete conflicting writer appears.",
+    "peer": "PENDING",
+    "adoption": "PENDING Main/SQC/Root integration; no workspace or ref altered"
+  },
+  "files": [
+    {
+      "path": "Scripts/MiniApps/native-presentations.d.ts",
+      "mode": "100644",
+      "type": "blob",
+      "preimage": {
+        "git": "93d9fb768b70e3b3dd990d90980aaa39246aa00b",
+        "bytes": 6577,
+        "sha256": "815624960e98b6f1c53754f5b5ebaebcdb9addf80a4162e4bfd42c6649917e82"
+      },
+      "postimage": {
+        "git": "53c7cd5e650d7e740b2194939cc6b0e4e4b7722d",
+        "bytes": 7332,
+        "sha256": "4cc1766e4a259df07a1b53135f1b21b2480e31280f83e9264c4147e3df98b35d",
+        "mode": "100644"
+      },
+      "originalSource": {
+        "ref": "6795675b1389058ee1141b1f153454ff20793ebd",
+        "git": "53c7cd5e650d7e740b2194939cc6b0e4e4b7722d",
+        "selection": "whole original body"
+      },
+      "wholeAfterReadback": true
+    },
+    {
+      "path": "Scripts/MiniApps/generate-scriptwidget-service-types.mjs",
+      "mode": "100644",
+      "type": "blob",
+      "preimage": {
+        "git": "ec6369a88b2651f854e31fe50439f82f48a47e8c",
+        "bytes": 14899,
+        "sha256": "5b1fb83e86b7993d98d333ce9c3af31da5b657b94d571b035f8dcc75217d2d47"
+      },
+      "postimage": {
+        "git": "346cd08b01ee0476514b442aadd1fd2f0d3da103",
+        "bytes": 19542,
+        "sha256": "165a69a9ce33412455f49f5805afd0ff12590b3c53b49b12931e21d22b2ded0c",
+        "mode": "100644"
+      },
+      "originalSource": {
+        "ref": "efea97db7c5b4979d7c6b545ed8a9257dd773f40",
+        "git": "346cd08b01ee0476514b442aadd1fd2f0d3da103",
+        "selection": "whole original body"
+      },
+      "wholeAfterReadback": true
+    },
+    {
+      "path": "Scripts/MiniApps/scriptwidget/service-types.d.ts",
+      "mode": "100644",
+      "type": "blob",
+      "preimage": {
+        "git": "3ab3ff7848240f561f0a87d94a7d4886b8e1b579",
+        "bytes": 6885,
+        "sha256": "3707e0789f902ca0f6d73a441bfc198a83860f6be8e2675ce7cb38eca2ec6c02"
+      },
+      "postimage": {
+        "git": "bddc3cea56f3d9bd5eae1bbd552dd51fc5e7c0f5",
+        "bytes": 7728,
+        "sha256": "42d26e730c48129a783b0e6759170d5145ffc9fdaaa6ec1bba3c8ace861bc797",
+        "mode": "100644"
+      },
+      "originalSource": {
+        "ref": "efea97db7c5b4979d7c6b545ed8a9257dd773f40",
+        "git": "bddc3cea56f3d9bd5eae1bbd552dd51fc5e7c0f5",
+        "selection": "whole original body"
+      },
+      "wholeAfterReadback": true
+    },
+    {
+      "path": "Scripts/MiniApps/Tests/scriptwidget-services.test.mjs",
+      "mode": "100644",
+      "type": "blob",
+      "preimage": {
+        "git": "a3151ae88762a741c8be23ce6fedea7108b50bb2",
+        "bytes": 11381,
+        "sha256": "9882c74018cdc91e63af507ded72118c77faf755bd434dfa40e3a424e0587044"
+      },
+      "postimage": {
+        "git": "8a68e916d47de9bc6fa70b1fbd6333a0a6ebf667",
+        "bytes": 27819,
+        "sha256": "f5c425423d8bb8d7059780d0e7bd0a37739bfabad06eb66f3acd9176c511da9d",
+        "mode": "100644"
+      },
+      "originalSource": {
+        "ref": "6795675b1389058ee1141b1f153454ff20793ebd",
+        "git": "51293d483854e571611e8660e86a87f1b22791c3",
+        "selection": "entire original11-test body, exact original inventory group and five source blocks from efea",
+        "laterRef": "efea97db7c5b4979d7c6b545ed8a9257dd773f40",
+        "laterGit": "7618b42c0be2a8d68e94ad74f891b0cde0ddbc01",
+        "blocks": [
+          {
+            "name": "file JSON reads preserve native undefined results",
+            "utf8Offset": 20431,
+            "bytes": 1838,
+            "sha256": "41fb1950cb59dded2172c776efba8d24e5e7c83bf50af0e443768c7d6f84d238",
+            "utf16Offset": 20415
+          },
+          {
+            "name": "unrefined optional synchronous native results require an explicit result schema",
+            "utf8Offset": 22269,
+            "bytes": 2023,
+            "sha256": "6923ca616b5ad79548267a7a4f5e09ad9add89208dfe15a7c76230bf0816d884",
+            "utf16Offset": 22249
+          },
+          {
+            "name": "runtime 1.10 exports preserve native settings, audio nullability and catalog availability",
+            "utf8Offset": 24292,
+            "bytes": 3520,
+            "sha256": "249daa8e7f1807af8370b8004db9f8e01c615a89dae272f389ef58f9404b7aa6",
+            "utf16Offset": 24272
+          },
+          {
+            "name": "runtime 1.10 types reject settings mutation, fabricated device fields and unchecked audio",
+            "utf8Offset": 27812,
+            "bytes": 1372,
+            "sha256": "e08e17a8bc059278365925a85879240fc573db284c89f13aee36f35b29a86e8f",
+            "utf16Offset": 27788
+          },
+          {
+            "name": "settings declarations reject drift in the original lazy readonly resolver",
+            "utf8Offset": 29184,
+            "bytes": 2521,
+            "sha256": "bc6bf99420b0f8034e20390a088735de91b41790fbb186ae3977c9934d44f0e3",
+            "utf16Offset": 29160
+          }
+        ]
+      },
+      "wholeAfterReadback": true
+    },
+    {
+      "path": "Scripts/MiniApps/test-native-presentations.mjs",
+      "mode": "100644",
+      "type": "blob",
+      "preimage": {
+        "git": "f04def9a0bcc2c8e5cda0fc76a5a89a645e2a644",
+        "bytes": 8911,
+        "sha256": "e2eb617fcecdb7b0d0dee8b7dec10c287c23f7d38fb0d765c458f2a35dda1fd7"
+      },
+      "postimage": {
+        "git": "1fbbfc75093fc98597990ab823543540f73468cf",
+        "bytes": 12204,
+        "sha256": "ae87ca8277e7c65e61e0c91bda06062f1a5fa9e1009645acdb81328893accff7",
+        "mode": "100644"
+      },
+      "originalSource": {
+        "ref": "6795675b1389058ee1141b1f153454ff20793ebd",
+        "git": "1fbbfc75093fc98597990ab823543540f73468cf",
+        "selection": "whole original body"
+      },
+      "wholeAfterReadback": true
+    },
+    {
+      "path": "docs/miniapp-sdk/SYSTEM_SURFACE_ACTIONS.md",
+      "mode": "100644",
+      "type": "blob",
+      "preimage": {
+        "git": "fb7ba12c49034a252f26ee57f0fb0532774764a5",
+        "bytes": 15918,
+        "sha256": "a4a4bfcbbf5b66d87c667c9d2f333f49262f02de5106999c4847e8f77cbdec02"
+      },
+      "postimage": {
+        "git": "74734dfa6a8dbeadab46d2f309c8cbe941649633",
+        "bytes": 25258,
+        "sha256": "05a265ca6c667171bb30cb0ff2ba6608820a56c95c61460ce9c99c9a03951951",
+        "mode": "100644"
+      },
+      "originalSource": {
+        "ref": "6795675b1389058ee1141b1f153454ff20793ebd",
+        "git": "74734dfa6a8dbeadab46d2f309c8cbe941649633",
+        "selection": "whole original body"
+      },
+      "wholeAfterReadback": true
+    },
+    {
+      "path": "Packages/HanlinPlatform/Sources/HanlinScriptExtensions/ScriptWidget/HanlinScriptWidgetRuntime.swift",
+      "mode": "100644",
+      "type": "blob",
+      "preimage": {
+        "git": "7154d6a462e3b5b12a0434355b169afaff5edb48",
+        "bytes": 28653,
+        "sha256": "3120840d4ff05eb3fd9e4e47f10d9e5b104dc67fec2934df02601278a5b69360"
+      },
+      "postimage": {
+        "git": "10bc7ca3d33efee95b462963bd49c5f3fabda5f1",
+        "bytes": 30192,
+        "sha256": "0164e284ac0389b7d56dc4799ba743faebc02e32f1967ee000cac0ec2fb696e4",
+        "mode": "100644"
+      },
+      "originalSource": {
+        "ref": "6795675b1389058ee1141b1f153454ff20793ebd",
+        "git": "10bc7ca3d33efee95b462963bd49c5f3fabda5f1",
+        "selection": "whole original body"
+      },
+      "wholeAfterReadback": true
+    },
+    {
+      "path": "Scripts/MiniApps/scriptwidget/service-shapes.mjs",
+      "mode": "100644",
+      "type": "blob",
+      "preimage": {
+        "git": "3b5a426176d7c9d579c7fcb69a8ce5fb58e0c3d5",
+        "bytes": 3988,
+        "sha256": "eed9da2be6229161f5781c29ee47c2535383b36bfa1c09556a67008ea073a57d"
+      },
+      "postimage": {
+        "git": "50c23f2f2ad781d6b049e19b58af6697578291de",
+        "bytes": 4115,
+        "sha256": "5dc2ec60cabb1c8eae83ff967242fd9e56082709afc3eb65bfb9dc689335f3b5",
+        "mode": "100644"
+      },
+      "originalSource": {
+        "ref": "efea97db7c5b4979d7c6b545ed8a9257dd773f40",
+        "git": "50c23f2f2ad781d6b049e19b58af6697578291de",
+        "selection": "whole original body"
+      },
+      "wholeAfterReadback": true
+    }
+  ],
+  "scopedDirectoryProofs": [
+    {
+      "path": "Packages/HanlinPlatform/Sources/HanlinScriptExtensions/ScriptWidget",
+      "before": {
+        "git": "b32263a061360b492a6b2747e57a641d6d8a1dd6",
+        "entries": [
+          {
+            "path": "HanlinScriptWidgetDynamicView.swift",
+            "mode": "100644",
+            "type": "blob",
+            "sha": "c40293f260de5eeffd8796497a514b0268a0d165",
+            "size": 665
+          },
+          {
+            "path": "HanlinScriptWidgetElementView.swift",
+            "mode": "100644",
+            "type": "blob",
+            "sha": "c4d85040c8160179a36116bb474996bd486e2b63",
+            "size": 2635
+          },
+          {
+            "path": "HanlinScriptWidgetResources.swift",
+            "mode": "100644",
+            "type": "blob",
+            "sha": "d384c2dcb7ba27e280957e264d3c7763a9d2baf5",
+            "size": 4670
+          },
+          {
+            "path": "HanlinScriptWidgetRuntime.swift",
+            "mode": "100644",
+            "type": "blob",
+            "sha": "7154d6a462e3b5b12a0434355b169afaff5edb48",
+            "size": 28653
+          },
+          {
+            "path": "HanlinScriptWidgetServicesView.swift",
+            "mode": "100644",
+            "type": "blob",
+            "sha": "65ddbb4a54b2fba4921e6ff315cbbf2e81031530",
+            "size": 2477
+          },
+          {
+            "path": "Original",
+            "mode": "040000",
+            "type": "tree",
+            "sha": "3f7df91b02e8532788d12853c477361ca4a30000"
+          }
+        ]
+      },
+      "after": {
+        "git": "251a0766be1507392ef00e9008136ed93d708417",
+        "entries": [
+          {
+            "path": "HanlinScriptWidgetDynamicView.swift",
+            "mode": "100644",
+            "type": "blob",
+            "sha": "c40293f260de5eeffd8796497a514b0268a0d165",
+            "size": 665
+          },
+          {
+            "path": "HanlinScriptWidgetElementView.swift",
+            "mode": "100644",
+            "type": "blob",
+            "sha": "c4d85040c8160179a36116bb474996bd486e2b63",
+            "size": 2635
+          },
+          {
+            "path": "HanlinScriptWidgetResources.swift",
+            "mode": "100644",
+            "type": "blob",
+            "sha": "d384c2dcb7ba27e280957e264d3c7763a9d2baf5",
+            "size": 4670
+          },
+          {
+            "path": "HanlinScriptWidgetRuntime.swift",
+            "mode": "100644",
+            "type": "blob",
+            "sha": "10bc7ca3d33efee95b462963bd49c5f3fabda5f1",
+            "size": 30192
+          },
+          {
+            "path": "HanlinScriptWidgetServicesView.swift",
+            "mode": "100644",
+            "type": "blob",
+            "sha": "65ddbb4a54b2fba4921e6ff315cbbf2e81031530",
+            "size": 2477
+          },
+          {
+            "path": "Original",
+            "mode": "040000",
+            "type": "tree",
+            "sha": "3f7df91b02e8532788d12853c477361ca4a30000"
+          }
+        ]
+      },
+      "computedOnly": true
+    },
+    {
+      "path": "Scripts/MiniApps/Tests",
+      "before": {
+        "git": "34067973ed99a1e5d92d561cd118edc2db9b8086",
+        "entries": [
+          {
+            "path": "Fixtures",
+            "mode": "040000",
+            "type": "tree",
+            "sha": "f6b45f684f8cbb0f8fb80e17d902e22d6f58b141"
+          },
+          {
+            "path": "authoring-examples.test.mjs",
+            "mode": "100644",
+            "type": "blob",
+            "sha": "9c18648c2928ed4e68e6b4836eccd7630e9e9248",
+            "size": 8683
+          },
+          {
+            "path": "installed-tooling.test.mjs",
+            "mode": "100644",
+            "type": "blob",
+            "sha": "87eac83288807355261200f4e262560535397172",
+            "size": 10141
+          },
+          {
+            "path": "native-presentation-effects.test.mjs",
+            "mode": "100644",
+            "type": "blob",
+            "sha": "190409fe1a5392f0bda4b8734613ba21293e5d4c",
+            "size": 2793
+          },
+          {
+            "path": "notification-events.test.mjs",
+            "mode": "100644",
+            "type": "blob",
+            "sha": "0920e8595a83cb446c5b8eab2f0264417660adc3",
+            "size": 3470
+          },
+          {
+            "path": "original-clock-refresh.test.mjs",
+            "mode": "100644",
+            "type": "blob",
+            "sha": "a2dc3dbce2992926389f2bd308b0c6cbd21d4acc",
+            "size": 2270
+          },
+          {
+            "path": "original-tag-list-refresh.test.mjs",
+            "mode": "100644",
+            "type": "blob",
+            "sha": "7c3d2ff5df729638c949ea3b0a89bc96f9ee3828",
+            "size": 3068
+          },
+          {
+            "path": "scriptwidget-manifest.test.mjs",
+            "mode": "100644",
+            "type": "blob",
+            "sha": "af03a7808d395f2cb6910bea6871ac6bb7a8157f",
+            "size": 16384
+          },
+          {
+            "path": "scriptwidget-services.test.mjs",
+            "mode": "100644",
+            "type": "blob",
+            "sha": "a3151ae88762a741c8be23ce6fedea7108b50bb2",
+            "size": 11381
+          },
+          {
+            "path": "scriptwidget-settings-source.test.mjs",
+            "mode": "100644",
+            "type": "blob",
+            "sha": "3186637bbe0543d880019a96f60fdec59bb0da68",
+            "size": 14298
+          },
+          {
+            "path": "scriptwidget-weather-city-source.test.mjs",
+            "mode": "100644",
+            "type": "blob",
+            "sha": "468ac2ab692c80ac7a39338806b97b2b0e985410",
+            "size": 5552
+          },
+          {
+            "path": "sdk-archive-extraction.test.mjs",
+            "mode": "100644",
+            "type": "blob",
+            "sha": "78faeedbc20cef5739682312d420f351c19e7250",
+            "size": 11026
+          },
+          {
+            "path": "stage-sdk.test.mjs",
+            "mode": "100644",
+            "type": "blob",
+            "sha": "bc57a939a956bad2302ab1ebef54f69841282b04",
+            "size": 11432
+          },
+          {
+            "path": "test_action_payload_capacity.py",
+            "mode": "100644",
+            "type": "blob",
+            "sha": "f58d13e345bc6a9b08df337a883cd35bcc3e7d9a",
+            "size": 7488
+          },
+          {
+            "path": "test_archive_import_policy.py",
+            "mode": "100644",
+            "type": "blob",
+            "sha": "9de5fd764c80a886285e3dbf28711343b9227879",
+            "size": 11695
+          },
+          {
+            "path": "upstream-fetch.test.mjs",
+            "mode": "100644",
+            "type": "blob",
+            "sha": "3c072ea046f9c1253fd688308eadb8ec6a918656",
+            "size": 4527
+          },
+          {
+            "path": "upstream-resolution.test.mjs",
+            "mode": "100644",
+            "type": "blob",
+            "sha": "561d96b99e2ee37f36bfb97f46281dcc107ed098",
+            "size": 9882
+          },
+          {
+            "path": "w4-dashboard-game-models.test.mjs",
+            "mode": "100644",
+            "type": "blob",
+            "sha": "c8624eb6c2d0535b2f9d3fc010d1badfb1c0ec1e",
+            "size": 9949
+          },
+          {
+            "path": "w4-demo-models.test.mjs",
+            "mode": "100644",
+            "type": "blob",
+            "sha": "039956bec3912584af71473c077f308d82f5f258",
+            "size": 9756
+          },
+          {
+            "path": "w4-image-editor-model.test.mjs",
+            "mode": "100644",
+            "type": "blob",
+            "sha": "9fd68d10d39fc60702e80988d76965b25f71c5ec",
+            "size": 6956
+          }
+        ]
+      },
+      "after": {
+        "git": "cbdf02646ccf46503a9c8fe1ff750ac5359c6aaa",
+        "entries": [
+          {
+            "path": "Fixtures",
+            "mode": "040000",
+            "type": "tree",
+            "sha": "f6b45f684f8cbb0f8fb80e17d902e22d6f58b141"
+          },
+          {
+            "path": "authoring-examples.test.mjs",
+            "mode": "100644",
+            "type": "blob",
+            "sha": "9c18648c2928ed4e68e6b4836eccd7630e9e9248",
+            "size": 8683
+          },
+          {
+            "path": "installed-tooling.test.mjs",
+            "mode": "100644",
+            "type": "blob",
+            "sha": "87eac83288807355261200f4e262560535397172",
+            "size": 10141
+          },
+          {
+            "path": "native-presentation-effects.test.mjs",
+            "mode": "100644",
+            "type": "blob",
+            "sha": "190409fe1a5392f0bda4b8734613ba21293e5d4c",
+            "size": 2793
+          },
+          {
+            "path": "notification-events.test.mjs",
+            "mode": "100644",
+            "type": "blob",
+            "sha": "0920e8595a83cb446c5b8eab2f0264417660adc3",
+            "size": 3470
+          },
+          {
+            "path": "original-clock-refresh.test.mjs",
+            "mode": "100644",
+            "type": "blob",
+            "sha": "a2dc3dbce2992926389f2bd308b0c6cbd21d4acc",
+            "size": 2270
+          },
+          {
+            "path": "original-tag-list-refresh.test.mjs",
+            "mode": "100644",
+            "type": "blob",
+            "sha": "7c3d2ff5df729638c949ea3b0a89bc96f9ee3828",
+            "size": 3068
+          },
+          {
+            "path": "scriptwidget-manifest.test.mjs",
+            "mode": "100644",
+            "type": "blob",
+            "sha": "af03a7808d395f2cb6910bea6871ac6bb7a8157f",
+            "size": 16384
+          },
+          {
+            "path": "scriptwidget-services.test.mjs",
+            "mode": "100644",
+            "type": "blob",
+            "sha": "8a68e916d47de9bc6fa70b1fbd6333a0a6ebf667",
+            "size": 27819
+          },
+          {
+            "path": "scriptwidget-settings-source.test.mjs",
+            "mode": "100644",
+            "type": "blob",
+            "sha": "3186637bbe0543d880019a96f60fdec59bb0da68",
+            "size": 14298
+          },
+          {
+            "path": "scriptwidget-weather-city-source.test.mjs",
+            "mode": "100644",
+            "type": "blob",
+            "sha": "468ac2ab692c80ac7a39338806b97b2b0e985410",
+            "size": 5552
+          },
+          {
+            "path": "sdk-archive-extraction.test.mjs",
+            "mode": "100644",
+            "type": "blob",
+            "sha": "78faeedbc20cef5739682312d420f351c19e7250",
+            "size": 11026
+          },
+          {
+            "path": "stage-sdk.test.mjs",
+            "mode": "100644",
+            "type": "blob",
+            "sha": "bc57a939a956bad2302ab1ebef54f69841282b04",
+            "size": 11432
+          },
+          {
+            "path": "test_action_payload_capacity.py",
+            "mode": "100644",
+            "type": "blob",
+            "sha": "f58d13e345bc6a9b08df337a883cd35bcc3e7d9a",
+            "size": 7488
+          },
+          {
+            "path": "test_archive_import_policy.py",
+            "mode": "100644",
+            "type": "blob",
+            "sha": "9de5fd764c80a886285e3dbf28711343b9227879",
+            "size": 11695
+          },
+          {
+            "path": "upstream-fetch.test.mjs",
+            "mode": "100644",
+            "type": "blob",
+            "sha": "3c072ea046f9c1253fd688308eadb8ec6a918656",
+            "size": 4527
+          },
+          {
+            "path": "upstream-resolution.test.mjs",
+            "mode": "100644",
+            "type": "blob",
+            "sha": "561d96b99e2ee37f36bfb97f46281dcc107ed098",
+            "size": 9882
+          },
+          {
+            "path": "w4-dashboard-game-models.test.mjs",
+            "mode": "100644",
+            "type": "blob",
+            "sha": "c8624eb6c2d0535b2f9d3fc010d1badfb1c0ec1e",
+            "size": 9949
+          },
+          {
+            "path": "w4-demo-models.test.mjs",
+            "mode": "100644",
+            "type": "blob",
+            "sha": "039956bec3912584af71473c077f308d82f5f258",
+            "size": 9756
+          },
+          {
+            "path": "w4-image-editor-model.test.mjs",
+            "mode": "100644",
+            "type": "blob",
+            "sha": "9fd68d10d39fc60702e80988d76965b25f71c5ec",
+            "size": 6956
+          }
+        ]
+      },
+      "computedOnly": true
+    },
+    {
+      "path": "Scripts/MiniApps/scriptwidget",
+      "before": {
+        "git": "f89d2bab1c09215dc8a53cfbcd5ca80bcb4d59f7",
+        "entries": [
+          {
+            "path": "components.d.ts",
+            "mode": "100644",
+            "type": "blob",
+            "sha": "da341551b8e60ff9e8bbcc42c6f277e7c64ad595",
+            "size": 5240
+          },
+          {
+            "path": "host-globals.d.ts",
+            "mode": "100644",
+            "type": "blob",
+            "sha": "357e2a8801701cd7a9673c147c16f4b451075bed",
+            "size": 2528
+          },
+          {
+            "path": "manifest-validation.mjs",
+            "mode": "100644",
+            "type": "blob",
+            "sha": "c74104ae20d6bf144e39b0aa1c3ac94d430dcb8c",
+            "size": 14051
+          },
+          {
+            "path": "native-api.json",
+            "mode": "100644",
+            "type": "blob",
+            "sha": "5ce107ff9171767cc20fb46d05da6dda05b20003",
+            "size": 73769
+          },
+          {
+            "path": "original-api.d.ts",
+            "mode": "100644",
+            "type": "blob",
+            "sha": "fb1805eace0ae57e3f32d68ff27bb47c50c62f60",
+            "size": 21160
+          },
+          {
+            "path": "service-shapes.mjs",
+            "mode": "100644",
+            "type": "blob",
+            "sha": "3b5a426176d7c9d579c7fcb69a8ce5fb58e0c3d5",
+            "size": 3988
+          },
+          {
+            "path": "service-types.d.ts",
+            "mode": "100644",
+            "type": "blob",
+            "sha": "3ab3ff7848240f561f0a87d94a7d4886b8e1b579",
+            "size": 6885
+          },
+          {
+            "path": "settings-validation.mjs",
+            "mode": "100644",
+            "type": "blob",
+            "sha": "21e82e3591fbc8f88490678847a0ab64c9ca4bb2",
+            "size": 6889
+          },
+          {
+            "path": "tsconfig.json",
+            "mode": "100644",
+            "type": "blob",
+            "sha": "8c971f725492ff7ec6f5134b3755df18abb8af27",
+            "size": 362
+          },
+          {
+            "path": "upstream",
+            "mode": "040000",
+            "type": "tree",
+            "sha": "8a13a3cbfc03f7fcd4f69316018951599768897a"
+          },
+          {
+            "path": "widget-manifest.d.ts",
+            "mode": "100644",
+            "type": "blob",
+            "sha": "de9713f4975d2961bee471c66079f72b868cc59d",
+            "size": 2541
+          },
+          {
+            "path": "widget-manifest.schema.json",
+            "mode": "100644",
+            "type": "blob",
+            "sha": "35a38573d8a0f30b8719037d1a5e9e6f9140700b",
+            "size": 15906
+          }
+        ]
+      },
+      "after": {
+        "git": "bc573339933f6609a48c25cd1222174094b5215e",
+        "entries": [
+          {
+            "path": "components.d.ts",
+            "mode": "100644",
+            "type": "blob",
+            "sha": "da341551b8e60ff9e8bbcc42c6f277e7c64ad595",
+            "size": 5240
+          },
+          {
+            "path": "host-globals.d.ts",
+            "mode": "100644",
+            "type": "blob",
+            "sha": "357e2a8801701cd7a9673c147c16f4b451075bed",
+            "size": 2528
+          },
+          {
+            "path": "manifest-validation.mjs",
+            "mode": "100644",
+            "type": "blob",
+            "sha": "c74104ae20d6bf144e39b0aa1c3ac94d430dcb8c",
+            "size": 14051
+          },
+          {
+            "path": "native-api.json",
+            "mode": "100644",
+            "type": "blob",
+            "sha": "5ce107ff9171767cc20fb46d05da6dda05b20003",
+            "size": 73769
+          },
+          {
+            "path": "original-api.d.ts",
+            "mode": "100644",
+            "type": "blob",
+            "sha": "fb1805eace0ae57e3f32d68ff27bb47c50c62f60",
+            "size": 21160
+          },
+          {
+            "path": "service-shapes.mjs",
+            "mode": "100644",
+            "type": "blob",
+            "sha": "50c23f2f2ad781d6b049e19b58af6697578291de",
+            "size": 4115
+          },
+          {
+            "path": "service-types.d.ts",
+            "mode": "100644",
+            "type": "blob",
+            "sha": "bddc3cea56f3d9bd5eae1bbd552dd51fc5e7c0f5",
+            "size": 7728
+          },
+          {
+            "path": "settings-validation.mjs",
+            "mode": "100644",
+            "type": "blob",
+            "sha": "21e82e3591fbc8f88490678847a0ab64c9ca4bb2",
+            "size": 6889
+          },
+          {
+            "path": "tsconfig.json",
+            "mode": "100644",
+            "type": "blob",
+            "sha": "8c971f725492ff7ec6f5134b3755df18abb8af27",
+            "size": 362
+          },
+          {
+            "path": "upstream",
+            "mode": "040000",
+            "type": "tree",
+            "sha": "8a13a3cbfc03f7fcd4f69316018951599768897a"
+          },
+          {
+            "path": "widget-manifest.d.ts",
+            "mode": "100644",
+            "type": "blob",
+            "sha": "de9713f4975d2961bee471c66079f72b868cc59d",
+            "size": 2541
+          },
+          {
+            "path": "widget-manifest.schema.json",
+            "mode": "100644",
+            "type": "blob",
+            "sha": "35a38573d8a0f30b8719037d1a5e9e6f9140700b",
+            "size": 15906
+          }
+        ]
+      },
+      "computedOnly": true
+    },
+    {
+      "path": "Scripts/MiniApps",
+      "before": {
+        "git": "19eaf961f535fd505ded74db9210161f3d5d0faa",
+        "entries": [
+          {
+            "path": "AssistantExamples",
+            "mode": "040000",
+            "type": "tree",
+            "sha": "5c45ce9571d15ff1890c31daff72f756d75aab9f"
+          },
+          {
+            "path": "Examples",
+            "mode": "040000",
+            "type": "tree",
+            "sha": "0ec5c99e8a45f566f125c268fbbdd4f51f81cdbf"
+          },
+          {
+            "path": "Tests",
+            "mode": "040000",
+            "type": "tree",
+            "sha": "34067973ed99a1e5d92d561cd118edc2db9b8086"
+          },
+          {
+            "path": "assistant-tools.d.ts",
+            "mode": "100644",
+            "type": "blob",
+            "sha": "ee7fbe1032d1b25c39c278d0496ffcb36dbdb756",
+            "size": 3013
+          },
+          {
+            "path": "assistant-tools.schema.json",
+            "mode": "100644",
+            "type": "blob",
+            "sha": "4ef2cf89e44abc281ef6223fa9180bda11d75040",
+            "size": 5502
+          },
+          {
+            "path": "authoring-examples.json",
+            "mode": "100644",
+            "type": "blob",
+            "sha": "abede8e4acb0ba43aeb3b90458de78a83da24c7c",
+            "size": 4606
+          },
+          {
+            "path": "check-authoring-examples.mjs",
+            "mode": "100644",
+            "type": "blob",
+            "sha": "840c8d456452f4b051f7bc588b1c72a05c46b61c",
+            "size": 18028
+          },
+          {
+            "path": "generate-scriptwidget-manifest.mjs",
+            "mode": "100644",
+            "type": "blob",
+            "sha": "98f5da01e8b4d3bf74c165f963b6fdab780441dc",
+            "size": 14607
+          },
+          {
+            "path": "generate-scriptwidget-service-types.mjs",
+            "mode": "100644",
+            "type": "blob",
+            "sha": "ec6369a88b2651f854e31fe50439f82f48a47e8c",
+            "size": 14899
+          },
+          {
+            "path": "generate-scriptwidget-types.mjs",
+            "mode": "100644",
+            "type": "blob",
+            "sha": "52c840d15eeb61db4ddcaa90367c21b7cba2e641",
+            "size": 2623
+          },
+          {
+            "path": "install-tooling.mjs",
+            "mode": "100644",
+            "type": "blob",
+            "sha": "b7689a96c3760d896d547f77c2fbcbd52c692594",
+            "size": 10914
+          },
+          {
+            "path": "miniapp.mjs",
+            "mode": "100644",
+            "type": "blob",
+            "sha": "782e44105c78e31460f0ad4a0fae6a8941568595",
+            "size": 4101
+          },
+          {
+            "path": "native-presentations.d.ts",
+            "mode": "100644",
+            "type": "blob",
+            "sha": "93d9fb768b70e3b3dd990d90980aaa39246aa00b",
+            "size": 6577
+          },
+          {
+            "path": "notification-events",
+            "mode": "040000",
+            "type": "tree",
+            "sha": "97c5921a7b2d0c9cc29c0cde5ad5500b2b274623"
+          },
+          {
+            "path": "refresh-original-sources.mjs",
+            "mode": "100644",
+            "type": "blob",
+            "sha": "229493e07aaf22813b83c8a03546d9bc5139a122",
+            "size": 37108
+          },
+          {
+            "path": "resolve-upstreams.mjs",
+            "mode": "100644",
+            "type": "blob",
+            "sha": "fa3d873abd8dd1f851e9fb198bbd9e69749db963",
+            "size": 30118
+          },
+          {
+            "path": "scriptwidget",
+            "mode": "040000",
+            "type": "tree",
+            "sha": "f89d2bab1c09215dc8a53cfbcd5ca80bcb4d59f7"
+          },
+          {
+            "path": "stage-sdk.mjs",
+            "mode": "100644",
+            "type": "blob",
+            "sha": "98882a8ce4fe6e5eb2208897e0c1f962826da2be",
+            "size": 27535
+          },
+          {
+            "path": "system-surfaces",
+            "mode": "040000",
+            "type": "tree",
+            "sha": "15ddd97d0bfd5f548c5b9b789b31abc5ce441843"
+          },
+          {
+            "path": "test-native-presentations.mjs",
+            "mode": "100644",
+            "type": "blob",
+            "sha": "f04def9a0bcc2c8e5cda0fc76a5a89a645e2a644",
+            "size": 8911
+          },
+          {
+            "path": "upstream-fetch.mjs",
+            "mode": "100644",
+            "type": "blob",
+            "sha": "fa754ceaa8b1b310aeedbe35c5744373d72e8f9a",
+            "size": 2220
+          },
+          {
+            "path": "upstream-resolution.json",
+            "mode": "100644",
+            "type": "blob",
+            "sha": "ea8429dba2539bc9275d8b3c5bf434cfc42ca6c6",
+            "size": 19816
+          },
+          {
+            "path": "verify-sefaria-live.mjs",
+            "mode": "100644",
+            "type": "blob",
+            "sha": "2e5040d548fc374c364be7127b49105182bfbcd8",
+            "size": 2717
+          }
+        ]
+      },
+      "after": {
+        "git": "b372011706169923ed453569d5535d3661d5dd2f",
+        "entries": [
+          {
+            "path": "AssistantExamples",
+            "mode": "040000",
+            "type": "tree",
+            "sha": "5c45ce9571d15ff1890c31daff72f756d75aab9f"
+          },
+          {
+            "path": "Examples",
+            "mode": "040000",
+            "type": "tree",
+            "sha": "0ec5c99e8a45f566f125c268fbbdd4f51f81cdbf"
+          },
+          {
+            "path": "Tests",
+            "mode": "040000",
+            "type": "tree",
+            "sha": "cbdf02646ccf46503a9c8fe1ff750ac5359c6aaa"
+          },
+          {
+            "path": "assistant-tools.d.ts",
+            "mode": "100644",
+            "type": "blob",
+            "sha": "ee7fbe1032d1b25c39c278d0496ffcb36dbdb756",
+            "size": 3013
+          },
+          {
+            "path": "assistant-tools.schema.json",
+            "mode": "100644",
+            "type": "blob",
+            "sha": "4ef2cf89e44abc281ef6223fa9180bda11d75040",
+            "size": 5502
+          },
+          {
+            "path": "authoring-examples.json",
+            "mode": "100644",
+            "type": "blob",
+            "sha": "abede8e4acb0ba43aeb3b90458de78a83da24c7c",
+            "size": 4606
+          },
+          {
+            "path": "check-authoring-examples.mjs",
+            "mode": "100644",
+            "type": "blob",
+            "sha": "840c8d456452f4b051f7bc588b1c72a05c46b61c",
+            "size": 18028
+          },
+          {
+            "path": "generate-scriptwidget-manifest.mjs",
+            "mode": "100644",
+            "type": "blob",
+            "sha": "98f5da01e8b4d3bf74c165f963b6fdab780441dc",
+            "size": 14607
+          },
+          {
+            "path": "generate-scriptwidget-service-types.mjs",
+            "mode": "100644",
+            "type": "blob",
+            "sha": "346cd08b01ee0476514b442aadd1fd2f0d3da103",
+            "size": 19542
+          },
+          {
+            "path": "generate-scriptwidget-types.mjs",
+            "mode": "100644",
+            "type": "blob",
+            "sha": "52c840d15eeb61db4ddcaa90367c21b7cba2e641",
+            "size": 2623
+          },
+          {
+            "path": "install-tooling.mjs",
+            "mode": "100644",
+            "type": "blob",
+            "sha": "b7689a96c3760d896d547f77c2fbcbd52c692594",
+            "size": 10914
+          },
+          {
+            "path": "miniapp.mjs",
+            "mode": "100644",
+            "type": "blob",
+            "sha": "782e44105c78e31460f0ad4a0fae6a8941568595",
+            "size": 4101
+          },
+          {
+            "path": "native-presentations.d.ts",
+            "mode": "100644",
+            "type": "blob",
+            "sha": "53c7cd5e650d7e740b2194939cc6b0e4e4b7722d",
+            "size": 7332
+          },
+          {
+            "path": "notification-events",
+            "mode": "040000",
+            "type": "tree",
+            "sha": "97c5921a7b2d0c9cc29c0cde5ad5500b2b274623"
+          },
+          {
+            "path": "refresh-original-sources.mjs",
+            "mode": "100644",
+            "type": "blob",
+            "sha": "229493e07aaf22813b83c8a03546d9bc5139a122",
+            "size": 37108
+          },
+          {
+            "path": "resolve-upstreams.mjs",
+            "mode": "100644",
+            "type": "blob",
+            "sha": "fa3d873abd8dd1f851e9fb198bbd9e69749db963",
+            "size": 30118
+          },
+          {
+            "path": "scriptwidget",
+            "mode": "040000",
+            "type": "tree",
+            "sha": "bc573339933f6609a48c25cd1222174094b5215e"
+          },
+          {
+            "path": "stage-sdk.mjs",
+            "mode": "100644",
+            "type": "blob",
+            "sha": "98882a8ce4fe6e5eb2208897e0c1f962826da2be",
+            "size": 27535
+          },
+          {
+            "path": "system-surfaces",
+            "mode": "040000",
+            "type": "tree",
+            "sha": "15ddd97d0bfd5f548c5b9b789b31abc5ce441843"
+          },
+          {
+            "path": "test-native-presentations.mjs",
+            "mode": "100644",
+            "type": "blob",
+            "sha": "1fbbfc75093fc98597990ab823543540f73468cf",
+            "size": 12204
+          },
+          {
+            "path": "upstream-fetch.mjs",
+            "mode": "100644",
+            "type": "blob",
+            "sha": "fa754ceaa8b1b310aeedbe35c5744373d72e8f9a",
+            "size": 2220
+          },
+          {
+            "path": "upstream-resolution.json",
+            "mode": "100644",
+            "type": "blob",
+            "sha": "ea8429dba2539bc9275d8b3c5bf434cfc42ca6c6",
+            "size": 19816
+          },
+          {
+            "path": "verify-sefaria-live.mjs",
+            "mode": "100644",
+            "type": "blob",
+            "sha": "2e5040d548fc374c364be7127b49105182bfbcd8",
+            "size": 2717
+          }
+        ]
+      },
+      "computedOnly": true
+    },
+    {
+      "path": "docs/miniapp-sdk",
+      "before": {
+        "git": "5ba378527f49aef2fcec8e3606f60cc0137969d4",
+        "entries": [
+          {
+            "path": "ASSISTANT_TOOLS_AND_COMPOSER.md",
+            "mode": "100644",
+            "type": "blob",
+            "sha": "8abe5dbc18d1f8040b8126cf5271e6b5a4b97cd7",
+            "size": 9705
+          },
+          {
+            "path": "AUTHORING_WORKFLOW.md",
+            "mode": "100644",
+            "type": "blob",
+            "sha": "45b2b02fbce73d7cf29825f40bdac0c1217c70c3",
+            "size": 14572
+          },
+          {
+            "path": "DURABLE_INVOCATION_DELIVERY_2026-11-13.md",
+            "mode": "100644",
+            "type": "blob",
+            "sha": "9d4328222c54f08f9b6916b29f4b41aba3ef7371",
+            "size": 8559
+          },
+          {
+            "path": "EXAMPLES.md",
+            "mode": "100644",
+            "type": "blob",
+            "sha": "cb1e8f257079dc067d4ecf87e744a2a862c2b5d5",
+            "size": 3722
+          },
+          {
+            "path": "EXPO_HOST_FACADE_CORRECTIONS_2026-11-13.md",
+            "mode": "100644",
+            "type": "blob",
+            "sha": "4a6b185e103d11946e0be93d213c35cc75516c52",
+            "size": 1730
+          },
+          {
+            "path": "EXPO_STRICT_TYPES_AND_FILE_WIRE_2026-11-14.md",
+            "mode": "100644",
+            "type": "blob",
+            "sha": "b7a8c9e97535835179ccda1c75aa8ae1c2b468ac",
+            "size": 4391
+          },
+          {
+            "path": "EXPO_WIDGETS_ORIGINAL.md",
+            "mode": "100644",
+            "type": "blob",
+            "sha": "e461352dcb076dcb361b14c440d8ddf88d7e41dc",
+            "size": 5669
+          },
+          {
+            "path": "HANDOFF_2026-11-15.md",
+            "mode": "100644",
+            "type": "blob",
+            "sha": "dc87ef02115803b061dd1aa101c4e2bb4e9962f0",
+            "size": 11689
+          },
+          {
+            "path": "IMPORT_REPAIR.md",
+            "mode": "100644",
+            "type": "blob",
+            "sha": "8b8e1721bae2b738f56152677084b83c2c8fdde4",
+            "size": 5178
+          },
+          {
+            "path": "MANIFEST_REFERENCE.md",
+            "mode": "100644",
+            "type": "blob",
+            "sha": "b966fc24fadae8626467d5e533e469452ef450ef",
+            "size": 150303
+          },
+          {
+            "path": "METADATA_FRAMEWORK_DEDUP_2026-11-15.md",
+            "mode": "100644",
+            "type": "blob",
+            "sha": "09471d5289ecd85961f5bb647b366d4d05c5cba4",
+            "size": 3042
+          },
+          {
+            "path": "MINIAPP_ACTION_LIFETIME_2026-11-13.md",
+            "mode": "100644",
+            "type": "blob",
+            "sha": "018bd7aa4347fb033df34256771f88f3b867ca67",
+            "size": 2622
+          },
+          {
+            "path": "NATIVESCRIPT_RUNTIME_WIRE_2026-11-13.md",
+            "mode": "100644",
+            "type": "blob",
+            "sha": "ddc78e74b2792ed9dd7edd89c266267fb468d640",
+            "size": 14059
+          },
+          {
+            "path": "NATIVESCRIPT_SDK_METADATA_2026-11-14.md",
+            "mode": "100644",
+            "type": "blob",
+            "sha": "e15b345f9d0bae77b5ccebf06c769689a39c819e",
+            "size": 4423
+          },
+          {
+            "path": "NOTIFICATION_EVENTS.md",
+            "mode": "100644",
+            "type": "blob",
+            "sha": "fd79d7881e8e1ce9cb3b42c9f6d78aab427fe383",
+            "size": 8433
+          },
+          {
+            "path": "ORIGINAL_UPSTREAM_BUILD.md",
+            "mode": "100644",
+            "type": "blob",
+            "sha": "016e846de50213528dc6869d9f6614d03b98f6b7",
+            "size": 8523
+          },
+          {
+            "path": "OWNED_SHARE_INGRESS_2026-11-13.md",
+            "mode": "100644",
+            "type": "blob",
+            "sha": "10f257f7dd68a2f7b67f75eb08a81a81e6ed7c73",
+            "size": 9130
+          },
+          {
+            "path": "PREPARED_PACKAGE_VERSION_CONTRACT_2026-11-13.md",
+            "mode": "100644",
+            "type": "blob",
+            "sha": "9400fd676a4c78886cfaa22aa772d7c4fc7e3540",
+            "size": 8281
+          },
+          {
+            "path": "README.md",
+            "mode": "100644",
+            "type": "blob",
+            "sha": "655df7d6e01de6b53051d8368db02294d37e7df8",
+            "size": 16672
+          },
+          {
+            "path": "SCRIPTWIDGET_AUTHORING.md",
+            "mode": "100644",
+            "type": "blob",
+            "sha": "7cf844dff31874a0fb591ed12690da600b40bb5a",
+            "size": 9137
+          },
+          {
+            "path": "SCRIPTWIDGET_CONTROLS.md",
+            "mode": "100644",
+            "type": "blob",
+            "sha": "c614711916c6f09351e81a0600029e134ffec019",
+            "size": 6418
+          },
+          {
+            "path": "SDK_ARCHIVE_MEMBER_IDENTITY.md",
+            "mode": "100644",
+            "type": "blob",
+            "sha": "44b8124ee014124f3051bdb4ab1d17efc5004268",
+            "size": 8998
+          },
+          {
+            "path": "SKILL_RUNTIME_CONTRACT_2026-11-16.md",
+            "mode": "100644",
+            "type": "blob",
+            "sha": "0b1905388827f22b449f58c7b0a4321a59a45360",
+            "size": 6542
+          },
+          {
+            "path": "SYSTEM_SURFACE_ACTIONS.md",
+            "mode": "100644",
+            "type": "blob",
+            "sha": "fb7ba12c49034a252f26ee57f0fb0532774764a5",
+            "size": 15918
+          },
+          {
+            "path": "evidence",
+            "mode": "040000",
+            "type": "tree",
+            "sha": "d3454275b868f369cb0d84924678ec5fd4f8ae51"
+          },
+          {
+            "path": "extension-reachability.json",
+            "mode": "100644",
+            "type": "blob",
+            "sha": "88f5c7e67ff9f7e5fee27becd41471d914bdeb15",
+            "size": 219403
+          },
+          {
+            "path": "extension-reachability.md",
+            "mode": "100644",
+            "type": "blob",
+            "sha": "01ea7aa0330c4cd10532fa8f0206c90f8b3d7c7a",
+            "size": 41015
+          },
+          {
+            "path": "notification-event.schema.json",
+            "mode": "100644",
+            "type": "blob",
+            "sha": "1b7fc15e3a1b4be8f99ae65cc272eaa4d5a1cc96",
+            "size": 2615
+          },
+          {
+            "path": "source-inventory.json",
+            "mode": "100644",
+            "type": "blob",
+            "sha": "15e55623dcfb59f6b7543bd3673a23bcb0a8a86b",
+            "size": 603098
+          }
+        ]
+      },
+      "after": {
+        "git": "040c35f8a6793bfb1b3c66837085637da9a203a7",
+        "entries": [
+          {
+            "path": "ASSISTANT_TOOLS_AND_COMPOSER.md",
+            "mode": "100644",
+            "type": "blob",
+            "sha": "8abe5dbc18d1f8040b8126cf5271e6b5a4b97cd7",
+            "size": 9705
+          },
+          {
+            "path": "AUTHORING_WORKFLOW.md",
+            "mode": "100644",
+            "type": "blob",
+            "sha": "45b2b02fbce73d7cf29825f40bdac0c1217c70c3",
+            "size": 14572
+          },
+          {
+            "path": "DURABLE_INVOCATION_DELIVERY_2026-11-13.md",
+            "mode": "100644",
+            "type": "blob",
+            "sha": "9d4328222c54f08f9b6916b29f4b41aba3ef7371",
+            "size": 8559
+          },
+          {
+            "path": "EXAMPLES.md",
+            "mode": "100644",
+            "type": "blob",
+            "sha": "cb1e8f257079dc067d4ecf87e744a2a862c2b5d5",
+            "size": 3722
+          },
+          {
+            "path": "EXPO_HOST_FACADE_CORRECTIONS_2026-11-13.md",
+            "mode": "100644",
+            "type": "blob",
+            "sha": "4a6b185e103d11946e0be93d213c35cc75516c52",
+            "size": 1730
+          },
+          {
+            "path": "EXPO_STRICT_TYPES_AND_FILE_WIRE_2026-11-14.md",
+            "mode": "100644",
+            "type": "blob",
+            "sha": "b7a8c9e97535835179ccda1c75aa8ae1c2b468ac",
+            "size": 4391
+          },
+          {
+            "path": "EXPO_WIDGETS_ORIGINAL.md",
+            "mode": "100644",
+            "type": "blob",
+            "sha": "e461352dcb076dcb361b14c440d8ddf88d7e41dc",
+            "size": 5669
+          },
+          {
+            "path": "HANDOFF_2026-11-15.md",
+            "mode": "100644",
+            "type": "blob",
+            "sha": "dc87ef02115803b061dd1aa101c4e2bb4e9962f0",
+            "size": 11689
+          },
+          {
+            "path": "IMPORT_REPAIR.md",
+            "mode": "100644",
+            "type": "blob",
+            "sha": "8b8e1721bae2b738f56152677084b83c2c8fdde4",
+            "size": 5178
+          },
+          {
+            "path": "MANIFEST_REFERENCE.md",
+            "mode": "100644",
+            "type": "blob",
+            "sha": "b966fc24fadae8626467d5e533e469452ef450ef",
+            "size": 150303
+          },
+          {
+            "path": "METADATA_FRAMEWORK_DEDUP_2026-11-15.md",
+            "mode": "100644",
+            "type": "blob",
+            "sha": "09471d5289ecd85961f5bb647b366d4d05c5cba4",
+            "size": 3042
+          },
+          {
+            "path": "MINIAPP_ACTION_LIFETIME_2026-11-13.md",
+            "mode": "100644",
+            "type": "blob",
+            "sha": "018bd7aa4347fb033df34256771f88f3b867ca67",
+            "size": 2622
+          },
+          {
+            "path": "NATIVESCRIPT_RUNTIME_WIRE_2026-11-13.md",
+            "mode": "100644",
+            "type": "blob",
+            "sha": "ddc78e74b2792ed9dd7edd89c266267fb468d640",
+            "size": 14059
+          },
+          {
+            "path": "NATIVESCRIPT_SDK_METADATA_2026-11-14.md",
+            "mode": "100644",
+            "type": "blob",
+            "sha": "e15b345f9d0bae77b5ccebf06c769689a39c819e",
+            "size": 4423
+          },
+          {
+            "path": "NOTIFICATION_EVENTS.md",
+            "mode": "100644",
+            "type": "blob",
+            "sha": "fd79d7881e8e1ce9cb3b42c9f6d78aab427fe383",
+            "size": 8433
+          },
+          {
+            "path": "ORIGINAL_UPSTREAM_BUILD.md",
+            "mode": "100644",
+            "type": "blob",
+            "sha": "016e846de50213528dc6869d9f6614d03b98f6b7",
+            "size": 8523
+          },
+          {
+            "path": "OWNED_SHARE_INGRESS_2026-11-13.md",
+            "mode": "100644",
+            "type": "blob",
+            "sha": "10f257f7dd68a2f7b67f75eb08a81a81e6ed7c73",
+            "size": 9130
+          },
+          {
+            "path": "PREPARED_PACKAGE_VERSION_CONTRACT_2026-11-13.md",
+            "mode": "100644",
+            "type": "blob",
+            "sha": "9400fd676a4c78886cfaa22aa772d7c4fc7e3540",
+            "size": 8281
+          },
+          {
+            "path": "README.md",
+            "mode": "100644",
+            "type": "blob",
+            "sha": "655df7d6e01de6b53051d8368db02294d37e7df8",
+            "size": 16672
+          },
+          {
+            "path": "SCRIPTWIDGET_AUTHORING.md",
+            "mode": "100644",
+            "type": "blob",
+            "sha": "7cf844dff31874a0fb591ed12690da600b40bb5a",
+            "size": 9137
+          },
+          {
+            "path": "SCRIPTWIDGET_CONTROLS.md",
+            "mode": "100644",
+            "type": "blob",
+            "sha": "c614711916c6f09351e81a0600029e134ffec019",
+            "size": 6418
+          },
+          {
+            "path": "SDK_ARCHIVE_MEMBER_IDENTITY.md",
+            "mode": "100644",
+            "type": "blob",
+            "sha": "44b8124ee014124f3051bdb4ab1d17efc5004268",
+            "size": 8998
+          },
+          {
+            "path": "SKILL_RUNTIME_CONTRACT_2026-11-16.md",
+            "mode": "100644",
+            "type": "blob",
+            "sha": "0b1905388827f22b449f58c7b0a4321a59a45360",
+            "size": 6542
+          },
+          {
+            "path": "SYSTEM_SURFACE_ACTIONS.md",
+            "mode": "100644",
+            "type": "blob",
+            "sha": "74734dfa6a8dbeadab46d2f309c8cbe941649633",
+            "size": 25258
+          },
+          {
+            "path": "evidence",
+            "mode": "040000",
+            "type": "tree",
+            "sha": "d3454275b868f369cb0d84924678ec5fd4f8ae51"
+          },
+          {
+            "path": "extension-reachability.json",
+            "mode": "100644",
+            "type": "blob",
+            "sha": "88f5c7e67ff9f7e5fee27becd41471d914bdeb15",
+            "size": 219403
+          },
+          {
+            "path": "extension-reachability.md",
+            "mode": "100644",
+            "type": "blob",
+            "sha": "01ea7aa0330c4cd10532fa8f0206c90f8b3d7c7a",
+            "size": 41015
+          },
+          {
+            "path": "notification-event.schema.json",
+            "mode": "100644",
+            "type": "blob",
+            "sha": "1b7fc15e3a1b4be8f99ae65cc272eaa4d5a1cc96",
+            "size": 2615
+          },
+          {
+            "path": "source-inventory.json",
+            "mode": "100644",
+            "type": "blob",
+            "sha": "15e55623dcfb59f6b7543bd3673a23bcb0a8a86b",
+            "size": 603098
+          }
+        ]
+      },
+      "computedOnly": true
+    }
+  ],
+  "proof": {
+    "inverse": {
+      "git": "fce41fd5c257266f0dffb4c4955a69aad4c2600e",
+      "bytes": 81750,
+      "sha256": "32544459a335e9bf2cbe2eb6db3d301cc4c57385e324675c6b5022a8fbfe45a3"
+    },
+    "strictPatch": {
+      "git": "25742f458eaccd7b2b4fa6132593f0832a18f4a3",
+      "bytes": 55484,
+      "sha256": "4bd6b1b07fa4a33a1ce4bb180d92dabd943ef7250a96fc84d81e979734ddc4cb"
+    },
+    "inputClosure": {
+      "git": "a0144e4ea8d52b8c7e53497dab52fd30239479ff",
+      "bytes": 94092,
+      "sha256": "b6aebcd65b4d776c5ad14f549a6c8ba71623ffa863edebd4e72129b0ad0f4ff7"
+    },
+    "totalGroups": 32,
+    "totalStrictHunks": 25,
+    "fullRepositoryReconstructionClaimed": false,
+    "actualTreeOrCommitCreated": false
+  },
+  "preservation": {
+    "method": "Pure full-source and exact-span comparison; no generator, parser, compiler or test entrypoint executed.",
+    "sourceDerivedInventory": {
+      "nativeObjects": 25,
+      "nativeMethods": 125,
+      "globals": 43,
+      "globalNames": [
+        "$alarms",
+        "$animation",
+        "$bluetooth",
+        "$calendar",
+        "$component",
+        "$console",
+        "$contacts",
+        "$dataSource",
+        "$device",
+        "$documents",
+        "$dynamic_island",
+        "$element",
+        "$error",
+        "$fetch",
+        "$file",
+        "$getenv",
+        "$gradient",
+        "$health",
+        "$home",
+        "$http",
+        "$icloud",
+        "$import",
+        "$json",
+        "$location",
+        "$maps",
+        "$music",
+        "$notifications",
+        "$photos",
+        "$presentation",
+        "$reminders",
+        "$render",
+        "$runtime",
+        "$services",
+        "$settings",
+        "$storage",
+        "$system",
+        "$type_of_object",
+        "$weather",
+        "$widget",
+        "$xml",
+        "ScriptWidget",
+        "console",
+        "fetch"
+      ],
+      "hostDeclaration": {
+        "path": "Scripts/MiniApps/scriptwidget/host-globals.d.ts",
+        "mode": "100644",
+        "git": "357e2a8801701cd7a9673c147c16f4b451075bed",
+        "bytes": 2528,
+        "role": "complete original declaration/negative-fixture directory",
+        "sha256": "603148dada2fd81794f8bd2953e6da8aa3f4aaf8bed1176d50435c31b1136c7a",
+        "bodyVerified": true
+      }
+    },
+    "strict": {
+      "current7Names": [
+        "generated API inventory agrees with actual installed native exports and original catalog provenance",
+        "real TypeScript accepts typed original services, nullable results, native await and JSX",
+        "real TypeScript reports wrong native options, nullable results, unsupported Promise APIs and missing methods",
+        "a new original native method cannot silently receive a fabricated result schema",
+        "actual presentation bindings preserve native context, regions, action values and diagnostics",
+        "freshly generated action parameters retain the real JSON typing contract",
+        "native action parameter bindings reject conversion, payload and registration drift"
+      ],
+      "originalShare11Names": [
+        "generated API inventory agrees with actual installed native exports and original catalog provenance",
+        "real TypeScript accepts typed original services, nullable results, native await and JSX",
+        "real TypeScript reports wrong native options, nullable results, unsupported Promise APIs and missing methods",
+        "a new original native method cannot silently receive a fabricated result schema",
+        "actual presentation bindings preserve native context, regions, action values and diagnostics",
+        "freshly generated action parameters retain the real JSON typing contract",
+        "native action parameter bindings reject conversion, payload and registration drift",
+        "the original compiler checks explicit snippet results in both original engine surfaces",
+        "generated original context and public native context agree for Share without widening to arbitrary surfaces",
+        "new native surface kinds cannot silently leave exported authoring declarations stale",
+        "published ScriptWidget native selection example passes the original strict TypeScript compiler"
+      ],
+      "candidate16Names": [
+        "generated API inventory agrees with actual installed native exports and original catalog provenance",
+        "real TypeScript accepts typed original services, nullable results, native await and JSX",
+        "real TypeScript reports wrong native options, nullable results, unsupported Promise APIs and missing methods",
+        "a new original native method cannot silently receive a fabricated result schema",
+        "actual presentation bindings preserve native context, regions, action values and diagnostics",
+        "freshly generated action parameters retain the real JSON typing contract",
+        "native action parameter bindings reject conversion, payload and registration drift",
+        "the original compiler checks explicit snippet results in both original engine surfaces",
+        "generated original context and public native context agree for Share without widening to arbitrary surfaces",
+        "new native surface kinds cannot silently leave exported authoring declarations stale",
+        "published ScriptWidget native selection example passes the original strict TypeScript compiler",
+        "file JSON reads preserve native undefined results",
+        "unrefined optional synchronous native results require an explicit result schema",
+        "runtime 1.10 exports preserve native settings, audio nullability and catalog availability",
+        "runtime 1.10 types reject settings mutation, fabricated device fields and unchecked audio",
+        "settings declarations reject drift in the original lazy readonly resolver"
+      ],
+      "allCurrentNamesPreservedInOrder": true,
+      "allOriginalShareNamesPreservedInOrder": true,
+      "everyOldAssertLineExceptTwoOriginalInventoryLiteralsInOrder": true,
+      "oldAssertLinesCompared": 20,
+      "unchangedHelperPrefix": {
+        "bytes": 1836,
+        "sha256": "8997e8838429e9d2e8858768f169d807e683a6b4a63d8f5e14d0413ba73b6836"
+      },
+      "exactInventoryBefore": "  assert.equal(result.nativeObjects, 24);\n  assert.equal(result.nativeMethods, 118);\n",
+      "exactInventoryAfter": "  assert.equal(result.nativeObjects, 25);\n  assert.equal(result.nativeMethods, 125);\n  assert.equal(result.globals, 43);\n",
+      "fiveOriginalSelectedBlocks": [
+        {
+          "name": "file JSON reads preserve native undefined results",
+          "utf8Offset": 20431,
+          "bytes": 1838,
+          "sha256": "41fb1950cb59dded2172c776efba8d24e5e7c83bf50af0e443768c7d6f84d238",
+          "utf16Offset": 20415
+        },
+        {
+          "name": "unrefined optional synchronous native results require an explicit result schema",
+          "utf8Offset": 22269,
+          "bytes": 2023,
+          "sha256": "6923ca616b5ad79548267a7a4f5e09ad9add89208dfe15a7c76230bf0816d884",
+          "utf16Offset": 22249
+        },
+        {
+          "name": "runtime 1.10 exports preserve native settings, audio nullability and catalog availability",
+          "utf8Offset": 24292,
+          "bytes": 3520,
+          "sha256": "249daa8e7f1807af8370b8004db9f8e01c615a89dae272f389ef58f9404b7aa6",
+          "utf16Offset": 24272
+        },
+        {
+          "name": "runtime 1.10 types reject settings mutation, fabricated device fields and unchecked audio",
+          "utf8Offset": 27812,
+          "bytes": 1372,
+          "sha256": "e08e17a8bc059278365925a85879240fc573db284c89f13aee36f35b29a86e8f",
+          "utf16Offset": 27788
+        },
+        {
+          "name": "settings declarations reject drift in the original lazy readonly resolver",
+          "utf8Offset": 29184,
+          "bytes": 2521,
+          "sha256": "bc6bf99420b0f8034e20390a088735de91b41790fbb186ae3977c9934d44f0e3",
+          "utf16Offset": 29160
+        }
+      ],
+      "notSelected": [
+        "Three separate original OpenUI declaration/documentation type tests from7618",
+        "Later SCRIPTWIDGET_AUTHORING guide test from48f donor"
+      ],
+      "actualReportedNodeCounts": null
+    },
+    "originalVMFixture": {
+      "current7Names": [
+        "original ScriptWidget compiler bundles typed local modules and action parameters",
+        "module closure does not resolve framework imports into the frozen Scripting engine",
+        "original Expo layout compiler uses a declared JSON-suffixed entry expression",
+        "ordinary original ScriptWidget top-level async source remains executable",
+        "ported attachment executes grouped search, version expansion, full text, pagination and replacement",
+        "original action-only source and exported control handlers do not require a rendered root",
+        "Expo original compiler accepts source graphs beyond the former borrowed byte quotas"
+      ],
+      "candidate9Names": [
+        "original ScriptWidget compiler bundles typed local modules and action parameters",
+        "module closure does not resolve framework imports into the frozen Scripting engine",
+        "original Expo layout compiler uses a declared JSON-suffixed entry expression",
+        "ordinary original ScriptWidget top-level async source remains executable",
+        "ported attachment executes grouped search, version expansion, full text, pagination and replacement",
+        "original action-only source and exported control handlers do not require a rendered root",
+        "Expo original compiler accepts source graphs beyond the former borrowed byte quotas",
+        "documented ScriptWidget selection compiles and emits explicit results for both native surfaces",
+        "documented Expo native projection uses the original widget callback result effect"
+      ],
+      "candidateIsWholeOriginal1fbb": true,
+      "actualReportedNodeCounts": null
+    },
+    "generatedOutputs": {
+      "originalAPI": {
+        "path": "Scripts/MiniApps/scriptwidget/original-api.d.ts",
+        "mode": "100644",
+        "git": "fb1805eace0ae57e3f32d68ff27bb47c50c62f60",
+        "bytes": 21160,
+        "role": "complete original declaration/negative-fixture directory",
+        "sha256": "a934caa95793a2411f7504c38663b08ae3f92b6588c39dc97f95fdbbcb19a03d",
+        "bodyVerified": true
+      },
+      "nativeAPI": {
+        "path": "Scripts/MiniApps/scriptwidget/native-api.json",
+        "mode": "100644",
+        "git": "5ce107ff9171767cc20fb46d05da6dda05b20003",
+        "bytes": 73769,
+        "role": "complete original declaration/negative-fixture directory",
+        "sha256": "3a58fc8f598f4eb0af25ac6b7aedd94c2e257e4e517a6c09516408306f43512d",
+        "bodyVerified": true
+      },
+      "postimages": null,
+      "status": "NOT_GENERATED; existing preimages are known stale and must be replaced only by later actual original generator execution"
+    }
+  },
+  "totals": {
+    "changedPaths": 8,
+    "preimageBytes": 97212,
+    "postimageBytes": 134190,
+    "netByteDelta": 36978,
+    "wholeOriginalPostimages": 7,
+    "composedOriginalFixturePostimages": 1
+  },
+  "actual": {
+    "syntax": null,
+    "generation": null,
+    "strictCompilation": null,
+    "JSVMExecution": null,
+    "AppleNativeCompilation": null,
+    "publicResultAcceptance": null,
+    "sourceRefMutation": null
+  }
+}

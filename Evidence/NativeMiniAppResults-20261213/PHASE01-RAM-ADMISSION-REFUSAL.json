@@ -1,0 +1,31 @@
+{
+  "schema": "ts157-original-execution-entry-resource-refusal.v1",
+  "status": "ENTRY_GUARD_REFUSED_BEFORE_ORIGINAL_DISPATCH",
+  "owner": "agent-d14b8a6f85cc47e1a22c53d1d47477a3",
+  "boundController": "996da851726568ce8b9ebb39a7753caacd6b4685",
+  "peer": "6fa771559498d9ede7d0e6e44993186849715986",
+  "provider": {
+    "ok": false,
+    "interpreter": "python3",
+    "sudo": false,
+    "cwd": null,
+    "cleanup": true,
+    "command": [
+      "python3",
+      "/var/lib/sentinelx/uploads/.sentinelx_uploads/script_job_a8070a33ddd54a23826d547663cbf3ca/shortcuts-ts157-four-command-entry-0940.py"
+    ],
+    "output": "Traceback (most recent call last):\n  File \"/var/lib/sentinelx/uploads/.sentinelx_uploads/script_job_a8070a33ddd54a23826d547663cbf3ca/shortcuts-ts157-four-command-entry-0940.py\", line 15, in <module>\n    assert mem>=10737418240,\"current RAM admission refused\"\n           ^^^^^^^^^^^^^^^^\nAssertionError: current RAM admission refused",
+    "duration": 0.74,
+    "returncode": 1,
+    "hub_request_id": "hreq_dc4ce4b1784b4d61"
+  },
+  "requiredMemoryBytes": 10737418240,
+  "actualAvailableMemoryBytes": null,
+  "measurementLimit": "The original read-only admission wrapper asserted before printing its memory value. Only actual refusal below the unchanged10GiB threshold is evidenced; no numerical shortfall is invented.",
+  "originalFourCommandDispatchOccurred": false,
+  "originalProducerCompilerTestsRun": false,
+  "phaseLogsOrResultCreated": false,
+  "currentOwnExecutionFutureRAM": 0,
+  "currentOwnExecutionFutureNEW": 0,
+  "next": "Continue cloud source/integration work; later fresh admission only after a concrete current resource change or owner return. Do not reduce the existing floor or rerun passed preparation."
+}

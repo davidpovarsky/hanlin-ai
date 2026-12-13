@@ -1,0 +1,1060 @@
+{
+  "schema": "ORIGINAL_UPDATE_PROJECT_CURRENT_SOURCE_READINESS_V1",
+  "status": "SOURCE_READ_CLOSURE_QUALIFIED_PROJECT_GENERATION_CHECK_AND_TESTS_NOT_RUN",
+  "repository": "davidpovarsky/hanlin-ai",
+  "author": {
+    "lane": "miniapps_share",
+    "agent": "agent-9c293c1cf55e4140a146da3aff2a16c1",
+    "conversation": "conv-3be487f363704f81bcec61339386b15f"
+  },
+  "receiving": {
+    "repository": "davidpovarsky/hanlin-ai",
+    "commit": "0c7e2eaef37f6e3e675a5fc0a8ae063812433885",
+    "tree": "1204ff24d1e8c0cb53932a64358f2c466e92b22b",
+    "branch": "proposal/rich-share-original-source-20261213-3be487f3",
+    "pullRequest": 71,
+    "freshGitRef": {
+      "ref": "refs/heads/proposal/rich-share-original-source-20261213-3be487f3",
+      "node_id": "REF_kwDOTTRem9oAQHJlZnMvaGVhZHMvcHJvcG9zYWwvcmljaC1zaGFyZS1vcmlnaW5hbC1zb3VyY2UtMjAyNjEyMTMtM2JlNDg3ZjM",
+      "url": "https://api.github.com/repos/davidpovarsky/hanlin-ai/git/refs/heads/proposal/rich-share-original-source-20261213-3be487f3",
+      "object": {
+        "sha": "0c7e2eaef37f6e3e675a5fc0a8ae063812433885",
+        "type": "commit",
+        "url": "https://api.github.com/repos/davidpovarsky/hanlin-ai/git/commits/0c7e2eaef37f6e3e675a5fc0a8ae063812433885"
+      }
+    },
+    "appIntentsOutputOnlySuccessor": true,
+    "sameManifestAndProjectInputsSince": "b998238509685b4f93a49596b973ed67f0cdf29b"
+  },
+  "scope": "Qualify the unchanged original update_project.py after genuine manifest generation, and the unchanged system-extension unittest. No source, validator, output, tree or ref is authored or executed.",
+  "producer": {
+    "path": "Scripts/SDK/update_project.py",
+    "git": "47db0d76467d53c62b8ba96d6d4decc3f5aeaf03",
+    "bytes": 43612,
+    "sha256": "c526b8a168a34d6ee0ee730ff64f373f97e0659f97952d3d9be0f5502dc2d56c",
+    "commands": [
+      {
+        "cwd": ".",
+        "argv": [
+          "python3",
+          "Scripts/SDK/update_project.py"
+        ],
+        "role": "generation"
+      },
+      {
+        "cwd": ".",
+        "argv": [
+          "python3",
+          "Scripts/SDK/update_project.py",
+          "--check"
+        ],
+        "role": "byte-for-byte idempotence/staleness check"
+      }
+    ],
+    "subprocess": {
+      "argv": [
+        "swift",
+        "package",
+        "--package-path",
+        "<exact staged ROOT>",
+        "dump-package"
+      ],
+      "timeoutSeconds": 120,
+      "invocationsPerCommand": 1,
+      "envArgument": "none; inherits Root-admitted environment",
+      "sourceLines": "494–499"
+    },
+    "writes": {
+      "sourceOutput": "AI_HLY.xcodeproj/project.pbxproj",
+      "count": 1,
+      "writeMode": "Path.write_text after update() returns",
+      "checkMode": "Compares complete proposed text to current FILE; no project write",
+      "noWritesTo": [
+        "Package.swift",
+        "docs/agent-sdk/unified-package-manifest.json",
+        "localization catalogs",
+        "host Swift files",
+        "entitlements",
+        "Info.plists",
+        "wrappers",
+        "compiled fixtures"
+      ]
+    },
+    "noExecutionOfRecordedShellPhases": true,
+    "imports": {
+      "atLoad": [
+        "Scripts/CI/IntegrationValidation/project_graph.py",
+        "Scripts/ProductSplit/extension_inventory.py"
+      ],
+      "atUpdate": [
+        "Scripts/SDK/generate_app_intents_resources.py",
+        "Scripts/ProductSplit/miniapps_extensions.py"
+      ],
+      "dynamicFixtureImport": "Scripts/CI/prepare_original_source_fixtures.py"
+    },
+    "finalValidation": "Original parse_project(text), not validate_miniapps_extension_targets and not a build.",
+    "wholeCommandDeadline": "No internal whole-command deadline; only the original Swift subprocess has 120 seconds. Root owns finite outer transport/admission/capture.",
+    "gitBehavior": "No Git/index command or index read in the updater, its imported parsing/wiring path, the AppIntents render path or fixture input_paths. SwiftPM's own optional metadata/cache/config behavior remains separately qualified in 1d862; no assertion of zero builtin filesystem reads."
+  },
+  "inputs": {
+    "canonicalFixedRows": {
+      "git": "052dc1c7e00fea5d010d9d6119b0e088976cabc9",
+      "bytes": 121011,
+      "sha256": "576d7fc964f0e1fd1865f36b2672929d9429719c6f3e35d70a314a4524c3134b"
+    },
+    "canonicalFormat": "Compact JSON array of {path,mode,git,bytes}, lexicographic path order, UTF-8 plus one LF.",
+    "currentFixedCount": 785,
+    "currentFixedSourceBytes": 10291693,
+    "directContentAndCodeReadRows": [
+      {
+        "path": "Scripts/SDK/update_project.py",
+        "mode": "100644",
+        "git": "47db0d76467d53c62b8ba96d6d4decc3f5aeaf03",
+        "bytes": 43612,
+        "sha256": "c526b8a168a34d6ee0ee730ff64f373f97e0659f97952d3d9be0f5502dc2d56c",
+        "fullBodyFetchedAndHashed": true
+      },
+      {
+        "path": "Scripts/CI/IntegrationValidation/project_graph.py",
+        "mode": "100644",
+        "git": "08ab287e0d49e22c352cca925bc63a98bef42f73",
+        "bytes": 26057,
+        "sha256": "a80e03c068c6b54a2a53cd6ac1b6aaf5489004f2f436c83aaa726e6586ff4310",
+        "fullBodyFetchedAndHashed": true
+      },
+      {
+        "path": "Scripts/ProductSplit/miniapps_extensions.py",
+        "mode": "100644",
+        "git": "09e05621651e6d3fd74e8c3fa83fa0a80836f39f",
+        "bytes": 9346,
+        "sha256": "f36059adddbfed78c83153a4aec9f87bc526995591ff65883e66d48e0b341ec3",
+        "fullBodyFetchedAndHashed": true
+      },
+      {
+        "path": "Scripts/ProductSplit/extension_inventory.py",
+        "mode": "100644",
+        "git": "f13116eae553fe5bca6ed98bd12dbf8b6c0588d0",
+        "bytes": 4427,
+        "sha256": "020031dea84ec3e5b5f09e399807b9fc1ea594c5bc0b7053b1fcade17cf4e3b0",
+        "fullBodyFetchedAndHashed": true
+      },
+      {
+        "path": "Scripts/SDK/generate_app_intents_resources.py",
+        "git": "1782c5ab16191537e5692bf27b64ffcffee1a6a8",
+        "bytes": 10535,
+        "sha256": "17cf42a29e46d506e9f40ddbf9ec33eb8ebd1681f6810fd9b623f750989fef7b"
+      },
+      {
+        "path": "Scripts/CI/prepare_original_source_fixtures.py",
+        "git": "748ac07572b5d0b28c157c8478aab3dc92ee9d47",
+        "bytes": 3828,
+        "sha256": "9e052e05c003854a440e24c49004a223a06d319bc356fd2e322dbfdfd8ce3dc2"
+      },
+      {
+        "path": "Scripts/CI/original-source-fixtures.xcfilelist",
+        "git": "628f9974d75ffd10137d54e259f44b97608e9241",
+        "bytes": 2482,
+        "sha256": "83e042ae5193ee1567a2e10f7c8e1cd331dd926cca0bd515541dac41d29eb1fc"
+      },
+      {
+        "path": "Packages/HanlinPresentationSDK/Sources/HanlinLocalization/Resources/Localizable.xcstrings",
+        "git": "9de4adaf7d5559f797c45a19eb2451c3cf2f5597",
+        "bytes": 799325,
+        "sha256": "dbdf09e8596891e9a0c23ca92eb4505bad186c1e4ff21f3d365e0a672df83709"
+      },
+      {
+        "path": "Packages/HanlinWidgetSDK/HostResources/HanlinAppIntents.xcstrings",
+        "git": "fd818d66e3faa2797e1b93cf37d44aa73c2ca0d6",
+        "bytes": 94270,
+        "sha256": "b06d87aa6ac2791e5d1ae6281c47a4a73f80b03156aca96cff4a352c54b2fa36"
+      },
+      {
+        "path": "AI_HLY.xcodeproj/project.pbxproj",
+        "mode": "100644",
+        "git": "72382449951b894235b33df3b2c301bdce6b76ee",
+        "bytes": 292514,
+        "sha256": "e22e20829ef59cadba47422906ea1ae23cda2e08a44f859d9cee5caca6c2c83b",
+        "fullBodyFetchedAndHashed": true
+      }
+    ],
+    "applicationPresence": {
+      "root": "AI_HLY",
+      "count": 775,
+      "logicalBytes": 9005297,
+      "canonicalSHA256": "b2252800a9d41e74e2193714583090e068d03a93f91e81366e23fc6ce47f95c0",
+      "rule": "all actual regular files with suffix .swift/.mm/.m/.h/.hpp, except basename AI_HLY.swift",
+      "operation": "rglob/is_file/path names; the updater does not read the 775 bodies",
+      "provenance": "Exact original 894-row union 01ce980f, filtered by the actual updater rule; complete source-tree equality 7d2ee488 across e46/b998/0c7e retains all paths/modes/OIDs. No claim of 775 fresh body reads in this task.",
+      "noPlaceholders": "Use genuine source rows. An incomplete path set silently changes generated membership exclusions."
+    },
+    "generatedManifestBinding": {
+      "path": "Package.swift",
+      "trackedPreimage": {
+        "path": "Package.swift",
+        "mode": "100644",
+        "git": "d1ef4fa493225e50202b9cc230ecda236214d6c8",
+        "bytes": 103904,
+        "sha256": "6c19a4216e9dc38fe3aa6038dc4d29b88b84f9e2938daa1f0aec2788350e69b1",
+        "fullBodyFetchedAndHashed": true
+      },
+      "actualGeneratedPostimage": null,
+      "required": "Bind the actual successful unchanged generate_manifest output and its original receipt/check before invoking the updater. Do not use a hand-built dump-package JSON.",
+      "priorAcceptance": "f95e9ba7f8760ee5577322ec3f61c50bc5d3c19e",
+      "expectedProducts": 60,
+      "expectedTargets": 132,
+      "actualSwiftDumpPackage": null
+    },
+    "appIntents": {
+      "producer": {
+        "path": "Scripts/SDK/generate_app_intents_resources.py",
+        "git": "1782c5ab16191537e5692bf27b64ffcffee1a6a8",
+        "bytes": 10535,
+        "sha256": "17cf42a29e46d506e9f40ddbf9ec33eb8ebd1681f6810fd9b623f750989fef7b"
+      },
+      "sourceCatalog": {
+        "path": "Packages/HanlinPresentationSDK/Sources/HanlinLocalization/Resources/Localizable.xcstrings",
+        "git": "9de4adaf7d5559f797c45a19eb2451c3cf2f5597",
+        "bytes": 799325,
+        "sha256": "dbdf09e8596891e9a0c23ca92eb4505bad186c1e4ff21f3d365e0a672df83709"
+      },
+      "actualPublishedTable": {
+        "path": "Packages/HanlinWidgetSDK/HostResources/HanlinAppIntents.xcstrings",
+        "git": "fd818d66e3faa2797e1b93cf37d44aa73c2ca0d6",
+        "bytes": 94270,
+        "sha256": "b06d87aa6ac2791e5d1ae6281c47a4a73f80b03156aca96cff4a352c54b2fa36"
+      },
+      "check": "Updater imports OUTPUT/render, reads the complete OUTPUT table and original SOURCE catalog, and refuses unless OUTPUT.read_text() == render(). This only calls render(), not main() or render_shortcuts_host().",
+      "noAppIntentsReplay": true
+    },
+    "additionalRelativeToManifest834": {
+      "reference": "d01f5bf43936b611335ef43980a90b05f45c6d84",
+      "addedFixedRows": [
+        {
+          "path": "AI_HLY/Downstream/RuntimeCore/Node/Native/NodeRunner.h",
+          "mode": "100644",
+          "git": "b1619597ca4df041f3e99cbdcdafeda14105922b",
+          "bytes": 209
+        },
+        {
+          "path": "AI_HLY/Downstream/RuntimeCore/Node/Native/NodeRunner.mm",
+          "mode": "100644",
+          "git": "15c32e42858b0f31f63b5862f249a0fb24726116",
+          "bytes": 3160
+        },
+        {
+          "path": "AI_HLY/Downstream/RuntimeCore/Python/Native/HanlinPythonNativeExtensions.mm",
+          "mode": "100644",
+          "git": "4702636a404b4a550ddee95b3379b8935b12ee66",
+          "bytes": 4967
+        },
+        {
+          "path": "AI_HLY/Downstream/RuntimeCore/Python/Native/PythonAppleContext.hpp",
+          "mode": "100644",
+          "git": "507072ad6fb84408deafb18d123f6ed0a591f674",
+          "bytes": 2490
+        },
+        {
+          "path": "AI_HLY/Downstream/RuntimeCore/Python/Native/PythonCancellationContext.hpp",
+          "mode": "100644",
+          "git": "5d51e1b216cfefd86aa709ba98f1989b82d7ab3c",
+          "bytes": 1467
+        },
+        {
+          "path": "AI_HLY/Downstream/RuntimeCore/Python/Native/PythonRuntimeBridge.h",
+          "mode": "100644",
+          "git": "f497703e9689391f6bd33fc26b2da925319ee819",
+          "bytes": 901
+        },
+        {
+          "path": "AI_HLY/Downstream/RuntimeCore/Python/Native/PythonRuntimeBridge.mm",
+          "mode": "100644",
+          "git": "b710cbb38aa6e3c15b1c354762f8d265040017f4",
+          "bytes": 10172
+        },
+        {
+          "path": "AI_HLY/Downstream/RuntimeCore/Python/Native/PythonThreadOwnership.hpp",
+          "mode": "100644",
+          "git": "eed9ba4061ab90fd7ff8dac3cd20dba1b29f45a9",
+          "bytes": 2343
+        },
+        {
+          "path": "Packages/HanlinPresentationSDK/Sources/HanlinLocalization/Resources/Localizable.xcstrings",
+          "mode": "100644",
+          "git": "9de4adaf7d5559f797c45a19eb2451c3cf2f5597",
+          "bytes": 799325
+        },
+        {
+          "path": "Packages/HanlinWidgetSDK/HostResources/HanlinAppIntents.xcstrings",
+          "mode": "100644",
+          "git": "fd818d66e3faa2797e1b93cf37d44aa73c2ca0d6",
+          "bytes": 94270
+        },
+        {
+          "path": "Scripts/CI/original-source-fixtures.xcfilelist",
+          "mode": "100644",
+          "git": "628f9974d75ffd10137d54e259f44b97608e9241",
+          "bytes": 2482
+        },
+        {
+          "path": "Scripts/CI/prepare_original_source_fixtures.py",
+          "mode": "100644",
+          "git": "748ac07572b5d0b28c157c8478aab3dc92ee9d47",
+          "bytes": 3828
+        },
+        {
+          "path": "Scripts/ProductSplit/miniapps_extensions.py",
+          "mode": "100644",
+          "git": "09e05621651e6d3fd74e8c3fa83fa0a80836f39f",
+          "bytes": 9346
+        },
+        {
+          "path": "Scripts/SDK/generate_app_intents_resources.py",
+          "mode": "100644",
+          "git": "1782c5ab16191537e5692bf27b64ffcffee1a6a8",
+          "bytes": 10535
+        },
+        {
+          "path": "Scripts/SDK/update_project.py",
+          "mode": "100644",
+          "git": "47db0d76467d53c62b8ba96d6d4decc3f5aeaf03",
+          "bytes": 43612
+        }
+      ],
+      "addedFixedCount": 15,
+      "addedFixedSourceBytes": 989107,
+      "conflictsWithCommonRows": [],
+      "plusActualGeneratedPackage": true,
+      "scope": "Comparison is against the published 834-row source set, not a claim about Root's physical 836-file stage."
+    },
+    "phaseProjection": {
+      "generation": "785 fixed current files including project preimage723824, plus one actual generated Package.swift = 786 paths.",
+      "check": "784 unchanged fixed files plus actual generated Package.swift and actual generated project.pbxproj = 786 paths.",
+      "tests": "809 unchanged fixed files plus actual generated Package.swift and actual generated project.pbxproj = 811 paths. The 25 additional rows below are included.",
+      "futureActualBindings": null
+    },
+    "materializationGuard": "Every canonical row is a genuine 100644 Git file. Root must qualify the owned fresh root/parents and preserve exact original bytes; the updater itself is not a no-symlink/capacity admission wrapper. No current host path or physical tuple is supplied by this source receipt."
+  },
+  "originalFixtureProjection": {
+    "producer": {
+      "path": "Scripts/CI/prepare_original_source_fixtures.py",
+      "git": "748ac07572b5d0b28c157c8478aab3dc92ee9d47",
+      "bytes": 3828,
+      "sha256": "9e052e05c003854a440e24c49004a223a06d319bc356fd2e322dbfdfd8ce3dc2"
+    },
+    "inputList": {
+      "path": "Scripts/CI/original-source-fixtures.xcfilelist",
+      "git": "628f9974d75ffd10137d54e259f44b97608e9241",
+      "bytes": 2482,
+      "sha256": "83e042ae5193ee1567a2e10f7c8e1cd331dd926cca0bd515541dac41d29eb1fc"
+    },
+    "inputCount": 29,
+    "paths": [
+      "AI_HLY/Downstream/ChatPresentation/ChatMarkdownView.swift",
+      "AI_HLY/Downstream/ChatPresentation/ChatMessagePreview.swift",
+      "AI_HLY/Downstream/ChatPresentation/ChatMessagePreviewMetrics.swift",
+      "AI_HLY/Services/ChatServices/APIManager.swift",
+      "AI_HLY/Views/Components/ChatViewComponents.swift",
+      "AI_HLY/Views/Components/ChatandFile.swift",
+      "Packages/HanlinPresentationSDK/Sources/HanlinChatUI/HanlinFileContentView.swift",
+      "Packages/HanlinPresentationSDK/Sources/HanlinChatUI/HanlinImageViewer.swift",
+      "Packages/HanlinPresentationSDK/Sources/HanlinChatUI/HanlinMessageActionBar.swift",
+      "Packages/HanlinPresentationSDK/Sources/HanlinChatUI/HanlinMessageActions.swift",
+      "Packages/HanlinPresentationSDK/Sources/HanlinChatUI/HanlinMessageBubble.swift",
+      "Packages/HanlinPresentationSDK/Sources/HanlinChatUI/HanlinMessageDocumentAttachments.swift",
+      "Packages/HanlinPresentationSDK/Sources/HanlinChatUI/HanlinMessageImageAttachments.swift",
+      "Packages/HanlinPresentationSDK/Sources/HanlinChatUI/HanlinMessageMarkdownView.swift",
+      "Packages/HanlinPresentationSDK/Sources/HanlinChatUI/HanlinMessagePreview.swift",
+      "Packages/HanlinPresentationSDK/Sources/HanlinChatUI/HanlinMessagePreviewMetrics.swift",
+      "Packages/HanlinPresentationSDK/Sources/HanlinChatUI/HanlinMessageSelectionView.swift",
+      "Packages/HanlinPresentationSDK/Sources/HanlinChatUI/HanlinVisualEffectBlur.swift",
+      "Packages/HanlinPresentationSDK/Sources/HanlinChatUI/HanlinWritingTool.swift",
+      "docs/hanlin-dock-v33-source-parity/SOURCE_PRESERVATION_V2.json",
+      "docs/hanlin-dock-v33-source-parity/SOURCE_PRESERVATION_V2_APPROVED_TRANSITION_467cfcab.json",
+      "docs/hanlin-dock-v33-source-parity/SOURCE_PRESERVATION_V2_APPROVED_TRANSITION_b8fbe35c.json",
+      "docs/hanlin-dock-v33-source-parity/SOURCE_PRESERVATION_V2_APPROVED_TRANSITION_8afb193e.json",
+      "docs/hanlin-dock-v33-source-parity/SOURCE_REFERENCE_AND_SHA.md",
+      "capability-invariants.json",
+      "docs/hanlin-platform/personal-runtime-completion/tool-inventory.json",
+      "docs/hanlin-dock-v33-source-parity/SOURCE_PRESERVATION_V2_APPROVED_INTEGRATION_8dc44016.json",
+      "docs/hanlin-dock-v33-source-parity/SOURCE_PRESERVATION_V2_APPROVED_INTEGRATION_b67ce020.json",
+      "docs/hanlin-dock-v33-source-parity/SOURCE_PRESERVATION_V2_APPROVED_INTEGRATION_ce50d122.json"
+    ],
+    "updaterInvocation": "Dynamic import then input_paths() only. It reads/validates the xcfilelist, builds directory/file output declarations and does not call prepare().",
+    "recordedBuildPhase": {
+      "owningTarget": "AI_HLYTests",
+      "argv": [
+        "/usr/bin/env",
+        "python3",
+        "$SRCROOT/Scripts/CI/prepare_original_source_fixtures.py",
+        "--source-root",
+        "$SRCROOT",
+        "--output",
+        "$TARGET_BUILD_DIR/$UNLOCALIZED_RESOURCES_FOLDER_PATH/OriginalSourceFixtures.bundle"
+      ],
+      "behaviorWhenLaterActuallyBuilt": "Original prepare() reads every declared original file first, rejects symlinks/overlap, then may replace only the named output bundle and writes its exact files plus manifest.json.",
+      "currentExecution": "NOT_RUN"
+    },
+    "boundary": "The 29 file bodies are not read by project generation or this system-extension unittest. They remain an original native-build fixture obligation, not substituted or claimed materialized by this input map."
+  },
+  "projectAcceptance": {
+    "projectPreimage": {
+      "path": "AI_HLY.xcodeproj/project.pbxproj",
+      "mode": "100644",
+      "git": "72382449951b894235b33df3b2c301bdce6b76ee",
+      "bytes": 292514,
+      "sha256": "e22e20829ef59cadba47422906ea1ae23cda2e08a44f859d9cee5caca6c2c83b",
+      "fullBodyFetchedAndHashed": true
+    },
+    "actualPostimage": null,
+    "newlyRequiredProduct": {
+      "name": "HanlinMiniAppShareUI",
+      "object": "AC1FFA1F42462B3BE19E1A6A",
+      "rootLocalPackage": "AC1900000000000000000001"
+    },
+    "miniappsShare": {
+      "target": "HanlinMiniAppsShare",
+      "template": "ChavrusaChatShare",
+      "oldProduct": "HanlinShareExtensionUI",
+      "requiredProduct": "HanlinMiniAppShareUI",
+      "preservedOtherProduct": "HanlinExtensionContracts",
+      "remappedLocations": [
+        "packageProductDependencies",
+        "PBXFrameworksBuildPhase PBXBuildFile.productRef"
+      ],
+      "implementation": "09e uses copies of the original target/product/config/phase/build dictionaries and a targeted sdk_product→mini_product replacement; it does not change the original template target."
+    },
+    "ordinaryShare": {
+      "target": "ChavrusaChatShare",
+      "expectedProducts": [
+        "HanlinShareExtensionUI",
+        "HanlinExtensionContracts"
+      ],
+      "wrapper": "ChavrusaChatShare/ShareViewController.swift",
+      "superclass": "HanlinShareViewController",
+      "hostConfiguration": ".hanlin",
+      "miniWrapper": "HanlinMiniAppsExtensions/Share/ShareViewController.swift",
+      "miniSuperclass": "HanlinMiniAppShareViewController",
+      "miniHostConfiguration": ".miniapps",
+      "files": [
+        {
+          "path": "ChavrusaChatShare/ChavrusaChatShare.entitlements",
+          "mode": "100644",
+          "git": "92fdf309364369eabb139ce57d22d0e4ca5b98ae",
+          "bytes": 349
+        },
+        {
+          "path": "ChavrusaChatShare/Info.plist",
+          "mode": "100644",
+          "git": "98ccc60754c9c00131577c20af8fe9ab3fb130af",
+          "bytes": 1786
+        },
+        {
+          "path": "ChavrusaChatShare/ShareViewController.swift",
+          "mode": "100644",
+          "git": "e1df5957b5c07f3bef2cfd4fd728014c8bfe951f",
+          "bytes": 275
+        },
+        {
+          "path": "HanlinMiniAppsExtensions/Share/HanlinMiniAppsShare.entitlements",
+          "mode": "100644",
+          "git": "92fdf309364369eabb139ce57d22d0e4ca5b98ae",
+          "bytes": 349
+        },
+        {
+          "path": "HanlinMiniAppsExtensions/Share/Info.plist",
+          "mode": "100644",
+          "git": "9f8f219d6fc37e3d1ba90643d7944ad9e5a96b2d",
+          "bytes": 1859
+        },
+        {
+          "path": "HanlinMiniAppsExtensions/Share/ShareViewController.swift",
+          "mode": "100644",
+          "git": "19fb23d5478b976e4164f947225dfb07943ca324",
+          "bytes": 214
+        }
+      ],
+      "expectedPreservation": "Preserve original wrapper, Info.plist activation policy, principal class and entitlements; the updater has no file write to any of these paths. Independently compare the actual original target/build configuration/link objects after generation."
+    },
+    "unchangedRequiredPolicies": [
+      "Two shipping applications, four original AI extensions, seven MiniApps extensions; exact 13-target inventory.",
+      "All original ten role/bundle/profile-environment/entitlement tuples remain unchanged.",
+      "MiniApps embeds only its own seven extensions; original Plugins versus ExtensionKit destinations and duplicate checks remain.",
+      "HanlinApp and AI_HLYTests retain their canonical HanlinApplication image ownership; independent native/system links and MiniApps framework phases remain.",
+      "Original source fixture phase remains AI_HLYTests-only; no other target may own it.",
+      "Original current native shell phases and their bodies must remain equal under the original idempotence test."
+    ],
+    "referencedNativeResources": [
+      {
+        "path": "Packages/IOSSystemLite/Sources/IOSSystemLite/Resources/commandDictionary.plist",
+        "git": "eb2d63fb984ecf665d6a020a1e8e062511310052",
+        "bytes": 3560,
+        "sha256": "bc70ee9fce71b624c9f80c55be93d8a7c7d67bd06d48902ebe9fef32a906173b"
+      },
+      {
+        "path": "Packages/IOSSystemLite/Sources/IOSSystemLite/Resources/extraCommandsDictionary.plist",
+        "git": "0c67376ebacb410fd873cac1d8d8dd431b262c02",
+        "bytes": 181,
+        "sha256": "97704a8960b4facceef54397a08fb5d0a456247c3627359215aa2a27df22656c"
+      }
+    ],
+    "nativeResourceBoundary": "wire_miniapps_ios_system_resources requires exact unique SOURCE_ROOT/raw-text project references; it does not read these plist bodies during generation. Both original bodies were independently fetched/hash-joined here. They remain real build resources; no native/resource compilation is claimed.",
+    "outputDiffBoundary": "No predicted output blob or execution result. Full actual project diff and original checks must determine all generated object changes; source inspection is not an executed idempotence result."
+  },
+  "systemExtensionTests": {
+    "fixture": {
+      "path": "Scripts/SDK/tests/test_system_extension_targets.py",
+      "git": "a1b9359d07bc299bd1100ae6eff1eb7f7aa99bc2",
+      "bytes": 14930,
+      "sha256": "959f0d685856fb2a52987f1ab2efeb03541a4dfb5d9ed5475a4e4f6fee9cf0f8"
+    },
+    "command": {
+      "cwd": ".",
+      "argv": [
+        "python3",
+        "-B",
+        "-m",
+        "unittest",
+        "discover",
+        "-s",
+        "Scripts/SDK/tests",
+        "-p",
+        "test_system_extension_targets.py",
+        "-v"
+      ],
+      "meaning": "Standard unittest entry for the unchanged original 10-method file; direct script execution alone would only define tests."
+    },
+    "declaredMethodCount": 10,
+    "methods": [
+      "test_complete_actual_shipping_graph_and_source_metadata",
+      "test_original_ten_signing_roles_and_profile_names_are_unchanged",
+      "test_new_system_surfaces_do_not_acquire_hanlin_shipping_or_registration",
+      "test_shared_publication_and_camera_ui_are_gated_to_standalone_miniapps",
+      "test_generation_is_idempotent_and_preserves_native_shell_phases",
+      "test_wrong_owner_or_duplicate_embedding_is_rejected",
+      "test_capture_cannot_be_embedded_in_plugins",
+      "test_missing_target_or_capture_intent_link_is_rejected",
+      "test_each_export_selects_exactly_its_five_or_eight_owned_bundles",
+      "test_registration_scope_and_capture_entitlements_are_exact"
+    ],
+    "additionalFixedRows": [
+      {
+        "path": "AI_HLY/AI_HLY.entitlements",
+        "mode": "100644",
+        "git": "9c5b51aac46cb46008c07ed1895f092fb230ea8e",
+        "bytes": 1344
+      },
+      {
+        "path": "AI_HLY/AI_HLY.swift",
+        "mode": "100644",
+        "git": "60534af2366820d04daed2da519f5817274a570d",
+        "bytes": 2548
+      },
+      {
+        "path": "ChavrusaChatNotificationService/ChavrusaChatNotificationService.entitlements",
+        "mode": "100644",
+        "git": "92fdf309364369eabb139ce57d22d0e4ca5b98ae",
+        "bytes": 349
+      },
+      {
+        "path": "ChavrusaChatShare/ChavrusaChatShare.entitlements",
+        "mode": "100644",
+        "git": "92fdf309364369eabb139ce57d22d0e4ca5b98ae",
+        "bytes": 349
+      },
+      {
+        "path": "ChavrusaChatTranslationProvider/ChavrusaChatTranslationProvider.entitlements",
+        "mode": "100644",
+        "git": "92fdf309364369eabb139ce57d22d0e4ca5b98ae",
+        "bytes": 349
+      },
+      {
+        "path": "HanlinMiniAppsApp/HanlinMiniApps.entitlements",
+        "mode": "100644",
+        "git": "a242e2d4ef1639de4544e5dcc383e2e1e2b941b6",
+        "bytes": 1250
+      },
+      {
+        "path": "HanlinMiniAppsApp/HanlinMiniAppsApp.swift",
+        "mode": "100644",
+        "git": "dbcd35c23828bb9bb752438334221963e0577489",
+        "bytes": 16151
+      },
+      {
+        "path": "HanlinMiniAppsExtensions/CameraCapture/HanlinMiniAppsCameraCapture.entitlements",
+        "mode": "100644",
+        "git": "0c67376ebacb410fd873cac1d8d8dd431b262c02",
+        "bytes": 181
+      },
+      {
+        "path": "HanlinMiniAppsExtensions/CameraCapture/HanlinMiniAppsCameraCapture.swift",
+        "mode": "100644",
+        "git": "27629f82ed8ecdde8cfab628c96f683e07f5ebd1",
+        "bytes": 557
+      },
+      {
+        "path": "HanlinMiniAppsExtensions/CameraCapture/Info.plist",
+        "mode": "100644",
+        "git": "bf6edb1913155a62362a1b62ad68f201418e3e40",
+        "bytes": 528
+      },
+      {
+        "path": "HanlinMiniAppsExtensions/Keyboard/HanlinMiniAppsKeyboard.entitlements",
+        "mode": "100644",
+        "git": "2b0b331857cf7d42cbdcf4bb26428a7542a275fa",
+        "bytes": 306
+      },
+      {
+        "path": "HanlinMiniAppsExtensions/Keyboard/HanlinMiniAppsKeyboard.swift",
+        "mode": "100644",
+        "git": "fe70847f37920729ec450329f9a60eee98355706",
+        "bytes": 225
+      },
+      {
+        "path": "HanlinMiniAppsExtensions/Keyboard/Info.plist",
+        "mode": "100644",
+        "git": "da2617207759a5fe7be03221051a3c9db7adfa25",
+        "bytes": 1081
+      },
+      {
+        "path": "HanlinMiniAppsExtensions/Notification/HanlinMiniAppsNotificationService.entitlements",
+        "mode": "100644",
+        "git": "92fdf309364369eabb139ce57d22d0e4ca5b98ae",
+        "bytes": 349
+      },
+      {
+        "path": "HanlinMiniAppsExtensions/NotificationContent/HanlinMiniAppsNotificationContent.entitlements",
+        "mode": "100644",
+        "git": "2b0b331857cf7d42cbdcf4bb26428a7542a275fa",
+        "bytes": 306
+      },
+      {
+        "path": "HanlinMiniAppsExtensions/NotificationContent/HanlinMiniAppsNotificationContent.swift",
+        "mode": "100644",
+        "git": "95ec32586c3d6891bbe814c8f394d23749cd936d",
+        "bytes": 253
+      },
+      {
+        "path": "HanlinMiniAppsExtensions/NotificationContent/Info.plist",
+        "mode": "100644",
+        "git": "558fe6014bf6f321b8a36642267092b83ba1df77",
+        "bytes": 1237
+      },
+      {
+        "path": "HanlinMiniAppsExtensions/Share/HanlinMiniAppsShare.entitlements",
+        "mode": "100644",
+        "git": "92fdf309364369eabb139ce57d22d0e4ca5b98ae",
+        "bytes": 349
+      },
+      {
+        "path": "HanlinMiniAppsExtensions/Translation/HanlinMiniAppsTranslationProvider.entitlements",
+        "mode": "100644",
+        "git": "92fdf309364369eabb139ce57d22d0e4ca5b98ae",
+        "bytes": 349
+      },
+      {
+        "path": "HanlinMiniAppsExtensions/Widgets/HanlinMiniAppsWidgets.entitlements",
+        "mode": "100644",
+        "git": "73a0837f918c60b8dfd1d41d001746ec51901ffa",
+        "bytes": 851
+      },
+      {
+        "path": "HanlinScriptingWidgets/HanlinScriptingWidgets.entitlements",
+        "mode": "100644",
+        "git": "fbc927c6c171f45c8ecc918f38fa75601f2cccd4",
+        "bytes": 849
+      },
+      {
+        "path": "HanlinScriptingWidgets/HanlinScriptingWidgets.swift",
+        "mode": "100644",
+        "git": "04c8c83d4199bc4a1567296f3984e8863a8232a2",
+        "bytes": 905
+      },
+      {
+        "path": "Scripts/ProductSplit/register_miniapps_bundle.py",
+        "mode": "100644",
+        "git": "09596fadb119ee3374083d22373750d4ff62ed02",
+        "bytes": 11848
+      },
+      {
+        "path": "Scripts/ProductSplit/verify_targets.py",
+        "mode": "100644",
+        "git": "d9d7092c8fc4ffc8b606d48218b232e6070a6b26",
+        "bytes": 15726
+      },
+      {
+        "path": "Scripts/SDK/tests/test_system_extension_targets.py",
+        "mode": "100644",
+        "git": "a1b9359d07bc299bd1100ae6eff1eb7f7aa99bc2",
+        "bytes": 14930
+      }
+    ],
+    "additionalFixedCount": 25,
+    "additionalFixedSourceBytes": 73170,
+    "genuineSwiftInvocation": "The idempotence method obtains one genuine root dump-package (120-second timeout), then patches only update_project.FILE to a TemporaryDirectory copy and calls the unchanged update() twice.",
+    "filesystemReads": {
+      "sourceTextPaths": [
+        "AI_HLY/Downstream/SDK/HanlinApplicationScene.swift",
+        "AI_HLY/Downstream/SystemIntegrations/ChavrusaSystemIntegrations.swift",
+        "HanlinScriptingWidgets/HanlinScriptingWidgets.swift",
+        "HanlinMiniAppsApp/HanlinMiniAppsApp.swift",
+        "AI_HLY/Downstream/ScriptingPlatform/HanlinInstalledMiniAppEntity.swift",
+        "AI_HLY/AI_HLY.swift",
+        "AI_HLY/Downstream/ScriptingPlatform/HanlinMiniAppSpotlightIndex.swift",
+        "AI_HLY/Downstream/ScriptingPlatform/HanlinScriptingPlatform.swift",
+        "AI_HLY/Downstream/ScriptingPlatform/ScriptingPackageCenterViews.swift",
+        "AI_HLY/Downstream/ScriptingPlatform/HanlinMiniAppSystemEntrypointsView.swift"
+      ],
+      "entitlementPresencePaths": [
+        "AI_HLY/AI_HLY.entitlements",
+        "HanlinMiniAppsApp/HanlinMiniApps.entitlements",
+        "ChavrusaChatShare/ChavrusaChatShare.entitlements",
+        "HanlinScriptingWidgets/HanlinScriptingWidgets.entitlements",
+        "ChavrusaChatTranslationProvider/ChavrusaChatTranslationProvider.entitlements",
+        "ChavrusaChatNotificationService/ChavrusaChatNotificationService.entitlements",
+        "HanlinMiniAppsExtensions/Widgets/HanlinMiniAppsWidgets.entitlements",
+        "HanlinMiniAppsExtensions/Share/HanlinMiniAppsShare.entitlements",
+        "HanlinMiniAppsExtensions/Translation/HanlinMiniAppsTranslationProvider.entitlements",
+        "HanlinMiniAppsExtensions/Notification/HanlinMiniAppsNotificationService.entitlements",
+        "HanlinMiniAppsExtensions/Keyboard/HanlinMiniAppsKeyboard.entitlements",
+        "HanlinMiniAppsExtensions/NotificationContent/HanlinMiniAppsNotificationContent.entitlements",
+        "HanlinMiniAppsExtensions/CameraCapture/HanlinMiniAppsCameraCapture.entitlements"
+      ],
+      "newSurfaceMetadataAndEntrypointPaths": [
+        "HanlinMiniAppsExtensions/Keyboard/HanlinMiniAppsKeyboard.entitlements",
+        "HanlinMiniAppsExtensions/Keyboard/HanlinMiniAppsKeyboard.swift",
+        "HanlinMiniAppsExtensions/Keyboard/Info.plist",
+        "HanlinMiniAppsExtensions/NotificationContent/HanlinMiniAppsNotificationContent.entitlements",
+        "HanlinMiniAppsExtensions/NotificationContent/HanlinMiniAppsNotificationContent.swift",
+        "HanlinMiniAppsExtensions/NotificationContent/Info.plist",
+        "HanlinMiniAppsExtensions/CameraCapture/HanlinMiniAppsCameraCapture.entitlements",
+        "HanlinMiniAppsExtensions/CameraCapture/HanlinMiniAppsCameraCapture.swift",
+        "HanlinMiniAppsExtensions/CameraCapture/Info.plist"
+      ],
+      "localRegistrationRoles": [
+        "miniapps",
+        "miniapps_keyboard",
+        "miniapps_notification_content",
+        "miniapps_camera_capture"
+      ]
+    },
+    "localRegistrationBoundary": "Only registration_target()/REGISTRATION_ROLES are imported and used. registration_target reads project/config/entitlements/plists; main()/request()/find_bundle() are not called. JWT import and credential environment reads exist only inside uncalled request(). No Apple registration, credential lookup, network registration call, profile or signing operation is part of this suite.",
+    "localVerificationBoundary": "The tests import only validate_system_extension_sources from verify_targets. Do not substitute the broader verify_targets.py CLI with this closure: its main reads further UI membership/provider/resource/scheme data and calls validate_graph.",
+    "writes": "Only original temporary project copy and synthetic temporary PlugIns/Extensions directory fixture, plus Root-admitted Python/SwiftPM cache/temp effects. TemporaryDirectory scopes own their local removal. No AppGroup/user store/simulator/app launch.",
+    "normalPython": "Original helpers use assert. Admission must use unoptimized Python; do not suppress assertions or skip methods.",
+    "noTestWeakening": true,
+    "actual": {
+      "execution": "NOT_RUN",
+      "results": null
+    },
+    "directTestReadAndPresencePaths": [
+      "AI_HLY/AI_HLY.entitlements",
+      "AI_HLY/AI_HLY.swift",
+      "AI_HLY/Downstream/SDK/HanlinApplicationScene.swift",
+      "AI_HLY/Downstream/ScriptingPlatform/HanlinInstalledMiniAppEntity.swift",
+      "AI_HLY/Downstream/ScriptingPlatform/HanlinMiniAppSpotlightIndex.swift",
+      "AI_HLY/Downstream/ScriptingPlatform/HanlinMiniAppSystemEntrypointsView.swift",
+      "AI_HLY/Downstream/ScriptingPlatform/HanlinScriptingPlatform.swift",
+      "AI_HLY/Downstream/ScriptingPlatform/ScriptingPackageCenterViews.swift",
+      "AI_HLY/Downstream/SystemIntegrations/ChavrusaSystemIntegrations.swift",
+      "ChavrusaChatNotificationService/ChavrusaChatNotificationService.entitlements",
+      "ChavrusaChatShare/ChavrusaChatShare.entitlements",
+      "ChavrusaChatTranslationProvider/ChavrusaChatTranslationProvider.entitlements",
+      "HanlinMiniAppsApp/HanlinMiniApps.entitlements",
+      "HanlinMiniAppsApp/HanlinMiniAppsApp.swift",
+      "HanlinMiniAppsExtensions/CameraCapture/HanlinMiniAppsCameraCapture.entitlements",
+      "HanlinMiniAppsExtensions/CameraCapture/HanlinMiniAppsCameraCapture.swift",
+      "HanlinMiniAppsExtensions/CameraCapture/Info.plist",
+      "HanlinMiniAppsExtensions/Keyboard/HanlinMiniAppsKeyboard.entitlements",
+      "HanlinMiniAppsExtensions/Keyboard/HanlinMiniAppsKeyboard.swift",
+      "HanlinMiniAppsExtensions/Keyboard/Info.plist",
+      "HanlinMiniAppsExtensions/Notification/HanlinMiniAppsNotificationService.entitlements",
+      "HanlinMiniAppsExtensions/NotificationContent/HanlinMiniAppsNotificationContent.entitlements",
+      "HanlinMiniAppsExtensions/NotificationContent/HanlinMiniAppsNotificationContent.swift",
+      "HanlinMiniAppsExtensions/NotificationContent/Info.plist",
+      "HanlinMiniAppsExtensions/Share/HanlinMiniAppsShare.entitlements",
+      "HanlinMiniAppsExtensions/Translation/HanlinMiniAppsTranslationProvider.entitlements",
+      "HanlinMiniAppsExtensions/Widgets/HanlinMiniAppsWidgets.entitlements",
+      "HanlinScriptingWidgets/HanlinScriptingWidgets.entitlements",
+      "HanlinScriptingWidgets/HanlinScriptingWidgets.swift",
+      "Scripts/ProductSplit/register_miniapps_bundle.py",
+      "Scripts/ProductSplit/verify_targets.py",
+      "Scripts/SDK/tests/test_system_extension_targets.py"
+    ]
+  },
+  "heldValidator": {
+    "scopeBlob": "197ff84e55ae187f79e94c6a54ea2f66b075d65c",
+    "path": "Scripts/CI/IntegrationValidation/project_graph.py",
+    "current": {
+      "git": "08ab287e0d49e22c352cca925bc63a98bef42f73",
+      "bytes": 26057,
+      "sha256": "a80e03c068c6b54a2a53cd6ac1b6aaf5489004f2f436c83aaa726e6586ff4310"
+    },
+    "originalDonor": {
+      "commit": "48f747530cf03290b1a72fce9a4b0ecbbb940050",
+      "git": "8cf7524183075b34a82b4fd64fdf59d989474a53",
+      "bytes": 27514,
+      "sha256": "93482ac56e1d6ace5e9773ee998d3522c996b3b8578318a1e306e9d027780586"
+    },
+    "onlyFunction": "validate_miniapps_extension_targets",
+    "originalGroups": 3,
+    "netBytes": 520,
+    "finding": "Current product-name and exact build-dictionary assertions compare MiniApps Share to the ordinary Hanlin Share template without the already-reviewed mini_product remapping. The intended generated clone therefore fails these original assertions.",
+    "blocked": [
+      "Full original system-extension suite's test_complete_actual_shipping_graph_and_source_metadata acceptance",
+      "validate_graph on the intended current generated project",
+      "The broader original verify_targets CLI and downstream consumers of this unchanged validator"
+    ],
+    "notInvokedBy": [
+      "update_project generation final parse_project",
+      "update_project --check byte comparison"
+    ],
+    "noBypass": "No tests/guards removed, no selected subset or old graph accepted, no wholesale donor import. No validator postimage exists from this task.",
+    "ownership": {
+      "status": "OWNER_JOIN_PENDING_IN_RETAINED_EVIDENCE",
+      "requests": [
+        {
+          "to": "agent-37fcf1f778224bb9bbf309e1dcb4ddca",
+          "id": "msg-531ea1f617b8464ebe14e24ec73addf5"
+        },
+        {
+          "to": "agent-2ce29d90badc4a2c8c90b62fdf24379f",
+          "id": "msg-6c6deb81dc7f4b41be32469b6d4c4775"
+        }
+      ],
+      "deliveredReceipt": "8714489aa6bf1ead9ae40d830ad3368df6777a41",
+      "coverage": "No new exact reply has been delivered to this lane during this source review. This is not a global inbox/no-reply claim and no new host mailbox probe was made for this task."
+    }
+  },
+  "sourceMembership": {
+    "currentAIHLYTree": "7d2ee488cc9767e104b6410f275c83889a00e126",
+    "originalCanonicalUnion": "01ce980f7783ec3ce93df001eb1ffca54a90b339",
+    "reconstructedCurrentScopedTrees": [
+      {
+        "path": "ChavrusaChatNotificationService",
+        "git": "78e17ad05e75e2f4c035fa685be8bfa50f9b9e7a",
+        "entries": 3,
+        "computed": "78e17ad05e75e2f4c035fa685be8bfa50f9b9e7a"
+      },
+      {
+        "path": "ChavrusaChatShare",
+        "git": "faa84354b6b56c36c324e67369e8b1067a2244f3",
+        "entries": 3,
+        "computed": "faa84354b6b56c36c324e67369e8b1067a2244f3"
+      },
+      {
+        "path": "ChavrusaChatTranslationProvider",
+        "git": "d1754c172a5ffe2d986cdbb4d4855103a8d7e4ec",
+        "entries": 10,
+        "computed": "d1754c172a5ffe2d986cdbb4d4855103a8d7e4ec"
+      },
+      {
+        "path": "HanlinMiniAppsApp",
+        "git": "90b265301e86e43060dd15ae35d8d5df16e46859",
+        "entries": 22,
+        "computed": "90b265301e86e43060dd15ae35d8d5df16e46859"
+      },
+      {
+        "path": "HanlinMiniAppsExtensions/NotificationContent",
+        "git": "376992169c1c7d2172c94a0a8e6ef7a124622926",
+        "entries": 3,
+        "computed": "376992169c1c7d2172c94a0a8e6ef7a124622926"
+      },
+      {
+        "path": "HanlinMiniAppsExtensions/CameraCapture",
+        "git": "ca8c5a1f89e36bd55e3203f9cb149dd96a88b192",
+        "entries": 3,
+        "computed": "ca8c5a1f89e36bd55e3203f9cb149dd96a88b192"
+      },
+      {
+        "path": "HanlinMiniAppsExtensions/Notification",
+        "git": "3f2ad154290523cb5a331ba9dfa69b65b34597b2",
+        "entries": 3,
+        "computed": "3f2ad154290523cb5a331ba9dfa69b65b34597b2"
+      },
+      {
+        "path": "HanlinMiniAppsExtensions/Translation",
+        "git": "fba73276e086c2a1bd33d64c78a6f70a3cc544ac",
+        "entries": 3,
+        "computed": "fba73276e086c2a1bd33d64c78a6f70a3cc544ac"
+      },
+      {
+        "path": "HanlinMiniAppsExtensions/Keyboard",
+        "git": "7a285986eb9973eed95c7366000576a90485a304",
+        "entries": 3,
+        "computed": "7a285986eb9973eed95c7366000576a90485a304"
+      },
+      {
+        "path": "HanlinMiniAppsExtensions/Widgets",
+        "git": "5b0bc69c41e92a9facc1c7ea04c67d5660698f83",
+        "entries": 3,
+        "computed": "5b0bc69c41e92a9facc1c7ea04c67d5660698f83"
+      },
+      {
+        "path": "HanlinMiniAppsExtensions/Share",
+        "git": "6f89a2c404d19c0bc276a63a3f5b996cb259d188",
+        "entries": 3,
+        "computed": "6f89a2c404d19c0bc276a63a3f5b996cb259d188"
+      },
+      {
+        "path": "HanlinMiniAppsExtensions",
+        "git": "e6b4d2c39ca8196db30e78d311a53ea69c2d1691",
+        "entries": 7,
+        "computed": "e6b4d2c39ca8196db30e78d311a53ea69c2d1691"
+      },
+      {
+        "path": "HanlinScriptingWidgets",
+        "git": "731bf710a66b1c80a519ba89c7d20d03566581fb",
+        "entries": 4,
+        "computed": "731bf710a66b1c80a519ba89c7d20d03566581fb"
+      }
+    ],
+    "directFullReadSourceIds": [
+      {
+        "path": "Package.swift",
+        "mode": "100644",
+        "git": "d1ef4fa493225e50202b9cc230ecda236214d6c8",
+        "bytes": 103904,
+        "sha256": "6c19a4216e9dc38fe3aa6038dc4d29b88b84f9e2938daa1f0aec2788350e69b1",
+        "fullBodyFetchedAndHashed": true
+      },
+      {
+        "path": "Scripts/SDK/tests/test_system_extension_targets.py",
+        "mode": "100644",
+        "git": "a1b9359d07bc299bd1100ae6eff1eb7f7aa99bc2",
+        "bytes": 14930,
+        "sha256": "959f0d685856fb2a52987f1ab2efeb03541a4dfb5d9ed5475a4e4f6fee9cf0f8",
+        "fullBodyFetchedAndHashed": true
+      },
+      {
+        "path": "Scripts/ProductSplit/register_miniapps_bundle.py",
+        "git": "09596fadb119ee3374083d22373750d4ff62ed02",
+        "bytes": 11848,
+        "sha256": "7bb770d5e0dd30e1db9e1744a217ff66873c5a199a856e77a24b12ec1271e45a"
+      },
+      {
+        "path": "Scripts/ProductSplit/verify_targets.py",
+        "git": "d9d7092c8fc4ffc8b606d48218b232e6070a6b26",
+        "bytes": 15726,
+        "sha256": "8aeb6df89e6a161718740e4df2b3c04e43c0361ae5c6bdfb870440785f599a99"
+      }
+    ],
+    "freshWholeBodySupplementaryReads": [
+      {
+        "path": "AI_HLY/AI_HLY.entitlements",
+        "git": "9c5b51aac46cb46008c07ed1895f092fb230ea8e",
+        "bytes": 1344,
+        "sha256": "e720f17906a84c20a40e48714726ca17a307be5d27ac80c24f40bb017c537481"
+      },
+      {
+        "path": "AI_HLY/AI_HLY.swift",
+        "git": "60534af2366820d04daed2da519f5817274a570d",
+        "bytes": 2548,
+        "sha256": "322b51aeded35c63b248a8e981eb18a47d66dff4c6ddc65ff1a8519f18866365"
+      },
+      {
+        "path": "ChavrusaChatShare/ChavrusaChatShare.entitlements",
+        "mode": "100644",
+        "git": "92fdf309364369eabb139ce57d22d0e4ca5b98ae",
+        "bytes": 349,
+        "sha256": "cbce7e438c63d23cdcbc737379709ab6220997a2e39447dd962492a46d3930cc"
+      },
+      {
+        "path": "ChavrusaChatShare/Info.plist",
+        "mode": "100644",
+        "git": "98ccc60754c9c00131577c20af8fe9ab3fb130af",
+        "bytes": 1786,
+        "sha256": "e090a93332408cf1aa4306f1a65097942d6228ebff250c36b020d21a3fe5747f"
+      },
+      {
+        "path": "ChavrusaChatShare/ShareViewController.swift",
+        "mode": "100644",
+        "git": "e1df5957b5c07f3bef2cfd4fd728014c8bfe951f",
+        "bytes": 275,
+        "sha256": "9956f62bf9dec5a1627766c196dfd878121339e211527519ec060a528b741a69"
+      },
+      {
+        "path": "HanlinMiniAppsApp/HanlinMiniApps.entitlements",
+        "mode": "100644",
+        "git": "a242e2d4ef1639de4544e5dcc383e2e1e2b941b6",
+        "bytes": 1250,
+        "sha256": "3b41191835437afb791dd7d9bfc9287e2051c059ef8c2c368377e8063f31292e"
+      },
+      {
+        "path": "HanlinMiniAppsExtensions/CameraCapture/HanlinMiniAppsCameraCapture.entitlements",
+        "mode": "100644",
+        "git": "0c67376ebacb410fd873cac1d8d8dd431b262c02",
+        "bytes": 181,
+        "sha256": "97704a8960b4facceef54397a08fb5d0a456247c3627359215aa2a27df22656c"
+      },
+      {
+        "path": "HanlinMiniAppsExtensions/CameraCapture/Info.plist",
+        "mode": "100644",
+        "git": "bf6edb1913155a62362a1b62ad68f201418e3e40",
+        "bytes": 528,
+        "sha256": "00cd0f32a7c53877e49d41e713f9dfec85137dc0043ad5934d531ccfe6657de5"
+      },
+      {
+        "path": "HanlinMiniAppsExtensions/Keyboard/HanlinMiniAppsKeyboard.entitlements",
+        "mode": "100644",
+        "git": "2b0b331857cf7d42cbdcf4bb26428a7542a275fa",
+        "bytes": 306,
+        "sha256": "6d7c2663c6e543380d18eccc7fc96cd1b0bfd3e1dae524aa59f9688abb49f8dd"
+      },
+      {
+        "path": "HanlinMiniAppsExtensions/Keyboard/Info.plist",
+        "mode": "100644",
+        "git": "da2617207759a5fe7be03221051a3c9db7adfa25",
+        "bytes": 1081,
+        "sha256": "6238b81f0e6593356d1461b8c9842b3cec6759b4fe559e664f73db811d3da01c"
+      },
+      {
+        "path": "HanlinMiniAppsExtensions/NotificationContent/Info.plist",
+        "mode": "100644",
+        "git": "558fe6014bf6f321b8a36642267092b83ba1df77",
+        "bytes": 1237,
+        "sha256": "2f2277bb73d958bec242022227077ace6fa6b6ea2fd77c56a73d18e6b0222fbb"
+      },
+      {
+        "path": "HanlinMiniAppsExtensions/Share/Info.plist",
+        "mode": "100644",
+        "git": "9f8f219d6fc37e3d1ba90643d7944ad9e5a96b2d",
+        "bytes": 1859,
+        "sha256": "bcea278049fc7f38563831d9cb402001149003d3a345a472bc4288c47f4e8e19"
+      },
+      {
+        "path": "HanlinMiniAppsExtensions/Share/ShareViewController.swift",
+        "mode": "100644",
+        "git": "19fb23d5478b976e4164f947225dfb07943ca324",
+        "bytes": 214,
+        "sha256": "3c6b6672289fce014ebfb8bec3290b4f0b418e97e0cc9d045940871708725abc"
+      }
+    ]
+  },
+  "precedingQualifiedSources": {
+    "manifestProducer": "438805400e5620d78e21fbbbae2290ad82832d4d",
+    "manifestInputs": "d01f5bf43936b611335ef43980a90b05f45c6d84",
+    "manifestAcceptance": "f95e9ba7f8760ee5577322ec3f61c50bc5d3c19e",
+    "manifestEvaluationSourceBoundary": "463de8318e3f5b17add2f0b07be16a3e79e70d33",
+    "swiftEnvironmentSourceReceipt": "1d862e14adbbbb5fa45ead318feb82cd3341a813",
+    "swiftEnvironmentReadback": "3e509386df68ed64f1531e14842b241598ceb2c9",
+    "originalAggregateRecipe": "c3972a685203a52e62253de73413b0525754b7f1"
+  },
+  "executionReadiness": {
+    "rootOwns": "Fresh host/source/environment/resource/ownership admission, materialization, original producer invocation, output capture and future owner-approved validator composition.",
+    "permittedProspectiveSequence": [
+      "Bind actual generate_manifest output/receipt/check and normal Python/Swift environment.",
+      "Materialize the exact producer closure in a fresh owned source copy without changing the recorded e46 reachability audit source.",
+      "Run unchanged update_project.py; capture full output and full actual project postimage.",
+      "Run unchanged update_project.py --check against that actual postimage and recapture source stability.",
+      "After the three-group validator owner join and its independently reviewed targeted intake, run the complete original system-extension unittest with the 25 additional inputs and actual generated Package/project."
+    ],
+    "sourceCopy": "No full tracked index is consumed by this producer; a faithful complete read/presence closure is sufficient at source level. This does not change the separate audit's full-index requirement or claim all native build inputs exist.",
+    "nativeBuild": "NOT_RUN",
+    "projectGeneration": "NOT_RUN",
+    "projectCheck": "NOT_RUN",
+    "systemExtensionTests": "NOT_RUN",
+    "hostOperationCount": 0,
+    "sourceMutationCount": 0,
+    "treeCommitRefMutationCount": 0
+  }
+}

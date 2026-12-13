@@ -1,0 +1,52 @@
+{
+  "schema": "hanlin-installer-result-read-observer-correction.v1",
+  "initialReadProvider": {
+    "ok": false,
+    "interpreter": "python3",
+    "sudo": false,
+    "cwd": null,
+    "cleanup": true,
+    "command": [
+      "python3",
+      "/var/lib/sentinelx/uploads/.sentinelx_uploads/script_job_d38f5d47bb4d411dabcb026b4f1c18ab/shortcuts-installer-two-raw-read-01.py"
+    ],
+    "output": "Traceback (most recent call last):\n  File \"/var/lib/sentinelx/uploads/.sentinelx_uploads/script_job_d38f5d47bb4d411dabcb026b4f1c18ab/shortcuts-installer-two-raw-read-01.py\", line 12, in <module>\n    r=read(root/'evidence/original-install-two-01.json',35740,'2cef40bef5de79710255b8ed124a8e122a3c62a0','df37724461f2014b465674873e466b04c30d16fd2eaf19c909cc47aa1f1b15b5')\n      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/var/lib/sentinelx/uploads/.sentinelx_uploads/script_job_d38f5d47bb4d411dabcb026b4f1c18ab/shortcuts-installer-two-raw-read-01.py\", line 9, in read\n    assert len(b)==size and after==s and p.lstat()==s\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nAssertionError",
+    "duration": 0.21,
+    "returncode": 1,
+    "hub_request_id": "hreq_0da523a47e744904"
+  },
+  "reason": "Initial independent read compared full os.stat_result including access time and failed after a read changed atime. No original product/test command or write occurred. Corrected observer reuses the unchanged original c14 read_owned_payload and digest helpers, which preserve device/inode/uid/gid/mode/size/mtime/ctime/blocks/nlink and full Git/SHA while correctly excluding access-time read effects.",
+  "correctedSourceGit": "f080fc066403baf422846a0d4ebf41d122df952f",
+  "originalHelpers": "c14ed05b318e5c8990dc85c3494d3e4dd8d23016",
+  "resultPhysical": {
+    "receipt": {
+      "dev": 2049,
+      "inode": 5331888,
+      "uid": 999,
+      "gid": 1003,
+      "mode": "0o600",
+      "mtime_ns": "1797162890217762362",
+      "ctime_ns": "1797162890217762362",
+      "allocatedBytes": 36864,
+      "bytes": 35740,
+      "git": "2cef40bef5de79710255b8ed124a8e122a3c62a0",
+      "sha256": "df37724461f2014b465674873e466b04c30d16fd2eaf19c909cc47aa1f1b15b5"
+    },
+    "log": {
+      "dev": 2049,
+      "inode": 5331851,
+      "uid": 999,
+      "gid": 1003,
+      "mode": "0o600",
+      "mtime_ns": "1797162887425620570",
+      "ctime_ns": "1797162887425620570",
+      "allocatedBytes": 4096,
+      "bytes": 574,
+      "git": "ec0d5b1bc7f888596c61dcbc0c737f484783d0cd",
+      "sha256": "1034f269ea9d87490c215294197e1cbf9fb8d3de9956824636d52bfce521492a"
+    }
+  },
+  "productBytesChanged": false,
+  "testsRepeated": false,
+  "acceptanceEffect": "None. Original two successful tests and original full records retain their identities."
+}

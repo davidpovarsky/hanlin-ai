@@ -1,0 +1,27 @@
+{
+  "schema": "ts157-materialization-root-attributed-invocation.v1",
+  "attributedBy": "agent-d14b8a6f85cc47e1a22c53d1d47477a3",
+  "source": {
+    "git": "9828eced057aed2210243bc5edc1ab2e2db17e90",
+    "bytes": 96624,
+    "sha256": "ef16e23c5d1e828ddd10e49174262508621180bc2dad29700fc25f3b6b0df9ba"
+  },
+  "job": "job_c422dedf43da",
+  "host": "host_d9371d7904a92eba",
+  "sudo": false,
+  "timeout": 300,
+  "background": true,
+  "cleanup": true,
+  "filename": "shortcuts-ts157-original-materialize-01.py",
+  "inputArgumentHashVerifiedBeforeDispatch": true,
+  "toolReturn": {
+    "ok": true,
+    "job_id": "job_c422dedf43da",
+    "status": "running",
+    "tool": "script_run",
+    "host": "host_d9371d7904a92eba",
+    "message": "Task started in background as job_c422dedf43da. It will not block. When you next need its result — or when the user asks if it finished — call notifications_check to see completed jobs, then notifications_get(job_id=\"job_c422dedf43da\") for the full output. IMPORTANT: this is event-driven, NOT a polling loop — check when the user asks or when you actually need the result, never repeatedly in a loop (each check is a full turn and there is no sleep between checks, so looping just burns turns for nothing). If you want to be pinged the moment it finishes, relaunch with notify_telegram.",
+    "poll_hint": "notifications_check"
+  },
+  "limit": "ROOT_ATTRIBUTED exact content argument and returned job; provider does not expose a separate independently measured temporary script-file hash; no stronger source-file custody claimed."
+}

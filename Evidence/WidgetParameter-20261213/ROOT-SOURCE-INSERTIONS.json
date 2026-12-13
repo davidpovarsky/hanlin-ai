@@ -1,0 +1,19 @@
+{
+  "schema": "ROOT_WIDGET_TWO_SOURCE_REVIEW_V1",
+  "twoWholeInverses": true,
+  "all1535ValuesAndOrder": true,
+  "canonicalMetadataUnchanged": true,
+  "newValueExactCore": true,
+  "sourceReceipt": "325a1439b81328f72135209593528a16e86a734f",
+  "canonical": "3358af4d0ff2b46539110482bceed05d3869a7e1",
+  "projector": "3ee32a5a6f2fea36fe310db8f439da0916ea29fa",
+  "producerTailBytes": 3175,
+  "producerTailGit": "41451ff5911f9075794acbcf06acf1ae0ac5b2f4",
+  "producerTailSHA256": "8a3c88a8169d21dd7655f25e2334f65446a61c6afb859654ea23aa9ebede1670",
+  "onlyKEYSChange": "Exact literal insertion after final Value and before final tuple close; whole previous projector is recovered, preserving all previous selection bytes.",
+  "selectionCounts": "Source peer records159→160; original actual159-key table is committed. No Python evaluation or generator execution has occurred in this Root review.",
+  "sourceOnly": true,
+  "readerCorrections": [
+    "Analysis initially excluded the suffix's preceding newline and then tried JSON.parse on mixed Python string quotes; subsequent first-tuple reader omitted later KEYS += tuples. Those analysis-only checks failed, with no product edit or source execution. Root instead verifies the complete two inverses, exact final-tuple insertion and full unchanged producer suffix; no replacement Python parser is claimed."
+  ]
+}

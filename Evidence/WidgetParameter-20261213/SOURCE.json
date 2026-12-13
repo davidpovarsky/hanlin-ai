@@ -1,0 +1,268 @@
+{
+  "schema": "widget-parameter-canonical-projector-source-receipt.v1",
+  "status": "SOURCE_ONLY_TWO_FILE_CANDIDATE_GENERATION_AND_CHECK_NOT_RUN",
+  "repository": "davidpovarsky/hanlin-ai",
+  "author": "agent-ba2fd4f17e2148db9585aa5634288be4",
+  "authorization": "Root explicitly approved exact canonical535B and projector24B insertions after reviewing plan a7a6; original projector extension requested by Core under current project authority. No grant for the separate five Swift/test postimages is inferred.",
+  "approvedPlan": {
+    "bytes": 24685,
+    "sha256": "2a4c8c58cf6931b1a2314855b5df726a4c5f88623d9855da6201f1fec3cc3900",
+    "gitBlob": "a7a6a7582f9f1b3900be72e282d792d22d0f5fc1"
+  },
+  "sourceMembers": [
+    {
+      "role": "canonical",
+      "bytes": 799860,
+      "sha256": "ce5abfd38742fe72609b961f5a190b4908ad2080b20cd836992627d2644faf27",
+      "gitBlob": "3358af4d0ff2b46539110482bceed05d3869a7e1",
+      "wholeReadbackExact": true
+    },
+    {
+      "role": "projector",
+      "bytes": 10559,
+      "sha256": "ce9286ea625ccc654396d697a847cca76adedaee2024170f583faedaa80a31c6",
+      "gitBlob": "3ee32a5a6f2fea36fe310db8f439da0916ea29fa",
+      "wholeReadbackExact": true
+    },
+    {
+      "role": "inverse",
+      "bytes": 3424,
+      "sha256": "81ad1f63e58cb9dffbdb554decd5ebf66739de751cebc9686f153d26dc997011",
+      "gitBlob": "96da12104261dbcc4c2ce9efdedba194bb4b20ed",
+      "wholeReadbackExact": true
+    },
+    {
+      "role": "patch",
+      "bytes": 1578,
+      "sha256": "e4ea7786866f6836439fcec4e723009b5494edcee3e53eae6d5a1a1bbcbc2f87",
+      "gitBlob": "4d5abf653e4abd4aad0d1483e5a096bc43d1799c",
+      "wholeReadbackExact": true
+    }
+  ],
+  "currentPathPreimageJoins": [
+    {
+      "path": "Packages/HanlinPresentationSDK/Sources/HanlinLocalization/Resources/Localizable.xcstrings",
+      "ref": "0c7e2eaef37f6e3e675a5fc0a8ae063812433885",
+      "identity": {
+        "bytes": 799325,
+        "sha256": "dbdf09e8596891e9a0c23ca92eb4505bad186c1e4ff21f3d365e0a672df83709",
+        "gitBlob": "9de4adaf7d5559f797c45a19eb2451c3cf2f5597"
+      },
+      "wholeBodyExact": true,
+      "gitLfsPointer": false
+    },
+    {
+      "path": "Scripts/SDK/generate_app_intents_resources.py",
+      "ref": "0c7e2eaef37f6e3e675a5fc0a8ae063812433885",
+      "identity": {
+        "bytes": 10535,
+        "sha256": "17cf42a29e46d506e9f40ddbf9ec33eb8ebd1681f6810fd9b623f750989fef7b",
+        "gitBlob": "1782c5ab16191537e5692bf27b64ffcffee1a6a8"
+      },
+      "wholeBodyExact": true,
+      "gitLfsPointer": false
+    }
+  ],
+  "pathModeBoundary": "Only unreferenced source blobs and evidence are authored; no tree/index/ref/mode is changed. Root must preserve the existing tracked modes when composing.",
+  "reviewedCoreKey": {
+    "identity": {
+      "bytes": 510,
+      "sha256": "4b481b1d7cad8a66b4362ec9c2f2071475411091aa22808bd85da4bba61fc5f5",
+      "gitBlob": "c4579d17094a929265662581a234584d5ddcf7e8"
+    },
+    "rawLocator": {
+      "capsule": {
+        "bytes": 120872,
+        "sha256": "c1d4e03661fd76fbc89d46c45ff90a024eda2fd96949493d2e5bd556c8a8da41",
+        "gitBlob": "9d55c0fbc3fffd1e6ee03e4fa046f4f25c744375"
+      },
+      "entry": "candidate/EXACT-REVIEWED-ONE-KEY.json"
+    },
+    "standaloneGET": "UNAVAILABLE_NOT_RETRIED",
+    "wholeEmbeddedBytesHashExact": true,
+    "value": {
+      "key": "Widget parameter",
+      "value": {
+        "extractionState": "manual",
+        "localizations": {
+          "en": {
+            "stringUnit": {
+              "state": "translated",
+              "value": "Widget parameter"
+            }
+          },
+          "he": {
+            "stringUnit": {
+              "state": "translated",
+              "value": "פרמטר לווידג׳ט"
+            }
+          },
+          "zh-Hans": {
+            "stringUnit": {
+              "state": "translated",
+              "value": "小组件参数"
+            }
+          }
+        }
+      }
+    },
+    "newTranslationAuthored": false
+  },
+  "deltas": {
+    "canonical": {
+      "before": {
+        "bytes": 799325,
+        "sha256": "dbdf09e8596891e9a0c23ca92eb4505bad186c1e4ff21f3d365e0a672df83709",
+        "gitBlob": "9de4adaf7d5559f797c45a19eb2451c3cf2f5597"
+      },
+      "after": {
+        "bytes": 799860,
+        "sha256": "ce5abfd38742fe72609b961f5a190b4908ad2080b20cd836992627d2644faf27",
+        "gitBlob": "3358af4d0ff2b46539110482bceed05d3869a7e1"
+      },
+      "insertAtUTF8": 799298,
+      "insertedBytes": 535,
+      "all1535RawOldEntriesAndOrderPreserved": true,
+      "all1535WholeValuesPreserved": true,
+      "sourceLanguageAndVersionExact": true,
+      "newCount": 1536,
+      "newEntryExactCoreValue": true
+    },
+    "projector": {
+      "before": {
+        "bytes": 10535,
+        "sha256": "17cf42a29e46d506e9f40ddbf9ec33eb8ebd1681f6810fd9b623f750989fef7b",
+        "gitBlob": "1782c5ab16191537e5692bf27b64ffcffee1a6a8"
+      },
+      "after": {
+        "bytes": 10559,
+        "sha256": "ce9286ea625ccc654396d697a847cca76adedaee2024170f583faedaa80a31c6",
+        "gitBlob": "3ee32a5a6f2fea36fe310db8f439da0916ea29fa"
+      },
+      "insertAtUTF8": 7358,
+      "insertedBytes": 24,
+      "location": "Existing final KEYS tuple after Value",
+      "old159LiteralPrefixUnchanged": true,
+      "newCount": 160,
+      "newUniqueCount": 160,
+      "functionTailExact": {
+        "bytes": 3175,
+        "sha256": "8a3c88a8169d21dd7655f25e2334f65446a61c6afb859654ea23aa9ebede1670",
+        "gitBlob": "41451ff5911f9075794acbcf06acf1ae0ac5b2f4"
+      },
+      "functionsUnchanged": [
+        "render",
+        "render_shortcuts_host",
+        "main"
+      ]
+    }
+  },
+  "mechanics": {
+    "completeInverse": {
+      "bytes": 3424,
+      "sha256": "81ad1f63e58cb9dffbdb554decd5ebf66739de751cebc9686f153d26dc997011",
+      "gitBlob": "96da12104261dbcc4c2ce9efdedba194bb4b20ed"
+    },
+    "strictPatch": {
+      "bytes": 1578,
+      "sha256": "e4ea7786866f6836439fcec4e723009b5494edcee3e53eae6d5a1a1bbcbc2f87",
+      "gitBlob": "4d5abf653e4abd4aad0d1483e5a096bc43d1799c"
+    },
+    "groups": 2,
+    "hunks": 2,
+    "unifiedAddedLines": 24,
+    "unifiedDeletedLines": 0,
+    "fullForwardAndReverseExact": true,
+    "oldPreimagesFullyFetchedAtExactPathsAndRef": true,
+    "candidateBodiesWholeReadbackExact": true
+  },
+  "futureExecutionData": {
+    "originalReadiness": {
+      "bytes": 23875,
+      "sha256": "0ff13a73df5c83fdb2e77398a58192fea33c1d372329002ca91eebaa9132c00a",
+      "gitBlob": "d7d32415a013cd950eee009cd2c0cbea097e4734"
+    },
+    "sourceInputs": [
+      {
+        "path": "Scripts/SDK/generate_app_intents_resources.py",
+        "identity": {
+          "bytes": 10559,
+          "sha256": "ce9286ea625ccc654396d697a847cca76adedaee2024170f583faedaa80a31c6",
+          "gitBlob": "3ee32a5a6f2fea36fe310db8f439da0916ea29fa"
+        }
+      },
+      {
+        "path": "Packages/HanlinPresentationSDK/Sources/HanlinLocalization/Resources/Localizable.xcstrings",
+        "identity": {
+          "bytes": 799860,
+          "sha256": "ce5abfd38742fe72609b961f5a190b4908ad2080b20cd836992627d2644faf27",
+          "gitBlob": "3358af4d0ff2b46539110482bceed05d3869a7e1"
+        }
+      },
+      {
+        "path": "AI_HLY/Downstream/SystemIntegrations/ChavrusaSystemIntegrations.swift",
+        "identity": {
+          "bytes": 5565,
+          "sha256": "814e75f97254f27e0b1d0b5f16d39e8a09a5b642dbd83b5fbbe6ff8978e995f0",
+          "gitBlob": "65456fe83ed004674507fda5387635e9cdd264d9"
+        }
+      },
+      {
+        "path": "AI_HLY/AI_HLY.swift",
+        "identity": {
+          "bytes": 2548,
+          "sha256": "322b51aeded35c63b248a8e981eb18a47d66dff4c6ddc65ff1a8519f18866365",
+          "gitBlob": "60534af2366820d04daed2da519f5817274a570d"
+        }
+      },
+      {
+        "path": "Packages/HanlinWidgetSDK/HostResources/HanlinAppIntents.xcstrings",
+        "identity": {
+          "bytes": 94270,
+          "sha256": "b06d87aa6ac2791e5d1ae6281c47a4a73f80b03156aca96cff4a352c54b2fa36",
+          "gitBlob": "fd818d66e3faa2797e1b93cf37d44aa73c2ca0d6"
+        }
+      }
+    ],
+    "fiveFileLogicalBytes": 912802,
+    "commands": [
+      [
+        "python3",
+        "-B",
+        "Scripts/SDK/generate_app_intents_resources.py"
+      ],
+      [
+        "python3",
+        "-B",
+        "Scripts/SDK/generate_app_intents_resources.py",
+        "--check"
+      ]
+    ],
+    "cwd": "Root-selected fresh exclusive source namespace with original paths; ROOT remains script.parents[2]",
+    "environment": {
+      "PYTHONUTF8": "1",
+      "PYTHONDONTWRITEBYTECODE": "1"
+    },
+    "budget": "Existing original route's prospective per-command30s,128MiB RAM,16MiB namespace/evidence budget; Root fresh admission required, no inherited grant.",
+    "requiredRealOutcome": "Original generation rc0 followed by real --check rc0; actual table160 keys with all159 old whole values/order retained, only Core key added. All3 nonoutputs physically exact; host body60534 exact despite possible normal write timestamps; original check all5 physical/content identities exact.",
+    "hostAndProviderUnchanged": true,
+    "actualGeneratedTable": null,
+    "prospectiveGeneratedTableBytes": 94805,
+    "predictedBytesNotActualOutput": true,
+    "oldActual159EvidencePreserved": true
+  },
+  "externalBoundaries": {
+    "CoreFiveSwiftAndTestPostimages": "Frozen outside this packet, Main source join remains pending as Root stated.",
+    "oldCatalogAfterimage": "Historical0dc→a00 is withdrawn and must not replace current actualfd818.",
+    "generatedTableHandAuthored": false,
+    "sourceGenerationRun": false,
+    "checkRun": false,
+    "syntaxRun": false,
+    "compilerRun": false,
+    "nativeWidgetRun": false,
+    "metadataExtraction": false,
+    "hostCalls": 0,
+    "treeOrRefChanges": 0
+  },
+  "nextAction": "Root independently reviews the exact two source candidates and complete inverse/patch, then stages/runs the unchanged original five-file producer and --check under fresh ownership/capacity. No generated-body identity is assigned before that real execution."
+}

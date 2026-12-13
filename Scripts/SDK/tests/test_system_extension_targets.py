@@ -108,17 +108,39 @@ class SystemExtensionTargetsTests(unittest.TestCase):
         index = (directory / "HanlinMiniAppSpotlightIndex.swift").read_text()
         self.assertIn("identifier == SplitAppStorageLayout.miniAppsBundleIdentifier", index)
         self.assertIn("supportsProduct(identifier: productIdentifier)", index)
+        self.assertIn("static let shared = HanlinMiniAppSystemEntrypoints()", index)
+        self.assertIn("publicationProductIdentifier = productIdentifier ?? Self.productIdentifier", index)
         reconcile = index.split("    func reconcile(", 1)[1].split("    func claimPresentation(", 1)[0]
-        self.assertLess(reconcile.index("guard Self.isAvailableForCurrentProduct else { return }"),
+        reconcile_guard = ("guard Self.supportsProduct(identifier: publicationProductIdentifier), "
+                           "!isProductTransferActive() else { return }")
+        self.assertLess(reconcile.index(reconcile_guard),
                         reconcile.index("records = HanlinMiniAppSystemCatalog.records"))
-        for name in ("reindexSpotlight()", "openSpotlightEntity(id: String)"):
+        method_guards = {
+            "reindexSpotlight()":
+                ("guard Self.supportsProduct(identifier: publicationProductIdentifier) else { "
+                 "throw HanlinMiniAppSystemEntrypointError.unavailable }"),
+            "openSpotlightEntity(id: String)":
+                ("guard Self.isAvailableForCurrentProduct else { "
+                 "throw HanlinMiniAppSystemEntrypointError.unavailable }"),
+        }
+        for name, guard in method_guards.items():
             method = index.split("    func " + name, 1)[1].split("\n    }", 1)[0]
-            self.assertIn("guard Self.isAvailableForCurrentProduct else { throw", method)
+            self.assertIn(guard, method)
+        reindex = index.split("    func reindexSpotlight()", 1)[1].split("\n    }", 1)[0]
+        replacement = reindex.index("try await replaceIndex(with: desired)")
+        self.assertLess(reindex.index(method_guards["reindexSpotlight()"]), replacement)
+        self.assertLess(reindex.index("guard !isProductTransferActive() else { "
+                                      "throw HanlinProductTransferError.busy }"), replacement)
         platform = (directory / "HanlinScriptingPlatform.swift").read_text()
         publication = platform.split("        await HanlinMiniAppSystemEntrypoints.shared.reconcile(", 1)[0]
-        self.assertTrue(publication.rstrip().endswith(
-            "if HanlinMiniAppSystemEntrypoints.isAvailableForCurrentProduct {"))
-        self.assertIn("WidgetCenter.shared.reloadTimelines", publication)
+        publication_guard = "        if HanlinMiniAppSystemEntrypoints.isAvailableForCurrentProduct {"
+        self.assertEqual(platform.count(publication_guard), 1)
+        guard_start = publication.rfind(publication_guard)
+        # Existing diagnostic statements may precede the call. The product block
+        # must still enclose that first call, without closing at its own indent.
+        self.assertTrue(guard_start >= 0 and
+                        "\n        }" not in publication[guard_start + len(publication_guard):])
+        self.assertIn("WidgetCenter.shared.reloadTimelines", publication[:guard_start])
         detail = (directory / "ScriptingPackageCenterViews.swift").read_text()
         before_camera = detail.split("HanlinMiniAppCaptureSection(package:", 1)[0]
         self.assertTrue(before_camera.rstrip().endswith(

@@ -85,7 +85,7 @@ public enum HanlinWidgetHostActionExecutor {
                     userGesturePresent: true, canPresentUI: true)
             } else {
                 // A presentation-only placeholder is not a registered handler.
-                guard entity.nativePresentation == nil else { throw HanlinWidgetActionError.undeclaredAction }
+                guard entity.nativePresentation == nil, entity.richPresentation == nil else { throw HanlinWidgetActionError.undeclaredAction }
                 // Known published legacy/compiled intents retain their original
                 // envelope. This is compatibility, not a new native Host claim.
                 delivery = nil

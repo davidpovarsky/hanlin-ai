@@ -1,0 +1,705 @@
+{
+  "schema": "hanlin-original-installer-seven-independent-materialization-return.v1",
+  "UTC": "2026-12-13T11:44:36.127695+00:00",
+  "providerJob": "job_782bf60f4e0e",
+  "stager": "9aed34f31527ca353046f92ea0a702576b077806",
+  "readonlyHelpersDonor": "c14ed05b318e5c8990dc85c3494d3e4dd8d23016",
+  "receipt": {
+    "dev": 2049,
+    "inode": 5331631,
+    "uid": 999,
+    "gid": 1003,
+    "mode": "0o600",
+    "mtime_ns": "1797161669947457494",
+    "ctime_ns": "1797161669947457494",
+    "allocatedBytes": 53248,
+    "bytes": 50129,
+    "git": "c958c3403ac17ff473c75456276a787caf0d9a1e",
+    "sha256": "53bf5182d15bcdc9abbdd080999d464e81c44c74b72cdcf714187f4a018f6430"
+  },
+  "receiptPath": "/mnt/development/projects/worktrees/hanlin-appintents-install-two-uid999-3be487f3-01/evidence/materialization.json",
+  "actualOutcome": "MATERIALIZED_EXACT7_ORIGINAL_TWO_NOT_RUN",
+  "actualTestsAccepted": false,
+  "rootIdentity": {
+    "dev": 2049,
+    "inode": 5330502,
+    "uid": 999,
+    "gid": 1003,
+    "mode": "0o2700"
+  },
+  "evidenceIdentity": {
+    "dev": 2049,
+    "inode": 5330549,
+    "uid": 999,
+    "gid": 1003,
+    "mode": "0o2700"
+  },
+  "all7SourceIdentities": {
+    "AI_HLY/AI_HLY.swift": {
+      "dev": 2049,
+      "inode": 5331131,
+      "uid": 999,
+      "gid": 1003,
+      "mode": "0o600",
+      "mtime_ns": "1797161662587272640",
+      "ctime_ns": "1797161662587272640",
+      "allocatedBytes": 4096,
+      "bytes": 2548,
+      "git": "60534af2366820d04daed2da519f5817274a570d",
+      "sha256": "322b51aeded35c63b248a8e981eb18a47d66dff4c6ddc65ff1a8519f18866365"
+    },
+    "AI_HLY/Downstream/SystemIntegrations/ChavrusaSystemIntegrations.swift": {
+      "dev": 2049,
+      "inode": 5331184,
+      "uid": 999,
+      "gid": 1003,
+      "mode": "0o600",
+      "mtime_ns": "1797161663685444561",
+      "ctime_ns": "1797161663685444561",
+      "allocatedBytes": 8192,
+      "bytes": 5565,
+      "git": "65456fe83ed004674507fda5387635e9cdd264d9",
+      "sha256": "814e75f97254f27e0b1d0b5f16d39e8a09a5b642dbd83b5fbbe6ff8978e995f0"
+    },
+    "Scripts/SDK/generate_app_intents_resources.py": {
+      "dev": 2049,
+      "inode": 5331267,
+      "uid": 999,
+      "gid": 1003,
+      "mode": "0o600",
+      "mtime_ns": "1797161664691657478",
+      "ctime_ns": "1797161664691657478",
+      "allocatedBytes": 12288,
+      "bytes": 10559,
+      "git": "3ee32a5a6f2fea36fe310db8f439da0916ea29fa",
+      "sha256": "ce9286ea625ccc654396d697a847cca76adedaee2024170f583faedaa80a31c6"
+    },
+    "Scripts/SDK/install.py": {
+      "dev": 2049,
+      "inode": 5331370,
+      "uid": 999,
+      "gid": 1003,
+      "mode": "0o600",
+      "mtime_ns": "1797161666147694455",
+      "ctime_ns": "1797161666147694455",
+      "allocatedBytes": 28672,
+      "bytes": 28245,
+      "git": "591fc538e3718f4d13a7976aee41b5e5f20c2b44",
+      "sha256": "3b9a0fb22b96842b15a41e1dfae0caf1a3d3e6a944ce725112cf574945b8e6c7"
+    },
+    "Scripts/SDK/native_artifacts.py": {
+      "dev": 2049,
+      "inode": 5331497,
+      "uid": 999,
+      "gid": 1003,
+      "mode": "0o600",
+      "mtime_ns": "1797161667181827641",
+      "ctime_ns": "1797161667181827641",
+      "allocatedBytes": 61440,
+      "bytes": 57346,
+      "git": "1452ae391816d1b35fe20818816bf3df87889cb6",
+      "sha256": "08b6e367c2deb42c460656c478af66283e375b18b9fd6d50a44a027e239c3fb2"
+    },
+    "Scripts/SDK/tests/test_app_intents_install.py": {
+      "dev": 2049,
+      "inode": 5331534,
+      "uid": 999,
+      "gid": 1003,
+      "mode": "0o600",
+      "mtime_ns": "1797161668232613064",
+      "ctime_ns": "1797161668232613064",
+      "allocatedBytes": 8192,
+      "bytes": 7715,
+      "git": "f768d453f4260ea36d813ab8ea3ff425549fc6e0",
+      "sha256": "46a602cc2dbac4bcb9a8d4fe0c265c3472f0024a518884dd8b30d60ef9c6bf8b"
+    },
+    "Scripts/SDK/tests/test_install.py": {
+      "dev": 2049,
+      "inode": 5331616,
+      "uid": 999,
+      "gid": 1003,
+      "mode": "0o600",
+      "mtime_ns": "1797161669293261003",
+      "ctime_ns": "1797161669293261003",
+      "allocatedBytes": 24576,
+      "bytes": 22628,
+      "git": "0ed534a534762aa3e216d42d69dd50b3b5f5ada6",
+      "sha256": "53a5880957da16c41ed37129aa3661c6b0cd1ddd3d12e5986e740a380f3a0cc1"
+    }
+  },
+  "all7SourcesPreserved": true,
+  "source13Membership": [
+    {
+      "path": "AI_HLY",
+      "kind": "directory",
+      "uid": 999,
+      "nlink": 3,
+      "symlink": false
+    },
+    {
+      "path": "AI_HLY/AI_HLY.swift",
+      "kind": "file",
+      "uid": 999,
+      "nlink": 1,
+      "symlink": false
+    },
+    {
+      "path": "AI_HLY/Downstream",
+      "kind": "directory",
+      "uid": 999,
+      "nlink": 3,
+      "symlink": false
+    },
+    {
+      "path": "AI_HLY/Downstream/SystemIntegrations",
+      "kind": "directory",
+      "uid": 999,
+      "nlink": 2,
+      "symlink": false
+    },
+    {
+      "path": "AI_HLY/Downstream/SystemIntegrations/ChavrusaSystemIntegrations.swift",
+      "kind": "file",
+      "uid": 999,
+      "nlink": 1,
+      "symlink": false
+    },
+    {
+      "path": "Scripts",
+      "kind": "directory",
+      "uid": 999,
+      "nlink": 3,
+      "symlink": false
+    },
+    {
+      "path": "Scripts/SDK",
+      "kind": "directory",
+      "uid": 999,
+      "nlink": 3,
+      "symlink": false
+    },
+    {
+      "path": "Scripts/SDK/generate_app_intents_resources.py",
+      "kind": "file",
+      "uid": 999,
+      "nlink": 1,
+      "symlink": false
+    },
+    {
+      "path": "Scripts/SDK/install.py",
+      "kind": "file",
+      "uid": 999,
+      "nlink": 1,
+      "symlink": false
+    },
+    {
+      "path": "Scripts/SDK/native_artifacts.py",
+      "kind": "file",
+      "uid": 999,
+      "nlink": 1,
+      "symlink": false
+    },
+    {
+      "path": "Scripts/SDK/tests",
+      "kind": "directory",
+      "uid": 999,
+      "nlink": 2,
+      "symlink": false
+    },
+    {
+      "path": "Scripts/SDK/tests/test_app_intents_install.py",
+      "kind": "file",
+      "uid": 999,
+      "nlink": 1,
+      "symlink": false
+    },
+    {
+      "path": "Scripts/SDK/tests/test_install.py",
+      "kind": "file",
+      "uid": 999,
+      "nlink": 1,
+      "symlink": false
+    }
+  ],
+  "dependenciesAfter": {
+    "controllers/run_original_install_two.py": {
+      "dev": 2049,
+      "inode": 5331122,
+      "uid": 999,
+      "gid": 1003,
+      "mode": "0o600",
+      "mtime_ns": "1797161661533407017",
+      "ctime_ns": "1797161661533407017",
+      "allocatedBytes": 28672,
+      "bytes": 27219,
+      "git": "c14ed05b318e5c8990dc85c3494d3e4dd8d23016",
+      "sha256": "9cc45290b02c7777c1194301a062390b2f836e2231963cf5072e510caf31fcb7"
+    },
+    "evidence/SOURCE-CLOSURE.json": {
+      "dev": 2049,
+      "inode": 5331112,
+      "uid": 999,
+      "gid": 1003,
+      "mode": "0o600",
+      "mtime_ns": "1797161660528357571",
+      "ctime_ns": "1797161660528357571",
+      "allocatedBytes": 12288,
+      "bytes": 11065,
+      "git": "49fbf8133e7e475d1fc452ec065e98488c5fa428",
+      "sha256": "4dc57de2d1b9a717a819e0cc713fdd002177f2cb965e92785d22c1fb2efa4e13"
+    }
+  },
+  "originalInputs": {
+    "dev": 2049,
+    "inode": 5330999,
+    "uid": 999,
+    "gid": 1003,
+    "mode": "0o600",
+    "mtime_ns": "1797161659330323055",
+    "ctime_ns": "1797161659330323055",
+    "allocatedBytes": 16384,
+    "bytes": 16244,
+    "git": "7bed7f7d64ccd8e5e39b5ea83db2815ae26a60eb",
+    "sha256": "5108e8fd34c85971ff6a2b85a2cf86b341fd1d55b3fefce3be3a1db433151b1f"
+  },
+  "nineGitPayloads": [
+    {
+      "bytes": 11065,
+      "git": "49fbf8133e7e475d1fc452ec065e98488c5fa428",
+      "sha256": "4dc57de2d1b9a717a819e0cc713fdd002177f2cb965e92785d22c1fb2efa4e13"
+    },
+    {
+      "bytes": 27219,
+      "git": "c14ed05b318e5c8990dc85c3494d3e4dd8d23016",
+      "sha256": "9cc45290b02c7777c1194301a062390b2f836e2231963cf5072e510caf31fcb7"
+    },
+    {
+      "bytes": 2548,
+      "git": "60534af2366820d04daed2da519f5817274a570d",
+      "sha256": "322b51aeded35c63b248a8e981eb18a47d66dff4c6ddc65ff1a8519f18866365"
+    },
+    {
+      "bytes": 5565,
+      "git": "65456fe83ed004674507fda5387635e9cdd264d9",
+      "sha256": "814e75f97254f27e0b1d0b5f16d39e8a09a5b642dbd83b5fbbe6ff8978e995f0"
+    },
+    {
+      "bytes": 10559,
+      "git": "3ee32a5a6f2fea36fe310db8f439da0916ea29fa",
+      "sha256": "ce9286ea625ccc654396d697a847cca76adedaee2024170f583faedaa80a31c6"
+    },
+    {
+      "bytes": 28245,
+      "git": "591fc538e3718f4d13a7976aee41b5e5f20c2b44",
+      "sha256": "3b9a0fb22b96842b15a41e1dfae0caf1a3d3e6a944ce725112cf574945b8e6c7"
+    },
+    {
+      "bytes": 57346,
+      "git": "1452ae391816d1b35fe20818816bf3df87889cb6",
+      "sha256": "08b6e367c2deb42c460656c478af66283e375b18b9fd6d50a44a027e239c3fb2"
+    },
+    {
+      "bytes": 7715,
+      "git": "f768d453f4260ea36d813ab8ea3ff425549fc6e0",
+      "sha256": "46a602cc2dbac4bcb9a8d4fe0c265c3472f0024a518884dd8b30d60ef9c6bf8b"
+    },
+    {
+      "bytes": 22628,
+      "git": "0ed534a534762aa3e216d42d69dd50b3b5f5ada6",
+      "sha256": "53a5880957da16c41ed37129aa3661c6b0cd1ddd3d12e5986e740a380f3a0cc1"
+    }
+  ],
+  "eighteenGitStreams": [
+    {
+      "git": "49fbf8133e7e475d1fc452ec065e98488c5fa428",
+      "stdout": {
+        "dev": 2049,
+        "inode": 5331077,
+        "uid": 999,
+        "gid": 1003,
+        "mode": "0o600",
+        "mtime_ns": "1797161659991841027",
+        "ctime_ns": "1797161659991841027",
+        "allocatedBytes": 16384,
+        "bytes": 15538,
+        "git": "2e5778082738caf3d108af923a305242c954d6ba",
+        "sha256": "bef37365c74d7c18a422238ffe16f1772fd0c2df64ce5b2af732ea7b45bd279c"
+      },
+      "stderr": {
+        "dev": 2049,
+        "inode": 5331110,
+        "uid": 999,
+        "gid": 1003,
+        "mode": "0o600",
+        "mtime_ns": "1797161659478797649",
+        "ctime_ns": "1797161659478797649",
+        "allocatedBytes": 0,
+        "bytes": 0,
+        "git": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    },
+    {
+      "git": "c14ed05b318e5c8990dc85c3494d3e4dd8d23016",
+      "stdout": {
+        "dev": 2049,
+        "inode": 5331114,
+        "uid": 999,
+        "gid": 1003,
+        "mode": "0o600",
+        "mtime_ns": "1797161661088933788",
+        "ctime_ns": "1797161661088933788",
+        "allocatedBytes": 40960,
+        "bytes": 37792,
+        "git": "eab78407977ced3258dfa70c31d83099580f9f20",
+        "sha256": "305cb6c6469011a10f53fe67bb0d496ad22b50657591c0970ae5be02f1a4c099"
+      },
+      "stderr": {
+        "dev": 2049,
+        "inode": 5331120,
+        "uid": 999,
+        "gid": 1003,
+        "mode": "0o600",
+        "mtime_ns": "1797161660682899457",
+        "ctime_ns": "1797161660682899457",
+        "allocatedBytes": 0,
+        "bytes": 0,
+        "git": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    },
+    {
+      "git": "60534af2366820d04daed2da519f5817274a570d",
+      "stdout": {
+        "dev": 2049,
+        "inode": 5331124,
+        "uid": 999,
+        "gid": 1003,
+        "mode": "0o600",
+        "mtime_ns": "1797161662116020629",
+        "ctime_ns": "1797161662116020629",
+        "allocatedBytes": 4096,
+        "bytes": 3803,
+        "git": "b35de98aefdbeecc4b0938f2f77070639e2f19ad",
+        "sha256": "7d54b51d65e72b75503aa9f295d06d41a7544fd0d5b90ea34a10b2ed0f4b409f"
+      },
+      "stderr": {
+        "dev": 2049,
+        "inode": 5331129,
+        "uid": 999,
+        "gid": 1003,
+        "mode": "0o600",
+        "mtime_ns": "1797161661709986299",
+        "ctime_ns": "1797161661709986299",
+        "allocatedBytes": 0,
+        "bytes": 0,
+        "git": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    },
+    {
+      "git": "65456fe83ed004674507fda5387635e9cdd264d9",
+      "stdout": {
+        "dev": 2049,
+        "inode": 5331151,
+        "uid": 999,
+        "gid": 1003,
+        "mode": "0o600",
+        "mtime_ns": "1797161663211113221",
+        "ctime_ns": "1797161663211113221",
+        "allocatedBytes": 8192,
+        "bytes": 7957,
+        "git": "55d4c6638816d56d937a5c5fdeb6b12e0f9e8d87",
+        "sha256": "05a729109e872a25df3c7cf29c6799996d2df3a6ca7d5a1e1b7fff65e729da28"
+      },
+      "stderr": {
+        "dev": 2049,
+        "inode": 5331154,
+        "uid": 999,
+        "gid": 1003,
+        "mode": "0o600",
+        "mtime_ns": "1797161662818079989",
+        "ctime_ns": "1797161662818079989",
+        "allocatedBytes": 0,
+        "bytes": 0,
+        "git": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    },
+    {
+      "git": "3ee32a5a6f2fea36fe310db8f439da0916ea29fa",
+      "stdout": {
+        "dev": 2049,
+        "inode": 5331219,
+        "uid": 999,
+        "gid": 1003,
+        "mode": "0o600",
+        "mtime_ns": "1797161664199578198",
+        "ctime_ns": "1797161664199578198",
+        "allocatedBytes": 16384,
+        "bytes": 14840,
+        "git": "b89c6113a5963ce89a1f66e546477b615cb9c6e7",
+        "sha256": "3d17972299b755745df739a9022b9b9850d51643119420551f2aab6fbe83a6d5"
+      },
+      "stderr": {
+        "dev": 2049,
+        "inode": 5331224,
+        "uid": 999,
+        "gid": 1003,
+        "mode": "0o600",
+        "mtime_ns": "1797161663846166915",
+        "ctime_ns": "1797161663846166915",
+        "allocatedBytes": 0,
+        "bytes": 0,
+        "git": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    },
+    {
+      "git": "591fc538e3718f4d13a7976aee41b5e5f20c2b44",
+      "stdout": {
+        "dev": 2049,
+        "inode": 5331309,
+        "uid": 999,
+        "gid": 1003,
+        "mode": "0o600",
+        "mtime_ns": "1797161665300289863",
+        "ctime_ns": "1797161665300289863",
+        "allocatedBytes": 40960,
+        "bytes": 39206,
+        "git": "83775c0cc2b896623874d30ca6c182f5670a5a37",
+        "sha256": "53e681586e8cd39f9c11aea47c778a8e8698cba29c9bf58e4f4cbf73e0a596a6"
+      },
+      "stderr": {
+        "dev": 2049,
+        "inode": 5331321,
+        "uid": 999,
+        "gid": 1003,
+        "mode": "0o600",
+        "mtime_ns": "1797161664881254433",
+        "ctime_ns": "1797161664881254433",
+        "allocatedBytes": 0,
+        "bytes": 0,
+        "git": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    },
+    {
+      "git": "1452ae391816d1b35fe20818816bf3df87889cb6",
+      "stdout": {
+        "dev": 2049,
+        "inode": 5331427,
+        "uid": 999,
+        "gid": 1003,
+        "mode": "0o600",
+        "mtime_ns": "1797161666746412134",
+        "ctime_ns": "1797161666746412134",
+        "allocatedBytes": 81920,
+        "bytes": 79304,
+        "git": "3f1573e302726cabe5b31166974c8cd5f3aa8fa5",
+        "sha256": "479f932486b85458a5b22df99741977927fff87ac0faf418df0ead7a94bd0183"
+      },
+      "stderr": {
+        "dev": 2049,
+        "inode": 5331440,
+        "uid": 999,
+        "gid": 1003,
+        "mode": "0o600",
+        "mtime_ns": "1797161666328376789",
+        "ctime_ns": "1797161666328376789",
+        "allocatedBytes": 0,
+        "bytes": 0,
+        "git": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    },
+    {
+      "git": "f768d453f4260ea36d813ab8ea3ff425549fc6e0",
+      "stdout": {
+        "dev": 2049,
+        "inode": 5331515,
+        "uid": 999,
+        "gid": 1003,
+        "mode": "0o600",
+        "mtime_ns": "1797161667775499145",
+        "ctime_ns": "1797161667775499145",
+        "allocatedBytes": 12288,
+        "bytes": 10921,
+        "git": "a288956aa8b5d8baf47d1db266d20954c7f5ce41",
+        "sha256": "5cc0d0460eda914d5cd7fced2f8f089877f27bc0c1d5f8d00d4b769d956e9de0"
+      },
+      "stderr": {
+        "dev": 2049,
+        "inode": 5331522,
+        "uid": 999,
+        "gid": 1003,
+        "mode": "0o600",
+        "mtime_ns": "1797161667380465744",
+        "ctime_ns": "1797161667380465744",
+        "allocatedBytes": 0,
+        "bytes": 0,
+        "git": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    },
+    {
+      "git": "0ed534a534762aa3e216d42d69dd50b3b5f5ada6",
+      "stdout": {
+        "dev": 2049,
+        "inode": 5331547,
+        "uid": 999,
+        "gid": 1003,
+        "mode": "0o600",
+        "mtime_ns": "1797161668829588269",
+        "ctime_ns": "1797161668829588269",
+        "allocatedBytes": 32768,
+        "bytes": 31468,
+        "git": "890f5114ab0cb7a5f31a15a636e26307565e1eaf",
+        "sha256": "11d604806052ee08463ac16adde214be2f4f2b172e743aee1707669582e71810"
+      },
+      "stderr": {
+        "dev": 2049,
+        "inode": 5331551,
+        "uid": 999,
+        "gid": 1003,
+        "mode": "0o600",
+        "mtime_ns": "1797161668431554615",
+        "ctime_ns": "1797161668431554615",
+        "allocatedBytes": 0,
+        "bytes": 0,
+        "git": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    }
+  ],
+  "ghAfter": {
+    "path": "/usr/bin/gh",
+    "resolved": "/usr/bin/gh",
+    "dev": 2049,
+    "inode": 60807,
+    "uid": 0,
+    "gid": 0,
+    "mode": "0o755",
+    "bytes": 41373856,
+    "mtime_ns": "1795646527000000000",
+    "ctime_ns": "1796067718746359206",
+    "sha256": "8b9e0e460b7373a42296b83d2683b12af7f2c6e0c7007d01252fc066acbf83cb"
+  },
+  "controller": {
+    "pgid": 667771,
+    "pid": 667771,
+    "ppid": 512,
+    "pythonOptimize": 0,
+    "pythonVersion": "3.12.3 (main, Nov 25 2026, 18:13:16) [GCC 13.3.0]",
+    "rssBytes": 20148224,
+    "sid": 667771,
+    "startTicks": 5100456,
+    "state": "R",
+    "subreaper": true
+  },
+  "processIdentities": [
+    {
+      "pid": 667771,
+      "startTicks": 5100456,
+      "pgid": 667771,
+      "sid": 667771
+    },
+    {
+      "pid": 667772,
+      "startTicks": 5100510,
+      "pgid": 667772,
+      "sid": 667772
+    },
+    {
+      "pid": 667778,
+      "startTicks": 5100630,
+      "pgid": 667778,
+      "sid": 667778
+    },
+    {
+      "pid": 667787,
+      "startTicks": 5100733,
+      "pgid": 667787,
+      "sid": 667787
+    },
+    {
+      "pid": 667833,
+      "startTicks": 5100844,
+      "pgid": 667833,
+      "sid": 667833
+    },
+    {
+      "pid": 667844,
+      "startTicks": 5100947,
+      "pgid": 667844,
+      "sid": 667844
+    },
+    {
+      "pid": 667886,
+      "startTicks": 5101050,
+      "pgid": 667886,
+      "sid": 667886
+    },
+    {
+      "pid": 667893,
+      "startTicks": 5101092,
+      "pgid": 667893,
+      "sid": 667886
+    },
+    {
+      "pid": 667899,
+      "startTicks": 5101195,
+      "pgid": 667899,
+      "sid": 667899
+    },
+    {
+      "pid": 667909,
+      "startTicks": 5101300,
+      "pgid": 667909,
+      "sid": 667909
+    },
+    {
+      "pid": 667957,
+      "startTicks": 5101405,
+      "pgid": 667957,
+      "sid": 667957
+    }
+  ],
+  "birthCount": 11,
+  "processGroupCount": 11,
+  "sessionCount": 10,
+  "processSamples": [
+    {
+      "UTC": "2026-12-13T11:44:35.870405+00:00",
+      "matchingKnownBirthsGroupsOrSessions": [],
+      "namespaceOrControllerMatches": [],
+      "unresolvedUID999": []
+    },
+    {
+      "UTC": "2026-12-13T11:44:36.123895+00:00",
+      "matchingKnownBirthsGroupsOrSessions": [],
+      "namespaceOrControllerMatches": [],
+      "unresolvedUID999": []
+    }
+  ],
+  "currentLock": {
+    "dev": 2049,
+    "inode": 5331052,
+    "uid": 999,
+    "gid": 1003,
+    "mode": "0o600",
+    "mtime_ns": "1797161659334785473",
+    "ctime_ns": "1797161659334785473",
+    "allocatedBytes": 0,
+    "bytes": 0,
+    "git": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  "lockFree": true,
+  "retainedAllocatedBytesBeforeThisReport": 598016,
+  "futureMaterializationRAMBytes": 0,
+  "futureMaterializationNEWBytes": 0,
+  "productCommandsExecutedByObserver": false,
+  "retainedBytesFreed": false,
+  "errors": []
+}

@@ -1,0 +1,35 @@
+{
+  "schema": "hanlin-installer-two-bound-ast-physical.v1",
+  "UTC": "2026-12-13T11:51:25.360496+00:00",
+  "soleActualStagePeer": "32b8b9544c0004a13aac5a4098f7c57ad19ad3ee",
+  "bindingOnlyThreeConstants": true,
+  "wholeASTAfterReverseExact": true,
+  "inertAfter": {
+    "path": "/mnt/development/projects/worktrees/hanlin-appintents-install-two-uid999-3be487f3-01/controllers/run_original_install_two.py",
+    "dev": 2049,
+    "inode": 5331122,
+    "uid": 999,
+    "gid": 1003,
+    "mode": "0o600",
+    "mtime_ns": "1797161661533407017",
+    "ctime_ns": "1797161661533407017",
+    "bytes": 27219,
+    "git": "c14ed05b318e5c8990dc85c3494d3e4dd8d23016",
+    "sha256": "9cc45290b02c7777c1194301a062390b2f836e2231963cf5072e510caf31fcb7"
+  },
+  "boundPhysical": {
+    "path": "/mnt/development/projects/worktrees/hanlin-appintents-install-two-uid999-3be487f3-01/controllers/run_original_install_two_bound01.py",
+    "dev": 2049,
+    "inode": 5331720,
+    "uid": 999,
+    "gid": 1003,
+    "mode": "0o600",
+    "mtime_ns": "1797162685356165876",
+    "ctime_ns": "1797162685356165876",
+    "bytes": 27260,
+    "git": "a3bdb53e6270139d29a3b508e0b7b211772bf89d",
+    "sha256": "78851c8b9f2f810e2a33d053356dd747ded1c5080bb5591ff6f8b34d19a4e642"
+  },
+  "originalTestsExecuted": false,
+  "physicalFileCreatedAbsentOnly": true
+}

@@ -1,0 +1,33 @@
+--- a/AI_HLY.xcodeproj/project.pbxproj
++++ b/AI_HLY.xcodeproj/project.pbxproj
+@@ -723,4 +723,4 @@
+ 		AC1A2FD9C72C61B8DF6EAB53 = {
+ 			"isa" = "PBXBuildFile";
+-			"productRef" = "AC1900000000000000000041";
++			"productRef" = "AC1FFA1F42462B3BE19E1A6A";
+ 		};
+@@ -2511,2 +2511,3 @@
+ 				"Downstream/SDK/HanlinConversationController.swift" ,
++				"Downstream/SDK/HanlinConversationLifetime.swift" ,
+ 				"Downstream/SDK/HanlinConversationMessageSnapshot.swift" ,
+@@ -2543,3 +2544,3 @@
+-				"Downstream/ScriptingPlatform/HanlinScriptingPlatform.swift" ,
+ 				"Downstream/ScriptingPlatform/HanlinScriptingPlatform+PackageBundles.swift" ,
+ 				"Downstream/ScriptingPlatform/HanlinScriptingPlatform+SystemOperations.swift" ,
++				"Downstream/ScriptingPlatform/HanlinScriptingPlatform.swift" ,
+@@ -3645,7 +3646,7 @@
+ 			"name" = "HanlinMiniAppsShare";
+ 			"packageProductDependencies" = (
+ 				"C10000000000000000000019",
+-				"AC1900000000000000000041",
++				"AC1FFA1F42462B3BE19E1A6A",
+ 				"AC1900000000000000000040",
+ 			);
+ 			"productName" = "HanlinMiniAppsShare";
+@@ -6170,1 +6171,6 @@
++		AC1FFA1F42462B3BE19E1A6A = {
++			isa = XCSwiftPackageProductDependency;
++			package = AC1900000000000000000001;
++			productName = HanlinMiniAppShareUI;
++		};
+ /* End XCSwiftPackageProductDependency section */

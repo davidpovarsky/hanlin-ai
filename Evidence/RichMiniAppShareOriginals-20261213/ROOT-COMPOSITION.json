@@ -1,0 +1,64 @@
+{
+  "base": {
+    "commit": "e46f792c95dd76c03a966c54d1fa1b260ccc0b1f",
+    "tree": "7a2dffaefc515be1a75c62b66ddc1f271cdc754c",
+    "soleParent": "59f98710355a5c1cb395f5f1c7cdb0c2be6e97bd",
+    "actualCommitMetadataFetched": true,
+    "liveRefFreshnessClaim": false
+  },
+  "sourcePaths": 65,
+  "modified": 35,
+  "added": 30,
+  "sourceOnlyTree": "1aaf6a7ec208d7ab982cf4d1326b04ca7462a145",
+  "leaves": 22912,
+  "dirs": 7332,
+  "baseLeaves": 22882,
+  "untouchedLeaves": 22847,
+  "inverseTree": "7a2dffaefc515be1a75c62b66ddc1f271cdc754c",
+  "finalSourceBytes": 1805650,
+  "intermediateCatalog": "93790f77fec58b55dc38edd2f2cd3624004f95c1",
+  "finalCatalog": "9de4adaf7d5559f797c45a19eb2451c3cf2f5597",
+  "peer13": {
+    "git": "1e650a92b7ab30490c1b9ed7bfc1c19e24f1c81a",
+    "verdict": {
+      "sourceCorrectionRequired": false,
+      "corrections": [],
+      "interpretation": "The exact original source reuse and targeted registration composition are coherent with the listed prior source prerequisites. This is not standalone compilation, generated graph/resource readiness, receiving adoption or execution acceptance.",
+      "counts": {
+        "paths": 13,
+        "additions": 9,
+        "modifications": 4,
+        "deletions": 0,
+        "productionPaths": 2,
+        "testPaths": 11,
+        "postimageBytes": 266392,
+        "exactDonorPostimages": 12,
+        "targetedCompositions": 1,
+        "completeGroups": 21,
+        "strictHunks": 16,
+        "addedLines": 3296,
+        "removedLines": 3,
+        "existingTestMethodsPreserved": 39,
+        "declaredMethodsAfter": 156,
+        "newDeclarations": 117,
+        "expandedCases": null,
+        "executedCases": 0,
+        "packetObjects": 20,
+        "packetBytes": 913134
+      }
+    }
+  },
+  "generation": "NOT_RUN",
+  "sourceTests": "NOT_RUN",
+  "native": "NOT_RUN",
+  "projectorPeer": {
+    "git": "6d1173530f053c6969c27b32930daf330e0469bf",
+    "verdict": "CLEAR_SOURCE_ONLY_TWO_PATH_OVERLAY_GENERATION_COMPILATION_NATIVE_NOT_RUN"
+  },
+  "Core13OwnerJoin": "msg-a8ecb8b5b95e436fae83f696f9d36133",
+  "MainPublisherAdoption": "PENDING_EXCLUDED",
+  "GeneratedOutputs": "Original baseline bytes retained; generator execution and subsequent composite audit pending",
+  "rootAgent": "agent-d14b8a6f85cc47e1a22c53d1d47477a3",
+  "conversation": "conv-3be487f363704f81bcec61339386b15f",
+  "scope": "full receiving source tree reconstruction, exact65-source overlay and complete inverse; no native acceptance"
+}

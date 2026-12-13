@@ -1,0 +1,821 @@
+{
+  "schema": "hanlin.share.original-graph-inputs.source-receipt.v1",
+  "repository": "davidpovarsky/hanlin-ai",
+  "status": "SOURCE_READY_FOR_INDEPENDENT_REVIEW_GENERATION_RESOLUTION_COMPILATION_AND_TESTS_NOT_RUN",
+  "author": "/root/presentation_sdk",
+  "authorization": {
+    "owner": "/root",
+    "scope": "Exactly five existing graph inputs; original donor hunks selected by Root. No additional source/generator rewiring, tree, commit, ref, host, compiler, test, or generation operation.",
+    "subsequentTestJoin": "Main msg0c0f8df34e214679ad918ae942d56ad6 permits a separate sixth RichDocumentCommit test composition after this packet; that test is not changed here."
+  },
+  "base": {
+    "commit": "e46f792c95dd76c03a966c54d1fa1b260ccc0b1f",
+    "tree": "7a2dffaefc515be1a75c62b66ddc1f271cdc754c",
+    "soleParent": "59f98710355a5c1cb395f5f1c7cdb0c2be6e97bd",
+    "scope": "Immutable receiving PR68 source; no current branch movement is inferred."
+  },
+  "donor": {
+    "commit": "48f747530cf03290b1a72fce9a4b0ecbbb940050",
+    "sourceMap": {
+      "gitBlob": "6409ddc06a249b6ed7276c786a3ca46a2a93dbf0",
+      "bytes": 109914,
+      "sha256": "791bd115975d9907444349cf842ca3cd99225890ad02cd3e1bc1fef5b4107373"
+    }
+  },
+  "files": [
+    {
+      "path": "Packages/HanlinAppExtensionsSDK/Package.swift",
+      "mode": "100644",
+      "before": {
+        "bytes": 3395,
+        "sha256": "f4dab0e973b57ead0d7092aa392cbda81904ffd0eed4c3a3f847bb6e30ce83c9",
+        "gitBlob": "f21ec18f4d995dff7320395fadc3fa619d71c765"
+      },
+      "after": {
+        "bytes": 4990,
+        "sha256": "d2ce9ce9ca4c7c824d4e77fa5dc21a2ec78d691f25b0133a8561f15643f348bd",
+        "gitBlob": "5d6981e20ffb710ef2610d767dc599dd75552a07"
+      },
+      "donor": {
+        "bytes": 4990,
+        "sha256": "d2ce9ce9ca4c7c824d4e77fa5dc21a2ec78d691f25b0133a8561f15643f348bd",
+        "gitBlob": "5d6981e20ffb710ef2610d767dc599dd75552a07"
+      },
+      "wholeDonorExact": true,
+      "deltaBytes": 1595,
+      "groups": [
+        {
+          "ordinal": 1,
+          "label": "original optional Share product",
+          "authority": "5d6981e20ffb710ef2610d767dc599dd75552a07",
+          "offsetUTF8": 175,
+          "oldBytes": 87,
+          "newBytes": 170,
+          "before": {
+            "bytes": 3395,
+            "sha256": "f4dab0e973b57ead0d7092aa392cbda81904ffd0eed4c3a3f847bb6e30ce83c9",
+            "gitBlob": "f21ec18f4d995dff7320395fadc3fa619d71c765"
+          },
+          "after": {
+            "bytes": 3478,
+            "sha256": "8b9ed419295983dca1fd656499f6d87130b1d4f2276257ac8684eced888a5c51",
+            "gitBlob": "79c34de7307a969947d6298de78cbf3150065502"
+          }
+        },
+        {
+          "ordinal": 2,
+          "label": "original AgentSDK package dependency",
+          "authority": "5d6981e20ffb710ef2610d767dc599dd75552a07",
+          "offsetUTF8": 786,
+          "oldBytes": 20,
+          "newBytes": 65,
+          "before": {
+            "bytes": 3478,
+            "sha256": "8b9ed419295983dca1fd656499f6d87130b1d4f2276257ac8684eced888a5c51",
+            "gitBlob": "79c34de7307a969947d6298de78cbf3150065502"
+          },
+          "after": {
+            "bytes": 3523,
+            "sha256": "1fe997c0c35e97749d636ec5aa14ad05d7b5872189e5ec5144e8213240c305dc",
+            "gitBlob": "631fc676ac0d0f298f85424ed45d2ba4c6084520"
+          }
+        },
+        {
+          "ordinal": 3,
+          "label": "original optional Share test target and SystemFixtures exclusion",
+          "authority": "5d6981e20ffb710ef2610d767dc599dd75552a07",
+          "offsetUTF8": 1017,
+          "oldBytes": 110,
+          "newBytes": 779,
+          "before": {
+            "bytes": 3523,
+            "sha256": "1fe997c0c35e97749d636ec5aa14ad05d7b5872189e5ec5144e8213240c305dc",
+            "gitBlob": "631fc676ac0d0f298f85424ed45d2ba4c6084520"
+          },
+          "after": {
+            "bytes": 4192,
+            "sha256": "080812b36c5e2bbe3e7305932fa12dbc42801f17d7265a871f9900c38c081d27",
+            "gitBlob": "3491255b4113666e5857b50c2b73c51e61d90395"
+          }
+        },
+        {
+          "ordinal": 4,
+          "label": "original optional Share target",
+          "authority": "5d6981e20ffb710ef2610d767dc599dd75552a07",
+          "offsetUTF8": 2162,
+          "oldBytes": 69,
+          "newBytes": 786,
+          "before": {
+            "bytes": 4192,
+            "sha256": "080812b36c5e2bbe3e7305932fa12dbc42801f17d7265a871f9900c38c081d27",
+            "gitBlob": "3491255b4113666e5857b50c2b73c51e61d90395"
+          },
+          "after": {
+            "bytes": 4909,
+            "sha256": "5164d5b7cf67b5699a66483a0b24efb9538cfa14a6f9b91c97524b25a317bf90",
+            "gitBlob": "060bc5e6062ec118da05a8b6f5b3ad07001d9d13"
+          }
+        },
+        {
+          "ordinal": 5,
+          "label": "original Translation schema facade dependency",
+          "authority": "5d6981e20ffb710ef2610d767dc599dd75552a07",
+          "offsetUTF8": 3994,
+          "oldBytes": 61,
+          "newBytes": 142,
+          "before": {
+            "bytes": 4909,
+            "sha256": "5164d5b7cf67b5699a66483a0b24efb9538cfa14a6f9b91c97524b25a317bf90",
+            "gitBlob": "060bc5e6062ec118da05a8b6f5b3ad07001d9d13"
+          },
+          "after": {
+            "bytes": 4990,
+            "sha256": "d2ce9ce9ca4c7c824d4e77fa5dc21a2ec78d691f25b0133a8561f15643f348bd",
+            "gitBlob": "5d6981e20ffb710ef2610d767dc599dd75552a07"
+          }
+        }
+      ],
+      "wholeForwardReverseExact": true
+    },
+    {
+      "path": "Packages/HanlinAgentSDK/Package.swift",
+      "mode": "100644",
+      "before": {
+        "bytes": 3581,
+        "sha256": "e3fd67bdf7296b35d72340557fb433aec5cb977c0f49c95048f8b2198f962b6c",
+        "gitBlob": "6d2262bd483772180516f033e8f461ab7ec690cc"
+      },
+      "after": {
+        "bytes": 3866,
+        "sha256": "cbe316fc6ebb5a8bbafdbc9933c75bf7edb30d86147214f9b72812b23dc29ca6",
+        "gitBlob": "c4d326dea298a087184c2c636ecbdc7312546171"
+      },
+      "donor": {
+        "bytes": 3867,
+        "sha256": "ac6f005d63b884d38699b1d24ad2fa3c9265e51b639aaacef2b5fcc2d547af71",
+        "gitBlob": "d3f37de44ec166d13d8cd687b92177c47f2a18d1"
+      },
+      "wholeDonorExact": false,
+      "deltaBytes": 285,
+      "groups": [
+        {
+          "ordinal": 1,
+          "label": "original schema facade product",
+          "authority": "d3f37de44ec166d13d8cd687b92177c47f2a18d1",
+          "offsetUTF8": 151,
+          "oldBytes": 16,
+          "newBytes": 103,
+          "before": {
+            "bytes": 3581,
+            "sha256": "e3fd67bdf7296b35d72340557fb433aec5cb977c0f49c95048f8b2198f962b6c",
+            "gitBlob": "6d2262bd483772180516f033e8f461ab7ec690cc"
+          },
+          "after": {
+            "bytes": 3668,
+            "sha256": "32eed34fee61edaeffa287f2d947c37070398f45c9c46435882881e28f0cc711",
+            "gitBlob": "d71b68de5d34f5960010f010d221f8aaf98a5f75"
+          }
+        },
+        {
+          "ordinal": 2,
+          "label": "original facade target over existing vendor modules",
+          "authority": "d3f37de44ec166d13d8cd687b92177c47f2a18d1",
+          "offsetUTF8": 1496,
+          "oldBytes": 132,
+          "newBytes": 230,
+          "before": {
+            "bytes": 3668,
+            "sha256": "32eed34fee61edaeffa287f2d947c37070398f45c9c46435882881e28f0cc711",
+            "gitBlob": "d71b68de5d34f5960010f010d221f8aaf98a5f75"
+          },
+          "after": {
+            "bytes": 3766,
+            "sha256": "5b77e530effd00d0c96f1b27d0c3d6abdfc63872cb197ca3561c43465fcd0f1d",
+            "gitBlob": "2999c3461e957747b73bd1b0eb97351faff1cfa9"
+          }
+        },
+        {
+          "ordinal": 3,
+          "label": "original schema facade test target",
+          "authority": "d3f37de44ec166d13d8cd687b92177c47f2a18d1",
+          "offsetUTF8": 2965,
+          "oldBytes": 94,
+          "newBytes": 194,
+          "before": {
+            "bytes": 3766,
+            "sha256": "5b77e530effd00d0c96f1b27d0c3d6abdfc63872cb197ca3561c43465fcd0f1d",
+            "gitBlob": "2999c3461e957747b73bd1b0eb97351faff1cfa9"
+          },
+          "after": {
+            "bytes": 3866,
+            "sha256": "cbe316fc6ebb5a8bbafdbc9933c75bf7edb30d86147214f9b72812b23dc29ca6",
+            "gitBlob": "c4d326dea298a087184c2c636ecbdc7312546171"
+          }
+        }
+      ],
+      "wholeForwardReverseExact": true
+    },
+    {
+      "path": "Scripts/ProductSplit/extension_inventory.py",
+      "mode": "100644",
+      "before": {
+        "bytes": 4263,
+        "sha256": "969011d17099fada7c7010528579ec8b3a256b8c7bb25fcfd609789e800068a8",
+        "gitBlob": "c9d999f03373778da87bf19f28df5ca5428f2426"
+      },
+      "after": {
+        "bytes": 4427,
+        "sha256": "020031dea84ec3e5b5f09e399807b9fc1ea594c5bc0b7053b1fcade17cf4e3b0",
+        "gitBlob": "f13116eae553fe5bca6ed98bd12dbf8b6c0588d0"
+      },
+      "donor": {
+        "bytes": 4427,
+        "sha256": "020031dea84ec3e5b5f09e399807b9fc1ea594c5bc0b7053b1fcade17cf4e3b0",
+        "gitBlob": "f13116eae553fe5bca6ed98bd12dbf8b6c0588d0"
+      },
+      "wholeDonorExact": true,
+      "deltaBytes": 164,
+      "groups": [
+        {
+          "ordinal": 1,
+          "label": "original optional MiniApps-only product field",
+          "authority": "f13116eae553fe5bca6ed98bd12dbf8b6c0588d0",
+          "offsetUTF8": 390,
+          "oldBytes": 21,
+          "newBytes": 61,
+          "before": {
+            "bytes": 4263,
+            "sha256": "969011d17099fada7c7010528579ec8b3a256b8c7bb25fcfd609789e800068a8",
+            "gitBlob": "c9d999f03373778da87bf19f28df5ca5428f2426"
+          },
+          "after": {
+            "bytes": 4303,
+            "sha256": "e2611fd81d80e73d6051b366cbee17be05d6c597b0dabf159b48916805d47d70",
+            "gitBlob": "b3585406162dedc126b4b51fdb2b430b25f46d2e"
+          }
+        },
+        {
+          "ordinal": 2,
+          "label": "original MiniApps product fallback",
+          "authority": "f13116eae553fe5bca6ed98bd12dbf8b6c0588d0",
+          "offsetUTF8": 452,
+          "oldBytes": 45,
+          "newBytes": 145,
+          "before": {
+            "bytes": 4303,
+            "sha256": "e2611fd81d80e73d6051b366cbee17be05d6c597b0dabf159b48916805d47d70",
+            "gitBlob": "b3585406162dedc126b4b51fdb2b430b25f46d2e"
+          },
+          "after": {
+            "bytes": 4403,
+            "sha256": "47f98e49456db75099b17b9c492814543f7ba73f338586f2a598825437285a7e",
+            "gitBlob": "b4a0274a742928f2a19260ce488f26726cd136fa"
+          }
+        },
+        {
+          "ordinal": 3,
+          "label": "original Share-only MiniApps product override",
+          "authority": "f13116eae553fe5bca6ed98bd12dbf8b6c0588d0",
+          "offsetUTF8": 946,
+          "oldBytes": 116,
+          "newBytes": 140,
+          "before": {
+            "bytes": 4403,
+            "sha256": "47f98e49456db75099b17b9c492814543f7ba73f338586f2a598825437285a7e",
+            "gitBlob": "b4a0274a742928f2a19260ce488f26726cd136fa"
+          },
+          "after": {
+            "bytes": 4427,
+            "sha256": "020031dea84ec3e5b5f09e399807b9fc1ea594c5bc0b7053b1fcade17cf4e3b0",
+            "gitBlob": "f13116eae553fe5bca6ed98bd12dbf8b6c0588d0"
+          }
+        }
+      ],
+      "wholeForwardReverseExact": true
+    },
+    {
+      "path": "Scripts/ProductSplit/miniapps_extensions.py",
+      "mode": "100644",
+      "before": {
+        "bytes": 8789,
+        "sha256": "c1221938e89b5a4d3ae944c2678046dcf022d24c5693c11ab5d39f2660004a9b",
+        "gitBlob": "63c48092ca2792b7a68180466115c59c52e83371"
+      },
+      "after": {
+        "bytes": 9346,
+        "sha256": "f36059adddbfed78c83153a4aec9f87bc526995591ff65883e66d48e0b341ec3",
+        "gitBlob": "09e05621651e6d3fd74e8c3fa83fa0a80836f39f"
+      },
+      "donor": {
+        "bytes": 9346,
+        "sha256": "f36059adddbfed78c83153a4aec9f87bc526995591ff65883e66d48e0b341ec3",
+        "gitBlob": "09e05621651e6d3fd74e8c3fa83fa0a80836f39f"
+      },
+      "wholeDonorExact": true,
+      "deltaBytes": 557,
+      "groups": [
+        {
+          "ordinal": 1,
+          "label": "original MiniApps package-product remap",
+          "authority": "09e05621651e6d3fd74e8c3fa83fa0a80836f39f",
+          "offsetUTF8": 2163,
+          "oldBytes": 72,
+          "newBytes": 443,
+          "before": {
+            "bytes": 8789,
+            "sha256": "c1221938e89b5a4d3ae944c2678046dcf022d24c5693c11ab5d39f2660004a9b",
+            "gitBlob": "63c48092ca2792b7a68180466115c59c52e83371"
+          },
+          "after": {
+            "bytes": 9160,
+            "sha256": "86f453cf2af485071e08b4d91cb115cc258ea6a7c76282ea7128c8d3fcef2229",
+            "gitBlob": "01d6d102a99c3c7d9bf25438d9b52053d56ef146"
+          }
+        },
+        {
+          "ordinal": 2,
+          "label": "original optional-surface product fallback",
+          "authority": "09e05621651e6d3fd74e8c3fa83fa0a80836f39f",
+          "offsetUTF8": 2653,
+          "oldBytes": 80,
+          "newBytes": 81,
+          "before": {
+            "bytes": 9160,
+            "sha256": "86f453cf2af485071e08b4d91cb115cc258ea6a7c76282ea7128c8d3fcef2229",
+            "gitBlob": "01d6d102a99c3c7d9bf25438d9b52053d56ef146"
+          },
+          "after": {
+            "bytes": 9161,
+            "sha256": "349e226aa1adb8c736a9286c10ff3e83a189d7b2dadd20aa9d3091ee24fca467",
+            "gitBlob": "3c3949c518a55c3ed7d5ca18ca125d5822f33bef"
+          }
+        },
+        {
+          "ordinal": 3,
+          "label": "original cloned-framework productRef remap",
+          "authority": "09e05621651e6d3fd74e8c3fa83fa0a80836f39f",
+          "offsetUTF8": 4627,
+          "oldBytes": 76,
+          "newBytes": 261,
+          "before": {
+            "bytes": 9161,
+            "sha256": "349e226aa1adb8c736a9286c10ff3e83a189d7b2dadd20aa9d3091ee24fca467",
+            "gitBlob": "3c3949c518a55c3ed7d5ca18ca125d5822f33bef"
+          },
+          "after": {
+            "bytes": 9346,
+            "sha256": "f36059adddbfed78c83153a4aec9f87bc526995591ff65883e66d48e0b341ec3",
+            "gitBlob": "09e05621651e6d3fd74e8c3fa83fa0a80836f39f"
+          }
+        }
+      ],
+      "wholeForwardReverseExact": true
+    },
+    {
+      "path": "Scripts/SDK/update_project.py",
+      "mode": "100644",
+      "before": {
+        "bytes": 43551,
+        "sha256": "dbb4d931f3e9609e1c35e333efe7bc765316c6f5db4a5b7b075a62b48e964d10",
+        "gitBlob": "ec469e9526d34749a0e86fd57aca8288220099f2"
+      },
+      "after": {
+        "bytes": 43612,
+        "sha256": "c526b8a168a34d6ee0ee730ff64f373f97e0659f97952d3d9be0f5502dc2d56c",
+        "gitBlob": "47db0d76467d53c62b8ba96d6d4decc3f5aeaf03"
+      },
+      "donor": {
+        "bytes": 57398,
+        "sha256": "7bdf045f2f998d7e2b4912d777c3680a556fb9bf01ad84c491e9a0d05690236b",
+        "gitBlob": "0a920bd9d3a11027db7566a9d2456c450f970cc7"
+      },
+      "wholeDonorExact": false,
+      "deltaBytes": 61,
+      "groups": [
+        {
+          "ordinal": 1,
+          "label": "original sole PRODUCTS mapping AC1FFA1F42462B3BE19E1A6A",
+          "authority": "0a920bd9d3a11027db7566a9d2456c450f970cc7",
+          "offsetUTF8": 799,
+          "oldBytes": 63,
+          "newBytes": 124,
+          "before": {
+            "bytes": 43551,
+            "sha256": "dbb4d931f3e9609e1c35e333efe7bc765316c6f5db4a5b7b075a62b48e964d10",
+            "gitBlob": "ec469e9526d34749a0e86fd57aca8288220099f2"
+          },
+          "after": {
+            "bytes": 43612,
+            "sha256": "c526b8a168a34d6ee0ee730ff64f373f97e0659f97952d3d9be0f5502dc2d56c",
+            "gitBlob": "47db0d76467d53c62b8ba96d6d4decc3f5aeaf03"
+          }
+        }
+      ],
+      "wholeForwardReverseExact": true
+    }
+  ],
+  "totals": {
+    "files": 5,
+    "oldBytes": 63579,
+    "newBytes": 66241,
+    "deltaBytes": 2662,
+    "sequentialGroups": 15,
+    "strictHunks": 10
+  },
+  "mechanical": {
+    "completeInverse": {
+      "bytes": 21132,
+      "sha256": "f22410af9184863b926dfa462fa563eb822f41971ae826b3daad06a71ae5cdaf",
+      "gitBlob": "e8d3cd567c057d73724a8086ddc19a5425ec97b2",
+      "fullReadback": true
+    },
+    "strictPatch": {
+      "bytes": 11943,
+      "sha256": "c0121e4f1d6e020291bb9c6e313c89657bc2392a2ee7d1e0d93af101a1d03789",
+      "gitBlob": "3a86e8a28424a8b834bc9998ddbd04405a0c3610",
+      "fullReadback": true
+    },
+    "strictChecks": [
+      {
+        "path": "Packages/HanlinAppExtensionsSDK/Package.swift",
+        "hunks": 2,
+        "forwardExact": true,
+        "reverseExact": true
+      },
+      {
+        "path": "Packages/HanlinAgentSDK/Package.swift",
+        "hunks": 3,
+        "forwardExact": true,
+        "reverseExact": true
+      },
+      {
+        "path": "Scripts/ProductSplit/extension_inventory.py",
+        "hunks": 2,
+        "forwardExact": true,
+        "reverseExact": true
+      },
+      {
+        "path": "Scripts/ProductSplit/miniapps_extensions.py",
+        "hunks": 2,
+        "forwardExact": true,
+        "reverseExact": true
+      },
+      {
+        "path": "Scripts/SDK/update_project.py",
+        "hunks": 1,
+        "forwardExact": true,
+        "reverseExact": true
+      }
+    ],
+    "scopedTreeChecks": [
+      {
+        "path": "",
+        "sha": "7a2dffaefc515be1a75c62b66ddc1f271cdc754c",
+        "computed": "7a2dffaefc515be1a75c62b66ddc1f271cdc754c",
+        "entries": 53
+      },
+      {
+        "path": "Packages",
+        "sha": "2d10ea8cd8cd0877b24bdb986e7cc5c56b1d5f27",
+        "computed": "2d10ea8cd8cd0877b24bdb986e7cc5c56b1d5f27",
+        "entries": 25
+      },
+      {
+        "path": "Scripts",
+        "sha": "5c0d973cd8abc6c0ce09c2f62d54e7ba9975ffee",
+        "computed": "5c0d973cd8abc6c0ce09c2f62d54e7ba9975ffee",
+        "entries": 24
+      },
+      {
+        "path": "Packages/HanlinAgentSDK",
+        "sha": "4d86a5d656e7e2fcc41be6ee766ad5aaf3fe6e57",
+        "computed": "4d86a5d656e7e2fcc41be6ee766ad5aaf3fe6e57",
+        "entries": 6
+      },
+      {
+        "path": "Packages/HanlinAppExtensionsSDK",
+        "sha": "69cdf4df85516e7de1b61fb0b79b6e45b2c7b53e",
+        "computed": "69cdf4df85516e7de1b61fb0b79b6e45b2c7b53e",
+        "entries": 3
+      },
+      {
+        "path": "Scripts/ProductSplit",
+        "sha": "369506678307e8876b9ba745c004d39c557ef014",
+        "computed": "369506678307e8876b9ba745c004d39c557ef014",
+        "entries": 66
+      },
+      {
+        "path": "Scripts/SDK",
+        "sha": "d7d762db28dbe1e0c93ac543d7d3c4be35f2301b",
+        "computed": "d7d762db28dbe1e0c93ac543d7d3c4be35f2301b",
+        "entries": 14
+      }
+    ],
+    "receivingLeaves": [
+      {
+        "path": "Packages/HanlinAgentSDK/Package.swift",
+        "mode": "100644",
+        "sha": "6d2262bd483772180516f033e8f461ab7ec690cc",
+        "size": 3581,
+        "type": "blob"
+      },
+      {
+        "path": "Packages/HanlinAppExtensionsSDK/Package.swift",
+        "mode": "100644",
+        "sha": "f21ec18f4d995dff7320395fadc3fa619d71c765",
+        "size": 3395,
+        "type": "blob"
+      },
+      {
+        "path": "Scripts/ProductSplit/extension_inventory.py",
+        "mode": "100644",
+        "sha": "c9d999f03373778da87bf19f28df5ca5428f2426",
+        "size": 4263,
+        "type": "blob"
+      },
+      {
+        "path": "Scripts/ProductSplit/miniapps_extensions.py",
+        "mode": "100644",
+        "sha": "63c48092ca2792b7a68180466115c59c52e83371",
+        "size": 8789,
+        "type": "blob"
+      },
+      {
+        "path": "Scripts/SDK/update_project.py",
+        "mode": "100644",
+        "sha": "ec469e9526d34749a0e86fd57aca8288220099f2",
+        "size": 43551,
+        "type": "blob"
+      }
+    ],
+    "treeScope": "Seven complete nonrecursive directory bodies reconstruct their exact Git SHA. These bind the five receiving paths/modes/preimages; no whole-repository or new-tree construction is claimed.",
+    "allFinalBodiesPublishedAndReadBack": true,
+    "preservation": {
+      "hanlinAgentCore": {
+        "wholeBodyExact": true,
+        "identity": {
+          "bytes": 370,
+          "sha256": "c4921bcba3f4bdbfb3653ed44a196ad1c4e7183b93085413ee9413b75a2b7676",
+          "gitBlob": "408077d4f36f16bda2b6104a0c8b7f68e4e3bf5a"
+        },
+        "directHanlinExactJSONSchemaPreserved": true,
+        "schemaFacadeNotSubstituted": true
+      },
+      "updateProject": {
+        "onlyInsertedLine": "          \"HanlinMiniAppShareUI\":\"AC1FFA1F42462B3BE19E1A6A\",\n",
+        "insertedBytes": 61,
+        "entireOriginalSourceRestoredByDeletion": true,
+        "allOriginalFunctionBytesPreserved": true,
+        "newProductIDCurrentProjectOccurrences": 0,
+        "originalProductIterationRetained": true,
+        "originalMiniAppsCallRetained": true
+      },
+      "wholeFiles": [
+        {
+          "path": "Packages/HanlinAppExtensionsSDK/Package.swift",
+          "oldBytes": 3395,
+          "newBytes": 4990,
+          "deltaBytes": 1595,
+          "donorExact": true,
+          "wholeForwardReverseExact": true
+        },
+        {
+          "path": "Packages/HanlinAgentSDK/Package.swift",
+          "oldBytes": 3581,
+          "newBytes": 3866,
+          "deltaBytes": 285,
+          "donorExact": false,
+          "wholeForwardReverseExact": true
+        },
+        {
+          "path": "Scripts/ProductSplit/extension_inventory.py",
+          "oldBytes": 4263,
+          "newBytes": 4427,
+          "deltaBytes": 164,
+          "donorExact": true,
+          "wholeForwardReverseExact": true
+        },
+        {
+          "path": "Scripts/ProductSplit/miniapps_extensions.py",
+          "oldBytes": 8789,
+          "newBytes": 9346,
+          "deltaBytes": 557,
+          "donorExact": true,
+          "wholeForwardReverseExact": true
+        },
+        {
+          "path": "Scripts/SDK/update_project.py",
+          "oldBytes": 43551,
+          "newBytes": 43612,
+          "deltaBytes": 61,
+          "donorExact": false,
+          "wholeForwardReverseExact": true
+        }
+      ],
+      "groupCount": 15,
+      "hunkCount": 10
+    }
+  },
+  "dependencyReadset": [
+    {
+      "path": "Packages/HanlinAgentSDK/Sources/HanlinSchemaValidation/HanlinSchemaValidation.swift",
+      "bytes": 1823,
+      "sha256": "78f1c889e0ba2052c66872f5739fe2620907921eddab207a5ba9cb2a66753293",
+      "gitBlob": "584bb4d763449afdfccbadb2d089fa7a56edbf19",
+      "completeBodyRead": true,
+      "scope": "Original separate Share28 added file; facade uses the already-declared JSON/HanlinExactJSONSchema vendor."
+    },
+    {
+      "path": "Packages/HanlinAppExtensionsSDK/Sources/HanlinTranslationUI/HanlinNativePresentationOutputSchemaValidation.swift",
+      "bytes": 1644,
+      "sha256": "f2169d22d36c2f1f56b6bc0b2c322a61329d543ef23208d564d7a2074891b60c",
+      "gitBlob": "36948ce0ff3658a60f494125b7d1a7869174e56a",
+      "completeBodyRead": true,
+      "scope": "Original separate Share28 added file; imports HanlinSchemaValidation and reuses the original validator."
+    },
+    {
+      "path": "HanlinMiniAppsExtensions/Share/ShareViewController.swift",
+      "bytes": 214,
+      "sha256": "3c6b6672289fce014ebfb8bec3290b4f0b418e97e0cc9d045940871708725abc",
+      "gitBlob": "19fb23d5478b976e4164f947225dfb07943ca324",
+      "completeBodyRead": true,
+      "scope": "Original separate Share28 wrapper modification; imports HanlinMiniAppShareUI and uses miniapps configuration."
+    },
+    {
+      "path": "AI_HLY.xcodeproj/project.pbxproj",
+      "bytes": 292514,
+      "sha256": "e22e20829ef59cadba47422906ea1ae23cda2e08a44f859d9cee5caca6c2c83b",
+      "gitBlob": "72382449951b894235b33df3b2c301bdce6b76ee",
+      "completeBodyRead": true,
+      "scope": "Current complete generated project read only for fixed product-ID collision and graph-source qualification; not modified or regenerated."
+    },
+    {
+      "path": "Packages/HanlinPresentationSDK/Package.swift",
+      "gitBlob": "c0e7dd3ccb68102040d047e736f75819bb253407",
+      "bytes": 6639,
+      "sha256": "0642766cf6135ed0a6f5026709bac414b085f91fd7a9a319ba5401c999956f8c",
+      "completeBodyRead": true,
+      "scope": "Current original package exports the declared Presentation dependencies; unchanged."
+    },
+    {
+      "path": "Package.swift",
+      "gitBlob": "d1ef4fa493225e50202b9cc230ecda236214d6c8",
+      "bytes": 103904,
+      "sha256": "6c19a4216e9dc38fe3aa6038dc4d29b88b84f9e2938daa1f0aec2788350e69b1",
+      "completeBodyRead": true,
+      "scope": "Current generated root package retained unchanged; future original generator output is pending."
+    }
+  ],
+  "sourceReasoning": {
+    "optionalShareProduct": "The AppExtensions target reuses original ShareExtensionUI/TranslationUI and existing Platform/Presentation products. The optional product is distinct from the unchanged AI Share target product.",
+    "schemaFacade": "Adds a facade product and target over current vendor modules. The entire current 370-byte HanlinAgentCore dependency block remains exact, preserving its direct HanlinExactJSONSchema dependency.",
+    "miniOnlyRemap": "Inventory fallback leaves all non-Share extensions on their original product. The Share override affects MiniApps clone packageProductDependencies and cloned PBXBuildFile.productRef, preserving original template products and original template-presence assertion.",
+    "projectRegistration": "The single 61-byte PRODUCTS entry feeds the existing product-registration loop and existing wire_miniapps_extensions(..., sdk_products=PRODUCTS) call. Fixed ID has zero case-insensitive occurrences in the complete current project. No additional scoped update_project hunk was found necessary by this source analysis.",
+    "unchanged": "Existing external pins, tools/platform/language modes, current signing/roles/bundles, all AgentCore source and all update_project function bodies remain unchanged. No lockfile edits."
+  },
+  "prerequisites": {
+    "separateOriginalSourceIntake": {
+      "owner": "/root and /root/miniapps_share",
+      "status": "NOT_INCLUDED",
+      "details": "The original 28-path source packet supplies optional Share sources, schema facade/caller and wrapper. This five-input packet only declares and wires their graph."
+    },
+    "shareTests": {
+      "owner": "/root/miniapps_share maps absent-only, /root integrates",
+      "status": "SEPARATE_INTAKE_PENDING",
+      "target": "HanlinMiniAppShareUITests",
+      "exclude": [
+        "SystemFixtures"
+      ],
+      "originalFiles": [
+        {
+          "path": "Packages/HanlinAppExtensionsSDK/Tests/HanlinMiniAppShareUITests/HanlinMiniAppOpenUIPresentationTests.swift",
+          "gitBlob": "780c934cac9fecb604dd5aedd5e4944203cd8e50",
+          "bytes": 42465
+        },
+        {
+          "path": "Packages/HanlinAppExtensionsSDK/Tests/HanlinMiniAppShareUITests/HanlinMiniAppOutputSchemaValidationTests.swift",
+          "gitBlob": "656ce5432231330889ca1cbf8409764884d942d9",
+          "bytes": 6850
+        },
+        {
+          "path": "Packages/HanlinAppExtensionsSDK/Tests/HanlinMiniAppShareUITests/HanlinMiniAppShareProviderTests.swift",
+          "gitBlob": "c2aa47202e730603b44382e57b895bcb990c46b1",
+          "bytes": 4202
+        },
+        {
+          "path": "Packages/HanlinAppExtensionsSDK/Tests/HanlinMiniAppShareUITests/HanlinMiniAppShareSessionTests.swift",
+          "gitBlob": "a43d68223c9d61efc60e1690dacc818885d83f54",
+          "bytes": 14720
+        }
+      ],
+      "provenance": "Original source map/context; independent complete body/absence map belongs to Share's separate task, not this packet."
+    },
+    "schemaTests": {
+      "owner": "/root/miniapps_share maps absent-only, /root integrates",
+      "target": "HanlinSchemaValidationTests",
+      "status": "SEPARATE_INTAKE_PENDING",
+      "gitBlob": "bde61912691bb184c729d19fa1ce860cd9a17299",
+      "provenance": "Exact pointer supplied by Share; full path, bytes and absence proof not independently asserted in this snapshot."
+    },
+    "fiveUIAndFormFiles": {
+      "sourceReceipt": "313da61615982ef8ef221a8104a3276a44e18c3d",
+      "independentPeer": "6229780290609200a9c9c10381232ee3ffcc110d",
+      "status": "SEPARATE_SOURCE_ONLY_NOT_INTEGRATED"
+    },
+    "localeAdditions": {
+      "sourceReceipt": "da2b1b0e96cdbd605b617967ee62434389e08939",
+      "independentPeer": "1e39f3b06ef5d23bb9bbff6755337b29249fcb80",
+      "status": "SEPARATE_SOURCE_ONLY_NOT_INTEGRATED"
+    },
+    "sixthTest": "Separately authorized original conformer/form/ACK/cancellation composition; current SwiftUI import and all six newer authoring tests must remain. Not changed here.",
+    "b41OtherThree": "The separate actual lifecycle/legacy commit's three remaining source/test leaves are not in this packet and do not supply a codec decode(_:as:limits:) overload.",
+    "mainPublisher": "Still held for Main/SQC owner integration; no clearance inferred.",
+    "generatedOutputs": "Root must use original producers after all input/source prerequisites join. Current root Package.swift, project.pbxproj, generated JS, authority/reachability outputs and locks unchanged."
+  },
+  "execution": {
+    "candidateProgramExecution": false,
+    "host": false,
+    "syntax": "NOT_RUN",
+    "generator": "NOT_RUN",
+    "generatorCheck": "NOT_RUN",
+    "packageResolution": "NOT_RUN",
+    "resourceCompilation": "NOT_RUN",
+    "compilation": "NOT_RUN",
+    "tests": "NOT_RUN",
+    "native": "NOT_RUN",
+    "treeCreated": false,
+    "commitCreated": false,
+    "refMutation": false
+  },
+  "membersExcludingThisReceipt": [
+    {
+      "role": "operative-source",
+      "path": "Packages/HanlinAppExtensionsSDK/Package.swift",
+      "mode": "100644",
+      "bytes": 4990,
+      "sha256": "d2ce9ce9ca4c7c824d4e77fa5dc21a2ec78d691f25b0133a8561f15643f348bd",
+      "gitBlob": "5d6981e20ffb710ef2610d767dc599dd75552a07",
+      "fullReadback": true
+    },
+    {
+      "role": "operative-source",
+      "path": "Packages/HanlinAgentSDK/Package.swift",
+      "mode": "100644",
+      "bytes": 3866,
+      "sha256": "cbe316fc6ebb5a8bbafdbc9933c75bf7edb30d86147214f9b72812b23dc29ca6",
+      "gitBlob": "c4d326dea298a087184c2c636ecbdc7312546171",
+      "fullReadback": true
+    },
+    {
+      "role": "operative-source",
+      "path": "Scripts/ProductSplit/extension_inventory.py",
+      "mode": "100644",
+      "bytes": 4427,
+      "sha256": "020031dea84ec3e5b5f09e399807b9fc1ea594c5bc0b7053b1fcade17cf4e3b0",
+      "gitBlob": "f13116eae553fe5bca6ed98bd12dbf8b6c0588d0",
+      "fullReadback": true
+    },
+    {
+      "role": "operative-source",
+      "path": "Scripts/ProductSplit/miniapps_extensions.py",
+      "mode": "100644",
+      "bytes": 9346,
+      "sha256": "f36059adddbfed78c83153a4aec9f87bc526995591ff65883e66d48e0b341ec3",
+      "gitBlob": "09e05621651e6d3fd74e8c3fa83fa0a80836f39f",
+      "fullReadback": true
+    },
+    {
+      "role": "operative-source",
+      "path": "Scripts/SDK/update_project.py",
+      "mode": "100644",
+      "bytes": 43612,
+      "sha256": "c526b8a168a34d6ee0ee730ff64f373f97e0659f97952d3d9be0f5502dc2d56c",
+      "gitBlob": "47db0d76467d53c62b8ba96d6d4decc3f5aeaf03",
+      "fullReadback": true
+    },
+    {
+      "role": "complete-sequential-inverse",
+      "bytes": 21132,
+      "sha256": "f22410af9184863b926dfa462fa563eb822f41971ae826b3daad06a71ae5cdaf",
+      "gitBlob": "e8d3cd567c057d73724a8086ddc19a5425ec97b2",
+      "fullReadback": true
+    },
+    {
+      "role": "strict-source-patch",
+      "bytes": 11943,
+      "sha256": "c0121e4f1d6e020291bb9c6e313c89657bc2392a2ee7d1e0d93af101a1d03789",
+      "gitBlob": "3a86e8a28424a8b834bc9998ddbd04405a0c3610",
+      "fullReadback": true
+    },
+    {
+      "role": "README",
+      "bytes": 6300,
+      "sha256": "5852987b46915e400da7ec4cf6497b6aab35a977dccad506d66cdbe14da7d37f",
+      "gitBlob": "4913f10c762e5698aedc47fbd4d635c39198d971",
+      "fullReadback": true
+    }
+  ],
+  "memberCountExcludingThisReceipt": 8,
+  "memberBytesExcludingThisReceipt": 105616,
+  "publicationBoundary": "All eight listed payloads have complete byte/Git/SHA readbacks. A later author-readback record will join this receipt and those payloads; no circular self-hash is included."
+}

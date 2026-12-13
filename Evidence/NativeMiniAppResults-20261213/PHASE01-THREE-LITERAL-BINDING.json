@@ -1,0 +1,142 @@
+{
+  "schema": "ts157-original-execution-three-actual-literal-binding.v1",
+  "author": "agent-d14b8a6f85cc47e1a22c53d1d47477a3",
+  "status": "BOUND_SOURCE_ONLY_EXECUTION_NOT_RUN",
+  "template": {
+    "git": "0a4d9aaa991ad0145490ad86fe45de938f2ca080",
+    "bytes": 30123,
+    "sha256": "3363e8c6965f17454399f89e76958bbac5118997c3985f5da57342a673df4af0"
+  },
+  "bound": {
+    "git": "996da851726568ce8b9ebb39a7753caacd6b4685",
+    "bytes": 30164,
+    "sha256": "fa642eec527ca97fc027ef6390315bdeda485fed4a240536d2d6beb1c870202f"
+  },
+  "groups": [
+    {
+      "beforeOffsetUTF8": 309,
+      "before": "ROOT_DEVICE=None",
+      "after": "ROOT_DEVICE=2049"
+    },
+    {
+      "beforeOffsetUTF8": 326,
+      "before": "ROOT_INODE=None",
+      "after": "ROOT_INODE=5272394"
+    },
+    {
+      "beforeOffsetUTF8": 342,
+      "before": "MATERIALIZATION_GIT=None",
+      "after": "MATERIALIZATION_GIT=\"5d0fef55d2274233a94814553170f805a4f2b7bd\""
+    }
+  ],
+  "wholeReverseExact": true,
+  "allOtherSourceBytesPreserved": true,
+  "actualAuthority": {
+    "materialization": "5d0fef55d2274233a94814553170f805a4f2b7bd",
+    "materializationBytes": 830858,
+    "materializationSHA256": "cf68b9923d9748ee5e027d89dd323f81a0ab61b924d0c5a811754ac150dec78a",
+    "root": {
+      "dev": 2049,
+      "gid": 1003,
+      "inode": 5272394,
+      "mode": "0o2700",
+      "uid": 999
+    },
+    "independentReturn": {
+      "dev": 2049,
+      "inode": 5317856,
+      "uid": 999,
+      "gid": 1003,
+      "mode": "0o600",
+      "mtime_ns": "1797154207124702028",
+      "ctime_ns": "1797154207124702028",
+      "allocatedBytes": 233472,
+      "bytes": 232213,
+      "git": "61d3f2da5c396e4d4b1dec2b598583bd32d091e1",
+      "sha256": "89fbfa9707f265ed47a0d58840bb9734edab18a37cb9c45df931d124fcc0ab96"
+    },
+    "returnSamples": [
+      {
+        "at": "2026-12-13T09:30:06.844671+00:00",
+        "knownIdentityHits": [],
+        "knownGroupHits": [],
+        "namespaceOrControllerMatches": [],
+        "errors": [],
+        "lockFree": true,
+        "uid999ProcessesObserved": 4
+      },
+      {
+        "at": "2026-12-13T09:30:07.097835+00:00",
+        "knownIdentityHits": [],
+        "knownGroupHits": [],
+        "namespaceOrControllerMatches": [],
+        "errors": [],
+        "lockFree": true,
+        "uid999ProcessesObserved": 4
+      }
+    ]
+  },
+  "preservedInertNamespaceFile": "controllers/run_original_ts.py",
+  "futureSeparateProviderFilename": "shortcuts-ts157-original-run-bound-01.py",
+  "originalCommandsUnchanged": [
+    {
+      "phase": "generate",
+      "cwd": "source",
+      "argv": [
+        "/usr/local/bin/node",
+        "Scripts/MiniApps/generate-scriptwidget-service-types.mjs"
+      ],
+      "allowedSourceWrites": [
+        "Scripts/MiniApps/scriptwidget/original-api.d.ts",
+        "Scripts/MiniApps/scriptwidget/native-api.json"
+      ]
+    },
+    {
+      "phase": "check",
+      "cwd": "source",
+      "argv": [
+        "/usr/local/bin/node",
+        "Scripts/MiniApps/generate-scriptwidget-service-types.mjs",
+        "--check"
+      ],
+      "allowedSourceWrites": []
+    },
+    {
+      "phase": "strict",
+      "cwd": "source",
+      "argv": [
+        "/usr/local/bin/node",
+        "--test",
+        "Scripts/MiniApps/Tests/scriptwidget-services.test.mjs"
+      ],
+      "topLevelDeclarations": 16,
+      "actualOutcomes": null,
+      "allowedSourceWrites": [],
+      "originalTempPrefixes": [
+        "scriptwidget-native-types-",
+        "scriptwidget-api-drift-",
+        "scriptwidget-action-types-",
+        "scriptwidget-action-drift-",
+        "scriptwidget-surface-drift-",
+        "scriptwidget-optional-result-drift-",
+        "scriptwidget-settings-drift-"
+      ]
+    },
+    {
+      "phase": "compiler-jsvm",
+      "cwd": "source",
+      "argv": [
+        "/usr/local/bin/node",
+        "--test",
+        "Scripts/MiniApps/test-native-presentations.mjs"
+      ],
+      "topLevelDeclarations": 9,
+      "actualOutcomes": null,
+      "allowedSourceWrites": [],
+      "tempFileCallsInWholeSource": []
+    }
+  ],
+  "requiresIndependentBoundSourceReviewAndFreshAdmission": true,
+  "noNamespaceControllerRewrite": true,
+  "noActualCompilerOrTestYet": true
+}

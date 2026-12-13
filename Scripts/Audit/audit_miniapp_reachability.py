@@ -154,12 +154,53 @@ def build() -> dict:
     ref("miniAppsBootstrap", "HanlinMiniAppsApp/HanlinMiniAppsApp.swift", "@main")
     ref("miniAppsWidgetBundle", "HanlinMiniAppsExtensions/Widgets/HanlinMiniAppsWidgets.swift", "struct HanlinMiniAppsWidgetBundle")
     ref("sharePrincipal", "ChavrusaChatShare/ShareViewController.swift", "ShareViewController: HanlinShareViewController")
-    ref("miniAppsSharePrincipal", "HanlinMiniAppsExtensions/Share/ShareViewController.swift", "ShareViewController: HanlinShareViewController")
+    ref("miniAppsSharePrincipal", "HanlinMiniAppsExtensions/Share/ShareViewController.swift", "ShareViewController: HanlinMiniAppShareViewController")
     ref("nativeRuntimeDispatch", "AI_HLY/Downstream/HostServices/Adapters/NativeScriptHostServicesAdapter.swift", "HanlinRuntimeWireProtocol.execute(")
     ref("expoRuntimeDispatch", "AI_HLY/Downstream/HostServices/Adapters/ExpoHostServicesAdapter.swift", "HanlinRuntimeWireProtocol.execute(")
     ref("nativePresentationExecutor", "Packages/HanlinPlatform/Sources/HanlinScriptExtensions/HanlinNativePresentation.swift", "public enum HanlinNativePresentationExecutor")
     ref("nativePresentationView", "Packages/HanlinAppExtensionsSDK/Sources/HanlinTranslationUI/HanlinNativePresentationView.swift", "public struct HanlinNativePresentationContentView")
     ref("nativeSnippet", "Packages/HanlinAppExtensionsSDK/Sources/HanlinTranslationUI/HanlinNativePresentationView.swift", "public struct HanlinShowMiniAppSnippetIntent")
+    ref("nativeConfirmedSnippet", "Packages/HanlinAppExtensionsSDK/Sources/HanlinTranslationUI/HanlinNativePresentationView.swift", "public struct HanlinRunMiniAppSnippetIntent")
+    ref("nativeSnippetConfirmation", "Packages/HanlinAppExtensionsSDK/Sources/HanlinTranslationUI/HanlinNativePresentationView.swift", "return try await requestConfirmation(")
+    ref("nativeResultConfirm", "Packages/HanlinPlatform/Sources/HanlinScriptExtensions/HanlinNativePresentation.swift", "public static func confirm(")
+    ref("nativeResultCancel", "Packages/HanlinPlatform/Sources/HanlinScriptExtensions/HanlinNativePresentation.swift", "public static func cancel(")
+    ref("nativeSharePrepare", "Packages/HanlinAppExtensionsSDK/Sources/HanlinTranslationUI/HanlinPrepareMiniAppShareIntent.swift", "public struct HanlinPrepareMiniAppShareIntent")
+    ref("nativeShareRequest", "Packages/HanlinPlatform/Sources/HanlinScriptExtensions/HanlinSharedMiniAppRequest.swift", "public static func prepare(")
+    ref("nativeShareIdentity", "Packages/HanlinPlatform/Sources/HanlinScriptExtensions/HanlinSharedMiniAppRequest.swift", "identity: invocation.identity, kind: .share, sessionID: command.id")
+    ref("nativeShareIngress", "Packages/HanlinPlatform/Sources/HanlinScriptExtensions/HanlinSharedMiniAppIngress.swift", "public static func fromCommittedBatch(")
+    ref("nativeShareAdapter", "Packages/HanlinAppExtensionsSDK/Sources/HanlinMiniAppShareUI/HanlinMiniAppShareViewController.swift", "open class HanlinMiniAppShareViewController: HanlinShareViewController")
+    ref("nativeShareClaim", "Packages/HanlinAppExtensionsSDK/Sources/HanlinMiniAppShareUI/HanlinMiniAppShareViewController.swift", "let receipt = try await executor.execute(shared.command)")
+    ref("nativeShareACK", "Packages/HanlinAppExtensionsSDK/Sources/HanlinMiniAppShareUI/HanlinMiniAppShareSession.swift", "revision = execution.hasOutput ? execution.revision : nil")
+    ref("nativeShareCancellation", "Packages/HanlinAppExtensionsSDK/Sources/HanlinMiniAppShareUI/HanlinMiniAppShareSession.swift", "await finishCancellation(reporting: CancellationError())")
+    ref("nativeShareReturnItems", "Packages/HanlinAppExtensionsSDK/Sources/HanlinMiniAppShareUI/HanlinMiniAppShareViewController.swift", "completeSharing(returningItems: [item])")
+    ref("nativeGetResult", "Packages/HanlinPlatform/Sources/HanlinScriptExtensions/HanlinGetInvocationResultIntent.swift", "public struct HanlinGetInvocationResultIntent")
+    ref("nativeExactReceipt", "Packages/HanlinPlatform/Sources/HanlinScriptExtensions/HanlinInvocationResultFile.swift", "guard let receipt = try store.receipt(for: invocationID)")
+    ref("nativeResultFile", "Packages/HanlinPlatform/Sources/HanlinScriptExtensions/HanlinInvocationResultFile.swift", "public enum HanlinShortcutResultFile")
+    ref("nativeSurfaceAuthoring", "docs/miniapp-sdk/SYSTEM_SURFACE_ACTIONS.md", "## Confirmed native Snippet and interactive Share")
+    ref("nativeShareRequestFile", "Packages/HanlinPlatform/Sources/HanlinScriptExtensions/HanlinSharedMiniAppRequestFile.swift", "var file = IntentFile(fileURL: url")
+    ref("nativeOpenUIDeclaration", "Packages/HanlinPlatform/Sources/HanlinScriptContracts/HanlinOpenUIPresentationMetadata.swift", "public enum HanlinNativePresentationDeclaration")
+    ref("nativeOpenUIProgram", "Packages/HanlinPlatform/Sources/HanlinScriptContracts/HanlinOpenUIPresentationMetadata.swift", "public static func validatedProgram(")
+    ref("nativeOpenUIShareOnly", "Packages/HanlinPlatform/Sources/HanlinScriptExtensions/HanlinRichPresentation.swift", "guard allowedKinds == [.share]")
+    ref("nativeOpenUIPublication", "AI_HLY/Downstream/ScriptingPlatform/HanlinScriptingPlatform.swift", "func publishRichPresentation(_ entrypointID: String)")
+    ref("nativeOpenUIPrepare", "Packages/HanlinPlatform/Sources/HanlinScriptExtensions/HanlinNativePresentation.swift", "public static func prepareRich(")
+    ref("nativeOpenUIStage", "Packages/HanlinPlatform/Sources/HanlinScriptExtensions/HanlinNativePresentation.swift", "public static func stageRich(")
+    ref("nativeOpenUIValidate", "Packages/HanlinPlatform/Sources/HanlinScriptExtensions/HanlinNativePresentation.swift", "private static func currentRichState(")
+    ref("nativeOpenUICatalog", "Packages/HanlinAppExtensionsSDK/Sources/HanlinMiniAppShareUI/HanlinMiniAppOpenUIPresentation.swift", "let original = try OpenUICatalogs.host(appID: appID)")
+    ref("nativeOpenUIProfile", "Packages/HanlinAppExtensionsSDK/Sources/HanlinMiniAppShareUI/HanlinMiniAppOpenUIPresentation.swift", "let resolved = try ProfileResolver.resolve(")
+    ref("nativeOpenUIRenderTarget", "Packages/HanlinAppExtensionsSDK/Sources/HanlinMiniAppShareUI/HanlinMiniAppOpenUIPresentation.swift", "guard resolved.renderTargets.contains(.swiftui)")
+    ref("nativeOpenUIRenderer", "Packages/HanlinAppExtensionsSDK/Sources/HanlinMiniAppShareUI/HanlinMiniAppOpenUIPresentation.swift", "OpenUIBlock(")
+    ref("nativeOpenUIDurableDraft", "Packages/HanlinAppExtensionsSDK/Sources/HanlinMiniAppShareUI/HanlinMiniAppOpenUIPresentation.swift", "prepared = try HanlinNativePresentationExecutor.stageRich(prepared, values: values, store: store)")
+    ref("nativeOpenUIInputACK", "Packages/HanlinAppExtensionsSDK/Sources/HanlinMiniAppShareUI/HanlinMiniAppOpenUIPresentation.swift", "try await inputScope.commitPendingChanges(for: [part], validatingFormRules: true)")
+    ref("nativeOpenUIFormRules", "Scripts/OpenUI/native-runtime.mjs", "validateFormRules(formName) {")
+    ref("nativeOpenUIFormACK", "Scripts/OpenUI/bridge.jsx", "formsValid = native.validateFormRules()")
+    ref("nativeOpenUIFormCommit", "Packages/HanlinPresentationSDK/Sources/HanlinRichUI/OpenUIBlock.swift", "throw OpenUICommitError.formValidationFailed")
+    ref("nativeOpenUIResultKey", "Packages/HanlinAppExtensionsSDK/Sources/HanlinMiniAppShareUI/HanlinMiniAppOpenUIValues.swift", "$0.key.utf8.elementsEqual(resultStateKey.utf8)")
+    ref("nativeOpenUIFinalConfirmation", "Packages/HanlinAppExtensionsSDK/Sources/HanlinMiniAppShareUI/HanlinMiniAppShareSession.swift", "let values = try await richPresentation.acknowledgedValues(endingInput: endingInput)")
+    ref("nativeOpenUIActionPolicy", "Packages/HanlinAppExtensionsSDK/Sources/HanlinMiniAppShareUI/HanlinMiniAppOpenUIPresentation.swift", "func rejectHostAction(")
+    ref("nativeOpenUIRetirement", "Packages/HanlinAppExtensionsSDK/Sources/HanlinMiniAppShareUI/HanlinMiniAppOpenUIPresentation.swift", "func retireMount()")
+    ref("nativeOutputSchemaAuthority", "Packages/HanlinPlatform/Sources/HanlinScriptExtensions/HanlinRichPresentation.swift", "enum HanlinNativePresentationSchemaBinding")
+    ref("nativeOutputSchemaBeforeTerminal", "Packages/HanlinPlatform/Sources/HanlinScriptExtensions/HanlinNativePresentation.swift", "guard let validateOutput else { throw HanlinNativePresentationError.outputSchemaUnavailable }")
+    ref("nativeOutputSchemaValidation", "Packages/HanlinAppExtensionsSDK/Sources/HanlinTranslationUI/HanlinNativePresentationOutputSchemaValidation.swift", "public static func validate(_ schema: HanlinJSONSchemaDocument, _ output: HanlinValue) throws")
     ref("nativeTranslation", "Packages/HanlinAppExtensionsSDK/Sources/HanlinTranslationUI/TranslationProviderNativePresentationView.swift", "session.context.finish(translation:")
     ref("originalControlWidgets", "Packages/HanlinWidgetSDK/Sources/HanlinScriptingWidgets/ScriptWidgetControls/Original/ScriptWidgetControlWidget.swift", "public struct ScriptWidgetButtonControlWidget: ControlWidget")
     ref("originalToggleWidget", "Packages/HanlinWidgetSDK/Sources/HanlinScriptingWidgets/ScriptWidgetControls/Original/ScriptWidgetControlWidget.swift", "public struct ScriptWidgetControlWidget: ControlWidget")
@@ -292,8 +333,67 @@ def build() -> dict:
             "refs": ["widgetBundle", "miniAppsWidgetBundle", "widgetCallback", "originalExpoWidget", "originalExpoModule", "originalExpoRegistry", "expoTimelineByName", "expoTimelineGeneric", "expoGenericConfiguration"],
             "sourceSupport": "Original engine widget rendering and actions exist, including the original Expo Widgets module, registration picker, timeline and configuration integration. This is separate from a canonical Host-runtime bridge."},
         "nativePresentations": {"engines": ["expo-widgets", "scriptwidget"],
-            "refs": ["nativePresentationExecutor", "nativePresentationView", "nativeSnippet", "nativeTranslation"],
-            "sourceSupport": "Declared native snippet/translation programs execute through original widget engines with invocation-owned state and actual native controls. Translation expansion/text replacement uses the native provider context; it is not a React Native or NativeScript VM inside the extension."},
+            "refs": ["nativePresentationExecutor", "nativePresentationView", "nativeSnippet", "nativeConfirmedSnippet",
+                     "nativeSnippetConfirmation", "nativeResultConfirm", "nativeResultCancel", "nativeSharePrepare",
+                     "nativeShareRequest", "nativeShareIdentity", "nativeShareIngress", "nativeShareAdapter",
+                     "nativeShareClaim", "nativeShareACK", "nativeShareCancellation", "nativeShareReturnItems",
+                     "miniAppsSharePrincipal", "nativeGetResult", "nativeExactReceipt", "nativeResultFile",
+                     "nativeSurfaceAuthoring", "nativeTranslation", "nativeOpenUIDeclaration",
+                     "nativeOpenUIPublication", "nativeShareRequestFile"],
+            "sourceSupport": "Declared native snippet/translation programs execute through original widget engines with invocation-owned state and actual native controls. Translation expansion/text replacement uses the native provider context; it is not a React Native or NativeScript VM inside the extension.",
+            "resultRoutes": {
+                "legacyShow": {
+                    "action": "Show MiniApp Snippet", "intentRef": "nativeSnippet",
+                    "refs": ["nativeSnippet"],
+                    "resultBoundary": "Returns the original session UUID immediately. It is neither a completed result nor a Share invocation receipt.",
+                    "foregroundPolicy": "Existing background native Snippet declaration; actual OS delivery is a separate gate."},
+                "confirmedSnippet": {
+                    "action": "Run MiniApp Snippet", "intentRef": "nativeConfirmedSnippet",
+                    "refs": ["nativeConfirmedSnippet", "nativeSnippetConfirmation", "nativeResultConfirm",
+                             "nativeResultCancel", "nativeResultFile"],
+                    "resultBoundary": "The system confirmation returns the displayed revision; the original executor seals that exact session and returns its explicit output as IntentFile. String output is UTF-8 text; other supported JSON values use the original codec. No queue receipt is fabricated from a Snippet session UUID.",
+                    "foregroundPolicy": "Declared background App Intent with a native Snippet. Unsupported full-app work requires an explicit foreground action."},
+                "interactiveShare": {
+                    "action": "Prepare MiniApp Share", "intentRef": "nativeSharePrepare",
+                    "refs": ["nativeSharePrepare", "nativeShareRequest", "nativeShareIdentity", "nativeShareIngress",
+                             "miniAppsSharePrincipal", "nativeShareAdapter", "nativeShareClaim", "nativeShareACK",
+                             "nativeShareCancellation", "nativeResultConfirm", "nativeResultCancel",
+                             "nativeShareReturnItems", "nativeGetResult", "nativeResultFile", "nativeShareRequestFile"],
+                    "resultBoundary": "Prepare validates the installed presentation and returns a marked file-backed request from the original verified artifact store without enqueueing. The exact committed Share Inbox batch admits one request; sessionID equals command.id. The original executor claims the command, runs the local presentation and commits the real terminal receipt before returning extension items. A confirmation that durably completed first remains completed during cancellation. Get MiniApp Result reads the same command.id; direct system Share propagation to the next Shortcut is not established by source wiring.",
+                    "foregroundPolicy": "The optional MiniApps Share extension uses the existing local renderer, with no silent app-open fallback. Ordinary Share Inbox handling remains available.",
+                    "contentVariants": {
+                        "widget": {
+                            "contentType": "widget", "allowedKinds": ["share"],
+                            "refs": ["nativePresentationExecutor", "nativePresentationView", "nativeShareACK"],
+                            "admission": "The original installed widget descriptor and Expo Widgets/ScriptWidget engine contract remain unchanged.",
+                            "stateAndResult": "Existing native controls update the invocation-owned persisted state; explicit output and its acknowledged revision feed the same confirmation and receipt path.",
+                            "limitations": "Only the original widget renderer's supported native components are available; this adds no full app or OpenUI support to Snippet."},
+                        "openUI": {
+                            "contentType": "openUI", "allowedKinds": ["share"],
+                            "metadata": ["contentType", "sourcePath", "profileID", "profileVersion", "resultStateKey"],
+                            "refs": ["nativeOpenUIDeclaration", "nativeOpenUIProgram", "nativeOpenUIPublication",
+                                     "nativeOpenUIShareOnly", "nativeOpenUICatalog", "nativeOpenUIProfile",
+                                     "nativeOpenUIRenderTarget", "nativeOpenUIRenderer", "nativeOpenUIPrepare",
+                                     "nativeOpenUIStage", "nativeOpenUIValidate", "nativeOpenUIDurableDraft",
+                                     "nativeOpenUIInputACK", "nativeOpenUIFormRules", "nativeOpenUIFormACK",
+                                     "nativeOpenUIFormCommit",
+                                     "nativeOpenUIResultKey", "nativeOpenUIFinalConfirmation",
+                                     "nativeOpenUIActionPolicy", "nativeOpenUIRetirement", "nativeOutputSchemaAuthority",
+                                     "nativeOutputSchemaBeforeTerminal", "nativeOutputSchemaValidation"],
+                            "admission": "Explicit contentType openUI names a bounded original UTF-8 program, pinned profile ID/version and exact raw resultStateKey in the same installed action namespace. Original OpenUICatalogs and ProfileResolver must admit the pinned profile with the host's filtered capabilities and a swiftui render target. HanlinRichUI.OpenUIBlock owns rendering; no second catalog, renderer or widget-engine identity is introduced.",
+                            "input": "Only a new original session seeds $input from request.parameters and $inputText from request.inputText. Resume restores accepted edits. Plain JSON conversion uses the original canonical limits and JavaScript binary64 boundary; unsupported native values or distinct UTF-8 keys that collide in the destination dictionary fail closed.",
+                            "stateAndResult": "The original throwing validateState callback stages accepted drafts through stageRich CAS before renderer acknowledgement and updates the prepared revision. Original input commit ACK, current mount/renderer and live session/artifact/profile checks precede explicit Done. Done selects only resultStateKey by exact UTF-8 bytes: missing output is unavailable, while an explicitly present null is a value. It stages the final values and uses the same original confirm/receipt coordinator. Rejected validation preserves the accepted draft; cancellation retires the mount and obsolete callbacks cannot revive it.",
+                            "formRules": "Share Done opts into the original native interpreter's Form validation after the forced input ACK, with the same generation, edit sequence and acknowledged state. It validates every named Form using the original lang-core rules and native field/default semantics: required, min/max, minLength/maxLength, email, url, numeric and pattern. Invalid fields remain editable and retryable; the ACK may already have persisted that draft, but failed rules prevent Done confirmation. No submit action, tool or mutation is invoked. Standalone fields retain their original edit semantics; other ACK-only commit callers are unchanged and an opted-in unsupported renderer cannot authorize Done.",
+                            "outputSchema": "The exact declared action authority binds its outputSchema. The existing bounded offline HanlinSchemaValidation adapter validates the selected output before the original terminal write. Missing validator, unsupported schema and rejected output fail closed; a genuinely undeclared legacy action may retain no schema. This is separate from OpenUI Form submission rules.",
+                            "actions": "Original local Set/Reset remain local. ToAssistant (including default buttons), tools, URLs and other host actions are rejected by this Share adapter; no implicit AI, query/mutation or foreground route is granted.",
+                            "limitations": "Source wiring only. OpenUI is not admitted to Snippet, widgets, Live Activities, keyboard or translation by this variant. Form submission rules apply to the named Forms supported by the original native interpreter; no atomic whole action-plan promise is made. Actual mounted input, process/package boundaries, Share return propagation, next Shortcut action and physical acceptance require separate executed evidence."}
+                    }},
+                "exactResultLookup": {
+                    "action": "Get MiniApp Result", "intentRef": "nativeGetResult",
+                    "refs": ["nativeGetResult", "nativeExactReceipt", "nativeResultFile", "extensionReceipts"],
+                    "resultBoundary": "Reads only the requested original invocation receipt in the current host namespace. Successful text, JSON or native data returns through the shared IntentFile conversion. Pending/cancelled/failed/expired/missing outcomes are not successful empty results. It neither selects the latest request nor reruns an action.",
+                    "foregroundPolicy": "Declared background read-only App Intent; it does not admit, resume or execute a foreground package."}
+            }},
         "liveActivities": {"engines": ["expo-widgets", "scriptwidget"],
             "refs": ["scriptWidgetLiveActivity", "scriptWidgetActivityRenderer", "originalExpoActivity", "originalExpoModule", "widgetBundle", "miniAppsWidgetBundle"],
             "sourceSupport": "Original Expo ActivityKit and original ScriptWidget component/region rendering have native lifecycle integration. Local controls refresh declared activity state with current installation/generation checks."},
@@ -313,6 +413,12 @@ def build() -> dict:
     for route in [*original_surfaces.values(), *local_presentations.values()]:
         route.update({"status": "source-wired", "canonicalHostRuntimePassthroughEstablished": False,
                       "realSurfaceE2E": False, "onDeviceProof": None})
+        for result_route in route.get("resultRoutes", {}).values():
+            result_route.update({"status": "source-wired", "canonicalHostRuntimePassthroughEstablished": False,
+                                 "realSurfaceE2E": False, "onDeviceProof": None})
+            for variant in result_route.get("contentVariants", {}).values():
+                variant.update({"status": "source-wired", "canonicalHostRuntimePassthroughEstablished": False,
+                                "realSurfaceE2E": False, "onDeviceProof": None})
     rows = []
     for surface, route in paths.items():
         for engine in ENGINES:
@@ -404,6 +510,30 @@ def markdown(value: dict) -> str:
             ref = value["sourceRefs"][key]
             links.append(f"[{key}](../../{ref['file']}#L{ref['line']})")
         lines += [f"- **{surface}** ({', '.join(route['engines'])}): {route['sourceSupport']} Source support only; no canonical Host-runtime passthrough or executed E2E pass is inferred. Sources: " + ", ".join(links) + "."]
+        if route.get("resultRoutes"):
+            lines += ["", "| Native action | Result and identity in source | Foreground policy | Sources |",
+                      "|---|---|---|---|"]
+            for result_route in route["resultRoutes"].values():
+                result_links = []
+                for key in result_route["refs"]:
+                    ref = value["sourceRefs"][key]
+                    result_links.append(f"[{key}](../../{ref['file']}#L{ref['line']})")
+                lines.append("| " + " | ".join([result_route["action"], result_route["resultBoundary"],
+                    result_route["foregroundPolicy"], ", ".join(result_links)]) + " |")
+            lines += ["", "These result routes are source-wired. Their realSurfaceE2E remains false; actual system Snippet confirmation, Share return propagation, next-action consumption and physical acceptance require separate executed evidence.", ""]
+            for result_route in route["resultRoutes"].values():
+                for name, variant in result_route.get("contentVariants", {}).items():
+                    variant_links = []
+                    for key in variant["refs"]:
+                        ref = value["sourceRefs"][key]
+                        variant_links.append(f"[{key}](../../{ref['file']}#L{ref['line']})")
+                    lines += [f"### {result_route['action']}: {name}", "",
+                              "Allowed local surface kinds: " + ", ".join(variant["allowedKinds"]) + ". Source wiring only; realSurfaceE2E is false.", ""]
+                    for key in ["admission", "input", "stateAndResult", "formRules", "outputSchema", "actions", "limitations"]:
+                        if key in variant:
+                            lines += [variant[key], ""]
+                    lines += ["Sources: " + ", ".join(variant_links) + ".", ""]
+
     lines += ["", "## Local keyboard and rich-notification presentations", ""]
     for surface, route in value["localPresentationSurfaces"].items():
         links = []
