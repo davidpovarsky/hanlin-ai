@@ -1,0 +1,134 @@
+{
+  "schema": "H_H10_H14_H12_FULL_COMPOSITION_PEER_AUTHOR_RECEPTION_V1",
+  "status": "CLOSED_SOURCE_CLEAR_COMPOSITION_ONLY_NO_CORRECTION_NOT_RUN",
+  "author": "/root/hanlin_release",
+  "reviewer": "/root/miniapps_release",
+  "coordinator": "/root",
+  "repository": "davidpovarsky/hanlin-ai",
+  "receivedAtUTC": "2026-12-13T17:19:34.189Z",
+  "candidate": {
+    "bytes": 1048003,
+    "sha256": "5b0743f9f9641df81b142b5a2bca8820457c96e2c6ea215b0e5dbad232ee9c68",
+    "gitBlob": "8f1884e425af5eef7636b5a715b58db29989d046"
+  },
+  "peer": {
+    "bytes": 129918,
+    "sha256": "47cfb86e5b6263bdfb9a053db4022a0fcdba4b0ec8837e3fb6d756110e479990",
+    "gitBlob": "bc923bd9f4d7165f1039d9024ab415981436886d"
+  },
+  "authenticated": {
+    "records": 16,
+    "aggregateBytes": 113838,
+    "allPinsExact": true,
+    "inputRecords": 82,
+    "inputAggregateBytes": 930047,
+    "allInputPinsMatchFrozenCandidate": true,
+    "completeHandoffFindingsMechanicalTreeSourceInteractionsAndComponentReceptionConsumed": true
+  },
+  "frozenEquality": [
+    {
+      "reviewed": "reviewed/FULL.patch",
+      "original": "candidate/FULL.patch",
+      "pin": {
+        "bytes": 11396,
+        "sha256": "2d5038ae0e77c828c8ce9d19b8eaba5a756142c27b0063b6ff29b5dbfcb5950b",
+        "gitBlob": "f9c7298a641cf18977c51052707e09c5fccaefdf"
+      },
+      "exact": true
+    },
+    {
+      "reviewed": "reviewed/PLAN.json",
+      "original": "candidate/PLAN.json",
+      "pin": {
+        "bytes": 4199,
+        "sha256": "b0e2961e7c7f1b8135b1e2ad64730a6c6d8c79ca4ca669bb261bea48ee6779f1",
+        "gitBlob": "f18ddf119d3eb5ee7b0136fbd18ceeb45cb0d1ba"
+      },
+      "exact": true
+    },
+    {
+      "reviewed": "reviewed/FIXTURE-PLAN.json",
+      "original": "candidate/FIXTURE-PLAN.json",
+      "pin": {
+        "bytes": 4156,
+        "sha256": "17d13dacb3a3a380146f4e25f53adbe2abf19c45bd5f9d37fb684892e0efa66a",
+        "gitBlob": "14daf3408abec21bddcefbf50debda1f7bfccbb5"
+      },
+      "exact": true
+    },
+    {
+      "reviewed": "reviewed/FILE-MANIFEST.json",
+      "original": "candidate/FILE-MANIFEST.json",
+      "pin": {
+        "bytes": 1552,
+        "sha256": "4861df7d7e014c6951158ef8aa046d55365cfea75088f5cd2426e1936f57c453",
+        "gitBlob": "746254e94d227b95f0e87657a8e14cff20065f37"
+      },
+      "exact": true
+    }
+  ],
+  "actualOriginalProviderRestoration": {
+    "leaves": [
+      [
+        "structuredContent",
+        "content"
+      ],
+      [
+        "structuredContent",
+        "structuredContent",
+        "content"
+      ]
+    ],
+    "pin": {
+      "bytes": 2423619,
+      "sha256": "80704682b0b2f7c93cad2c3a85d6292513da322b0e1f88a88c8ec8a93879a1af",
+      "gitBlob": "abc0b3eb5f17a9598cdcac9f2c7738af414f875d"
+    },
+    "exact": true,
+    "completeHeldCandidateUsed": true,
+    "secondInputRead": false
+  },
+  "acceptedVerdict": "SOURCE_CLEAR_COMPOSITION_ONLY",
+  "sourceCorrectionRequested": false,
+  "acceptedScope": {
+    "currentParent": "c24df5c267ed3a6df66066dea500d53fd86b029f",
+    "computedTree": "dee6dc2a93509d727b2b3d0208ee8cc67e8c7626",
+    "files": 2,
+    "productionReplacementSpans": 6,
+    "preservedSourceSpans": 7,
+    "originalFixtureMethods": 9,
+    "verbatimFixtureInsertions": 3,
+    "insertOrder": [
+      "H10",
+      "H14",
+      "H12"
+    ],
+    "newFixtureMethods": 4,
+    "declaredInvocations": 7,
+    "internalRows": 22,
+    "completeTreeHashes": 14,
+    "wholeTreeInverses": 7,
+    "actualMetadataProviders": 9,
+    "originalComponentPeerRecords": 39
+  },
+  "localProofHistory": "M's local original-index syntax and root-inverse direction checker corrections are retained as data-check history. No source, fixture or candidate correction was requested or made.",
+  "limits": [
+    "The independent review covers only new assembly, interactions and current-parent preservation. Original component semantic verdicts are reused, not reopened.",
+    "All four new methods, seven source-declared invocations and22 internal rows remain AUTHORED_NOT_RUN. No simultaneous zero-temperature, zero-topP and explicit-port scenario is authored or claimed.",
+    "No current executable runner, current generated-manifest adoption, universal model support, provider acceptance or later Main adoption is established.",
+    "The standalone H10, H14 and H12 packets and every excluded Builder proposal remain unchanged.",
+    "No source branch, publication request sequence, current owner adoption or runtime/native permission follows from this receipt."
+  ],
+  "counts": {
+    "immutablePeerReads": 1,
+    "newOriginalSourceGETs": 0,
+    "newMetadataGETs": 0,
+    "repeatedComponentSemanticReviews": 0,
+    "sourceCallsEntered": 0,
+    "sourceWrites": 0,
+    "branchChecks": 0,
+    "compiler": 0,
+    "tests": 0,
+    "native": 0
+  }
+}

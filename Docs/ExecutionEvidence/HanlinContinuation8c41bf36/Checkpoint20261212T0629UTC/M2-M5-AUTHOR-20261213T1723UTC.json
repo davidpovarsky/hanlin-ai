@@ -1,0 +1,66 @@
+{
+  "schema": "M_M2_M5_COMPOSITION_ROOT_PEER_AUTHOR_RECEPTION_V1",
+  "status": "COMPLETE_SOURCE_COMPOSITION_VERDICT_ACCEPTED_NO_CORRECTION",
+  "atUTC": "2026-12-13T17:16:39.791Z",
+  "repository": "davidpovarsky/hanlin-ai",
+  "candidate": {
+    "bytes": 280635,
+    "sha256": "8b5fa27e0148fd8c6b352cc997afa8dd54d4c7eb3274b886dd42c3bd964c0b44",
+    "gitBlob": "0cb1677090e15afb766e866f95493b2bc81c8f89"
+  },
+  "peer": {
+    "bytes": 4745,
+    "sha256": "72ef321022cff605ef1b05037c89a1efd837587e7e8ed35c28f2fcd621e1001c",
+    "gitBlob": "f44f656f7f066bd7c7b719a18797c3a23e35423c"
+  },
+  "provider": {
+    "bytes": 11023,
+    "sha256": "0465db15a020a46333ef6af3f8c74d21f124515f755db5900578b46fdf4240f7",
+    "gitBlob": "96a5f8af1c019f45614a8fb86f1236a6afa59641"
+  },
+  "enteredAtUTC": "2026-12-13T17:16:17.333Z",
+  "returnedAtUTC": "2026-12-13T17:16:17.794Z",
+  "allCompletePeerBytesConsumed": true,
+  "before": {
+    "bytes": 36963,
+    "sha256": "03c6f8009ef717263b08fa499cc245c6f8aa1bccef21e266e7219620827d3e5f",
+    "gitBlob": "24b87eb9761bd8aed65007d999834c9b79dcc33d"
+  },
+  "after": {
+    "bytes": 36992,
+    "sha256": "8f19a7b3ccbb620162c1ca95ef8bde72b479ecc3757a57c04147404f1cd7e01f",
+    "gitBlob": "f4ae022cc4e571e8fc1fa8c7cbdd2cc08e038944"
+  },
+  "patch": {
+    "bytes": 2084,
+    "sha256": "13b1e5bd35cc38e589db87e02a6193e49ae522f2ec83b13f226d2cadc83f940f",
+    "gitBlob": "63a844d081e37e9144e6f33431a2256c2995af53"
+  },
+  "parent": "54e6908d845cc76d7802020319c5b4cfb4608ff1",
+  "computedTree": "c6c09b1aa2ad1507333fdb197e048bd1cf9fdfcf",
+  "acceptedVerdict": "SOURCE_COMPOSITION_CLEAR_NO_COMPONENT_SEMANTIC_REVIEW_OR_TEST_REPLAY",
+  "acceptedInteractions": [
+    "The Copy accessibility modifier remains on its original draft-copy Button and adds no state or effect; its original disabled(store.draft.isEmpty) predicate stays unchanged.",
+    "All three transform-output hunks remain inside the separate TransformView. They reference only its original output state and original performInputAction/epoch boundary; the Copy modifier does not read or write this state.",
+    "Replacing a draft with a valid empty transformation result retains M2's intended empty-draft behavior; Copy's existing enabled-state rule still follows the original draft. No additional action or fallback is introduced by assembly.",
+    "The independent line ranges and both assembly orders preserve the full remaining source. Producer, package manifest, existing tests and all other tree rows are unchanged."
+  ],
+  "acceptedLimits": [
+    "Original M2 and M5 component verdicts are reused, not re-reviewed.",
+    "Swift compilation, UI, accessibility interaction and runtime remain NOT_RUN; no native product acceptance claimed.",
+    "No product branch or publication plan is assigned. Exact current component owners and Main integration remain separate; do not replace either standalone packet.",
+    "Root may preserve this complete reviewed source packet as evidence without changing app/Main/SDK/UI Lab refs."
+  ],
+  "evidencePublication": "Root reported the complete unchanged 0cb167 candidate created and read back as evidence. This receipt binds the retained full source bytes; it does not claim a product commit or branch.",
+  "counts": {
+    "immutablePeerReads": 1,
+    "componentSemanticReviews": 0,
+    "newAssemblyReview": 0,
+    "productSourceCalls": 0,
+    "compiler": 0,
+    "tests": 0,
+    "host": 0,
+    "native": 0
+  },
+  "next": "Retain standalone M2/M5 packets and their owner conditions. No combined publication plan is assigned."
+}

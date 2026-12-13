@@ -1,0 +1,114 @@
+{
+  "schema": "ROOT_M2_M5_CURRENT54_COMPOSITION_REVIEW_V1",
+  "atUTC": "2026-12-13T17:03:47.855Z",
+  "status": "SOURCE_COMPOSITION_CLEAR_NO_COMPONENT_SEMANTIC_REVIEW_OR_TEST_REPLAY",
+  "input": {
+    "bytes": 280635,
+    "sha256": "8b5fa27e0148fd8c6b352cc997afa8dd54d4c7eb3274b886dd42c3bd964c0b44",
+    "gitBlob": "0cb1677090e15afb766e866f95493b2bc81c8f89"
+  },
+  "parent": "54e6908d845cc76d7802020319c5b4cfb4608ff1",
+  "path": "Packages/HanlinTextStudioMiniApp/Sources/HanlinTextStudioMiniApp/NativeAppTextStudioViews.swift",
+  "before": {
+    "bytes": 36963,
+    "sha256": "03c6f8009ef717263b08fa499cc245c6f8aa1bccef21e266e7219620827d3e5f",
+    "gitBlob": "24b87eb9761bd8aed65007d999834c9b79dcc33d"
+  },
+  "after": {
+    "bytes": 36992,
+    "sha256": "8f19a7b3ccbb620162c1ca95ef8bde72b479ecc3757a57c04147404f1cd7e01f",
+    "gitBlob": "f4ae022cc4e571e8fc1fa8c7cbdd2cc08e038944"
+  },
+  "patch": {
+    "bytes": 2084,
+    "sha256": "13b1e5bd35cc38e589db87e02a6193e49ae522f2ec83b13f226d2cadc83f940f",
+    "gitBlob": "63a844d081e37e9144e6f33431a2256c2995af53"
+  },
+  "changes": {
+    "files": 1,
+    "hunks": 4,
+    "additions": 6,
+    "deletions": 5
+  },
+  "expectedTree": "c6c09b1aa2ad1507333fdb197e048bd1cf9fdfcf",
+  "originalComponents": {
+    "M2": {
+      "bytes": 759126,
+      "sha256": "38af6bc109058e578bba8370031b06a3f6a8f9bea1689832c2cf3e6bba4e22e2",
+      "gitBlob": "594930c37993a07d0cb9a63b04bf12f8b3360c98"
+    },
+    "M5": {
+      "bytes": 823878,
+      "sha256": "16fcbbdd1fe3e424e9464cc1bc13c5c37278121edd9fc38c5ecf6b10a996d947",
+      "gitBlob": "14ee42080827aa8ed1548d0bb75134db13afc00c"
+    }
+  },
+  "assembly": {
+    "fullForward": true,
+    "fullInverse": true,
+    "bothApplicationOrdersSameWholeBytes": true,
+    "M2Rebase": "Only old/new hunk line coordinates +1 after earlier Copy insertion; original content lines unchanged.",
+    "trees": [
+      {
+        "name": "Source",
+        "current": "593d828afecc9d48f89605101ea7f91eec0e9bf6",
+        "proposed": "880f72bdbab196d226376d5d960cec33ac72698c",
+        "rows": 6,
+        "changedChild": "NativeAppTextStudioViews.swift",
+        "wholeInverseExact": true
+      },
+      {
+        "name": "Sources",
+        "current": "c9623888ad8f2f722214f5e5fd2f6e33c622144a",
+        "proposed": "716e8b1bfc1abea481a72489bacb98efe3c4fab7",
+        "rows": 1,
+        "changedChild": "HanlinTextStudioMiniApp",
+        "wholeInverseExact": true
+      },
+      {
+        "name": "Package",
+        "current": "cf47eca70758d8cca99bddc86fbc7da311df79ae",
+        "proposed": "2cad215a9077ab3f89f5b2ecc9a445897290a7ad",
+        "rows": 4,
+        "changedChild": "Sources",
+        "wholeInverseExact": true
+      },
+      {
+        "name": "Packages",
+        "current": "e4d4649c904f4110e89c565e136144796798c279",
+        "proposed": "059068e71c636d1d56c837fbc0fca66cb2e69b98",
+        "rows": 25,
+        "changedChild": "HanlinTextStudioMiniApp",
+        "wholeInverseExact": true
+      },
+      {
+        "name": "ROOT",
+        "current": "6823ff42cc457cc5ea54ddc09f534205d84530e6",
+        "proposed": "c6c09b1aa2ad1507333fdb197e048bd1cf9fdfcf",
+        "rows": 55,
+        "changedChild": "Packages",
+        "wholeInverseExact": true
+      }
+    ]
+  },
+  "interactionFindings": [
+    "The Copy accessibility modifier remains on its original draft-copy Button and adds no state or effect; its original disabled(store.draft.isEmpty) predicate stays unchanged.",
+    "All three transform-output hunks remain inside the separate TransformView. They reference only its original output state and original performInputAction/epoch boundary; the Copy modifier does not read or write this state.",
+    "Replacing a draft with a valid empty transformation result retains M2's intended empty-draft behavior; Copy's existing enabled-state rule still follows the original draft. No additional action or fallback is introduced by assembly.",
+    "The independent line ranges and both assembly orders preserve the full remaining source. Producer, package manifest, existing tests and all other tree rows are unchanged."
+  ],
+  "limits": [
+    "Original M2 and M5 component verdicts are reused, not re-reviewed.",
+    "Swift compilation, UI, accessibility interaction and runtime remain NOT_RUN; no native product acceptance claimed.",
+    "No product branch or publication plan is assigned. Exact current component owners and Main integration remain separate; do not replace either standalone packet.",
+    "Root may preserve this complete reviewed source packet as evidence without changing app/Main/SDK/UI Lab refs."
+  ],
+  "counts": {
+    "productSourceCalls": 0,
+    "tests": 0,
+    "host": 0,
+    "native": 0,
+    "componentSemanticReviews": 0,
+    "newCompositionReview": 1
+  }
+}

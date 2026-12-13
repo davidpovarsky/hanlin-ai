@@ -1,0 +1,91 @@
+{
+  "schema": "B_MEMORY09_EXACT_CANONICAL_PRODUCER_OWNER_JOIN_V1",
+  "status": "READY_FOR_EXISTING_MAIN_SDK_OWNER_ROUTES_NO_SOURCE_PLAN",
+  "atUTC": "2026-12-13T16:58:22.484Z",
+  "author": "/root/backlog_product",
+  "taskID": "1221446144927390",
+  "parentTaskID": "1221038457230171",
+  "handoffTaskID": "1221446144953066",
+  "pinnedTarget": {
+    "commit": "c24df5c267ed3a6df66066dea500d53fd86b029f",
+    "root": "16a6add472d3a2ab022cfb9112d41adad2ffb51a",
+    "scope": "Exact c24 source qualification only, not a latest private workspace claim"
+  },
+  "definition": {
+    "path": "AI_HLY/Downstream/SDK/HanlinApplicationData.swift",
+    "pin": {
+      "bytes": 4584,
+      "sha256": "056c695f525beae3abcdc6e4849d4e1dca127de6affe9082b1c550a3b210fbcc",
+      "gitBlob": "8580be8eda47db222e0231f251a62e1ac07adf36"
+    },
+    "symbols": [
+      "AppDataManager.modelTypes",
+      "AppDataManager.schema",
+      "AppDataManager.makeDefaultModelContainer()"
+    ],
+    "actualTarget": "AI_Hanlin",
+    "caller": {
+      "path": "AI_HLY/Downstream/SDK/HanlinApplicationConfiguration.swift",
+      "pin": {
+        "bytes": 13913,
+        "sha256": "29bcc1a6042d6a1e03d6b70dbb7a82f1758528d78af6d4f07b447c82c96a7d5b",
+        "gitBlob": "08f9bceab82beb68e489eee4382f399c54727b0d"
+      }
+    }
+  },
+  "existingCanonicalInputs": [
+    {
+      "path": "AI_HLY/Model/MemoryArchive.swift",
+      "pin": {
+        "bytes": 2380,
+        "sha256": "de55adbb09b93f8694d6bdf26c43459c8893cfe40e6ab6c97fba85076a1aa9a7",
+        "gitBlob": "b824d45d49f6b8c0355442d673671891396f856d"
+      }
+    },
+    {
+      "path": "AI_HLY/Services/ChatServices/APIManager.swift",
+      "pin": {
+        "bytes": 327501,
+        "sha256": "6a691016977b984013e3f132f8b4b7be077515f5f73655452ad64dabd9417c76",
+        "gitBlob": "4345086a6bc992ef059a5b2e30f556fefbcf3e8c"
+      },
+      "qualification": "Whole current c24 equals original6508 as already closed4738; not reread here."
+    },
+    {
+      "path": "Packages/HanlinAgentSDK/Sources/HanlinHostContracts/HanlinHostIntegration.swift",
+      "pin": {
+        "bytes": 9826,
+        "sha256": "caf7beba523d9e462ef8b173b814308d22047cc666aa47a19e1e564162916124",
+        "gitBlob": "a43fab2862f70897a69372cd6a1eb103dd70723d"
+      },
+      "qualification": "Current c24 equality was separately closeda50d; old string read/replace API stays unchanged."
+    }
+  ],
+  "questions": [
+    "For the exact AppDataManager modelTypes/schema/default-container producer now positively located, name the current Main/private source owner and any active, pending, unpublished or equivalent schema, migration or import/export adapter writer. SDK399717 generic all-four NONE does not establish ownership of this newly named file.",
+    "Return the exact existing canonical import/export or typed conditional commit/provenance/revision/tombstone adapter path and source/acceptance locator if held. If none is positively held, state that custody limit rather than inventing an adapter or asserting global absence.",
+    "Confirm which current Main adoption/composition preserves the original incumbent MemoryArchiveView Save/delete/preferences fixes on hanlin/agent06-memory-save-feedback-8c41bf36 at historical ecb6cedf. Do not overwrite those fixes with the older c24 whole view.",
+    "Identify any original migration acceptance that specifically covers the existing AI_Hanlin model identities and container policies; this source mapping does not supply a migration or native PASS."
+  ],
+  "preservedIncumbent": {
+    "branch": "hanlin/agent06-memory-save-feedback-8c41bf36",
+    "historicalLastHead": "ecb6cedff44387d54b49f8535f18517919fb8157",
+    "historicalTree": "6d617b54d2bdee7ba09fa5dbbde295305fc40e91",
+    "publishedWholeView": {
+      "bytes": 17965,
+      "sha256": "1dba4facc8558eb55835542920899c61487c2ff7f2f680f3430b51818b710bf6",
+      "gitBlob": "619cd8e096fabf76bb96e5c688a1a0627dcec328"
+    },
+    "currentTargetContainsPublishedWholeView": false,
+    "rule": "Preserve original Save/deletion/preference fixes. No overwrite, new review, test replay, or current adoption inferred; current integration must explicitly join this history."
+  },
+  "noNewWriter": {
+    "proposedHunk": null,
+    "branch": null,
+    "sourceWrites": 0,
+    "tests": 0,
+    "hostCalls": 0,
+    "providerDataAccess": 0
+  },
+  "result": "The previously missing defining path is resolved. Later owner/adapter/migration contracts remain exact questions; no new store or model is proposed."
+}
