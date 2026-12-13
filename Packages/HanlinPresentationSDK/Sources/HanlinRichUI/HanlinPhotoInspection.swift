@@ -105,6 +105,7 @@ struct HanlinPhotoInspectionRequest: Identifiable {
                     VStack(spacing:10) {
                         loaded(entry)
                             .frame(maxWidth:.infinity,maxHeight:.infinity)
+                            .accessibilityElement(children: .contain)
                             .accessibilityLabel(Text(verbatim:entry.alt))
                             .accessibilityIdentifier("openui-native-gallery-preview-image")
                         Text(entry.alt).font(HanlinTypography.subheadline).foregroundStyle(.secondary)
