@@ -276,6 +276,45 @@ struct OpenUILocalPreviewTests {
         }
     }
 
+    @Test(arguments: [false, true])
+    func nativeStudyCardUsesPendingValueForConsecutiveActivations(_ initial: Bool) async throws {
+        let fieldID = "study-card-consecutive-activations"
+        var input = OpenUINativeInputState()
+        input.beginGeneration()
+        var writes: [PresentationValue] = []
+        let element = OpenUINativeElement(id: fieldID, typeName: "MotionStudyCard",
+            properties: ["front": .string("Study question"), "back": .string("Study answer"),
+                         "name": .string("study"), "currentValue": .bool(initial)],
+            isEnabled: true)
+        let actions = OpenUINativeActions(read: { fallback in
+            input.value(for: fieldID, fallback: fallback)
+        }, write: { value in
+            _ = input.write(value, for: fieldID)
+            writes.append(value)
+        }, trigger: {
+            Issue.record("Flipping the original study card must use its value binding.")
+        })
+        let content = HanlinMotionOriginalNode(element: element, actions: actions)
+            .environment(\.accessibilityReduceMotion, true)
+        try await withHost(content) { host in
+            try await eventually {
+                guard let button = findGalleryElement(identifier: "hanlin-study-card", button: true,
+                                                       in: host.view) else { return false }
+                return button.accessibilityLabel == (initial ? "Study answer" : "Study question") &&
+                    !button.accessibilityTraits.contains(.notEnabled)
+            }
+            let button = try #require(findGalleryElement(identifier: "hanlin-study-card", button: true,
+                                                          in: host.view))
+            // Keep the same rendered button: no yield or root replacement between activations.
+            try #require(button.accessibilityActivate())
+            try #require(button.accessibilityActivate())
+            try await eventually { writes.count >= 2 }
+            #expect(writes == [.bool(!initial), .bool(initial)])
+            #expect(input.value(for: fieldID, fallback: nil) == .bool(initial))
+            #expect(input.latestEditSequence == 2)
+        }
+    }
+
     @Test func previewMarkdownRetainsContentFormattingAndWhitespaceWithoutURLAttributes() {
         let text = NativeOpenUINode.previewMarkdown("**Bold**  text\n[Preview source](https://example.invalid)\n![Supplied alt](file:///private/must-not-read.png)")
         #expect(String(text.characters).contains("Bold  text\nPreview source"))
