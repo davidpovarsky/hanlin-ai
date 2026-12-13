@@ -1,0 +1,34 @@
+Building for debugging...
+[Computing dependencies]
+[Planning deferred tasks]
+[5 / 38]
+[7 / 26] HanlinScriptStore
+[9 / 28] HanlinScriptStore
+[16 / 25] HanlinScriptStoreTests-product
+[18 / 27] HanlinScriptStoreTests-product
+[23 / 26] HanlinScriptStoreTests-product
+Build complete! (5,79 secs)
+◇ Test run started.
+↳ Testing Library Version: 2084
+↳ Target Platform: arm64e-apple-macos14.0
+◇ Suite "Original rich textual file representation intake" started.
+◇ Test rtfdPackageStaysUnsupported() started.
+◇ Test richFileProviderFailureRetainsOriginalRejection() started.
+◇ Test failedPlainTextRepresentationDoesNotFallThroughToRichDocument() started.
+◇ Test urlRepresentationKeepsPriorityOverRichDocumentAndText() started.
+◇ Test richFileDirectoryDoesNotCreateAnOwnedFile() started.
+◇ Test rtfFileOnlyPreservesOriginalOwnedBytesAndMetadata() started.
+◇ Test htmlFileOnlyKeepsBodyAndFileAsDistinctItems() started.
+◇ Test plainTextRepresentationKeepsPriorityAndOriginalBodyDeduplication() started.
+◇ Test cancellationCancelsRichFileProgressWithoutPublishing() started.
+✔ Test rtfdPackageStaysUnsupported() passed after 0.005 seconds.
+✔ Test failedPlainTextRepresentationDoesNotFallThroughToRichDocument() passed after 0.047 seconds.
+✔ Test urlRepresentationKeepsPriorityOverRichDocumentAndText() passed after 0.048 seconds.
+✔ Test richFileProviderFailureRetainsOriginalRejection() passed after 0.049 seconds.
+✔ Test rtfFileOnlyPreservesOriginalOwnedBytesAndMetadata() passed after 0.052 seconds.
+✔ Test richFileDirectoryDoesNotCreateAnOwnedFile() passed after 0.053 seconds.
+✔ Test plainTextRepresentationKeepsPriorityAndOriginalBodyDeduplication() passed after 0.054 seconds.
+✔ Test htmlFileOnlyKeepsBodyAndFileAsDistinctItems() passed after 0.057 seconds.
+✔ Test cancellationCancelsRichFileProgressWithoutPublishing() passed after 0.058 seconds.
+✔ Suite "Original rich textual file representation intake" passed after 0.058 seconds.
+✔ Test run with 9 tests in 1 suite passed after 0.058 seconds.

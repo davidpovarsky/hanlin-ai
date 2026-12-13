@@ -1,5 +1,5 @@
 import HanlinLocalization
-#if (DEBUG || HANLIN_TESTING) && targetEnvironment(simulator)
+#if targetEnvironment(simulator)
 import notify
 #endif
 import Foundation
@@ -63,10 +63,11 @@ enum AgentRuntimeUIAcceptanceProvider {
     }
 
     /// A separate opt-in simulator account seed. It never enables the HTTP
-    /// acceptance protocol: the canonical SDK contacts the actual Google service.
+    /// acceptance protocol: the canonical SDK contacts the selected live inference service.
     static var isLiveProviderEnabled: Bool {
 #if (DEBUG || HANLIN_TESTING) && targetEnvironment(simulator)
         ProcessInfo.processInfo.environment["HANLIN_LIVE_GEMINI_ACCEPTANCE"] == "1"
+            || ProcessInfo.processInfo.environment["HANLIN_LIVE_LOCAL_ACCEPTANCE"] == "1"
 #else
         false
 #endif
@@ -75,7 +76,10 @@ enum AgentRuntimeUIAcceptanceProvider {
     /// An opt-in, task-owned disk container for authentic cold-reopen UI proof.
     /// Shipping storage and legacy fixture resets retain their existing behavior.
     static var phase2StoreID: UUID? {
-#if (DEBUG || HANLIN_TESTING) && targetEnvironment(simulator)
+#if targetEnvironment(simulator)
+        // The original fixture provider is available in Release simulators too.
+        // Honor its explicit store UUID in every simulator configuration so a
+        // Release acceptance run cannot silently fall back to the normal store.
         if isPresentationPreviewEnabled {
             guard !isEnabled, !isLiveProviderEnabled,
                   let value = ProcessInfo.processInfo.environment["HANLIN_PHASE2_STORE_ID"],
@@ -146,11 +150,9 @@ enum AgentRuntimeUIAcceptanceProvider {
 #endif
     }
 
-    static func sampleMCPArchiveURL() -> URL {
-        let url = FileManager.default.temporaryDirectory.appendingPathComponent("hanlin-echo-mcp-acceptance.tgz")
-        if FileManager.default.fileExists(atPath: url.path) {
-            return url
-        }
+    static func sampleMCPArchiveURL(storeID: UUID) throws -> URL {
+        let filename = "hanlin-echo-mcp-\(storeID.uuidString).tgz"
+        let url = FileManager.default.temporaryDirectory.appendingPathComponent(filename)
         let packageJSON = """
         {
           "name": "hanlin-echo-mcp",
@@ -207,9 +209,8 @@ enum AgentRuntimeUIAcceptanceProvider {
         entries.append(TarEntry(info: srvInfo, data: srvData))
 
         let tarData = TarContainer.create(from: entries)
-        if let tgzData = try? GzipArchive.archive(data: tarData) {
-            try? tgzData.write(to: url, options: .atomic)
-        }
+        let tgzData = try GzipArchive.archive(data: tarData)
+        try tgzData.write(to: url, options: .atomic)
         return url
     }
 
@@ -508,8 +509,26 @@ enum AgentRuntimeUIAcceptanceProvider {
             fatalError("Live acceptance requires its own store and cannot enable an HTTP fixture")
         }
         do {
+            func addLocalModel(position: Int) {
+                context.insert(AllModels(name: "Qwen3-4B", displayName: "Qwen3 4B", position: position,
+                    company: "LOCAL_QWEN", supportsTextGen: true, supportsMultimodal: false,
+                    supportsReasoning: true, supportReasoningChange: false, supportsToolUse: true))
+                context.insert(APIKeys(name: "Local inference", company: "LOCAL_QWEN", key: "local-test",
+                    requestURL: "http://127.0.0.1:18473/v1/chat/completions", isHidden: false,
+                    apiType: .openAI, autoProbeCapabilities: false))
+            }
             // Reopen the same real conversation without reseeding its account or history.
             if try !context.fetch(FetchDescriptor<ChatRecords>()).isEmpty { return }
+            if ProcessInfo.processInfo.environment["HANLIN_LIVE_LOCAL_ACCEPTANCE"] == "1" {
+                precondition(ProcessInfo.processInfo.environment["HANLIN_LIVE_GEMINI_ACCEPTANCE"] != "1")
+                // Fixed simulator loopback only. No owner credentials or intercepted responses.
+                context.insert(UserInfo())
+                addLocalModel(position: 0)
+                context.insert(ChatRecords(name: chatName, type: "chat", useModel: 0, maxTokens: 4096,
+                    systemMessage: "", useSystemMessage: false))
+                try context.save()
+                return
+            }
             let support = try FileManager.default.url(for: .applicationSupportDirectory,
                 in: .userDomainMask, appropriateFor: nil, create: false)
             let file = support.appending(path: "HanlinLiveProviderAcceptance/provider.json")
@@ -521,19 +540,24 @@ enum AgentRuntimeUIAcceptanceProvider {
             let data = try Data(contentsOf: file)
             guard let input = try JSONSerialization.jsonObject(with: data) as? [String: String],
                   let key = input["apiKey"], !key.isEmpty,
-                  input["model"] == "gemini-3.8-flash" else {
+                  let model = input["model"],
+                  ["gemini-3.8-flash", "gemini-2.5-flash"].contains(model) else {
                 fatalError("Live acceptance credential input is unavailable")
             }
             // Only the existing APIKeys model receives the secret. The input is
             // consumed once; the runner removes the entire owned simulator after proof.
             try FileManager.default.removeItem(at: file)
             context.insert(UserInfo())
-            context.insert(AllModels(name: "gemini-3.8-flash", displayName: "Gemini 3.8 Flash",
+            let displayName = model == "gemini-2.5-flash" ? "Gemini 2.5 Flash" : "Gemini 3.8 Flash"
+            context.insert(AllModels(name: model, displayName: displayName,
                 position: 0, company: "GOOGLE", supportsTextGen: true, supportsMultimodal: true,
                 supportsReasoning: true, supportReasoningChange: true, supportsToolUse: true))
             context.insert(APIKeys(name: "Google live acceptance", company: "GOOGLE", key: key,
                 requestURL: "https://generativelanguage.googleapis.com/v1beta",
                 isHidden: false, apiType: .gemini, autoProbeCapabilities: false))
+            if ProcessInfo.processInfo.environment["HANLIN_LIVE_SWITCH_ACCEPTANCE"] == "1" {
+                addLocalModel(position: 1)
+            }
             context.insert(ChatRecords(name: chatName, type: "chat", useModel: 0,
                 maxTokens: 4096, systemMessage: "Use the requested original tool with exactly the supplied arguments. Do not use remote execution, network, files, or other tools except tool_search to discover the requested tool. After its result, return the requested stdout verbatim.",
                 useSystemMessage: false))
@@ -578,6 +602,11 @@ final class AgentRuntimeUIAcceptanceURLProtocol: URLProtocol, @unchecked Sendabl
         }
     }
     private var activityLifecycleTask: Task<Void, Never>?
+
+    static var observedRetryFixtureRequests: Int {
+        lock.lock(); defer { lock.unlock() }
+        return ui07FailCount
+    }
 
     static var observedPhase2Requests: Int {
         lock.lock(); defer { lock.unlock() }
@@ -964,14 +993,14 @@ final class AgentRuntimeUIAcceptanceURLProtocol: URLProtocol, @unchecked Sendabl
             return
         }
 
-        // 1. Run B immediately completes (must precede START_DELAYED_RUN_A since Run A remains in conversation history)
-        if bodyString.contains("START_RUN_B") {
+        // Match the current user turn; cancelled and completed prompts remain in history.
+        if currentText.contains("START_RUN_B") {
             emitFinalAnswer("RUN_B_COMPLETE")
             return
         }
 
         // 2. Delayed Run A for stop cancellation test
-        if bodyString.contains("START_DELAYED_RUN_A") {
+        if currentText.contains("START_DELAYED_RUN_A") {
             let response = HTTPURLResponse(
                 url: request.url!,
                 statusCode: 200,
@@ -1234,37 +1263,57 @@ final class AgentRuntimeUIAcceptanceURLProtocol: URLProtocol, @unchecked Sendabl
         }
 
         // 10. UI-08 Conversational MCP lifecycle Turn 1 & Turn 2
-        if bodyString.contains("PROMPT_UI08_MCP_TURN_2") {
-            if bodyString.contains("ui08-mcp-call-2") {
-                emitFinalAnswer("UI08_MCP_TURN_2_COMPLETE: ECHO_PONG_OK:turn2")
-            } else {
-                emitToolCall(
-                    id: "ui08-mcp-call-2",
-                    name: "mcp__hanlin_echo_mcp__echo_ping",
-                    arguments: #"{"message":"turn2"}"#
-                )
+        if currentText == "PROMPT_UI08_MCP_TURN_1" || currentText == "PROMPT_UI08_MCP_TURN_2" {
+            let first = currentText == "PROMPT_UI08_MCP_TURN_1"
+            let turn = first ? "1" : "2"
+            let callID = "ui08-mcp-call-" + turn
+            let alias = "mcp__hanlin_echo_mcp__echo_ping"
+            let expected = "ECHO_PONG_OK:turn" + turn
+            let tools = body?["tools"] as? [[String: Any]] ?? []
+            let advertised = Set(tools.compactMap { ($0["function"] as? [String: Any])?["name"] as? String })
+            func discover(_ name: String) {
+                let id = "ui08-find-" + name + "-" + turn
+                guard toolResult(id) == nil else {
+                    emitFinalAnswer("UI08_TOOL_NOT_ADVERTISED_" + name)
+                    return
+                }
+                emitToolCall(id: id, name: "tool_search", arguments: #"{"query":"\#(name)","limit":1}"#)
             }
-            return
-        }
 
-        if bodyString.contains("PROMPT_UI08_MCP_TURN_1") {
-            if bodyString.contains("ui08-mcp-call-1") {
-                emitFinalAnswer("UI08_MCP_TURN_1_COMPLETE: ECHO_PONG_OK:turn1")
-            } else if bodyString.contains("ui08-mcp-install") {
-                emitToolCall(
-                    id: "ui08-mcp-call-1",
-                    name: "mcp__hanlin_echo_mcp__echo_ping",
-                    arguments: #"{"message":"turn1"}"#
-                )
+            // A call ID also appears on failed calls. Only the matching worker
+            // result can complete a turn, including the second turn without reinstall.
+            if let result = toolResult(callID) {
+                guard let match = result.range(of: expected) else {
+                    emitFinalAnswer("UI08_WORKER_RESULT_NOT_VERIFIED")
+                    return
+                }
+                emitFinalAnswer("UI08_MCP_TURN_" + turn + "_COMPLETE: " + String(result[match]))
+            } else if first && toolResult("ui08-mcp-install") == nil {
+                guard advertised.contains("manage_mcp_servers") else { discover("manage_mcp_servers"); return }
+                guard let storeID = AgentRuntimeUIAcceptanceProvider.phase2StoreID,
+                      let archive = try? AgentRuntimeUIAcceptanceProvider.sampleMCPArchiveURL(storeID: storeID),
+                      let data = try? JSONSerialization.data(withJSONObject: [
+                        "action": "install", "package_spec": archive.path, "entry_point": "server.mjs",
+                        "progress_summary": "Install the local acceptance echo server."
+                      ]) else {
+                    emitFinalAnswer("UI08_PACKAGE_NOT_PREPARED")
+                    return
+                }
+                emitToolCall(id: "ui08-mcp-install", name: "manage_mcp_servers",
+                             arguments: String(decoding: data, as: UTF8.self))
             } else {
-                let archivePath = AgentRuntimeUIAcceptanceProvider.sampleMCPArchiveURL().path
-                    .replacingOccurrences(of: "\\", with: "\\\\")
-                    .replacingOccurrences(of: "\"", with: "\\\"")
-                emitToolCall(
-                    id: "ui08-mcp-install",
-                    name: "manage_mcp_servers",
-                    arguments: "{\"action\":\"install\",\"package_spec\":\"\(archivePath)\",\"entry_point\":\"server.mjs\"}"
-                )
+                if first {
+                    guard let install = toolResult("ui08-mcp-install"),
+                          install.contains("server_installed: true"),
+                          install.contains("selected_for_current_chat: true"),
+                          install.contains("worker_running: true"), install.contains(alias) else {
+                        emitFinalAnswer("UI08_INSTALL_NOT_VERIFIED")
+                        return
+                    }
+                }
+                guard advertised.contains(alias) else { discover(alias); return }
+                emitToolCall(id: callID, name: alias,
+                             arguments: #"{"message":"turn\#(turn)","progress_summary":"Echo the acceptance message."}"#)
             }
             return
         }
@@ -1425,7 +1474,7 @@ final class AgentRuntimeUIAcceptanceURLProtocol: URLProtocol, @unchecked Sendabl
                     Data(("data: " + String(decoding: data, as: UTF8.self) + "\n\n" + suffix).utf8))
                 if final { self.client?.urlProtocolDidFinishLoading(self) }
             }
-            #if (DEBUG || HANLIN_TESTING) && targetEnvironment(simulator)
+            #if targetEnvironment(simulator)
             // The UI test owns this unique channel and advances it only after
             // asserting the preceding real UI state. No product state is changed.
             let checkpointToken: Int32?
@@ -1451,7 +1500,7 @@ final class AgentRuntimeUIAcceptanceURLProtocol: URLProtocol, @unchecked Sendabl
             let checkpointDeadline = clock.now.advanced(by: .seconds(420))
             #endif
             func waitForCheckpoint(_ phase: UInt64) async throws {
-                #if (DEBUG || HANLIN_TESTING) && targetEnvironment(simulator)
+                #if targetEnvironment(simulator)
                 if let checkpointToken {
                     while true {
                         try Task.checkCancellation()
@@ -1479,6 +1528,13 @@ final class AgentRuntimeUIAcceptanceURLProtocol: URLProtocol, @unchecked Sendabl
                 try await waitForCheckpoint(3)
                 emit(["content": "ACTIVITY_FINAL_COMPLETE"], final: true)
             } catch {
+                #if targetEnvironment(simulator)
+                // The same opt-in checkpoint channel records actual cancellation,
+                // not a test acknowledgment or a general task-join guarantee.
+                if error is CancellationError, self.isStopped, let checkpointToken {
+                    _ = notify_set_state(checkpointToken, UInt64.max)
+                }
+                #endif
                 guard !self.isStopped, !(error is CancellationError) else { return }
                 self.client?.urlProtocol(self, didFailWithError: error)
             }

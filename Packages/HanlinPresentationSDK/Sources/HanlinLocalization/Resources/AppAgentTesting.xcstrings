@@ -307,19 +307,25 @@
         }
       }
     },
-    "The current app accepts null fixture inputs. Unimported fixture data or paths remain blocked by the original preparation.": {
+    "The app accepts null or version 1 inline attachments with mediaType and exactly one of text or dataBase64. Paths, URLs and existing handles remain blocked.": {
       "extractionState": "manual",
       "localizations": {
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "The current app accepts null fixture inputs. Unimported fixture data or paths remain blocked by the original preparation."
+            "value": "The app accepts null or version 1 inline attachments with mediaType and exactly one of text or dataBase64. Paths, URLs and existing handles remain blocked."
           }
         },
         "he": {
           "stringUnit": {
             "state": "translated",
-            "value": "האפליקציה הנוכחית מקבלת קלט בדיקה null בלבד. נתוני בדיקה או נתיבי קבצים שלא יובאו נשארים חסומים בתהליך ההכנה המקורי."
+            "value": "האפליקציה מקבלת null או צרופות עם נתונים מובְנים בגרסה 1, עם mediaType ובדיוק אחד מהשדות text או dataBase64. נתיבים, כתובות URL ו־handles קיימים נשארים חסומים."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "应用接受 null 或版本 1 的内嵌附件。每个附件需包含 mediaType，并且只提供 text 或 dataBase64 其中一项。文件路径、URL 和现有句柄仍会被拒绝。"
           }
         }
       }

@@ -72,12 +72,16 @@ export function createGatewayHTTP({ broker, verifyToken, publicURL, issuer, allo
     for (const tool of broker.catalog(principal)) {
       server.registerTool(tool.name, { ...tool, inputSchema: fromJsonSchema(tool.inputSchema, schemaValidator) }, async (args, context) => {
         try {
-          const result = await broker.invoke(principal, tool.name, args, authInfo.extra.argumentsJSON, context.mcpReq.signal);
-          // A grant may be revoked while native execution is pending. Revalidate
-          // before delivering private output; reconciliation metadata remains durable.
-          const current = await verifyToken(authInfo.token);
-          requireScope(current, tool.annotations.readOnlyHint ? SCOPES.read : SCOPES.write, clock);
-          if (!sameAccount(principal, current) || principal.clientID !== current.clientID) fail('invalid_token', 401);
+          // The originating grant must still authorize dispatch when the device
+          // polls, as well as delivery of the eventual private response.
+          const authorize = async () => {
+            const current = await verifyToken(authInfo.token);
+            requireScope(current, SCOPES.read, clock);
+            if (!tool.annotations.readOnlyHint) requireScope(current, SCOPES.write, clock);
+            if (!sameAccount(principal, current) || principal.clientID !== current.clientID) fail('invalid_token', 401);
+          };
+          const result = await broker.invoke(principal, tool.name, args, authInfo.extra.argumentsJSON, context.mcpReq.signal, authorize);
+          await authorize();
           return result;
         }
         catch (error) { return errorResult(error); }
@@ -117,11 +121,15 @@ export function createGatewayHTTP({ broker, verifyToken, publicURL, issuer, allo
         case '/v1/devices/register': return json(broker.register(principal, value));
         case '/v1/devices/heartbeat': return json(broker.heartbeat(principal, value));
         case '/v1/devices/poll': {
-          const result = await broker.poll(principal, value, request.signal);
-          const current = await verifyToken(token);
-          requireScope(current, SCOPES.device, clock);
-          if (!sameAccount(principal, current) || principal.deviceID !== current.deviceID || principal.appID !== current.appID) fail('invalid_token', 401);
-          return json(result);
+          const authorizeDevice = async () => {
+            const current = await verifyToken(token);
+            requireScope(current, SCOPES.device, clock);
+            if (!sameAccount(principal, current) || principal.deviceID !== current.deviceID || principal.appID !== current.appID) fail('invalid_token', 401);
+            return current;
+          };
+          // Device revalidation belongs inside the broker's delivery fence.
+          // No asynchronous work may revive commands prepared before revocation.
+          return json(await broker.poll(principal, value, request.signal, authorizeDevice));
         }
         case '/v1/devices/result': return json(broker.result(principal, value));
         case '/v1/devices/revoke': return json(broker.revoke(principal, value));

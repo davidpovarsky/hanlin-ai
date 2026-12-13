@@ -7,8 +7,9 @@ import HanlinLocalization
 //  InteriorOrganizerV3_3.swiftpm/AppModule/ContentView.swift (lines 293-405).
 //  Owns one keyboard-resizing vertical stack around the original NavigationStack,
 //  `@Namespace private var libraryZoom`, and one persistent anchored composer dock
-//  shared across the compact Home screen (`composerKey == "new"`) and any pushed
+//  shared across the Home screen (`composerKey == "new"`) and any pushed
 //  chat destination (`.chat(UUID)`), while hiding the dock in `.allConversations`.
+//  ListView keeps this same host in its detail column across compact/wide changes.
 //
 
 import HanlinChatUI
@@ -29,6 +30,30 @@ enum HanlinCompactWorkspaceRoute: Hashable, Sendable {
         case .sharedConversation(let id, let appID): .conversation(id, originApp: appID)
         case .allConversations, .chat: nil
         }
+    }
+
+    // A sidebar selection replaces the active workspace. Only the dedicated
+    // zoom destination is a parent that the user can navigate back to.
+    enum LibraryOrigin {
+        case sidebar, allConversations
+
+        var parentPath: [HanlinCompactWorkspaceRoute] {
+            self == .allConversations ? [.allConversations] : []
+        }
+    }
+
+    // A width change is not a new navigation request. Keep the library
+    // ancestor when returning to the same chat, but never revive a stale
+    // conversation after the user selected a different one in the wide pane.
+    static func returningToCompact(
+        previous: [Self], selectedChatID: UUID?, sharedRoute: HanlinSharedHistoryRoute?
+    ) -> [Self] {
+        if let sharedRoute {
+            return previous.last?.sharedHistoryRoute == sharedRoute ? previous : path(for: sharedRoute)
+        }
+        if previous.last == .allConversations { return previous }
+        guard let selectedChatID else { return [] }
+        return previous.last == .chat(selectedChatID) ? previous : [.chat(selectedChatID)]
     }
 
     static func path(for route: HanlinSharedHistoryRoute) -> [Self] {
@@ -61,15 +86,23 @@ struct HanlinCompactChatWorkspace: View {
     let onOpenMiniApps: () -> Void
     let onOpenVision: () -> Void
     var onOpenLibrary: () -> Void = {}
+    var onCreateAuthorizedNewChatForNavigation: ((UUID?) throws -> ChatRecords)? = nil
+    var compactPresentation: Binding<Bool> = .constant(true)
+    private var isCompact: Bool { compactPresentation.wrappedValue }
     @State private var showsHistory = false
+    @State private var navigationEpoch = UUID()
     @State private var hasInitializedHomeModel = false
     @Query private var apiKeys: [APIKeys]
     @Environment(\.hanlinSharedHistoryCoordinator) private var sharedHistory
+    @Environment(\.modelContext) private var modelContext
 
     @Namespace private var libraryZoom
+    @Namespace private var workspaceCoordinates
     @State private var dockHeight: CGFloat = 176
     @State private var workspaceSize: CGSize = .zero
+    @State private var navigationContentTop: CGFloat = 0
     @State private var keyboardOwner = HanlinCompactKeyboardOwner()
+    @State private var keyboardOverlap: CGFloat = 0
     @State private var isComposerPanelInputFocused = false
     @State private var matchedMessageIDByChat: [UUID: UUID] = [:]
     @FocusState private var isCompactComposerInputActive: Bool
@@ -143,22 +176,76 @@ struct HanlinCompactChatWorkspace: View {
         return nil
     }
 
+    private var primaryBackAction: (() -> Void)? {
+        guard isCompact, path.count == 1, let id = activeChatID, !showsHistory else { return nil }
+        return {
+            guard isCompact, path == [.chat(id)], !showsHistory else { return }
+            navigate { withAnimation { path.removeLast() } }
+        }
+    }
+
+    private func navigate(validating: @escaping @MainActor () throws -> Void = {},
+                          perform: @escaping @MainActor () throws -> Void) {
+        let route = $path, expectedPath = path
+        let epoch = $navigationEpoch, expectedEpoch = navigationEpoch
+        sessionBridge.requestNavigationWithRecovery(
+            expectedSessionID: sessionBridge.activeEndpoint?.sessionID ?? sessionBridge.expectedActiveSessionID,
+            validating: {
+                guard route.wrappedValue == expectedPath, epoch.wrappedValue == expectedEpoch else {
+                    throw HanlinComposerInputCommitError.replaced
+                }
+                try validating()
+            }, perform: perform)
+    }
+
+    private func requireDestination(_ record: ChatRecords, id: UUID) throws {
+        guard record.id == id, record.modelContext === modelContext else { throw HanlinComposerInputCommitError.replaced }
+        let rows = try modelContext.fetch(FetchDescriptor<ChatRecords>(predicate: #Predicate { $0.id == id }))
+        guard rows.count == 1, rows.first === record else { throw HanlinComposerInputCommitError.replaced }
+    }
+
+    private func createChatForNavigation() throws -> ChatRecords {
+        if let onCreateAuthorizedNewChatForNavigation {
+            return try onCreateAuthorizedNewChatForNavigation(nil)
+        }
+        // Preserve the original optional callback for existing hosts, while a
+        // refused creation remains a failed destination instead of a fake exit.
+        guard let record = onCreateAuthorizedNewChat(nil) else {
+            throw HanlinComposerInputCommitError.destinationUnavailable
+        }
+        return record
+    }
+
+    private var guardedPath: Binding<[HanlinCompactWorkspaceRoute]> {
+        Binding(get: { path }, set: { proposed in
+            guard proposed != path else { return }
+            navigate { path = proposed }
+        })
+    }
+
     var body: some View {
         // NavigationStack receives keyboard insets in its own UIKit content
         // host. The persistent sibling dock needs the same visible viewport;
         // the outer workspace owns keyboard avoidance for both children.
-        HanlinSidebarReveal(isPresented: $showsHistory, reservesBackGesture: !path.isEmpty) {
+        HanlinSidebarReveal(isPresented: $showsHistory, reservesBackGesture: !path.isEmpty,
+                            aboveDockedKeyboard: keyboardOverlap > 0,
+                            onPrimaryBack: primaryBackAction, isEnabled: compactPresentation) {
             historySidebar
-        } content: {
-            workspaceSurface
+        } content: { insets in
+            workspaceSurface(insets: insets)
         }
-        .modifier(HanlinCompactKeyboardAvoidance(owner: keyboardOwner))
+        .modifier(HanlinCompactKeyboardAvoidance(owner: keyboardOwner, keyboardOverlap: $keyboardOverlap))
         .onChange(of: showsHistory) { _, presented in
-            keyboardOwner.setHistoryPresented(presented)
-            if presented {
+            keyboardOwner.setHistoryPresented(isCompact && presented)
+            if isCompact && presented {
                 isCompactComposerInputActive = false
                 keyboardOwner.editor?.resignFirstResponder()
             }
+        }
+        .onChange(of: isCompact) { _, compact in
+            // The same detail, path, native field and endpoint remain mounted.
+            // Only the compact overlay closes when its native sidebar appears.
+            if !compact { showsHistory = false }
         }
         .onChange(of: path) { oldPath, newPath in
             showsHistory = false
@@ -174,7 +261,7 @@ struct HanlinCompactChatWorkspace: View {
             _ = oldPath
         }
         .onAppear {
-            keyboardOwner.setHistoryPresented(showsHistory)
+            keyboardOwner.setHistoryPresented(isCompact && showsHistory)
             sessionBridge.expectedActiveSessionID = activeChatID
             if !hasInitializedHomeModel,
                let defaultIndex = HanlinDefaultChatPolicy.creationModelIndex(in: allModels, providers: apiKeys) {
@@ -183,37 +270,49 @@ struct HanlinCompactChatWorkspace: View {
             }
         }
         .accessibilityElement(children: .contain)
-        .accessibilityIdentifier("hanlin-compact-chat-workspace")
+        .accessibilityIdentifier(isCompact ? "hanlin-compact-chat-workspace" : "hanlin-wide-chat-workspace")
         .onDisappear {
             // A full-screen sidebar destination can temporarily cover this
             // workspace. Preserve its history/draft state for the return.
             keyboardOwner.setHistoryPresented(false)
+            navigationEpoch = UUID()
+            sessionBridge.cancelNavigationPreparation()
         }
     }
 
-    private var workspaceSurface: some View {
-        VStack(spacing: 0) {
-            navigationRoot(availableHeight: max(0, workspaceSize.height - (composerVisible ? dockHeight : 0)))
-                .frame(minWidth: 0, maxWidth: .infinity, minHeight: 0, maxHeight: .infinity)
-            if composerVisible {
-                anchoredComposer(availableSize: workspaceSize)
-                    .onPreferenceChange(HanlinComposerFieldFocusPreferenceKey.self) { focused in
-                        isComposerPanelInputFocused = focused
-                    }
-                    .background {
-                        HanlinCompactSearchFocusRegistration(
-                            owner: keyboardOwner, isFocused: isComposerPanelInputFocused
-                        )
-                        .accessibilityHidden(true)
-                        .allowsHitTesting(false)
-                    }
-                    .onDisappear { isComposerPanelInputFocused = false }
-                    .compactWorkspaceGeometryProbe("composer")
-                    .fixedSize(horizontal: false, vertical: true)
-                    .transition(.move(edge: .bottom).combined(with: .opacity))
+    private func workspaceSurface(insets: EdgeInsets) -> some View {
+        let endpoint = mountedEndpointForActiveRoute
+        let models = (endpoint?.modelTemp.isEmpty == false) ? (endpoint?.modelTemp ?? allModels) : allModels
+        let index = (endpoint?.selectedModelIndex ?? $sessionBridge.homeSelectedModelIndex).wrappedValue
+        let busy = (endpoint?.isResponding ?? $homeIsResponding).wrappedValue
+        let multiSelect = (endpoint?.isMultiSelectMode ?? $homeIsMultiSelectMode).wrappedValue
+        return Group {
+            if UIDevice.current.userInterfaceIdiom == .phone {
+                VStack(spacing: 0) {
+                    navigationRoot(availableHeight: max(0, workspaceSize.height - (composerVisible ? dockHeight : 0)))
+                        .frame(minWidth: 0, maxWidth: .infinity, minHeight: 0, maxHeight: .infinity)
+                    persistentComposer(insets: insets)
+                }
+            } else {
+                // The UIKit split hosts this whole workspace without adopting
+                // its NavigationStack. Its original sibling dock stays mounted
+                // while only the navigation pane pushes a conversation.
+                VStack(spacing: 0) {
+                    navigationRoot(availableHeight: max(0, workspaceSize.height - (composerVisible ? dockHeight : 0)))
+                        .frame(minWidth: 0, maxWidth: .infinity, minHeight: 0, maxHeight: .infinity)
+                    persistentComposer(insets: insets)
+                }
             }
         }
         .frame(minWidth: 0, maxWidth: .infinity, minHeight: 0, maxHeight: .infinity)
+        .modifier(HanlinOriginalThinkingOverlayHost(
+            conversationKey: activeComposerKey,
+            model: composerVisible && models.indices.contains(index) ? models[index] : nil,
+            ifThink: endpoint?.ifThink ?? $sessionBridge.homeIfThink,
+            thinkingLength: endpoint?.thinkingLength ?? $sessionBridge.homeThinkingLength,
+            allowsInteraction: composerVisible && (activeChatID == nil || endpoint != nil)
+                && !(isCompact && showsHistory) && !busy && !multiSelect))
+        .coordinateSpace(name: workspaceCoordinates)
         // Both flexible slots accept the same keyboard-time proposal. The
         // outer effect keeps this exact subtree mounted while revealing History.
         .onGeometryChange(for: CGSize.self) { proxy in
@@ -225,30 +324,87 @@ struct HanlinCompactChatWorkspace: View {
         .animation(.spring(response: 0.36, dampingFraction: 0.88), value: composerVisible)
     }
 
-    private var historySidebar: some View {
-        NavigationStack {
-            conversationLibrary(isPresented: showsHistory)
-                .navigationTitle(Text("History", bundle: HanlinLocalization.bundle))
-                .toolbar {
-                    if showsHistory {
-                        ToolbarItem(placement: .cancellationAction) {
-                            Button(hanlin: "Done") { showsHistory = false }
-                                .accessibilityIdentifier("hanlin-history-done")
-                        }
-                    }
+    @ViewBuilder
+    private func persistentComposer(insets: EdgeInsets) -> some View {
+        if composerVisible {
+            // The persistent dock is a sibling of NavigationStack. Reserve the
+            // active content's actual native navigation boundary, including its
+            // safe area, so a large-font draft cannot consume the bar's space.
+            // Keyboard avoidance is already reflected in the measured workspace.
+            // Protect the controls beside a landscape camera cutout too.
+            anchoredComposer(availableSize: CGSize(
+                width: max(0, workspaceSize.width - insets.leading - insets.trailing),
+                height: max(0, workspaceSize.height - max(insets.top, navigationContentTop))))
+                .padding(.leading, insets.leading)
+                .padding(.trailing, insets.trailing)
+                .onPreferenceChange(HanlinComposerFieldFocusPreferenceKey.self) { focused in
+                    isComposerPanelInputFocused = focused
                 }
-                .safeAreaInset(edge: .bottom, spacing: 0) {
-                    HanlinSidebarActions(onOpenProfile: onOpenProfile,
-                        onOpenLibrary: onOpenLibrary,
-                        onOpenMiniApps: onOpenMiniApps, onOpenVision: onOpenVision,
-                        onOpenGuide: onOpenSafariGuide)
-                        .accessibilityHidden(true, isEnabled: !showsHistory)
+                .background {
+                    HanlinCompactSearchFocusRegistration(
+                        owner: keyboardOwner, isFocused: isComposerPanelInputFocused
+                    )
+                    .accessibilityHidden(true)
+                    .allowsHitTesting(false)
                 }
+                .onDisappear { isComposerPanelInputFocused = false }
+                .compactWorkspaceGeometryProbe("composer")
+                .fixedSize(horizontal: false, vertical: true)
+                .transition(.move(edge: .bottom).combined(with: .opacity))
         }
     }
 
+    @ViewBuilder
+    private var historySidebar: some View {
+        if UIDevice.current.userInterfaceIdiom == .pad {
+            // The native list keeps its navigation and search chrome. The
+            // reveal host owns the bottom actions and their hit region across
+            // an iPad window resize, outside the list destination's inset.
+            VStack(spacing: 0) {
+                HanlinCompactHistoryNavigationHost {
+                    NavigationStack {
+                        historySidebarContent
+                    }
+                }
+                .frame(maxWidth: .infinity, maxHeight: .infinity)
+
+                historySidebarActions
+            }
+        } else {
+            NavigationStack {
+                historySidebarContent
+                    .safeAreaInset(edge: .bottom, spacing: 0) {
+                        historySidebarActions
+                    }
+            }
+        }
+    }
+
+    private var historySidebarContent: some View {
+        conversationLibrary(from: .sidebar, isPresented: showsHistory)
+            .navigationTitle(Text("History", bundle: HanlinLocalization.bundle))
+            .toolbar {
+                if showsHistory {
+                    ToolbarItem(placement: .cancellationAction) {
+                        Button(hanlin: "Done") { showsHistory = false }
+                            .accessibilityIdentifier("hanlin-history-done")
+                    }
+                }
+            }
+    }
+
+    private var historySidebarActions: some View {
+        HanlinSidebarActions(onOpenSettings: { navigate { onOpenProfile() } },
+            onOpenVision: { navigate { onOpenVision() } })
+            .background(Color.hanlinHLSidebarBackground.ignoresSafeArea(.container, edges: .bottom))
+            .accessibilityHidden(true, isEnabled: !showsHistory)
+    }
+
     private var historyButton: some View {
-        Button { showsHistory = true } label: {
+        Button {
+            guard isCompact else { return }
+            showsHistory = true
+        } label: {
             Label(hanlin: "History", systemImage: "sidebar.left")
         }
         .accessibilityIdentifier("hanlin-history-open")
@@ -257,52 +413,75 @@ struct HanlinCompactChatWorkspace: View {
     // MARK: - Navigation Root (ContentView.swift lines 349-380)
 
     private func navigationRoot(availableHeight: CGFloat) -> some View {
-        NavigationStack(path: $path) {
+        NavigationStack(path: guardedPath) {
             compactHomeScreen(availableHeight: availableHeight)
+                .onGeometryChange(for: CGFloat.self) { proxy in
+                    path.isEmpty
+                        ? proxy.frame(in: .named(workspaceCoordinates)).minY + proxy.safeAreaInsets.top
+                        : 0
+                } action: { top in
+                    if path.isEmpty { observeNavigationContentTop(top) }
+                }
                 .compactWorkspaceGeometryProbe("home-navigation-content")
                 .navigationTitle(Text("Hanlin", bundle: HanlinLocalization.bundle))
                 .navigationBarTitleDisplayMode(.inline)
                 .toolbar {
-                    ToolbarItem(placement: .topBarLeading) {
-                        historyButton
-                    }
-                    if loadHistoryMessages {
-                        ToolbarItem(placement: .topBarTrailing) {
-                            ProgressView()
-                                .accessibilityLabel(Text("正在加载...", bundle: HanlinLocalization.bundle))
+                    if isCompact {
+                        ToolbarItem(placement: .topBarLeading) {
+                            historyButton
                         }
-                    }
-                    ToolbarItem(placement: .navigationBarTrailing) {
-                        Button {
-                            if let created = onCreateAuthorizedNewChat(nil),
-                               let id = created.id {
-                                path.append(.chat(id))
+                        if loadHistoryMessages {
+                            ToolbarItem(placement: .topBarTrailing) {
+                                ProgressView()
+                                    .accessibilityLabel(Text("正在加载...", bundle: HanlinLocalization.bundle))
                             }
-                        } label: {
-                            Label(hanlin: "New chat", systemImage: "plus.bubble")
                         }
-                        .accessibilityIdentifier("hanlin-new-chat-button")
+                        ToolbarItem(placement: .navigationBarTrailing) {
+                            Button {
+                                guard isCompact else { return }
+                                navigate {
+                                    let created = try createChatForNavigation()
+                                    guard let id = created.id else { throw HanlinComposerInputCommitError.destinationUnavailable }
+                                    path.append(.chat(id))
+                                }
+                            } label: {
+                                Label(hanlin: "New chat", systemImage: "square.and.pencil")
+                            }
+                            .accessibilityIdentifier("hanlin-new-chat-button")
+                        }
                     }
                 }
                 .navigationDestination(for: HanlinCompactWorkspaceRoute.self) { route in
                     destinationView(for: route)
+                        .onGeometryChange(for: CGFloat.self) { proxy in
+                            path.last == route
+                                ? proxy.frame(in: .named(workspaceCoordinates)).minY + proxy.safeAreaInsets.top
+                                : 0
+                        } action: { top in
+                            if path.last == route { observeNavigationContentTop(top) }
+                        }
                         .compactWorkspaceGeometryProbe("chat-navigation-content")
                 }
         }
+    }
+
+    private func observeNavigationContentTop(_ top: CGFloat) {
+        guard top.isFinite, top >= 0, abs(top - navigationContentTop) > 0.5 else { return }
+        navigationContentTop = top
     }
 
     @ViewBuilder
     private func destinationView(for route: HanlinCompactWorkspaceRoute) -> some View {
         switch route {
         case .allConversations:
-            conversationLibrary(isPresented: true)
+            conversationLibrary(from: .allConversations, isPresented: true)
                 .navigationTransition(.zoom(sourceID: "all-conversations", in: libraryZoom))
                 .toolbarVisibility(.visible, for: .navigationBar)
 
         case .appHistory(let appID):
             if let sharedHistory {
                 HanlinAppHistoryView(coordinator: sharedHistory, appID: appID) { summary in
-                    path.append(.sharedConversation(summary.conversationID, originApp: summary.origin.app))
+                    navigate { path.append(.sharedConversation(summary.conversationID, originApp: summary.origin.app)) }
                 }
             } else {
                 HanlinSharedHistoryUnavailable()
@@ -313,6 +492,21 @@ struct HanlinCompactChatWorkspace: View {
                 HanlinSharedHistoryConversationView(coordinator: sharedHistory,
                     conversationID: id, originApp: originApp)
                     .id(id)
+                    .navigationBarBackButtonHidden(!isCompact)
+                    .toolbar {
+                        if !isCompact {
+                            ToolbarItem(placement: .topBarLeading) {
+                                Button {
+                                    guard path.last == route else { return }
+                                    navigate { path.removeLast() }
+                                } label: {
+                                    Label(HanlinSharedHistoryText.value("back_to_history", "Back to app history"),
+                                          systemImage: "chevron.backward")
+                                }
+                                .accessibilityIdentifier("hanlin-shared-back-to-history")
+                            }
+                        }
+                    }
             } else {
                 HanlinSharedHistoryUnavailable()
             }
@@ -321,13 +515,48 @@ struct HanlinCompactChatWorkspace: View {
             if let record = chatRecords.first(where: { $0.id == id }) {
                 ChatViewWrapper(
                     chatRecord: record,
-                    matchedMessageID: matchedMessageIDByChat[id]
+                    matchedMessageID: matchedMessageIDByChat[id] ?? matchedSnippets[id]?.1
                 )
                 .environment(\.hanlinExternalCompactComposerHost, true)
                 .environment(\.hanlinExternalDockHeight, 0)
                 .environment(\.hanlinComposerSessionBridge, sessionBridge)
+                .environment(\.hanlinStartNewConversation, {
+                    // Same admitted navigation and creation transaction as Home.
+                    // A retained toolbar from another destination cannot act.
+                    guard path.last == .chat(id) else { return }
+                    navigate {
+                        let created = try createChatForNavigation()
+                        guard let newID = created.id else { throw HanlinComposerInputCommitError.destinationUnavailable }
+                        path = [.chat(newID)]
+                    }
+                })
                 .toolbar {
-                    ToolbarItem(placement: .topBarLeading) { historyButton }
+                    if isCompact {
+                        ToolbarItem(placement: .topBarLeading) {
+                            historyButton
+                                .contextMenu {
+                                    Button {
+                                        guard isCompact else { return }
+                                        navigate { path.removeAll() }
+                                    } label: {
+                                        Label(hanlin: "Hanlin", systemImage: "house")
+                                    }
+                                }
+                        }
+                    }
+                }
+                .navigationBarBackButtonHidden(!isCompact || path.first == .chat(id))
+                .background {
+                    HanlinPrimaryChatEdgePop(enabled: isCompact && !showsHistory,
+                        primaryHiddenBack: isCompact && path.first == .chat(id),
+                        preparesLeave: isCompact && sessionBridge.requiresNavigationPreparation,
+                        shouldPrepareLeave: { isCompact && sessionBridge.requiresNavigationPreparation },
+                        onGuardedBack: {
+                            guard isCompact, path.last == .chat(id) else { return }
+                            navigate { withAnimation { path.removeLast() } }
+                        })
+                        .frame(width: 0, height: 0)
+                        .accessibilityHidden(true)
                 }
                 .id(id)
             } else {
@@ -339,25 +568,35 @@ struct HanlinCompactChatWorkspace: View {
         }
     }
 
-    private func conversationLibrary(isPresented: Bool) -> some View {
+    private func conversationLibrary(
+        from origin: HanlinCompactWorkspaceRoute.LibraryOrigin, isPresented: Bool
+    ) -> some View {
         HanlinCompactConversationLibrary(
             chatRecords: chatRecords,
             searchText: $searchText,
             matchedSnippets: matchedSnippets,
             forceRefresh: forceRefresh,
             onSelectConversation: { record, matchedMsgID in
+                guard origin == .allConversations || isCompact && showsHistory else { return }
                 guard let id = record.id else { return }
-                if let matchedMsgID {
-                    matchedMessageIDByChat[id] = matchedMsgID
+                if activeChatID == id {
+                    if let matchedMsgID { matchedMessageIDByChat[id] = matchedMsgID }
+                    showsHistory = false
+                    return
                 }
-                showsHistory = false
-                path = [.chat(id)]
+                navigate(validating: { try requireDestination(record, id: id) }) {
+                    if let matchedMsgID { matchedMessageIDByChat[id] = matchedMsgID }
+                    showsHistory = false
+                    path = origin.parentPath + [.chat(id)]
+                }
             },
             onAddNewChat: {
-                if let created = onCreateAuthorizedNewChat(nil),
-                   let id = created.id {
+                guard origin == .allConversations || isCompact && showsHistory else { return }
+                navigate {
+                    let created = try createChatForNavigation()
+                    guard let id = created.id else { throw HanlinComposerInputCommitError.destinationUnavailable }
                     showsHistory = false
-                    path = [.chat(id)]
+                    path = origin.parentPath + [.chat(id)]
                 }
             },
             onTogglePin: onTogglePin,
@@ -375,13 +614,19 @@ struct HanlinCompactChatWorkspace: View {
             keyboardOwner: keyboardOwner,
             selectedSharedAppID: selectedSharedAppID,
             onSelectSharedApplication: { appID in
-                showsHistory = false
-                path = [.appHistory(appID)]
+                guard origin == .allConversations || isCompact && showsHistory else { return }
+                navigate {
+                    showsHistory = false
+                    path = origin.parentPath + [.appHistory(appID)]
+                }
             },
             onSelectSharedConversation: { summary in
-                showsHistory = false
-                path = [.appHistory(summary.origin.app),
-                        .sharedConversation(summary.conversationID, originApp: summary.origin.app)]
+                guard origin == .allConversations || isCompact && showsHistory else { return }
+                navigate {
+                    showsHistory = false
+                    path = origin.parentPath + HanlinCompactWorkspaceRoute.path(
+                        for: .conversation(summary.conversationID, originApp: summary.origin.app))
+                }
             }
         )
     }
@@ -419,27 +664,31 @@ struct HanlinCompactChatWorkspace: View {
 
                 Spacer(minLength: 16)
 
-                HanlinCompactRecentChats(
-                    chatRecords: chatRecords,
-                    temporaryChatIDs: sessionBridge.temporaryChatIDs,
-                    libraryZoom: libraryZoom,
-                    onSelectConversation: { record in
-                        guard let id = record.id else { return }
-                        path.append(.chat(id))
-                    },
-                    onOpenLibrary: {
-                        showsHistory = true
-                    },
-                    onTogglePin: onTogglePin,
-                    onEditRecord: onEditRecord,
-                    onDeleteRecord: { record in
-                        let deletedID = record.id
-                        onDeleteRecord(record)
-                        if let deletedID {
-                            sessionBridge.clearCachedDraft(for: deletedID)
+                if isCompact {
+                    HanlinCompactRecentChats(
+                        chatRecords: chatRecords,
+                        temporaryChatIDs: sessionBridge.temporaryChatIDs,
+                        libraryZoom: libraryZoom,
+                        onSelectConversation: { record in
+                            guard isCompact else { return }
+                            guard let id = record.id else { return }
+                            navigate(validating: { try requireDestination(record, id: id) }) { path.append(.chat(id)) }
+                        },
+                        onOpenLibrary: {
+                            guard isCompact else { return }
+                            navigate { path.append(.allConversations) }
+                        },
+                        onTogglePin: onTogglePin,
+                        onEditRecord: onEditRecord,
+                        onDeleteRecord: { record in
+                            let deletedID = record.id
+                            onDeleteRecord(record)
+                            if let deletedID {
+                                sessionBridge.clearCachedDraft(for: deletedID)
+                            }
                         }
-                    }
-                )
+                    )
+                }
             }
             .padding(.horizontal, 18)
             .padding(.top, 12)
@@ -451,7 +700,7 @@ struct HanlinCompactChatWorkspace: View {
             onRefresh()
         }
         .accessibilityElement(children: .contain)
-        .accessibilityIdentifier("hanlin-compact-home-screen")
+        .accessibilityIdentifier(isCompact ? "hanlin-compact-home-screen" : "hanlin-wide-home-screen")
     }
 
     private var welcomeHeroSection: some View {
@@ -496,14 +745,14 @@ struct HanlinCompactChatWorkspace: View {
             },
             onSendUser: {
                 if let activeID = activeChatID {
-                    _ = sessionBridge.performSendUser(expectedSessionID: activeID)
+                    sessionBridge.requestSendUser(expectedSessionID: activeID)
                 } else {
                     sendHomeDraft()
                 }
             },
             onSendObserve: {
                 if let activeID = activeChatID {
-                    _ = sessionBridge.performSendObserve(expectedSessionID: activeID)
+                    sessionBridge.requestSendObserve(expectedSessionID: activeID)
                 }
             },
             onCancel: {
@@ -550,7 +799,7 @@ struct HanlinCompactChatWorkspace: View {
             isInputActive: $isCompactComposerInputActive,
             dockContextKey: activeComposerKey,
             availableWorkspaceSize: availableSize,
-            isWorkspaceObscured: showsHistory,
+            isWorkspaceObscured: isCompact && showsHistory,
             onNativeEditorLifecycle: { editor, event in
                 keyboardOwner.observe(editor, event: event)
             },
@@ -562,7 +811,7 @@ struct HanlinCompactChatWorkspace: View {
                 return sessionBridge.homeDraft.snapshot
             },
             capabilityDraft: endpoint?.capabilityDraft ?? sessionBridge.homeDraft,
-            composerCapabilities: HanlinComposerCapabilities.catalog()
+            composerCapabilities: HanlinComposerCapabilities.catalog(agentModels: allModels)
         )
         .hanlinPresentationProfileStyle(endpoint?.presentationProfile)
         .onGeometryChange(for: CGFloat.self) { geo in
@@ -582,7 +831,7 @@ struct HanlinCompactChatWorkspace: View {
 @MainActor
 private struct HanlinCompactKeyboardAvoidance: ViewModifier {
     let owner: HanlinCompactKeyboardOwner
-    @State private var keyboardOverlap: CGFloat = 0
+    @Binding var keyboardOverlap: CGFloat
 
     func body(content: Content) -> some View {
         content
@@ -596,6 +845,213 @@ private struct HanlinCompactKeyboardAvoidance: ViewModifier {
                 .allowsHitTesting(false)
             }
             .ignoresSafeArea(.keyboard, edges: .bottom)
+    }
+}
+
+/// Hiding a primary chat's redundant chevron also disables UIKit's native
+/// edge pop. Keep that interaction available only on this visible destination.
+struct HanlinPrimaryChatEdgePop: UIViewControllerRepresentable {
+    let enabled: Bool
+    var primaryHiddenBack = true
+    var preparesLeave = false
+    var shouldPrepareLeave: (() -> Bool)? = nil
+    var onGuardedBack: (() -> Void)? = nil
+
+    func makeUIViewController(context: Context) -> Controller { Controller() }
+
+    func updateUIViewController(_ controller: Controller, context: Context) {
+        controller.enabled = enabled
+        controller.primaryHiddenBack = primaryHiddenBack
+        controller.preparesLeave = preparesLeave
+        controller.shouldPrepareLeave = shouldPrepareLeave
+        controller.onGuardedBack = onGuardedBack
+        controller.installIfVisible()
+    }
+
+    static func dismantleUIViewController(_ controller: Controller, coordinator: Void) {
+        controller.restore()
+        controller.shouldPrepareLeave = nil
+        controller.onGuardedBack = nil
+    }
+
+    final class Controller: UIViewController, UIGestureRecognizerDelegate {
+        var enabled = false
+        var primaryHiddenBack = true
+        var preparesLeave = false
+        var shouldPrepareLeave: (() -> Bool)?
+        var onGuardedBack: (() -> Void)?
+        private final class GestureLease {
+            weak var recognizer: UIGestureRecognizer?
+            weak var previous: (any UIGestureRecognizerDelegate)?
+            var reenabled = false
+            init(_ recognizer: UIGestureRecognizer) {
+                self.recognizer = recognizer
+                previous = recognizer.delegate
+            }
+        }
+        private var edge: GestureLease?
+        private var content: GestureLease?
+        private weak var destination: UIViewController?
+        private weak var backItem: UINavigationItem?
+        private var previousBackAction: UIAction?
+        private var backActionID: UIAction.Identifier?
+        private var appeared = false
+
+        override func viewDidAppear(_ animated: Bool) {
+            super.viewDidAppear(animated)
+            appeared = true
+            installIfVisible()
+        }
+
+        override func viewDidLayoutSubviews() {
+            super.viewDidLayoutSubviews()
+            installIfVisible()
+        }
+
+        func installIfVisible() {
+            // SwiftUI may reconfigure the navigation item after appearance,
+            // especially when closing the drawer and pushing in one transaction.
+            guard appeared, viewIfLoaded?.window != nil,
+                  let stack = navigationController, let top = stack.topViewController,
+                  view.isDescendant(of: top.view), stack.viewControllers.count > 1 else {
+                restore()
+                return
+            }
+            let prepares = shouldPrepareLeave?() ?? preparesLeave
+            guard primaryHiddenBack || prepares else { restore(); return }
+            if destination !== top {
+                restore()
+                destination = top
+            }
+            if let recognizer = stack.interactivePopGestureRecognizer {
+                edge = lease(edge, recognizer: recognizer)
+                if primaryHiddenBack, enabled, !recognizer.isEnabled {
+                    edge?.reenabled = true
+                    recognizer.isEnabled = true
+                }
+            }
+            if prepares {
+                if #available(iOS 26.0, *), let recognizer = stack.interactiveContentPopGestureRecognizer,
+                   recognizer !== edge?.recognizer {
+                    content = lease(content, recognizer: recognizer)
+                }
+                // The primary arrow is intentionally hidden. Never let
+                // backAction synthesize a duplicate button for that route.
+                if !primaryHiddenBack, !top.navigationItem.hidesBackButton {
+                    installBackAction(on: top.navigationItem)
+                } else { restoreBackAction() }
+            } else {
+                restore(content); content = nil
+                restoreBackAction()
+            }
+        }
+
+        private func lease(_ original: GestureLease?, recognizer: UIGestureRecognizer) -> GestureLease {
+            if let original, original.recognizer === recognizer, recognizer.delegate === self { return original }
+            restore(original)
+            let lease = GestureLease(recognizer)
+            recognizer.delegate = self
+            return lease
+        }
+
+        private func installBackAction(on item: UINavigationItem) {
+            if backItem === item, let backActionID, item.backAction?.identifier == backActionID { return }
+            restoreBackAction()
+            let identifier = UIAction.Identifier(rawValue: "hanlin-home-leave-" + UUID().uuidString)
+            backItem = item
+            backActionID = identifier
+            previousBackAction = item.backAction
+            item.backAction = UIAction(identifier: identifier) { [weak self, weak item] _ in
+                guard let self, let item, backItem === item, backActionID == identifier,
+                      item.backAction?.identifier == identifier, canNavigateBack else { return }
+                // Reads the original current route at the actual native tap;
+                // the same callback is immediate if the form has just retired.
+                onGuardedBack?()
+            }
+        }
+
+        private func restoreBackAction() {
+            // UIKit copies backAction. Its unique identifier, not object
+            // identity, proves this controller still owns the installed value.
+            if let backItem, let backActionID, backItem.backAction?.identifier == backActionID {
+                backItem.backAction = previousBackAction
+            }
+            backActionID = nil
+            backItem = nil
+            previousBackAction = nil
+        }
+
+        override func viewDidDisappear(_ animated: Bool) {
+            super.viewDidDisappear(animated)
+            appeared = false
+            restore()
+        }
+
+        func restore() {
+            restoreBackAction()
+            restore(edge); restore(content)
+            edge = nil
+            content = nil
+            destination = nil
+        }
+
+        private func restore(_ lease: GestureLease?) {
+            if let lease, let recognizer = lease.recognizer, recognizer.delegate === self {
+                recognizer.delegate = lease.previous
+                if lease.reenabled, navigationController?.topViewController === destination {
+                    recognizer.isEnabled = false
+                }
+            }
+        }
+
+        private func previous(for gesture: UIGestureRecognizer) -> (any UIGestureRecognizerDelegate)? {
+            gesture === edge?.recognizer ? edge?.previous : content?.previous
+        }
+
+        private var canNavigateBack: Bool {
+            guard enabled, let stack = navigationController,
+                  stack.topViewController === destination, stack.viewControllers.count > 1,
+                  stack.transitionCoordinator == nil, stack.presentedViewController == nil,
+                  viewIfLoaded?.window != nil else { return false }
+            return true
+        }
+
+        // The transcript owns a scroll pan and a simultaneous drag for keyboard
+        // dismissal. Give the system edge recognizer first refusal inside that
+        // destination. Away from the edge it fails immediately.
+        func gestureRecognizer(_ gesture: UIGestureRecognizer,
+                               shouldRecognizeSimultaneouslyWith other: UIGestureRecognizer) -> Bool {
+            previous(for: gesture)?.gestureRecognizer?(gesture, shouldRecognizeSimultaneouslyWith: other) ?? false
+        }
+
+        func gestureRecognizer(_ gesture: UIGestureRecognizer,
+                               shouldRequireFailureOf other: UIGestureRecognizer) -> Bool {
+            previous(for: gesture)?.gestureRecognizer?(gesture, shouldRequireFailureOf: other) ?? false
+        }
+
+        func gestureRecognizer(_ gesture: UIGestureRecognizer,
+                               shouldBeRequiredToFailBy other: UIGestureRecognizer) -> Bool {
+            if enabled, primaryHiddenBack, gesture === edge?.recognizer, other is UIPanGestureRecognizer,
+               let content = destination?.viewIfLoaded, other.view?.isDescendant(of: content) == true {
+                return true
+            }
+            return previous(for: gesture)?.gestureRecognizer?(gesture, shouldBeRequiredToFailBy: other) ?? false
+        }
+
+        func gestureRecognizer(_ gesture: UIGestureRecognizer, shouldReceive touch: UITouch) -> Bool {
+            previous(for: gesture)?.gestureRecognizer?(gesture, shouldReceive: touch) ?? true
+        }
+
+        func gestureRecognizerShouldBegin(_ gestureRecognizer: UIGestureRecognizer) -> Bool {
+            guard canNavigateBack, gestureRecognizer.delegate === self,
+                  gestureRecognizer === edge?.recognizer || gestureRecognizer === content?.recognizer else { return false }
+            if shouldPrepareLeave?() ?? preparesLeave {
+                onGuardedBack?()
+                return false
+            }
+            if primaryHiddenBack, gestureRecognizer === edge?.recognizer { return true }
+            return previous(for: gestureRecognizer)?.gestureRecognizerShouldBegin?(gestureRecognizer) ?? true
+        }
     }
 }
 
@@ -1004,5 +1460,48 @@ private extension View {
         #else
         self
         #endif
+    }
+}
+
+/// A native hosting boundary for the iPad History navigation surface.
+/// Its original SwiftUI list, toolbar and actions remain together; the retained
+/// workspace and composer continue to belong to their existing whole-window host.
+@MainActor
+private struct HanlinCompactHistoryNavigationHost<Content: View>: UIViewControllerRepresentable {
+    var content: Content
+
+    init(@ViewBuilder content: () -> Content) {
+        self.content = content()
+    }
+
+    struct HostedContent: View {
+        var content: Content
+        var environment: EnvironmentValues
+
+        var body: some View {
+            content.environment(\.self, environment)
+        }
+    }
+
+    func makeUIViewController(context: Context) -> UIHostingController<HostedContent> {
+        let controller = UIHostingController(
+            rootView: HostedContent(content: content, environment: context.environment))
+        controller.view.backgroundColor = .clear
+        return controller
+    }
+
+    func updateUIViewController(_ controller: UIHostingController<HostedContent>, context: Context) {
+        withTransaction(context.transaction) {
+            controller.rootView = HostedContent(content: content, environment: context.environment)
+        }
+    }
+
+    func sizeThatFits(
+        _ proposal: ProposedViewSize,
+        uiViewController: UIHostingController<HostedContent>,
+        context: Context
+    ) -> CGSize? {
+        guard let width = proposal.width, let height = proposal.height else { return nil }
+        return CGSize(width: width, height: height)
     }
 }

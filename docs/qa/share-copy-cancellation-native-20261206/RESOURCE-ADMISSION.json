@@ -1,0 +1,144 @@
+{
+  "status": "RESOURCE_ADMITTED",
+  "atUTC": "2026-12-06T19:03:39.351615+00:00",
+  "source": "a6d197116e31a249807ed468df7763ae15bea0f6",
+  "helperSHA256": "a4ca627450d6e9798587bbc4f6e3f2d3b7ed19f6c359aa048d5914c657e9911a",
+  "observerSHA256": "acc780dcb6bba02502f84bb05fbd1793719e14d8124753a99aef8dadd998a189",
+  "memorySamples": [
+    {
+      "atUTC": "2026-12-06T19:03:37.139846+00:00",
+      "monotonic": 1067634.007895416,
+      "freePercent": 57,
+      "pressureLevel": 1,
+      "swapUsedBytes": 2876967485,
+      "swapOutBytes": 832791298048,
+      "maxProcesses": 4000,
+      "maxProcessesPerRealUID": 3500,
+      "rlimitNProc": [
+        3500,
+        4000
+      ],
+      "rawMemory": "The system has 17179869184 (1048576 pages with a page size of 16384).\nSystem-wide memory free percentage: 57%\n",
+      "rawSysctl": "hw.memsize: 17179869184\nkern.maxproc: 4000\nkern.maxprocperuid: 3500\nvm.swapusage: total = 4096.00M  used = 2743.69M  free = 1352.31M  (encrypted)\nkern.memorystatus_vm_pressure_level: 1\n",
+      "rawVMStat": "Mach Virtual Memory Statistics: (page size of 16384 bytes)\nPages free:                                     8098.\nPages active:                                 288031.\nPages inactive:                               283033.\nPages speculative:                              3969.\nPages throttled:                                   0.\nPages wired down:                             243960.\nPages purgeable:                                 364.\n\"Translation faults\":                    50312221418.\nPages copy-on-write:                      1401654992.\nPages zero filled:                       21436500522.\nPages reactivated:                        3090404870.\nPages purged:                              172854174.\nFile-backed pages:                            248336.\nAnonymous pages:                              326697.\nPages stored in compressor:                   651207.\nPages occupied by compressor:                 187949.\nDecompressions:                           2825815108.\nCompressions:                             4111296585.\nPageins:                                  2413859955.\nPageouts:                                   10543137.\nSwapins:                                    42144578.\nSwapouts:                                   50829547.\n"
+    },
+    {
+      "atUTC": "2026-12-06T19:03:39.312891+00:00",
+      "monotonic": 1067636.180780666,
+      "freePercent": 57,
+      "pressureLevel": 1,
+      "swapUsedBytes": 2876967485,
+      "swapOutBytes": 832791298048,
+      "maxProcesses": 4000,
+      "maxProcessesPerRealUID": 3500,
+      "rlimitNProc": [
+        3500,
+        4000
+      ],
+      "rawMemory": "The system has 17179869184 (1048576 pages with a page size of 16384).\nSystem-wide memory free percentage: 57%\n",
+      "rawSysctl": "hw.memsize: 17179869184\nkern.maxproc: 4000\nkern.maxprocperuid: 3500\nvm.swapusage: total = 4096.00M  used = 2743.69M  free = 1352.31M  (encrypted)\nkern.memorystatus_vm_pressure_level: 1\n",
+      "rawVMStat": "Mach Virtual Memory Statistics: (page size of 16384 bytes)\nPages free:                                    10197.\nPages active:                                 286335.\nPages inactive:                               282709.\nPages speculative:                              3410.\nPages throttled:                                   0.\nPages wired down:                             243979.\nPages purgeable:                                 368.\n\"Translation faults\":                    50312391041.\nPages copy-on-write:                      1401657599.\nPages zero filled:                       21436559883.\nPages reactivated:                        3090404870.\nPages purged:                              172854195.\nFile-backed pages:                            244950.\nAnonymous pages:                              327504.\nPages stored in compressor:                   653565.\nPages occupied by compressor:                 188418.\nDecompressions:                           2825816631.\nCompressions:                             4111301496.\nPageins:                                  2413867653.\nPageouts:                                   10543137.\nSwapins:                                    42144578.\nSwapouts:                                   50829547.\n"
+    }
+  ],
+  "swapGrowthBytes": 0,
+  "swapOutGrowthBytes": 0,
+  "initialProcesses": {
+    "positiveControlPID": 54021,
+    "realUID501Processes": 1184,
+    "allProcesses": 1418,
+    "nativePeers": [
+      {
+        "pid": 49947,
+        "pgid": 49294,
+        "lstart": "darwin:1796583334.403497",
+        "uid": 501,
+        "ruid": 501,
+        "executable": "/Applications/Xcode.app/Contents/Developer/usr/bin/xcodebuild",
+        "argvSHA256": "b7d4554240907d2d31d95b3a151a9b75c70b7292bf99e12b8fae3496e603df96"
+      },
+      {
+        "pid": 52574,
+        "pgid": 52548,
+        "lstart": "darwin:1796583711.670281",
+        "uid": 501,
+        "ruid": 501,
+        "executable": "/Applications/Xcode.app/Contents/Developer/usr/bin/xcodebuild",
+        "argvSHA256": "f1737abe6d8ea34afd1f6670e882a200abb9530df6d94b504f985f3d7ef25f6c"
+      },
+      {
+        "pid": 54019,
+        "pgid": 54019,
+        "lstart": "darwin:1796583817.043708",
+        "uid": 501,
+        "ruid": 501,
+        "executable": "/Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/swift-frontend",
+        "argvSHA256": "806d3ed7eb71f27578ac88895864cd7df2d65b508355f87c6aa248efc08460ea"
+      },
+      {
+        "pid": 54020,
+        "pgid": 54020,
+        "lstart": "darwin:1796583817.048265",
+        "uid": 501,
+        "ruid": 501,
+        "executable": "/Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/swift-frontend",
+        "argvSHA256": "1bbbaa30846cfc9f627384fa4763117fe5d07fd066a07c139aa5b6e03446817b"
+      }
+    ],
+    "nativeCountIsNotAnAdmissionGate": true
+  },
+  "finalProcesses": {
+    "positiveControlPID": 54021,
+    "realUID501Processes": 1186,
+    "allProcesses": 1422,
+    "nativePeers": [
+      {
+        "pid": 49947,
+        "pgid": 49294,
+        "lstart": "darwin:1796583334.403497",
+        "uid": 501,
+        "ruid": 501,
+        "executable": "/Applications/Xcode.app/Contents/Developer/usr/bin/xcodebuild",
+        "argvSHA256": "b7d4554240907d2d31d95b3a151a9b75c70b7292bf99e12b8fae3496e603df96"
+      },
+      {
+        "pid": 52574,
+        "pgid": 52548,
+        "lstart": "darwin:1796583711.670281",
+        "uid": 501,
+        "ruid": 501,
+        "executable": "/Applications/Xcode.app/Contents/Developer/usr/bin/xcodebuild",
+        "argvSHA256": "f1737abe6d8ea34afd1f6670e882a200abb9530df6d94b504f985f3d7ef25f6c"
+      },
+      {
+        "pid": 54042,
+        "pgid": 54042,
+        "lstart": "darwin:1796583819.103314",
+        "uid": 501,
+        "ruid": 501,
+        "executable": "/Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/swift-frontend",
+        "argvSHA256": "d4ae26960fb81fe3866bcede1080cd715eb360f629017e44ef1aad06bc5ed497"
+      },
+      {
+        "pid": 54045,
+        "pgid": 54045,
+        "lstart": "darwin:1796583819.293265",
+        "uid": 501,
+        "ruid": 501,
+        "executable": "/Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/swift-frontend",
+        "argvSHA256": "9675865ae9bbb9a5c24c05057aa2d98a7e119cfc4b52ae04a0cb7d65a19a3fc5"
+      }
+    ],
+    "nativeCountIsNotAnAdmissionGate": true
+  },
+  "processHeadroom": {
+    "effectivePerUIDLimit": 3500,
+    "availableAdditionalSlots": 2314,
+    "requiredAdditionalSlots": 16
+  },
+  "minimumMemoryFreePercent": 30,
+  "freeBytes": 24611323904,
+  "minimumFreeBytes": 5368709120,
+  "nativeExecutionsBeforeOriginalDriver": 0,
+  "nativeCountIsNotAnAdmissionGate": true,
+  "originalWorkspaceLockAndPrivateCachePinsUnchanged": true
+}

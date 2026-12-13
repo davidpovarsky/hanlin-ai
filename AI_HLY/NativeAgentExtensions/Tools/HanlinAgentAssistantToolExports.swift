@@ -32,10 +32,12 @@ enum HanlinAgentAssistantToolExports {
         ]
         for profile in profiles {
             for action in profile.toolExports where action.exposure != .disabled {
-                result.append(.init(reference: .init(kind: .tool, sourceID: providerID,
+                var descriptor = HanlinComposerCapabilityDescriptor(reference: .init(kind: .tool, sourceID: providerID,
                     capabilityID: toolName(profileID: profile.id, actionID: action.id),
                     revision: String(profile.revision)),
-                    title: action.title, summary: action.summary, systemImage: profile.icon))
+                    title: action.title, summary: action.summary, systemImage: profile.icon)
+                descriptor.presentationIconKey = HanlinToolIdentityKey.agent(profile.id.uuidString.lowercased())
+                result.append(descriptor)
             }
         }
         return result + HanlinAgentWorkflowTools.descriptors(profiles: profiles) + [HanlinAgentWorkspaceTool.descriptor]
@@ -52,17 +54,57 @@ enum HanlinAgentAssistantToolExports {
         return result + (try HanlinAgentWorkflowTools.tools(profiles: profiles)) + [HanlinAgentWorkspaceTool()]
     }
 
-    static func requireCurrent(_ profile: HanlinAgentProfile, context: ModelContext?) throws {
-        guard let context,
-              let row = try context.fetch(FetchDescriptor<AllModels>()).first(where: { $0.id == profile.id }),
-              row.identity == "agent", !row.isDeleted,
+    private static func currentRow(_ profile: HanlinAgentProfile, context: ModelContext?) throws -> AllModels {
+        guard let context else { throw HanlinHostError.staleContext }
+        let matches = try context.fetch(FetchDescriptor<AllModels>()).filter { $0.id == profile.id }
+        guard matches.count == 1, let row = matches.first,
+              row.identity == "agent", !row.isDeleted, row.modelContext === context,
               try row.agentProfileSnapshot() == profile else { throw HanlinHostError.staleContext }
+        return row
     }
 
-    static func presentation(title: String) -> ToolPresentationProfile {
+    static func requireCurrent(_ profile: HanlinAgentProfile, context: ModelContext?) throws {
+        _ = try currentRow(profile, context: context)
+    }
+
+    /// Resolve a saved reference from the original history while retaining the
+    /// request's current-row authority. Historical exports never enter the catalog.
+    static func resolveSavedProfile(_ reference: HanlinAgentChildReference,
+                                    availableProfiles: [HanlinAgentProfile],
+                                    context: ModelContext?) throws -> HanlinAgentProfile {
+        let matches = availableProfiles.filter { $0.id == reference.agentID }
+        guard matches.count == 1, let current = matches.first, let context else {
+            throw HanlinHostError.staleContext
+        }
+        let row = try currentRow(current, context: context)
+        guard let revision = reference.revision, revision != current.revision else { return current }
+        let retained = try row.agentVersionHistory().profile(revision: revision, current: current)
+        // A second context/import must not leave a cached row granting obsolete
+        // authority. Read the existing durable row; do not refresh or rewrite it.
+        let reader = ModelContext(context.container)
+        reader.autosaveEnabled = false
+        let durable = try currentRow(current, context: reader)
+        guard durable.persistentModelID == row.persistentModelID,
+              try durable.agentVersionHistory().profile(revision: revision, current: current) == retained else {
+            throw HanlinHostError.staleContext
+        }
+        return retained
+    }
+
+    static func requireSelected(_ profile: HanlinAgentProfile, current: HanlinAgentProfile,
+                                context: ModelContext?) throws {
+        guard profile.id == current.id,
+              try resolveSavedProfile(.init(agentID: profile.id, revision: profile.revision),
+                  availableProfiles: [current], context: context) == profile else {
+            throw HanlinHostError.staleContext
+        }
+    }
+
+    static func presentation(title: String, profile: HanlinAgentProfile? = nil) -> ToolPresentationProfile {
         .init(identity: "hanlin.agents",
-            activity: .init(kind: .execute, systemImage: "person.3", runningTitle: title,
-                            completedTitle: title, failedTitle: title, visibleArgumentKeys: []),
+            activity: .init(kind: .execute, systemImage: profile?.icon ?? "person.3", runningTitle: title,
+                            completedTitle: title, failedTitle: title, visibleArgumentKeys: [],
+                            presentationIconKey: profile.map { HanlinToolIdentityKey.agent($0.id.uuidString.lowercased()) }),
             result: .init(rendererKind: .modernNative, supportsCard: true), resultDisplayPolicy: .always)
     }
 
@@ -103,7 +145,7 @@ private struct HanlinExportedAgentTool: NativeTool {
     var catalogEntry: NativeToolCatalogEntry {
         .init(name: name, title: action.title, summary: action.summary, categories: ["Agents"],
               systemImage: profile.icon, sourceAppID: "hanlin.agents", sourceAppTitle: "Agents",
-              isVisibleInSettings: false, presentationProfile: HanlinAgentAssistantToolExports.presentation(title: action.title))
+              isVisibleInSettings: false, presentationProfile: HanlinAgentAssistantToolExports.presentation(title: action.title, profile: profile))
     }
     func openAIToolSchema() -> [String: Any] {
         NativeToolSchema.function(name: name, description: action.summary, parameters: schema)
@@ -122,7 +164,8 @@ private struct HanlinExportedAgentTool: NativeTool {
                 task += "\n\nReturn only JSON matching this output schema:\n"
                     + String(decoding: try schema.canonicalJSONData(), as: UTF8.self)
             }
-            let results = try await delegate([.init(profile: profile, task: task, role: action.title, parentToolCallID: context.toolCallID)])
+            let results = try await delegate([.init(profile: profile, task: task, role: action.title,
+                parentToolCallID: context.toolCallID, expectedOutputSchema: action.outputSchema)])
             guard let result = results.first, results.count == 1 else { throw HanlinHostError.invalidRecord }
             if result.outcome == .completed { try outputValidation?.validate(argumentsJSON: Data(result.text.utf8)) }
             let receipt = String(decoding: try HanlinAgentAssistantToolExports.receipt(result).canonicalJSONData(), as: UTF8.self)
@@ -189,7 +232,7 @@ private struct HanlinDelegateAgentsTool: NativeTool {
                   case .object(let wire) = try HanlinJSONValue.decodeCanonicalJSON(Data(argumentsJSON.utf8), limits: .unbounded) else {
                 throw HanlinHostError.invalidArguments
             }
-            try HanlinAgentAssistantToolExports.requireCurrent(parent, context: modelContext)
+            try session.requireAgentProfile(parent, context: modelContext)
             let operation: String
             if let value = wire["operation"] {
                 guard case .string(let text) = value else { throw HanlinHostError.invalidArguments }
@@ -233,6 +276,8 @@ private struct HanlinDelegateAgentsTool: NativeTool {
                 let invocation = try HanlinAgentTeamInvocation(definition: team, parentProfile: parent,
                     availableProfiles: session.availableAgentProfiles, inputs: wire["inputs"] ?? .object([:]),
                     assignments: assignments, assignmentSource: session.teamAssignmentSource, parentToolCallID: context.toolCallID,
+                    resolveSavedProfile: { try HanlinAgentAssistantToolExports.resolveSavedProfile($0,
+                        availableProfiles: session.availableAgentProfiles, context: modelContext) },
                     availability: { try HanlinAgentTeamHostAvailability.snapshot(profile: $0, context: modelContext, catalog: catalog) })
                 let values = try await delegate(invocation.requests)
                 return try result(values, payload: invocation.receiptPayload(results: values))
@@ -252,10 +297,14 @@ private struct HanlinDelegateAgentsTool: NativeTool {
                 guard case .object(let item) = item, case .string(let task)? = item["task"],
                       (item["agent_id"] != nil) != (item["profile"] != nil) else { throw HanlinHostError.invalidArguments }
                 let profile: HanlinAgentProfile
-                if case .string(let raw)? = item["agent_id"], let id = UUID(uuidString: raw),
-                   let selected = session.availableAgentProfiles.first(where: { $0.id == id }) {
-                    try HanlinAgentAssistantToolExports.requireCurrent(selected, context: modelContext)
-                    profile = selected
+                if case .string(let raw)? = item["agent_id"], let id = UUID(uuidString: raw) {
+                    // Only this original parent's saved child declaration can pin a
+                    // historical revision. Model arguments never choose history.
+                    let references = parent.children.filter { $0.agentID == id }
+                    guard references.count <= 1 else { throw HanlinHostError.staleContext }
+                    profile = try HanlinAgentAssistantToolExports.resolveSavedProfile(
+                        references.first ?? .init(agentID: id),
+                        availableProfiles: session.availableAgentProfiles, context: modelContext)
                 } else if let value = item["profile"], parent.runtime.allowsDynamicChildren {
                     profile = try .imported(from: value.canonicalJSONData(limits: .unbounded))
                 } else { throw HanlinHostError.denied }

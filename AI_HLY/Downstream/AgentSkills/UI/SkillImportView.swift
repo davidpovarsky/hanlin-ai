@@ -56,7 +56,7 @@ struct SkillImportView: View {
                         case .input:
                             dismiss()
                         case .preview(let staged):
-                            try? FileManager.default.removeItem(at: staged.stagingDirectoryURL)
+                            staged.cleanup()
                             step = .input
                         }
                     }
@@ -152,17 +152,19 @@ struct SkillImportView: View {
 
             SkillCompatibilityUnknownSection(identifierScope: "import")
 
+            SkillImportRequirementsView(summary: SkillImportRequirementsSummary(
+                document: staged.parsedMarkdown.document,
+                actionRoutes: staged.resources.compactMap { resource in
+                    guard let engine = SkillRuntimeRequirements.suggestedEngine(path: resource.relativePath) else {
+                        return nil
+                    }
+                    return .init(relativePath: resource.relativePath, suggestedEngineID: engine.rawValue)
+                }
+            ))
+
             if !staged.metadata.preferredToolIDs.isEmpty {
                 Section(header: Text("Preferred Tools", bundle: HanlinLocalization.bundle)) {
-                    ForEach(staged.metadata.preferredToolIDs, id: \.self) { tool in
-                        HStack {
-                            Image(systemName: "wrench.and.screwdriver")
-                                .font(HanlinTypography.caption)
-                                .foregroundColor(.secondary)
-                            Text(tool)
-                                .font(HanlinTypography.subheadline.monospaced())
-                        }
-                    }
+                    SkillPreferredToolRows(names: staged.metadata.preferredToolIDs)
                 }
             }
 
@@ -241,7 +243,7 @@ struct SkillImportView: View {
                         .accessibilityIdentifier("hanlin-skill-import-install-button")
 
                         Button(role: .cancel) {
-                            try? FileManager.default.removeItem(at: staged.stagingDirectoryURL)
+                            staged.cleanup()
                             step = .input
                         } label: {
                             Text(SkillL10n.string("Cancel"))

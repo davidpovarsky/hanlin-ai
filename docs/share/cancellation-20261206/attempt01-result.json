@@ -1,0 +1,33 @@
+{
+  "schemaVersion": 1,
+  "at": "2026-12-06T07:10:26.753147+00:00",
+  "status": "FAILED",
+  "sourceSHA": "7e3169d21b3719d6295978e54f52117dfb9a1d1c",
+  "returncode": 1,
+  "timedOut": false,
+  "elapsedSeconds": 34.359,
+  "selectedTestMethods": [
+    "cancellationBeforeContinuationRegistrationResumesWithoutStarting",
+    "cancellationResumesPendingImportWithoutProviderCompletion",
+    "progressRegisteredAfterCancellationIsCancelledImmediately",
+    "synchronousCompletionBeforeProgressRegistrationKeepsOriginalItem",
+    "duplicateProviderCompletionsResumeOnlyTheFirstItem",
+    "lateCompletionCannotResurrectCancelledImportOrAffectAnotherImport",
+    "racingCancellationAndCompletionHaveOneTerminalOutcome",
+    "realProviderCancellationDoesNotWaitForMissingCompletion",
+    "realItemProviderUsesOriginalLoaderAndAtomicInboxCommit"
+  ],
+  "executedPassed": [],
+  "executedFailed": [],
+  "runtimePlatform": "native macOS",
+  "iOSUIKitAccepted": false,
+  "fullApplicationBuild": false,
+  "admissionSHA256": "05405f4a3672e481432818b4dc47fa3286113b5195af88be5e3b81974378c140",
+  "log": "/Users/m1/builds/hanlin-share-cancellation-native-8c41bf36/evidence/swift-share-cancellation.log",
+  "logSHA256": "c0bbab4fa5c70ae0c2cf5e7bf476927c7ffcdbc1a0e30107ff1ebff3e3dafe83",
+  "ownedProcessGroupRemaining": [],
+  "psPositiveControl": [
+    "13112 13111 13109   501 Sun Dec  6 08:09:52 2026     /opt/homebrew/Cellar/python@3.12/3.12.16/Frameworks/Python.framework/Versions/3.12/Resources/Python.app/Contents/MacOS/Python /Users/m1/builds/hanlin-share-cancellation-native-8c41bf36/run-native-share.py"
+  ],
+  "availableAfterBytes": 124103335936
+}

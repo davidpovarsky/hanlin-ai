@@ -40,11 +40,11 @@ import Testing
         try await store.restoreCheckpoint(checkpoint, namespace: ns, replacing: 1)
         print("CHECKPOINT_STAGE=load_restored")
         let restored = try #require(await store.load(original.conversationID, namespace: ns))
-        #expect(restored.formatVersion == 2 && restored.revision == 2)
+        #expect(restored.formatVersion == HanlinConversationRecord.currentFormat && restored.revision == 2)
         #expect(restored.entries == original.entries && restored.draft == original.draft)
         #expect(try JSONDecoder().decode(HanlinConversationRecord.self, from: checkpoint).formatVersion == 1)
         do {
-            try await store.save(.init(formatVersion: 3, namespace: ns, conversationID: original.conversationID, revision: 3), replacing: 2)
+            try await store.save(.init(formatVersion: HanlinConversationRecord.currentFormat + 1, namespace: ns, conversationID: original.conversationID, revision: 3), replacing: 2)
             Issue.record("Unknown future format replaced the original record")
         } catch { #expect(error as? HanlinHostError == .unsupportedVersion) }
         #expect(try await store.load(original.conversationID, namespace: ns) == restored)

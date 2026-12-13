@@ -1,3 +1,4 @@
+import CoreFoundation
 import Foundation
 
 /// A filter over native API documentation. Searching never requests permission.
@@ -63,13 +64,101 @@ public struct HanlinAppleCapabilityDescriptor: Codable, Sendable {
     public var examples: [HanlinAppleCapabilityExample]
 }
 
+extension HanlinAppleCapabilityDescriptor {
+    /// Rebuild the native tool dictionary without routing decimal schema defaults
+    /// through binary64. Darwin JSONSerialization otherwise expands 0.1 and 0.85
+    /// on the next write, changing the exact schema presented to the provider.
+    public func requestSchemaObject() throws -> [String: Any] {
+        try JSONDecoder().decode([String: SchemaValue].self, from: Data(requestSchemaJSON.utf8))
+            .mapValues(\.value)
+    }
+
+    // Only used for the built-in capability catalog. External schemas keep their
+    // original wire bytes and the host checks provider equivalence for every tool.
+    fileprivate struct SchemaValue: Codable {
+        let value: Any
+
+        init(_ value: Any) {
+            self.value = value
+        }
+
+        func encode(to encoder: Encoder) throws {
+            var container = encoder.singleValueContainer()
+            if value is NSNull {
+                try container.encodeNil()
+            } else if let text = value as? String {
+                try container.encode(text)
+            } else if let number = value as? NSNumber {
+                // NSNumber's conditional Bool cast also accepts numeric 0 and 1.
+                // Inspect the original bridge identity before encoding a number.
+                if CFGetTypeID(number) == CFBooleanGetTypeID() {
+                    try container.encode(number.boolValue)
+                } else if let decimal = number as? NSDecimalNumber {
+                    guard !decimal.decimalValue.isNaN else {
+                        throw EncodingError.invalidValue(value, .init(
+                            codingPath: encoder.codingPath,
+                            debugDescription: "A capability schema number must be finite"))
+                    }
+                    try container.encode(decimal.decimalValue)
+                } else {
+                    switch String(cString: number.objCType) {
+                    case "c", "s", "i", "l", "q":
+                        try container.encode(number.int64Value)
+                    case "C", "S", "I", "L", "Q":
+                        try container.encode(number.uint64Value)
+                    case "f":
+                        try container.encode(number.floatValue)
+                    case "d":
+                        try container.encode(number.doubleValue)
+                    default:
+                        throw EncodingError.invalidValue(value, .init(
+                            codingPath: encoder.codingPath,
+                            debugDescription: "Unsupported capability schema number"))
+                    }
+                }
+            } else if let array = value as? [Any] {
+                try container.encode(array.map(Self.init))
+            } else if let object = value as? [String: Any] {
+                try container.encode(object.mapValues(Self.init))
+            } else {
+                throw EncodingError.invalidValue(value, .init(
+                    codingPath: encoder.codingPath,
+                    debugDescription: "A capability schema field must be a JSON value"))
+            }
+        }
+
+        init(from decoder: Decoder) throws {
+            let container = try decoder.singleValueContainer()
+            if container.decodeNil() {
+                value = NSNull()
+            } else if let flag = try? container.decode(Bool.self) {
+                value = flag
+            } else if let text = try? container.decode(String.self) {
+                value = text
+            } else if let integer = try? container.decode(Int64.self) {
+                value = integer
+            } else if let decimal = try? container.decode(Decimal.self) {
+                value = NSDecimalNumber(decimal: decimal)
+            } else if var array = try? decoder.unkeyedContainer() {
+                var values: [Any] = []
+                while !array.isAtEnd {
+                    values.append(try array.decode(Self.self).value)
+                }
+                value = values
+            } else {
+                value = try container.decode([String: Self].self).mapValues(\.value)
+            }
+        }
+    }
+}
+
 /// Metadata from native operation contracts. This does not register or execute
 /// handlers and never replaces the model's existing NativeToolCatalog.
 public enum HanlinAppleCapabilityCatalog {
     public static let schemaRevision = 1
 
     public static let operations: [HanlinAppleCapabilityDescriptor] =
-        (calendarOperations + notificationOperations + contactOperations + mapOperations + locationOperations + weatherOperations + alarmOperations + visionOperations + pdfOperations + naturalLanguageOperations + photosOperations + speechOperations + translationOperations + soundAnalysisOperations + mediaOperations + motionOperations + healthOperations + [systemInformation]).sorted { $0.operationID < $1.operationID }
+        (calendarOperations + notificationOperations + contactOperations + mapOperations + locationOperations + weatherOperations + alarmOperations + visionOperations + pdfOperations + naturalLanguageOperations + photosOperations + speechOperations + translationOperations + soundAnalysisOperations + mediaOperations + motionOperations + healthOperations + musicOperations + shazamOperations + imageDescriptors + musicUnderstandingOperations + mediaIntelligenceOperations + (cloudOperations + cloudHostOperations).map(cloudTransportDescriptor) + screenCaptureDescriptors.map(screenCaptureTransportDescriptor) + tabularOperations + dataDetectionOperations + messageComposeDescriptors + speechSynthesisOperations.map(speechSynthesisHostDescriptor) + visionTrackingDescriptors + visionKitDescriptors + [systemInformation]).sorted { $0.operationID < $1.operationID }
 
     public static func descriptor(for operationID: String) -> HanlinAppleCapabilityDescriptor? {
         operations.first { $0.operationID == operationID }
@@ -119,9 +208,21 @@ public enum HanlinAppleCapabilityCatalog {
         return lines.joined(separator: "\n")
     }
 
+    /// Author built-in schemas from their original Swift numeric types. The
+    /// existing decimal-preserving decoder then retains that authored JSON value
+    /// through dictionary publication and the catalog's stable text formatting.
+    /// External schema bytes and the host's strict projection check are untouched.
+    static func schemaData(_ object: [String: Any]) throws -> Data {
+        typealias Value = HanlinAppleCapabilityDescriptor.SchemaValue
+        let authored = try JSONEncoder().encode(object.mapValues(Value.init))
+        let exact = try JSONDecoder().decode([String: Value].self, from: authored)
+            .mapValues(\.value)
+        return try JSONSerialization.data(withJSONObject: exact, options: [.sortedKeys, .prettyPrinted])
+    }
+
     static func jsonSchema(_ object: [String: Any]) -> String {
         do {
-            let bytes = try JSONSerialization.data(withJSONObject: object, options: [.sortedKeys, .prettyPrinted])
+            let bytes = try schemaData(object)
             guard let value = String(data: bytes, encoding: .utf8) else {
                 preconditionFailure("Apple capability schema must be UTF-8")
             }

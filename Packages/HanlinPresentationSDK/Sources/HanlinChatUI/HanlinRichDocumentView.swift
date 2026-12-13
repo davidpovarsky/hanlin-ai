@@ -5,6 +5,9 @@ import Observation
 import HanlinPresentationKit
 import HanlinRichUI
 import HanlinLocalization
+#if canImport(UIKit)
+import UIKit
+#endif
 
 /// Inline document content uses precisely the same original Markdown and OpenUI
 /// implementations as Hanlin chat. Hosts persist each returned snapshot through
@@ -58,6 +61,7 @@ public struct HanlinRichDocumentView: View {
             }
         }
         .frame(maxWidth: .infinity, alignment: .leading)
+        .hanlinRichDocumentInputHost(controller)
         .accessibilityElement(children: .contain)
         .accessibilityIdentifier("hanlin-rich-document")
         .allowsHitTesting(!controller.isCommitting)
@@ -197,6 +201,7 @@ public struct HanlinRichDocumentEditor: View {
             }
             if let error { localized(error).font(.callout).foregroundStyle(.red).accessibilityIdentifier("hanlin-rich-editor-error") }
         }
+        .hanlinRichDocumentInputHost(controller)
         .sheet(item: $insertion) { template in
             HanlinRichDocumentInsertion(template: template, actions: actions) { input in
                 try await controller.commitPendingChanges()
@@ -204,9 +209,10 @@ public struct HanlinRichDocumentEditor: View {
                 document = next
                 try controller.replaceDocument(next)
             }
+            .hanlinRichDocumentInputHost(controller)
         }
-        .sheet(isPresented: $editingText) { textEditorSheet }
-        .sheet(isPresented: $arrangingContent) { arrangementSheet }
+        .sheet(isPresented: $editingText) { textEditorSheet.hanlinRichDocumentInputHost(controller) }
+        .sheet(isPresented: $arrangingContent) { arrangementSheet.hanlinRichDocumentInputHost(controller) }
     }
 
     private func afterPendingInput(_ action: @escaping @MainActor () throws -> Void) {
@@ -339,6 +345,68 @@ public struct HanlinRichDocumentEditor: View {
     }
 
 }
+
+@MainActor
+private extension View {
+    @ViewBuilder
+    func hanlinRichDocumentInputHost(_ controller: HanlinRichDocumentController) -> some View {
+        #if canImport(UIKit)
+        background(HanlinRichDocumentInputHost(controller: controller).frame(width: 0, height: 0))
+        #else
+        self
+        #endif
+    }
+}
+
+#if canImport(UIKit)
+/// A non-interactive mount witness for the existing document/editor, including
+/// its original sheets. It supplies no input, layout or presentation owner.
+@MainActor
+private struct HanlinRichDocumentInputHost: UIViewRepresentable {
+    let controller: HanlinRichDocumentController
+
+    func makeCoordinator() -> Coordinator { Coordinator() }
+
+    func makeUIView(context: Context) -> UIView {
+        let view = UIView(frame: .zero)
+        view.isUserInteractionEnabled = false
+        view.isAccessibilityElement = false
+        view.accessibilityElementsHidden = true
+        context.coordinator.bind(view, to: controller)
+        return view
+    }
+
+    func updateUIView(_ view: UIView, context: Context) {
+        context.coordinator.bind(view, to: controller)
+    }
+
+    static func dismantleUIView(_ view: UIView, coordinator: Coordinator) {
+        coordinator.close(view)
+    }
+
+    @MainActor
+    final class Coordinator {
+        private weak var controller: HanlinRichDocumentController?
+        private weak var view: UIView?
+
+        func bind(_ view: UIView, to controller: HanlinRichDocumentController) {
+            if self.view !== view || self.controller !== controller {
+                if let previous = self.view { self.controller?.unregisterInputHost(previous) }
+                self.view = view
+                self.controller = controller
+            }
+            controller.registerInputHost(view)
+        }
+
+        func close(_ view: UIView) {
+            guard self.view === view else { return }
+            controller?.unregisterInputHost(view)
+            self.view = nil
+            controller = nil
+        }
+    }
+}
+#endif
 
 @MainActor
 private struct HanlinRichDocumentInsertion: View {

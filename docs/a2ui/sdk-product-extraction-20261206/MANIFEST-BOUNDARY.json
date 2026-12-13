@@ -1,0 +1,54 @@
+{
+  "schemaVersion": 1,
+  "at": "2026-12-06T06:45:36.937293+00:00",
+  "status": "PASS",
+  "kind": "MANIFEST_PUBLIC_PRODUCT_BOUNDARY",
+  "nativeCodeCompiled": false,
+  "elapsedSeconds": 2.477,
+  "products": [
+    "HanlinA2UIAgentPresentation"
+  ],
+  "bridgeDirectDependencies": [
+    {
+      "target": [
+        "HanlinA2UI",
+        null
+      ]
+    },
+    {
+      "product": [
+        "A2UISwiftCore",
+        "a2ui",
+        null,
+        null
+      ]
+    },
+    {
+      "target": [
+        "HanlinAgentCore",
+        null
+      ]
+    },
+    {
+      "target": [
+        "HanlinHostContracts",
+        null
+      ]
+    },
+    {
+      "target": [
+        "HanlinPlatformContracts",
+        null
+      ]
+    }
+  ],
+  "bridgeClosureCount": 13,
+  "bridgeDependsOnApplication": false,
+  "rendererOnlyDependsOnAgentCore": false,
+  "applicationSourceCount": 755,
+  "applicationDependsOnBridge": true,
+  "receiptInputsVerified": 27,
+  "targetCount": 128,
+  "manifestSHA256": "ab0e6214aed36944d637e33f7a4b1444309f63906c5e377d9f324b1f34da0d6c",
+  "receiptSHA256": "ab5520e92a6ab27cf6c19381da2de09589b2cf85ceedb75b58f0933f0271250c"
+}

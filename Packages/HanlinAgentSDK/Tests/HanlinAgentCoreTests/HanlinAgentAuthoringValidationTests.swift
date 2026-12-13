@@ -107,3 +107,121 @@ import Testing
         #expect(inventory.agents.isEmpty && inventory.miniApps.isEmpty)
     }
 }
+
+extension HanlinAgentAuthoringValidationTests {
+    @Test func actualFallbackDeclarationStillRequiresOriginalRuntimeAdmission() {
+        var (profile, inventory, _) = fixture()
+        let target = HanlinModelReference(provider: "fallback-provider", modelID: "target")
+        profile.runtime.fallbackModel = target
+        let current = HanlinAgentAuthoringInventory(models: inventory.models + [
+            .init(id: UUID(), reference: target, title: "Existing target", features: [.text, .toolUse, .structuredOutput])
+        ], capabilities: inventory.capabilities)
+        let report = HanlinAgentAuthoringValidation.report(profile, inventory: current)
+        let findings = report.findings.filter { $0.field == "runtime.fallbackModel" }
+        #expect(report.canSave && findings.count == 1)
+        #expect(findings.first?.state == .requiresRuntimeCheck && findings.first?.source == "AllModels")
+        #expect(profile.runtime.fallbackModel == target && profile.model != target)
+    }
+
+    @Test(arguments: [0, 1, 2, 3])
+    func unavailableOrAmbiguousFallbackCannotBeSaved(mode: Int) {
+        var (profile, inventory, _) = fixture()
+        let target = HanlinModelReference(provider: "fallback-provider", modelID: "target")
+        profile.runtime.fallbackModel = target
+        let entries: [HanlinAgentAuthoringInventory.Model]
+        switch mode {
+        case 0: entries = []
+        case 1:
+            entries = (0..<2).map { _ in .init(id: UUID(), reference: target, title: "Duplicate", features: [.text, .toolUse]) }
+        case 2:
+            entries = [.init(id: UUID(), reference: target, title: "Unavailable", features: [.text, .toolUse],
+                unavailabilityReason: "Current original target is unavailable")]
+        default:
+            entries = [.init(id: UUID(), reference: .init(provider: "different-provider", modelID: target.modelID),
+                title: "Same model name, different provider", features: [.text, .toolUse])]
+        }
+        let current = HanlinAgentAuthoringInventory(models: inventory.models + entries, capabilities: inventory.capabilities)
+        let report = HanlinAgentAuthoringValidation.report(profile, inventory: current)
+        #expect(!report.canSave)
+        #expect(report.findings.contains { $0.field == "runtime.fallbackModel" && $0.state == .unavailable })
+    }
+
+    @Test(arguments: [0, 1, 2, 3])
+    func fallbackDeclarationMustPreserveTheRequestedModelCapabilities(mode: Int) {
+        var (profile, inventory, _) = fixture()
+        let target = HanlinModelReference(provider: "fallback-provider", modelID: "target")
+        profile.runtime.fallbackModel = target
+        profile.defaultToolExposure = .direct
+        if mode == 2 { profile.runtime.responseSchema = .object(["type": .string("object")]) }
+        if mode == 3 { profile.runtime.reasoningEffort = "medium" }
+        var features = inventory.models[0].features
+        switch mode {
+        case 0: features.removeAll { $0 == .text }
+        case 1: features.removeAll { $0 == .toolUse }
+        case 2: features.removeAll { $0 == .structuredOutput }
+        default: break // The original fixture deliberately does not declare reasoning.
+        }
+        let current = HanlinAgentAuthoringInventory(models: [
+            .init(id: inventory.models[0].id, reference: profile.model, title: "Primary",
+                features: [.text, .toolUse, .structuredOutput, .reasoning]),
+            .init(id: UUID(), reference: target, title: "Missing requested capability", features: features)
+        ], capabilities: inventory.capabilities)
+        let report = HanlinAgentAuthoringValidation.report(profile, inventory: current)
+        #expect(!report.canSave)
+        #expect(report.findings.contains { $0.field == "runtime.fallbackModel" && $0.state == .unsupported })
+        #expect(!report.findings.contains { $0.field == "model" && $0.blocksSave })
+    }
+
+    @Test func retainedChildRevisionIsDeclaredWithoutReplacingTheCurrentCatalogEntry() {
+        var (owner, inventory, _) = fixture()
+        var child = HanlinAgentProfile(name: "Current child", model: owner.model)
+        child.revision = 2
+        owner.children = [.init(agentID: child.id, revision: 1)]
+        let agents = [HanlinAgentAuthoringInventory.Agent(profile: child, retainedRevisions: [1])]
+        let current = HanlinAgentAuthoringInventory(models: inventory.models,
+            capabilities: inventory.capabilities, agents: agents)
+        let report = HanlinAgentAuthoringValidation.report(owner, inventory: current)
+        #expect(report.canSave)
+        #expect(report.findings.contains {
+            $0.field == "children" && $0.reference == child.id.uuidString + "@1"
+                && $0.source == "AllModels.agentProfileHistory" && $0.state == .requiresRuntimeCheck
+        })
+        #expect(current.agents.count == 1 && current.agents[0].revision == 2)
+        owner.children = [.init(agentID: child.id)]
+        #expect(HanlinAgentAuthoringValidation.report(owner, inventory: current).findings.contains {
+            $0.field == "children" && $0.reference == child.id.uuidString + "@2"
+                && $0.source == "AllModels.agentProfileJSON"
+        })
+    }
+
+    @Test func missingOrInconsistentRetainedDeclarationsRemainUnavailable() {
+        var (owner, inventory, _) = fixture()
+        var child = HanlinAgentProfile(name: "Current child", model: owner.model)
+        child.revision = 2
+        owner.children = [.init(agentID: child.id, revision: 1)]
+        let invalid: [[Int]] = [[], [1, 1], [2], [3], [-1]]
+        for revisions in invalid {
+            let current = HanlinAgentAuthoringInventory(models: inventory.models,
+                capabilities: inventory.capabilities,
+                agents: [.init(profile: child, retainedRevisions: revisions)])
+            let report = HanlinAgentAuthoringValidation.report(owner, inventory: current)
+            #expect(!report.canSave)
+            #expect(report.findings.contains { $0.field == "children" && $0.state == .unavailable })
+        }
+    }
+
+    @Test func olderAgentInventoryWireRemainsCurrentOnly() throws {
+        let (profile, _, _) = fixture()
+        let current = HanlinAgentAuthoringInventory.Agent(profile: profile)
+        var legacy = try #require(JSONSerialization.jsonObject(with: JSONEncoder().encode(current)) as? [String: Any])
+        legacy.removeValue(forKey: "retainedRevisions")
+        let restored = try JSONDecoder().decode(HanlinAgentAuthoringInventory.Agent.self,
+            from: JSONSerialization.data(withJSONObject: legacy))
+        #expect(restored == current && restored.retainedRevisions.isEmpty)
+        var updated = profile; updated.revision = 2
+        let declared = HanlinAgentAuthoringInventory.Agent(profile: updated, retainedRevisions: [1])
+        #expect(try JSONDecoder().decode(HanlinAgentAuthoringInventory.Agent.self,
+            from: JSONEncoder().encode(declared)) == declared)
+    }
+
+}

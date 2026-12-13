@@ -632,7 +632,14 @@ extension HanlinValue: Codable {
             self = .integer(value)
         case "number":
             let payload = try container.decode(String.self, forKey: .value)
-            guard payload.count == 16, let bits = UInt64(payload, radix: 16) else {
+            guard payload.utf8.count == 16,
+                  payload.utf8.allSatisfy({ byte in
+                      (0x30...0x39).contains(byte) ||
+                          (0x41...0x46).contains(byte) ||
+                          (0x61...0x66).contains(byte)
+                  }),
+                  let bits = UInt64(payload, radix: 16)
+            else {
                 throw DecodingError.dataCorruptedError(
                     forKey: .value,
                     in: container,
@@ -945,7 +952,14 @@ extension HanlinJSONValue: Codable {
             self = .integer(value)
         case "number":
             let payload = try container.decode(String.self, forKey: .value)
-            guard payload.count == 16, let bits = UInt64(payload, radix: 16) else {
+            guard payload.utf8.count == 16,
+                  payload.utf8.allSatisfy({ byte in
+                      (0x30...0x39).contains(byte) ||
+                          (0x41...0x46).contains(byte) ||
+                          (0x61...0x66).contains(byte)
+                  }),
+                  let bits = UInt64(payload, radix: 16)
+            else {
                 throw DecodingError.dataCorruptedError(
                     forKey: .value,
                     in: container,
@@ -1394,7 +1408,8 @@ public indirect enum HanlinValueSchema: Hashable, Sendable {
             try Self.validateBounds(minimum: minimum, maximum: maximum, label: "array item count")
             try items.validateDefinition()
         case let .object(properties, required, _):
-            let unknownRequired = required.subtracting(Set(properties.keys))
+            let propertyKeyBytes = Set(properties.keys.map { Array($0.utf8) })
+            let unknownRequired = required.filter { !propertyKeyBytes.contains(Array($0.utf8)) }
             guard unknownRequired.isEmpty else {
                 throw HanlinContractError.invalidSchema(
                     reason: "required object properties are undeclared: \(unknownRequired.sorted())"

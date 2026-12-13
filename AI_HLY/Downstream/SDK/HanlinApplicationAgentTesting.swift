@@ -2,6 +2,7 @@ import Foundation
 import HanlinAgentCore
 import HanlinChatCore
 import HanlinHostContracts
+import HanlinPlatformContracts
 import SwiftData
 
 public extension HanlinApplicationContext {
@@ -47,9 +48,7 @@ enum HanlinApplicationAgentTesting {
             try Task.checkCancellation()
             let profile = request.variant.profile
             try profile.validate()
-            // No path/URL or fixture identifier is silently treated as an authorized file.
-            // Hosts needing attachments can use the SDK preparation route with their importer.
-            guard request.testCase.fixtureInputs == .null else { throw HanlinAgentTestingError.invalidDefinition }
+            let fixtureAttachments = try decodeFixtureAttachments(request.testCase.fixtureInputs)
             let matches = try modelContext.fetch(FetchDescriptor<AllModels>()).filter {
                 $0.identity == "model" && !$0.isDeleted && !$0.isHidden &&
                     $0.company == profile.model.provider &&
@@ -80,7 +79,11 @@ enum HanlinApplicationAgentTesting {
                         agentSessionOwner: allocation.owner, expectedAgentProfile: profile)
                     let prepared = try await manager.prepareAgentTestingSession(request: originalRequest,
                         model: model, profile: profile, configurationID: request.variant.configurationID,
-                        evidence: evidence, localeIdentifier: request.localeIdentifier)
+                        evidence: evidence, localeIdentifier: request.localeIdentifier,
+                        prepareFixtureMessages: { access in
+                            try await prepareFixtureMessages(fixtureAttachments, owner: allocation.owner,
+                                access: access, uiRunID: originalRequest.uiRunID)
+                        })
                     try Task.checkCancellation()
                     allocation.transferred = true
                     return prepared
@@ -95,6 +98,71 @@ enum HanlinApplicationAgentTesting {
             }
         })
     }
+
+    /// App-specific inline fixture envelope. Values are data only: no path, URL,
+    /// handle, permission or executable field is accepted from the test definition.
+    /// The original suite's JSON limits remain authoritative; no new quota is added.
+    static func decodeFixtureAttachments(_ input: HanlinJSONValue) throws -> [(data: Data, mediaType: String)] {
+        _ = try input.canonicalJSONData()
+        if input == .null { return [] }
+        guard case .object(let envelope) = input, envelope.count == 2,
+              envelope["schemaVersion"] == .integer(1),
+              case .array(let attachments)? = envelope["attachments"] else {
+            throw HanlinAgentTestingError.invalidDefinition
+        }
+        return try attachments.map { attachment in
+            guard case .object(let fields) = attachment, fields.count == 2,
+                  case .string(let mediaType)? = fields["mediaType"] else {
+                throw HanlinAgentTestingError.invalidDefinition
+            }
+            let data: Data
+            if case .string(let text)? = fields["text"], fields["dataBase64"] == nil {
+                data = Data(text.utf8)
+            } else if case .string(let encoded)? = fields["dataBase64"], fields["text"] == nil,
+                      let decoded = Data(base64Encoded: encoded),
+                      decoded.base64EncodedString() == encoded {
+                data = decoded
+            } else {
+                throw HanlinAgentTestingError.invalidDefinition
+            }
+            return (data, mediaType)
+        }
+    }
+
+    /// Called only from the original APIManager's admitted preparation lease.
+    /// Registry validation, physical budget and revocation stay with the original
+    /// attachment owner. The enclosing allocation aborts on any partial failure.
+    static func prepareFixtureMessages(_ attachments: [(data: Data, mediaType: String)],
+                                       owner: HanlinAppAgentSessionOwner,
+                                       access: HanlinAppAgentSessionOwner.DataAccess,
+                                       uiRunID: UUID) async throws -> [HanlinAISDKMessage] {
+        try Task.checkCancellation()
+        var messages: [HanlinAISDKMessage] = []
+        for attachment in attachments {
+            try Task.checkCancellation()
+            // Keep the typed image part's media type identical to the registry's
+            // normalized declaration. The original registry validates the MIME.
+            let mediaType = attachment.mediaType.components(separatedBy: ";")[0]
+                .trimmingCharacters(in: .whitespaces).lowercased()
+            let metadata = try await owner.registerAttachmentData(attachment.data,
+                mediaType: mediaType, access: access, uiRunID: uiRunID)
+            try Task.checkCancellation()
+            let originalMetadata = try HanlinJSONValue.array([.object([
+                "handle": .string(metadata.handle),
+                "mediaType": .string(metadata.mediaType),
+                "byteCount": .integer(Int64(metadata.byteCount))
+            ])]).canonicalJSONData()
+            var parts: [HanlinAISDKMessagePart] = [.text(
+                "[Authorized attachment metadata for this message]\n"
+                    + String(decoding: originalMetadata, as: UTF8.self))]
+            if metadata.mediaType.hasPrefix("image/") {
+                parts.append(.imageData(attachment.data, mediaType: metadata.mediaType))
+            }
+            messages.append(.init(role: .user, parts: parts))
+        }
+        return messages
+    }
+
 }
 
 /// Exclusive preparation ownership ends when the runner receives the prepared Session.

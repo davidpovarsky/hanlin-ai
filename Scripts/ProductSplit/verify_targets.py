@@ -24,8 +24,11 @@ def validate_native_test_membership():
              for phase in source_phases for key in phase["files"]]
     expected = {path.relative_to(ROOT).as_posix()
                 for path in (ROOT / "HanlinMiniAppsUITests").glob("*.swift")}
-    # The original provider test is intentionally shared outside the target directory.
-    expected.add("Scripts/CI/IntegrationValidation/MiniAppsProviderUITests.swift")
+    # The provider suite and shared Files-picker helper live outside the target directory.
+    expected.update({
+        "Scripts/CI/IntegrationValidation/MiniAppsProviderUITests.swift",
+        "AI_HLYUITests/HanlinPackagePickerSupport.swift",
+    })
     if not expected or len(paths) != len(set(paths)) or set(paths) != expected:
         raise RuntimeError("MiniApps UI-test target membership mismatch: " + json.dumps({
             "omitted": sorted(expected - set(paths)), "unexpected": sorted(set(paths) - expected),

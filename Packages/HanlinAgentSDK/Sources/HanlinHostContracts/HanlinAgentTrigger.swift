@@ -99,12 +99,25 @@ public struct HanlinAgentSchedule: Codable, Hashable, Sendable {
             let offset = count * intervalSeconds
             guard count.isFinite, offset.isFinite else { throw HanlinHostError.invalidArguments }
             let date = startAt.addingTimeInterval(offset)
-            guard date > cursor else { throw HanlinHostError.invalidArguments }
-            return date
+            guard date.timeIntervalSinceReferenceDate.isFinite else { throw HanlinHostError.invalidArguments }
+            if date > cursor { return date }
+            // Division can round a previously returned occurrence down to the prior ordinal.
+            // Try the following anchored occurrence once; a nonadvancing Date remains invalid.
+            let followingCount = count + 1
+            let followingOffset = followingCount * intervalSeconds
+            guard followingCount > count, followingOffset.isFinite else { throw HanlinHostError.invalidArguments }
+            let followingDate = startAt.addingTimeInterval(followingOffset)
+            guard followingDate.timeIntervalSinceReferenceDate.isFinite, followingDate > cursor else {
+                throw HanlinHostError.invalidArguments
+            }
+            return followingDate
         case .calendar:
             guard let components, let zone = TimeZone(identifier: timeZoneIdentifier) else { throw HanlinHostError.invalidArguments }
             var calendar = Calendar(identifier: .gregorian); calendar.timeZone = zone
-            return calendar.nextDate(after: max(cursor, startAt.addingTimeInterval(-1)),
+            // Components has no nanoseconds, so Calendar matches whole-second instants.
+            let beforeStart = Date(timeIntervalSinceReferenceDate:
+                startAt.timeIntervalSinceReferenceDate.rounded(.up) - 1)
+            return calendar.nextDate(after: max(cursor, beforeStart),
                 matching: components.dateComponents, matchingPolicy: .nextTime,
                 repeatedTimePolicy: repeatedTimePolicy == .first ? .first : .last, direction: .forward)
         }

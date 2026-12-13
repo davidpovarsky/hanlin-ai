@@ -1,0 +1,554 @@
+{
+  "status": "THIRTY_NINE_UNIQUE_ORIGINAL_NATIVE_INVOCATIONS_QUALIFIED",
+  "atUTC": "2026-12-06T20:07:12.950948+00:00",
+  "productionSource": "7c67104d9d08675906dd3e5448f20379d64110a8",
+  "currentSource": "644a15a3a39c9450169109890da9268962ab661d",
+  "currentTree": "18ee89191c08f26e23540688ce64ce5ce1a2ae45",
+  "nativePlatform": "macOS",
+  "qualifiedMethods": 16,
+  "qualifiedInvocations": 39,
+  "preservedPrior36": 36,
+  "newFailedOnlyRetryPasses": 3,
+  "replayedPriorPassingInvocations": 0,
+  "original39RawGateStatus": "FAILED_PRESERVED",
+  "failedOnlyRetryStatus": "EXECUTED_PASS",
+  "planSHA256": "182b2365d33b73f71738f519aaa60d0f25f1719905aef17c21892e2facd2ff7c",
+  "observedInvocations": [
+    {
+      "suite": "HanlinProviderRefusalTests",
+      "method": "parserPreservesEveryRefusalScalarAndOriginalFinishReason",
+      "invocations": 1,
+      "actualPassLine": "✔ Test parserPreservesEveryRefusalScalarAndOriginalFinishReason() passed after 0.001 seconds.",
+      "identities": [
+        {
+          "method": "parserPreservesEveryRefusalScalarAndOriginalFinishReason",
+          "arguments": [],
+          "outcome": "PASS"
+        }
+      ]
+    },
+    {
+      "suite": "HanlinProviderRefusalTests",
+      "method": "placeholdersAndWrongTypedRefusalRetainTheOrdinaryAnswer",
+      "invocations": 6,
+      "actualPassLine": "✔ Test placeholdersAndWrongTypedRefusalRetainTheOrdinaryAnswer(_:) with 6 test cases passed after 0.013 seconds.",
+      "identities": [
+        {
+          "method": "placeholdersAndWrongTypedRefusalRetainTheOrdinaryAnswer",
+          "arguments": [
+            {
+              "name": "representation",
+              "value": "null"
+            }
+          ],
+          "outcome": "PASS"
+        },
+        {
+          "method": "placeholdersAndWrongTypedRefusalRetainTheOrdinaryAnswer",
+          "arguments": [
+            {
+              "name": "representation",
+              "value": "empty"
+            }
+          ],
+          "outcome": "PASS"
+        },
+        {
+          "method": "placeholdersAndWrongTypedRefusalRetainTheOrdinaryAnswer",
+          "arguments": [
+            {
+              "name": "representation",
+              "value": "number"
+            }
+          ],
+          "outcome": "PASS"
+        },
+        {
+          "method": "placeholdersAndWrongTypedRefusalRetainTheOrdinaryAnswer",
+          "arguments": [
+            {
+              "name": "representation",
+              "value": "bool"
+            }
+          ],
+          "outcome": "PASS"
+        },
+        {
+          "method": "placeholdersAndWrongTypedRefusalRetainTheOrdinaryAnswer",
+          "arguments": [
+            {
+              "name": "representation",
+              "value": "object"
+            }
+          ],
+          "outcome": "PASS"
+        },
+        {
+          "method": "placeholdersAndWrongTypedRefusalRetainTheOrdinaryAnswer",
+          "arguments": [
+            {
+              "name": "representation",
+              "value": "array"
+            }
+          ],
+          "outcome": "PASS"
+        }
+      ]
+    },
+    {
+      "suite": "HanlinProviderRefusalTests",
+      "method": "originalSDKAdaptersPreserveRefusalAndNeverRetryAnExplicitRefusal",
+      "invocations": 10,
+      "actualPassLine": "✔ Test originalSDKAdaptersPreserveRefusalAndNeverRetryAnExplicitRefusal(_:) with 10 test cases passed after 0.070 seconds.",
+      "identities": [
+        {
+          "method": "originalSDKAdaptersPreserveRefusalAndNeverRetryAnExplicitRefusal",
+          "arguments": [
+            {
+              "name": "scenario",
+              "value": "native/stop"
+            }
+          ],
+          "outcome": "PASS"
+        },
+        {
+          "method": "originalSDKAdaptersPreserveRefusalAndNeverRetryAnExplicitRefusal",
+          "arguments": [
+            {
+              "name": "scenario",
+              "value": "native/length"
+            }
+          ],
+          "outcome": "PASS"
+        },
+        {
+          "method": "originalSDKAdaptersPreserveRefusalAndNeverRetryAnExplicitRefusal",
+          "arguments": [
+            {
+              "name": "scenario",
+              "value": "native/content_filter"
+            }
+          ],
+          "outcome": "PASS"
+        },
+        {
+          "method": "originalSDKAdaptersPreserveRefusalAndNeverRetryAnExplicitRefusal",
+          "arguments": [
+            {
+              "name": "scenario",
+              "value": "native/done"
+            }
+          ],
+          "outcome": "PASS"
+        },
+        {
+          "method": "originalSDKAdaptersPreserveRefusalAndNeverRetryAnExplicitRefusal",
+          "arguments": [
+            {
+              "name": "scenario",
+              "value": "native/eof"
+            }
+          ],
+          "outcome": "PASS"
+        },
+        {
+          "method": "originalSDKAdaptersPreserveRefusalAndNeverRetryAnExplicitRefusal",
+          "arguments": [
+            {
+              "name": "scenario",
+              "value": "compatible/stop"
+            }
+          ],
+          "outcome": "PASS"
+        },
+        {
+          "method": "originalSDKAdaptersPreserveRefusalAndNeverRetryAnExplicitRefusal",
+          "arguments": [
+            {
+              "name": "scenario",
+              "value": "compatible/length"
+            }
+          ],
+          "outcome": "PASS"
+        },
+        {
+          "method": "originalSDKAdaptersPreserveRefusalAndNeverRetryAnExplicitRefusal",
+          "arguments": [
+            {
+              "name": "scenario",
+              "value": "compatible/content_filter"
+            }
+          ],
+          "outcome": "PASS"
+        },
+        {
+          "method": "originalSDKAdaptersPreserveRefusalAndNeverRetryAnExplicitRefusal",
+          "arguments": [
+            {
+              "name": "scenario",
+              "value": "compatible/done"
+            }
+          ],
+          "outcome": "PASS"
+        },
+        {
+          "method": "originalSDKAdaptersPreserveRefusalAndNeverRetryAnExplicitRefusal",
+          "arguments": [
+            {
+              "name": "scenario",
+              "value": "compatible/eof"
+            }
+          ],
+          "outcome": "PASS"
+        }
+      ]
+    },
+    {
+      "suite": "HanlinProviderRefusalTests",
+      "method": "refusalOnlyDoesNotBecomeBlankSuccessOrAnEmptyResponseRetry",
+      "invocations": 2,
+      "actualPassLine": "✔ Test refusalOnlyDoesNotBecomeBlankSuccessOrAnEmptyResponseRetry(_:) with 2 test cases passed after 0.011 seconds.",
+      "identities": [
+        {
+          "method": "refusalOnlyDoesNotBecomeBlankSuccessOrAnEmptyResponseRetry",
+          "arguments": [
+            {
+              "name": "native",
+              "value": false
+            }
+          ],
+          "outcome": "PASS"
+        },
+        {
+          "method": "refusalOnlyDoesNotBecomeBlankSuccessOrAnEmptyResponseRetry",
+          "arguments": [
+            {
+              "name": "native",
+              "value": true
+            }
+          ],
+          "outcome": "PASS"
+        }
+      ]
+    },
+    {
+      "suite": "HanlinProviderRefusalTests",
+      "method": "originalOfflineReplayReportsBothRefusalsWithoutReplayingTheCapturedResponse",
+      "invocations": 2,
+      "actualPassLine": "✔ Test originalOfflineReplayReportsBothRefusalsWithoutReplayingTheCapturedResponse(_:) with 2 test cases passed after 0.035 seconds.",
+      "identities": [
+        {
+          "method": "originalOfflineReplayReportsBothRefusalsWithoutReplayingTheCapturedResponse",
+          "arguments": [
+            {
+              "name": "native",
+              "value": false
+            }
+          ],
+          "outcome": "PASS"
+        },
+        {
+          "method": "originalOfflineReplayReportsBothRefusalsWithoutReplayingTheCapturedResponse",
+          "arguments": [
+            {
+              "name": "native",
+              "value": true
+            }
+          ],
+          "outcome": "PASS"
+        }
+      ]
+    },
+    {
+      "suite": "HanlinProviderRefusalTests",
+      "method": "privateRawCapturePreservesEveryOriginalOptionAndCallerVisibility",
+      "invocations": 3,
+      "actualPassLine": "✔ Test privateRawCapturePreservesEveryOriginalOptionAndCallerVisibility(_:) with 3 test cases passed after 0.002 seconds.",
+      "identities": [
+        {
+          "method": "privateRawCapturePreservesEveryOriginalOptionAndCallerVisibility",
+          "arguments": [
+            {
+              "name": "setting",
+              "value": "default"
+            }
+          ],
+          "outcome": "PASS"
+        },
+        {
+          "method": "privateRawCapturePreservesEveryOriginalOptionAndCallerVisibility",
+          "arguments": [
+            {
+              "name": "setting",
+              "value": "off"
+            }
+          ],
+          "outcome": "PASS"
+        },
+        {
+          "method": "privateRawCapturePreservesEveryOriginalOptionAndCallerVisibility",
+          "arguments": [
+            {
+              "name": "setting",
+              "value": "on"
+            }
+          ],
+          "outcome": "PASS"
+        }
+      ]
+    },
+    {
+      "suite": "HanlinProviderRefusalTests",
+      "method": "nonChatWrapperPreservesItsOriginalRawPolicyAndMeaning",
+      "invocations": 1,
+      "actualPassLine": "✔ Test nonChatWrapperPreservesItsOriginalRawPolicyAndMeaning() passed after 0.001 seconds.",
+      "identities": [
+        {
+          "method": "nonChatWrapperPreservesItsOriginalRawPolicyAndMeaning",
+          "arguments": [],
+          "outcome": "PASS"
+        }
+      ]
+    },
+    {
+      "suite": "HanlinProviderRefusalTests",
+      "method": "privateRawChunksDoNotTurnTheOriginalEmptyRetryIntoVisibleOutput",
+      "invocations": 1,
+      "actualPassLine": "✔ Test privateRawChunksDoNotTurnTheOriginalEmptyRetryIntoVisibleOutput() passed after 0.001 seconds.",
+      "identities": [
+        {
+          "method": "privateRawChunksDoNotTurnTheOriginalEmptyRetryIntoVisibleOutput",
+          "arguments": [],
+          "outcome": "PASS"
+        }
+      ]
+    },
+    {
+      "suite": "HanlinProviderRefusalTests",
+      "method": "priorToolActivityIsNotReplayedOrCompletedAfterRefusal",
+      "invocations": 1,
+      "actualPassLine": "✔ Test priorToolActivityIsNotReplayedOrCompletedAfterRefusal() passed after 0.001 seconds.",
+      "identities": [
+        {
+          "method": "priorToolActivityIsNotReplayedOrCompletedAfterRefusal",
+          "arguments": [],
+          "outcome": "PASS"
+        }
+      ]
+    },
+    {
+      "suite": "HanlinProviderRefusalTests",
+      "method": "originalSDKCannotDispatchAToolFromTheSameRefusedChunk",
+      "invocations": 2,
+      "actualPassLine": "✔ Test originalSDKCannotDispatchAToolFromTheSameRefusedChunk(_:) with 2 test cases passed after 0.010 seconds.",
+      "identities": [
+        {
+          "method": "originalSDKCannotDispatchAToolFromTheSameRefusedChunk",
+          "arguments": [
+            {
+              "name": "native",
+              "value": false
+            }
+          ],
+          "outcome": "PASS"
+        },
+        {
+          "method": "originalSDKCannotDispatchAToolFromTheSameRefusedChunk",
+          "arguments": [
+            {
+              "name": "native",
+              "value": true
+            }
+          ],
+          "outcome": "PASS"
+        }
+      ]
+    },
+    {
+      "suite": "HanlinProviderRefusalTests",
+      "method": "originalSDKErrorPartIsNotReplacedByARefusal",
+      "invocations": 1,
+      "actualPassLine": "✔ Test originalSDKErrorPartIsNotReplacedByARefusal() passed after 0.001 seconds.",
+      "identities": [
+        {
+          "method": "originalSDKErrorPartIsNotReplacedByARefusal",
+          "arguments": [],
+          "outcome": "PASS"
+        }
+      ]
+    },
+    {
+      "suite": "HanlinProviderRefusalTests",
+      "method": "thrownNetworkFailureIsNotReplacedByARefusal",
+      "invocations": 1,
+      "actualPassLine": "✔ Test thrownNetworkFailureIsNotReplacedByARefusal() passed after 0.001 seconds.",
+      "identities": [
+        {
+          "method": "thrownNetworkFailureIsNotReplacedByARefusal",
+          "arguments": [],
+          "outcome": "PASS"
+        }
+      ]
+    },
+    {
+      "suite": "HanlinProviderRefusalTests",
+      "method": "cancelledSDKConsumerDrainsItsOriginalStreamWithoutRefusalCompletion",
+      "invocations": 1,
+      "actualPassLine": "✔ Test cancelledSDKConsumerDrainsItsOriginalStreamWithoutRefusalCompletion() passed after 0.014 seconds.",
+      "identities": [
+        {
+          "method": "cancelledSDKConsumerDrainsItsOriginalStreamWithoutRefusalCompletion",
+          "arguments": [],
+          "outcome": "PASS"
+        }
+      ]
+    },
+    {
+      "suite": "HanlinProviderRefusalTests",
+      "method": "originalDirectTransportCannotPublishRefusedCompletionOrToolDispatch",
+      "invocations": 5,
+      "actualPassLine": "✔ Test originalDirectTransportCannotPublishRefusedCompletionOrToolDispatch(_:) with 5 test cases passed after 0.316 seconds.",
+      "identities": [
+        {
+          "method": "originalDirectTransportCannotPublishRefusedCompletionOrToolDispatch",
+          "arguments": [
+            {
+              "name": "ending",
+              "value": "stop"
+            }
+          ],
+          "outcome": "PASS"
+        },
+        {
+          "method": "originalDirectTransportCannotPublishRefusedCompletionOrToolDispatch",
+          "arguments": [
+            {
+              "name": "ending",
+              "value": "length"
+            }
+          ],
+          "outcome": "PASS"
+        },
+        {
+          "method": "originalDirectTransportCannotPublishRefusedCompletionOrToolDispatch",
+          "arguments": [
+            {
+              "name": "ending",
+              "value": "content_filter"
+            }
+          ],
+          "outcome": "PASS"
+        },
+        {
+          "method": "originalDirectTransportCannotPublishRefusedCompletionOrToolDispatch",
+          "arguments": [
+            {
+              "name": "ending",
+              "value": "done"
+            }
+          ],
+          "outcome": "PASS"
+        },
+        {
+          "method": "originalDirectTransportCannotPublishRefusedCompletionOrToolDispatch",
+          "arguments": [
+            {
+              "name": "ending",
+              "value": "eof"
+            }
+          ],
+          "outcome": "PASS"
+        }
+      ]
+    },
+    {
+      "suite": "HanlinProviderRefusalTests",
+      "method": "directNetworkFailureKeepsItsOriginalCauseAfterRefusal",
+      "invocations": 1,
+      "actualPassLine": "✔ Test directNetworkFailureKeepsItsOriginalCauseAfterRefusal() passed after 0.074 seconds.",
+      "identities": [
+        {
+          "method": "directNetworkFailureKeepsItsOriginalCauseAfterRefusal",
+          "arguments": [],
+          "outcome": "PASS"
+        }
+      ]
+    },
+    {
+      "suite": "HanlinProviderRefusalTests",
+      "method": "directCancellationDoesNotPublishARefusalOrSuccessfulCompletion",
+      "invocations": 1,
+      "actualPassLine": "✔ Test directCancellationDoesNotPublishARefusalOrSuccessfulCompletion() passed after 0.088 seconds.",
+      "identities": [
+        {
+          "method": "directCancellationDoesNotPublishARefusalOrSuccessfulCompletion",
+          "arguments": [],
+          "outcome": "PASS"
+        }
+      ]
+    }
+  ],
+  "proofBindings": [
+    {
+      "path": "/Users/m1/builds/hanlin-provider-refusal-8c41bf36/evidence/native-7c67104d-attempt01/RESULT.json",
+      "sha256": "4cc81deb67898de4c47ae1f6b76407732a075b94040f89edebcde5722c31a474"
+    },
+    {
+      "path": "/Users/m1/builds/hanlin-provider-refusal-8c41bf36/evidence/native-7c67104d-attempt01/QUALIFIED-PASS36.json",
+      "sha256": "0fc4042143848c18331c78f145663b35c1d6e29e955d7db9245e1649f3a40471"
+    },
+    {
+      "path": "/Users/m1/builds/hanlin-provider-refusal-8c41bf36/evidence/native-7c67104d-attempt01/test.log",
+      "sha256": "046fa1c0284dc9128ab2ba501be8a04cde3daa40c50c395b61e8942c94eb7819"
+    },
+    {
+      "path": "/Users/m1/builds/hanlin-provider-refusal-8c41bf36/evidence/native-644a15a3-attempt01/RESULT.json",
+      "sha256": "c83150601a36fdaec4b998ea8ae8a00558da801ce8aee5d351233a3f0ebcbac5"
+    },
+    {
+      "path": "/Users/m1/builds/hanlin-provider-refusal-8c41bf36/evidence/native-644a15a3-attempt01/test.log",
+      "sha256": "91b5329919f7c907891b683fc7330132c1df83e3eefae7feb6af43222f37d8f2"
+    },
+    {
+      "path": "/Users/m1/builds/hanlin-provider-refusal-8c41bf36/evidence/native-644a15a3-attempt01/NATIVE-CASE-READBACK.json",
+      "sha256": "ea5117635fc52e47f57be732a5d806d7e324bb95091740d06548cd9321437223"
+    },
+    {
+      "path": "/Users/m1/builds/hanlin-provider-refusal-8c41bf36/closed-native-custody-7c67104d-before-option-fixture/RESULT.json",
+      "sha256": "7ab0b3e033500f4539ba12efc049002bc6052bded628dc4fdca9460a0537551f"
+    },
+    {
+      "path": "/Users/m1/builds/hanlin-provider-refusal-8c41bf36/evidence/OPTION-SOURCE-PEER.json",
+      "sha256": "ffc996118be18597816550d25039bf1c0d2c7dc4bff9aa8e662c1bffcd816c51"
+    }
+  ],
+  "sourceImpact": {
+    "wholeTestReconstructionByReversingOnlyTwoEncodingBlocks": true,
+    "allOther15MethodsAndHelpersByteIdentical": true,
+    "all7ProductionFilesByteIdentical": true,
+    "originalFocusedManifestUnchanged": true,
+    "originalDependencyPinsUnchanged": true,
+    "unchangedNativeInputFiles": 69,
+    "onlyChangedInput": "Tests/HanlinChatCoreTests/ProviderConformance/HanlinProviderRefusalTests.swift",
+    "oldSourceManifestSHA256": "f72c2bb086b100c2681ac8c7af2a7eb75f073b64ebd7e3c6c85a6cbe2a8948f8",
+    "newSourceManifestSHA256": "0fefc9eff6483a7a60b5e7fb33d26639feaff428bafe0f9e99e00dd4cfcc99d1"
+  },
+  "closedOriginalProductsCustodySHA256": "7ab0b3e033500f4539ba12efc049002bc6052bded628dc4fdca9460a0537551f",
+  "actualRetryCaseReadbackSHA256": "ea5117635fc52e47f57be732a5d806d7e324bb95091740d06548cd9321437223",
+  "actualXML": {
+    "path": "/Users/m1/builds/hanlin-provider-refusal-8c41bf36/evidence/native-644a15a3-attempt01/results-swift-testing.xml",
+    "sha256": "c4112e236626230c1324a110a4e872889de82684f45b54155e8381c89020a8a9",
+    "scope": "Actual native Swift Testing output; no generated or invented XML"
+  },
+  "freshRetryGroupsEmpty": [
+    78446,
+    78594
+  ],
+  "allOwnedPinsReleased": true,
+  "newNativeExecutionByThisQualification": 0,
+  "limits": [
+    "Original39 failed raw wrapper and log remain unchanged; this separate qualification joins36 prior passes with3 actual corrected-fixture passes",
+    "No live provider endpoint, account, iOS runtime, full-application, UI, TestFlight, or historical NVIDIA root-cause claim",
+    "Only two test-side JSON encodings sort object keys; public/provider serialization and all16 option assertions remain unchanged"
+  ]
+}

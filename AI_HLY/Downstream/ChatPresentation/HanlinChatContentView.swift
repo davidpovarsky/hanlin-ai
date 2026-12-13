@@ -8,12 +8,14 @@ import SwiftUI
 @MainActor
 struct HanlinChatContentView: View {
     let projection: HanlinChatContentProjection
+    var isStreaming = false
     var savePersonal: (@MainActor @Sendable (ChatTextQuote) -> Void)?
     var saveKnowledge: (@MainActor @Sendable (String) -> Void)?
 
     var body: some View {
         HanlinInlineMessageDocument(parts: projection.parts.map(documentPart),
-            messageText: projection.plainText, savePersonal: savePersonal, saveKnowledge: saveKnowledge)
+            messageText: projection.plainText, isStreaming: isStreaming,
+            savePersonal: savePersonal, saveKnowledge: saveKnowledge)
     }
 
     private func documentPart(_ part: HanlinChatContentProjection.Part) -> HanlinInlineMessageDocument.Part {

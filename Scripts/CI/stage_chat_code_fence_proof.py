@@ -19,13 +19,19 @@ def stage(root: pathlib.Path, output: pathlib.Path) -> None:
         shutil.copy2(file, destination / file.name)
         evidence.append({"path": file.relative_to(root).as_posix(), "sha256": hashlib.sha256(file.read_bytes()).hexdigest()})
     shutil.copytree(source / "Resources", destination / "Resources", dirs_exist_ok=True)
-    # Compile the exact canonical typography/profile module used by the renderer;
-    # the focused package neither copies an app logger nor invents a typography stub.
-    kit = output / "Sources/HanlinPresentationKit"
-    kit.mkdir(parents=True, exist_ok=True)
-    for file in sorted((presentation / "HanlinPresentationKit").glob("*.swift")):
-        shutil.copy2(file, kit / file.name)
-        evidence.append({"path": file.relative_to(root).as_posix(), "sha256": hashlib.sha256(file.read_bytes()).hexdigest()})
+    # Compile both complete canonical modules, including their resources and
+    # nested source paths. PresentationKit imports PlatformContracts in production.
+    for name, module in [
+        ("HanlinPlatformContracts", root / "Packages/HanlinPlatform/Sources/HanlinPlatformContracts"),
+        ("HanlinPresentationKit", presentation / "HanlinPresentationKit"),
+    ]:
+        for file in sorted(module.rglob("*")):
+            if not file.is_file():
+                continue
+            target = output / "Sources" / name / file.relative_to(module)
+            target.parent.mkdir(parents=True, exist_ok=True)
+            shutil.copy2(file, target)
+            evidence.append({"path": file.relative_to(root).as_posix(), "sha256": hashlib.sha256(file.read_bytes()).hexdigest()})
     localization = presentation / "HanlinLocalization"
     for file in sorted(localization.rglob("*")):
         if not file.is_file():
@@ -44,7 +50,10 @@ import PackageDescription
 let package = Package(name: "HanlinCodeFenceProof", defaultLocalization: "zh-Hans", platforms: [.iOS("27.0")],
     products: [.library(name: "HanlinCodeFenceProof", targets: ["HanlinCodeFenceProof"])],
     targets: [
-        .target(name: "HanlinPresentationKit"),
+        .target(name: "HanlinPlatformContracts", resources: [.process("Resources")],
+                swiftSettings: [.unsafeFlags(["-application-extension"], .when(platforms: [.iOS]))],
+                linkerSettings: [.unsafeFlags(["-Xlinker", "-application_extension"], .when(platforms: [.iOS]))]),
+        .target(name: "HanlinPresentationKit", dependencies: ["HanlinPlatformContracts"]),
         .target(name: "HanlinLocalization", resources: [.process("Resources")]),
         .target(name: "HanlinCodeFenceProof", dependencies: ["HanlinPresentationKit", "HanlinLocalization"],
                 resources: [.copy("Resources/HanlinCodeFenceAssets.json"),

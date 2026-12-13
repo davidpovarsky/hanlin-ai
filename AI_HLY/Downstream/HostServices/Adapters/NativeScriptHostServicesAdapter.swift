@@ -356,7 +356,7 @@ public final class NativeScriptHostServicesAdapter: NSObject, @unchecked Sendabl
         completion: @escaping (String?, String?) -> Void
     ) {
         nonisolated(unsafe) let safeCompletion = completion
-        if targetID == "hanlin.host-services", action.hasPrefix("apple.") || action == "agent.workspace" {
+        if targetID == "hanlin.host-services", action.hasPrefix("apple.") || action == "agent.workspace" || action.hasPrefix("files.") {
             let ctx = context
             let requestID = UUID().uuidString.lowercased()
             let accepted = lock.withLock {

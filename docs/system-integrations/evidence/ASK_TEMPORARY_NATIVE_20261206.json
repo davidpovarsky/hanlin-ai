@@ -1,0 +1,62 @@
+{
+  "core": {
+    "actualNativeCurrent": 5,
+    "custodySHA256": "61fa2de49ada7613af1dbcfe7c25d465823edd8e393e6692db12764acdc94200",
+    "priorNativeQualifiedWithoutReplay": 10,
+    "priorTenImpactSHA256": "0eb74d712f7938845fca5aa1b5a43e062bb38511a7f6ca19d509b62153a89e05",
+    "qualificationSHA256": "ee9e7addaaf4665b92f99c868fde43873dda941e5e592979ebf793a495d3fb58",
+    "source": "9b9abdd2d235bcb5064d0745ca068477a0bb7142",
+    "uniqueAccepted": 15
+  },
+  "externalProvider": "NOT_CALLED",
+  "featureSource": "28f4309decffdc04e7c4b717ebfc76a30f4947fc",
+  "featureTree": "ceefdd0ea305b52e525e2f2ee27357a89b2be818",
+  "featureVsNativeOnlyDifferences": [
+    "M AI_HLY/Downstream/SDK/HanlinConversationComposerView.swift",
+    "A AI_HLYTests/HanlinConversationSharedDraftPresentationTests.swift",
+    "D docs/system-integrations/evidence/ASK_SELECTED_NATIVE_20261206.json"
+  ],
+  "front": {
+    "allGroupsEmpty": true,
+    "bftReceiptSHA256": "0cc3ed655df11aab8551db6a343d3bedc3618fffe238a528a53b370ae9260378",
+    "bftSeconds": 394.55094814300537,
+    "core15ImpactSHA256": "d7c33ac4578374f363f0dc7228d7813cab785567676fec1498204bff73c59149",
+    "custody": "/Users/m1/builds/hanlin-integration-unit-host-7d404929/closed-temporary-front-custody-572c5e04/CUSTODY.json",
+    "custodySHA256": "0612300fe7402f31d304876043717467785fcb319c1169a2c439a20d594ea812",
+    "exactInvocationsSHA256": "41e7f6709a5a43cbb63e200f32a353dc38c2047be9912fcbdbd27bf71465dfe2",
+    "failed": 0,
+    "nativeEvidence": "/Users/m1/builds/hanlin-integration-unit-host-7d404929/acceptance-temporary-front-572c5e04",
+    "nativeInvocations": 8,
+    "ownedSimulator": "99588493-A819-4505-8338-8040D661BF92",
+    "ownedSimulatorState": "Shutdown",
+    "passed": 8,
+    "qualificationSHA256": "7dee47804018ef254dbc0f07ed0ed6f4da2f369dd11edc385b6fce22e6bdb068",
+    "runtimeReceiptSHA256": "061fcf8083f3aa68284771ba03b3f1fa013869c119cdfbf3c080cefafa0bc542",
+    "runtimeSeconds": 76.05328583717346,
+    "skipped": 0
+  },
+  "metadata17": {
+    "extractionSHA256": "d7edd0c179a2b8377ec476125350f1a99be9dd9debc79172744b42a045f9e2b5",
+    "hostAndPackageAskActionIdentical": true,
+    "hostAndPackageStorageEnumIdentical": true,
+    "newExtractorInvocations": 0,
+    "old16FullDefinitionsUnchanged": true,
+    "originalThreeShortcutsUnchanged": true,
+    "status": "ACTUAL_HOST_AND_PACKAGE_METADATA17_PASS",
+    "storageCases": [
+      "saved",
+      "temporary"
+    ],
+    "storageDefault": "saved"
+  },
+  "nativeRuntime": "iOS 27.0 simulator",
+  "nativeSource": "572c5e0408b739797a0ea66a71c4239c69489f92",
+  "nativeToolchain": "Xcode 27.2 / 27B52",
+  "nativeTree": "ce196e555a42bbb0869ff1ffbf11696695d75435",
+  "nextGap": "Public Return Only/files-only/two-turn native execution via original registry/default controller; test-only next leaf, no production changes planned.",
+  "prior229Replayed": false,
+  "recordedUTC": "2026-12-06T13:44:00Z",
+  "schemaVersion": 1,
+  "sourceIntakeSHA256": "11ee2a1eb1ad1c33d66ee0ccf13263b59ed7b0912490ee22b46da69f3c9d6dd7",
+  "systemShortcutsUIIndexingAndLockedBackground": "NOT_VERIFIED"
+}

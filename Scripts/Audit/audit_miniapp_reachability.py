@@ -239,10 +239,10 @@ def build() -> dict:
         "AI_HLY/Downstream/Agents/HanlinApplicationAgentTriggers.swift",
         "AI_HLY/Downstream/SDK/HanlinApplicationComponents.swift",
         "AI_HLY/Downstream/ScriptingPlatform/HanlinScriptingPlatform.swift",
-        "AI_HLY/Downstream/ScriptingPlatform/ScriptingPackageCenterViews.swift",
         "AI_HLY/Downstream/SystemIntegrations/ChavrusaShareActionTarget.swift",
         "AI_HLY/Downstream/SystemIntegrations/ChavrusaShareInbox.swift",
         "AI_HLY/Downstream/SystemIntegrations/ChavrusaShareInboxView.swift",
+        "AI_HLY/NativeAppPlatform/AppsHub/NativeAppsCatalogView.swift",
         "AI_HLY/Views/Components/ChatViewBottom.swift",
     ]:
         raise ValueError(f"Share inbox callers changed; re-audit reachability: {share_references}")

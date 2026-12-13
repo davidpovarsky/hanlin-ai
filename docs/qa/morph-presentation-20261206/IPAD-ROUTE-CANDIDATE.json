@@ -1,0 +1,13 @@
+{
+  "at": "2026-12-06T07:42:11.831580+00:00",
+  "base": "5444d546a9861d3208fd2fd18a8d0202e08096ca",
+  "status": "SOURCE_CANDIDATE_NOT_UI_ACCEPTED",
+  "path": "AI_HLY/ListView.swift",
+  "sha256": "d468ec0983c806325b80acd4e7ee80c374b4d92f21c77c8c6dab05213304cdf9",
+  "changes": "Remove unused legacy ChatRecords navigationPath, its unwritten hideTabBar relay, and competing sidebar navigationDestination. Existing guardedSelection and typed workspacePath remain sole route owners.",
+  "evidence": "Actual original iPadEN all8fail; firstwide screenshot selectedchat+toolbar but no native editor; runtimeprobe editors[]; no wideworkspace AXidentifiers. Competing registration is not proven sole cause; investigate native stack parentage if exactUIstillfails.",
+  "parse": "PASS",
+  "peer": "hanlin_release found legacy route unused and supported narrow removal before layout change",
+  "source": "74014bc9a0e21620dd65c4350b65bf7625de4e51",
+  "tree": "7f44368d6bfd640019747a19f5f82a7a1b89e383"
+}

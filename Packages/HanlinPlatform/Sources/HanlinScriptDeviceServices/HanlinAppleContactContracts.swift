@@ -48,6 +48,10 @@ public enum HanlinContactOperation: String, Codable, CaseIterable, Sendable {
 public struct HanlinContactLabeledText: Codable, Hashable, Sendable {
     public var label: String?
     public var value: String
+
+    public init(label: String? = nil, value: String) {
+        self.label = label; self.value = value
+    }
 }
 
 public struct HanlinContactPostalAddress: Codable, Hashable, Sendable {
@@ -60,25 +64,153 @@ public struct HanlinContactPostalAddress: Codable, Hashable, Sendable {
     public var isoCountryCode: String?
     public var subAdministrativeArea: String?
     public var subLocality: String?
+
+    public init(label: String? = nil, street: String? = nil, city: String? = nil,
+                state: String? = nil, postalCode: String? = nil, country: String? = nil,
+                isoCountryCode: String? = nil, subAdministrativeArea: String? = nil,
+                subLocality: String? = nil) {
+        self.label = label; self.street = street; self.city = city; self.state = state
+        self.postalCode = postalCode; self.country = country; self.isoCountryCode = isoCountryCode
+        self.subAdministrativeArea = subAdministrativeArea; self.subLocality = subLocality
+    }
 }
 
 public struct HanlinContactBirthday: Codable, Hashable, Sendable {
     public var year: Int?
     public var month: Int
     public var day: Int
+
+    public init(year: Int? = nil, month: Int, day: Int) {
+        self.year = year; self.month = month; self.day = day
+    }
+
+    func validate() throws {
+        var components = DateComponents()
+        // Contacts permits an omitted year, including a February 29 birthday.
+        components.year = year ?? 2000
+        components.month = month; components.day = day
+        guard components.isValidDate(in: Calendar(identifier: .gregorian)) else {
+            throw HanlinAppleDeviceServiceError.invalidRequest("contact_birthday")
+        }
+    }
+
+    var nativeValue: DateComponents {
+        var components = DateComponents()
+        components.year = year; components.month = month; components.day = day
+        return components
+    }
+}
+
+public enum HanlinContactType: String, Codable, CaseIterable, Sendable {
+    case person, organization
+}
+
+public struct HanlinContactLabeledDate: Codable, Hashable, Sendable {
+    public var label: String?
+    public var value: HanlinContactBirthday
+
+    public init(label: String? = nil, value: HanlinContactBirthday) {
+        self.label = label; self.value = value
+    }
+}
+
+/// Contacts requires month/day and a non-Gregorian calendar. The year and
+/// leap-month flag remain optional; no Gregorian conversion loses their meaning.
+public struct HanlinContactNonGregorianBirthday: Codable, Hashable, Sendable {
+    public var calendarIdentifier: String
+    public var year: Int?
+    public var month: Int
+    public var day: Int
+    public var isLeapMonth: Bool?
+
+    public init(calendarIdentifier: String, year: Int? = nil, month: Int, day: Int,
+                isLeapMonth: Bool? = nil) {
+        self.calendarIdentifier = calendarIdentifier; self.year = year
+        self.month = month; self.day = day; self.isLeapMonth = isLeapMonth
+    }
+
+    static let calendars: [String: Calendar.Identifier] = [
+        "buddhist": .buddhist, "chinese": .chinese, "coptic": .coptic,
+        "ethiopicAmeteMihret": .ethiopicAmeteMihret, "ethiopicAmeteAlem": .ethiopicAmeteAlem,
+        "hebrew": .hebrew, "indian": .indian, "islamic": .islamic,
+        "islamicCivil": .islamicCivil, "japanese": .japanese, "persian": .persian,
+        "republicOfChina": .republicOfChina, "islamicTabular": .islamicTabular,
+        "islamicUmmAlQura": .islamicUmmAlQura
+    ]
+
+    public static var supportedCalendarIdentifiers: [String] { calendars.keys.sorted() }
+
+    func validate() throws {
+        guard let identifier = Self.calendars[calendarIdentifier] else {
+            throw HanlinAppleDeviceServiceError.invalidRequest("contact_non_gregorian_calendar")
+        }
+        let calendar = Calendar(identifier: identifier)
+        guard calendar.maximumRange(of: .month)?.contains(month) == true,
+              calendar.maximumRange(of: .day)?.contains(day) == true else {
+            throw HanlinAppleDeviceServiceError.invalidRequest("contact_non_gregorian_birthday")
+        }
+        // Without a year, calendar-specific leap dates are legal. With a year,
+        // reject a day that Foundation would normalize into another date.
+        if year != nil, !nativeValue.isValidDate(in: calendar) {
+            throw HanlinAppleDeviceServiceError.invalidRequest("contact_non_gregorian_birthday")
+        }
+    }
+
+    var nativeValue: DateComponents {
+        var components = DateComponents()
+        components.calendar = Self.calendars[calendarIdentifier].map(Calendar.init(identifier:))
+        components.year = year; components.month = month; components.day = day
+        components.isLeapMonth = isLeapMonth
+        return components
+    }
+
+    init?(_ components: DateComponents) {
+        guard let calendar = components.calendar,
+              let name = Self.calendars.first(where: { $0.value == calendar.identifier })?.key,
+              let month = components.month, let day = components.day else { return nil }
+        self.init(calendarIdentifier: name, year: components.year, month: month, day: day,
+                  isLeapMonth: components.isLeapMonth)
+    }
+}
+
+public struct HanlinContactSocialProfile: Codable, Hashable, Sendable {
+    public var label: String?
+    public var urlString: String?
+    public var username: String?
+    public var userIdentifier: String?
+    public var service: String?
+
+    public init(label: String? = nil, urlString: String? = nil, username: String? = nil,
+                userIdentifier: String? = nil, service: String? = nil) {
+        self.label = label; self.urlString = urlString; self.username = username
+        self.userIdentifier = userIdentifier; self.service = service
+    }
+}
+
+public struct HanlinContactInstantMessageAddress: Codable, Hashable, Sendable {
+    public var label: String?
+    public var username: String
+    public var service: String
+
+    public init(label: String? = nil, username: String, service: String) {
+        self.label = label; self.username = username; self.service = service
+    }
 }
 
 public struct HanlinContactFields: Codable, Sendable {
+    public var contactType: HanlinContactType?
     public var namePrefix: String?
     public var givenName: String?
     public var middleName: String?
     public var familyName: String?
+    public var previousFamilyName: String?
     public var nameSuffix: String?
     public var nickname: String?
     public var phoneticGivenName: String?
     public var phoneticMiddleName: String?
     public var phoneticFamilyName: String?
     public var organizationName: String?
+    public var phoneticOrganizationName: String?
     public var departmentName: String?
     public var jobTitle: String?
     public var phones: [HanlinContactLabeledText]?
@@ -86,46 +218,52 @@ public struct HanlinContactFields: Codable, Sendable {
     public var urls: [HanlinContactLabeledText]?
     public var postalAddresses: [HanlinContactPostalAddress]?
     public var birthday: HanlinContactBirthday?
+    public var nonGregorianBirthday: HanlinContactNonGregorianBirthday?
+    public var dates: [HanlinContactLabeledDate]?
+    public var relations: [HanlinContactLabeledText]?
+    public var socialProfiles: [HanlinContactSocialProfile]?
+    public var instantMessageAddresses: [HanlinContactInstantMessageAddress]?
     public var imageBase64: String?
     public var clearFields: [String]?
 
     public init() {}
 
     public static let writableNames: Set<String> = [
-        "namePrefix", "givenName", "middleName", "familyName", "nameSuffix", "nickname",
+        "contactType", "namePrefix", "givenName", "middleName", "familyName", "previousFamilyName", "nameSuffix", "nickname",
         "phoneticGivenName", "phoneticMiddleName", "phoneticFamilyName",
-        "organizationName", "departmentName", "jobTitle", "phones", "emails", "urls",
-        "postalAddresses", "birthday", "imageBase64", "clearFields"
+        "organizationName", "phoneticOrganizationName", "departmentName", "jobTitle", "phones", "emails", "urls",
+        "postalAddresses", "birthday", "nonGregorianBirthday", "dates", "relations", "socialProfiles",
+        "instantMessageAddresses", "imageBase64", "clearFields"
     ]
 
     public func validate() throws {
-        if let birthday {
-            var components = DateComponents()
-            components.year = birthday.year ?? 2000
-            components.month = birthday.month
-            components.day = birthday.day
-            guard components.isValidDate(in: Calendar(identifier: .gregorian)) else {
-                throw HanlinAppleDeviceServiceError.invalidRequest("contact_birthday")
-            }
-        }
-        if let imageBase64, Data(base64Encoded: imageBase64) == nil {
-            throw HanlinAppleDeviceServiceError.invalidRequest("contact_image_base64")
-        }
-        if let clearFields, !Set(clearFields).isSubset(of: Self.writableNames.subtracting(["clearFields"])) {
+        try validate(inputBudget: .standard)
+    }
+
+    public func validate(inputBudget: HanlinAppleContactsInputBudget) throws {
+        try inputBudget.validateFields(self)
+        try birthday?.validate()
+        try nonGregorianBirthday?.validate()
+        for date in dates ?? [] { try date.value.validate() }
+        if let imageBase64 { _ = try inputBudget.imageData(imageBase64) }
+        if let clearFields, !Set(clearFields).isSubset(of: Self.writableNames.subtracting(["clearFields", "contactType"])) {
             throw HanlinAppleDeviceServiceError.invalidRequest("contact_clear_fields")
         }
         if let clearFields, !clearFields.isEmpty {
             let supplied: [String: Bool] = [
+                "contactType": contactType != nil,
                 "namePrefix": namePrefix != nil,
                 "givenName": givenName != nil,
                 "middleName": middleName != nil,
                 "familyName": familyName != nil,
+                "previousFamilyName": previousFamilyName != nil,
                 "nameSuffix": nameSuffix != nil,
                 "nickname": nickname != nil,
                 "phoneticGivenName": phoneticGivenName != nil,
                 "phoneticMiddleName": phoneticMiddleName != nil,
                 "phoneticFamilyName": phoneticFamilyName != nil,
                 "organizationName": organizationName != nil,
+                "phoneticOrganizationName": phoneticOrganizationName != nil,
                 "departmentName": departmentName != nil,
                 "jobTitle": jobTitle != nil,
                 "phones": phones != nil,
@@ -133,15 +271,26 @@ public struct HanlinContactFields: Codable, Sendable {
                 "urls": urls != nil,
                 "postalAddresses": postalAddresses != nil,
                 "birthday": birthday != nil,
+                "nonGregorianBirthday": nonGregorianBirthday != nil,
+                "dates": dates != nil,
+                "relations": relations != nil,
+                "socialProfiles": socialProfiles != nil,
+                "instantMessageAddresses": instantMessageAddresses != nil,
                 "imageBase64": imageBase64 != nil
             ]
             guard clearFields.allSatisfy({ supplied[$0] != true }) else {
                 throw HanlinAppleDeviceServiceError.invalidRequest("contact_patch_conflicting_clear_and_value")
             }
         }
-        for value in (phones ?? []) + (emails ?? []) + (urls ?? []) {
+        for value in (phones ?? []) + (emails ?? []) + (urls ?? []) + (relations ?? []) {
             guard !value.value.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty else {
                 throw HanlinAppleDeviceServiceError.invalidRequest("empty_contact_labeled_value")
+            }
+        }
+        for value in instantMessageAddresses ?? [] {
+            guard !value.username.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty,
+                  !value.service.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty else {
+                throw HanlinAppleDeviceServiceError.invalidRequest("contact_instant_message_address")
             }
         }
     }
@@ -181,6 +330,11 @@ public struct HanlinContactOperationRequest: Codable, Sendable {
     }
 
     public static func decode(_ json: String) throws -> Self {
+        try decode(json, inputBudget: .standard)
+    }
+
+    public static func decode(_ json: String, inputBudget: HanlinAppleContactsInputBudget) throws -> Self {
+        try inputBudget.validateWireByteCount(json.utf8.count)
         let data = Data(json.utf8)
         guard let object = try JSONSerialization.jsonObject(with: data) as? [String: Any],
               !object.values.contains(where: { $0 is NSNull }),
@@ -197,14 +351,30 @@ public struct HanlinContactOperationRequest: Codable, Sendable {
             let labeledKeys: Set<String> = ["label", "value"]
             let postalKeys: Set<String> = ["label", "street", "city", "state", "postalCode", "country",
                                            "isoCountryCode", "subAdministrativeArea", "subLocality"]
-            for key in ["phones", "emails", "urls", "postalAddresses"] {
+            let nestedKeys: [String: Set<String>] = [
+                "phones": labeledKeys, "emails": labeledKeys, "urls": labeledKeys,
+                "relations": labeledKeys, "postalAddresses": postalKeys,
+                "dates": ["label", "value"],
+                "socialProfiles": ["label", "urlString", "username", "userIdentifier", "service"],
+                "instantMessageAddresses": ["label", "username", "service"]
+            ]
+            for (key, keys) in nestedKeys {
                 if let raw = fields[key] {
                     guard let entries = raw as? [[String: Any]],
                           entries.allSatisfy({ value in
-                              Set(value.keys).isSubset(of: key == "postalAddresses" ? postalKeys : labeledKeys)
+                              Set(value.keys).isSubset(of: keys)
                                   && !value.values.contains(where: { $0 is NSNull })
                           }) else {
                         throw HanlinAppleDeviceServiceError.invalidRequest("contact_nested_fields")
+                    }
+                    if key == "dates" {
+                        for entry in entries {
+                            guard let date = entry["value"] as? [String: Any],
+                                  Set(date.keys).isSubset(of: ["year", "month", "day"]),
+                                  !date.values.contains(where: { $0 is NSNull }) else {
+                                throw HanlinAppleDeviceServiceError.invalidRequest("contact_date_fields")
+                            }
+                        }
                     }
                 }
             }
@@ -215,16 +385,30 @@ public struct HanlinContactOperationRequest: Codable, Sendable {
                     throw HanlinAppleDeviceServiceError.invalidRequest("contact_birthday_fields")
                 }
             }
+            if let raw = fields["nonGregorianBirthday"] {
+                guard let birthday = raw as? [String: Any],
+                      Set(birthday.keys).isSubset(of: ["calendarIdentifier", "year", "month", "day", "isLeapMonth"]),
+                      !birthday.values.contains(where: { $0 is NSNull }) else {
+                    throw HanlinAppleDeviceServiceError.invalidRequest("contact_non_gregorian_birthday_fields")
+                }
+            }
         }
         let request = try JSONDecoder().decode(Self.self, from: data)
         guard Set(object.keys).isSubset(of: request.operation.requestKeys) else {
             throw HanlinAppleDeviceServiceError.invalidRequest("contact_fields_not_applicable_to_operation")
         }
-        try request.validate()
+        try request.validate(inputBudget: inputBudget)
         return request
     }
 
     public func validate() throws {
+        try validate(inputBudget: .standard)
+    }
+
+    public func validate(inputBudget: HanlinAppleContactsInputBudget) throws {
+        // Preserve the original direct typed path. No JSON is constructed merely
+        // to measure a wire representation that this entry point does not use.
+        try inputBudget.validateInput(self)
         let supplied: [String: Bool] = [
             "identifier": identifier != nil,
             "identifiers": identifiers != nil,
@@ -271,16 +455,18 @@ public struct HanlinContactOperationRequest: Codable, Sendable {
         if operation == .exportVCard, identifiers?.isEmpty ?? true {
             throw HanlinAppleDeviceServiceError.invalidRequest("contact_identifiers_required")
         }
-        if operation == .importVCard,
-           !nonempty(vCardBase64) || Data(base64Encoded: vCardBase64 ?? "") == nil {
-            throw HanlinAppleDeviceServiceError.invalidRequest("contact_vcard_required")
+        if operation == .importVCard {
+            guard nonempty(vCardBase64) else {
+                throw HanlinAppleDeviceServiceError.invalidRequest("contact_vcard_required")
+            }
+            _ = try inputBudget.vCardData(vCardBase64 ?? "")
         }
         guard limit.map({ $0 > 0 }) ?? true, offset.map({ $0 >= 0 }) ?? true,
               birthdayMonth.map({ (1...12).contains($0) }) ?? true,
               birthdayDay.map({ (1...31).contains($0) }) ?? true else {
             throw HanlinAppleDeviceServiceError.invalidRequest("contact_filter_or_pagination")
         }
-        try item?.validate()
+        try item?.validate(inputBudget: inputBudget)
     }
 }
 

@@ -1,0 +1,437 @@
+{
+  "schemaVersion": 1,
+  "atUTC": "2026-12-06T13:27:28.876469+00:00",
+  "sourceSHA": "8d0e97f32d1a41ec846fa3fca6e7eba0915737c3",
+  "sourceRepository": "/Users/m1/builds/hanlin-share-compact-8c41bf36/source",
+  "sourceHost": "Scaleway Mac 2",
+  "sourceFiles": 67,
+  "selectedOriginalTargets": [
+    "HanlinPlatformContracts",
+    "HanlinMiniAppCore",
+    "HanlinScriptContracts",
+    "HanlinScriptStore"
+  ],
+  "originalTestTarget": "HanlinScriptStoreTests",
+  "selectedTestSuite": "HanlinShareRichTextFileIntakeTests",
+  "selectedNewMethods": 9,
+  "originalTargetDefinitionsUnchanged": true,
+  "originalResourcesUnchanged": true,
+  "originalTestMembershipPreserved": true,
+  "additiveTestFilesSinceInitialFocusedPackage": [
+    "Tests/HanlinScriptStoreTests/HanlinShareExtensionItemIntakeTests.swift",
+    "Tests/HanlinScriptStoreTests/HanlinShareRichTextFileIntakeTests.swift"
+  ],
+  "originalManifestSHA256": "b9a0f78cdd43aab5af95e5fb2923fad23b6876e94c71b714e5493a394d002b82",
+  "focusedManifestSHA256": "58df70aaec3e9c39776036a879a1fdcb0510264da9422b6a4cdf641bb13c34e1",
+  "archiveSHA256": "c95d380499196c08a0774335c33ad9223d6e196450a85d09747d24156d459af9",
+  "files": {
+    "Package.swift": {
+      "sourcePath": "Packages/HanlinPlatform/Package.swift",
+      "gitBlob": "2a948c9bea501e20cce094a6d906f3baffc2f9bd",
+      "sha256": "b9a0f78cdd43aab5af95e5fb2923fad23b6876e94c71b714e5493a394d002b82",
+      "bytes": 11187
+    },
+    "Sources/HanlinMiniAppCore/HanlinCanonicalMiniAppCatalog.swift": {
+      "sourcePath": "Packages/HanlinPlatform/Sources/HanlinMiniAppCore/HanlinCanonicalMiniAppCatalog.swift",
+      "gitBlob": "e68768d09582e2ebc4159566a8493bd1e852c803",
+      "sha256": "408ce934d6c195498caf4ac62c6de8e2b8239833f01974d0da810645073de5ff",
+      "bytes": 7112
+    },
+    "Sources/HanlinMiniAppCore/HanlinCompiledMiniAppProvider.swift": {
+      "sourcePath": "Packages/HanlinPlatform/Sources/HanlinMiniAppCore/HanlinCompiledMiniAppProvider.swift",
+      "gitBlob": "521c6caa4882d5b0c2eca08ed7ce10f0ad0a0989",
+      "sha256": "51e5059bb9e1ec6848024bd31e5e4be78774dff600ad25e2ae2bd01b9c29bab8",
+      "bytes": 4344
+    },
+    "Sources/HanlinMiniAppCore/HanlinMiniAppActionChannel.swift": {
+      "sourcePath": "Packages/HanlinPlatform/Sources/HanlinMiniAppCore/HanlinMiniAppActionChannel.swift",
+      "gitBlob": "a2aa64e90c91ec70aa16a520f446400c81f56838",
+      "sha256": "6b759f6c21148cd3b0678b8f32e4c4e04c913aa0d646f2a2e705eb103f8de98e",
+      "bytes": 5359
+    },
+    "Sources/HanlinMiniAppCore/HanlinMiniAppActionCompletion.swift": {
+      "sourcePath": "Packages/HanlinPlatform/Sources/HanlinMiniAppCore/HanlinMiniAppActionCompletion.swift",
+      "gitBlob": "11839a18d607fc31fbd4af41666ac4e348c932a0",
+      "sha256": "523105b13b0b56a8d87cf190945c6c770eb5f11689e35abfa1822dbe331d87cd",
+      "bytes": 1566
+    },
+    "Sources/HanlinMiniAppCore/HanlinMiniAppDataStore.swift": {
+      "sourcePath": "Packages/HanlinPlatform/Sources/HanlinMiniAppCore/HanlinMiniAppDataStore.swift",
+      "gitBlob": "ac8b91422a0c81dd455bd822e52c127c7ed03e9e",
+      "sha256": "e5e9761a8cb3e21572a75e6ba76f11c397ea4b9fe1ef748b4a1a601c2b286c29",
+      "bytes": 12150
+    },
+    "Sources/HanlinMiniAppCore/HanlinMiniAppDismissControl.swift": {
+      "sourcePath": "Packages/HanlinPlatform/Sources/HanlinMiniAppCore/HanlinMiniAppDismissControl.swift",
+      "gitBlob": "5b61e8e139f374acc37c863218f10eda0dc7a4fa",
+      "sha256": "260461f29d4c492f206fc428b203c818476b2adc5c6225b3ff8f41db1a88e01e",
+      "bytes": 1326
+    },
+    "Sources/HanlinMiniAppCore/HanlinMiniAppKeyValueStore.swift": {
+      "sourcePath": "Packages/HanlinPlatform/Sources/HanlinMiniAppCore/HanlinMiniAppKeyValueStore.swift",
+      "gitBlob": "fafe30140f24b7fa22d999dbc7e25e12e36965bf",
+      "sha256": "7a38aaa9dcf97b384f54a5d63bca83457c63f4b1b44252526d29585eed859c2b",
+      "bytes": 10202
+    },
+    "Sources/HanlinMiniAppCore/HanlinMiniAppRequestBroker.swift": {
+      "sourcePath": "Packages/HanlinPlatform/Sources/HanlinMiniAppCore/HanlinMiniAppRequestBroker.swift",
+      "gitBlob": "6e7fc3d683b90252468bc4403851a64f57f5b5f9",
+      "sha256": "01bf31169e04ca73898fc830d72e0d8824c43563678291823103ac978f114f2c",
+      "bytes": 8278
+    },
+    "Sources/HanlinMiniAppCore/HanlinMiniAppVisibilityStore.swift": {
+      "sourcePath": "Packages/HanlinPlatform/Sources/HanlinMiniAppCore/HanlinMiniAppVisibilityStore.swift",
+      "gitBlob": "c36e815db5d69d1262e7bfb13c06869561d69ef7",
+      "sha256": "a4ddcbc48b6fc68d4dd1e1de234fa0188fbb44178c80d973e8e5bdc452ef0e3b",
+      "bytes": 4479
+    },
+    "Sources/HanlinMiniAppCore/HanlinSQLiteService.swift": {
+      "sourcePath": "Packages/HanlinPlatform/Sources/HanlinMiniAppCore/HanlinSQLiteService.swift",
+      "gitBlob": "effa3491063b67f5afee18a9065ad7aae9e26d27",
+      "sha256": "4db5be3b30a95efc7cecbdbdc136c561a4a5f748788a118214ba048519e269bc",
+      "bytes": 23631
+    },
+    "Sources/HanlinPlatformContracts/HanlinAgentWorkspaceIdentity.swift": {
+      "sourcePath": "Packages/HanlinPlatform/Sources/HanlinPlatformContracts/HanlinAgentWorkspaceIdentity.swift",
+      "gitBlob": "c58b2d91569df853c0cc51a5fb89fa92a53cd7b1",
+      "sha256": "d99ec0e6a0e6370a56a05b7c8ea5eb99995aba68a1caada9d3060e5306526d2d",
+      "bytes": 2897
+    },
+    "Sources/HanlinPlatformContracts/HanlinAssistantToolDeclaration.swift": {
+      "sourcePath": "Packages/HanlinPlatform/Sources/HanlinPlatformContracts/HanlinAssistantToolDeclaration.swift",
+      "gitBlob": "c31b1de6b371dbcdf8e792aa6fa24049f72bd247",
+      "sha256": "eced270fa6b134eb082125550af2518f59d43b72ff99fe75ec05b7150aa8b6ab",
+      "bytes": 5839
+    },
+    "Sources/HanlinPlatformContracts/HanlinCapabilityAttachment.swift": {
+      "sourcePath": "Packages/HanlinPlatform/Sources/HanlinPlatformContracts/HanlinCapabilityAttachment.swift",
+      "gitBlob": "7c2ecc107f600362a2ddbc761b408d48e3300bd3",
+      "sha256": "c2e7d99680eae1616d6170833b6eca2f5ac4177f77919b1189dda2b2d5e8a966",
+      "bytes": 6978
+    },
+    "Sources/HanlinPlatformContracts/HanlinCatalogContracts.swift": {
+      "sourcePath": "Packages/HanlinPlatform/Sources/HanlinPlatformContracts/HanlinCatalogContracts.swift",
+      "gitBlob": "9526fe7c52589500dd7baa6cbef12fbc037baf4c",
+      "sha256": "757478b238a1fc3144ef51c70275539502f959dd2aca9e67dbbf2449b24f7473",
+      "bytes": 9413
+    },
+    "Sources/HanlinPlatformContracts/HanlinChatStructuredPart.swift": {
+      "sourcePath": "Packages/HanlinPlatform/Sources/HanlinPlatformContracts/HanlinChatStructuredPart.swift",
+      "gitBlob": "e5b10543c2fe174934c17a328ec38db58fa71a82",
+      "sha256": "07479b91a7ce77a8fdf5d53f3cb16939d9d46b0287efbd50b8b20b446c8ea2fa",
+      "bytes": 3784
+    },
+    "Sources/HanlinPlatformContracts/HanlinComposerConfiguration.swift": {
+      "sourcePath": "Packages/HanlinPlatform/Sources/HanlinPlatformContracts/HanlinComposerConfiguration.swift",
+      "gitBlob": "2d531a3305dd26654679ed08972e9ff8d211d7df",
+      "sha256": "3693dca787f4c4baf6f3362073013845712ed59557b67eac3f45dbc682f0bf86",
+      "bytes": 15251
+    },
+    "Sources/HanlinPlatformContracts/HanlinComposerTemporalValue.swift": {
+      "sourcePath": "Packages/HanlinPlatform/Sources/HanlinPlatformContracts/HanlinComposerTemporalValue.swift",
+      "gitBlob": "095923f53e9c86c8a546b707c81a3c28802cee5b",
+      "sha256": "d3fa4305e79ebdb72a440d3fc3931ec159dcf9d31b875190be0151182690f576",
+      "bytes": 6030
+    },
+    "Sources/HanlinPlatformContracts/HanlinContractError.swift": {
+      "sourcePath": "Packages/HanlinPlatform/Sources/HanlinPlatformContracts/HanlinContractError.swift",
+      "gitBlob": "1ba95599146746e21dc29d48fcf6437d2cd8a3e1",
+      "sha256": "ad59a698345d7c218b3787c721b93fc6104ae462f7f11000d9204b1dd03e8518",
+      "bytes": 5423
+    },
+    "Sources/HanlinPlatformContracts/HanlinDescriptors.swift": {
+      "sourcePath": "Packages/HanlinPlatform/Sources/HanlinPlatformContracts/HanlinDescriptors.swift",
+      "gitBlob": "1497945d5febdbf2467deb4d171e8c1f26bcf547",
+      "sha256": "6ddfa1da79db8f84f26c5cd1894043c2f9a8b5626fabbe674ac8541c3456d2bb",
+      "bytes": 45063
+    },
+    "Sources/HanlinPlatformContracts/HanlinExposureContracts.swift": {
+      "sourcePath": "Packages/HanlinPlatform/Sources/HanlinPlatformContracts/HanlinExposureContracts.swift",
+      "gitBlob": "0aea0d29247271384d2b4cbb084d7ecf5d2aacbc",
+      "sha256": "a975c82c8584d3f46e06150efc1222c4688283c62b5cb767b777fbafaf08ed64",
+      "bytes": 21909
+    },
+    "Sources/HanlinPlatformContracts/HanlinIdentifiers.swift": {
+      "sourcePath": "Packages/HanlinPlatform/Sources/HanlinPlatformContracts/HanlinIdentifiers.swift",
+      "gitBlob": "21850d5a3d5282e54debdc11cf008dc5b6dd4f5d",
+      "sha256": "02d34beb9cd36bc236e0326427e800d369c50cab0d052b773c2e8c19bb0c6f8c",
+      "bytes": 16108
+    },
+    "Sources/HanlinPlatformContracts/HanlinJSONSchemaDocument.swift": {
+      "sourcePath": "Packages/HanlinPlatform/Sources/HanlinPlatformContracts/HanlinJSONSchemaDocument.swift",
+      "gitBlob": "5e788e7b4ab1519d2ddd52d6b31253a4be436fa6",
+      "sha256": "d763b95edd959241d4c6931892802eb20f1bf90bd21037ed6371c4d68a5e661a",
+      "bytes": 4842
+    },
+    "Sources/HanlinPlatformContracts/HanlinManifestJSONValue.swift": {
+      "sourcePath": "Packages/HanlinPlatform/Sources/HanlinPlatformContracts/HanlinManifestJSONValue.swift",
+      "gitBlob": "4fb40198f65397841da584e6d7520bfe9c026014",
+      "sha256": "ebf50ac1114b9f7c3d2264ab2ef86dadb7b3b720c5e4201901a7cbcc30a64e72",
+      "bytes": 3308
+    },
+    "Sources/HanlinPlatformContracts/HanlinManifestSchema.swift": {
+      "sourcePath": "Packages/HanlinPlatform/Sources/HanlinPlatformContracts/HanlinManifestSchema.swift",
+      "gitBlob": "0f46e4f63e5f6a42e081b693b955767dc4a5d5ad",
+      "sha256": "c1dd837d01913bc58b72d62cf47a9a21ef4bf1f23a1b3ccdaf93858e987c4d23",
+      "bytes": 565
+    },
+    "Sources/HanlinPlatformContracts/HanlinMiniAppAuthoring.swift": {
+      "sourcePath": "Packages/HanlinPlatform/Sources/HanlinPlatformContracts/HanlinMiniAppAuthoring.swift",
+      "gitBlob": "a73f006bef1744d5a9a82738d99abd3e1328d0b9",
+      "sha256": "ef40e7b0ee39954a7d704a121adb03a13b1cd02db0cba8c28e47fb0af49a7a33",
+      "bytes": 5169
+    },
+    "Sources/HanlinPlatformContracts/HanlinMiniAppContracts.swift": {
+      "sourcePath": "Packages/HanlinPlatform/Sources/HanlinPlatformContracts/HanlinMiniAppContracts.swift",
+      "gitBlob": "0224586d26cd2dc5b1f9f4618c61ba493093c917",
+      "sha256": "eb880c3c00a789bcd21d8e0cbc353018e32b4e7d7f781415809781751515ae63",
+      "bytes": 6472
+    },
+    "Sources/HanlinPlatformContracts/HanlinModelAttempt.swift": {
+      "sourcePath": "Packages/HanlinPlatform/Sources/HanlinPlatformContracts/HanlinModelAttempt.swift",
+      "gitBlob": "51d584589806e3a248901928d9abc0336d38142f",
+      "sha256": "f6575497334b398e1822fac3620ae1a8c7bcd66147ea547853b98e1291b6e4bc",
+      "bytes": 2058
+    },
+    "Sources/HanlinPlatformContracts/HanlinPackagePath.swift": {
+      "sourcePath": "Packages/HanlinPlatform/Sources/HanlinPlatformContracts/HanlinPackagePath.swift",
+      "gitBlob": "86aee50fb8cdae2459c7ed3b98091b91b45049f3",
+      "sha256": "ab230354fd913397dfb2cb776bdde629fe0cf603b17729a7b9dc7cd9aab98c76",
+      "bytes": 1600
+    },
+    "Sources/HanlinPlatformContracts/HanlinPermissionContracts.swift": {
+      "sourcePath": "Packages/HanlinPlatform/Sources/HanlinPlatformContracts/HanlinPermissionContracts.swift",
+      "gitBlob": "3f7819721750b12326c6b8c5c37dce89eb9eb197",
+      "sha256": "f0911d44d578d35f2714b30e4aa925a953475d54fb4f9ee2da39cf0f8590fed3",
+      "bytes": 8912
+    },
+    "Sources/HanlinPlatformContracts/HanlinPreparedRuntimeVersion.swift": {
+      "sourcePath": "Packages/HanlinPlatform/Sources/HanlinPlatformContracts/HanlinPreparedRuntimeVersion.swift",
+      "gitBlob": "34c86b40cd1741240ef4553f8dc4862a9a1e0e27",
+      "sha256": "e7e6dcb882b853a086c8ea33023de3a3f6889eefd6ed7c7075ba26d1ba511134",
+      "bytes": 1806
+    },
+    "Sources/HanlinPlatformContracts/HanlinPresentationContracts.swift": {
+      "sourcePath": "Packages/HanlinPlatform/Sources/HanlinPlatformContracts/HanlinPresentationContracts.swift",
+      "gitBlob": "77fc5f4932300b4d96c97510320a545fcb77fb87",
+      "sha256": "2e6c055d35355a88b2ba92ea88ddc07fe932cb00bc006dfe9b241d43f1f07548",
+      "bytes": 12525
+    },
+    "Sources/HanlinPlatformContracts/HanlinRuntimeProfiles.swift": {
+      "sourcePath": "Packages/HanlinPlatform/Sources/HanlinPlatformContracts/HanlinRuntimeProfiles.swift",
+      "gitBlob": "583adfd86eef1311d149f8258aaeda3406817113",
+      "sha256": "43bffad1d4245d9a00924aab08ffd498a622d32321b5165ff036f0e425140262",
+      "bytes": 5825
+    },
+    "Sources/HanlinPlatformContracts/HanlinScriptContracts.swift": {
+      "sourcePath": "Packages/HanlinPlatform/Sources/HanlinPlatformContracts/HanlinScriptContracts.swift",
+      "gitBlob": "067bf52abf36d99c01d9cd209c66b1eaf19ae845",
+      "sha256": "a4977c18a612674e935f2068005b759de4890dc088764b86b4eaf616c3e1932c",
+      "bytes": 32209
+    },
+    "Sources/HanlinPlatformContracts/HanlinSessionContracts.swift": {
+      "sourcePath": "Packages/HanlinPlatform/Sources/HanlinPlatformContracts/HanlinSessionContracts.swift",
+      "gitBlob": "89d5d8be6916d7024efeb8d548dba719d5ac9657",
+      "sha256": "03493cb4f2f414088282d97b2b4c0a01a918c0df1db78451974400bbfcba7386",
+      "bytes": 6805
+    },
+    "Sources/HanlinPlatformContracts/HanlinShortcutProgress.swift": {
+      "sourcePath": "Packages/HanlinPlatform/Sources/HanlinPlatformContracts/HanlinShortcutProgress.swift",
+      "gitBlob": "0e0128cfb0fa21dcce9385af20c5937a280336a8",
+      "sha256": "da618582dbed4d29b36fe512fe566c1dfc3382156ba4e2f5e88076dc77f90d00",
+      "bytes": 881
+    },
+    "Sources/HanlinPlatformContracts/HanlinShortcutValueCodec.swift": {
+      "sourcePath": "Packages/HanlinPlatform/Sources/HanlinPlatformContracts/HanlinShortcutValueCodec.swift",
+      "gitBlob": "80787261c28bebc1da8fb28ca157c388143aea87",
+      "sha256": "633f70697d883b7c2b0e5a70bba016d6341ca55cc25038c2c87ba4edfbf5d605",
+      "bytes": 2577
+    },
+    "Sources/HanlinPlatformContracts/HanlinSkillContracts.swift": {
+      "sourcePath": "Packages/HanlinPlatform/Sources/HanlinPlatformContracts/HanlinSkillContracts.swift",
+      "gitBlob": "8a796f3329ee2f04da1bb74e1fa03ecd96e08170",
+      "sha256": "cb8910c6d12ac4cc0f8546e89a0a514151fc9d3cd53d30aacd8abc479f2af99f",
+      "bytes": 3494
+    },
+    "Sources/HanlinPlatformContracts/HanlinStoreFileAccess.swift": {
+      "sourcePath": "Packages/HanlinPlatform/Sources/HanlinPlatformContracts/HanlinStoreFileAccess.swift",
+      "gitBlob": "512b38ccdd73737f4449ec8943ada3b76f3fae38",
+      "sha256": "ee87c52bc778c1a3848c37e125a709378f69e032ca91f80cc58f250a3c81a3f5",
+      "bytes": 523
+    },
+    "Sources/HanlinPlatformContracts/HanlinToolApprovalDescriptor.swift": {
+      "sourcePath": "Packages/HanlinPlatform/Sources/HanlinPlatformContracts/HanlinToolApprovalDescriptor.swift",
+      "gitBlob": "2c725546d8bca3fa6188a5bd1a0f1052869ec191",
+      "sha256": "f091f9d83f629f5ba94b4fd30c6775255226f13a671eb047a1dc40f3c3a30ca7",
+      "bytes": 2265
+    },
+    "Sources/HanlinPlatformContracts/HanlinToolContracts.swift": {
+      "sourcePath": "Packages/HanlinPlatform/Sources/HanlinPlatformContracts/HanlinToolContracts.swift",
+      "gitBlob": "2974c7eea85d2007ab3847c746a2632b68cdb05c",
+      "sha256": "8ce9c0771689e43f24b42fb16b0f1bf2a545628e99f972b625af57314257156d",
+      "bytes": 7298
+    },
+    "Sources/HanlinPlatformContracts/HanlinToolIconSet.swift": {
+      "sourcePath": "Packages/HanlinPlatform/Sources/HanlinPlatformContracts/HanlinToolIconSet.swift",
+      "gitBlob": "077b414b3894629f2e02e4685842f4247b354d00",
+      "sha256": "2aa2a0e4f1e686ad146bfe914350cb87df271903312667a2e66cfbb7c579f350",
+      "bytes": 9250
+    },
+    "Sources/HanlinPlatformContracts/HanlinValue.swift": {
+      "sourcePath": "Packages/HanlinPlatform/Sources/HanlinPlatformContracts/HanlinValue.swift",
+      "gitBlob": "1a5a14591a84228a6890c6f6e1e0fb23658f28ad",
+      "sha256": "cd266a8b820ae8673fd576697bc30d77ba5dd563feaa670f7e5b2f18319ff3d8",
+      "bytes": 57167
+    },
+    "Sources/HanlinPlatformContracts/HanlinVersions.swift": {
+      "sourcePath": "Packages/HanlinPlatform/Sources/HanlinPlatformContracts/HanlinVersions.swift",
+      "gitBlob": "c44dfa46ed185941df4a7e97d1ac5070c7461626",
+      "sha256": "014a9f0d5d078b84cda43d805e8b95b89203cabd834254f4e30030805e8dad0f",
+      "bytes": 15847
+    },
+    "Sources/HanlinPlatformContracts/HanlinWireProtocol.swift": {
+      "sourcePath": "Packages/HanlinPlatform/Sources/HanlinPlatformContracts/HanlinWireProtocol.swift",
+      "gitBlob": "1de464fa8ce1371b3496fabd860754cffae24e92",
+      "sha256": "13fc4ffbffef08ac7d439f6e9f961b4b94b05d6d0e45ba3cec6522709b7870d7",
+      "bytes": 6725
+    },
+    "Sources/HanlinPlatformContracts/Resources/HanlinAppManifest.schema.json": {
+      "sourcePath": "Packages/HanlinPlatform/Sources/HanlinPlatformContracts/Resources/HanlinAppManifest.schema.json",
+      "gitBlob": "7eed68e359738d9cf720b2a6d063713b9bda8d8e",
+      "sha256": "52ffb442d344a4dbcf508be28aa262c01f58e12f335809a0238a1dd669b7bd01",
+      "bytes": 26766
+    },
+    "Sources/HanlinScriptContracts/HanlinExpoWidgetInteractions.swift": {
+      "sourcePath": "Packages/HanlinPlatform/Sources/HanlinScriptContracts/HanlinExpoWidgetInteractions.swift",
+      "gitBlob": "7e44a2dcc67ef13c1888d508efaed18cca3fa921",
+      "sha256": "b021f04ed6dfff4b8191d14c9d2749fc9169033f9d6b3255bc23dd9aa9ad3604",
+      "bytes": 527
+    },
+    "Sources/HanlinScriptContracts/HanlinInstallContracts.swift": {
+      "sourcePath": "Packages/HanlinPlatform/Sources/HanlinScriptContracts/HanlinInstallContracts.swift",
+      "gitBlob": "05e714e1a2b5e773a87d47fb3e7240881dec4d41",
+      "sha256": "b811c01bb354a8c8bf9e1dbe1a354bf2dd08cd822f82438661286cc5872b08e6",
+      "bytes": 17756
+    },
+    "Sources/HanlinScriptContracts/HanlinNativePresentationMetadata.swift": {
+      "sourcePath": "Packages/HanlinPlatform/Sources/HanlinScriptContracts/HanlinNativePresentationMetadata.swift",
+      "gitBlob": "12af55d026b0c79e1a9c6f6e25377de4ad52e50a",
+      "sha256": "99949d3e4d9b1ade6309b773e2978a3bd1a47d1c76441fd65a30ecabb8f3b844",
+      "bytes": 2471
+    },
+    "Sources/HanlinScriptContracts/HanlinPackageContracts.swift": {
+      "sourcePath": "Packages/HanlinPlatform/Sources/HanlinScriptContracts/HanlinPackageContracts.swift",
+      "gitBlob": "cfdbd1d3ff7a74b6203860d948957defc4288c58",
+      "sha256": "226d7dbbd6ea1f5ec700fd1d957fbe29a2b96e4932afdc6e09388bce4589b751",
+      "bytes": 16364
+    },
+    "Sources/HanlinScriptContracts/HanlinScriptRuntimeContracts.swift": {
+      "sourcePath": "Packages/HanlinPlatform/Sources/HanlinScriptContracts/HanlinScriptRuntimeContracts.swift",
+      "gitBlob": "ffa43fd4f3c6eeaf45bfc8a5f09fd6e91e3cd44f",
+      "sha256": "58e32d6a11c114f229f54a5456541b478fb81d7d8f51e458ddfbdcf0dc3d96f0",
+      "bytes": 5004
+    },
+    "Sources/HanlinScriptContracts/HanlinScriptingPerformanceBudgets.swift": {
+      "sourcePath": "Packages/HanlinPlatform/Sources/HanlinScriptContracts/HanlinScriptingPerformanceBudgets.swift",
+      "gitBlob": "4ec45b91fd761b71d4f109d9dc8f127a1852b633",
+      "sha256": "1c77659ebf79acd2cb167bd81ed08683ff623d541a203f0602e06e6964fe982a",
+      "bytes": 2837
+    },
+    "Sources/HanlinScriptContracts/HanlinWidgetProgram.swift": {
+      "sourcePath": "Packages/HanlinPlatform/Sources/HanlinScriptContracts/HanlinWidgetProgram.swift",
+      "gitBlob": "2ab1d53c777cb238d419106db46dabcf29b83c25",
+      "sha256": "1553704463c32e72e07fc6b6c1464df286e01d65c003fd6cb9bdb5e6170cb77a",
+      "bytes": 5834
+    },
+    "Sources/HanlinScriptContracts/Resources/HanlinExpoWidgetInteractions.js": {
+      "sourcePath": "Packages/HanlinPlatform/Sources/HanlinScriptContracts/Resources/HanlinExpoWidgetInteractions.js",
+      "gitBlob": "92605f4f9f041bad3cd22ba5682c7123fd7322b6",
+      "sha256": "b61f368b89370868cd75562fce1c0ae693797687193559311d286900a9408f00",
+      "bytes": 3936
+    },
+    "Sources/HanlinScriptContracts/Resources/HanlinScriptingPackage.schema.json": {
+      "sourcePath": "Packages/HanlinPlatform/Sources/HanlinScriptContracts/Resources/HanlinScriptingPackage.schema.json",
+      "gitBlob": "0ae42afac1fb0c884ba8d0561bed484aa765ad47",
+      "sha256": "eb88c4fa7a1708f3af0eb7a81e58b1e23fcd65a1ad61f257f21c60409c08bf23",
+      "bytes": 839
+    },
+    "Sources/HanlinScriptStore/HanlinAtomicScriptStore.swift": {
+      "sourcePath": "Packages/HanlinPlatform/Sources/HanlinScriptStore/HanlinAtomicScriptStore.swift",
+      "gitBlob": "a20d066aaaff53be71652a79a12160274aea2784",
+      "sha256": "7402b0237d625ad1c0f920b2a2b1824d488ab99896eb3393a25b73ded11fe78d",
+      "bytes": 40516
+    },
+    "Sources/HanlinScriptStore/HanlinProductTransfer.swift": {
+      "sourcePath": "Packages/HanlinPlatform/Sources/HanlinScriptStore/HanlinProductTransfer.swift",
+      "gitBlob": "31a50d0c0792ff70ca3251fc50d680b33b801546",
+      "sha256": "479c062a9c59a3ae2b040ee2c829686d83293b195a542847670b31152062972e",
+      "bytes": 20798
+    },
+    "Sources/HanlinScriptStore/HanlinScriptPackageDiscovery.swift": {
+      "sourcePath": "Packages/HanlinPlatform/Sources/HanlinScriptStore/HanlinScriptPackageDiscovery.swift",
+      "gitBlob": "e607cb892c79072885ed05b1d79357463b69a835",
+      "sha256": "997d3531db8de5cf63fe7cf84374de5c39490debbc42cf88677b8f4bc8da8fe5",
+      "bytes": 1600
+    },
+    "Sources/HanlinScriptStore/HanlinShareInboxStore.swift": {
+      "sourcePath": "Packages/HanlinPlatform/Sources/HanlinScriptStore/HanlinShareInboxStore.swift",
+      "gitBlob": "a0ded0018072a8596fad6c6c412603ad46140bc7",
+      "sha256": "15e8e558d319a9880b2b03719d812656f93d58b000f650014f96c64eea30d092",
+      "bytes": 19140
+    },
+    "Sources/HanlinScriptStore/HanlinShareItemLoader.swift": {
+      "sourcePath": "Packages/HanlinPlatform/Sources/HanlinScriptStore/HanlinShareItemLoader.swift",
+      "gitBlob": "d7bccb3d37bf64c0462072181f8ea420a966f2c0",
+      "sha256": "96586adfb8d8ac954c2bf8893174a980a318f8e637a7d32e7d8210e0a4cac807",
+      "bytes": 8886
+    },
+    "Sources/HanlinScriptStore/HanlinStoredPackageSnapshot+MiniAppRegistration.swift": {
+      "sourcePath": "Packages/HanlinPlatform/Sources/HanlinScriptStore/HanlinStoredPackageSnapshot+MiniAppRegistration.swift",
+      "gitBlob": "c1f5f3d1769b83fa681713445143b94605aec961",
+      "sha256": "745392896eb986e52c56ececce7eeb1b2f7331bc28733d3580f30c5aa5fbf577",
+      "bytes": 18072
+    },
+    "Tests/HanlinScriptStoreTests/HanlinAtomicScriptStoreTests.swift": {
+      "sourcePath": "Packages/HanlinPlatform/Tests/HanlinScriptStoreTests/HanlinAtomicScriptStoreTests.swift",
+      "gitBlob": "52fb9f4907a0e15e22ee58abab75c8a87cf240c5",
+      "sha256": "df659d94f126564781dcb9336d8a079a042527f0ebaa315b34102a506844b75a",
+      "bytes": 53339
+    },
+    "Tests/HanlinScriptStoreTests/HanlinCanonicalEntrypointProjectionTests.swift": {
+      "sourcePath": "Packages/HanlinPlatform/Tests/HanlinScriptStoreTests/HanlinCanonicalEntrypointProjectionTests.swift",
+      "gitBlob": "fe26d4a5d8f3ff31adacefbaa564d0d055a3aa51",
+      "sha256": "5babc16bfe0a33eaa723f8915f4b64eb4292fefd075da0a047201fca09722d70",
+      "bytes": 13538
+    },
+    "Tests/HanlinScriptStoreTests/HanlinScriptMiniAppRegistrationTests.swift": {
+      "sourcePath": "Packages/HanlinPlatform/Tests/HanlinScriptStoreTests/HanlinScriptMiniAppRegistrationTests.swift",
+      "gitBlob": "0c78fb55f9afdc694d773cbbecbb2c80e62c11fc",
+      "sha256": "58be17da83195ba1a6687eca85f4811d4c895dde24f40bf7b712cc5665906978",
+      "bytes": 40853
+    },
+    "Tests/HanlinScriptStoreTests/HanlinShareExtensionItemIntakeTests.swift": {
+      "sourcePath": "Packages/HanlinPlatform/Tests/HanlinScriptStoreTests/HanlinShareExtensionItemIntakeTests.swift",
+      "gitBlob": "eaf898bc028b0b35ade47ea8a94040b95cc02148",
+      "sha256": "b6f4693d6fbcacc5f7c63ece9e26f718c364fcad937a7e9c7fc03f2caba0a561",
+      "bytes": 12785
+    },
+    "Tests/HanlinScriptStoreTests/HanlinShareInboxStoreTests.swift": {
+      "sourcePath": "Packages/HanlinPlatform/Tests/HanlinScriptStoreTests/HanlinShareInboxStoreTests.swift",
+      "gitBlob": "521d753d3257e5baf813203a72ddbcbebeeeb9de",
+      "sha256": "ef8e5d32329e00a040a307d2c31a372d439657a83f61356134158d5f1cadfd12",
+      "bytes": 17808
+    },
+    "Tests/HanlinScriptStoreTests/HanlinShareItemLoaderCancellationTests.swift": {
+      "sourcePath": "Packages/HanlinPlatform/Tests/HanlinScriptStoreTests/HanlinShareItemLoaderCancellationTests.swift",
+      "gitBlob": "9451dd0ea3f912ce61a01d6fc282a5412fe7a83f",
+      "sha256": "3e6e984c4300f3f4c858205f4d78bf96a62a932521090a6165868beb86ede210",
+      "bytes": 8418
+    },
+    "Tests/HanlinScriptStoreTests/HanlinShareRichTextFileIntakeTests.swift": {
+      "sourcePath": "Packages/HanlinPlatform/Tests/HanlinScriptStoreTests/HanlinShareRichTextFileIntakeTests.swift",
+      "gitBlob": "8c0151f5805f2c9c9b5bb568d845b8c2d66cebdc",
+      "sha256": "4f876204386205e3186c39f4375e55aa14917c50e60e14ccaf395e289065ef80",
+      "bytes": 14723
+    }
+  }
+}

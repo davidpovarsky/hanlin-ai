@@ -262,7 +262,7 @@ extension HanlinSQLiteConversationStore {
         return output
     }
 
-    /// Byte-sensitive replay identity. Only the two known unordered UUID maps are sorted;
+    /// Byte-sensitive replay identity. Only the known unordered UUID maps are sorted;
     /// original strings, Data, transcript/message order and persisted checkpoint bytes stay intact.
     func migrationReplayDigest(_ value: HanlinSharedConversationMigration) throws -> String {
         let data = try Self.encode(HanlinMigrationReplayPayload(value: value))
@@ -302,6 +302,7 @@ private struct HanlinMigrationReplayRecord: Encodable {
     private enum CodingKeys: String, CodingKey {
         case formatVersion, namespace, conversationID, revision, model, draft, entries
         case agentProfileSnapshots, agentRunLineage, workflowRun
+        case modelAttempts, agentHomeStates
     }
     func encode(to encoder: any Encoder) throws {
         var c = encoder.container(keyedBy: CodingKeys.self)
@@ -317,6 +318,9 @@ private struct HanlinMigrationReplayRecord: Encodable {
         try c.encodeIfPresent(value.agentRunLineage.map { HanlinMigrationSortedUUIDMap(values: $0) },
             forKey: .agentRunLineage)
         try c.encodeIfPresent(value.workflowRun, forKey: .workflowRun)
+        try c.encodeIfPresent(value.modelAttempts.map { HanlinMigrationSortedUUIDMap(values: $0) },
+            forKey: .modelAttempts)
+        try c.encodeIfPresent(value.agentHomeStates, forKey: .agentHomeStates)
     }
 }
 

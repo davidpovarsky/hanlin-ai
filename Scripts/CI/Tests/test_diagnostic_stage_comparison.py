@@ -16,6 +16,44 @@ class StageComparisonTests(unittest.TestCase):
         self.assertEqual(result["firstDifferentScalar"], 3)
         self.assertEqual(result["firstDifferentUTF8Byte"], 7)
 
+    def test_utf8_divergence_can_be_inside_the_first_different_scalar(self):
+        for source, output, scalar_offset, byte_offset in [
+            ("א", "ב", 0, 1),
+            ("é", "ê", 0, 1),
+            ("€", "₭", 0, 2),
+            ("😀", "😁", 0, 3),
+            ("xא", "xב", 1, 2),
+            ("ש🙂😀", "ש🙂😁", 2, 9),
+            ("à", "á", 1, 2),
+        ]:
+            with self.subTest(source=source, output=output):
+                result = module.compare_text(source, output)
+                self.assertEqual(result["status"], "DIVERGED")
+                self.assertEqual(result["firstDifferentScalar"], scalar_offset)
+                self.assertEqual(result["firstDifferentUTF8Byte"], byte_offset)
+
+    def test_utf8_prefix_lengths_and_different_width_scalars(self):
+        for source, output, scalar_offset, byte_offset in [
+            ("ש🙂", "ש🙂א", 2, 6),
+            ("ש🙂א", "ש🙂", 2, 6),
+            ("", "א", 0, 0),
+            ("א", "", 0, 0),
+            ("א", "a", 0, 0),
+            ("a", "א", 0, 0),
+        ]:
+            with self.subTest(source=source, output=output):
+                result = module.compare_text(source, output)
+                self.assertEqual(result["status"], "DIVERGED")
+                self.assertEqual(result["firstDifferentScalar"], scalar_offset)
+                self.assertEqual(result["firstDifferentUTF8Byte"], byte_offset)
+
+    def test_equal_unicode_has_no_scalar_or_byte_divergence(self):
+        text = "ש🙂á"
+        result = module.compare_text(text, text)
+        self.assertEqual(result["status"], "MATCH")
+        self.assertIsNone(result["firstDifferentScalar"])
+        self.assertIsNone(result["firstDifferentUTF8Byte"])
+
     def test_prefix_loss_is_not_a_match(self):
         self.assertEqual(module.compare_text("hello", "hell")["firstDifferentScalar"], 4)
 

@@ -605,7 +605,7 @@ struct HanlinShimmerLifecycleTests {
                 let counts = raster.counts
                 return ["region": region.rawValue, "width": raster.width, "height": raster.height,
                     "red": counts.red, "blue": counts.blue, "ink": counts.ink,
-                    "rect": snapshot.rects[region].map(NSStringFromCGRect) ?? "missing"]
+                    "rect": snapshot.rects[region].map { NSCoder.string(for: $0) } ?? "missing"]
             }.sorted { ($0["region"] as? String ?? "") < ($1["region"] as? String ?? "") }
             let report: [String: Any] = [
                 "name": name, "language": control.language.rawValue, "regions": rows,

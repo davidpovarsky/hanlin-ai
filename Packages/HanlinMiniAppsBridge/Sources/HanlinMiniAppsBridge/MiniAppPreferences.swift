@@ -74,7 +74,7 @@ public enum MiniAppTextEditing {
         case .replaceSelection:
             guard let selection else { throw MiniAppBridgeError.invalidSelection }
             let range = try range(for: selection, in: text)
-            guard String(text[range]) == selection.text else { throw MiniAppBridgeError.selectionChanged }
+            guard text[range].utf8.elementsEqual(selection.text.utf8) else { throw MiniAppBridgeError.selectionChanged }
             return text.replacingCharacters(in: range, with: result.text)
         }
     }

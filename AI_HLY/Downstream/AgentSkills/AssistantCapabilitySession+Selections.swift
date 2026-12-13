@@ -11,6 +11,8 @@ extension AssistantCapabilitySession {
                                    catalog: HanlinSkillCatalog = .shared,
                                    store: SkillStore = .shared,
                                    capabilityCatalog: [HanlinComposerCapabilityDescriptor]? = nil) async throws {
+        try bindCapabilityRestriction(attachments: prepared.capabilityRestriction,
+            routes: prepared.restrictedToolRoutes ?? [:], skills: prepared.restrictedSkillIDs ?? [])
         try await prepareAgentProfile(using: prepared, catalog: catalog, store: store, capabilityCatalog: capabilityCatalog)
         workflowInputSchema = { [weak self] step in
             guard let self, let reference = step.reference else { return nil }
@@ -40,13 +42,16 @@ extension AssistantCapabilitySession {
         for attachment in capabilityAttachments {
             if attachment.reference.kind == .skill {
                 guard let skill = catalog.resolve(rawID: attachment.reference.capabilityID),
+                      capabilityRestriction == nil || permitsSkill(skill.id),
                       try await catalog.permitsInvocation(skill.id, source: .user, store: store) else {
                     throw HanlinComposerCapabilityError.unavailable(attachment.title)
                 }
                 try Task.checkCancellation()
+                try requireCurrentCapabilitySkill(skill.id)
                 if !isSkillLoaded(skill.id) {
                     let instructions = await catalog.loadInstructions(for: skill)
                     try Task.checkCancellation()
+                    try requireCurrentCapabilitySkill(skill.id)
                     recordSkillLoaded(id: skill.id, instructionText: instructions,
                                       preferredToolIDs: skill.preferredToolIDs)
                 }
@@ -60,6 +65,7 @@ extension AssistantCapabilitySession {
             guard !aliases.isEmpty else { throw HanlinComposerCapabilityError.unavailable(attachment.title) }
             aliasesByAttachment[attachment.id] = aliases
         }
+        try requireCurrentCapabilityRestriction()
         try bindExplicitTools(aliasesByAttachment)
     }
 
@@ -68,10 +74,15 @@ extension AssistantCapabilitySession {
                                       catalog: HanlinSkillCatalog = .shared,
                                       store: SkillStore = .shared) async {
         var allowed = Set(modelSkills.map(\.id).filter(permitsSkill))
-        for id in explicitlySelectedSkillIDs {
+        let selected = capabilityRestriction == nil ? explicitlySelectedSkillIDs : explicitlySelectedSkillIDs.union(restrictedSkillIDs)
+        for id in selected {
             if permitsSkill(id), (try? await catalog.permitsInvocation(id, source: .user, store: store)) == true {
                 allowed.insert(id)
             }
+        }
+        if capabilityRestriction != nil, !restrictedSkillIDs.isSubset(of: allowed) {
+            revokeCapabilityRestriction()
+            return
         }
         retainLoadedSkills(allowedIDs: allowed)
     }

@@ -10,21 +10,62 @@ import SwiftData
 import SwiftUI
 
 // MARK: - 模型结构定义
-struct APIModelResponse: Codable {
+/// OpenRouter can mix flat USD rates with nested conditional rates such as
+/// pricing.overrides. Keep the base rates and flag entries we cannot quote.
+enum CatalogPriceValue: Decodable {
+    case rate(String)
+    case conditionalOrUnknown
+
+    init(from decoder: Decoder) throws {
+        let value = try decoder.singleValueContainer()
+        if let rate = try? value.decode(String.self) {
+            self = .rate(rate)
+        } else {
+            self = .conditionalOrUnknown
+        }
+    }
+
+    var flatRate: String? {
+        guard case .rate(let rate) = self else { return nil }
+        return rate
+    }
+}
+
+struct APIModelResponse: Decodable {
     let id: String
     let object: String?
     let created: Int?
     let owned_by: String?
     var architecture: ProviderModelArchitecture? = nil
-    var pricing: [String: String]? = nil
+    var pricing: [String: CatalogPriceValue]? = nil
     var supported_parameters: [String]? = nil
     var canonical_slug: String? = nil
     var catalogSource: String? = nil
 
+    // Provenance belongs to the completed request, never to provider JSON.
+    private enum CodingKeys: String, CodingKey {
+        case id, object, created, owned_by, architecture, pricing
+        case supported_parameters, canonical_slug
+    }
+
     var catalogMetadata: ProviderModelCatalogMetadata? {
-        guard let catalogSource, URL(string: catalogSource)?.host == "openrouter.ai" else { return nil }
-        return ProviderModelCatalogMetadata(modelID: id, canonicalSlug: canonical_slug, source: catalogSource,
-            pricing: pricing, architecture: architecture, parameters: supported_parameters)
+        guard let catalogSource else { return nil }
+        let metadata = ProviderModelCatalogMetadata(modelID: id, canonicalSlug: canonical_slug, source: catalogSource,
+            pricing: pricing?.compactMapValues(\.flatRate), architecture: architecture,
+            parameters: supported_parameters, hasUnresolvedPricing: pricing?.values.contains { $0.flatRate == nil })
+        guard metadata.applies(toModelName: id, providerName: "OPENROUTER") else { return nil }
+        return metadata
+    }
+
+    mutating func bindCatalogSource(requestURL: URL, responseURL: URL?) {
+        catalogSource = nil
+        guard let responseURL else { return }
+        var requested = self
+        requested.catalogSource = requestURL.absoluteString
+        var received = self
+        received.catalogSource = responseURL.absoluteString
+        guard requested.catalogMetadata != nil, received.catalogMetadata != nil else { return }
+        catalogSource = responseURL.absoluteString
     }
 }
 
@@ -124,12 +165,12 @@ enum ModelProbeImageFormat {
     case dataUrl
 }
 
-struct OpenAIModelsResponse: Codable {
+struct OpenAIModelsResponse: Decodable {
     let data: [APIModelResponse]
     let object: String?
 }
 
-struct AnthropicModelsResponse: Codable {
+struct AnthropicModelsResponse: Decodable {
     let models: [APIModelResponse]
 }
 
@@ -166,7 +207,7 @@ class ModelRefreshService {
             guard (response as? HTTPURLResponse)?.statusCode == 200 else { return }
             let entries = try JSONDecoder().decode(OpenAIModelsResponse.self, from: data).data
             for var entry in entries {
-                entry.catalogSource = url.absoluteString
+                entry.bindCatalogSource(requestURL: url, responseURL: response.url)
                 if let metadata = entry.catalogMetadata {
                     for model in targets { applyCatalogMetadata(metadata, to: model) }
                 }
@@ -257,7 +298,9 @@ class ModelRefreshService {
         let modelsResponse = try decoder.decode(OpenAIModelsResponse.self, from: data)
         return modelsResponse.data.map { model in
             var model = model
-            if company == "OPENROUTER", url.host == "openrouter.ai" { model.catalogSource = url.absoluteString }
+            if company == "OPENROUTER" {
+                model.bindCatalogSource(requestURL: url, responseURL: httpResponse.url)
+            }
             return model
         }
     }
@@ -1339,8 +1382,8 @@ class ModelRefreshService {
     }
 
     static func applyCatalogMetadata(_ metadata: ProviderModelCatalogMetadata, to model: AllModels) {
-        guard model.company?.uppercased() == metadata.provider,
-              model.name == metadata.modelID || model.name == metadata.modelID + "_repeat_" + (model.company ?? "") else { return }
+        guard metadata.applies(toModelName: model.name, providerName: model.company),
+              metadata.isFresh else { return }
         guard let data = try? JSONEncoder().encode(metadata), let json = String(data: data, encoding: .utf8) else { return }
         model.catalogMetadataJSON = json
         model.price = metadata.priceStatus == .free ? 0 : metadata.priceStatus == .paid ? 4 : -1

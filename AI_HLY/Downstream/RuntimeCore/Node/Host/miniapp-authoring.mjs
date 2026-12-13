@@ -6,6 +6,12 @@ import { createRequire } from 'node:module';
 import { pathToFileURL } from 'node:url';
 import {assistantToolSourceEntries, assistantToolWrapper} from './miniapp-assistant-tools.mjs';
 import {appleTypeOverlays} from './apple-type-overlays.mjs';
+import {inspectMiniAppComponentOutline} from './miniapp-component-outline.mjs';
+import {createMiniAppVisualBindings, bindingDiagnosticDelta} from './miniapp-visual-bindings.mjs';
+import {createMiniAppVisualPropertyInsertion} from './miniapp-visual-property-insertion.mjs';
+import {createMiniAppVisualComposition} from './miniapp-visual-composition.mjs';
+import {createMiniAppVisualStructure} from './miniapp-visual-structure.mjs';
+import {createMiniAppVisualStructuredValues} from './miniapp-visual-structured-values.mjs';
 
 const engines = new Set(['expo', 'nativescript', 'scriptwidget']);
 const ignoredDirectories = new Set(['node_modules', '.git', '.hanlin-build', '.hanlin-authoring']);
@@ -491,6 +497,7 @@ async function copyNativePresentationSources(input, programs, stage, declaredSou
 async function retainSources(input, stage, parsed, nativePrograms = []) {
   const compilerFiles = [parsed.program, ...nativePrograms].flatMap(program => program.getSourceFiles()).map(file => path.resolve(file.fileName));
   const destination = path.join(stage, 'source');
+  const outputRoot = await fs.realpath(stage);
   const hashes = {};
   async function walk(directory, relative = '', ancestors = new Set()) {
     const actual = await fs.realpath(directory);
@@ -499,15 +506,24 @@ async function retainSources(input, stage, parsed, nativePrograms = []) {
     for (const entry of await fs.readdir(directory, {withFileTypes: true})) {
       if (ignoredDirectories.has(entry.name)) continue;
       const name = relative ? relative + '/' + entry.name : entry.name;
-      const file = path.join(directory, entry.name);
-      const stat = entry.isSymbolicLink() ? await fs.stat(file) : entry;
+      const file = path.join(actual, entry.name);
+      const source = entry.isSymbolicLink() ? await fs.realpath(file) : file;
+      const stat = entry.isSymbolicLink() ? await fs.stat(source) : entry;
       // Root output folders are omitted only when no actual compiler input lives there.
       // A nested source folder such as src/build is ordinary authoring content.
       if (!relative && stat.isDirectory() && ['dist', 'build'].includes(entry.name) &&
           !compilerFiles.some(source => inside(file, source))) continue;
-      if (stat.isDirectory()) { await walk(file, name, nextAncestors); continue; }
+      // Custom output may live below the authored project or a relative link.
+      // Exclude its canonical tree before retaining any generated files.
+      if (inside(outputRoot, source)) continue;
+      if (!inside(input.sourceRoot, source)) throw Object.assign(
+        new Error('Project source resolves outside the authored project: ' + name), {
+          miniAppCode: 'MINIAPP_SOURCE_OUTSIDE_PROJECT', filename: path.join(input.sourceRoot, name),
+          remediation: 'Move this source into the project, or remove the external source link, then build again.'
+        });
+      if (stat.isDirectory()) { await walk(source, name, nextAncestors); continue; }
       if (!stat.isFile()) continue;
-      const bytes = await fs.readFile(file);
+      const bytes = await fs.readFile(source);
       const target = child(destination, name);
       await fs.mkdir(path.dirname(target), {recursive: true});
       await fs.writeFile(target, bytes);
@@ -515,17 +531,18 @@ async function retainSources(input, stage, parsed, nativePrograms = []) {
     }
   }
   await walk(input.sourceRoot);
-  await copyResources(input, destination, (name, bytes) => { hashes[name] = sha256(bytes); });
+  await copyResources(input, destination, (name, bytes) => { hashes[name] = sha256(bytes); }, stage);
   return hashes;
 }
 
-async function copyResources(input, root, didCopy) {
+async function copyResources(input, root, didCopy, excludedRoot = root) {
+  const outputRoot = await fs.realpath(excludedRoot);
   const copy = async (relative, ancestors = new Set()) => {
     const actual = await fs.realpath(child(input.sourceRoot, relative));
     if (!inside(input.sourceRoot, actual)) throw new Error('Resource leaves the project: ' + relative);
     // An explicitly selected containing directory must never recursively copy
     // this build's own output into itself.
-    if (inside(root, actual)) return;
+    if (inside(outputRoot, actual)) return;
     const info = await fs.stat(actual);
     if (info.isDirectory()) {
       if (ancestors.has(actual)) throw new Error('Resource contains a circular directory link: ' + relative);
@@ -748,7 +765,7 @@ async function buildNativeScript(ts, input, parsed, stage, sdkEngine) {
       runtimeVersion: sdkEngine.packageVersions?.['@nativescript/ios'] ?? sdkEngine.packageVersions?.['@nativescript/core'],
       plugins: {...input.pkg.hanlinNativeScript?.plugins, ...dependencies.nativePlugins}},
   });
-  await copyResources(input, modules);
+  await copyResources(input, modules, undefined, stage);
   for (const tool of input.assistantTools) {
     const toolRoot = path.dirname(child(stage, tool.sourcePath));
     if (inside(app, toolRoot) || inside(toolRoot, app)) throw new Error('Assistant program must have a separate prepared folder.');
@@ -975,9 +992,11 @@ export async function runMiniAppOperation(request, {sdkRoot, compiler} = {}) {
       tsconfig: input.author.tsconfig ?? 'tsconfig.json', sourceRoot: 'source',
       sourceHashes, compiledHashes: await fileHashes(stage, new Set(['source'])), sdk: report.sdk
     });
+    // A failed receipt write must retain the failure result and owned-stage cleanup.
+    await writeJSON(path.join(stage, 'hanlin.validation.json'), {...report, succeeded: true,
+      sourceRoot: 'source', preparedPackagePath: undefined});
     report.preparedPackagePath = stage;
     report.succeeded = true;
-    await writeJSON(path.join(stage, 'hanlin.validation.json'), {...report, sourceRoot: 'source', preparedPackagePath: undefined});
     return report;
   } catch (error) {
     const file = error.filename ?? error.loc?.filename;
@@ -996,8 +1015,299 @@ export async function runMiniAppOperation(request, {sdkRoot, compiler} = {}) {
 }
 
 
+
+/** Visual edits are bounded proposals from the original TypeScript program.
+ * No source is executed or written; Studio retains the existing save/build path. */
+async function inspectVisualMiniApp({ts, service, file, source, position, version, input, sdk, parsed,
+  runtimeKind, appleTypesSHA256, edit, includeVisualBindings = false, bindingEdit, bindingFile, validateBindingProposal,
+  includeVisualPropertyInsertion = false, propertyInsertionEdit,
+  includeVisualComposition = false, compositionComponentID, compositionEdit, compositionContext,
+  includeVisualStructure = false, structureEdit, structureContext,
+  includeVisualStructuredValues = false, structuredValuesEdit}) {
+  const visual = {schemaVersion: 1, engine: input.engine, sourceSHA256: sha256(source),
+    status: 'unsupported', properties: [], unsupportedProperties: []};
+  const targets = new Map();
+  const unsupported = (code, reason) => {
+    visual.reasonCode = code; visual.reason = reason;
+  };
+  const literal = (node, sourceFile, jsxQuoted = false) => {
+    if (!node) return {literalKind: 'boolean', value: true};
+    if (ts.isStringLiteral(node) || ts.isNoSubstitutionTemplateLiteral(node)) {
+      let value = node.text;
+      if (jsxQuoted) {
+        // Let the actual TypeScript JSX transform decode entities/attribute
+        // whitespace. Do not maintain another JSX string parser.
+        const emitted = ts.transpileModule('const value = <HanlinLiteral value=' + node.getText(sourceFile) + '/>;',
+          {fileName: 'literal.tsx', compilerOptions: {jsx: ts.JsxEmit.React, target: ts.ScriptTarget.ES2022}}).outputText;
+        const tree = ts.createSourceFile('literal.js', emitted, ts.ScriptTarget.ES2022, true, ts.ScriptKind.JS);
+        let decoded;
+        const visit = item => {
+          if (ts.isPropertyAssignment(item) && item.name.getText(tree) === 'value' && ts.isStringLiteral(item.initializer))
+            decoded = item.initializer.text;
+          ts.forEachChild(item, visit);
+        };
+        visit(tree);
+        if (decoded === undefined) return null;
+        value = decoded;
+      }
+      return {literalKind: 'string', value};
+    }
+    if (ts.isNumericLiteral(node)) {
+      const value = Number(node.text);
+      return Number.isFinite(value) ? {literalKind: 'number', value} : null;
+    }
+    if (ts.isPrefixUnaryExpression(node) && node.operator === ts.SyntaxKind.MinusToken && ts.isNumericLiteral(node.operand)) {
+      const value = -Number(node.operand.text);
+      return Number.isFinite(value) ? {literalKind: 'number', value} : null;
+    }
+    if (node.kind === ts.SyntaxKind.TrueKeyword || node.kind === ts.SyntaxKind.FalseKeyword)
+      return {literalKind: 'boolean', value: node.kind === ts.SyntaxKind.TrueKeyword};
+    return null;
+  };
+  const primitiveType = type => {
+    const kinds = new Set(), broad = new Set(), choices = [];
+    for (const part of type.isUnion() ? type.types : [type]) {
+      if (part.flags & (ts.TypeFlags.Undefined | ts.TypeFlags.Null)) continue;
+      if (part.flags & ts.TypeFlags.StringLiteral) { kinds.add('string'); choices.push(part.value); }
+      else if (part.flags & ts.TypeFlags.NumberLiteral) { kinds.add('number'); choices.push(part.value); }
+      else if (part.flags & ts.TypeFlags.BooleanLiteral) { kinds.add('boolean'); choices.push(part.intrinsicName === 'true'); }
+      else if (part.flags & ts.TypeFlags.String) { kinds.add('string'); broad.add('string'); }
+      else if (part.flags & ts.TypeFlags.Number) { kinds.add('number'); broad.add('number'); }
+      else if (part.flags & ts.TypeFlags.Boolean) { kinds.add('boolean'); broad.add('boolean'); }
+      else return null;
+    }
+    return kinds.size ? {kinds, broad, choices: [...new Set(choices)]} : null;
+  };
+  const program = service.getProgram();
+  const sourceFile = program?.getSourceFile(file);
+  const checker = program?.getTypeChecker();
+  const provenance = async originalSymbol => {
+    let symbol = originalSymbol;
+    if (symbol?.flags & ts.SymbolFlags.Alias) symbol = checker.getAliasedSymbol(symbol);
+    for (const declaration of symbol?.getDeclarations() ?? []) {
+      const declarationSource = declaration.getSourceFile();
+      let actual;
+      try { actual = await fs.realpath(declarationSource.fileName); } catch { continue; }
+      if (!inside(parsed.toolingRoot, actual)) continue;
+      const relative = slash(path.relative(parsed.toolingRoot, actual));
+      const parts = relative.split('/');
+      const moduleIndex = parts.lastIndexOf('node_modules');
+      if (moduleIndex < 0 || !parts[moduleIndex + 1]) continue;
+      const packageLength = parts[moduleIndex + 1].startsWith('@') ? 2 : 1;
+      const name = parts.slice(moduleIndex + 1, moduleIndex + 1 + packageLength).join('/');
+      const packageRoot = path.join(parsed.toolingRoot, ...parts.slice(0, moduleIndex + 1 + packageLength));
+      const pkg = await optionalJSON(path.join(packageRoot, 'package.json'));
+      const versions = sdk.selectedEngine.packageVersions;
+      if (!pkg || pkg.name !== name || !Object.hasOwn(pkg, 'version')
+        || typeof pkg.version !== 'string' || !pkg.version.length || pkg.version !== pkg.version.trim()
+        || !Object.hasOwn(sdk.selectedEngine, 'packageVersions') || !versions
+        || typeof versions !== 'object' || Array.isArray(versions)
+        || !Object.hasOwn(versions, name) || versions[name] !== pkg.version) continue;
+      const bytes = await fs.readFile(actual);
+      // A symbol from one declaration revision cannot authenticate another.
+      if (bytes.toString('utf8').replace(/^\uFEFF/, '') !== declarationSource.text.replace(/^\uFEFF/, '')) continue;
+      return {packageName: name, packageVersion: pkg.version,
+        declarationFile: slash(path.relative(sdk.sdkRoot, actual)), sha256: sha256(bytes)};
+    }
+    return null;
+  };
+  const isWritable = symbol => !(symbol.getDeclarations() ?? []).some(declaration =>
+      (ts.getCombinedModifierFlags(declaration) & (ts.ModifierFlags.Readonly | ts.ModifierFlags.Private | ts.ModifierFlags.Protected)) !== 0
+      || (ts.isGetAccessorDeclaration(declaration) && !(symbol.getDeclarations() ?? []).some(ts.isSetAccessorDeclaration)));
+  const bindings = includeVisualBindings || bindingEdit !== undefined ? createMiniAppVisualBindings({
+    ts, checker, sourceFile, source, file: bindingFile, version, engine: input.engine, compilerVersion: ts.version,
+    manifestSHA256: sdk.manifestSHA256, appleTypesSHA256, visual, provenance, isWritable,
+    validateProposal: validateBindingProposal
+  }) : undefined;
+  const propertyInsertion = includeVisualPropertyInsertion || propertyInsertionEdit !== undefined
+    ? createMiniAppVisualPropertyInsertion({
+      ts, checker, sourceFile, source, file: bindingFile, version, engine: input.engine, compilerVersion: ts.version,
+      manifestSHA256: sdk.manifestSHA256, appleTypesSHA256, visual, provenance, isWritable,
+      primitiveType, validateProposal: validateBindingProposal
+    }) : undefined;
+  const composition = includeVisualComposition || compositionEdit !== undefined || compositionComponentID !== undefined
+    ? createMiniAppVisualComposition({
+      ts, checker, sourceFile, source, file: bindingFile, absoluteFile: file, version, engine: input.engine,
+      compilerVersion: ts.version, manifestSHA256: sdk.manifestSHA256, appleTypesSHA256,
+      visual, provenance, isWritable, primitiveType, originalPackages: parsed.originalPackages,
+      ...compositionContext, validateProposal: validateBindingProposal,
+      componentID: compositionEdit?.componentID ?? compositionComponentID
+    }) : undefined;
+  const structure = includeVisualStructure || structureEdit !== undefined ? createMiniAppVisualStructure({
+    ts, checker, sourceFile, source, file: bindingFile, version, engine: input.engine,
+    compilerVersion: ts.version, manifestSHA256: sdk.manifestSHA256, appleTypesSHA256,
+    visual, provenance, isWritable, ...structureContext, validateProposal: validateBindingProposal
+  }) : undefined;
+  const structuredValues = includeVisualStructuredValues || structuredValuesEdit !== undefined
+    ? createMiniAppVisualStructuredValues({
+      ts, checker, sourceFile, source, file: bindingFile, version, engine: input.engine,
+      compilerVersion: ts.version, manifestSHA256: sdk.manifestSHA256, appleTypesSHA256,
+      visual, provenance, isWritable, primitiveType, validateProposal: validateBindingProposal
+    }) : undefined;
+  const append = async ({name, symbol, valueNode, spanNode, implicit = false, jsx = false, quoted = false, type}) => {
+    await bindings?.append({name, symbol, type, valueNode, spanNode, implicit, jsx});
+    const reject = (reasonCode, reason) => visual.unsupportedProperties.push({name, reasonCode, reason});
+    const value = literal(valueNode, sourceFile, quoted);
+    if (!value) { reject('DYNAMIC_EXPRESSION', 'Only an existing string, finite number or boolean literal can be edited.'); return; }
+    if (!symbol || !type) { reject('UNRESOLVED_PROPERTY', 'The original compiler did not resolve this property.'); return; }
+    const shape = primitiveType(type);
+    if (!shape || !shape.kinds.has(value.literalKind)) {
+      reject('UNSUPPORTED_PROPERTY_TYPE', 'The original property type is not a compatible primitive or literal enum.'); return;
+    }
+    if (!jsx && !isWritable(symbol)) {
+      reject('READ_ONLY_PROPERTY', 'The original declaration does not expose a writable public property.'); return;
+    }
+    const origin = await provenance(symbol);
+    if (!origin) { reject('UNVERIFIED_DECLARATION', 'The property declaration is not from this engine’s original SDK.'); return; }
+    const start = implicit ? spanNode.end : spanNode.getStart(sourceFile);
+    const length = implicit ? 0 : spanNode.end - start;
+    const expectedText = source.slice(start, start + length);
+    const id = sha256(JSON.stringify([visual.sourceSHA256, visual.selection.kind, name, start, length,
+      origin, visual.selection.provenance]));
+    const property = {id, name, type: checker.typeToString(type), documentation: ts.displayPartsToString(symbol.getDocumentationComment(checker)),
+      ...value, start, length, expectedText, provenance: origin,
+      ...(!shape.broad.has(value.literalKind) ? {choices: shape.choices.filter(choice => typeof choice === value.literalKind)} : {})};
+    visual.properties.push(property);
+    targets.set(id, {property, shape, jsx, implicit});
+  };
+  try {
+    if (runtimeKind !== undefined || !['expo', 'nativescript'].includes(input.engine)) {
+      unsupported('UNSUPPORTED_ENGINE', 'Literal-property inspection supports Expo JSX and NativeScript property assignments.');
+    } else if (!Number.isSafeInteger(version) || version < 0) {
+      unsupported('INVALID_VERSION', 'A nonnegative source revision is required.');
+    } else if (!sourceFile || !checker) {
+      unsupported('PROGRAM_UNAVAILABLE', 'The original TypeScript program is unavailable.');
+    } else {
+      let selected;
+      const visit = node => {
+        if (position < node.getStart(sourceFile) || position > node.end) return;
+        if (input.engine === 'expo' && (ts.isJsxElement(node) || ts.isJsxSelfClosingElement(node))) selected = node;
+        if (input.engine === 'nativescript' && ts.isBinaryExpression(node)
+          && node.operatorToken.kind === ts.SyntaxKind.EqualsToken && ts.isPropertyAccessExpression(node.left)) selected = node;
+        ts.forEachChild(node, visit);
+      };
+      visit(sourceFile);
+      if (!selected) {
+        unsupported('NO_SUPPORTED_SELECTION', 'Place the caret in an Expo JSX element or a NativeScript property assignment.');
+      } else if (input.engine === 'expo') {
+        const opening = ts.isJsxElement(selected) ? selected.openingElement : selected;
+        const origin = await provenance(checker.getSymbolAtLocation(opening.tagName));
+        if (!origin) {
+          unsupported('UNVERIFIED_COMPONENT', 'The component declaration is not from this engine’s original SDK.');
+        } else if (opening.attributes.properties.some(ts.isJsxSpreadAttribute)) {
+          unsupported('JSX_SPREAD', 'An element with spread attributes is not eligible for literal-property editing.');
+        } else {
+          visual.selection = {kind: 'expo-jsx', name: opening.tagName.getText(sourceFile),
+            start: selected.getStart(sourceFile), length: selected.end - selected.getStart(sourceFile), provenance: origin};
+          const propsType = checker.getContextualType(opening.attributes);
+          const counts = new Map();
+          for (const attr of opening.attributes.properties) counts.set(attr.name.getText(sourceFile), (counts.get(attr.name.getText(sourceFile)) ?? 0) + 1);
+          await propertyInsertion?.collect({opening, propsType, counts});
+          await composition?.collect({selected, opening, propsType, counts});
+          await structure?.collect({selected, opening, propsType, counts});
+          await structuredValues?.collect({opening, propsType, counts});
+          for (const attr of opening.attributes.properties) {
+            const name = attr.name.getText(sourceFile);
+            if (counts.get(name) > 1) {
+              visual.unsupportedProperties.push({name, reasonCode: 'DUPLICATE_ATTRIBUTE', reason: 'Duplicate attributes do not identify one effective value.'}); continue;
+            }
+            const symbol = propsType?.getProperty(name);
+            const type = symbol ? checker.getTypeOfSymbolAtLocation(symbol, attr) : undefined;
+            const valueNode = attr.initializer && ts.isJsxExpression(attr.initializer)
+              ? attr.initializer.expression : attr.initializer;
+            if (attr.initializer && !valueNode) {
+              visual.unsupportedProperties.push({name, reasonCode: 'DYNAMIC_EXPRESSION', reason: 'An empty JSX expression has no literal value.'}); continue;
+            }
+            await append({name, symbol, type, valueNode, spanNode: attr.initializer ?? attr.name,
+              implicit: !attr.initializer, jsx: true, quoted: !!attr.initializer && ts.isStringLiteral(attr.initializer)});
+          }
+        }
+      } else {
+        const receiver = checker.getTypeAtLocation(selected.left.expression);
+        const origin = await provenance(receiver.getSymbol() ?? receiver.aliasSymbol);
+        if (!origin) {
+          unsupported('UNVERIFIED_COMPONENT', 'The receiver declaration is not from this engine’s original SDK.');
+        } else {
+          visual.selection = {kind: 'nativescript-property', name: checker.typeToString(receiver),
+            start: selected.getStart(sourceFile), length: selected.end - selected.getStart(sourceFile), provenance: origin};
+          const symbol = checker.getSymbolAtLocation(selected.left.name);
+          await append({name: selected.left.name.text, symbol,
+            type: symbol ? checker.getTypeOfSymbolAtLocation(symbol, selected.left) : undefined,
+            valueNode: selected.right, spanNode: selected.right});
+        }
+      }
+      if (visual.properties.length) visual.status = 'supported';
+      else if (!visual.reasonCode) unsupported('NO_EDITABLE_PROPERTIES', 'This selection has no supported literal properties.');
+    }
+  } catch (error) {
+    visual.properties = []; targets.clear();
+    unsupported('INSPECTION_FAILED', 'The original compiler could not authenticate this selection: ' + error.message);
+  }
+  const bindingResult = await bindings?.finish(bindingEdit);
+  const insertionResult = await propertyInsertion?.finish(propertyInsertionEdit);
+  const compositionResult = await composition?.finish(compositionEdit);
+  const structureResult = await structure?.finish(structureEdit);
+  const structuredValuesResult = await structuredValues?.finish(structuredValuesEdit);
+  if (bindingEdit !== undefined || propertyInsertionEdit !== undefined || compositionEdit !== undefined
+    || structureEdit !== undefined || structuredValuesEdit !== undefined || edit === undefined)
+    return {visual, ...bindingResult, ...insertionResult, ...compositionResult, ...structureResult, ...structuredValuesResult};
+  const rejected = (code, message) => ({visual, visualEdit: {schemaVersion: 1, status: 'rejected', code, message}});
+  const fields = new Set(['schemaVersion', 'version', 'sourceSHA256', 'manifestSHA256', 'appleTypesSHA256', 'propertyID', 'literalKind', 'value']);
+  if (!edit || typeof edit !== 'object' || Array.isArray(edit) || Object.keys(edit).some(key => !fields.has(key))
+    || edit.schemaVersion !== 1 || !Object.hasOwn(edit, 'value'))
+    return rejected('MINIAPP_VISUAL_INVALID_EDIT', 'The visual edit request is not supported.');
+  if (edit.version !== version || edit.sourceSHA256 !== visual.sourceSHA256)
+    return rejected('MINIAPP_VISUAL_STALE_SOURCE', 'The source changed after the property was inspected.');
+  if (edit.manifestSHA256 !== sdk.manifestSHA256 || edit.appleTypesSHA256 !== appleTypesSHA256)
+    return rejected('MINIAPP_VISUAL_STALE_SDK', 'The original SDK changed after the property was inspected.');
+  const target = targets.get(edit.propertyID);
+  if (visual.status !== 'supported' || !target)
+    return rejected('MINIAPP_VISUAL_UNSUPPORTED_TARGET', 'The original compiler no longer identifies that editable property.');
+  const {property, shape, jsx, implicit} = target;
+  if (edit.literalKind !== property.literalKind || typeof edit.value !== property.literalKind
+    || (property.literalKind === 'number' && !Number.isFinite(edit.value))
+    || (!shape.broad.has(property.literalKind) && !shape.choices.some(value => value === edit.value)))
+    return rejected('MINIAPP_VISUAL_INVALID_VALUE', 'The value does not satisfy the original property type.');
+  const expression = property.literalKind === 'string' ? ts.factory.createStringLiteral(edit.value)
+    : property.literalKind === 'boolean' ? edit.value ? ts.factory.createTrue() : ts.factory.createFalse()
+    : edit.value < 0 ? ts.factory.createPrefixUnaryExpression(ts.SyntaxKind.MinusToken, ts.factory.createNumericLiteral(-edit.value))
+    : ts.factory.createNumericLiteral(edit.value);
+  const printer = ts.createPrinter({newLine: ts.NewLineKind.LineFeed});
+  const replacement = (implicit ? '=' : '') + printer.printNode(jsx ? ts.EmitHint.Unspecified : ts.EmitHint.Expression,
+    jsx ? ts.factory.createJsxExpression(undefined, expression) : expression, sourceFile);
+  const proposed = source.slice(0, property.start) + replacement + source.slice(property.start + property.length);
+  return {visual, visualEdit: {schemaVersion: 1, status: 'proposed', source: proposed, sourceSHA256: sha256(proposed),
+    start: property.start, length: property.length, expectedText: property.expectedText, replacement}};
+}
+
+
 /** The editor and builds share the same original TypeScript SDK resolution. */
 export async function inspectMiniAppSource(request, {sdkRoot, compiler} = {}) {
+  if (request.includeVisualStructuredValues !== undefined && typeof request.includeVisualStructuredValues !== 'boolean')
+    throw new Error('A structured values request must be a boolean.');
+  if (request.includeVisualStructure !== undefined && typeof request.includeVisualStructure !== 'boolean')
+    throw new Error('A visual structure request must be a boolean.');
+  const wantsStructure = request.includeVisualStructure === true || request.visualStructureEdit !== undefined;
+  if (request.includeVisualComposition !== undefined && typeof request.includeVisualComposition !== 'boolean')
+    throw new Error('A visual composition request must be a boolean.');
+  if (request.compositionComponentID !== undefined && (typeof request.compositionComponentID !== 'string'
+    || !/^[a-f0-9]{64}$/.test(request.compositionComponentID)))
+    throw new Error('An original component identity is required.');
+  if (request.compositionComponentID !== undefined && request.visualCompositionEdit !== undefined
+    && request.compositionComponentID !== request.visualCompositionEdit?.componentID)
+    throw new Error('Choose one original component for each composition request.');
+  const wantsComposition = request.includeVisualComposition === true
+    || request.compositionComponentID !== undefined || request.visualCompositionEdit !== undefined;
+  if (request.includeVisualPropertyInsertion !== undefined && typeof request.includeVisualPropertyInsertion !== 'boolean')
+    throw new Error('A property insertion request must be a boolean.');
+  if (request.includeVisualBindings !== undefined && typeof request.includeVisualBindings !== 'boolean')
+    throw new Error('A visual bindings request must be a boolean.');
+  if ([request.visualEdit, request.visualBindingEdit, request.visualPropertyInsertionEdit, request.visualCompositionEdit,
+       request.visualStructureEdit, request.visualStructuredValuesEdit]
+      .filter(value => value !== undefined).length > 1)
+    throw new Error('Choose one visual edit for each source transaction.');
+  if (request.includeComponentOutline !== undefined && typeof request.includeComponentOutline !== 'boolean')
+    throw new Error('A component outline request must be a boolean.');
   const runtimeKind = request.runtimeKind;
   if (runtimeKind !== undefined && !['node', 'typeScript', 'javaScriptCore'].includes(runtimeKind))
     throw new Error('This original editor inspects JavaScript or TypeScript runtimes.');
@@ -1036,16 +1346,21 @@ export async function inspectMiniAppSource(request, {sdkRoot, compiler} = {}) {
     ...(appleModule ? {appleModule} : {}), synchronousGlobal: runtimeKind === 'javaScriptCore'});
   const virtualTypes = new Map(overlays.map(value => [path.resolve(value.file), value]));
   const sameFile = name => path.resolve(name) === path.resolve(file);
+  // Only an explicit visual proposal temporarily changes this existing
+  // language-service snapshot. The source is restored in the same transaction.
+  let editorSource = request.source, proposalGeneration = 0;
   const host = {
     ...parsed.compilerHost,
     fileExists: name => virtualTypes.has(path.resolve(name)) || parsed.compilerHost.fileExists(name),
     readFile: name => virtualTypes.get(path.resolve(name))?.text ?? parsed.compilerHost.readFile(name),
     getCompilationSettings: () => parsed.options,
-    getScriptFileNames: () => [...new Set([...parsed.program.getRootFileNames(), file, ...overlays.map(value => value.file)])],
-    getScriptVersion: name => sameFile(name) ? String(request.version ?? 0)
+    getScriptFileNames: () => [...new Set([...parsed.program.getRootFileNames(), file, ...overlays.map(value => value.file),
+      ...(wantsComposition && input.engine === 'expo' && runtimeKind === undefined && publicModule ? [publicModule] : [])])],
+    getScriptVersion: name => sameFile(name)
+      ? String(request.version ?? 0) + (proposalGeneration ? ':binding-' + proposalGeneration : '')
       : virtualTypes.get(path.resolve(name))?.version ?? '0',
     getScriptSnapshot: name => {
-      const text = sameFile(name) ? request.source
+      const text = sameFile(name) ? editorSource
         : virtualTypes.get(path.resolve(name))?.text ?? parsed.compilerHost.readFile(name);
       return text === undefined ? undefined : ts.ScriptSnapshot.fromString(text);
     },
@@ -1055,6 +1370,46 @@ export async function inspectMiniAppSource(request, {sdkRoot, compiler} = {}) {
     useCaseSensitiveFileNames: () => ts.sys.useCaseSensitiveFileNames
   };
   const service = ts.createLanguageService(host);
+  // Explicit editor consumers share this service; even a failed import or
+  // proposal inspection restores the original source snapshot in finally.
+  const withSourceSnapshot = async (proposed, operation) => {
+    const previous = editorSource;
+    editorSource = proposed; proposalGeneration += 1;
+    try {
+      const program = service.getProgram();
+      if (!program) throw new Error('The original TypeScript program is unavailable.');
+      return await operation({program, checker: program.getTypeChecker(), sourceFile: program.getSourceFile(file)});
+    } finally {
+      editorSource = previous; proposalGeneration += 1;
+    }
+  };
+  const validateBindingProposal = async (proposed, edit) => {
+    const diagnostics = () => {
+      const program = service.getProgram();
+      if (!program) throw new Error('The original TypeScript program is unavailable.');
+      return [...program.getSyntacticDiagnostics(), ...program.getSemanticDiagnostics()];
+    };
+    const before = diagnostics();
+    return withSourceSnapshot(proposed, () => {
+      const added = bindingDiagnosticDelta(ts, before, diagnostics(), file, edit);
+      return {accepted: added.length === 0,
+        message: added.slice(0, 3).map(value => ts.flattenDiagnosticMessageText(value.messageText, '\n')).join('; ')};
+    });
+  };
+  // An explicit structure consumer and the navigation response share one
+  // original outline snapshot for this request. Ordinary inspection does not
+  // traverse it, and proposed-source inspections never reuse this snapshot.
+  let outlineSnapshot;
+  const loadOutline = () => outlineSnapshot ??= inspectMiniAppComponentOutline({
+    ts, sourceFile: service.getProgram()?.getSourceFile(file),
+    source: request.source, file: request.file, version: request.version ?? 0,
+    engine: input.engine, runtimeKind,
+    inspect: position => inspectVisualMiniApp({
+      ts, service, file, source: request.source, position,
+      version: request.version ?? 0, input, sdk, parsed, runtimeKind,
+      appleTypesSHA256: overlays[0].version
+    })
+  });
   try {
     const completions = service.getCompletionsAtPosition(file, request.position,
       {includeCompletionsForModuleExports: false, includeCompletionsWithInsertText: true});
@@ -1069,7 +1424,31 @@ export async function inspectMiniAppSource(request, {sdkRoot, compiler} = {}) {
       signature.parameters.map(parameter => display(parameter.displayParts)).join(display(signature.separatorDisplayParts)) +
       display(signature.suffixDisplayParts) : '';
     const documentation = details?.documentation ?? signature?.documentation ?? info?.documentation;
+    const visualResult = await inspectVisualMiniApp({ts, service, file, source: request.source,
+      position: request.position, version: request.version ?? 0, input, sdk, parsed, runtimeKind,
+      appleTypesSHA256: overlays[0].version, edit: request.visualEdit,
+      includeVisualBindings: request.includeVisualBindings === true, bindingEdit: request.visualBindingEdit,
+      bindingFile: request.file, validateBindingProposal,
+      includeVisualPropertyInsertion: request.includeVisualPropertyInsertion === true,
+      propertyInsertionEdit: request.visualPropertyInsertionEdit,
+      includeVisualComposition: request.includeVisualComposition === true,
+      compositionComponentID: request.compositionComponentID, compositionEdit: request.visualCompositionEdit,
+      includeVisualStructure: request.includeVisualStructure === true, structureEdit: request.visualStructureEdit,
+      includeVisualStructuredValues: request.includeVisualStructuredValues === true,
+      structuredValuesEdit: request.visualStructuredValuesEdit,
+      structureContext: wantsStructure ? {inspectOutline: loadOutline, withSourceSnapshot,
+        inspectCandidate: position => inspectVisualMiniApp({ts, service, file, source: editorSource,
+          position, version: request.version ?? 0, input, sdk, parsed, runtimeKind, appleTypesSHA256: overlays[0].version})
+      } : undefined,
+      compositionContext: wantsComposition ? {publicModule, withSourceSnapshot,
+        serviceHost: {...host, getProgram: () => service.getProgram()},
+        inspectCandidate: position => inspectVisualMiniApp({ts, service, file, source: editorSource,
+          position, version: request.version ?? 0, input, sdk, parsed, runtimeKind, appleTypesSHA256: overlays[0].version})
+      } : undefined});
+    const componentOutline = request.includeComponentOutline === true ? await loadOutline() : undefined;
     return {
+      ...visualResult,
+      ...(componentOutline ? {componentOutline} : {}),
       schemaVersion: 1, version: request.version ?? 0, file: request.file,
       compilerVersion: ts.version, manifestSHA256: sdk.manifestSHA256,
       appleTypesSHA256: overlays[0].version,

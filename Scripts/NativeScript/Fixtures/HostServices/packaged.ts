@@ -16,3 +16,16 @@ host.registerRequestHandler('probe', 'inter-app.share', async ({caller, paramete
 host.registerRequestHandler('invalid', 'inter-app.share', () => undefined);
 // @ts-expect-error Action metadata keeps the declared capability typed.
 host.registerRequestHandler('invalid', 42, () => null);
+
+async function restorePackagedArtifact(reference: string, expectedLatestVersion: number) {
+  const response = await host.workspace.invoke({operation: 'restore', reference,
+    expectedLatestVersion, fileName: 'restored.txt'});
+  const operation: 'restore' = response.operation;
+  const effect: 'confirmedCommitted' = response.effectState;
+  const savedPath: string = response.result.file.virtualPath;
+  const version: number | undefined = response.result.artifact?.version;
+  // @ts-expect-error A committed file receipt is not an artifact descriptor.
+  const notAnArtifact: string = response.result.id;
+  return {operation, effect, savedPath, version, notAnArtifact};
+}
+void restorePackagedArtifact;

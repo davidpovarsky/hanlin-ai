@@ -94,9 +94,12 @@ struct HanlinCompactConversationLibrary: View {
             }
         }
         .listStyle(.sidebar)
-        .background {
-            Color(uiColor: .secondarySystemGroupedBackground).ignoresSafeArea(.container)
-        }
+        .contentMargins(.horizontal, 0, for: .scrollContent)
+        .listSectionMargins(.horizontal, HanlinConversationSidebarLayout.horizontalMargin)
+        .scrollContentBackground(.hidden)
+        .containerBackground(Color.hanlinHLSidebarBackground, for: .navigation)
+        .toolbarBackground(Color.hanlinHLSidebarBackground, for: .navigationBar)
+        .toolbarBackground(.visible, for: .navigationBar)
         .navigationTitle(String(localized: "All Conversations", bundle: HanlinLocalization.bundle))
         .navigationBarTitleDisplayMode(.inline)
         .toolbarVisibility(.visible, for: .navigationBar)
@@ -188,7 +191,7 @@ struct HanlinCompactConversationLibrary: View {
                 Label(hanlin: "删除消息", systemImage: "trash")
             }
         }
-        .listRowInsets(EdgeInsets(top: 2, leading: 12, bottom: 2, trailing: 12))
+        .listRowInsets(HanlinConversationSidebarLayout.rowInsets)
         .listRowBackground(Color.clear)
         .listRowSeparator(.hidden)
         .swipeActions(edge: .trailing, allowsFullSwipe: true) {

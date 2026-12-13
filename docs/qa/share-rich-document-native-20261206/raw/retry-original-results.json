@@ -1,0 +1,79 @@
+{
+  "devices" : [
+    {
+      "architecture" : "arm64",
+      "deviceId" : "97D94A4E-9903-4F21-8DA6-E3EEB4591E59",
+      "deviceName" : "Hanlin-P0-Schemas-c806e88d-acceptance-product-gaps-retry3-c806e88d",
+      "modelName" : "iPhone 18 Pro",
+      "osBuildNumber" : "24A434",
+      "osVersion" : "27.0",
+      "platform" : "iOS Simulator"
+    }
+  ],
+  "testNodes" : [
+    {
+      "children" : [
+        {
+          "children" : [
+            {
+              "children" : [
+                {
+                  "duration" : "0,12s",
+                  "durationInSeconds" : 0.12030911445617676,
+                  "name" : "failedChildDrainKeepsApparentlyEmptyPreparationRowAndRemainsObservable()",
+                  "nodeIdentifier" : "HanlinAppAgentSessionOwnerTests/failedChildDrainKeepsApparentlyEmptyPreparationRowAndRemainsObservable()",
+                  "nodeIdentifierURL" : "test://com.apple.xcode/AI_HLY/AI_HLYTests/HanlinAppAgentSessionOwnerTests/failedChildDrainKeepsApparentlyEmptyPreparationRowAndRemainsObservable()",
+                  "nodeType" : "Test Case",
+                  "result" : "Passed"
+                }
+              ],
+              "name" : "HanlinAppAgentSessionOwnerTests",
+              "nodeIdentifierURL" : "test://com.apple.xcode/AI_HLY/AI_HLYTests/HanlinAppAgentSessionOwnerTests",
+              "nodeType" : "Test Suite",
+              "result" : "Passed"
+            },
+            {
+              "children" : [
+                {
+                  "duration" : "4s",
+                  "durationInSeconds" : 4.513045787811279,
+                  "name" : "originalDocumentCommitEndsMarkedNativeInputBeforeItsSnapshot()",
+                  "nodeIdentifier" : "HanlinRichDocumentMountedInputTests/originalDocumentCommitEndsMarkedNativeInputBeforeItsSnapshot()",
+                  "nodeIdentifierURL" : "test://com.apple.xcode/AI_HLY/AI_HLYTests/HanlinRichDocumentMountedInputTests/originalDocumentCommitEndsMarkedNativeInputBeforeItsSnapshot()",
+                  "nodeType" : "Test Case",
+                  "result" : "Passed"
+                },
+                {
+                  "duration" : "0,3s",
+                  "durationInSeconds" : 0.2995312213897705,
+                  "name" : "originalEmptyEditorRegistersItsOwnNativeHost()",
+                  "nodeIdentifier" : "HanlinRichDocumentMountedInputTests/originalEmptyEditorRegistersItsOwnNativeHost()",
+                  "nodeIdentifierURL" : "test://com.apple.xcode/AI_HLY/AI_HLYTests/HanlinRichDocumentMountedInputTests/originalEmptyEditorRegistersItsOwnNativeHost()",
+                  "nodeType" : "Test Case",
+                  "result" : "Passed"
+                }
+              ],
+              "name" : "HanlinRichDocumentMountedInputTests",
+              "nodeIdentifierURL" : "test://com.apple.xcode/AI_HLY/AI_HLYTests/HanlinRichDocumentMountedInputTests",
+              "nodeType" : "Test Suite",
+              "result" : "Passed"
+            }
+          ],
+          "name" : "AI_HLYTests",
+          "nodeIdentifierURL" : "test://com.apple.xcode/AI_HLY/AI_HLYTests",
+          "nodeType" : "Unit test bundle",
+          "result" : "Passed"
+        }
+      ],
+      "name" : "AI_HLY",
+      "nodeType" : "Test Plan",
+      "result" : "Passed"
+    }
+  ],
+  "testPlanConfigurations" : [
+    {
+      "configurationId" : "1",
+      "configurationName" : "Test Scheme Action"
+    }
+  ]
+}

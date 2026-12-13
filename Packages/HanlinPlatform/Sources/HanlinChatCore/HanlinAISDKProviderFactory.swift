@@ -32,7 +32,7 @@ public enum HanlinAISDKProviderFactory {
         let apiType = configuration.apiType?.lowercased() ?? ""
         let kind: HanlinAISDKProviderKind
 
-        if company == "APPLE" || apiType == "apple-on-device" {
+        if company == "APPLE" || apiType == "apple-on-device" || apiType == "coreai-local" {
             kind = .appleOnDevice
         } else if company == "LOCAL" || apiType == "local-llm" {
             kind = .localLLM
@@ -185,7 +185,10 @@ extension HanlinAISDKProviderFactory {
         }
 
         return HanlinAISDKResolvedProvider(
-            model: .v3(HanlinNonEmptyLanguageModel(base: model)),
+            model: .v3(HanlinNonEmptyLanguageModel(
+                base: model,
+                capturesChatRefusal: descriptor.kind == .openAI || descriptor.kind == .openAICompatible
+            )),
             descriptor: descriptor,
             providerOptions: try providerOptions(configuration: configuration, kind: descriptor.kind)
         )

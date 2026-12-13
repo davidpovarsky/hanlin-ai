@@ -74,6 +74,19 @@ private struct OriginalToolFixtureModel: LanguageModelV3 {
     }
 }
 
+private struct UnavailableLocalFallbackPrimary: LanguageModelV3 {
+    let provider = "controlled-primary"
+    let modelId = "controlled-primary"
+    let rounds = RemoteRounds()
+    func doGenerate(options: LanguageModelV3CallOptions) async throws -> LanguageModelV3GenerateResult {
+        throw HanlinHostError.unsupportedProviderCapability
+    }
+    func doStream(options: LanguageModelV3CallOptions) async throws -> LanguageModelV3StreamResult {
+        _ = await rounds.next()
+        throw URLError(.timedOut)
+    }
+}
+
 @Suite("Original local text host adapter")
 @MainActor
 struct HanlinLocalTextProviderTests {
@@ -85,6 +98,92 @@ struct HanlinLocalTextProviderTests {
         let namespace = try HanlinConversationNamespace(app: "local-adapter", account: "original-account",
                                                         workspace: "original-workspace", space: "original-space")
         return .init(conversationID: UUID(), context: .init(namespace: namespace, sceneID: UUID(), generation: UUID()))
+    }
+
+    @Test func candidatePreservesOriginalIdentityAndRequiresAdmissionBeforeGeneration() throws {
+        let backend = ControlledLocalBackend()
+        var admissions = 0
+        let candidate = try HanlinLocalTextProvider.makeCandidate(configuration: configuration(),
+            backend: backend, requireCurrent: { admissions += 1 })
+        #expect(candidate.baseModelID == "fixture" && candidate.providerIdentifier == "LOCAL")
+        #expect(candidate.descriptor.kind == .localLLM && admissions == 1)
+        #expect(backend.requests.isEmpty)
+        #expect(throws: HanlinHostError.staleContext) {
+            _ = try HanlinLocalTextProvider.makeCandidate(configuration: configuration(), backend: backend,
+                requireCurrent: { throw HanlinHostError.staleContext })
+        }
+        #expect(backend.requests.isEmpty)
+    }
+
+    @Test(.timeLimit(.minutes(1)))
+    func explicitFallbackPreservesPrimaryControlsOnTheOriginalLocalBackend() async throws {
+        let backend = ControlledLocalBackend()
+        let target = try HanlinLocalTextProvider.makeCandidate(configuration: configuration(),
+            backend: backend, requireCurrent: {})
+        let primary = UnavailableLocalFallbackPrimary()
+        let config = HanlinChatModelConfiguration(modelID: primary.modelId, company: "OPENAI",
+            endpoint: URL(string: "https://controlled.invalid")!, apiKey: "", temperature: 0.4,
+            topP: 0.7, maxTokens: 123, supportsToolUse: false)
+        let engine = HanlinAISDKAgentEngine(configuration: config, model: .v3(primary))
+        let control = HanlinAISDKRunControl()
+        var resolutions = 0
+        let stream = try await engine.stream(messages: [
+            .init(role: .user, text: "Earlier user"), .init(role: .assistant, text: "Earlier assistant"),
+            .init(role: .user, text: "שלום 🕎 selected local fallback")
+        ], baseSystemPrompt: "Original run instructions", tools: [], maxSteps: 1, runControl: control,
+            fallback: { _ in resolutions += 1; return target },
+            prepareStep: { _ in .init(activeToolAliases: []) })
+        var text = ""
+        for try await event in stream {
+            if case .textDelta(let value) = event { text += value }
+            if case .toolCall = event { Issue.record("Local text acquired tool authority") }
+        }
+        await control.waitUntilFinished()
+        let primaryCalls = await primary.rounds.count
+        #expect(resolutions == 1 && primaryCalls == 1)
+        #expect(backend.requests.count == 1 && backend.drained)
+        let request = try #require(backend.requests.first)
+        #expect(request.temperature == 0.4 && request.topP == 0.7 && request.maxOutputTokens == 123)
+        #expect(request.systemPrompt == "Original run instructions")
+        #expect(request.history.map(\.role) == [.user, .assistant])
+        #expect(request.input == "שלום 🕎 selected local fallback")
+        #expect(text == "שלום from the controlled driver")
+    }
+
+    @Test(.timeLimit(.minutes(1)))
+    func stoppingSelectedLocalFallbackJoinsTheOriginalBackendBeforeProducerFinishes() async throws {
+        let backend = ControlledLocalBackend(); backend.holdsGeneration = true
+        let target = try HanlinLocalTextProvider.makeCandidate(configuration: configuration(),
+            backend: backend, requireCurrent: {})
+        let primary = UnavailableLocalFallbackPrimary()
+        let config = HanlinChatModelConfiguration(modelID: primary.modelId, company: "OPENAI",
+            endpoint: URL(string: "https://controlled.invalid")!, apiKey: "", supportsToolUse: false)
+        let engine = HanlinAISDKAgentEngine(configuration: config, model: .v3(primary))
+        let control = HanlinAISDKRunControl()
+        let cleanup = Task { @MainActor in
+            do { try await Task.sleep(for: .seconds(5)) } catch { return }
+            backend.emergencyCleanup()
+        }
+        defer { cleanup.cancel(); backend.release() }
+        let stream = try await engine.stream(messages: [.init(role: .user, text: "Hold selected local backend")],
+            baseSystemPrompt: nil, tools: [], maxSteps: 1, runControl: control,
+            fallback: { _ in target }, prepareStep: { _ in .init(activeToolAliases: []) })
+        var finished = false, delivered = ""
+        let consumer = Task { @MainActor in
+            do { for try await event in stream { if case .textDelta(let value) = event { delivered += value } } }
+            catch { /* Original cancellation is expected; native drain is asserted below. */ }
+            await control.waitUntilFinished()
+            finished = true
+        }
+        await backend.waitUntilEntered()
+        control.cancel()
+        await backend.waitUntilStopped()
+        try await Task.sleep(for: .milliseconds(20))
+        #expect(!finished && !backend.drained)
+        backend.release()
+        await consumer.value
+        #expect(finished && backend.drained && !backend.cleanupFired)
+        #expect(backend.requests.count == 1 && delivered.isEmpty)
     }
 
     @Test(.timeLimit(.minutes(1)))

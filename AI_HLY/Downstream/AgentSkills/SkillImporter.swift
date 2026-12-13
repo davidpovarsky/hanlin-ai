@@ -1,5 +1,7 @@
 import CryptoKit
+import Darwin
 import Foundation
+import Synchronization
 import HanlinPlatformContracts
 import HanlinScriptCompiler
 import HanlinScriptContracts
@@ -44,6 +46,7 @@ public struct StagedSkillPackage: Sendable {
     public let resources: [SkillResourceFile]
     public let sha256: String
     public let originURL: String?
+    private let cleanupOwner: StagedSkillCleanupOwner?
 
     public init(
         stagingDirectoryURL: URL,
@@ -63,10 +66,65 @@ public struct StagedSkillPackage: Sendable {
         self.resources = resources
         self.sha256 = sha256
         self.originURL = originURL
+        // Keep the existing nonthrowing initializer. An unowned or invalid
+        // initial path never gains deletion authority if it appears later.
+        cleanupOwner = try? StagedSkillCleanupOwner(directory: stagingDirectoryURL)
     }
 
     public func cleanup() {
-        try? FileManager.default.removeItem(at: stagingDirectoryURL)
+        cleanupOwner?.cleanup()
+    }
+}
+
+/// One explicit cleanup lifetime shared by every staged value copy. The open
+/// descriptor retains the original inode; a later directory at the same URL
+/// cannot become this package's staging. This is an action-time identity check,
+/// not a lock against a concurrent rename after that check.
+private nonisolated final class StagedSkillCleanupOwner: Sendable {
+    private let directory: URL
+    private let descriptor: Mutex<Int32?>
+
+    init(directory: URL) throws {
+        var named = stat()
+        guard directory.isFileURL,
+              !directory.path.utf8.contains(0),
+              lstat(directory.path, &named) == 0,
+              named.st_mode & mode_t(S_IFMT) == mode_t(S_IFDIR) else {
+            throw CocoaError(.fileReadNoPermission)
+        }
+        let opened = open(directory.path, O_RDONLY | O_DIRECTORY | O_NOFOLLOW | O_CLOEXEC)
+        guard opened >= 0 else { throw CocoaError(.fileReadNoPermission) }
+        var original = stat()
+        guard fstat(opened, &original) == 0,
+              original.st_mode & mode_t(S_IFMT) == mode_t(S_IFDIR),
+              original.st_dev == named.st_dev, original.st_ino == named.st_ino else {
+            close(opened)
+            throw CocoaError(.fileReadNoPermission)
+        }
+        self.directory = directory
+        descriptor = Mutex(opened)
+    }
+
+    func cleanup() {
+        descriptor.withLock { current in
+            guard let opened = current else { return }
+            // Missing or replaced staging also consumes the claim. Returning
+            // the original later must not revive an old preview's cleanup.
+            defer { current = nil; close(opened) }
+            var original = stat(), named = stat()
+            guard fstat(opened, &original) == 0,
+                  lstat(directory.path, &named) == 0,
+                  named.st_mode & mode_t(S_IFMT) == mode_t(S_IFDIR),
+                  original.st_dev == named.st_dev, original.st_ino == named.st_ino else { return }
+            try? FileManager.default.removeItem(at: directory)
+        }
+    }
+
+    deinit {
+        descriptor.withLock { current in
+            if let opened = current { close(opened); current = nil }
+        }
+        // Preserve explicit cleanup: releasing a staged value never deletes it.
     }
 }
 
@@ -376,7 +434,7 @@ public final class SkillImporter: @unchecked Sendable {
     @MainActor
     public func install(staged: StagedSkillPackage, store: SkillStore = .shared) throws -> HanlinSkillDescriptor {
         let record = try store.install(stagedPackage: staged)
-        try? fileManager.removeItem(at: staged.stagingDirectoryURL)
+        staged.cleanup()
         return record.descriptor
     }
 

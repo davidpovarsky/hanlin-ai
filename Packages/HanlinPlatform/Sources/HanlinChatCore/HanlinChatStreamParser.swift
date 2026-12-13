@@ -6,15 +6,190 @@
 
 import Foundation
 
+/// A provider error delivered inside an otherwise successful HTTP stream.
+/// HTTP response metadata remains separate; no status code is inferred here.
+public struct HanlinAnthropicStreamError: LocalizedError, Sendable, Equatable {
+    public let providerErrorType: String?
+    public let providerMessage: String?
+
+    public init(providerErrorType: String?, providerMessage: String?) {
+        self.providerErrorType = providerErrorType
+        self.providerMessage = providerMessage
+    }
+
+    public var errorDescription: String? {
+        guard let providerMessage,
+              !providerMessage.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty else {
+            return "Anthropic reported a streaming error."
+        }
+        return providerMessage
+    }
+}
+
+/// A Chat Completions provider error carried by a successful HTTP stream.
+/// The provider code is wire data, not an inferred HTTP response status.
+public struct HanlinOpenAIStreamError: LocalizedError, Sendable, Equatable {
+    public enum Code: Decodable, Sendable, Equatable {
+        case string(String)
+        case integer(Int)
+
+        public init(from decoder: any Decoder) throws {
+            let value = try decoder.singleValueContainer()
+            if let text = try? value.decode(String.self) {
+                self = .string(text)
+            } else {
+                self = .integer(try value.decode(Int.self))
+            }
+        }
+    }
+
+    public let providerErrorCode: Code?
+    public let providerErrorType: String?
+    public let providerMessage: String?
+
+    public init(providerErrorCode: Code?, providerErrorType: String?, providerMessage: String?) {
+        self.providerErrorCode = providerErrorCode
+        self.providerErrorType = providerErrorType
+        self.providerMessage = providerMessage
+    }
+
+    public var errorDescription: String? {
+        guard let providerMessage,
+              !providerMessage.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty else {
+            return "The provider reported a streaming error."
+        }
+        return providerMessage
+    }
+}
+
+/// A Gemini provider error carried inside an otherwise successful HTTP stream.
+/// Its wire code and status remain separate from HTTP response metadata.
+public struct HanlinGeminiStreamError: LocalizedError, Sendable, Equatable {
+    public let providerErrorCode: Int?
+    public let providerErrorStatus: String?
+    public let providerMessage: String?
+
+    public init(providerErrorCode: Int?, providerErrorStatus: String?, providerMessage: String?) {
+        self.providerErrorCode = providerErrorCode
+        self.providerErrorStatus = providerErrorStatus
+        self.providerMessage = providerMessage
+    }
+
+    public var errorDescription: String? {
+        guard let providerMessage,
+              !providerMessage.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty else {
+            return "Gemini reported a streaming error."
+        }
+        return providerMessage
+    }
+}
+
 public final class HanlinChatStreamParser: @unchecked Sendable {
     private let apiType: String
     private var inThinkTag: Bool = false
+    // Only a possible ASCII delimiter prefix is retained between content deltas.
     private var buffer: String = ""
+    private final class PendingReasoningFragment {
+        let isDelimiter: Bool
+        var text: String
+        init(_ text: String, isDelimiter: Bool) {
+            self.text = text
+            self.isDelimiter = isDelimiter
+        }
+    }
+    // Dedicated reasoning may arrive while a closing delimiter is unresolved.
+    // Coalesce adjacent fragments, preserving their order if the prefix is literal.
+    private var pendingReasoning: [PendingReasoningFragment] = []
     private var anthropicToolBlocks: [Int: (id: String, name: String)] = [:]
     private var anthropicUsageSnapshot: [String: Any] = [:]
+    // A Gemini candidate can be followed by usage or a provider error.
+    // Only the live transport defers its success marker until normal EOF.
+    private var pendingGeminiCompletion: HanlinChatStreamEvent?
 
     public init(apiType: String? = "OpenAI") {
         self.apiType = (apiType ?? "OpenAI").lowercased()
+    }
+
+    /// Live transport rejects explicit provider errors before ordinary decoding.
+    /// The public nonthrowing parser also serves response-only diagnostic replay.
+    func parseLive(line: String) throws -> HanlinChatStreamEvent? {
+        // Match the same default Chat Completions family as parse(line:).
+        // A documented top-level error must win over any choices in that chunk.
+        if apiType != "anthropic", apiType != "gemini" {
+            let trimmed = line.trimmingCharacters(in: .whitespacesAndNewlines)
+            if trimmed.hasPrefix("data:"),
+               let data = trimmed.dropFirst(5).trimmingCharacters(in: .whitespaces).data(using: .utf8),
+               let json = try? JSONSerialization.jsonObject(with: data) as? [String: Any],
+               let detail = json["error"] as? [String: Any] {
+                try Task.checkCancellation()
+                let codeData: Data? = detail["code"].flatMap {
+                    try? JSONSerialization.data(withJSONObject: $0, options: .fragmentsAllowed)
+                }
+                let code = codeData.flatMap {
+                    try? JSONDecoder().decode(HanlinOpenAIStreamError.Code.self, from: $0)
+                }
+                throw HanlinOpenAIStreamError(
+                    providerErrorCode: code,
+                    providerErrorType: detail["type"] as? String,
+                    providerMessage: detail["message"] as? String
+                )
+            }
+        }
+        if apiType == "gemini" {
+            let trimmed = line.trimmingCharacters(in: .whitespacesAndNewlines)
+            if trimmed.hasPrefix("data:"),
+               let data = trimmed.dropFirst(5).trimmingCharacters(in: .whitespaces).data(using: .utf8),
+               let json = try? JSONSerialization.jsonObject(with: data) as? [String: Any],
+               let detail = json["error"] as? [String: Any] {
+                try Task.checkCancellation()
+                let codeData: Data? = detail["code"].flatMap {
+                    try? JSONSerialization.data(withJSONObject: $0, options: .fragmentsAllowed)
+                }
+                let code = codeData.flatMap { try? JSONDecoder().decode(Int.self, from: $0) }
+                throw HanlinGeminiStreamError(
+                    providerErrorCode: code,
+                    providerErrorStatus: detail["status"] as? String,
+                    providerMessage: detail["message"] as? String
+                )
+            }
+            guard var event = parse(line: line) else { return nil }
+            if event.isDone {
+                if pendingGeminiCompletion == nil {
+                    pendingGeminiCompletion = HanlinChatStreamEvent(
+                        finishReason: event.finishReason, isDone: true
+                    )
+                }
+                event.finishReason = nil
+                event.isDone = false
+            }
+            return event
+        }
+        guard apiType == "anthropic" else { return parse(line: line) }
+        let trimmed = line.trimmingCharacters(in: .whitespacesAndNewlines)
+        if trimmed.hasPrefix("data:"),
+           let data = trimmed.dropFirst(5).trimmingCharacters(in: .whitespaces).data(using: .utf8),
+           let json = try? JSONSerialization.jsonObject(with: data) as? [String: Any],
+           json["type"] as? String == "error" {
+            let detail = json["error"] as? [String: Any]
+            try Task.checkCancellation()
+            throw HanlinAnthropicStreamError(
+                providerErrorType: detail?["type"] as? String,
+                providerMessage: detail?["message"] as? String
+            )
+        }
+        return parse(line: line)
+    }
+
+    /// Drains a live parser and publishes any deferred Gemini completion.
+    /// Gemini reaches this boundary only after a normal transport EOF.
+    func finishLive() -> HanlinChatStreamEvent? {
+        guard var completion = pendingGeminiCompletion else { return finish() }
+        pendingGeminiCompletion = nil
+        if let tail = finish() {
+            completion.content = tail.content
+            completion.reasoning = tail.reasoning
+        }
+        return completion
     }
 
     /// Parses a single SSE line into an optional HanlinChatStreamEvent.
@@ -26,7 +201,9 @@ public final class HanlinChatStreamParser: @unchecked Sendable {
 
         let payloadText = trimmed.dropFirst(5).trimmingCharacters(in: .whitespaces)
         if payloadText == "[DONE]" {
-            return HanlinChatStreamEvent(isDone: true)
+            var event = finish() ?? HanlinChatStreamEvent()
+            event.isDone = true
+            return event
         }
 
         guard let data = payloadText.data(using: .utf8),
@@ -34,26 +211,48 @@ public final class HanlinChatStreamParser: @unchecked Sendable {
             return nil
         }
 
+        var event: HanlinChatStreamEvent
         switch apiType {
         case "anthropic":
-            return parseAnthropic(json: json)
+            event = parseAnthropic(json: json)
         case "gemini":
-            return parseGemini(json: json)
+            event = parseGemini(json: json)
         default:
-            return parseOpenAI(json: json)
+            event = parseOpenAI(json: json)
         }
+        if event.isDone || event.finishReason != nil, let tail = finish() {
+            if let content = tail.content { event.content = (event.content ?? "") + content }
+            if let reasoning = tail.reasoning { event.reasoning = (event.reasoning ?? "") + reasoning }
+        }
+        return event
     }
 
     /// Parses a multi-line SSE chunk into an array of events.
     public func parse(chunk: String) -> [HanlinChatStreamEvent] {
         var events: [HanlinChatStreamEvent] = []
-        let lines = chunk.components(separatedBy: "\n")
+        let lines = chunk.components(separatedBy: CharacterSet(charactersIn: "\r\n"))
         for line in lines {
             if let event = parse(line: line) {
                 events.append(event)
             }
         }
         return events
+    }
+
+    /// Drains a literal unfinished delimiter at a normal transport EOF.
+    /// This does not invent a provider finish reason or a successful completion.
+    /// Callers must retain their original cancellation/error handling.
+    public func finish() -> HanlinChatStreamEvent? {
+        let wasThinking = inThinkTag
+        let tail = wasThinking ? drainPendingReasoning(keepingDelimiter: true) : buffer
+        buffer.removeAll(keepingCapacity: true)
+        pendingReasoning.removeAll(keepingCapacity: true)
+        inThinkTag = false
+        guard !tail.isEmpty else { return nil }
+        return HanlinChatStreamEvent(
+            content: wasThinking ? nil : tail,
+            reasoning: wasThinking ? tail : nil
+        )
     }
 
     // MARK: - OpenAI Parser
@@ -90,9 +289,17 @@ public final class HanlinChatStreamParser: @unchecked Sendable {
             return event
         }
 
+        // The provider's refusal is a separate String/null wire field. Preserve
+        // its bytes; the original engine owns terminal failure and retry policy.
+        event.refusal = delta["refusal"] as? String
+
         // Dedicated reasoning content
         if let reasoning = delta["reasoning_content"] as? String ?? delta["reasoning"] as? String, !reasoning.isEmpty {
-            event.reasoning = reasoning
+            if inThinkTag && !buffer.isEmpty {
+                appendPendingReasoning(reasoning, isDelimiter: false)
+            } else {
+                event.reasoning = reasoning
+            }
         }
 
         // Content (handles potential inline <think>...</think> tags)
@@ -298,28 +505,55 @@ public final class HanlinChatStreamParser: @unchecked Sendable {
     private func processInlineThinking(_ text: String) -> (content: String?, reasoning: String?) {
         var contentResult = ""
         var reasoningResult = ""
+        var remaining = text[...]
 
-        buffer += text
-
-        while !buffer.isEmpty {
-            if !inThinkTag {
-                if let openRange = buffer.range(of: "<think>") {
-                    contentResult += String(buffer[..<openRange.lowerBound])
-                    buffer = String(buffer[openRange.upperBound...])
-                    inThinkTag = true
+        if !buffer.isEmpty {
+            let delimiter = inThinkTag ? "</think>" : "<think>"
+            let combined = buffer + text
+            if combined != delimiter && delimiter.hasPrefix(combined) {
+                buffer = combined
+                if inThinkTag { appendPendingReasoning(text, isDelimiter: true) }
+                return (nil, nil)
+            }
+            if combined.hasPrefix(delimiter) {
+                if inThinkTag {
+                    reasoningResult += drainPendingReasoning(keepingDelimiter: false)
+                }
+                let end = combined.utf8.index(combined.utf8.startIndex, offsetBy: delimiter.utf8.count)
+                remaining = combined[end...]
+                inThinkTag.toggle()
+            } else {
+                if inThinkTag {
+                    reasoningResult += drainPendingReasoning(keepingDelimiter: true)
                 } else {
                     contentResult += buffer
-                    buffer = ""
                 }
-            } else {
-                if let closeRange = buffer.range(of: "</think>") {
-                    reasoningResult += String(buffer[..<closeRange.lowerBound])
-                    buffer = String(buffer[closeRange.upperBound...])
-                    inThinkTag = false
+            }
+            buffer.removeAll(keepingCapacity: true)
+        }
+
+        while !remaining.isEmpty {
+            let delimiter = inThinkTag ? "</think>" : "<think>"
+            if let range = remaining.range(of: delimiter) {
+                if inThinkTag {
+                    reasoningResult += remaining[..<range.lowerBound]
                 } else {
-                    reasoningResult += buffer
-                    buffer = ""
+                    contentResult += remaining[..<range.lowerBound]
                 }
+                remaining = remaining[range.upperBound...]
+                inThinkTag.toggle()
+            } else {
+                let boundary = Self.partialDelimiterStart(in: remaining, delimiter: delimiter)
+                if inThinkTag {
+                    reasoningResult += remaining[..<boundary]
+                } else {
+                    contentResult += remaining[..<boundary]
+                }
+                buffer = String(remaining[boundary...])
+                if inThinkTag && !buffer.isEmpty {
+                    appendPendingReasoning(buffer, isDelimiter: true)
+                }
+                break
             }
         }
 
@@ -327,5 +561,33 @@ public final class HanlinChatStreamParser: @unchecked Sendable {
             contentResult.isEmpty ? nil : contentResult,
             reasoningResult.isEmpty ? nil : reasoningResult
         )
+    }
+
+    private static func partialDelimiterStart(in text: Substring, delimiter: String) -> String.Index {
+        // At most seven ASCII bytes are inspected/retained; payload Unicode is
+        // neither normalized nor iterated byte-by-byte by this delimiter matcher.
+        for count in (1..<delimiter.utf8.count).reversed() {
+            if text.utf8.suffix(count).elementsEqual(delimiter.utf8.prefix(count)) {
+                return text.utf8.index(text.utf8.endIndex, offsetBy: -count)
+            }
+        }
+        return text.endIndex
+    }
+
+    private func appendPendingReasoning(_ text: String, isDelimiter: Bool) {
+        if let last = pendingReasoning.last, last.isDelimiter == isDelimiter {
+            last.text += text
+        } else {
+            pendingReasoning.append(PendingReasoningFragment(text, isDelimiter: isDelimiter))
+        }
+    }
+
+    private func drainPendingReasoning(keepingDelimiter: Bool) -> String {
+        var text = ""
+        for fragment in pendingReasoning where keepingDelimiter || !fragment.isDelimiter {
+            text += fragment.text
+        }
+        pendingReasoning.removeAll(keepingCapacity: true)
+        return text
     }
 }

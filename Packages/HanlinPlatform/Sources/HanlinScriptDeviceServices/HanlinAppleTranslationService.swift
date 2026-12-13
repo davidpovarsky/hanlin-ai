@@ -1,4 +1,5 @@
 import Foundation
+import Synchronization
 #if canImport(Translation) && (os(iOS) || os(macOS))
 @preconcurrency import Translation
 #endif
@@ -65,11 +66,9 @@ public struct HanlinAppleTranslationService: Sendable {
                 } else { session = TranslationSession(installedSource: source, target: target) }
             }
             let owner = HanlinTranslationCancellationOwner(session: session)
-            return try await withTaskCancellationHandler {
+            return try await owner.withCancellation {
                 try Task.checkCancellation()
                 return try await Self.perform(request, session: session, owner: owner, progress: progress)
-            } onCancel: {
-                Task { @MainActor in owner.cancel() }
             }
         } catch {
             // Preparation may have installed persistent assets before failing.
@@ -344,15 +343,61 @@ public struct HanlinAppleTranslationService: Sendable {
 }
 
 #if canImport(Translation) && (os(iOS) || os(macOS))
+/// Owns the native cancellation hop for one invocation. A supplied UI session
+/// must not be used by an unobserved task after execute() has returned.
 @MainActor
-private final class HanlinTranslationCancellationOwner {
-    private let session: TranslationSession
+final class HanlinTranslationCancellationOwner {
+    nonisolated private let cancellation =
+        Mutex<(finished: Bool, task: Task<Void, Never>?)>((false, nil))
+    private let cancelNative: @MainActor @Sendable () -> Void
     private var cancelled = false
-    init(session: TranslationSession) { self.session = session }
+
+    init(session: TranslationSession) { cancelNative = { session.cancel() } }
+    init(cancelNative: @escaping @MainActor @Sendable () -> Void) {
+        self.cancelNative = cancelNative
+    }
+
+    func withCancellation<Value: Sendable>(
+        _ operation: @MainActor () async throws -> Value
+    ) async rethrows -> Value {
+        do {
+            let value = try await withTaskCancellationHandler {
+                try await operation()
+            } onCancel: {
+                requestCancellation()
+            }
+            await finish()
+            return value
+        } catch {
+            await finish()
+            throw error
+        }
+    }
+
+    /// Closing admission and publishing the one task share the same lock.
+    /// The handler records the hop; native cancellation runs on MainActor.
+    @discardableResult
+    nonisolated func requestCancellation() -> Bool {
+        cancellation.withLock { state in
+            guard !state.finished, state.task == nil else { return false }
+            state.task = Task { @MainActor [self] in cancel() }
+            return true
+        }
+    }
+
+    private func finish() async {
+        let task = cancellation.withLock { state in
+            state.finished = true
+            return state.task
+        }
+        await task?.value
+        cancellation.withLock { $0.task = nil }
+    }
+
     func cancel() {
         guard !cancelled else { return }
         cancelled = true
-        session.cancel()
+        cancelNative()
     }
 }
 #endif

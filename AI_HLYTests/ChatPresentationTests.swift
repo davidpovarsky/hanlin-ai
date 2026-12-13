@@ -9,6 +9,26 @@ import SwiftStreamingMarkdown
 @MainActor
 @Suite("Original chat presentation", .serialized)
 struct ChatPresentationTests {
+    @Test func searchInstructionsStayOutOfHistoryAndExpandedActivity() throws {
+        let material = "[1] Mir\nSource URL: https://example.org/mir"
+        let raw = "Search keywords: Mir ישיבה\n\nWeb materials: cite each supported sentence after its punctuation using [source](the exact Source URL):\n" + material
+        let search = ChatMessages(id: UUID(), role: "search", text: raw)
+        let preview = String(raw.replacingOccurrences(of: "\n", with: " ").prefix(80))
+        let record = ChatRecords(name: "History", type: "chat", description: preview, messages: [search])
+        #expect(HanlinConversationHistory.preview(for: record) == "Mir ישיבה")
+        #expect(HanlinConversationHistory.searchText(for: search) == "Mir ישיבה\n" + material)
+        #expect(AgentActivityComposer.searchDisplayOutput(raw, showsSources: true).isEmpty)
+        #expect(AgentActivityComposer.searchDisplayOutput(raw, showsSources: false) == "Mir ישיבה\n\n" + material)
+        #expect(search.text == raw && record.infoDescription == preview)
+        search.role = "user"
+        #expect(HanlinConversationHistory.preview(for: record) == preview)
+        #expect(HanlinConversationHistory.searchText(for: search) == raw)
+        let plain = "Search keywords: my notes\n\nWeb materials: my own text"
+        #expect(AgentActivityComposer.searchDisplayOutput(plain, showsSources: true) == plain)
+        let chinese = "搜索关键词：历史\n\narXiv 文献资料：请在完整句子后的标点后用 [source](原始来源URL) 引用对应来源：\n\n" + material
+        #expect(AgentActivityComposer.searchDisplayParts(chinese)?.material == material)
+    }
+
     @Test func permissionReceiptDoesNotClaimExecutionOrBecomeItsTitle() throws {
         let call = AgentToolCall.parse(id: "consented-call", name: "execute_local_python_code",
             argumentsJSON: #"{"source":"print(42)"}"#,
@@ -383,6 +403,491 @@ struct ChatPresentationTests {
         let plain = try #require(URL(string: "http://example.com/"))
         #expect(ChatWebLink(secure)?.chromeURL?.absoluteString == "googlechromes://example.com:8080/a%2Fb?q=a%2Bb#anchor")
         #expect(ChatWebLink(plain)?.chromeURL?.absoluteString == "googlechrome://example.com/")
+    }
+
+
+
+    @Test(arguments: [false, true])
+    func savedSourceActionPreservesCurrentIdentityAndOriginalUnicodeSnapshot(editSource: Bool) throws {
+        try withSavedSourceActionStore { _, context, record, message, excerpt, destination in
+            let snapshot = excerpt.sourceMarkdown
+            let savedQuote = excerpt.quote
+            if editSource {
+                message.text = "Edited source: " + snapshot
+                try context.save()
+            }
+            var callbacks = 0
+            let opened = try destination.openOriginalSource(
+                excerpt: excerpt, record: record, message: message, in: context
+            ) { originalRecord, originalDestination in
+                callbacks += 1
+                #expect(originalRecord === record)
+                #expect(originalDestination == destination)
+                #expect(Array(originalDestination.quote.utf8) == Array(savedQuote.utf8))
+                #expect(originalDestination.selection == destination.selection)
+            }
+            #expect(opened && callbacks == 1)
+            #expect(Array(excerpt.sourceMarkdown.utf8) == Array(snapshot.utf8))
+            #expect(Array(excerpt.quote.utf8) == Array(savedQuote.utf8))
+            #expect(try context.fetchCount(FetchDescriptor<KnowledgeRecords>()) == 0)
+        }
+    }
+
+    @Test(arguments: [false, true], [false, true])
+    func savedSourceActionRejectsDeletedSourceAtTheOriginalClick(
+        deleteConversation: Bool, saveDeletion: Bool
+    ) throws {
+        try withSavedSourceActionStore { _, context, record, message, excerpt, destination in
+            let snapshot = excerpt.sourceMarkdown
+            let quote = excerpt.quote
+            let savedID = excerpt.persistentModelID
+            if deleteConversation { context.delete(record) } else { context.delete(message) }
+            if saveDeletion { try context.save() }
+            var callbacks = 0
+            let opened = try destination.openOriginalSource(
+                excerpt: excerpt, record: record, message: message, in: context
+            ) { _, _ in callbacks += 1 }
+            #expect(!opened && callbacks == 0)
+            let retainedRows = try context.fetch(FetchDescriptor<ChatSavedExcerpt>())
+            let retained = try #require(retainedRows.first)
+            #expect(retainedRows.count == 1 && retained.persistentModelID == savedID)
+            #expect(Array(retained.sourceMarkdown.utf8) == Array(snapshot.utf8))
+            #expect(Array(retained.quote.utf8) == Array(quote.utf8))
+            #expect(try context.fetchCount(FetchDescriptor<KnowledgeRecords>()) == 0)
+        }
+    }
+
+    @Test(arguments: [false, true])
+    func savedSourceActionRejectsDeletedBookmarkAtTheOriginalClick(saveDeletion: Bool) throws {
+        try withSavedSourceActionStore { _, context, record, message, excerpt, destination in
+            context.delete(excerpt)
+            if saveDeletion { try context.save() }
+            var callbacks = 0
+            let opened = try destination.openOriginalSource(
+                excerpt: excerpt, record: record, message: message, in: context
+            ) { _, _ in callbacks += 1 }
+            #expect(!opened && callbacks == 0)
+            #expect(try context.fetchCount(FetchDescriptor<ChatRecords>()) == 1)
+            #expect(try context.fetchCount(FetchDescriptor<ChatMessages>()) == 1)
+        }
+    }
+
+    @Test(arguments: [false, true])
+    func savedSourceActionRejectsTheOriginalMessageAfterReparenting(saveChange: Bool) throws {
+        try withSavedSourceActionStore { _, context, record, message, excerpt, destination in
+            let other = ChatRecords(name: "Different source owner", type: "chat", messages: [])
+            context.insert(other)
+            message.record = other
+            if saveChange { try context.save() }
+            try #require(message.record === other)
+            try #require(record.messages?.contains(where: { $0 === message }) != true)
+            #expect(message.id == destination.messageID && record.id == destination.chatRecordID)
+            var callbacks = 0
+            let opened = try destination.openOriginalSource(
+                excerpt: excerpt, record: record, message: message, in: context
+            ) { _, _ in callbacks += 1 }
+            #expect(!opened && callbacks == 0)
+            #expect(excerpt.chatRecordID == destination.chatRecordID)
+            #expect(excerpt.messageID == destination.messageID)
+        }
+    }
+
+    @Test(arguments: ["message", "conversation", "bookmark"])
+    func savedSourceActionCannotAdoptADifferentObjectWithTheSameID(replaced: String) throws {
+        try withSavedSourceActionStore { _, context, record, message, excerpt, destination in
+            let chatID = destination.chatRecordID
+            let messageID = destination.messageID
+            let excerptID = excerpt.id
+            let source = ChatExcerptSource(chatRecordID: chatID, messageID: messageID,
+                groupID: excerpt.groupID, runID: excerpt.runID, title: excerpt.sourceTitle)
+            let markdown = excerpt.sourceMarkdown
+            let quote = excerpt.quote
+            switch replaced {
+            case "message":
+                context.delete(message)
+                try context.save()
+                let replacement = ChatMessages(id: messageID, role: "assistant", text: markdown, record: record)
+                context.insert(replacement)
+                try context.save()
+                let rows = try context.fetch(FetchDescriptor<ChatMessages>())
+                try #require(rows.count == 1 && rows.first === replacement && replacement !== message)
+            case "conversation":
+                context.delete(record)
+                try context.save()
+                let replacementMessage = ChatMessages(id: messageID, role: "assistant", text: markdown)
+                let replacement = ChatRecords(id: chatID, name: "Replacement owner", type: "chat",
+                    messages: [replacementMessage])
+                context.insert(replacement)
+                try context.save()
+                let rows = try context.fetch(FetchDescriptor<ChatRecords>())
+                try #require(rows.count == 1 && rows.first === replacement && replacement !== record)
+            case "bookmark":
+                context.delete(excerpt)
+                try context.save()
+                let replacement = ChatSavedExcerpt(source: source, markdown: markdown, quote: quote)
+                replacement.id = excerptID
+                context.insert(replacement)
+                try context.save()
+                let rows = try context.fetch(FetchDescriptor<ChatSavedExcerpt>())
+                try #require(rows.count == 1 && rows.first === replacement && replacement !== excerpt)
+            default:
+                Issue.record("Unexpected replacement fixture")
+                return
+            }
+            var callbacks = 0
+            let opened = try destination.openOriginalSource(
+                excerpt: excerpt, record: record, message: message, in: context
+            ) { _, _ in callbacks += 1 }
+            #expect(!opened && callbacks == 0)
+            #expect(try context.fetchCount(FetchDescriptor<ChatSavedExcerpt>()) == 1)
+            #expect(try context.fetchCount(FetchDescriptor<KnowledgeRecords>()) == 0)
+        }
+    }
+
+    @Test func savedSourceActionRejectsObjectsFromAnotherActualContext() throws {
+        try withSavedSourceActionStore { container, context, record, message, excerpt, destination in
+            let reader = ModelContext(container)
+            reader.autosaveEnabled = false
+            let otherRecords = try reader.fetch(FetchDescriptor<ChatRecords>())
+            let otherMessages = try reader.fetch(FetchDescriptor<ChatMessages>())
+            let otherExcerpts = try reader.fetch(FetchDescriptor<ChatSavedExcerpt>())
+            let otherRecord = try #require(otherRecords.first)
+            let otherMessage = try #require(otherMessages.first)
+            let otherExcerpt = try #require(otherExcerpts.first)
+            try #require(otherRecord !== record && otherMessage !== message && otherExcerpt !== excerpt)
+            try #require(otherRecord.persistentModelID == record.persistentModelID
+                && otherMessage.persistentModelID == message.persistentModelID
+                && otherExcerpt.persistentModelID == excerpt.persistentModelID)
+            var callbacks = 0
+            let wrongContext = try destination.openOriginalSource(
+                excerpt: excerpt, record: record, message: message, in: reader
+            ) { _, _ in callbacks += 1 }
+            let wrongMessage = try destination.openOriginalSource(
+                excerpt: excerpt, record: record, message: otherMessage, in: context
+            ) { _, _ in callbacks += 1 }
+            let wrongBookmark = try destination.openOriginalSource(
+                excerpt: otherExcerpt, record: record, message: message, in: context
+            ) { _, _ in callbacks += 1 }
+            #expect(!wrongContext && !wrongMessage && !wrongBookmark && callbacks == 0)
+        }
+    }
+
+    @Test(arguments: ["message", "conversation", "bookmark"])
+    func savedSourceActionRejectsAmbiguousCurrentIDs(duplicate: String) throws {
+        try withSavedSourceActionStore { _, context, record, message, excerpt, destination in
+            switch duplicate {
+            case "message":
+                context.insert(ChatMessages(id: message.id, role: "assistant", text: "Duplicate", record: record))
+            case "conversation":
+                context.insert(ChatRecords(id: record.id, name: "Duplicate", type: "chat", messages: []))
+            case "bookmark":
+                let source = ChatExcerptSource(chatRecordID: excerpt.chatRecordID, messageID: message.id,
+                    groupID: excerpt.groupID, runID: excerpt.runID, title: excerpt.sourceTitle)
+                let replacement = ChatSavedExcerpt(source: source, markdown: excerpt.sourceMarkdown, quote: excerpt.quote)
+                replacement.id = excerpt.id
+                context.insert(replacement)
+            default:
+                Issue.record("Unexpected duplicate fixture")
+                return
+            }
+            try context.save()
+            let count: Int
+            switch duplicate {
+            case "message": count = try context.fetchCount(FetchDescriptor<ChatMessages>())
+            case "conversation": count = try context.fetchCount(FetchDescriptor<ChatRecords>())
+            default: count = try context.fetchCount(FetchDescriptor<ChatSavedExcerpt>())
+            }
+            try #require(count == 2)
+            try #require(message.record === record && record.messages?.contains(where: { $0 === message }) == true)
+            var callbacks = 0
+            let opened = try destination.openOriginalSource(
+                excerpt: excerpt, record: record, message: message, in: context
+            ) { _, _ in callbacks += 1 }
+            #expect(!opened && callbacks == 0)
+        }
+    }
+
+    @Test(arguments: ["message", "conversation", "bookmark"])
+    func savedSourceActionRejectsChangedCapturedSourceIDs(changed: String) throws {
+        try withSavedSourceActionStore { _, context, record, message, excerpt, destination in
+            switch changed {
+            case "message": message.id = UUID()
+            case "conversation": record.id = UUID()
+            case "bookmark": excerpt.messageID = UUID()
+            default:
+                Issue.record("Unexpected identity fixture")
+                return
+            }
+            try context.save()
+            var callbacks = 0
+            let opened = try destination.openOriginalSource(
+                excerpt: excerpt, record: record, message: message, in: context
+            ) { _, _ in callbacks += 1 }
+            #expect(!opened && callbacks == 0)
+            #expect(try context.fetchCount(FetchDescriptor<KnowledgeRecords>()) == 0)
+        }
+    }
+
+    private func withSavedSourceActionStore(
+        _ operation: @MainActor (ModelContainer, ModelContext, ChatRecords, ChatMessages,
+            ChatSavedExcerpt, ChatSourceDestination) throws -> Void
+    ) throws {
+        let directory = FileManager.default.temporaryDirectory
+            .appending(path: "hanlin-saved-source-action-" + UUID().uuidString, directoryHint: .isDirectory)
+        try FileManager.default.createDirectory(at: directory, withIntermediateDirectories: true)
+        defer { try? FileManager.default.removeItem(at: directory) }
+        let container = try ModelContainer(for: ChatRecords.self, ChatSavedExcerpt.self, KnowledgeRecords.self,
+            configurations: ModelConfiguration(url: directory.appending(path: "OriginalSavedAction.store"),
+                cloudKitDatabase: .none))
+        let context = container.mainContext
+        context.autosaveEnabled = false
+        let chatID = UUID(), messageID = UUID()
+        let quote = "שלום 👨‍👩‍👧‍👦 e\u{301} 👋🏽"
+        let markdown = "Before \(quote) after"
+        let message = ChatMessages(id: messageID, role: "assistant", text: markdown)
+        let record = ChatRecords(id: chatID, name: "Original Saved action", type: "chat", messages: [message])
+        context.insert(record)
+        try context.save()
+        let source = ChatExcerptSource(chatRecordID: chatID, messageID: messageID,
+            groupID: message.groupID, runID: nil, title: "Original Saved action")
+        let selection = ChatTextQuote(text: quote, renderedText: markdown,
+            range: (markdown as NSString).range(of: quote), sourceBlockID: "original-saved-action")
+        let excerpt = try ChatSavedExcerpt.save(source: source, markdown: markdown, quote: quote,
+            selection: selection, in: context)
+        let destination = try #require(ChatSourceDestination(excerpt: excerpt))
+        try #require(record.modelContext === context && message.modelContext === context
+            && excerpt.modelContext === context && message.record === record
+            && record.messages?.contains(where: { $0 === message }) == true)
+        try operation(container, context, record, message, excerpt, destination)
+    }
+
+    @Test(arguments: [false, true])
+    func mountedSavedDetailKeepsItsSnapshotAfterActualSourceDeletion(deleteConversation: Bool) async throws {
+        let directory = FileManager.default.temporaryDirectory
+            .appending(path: "hanlin-saved-source-lifecycle-" + UUID().uuidString, directoryHint: .isDirectory)
+        try FileManager.default.createDirectory(at: directory, withIntermediateDirectories: true)
+        defer { try? FileManager.default.removeItem(at: directory) }
+        let storeURL = directory.appending(path: "OriginalSavedSource.store")
+        let chatID = UUID(), messageID = UUID(), groupID = UUID(), runID = UUID()
+        let quote = "שלום 👨‍👩‍👧‍👦 e\u{301} 👋🏽"
+        let markdown = "Before \(quote) after"
+        let title = "Saved source " + chatID.uuidString
+        let selection = ChatTextQuote(text: quote, renderedText: markdown,
+            range: (markdown as NSString).range(of: quote), sourceBlockID: "saved-source-paragraph")
+        let source = ChatExcerptSource(chatRecordID: chatID, messageID: messageID,
+            groupID: groupID, runID: runID, title: title)
+        let callbacks = SavedSourceCallbacks()
+        let missingSource = "The original message is no longer available. Your saved text is kept."
+
+        @MainActor func database() throws -> ModelContainer {
+            let container = try ModelContainer(for: ChatRecords.self, ChatSavedExcerpt.self, KnowledgeRecords.self,
+                configurations: ModelConfiguration(url: storeURL, cloudKitDatabase: .none))
+            container.mainContext.autosaveEnabled = false
+            return container
+        }
+
+        // Read through a new autosave-disabled context, not the objects displayed by the view.
+        @MainActor func requireCommittedSnapshot(_ container: ModelContainer, identity: (UUID, PersistentIdentifier),
+            sourceDeleted: Bool) throws {
+            let reader = ModelContext(container)
+            reader.autosaveEnabled = false
+            let excerpts = try reader.fetch(FetchDescriptor<ChatSavedExcerpt>())
+            let saved = try #require(excerpts.first)
+            try #require(excerpts.count == 1 && saved.id == identity.0
+                && saved.persistentModelID == identity.1)
+            #expect(Array(saved.quote.utf8) == Array(quote.utf8))
+            #expect(Array(saved.sourceMarkdown.utf8) == Array(markdown.utf8))
+            #expect(saved.sourceDigest == ChatSavedExcerpt.digest(markdown) && saved.sourceTitle == title)
+            #expect(saved.chatRecordID == chatID && saved.messageID == messageID
+                && saved.groupID == groupID && saved.runID == runID)
+            #expect(!saved.isWholeMessage && ChatSourceDestination(excerpt: saved)?.selection == selection)
+            let chats = try reader.fetch(FetchDescriptor<ChatRecords>())
+            let messages = try reader.fetch(FetchDescriptor<ChatMessages>())
+            if sourceDeleted {
+                #expect(messages.isEmpty)
+                #expect(deleteConversation ? chats.isEmpty : chats.count == 1 && chats[0].id == chatID)
+            } else {
+                let chat = try #require(chats.first)
+                let message = try #require(messages.first)
+                try #require(chats.count == 1 && messages.count == 1
+                    && chat.id == chatID && message.id == messageID && message.record?.id == chatID)
+                #expect(chat.messages?.contains { $0.id == messageID } == true)
+                #expect(Array((message.text ?? "").utf8) == Array(markdown.utf8))
+            }
+            #expect(try reader.fetchCount(FetchDescriptor<KnowledgeRecords>()) == 0)
+            #expect(!reader.hasChanges)
+            withExtendedLifetime(reader) {}
+        }
+
+        @MainActor func exerciseLiveDetail() async throws -> (UUID, PersistentIdentifier) {
+            let container = try database(), context = container.mainContext
+            let record = ChatRecords(id: chatID, name: title, type: "chat")
+            let message = ChatMessages(id: messageID, role: "assistant", text: markdown,
+                groupID: groupID, record: record)
+            context.insert(record); context.insert(message); try context.save()
+            let saved = try ChatSavedExcerpt.save(source: source, markdown: markdown,
+                quote: quote, selection: selection, in: context)
+            let identity = (saved.id, saved.persistentModelID)
+            try requireCommittedSnapshot(container, identity: identity, sourceDeleted: false)
+
+            let view = ChatSavedExcerptsView()
+                .modelContainer(container)
+                .environment(\.locale, Locale(identifier: "en_US"))
+                .environment(\.layoutDirection, .leftToRight)
+                .environment(\.chatOpenSavedSource, { record, destination in
+                    callbacks.values.append((record.id, destination.messageID))
+                })
+            try await withSavedDetailHost(view) { host, window in
+                try await openOriginalSavedDetail(quote: quote, in: host.view, window: window)
+                try await waitForSavedView {
+                    savedDetailShows(quote: quote, in: host.view, window: window)
+                        && savedSourceButtons(in: host.view).count == 1
+                        && savedSourceButtons(in: host.view).first.map { savedAXVisible($0, in: window) } == true
+                }
+                let sourceButton = try #require(savedSourceButtons(in: host.view).first)
+                try #require(!sourceButton.accessibilityTraits.contains(.notEnabled),
+                    "The genuine source action must exist before its actual source is deleted")
+                let originalHostedView = try #require(host.view)
+                #expect(!savedAXObjects(in: host.view).contains { $0.accessibilityLabel == missingSource })
+
+                if deleteConversation { context.delete(record) }
+                else { context.delete(message) }
+                try context.save()
+                try #require(!context.hasChanges)
+                try requireCommittedSnapshot(container, identity: identity, sourceDeleted: true)
+
+                try await waitForSavedView {
+                    savedDetailShows(quote: quote, in: host.view, window: window)
+                        && savedVisibleLabel(missingSource, in: host.view, window: window)
+                        && savedSourceButtons(in: host.view).isEmpty
+                }
+                #expect(host.view === originalHostedView && originalHostedView.window === window)
+                #expect(callbacks.values.isEmpty)
+                withExtendedLifetime(sourceButton) {}
+            }
+            return identity
+        }
+
+        let identity = try await exerciseLiveDetail()
+        try #require(FileManager.default.fileExists(atPath: storeURL.path))
+
+        @MainActor func exerciseReopenedDetail() async throws {
+            let reopened = try database()
+            try requireCommittedSnapshot(reopened, identity: identity, sourceDeleted: true)
+            let view = ChatSavedExcerptsView()
+                .modelContainer(reopened)
+                .environment(\.locale, Locale(identifier: "en_US"))
+                .environment(\.layoutDirection, .leftToRight)
+                .environment(\.chatOpenSavedSource, { record, destination in
+                    callbacks.values.append((record.id, destination.messageID))
+                })
+            try await withSavedDetailHost(view) { host, window in
+                try await openOriginalSavedDetail(quote: quote, in: host.view, window: window)
+                try await waitForSavedView {
+                    savedDetailShows(quote: quote, in: host.view, window: window)
+                        && savedVisibleLabel(missingSource, in: host.view, window: window)
+                        && savedSourceButtons(in: host.view).isEmpty
+                }
+                #expect(callbacks.values.isEmpty)
+            }
+        }
+        try await exerciseReopenedDetail()
+    }
+
+    @MainActor private final class SavedSourceCallbacks {
+        var values: [(UUID?, UUID)] = []
+    }
+
+    private func openOriginalSavedDetail(quote: String, in root: UIView, window: UIWindow) async throws {
+        func currentLinks() -> [NSObject] {
+            savedAXObjects(in: root).filter {
+                ($0.accessibilityTraits.contains(.button) || $0.accessibilityTraits.contains(.link))
+                    && !$0.accessibilityTraits.contains(.notEnabled)
+                    && $0.accessibilityLabel?.contains(quote) == true
+                    && savedAXVisible($0, in: window)
+            }
+        }
+        try await waitForSavedView { currentLinks().count == 1 }
+        let link = try #require(currentLinks().first)
+        try #require(link.accessibilityActivate(),
+            "Open the original Saved NavigationLink through its public native action")
+        try await waitForSavedView { savedDetailShows(quote: quote, in: root, window: window) }
+    }
+
+    private func savedDetailShows(quote: String, in root: UIView, window: UIWindow) -> Bool {
+        savedAXObjects(in: root).contains {
+            ($0 as? any UIAccessibilityIdentification)?.accessibilityIdentifier == "hanlin-saved-excerpt-detail-text"
+                && $0.accessibilityLabel.map { Array($0.utf8) == Array(quote.utf8) } == true
+                && savedAXVisible($0, in: window)
+        }
+    }
+
+    private func savedSourceButtons(in root: UIView) -> [NSObject] {
+        savedAXObjects(in: root).filter {
+            ($0 as? any UIAccessibilityIdentification)?.accessibilityIdentifier == "hanlin-saved-open-source"
+                && $0.accessibilityTraits.contains(.button)
+        }
+    }
+
+    private func savedVisibleLabel(_ label: String, in root: UIView, window: UIWindow) -> Bool {
+        savedAXObjects(in: root).contains {
+            $0.accessibilityLabel == label && savedAXVisible($0, in: window)
+        }
+    }
+
+    private func savedAXVisible(_ element: NSObject, in window: UIWindow) -> Bool {
+        guard window.isKeyWindow, !window.isHidden, window.alpha > 0,
+              let scene = window.windowScene, scene.activationState == .foregroundActive else { return false }
+        let rect = window.convert(element.accessibilityFrame, from: scene.screen.coordinateSpace)
+        return [rect.minX, rect.minY, rect.width, rect.height].allSatisfy { $0.isFinite }
+            && rect.width > 0 && rect.height > 0 && window.bounds.contains(rect)
+    }
+
+    private func savedAXObjects(in root: UIView) -> [NSObject] {
+        var visited = Set<ObjectIdentifier>(), result: [NSObject] = []
+        func visit(_ object: NSObject) {
+            guard visited.insert(ObjectIdentifier(object)).inserted else { return }
+            result.append(object)
+            if let view = object as? UIView { view.subviews.forEach { visit($0) } }
+            for value in (object.accessibilityElements ?? []) + (object.automationElements ?? []) {
+                if let child = value as? NSObject { visit(child) }
+            }
+            let count = object.accessibilityElementCount()
+            if count > 0 && count < 10_000 {
+                for index in 0..<count {
+                    if let child = object.accessibilityElement(at: index) as? NSObject { visit(child) }
+                }
+            }
+        }
+        root.layoutIfNeeded(); visit(root)
+        return result
+    }
+
+    private func waitForSavedView(_ predicate: @MainActor () throws -> Bool) async throws {
+        let deadline = ContinuousClock.now.advanced(by: .seconds(10))
+        while try !predicate(), ContinuousClock.now < deadline {
+            try await Task.sleep(for: .milliseconds(20))
+        }
+        try #require(try predicate(), "The original Saved view did not reach the required native state")
+    }
+
+    private func withSavedDetailHost<Content: View>(_ content: Content,
+        operation: @MainActor (UIHostingController<Content>, UIWindow) async throws -> Void) async throws {
+        let scene = try #require(UIApplication.shared.connectedScenes.compactMap { $0 as? UIWindowScene }
+            .first { $0.activationState == .foregroundActive })
+        let previous = scene.windows.first { $0.isKeyWindow }
+        let window = UIWindow(windowScene: scene), host = UIHostingController(rootView: content)
+        window.frame = scene.coordinateSpace.bounds
+        window.rootViewController = host; window.makeKeyAndVisible()
+        host.loadViewIfNeeded(); host.view.layoutIfNeeded()
+        defer {
+            host.view.endEditing(true)
+            window.isHidden = true; window.rootViewController = nil
+            previous?.makeKey()
+        }
+        try #require(window.isKeyWindow && !window.isHidden && host.view.window === window,
+            "The actual original App foreground window must host the Saved view")
+        try await operation(host, window)
     }
 
     @MainActor private final class RenderProbe { var count = 0 }

@@ -4,6 +4,7 @@ import SwiftData
 import Observation
 import HanlinPresentationKit
 import HanlinRichUI
+import HanlinComponentKit
 import HanlinHostContracts
 import SwiftStreamingMarkdown
 
@@ -13,39 +14,179 @@ import SwiftStreamingMarkdown
 final class HanlinAppRichPresentation {
     @ObservationIgnored private var stores: [PresentationMessageIdentity: MessageOpenUIStateStore] = [:]
     @ObservationIgnored private var descriptor: HostPresentationDescriptor?
-    @ObservationIgnored private var pendingSnapshotSaves: [PresentationMessageIdentity: Bool] = [:]
+    @ObservationIgnored private var pendingSnapshotSaves: [PresentationMessageIdentity: PendingSnapshotWrite] = [:]
+    @ObservationIgnored private var snapshotDrainWaiters: [CheckedContinuation<Void, Never>] = []
+    @ObservationIgnored private var writeFailure: (any Error)?
+    @ObservationIgnored private let legacyWriteAuthority: HanlinApplicationLegacyWriteAuthority?
+    @ObservationIgnored private let temporaryBinding: TemporaryOwnerBinding?
+
+    /// Preserve the original application entry. Isolated original-store hosts
+    /// can supply their real authority without installing a process runtime.
+    init() { legacyWriteAuthority = nil; temporaryBinding = nil }
+    init(legacyWriteAuthority: HanlinApplicationLegacyWriteAuthority) {
+        self.legacyWriteAuthority = legacyWriteAuthority
+        temporaryBinding = nil
+    }
+    init(temporaryOwner: HanlinTemporaryConversationOwner) {
+        legacyWriteAuthority = nil
+        temporaryBinding = TemporaryOwnerBinding(temporaryOwner)
+    }
+
+    /// Capture the particular lifetime, not a lookup by conversation UUID.
+    /// A missing owner never falls back to the legacy detached-row behavior.
+    @MainActor
+    private struct TemporaryOwnerBinding {
+        weak var owner: HanlinTemporaryConversationOwner?
+        let identity: ObjectIdentifier
+        let sceneID: UUID
+
+        init(_ owner: HanlinTemporaryConversationOwner) {
+            self.owner = owner; identity = ObjectIdentifier(owner); sceneID = owner.sceneID
+        }
+
+        var wasExplicitlyClosed: Bool {
+            guard let owner, ObjectIdentifier(owner) == identity, owner.sceneID == sceneID else { return false }
+            return owner.isClosed
+        }
+
+        func requireCurrent(conversation: ChatRecords, conversationID: UUID,
+                            context: ModelContext? = nil, message: ChatMessages? = nil) throws
+            -> HanlinTemporaryConversationOwner {
+            guard let owner, ObjectIdentifier(owner) == identity, owner.sceneID == sceneID,
+                  owner.record === conversation, owner.conversationID == conversationID,
+                  context == nil || owner.context === context else { throw HanlinHostError.staleContext }
+            try owner.requireCurrent()
+            if let message, !owner.owns(message) { throw HanlinHostError.staleContext }
+            return owner
+        }
+    }
+
+    @MainActor
+    private final class PendingSnapshotWrite {
+        weak var message: ChatMessages?
+        weak var conversation: ChatRecords?
+        weak var store: MessageOpenUIStateStore?
+        weak var context: ModelContext?
+        let recordID: UUID?
+        let conversationPersistentID: PersistentIdentifier
+        let messagePersistentID: PersistentIdentifier
+        let messageWasInserted: Bool
+        let wasDetachedTemporary: Bool
+        let temporaryBinding: TemporaryOwnerBinding?
+        let scope: HanlinApplicationLegacyWriteAuthority.MutationScope
+        var shouldSave: Bool
+
+        init(store: MessageOpenUIStateStore, message: ChatMessages, conversation: ChatRecords,
+             context: ModelContext, scope: HanlinApplicationLegacyWriteAuthority.MutationScope,
+             temporary: Bool, temporaryBinding: TemporaryOwnerBinding?, save: Bool) {
+            self.store = store; self.message = message; self.conversation = conversation
+            self.context = context; self.scope = scope; self.shouldSave = save
+            recordID = conversation.id
+            conversationPersistentID = conversation.persistentModelID
+            messagePersistentID = message.persistentModelID
+            messageWasInserted = context.insertedModelsArray.contains { $0 === message }
+            wasDetachedTemporary = temporary && message.modelContext == nil && conversation.modelContext == nil
+            self.temporaryBinding = temporaryBinding
+        }
+    }
+
+    private func captureWriteScope(for conversation: ChatRecords, in context: ModelContext)
+        -> HanlinApplicationLegacyWriteAuthority.MutationScope {
+        legacyWriteAuthority?.capturedScope(for: conversation, in: context)
+            ?? HanlinApplicationLegacyWriteAuthority.capture(for: conversation, in: context)
+    }
+
+    var hasPendingSnapshotWrites: Bool { !pendingSnapshotSaves.isEmpty }
+
+    /// Stop the original producer before awaiting this boundary. It joins the
+    /// existing queue, including its actual errors; cancellation does not turn a
+    /// queued writer into a successful drain. Initialization still uses
+    /// save:false, so the producer must then perform its original guarded final
+    /// flush/check before reporting a durable, clean cutover.
+    func drainSnapshotWrites() async throws {
+        while !pendingSnapshotSaves.isEmpty {
+            await withCheckedContinuation { snapshotDrainWaiters.append($0) }
+        }
+        // Keep the first failure even if a later state or profile succeeds.
+        if let writeFailure { throw writeFailure }
+    }
+
+    private func recordWriteFailure(_ failure: any Error) {
+        if writeFailure == nil { writeFailure = failure }
+        reportError(failure.localizedDescription)
+    }
     @ObservationIgnored private var pendingError: String?
     private(set) var error: String?
 
-    private func appID(for conversation: ChatRecords) -> String {
+    private func appID(for conversation: ChatRecords) throws -> String {
+        if let temporaryBinding {
+            guard let id = conversation.id,
+                  let appID = try temporaryBinding.requireCurrent(conversation: conversation, conversationID: id).appIdentifier
+            else { throw HanlinHostError.staleContext }
+            return appID
+        }
         guard let container = conversation.modelContext?.container else { return "hanlin" }
         return HanlinApplicationContextRegistry.configuration(for: container).appIdentifier
     }
 
     func profile(for conversation: ChatRecords, conversationID: UUID) throws -> ResolvedPresentationProfile {
-        if descriptor == nil { descriptor = try OpenUICatalogs.host(appID: appID(for: conversation), capabilities: ["original-host-actions"]) }
+        _ = try temporaryBinding?.requireCurrent(conversation: conversation, conversationID: conversationID)
+        if descriptor == nil { descriptor = try OpenUICatalogs.host(appID: appID(for: conversation), capabilities: ["original-host-actions"], motion: true, motionV2: true) }
         guard let descriptor else { throw PresentationResolutionError.profileUnavailable }
         let assignment = try conversation.presentationAssignmentData.map { try JSONDecoder().decode(ConversationPresentationAssignment.self, from: $0) }
         return try ProfileResolver.resolve(host: descriptor, conversationID: conversationID, assignment: assignment)
     }
 
     func select(_ profileID: String, conversation: ChatRecords, conversationID: UUID, context: ModelContext, temporary: Bool) {
+        select(PresentationReference(profileID), conversation: conversation, conversationID: conversationID,
+               context: context, temporary: temporary)
+    }
+
+    /// Keep the host-selected version when pinning a conversation presentation.
+    func select(_ profile: PresentationReference, conversation: ChatRecords, conversationID: UUID,
+                context: ModelContext, temporary: Bool) {
+        let scope = captureWriteScope(for: conversation, in: context)
         do {
-            let assignment = ConversationPresentationAssignment(conversationID: conversationID, profile: .init(profileID))
-            if descriptor == nil { descriptor = try OpenUICatalogs.host(appID: appID(for: conversation), capabilities: ["original-host-actions"]) }
+            if temporaryBinding != nil && !temporary { throw HanlinHostError.staleContext }
+            let owner = try temporaryBinding?.requireCurrent(conversation: conversation,
+                conversationID: conversationID, context: context)
+            let assignment = ConversationPresentationAssignment(conversationID: conversationID, profile: profile)
+            if descriptor == nil { descriptor = try OpenUICatalogs.host(appID: appID(for: conversation), capabilities: ["original-host-actions"], motion: true, motionV2: true) }
             if let descriptor { _ = try ProfileResolver.resolve(host: descriptor, conversationID: conversationID, assignment: assignment) }
-            conversation.presentationAssignmentData = try JSONEncoder().encode(assignment)
-            if !temporary { try context.save() }
+            let bytes = try JSONEncoder().encode(assignment)
+            guard !conversation.isDeleted,
+                  conversation.id == conversationID || (temporary && conversation.id == nil),
+                  conversation.modelContext === context || (temporary && conversation.modelContext == nil)
+            else { throw HanlinHostError.staleContext }
+            if let owner {
+                try owner.performMutation(on: conversation, in: context) { _ in
+                    conversation.presentationAssignmentData = bytes
+                }
+            } else if temporary && conversation.modelContext == nil {
+                // Only a detached object is an in-memory-only presentation.
+                conversation.presentationAssignmentData = bytes
+            } else {
+                try HanlinConversationMutation.requireOriginal(conversation, in: context)
+                try scope.perform(on: conversation, in: context) { save in
+                    conversation.presentationAssignmentData = bytes
+                    // A bound temporary row is still a managed mutation, even
+                    // though the original temporary path never explicitly saves.
+                    if !temporary { try save() }
+                }
+            }
             pendingError = nil
             if error != nil { error = nil }
-        } catch { reportError(error.localizedDescription) }
+        } catch { recordWriteFailure(error) }
     }
 
     func state(for message: ChatMessages, conversation: ChatRecords, conversationID: UUID,
                context: ModelContext, temporary: Bool) -> MessageOpenUIStateStore? {
-        let identity = PresentationMessageIdentity(appID: appID(for: conversation), conversationID: conversationID, messageID: message.id)
-        if let cached = stores[identity] { return cached }
         do {
+            if temporaryBinding != nil && !temporary { throw HanlinHostError.staleContext }
+            _ = try temporaryBinding?.requireCurrent(conversation: conversation,
+                conversationID: conversationID, context: context, message: message)
+            let identity = PresentationMessageIdentity(appID: try appID(for: conversation), conversationID: conversationID, messageID: message.id)
+            if let cached = stores[identity] { return cached }
             let snapshot: MessagePresentationSnapshot
             if let bytes = message.presentationSnapshotData {
                 let saved = try JSONDecoder().decode(MessagePresentationSnapshot.self, from: bytes)
@@ -77,31 +218,121 @@ final class HanlinAppRichPresentation {
                                   conversation: ChatRecords, context: ModelContext,
                                   temporary: Bool, save: Bool) {
         let identity = store.identity
-        let recordID = conversation.id
+        // Revocation may synchronously deliver the original producer's last
+        // presentation event. It cannot enqueue another ephemeral write.
+        if temporaryBinding?.wasExplicitlyClosed == true { return }
+        do {
+            if temporaryBinding != nil && !temporary { throw HanlinHostError.staleContext }
+            _ = try temporaryBinding?.requireCurrent(conversation: conversation,
+                conversationID: identity.conversationID, context: context, message: message)
+        } catch { recordWriteFailure(error); return }
         if let queued = pendingSnapshotSaves[identity] {
-            pendingSnapshotSaves[identity] = queued || save
+            guard queued.message === message, queued.conversation === conversation,
+                  queued.store === store, queued.context === context,
+                  queued.temporaryBinding?.identity == temporaryBinding?.identity
+            else { recordWriteFailure(HanlinHostError.staleContext); return }
+            // Coalescing never refreshes the original queued writer's permit.
+            queued.shouldSave = queued.shouldSave || save
             return
         }
-        pendingSnapshotSaves[identity] = save
-        DispatchQueue.main.async { [weak self, weak message, weak conversation, weak store, weak context] in
+        let queued = PendingSnapshotWrite(store: store, message: message, conversation: conversation,
+            context: context, scope: captureWriteScope(for: conversation, in: context),
+            temporary: temporary, temporaryBinding: temporaryBinding, save: save)
+        pendingSnapshotSaves[identity] = queued
+        DispatchQueue.main.async { [weak self, queued] in
             guard let self else { return }
-            let shouldSave = self.pendingSnapshotSaves.removeValue(forKey: identity) == true
-            guard let message, let conversation, let store, let context,
-                  self.stores[identity] === store, store.identity == identity,
-                  message.id == identity.messageID, !message.isDeleted, !conversation.isDeleted,
-                  conversation.id == recordID,
-                  recordID == nil || recordID == identity.conversationID,
-                  message.modelContext === context || (temporary && message.modelContext == nil),
-                  conversation.modelContext === context || (temporary && conversation.modelContext == nil) else { return }
+            defer {
+                if self.pendingSnapshotSaves[identity] === queued {
+                    self.pendingSnapshotSaves.removeValue(forKey: identity)
+                }
+                if self.pendingSnapshotSaves.isEmpty {
+                    let waiters = self.snapshotDrainWaiters
+                    self.snapshotDrainWaiters.removeAll()
+                    waiters.forEach { $0.resume() }
+                }
+            }
             do {
-                // Read the current store here. A newer edit must never be
-                // overwritten by the initialization snapshot queued earlier.
-                let bytes = try JSONEncoder().encode(store.snapshot)
-                guard message.presentationSnapshotData != bytes else { return }
-                message.presentationSnapshotData = bytes
-                if shouldSave && !temporary { try context.save() }
-            } catch { self.reportError(error.localizedDescription) }
+                // Explicit close cancels this exact queued ephemeral writer.
+                // Join its removal without claiming that it saved a snapshot.
+                // Check this even for initialization and byte-identical data.
+                if queued.temporaryBinding?.wasExplicitlyClosed == true { return }
+                guard self.pendingSnapshotSaves[identity] === queued,
+                      let message = queued.message, let conversation = queued.conversation,
+                      let store = queued.store, let context = queued.context,
+                      self.stores[identity] === store, store.identity == identity,
+                      message.id == identity.messageID, !message.isDeleted, !conversation.isDeleted,
+                      conversation.id == queued.recordID,
+                      conversation.persistentModelID == queued.conversationPersistentID,
+                      queued.recordID == identity.conversationID || (temporary && queued.recordID == nil),
+                      message.record === conversation
+                else { throw HanlinHostError.staleContext }
+                let temporaryOwner = try queued.temporaryBinding?.requireCurrent(conversation: conversation,
+                    conversationID: identity.conversationID, context: context, message: message)
+
+                if queued.wasDetachedTemporary {
+                    // Neither a later attachment nor a same-ID replacement
+                    // may upgrade this originally detached writer's authority.
+                    guard temporary, message.modelContext == nil, conversation.modelContext == nil,
+                          message.persistentModelID == queued.messagePersistentID
+                    else { throw HanlinHostError.staleContext }
+                } else {
+                    guard message.modelContext === context, conversation.modelContext === context
+                    else { throw HanlinHostError.staleContext }
+                    try self.requireOriginalMessage(queued, message: message, conversation: conversation, context: context)
+                }
+
+                // Read the current original store after the queue hop, so an
+                // initialization snapshot cannot overwrite a newer field edit.
+                // Stable object-key order makes a real unchanged snapshot a
+                // byte no-op without changing the original Codable contract.
+                let encoder = JSONEncoder()
+                encoder.outputFormatting = [.sortedKeys]
+                let bytes = try encoder.encode(store.snapshot)
+                if let temporaryOwner {
+                    try temporaryOwner.performMutation(on: conversation, in: context) { _ in
+                        if message.presentationSnapshotData != bytes { message.presentationSnapshotData = bytes }
+                    }
+                } else if queued.wasDetachedTemporary {
+                    if message.presentationSnapshotData != bytes { message.presentationSnapshotData = bytes }
+                } else {
+                    // Even a byte no-op must validate the captured writer before
+                    // the producer may report a successful managed drain.
+                    try queued.scope.perform(on: conversation, in: context) { save in
+                        let changed = message.presentationSnapshotData != bytes
+                        let messageIsPending = context.insertedModelsArray.contains { $0 === message }
+                            || context.changedModelsArray.contains { $0 === message }
+                        guard changed || (queued.shouldSave && !temporary && messageIsPending) else { return }
+                        if changed { message.presentationSnapshotData = bytes }
+                        if queued.shouldSave && !temporary { try save() }
+                    }
+                }
+            } catch { self.recordWriteFailure(error) }
         }
+    }
+
+    private func requireOriginalMessage(_ queued: PendingSnapshotWrite, message: ChatMessages,
+                                        conversation: ChatRecords, context: ModelContext) throws {
+        try HanlinConversationMutation.requireOriginal(conversation, in: context)
+        if context.insertedModelsArray.contains(where: { $0 === message }) {
+            guard queued.messageWasInserted, message.persistentModelID == queued.messagePersistentID
+            else { throw HanlinHostError.staleContext }
+            return
+        }
+        // Only the same captured, originally inserted object may acquire its
+        // permanent ID. Every committed row still joins its actual saved parent.
+        guard queued.messageWasInserted || message.persistentModelID == queued.messagePersistentID
+        else { throw HanlinHostError.staleContext }
+        let reader = ModelContext(context.container)
+        reader.autosaveEnabled = false
+        let id = message.id
+        var query = FetchDescriptor<ChatMessages>(predicate: #Predicate { $0.id == id })
+        query.fetchLimit = 2
+        let rows = try reader.fetch(query)
+        guard rows.count == 1, let original = rows.first,
+              original.persistentModelID == message.persistentModelID,
+              original.record?.persistentModelID == queued.conversationPersistentID,
+              original.record?.id == queued.recordID
+        else { throw HanlinHostError.staleContext }
     }
 
     private func reportError(_ message: String) {
@@ -112,6 +343,31 @@ final class HanlinAppRichPresentation {
             self.pendingError = nil
             if self.error != message { self.error = message }
         }
+    }
+
+    /// Reuses the original app's Markdown leaf override in every live OpenUI
+    /// host. This function does not own message state or action dispatch.
+    static func rendererConfiguration(
+        messageText: String,
+        savePersonal: (@MainActor @Sendable (ChatTextQuote) -> Void)? = nil,
+        saveKnowledge: (@MainActor @Sendable (String) -> Void)? = nil,
+        base: OpenUIRendererConfiguration = .bundled
+    ) -> OpenUIRendererConfiguration {
+        // The original local-preview policy rejects custom native mappings.
+        guard base.policy == .live else { return base }
+        let caller = base.nativeComponent
+        let configuration = OpenUIRendererConfiguration(
+            resourceDirectory: base.resourceDirectory,
+            policy: base.policy,
+            onPreviewAction: base.onPreviewAction,
+            nativeComponent: { element, actions in
+                if let view = caller?(element, actions) { return view }
+                guard ["TextContent", "MarkDownRenderer", "Paragraph"].contains(element.typeName) else { return nil }
+                return AnyView(ChatMarkdownView(text: element.properties["text"]?.string
+                    ?? element.properties["textMarkdown"]?.string ?? "", messageText: messageText,
+                    savePersonal: savePersonal, saveKnowledge: saveKnowledge))
+            }, editorialStyle: base.editorialStyle, bundledPreviewImage: base.bundledPreviewImage)
+        return HanlinOpenUIComponentOverride.applying(.suiss, to: configuration)
     }
 
     func instructions(conversation: ChatRecords, conversationID: UUID) -> String {
@@ -152,13 +408,14 @@ struct HanlinInlineMessageDocument: View {
 
     let parts: [Part]
     let messageText: String
+    var isStreaming = false
     var savePersonal: (@MainActor @Sendable (ChatTextQuote) -> Void)?
     var saveKnowledge: (@MainActor @Sendable (String) -> Void)?
     @Environment(\.hanlinRichMessageContext) private var context
 
     var body: some View {
         let document = compose(context: context)
-        ChatMarkdownView(text: messageText, messageText: messageText,
+        ChatMarkdownView(text: messageText, isStreaming: isStreaming, messageText: messageText,
             documentParts: document.parts, embeddedBlockRenderer: document.renderer,
             sourceBlockPrefixAliases: document.legacySourcePrefixes,
             savePersonal: savePersonal, saveKnowledge: saveKnowledge)
@@ -230,11 +487,10 @@ struct HanlinInlineMessageDocument: View {
     }
 
     private func openUIBlock(_ part: MessageRichPart, context: HanlinRichMessageContext) -> some View {
-        OpenUIBlock(part: part, state: context.state, configuration: .init(nativeComponent: { element, _ in
-            guard ["TextContent", "MarkDownRenderer", "Paragraph"].contains(element.typeName) else { return nil }
-            return AnyView(ChatMarkdownView(text: element.properties["text"]?.string
-                ?? element.properties["textMarkdown"]?.string ?? "", messageText: messageText,
-                savePersonal: savePersonal, saveKnowledge: saveKnowledge))
-        }), perform: context.perform)
+        OpenUIBlock(part: part, state: context.state,
+            configuration: HanlinAppRichPresentation.rendererConfiguration(
+                messageText: messageText, savePersonal: savePersonal, saveKnowledge: saveKnowledge,
+                base: .init(editorialStyle: true)),
+            perform: context.perform)
     }
 }

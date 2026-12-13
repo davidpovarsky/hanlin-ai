@@ -1,0 +1,175 @@
+{
+  "status": "FIVE_ORIGINAL_APP_HOST_NATIVE_CASES_QUALIFIED",
+  "atUTC": "2026-12-06T20:34:59.906686+00:00",
+  "sourceOwner": "/root/hanlin_release",
+  "nativeOwner": "/root/backlog_product",
+  "publishedProductionLeaf": "ffb1e3607a9f9341cf3c4b14ab9810d7bf694c58",
+  "actualNativeSource": "c806e88d37dee6667a5a23d173e22004f5a257c9",
+  "priorNativeSource": "e751bc12644d8dcdf62c310ec9b0ec4b2df4fc69",
+  "originalUnitHost": {
+    "bundle": "com.itorah.chavrusachat",
+    "module": "AI_HLYTests",
+    "sdkTestMembership": "Original synchronized project target explicitly references unchanged original SDK test file; no duplicate test copy or synthetic host",
+    "platform": "iOS Simulator27.0 / Xcode27.2"
+  },
+  "qualifiedCount": 5,
+  "newActualPasses": 2,
+  "retainedActualPasses": 3,
+  "oldPassingCasesReplayed": 0,
+  "qualifiedCases": [
+    {
+      "method": "HanlinRichDocumentMountedInputTests/mountedControllerCannotDismissASeparateMountedWindowEditor()",
+      "nodeIdentifierURL": "test://com.apple.xcode/AI_HLY/AI_HLYTests/HanlinRichDocumentMountedInputTests/mountedControllerCannotDismissASeparateMountedWindowEditor()",
+      "arguments": null,
+      "status": "Passed",
+      "durationInSeconds": 0.5193109512329102,
+      "rawNativePassLine": "\u2714 Test mountedControllerCannotDismissASeparateMountedWindowEditor() passed after 0.519 seconds.",
+      "evidenceKind": "retained prior actual pass with source-impact qualification"
+    },
+    {
+      "method": "HanlinRichDocumentMountedInputTests/unmountedControllerCannotDismissAnotherOriginalHostEditor()",
+      "nodeIdentifierURL": "test://com.apple.xcode/AI_HLY/AI_HLYTests/HanlinRichDocumentMountedInputTests/unmountedControllerCannotDismissAnotherOriginalHostEditor()",
+      "arguments": null,
+      "status": "Passed",
+      "durationInSeconds": 0.18627667427062988,
+      "rawNativePassLine": "\u2714 Test unmountedControllerCannotDismissAnotherOriginalHostEditor() passed after 0.186 seconds.",
+      "evidenceKind": "retained prior actual pass with source-impact qualification"
+    },
+    {
+      "method": "HanlinRichDocumentMountedInputTests/detachedDocumentCannotDismissAnEditorInItsFormerWindow()",
+      "nodeIdentifierURL": "test://com.apple.xcode/AI_HLY/AI_HLYTests/HanlinRichDocumentMountedInputTests/detachedDocumentCannotDismissAnEditorInItsFormerWindow()",
+      "arguments": null,
+      "status": "Passed",
+      "durationInSeconds": 0.37134313583374023,
+      "rawNativePassLine": "\u2714 Test detachedDocumentCannotDismissAnEditorInItsFormerWindow() passed after 0.371 seconds.",
+      "evidenceKind": "retained prior actual pass with source-impact qualification"
+    },
+    {
+      "method": "HanlinRichDocumentMountedInputTests/originalDocumentCommitEndsMarkedNativeInputBeforeItsSnapshot()",
+      "nodeIdentifierURL": "test://com.apple.xcode/AI_HLY/AI_HLYTests/HanlinRichDocumentMountedInputTests/originalDocumentCommitEndsMarkedNativeInputBeforeItsSnapshot()",
+      "arguments": null,
+      "status": "Passed",
+      "durationInSeconds": 4.513045787811279,
+      "rawNativePassLine": "\u2714 Test originalDocumentCommitEndsMarkedNativeInputBeforeItsSnapshot() passed after 4.513 seconds.",
+      "evidenceKind": "new actual failed-only retry"
+    },
+    {
+      "method": "HanlinRichDocumentMountedInputTests/originalEmptyEditorRegistersItsOwnNativeHost()",
+      "nodeIdentifierURL": "test://com.apple.xcode/AI_HLY/AI_HLYTests/HanlinRichDocumentMountedInputTests/originalEmptyEditorRegistersItsOwnNativeHost()",
+      "arguments": null,
+      "status": "Passed",
+      "durationInSeconds": 0.2995312213897705,
+      "rawNativePassLine": "\u2714 Test originalEmptyEditorRegistersItsOwnNativeHost() passed after 0.299 seconds.",
+      "evidenceKind": "new actual failed-only retry"
+    }
+  ],
+  "sourceBindings": [
+    {
+      "path": "Packages/HanlinPresentationSDK/Sources/HanlinChatUI/HanlinRichDocumentController.swift",
+      "sha256": "fa04cc8b029ea3e04b67ca82cef656badafdd7faec3d1ac7bdc8ca41bbdf9f9c",
+      "matchesActualNativeSource": true
+    },
+    {
+      "path": "Packages/HanlinPresentationSDK/Sources/HanlinChatUI/HanlinRichDocumentView.swift",
+      "sha256": "e5b63070c07f031cf75a60d42f3fc4dfb761097247df3fd96390c54a613f5cd6",
+      "matchesActualNativeSource": true
+    },
+    {
+      "path": "Packages/HanlinPresentationSDK/Tests/HanlinChatUITests/HanlinRichDocumentMountedInputTests.swift",
+      "sha256": "5f11b00fb0663d31d146b74bbddb6385e94e08b12ca844cdad372ff5f37d766b",
+      "matchesActualNativeSource": true
+    }
+  ],
+  "nativeBindings": [
+    {
+      "publishedPath": "docs/qa/share-rich-document-native-20261206/raw/qualified-native10.json",
+      "originalPath": "/Users/m1/builds/hanlin-integration-unit-host-7d404929/evidence/pr30-share-failed3-native-c806e88d/QUALIFIED-NATIVE10.json",
+      "sha256": "0baa77f6d69cc14c6fa464054c20f5a3f9132b08b1f68538dbdf429ff44304d3",
+      "bytes": 17424
+    },
+    {
+      "publishedPath": "docs/qa/share-rich-document-native-20261206/raw/prior-qualified-pass7.json",
+      "originalPath": "/Users/m1/builds/hanlin-integration-unit-host-7d404929/acceptance-product-gaps-e751bc12/test-product-gaps/QUALIFIED-PASS7.json",
+      "sha256": "20e52e02fb6c9cc80a304940ded389e99e30d9acf47e636616b39624fa9b4875",
+      "bytes": 15448
+    },
+    {
+      "publishedPath": "docs/qa/share-rich-document-native-20261206/raw/prior-original-receipt.json",
+      "originalPath": "/Users/m1/builds/hanlin-integration-unit-host-7d404929/acceptance-product-gaps-e751bc12/test-product-gaps/receipt.json",
+      "sha256": "8dc7bb342d246bbf2be4d4cb8d0a296d6356681ff7cbc602a564f4fc317cb5e6",
+      "bytes": 28014
+    },
+    {
+      "publishedPath": "docs/qa/share-rich-document-native-20261206/raw/retry-original-receipt.json",
+      "originalPath": "/Users/m1/builds/hanlin-integration-unit-host-7d404929/acceptance-product-gaps-retry3-c806e88d/test-product-gaps-retry3/receipt.json",
+      "sha256": "dc7d673ddef148d82d3acc2c3f7166470f547e5a12ac24166a8b6d47fd7b1eef",
+      "bytes": 22199
+    },
+    {
+      "publishedPath": "docs/qa/share-rich-document-native-20261206/raw/retry-exact-invocations.json",
+      "originalPath": "/Users/m1/builds/hanlin-integration-unit-host-7d404929/acceptance-product-gaps-retry3-c806e88d/test-product-gaps-retry3/EXACT-INVOCATIONS.json",
+      "sha256": "b70668b19d3f4b1af3b4f3432e5f0f4fb5601729770f1468a391227246ce5538",
+      "bytes": 1535
+    },
+    {
+      "publishedPath": "docs/qa/share-rich-document-native-20261206/raw/retry-original-results.json",
+      "originalPath": "/Users/m1/builds/hanlin-integration-unit-host-7d404929/acceptance-product-gaps-retry3-c806e88d/test-product-gaps-retry3/results.json",
+      "sha256": "f6bdf255227ec5e130897b73926ddc2a6c1c779e542b6f42c285de0029a43385",
+      "bytes": 3392
+    },
+    {
+      "publishedPath": "docs/qa/share-rich-document-native-20261206/raw/retry-original-test.log",
+      "originalPath": "/Users/m1/builds/hanlin-integration-unit-host-7d404929/acceptance-product-gaps-retry3-c806e88d/test-product-gaps-retry3/test-without-building.log",
+      "sha256": "7538f3ed1c534083c7cecc956b93e5ecc9c46d2498cfde5ebfda3e6a4c9fc025",
+      "bytes": 23048
+    },
+    {
+      "publishedPath": "docs/qa/share-rich-document-native-20261206/raw/retry-original-build-receipt.json",
+      "originalPath": "/Users/m1/builds/hanlin-integration-unit-host-7d404929/acceptance-product-gaps-retry3-c806e88d/build/receipt.json",
+      "sha256": "14c6eacfba9dc06d5d8cb480e0d2aa733825ee3534f52bc10fae8a44c3d8c597",
+      "bytes": 50941
+    },
+    {
+      "publishedPath": "docs/qa/share-rich-document-native-20261206/raw/prior-seven-impact-reuse.json",
+      "originalPath": "/Users/m1/builds/hanlin-integration-unit-host-7d404929/evidence/pr30-share-failed3-native-c806e88d/PRIOR-SEVEN-IMPACT-REUSE.json",
+      "sha256": "b64e3c0e219c6e728add0c1040f1ba92dda31baa0fa8af4de2396283a15eb799",
+      "bytes": 1920
+    },
+    {
+      "publishedPath": "docs/qa/share-rich-document-native-20261206/raw/native-source-intake.json",
+      "originalPath": "/Users/m1/builds/hanlin-integration-unit-host-7d404929/evidence/pr30-share-failed3-native-c806e88d/SOURCE-INTAKE.json",
+      "sha256": "7f87883b3665f5bf230176db7c9b89fcc55537fed4c61799f674c2bd7a9b718d",
+      "bytes": 2084
+    },
+    {
+      "publishedPath": "docs/qa/share-rich-document-native-20261206/raw/marked-input-source-peer.json",
+      "originalPath": "/Users/m1/builds/hanlin-integration-unit-host-7d404929/evidence/peer-share-marked-input-review02-20261206/REVIEW.json",
+      "sha256": "5fa11e8a335de3f8abcf6cc91340ff22f2c5a8397bb5fd4d27ee8023be823ca1",
+      "bytes": 3972
+    }
+  ],
+  "runtime": {
+    "exit": 0,
+    "ownedGroups": [
+      2309,
+      2350,
+      2463,
+      3240,
+      5918,
+      5927
+    ],
+    "allOwnedGroupsEmpty": true,
+    "simulator": "97D94A4E-9903-4F21-8DA6-E3EEB4591E59",
+    "simulatorState": "Shutdown"
+  },
+  "implementation": "Only a currently registered mounted window may commit its native first responder. Public UITextInput.unmarkText completes active composition before the original endEditing(false) and original document commit barrier; live mount authority is checked both before lookup and after callbacks.",
+  "reusedImpact": "The prior three detached/unmounted/separate-window authority cases remain applicable through the explicit prior-seven impact proof. The View and all five original test bodies/assertions are byte-identical. The final controller is exact native-tested c806 source.",
+  "preservedFailure": "The original e751 native run remains FAILED with three Share passes and two marked-text failures. This aggregate adds only the actual two corrected passes and does not rewrite the old receipt.",
+  "limits": [
+    "Original in-app UIKit/SDK component proof only, not the complete system Share extension experience.",
+    "No external Share-sheet, EN/HE iPhone/iPad extension visual/device, account/history/permissions, or TestFlight acceptance is claimed.",
+    "The earlier strict extension compiler proof for119e33c remains separately source-bound; no additional post-ffb application-extension compiler invocation is credited here.",
+    "Same-window endEditing authority intentionally remains window-wide; distinct mounted windows are protected by the original five-case contract.",
+    "The broader Share task remains open."
+  ]
+}

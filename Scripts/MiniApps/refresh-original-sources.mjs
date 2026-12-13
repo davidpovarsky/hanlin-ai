@@ -68,6 +68,25 @@ function swiftBlockEnd(text,opening) {
   if(depth)throw new Error('Unbalanced original Swift declaration');return index;
 }
 export function originalInHostTarget(bytes,local) {
+  if(local==='Packages/HanlinPlatform/Sources/HanlinScriptWidgetOriginal/Original/Common/ScriptWidgetWeatherCity.swift') {
+    // Settings and the original record browser share this value type. Retain
+    // its exact upstream declaration without importing the separate app screen.
+    // Project all merge sides so subsequent upstream edits still merge normally.
+    const text=bytes.toString(),declarations=[...text.matchAll(/^struct ScriptWidgetWeatherCity\s*:\s*Identifiable\s*\{/gm)];
+    if(declarations.length!==1)throw new Error('Original ScriptWidgetWeatherCity declaration is missing or ambiguous');
+    const declaration=declarations[0],opening=declaration.index+declaration[0].length-1;
+    return Buffer.from('import Foundation\n\n'+text.slice(declaration.index,swiftBlockEnd(text,opening))+'\n');
+  }
+  if(local==='Packages/HanlinPlatform/Sources/HanlinScriptWidgetOriginal/Original/Common/ScriptMetadata.swift') {
+    // Invalid declarations still report every original diagnostic. Formatting
+    // an out-of-range length must not perform a trapping Double-to-Int cast.
+    // Keep Int's original truncation/wording whenever that value is representable.
+    const diagnostic=String.raw`error("invalid_setting_default", "Setting \(name) needs a text default of at most \(Int(maximum)) characters.")`;
+    const text=bytes.toString(),count=text.split(diagnostic).length-1;
+    if(count>1)throw new Error('Original Settings text-default diagnostic is ambiguous');
+    return Buffer.from(text.replace(diagnostic,String.raw`let maximumDescription = Int(exactly: maximum.rounded(.towardZero)).map { String($0) } ?? String(maximum)
+                        error("invalid_setting_default", "Setting \(name) needs a text default of at most \(maximumDescription) characters.")`));
+  }
   if(local==='Packages/HanlinPlatform/Sources/HanlinScriptExtensions/ScriptWidget/Original/Component/Attributes/Animation/ClockHandRotationEffect.swift') {
     // These original immutable closures capture no state. Preserve every original
     // body while giving the Swift 6 host the closure's actual Sendable contract.
@@ -211,6 +230,43 @@ async function closeOriginalWidgetTypes({root,cache,files,manifest,changes,publi
       for(const declaration of declaredTypes(adapted.toString()))available.add(declaration);
     }
   }
+}
+
+// Apply this host diagnostic correction to an already prepared source graph.
+// Reuse the exact manifest's immutable cache input; do not advance upstreams,
+// resolve npm packages, or write the source tree from this function.
+export async function refreshScriptWidgetSettingsDiagnostic({root,cache}) {
+  const manifestPath='docs/widget-engines/UPSTREAM_SOURCE_MANIFEST.json';
+  const manifestBefore=await readFile(path.join(root,manifestPath));
+  const manifest=JSON.parse(manifestBefore);
+  const local='Packages/HanlinPlatform/Sources/HanlinScriptWidgetOriginal/Original/Common/ScriptMetadata.swift';
+  const entries=manifest.files?.filter(entry=>entry.local===local)??[];
+  if(manifest.schemaVersion!==2||entries.length!==1)throw new Error('Expected one prepared original Settings metadata record');
+  const entry=entries[0];
+  if(entry.repository!=='everettjf/scriptwidget'||entry.upstreamPublication||!/^[a-f0-9]{40}$/.test(entry.commit??''))
+    throw new Error('Settings metadata needs its immutable original commit');
+  const localBefore=await readFile(path.join(root,local));
+  if(sha(localBefore)!==entry.localSHA256)throw new Error('Prepared Settings metadata hash changed');
+  const originalURL=raw(entry.repository,entry.commit,entry.upstream);
+  const cached=cache&&path.join(cache,'immutable-originals',sha(originalURL));
+  if(!cached||!existsSync(cached))throw new Error('Frozen original Settings cache input is missing');
+  const original=await readFile(cached);
+  if(blob(original)!==entry.upstreamBlob)throw new Error('Frozen original Settings Git blob changed');
+  const merged=await mergeOriginal({local:localBefore,previous:original,next:original,cache,
+    label:local+' <- '+entry.upstream,target:local});
+  if(!merged.toString().includes('Int(exactly: maximum.rounded(.towardZero)).map { String($0) } ?? String(maximum)'))
+    throw new Error('Original Settings text diagnostic needs review before applying this correction');
+  const adaptation=' Text-default diagnostic formatting uses a failable integer conversion for invalid maxLength declarations; the original validation rules and error order are retained.';
+  entry.localSHA256=sha(merged);entry.byteIdentical=Buffer.compare(merged,original)===0;
+  if(!(entry.adaptation??'').includes(adaptation.trim()))entry.adaptation=(entry.adaptation??'')+adaptation;
+  manifest.nativeLinkStatus='SOURCE_INPUTS_UPDATED_REQUIRES_CURRENT_HOST_NATIVE_BUILD';
+  const manifestAfter=Buffer.from(pretty(manifest));
+  return {files:new Map([[local,merged],[manifestPath,manifestAfter]]),receipt:{
+    schemaVersion:1,mode:'ORIGINAL_HOST_ADAPTATION_ONLY',fullUpstreamResolutionExecuted:false,nativeExecuted:false,
+    original:{repository:entry.repository,commit:entry.commit,path:entry.upstream,gitBlob:blob(original),sha256:sha(original)},
+    local,sourceBeforeSHA256:sha(localBefore),sourceAfterSHA256:sha(merged),
+    manifestBeforeSHA256:sha(manifestBefore),manifestSHA256:sha(manifestAfter),
+  }};
 }
 
 export async function refreshOriginalSources({root,cache,publications,archives}) {
@@ -369,6 +425,18 @@ export async function refreshOriginalSources({root,cache,publications,archives})
       const bytes=await source(raw('everettjf/scriptwidget',commit,item.path),cache);files.set(local,bytes);
       manifest.files.push({repository:'everettjf/scriptwidget',commit,upstream:item.path,upstreamBlob:blob(bytes),local,localSHA256:sha(bytes),byteIdentical:true,adaptation:'Original service/core dependency in the dedicated original ScriptWidget module.'});
       changes.push({path:local,originalAfterSHA256:sha(bytes),added:true});
+    }
+    const settingsLocal=serviceRoot+'Common/ScriptWidgetSettingsView.swift';
+    const settings=files.get(settingsLocal)??(existsSync(path.join(root,settingsLocal))?await readFile(path.join(root,settingsLocal)):null);
+    const cityLocal=serviceRoot+'Common/ScriptWidgetWeatherCity.swift';
+    if(settings?.toString().includes('ScriptWidgetWeatherCity')&&!manifest.files.some(entry=>entry.local===cityLocal)) {
+      if(existsSync(path.join(root,cityLocal)))throw new Error('Original weather city source collides with a host file: '+cityLocal);
+      const upstream=originalRoot+'Common/ScriptWidgetRecordsView.swift';
+      const original=await source(raw('everettjf/scriptwidget',commit,upstream),cache);
+      const adapted=originalInHostTarget(original,cityLocal);files.set(cityLocal,adapted);
+      manifest.files.push({repository:'everettjf/scriptwidget',commit,upstream,upstreamBlob:blob(original),local:cityLocal,localSHA256:sha(adapted),byteIdentical:false,
+        adaptation:'Exact original ScriptWidgetWeatherCity value declaration shared by original Settings and Records; the separate application record-browser screen remains in its original app target.'});
+      changes.push({path:cityLocal,originalAfterSHA256:sha(original),added:true,requiredType:'ScriptWidgetWeatherCity'});
     }
   }
   // Original native controls share the existing Hanlin WidgetKit target.

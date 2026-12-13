@@ -29,6 +29,43 @@ struct HanlinAgentMemoryScopeTests {
         #expect(!restored.isVisible(namespace: original, conversationID: chat, profile: nil))
     }
 
+    @Test(arguments: ["app", "account", "workspace"], [HanlinAgentMemoryScope.agent, .shared])
+    func scopedNotesRejectByteDistinctOpaqueNamespacesAfterSwiftDataReload(
+        component: String, scope: HanlinAgentMemoryScope
+    ) throws {
+        let container = try ModelContainer(for: MemoryArchive.self,
+            configurations: ModelConfiguration(isStoredInMemoryOnly: true))
+        let context = container.mainContext
+        let chat = UUID()
+        let composed = "\u{00E9}", decomposed = "e\u{0301}"
+        let original = try HanlinConversationNamespace(
+            app: component == "app" ? composed : "hanlin",
+            account: component == "account" ? composed : "account",
+            workspace: component == "workspace" ? composed : "workspace",
+            space: chat.uuidString
+        )
+        let foreign = try HanlinConversationNamespace(
+            app: component == "app" ? decomposed : "hanlin",
+            account: component == "account" ? decomposed : "account",
+            workspace: component == "workspace" ? decomposed : "workspace",
+            space: chat.uuidString
+        )
+        // Swift text equality deliberately differs from the original opaque-ID contract.
+        #expect(composed == decomposed)
+        #expect(original != foreign)
+        var profile = HanlinAgentProfile(name: "Scoped", model: .init(provider: "fixture", modelID: "m"))
+        profile.memoryScope = scope
+        let note = MemoryArchive(content: "Must remain inside the exact host namespace")
+        try note.bindOrigin(namespace: original, conversationID: chat, profile: profile)
+        context.insert(note)
+        try context.save()
+
+        let reader = ModelContext(container)
+        let restored = try #require(reader.fetch(FetchDescriptor<MemoryArchive>()).first)
+        #expect(restored.isVisible(namespace: original, conversationID: chat, profile: profile))
+        #expect(!restored.isVisible(namespace: foreign, conversationID: chat, profile: profile))
+    }
+
     @Test func conversationSharedOffAndLegacyRemainDistinct() throws {
         let chat = UUID(), otherChat = UUID()
         let scope = try HanlinConversationNamespace(app: "hanlin", account: "a", workspace: "w", space: chat.uuidString)

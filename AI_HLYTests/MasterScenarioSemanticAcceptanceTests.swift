@@ -353,6 +353,8 @@ struct MasterScenarioSemanticAcceptanceTests {
                 supportsToolUse: false
             )
         )
+        context.insert(APIKeys(name: "Original LOCAL fixture", company: "LOCAL",
+            requestURL: "", isHidden: false, autoProbeCapabilities: false))
         context.insert(UserInfo())
         try context.save()
 
@@ -916,6 +918,8 @@ struct MasterScenarioSemanticAcceptanceTests {
                 supportsToolUse: false
             )
         )
+        context.insert(APIKeys(name: "Original LOCAL fixture", company: "LOCAL",
+            requestURL: "", isHidden: false, autoProbeCapabilities: false))
         context.insert(UserInfo())
         try context.save()
 
@@ -1780,7 +1784,7 @@ struct MasterScenarioSemanticAcceptanceTests {
     func final11CancellationAndImmediateNextRunCleanliness() async throws {
         let container = try Self.makeInMemoryModelContainer()
         let context = container.mainContext
-        let modelName = "final11-fixture-model"
+        let modelName = "final11-fixture-model-\(UUID().uuidString.lowercased())"
         context.insert(
             AllModels(
                 name: modelName,
@@ -1792,8 +1796,14 @@ struct MasterScenarioSemanticAcceptanceTests {
                 supportsToolUse: false
             )
         )
+        context.insert(APIKeys(name: "Original LOCAL fixture", company: "LOCAL",
+            requestURL: "", isHidden: false, autoProbeCapabilities: false))
         context.insert(UserInfo())
         try context.save()
+
+        let modelFileURL = getModelDirectory().appendingPathComponent("\(modelName).gguf")
+        try Data("FINAL11_OWNED_DRIVER_FIXTURE".utf8).write(to: modelFileURL, options: .atomic)
+        defer { try? FileManager.default.removeItem(at: modelFileURL) }
 
         let originalConversation = try OriginalConversationRequestFixture(context: context)
         let apiManager = APIManager(context: context)

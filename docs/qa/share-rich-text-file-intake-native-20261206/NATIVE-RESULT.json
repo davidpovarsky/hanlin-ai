@@ -1,0 +1,43 @@
+{
+  "schemaVersion": 1,
+  "at": "2026-12-06T13:29:37.595937+00:00",
+  "status": "PASS",
+  "sourceSHA": "8d0e97f32d1a41ec846fa3fca6e7eba0915737c3",
+  "returncode": 0,
+  "timedOut": false,
+  "elapsedSeconds": 9.056,
+  "selectedTestMethods": [
+    "rtfFileOnlyPreservesOriginalOwnedBytesAndMetadata",
+    "htmlFileOnlyKeepsBodyAndFileAsDistinctItems",
+    "plainTextRepresentationKeepsPriorityAndOriginalBodyDeduplication",
+    "urlRepresentationKeepsPriorityOverRichDocumentAndText",
+    "failedPlainTextRepresentationDoesNotFallThroughToRichDocument",
+    "richFileProviderFailureRetainsOriginalRejection",
+    "richFileDirectoryDoesNotCreateAnOwnedFile",
+    "rtfdPackageStaysUnsupported",
+    "cancellationCancelsRichFileProgressWithoutPublishing"
+  ],
+  "executedPassed": [
+    "rtfFileOnlyPreservesOriginalOwnedBytesAndMetadata",
+    "htmlFileOnlyKeepsBodyAndFileAsDistinctItems",
+    "plainTextRepresentationKeepsPriorityAndOriginalBodyDeduplication",
+    "urlRepresentationKeepsPriorityOverRichDocumentAndText",
+    "failedPlainTextRepresentationDoesNotFallThroughToRichDocument",
+    "richFileProviderFailureRetainsOriginalRejection",
+    "richFileDirectoryDoesNotCreateAnOwnedFile",
+    "rtfdPackageStaysUnsupported",
+    "cancellationCancelsRichFileProgressWithoutPublishing"
+  ],
+  "executedFailed": [],
+  "runtimePlatform": "native macOS",
+  "iOSUIKitAccepted": false,
+  "fullApplicationBuild": false,
+  "admissionSHA256": "e022bf3689231fb0e05e59f8991141ab754fd9208a177013f6f24f10f78380cd",
+  "log": "/Users/m1/builds/hanlin-share-cancellation-native-8c41bf36/evidence/rich-files-8d0e97f3-attempt01/swift-share-rich-files.log",
+  "logSHA256": "42123a960edcba5d42831e19bfd29fe3e3f6b0e285f4875d784a73e5f011fe7f",
+  "ownedProcessGroupRemaining": [],
+  "psPositiveControl": [
+    "79229 79228 79228   501 Sun Dec  6 14:29:28 2026     /opt/homebrew/Cellar/python@3.12/3.12.16/Frameworks/Python.framework/Versions/3.12/Resources/Python.app/Contents/MacOS/Python /Users/m1/builds/hanlin-share-cancellation-native-8c41bf36/run-native-rich-files-8d0e97f3-attempt01.py"
+  ],
+  "availableAfterBytes": 112813064192
+}

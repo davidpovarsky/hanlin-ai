@@ -284,16 +284,21 @@ public struct HanlinPackageVersion:
             if leftPart == rightPart {
                 continue
             }
-            let leftNumber = UInt64(leftPart)
-            let rightNumber = UInt64(rightPart)
-            switch (leftNumber, rightNumber) {
-            case let (.some(left), .some(right)):
-                return left < right
-            case (.some, .none):
+            let leftIsNumeric = leftPart.utf8.allSatisfy { (48...57).contains($0) }
+            let rightIsNumeric = rightPart.utf8.allSatisfy { (48...57).contains($0) }
+            switch (leftIsNumeric, rightIsNumeric) {
+            case (true, true):
+                // Valid numeric identifiers have no leading zeroes. Compare their
+                // digits directly so ordering has no machine-integer limit.
+                if leftPart.utf8.count != rightPart.utf8.count {
+                    return leftPart.utf8.count < rightPart.utf8.count
+                }
+                return leftPart.utf8.lexicographicallyPrecedes(rightPart.utf8)
+            case (true, false):
                 return true
-            case (.none, .some):
+            case (false, true):
                 return false
-            case (.none, .none):
+            case (false, false):
                 return leftPart < rightPart
             }
         }
@@ -358,10 +363,10 @@ public struct HanlinPackageVersion:
             return nil
         }
         let prerelease = prereleaseSplit.count == 2
-            ? prereleaseSplit[1].split(separator: ".").map(String.init)
+            ? prereleaseSplit[1].split(separator: ".", omittingEmptySubsequences: false).map(String.init)
             : []
         let build = buildSplit.count == 2
-            ? buildSplit[1].split(separator: ".").map(String.init)
+            ? buildSplit[1].split(separator: ".", omittingEmptySubsequences: false).map(String.init)
             : []
         guard
             validateIdentifiers(prerelease, allowLeadingZeroes: false),

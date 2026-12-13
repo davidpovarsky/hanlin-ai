@@ -38,7 +38,9 @@ public struct HanlinA2UIMediaURLGate: View {
     }
 
     private var permitted: Bool {
-        guard let value = node.string(for: "url"), HanlinRemoteMediaURL(value) != nil else { return false }
+        guard let value = node.string(for: "url") else { return false }
+        let source = isPlayer ? HanlinRemoteMediaURL(playerSource: value) : HanlinRemoteMediaURL(value)
+        guard source != nil else { return false }
         if let poster = node.string(for: "posterUrl"), !poster.isEmpty {
             return HanlinRemoteMediaURL(poster) != nil
         }

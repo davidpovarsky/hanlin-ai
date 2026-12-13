@@ -197,10 +197,14 @@ struct ClassicChatRestorationTests {
         ]
 
         // Retry triggered from the trailing error message
-        let didRemove = ChatTurnStateOperations.cleanupTurnForRetry(
+        let writeScope = HanlinApplicationLegacyWriteAuthority.capture(for: chatRecord, in: context)
+        let didRemove = try ChatTurnStateOperations.cleanupTurnForRetry(
             targetMessage: turn2Error,
             chatTemps: &chatTemps,
-            context: context
+            record: chatRecord,
+            context: context,
+            temporary: false,
+            scope: writeScope
         )
         try context.save()
 

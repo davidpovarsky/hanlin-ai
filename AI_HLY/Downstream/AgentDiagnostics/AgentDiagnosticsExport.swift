@@ -1,6 +1,7 @@
 import CryptoKit
 import Darwin
 import Foundation
+import Synchronization
 import ZIPFoundation
 
 struct AgentDiagnosticsExport: Sendable, Identifiable {
@@ -11,8 +12,68 @@ struct AgentDiagnosticsExport: Sendable, Identifiable {
     let includedFiles: [String]
     let missingFiles: [String]
     let conversationPreview: String
+    private let directoryOwner: AgentDiagnosticsExportDirectory
 
-    func discard() { try? FileManager.default.removeItem(at: directory) }
+    fileprivate init(directoryOwner: AgentDiagnosticsExportDirectory, archive: URL, preview: String,
+                     includedFiles: [String], missingFiles: [String], conversationPreview: String) {
+        self.directoryOwner = directoryOwner
+        directory = directoryOwner.directory
+        self.archive = archive
+        self.preview = preview
+        self.includedFiles = includedFiles
+        self.missingFiles = missingFiles
+        self.conversationPreview = conversationPreview
+    }
+
+    func discard() { directoryOwner.discard() }
+}
+
+/// One cleanup lifetime shared by the export value and its sheet dismissal.
+/// The open descriptor retains the original directory inode until cleanup or
+/// release; an old value cannot acquire a replacement by remembering its URL.
+fileprivate nonisolated final class AgentDiagnosticsExportDirectory: Sendable {
+    let directory: URL
+    private let descriptor: Mutex<Int32?>
+
+    init(directory: URL) throws {
+        var named = stat()
+        guard lstat(directory.path, &named) == 0,
+              named.st_mode & mode_t(S_IFMT) == mode_t(S_IFDIR) else {
+            throw CocoaError(.fileReadNoPermission)
+        }
+        let opened = open(directory.path, O_RDONLY | O_DIRECTORY | O_NOFOLLOW | O_CLOEXEC)
+        guard opened >= 0 else { throw CocoaError(.fileReadNoPermission) }
+        var original = stat()
+        guard fstat(opened, &original) == 0,
+              original.st_mode & mode_t(S_IFMT) == mode_t(S_IFDIR),
+              original.st_dev == named.st_dev, original.st_ino == named.st_ino else {
+            close(opened)
+            throw CocoaError(.fileReadNoPermission)
+        }
+        self.directory = directory
+        descriptor = Mutex(opened)
+    }
+
+    func discard() {
+        descriptor.withLock { current in
+            guard let opened = current else { return }
+            // A failed identity check also consumes this lifetime. Restoring
+            // a path later cannot make a delayed dismissal own it again.
+            defer { current = nil; close(opened) }
+            var original = stat(), named = stat()
+            guard fstat(opened, &original) == 0,
+                  lstat(directory.path, &named) == 0,
+                  named.st_mode & mode_t(S_IFMT) == mode_t(S_IFDIR),
+                  original.st_dev == named.st_dev, original.st_ino == named.st_ino else { return }
+            try? FileManager.default.removeItem(at: directory)
+        }
+    }
+
+    deinit {
+        descriptor.withLock { current in
+            if let opened = current { close(opened); current = nil }
+        }
+    }
 }
 
 /// User-initiated, local-only exports. Never copies the device key or encrypted
@@ -34,12 +95,13 @@ enum AgentDiagnosticsExporter {
         let source = try ownedSessionBase(sessionJSON)
         let directory = fm.temporaryDirectory.appending(path: "hanlin-diagnostics-export-" + UUID().uuidString)
         try fm.createDirectory(at: directory, withIntermediateDirectories: false)
-        var values = URLResourceValues()
-        values.isExcludedFromBackup = true
-        var protectedDirectory = directory
-        try protectedDirectory.setResourceValues(values)
-        try fm.setAttributes([.protectionKey: FileProtectionType.complete], ofItemAtPath: directory.path)
+        let directoryOwner = try AgentDiagnosticsExportDirectory(directory: directory)
         do {
+            var values = URLResourceValues()
+            values.isExcludedFromBackup = true
+            var protectedDirectory = directory
+            try protectedDirectory.setResourceValues(values)
+            try fm.setAttributes([.protectionKey: FileProtectionType.complete], ofItemAtPath: directory.path)
             let archiveURL = directory.appending(path: "diagnostics-sanitized.zip")
             let archive = try Archive(url: archiveURL, accessMode: .create)
             var included: [String] = [], missing: [String] = []
@@ -127,9 +189,9 @@ enum AgentDiagnosticsExporter {
             ]
             try add(try JSONSerialization.data(withJSONObject: manifest, options: [.prettyPrinted, .sortedKeys]), named: "export-manifest.json", to: archive)
             try add(Data(summary.utf8), named: "README.txt", to: archive)
-            return AgentDiagnosticsExport(directory: directory, archive: archiveURL, preview: summary, includedFiles: included, missingFiles: missing, conversationPreview: conversationPreview)
+            return AgentDiagnosticsExport(directoryOwner: directoryOwner, archive: archiveURL, preview: summary, includedFiles: included, missingFiles: missing, conversationPreview: conversationPreview)
         } catch {
-            try? fm.removeItem(at: directory)
+            directoryOwner.discard()
             throw error
         }
     }

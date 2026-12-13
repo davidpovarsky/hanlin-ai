@@ -1,3 +1,6 @@
+import HanlinPlatformContracts
+import HanlinChatUI
+import HanlinPresentationKit
 import AuthenticationServices
 import HanlinLocalization
 import SwiftUI
@@ -30,6 +33,10 @@ struct MCPRemoteServerSettingsView: View {
     var body: some View {
         Form {
             Section(MCPL10n.string("Remote HTTPS MCP server")) {
+                if let server = savedServer {
+                    HanlinToolIdentityEditor(key: HanlinToolIdentityKey.mcp(server.id.uuidString.lowercased()),
+                                             symbol: "network", icons: provider.presentationIcons(for: server.id))
+                }
                 TextField(MCPL10n.string("Display name"), text: $displayName)
                     .accessibilityIdentifier("hanlin-mcp-remote-name")
                 TextField(MCPL10n.string("Server address"), text: $endpointText)

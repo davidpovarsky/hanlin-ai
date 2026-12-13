@@ -1,5 +1,7 @@
 import Foundation
 import HanlinChatCore
+import HanlinHostContracts
+import HanlinPlatformContracts
 import SwiftData
 import Testing
 @testable import AI_Hanlin
@@ -959,6 +961,184 @@ struct AgentRuntimeConversationAcceptanceTests {
                 }
             }
         }
+    }
+
+    @Test("Persisted Agent and Workflow picker selections reach the original provider send")
+    func liveAgentAndWorkflowCapabilitiesReachProvider() async throws {
+        let fixture = try makeCapabilitySendFixture()
+        let profileBytes = fixture.row.agentProfileJSON
+        let encoder = JSONEncoder()
+        encoder.outputFormatting = [.sortedKeys]
+        let selectionBytes = try encoder.encode(fixture.attachments)
+        let groupID = UUID(), runID = UUID()
+        let request = try fixture.original.request(groupID: groupID, runID: runID)
+        let user = ChatMessages(role: "user", text: "Use my selected capabilities.",
+                                groupID: groupID, record: request.conversation)
+        user.capabilityAttachmentsData = selectionBytes
+        fixture.context.insert(user)
+        try fixture.context.save()
+        var scope = fixture.original.nativeOnlyScope
+        scope.capabilityAttachments = fixture.attachments
+        scope.capabilityRestriction = fixture.attachments
+
+        let result = try await sendCapabilitySelection(fixture, request: request, scope: scope,
+                                                       groupID: groupID, runID: runID)
+        #expect(result.answer.contains("LIVE_CAPABILITY_ADMISSION_COMPLETE"))
+        #expect(completedOutcomes(result.events).isEmpty,
+                "Selecting capabilities and receiving a plain answer must not execute them")
+        let requests = ScriptedAgentURLProtocol.bodies()
+        #expect(requests.count == 1)
+        let body = try #require(try JSONSerialization.jsonObject(with: #require(requests.first))
+                               as? [String: Any])
+        let tools = try #require(body["tools"] as? [[String: Any]])
+        let aliases = Set(tools.compactMap { ($0["function"] as? [String: Any])?["name"] as? String })
+        let selectedNames = Set(fixture.attachments.map { $0.reference.capabilityID })
+        #expect(selectedNames.count == 2 && selectedNames.isSubset(of: aliases),
+                "The actual request must advertise both original canonical export names")
+        #expect(!aliases.contains(HanlinAgentAssistantToolExports.toolName(
+            profileID: fixture.profile.id, actionID: "disabled")))
+        #expect(!aliases.contains(HanlinAgentWorkflowTools.toolName(
+            profileID: fixture.profile.id, workflowID: fixture.profile.workflows[1].id)))
+        #expect(user.capabilityAttachmentsData == selectionBytes)
+        #expect(try encoder.encode(fixture.attachments) == selectionBytes)
+        #expect(fixture.row.agentProfileJSON == profileBytes,
+                "Request admission must not rewrite the saved agent or selection")
+    }
+
+    @Test("Unavailable live selections fail before provider work or session admission",
+          arguments: ["revision-attachment", "revision-restriction",
+                      "disabled-attachment", "disabled-restriction",
+                      "deleted-attachment", "deleted-restriction"])
+    func changedAgentCapabilitiesRejectBeforeAdmission(_ scenario: String) async throws {
+        let fixture = try makeCapabilitySendFixture()
+        let encoder = JSONEncoder()
+        encoder.outputFormatting = [.sortedKeys]
+        let selectionBytes = try encoder.encode(fixture.attachments)
+        if scenario.hasPrefix("deleted-") {
+            fixture.context.delete(fixture.row)
+        } else {
+            var changed = fixture.profile
+            if scenario.hasPrefix("disabled-") {
+                changed.toolExports[0].exposure = .disabled
+                changed.workflows[0].toolExposure = .disabled
+            } else {
+                changed.summary = "A newer saved revision after the picker selection"
+            }
+            try fixture.row.setAgentProfile(changed)
+        }
+        try fixture.context.save()
+
+        let groupID = UUID(), runID = UUID()
+        let request = try fixture.original.request(groupID: groupID, runID: runID)
+        // The original caller fixture creates its response row. Count only after
+        // that setup, so a preflight failure cannot be confused with fixture work.
+        let messagesBefore = try fixture.context.fetchCount(FetchDescriptor<ChatMessages>())
+        let conversationsBefore = try fixture.context.fetchCount(FetchDescriptor<ChatRecords>())
+        var scope = fixture.original.nativeOnlyScope
+        if scenario.hasSuffix("-restriction") {
+            scope.capabilityRestriction = fixture.attachments
+        } else {
+            scope.capabilityAttachments = fixture.attachments
+        }
+
+        var rejected = false
+        do {
+            _ = try await sendCapabilitySelection(fixture, request: request, scope: scope,
+                                                  groupID: groupID, runID: runID)
+        } catch is HanlinComposerCapabilityError {
+            rejected = true
+        }
+        #expect(rejected, "The actual send front door must reject the stale or unavailable selection")
+        #expect(ScriptedAgentURLProtocol.bodies().isEmpty)
+        #expect(fixture.manager.agentSessionOwner.session == nil)
+        #expect(try fixture.context.fetchCount(FetchDescriptor<ChatMessages>()) == messagesBefore)
+        #expect(try fixture.context.fetchCount(FetchDescriptor<ChatRecords>()) == conversationsBefore)
+        #expect(try encoder.encode(fixture.attachments) == selectionBytes)
+    }
+
+    private struct CapabilitySendFixture {
+        let container: ModelContainer
+        let context: ModelContext
+        let row: AllModels
+        let profile: HanlinAgentProfile
+        let attachments: [HanlinCapabilityAttachment]
+        let original: OriginalConversationRequestFixture
+        let manager: APIManager
+    }
+
+    private func makeCapabilitySendFixture() throws -> CapabilitySendFixture {
+        ScriptedAgentURLProtocol.configure(responses: [finalAnswer("LIVE_CAPABILITY_ADMISSION_COMPLETE")])
+        let configuration = URLSessionConfiguration.ephemeral
+        configuration.protocolClasses = [ScriptedAgentURLProtocol.self]
+        let container = try makeContainer()
+        let writer = container.mainContext
+        writer.insert(AllModels(name: "acceptance-model", displayName: "Acceptance Model",
+                                position: 0, company: "ACCEPTANCE",
+                                supportsTextGen: true, supportsToolUse: true, systemProvision: false))
+        writer.insert(APIKeys(name: "Acceptance", company: "ACCEPTANCE",
+                              key: "acceptance-fixture-key",
+                              requestURL: "https://agent.acceptance/v1/chat/completions",
+                              apiType: .openAI))
+        let profile = HanlinAgentProfile(name: "Capability send fixture", icon: "person.crop.circle",
+            model: .init(provider: "ACCEPTANCE", modelID: "acceptance-model"),
+            toolExports: [.init(id: "review", title: "Review"),
+                          .init(id: "disabled", title: "Disabled", exposure: .disabled)],
+            workflows: [.init(title: "Review workflow", toolExposure: .deferred),
+                        .init(title: "Disabled workflow", toolExposure: .disabled)])
+        let stored = AllModels(id: profile.id, name: "acceptance-model_agent_" + profile.id.uuidString,
+                               displayName: profile.name, identity: "agent", position: 1,
+                               company: "ACCEPTANCE", systemProvision: false)
+        try stored.setAgentProfile(profile, in: writer)
+        writer.insert(stored)
+        try writer.save()
+
+        // Exercise real persisted rows in a fresh context, as an application
+        // reopened after editing its agent library would do.
+        let context = ModelContext(container)
+        let row = try #require(try context.fetch(FetchDescriptor<AllModels>())
+            .first { $0.id == profile.id })
+        let current = try #require(try row.agentProfileSnapshot())
+        let catalog = try HanlinComposerCapabilities.catalog(in: context)
+        let names = [
+            HanlinAgentAssistantToolExports.toolName(profileID: current.id, actionID: "review"),
+            HanlinAgentWorkflowTools.toolName(profileID: current.id, workflowID: current.workflows[0].id)
+        ]
+        let attachments = try names.map { name in
+            try #require(catalog.first { $0.reference.capabilityID == name }).makeAttachment()
+        }
+        let original = try OriginalConversationRequestFixture(context: context)
+        let manager = APIManager(context: context,
+                                 chatEngineFactory: { HanlinChatEngine(sessionConfiguration: configuration) })
+        return .init(container: container, context: context, row: row, profile: current,
+                     attachments: attachments, original: original, manager: manager)
+    }
+
+    private func sendCapabilitySelection(
+        _ fixture: CapabilitySendFixture,
+        request: HanlinAppAgentSessionOwner.Request,
+        scope: AssistantToolRequestScope,
+        groupID: UUID,
+        runID: UUID
+    ) async throws -> (answer: String, events: [AgentEvent]) {
+        // Use the production APIManager and original URLProtocol fixture. Do not
+        // validate manually with a supplied catalog; that would miss this regression.
+        let stream = try await fixture.manager.sendStreamRequest(
+            messages: [RequestMessage(role: "user", text: "Use my selected capabilities.",
+                                      modelName: "acceptance-model", modelDisplayName: "Acceptance Model")],
+            modelName: "acceptance-model", groupID: groupID, runID: runID,
+            ifSearch: false, ifKnowledge: false, ifToolUse: true, assistantToolScope: scope,
+            ifThink: false, ifAudio: false, ifPlanning: false, thinkingLength: 0,
+            isObservation: false, temperature: 0, topP: 1, maxTokens: 1_024,
+            canvasData: CanvasData(), selectedURLs: nil, selectedPromptsContent: nil,
+            systemMessage: "Deterministic capability admission fixture.",
+            selectedImageSize: "1024x1024", imageReversePrompt: "", agentSDKRequest: request)
+        var answer = ""
+        var events: [AgentEvent] = []
+        for try await item in stream {
+            answer += item.content ?? ""
+            events.append(contentsOf: item.agentEvents)
+        }
+        return (answer, events)
     }
 
     private func runConversation(

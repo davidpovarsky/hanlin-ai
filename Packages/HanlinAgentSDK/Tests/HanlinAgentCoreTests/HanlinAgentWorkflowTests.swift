@@ -562,4 +562,135 @@ private enum WorkflowFixtureFailure: Error { case deliveryLost }
         #expect(try JSONDecoder().decode(HanlinWorkflowValue.self, from: JSONEncoder().encode(expression)) == expression)
     }
 
+    @Test(.timeLimit(.minutes(1))) @MainActor
+    func nestedWorkflowDefaultsReachActualHostAndExplicitInputsWin() async throws {
+        let parent = try parent(), store = HanlinInMemoryConversationStore()
+        let harness = WorkflowActualHostHarness(parent: parent, store: store)
+        let nested = HanlinAgentWorkflowDefinition(title: "Reusable defaults",
+            inputSchema: .object(["type": .string("object"), "required": .array([.string("text"), .string("count"), .string("enabled")]),
+                "properties": .object(["text": .object(["type": .string("string")]),
+                    "count": .object(["type": .string("integer")]), "enabled": .object(["type": .string("boolean")])])]),
+            defaultInputs: ["text": .string("Default note"), "count": .integer(7), "enabled": .bool(true)],
+            steps: [write("create", text: .reference("/inputs/text"))],
+            outputs: ["text": .reference("/inputs/text"), "count": .reference("/inputs/count"),
+                "enabled": .reference("/inputs/enabled")])
+        var profile = profile(); profile.workflows = [nested]
+        let definition = HanlinAgentWorkflowDefinition(title: "Call reusable defaults", steps: [
+            .init(id: "defaults", kind: .workflow, workflowID: nested.id),
+            .init(id: "override", kind: .workflow, dependencies: ["defaults"], workflowID: nested.id,
+                arguments: .object(["text": .literal(.string("Supplied note")), "enabled": .literal(.bool(false))]))
+        ], outputs: ["defaults": .reference("/steps/defaults/output"), "override": .reference("/steps/override/output")])
+        let run = HanlinAgentWorkflowRun(definition: definition, profile: profile, parentSession: parent,
+            parentRunID: UUID(), inputs: .object([:]))
+        let coordinator = coordinator(parent: parent, store: store, harness: harness)
+        let finished = try await coordinator.start(run)
+        let defaults: HanlinJSONValue = .object(["text": .string("Default note"), "count": .integer(7), "enabled": .bool(true)])
+        let supplied: HanlinJSONValue = .object(["text": .string("Supplied note"), "count": .integer(7), "enabled": .bool(false)])
+        #expect(finished.state == .completed)
+        #expect(finished.output == .object(["defaults": defaults, "override": supplied]))
+        #expect(finished.checkpoints["defaults"]?.arguments == defaults)
+        #expect(finished.checkpoints["override"]?.arguments == supplied)
+        #expect(harness.submittedArguments == [.object(["text": .string("Default note")]), .object(["text": .string("Supplied note")])])
+        #expect(finished.checkpoints["defaults/workflow/create"]?.receipt?.effectState == .confirmedCommitted)
+        #expect(finished.checkpoints["override/workflow/create"]?.receipt?.effectState == .confirmedCommitted)
+        #expect(await harness.writeCount() == 2)
+        #expect(await harness.probe.calls == 0)
+    }
+
+    @Test(.timeLimit(.minutes(1))) @MainActor
+    func nestedWorkflowResumeKeepsFrozenInputsAndCommittedReceipt() async throws {
+        let directory = URL(fileURLWithPath: NSHomeDirectory(), isDirectory: true)
+            .appending(path: "HanlinNestedWorkflowTest-" + UUID().uuidString, directoryHint: .isDirectory)
+        defer { try? FileManager.default.removeItem(at: directory) }
+        let parent = try parent(), store = try HanlinPrivateConversationStore(directory: directory)
+        let harness = WorkflowActualHostHarness(parent: parent, store: store)
+        let nested = HanlinAgentWorkflowDefinition(title: "Paused reusable workflow",
+            defaultInputs: ["text": .string("Frozen default"), "label": .string("Fallback label")],
+            steps: [
+                write("first", text: .template("${/inputs/text}/${/inputs/label}")),
+                .init(id: "approval", kind: .waitForInput, dependencies: ["first"], variable: "approval"),
+                write("second", dependencies: ["approval"], text: .template("${/inputs/text}/${/inputs/label}"))
+            ], outputs: ["label": .reference("/inputs/label")])
+        var profile = profile(); profile.workflows = [nested]
+        let definition = HanlinAgentWorkflowDefinition(title: "Resume reusable workflow", steps: [
+            .init(id: "call", kind: .workflow, workflowID: nested.id,
+                arguments: .object(["label": .reference("/variables/nextLabel")]))
+        ], outputs: ["nested": .reference("/steps/call/output")])
+        var run = HanlinAgentWorkflowRun(definition: definition, profile: profile, parentSession: parent,
+            parentRunID: UUID(), inputs: .object([:]))
+        run.variables["nextLabel"] = .string("Before")
+        let first = coordinator(parent: parent, store: store, harness: harness)
+        let waiting = try await first.start(run)
+        let frozen: HanlinJSONValue = .object(["text": .string("Frozen default"), "label": .string("Before")])
+        let receipt = try #require(waiting.checkpoints["call/workflow/first"]?.receipt)
+        #expect(waiting.state == .awaitingInput)
+        #expect(waiting.checkpoints["call"]?.arguments == frozen)
+        #expect(receipt.effectState == .confirmedCommitted)
+        #expect(await harness.writeCount() == 1)
+
+        let reopenedStore = try HanlinPrivateConversationStore(directory: directory)
+        let reopened = coordinator(parent: parent, store: reopenedStore, harness: harness)
+        #expect(try await reopened.inspect(run.id).checkpoints["call"]?.arguments == frozen)
+        try await reopened.intervene(variables: ["nextLabel": .string("After"), "approval": .bool(true)])
+        let finished = try await reopened.resume(run.id)
+        #expect(finished.state == .completed)
+        #expect(finished.checkpoints["call"]?.arguments == frozen)
+        #expect(finished.checkpoints["call/workflow/first"]?.receipt == receipt)
+        #expect(finished.output == .object(["nested": .object(["label": .string("Before")])]))
+        #expect(harness.submittedArguments == [.object(["text": .string("Frozen default/Before")]),
+            .object(["text": .string("Frozen default/Before")])])
+        #expect(await harness.writeCount() == 2)
+        #expect(try await reopened.resume(run.id).state == .completed)
+        #expect(await harness.writeCount() == 2)
+        #expect(await harness.probe.calls == 0)
+    }
+
+    @Test(.timeLimit(.minutes(1)), arguments: [HanlinJSONValue.null, .array([]), .string("invalid")]) @MainActor
+    func nestedWorkflowRejectsNonobjectInputsBeforeHostDispatch(arguments: HanlinJSONValue) async throws {
+        let parent = try parent(), store = HanlinInMemoryConversationStore()
+        let harness = WorkflowActualHostHarness(parent: parent, store: store)
+        let nested = HanlinAgentWorkflowDefinition(title: "Object inputs only", inputSchema: .object([:]),
+            defaultInputs: ["text": .string("Default note")], steps: [write("never")])
+        var profile = profile(); profile.workflows = [nested]
+        let definition = HanlinAgentWorkflowDefinition(title: "Reject invalid nested inputs", steps: [
+            .init(id: "call", kind: .workflow, workflowID: nested.id, arguments: .literal(arguments))
+        ])
+        let run = HanlinAgentWorkflowRun(definition: definition, profile: profile, parentSession: parent,
+            parentRunID: UUID(), inputs: .object([:]))
+        let coordinator = coordinator(parent: parent, store: store, harness: harness)
+        do { _ = try await coordinator.start(run); Issue.record("A nested workflow accepted nonobject inputs.") }
+        catch { #expect(error as? HanlinHostError == .invalidArguments) }
+        #expect(coordinator.snapshot?.state == .failed)
+        #expect(coordinator.snapshot?.checkpoints["call"]?.receipt?.effectState == .notDispatched)
+        #expect(coordinator.snapshot?.checkpoints["call/workflow/never"] == nil)
+        #expect(harness.sessions.isEmpty)
+        #expect(await harness.writeCount() == 0)
+        #expect(await harness.probe.calls == 0)
+    }
+
+    @Test(.timeLimit(.minutes(1))) @MainActor
+    func nestedWorkflowValidatesEffectiveDefaultsBeforeHostDispatch() async throws {
+        let parent = try parent(), store = HanlinInMemoryConversationStore()
+        let harness = WorkflowActualHostHarness(parent: parent, store: store)
+        let nested = HanlinAgentWorkflowDefinition(title: "Validate reusable defaults",
+            inputSchema: .object(["type": .string("object"), "required": .array([.string("text")]),
+                "properties": .object(["text": .object(["type": .string("string")])])]),
+            defaultInputs: ["text": .integer(7)], steps: [write("never", text: .reference("/inputs/text"))])
+        var profile = profile(); profile.workflows = [nested]
+        let definition = HanlinAgentWorkflowDefinition(title: "Reject invalid default", steps: [
+            .init(id: "call", kind: .workflow, workflowID: nested.id)
+        ])
+        let run = HanlinAgentWorkflowRun(definition: definition, profile: profile, parentSession: parent,
+            parentRunID: UUID(), inputs: .object([:]))
+        let coordinator = coordinator(parent: parent, store: store, harness: harness)
+        do { _ = try await coordinator.start(run); Issue.record("An invalid default reached a child workflow.") }
+        catch { #expect(coordinator.snapshot?.state == .failed) }
+        #expect(coordinator.snapshot?.checkpoints["call"]?.arguments == .object(["text": .integer(7)]))
+        #expect(coordinator.snapshot?.checkpoints["call"]?.receipt?.effectState == .notDispatched)
+        #expect(coordinator.snapshot?.checkpoints["call/workflow/never"] == nil)
+        #expect(harness.sessions.isEmpty)
+        #expect(await harness.writeCount() == 0)
+        #expect(await harness.probe.calls == 0)
+    }
+
 }

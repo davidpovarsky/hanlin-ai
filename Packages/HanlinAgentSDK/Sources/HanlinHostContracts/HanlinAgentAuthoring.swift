@@ -51,9 +51,28 @@ public struct HanlinAgentAuthoringInventory: Codable, Hashable, Sendable {
         public let summary: String
         public let roles: [String]
         public let model: HanlinModelReference
+        /// Existing original history revisions; this declaration grants no execution.
+        public let retainedRevisions: [Int]
         public init(profile: HanlinAgentProfile) {
+            self.init(profile: profile, retainedRevisions: [])
+        }
+        public init(profile: HanlinAgentProfile, retainedRevisions: [Int]) {
             id = profile.id; revision = profile.revision; name = profile.name
             summary = profile.summary; roles = profile.roles; model = profile.model
+            self.retainedRevisions = retainedRevisions
+        }
+        private enum CodingKeys: String, CodingKey {
+            case id, revision, name, summary, roles, model, retainedRevisions
+        }
+        public init(from decoder: Decoder) throws {
+            let values = try decoder.container(keyedBy: CodingKeys.self)
+            id = try values.decode(UUID.self, forKey: .id)
+            revision = try values.decode(Int.self, forKey: .revision)
+            name = try values.decode(String.self, forKey: .name)
+            summary = try values.decode(String.self, forKey: .summary)
+            roles = try values.decode([String].self, forKey: .roles)
+            model = try values.decode(HanlinModelReference.self, forKey: .model)
+            retainedRevisions = try values.decodeIfPresent([Int].self, forKey: .retainedRevisions) ?? []
         }
     }
     public struct Knowledge: Codable, Hashable, Sendable {

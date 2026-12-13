@@ -1,6 +1,6 @@
 # Upstream notices
 
-The original OpenUI runtime and React component library are bundled without changing their implementation.
+The pinned original OpenUI runtime and React component library are bundled with the maintained invocation-metadata amendment in Scripts/OpenUI/invocation-metadata.mjs. The original parser, query cache, mutation dispatch, renderer and components are retained. Exact upstream, lock, amendment and bundle provenance is recorded in catalog-manifest.json. Installed upstream files are not modified.
 
 ## @openuidev/lang-core 1.1.1
 

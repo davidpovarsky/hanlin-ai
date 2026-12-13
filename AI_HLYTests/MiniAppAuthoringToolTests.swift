@@ -1,5 +1,6 @@
 import Foundation
 import HanlinPlatformContracts
+import HanlinProductSplit
 import Testing
 import ZIPFoundation
 @testable import AI_Hanlin
@@ -108,6 +109,70 @@ struct MiniAppAuthoringToolTests {
         let compiled = inventory?["compiledHashes"] as? [String: String]
         #expect(compiled?.keys.contains { $0.hasSuffix("pixel.png") } == true)
         #expect(FileManager.default.fileExists(atPath: package.appending(path: "source/pixel.png").path))
+    }
+
+
+    @Test("The original receiver claims creation for one window and reopens the same request")
+    func creationClaimUsesOriginalReceiverAndKeepsItsWindow() throws {
+        let coordinator = MiniAppRepairCoordinator()
+        let request = MiniAppCreationRequest(prompt: "בנה רשימת לימוד", engine: "expo")
+        let first = UUID(), second = UUID()
+        #expect(coordinator.claim(request.wakeURL, window: nil) == nil)
+        #expect(coordinator.claim(request.wakeURL, window: first) == request.id)
+        #expect(coordinator.claim(request.wakeURL, window: second) == nil)
+        #expect(coordinator.claim(request.wakeURL, window: first) == request.id)
+        #expect(coordinator.pending(for: first) == nil)
+        coordinator.release(window: first)
+        #expect(coordinator.claim(request.wakeURL, window: second) == request.id)
+    }
+
+    @Test("Repair ownership and strict wake URL validation survive creation support")
+    func originalRepairClaimIsPreservedAndOtherPurposesCannotEnter() throws {
+        let coordinator = MiniAppRepairCoordinator(), window = UUID()
+        let repair = MiniAppAuthoringTransfer(purpose: .repair, originalFileName: "original.zip",
+            archiveSHA256: String(repeating: "a", count: 64))
+        #expect(coordinator.claim(repair.wakeURL, window: window) == repair.id)
+        #expect(coordinator.claim(repair.wakeURL, window: window) == nil)
+        let creation = MiniAppCreationRequest(prompt: "Create a widget", engine: "scriptwidget")
+        let injected = try #require(URL(string: creation.wakeURL.absoluteString + "?prompt=changed"))
+        #expect(coordinator.claim(injected, window: window) == nil)
+        let install = MiniAppAuthoringTransfer(purpose: .install, originalFileName: "generated.zip",
+            archiveSHA256: String(repeating: "b", count: 64))
+        #expect(coordinator.claim(install.wakeURL, window: window) == nil)
+        coordinator.release(window: window)
+        #expect(coordinator.claim(repair.wakeURL, window: UUID()) == repair.id)
+    }
+
+    @Test("Creation linkage is exposed by the original import tool and rejects malformed or query linkage")
+    func originalImportValidatesCreationLinkageBeforeOpeningAnyPackage() async throws {
+        let schema = MiniAppAuthoringTool(operation: .importPackage).openAIToolSchema()
+        let function = try #require(schema["function"] as? [String: Any])
+        let parameters = try #require(function["parameters"] as? [String: Any])
+        let properties = try #require(parameters["properties"] as? [String: Any])
+        #expect(properties["creation_request_id"] != nil)
+        #expect(properties["conversation_id"] == nil)
+        let invalid = await execute(.importPackage,
+            ["archive_path": "/does-not-exist.hanlin", "creation_request_id": "invalid"])
+        #expect(invalid.outcome == .failed)
+        #expect(invalid.modelText.contains("creation_request_id must be a UUID"))
+        let query = await execute(.importPackage,
+            ["transfer_id": UUID().uuidString, "creation_request_id": UUID().uuidString])
+        #expect(query.outcome == .failed)
+        #expect(query.modelText.contains("creation_request_id requires archive_path"))
+    }
+
+    @Test("The model cannot supply conversation authority for a Studio result")
+    func creationImportRequiresActualExecutionConversation() async throws {
+        let unbound = await execute(.importPackage,
+            ["archive_path": "/does-not-exist.hanlin", "creation_request_id": UUID().uuidString])
+        #expect(unbound.outcome == .failed)
+        #expect(unbound.modelText.contains("original Hanlin conversation"))
+        let spoofed = await execute(.importPackage, [
+            "archive_path": "/does-not-exist.hanlin",
+            "creation_request_id": UUID().uuidString,
+            "conversation_id": UUID().uuidString
+        ])
+        #expect(spoofed.outcome == .failed)
     }
 
     private func execute(_ operation: MiniAppAuthoringTool.Operation, _ arguments: [String: Any]) async -> NativeToolResult {

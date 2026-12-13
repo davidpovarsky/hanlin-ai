@@ -1,0 +1,40 @@
+{
+  "sourceLanguage" : "en",
+  "strings" : {
+    "execution_scene_retired_message" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "This window’s conversation context changed. Reopen the conversation after the previous session has finished closing."
+          }
+        },
+        "he" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "הקשר השיחה של החלון השתנה. אפשר לפתוח את השיחה מחדש לאחר שהפעילות הקודמת סיימה להיסגר."
+          }
+        }
+      }
+    },
+    "execution_scene_retired_title" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "This conversation is unavailable"
+          }
+        },
+        "he" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "השיחה אינה זמינה כעת"
+          }
+        }
+      }
+    }
+  },
+  "version" : "1.0"
+}

@@ -30,7 +30,7 @@ public extension HanlinApplicationContext {
                 features: available.modelFeatures.sorted { $0.rawValue < $1.rawValue },
                 unavailabilityReason: available.unavailabilityReason)
         }
-        let presentation = try OpenUICatalogs.host(appID: configuration.appIdentifier, capabilities: ["original-host-actions"])
+        let presentation = try OpenUICatalogs.host(appID: configuration.appIdentifier, capabilities: ["original-host-actions"], motion: true, motionV2: true)
         // Reuse original discovery providers directly. This does not mount a
         // launch host, register invocation routes or open a runtime.
         BuiltinCanonicalRegistrations.ensureRegistered()
@@ -54,7 +54,12 @@ public extension HanlinApplicationContext {
             miniApps: miniApps.map { .init(id: $0.id.rawValue,
                 title: $0.descriptor.name.preferredValue(forLocale: Locale.current.identifier),
                 engine: $0.engine.rawValue, appEntrypoints: $0.descriptor.entryPoints.filter { $0.kind == .app }.map(\.handler)) },
-            agents: profiles.filter { $0.id != excludingAgentID }.map(HanlinAgentAuthoringInventory.Agent.init),
+            agents: try profiles.filter { $0.id != excludingAgentID }.map { profile in
+                let matches = rows.filter { $0.id == profile.id && $0.identity == "agent" && !$0.isDeleted }
+                guard matches.count == 1, let row = matches.first,
+                      try row.agentProfileSnapshot() == profile else { throw HanlinHostError.staleContext }
+                return .init(profile: profile, retainedRevisions: try row.agentVersionHistory().snapshots.map(\.revision))
+            },
             knowledge: knowledge.map { .init(reference: $0.id.uuidString, title: $0.name) })
     }
 
@@ -166,7 +171,7 @@ enum HanlinAgentCreatorPrompt {
         return """
         Create a Hanlin agent configuration for the user's goal. Return exactly one JSON object matching the ORIGINAL Codable proposal below; do not return markdown fences or prose outside it. Produce the actual complete draft, not just advice.
         Preserve the template profile.id, profile.revision and schemaVersion exactly. Choose models and stable tool/Skill/MCP/MiniApp/child/knowledge/presentation references only from the supplied current inventory. Invent no installed IDs, permission state, completed installation, test success or provider readiness. Put useful missing components only in missingComponents; do not reference them as available profile capabilities.
-        Explain your choices in explanation. Set direct/deferred/disabled exposure explicitly where relevant. Direct means the first actual model request receives those tools. Match the selected model's declared capabilities. Use the complete presentationProfileID and version, not a fabricated chat shell. Use actual child IDs and current revisions. All limits are optional user choices; leave them null/omitted unless the user requests them. Automatic fallbackModel is not connected in this execution path and must be omitted/null; a supported saved routed team may express an explicit alternative.
+        Explain your choices in explanation. Set direct/deferred/disabled exposure explicitly where relevant. Direct means the first actual model request receives those tools. Match the selected model's declared capabilities. Use the complete presentationProfileID and version, not a fabricated chat shell. Use actual child IDs and current revisions. All limits are optional user choices; leave them null/omitted unless the user requests them. Set runtime.fallbackModel only to an actual supplied model reference when the user requests a fallback; otherwise leave it null/omitted. The original Session and host resolver still check target credentials, capabilities and admission after an eligible initial acquisition failure. A configured fallback does not promise replay of completed work or recovery after a stream has opened.
         Preserve the ORIGINAL tagged HanlinJSONValue encoding shown in the example and inventory, including configuration, home.content, schemas and workflow values. HanlinJSONValue has type/value fields; object value is an array of key/value members, integer value is a decimal string, and number value is an exact 16-digit binary64 hexadecimal string. Prefer integers when sufficient. Do not replace these fields with ordinary untagged JSON.
         Never put credentials, access tokens or passwords into a generated profile. Describe user-supplied protected inputs in missingComponents or instructions without secret values. Native API availability and OS permission are checked at execution, not by this creation response.
         ORIGINAL PROPOSAL TEMPLATE:

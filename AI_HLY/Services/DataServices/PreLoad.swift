@@ -437,10 +437,9 @@ func preloadPromptIfNeeded(context: ModelContext) {
         }
 
         // 预置 prompt 数据
-        let defaultPrompts: [PromptRepo] = [
-            PromptRepo(name: "专业写作改进", content: "改进下面文本的用词、语法、清晰、简洁和整体可读性，同时分解长句，减少重复，并提供改进建议。请只提供文本的更正版本，避免包括解释。请从编辑以下文本开始：", position: 0),
-            PromptRepo(name: "英语润色翻译", content: "我希望你能充当英语翻译、拼写纠正者和改进者。我将用任何语言与你交谈，你将检测语言，翻译它，并在我的文本的更正和改进版本中用英语回答。我希望你用更漂亮、更优雅、更高级的英语单词和句子来取代我的简化 A0 级单词和句子。保持意思不变，但让它们更有文学性。我希望你只回答更正，改进，而不是其他，不要写解释。我的第一句话是：", position: 1),
-        ]
+        let defaultPrompts = PromptRepo.builtInTemplates.enumerated().map { index, template in
+            PromptRepo(name: template.name, content: template.content, position: index)
+        }
 
         for prompt in defaultPrompts {
             context.insert(prompt)

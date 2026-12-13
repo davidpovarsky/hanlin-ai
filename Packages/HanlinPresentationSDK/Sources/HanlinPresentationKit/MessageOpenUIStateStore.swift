@@ -36,7 +36,45 @@ public final class MessageOpenUIStateStore {
     public private(set) var expandedActivityIDs: Set<String>
     public private(set) var activityDisclosure: HanlinActivityDisclosureState?
     public private(set) var revision: UInt64 = 0
+    @ObservationIgnored private var inspectionValues: [MessageInspectionKey: String] = [:]
+    @ObservationIgnored private var inspectionOrder: [MessageInspectionKey] = []
+    package func inspectionValue(for key: MessageInspectionKey) -> String? { inspectionValues[key] }
+    package func setInspectionValue(_ value: String?, for key: MessageInspectionKey) {
+        inspectionOrder.removeAll { $0 == key }
+        if let value {
+            inspectionValues[key] = value
+            inspectionOrder.append(key)
+        } else { inspectionValues.removeValue(forKey: key) }
+        while inspectionOrder.count > 256 {
+            inspectionValues.removeValue(forKey: inspectionOrder.removeFirst())
+        }
+    }
     @ObservationIgnored public var onChange: (@MainActor (MessagePresentationSnapshot) -> Void)?
+
+    /// Ephemeral, allowlisted rendered text only. No tool state or wire source
+    /// is exported. Matching the original part prevents stale copy after edits.
+    @ObservationIgnored private var clipboardParts: [String: (MessageRichPart, String)] = [:]
+
+    package func recordRenderedClipboardText(_ text: String, part: MessageRichPart) {
+        guard part.identity == identity, part.isComplete, !text.isEmpty,
+              text.utf8.count <= 131_072 else { return }
+        guard clipboardParts[part.id] != nil || clipboardParts.count < 48 else { return }
+        clipboardParts[part.id] = (part, text)
+    }
+
+    public func renderedClipboardText(for parts: [MessageRichPart]) -> [String: String] {
+        var result: [String: String] = [:]
+        for part in parts where part.identity == identity && part.isComplete {
+            guard case .openUI = part.payload else { continue }
+            let matches = clipboardParts.values.filter { stored, _ in
+                stored.identity == part.identity && stored.payload == part.payload
+                    && (stored.id == part.id || stored.id.hasSuffix("/" + part.id))
+            }
+            // Ambiguous projections never guess which displayed block was copied.
+            if matches.count == 1 { result[part.id] = matches[0].1 }
+        }
+        return result
+    }
 
     public init(snapshot: MessagePresentationSnapshot) {
         self.identity = snapshot.identity; self.profile = snapshot.profile
@@ -107,6 +145,15 @@ public final class MessageOpenUIStateStore {
     private func changed() { revision &+= 1; onChange?(snapshot) }
 }
 
+package struct MessageInspectionKey: Hashable, Sendable {
+    package let part: MessageRichPart
+    package let policy: String
+    package let nodeID: String
+    package init(part: MessageRichPart, policy: String, nodeID: String) {
+        self.part = part; self.policy = policy; self.nodeID = nodeID
+    }
+}
+
 public struct MessageRichPart: Codable, Hashable, Sendable, Identifiable {
     public enum Payload: Codable, Hashable, Sendable {
         case markdown(String)
@@ -132,9 +179,11 @@ public struct PresentationAction: Codable, Hashable, Sendable {
     public let partID: String
     public let name: String
     public let parameters: [String: PresentationValue]
+    public let toolInvocation: PresentationToolInvocationContext?
     public init(identity: PresentationMessageIdentity, partID: String, name: String,
-                parameters: [String: PresentationValue]) {
+                parameters: [String: PresentationValue], toolInvocation: PresentationToolInvocationContext? = nil) {
         self.identity = identity; self.partID = partID; self.name = name; self.parameters = parameters
+        self.toolInvocation = toolInvocation
     }
 }
 

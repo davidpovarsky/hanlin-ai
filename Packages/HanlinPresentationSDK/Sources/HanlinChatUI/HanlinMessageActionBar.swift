@@ -9,6 +9,14 @@ import HanlinPresentationKit
 public struct HanlinMessageActionBar: View {
     public let actions: HanlinMessageActions
     public let state: HanlinMessageActionState
+    @Environment(\.chatMotion) private var motion
+    @Environment(\.scenePhase) private var scenePhase
+    @Environment(\.hanlinActivityBranchVisible) private var branchIsVisible
+    @Environment(\.accessibilityReduceMotion) private var reduceMotion
+    @Environment(\.accessibilityReduceTransparency) private var reduceTransparency
+    @Environment(\.accessibilityVoiceOverEnabled) private var voiceOver
+    @State private var isPresented = false
+    @State private var animationGeneration: UInt = 0
     @ScaledMetric(relativeTo: .body) private var size_12: CGFloat = 12
     @ScaledMetric(relativeTo: .body) private var size_14: CGFloat = 14
     @ScaledMetric(relativeTo: .body) private var size_15: CGFloat = 15
@@ -29,30 +37,46 @@ public struct HanlinMessageActionBar: View {
     private var isPersonallySaved: Bool { state.isPersonallySaved }
     private var isResponding: Bool { state.isResponding }
 
+    private var animationPolicy: MessageActionAnimationPolicy {
+        .init(motion: motion, scenePhase: scenePhase, branchIsVisible: branchIsVisible,
+            reduceMotion: reduceMotion, reduceTransparency: reduceTransparency, voiceOver: voiceOver)
+    }
+
+    private var animationScope: MessageActionAnimationScope {
+        .init(policy: animationPolicy, isPresented: isPresented, generation: animationGeneration)
+    }
+
+    private func scopedAnimation(_ original: Animation) -> Animation? {
+        animationScope.allowsAnimation
+            ? Animation(MessageActionAnimation(original: original, scope: animationScope)) : nil
+    }
+
     public var body: some View {
         HStack(spacing: 8) {
             // 复制按钮
             if let copy = actions.copy {
             Button(action: copy) {
-                Image(systemName: isCopy ? "checkmark.circle" : "square.on.square")
+                HanlinCopyFeedbackGlyph(isCopied: isCopy, allowsAnimation: animationScope.allowsAnimation)
                     .font(HanlinTypography.fixed(size: size_15, weight: .medium))
-                    .foregroundColor(isCopy ? Color.hanlinHLGreen : .secondary)
                     .frame(width: size_24, height: size_24)
-                    .clipShape(Circle())
-                    .scaleEffect(isCopy ? 1.2 : 1.0)
-                    .animation(.spring(response: 0.3, dampingFraction: 0.7), value: isCopy)
             }
-            .buttonStyle(PlainButtonStyle())
+            .buttonStyle(.plain)
+            .accessibilityLabel(HanlinQuoteCopyStrings.copy)
+            .accessibilityValue(isCopy ? HanlinQuoteCopyStrings.copied : "")
             .accessibilityIdentifier("hanlin-action-copy")
             .modifier(HanlinFeedbackModifier(.success, trigger: isSuccess))
-
-            if isCopy {
-                Text("已复制", bundle: HanlinLocalization.bundle)
-                    .font(HanlinTypography.fixed(size: size_12, weight: .medium))
-                    .foregroundColor(.hanlinHLGreen)
-                    .transition(.opacity.combined(with: .move(edge: .leading)))
             }
 
+            if let quote = actions.quote {
+                Button(action: quote) {
+                    Image(systemName: "quote.bubble")
+                        .font(HanlinTypography.fixed(size: size_15, weight: .medium))
+                        .frame(width: size_24, height: size_24)
+                        .foregroundStyle(.secondary)
+                }
+                .buttonStyle(.plain)
+                .accessibilityLabel(HanlinQuoteCopyStrings.quote)
+                .accessibilityIdentifier("hanlin-action-quote")
             }
 
             // 选择文本
@@ -86,8 +110,9 @@ public struct HanlinMessageActionBar: View {
                         .frame(width: size_24, height: size_24)
                         .foregroundColor(isSpeaking ? Color(.systemRed) : .secondary)
                         .clipShape(Circle())
-                        .scaleEffect(isSpeaking ? 1.2 : 1.0)
-                        .animation(.spring(response: 0.3, dampingFraction: 0.7), value: isSpeaking)
+                        .modifier(MessageActionScale(scale: isSpeaking ? 1.2 : 1.0,
+                            allowsAnimation: animationScope.allowsAnimation, targetScale: isSpeaking ? 1.2 : 1.0))
+                        .animation(scopedAnimation(.spring(response: 0.3, dampingFraction: 0.7)), value: isSpeaking)
                 }
             }
             .buttonStyle(PlainButtonStyle())
@@ -210,9 +235,130 @@ public struct HanlinMessageActionBar: View {
         .accessibilityIdentifier("hanlin-action-buttons-row")
         .padding(.leading, 5)
         .animation(
-            .spring(response: 0.8, dampingFraction: 0.9, blendDuration: 0.5),
-            value: [isPersonallySaved, isTranslating, isCopy, isSpeechPreparing]
+            scopedAnimation(.spring(response: 0.8, dampingFraction: 0.9, blendDuration: 0.5)),
+            value: [isPersonallySaved, isTranslating, isSpeechPreparing]
         )
+        .transaction { transaction in
+            if !animationScope.allowsAnimation {
+                transaction.animation = nil
+                transaction.disablesAnimations = true
+            }
+        }
+        // The environment belongs to this same original row and reaches the
+        // native spring while it is running, including its layout/transitions.
+        .environment(\.hanlinMessageActionAnimationScope, animationScope)
+        .onAppear { setPresented(true) }
+        .onDisappear { setPresented(false) }
+        .onChange(of: animationPolicy) { _, _ in retireAnimations() }
+    }
+
+    private func setPresented(_ presented: Bool) {
+        var transaction = Transaction(animation: nil)
+        transaction.disablesAnimations = true
+        withTransaction(transaction) {
+            animationGeneration &+= 1
+            isPresented = presented
+        }
+    }
+
+    private func retireAnimations() {
+        var transaction = Transaction(animation: nil)
+        transaction.disablesAnimations = true
+        withTransaction(transaction) { animationGeneration &+= 1 }
+    }
+}
+
+/// Keep the existing icon and its spring identity. A nonanimatable policy gate
+/// projects the current endpoint immediately, including while SwiftUI retires
+/// an in-flight spring whose target value itself has not changed.
+private nonisolated struct MessageActionScale: ViewModifier, Animatable {
+    var scale: CGFloat
+    let allowsAnimation: Bool
+    let targetScale: CGFloat
+
+    var animatableData: CGFloat {
+        get { scale }
+        set { scale = newValue }
+    }
+
+    func body(content: Content) -> some View {
+        content.scaleEffect(allowsAnimation ? scale : targetScale)
+    }
+}
+
+private nonisolated struct MessageActionAnimationPolicy: Equatable, Sendable {
+    let motion: ChatMotionConfiguration
+    let scenePhase: ScenePhase
+    let branchIsVisible: Bool
+    let reduceMotion: Bool
+    let reduceTransparency: Bool
+    let voiceOver: Bool
+
+    var allowsAnimation: Bool {
+        motion.isAnimated && scenePhase == .active && branchIsVisible
+            && !reduceMotion && !reduceTransparency && !voiceOver
+    }
+}
+
+private nonisolated struct MessageActionAnimationScope: Equatable, Sendable {
+    let policy: MessageActionAnimationPolicy
+    let isPresented: Bool
+    let generation: UInt
+
+    var allowsAnimation: Bool { isPresented && policy.allowsAnimation }
+}
+
+private struct MessageActionAnimationScopeKey: EnvironmentKey {
+    nonisolated static let defaultValue: MessageActionAnimationScope? = nil
+}
+
+private extension EnvironmentValues {
+    nonisolated var hanlinMessageActionAnimationScope: MessageActionAnimationScope? {
+        get { self[MessageActionAnimationScopeKey.self] }
+        set { self[MessageActionAnimationScopeKey.self] = newValue }
+    }
+}
+
+/// SwiftUI remains the only animation owner. This adapter delegates the exact
+/// original spring's values, velocity and merge behavior; it adds only a live
+/// policy/lifetime check. Returning nil retires even an already-target layout or
+/// removal transition, rather than merely disabling the next transaction.
+private nonisolated struct MessageActionAnimation: CustomAnimation {
+    let original: Animation
+    let scope: MessageActionAnimationScope
+
+    static func == (lhs: Self, rhs: Self) -> Bool {
+        lhs.original == rhs.original && lhs.scope == rhs.scope
+    }
+
+    func hash(into hasher: inout Hasher) {
+        hasher.combine(original)
+        hasher.combine(scope.generation)
+    }
+
+    private func isCurrent(_ environment: EnvironmentValues) -> Bool {
+        scope.allowsAnimation && environment.hanlinMessageActionAnimationScope == scope
+    }
+
+    func animate<V: VectorArithmetic>(value: V, time: TimeInterval,
+        context: inout AnimationContext<V>) -> V? {
+        guard isCurrent(context.environment) else { return nil }
+        return original.animate(value: value, time: time, context: &context)
+    }
+
+    func velocity<V: VectorArithmetic>(value: V, time: TimeInterval,
+        context: AnimationContext<V>) -> V? {
+        guard isCurrent(context.environment) else { return nil }
+        return original.velocity(value: value, time: time, context: context)
+    }
+
+    func shouldMerge<V: VectorArithmetic>(previous: Animation, value: V,
+        time: TimeInterval, context: inout AnimationContext<V>) -> Bool {
+        guard isCurrent(context.environment),
+              let previous = previous.base as? MessageActionAnimation,
+              previous.scope == scope else { return false }
+        return original.shouldMerge(previous: previous.original,
+            value: value, time: time, context: &context)
     }
 }
 #endif

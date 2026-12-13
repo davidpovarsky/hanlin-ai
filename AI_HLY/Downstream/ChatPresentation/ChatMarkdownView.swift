@@ -9,6 +9,9 @@ import HanlinChatUI
 /// The shared renderer inside the original message bubble and translated/transcript text.
 struct ChatMarkdownView: View {
     let text: String
+    /// The current assistant row supplies its existing response lifecycle.
+    /// History, translations and selection previews remain completed by default.
+    var isStreaming = false
     /// Ordered model parts parse independently, so their block IDs need a stable namespace.
     var selectionPartID: UUID? = nil
     var messageText: String? = nil
@@ -25,6 +28,7 @@ struct ChatMarkdownView: View {
     var allowsRemoteImages = true
     @Environment(\.hanlinMessageCitations) private var citations
     @Environment(\.chatExcerptSource) private var source
+    @Environment(\.chatAttachReplyQuote) private var attachReplyQuote
     @Environment(\.chatSourceDestination) private var destination
     @Environment(\.chatMarkdownSelectionActivity) private var selectionActivity
     @Environment(\.chatMarkdownDidRender) private var markdownDidRender
@@ -40,7 +44,10 @@ struct ChatMarkdownView: View {
             onSelectionChanged: selectionChangedHandler,
             onTrace: { event, fields in NativeToolTraceLogger.shared.log(event, fields) },
             highlight: highlight, documentSelectionMode: documentSelectionMode,
-            selectAllRequest: selectAllRequest)
+            selectAllRequest: selectAllRequest, isStreaming: isStreaming,
+            retentionID: documentSelectionMode ? nil : source.map {
+                "app:" + $0.messageID.uuidString + ":" + (selectionPartID?.uuidString ?? "document")
+            })
             // The original host keeps its own navigation and persisted source policy.
             .modifier(ChatLinkPresentation(citationGroups: input.groups))
             .task(id: destination?.id) { await updateHighlightLifetime() }
@@ -66,16 +73,19 @@ struct ChatMarkdownView: View {
     }
 
     private var renderedHandler: @MainActor @Sendable () -> Void {
-        {
+        { [onRendered, messageID = source?.messageID, markdownDidRender] in
             onRendered?()
-            if let messageID = source?.messageID { markdownDidRender?(messageID) }
+            if let messageID { markdownDidRender?(messageID) }
         }
     }
 
     private var selectionActionHandler: @MainActor @Sendable (String, MarkdownTextSelection) -> Void {
-        { actionID, selection in
+        { [savePersonal = scopedSavePersonal, saveKnowledge, reply = scopedReplyQuote] actionID, selection in
             if actionID == "hanlin.savePersonal" {
-                scopedSavePersonal?(ChatTextQuote(text: selection.text, renderedText: selection.renderedText,
+                savePersonal?(ChatTextQuote(text: selection.text, renderedText: selection.renderedText,
+                    range: selection.range, sourceBlockID: selection.sourceBlockID))
+            } else if actionID == "hanlin.quote" {
+                reply?(ChatTextQuote(text: selection.text, renderedText: selection.renderedText,
                     range: selection.range, sourceBlockID: selection.sourceBlockID))
             } else if actionID == "hanlin.saveKnowledge" {
                 saveKnowledge?(selection.text)
@@ -84,11 +94,11 @@ struct ChatMarkdownView: View {
     }
 
     private var selectionActivityHandler: @MainActor @Sendable (UUID, Bool) -> Void {
-        { activityID, active in selectionActivity?(activityID, active) }
+        { [selectionActivity] activityID, active in selectionActivity?(activityID, active) }
     }
 
     private var selectionChangedHandler: @MainActor (MarkdownTextSelection) -> Void {
-        { selection in
+        { [onSelectionChanged] selection in
             onSelectionChanged?(ChatTextQuote(text: selection.text, renderedText: selection.renderedText,
                 range: selection.range, sourceBlockID: selection.sourceBlockID))
         }
@@ -156,8 +166,24 @@ struct ChatMarkdownView: View {
         }
     }
 
+    private var scopedReplyQuote: (@MainActor @Sendable (ChatTextQuote) -> Void)? {
+        guard let attachReplyQuote, messageText != nil || documentSelectionMode else { return nil }
+        let prefix: String
+        if documentSelectionMode { prefix = "hanlin-message:" }
+        else if documentParts == nil, let selectionPartID { prefix = "hanlin-part:\(selectionPartID.uuidString):" }
+        else { prefix = "" }
+        return { selection in
+            attachReplyQuote(selection.text, .init(text: selection.text, renderedText: selection.renderedText,
+                range: selection.range, sourceBlockID: selection.sourceBlockID.map { prefix + $0 }))
+        }
+    }
+
     private var contextMenuItems: [TextContextMenuItem] {
         var items: [TextContextMenuItem] = []
+        if scopedReplyQuote != nil {
+            items.append(TextContextMenuItem(id: "hanlin.quote", title: HanlinQuoteCopyStrings.quote,
+                image: UIImage(systemName: "quote.bubble")))
+        }
         if savePersonal != nil { items.append(TextContextMenuItem(id: "hanlin.savePersonal", title: String(localized: "Save for myself", bundle: HanlinLocalization.bundle), image: UIImage(systemName: "bookmark"))) }
         if saveKnowledge != nil { items.append(TextContextMenuItem(id: "hanlin.saveKnowledge", title: String(localized: "Save to knowledge", bundle: HanlinLocalization.bundle), image: UIImage(systemName: "backpack"))) }
         return items

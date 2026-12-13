@@ -378,7 +378,11 @@ public enum HanlinWidgetPreparation {
             // ScriptWidget scripts can populate typed storage during timeline
             // preparation too. Publish those writes in this same transaction;
             // a concurrent AppIntent cannot be overwritten by an old read.
-            guard result.values != (state?.values ?? [:]) else { return snapshot.retainingSuccessfulWidgetRender(record) }
+            // Swift string equality folds canonically equivalent Unicode.
+            // Compare the original persisted encoding so exact storage writes survive.
+            let nextValues = try HanlinScriptExtensionStore.encoded(result.values)
+            let previousValues = try HanlinScriptExtensionStore.encoded(state?.values ?? [:])
+            guard nextValues != previousValues else { return snapshot.retainingSuccessfulWidgetRender(record) }
             guard (state?.revision ?? 0) < UInt64.max else { throw HanlinWidgetActionError.invalidState }
             let updated = HanlinWidgetInstanceState(identity: widget.identity, engine: widget.engine, artifactSHA256: digest,
                 revision: (state?.revision ?? 0) + 1, values: result.values, committedNonces: state?.committedNonces ?? [])

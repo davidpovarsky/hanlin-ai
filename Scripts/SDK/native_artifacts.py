@@ -117,6 +117,31 @@ def inside(root: Path, path: Path) -> None:
         raise ValueError(f"Artifact escapes its root: {path}")
 
 
+def verify_same_xcode_swift_metadata(library: Path, target: str, item: dict) -> None:
+    # These original CocoaPods outputs intentionally omit textual interfaces.
+    # Their public Swift APIs require the same-Xcode compiled modules retained by
+    # build-original-expo-source.mjs and the authenticated native publication.
+    if target not in ("ExpoUI", "ExpoAsset"):
+        return
+    variant = item.get("SupportedPlatformVariant")
+    if (library.suffix != ".framework" or item.get("SupportedPlatform") != "ios"
+            or variant not in (None, "simulator", "maccatalyst")):
+        raise ValueError(f"Unsupported same-Xcode Swift slice: {library}")
+    suffix = {"simulator": "-simulator", "maccatalyst": "-macabi"}.get(variant, "")
+    modules = library / "Modules" / f"{target}.swiftmodule"
+    inside(library, modules)
+    for architecture in item.get("SupportedArchitectures", []):
+        if not isinstance(architecture, str) or not re.fullmatch(r"[A-Za-z0-9_]+", architecture):
+            raise ValueError(f"Invalid same-Xcode Swift architecture: {architecture!r}")
+        triple = f"{architecture}-apple-ios{suffix}"
+        for member in (f"{triple}.swiftmodule", f"{triple}.swiftdoc",
+                       f"Project/{triple}.swiftsourceinfo"):
+            path = modules / member
+            inside(library, path)
+            if not path.is_file() or path.stat().st_size == 0:
+                raise ValueError(f"Missing or empty same-Xcode Swift metadata: {path}")
+
+
 def framework_libraries(root: Path, target: str) -> list[dict]:
     if root.name != f"{target}.xcframework" or not root.is_dir():
         raise ValueError(f"Missing prepared {target}.xcframework at {root}")
@@ -163,6 +188,7 @@ def framework_libraries(root: Path, target: str) -> list[dict]:
         if binary.stat().st_size <= 8:
             raise ValueError(f"Empty native library: {binary}")
         archs = item.get("SupportedArchitectures", [])
+        verify_same_xcode_swift_metadata(library, target, item)
         variant = item.get("SupportedPlatformVariant")
         if item.get("SupportedPlatform") == "ios" and "arm64" in archs:
             platforms.add(variant or "device")
@@ -174,6 +200,21 @@ def framework_libraries(root: Path, target: str) -> list[dict]:
     if not {"device", "simulator"}.issubset(platforms):
         raise ValueError(f"{target} must retain real arm64 iOS device and Simulator slices")
     return result
+
+
+def verify_framework_identity(root: Path, item: dict) -> None:
+    """Bind installed and staged native slices to the immutable catalog."""
+    expected = item.get("libraries")
+    if (not isinstance(expected, list) or not expected
+            or any(not isinstance(value, dict) or not isinstance(value.get("identifier"), str)
+                   for value in expected)):
+        raise ValueError("Missing native slice identity: " + item["target"])
+    expected_by_id = {value["identifier"]: value for value in expected}
+    actual = framework_libraries(root, item["target"])
+    actual_by_id = {value["identifier"]: value for value in actual}
+    if (len(expected_by_id) != len(expected) or len(actual_by_id) != len(actual)
+            or actual_by_id != expected_by_id):
+        raise ValueError("Native slice identity differs from published catalog: " + item["target"])
 
 
 def source_inputs(root: Path) -> dict[str, str]:
@@ -710,6 +751,11 @@ def verify_installed_source(catalog: dict, root: Path, targets: list[str] | None
         raise ValueError("Only a published, readback-verified catalog can be checked")
     revision = verify_source_inputs(catalog, root)
     records = selected_records(catalog, targets, support)
+    for item in records:
+        if item["kind"] == "xcframework":
+            framework = root / item["installPath"]
+            inside(root, framework)
+            verify_framework_identity(framework, item)
     node = any(item["target"] == "HanlinNodeHostSupport" for item in records)
     if node:
         validate_node_support(root, root / "AI_HLY/RuntimeHostResources.zip", revision)
@@ -737,6 +783,10 @@ def install(catalog: dict, root: Path, cache: Path, targets: list[str] | None, s
             # archive before recording it, rather than blessing arbitrary bytes.
             cached = bool(owned)
         if cached:
+            if item["kind"] == "xcframework":
+                framework = root / item["installPath"]
+                inside(root, framework)
+                verify_framework_identity(framework, item)
             if item["target"] == "HanlinNodeHostSupport":
                 validate_node_support(root, root / "AI_HLY/RuntimeHostResources.zip", revision)
             continue
@@ -750,7 +800,7 @@ def install(catalog: dict, root: Path, cache: Path, targets: list[str] | None, s
             if legacy_widget and widget_source_hashes(root) != staged_widget_hashes:
                 raise ValueError("Refusing to adopt modified legacy Widget resources")
             if item["kind"] == "xcframework":
-                framework_libraries(temp / item["root"], item["target"])
+                verify_framework_identity(temp / item["root"], item)
             if item["target"] == "HanlinNodeHostSupport":
                 validate_node_support(root, temp / item["root"] / "AI_HLY/RuntimeHostResources.zip", revision)
             for name in names:

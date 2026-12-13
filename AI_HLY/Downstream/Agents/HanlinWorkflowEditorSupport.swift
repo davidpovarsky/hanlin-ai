@@ -1,12 +1,13 @@
 import Foundation
 import SwiftUI
+import SwiftData
 import UniformTypeIdentifiers
 import HanlinAgentCore
 import HanlinHostContracts
 import HanlinPlatformContracts
 
-/// Draft transformations only. The original AllModels writer persists the agent
-/// and its history; execution always retains its own pinned definition snapshot.
+/// Draft transformations and entry points to the original AllModels writer.
+/// Execution always retains its own pinned definition snapshot.
 enum HanlinWorkflowEditing {
     static let kinds: [HanlinWorkflowStep.Kind] = [
         .tool, .appleAPI, .agent, .assign, .branch, .forEach, .workflow, .waitForInput
@@ -38,6 +39,32 @@ enum HanlinWorkflowEditing {
         }
         try validate(result)
         return result
+    }
+
+    /// Copy the executable definition only. Runtime inputs, outputs and grants never
+    /// become new defaults or current agent configuration.
+    static func recordedCopy(of run: HanlinAgentWorkflowRun, for profile: HanlinAgentProfile) throws -> HanlinAgentWorkflowDefinition {
+        guard run.profile.id == profile.id else { throw HanlinAgentProfileError.identityMismatch }
+        var definition = run.definition.duplicated(title: run.definition.title + " · " + HanlinAgentEditorText.string("Copy"))
+        definition.toolExposure = .disabled
+        return definition
+    }
+
+    @MainActor
+    static func saveRecordedCopy(_ draft: HanlinAgentWorkflowDefinition, copyID: UUID,
+                                 source: HanlinAgentWorkflowRun, profile expected: HanlinAgentProfile,
+                                 row: AllModels, context: ModelContext) throws {
+        guard row.modelContext === context, !row.isDeleted, !row.isHidden, row.identity == "agent",
+              row.id == expected.id, source.profile.id == expected.id else {
+            throw HanlinAgentProfileError.identityMismatch
+        }
+        guard copyID != source.definition.id, draft.id == copyID,
+              try row.agentProfileSnapshot() == expected else { throw HanlinAgentProfileError.revisionConflict }
+        var candidate = expected
+        candidate.workflows = try upserting(draft, replacing: nil, in: expected.workflows)
+        try HanlinAgentEditorPersistence.save(profile: candidate, row: row, base: nil,
+            copyBase: nil, copyPosition: 0, cacheMutation: .preserve,
+            cachePolicyJSON: nil, copyCachePolicyJSON: nil, context: context)
     }
 
     static func removing(_ ids: Set<UUID>, from definitions: [HanlinAgentWorkflowDefinition]) throws -> [HanlinAgentWorkflowDefinition] {

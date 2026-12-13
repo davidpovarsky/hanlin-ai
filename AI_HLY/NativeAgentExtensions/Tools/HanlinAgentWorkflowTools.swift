@@ -59,6 +59,99 @@ enum HanlinAgentWorkflowTools {
     static func json<T: Encodable>(_ value: T) throws -> HanlinJSONValue {
         try HanlinJSONValue.decodeCanonicalJSON(JSONEncoder().encode(value), limits: .unbounded)
     }
+
+    /// Provider arguments use plain JSON; persisted commands keep the original
+    /// tagged HanlinJSONValue codec. Adapt only declared JSON-valued fields.
+    static func command(argumentsJSON: String) throws -> HanlinAgentWorkflowCommand {
+        let raw = try HanlinJSONValue.decodeCanonicalJSON(Data(argumentsJSON.utf8), limits: .unbounded)
+        var object = try wireObject(raw)
+        if let inputs = object["inputs"] {
+            _ = try wireObject(inputs)
+            object["inputs"] = try json(inputs)
+        }
+        if let variables = object["variables"] {
+            object["variables"] = .object(try wireObject(variables).mapValues { try json($0) })
+        }
+        if let definition = object["definition"] {
+            object["definition"] = try wireDefinition(definition)
+        }
+        return try JSONDecoder().decode(HanlinAgentWorkflowCommand.self,
+            from: HanlinJSONValue.object(object).canonicalJSONData(limits: .unbounded))
+    }
+
+    private static func wireObject(_ value: HanlinJSONValue) throws -> HanlinObject<HanlinJSONValue> {
+        guard case .object(let object) = value else { throw HanlinHostError.invalidArguments }
+        return object
+    }
+
+    private static func wireArray(_ value: HanlinJSONValue,
+                                  transform: (HanlinJSONValue) throws -> HanlinJSONValue) throws -> HanlinJSONValue {
+        guard case .array(let items) = value else { throw HanlinHostError.invalidArguments }
+        return .array(try items.map(transform))
+    }
+
+    private static func wireDefinition(_ value: HanlinJSONValue) throws -> HanlinJSONValue {
+        var object = try wireObject(value)
+        if let schema = object["inputSchema"], schema != .null { object["inputSchema"] = try json(schema) }
+        if let defaults = object["defaultInputs"], defaults != .null {
+            object["defaultInputs"] = .object(try wireObject(defaults).mapValues { try json($0) })
+        }
+        if let steps = object["steps"], steps != .null { object["steps"] = try wireArray(steps, transform: wireStep) }
+        if let outputs = object["outputs"], outputs != .null {
+            object["outputs"] = .object(try wireObject(outputs).mapValues(wireValue))
+        }
+        return .object(object)
+    }
+
+    private static func wireStep(_ value: HanlinJSONValue) throws -> HanlinJSONValue {
+        var object = try wireObject(value)
+        for key in ["arguments", "value"] {
+            if let expression = object[key], expression != .null { object[key] = try wireValue(expression) }
+        }
+        if let condition = object["condition"], condition != .null { object["condition"] = try wireCondition(condition) }
+        for key in ["steps", "otherwise", "onFailure"] {
+            if let steps = object[key], steps != .null { object[key] = try wireArray(steps, transform: wireStep) }
+        }
+        return .object(object)
+    }
+
+    private static func wireValue(_ value: HanlinJSONValue) throws -> HanlinJSONValue {
+        var object = try wireObject(value)
+        guard case .string(let kind)? = object["kind"] else { return .object(object) }
+        switch kind {
+        case "literal":
+            // Even objects with "type"/"value" keys are literal public JSON.
+            if let literal = object["value"] { object["value"] = try json(literal) }
+        case "object":
+            if let members = object["members"] {
+                object["members"] = .object(try wireObject(members).mapValues(wireValue))
+            }
+        case "array":
+            if let items = object["items"] { object["items"] = try wireArray(items, transform: wireValue) }
+        default: break
+        }
+        return .object(object)
+    }
+
+    private static func wireCondition(_ value: HanlinJSONValue) throws -> HanlinJSONValue {
+        var object = try wireObject(value)
+        guard case .string(let kind)? = object["kind"] else { return .object(object) }
+        switch kind {
+        case "equals":
+            for key in ["left", "right"] {
+                if let expression = object[key] { object[key] = try wireValue(expression) }
+            }
+        case "all", "any":
+            if let conditions = object["conditions"] {
+                object["conditions"] = try wireArray(conditions, transform: wireCondition)
+            }
+        case "not":
+            if let condition = object["condition"] { object["condition"] = try wireCondition(condition) }
+        default: break
+        }
+        return .object(object)
+    }
+
     static func result(_ value: HanlinJSONValue, title: String) throws -> NativeToolResult {
         let text = String(decoding: try value.canonicalJSONData(limits: .unbounded), as: UTF8.self)
         return .init(modelText: text, uiBlocks: [.init(type: .card, title: title, body: text,
@@ -109,7 +202,7 @@ private struct HanlinManageWorkflowsTool: NativeTool {
     func execute(argumentsJSON: String, context: NativeToolExecutionContext) async -> NativeToolResult {
         do {
             guard let operation = context.capabilitySession?.workflowOperation else { throw HanlinHostError.staleContext }
-            let command = try JSONDecoder().decode(HanlinAgentWorkflowCommand.self, from: Data(argumentsJSON.utf8))
+            let command = try HanlinAgentWorkflowTools.command(argumentsJSON: argumentsJSON)
             let value = try await operation(command, nil, context.toolCallID)
             return try HanlinAgentWorkflowTools.result(value, title: "Agent workflow")
         } catch let error as HanlinWorkflowInputUnavailable {

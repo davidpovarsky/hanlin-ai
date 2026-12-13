@@ -1,0 +1,51 @@
+{
+  "errors": [],
+  "expectedMethods": {
+    "HanlinConversationSharedDraftPresentationTests/actualTaskCancellationAfterPreparationDiscardsOnlyItsOwnedCopy()": null,
+    "HanlinConversationSharedDraftPresentationTests/capacityChangeDuringPreparationPreservesLatestDraftAndDiscardsCopy()": null,
+    "HanlinConversationSharedDraftPresentationTests/realBatchPreservesCurrentNativeTextAndFilesWithoutSending()": null,
+    "HanlinConversationSharedDraftPresentationTests/replacingSameConversationMountDiscardsCopyAndAllowsExplicitRetry()": null,
+    "HanlinConversationSharedDraftPresentationTests/sameIdentifierFromAnotherModelOwnerCannotReceiveSharedContent()": null,
+    "HanlinConversationSharedDraftPresentationTests/unmountedPresentationCannotPrepareOrSendARealBatch()": null
+  },
+  "observed": [
+    {
+      "arguments": null,
+      "method": "HanlinConversationSharedDraftPresentationTests/realBatchPreservesCurrentNativeTextAndFilesWithoutSending()",
+      "nodeIdentifierURL": "test://com.apple.xcode/AI_HLY/AI_HLYTests/HanlinConversationSharedDraftPresentationTests/realBatchPreservesCurrentNativeTextAndFilesWithoutSending()",
+      "status": "Passed"
+    },
+    {
+      "arguments": null,
+      "method": "HanlinConversationSharedDraftPresentationTests/replacingSameConversationMountDiscardsCopyAndAllowsExplicitRetry()",
+      "nodeIdentifierURL": "test://com.apple.xcode/AI_HLY/AI_HLYTests/HanlinConversationSharedDraftPresentationTests/replacingSameConversationMountDiscardsCopyAndAllowsExplicitRetry()",
+      "status": "Passed"
+    },
+    {
+      "arguments": null,
+      "method": "HanlinConversationSharedDraftPresentationTests/capacityChangeDuringPreparationPreservesLatestDraftAndDiscardsCopy()",
+      "nodeIdentifierURL": "test://com.apple.xcode/AI_HLY/AI_HLYTests/HanlinConversationSharedDraftPresentationTests/capacityChangeDuringPreparationPreservesLatestDraftAndDiscardsCopy()",
+      "status": "Passed"
+    },
+    {
+      "arguments": null,
+      "method": "HanlinConversationSharedDraftPresentationTests/actualTaskCancellationAfterPreparationDiscardsOnlyItsOwnedCopy()",
+      "nodeIdentifierURL": "test://com.apple.xcode/AI_HLY/AI_HLYTests/HanlinConversationSharedDraftPresentationTests/actualTaskCancellationAfterPreparationDiscardsOnlyItsOwnedCopy()",
+      "status": "Passed"
+    },
+    {
+      "arguments": null,
+      "method": "HanlinConversationSharedDraftPresentationTests/unmountedPresentationCannotPrepareOrSendARealBatch()",
+      "nodeIdentifierURL": "test://com.apple.xcode/AI_HLY/AI_HLYTests/HanlinConversationSharedDraftPresentationTests/unmountedPresentationCannotPrepareOrSendARealBatch()",
+      "status": "Passed"
+    },
+    {
+      "arguments": null,
+      "method": "HanlinConversationSharedDraftPresentationTests/sameIdentifierFromAnotherModelOwnerCannotReceiveSharedContent()",
+      "nodeIdentifierURL": "test://com.apple.xcode/AI_HLY/AI_HLYTests/HanlinConversationSharedDraftPresentationTests/sameIdentifierFromAnotherModelOwnerCannotReceiveSharedContent()",
+      "status": "Passed"
+    }
+  ],
+  "result_sha256": "08b52799a71611ef2e850e42d8adc43c1b83a9fa4f91bbcf26879e51159f8927",
+  "status": "PASS"
+}

@@ -1,3 +1,5 @@
+import HanlinChatUI
+import HanlinPlatformContracts
 import HanlinLocalization
 //
 //  QuickToolsView.swift
@@ -189,7 +191,7 @@ struct TranslationView: View {
                     
                     // 翻译提供方 & 选择、复制、朗读按钮
                     HStack (spacing: 10) {
-                        Text(String(format: String(localized: "由 %@ 提供翻译", bundle: HanlinLocalization.bundle), selectedModel?.displayName ?? String(localized: "未知模型", bundle: HanlinLocalization.bundle)))
+                        Text(String(format: String(localized: "由 %@ 提供翻译", bundle: HanlinLocalization.bundle), HanlinModelDisplayName.messageLabel(selectedModel?.displayName ?? "")))
                             .font(HanlinTypography.caption)
                             .foregroundColor(.gray)
                         
@@ -376,7 +378,7 @@ struct TranslationView: View {
                 }
             } catch {
                 await MainActor.run {
-                    translatedText = "翻译失败: \(error.localizedDescription)"
+                    translatedText = ComposerTemplateCopy.text("quick.translate.error")
                     isTranslating = false
                 }
             }
@@ -645,7 +647,7 @@ struct PolishView: View {
                     
                     // 选择 & 朗读 & 复制
                     HStack (spacing: 10) {
-                        Text(String(format: String(localized: "由 %@ 提供润色", bundle: HanlinLocalization.bundle), selectedModel?.displayName ?? String(localized: "未知模型", bundle: HanlinLocalization.bundle)))
+                        Text(String(format: String(localized: "由 %@ 提供润色", bundle: HanlinLocalization.bundle), HanlinModelDisplayName.messageLabel(selectedModel?.displayName ?? "")))
                             .font(HanlinTypography.caption)
                             .foregroundColor(.gray)
                         Spacer()
@@ -778,7 +780,7 @@ struct PolishView: View {
                 }
             } catch {
                 await MainActor.run {
-                    polishedText = "润色失败: \(error.localizedDescription)"
+                    polishedText = ComposerTemplateCopy.text("quick.polish.error")
                     isPolish = false
                 }
             }
@@ -1020,7 +1022,7 @@ struct SummaryView: View {
                     
                     // 选择、朗读、复制按钮
                     HStack (spacing: 10) {
-                        Text(String(format: String(localized: "由 %@ 进行摘要", bundle: HanlinLocalization.bundle), selectedModel?.displayName ?? String(localized: "未知模型", bundle: HanlinLocalization.bundle)))
+                        Text(String(format: String(localized: "由 %@ 进行摘要", bundle: HanlinLocalization.bundle), HanlinModelDisplayName.messageLabel(selectedModel?.displayName ?? "")))
                             .font(HanlinTypography.caption)
                             .foregroundColor(.gray)
                         Spacer()
@@ -1191,7 +1193,7 @@ struct SummaryView: View {
                 }
             } catch {
                 await MainActor.run {
-                    summaryText = "摘要失败: \(error.localizedDescription)"
+                    summaryText = ComposerTemplateCopy.text("quick.summary.error")
                     isGeneratingSummary = false
                 }
             }
@@ -1213,61 +1215,24 @@ struct SummaryView: View {
 @MainActor
 func toolModelButton(for model: AllModels, isSelected: Bool, color: Color) -> some View {
     HStack(spacing: 8) {
-        if isSelected {
-            // 激活状态，使用原图颜色
-            if model.identity == "model" {
-                Image(hanlinAsset: getCompanyIcon(for: model.company ?? "Unknown"))
-                    .renderingMode(.original)
-                    .resizable()
-                    .scaledToFit()
-                    .frame(width: 20, height: 20)
-                    .scaleEffect(1.2)
-                    .animation(.spring(response: 0.5, dampingFraction: 0.7), value: isSelected)
-            } else {
-                Image(systemName: model.icon ?? "circle.dotted.circle")
-                    .resizable()
-                    .scaledToFit()
-                    .frame(width: 20, height: 20)
-                    .clipShape(Circle())
-                    .overlay(
-                        Group {
-                            gradient(for: 0)
-                            .mask(
-                                Image(systemName: model.icon ?? "circle.dotted.circle")
-                                    .resizable()
-                                    .scaledToFit()
-                                    .frame(width: 20, height: 20)
-                            )
-                        }
-                    )
-                    .scaleEffect(1.2)
-                    .animation(.spring(response: 0.5, dampingFraction: 0.7), value: isSelected)
-            }
+        if model.identity == "model" {
+            Image(hanlinAsset: getCompanyIcon(for: model.company ?? "Unknown"))
+                .renderingMode(isSelected ? .original : .template)
+                .resizable()
+                .scaledToFit()
+                .frame(width: 20, height: 20)
+                .foregroundColor(Color(.systemGray))
+                .scaleEffect(isSelected ? 1.2 : 1)
+                .animation(.spring(response: 0.5, dampingFraction: 0.7), value: isSelected)
         } else {
-            if model.identity == "model" {
-                // 非激活状态，使用模板模式配合 foregroundColor 上色
-                Image(hanlinAsset: getCompanyIcon(for: model.company ?? "Unknown"))
-                    .renderingMode(.template)
-                    .resizable()
-                    .scaledToFit()
-                    .frame(width: 20, height: 20)
-                    .scaleEffect(1.0)
-                    .foregroundColor(Color(.systemGray))
-                    .animation(.spring(response: 0.5, dampingFraction: 0.7), value: isSelected)
-            } else {
-                Image(systemName: model.icon ?? "circle.dotted.circle")
-                    .resizable()
-                    .scaledToFit()
-                    .frame(width: 20, height: 20)
-                    .scaleEffect(1.0)
-                    .foregroundColor(Color(.systemGray))
-                    .clipShape(Circle())
-                    .animation(.spring(response: 0.5, dampingFraction: 0.7), value: isSelected)
-            }
+            HanlinToolIdentityIcon(key: HanlinToolIdentityKey.agent(model.id.uuidString.lowercased()),
+                                   symbol: model.icon ?? "circle.dotted.circle", size: 20)
+                .scaleEffect(isSelected ? 1.2 : 1)
+                .animation(.spring(response: 0.5, dampingFraction: 0.7), value: isSelected)
         }
 
         if isSelected {
-            Text(model.displayName ?? "Unknown")
+            Text(HanlinModelDisplayName.messageLabel(model.displayName ?? ""))
                 .font(HanlinTypography.caption)
                 .foregroundColor(color)
                 .transition(.opacity.combined(with: .move(edge: .leading)))

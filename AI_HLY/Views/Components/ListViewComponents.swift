@@ -14,6 +14,28 @@ import SwiftData
 /// occur once; date buckets use the user's calendar rather than 24-hour offsets.
 @MainActor
 enum HanlinConversationHistory {
+    static func searchText(for message: ChatMessages) -> String? {
+        guard let text = message.text, message.role == "search",
+              let parts = AgentActivityComposer.searchDisplayParts(text) else { return message.text }
+        return parts.query + "\n" + parts.material
+    }
+
+    static func preview(for record: ChatRecords) -> String {
+        let saved = record.infoDescription ?? ""
+        // Older previews flatten Markdown and truncate anywhere in the instructions.
+        // Consult the original row only for these candidates. A user may have
+        // pasted an identical prefix, which must remain their own text.
+        guard saved.hasPrefix("Search keywords: ") || saved.hasPrefix("搜索关键词：") else { return saved }
+        for row in (record.messages ?? []).sorted(by: { $0.timestamp > $1.timestamp }) {
+            guard let text = row.text, text.hasPrefix("Search keywords: ") || text.hasPrefix("搜索关键词：") else { continue }
+            let firstLine = String(text.prefix(while: { !$0.isNewline }))
+            guard saved.hasPrefix(firstLine) || firstLine.hasPrefix(saved) else { continue }
+            guard row.role == "search", let parts = AgentActivityComposer.searchDisplayParts(text) else { return saved }
+            return parts.query
+        }
+        return saved
+    }
+
     enum Period: String, CaseIterable {
         case pinned, today, yesterday, earlier
     }
@@ -60,7 +82,18 @@ enum HanlinConversationHistory {
     }
 }
 
+/// Shared by the original compact and split-view conversation lists. The
+/// native section owns the outer margin; the row supplies only its inner fill.
+enum HanlinConversationSidebarLayout {
+    static let horizontalMargin: CGFloat = 8
+    static let rowContentPadding: CGFloat = 10
+    static let rowInsets = EdgeInsets(top: 2, leading: 0, bottom: 2, trailing: 0)
+}
+
 struct ChatRowView: View {
+    @Environment(\.dynamicTypeSize) private var dynamicTypeSize
+    @ScaledMetric(relativeTo: .body) private var iconWidth: CGFloat = 22
+
     var record: ChatRecords
     var searchText: String
     var matchedSnippet: AttributedString?
@@ -78,30 +111,16 @@ struct ChatRowView: View {
     }
 
     var body: some View {
-        HStack(spacing: 10) {
+        HStack(alignment: dynamicTypeSize.isAccessibilitySize ? .top : .center, spacing: 10) {
             Image(systemName: selectedIcon)
                 .font(HanlinTypography.body)
                 .foregroundStyle(selectedColor)
-                .frame(width: 22)
+                .frame(minWidth: iconWidth)
+                .fixedSize()
                 .accessibilityHidden(true)
 
             VStack(alignment: .leading, spacing: 3) {
-                HStack {
-                    highlightedChatName()
-                        // Match the custom pale selection fill even while the
-                        // native sidebar supplies its focused selection style.
-                        .foregroundStyle(Color(uiColor: .label))
-                        .lineLimit(1)
-                        .truncationMode(.tail)
-                    
-                    Spacer()
-                    
-                    Text(formattedDate(record.lastEdited))
-                        .font(HanlinTypography.caption2)
-                        .foregroundStyle(Color(uiColor: .secondaryLabel))
-                        .lineLimit(1)
-                        .fixedSize(horizontal: true, vertical: false)
-                }
+                conversationHeading
                 
                 // 如果存在匹配片段，则显示出来
                 if let snippet = matchedSnippet {
@@ -111,7 +130,7 @@ struct ChatRowView: View {
                         .lineLimit(searchText.isEmpty ? 1 : 2)
                         .truncationMode(.tail)
                 } else {
-                    if let highlightedDescription = highlightedText(record.infoDescription ?? "", searchText: searchText) {
+                    if let highlightedDescription = highlightedText(HanlinConversationHistory.preview(for: record), searchText: searchText) {
                         Text(highlightedDescription)
                             .font(HanlinTypography.caption2)
                             .foregroundStyle(Color(uiColor: .secondaryLabel))
@@ -129,12 +148,51 @@ struct ChatRowView: View {
                 }
             }
         }
-        .padding(10)
+        .padding(HanlinConversationSidebarLayout.rowContentPadding)
         .frame(maxWidth: .infinity, alignment: .leading)
         .background(isSelected ? Color.hanlinHLSidebarSelection : Color.clear,
                     in: RoundedRectangle(cornerRadius: 10, style: .continuous))
     }
     
+    @ViewBuilder
+    private var conversationHeading: some View {
+        if dynamicTypeSize.isAccessibilitySize {
+            // Give the full title the row's available width before the date.
+            VStack(alignment: .leading, spacing: 3) {
+                conversationTitle
+                    .lineLimit(nil)
+                    .multilineTextAlignment(.leading)
+                    .fixedSize(horizontal: false, vertical: true)
+                conversationDate
+                    .lineLimit(nil)
+                    .multilineTextAlignment(.leading)
+                    .fixedSize(horizontal: false, vertical: true)
+            }
+        } else {
+            HStack {
+                conversationTitle
+                    .lineLimit(1)
+                    .truncationMode(.tail)
+                Spacer()
+                conversationDate
+                    .lineLimit(1)
+                    .fixedSize(horizontal: true, vertical: false)
+            }
+        }
+    }
+
+    private var conversationTitle: some View {
+        highlightedChatName()
+            // Keep the title legible over the custom pale selection fill.
+            .foregroundStyle(Color(uiColor: .label))
+    }
+
+    private var conversationDate: some View {
+        Text(formattedDate(record.lastEdited))
+            .font(HanlinTypography.caption2)
+            .foregroundStyle(Color(uiColor: .secondaryLabel))
+    }
+
     private func formattedDate(_ date: Date) -> String {
         let calendar = Calendar.current
         let dateFormatter = DateFormatter()
@@ -228,12 +286,14 @@ struct ChatRowView: View {
 struct ChatViewWrapper: View {
     @Environment(\.modelContext) private var modelContext
     @Environment(\.hanlinAIReceivingWindowID) private var receivingWindowID
+    @Environment(\.hanlinAIExecutionSceneID) private var executionSceneID
     private let splitCoordinator = HanlinAppSplitOriginCoordinator.shared
     var chatRecord: ChatRecords
     var matchedMessageID: UUID?
 
     var body: some View {
-        ChatView(chatRecord: chatRecord, matchedMessageID: matchedMessageID)
+        ChatView(chatRecord: chatRecord, matchedMessageID: matchedMessageID,
+            executionSceneID: executionSceneID)
             .task(id: splitCoordinator.acceptedOrigin(forReceivingWindowID: receivingWindowID)?.id) {
                 guard let request = splitCoordinator.acceptedOrigin(forReceivingWindowID: receivingWindowID),
                       request.chat == chatRecord.id else { return }

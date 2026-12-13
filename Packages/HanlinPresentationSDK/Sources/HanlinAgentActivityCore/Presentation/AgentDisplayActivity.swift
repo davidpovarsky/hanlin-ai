@@ -21,6 +21,7 @@ public struct AgentDisplayActivity: Identifiable, Hashable {
   public var id: String
   public var kind: AgentDisplayActivityKind
   public var systemImage: String?
+  public var presentationIconKey: String?
   public var icons: HanlinToolIconSet?
   public var title: String
   public var subtitle: String?
@@ -59,11 +60,13 @@ public struct AgentDisplayActivity: Identifiable, Hashable {
     sourceStepIDs: [UUID] = [],
     executionPresentation: HanlinToolExecutionPresentationDescriptor? = nil,
     embeddedPresentation: HanlinEmbeddedPresentationDescriptor? = nil,
-    icons: HanlinToolIconSet? = nil
+    icons: HanlinToolIconSet? = nil,
+    presentationIconKey: String? = nil
   ) {
     self.id = id
     self.kind = kind
     self.systemImage = systemImage
+    self.presentationIconKey = presentationIconKey
     self.icons = icons
     self.title = title
     self.subtitle = subtitle

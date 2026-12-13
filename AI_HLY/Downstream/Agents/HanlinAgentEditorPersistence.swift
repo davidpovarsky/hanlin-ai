@@ -31,6 +31,7 @@ enum HanlinAgentEditorPersistence {
                      copyBase: AllModels?, copyPosition: Int,
                      cacheMutation: HanlinPromptCachePolicyMutation,
                      cachePolicyJSON: String?, copyCachePolicyJSON: String?,
+                     draftHistoryRevision: UInt64? = nil, draftRevision: UInt64? = nil,
                      context: ModelContext) throws {
         guard !row.isDeleted, row.modelContext === context else {
             throw HanlinAgentProfileError.invalid("The agent is no longer available.")
@@ -40,10 +41,21 @@ enum HanlinAgentEditorPersistence {
         do {
             var candidate = profile
             if let base {
-                candidate.model = .init(provider: base.company ?? "", modelID: base.name ?? "")
+                candidate.model = .init(provider: base.company ?? "", modelID: restoreBaseModelName(from: base.name ?? ""))
             }
             try validateKnownCapabilities(candidate, context: context)
-            try row.setAgentProfile(candidate)
+            guard (draftHistoryRevision == nil) == (draftRevision == nil) else {
+                throw HanlinAgentProfileError.revisionConflict
+            }
+            if let draftHistoryRevision, let draftRevision {
+                let history = try row.agentVersionHistory()
+                guard history.revision == draftHistoryRevision, history.draft?.revision == draftRevision,
+                      history.draft?.profile == candidate else { throw HanlinAgentProfileError.revisionConflict }
+                try row.commitAgentProfileDraft(expectedHistoryRevision: draftHistoryRevision,
+                    expectedDraftRevision: draftRevision)
+            } else {
+                try row.setAgentProfile(candidate)
+            }
             if let base { applyCapabilities(from: base, to: row) }
             if case .replace = cacheMutation { row.promptCachePolicyJSON = cachePolicyJSON }
             if let copyBase {
@@ -56,6 +68,85 @@ enum HanlinAgentEditorPersistence {
             try context.save()
         } catch {
             if let copy { context.delete(copy) }
+            previous.restore(row)
+            throw error
+        }
+    }
+
+    /// Stage incomplete editor values in the original history column. The live
+    /// profile stays unchanged until Save consumes this exact original draft.
+    static func stageDraft(_ profile: HanlinAgentProfile, row: AllModels,
+                           expectedHistoryRevision: UInt64, expectedDraftRevision: UInt64?,
+                           context: ModelContext) throws -> HanlinAgentProfileHistory {
+        guard !row.isDeleted, row.modelContext === context, row.id == profile.id else {
+            throw HanlinHostError.staleContext
+        }
+        let previous = Snapshot(row)
+        do {
+            try row.updateAgentVersionHistory(expectedRevision: expectedHistoryRevision) { history, current in
+                if let draft = history.draft {
+                    guard draft.revision == expectedDraftRevision,
+                          profile.revision == draft.baseProfileRevision, draft.revision < UInt64.max else {
+                        throw HanlinAgentProfileError.revisionConflict
+                    }
+                    history.draft = .init(id: draft.id, revision: draft.revision + 1,
+                        baseProfileRevision: draft.baseProfileRevision, profile: profile, source: draft.source)
+                } else {
+                    guard expectedDraftRevision == nil, profile.revision == current.revision else {
+                        throw HanlinAgentProfileError.revisionConflict
+                    }
+                    history.draft = .init(baseProfileRevision: current.revision, profile: profile)
+                }
+            }
+            let history = try row.agentVersionHistory()
+            try context.save()
+            return history
+        } catch {
+            previous.restore(row)
+            throw error
+        }
+    }
+
+    /// A reviewed action may advance its observed history only through this
+    /// editor's successful draft save. Foreign revisions must be reviewed again.
+    static func prepareVersionChange(profile: HanlinAgentProfile, lastPersistedProfile: HanlinAgentProfile?,
+                                     row: AllModels, selection: HanlinAgentEditorHistorySelection,
+                                     editorHistoryRevision: UInt64?, editorDraftRevision: UInt64?,
+                                     context: ModelContext) throws -> HanlinAgentProfileHistory {
+        guard !row.isDeleted, row.modelContext === context, row.id == profile.id,
+              row.id == selection.profileID else { throw HanlinHostError.staleContext }
+        guard editorHistoryRevision == selection.historyRevision,
+              editorDraftRevision == selection.draftRevision,
+              try row.agentProfileSnapshot()?.revision == selection.profileRevision else {
+            throw HanlinAgentProfileError.revisionConflict
+        }
+        let history = try row.agentVersionHistory()
+        guard history.revision == selection.historyRevision,
+              history.draft?.id == selection.draftID,
+              history.draft?.revision == selection.draftRevision else {
+            throw HanlinAgentProfileError.revisionConflict
+        }
+        if profile != lastPersistedProfile {
+            return try stageDraft(profile, row: row,
+                expectedHistoryRevision: selection.historyRevision,
+                expectedDraftRevision: selection.draftRevision, context: context)
+        }
+        return history
+    }
+
+    static func discardDraft(row: AllModels, expectedHistoryRevision: UInt64,
+                             expectedDraftRevision: UInt64, context: ModelContext) throws -> HanlinAgentProfileHistory {
+        guard !row.isDeleted, row.modelContext === context else { throw HanlinHostError.staleContext }
+        let previous = Snapshot(row)
+        do {
+            try row.updateAgentVersionHistory(expectedRevision: expectedHistoryRevision) { history, _ in
+                guard history.draft?.revision == expectedDraftRevision else { throw HanlinAgentProfileError.revisionConflict }
+                history.draft = nil
+            }
+            let history = try row.agentVersionHistory()
+            try context.save()
+            return history
+        } catch {
             previous.restore(row)
             throw error
         }
@@ -89,31 +180,17 @@ enum HanlinAgentEditorPersistence {
     }
 
     private struct Snapshot {
-        let profile: String?, history: String?, name: String?, company: String?, displayName: String?
-        let icon: String?, summary: String?, instructions: String?, knowledge: String?, cache: String?
-        let price: Int16
-        let search: Bool, text: Bool, multimodal: Bool, reasoning: Bool, reasoningChange: Bool
-        let image: Bool, voice: Bool, tools: Bool
+        let profile: AllModels.AgentProfileStorageSnapshot
+        let cache: String?
 
         init(_ row: AllModels) {
-            profile = row.agentProfileJSON; history = row.agentProfileHistoryJSON
-            name = row.name; company = row.company; displayName = row.displayName
-            icon = row.icon; summary = row.briefDescription; instructions = row.characterDesign
-            knowledge = row.relatedKnowledge; cache = row.promptCachePolicyJSON
-            price = row.price; search = row.supportsSearch; text = row.supportsTextGen
-            multimodal = row.supportsMultimodal; reasoning = row.supportsReasoning
-            reasoningChange = row.supportReasoningChange; image = row.supportsImageGen
-            voice = row.supportsVoiceGen; tools = row.supportsToolUse
+            profile = .init(row)
+            cache = row.promptCachePolicyJSON
         }
+
         func restore(_ row: AllModels) {
-            row.agentProfileJSON = profile; row.agentProfileHistoryJSON = history
-            row.name = name; row.company = company; row.displayName = displayName
-            row.icon = icon; row.briefDescription = summary; row.characterDesign = instructions
-            row.relatedKnowledge = knowledge; row.promptCachePolicyJSON = cache
-            row.price = price; row.supportsSearch = search; row.supportsTextGen = text
-            row.supportsMultimodal = multimodal; row.supportsReasoning = reasoning
-            row.supportReasoningChange = reasoningChange; row.supportsImageGen = image
-            row.supportsVoiceGen = voice; row.supportsToolUse = tools
+            profile.restore(row)
+            row.promptCachePolicyJSON = cache
         }
     }
 }

@@ -19,6 +19,13 @@ public final class HanlinRichDocumentController {
         init(_ session: HanlinRichDocumentSession) { self.session = session }
     }
     @ObservationIgnored private var sessions: [UUID: Entry] = [:]
+    #if canImport(UIKit)
+    private final class InputHostEntry {
+        weak var view: UIView?
+        init(_ view: UIView) { self.view = view }
+    }
+    @ObservationIgnored private var inputHosts: [ObjectIdentifier: InputHostEntry] = [:]
+    #endif
     private var replacementRevision: UInt64 = 0
     private var detachedDocumentErrors: [PresentationMessageIdentity: String] = [:]
     package let inputScope = OpenUICommitScope()
@@ -51,7 +58,7 @@ public final class HanlinRichDocumentController {
         // Commit marked text before taking the input frontier. These are the
         // platform's existing responder operations, not an input implementation.
         #if canImport(UIKit)
-        UIApplication.shared.sendAction(#selector(UIResponder.resignFirstResponder), to: nil, from: nil, for: nil)
+        finishInputOnMountedHosts()
         #else
         NSApp?.keyWindow?.makeFirstResponder(nil)
         #endif
@@ -91,6 +98,51 @@ public final class HanlinRichDocumentController {
             session.receive(document, replacing: true)
         }
     }
+
+    #if canImport(UIKit)
+    // The original rendered surfaces register their own native mount. Keeping
+    // only weak views neither retains a closed host nor reaches another scene.
+    func registerInputHost(_ view: UIView) {
+        inputHosts[ObjectIdentifier(view)] = InputHostEntry(view)
+    }
+
+    func unregisterInputHost(_ view: UIView) {
+        let identity = ObjectIdentifier(view)
+        guard inputHosts[identity]?.view === view else { return }
+        inputHosts.removeValue(forKey: identity)
+    }
+
+    private func finishInputOnMountedHosts() {
+        inputHosts = inputHosts.filter { $0.value.view != nil }
+        var windows: [ObjectIdentifier: UIWindow] = [:]
+        for host in inputHosts.values {
+            if let window = host.view?.window { windows[ObjectIdentifier(window)] = window }
+        }
+        // Commit the active native composition before ending editing. UIKit
+        // can resign a responder while retaining its marked text range.
+        func firstResponder(in view: UIView) -> UIView? {
+            if view.isFirstResponder { return view }
+            for child in view.subviews {
+                if let responder = firstResponder(in: child) { return responder }
+            }
+            return nil
+        }
+        for window in windows.values {
+            // An earlier window's input callback may have detached this mount.
+            guard inputHosts.values.contains(where: { $0.view?.window === window }) else { continue }
+            if let responder = firstResponder(in: window),
+               responder.window === window,
+               let input = responder as? any UITextInput,
+               input.markedTextRange != nil {
+                input.unmarkText()
+            }
+            // Native input callbacks can detach a mount synchronously. Keep
+            // responder authority tied to an original host still in this window.
+            guard inputHosts.values.contains(where: { $0.view?.window === window }) else { continue }
+            window.endEditing(false)
+        }
+    }
+    #endif
 
     func attach(_ session: HanlinRichDocumentSession) {
         if sessions[session.id]?.session === session { return }

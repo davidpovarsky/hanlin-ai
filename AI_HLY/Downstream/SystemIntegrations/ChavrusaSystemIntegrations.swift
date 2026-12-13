@@ -85,6 +85,12 @@ public struct ScheduleChavrusaAlarmIntent: AppIntent {
 public struct ChavrusaChatShortcuts: AppShortcutsProvider {
     public static var appShortcuts: [AppShortcut] {
         AppShortcut(
+            intent: AskHanlinIntent(),
+            phrases: ["Ask \(.applicationName)"],
+            shortTitle: LocalizedStringResource("Ask Hanlin", table: "HanlinAppIntents"),
+            systemImageName: "sparkles"
+        )
+        AppShortcut(
             intent: ScheduleChavrusaAlarmIntent(),
             phrases: ["Schedule an alarm in \(.applicationName)"],
             shortTitle: LocalizedStringResource("Schedule Alarm", table: "HanlinAppIntents"),

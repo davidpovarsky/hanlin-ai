@@ -181,7 +181,7 @@ public struct HanlinLauncherTransition {
 }
 
 @MainActor
-private struct HanlinPresentationModifier<Chat: View>: ViewModifier {
+private struct HanlinPresentationModifier<Chat: View, Header: View>: ViewModifier {
     // Read the environment of the host owning both presentations, not the
     // potentially compact content inside an already presented panel.
     @Environment(\.horizontalSizeClass) private var horizontalSizeClass
@@ -192,6 +192,7 @@ private struct HanlinPresentationModifier<Chat: View>: ViewModifier {
     let labels: HanlinLauncherLabels
     let transition: HanlinLauncherTransition?
     let chat: (HanlinChatPresentationMode) -> Chat
+    let header: (HanlinChatPresentationMode) -> Header
 
     func body(content: Content) -> some View {
         content
@@ -240,8 +241,11 @@ private struct HanlinPresentationModifier<Chat: View>: ViewModifier {
                 get: { controller.detent }, set: { controller.detent = $0 }))
             .presentationDragIndicator(.visible)
             .presentationContentInteraction(.scrolls)
-            .presentationBackgroundInteraction(config.backgroundInteraction)
-            .presentationPlacement(config.placement.systemValue)
+            // Compact sheets are modal: background interaction and an explicit
+            // leading placement can overlap the host's navigation controls,
+            // especially in RTL when the keyboard expands the sheet.
+            .presentationBackgroundInteraction(hostAllowsInspector ? config.backgroundInteraction : .disabled)
+            .presentationPlacement(hostAllowsInspector ? config.placement.systemValue : .automatic)
         let decorated = base.modifier(HanlinSheetSurface(appearance: config.sheetAppearance))
         if let transition {
             decorated.navigationTransition(.zoom(sourceID: transition.sourceID, in: transition.namespace))
@@ -250,41 +254,63 @@ private struct HanlinPresentationModifier<Chat: View>: ViewModifier {
         }
     }
 
+    @ViewBuilder
     private func panel(_ mode: HanlinChatPresentationMode) -> some View {
-        VStack(spacing: 0) {
-            HStack(spacing: 10) {
-                Label(labels.title, systemImage: "sparkles")
-                    .font(.headline)
-                    .lineLimit(1)
-                Spacer(minLength: 0)
-                if hostAllowsInspector,
-                   let alternative = controller.state.effectivePolicy.alternative(to: mode) {
-                    Button {
-                        controller.switchTo(alternative)
-                    } label: {
-                        Image(systemName: alternative == .inspector
-                              ? "sidebar.right" : "rectangle.bottomthird.inset.filled")
-                            .frame(minWidth: 28, minHeight: 28)
+        if controller.state.shouldMountContent(for: mode) {
+            VStack(spacing: 0) {
+                HStack(spacing: 10) {
+                    header(mode)
+                    Spacer(minLength: 0)
+                    if hostAllowsInspector,
+                       let alternative = controller.state.effectivePolicy.alternative(to: mode) {
+                        Button {
+                            controller.switchTo(alternative)
+                        } label: {
+                            Image(systemName: alternative == .inspector
+                                  ? "sidebar.right" : "rectangle.bottomthird.inset.filled")
+                                .frame(minWidth: 28, minHeight: 28)
+                        }
+                        .buttonStyle(.glass)
+                        .accessibilityLabel(alternative == .inspector ? labels.inspector : labels.sheet)
+                        .accessibilityIdentifier("hanlin-presentation-switch")
                     }
-                    .buttonStyle(.glass)
-                    .accessibilityLabel(alternative == .inspector ? labels.inspector : labels.sheet)
-                    .accessibilityIdentifier("hanlin-presentation-switch")
+                    HanlinPanelCloseButton(controller: controller, mode: mode,
+                                           compact: !hostAllowsInspector, label: labels.close)
                 }
-                Button(action: controller.dismiss) {
-                    Image(systemName: "xmark")
-                        .frame(minWidth: 28, minHeight: 28)
-                }
-                .buttonStyle(.glass)
-                .accessibilityLabel(labels.close)
-                .accessibilityIdentifier("hanlin-presentation-close")
+                .padding(.horizontal, 16)
+                .padding(.vertical, 8)
+                chat(mode)
+                    .frame(maxWidth: .infinity, maxHeight: .infinity)
             }
-            .padding(.horizontal, 16)
-            .padding(.vertical, 8)
-            chat(mode)
-                .frame(maxWidth: .infinity, maxHeight: .infinity)
+            .frame(maxWidth: .infinity, maxHeight: .infinity)
+            // A structural identifier must not replace the controls' own AX IDs.
+            .accessibilityElement(children: .contain)
+            .accessibilityIdentifier(mode == .sheet ? "hanlin-native-sheet" : "hanlin-native-inspector")
         }
-        .frame(maxWidth: .infinity, maxHeight: .infinity)
-        .accessibilityIdentifier(mode == .sheet ? "hanlin-native-sheet" : "hanlin-native-inspector")
+    }
+}
+
+/// Resolve native dismissal inside the presented environment, rather than the
+/// presenting host. The controller still owns the handoff state and onDismiss.
+@MainActor
+private struct HanlinPanelCloseButton: View {
+    @Environment(\.dismiss) private var nativeDismiss
+    let controller: HanlinChatPresentationController
+    let mode: HanlinChatPresentationMode
+    let compact: Bool
+    let label: String
+
+    var body: some View {
+        Button {
+            controller.dismiss()
+            if compact && mode == .sheet { nativeDismiss() }
+        } label: {
+            Image(systemName: "xmark")
+                .frame(minWidth: 28, minHeight: 28)
+        }
+        .buttonStyle(.glass)
+        .accessibilityLabel(label)
+        .accessibilityIdentifier("hanlin-presentation-close")
     }
 }
 
@@ -320,7 +346,23 @@ public extension View {
         @ViewBuilder chat: @escaping (HanlinChatPresentationMode) -> Chat
     ) -> some View {
         modifier(HanlinPresentationModifier(controller: controller, labels: labels,
-                                            transition: transition, chat: chat))
+                                            transition: transition, chat: chat, header: { _ in
+            Label(labels.title, systemImage: "sparkles").font(.headline).lineLimit(1)
+        }))
+    }
+
+    /// Hosts may provide the exact same principal activity component in the
+    /// native Sheet and Inspector, without changing their close/switch controls.
+    @MainActor
+    func hanlinChatPresentation<Chat: View, Header: View>(
+        controller: HanlinChatPresentationController,
+        labels: HanlinLauncherLabels = .init(),
+        transition: HanlinLauncherTransition? = nil,
+        @ViewBuilder header: @escaping (HanlinChatPresentationMode) -> Header,
+        @ViewBuilder chat: @escaping (HanlinChatPresentationMode) -> Chat
+    ) -> some View {
+        modifier(HanlinPresentationModifier(controller: controller, labels: labels,
+                                            transition: transition, chat: chat, header: header))
     }
 }
 #endif

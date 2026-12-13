@@ -1,0 +1,217 @@
+{"managed_build": {"workspace": "/Users/m1/builds/hanlin-integration-unit-host-7d404929/source", "workspace_lock_key": "17b2758f1fa033b0e95cc583.workspace.lock", "project": "hanlin-ai", "profile": "ios27-debug-p0-native-7d404929", "job_key": "90b41f2454038356325f696d", "package_key": "2e21e6418ad6a40d0f02fba1", "derived": "/Users/m1/caches/managed/derived/90b41f2454038356325f696d", "sources": "/Users/m1/caches/managed/sources/90b41f2454038356325f696d", "packages": "/Users/m1/caches/managed/packages/2e21e6418ad6a40d0f02fba1"}, "available_bytes": 12591661056}
+Command line invocation:
+    /Applications/Xcode_27.2.app/Contents/Developer/usr/bin/xcodebuild test-without-building -xctestrun /Users/m1/caches/managed/derived/90b41f2454038356325f696d/Build/Products/AI_HLY_iphonesimulator27.2-arm64.xctestrun -destination "platform=iOS Simulator,id=97D94A4E-9903-4F21-8DA6-E3EEB4591E59" -resultBundlePath /Users/m1/builds/hanlin-integration-unit-host-7d404929/acceptance-product-gaps-retry3-c806e88d/test-product-gaps-retry3/AppP0Schemas.xcresult -parallel-testing-enabled NO -test-timeouts-enabled YES -maximum-test-execution-time-allowance 300 "-only-testing:AI_HLYTests/HanlinRichDocumentMountedInputTests/originalDocumentCommitEndsMarkedNativeInputBeforeItsSnapshot()" "-only-testing:AI_HLYTests/HanlinRichDocumentMountedInputTests/originalEmptyEditorRegistersItsOwnNativeHost()" "-only-testing:AI_HLYTests/HanlinAppAgentSessionOwnerTests/failedChildDrainKeepsApparentlyEmptyPreparationRowAndRemainsObservable()" -derivedDataPath /Users/m1/caches/managed/derived/90b41f2454038356325f696d -clonedSourcePackagesDirPath /Users/m1/caches/managed/sources/90b41f2454038356325f696d -packageCachePath /Users/m1/caches/managed/packages/2e21e6418ad6a40d0f02fba1
+
+Writing result bundle at path:
+	/Users/m1/builds/hanlin-integration-unit-host-7d404929/acceptance-product-gaps-retry3-c806e88d/test-product-gaps-retry3/AppP0Schemas.xcresult
+
+2026-12-06 21:20:32.334758+0100 AI_Hanlin[5053:23359556] [error] CoreData: warning: CDCS state transition: Disabled → Initializing (index spotlight_com.itorah.chavrusachat_37656B40-F142-4924-9F0E-2FCA003F5C6F)
+CoreData: warning: CDCS state transition: Disabled → Initializing (index spotlight_com.itorah.chavrusachat_37656B40-F142-4924-9F0E-2FCA003F5C6F)
+2026-12-06 21:20:32.347016+0100 AI_Hanlin[5053:23359572] [error] CoreData: warning: CDCS OS-driven reindex (all items) requested for index spotlight_com.itorah.chavrusachat_37656B40-F142-4924-9F0E-2FCA003F5C6F
+CoreData: warning: CDCS OS-driven reindex (all items) requested for index spotlight_com.itorah.chavrusachat_37656B40-F142-4924-9F0E-2FCA003F5C6F
+2026-12-06 21:20:34.893544+0100 AI_Hanlin[5053:23358969] HANLIN_EXPO_APP_DEFINES_LOADED
+2026-12-06 21:20:35.168478+0100 AI_Hanlin[5053:23358969] [error] Cycle detected through attribute: 105080
+2026-12-06 21:20:35.223357+0100 AI_Hanlin[5053:23358969] [error] Cycle detected through attribute: 49272
+2026-12-06 21:20:35.783084+0100 AI_Hanlin[5053:23358969] [availability] Failed to get or decode unavailable reasons
+2026-12-06 21:20:35.785996+0100 AI_Hanlin[5053:23358969] [availability] Failed to get or decode unavailable reasons
+2026-12-06 21:20:35.788161+0100 AI_Hanlin[5053:23358969] [availability] Failed to get or decode unavailable reasons
+[HANLIN_ROOT_CONTENT_IDENTITY] bound-existing-container probe=Optional((0.0, 0.0, 402.0, 874.0)) host=Optional((0.0, 0.0, 402.0, 874.0))
+2026-12-06 21:20:36.051597+0100 AI_Hanlin[5053:23358969] [XPCErrors] non-launching port is incompatible with service identifier "com.apple.PointerUI.pointeruid.default-service"
+新增系统模型：google/gemini-3-flash-preview_repeat_cherryin
+新增系统模型：qwen-flash
+新增系统模型：qwen-plus
+新增系统模型：qwen3-max
+新增系统模型：qwen-omni-flash
+新增系统模型：qwen3-vl-plus
+新增系统模型：qwen3-vl-flash
+新增系统模型：wanx2.1-t2i-turbo
+新增系统模型：wanx2.1-t2i-plus
+新增系统模型：qwen-image-plus
+新增系统模型：glm-4.7-flash
+新增系统模型：glm-4.6v-flash
+新增系统模型：glm-4.5-air
+新增系统模型：glm-4.5
+新增系统模型：glm-4.7
+新增系统模型：doubao-seed-1-8-251228
+新增系统模型：doubao-seed-1-6-lite-251015
+新增系统模型：doubao-seed-1-6-flash-250828
+新增系统模型：deepseek-chat
+新增系统模型：deepseek-reasoner
+新增系统模型：ernie-speed-128k
+新增系统模型：ernie-4.5-turbo-128k
+新增系统模型：ernie-4.5-turbo-vl-32k
+新增系统模型：ernie-x1-turbo-32k
+新增系统模型：hunyuan-lite
+新增系统模型：hunyuan-turbos-latest
+新增系统模型：hunyuan-t1-latest
+新增系统模型：hunyuan-vision
+新增系统模型：hunyuan-turbo-vision
+新增系统模型：yi-lightning
+新增系统模型：yi-vision-v2
+新增系统模型：kimi-k2-0905-preview
+新增系统模型：step-2-mini
+新增系统模型：step-3
+新增系统模型：lite
+新增系统模型：MiniMax-M2
+新增系统模型：Qwen/Qwen3-30B-A3B-Instruct-2507_repeat_sc
+新增系统模型：Qwen/Qwen3-8B_repeat_sc
+新增系统模型：Kwai-Kolors/Kolors_repeat_sc
+新增系统模型：Qwen/Qwen3-30B-A3B-Instruct-2507_repeat_ms
+新增系统模型：Qwen/Qwen3-30B-A3B-Thinking-2507_repeat_ms
+新增系统模型：GLM-4.7
+新增系统模型：kimi-k2-instruct
+新增系统模型：gpt-5.2
+新增系统模型：gpt-5-mini
+新增系统模型：gpt-5-nano
+新增系统模型：dall-e-3
+新增系统模型：gpt-image-1
+新增系统模型：gemini-3-flash-preview
+新增系统模型：gemini-3-pro-preview
+新增系统模型：claude-haiku-4-5
+新增系统模型：claude-sonnet-4-5
+新增系统模型：claude-opus-4-5
+新增系统模型：grok-4
+新增系统模型：grok-4-fast-non-reasoning
+新增系统模型：grok-4-fast-reasoning
+新增系统模型：grok-2-image
+新增系统模型：sonar
+新增系统模型：sonar-pro
+新增系统模型：anthropic/claude-opus-4.5_repeat_openrouter
+新增系统模型：google/gemini-3-pro-preview_repeat_openrouter
+新增系统模型：openai/gpt-5.2_repeat_openrouter
+新增系统模型：gpt-4o_repeat_n1n
+新增系统模型：claude-3-5-sonnet-20240620_repeat_n1n
+新增系统模型：gemini-1.5-pro-latest_repeat_n1n
+新增系统模型：mimo-v2-flash
+新增系统模型：LongCat-Flash-Chat
+新增系统模型：gemini-3-pro-preview_repeat_ai302
+新增系统模型：gemini-3-flash-preview_repeat_aihubmix
+新增系统模型：gemini-3-pro_repeat_poe
+新增系统模型：qwen3-max_repeat_iflow
+模型数据同步完成
+API 密钥同步完成
+新增 SearchKey：AUTOMATIC_SEARCH_KEY
+新增 SearchKey：ZHIPUAI_SEARCH_KEY
+新增 SearchKey：BOCHAAI_SEARCH_KEY
+新增 SearchKey：LANGSEARCH_SEARCH_KEY
+新增 SearchKey：EXA_KEY
+新增 SearchKey：TAVILY_KEY
+新增 SearchKey：BRAVE_KEY
+新增 SearchKey：PERPLEXITY_KEY
+SearchKeys 同步完成
+新增 ToolKey: APPLE_MAP_KEY
+新增 ToolKey: AMAP_MAP_KEY
+新增 ToolKey: GOOGLE_MAP_KEY
+新增 ToolKey: QWEATHER_KEY
+新增 ToolKey: OPENWEATHER_KEY
+ToolKeys 同步完成
+新增默认 UserInfo
+UserInfo 同步完成
+PromptRepo 已插入预置数据
+孤立的 ChatMessages 清理完成
+孤立的 KnowledgeChunk 清理完成
+孤立数据清理保存成功
+2026-12-06 21:20:36.225569+0100 AI_Hanlin[5053:23358969] [API] cannot add handler to 0 from 0 - dropping
+2026-12-06 21:20:36.225738+0100 AI_Hanlin[5053:23358969] [API] cannot add handler to 0 from 0 - dropping
+2026-12-06 21:20:36.233607+0100 AI_Hanlin[5053:23358969] [API] cannot add handler to 0 from 0 - dropping
+2026-12-06 21:20:36.233697+0100 AI_Hanlin[5053:23358969] [API] cannot add handler to 0 from 0 - dropping
+2026-12-06 21:20:36.451597+0100 AI_Hanlin[5053:23358969] [Invalid Configuration] Update NavigationRequestObserver tried to update multiple times per frame.
+2026-12-06 21:20:36.451797+0100 AI_Hanlin[5053:23358969] [Invalid Configuration] Update NavigationAuthority bound path tried to update multiple times per frame.
+Test Suite 'Selected tests' started at 2026-12-06 21:20:38.883.
+Test Suite 'AI_HLYTests.xctest' started at 2026-12-06 21:20:38.883.
+Test Suite 'AI_HLYTests.xctest' passed at 2026-12-06 21:20:38.883.
+	 Executed 0 tests, with 0 failures (0 unexpected) in 0.000 (0.000) seconds
+Test Suite 'Selected tests' passed at 2026-12-06 21:20:38.884.
+	 Executed 0 tests, with 0 failures (0 unexpected) in 0.000 (0.001) seconds
+◇ Test run started.
+↳ Testing Library Version: 2403
+↳ Target Platform: arm64-apple-ios17.0-simulator
+◇ Suite HanlinAppAgentSessionOwnerTests started.
+◇ Test failedChildDrainKeepsApparentlyEmptyPreparationRowAndRemainsObservable() started.
+2026-12-06 21:20:38.935110+0100 AI_Hanlin[5053:23359569] [error] CoreData: warning: CDCS state transition: Disabled → Initializing (index spotlight_com.itorah.chavrusachat_55E4262D-3C22-45E0-A74D-BE8FB11D0615)
+CoreData: warning: CDCS state transition: Disabled → Initializing (index spotlight_com.itorah.chavrusachat_55E4262D-3C22-45E0-A74D-BE8FB11D0615)
+2026-12-06 21:20:39.050692+0100 AI_Hanlin[5053:23358969] [error] CoreData: warning: CDCS state transition: Initializing → FatalError (index spotlight_com.itorah.chavrusachat_55E4262D-3C22-45E0-A74D-BE8FB11D0615)
+CoreData: warning: CDCS state transition: Initializing → FatalError (index spotlight_com.itorah.chavrusachat_55E4262D-3C22-45E0-A74D-BE8FB11D0615)
+✔ Test failedChildDrainKeepsApparentlyEmptyPreparationRowAndRemainsObservable() passed after 0.120 seconds.
+✔ Suite HanlinAppAgentSessionOwnerTests passed after 0.122 seconds.
+◇ Suite HanlinRichDocumentMountedInputTests started.
+◇ Test originalDocumentCommitEndsMarkedNativeInputBeforeItsSnapshot() started.
+2026-12-06 21:20:39.704596+0100 AI_Hanlin[5053:23358969] [ResourceLoadStatistics] Failed to request storage access quirks from WebPrivacy.
+2026-12-06 21:20:39.704708+0100 AI_Hanlin[5053:23358969] [ResourceLoadStatistics] Failed to request known fingerprinting scripts from WebPrivacy: Error Domain=WebPrivacyErrorDomain Code=1001 "List data not found" UserInfo={NSLocalizedDescription=List data not found}
+2026-12-06 21:20:39.704780+0100 AI_Hanlin[5053:23358969] [ResourceLoadStatistics] Failed to request known fingerprinting scripts from WebPrivacy for consistent privacy quirks: Error Domain=WebPrivacyErrorDomain Code=1001 "List data not found" UserInfo={NSLocalizedDescription=List data not found}
+2026-12-06 21:20:39.704883+0100 AI_Hanlin[5053:23358969] [ResourceLoadStatistics] Failed to request storage access user agent string quirks from WebPrivacy.
+2026-12-06 21:20:39.733838+0100 AI_Hanlin[5053:23358969] [API] cannot add handler to 0 from 0 - dropping
+2026-12-06 21:20:40.623783+0100 AI_Hanlin[5053:23358969] [cfprefsd] WebContent[5411] Couldn't open /var/run/com.apple.security.cryptexd/mnt/com.apple.iPhoneOS.SimulatorRuntime-v24.1.434.0.y0GPIY/Library/Developer/CoreSimulator/Profiles/Runtimes/iOS 27.0.simruntime/Contents/Resources/RuntimeRoot/System/Library/ExtensionKit/Extensions/WebContentExtension.appex/Library/Managed Preferences/mobile/com.apple.Accessibility.plist due to No such file or directory
+2026-12-06 21:20:40.623922+0100 AI_Hanlin[5053:23358969] [cfprefsd] WebContent[5411] Couldn't open /var/run/com.apple.security.cryptexd/mnt/com.apple.iPhoneOS.SimulatorRuntime-v24.1.434.0.y0GPIY/Library/Developer/CoreSimulator/Profiles/Runtimes/iOS 27.0.simruntime/Contents/Resources/RuntimeRoot/System/Library/ExtensionKit/Extensions/WebContentExtension.appex/Library/Managed Preferences/com.apple.Accessibility.plist due to No such file or directory
+2026-12-06 21:20:40.624339+0100 AI_Hanlin[5053:23358969] [cfprefsd] WebContent[5411] Couldn't open /var/run/com.apple.security.cryptexd/mnt/com.apple.iPhoneOS.SimulatorRuntime-v24.1.434.0.y0GPIY/Library/Developer/CoreSimulator/Profiles/Runtimes/iOS 27.0.simruntime/Contents/Resources/RuntimeRoot/System/Library/ExtensionKit/Extensions/WebContentExtension.appex/Library/Managed Preferences/mobile/.GlobalPreferences.plist due to No such file or directory
+2026-12-06 21:20:40.624655+0100 AI_Hanlin[5053:23358969] [cfprefsd] WebContent[5411] Couldn't open /Users/m1/Library/Developer/CoreSimulator/Devices/97D94A4E-9903-4F21-8DA6-E3EEB4591E59/data/Library/Preferences/ByHost/com.apple.Accessibility..plist due to No such file or directory
+2026-12-06 21:20:40.624744+0100 AI_Hanlin[5053:23358969] [cfprefsd] WebContent[5411] Couldn't open /Users/m1/Library/Developer/CoreSimulator/Devices/97D94A4E-9903-4F21-8DA6-E3EEB4591E59/data/Library/Preferences/ByHost/.GlobalPreferences..plist due to No such file or directory
+2026-12-06 21:20:40.625670+0100 AI_Hanlin[5053:23358969] [cfprefsd] WebContent[5411] Couldn't open /var/run/com.apple.security.cryptexd/mnt/com.apple.iPhoneOS.SimulatorRuntime-v24.1.434.0.y0GPIY/Library/Developer/CoreSimulator/Profiles/Runtimes/iOS 27.0.simruntime/Contents/Resources/RuntimeRoot/System/Library/ExtensionKit/Extensions/WebContentExtension.appex/Library/Managed Preferences/mobile/com.apple.WebKit.WebContent.plist due to No such file or directory
+2026-12-06 21:20:40.625820+0100 AI_Hanlin[5053:23358969] [cfprefsd] WebContent[5411] Couldn't open /var/run/com.apple.security.cryptexd/mnt/com.apple.iPhoneOS.SimulatorRuntime-v24.1.434.0.y0GPIY/Library/Developer/CoreSimulator/Profiles/Runtimes/iOS 27.0.simruntime/Contents/Resources/RuntimeRoot/System/Library/ExtensionKit/Extensions/WebContentExtension.appex/Library/Managed Preferences/com.apple.WebKit.WebContent.plist due to No such file or directory
+2026-12-06 21:20:40.625927+0100 AI_Hanlin[5053:23358969] [cfprefsd] WebContent[5411] Couldn't open /Users/m1/Library/Developer/CoreSimulator/Devices/97D94A4E-9903-4F21-8DA6-E3EEB4591E59/data/Library/Preferences/com.apple.WebKit.WebContent.plist due to No such file or directory
+2026-12-06 21:20:40.626046+0100 AI_Hanlin[5053:23358969] [cfprefsd] WebContent[5411] Couldn't open /Users/m1/Library/Developer/CoreSimulator/Devices/97D94A4E-9903-4F21-8DA6-E3EEB4591E59/data/Library/Preferences/com.apple.WebKit.WebContent.plist due to No such file or directory
+2026-12-06 21:20:40.626169+0100 AI_Hanlin[5053:23358969] [cfprefsd] WebContent[5411] Couldn't open /Users/m1/Library/Developer/CoreSimulator/Devices/97D94A4E-9903-4F21-8DA6-E3EEB4591E59/data/Library/Preferences/ByHost/com.apple.WebKit.WebContent..plist due to No such file or directory
+2026-12-06 21:20:41.082908+0100 AI_Hanlin[5053:23359574] [User Defaults] Could not resolve UID for user "mobile".
+2026-12-06 21:20:41.104426+0100 AI_Hanlin[5053:23358969] [ResourceLoadStatistics] Failed to request query parameters from WebPrivacy.
+2026-12-06 21:20:41.251550+0100 AI_Hanlin[5053:23362410] [ResourceLoadStatistics] WebContent[5411] Unable to filter tracking query parameters (missing data)
+2026-12-06 21:20:41.251587+0100 AI_Hanlin[5053:23358969] [ResourceLoadStatistics] Failed to request restricted opener domains from WebPrivacy
+2026-12-06 21:20:41.281955+0100 AI_Hanlin[5053:23362410] [ResourceLoadStatistics] WebContent[5411] Unable to hide query parameters from script (missing data)
+2026-12-06 21:20:41.293170+0100 AI_Hanlin[5053:23358969] [ResourceLoadStatistics] Failed to request allowed query parameters from WebPrivacy.
+2026-12-06 21:20:42.187404+0100 AI_Hanlin[5053:23358969] [UIKBRenderingLog] isKeyboardMinorEdgeWidth may only be set for UIKBDynamicRenderFactory, changes not saved
+2026-12-06 21:20:42.187488+0100 AI_Hanlin[5053:23358969] [UIKBRenderingLog] keyboardVerticalSizeClass may only be set for UIKBDynamicRenderFactory, changes not saved
+2026-12-06 21:20:42.187533+0100 AI_Hanlin[5053:23358969] [UIKBRenderingLog] keyboardHorizontalSizeClass may only be set for UIKBDynamicRenderFactory, changes not saved
+2026-12-06 21:20:42.187572+0100 AI_Hanlin[5053:23358969] [UIKBRenderingLog] currentHandBias may only be set for UIKBDynamicRenderFactory, changes not saved
+2026-12-06 21:20:42.187611+0100 AI_Hanlin[5053:23358969] [UIKBRenderingLog] currentHeight may only be set for UIKBDynamicRenderFactory, changes not saved
+2026-12-06 21:20:42.187678+0100 AI_Hanlin[5053:23358969] [UIKBRenderingLog] isKeyboardMinorEdgeWidth may only be set for UIKBDynamicRenderFactory, changes not saved
+2026-12-06 21:20:42.187709+0100 AI_Hanlin[5053:23358969] [UIKBRenderingLog] keyboardVerticalSizeClass may only be set for UIKBDynamicRenderFactory, changes not saved
+2026-12-06 21:20:42.187744+0100 AI_Hanlin[5053:23358969] [UIKBRenderingLog] keyboardHorizontalSizeClass may only be set for UIKBDynamicRenderFactory, changes not saved
+2026-12-06 21:20:42.187777+0100 AI_Hanlin[5053:23358969] [UIKBRenderingLog] currentHandBias may only be set for UIKBDynamicRenderFactory, changes not saved
+2026-12-06 21:20:42.187805+0100 AI_Hanlin[5053:23358969] [UIKBRenderingLog] currentHeight may only be set for UIKBDynamicRenderFactory, changes not saved
+2026-12-06 21:20:42.190377+0100 AI_Hanlin[5053:23358969] [UIKBRenderingLog] isKeyboardMinorEdgeWidth may only be set for UIKBDynamicRenderFactory, changes not saved
+2026-12-06 21:20:42.190436+0100 AI_Hanlin[5053:23358969] [UIKBRenderingLog] keyboardVerticalSizeClass may only be set for UIKBDynamicRenderFactory, changes not saved
+2026-12-06 21:20:42.190482+0100 AI_Hanlin[5053:23358969] [UIKBRenderingLog] keyboardHorizontalSizeClass may only be set for UIKBDynamicRenderFactory, changes not saved
+2026-12-06 21:20:42.190538+0100 AI_Hanlin[5053:23358969] [UIKBRenderingLog] currentHandBias may only be set for UIKBDynamicRenderFactory, changes not saved
+2026-12-06 21:20:42.190581+0100 AI_Hanlin[5053:23358969] [UIKBRenderingLog] currentHeight may only be set for UIKBDynamicRenderFactory, changes not saved
+2026-12-06 21:20:43.240078+0100 AI_Hanlin[5053:23358969] [UIKBRenderingLog] isKeyboardMinorEdgeWidth may only be set for UIKBDynamicRenderFactory, changes not saved
+2026-12-06 21:20:43.240171+0100 AI_Hanlin[5053:23358969] [UIKBRenderingLog] keyboardVerticalSizeClass may only be set for UIKBDynamicRenderFactory, changes not saved
+2026-12-06 21:20:43.240228+0100 AI_Hanlin[5053:23358969] [UIKBRenderingLog] keyboardHorizontalSizeClass may only be set for UIKBDynamicRenderFactory, changes not saved
+2026-12-06 21:20:43.240267+0100 AI_Hanlin[5053:23358969] [UIKBRenderingLog] currentHandBias may only be set for UIKBDynamicRenderFactory, changes not saved
+2026-12-06 21:20:43.240309+0100 AI_Hanlin[5053:23358969] [UIKBRenderingLog] currentHeight may only be set for UIKBDynamicRenderFactory, changes not saved
+2026-12-06 21:20:43.240777+0100 AI_Hanlin[5053:23358969] [UIKBRenderingLog] isKeyboardMinorEdgeWidth may only be set for UIKBDynamicRenderFactory, changes not saved
+2026-12-06 21:20:43.240843+0100 AI_Hanlin[5053:23358969] [UIKBRenderingLog] keyboardVerticalSizeClass may only be set for UIKBDynamicRenderFactory, changes not saved
+2026-12-06 21:20:43.240886+0100 AI_Hanlin[5053:23358969] [UIKBRenderingLog] keyboardHorizontalSizeClass may only be set for UIKBDynamicRenderFactory, changes not saved
+2026-12-06 21:20:43.240921+0100 AI_Hanlin[5053:23358969] [UIKBRenderingLog] currentHandBias may only be set for UIKBDynamicRenderFactory, changes not saved
+2026-12-06 21:20:43.240976+0100 AI_Hanlin[5053:23358969] [UIKBRenderingLog] currentHeight may only be set for UIKBDynamicRenderFactory, changes not saved
+✔ Test originalDocumentCommitEndsMarkedNativeInputBeforeItsSnapshot() passed after 4.513 seconds.
+◇ Test originalEmptyEditorRegistersItsOwnNativeHost() started.
+2026-12-06 21:20:43.673219+0100 AI_Hanlin[5053:23358969] [UIKBRenderingLog] isKeyboardMinorEdgeWidth may only be set for UIKBDynamicRenderFactory, changes not saved
+2026-12-06 21:20:43.673333+0100 AI_Hanlin[5053:23358969] [UIKBRenderingLog] keyboardVerticalSizeClass may only be set for UIKBDynamicRenderFactory, changes not saved
+2026-12-06 21:20:43.673424+0100 AI_Hanlin[5053:23358969] [UIKBRenderingLog] keyboardHorizontalSizeClass may only be set for UIKBDynamicRenderFactory, changes not saved
+2026-12-06 21:20:43.673489+0100 AI_Hanlin[5053:23358969] [UIKBRenderingLog] currentHandBias may only be set for UIKBDynamicRenderFactory, changes not saved
+2026-12-06 21:20:43.673556+0100 AI_Hanlin[5053:23358969] [UIKBRenderingLog] currentHeight may only be set for UIKBDynamicRenderFactory, changes not saved
+2026-12-06 21:20:43.674770+0100 AI_Hanlin[5053:23358969] [UIKBRenderingLog] isKeyboardMinorEdgeWidth may only be set for UIKBDynamicRenderFactory, changes not saved
+2026-12-06 21:20:43.674876+0100 AI_Hanlin[5053:23358969] [UIKBRenderingLog] keyboardVerticalSizeClass may only be set for UIKBDynamicRenderFactory, changes not saved
+2026-12-06 21:20:43.674946+0100 AI_Hanlin[5053:23358969] [UIKBRenderingLog] keyboardHorizontalSizeClass may only be set for UIKBDynamicRenderFactory, changes not saved
+2026-12-06 21:20:43.674986+0100 AI_Hanlin[5053:23358969] [UIKBRenderingLog] currentHandBias may only be set for UIKBDynamicRenderFactory, changes not saved
+2026-12-06 21:20:43.675053+0100 AI_Hanlin[5053:23358969] [UIKBRenderingLog] currentHeight may only be set for UIKBDynamicRenderFactory, changes not saved
+2026-12-06 21:20:43.677099+0100 AI_Hanlin[5053:23358969] [UIKBRenderingLog] isKeyboardMinorEdgeWidth may only be set for UIKBDynamicRenderFactory, changes not saved
+2026-12-06 21:20:43.677174+0100 AI_Hanlin[5053:23358969] [UIKBRenderingLog] keyboardVerticalSizeClass may only be set for UIKBDynamicRenderFactory, changes not saved
+2026-12-06 21:20:43.677224+0100 AI_Hanlin[5053:23358969] [UIKBRenderingLog] keyboardHorizontalSizeClass may only be set for UIKBDynamicRenderFactory, changes not saved
+2026-12-06 21:20:43.677289+0100 AI_Hanlin[5053:23358969] [UIKBRenderingLog] currentHandBias may only be set for UIKBDynamicRenderFactory, changes not saved
+2026-12-06 21:20:43.677338+0100 AI_Hanlin[5053:23358969] [UIKBRenderingLog] currentHeight may only be set for UIKBDynamicRenderFactory, changes not saved
+✔ Test originalEmptyEditorRegistersItsOwnNativeHost() passed after 0.299 seconds.
+✔ Suite HanlinRichDocumentMountedInputTests passed after 4.813 seconds.
+✔ Test run with 3 tests in 2 suites passed after 4.940 seconds.
+2026-12-06 21:20:43.871224+0100 AI_Hanlin[5053:23358969] [API] cannot add handler to 0 from 0 - dropping
+2026-12-06 21:20:43.883222+0100 AI_Hanlin[5053:23358969] Unbalanced calls to begin/end appearance transitions for <UIViewController: 0x144519400>.
+2026-12-06 21:20:43.891243+0100 AI_Hanlin[5053:23362410] [ProcessSuspension] WebContent[5411] 0x112054150 - [sessionID=9223372036854775810] WebProcess::updateFreezerStatus: isFreezable=1, error=-1
+2026-12-06 21:20:44.449 xcodebuild[3571:23350639] [MT] IDETestOperationsObserverDebug: 34.502 elapsed -- Testing started completed.
+2026-12-06 21:20:44.449 xcodebuild[3571:23350639] [MT] IDETestOperationsObserverDebug: 0.000 sec, +0.000 sec -- start
+2026-12-06 21:20:44.450 xcodebuild[3571:23350639] [MT] IDETestOperationsObserverDebug: 34.502 sec, +34.502 sec -- end
+
+Test session results, code coverage, and logs:
+	/Users/m1/builds/hanlin-integration-unit-host-7d404929/acceptance-product-gaps-retry3-c806e88d/test-product-gaps-retry3/AppP0Schemas.xcresult
+
+** TEST EXECUTE SUCCEEDED **
+
+Testing started

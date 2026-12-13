@@ -42,11 +42,12 @@ public indirect enum HanlinWorkflowValue: Codable, Hashable, Sendable {
             while let start = remaining.range(of: "${") {
                 result += remaining[..<start.lowerBound]
                 let tail = remaining[start.upperBound...]
-                guard let end = tail.firstIndex(of: "}") else { throw HanlinHostError.invalidArguments }
+                let tailScalars = tail.unicodeScalars
+                guard let end = tailScalars.firstIndex(of: "}") else { throw HanlinHostError.invalidArguments }
                 let value = try Self.lookup(String(tail[..<end]), in: root)
                 if case .string(let string) = value { result += string }
                 else { result += String(decoding: try value.canonicalJSONData(), as: UTF8.self) }
-                remaining = tail[tail.index(after: end)...]
+                remaining = tail[tailScalars.index(after: end)...]
             }
             result += remaining
             return .string(result)
@@ -54,9 +55,21 @@ public indirect enum HanlinWorkflowValue: Codable, Hashable, Sendable {
     }
     public static func lookup(_ pointer: String, in root: HanlinJSONValue) throws -> HanlinJSONValue {
         if pointer.isEmpty { return root }
-        guard pointer.hasPrefix("/") else { throw HanlinHostError.invalidArguments }
+        let pointerScalars = pointer.unicodeScalars
+        guard pointerScalars.first == "/" else { throw HanlinHostError.invalidArguments }
         var value = root
-        for encoded in pointer.dropFirst().split(separator: "/", omittingEmptySubsequences: false) {
+        // Pointer separators are Unicode scalars, even beside combining marks.
+        for token in pointerScalars.dropFirst().split(separator: "/", omittingEmptySubsequences: false) {
+            let encoded = String(token)
+            // RFC 6901 permits only ~0 and ~1 escapes, including in existing member names.
+            var scalars = encoded.unicodeScalars.makeIterator()
+            while let scalar = scalars.next() {
+                if scalar == "~" {
+                    guard let escaped = scalars.next(), escaped == "0" || escaped == "1" else {
+                        throw HanlinHostError.invalidArguments
+                    }
+                }
+            }
             let key = String(encoded).replacingOccurrences(of: "~1", with: "/").replacingOccurrences(of: "~0", with: "~")
             switch value {
             case .object(let object):

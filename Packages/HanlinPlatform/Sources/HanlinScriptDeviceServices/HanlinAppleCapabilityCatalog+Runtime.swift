@@ -105,13 +105,24 @@ extension HanlinAppleCapabilityCatalog {
                 } else if !health.healthDataAvailable {
                     entry.runtimeAvailability = "unavailable"
                 } else if entry.operationID == "health.request_authorization" {
-                    entry.runtimeAvailability = health.applicationContext == "application" && health.readUsageDescriptionPresent ? "unknown" : "unavailable"
+                    entry.runtimeAvailability = healthAuthorizationAvailability(
+                        healthDataAvailable: health.healthDataAvailable,
+                        applicationContext: health.applicationContext,
+                        readUsageDescriptionPresent: health.readUsageDescriptionPresent,
+                        writeUsageDescriptionPresent: health.writeUsageDescriptionPresent == true)
                     requirements["foregroundApplication"] = "evaluatedPerRequest"
+                    requirements["usageDescriptionsForExplicitTypeSets"] = "evaluatedPerRequest"
+                } else if ["health.write_samples", "health.delete_own_samples"].contains(entry.operationID) {
+                    entry.runtimeAvailability = "unknown"
+                    requirements["currentNativeSharingAuthorizationForEveryType"] = "evaluatedPerRequest"
+                    if entry.operationID == "health.delete_own_samples" {
+                        requirements["exactNativeIDsAndCurrentAppOwnership"] = "evaluatedPerRequest"
+                    }
                 } else { entry.runtimeAvailability = "unknown" }
                 #else
                 entry.runtimeAvailability = "unsupported"
                 #endif
-                notes.append("This shared Health implementation targets iOS. Discovery does not query records or request permission. Read authorization is not disclosed; per-type review/sharing state and current Host context are evaluated by the requested operation. No Health writes, deletions or WorkoutKit scheduling are exposed by this read unit.")
+                notes.append("This shared Health implementation targets iOS. Discovery does not query records or request permission. Read authorization is not disclosed; explicit review sets and current Host context are evaluated by the operation. Supported sample writes and exact app-owned deletions require current native sharing authorization for every type; capability metadata and completed authorization requests do not grant it. Inability to present authorization UI is not a native mutation prohibition. Existing WidgetScript Health exports remain read-only. WorkoutKit scheduling is not exposed.")
             case "motion":
                 if let motionCapabilities {
                     requirements["platform"] = motionCapabilities.platform
@@ -311,10 +322,7 @@ extension HanlinAppleCapabilityCatalog {
             if !appBundle && ["contacts", "calendar", "notifications", "location", "alarms", "photos", "speech"].contains(entry.family) {
                 notes.append("Permission probes requiring a host application were skipped outside an app/extension bundle.")
             }
-            if entry.mayRequestSystemPermission, entry.family != "photos",
-               entry.usageDescriptions.contains(where: { requirements[$0] == "missing" }),
-               appBundle, entry.runtimeAvailability != "unsupported" {
-                entry.runtimeAvailability = "unavailable"
+            if applyUsageDescriptionAvailability(to: &entry, requirements: requirements, appBundle: appBundle) {
                 notes.append("A required host usage description is missing.")
             }
             if !authorization.isEmpty {
@@ -325,6 +333,43 @@ extension HanlinAppleCapabilityCatalog {
             records[index] = entry
         }
         return records
+    }
+
+
+    /// Request authorization evaluates its explicit read/write type sets in the
+    /// native service. Discovery reports both description observations, but a
+    /// read-only host need not declare a write purpose (or vice versa).
+    static func healthAuthorizationAvailability(
+        healthDataAvailable: Bool, applicationContext: String,
+        readUsageDescriptionPresent: Bool, writeUsageDescriptionPresent: Bool
+    ) -> String {
+        healthDataAvailable && applicationContext == "application"
+            && (readUsageDescriptionPresent || writeUsageDescriptionPresent)
+            ? "unknown" : "unavailable"
+    }
+
+    /// The common footer must not turn an alternative Health usage requirement
+    /// into a conjunction. It may only restrict the family's native result;
+    /// it never promotes unavailable, unsupported or non-UI contexts.
+    @discardableResult
+    static func applyUsageDescriptionAvailability(
+        to entry: inout HanlinAppleCapabilityDescriptor,
+        requirements: [String: String], appBundle: Bool
+    ) -> Bool {
+        guard entry.mayRequestSystemPermission, entry.family != "photos",
+              appBundle, entry.runtimeAvailability != "unsupported" else { return false }
+        let healthAuthorization = entry.family == "health"
+            && entry.operationID == "health.request_authorization"
+        let alternatives = ["NSHealthShareUsageDescription", "NSHealthUpdateUsageDescription"]
+        let missing = entry.usageDescriptions.contains { key in
+            if healthAuthorization && alternatives.contains(key) {
+                return !alternatives.contains { requirements[$0] == "present" }
+            }
+            return requirements[key] == "missing"
+        }
+        guard missing else { return false }
+        entry.runtimeAvailability = "unavailable"
+        return true
     }
 
     static func permissionAvailability(_ state: String) -> String {

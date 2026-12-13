@@ -1,0 +1,52 @@
+{
+  "status": "SOURCE_INTAKE_VERIFIED_NATIVE_NOT_RUN",
+  "atUTC": "2026-12-06T21:33:27.786287+00:00",
+  "source": "7e120ec0c6cf4f7fdca51081ed086ad3fdc55396",
+  "tree": "cdec7dd846f50b0fccf357081156d8fdfdcf684d",
+  "branch": "hanlin/model-catalog-native-20261206-8c41bf36",
+  "parent": "c806e88d37dee6667a5a23d173e22004f5a257c9",
+  "donor": "3817bf6650e2537457a2df06df10ac76c8f59163",
+  "files": [
+    {
+      "path": "AI_HLY/Downstream/ChatPresentation/ProviderModelCatalogMetadata.swift",
+      "beforeSHA256": "02065b6948ae5cb639d6a1ba8ab921fbc8a9c558a2047a913273a7586e8be0c7",
+      "afterSHA256": "06a89221f5fe51f0b4a929761726a4e4572cbf845ed4e417e1a33719046cca72"
+    },
+    {
+      "path": "AI_HLY/Model/AllModels.swift",
+      "beforeSHA256": "cf195a852ee622aacf309c0f55241c5df90fa74179bb984cbfd0d9854418414d",
+      "afterSHA256": "b77c996e18d68ece9120929adcf244bd8d08c6d798b06c252d732d2d598c3adb"
+    },
+    {
+      "path": "AI_HLYTests/ProviderModelCatalogTests.swift",
+      "beforeSHA256": "3043d87a677a8fba729695402028ff3d60170fe0dfaf29a907f7d6357da096a6",
+      "afterSHA256": "2f23bc26e2a345ef1fec558af5f80c73f7db24ee1f3ab491ae23ac082ee91cbc"
+    }
+  ],
+  "reviewBindings": [
+    {
+      "original": "/Users/m1/builds/hanlin-model-catalog-provenance-8c41bf36/evidence/source-review-02/MANIFEST.json",
+      "copy": "/Users/m1/builds/hanlin-integration-unit-host-7d404929/evidence/model-catalog-provenance-source-intake-3817bf66/REVIEW-MANIFEST.json",
+      "sha256": "124283ca2fada6882d0c61ba9b293dd1c3caae803f3c78d0b9bfe14befae52de"
+    },
+    {
+      "original": "/Users/m1/builds/hanlin-model-catalog-provenance-8c41bf36/evidence/source-publication-20261206/PUBLISHED-READBACK-02.json",
+      "copy": "/Users/m1/builds/hanlin-integration-unit-host-7d404929/evidence/model-catalog-provenance-source-intake-3817bf66/SOURCE-PUBLICATION.json",
+      "sha256": "0c5cb225f7192ebccf540b31add43980b31470612705f1c81b0084d7969bd429"
+    },
+    {
+      "original": "/Users/m1/builds/hanlin-studio-native-values-recovery-8c41bf36/evidence/peer-model-catalog-provenance-20261206/REVIEW.json",
+      "copy": "/Users/m1/builds/hanlin-integration-unit-host-7d404929/evidence/model-catalog-provenance-source-intake-3817bf66/INDEPENDENT-PEER.json",
+      "sha256": "53816ec9fddca2fff5422b7931f7359cdad5ba72872313191265fbfc6b1e92ac"
+    }
+  ],
+  "beforeSHA256": "8c6d4e92bcafd7f78c976ef6e77c996627e6db438231c4620ab019f4f54e1bae",
+  "diffSHA256": "400acbc1951b4e5ef8743c162fcbf011e74145af51a9d2427fc5480dae742323",
+  "priorClosedCustodySHA256": "3e5ff4811ed0947c744f1f4c852ace8775e734c44a227155715aa43ccb6ec3bb",
+  "pinsUnchanged": true,
+  "allThreePostimagesExactDonor": true,
+  "nativeInvocations": 0,
+  "plannedNewMethods": 9,
+  "plannedNewInvocations": 36,
+  "prior340NotReplayed": true
+}

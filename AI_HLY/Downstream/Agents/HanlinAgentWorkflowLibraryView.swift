@@ -11,6 +11,7 @@ struct HanlinAgentWorkflowLibraryView: View {
     let capabilities: [HanlinComposerCapabilityDescriptor]
     let agents: [AllModels]
     @State private var editing: Edit?
+    @State private var searchText = ""
     @State private var importing = false
     @State private var exporting = false
     @State private var document: HanlinWorkflowDocument?
@@ -23,6 +24,14 @@ struct HanlinAgentWorkflowLibraryView: View {
         let original: HanlinAgentWorkflowDefinition?
     }
     private func text(_ key: String) -> String { HanlinAgentEditorText.string(key) }
+    private var query: String { searchText.trimmingCharacters(in: .whitespacesAndNewlines) }
+    private var visibleWorkflows: [HanlinAgentWorkflowDefinition] {
+        guard !query.isEmpty else { return workflows }
+        return workflows.filter {
+            $0.title.localizedStandardContains(query) || $0.summary.localizedStandardContains(query)
+                || $0.id.uuidString.localizedStandardContains(query)
+        }
+    }
 
     var body: some View {
         List {
@@ -31,8 +40,11 @@ struct HanlinAgentWorkflowLibraryView: View {
                     ContentUnavailableView(text("No workflows yet"),
                         systemImage: "point.3.connected.trianglepath.dotted",
                         description: Text(text("Create reusable steps for this agent.")))
+                } else if visibleWorkflows.isEmpty {
+                    ContentUnavailableView(text("No matching workflows"), systemImage: "magnifyingglass",
+                        description: Text(text("Search by title, summary or workflow ID.")))
                 }
-                ForEach(workflows) { workflow in
+                ForEach(visibleWorkflows) { workflow in
                     Button {
                         editing = .init(draft: workflow, original: workflow)
                     } label: {
@@ -57,8 +69,12 @@ struct HanlinAgentWorkflowLibraryView: View {
                     .swipeActions {
                         Button(text("Delete workflow"), role: .destructive) { remove([workflow.id]) }
                     }
+                    .moveDisabled(!query.isEmpty)
                 }
-                .onMove { workflows.move(fromOffsets: $0, toOffset: $1) }
+                .onMove { source, destination in
+                    guard query.isEmpty else { return }
+                    workflows.move(fromOffsets: source, toOffset: destination)
+                }
             } footer: {
                 Text(text("Workflow changes are saved with the agent. Existing runs keep their original workflow revision."))
             }
@@ -69,7 +85,8 @@ struct HanlinAgentWorkflowLibraryView: View {
             }
         }
         .navigationTitle(text("Workflows"))
-        .toolbar { EditButton() }
+        .searchable(text: $searchText, prompt: text("Search workflows"))
+        .toolbar { EditButton().disabled(!query.isEmpty) }
         .sheet(item: $editing) { selection in
             NavigationStack {
                 HanlinWorkflowDefinitionEditor(initial: selection.draft, original: selection.original,
@@ -126,23 +143,29 @@ struct HanlinAgentWorkflowLibraryView: View {
 }
 
 @MainActor
-private struct HanlinWorkflowDefinitionEditor: View {
+struct HanlinWorkflowDefinitionEditor: View {
     @Environment(\.dismiss) private var dismiss
     @State private var draft: HanlinAgentWorkflowDefinition
     @State private var invalidFields: Set<String> = []
     @State private var fieldGeneration = UUID()
+    @State private var interfaceGeneration = UUID()
     @State private var error: String?
     let original: HanlinAgentWorkflowDefinition?
     let library: [HanlinAgentWorkflowDefinition]
     let capabilities: [HanlinComposerCapabilityDescriptor]
     let agents: [AllModels]
+    let reviewSummary: String?
+    let saveTitle: String?
+    let saveFooter: String?
     let save: (HanlinAgentWorkflowDefinition) throws -> Void
 
     init(initial: HanlinAgentWorkflowDefinition, original: HanlinAgentWorkflowDefinition?,
          library: [HanlinAgentWorkflowDefinition], capabilities: [HanlinComposerCapabilityDescriptor],
-         agents: [AllModels], save: @escaping (HanlinAgentWorkflowDefinition) throws -> Void) {
+         agents: [AllModels], reviewSummary: String? = nil, saveTitle: String? = nil, saveFooter: String? = nil,
+         save: @escaping (HanlinAgentWorkflowDefinition) throws -> Void) {
         _draft = State(initialValue: initial); self.original = original
-        self.library = library; self.capabilities = capabilities; self.agents = agents; self.save = save
+        self.library = library; self.capabilities = capabilities; self.agents = agents
+        self.reviewSummary = reviewSummary; self.saveTitle = saveTitle; self.saveFooter = saveFooter; self.save = save
     }
     private func text(_ key: String) -> String { HanlinAgentEditorText.string(key) }
     private func validity(_ key: String, _ valid: Bool) {
@@ -151,8 +174,19 @@ private struct HanlinWorkflowDefinitionEditor: View {
         } else if valid { invalidFields.remove(key) } else { invalidFields.insert(key) }
     }
 
+    private var canEditInterface: Bool {
+        !invalidFields.contains { key in
+            ["workflow-input-schema", "workflow-default-inputs", "workflow-outputs", "workflow-definition"]
+                .contains { key == $0 || key.hasPrefix($0 + "-") }
+        }
+    }
+
     var body: some View {
         Form {
+            if let reviewSummary {
+                Section { Text(reviewSummary).textSelection(.enabled) }
+                    .accessibilityIdentifier("hanlin-workflow-copy-source")
+            }
             Section {
                 TextField(text("Title"), text: $draft.title)
                 TextField(text("Summary"), text: $draft.summary, axis: .vertical)
@@ -180,12 +214,37 @@ private struct HanlinWorkflowDefinitionEditor: View {
                 NavigationLink(text("Expressions and conditions")) { HanlinWorkflowExpressionHelpView() }
             }
             Section(text("Inputs and outputs")) {
-                HanlinWorkflowCodableField(text("Input schema"), key: "workflow-input-schema",
-                    value: $draft.inputSchema, validity: validity).id("schema-" + fieldGeneration.uuidString)
-                HanlinWorkflowCodableField(text("Default inputs"), key: "workflow-default-inputs",
-                    value: $draft.defaultInputs, validity: validity).id("defaults-" + fieldGeneration.uuidString)
-                HanlinWorkflowCodableField(text("Output expressions"), key: "workflow-outputs",
-                    value: $draft.outputs, validity: validity).id("outputs-" + fieldGeneration.uuidString)
+                NavigationLink(HanlinWorkflowInterfaceText.string("Edit inputs and outputs visually")) {
+                    HanlinWorkflowInterfaceEditor(initial: .init(draft),
+                        references: HanlinWorkflowInterfaceEditing.outputReferences(steps: draft.steps)) { candidate, baseline in
+                            guard canEditInterface else { throw HanlinWorkflowInterfaceEditing.EditError.changedValue }
+                            let updated = try HanlinWorkflowInterfaceEditing.committing(
+                                candidate, expected: baseline, current: .init(draft))
+                            draft.inputSchema = updated.inputSchema
+                            draft.defaultInputs = updated.defaultInputs
+                            draft.outputs = updated.outputs
+                            // Recreate only these three valid JSON fields.
+                            // Unfinished step/definition text keeps its identity.
+                            interfaceGeneration = UUID()
+                        }
+                }
+                .disabled(!canEditInterface)
+                .accessibilityIdentifier("hanlin-workflow-interface-open")
+                if !canEditInterface {
+                    Text(HanlinWorkflowInterfaceText.string("Correct the interface or complete workflow JSON before visual editing."))
+                        .font(.caption).foregroundStyle(.secondary)
+                }
+                DisclosureGroup(HanlinWorkflowInterfaceText.string("Advanced JSON")) {
+                    HanlinWorkflowCodableField(text("Input schema"), key: "workflow-input-schema",
+                        value: $draft.inputSchema, validity: validity)
+                        .id("schema-" + fieldGeneration.uuidString + interfaceGeneration.uuidString)
+                    HanlinWorkflowCodableField(text("Default inputs"), key: "workflow-default-inputs",
+                        value: $draft.defaultInputs, validity: validity)
+                        .id("defaults-" + fieldGeneration.uuidString + interfaceGeneration.uuidString)
+                    HanlinWorkflowCodableField(text("Output expressions"), key: "workflow-outputs",
+                        value: $draft.outputs, validity: validity)
+                        .id("outputs-" + fieldGeneration.uuidString + interfaceGeneration.uuidString)
+                }
             }
             Section {
                 NavigationLink(text("Edit complete workflow JSON")) {
@@ -204,7 +263,7 @@ private struct HanlinWorkflowDefinitionEditor: View {
                     .font(.caption).textSelection(.enabled)
                 LabeledContent(text("Revision"), value: (original?.revision ?? 1).formatted())
             } footer: {
-                Text(text("A changed saved definition advances its revision when applied. The agent must then be saved to keep the changes."))
+                Text(saveFooter ?? text("A changed saved definition advances its revision when applied. The agent must then be saved to keep the changes."))
             }
             if !invalidFields.isEmpty {
                 Section {
@@ -218,7 +277,7 @@ private struct HanlinWorkflowDefinitionEditor: View {
         .toolbar {
             ToolbarItem(placement: .cancellationAction) { Button(text("Cancel")) { dismiss() } }
             ToolbarItem(placement: .confirmationAction) {
-                Button(text("Apply")) {
+                Button(saveTitle ?? text("Apply")) {
                     do { try save(draft) }
                     catch { self.error = error.localizedDescription }
                 }

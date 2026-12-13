@@ -15,7 +15,7 @@ public struct HanlinImageViewer: View {
         self.saveImage = saveImage; self.copyImage = copyImage
     }
     @State private var isSaved: Bool = false    // 保存状态：true 表示保存成功
-    @State private var isCopied: Bool = false   // 复制状态：true 表示复制成功
+    @State private var copyFeedback = HanlinMessageCopyFeedback(resetDelay: .seconds(2))
 
     // 缩放相关状态
     @State private var scale: CGFloat = 1.0
@@ -48,6 +48,10 @@ public struct HanlinImageViewer: View {
             // 底部操作按钮区域
             bottomButtons
         }
+        .onChange(of: isPresented) { _, presented in
+            if !presented { copyFeedback.reset() }
+        }
+        .onDisappear { copyFeedback.reset() }
     }
 
     // 底部按钮视图
@@ -57,17 +61,13 @@ public struct HanlinImageViewer: View {
             HStack(spacing: 6) {
                 Spacer()
 
-                // 复制按钮：状态依据 isCopied 切换图标
                 if copyImage != nil {
                 Button(action: copyImageToClipboard) {
-                    Image(systemName: isCopied ? "checkmark.circle" : "square.on.square")
-                        .resizable()
-                        .scaledToFit()
+                    HanlinCopyFeedbackGlyph(isCopied: copyFeedback.isCopied)
+                        .font(.system(size: 24, weight: .bold))
                         .frame(width: 24, height: 24)
-                        .bold()
-                        .foregroundColor(isCopied ? Color(.systemGreen) : .white)
+                        .foregroundStyle(.white)
                         .padding(12)
-                        .animation(.spring(response: 0.3, dampingFraction: 0.7), value: isCopied)
                 }
                 .background(
                     HanlinVisualEffectBlur(style: .systemThinMaterial)
@@ -76,8 +76,10 @@ public struct HanlinImageViewer: View {
                 )
                 .clipShape(Circle())
                 .buttonStyle(.plain)
-                .modifier(HanlinFeedbackModifier(.success, trigger: isCopied))
-
+                .modifier(HanlinFeedbackModifier(.success, trigger: copyFeedback.feedbackPulse))
+                .accessibilityLabel(HanlinQuoteCopyStrings.copy)
+                .accessibilityValue(copyFeedback.isCopied ? HanlinQuoteCopyStrings.copied : "")
+                .accessibilityIdentifier("hanlin-image-copy")
                 }
 
                 // 保存按钮：状态依据 isSaved 切换图标
@@ -182,10 +184,7 @@ public struct HanlinImageViewer: View {
     private func copyImageToClipboard() {
         guard let copyImage else { return }
         copyImage(image)
-        isCopied = true
-        DispatchQueue.main.asyncAfter(deadline: .now() + 2) {
-            withAnimation { isCopied = false }
-        }
+        copyFeedback.recordCopy()
     }
 }
 #endif

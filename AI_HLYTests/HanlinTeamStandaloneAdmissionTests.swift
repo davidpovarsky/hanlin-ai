@@ -100,4 +100,42 @@ struct HanlinTeamStandaloneAdmissionTests {
         #expect(request.routingDecisions.first?.assignmentSource == "user")
         // This test prepares the original request only; it does not claim any model ran.
     }
+
+    @Test(arguments: [false, true])
+    func recordedTeamWorkspaceLinksKeepCanonicalRootAndNestedParentIdentities(nestedParent: Bool) throws {
+        let value = fixture(), member = try #require(value.team.members.first)
+        let rootID = UUID(), parentConversationID = nestedParent ? UUID() : rootID
+        let invocationID = UUID(), parentRunID = UUID(), childRunID = UUID(), childConversationID = UUID()
+        let unissuedRunID = UUID()
+        let entry = HanlinTeamRunHistory(id: rootID.uuidString + "/" + invocationID.uuidString,
+            invocationID: invocationID, conversationID: rootID, parentRunID: parentRunID,
+            parentConversationID: parentConversationID, rowID: nil, profile: value.parent, definition: value.team,
+            members: [
+                .init(id: childRunID, memberID: member.id, conversationID: childConversationID, profile: value.child, entries: []),
+                .init(id: unissuedRunID, memberID: member.id, conversationID: UUID(), profile: value.child, entries: [])
+            ], updatedAt: nil)
+        let parent = HanlinAgentWorkspaceRun(id: parentRunID, conversationID: parentConversationID,
+            profileID: value.parent.id, profileName: value.parent.name, rowID: nil, isDelegated: nestedParent)
+        let child = HanlinAgentWorkspaceRun(id: childRunID, conversationID: childConversationID,
+            profileID: value.child.id, profileName: value.child.name, rowID: nil, isDelegated: true)
+        let other = HanlinAgentWorkspaceRun(id: UUID(), conversationID: UUID(),
+            profileID: value.child.id, profileName: "Other team", rowID: nil, isDelegated: true)
+        let invocationCollision = HanlinAgentWorkspaceRun(id: invocationID, conversationID: rootID,
+            profileID: value.parent.id, profileName: "Invocation is not a run", rowID: nil, isDelegated: false)
+        let memberCollision = HanlinAgentWorkspaceRun(id: member.id, conversationID: childConversationID,
+            profileID: value.child.id, profileName: "Definition member is not a run", rowID: nil, isDelegated: true)
+        let changedChild = HanlinAgentWorkspaceRun(id: childRunID, conversationID: UUID(),
+            profileID: value.child.id, profileName: value.child.name, rowID: nil, isDelegated: true)
+        let changedParent = HanlinAgentWorkspaceRun(id: parentRunID, conversationID: parentConversationID,
+            profileID: UUID(), profileName: value.parent.name, rowID: nil, isDelegated: nestedParent)
+        let choices = HanlinTeamHistoryProjection.workspaceRuns(for: entry,
+            from: [other, child, invocationCollision, memberCollision, parent, changedChild, changedParent])
+        #expect(choices == [child, parent])
+        #expect(!choices.contains { $0.id == unissuedRunID })
+        #expect(entry.conversationID == rootID)
+        #expect(choices.last?.conversationID == parentConversationID)
+        #expect(HanlinTeamHistoryProjection.workspaceRuns(for: entry, from: []).isEmpty)
+        // Display correlation only: the original browser must still issue and
+        // revalidate workspace authority before reading or changing any artifact.
+    }
 }

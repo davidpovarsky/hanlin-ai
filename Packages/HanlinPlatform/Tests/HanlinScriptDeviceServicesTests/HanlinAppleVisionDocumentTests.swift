@@ -175,6 +175,18 @@ struct HanlinAppleVisionDocumentTests {
         #expect(originalCell.content.text.text.trimmingCharacters(in: .whitespacesAndNewlines) == "Apples")
         #expect(croppedCell.content.text.text.trimmingCharacters(in: .whitespacesAndNewlines) == "Apples")
         let a = originalCell.content.text.region.bounds, b = croppedCell.content.text.region.bounds
+        // Retain actual inputs and native projections for the original ROI regression.
+        // This diagnostic does not change recognition options, fixtures or assertions.
+        let diagnosticEncoder = JSONEncoder()
+        diagnosticEncoder.outputFormatting = [.sortedKeys]
+        Attachment.record(Array(data), named: "vision-document-orientation-\(orientation).png")
+        Attachment.record(String(decoding: try diagnosticEncoder.encode(["full": full, "region": cropped]), as: UTF8.self),
+            named: "vision-document-results-orientation-\(orientation).json")
+        Attachment.record(String(decoding: try diagnosticEncoder.encode(["full": fullRequest, "region": croppedRequest]), as: UTF8.self),
+            named: "vision-document-requests-orientation-\(orientation).json")
+        print("HANLIN_DOCUMENT_GEOMETRY orientation=\(orientation) " + String(decoding:
+            try diagnosticEncoder.encode(["full": originalCell.content.text.region,
+                                          "region": croppedCell.content.text.region]), as: UTF8.self))
         #expect(abs(a.x - b.x) < 0.025 && abs(a.y - b.y) < 0.025)
         #expect(abs(a.width - b.width) < 0.025 && abs(a.height - b.height) < 0.025)
         // Known native fixture location, expressed in the API's top-left coordinates.

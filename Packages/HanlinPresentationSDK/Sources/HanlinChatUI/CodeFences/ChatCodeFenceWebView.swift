@@ -44,7 +44,7 @@ public struct ChatCodeFenceWebView: UIViewRepresentable {
     public final class Coordinator: NSObject, WKNavigationDelegate {
         var loadedID: UUID?
         public func webView(_ webView: WKWebView, decidePolicyFor action: WKNavigationAction,
-                     decisionHandler: @escaping (WKNavigationActionPolicy) -> Void) {
+                     decisionHandler: @escaping @MainActor @Sendable (WKNavigationActionPolicy) -> Void) {
             decisionHandler(action.navigationType == .other && action.request.url?.absoluteString == "about:blank" ? .allow : .cancel)
         }
     }

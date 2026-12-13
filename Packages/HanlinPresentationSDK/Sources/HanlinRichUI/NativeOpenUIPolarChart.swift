@@ -133,6 +133,13 @@ struct NativeOpenUIPolarChart: View {
     let properties: [String: PresentationValue]
     @State private var hidden: Set<Int> = []
     @State private var showsData = true
+    @State private var selectedRow: Int?
+    let editorialStyle: Bool
+
+    init(kind: NativeOpenUIPolarChartData.Kind, properties: [String:PresentationValue], editorialStyle: Bool = false) {
+        self.kind=kind;self.properties=properties;self.editorialStyle=editorialStyle
+        _showsData=State(initialValue:!editorialStyle)
+    }
     @Environment(\.locale) private var locale
 
     private var data: NativeOpenUIPolarChartData { .init(kind: kind, properties: properties) }
@@ -153,13 +160,35 @@ struct NativeOpenUIPolarChart: View {
             } else {
                 if data.canPlot {
                     GeometryReader { geometry in
-                        if kind == .radar { radar(size: geometry.size) }
-                        else { radial(size: geometry.size) }
+                        ZStack {
+                            if kind == .radar { radar(size: geometry.size) }
+                            else { radial(size: geometry.size) }
+                            Rectangle().fill(.clear).contentShape(Rectangle())
+                                .gesture(SpatialTapGesture().onEnded { event in
+                                    inspect(event.location,size:geometry.size)
+                                }).accessibilityHidden(true)
+                            if let selectedRow, let row=data.rows.first(where:{$0.id==selectedRow}) {
+                                VStack(alignment:.leading,spacing:3) {
+                                    Text(row.label).font(HanlinTypography.caption.weight(.semibold))
+                                    ForEach(data.series.filter { kind == .radial || !hidden.contains($0.id) }) { series in
+                                        if row.values.indices.contains(series.id) {
+                                            Text((kind == .radar ? series.name+": " : "") +
+                                                 NativeOpenUIPolarChartData.displayValue(row.values[series.id],locale:locale))
+                                                .font(HanlinTypography.caption).monospacedDigit()
+                                        }
+                                    }
+                                }.padding(8).background(.regularMaterial,in:RoundedRectangle(cornerRadius:8))
+                                  .position(x:geometry.size.width/2,y:geometry.size.height/2)
+                                  .accessibilityElement(children:.combine)
+                                  .accessibilityIdentifier("hanlin-polar-inspected-value")
+                                  .allowsHitTesting(false)
+                            }
+                        }
                     }
                     .aspectRatio(1, contentMode: .fit)
                     .frame(maxWidth: 360)
                     .transaction { $0.animation = nil }
-                    .accessibilityElement(children: .ignore)
+                    .accessibilityElement(children: .contain)
                     .accessibilityLabel(Text(title))
                     .accessibilityIdentifier("openui-native-\(kind.rawValue)-plot")
                     legend
@@ -178,7 +207,30 @@ struct NativeOpenUIPolarChart: View {
                 .accessibilityIdentifier("openui-native-\(kind.rawValue)-data")
             }
         }
-        .onChange(of: data.identity) { _, _ in hidden.removeAll() }
+        .onChange(of: data.identity) { _, _ in hidden.removeAll();selectedRow=nil }
+    }
+
+    private func inspect(_ location: CGPoint, size: CGSize) {
+        let center=CGPoint(x:size.width/2,y:size.height/2)
+        let dx=location.x-center.x,dy=location.y-center.y
+        let distance=hypot(dx,dy)
+        guard distance.isFinite,distance>8 else { selectedRow=nil;return }
+        if kind == .radar {
+            let count=data.labels.count
+            guard count>0 else {return}
+            let angle=atan2(dy,dx)+Double.pi/2
+            let unit=Double.pi*2/Double(count)
+            let idx=((Int((angle/unit).rounded())%count)+count)%count
+            selectedRow=idx
+        } else {
+            let rings=data.radialFractions(excluding:hidden)
+            guard !rings.isEmpty else{return}
+            let radius=min(size.width,size.height)*0.42
+            let inner=radius*0.25,thickness=(radius-inner)/CGFloat(rings.count)
+            guard distance>=inner-thickness/2,distance<=radius+thickness/2 else {selectedRow=nil;return}
+            let index=min(rings.count-1,max(0,Int((distance-inner)/thickness)))
+            selectedRow=rings[index].index
+        }
     }
 
     @ViewBuilder private func radar(size: CGSize) -> some View {

@@ -57,16 +57,7 @@ enum HanlinMiniAppSystemCatalog {
                 if case let .array(values)? = manifest?.unknownFields["keywords"] {
                     keywords = values.compactMap { if case let .string(value) = $0 { value } else { nil } }
                 } else { keywords = [] }
-                var iconURL: URL?
-                if let icon = manifest?.iconImage, let root = artifactRoot(package),
-                   let path = HanlinPackagePath.normalizedRelativePath(icon) {
-                    let candidate = root.appending(path: path)
-                    if let values = try? candidate.resourceValues(forKeys: [.isRegularFileKey, .isSymbolicLinkKey]),
-                       values.isRegularFile == true, values.isSymbolicLink != true,
-                       candidate.resolvingSymlinksInPath().path.hasPrefix(root.resolvingSymlinksInPath().path + "/") {
-                        iconURL = candidate
-                    }
-                }
+                let iconURL = packageIconURL(package, root: artifactRoot(package))
                 return .init(id: identifier(productIdentifier: productIdentifier,
                     installation: package.record.installedPackageID.rawValue, entrypoint: entry.id),
                     productIdentifier: productIdentifier, installedPackageID: package.record.installedPackageID,
@@ -75,6 +66,17 @@ enum HanlinMiniAppSystemCatalog {
                     symbolName: manifest?.icon, iconURL: iconURL)
             }
         }.sorted { $0.id < $1.id }
+    }
+
+    static func packageIconURL(_ package: HanlinStoredPackageSnapshot, root: URL?) -> URL? {
+        guard let icon = package.manifest?.iconImage, let root,
+              let path = HanlinPackagePath.normalizedRelativePath(icon) else { return nil }
+        let candidate = root.appending(path: path)
+        guard let values = try? candidate.resourceValues(forKeys: [.isRegularFileKey, .isSymbolicLinkKey]),
+              values.isRegularFile == true, values.isSymbolicLink != true,
+              candidate.resolvingSymlinksInPath().path.hasPrefix(root.resolvingSymlinksInPath().path + "/")
+        else { return nil }
+        return candidate
     }
 
     static func identifier(productIdentifier: String, installation: String, entrypoint: String) -> String {

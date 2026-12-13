@@ -16,6 +16,7 @@ struct NativeToolEntityCard: View {
             onViewAll: hasMoreContent ? onViewAll : nil
         ) {
             VStack(alignment: .leading, spacing: 10) {
+                NativeUIEmbeddedMap(block: block, presentationMode: .compact)
                 if let body = block.body, !body.isEmpty {
                     Text(body)
                         .font(HanlinTypography.body)
@@ -62,7 +63,7 @@ struct NativeToolEntityCard: View {
     }
 
     private var hasMoreContent: Bool {
-        block.hasExpandableContent
+        (block.allowsExpansion ?? true) && block.hasExpandableContent
     }
 
     private var defaultTitle: String {

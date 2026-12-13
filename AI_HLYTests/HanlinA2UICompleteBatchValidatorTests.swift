@@ -5,10 +5,11 @@ import HanlinPlatformContracts
 import Testing
 @testable import AI_Hanlin
 @testable import HanlinA2UI
+@testable import HanlinA2UIAgentPresentation
 
 @Suite(.serialized) @MainActor
 struct HanlinA2UICompleteBatchValidatorTests {
-    private typealias Validator = HanlinA2UICompleteBatchValidator
+    private typealias Validator = HanlinA2UIAgentPresentation.HanlinA2UICompleteBatchValidator
 
     private func fixture(message: UUID = UUID(), part: UUID = UUID()) throws -> [HanlinChatStructuredPart] {
         let url = try originalA2UIValidatorFixtureURL()

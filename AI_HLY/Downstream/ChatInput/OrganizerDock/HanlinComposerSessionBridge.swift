@@ -29,11 +29,22 @@ private struct HanlinExternalDockHeightKey: EnvironmentKey {
     static let defaultValue: CGFloat = 0
 }
 
+/// The containing workspace owns creation and routing. In a standalone
+/// consumer without this callback, no destructive substitute is offered.
+private struct HanlinStartNewConversationKey: EnvironmentKey {
+    static let defaultValue: (@MainActor @Sendable () -> Void)? = nil
+}
+
 private struct HanlinComposerSessionBridgeKey: EnvironmentKey {
     static let defaultValue: HanlinActiveComposerSessionBridge? = nil
 }
 
 extension EnvironmentValues {
+    var hanlinStartNewConversation: (@MainActor @Sendable () -> Void)? {
+        get { self[HanlinStartNewConversationKey.self] }
+        set { self[HanlinStartNewConversationKey.self] = newValue }
+    }
+
     var hanlinExternalCompactComposerHost: Bool {
         get { self[HanlinExternalCompactComposerHostKey.self] }
         set { self[HanlinExternalCompactComposerHostKey.self] = newValue }
@@ -78,12 +89,67 @@ struct HanlinChatDraftSnapshot {
     var capabilityAttachments: [HanlinCapabilityAttachment] = []
 }
 
+/// A mounted form lends its original input commit boundary to the existing
+/// composer. This value owns no draft, renderer, request, or execution queue.
+@MainActor
+struct HanlinComposerInputCommit {
+    enum LeaveChoice: Equatable, Sendable { case save, discard }
+
+    typealias Commit = @MainActor (
+        _ validating: @escaping @MainActor () throws -> Void,
+        _ continuation: @escaping @MainActor () throws -> Bool
+    ) async throws -> Bool
+    typealias Leave = @MainActor (
+        _ choice: LeaveChoice,
+        _ validatingInput: @escaping @MainActor () throws -> Void,
+        _ validatingRoute: @escaping @MainActor () throws -> Void,
+        _ continuation: @escaping @MainActor () throws -> Bool
+    ) async throws -> Bool
+
+    /// The existing Home UI lifetime token, never a tool invocation identity.
+    let id: UUID
+    let perform: Commit
+    let prepareToLeave: Leave?
+
+    // Preserve the original initializer and trailing-closure binding exactly.
+    init(id: UUID, perform: @escaping Commit) {
+        self.init(id: id, perform: perform, prepareToLeave: nil)
+    }
+
+    init(id: UUID, perform: @escaping Commit, prepareToLeave: Leave?) {
+        self.id = id
+        self.perform = perform
+        self.prepareToLeave = prepareToLeave
+    }
+}
+
+enum HanlinComposerInputCommitRegistration {
+    case available(HanlinComposerInputCommit)
+    case retired(UUID)
+}
+
+enum HanlinComposerInputCommitError: LocalizedError {
+    case changedInput, replaced, busy, destinationUnavailable
+
+    var errorDescription: String? {
+        let key: String.LocalizationValue
+        switch self {
+        case .changedInput: key = "composer_input_changed"
+        case .replaced: key = "composer_input_replaced"
+        case .busy: key = "composer_input_busy"
+        case .destinationUnavailable: key = "home_navigation_destination_unavailable"
+        }
+        return String(localized: key, table: "AgentHomeLive", bundle: HanlinLocalization.bundle)
+    }
+}
+
 // MARK: - Active Composer Session Bridge
 
 @MainActor
 @Observable
 final class HanlinActiveComposerSessionBridge {
 
+    @MainActor
     struct Endpoint {
         let sessionID: UUID
         let registrationToken: UUID
@@ -153,8 +219,145 @@ final class HanlinActiveComposerSessionBridge {
         // Presentation-only value; the original endpoint retains all live ownership.
         var presentationProfile: PresentationProfile? = nil
 
+        // Read the original mounted owner's current registration rather than a
+        // copy from the previous SwiftUI render (including a just-mounted form).
+        var readInputCommit: (() -> HanlinComposerInputCommit?)? = nil
+        var validateInputOwner: (() throws -> Void)? = nil
+        // Leaving a still-displayed original form does not grant permission to
+        // save or execute in a revoked context. Legacy endpoints keep their
+        // existing validator unless they supply this narrower UI witness.
+        var validateNavigationOwner: (() throws -> Void)? = nil
+        var readCurrentSelectedModelID: (() -> UUID?)? = nil
+        var onInputPreparationFailure: ((Error) -> Void)? = nil
+
         var currentMessage: String {
             readCurrentMessageState?()?.text ?? message.wrappedValue
+        }
+
+        var requiresInputCommit: Bool { readInputCommit?() != nil }
+
+        /// No await separates final validation from the original synchronous
+        /// continuation. It may retire this form by accepting a send; do not
+        /// report that successful transition as a post-send stale-input error.
+        func withCommittedInput(
+            validating: @escaping @MainActor () throws -> Void = {},
+            perform continuation: @escaping @MainActor () throws -> Bool
+        ) async throws -> Bool {
+            let operation = try inputCommitOperation(validating: validating, perform: continuation)
+            return try await operation()
+        }
+
+        /// Capture at the original UI event, before its Task is scheduled.
+        /// The returned operation never substitutes a later edited payload.
+        func inputCommitOperation(
+            validating: @escaping @MainActor () throws -> Void = {},
+            perform continuation: @escaping @MainActor () throws -> Bool
+        ) throws -> @MainActor () async throws -> Bool {
+            try validateInputOwner?()
+            try validating()
+            guard let input = readInputCommit?() else { return { try continuation() } }
+            let witness = try SendWitness(self)
+            return {
+                try await input.perform({
+                    try Task.checkCancellation()
+                    try validateInputOwner?()
+                    try validating()
+                    guard readInputCommit?()?.id == input.id else {
+                        throw HanlinComposerInputCommitError.replaced
+                    }
+                    guard try SendWitness(self) == witness else {
+                        throw HanlinComposerInputCommitError.changedInput
+                    }
+                }, continuation)
+            }
+        }
+
+        /// Button and keyboard callbacks preserve the existing immediate path
+        /// when no form is mounted; only a real input commit suspends sending.
+        func requestSendUser() {
+            guard requiresInputCommit else { onSendUser(); return }
+            do {
+                let operation = try inputCommitOperation { onSendUser(); return true }
+                Task { @MainActor in
+                    do { _ = try await operation() }
+                    catch { onInputPreparationFailure?(error) }
+                }
+            } catch { onInputPreparationFailure?(error) }
+        }
+
+        func requestSendObserve() {
+            guard requiresInputCommit else { onSendObserve(); return }
+            do {
+                let operation = try inputCommitOperation { onSendObserve(); return true }
+                Task { @MainActor in
+                    do { _ = try await operation() }
+                    catch { onInputPreparationFailure?(error) }
+                }
+            } catch { onInputPreparationFailure?(error) }
+        }
+
+        private struct SendWitness: Equatable {
+            let textState: NativeMultilineTextEditor.TextState?
+            let textBytes: [UInt8]
+            let imageIDs: [ObjectIdentifier]
+            let documentBytes: [[UInt8]]
+            let urlBytes: [[UInt8]]
+            let prompts: [PromptWitness]
+            let capabilityBytes: Data
+            let modelID: UUID?
+            let modelIndex: Int
+            let temporary: Bool
+            let knowledge, search, tools, think, audio, planning: Bool
+            let thinkingLength: Int
+            let imageSizeBytes, reversePromptBytes: [UInt8]
+            let temperature, topP: Double
+            let maxTokens, maxMessages: Int
+
+            @MainActor
+            init(_ endpoint: Endpoint) throws {
+                textState = endpoint.readCurrentMessageState?()
+                // Swift String equality treats canonically equivalent Unicode
+                // as equal. A pending send must preserve the actual user bytes,
+                // including endpoints without a native-editor revision witness.
+                textBytes = Array((textState?.text ?? endpoint.message.wrappedValue).utf8)
+                imageIDs = endpoint.selectedImages.wrappedValue.map(ObjectIdentifier.init)
+                documentBytes = endpoint.selectedDocumentURLs.wrappedValue.map { Array($0.absoluteString.utf8) }
+                urlBytes = endpoint.selectedURLs.wrappedValue.map { Array($0.utf8) }
+                prompts = endpoint.selectedPrompts.wrappedValue.map(PromptWitness.init)
+                // The original Codable value includes nested configuration
+                // strings. Its Hashable equality also canonicalizes Unicode.
+                let encoder = JSONEncoder()
+                encoder.outputFormatting = [.sortedKeys]
+                capabilityBytes = try encoder.encode(endpoint.capabilityDraft?.capabilitySnapshot ?? [])
+                modelIndex = endpoint.selectedModelIndex.wrappedValue
+                if let current = endpoint.readCurrentSelectedModelID { modelID = current() }
+                else { modelID = endpoint.modelTemp.indices.contains(modelIndex) ? endpoint.modelTemp[modelIndex].id : nil }
+                temporary = endpoint.temporaryRecord
+                knowledge = endpoint.ifKnowledge.wrappedValue
+                search = endpoint.ifSearch.wrappedValue
+                tools = endpoint.ifToolUse.wrappedValue
+                think = endpoint.ifThink.wrappedValue
+                audio = endpoint.ifAudio.wrappedValue
+                planning = endpoint.ifPlanning.wrappedValue
+                thinkingLength = endpoint.thinkingLength.wrappedValue
+                imageSizeBytes = Array(endpoint.selectedImageSize.wrappedValue.utf8)
+                reversePromptBytes = Array(endpoint.imageReversePrompt.wrappedValue.utf8)
+                temperature = endpoint.temperature.wrappedValue
+                topP = endpoint.topP.wrappedValue
+                maxTokens = endpoint.maxTokens.wrappedValue
+                maxMessages = endpoint.maxMessagesNum.wrappedValue
+            }
+        }
+    }
+
+    private struct PromptWitness: Equatable {
+        let id: UUID
+        let nameBytes: [UInt8]?
+        let contentBytes: [UInt8]?
+        init(_ prompt: PromptRepo) {
+            id = prompt.id
+            nameBytes = prompt.name.map { Array($0.utf8) }
+            contentBytes = prompt.content.map { Array($0.utf8) }
         }
     }
 
@@ -172,6 +375,50 @@ final class HanlinActiveComposerSessionBridge {
 
     /// Pending one-time first-turn handoff created from the compact Home screen.
     private(set) var pendingFirstTurn: HanlinPendingFirstTurn?
+
+    @ObservationIgnored private var firstTurnInputPreparation:
+        (submissionID: UUID, registrationToken: UUID, task: Task<Void, Never>)?
+
+    /// One UI navigation attempt, never a queue of actions or a tool identity.
+    private(set) var navigationPreparationID: UUID?
+    @ObservationIgnored private var navigationPreparationTask: Task<Void, Never>?
+    // The synchronous destination may unregister its own endpoint. Its separate
+    // callback token detects cancellation/replacement after releasing the Task
+    // handle, without reviving an obsolete failure recipient.
+    @ObservationIgnored private var navigationCallbackID: UUID?
+
+    /// One failed original UI request for its native confirmation. It is never
+    /// replayed automatically, and cannot adopt a newer endpoint or Home input.
+    struct NavigationFailure: Identifiable {
+        let id = UUID()
+        let message: String
+        fileprivate let request: NavigationRequest
+    }
+
+    fileprivate struct NavigationRequest {
+        let expectedSessionID: UUID?
+        let endpointID: UUID?
+        let registration: UUID?
+        let row: ObjectIdentifier?
+        let inputID: UUID?
+        let validating: @MainActor () throws -> Void
+        let perform: @MainActor () throws -> Void
+
+        @MainActor func requireCurrent(_ bridge: HanlinActiveComposerSessionBridge) throws {
+            try Task.checkCancellation()
+            let current = bridge.activeEndpoint
+            guard bridge.expectedActiveSessionID == nil || bridge.expectedActiveSessionID == expectedSessionID,
+                  current?.sessionID == endpointID, current?.registrationToken == registration,
+                  current.map({ ObjectIdentifier($0.chatRecord) }) == row,
+                  current?.readInputCommit?()?.id == inputID else {
+                throw HanlinComposerInputCommitError.replaced
+            }
+            try validating()
+        }
+    }
+
+    private(set) var navigationFailure: NavigationFailure?
+    var showsNavigationFailure = false
 
     /// Set of submission IDs already accepted, guaranteeing at-most-once execution.
     private(set) var completedSubmissionIDs: Set<UUID> = []
@@ -301,16 +548,50 @@ final class HanlinActiveComposerSessionBridge {
         if let expectedID = expectedActiveSessionID, endpoint.sessionID != expectedID {
             return
         }
+        if let current = activeEndpoint,
+           current.registrationToken != endpoint.registrationToken || current.sessionID != endpoint.sessionID {
+            cancelNavigationPreparation()
+        }
         restoreCachedDraftIfNeeded(into: endpoint)
         activeEndpoint = endpoint
         snapshotDraft(from: endpoint)
         fulfillPendingFirstTurnIfReady()
     }
 
+    /// Replace only this exact mounted UI owner. In particular, an unavailable
+    /// Scene must not restore an older cached draft or borrow a newer token.
+    @discardableResult
+    func replaceOwnedUnavailableEndpoint(_ endpoint: Endpoint, replacing token: UUID) -> Bool {
+        guard !endpoint.isReadyToSend,
+              expectedActiveSessionID == nil || expectedActiveSessionID == endpoint.sessionID,
+              let current = activeEndpoint, current.registrationToken == token,
+              current.sessionID == endpoint.sessionID, current.chatRecord === endpoint.chatRecord else { return false }
+        cancelNavigationPreparation()
+        activeEndpoint = endpoint
+        snapshotDraft(from: endpoint)
+        return true
+    }
+
+    /// A genuine reappearance may restore an unavailable UI projection only
+    /// into an empty registry whose router still explicitly selects that Chat.
+    /// It never admits execution or restores cached values over current input.
+    @discardableResult
+    func registerUnavailableEndpointIfVacant(_ endpoint: Endpoint) -> Bool {
+        guard !endpoint.isReadyToSend, activeEndpoint == nil,
+              expectedActiveSessionID == endpoint.sessionID else { return false }
+        activeEndpoint = endpoint
+        snapshotDraft(from: endpoint)
+        return true
+    }
+
     func update(endpoint: Endpoint) {
         guard let current = activeEndpoint,
               current.sessionID == endpoint.sessionID,
-              current.registrationToken == endpoint.registrationToken else {
+              current.registrationToken == endpoint.registrationToken,
+              current.chatRecord === endpoint.chatRecord else {
+            // A retained old mount cannot overwrite the newer same-chat
+            // owner's cached draft even when it cannot replace its endpoint.
+            if activeEndpoint?.sessionID == endpoint.sessionID { return }
             // Even when not the compact external activeEndpoint (e.g. wide split view), keep per-chat draft snapshot fresh
             if expectedActiveSessionID == nil || expectedActiveSessionID == endpoint.sessionID {
                 snapshotDraft(from: endpoint)
@@ -328,6 +609,7 @@ final class HanlinActiveComposerSessionBridge {
               current.registrationToken == token else {
             return
         }
+        cancelNavigationPreparation()
         snapshotDraft(from: current)
         activeEndpoint = nil
 
@@ -377,6 +659,11 @@ final class HanlinActiveComposerSessionBridge {
 
     @discardableResult
     func performSendUser(expectedSessionID: UUID) -> Bool {
+        guard activeEndpoint?.requiresInputCommit != true else { return false }
+        return dispatchSendUser(expectedSessionID: expectedSessionID)
+    }
+
+    private func dispatchSendUser(expectedSessionID: UUID) -> Bool {
         guard let endpoint = activeEndpoint,
               endpoint.sessionID == expectedSessionID,
               endpoint.isReadyToSend,
@@ -401,6 +688,11 @@ final class HanlinActiveComposerSessionBridge {
 
     @discardableResult
     func performSendObserve(expectedSessionID: UUID) -> Bool {
+        guard activeEndpoint?.requiresInputCommit != true else { return false }
+        return dispatchSendObserve(expectedSessionID: expectedSessionID)
+    }
+
+    private func dispatchSendObserve(expectedSessionID: UUID) -> Bool {
         guard let endpoint = activeEndpoint,
               endpoint.sessionID == expectedSessionID,
               endpoint.isReadyToSend,
@@ -410,6 +702,243 @@ final class HanlinActiveComposerSessionBridge {
         }
         endpoint.onSendObserve()
         return true
+    }
+
+    @discardableResult
+    func performSendUserCommittingInput(expectedSessionID: UUID) async throws -> Bool {
+        guard let endpoint = sendEndpoint(expectedSessionID: expectedSessionID) else { return false }
+        return try await endpoint.withCommittedInput(validating: {
+            try self.requireCurrentEndpoint(endpoint, expectedSessionID: expectedSessionID)
+        }) { self.dispatchSendUser(expectedSessionID: expectedSessionID) }
+    }
+
+    @discardableResult
+    func performSendObserveCommittingInput(expectedSessionID: UUID) async throws -> Bool {
+        guard let endpoint = sendEndpoint(expectedSessionID: expectedSessionID) else { return false }
+        return try await endpoint.withCommittedInput(validating: {
+            try self.requireCurrentEndpoint(endpoint, expectedSessionID: expectedSessionID)
+        }) { self.dispatchSendObserve(expectedSessionID: expectedSessionID) }
+    }
+
+    func requestSendUser(expectedSessionID: UUID) {
+        guard let endpoint = sendEndpoint(expectedSessionID: expectedSessionID) else { return }
+        guard endpoint.requiresInputCommit else {
+            _ = performSendUser(expectedSessionID: expectedSessionID)
+            return
+        }
+        do {
+            let operation = try endpoint.inputCommitOperation(validating: { [weak self] in
+                guard let self else { throw HanlinComposerInputCommitError.replaced }
+                try self.requireCurrentEndpoint(endpoint, expectedSessionID: expectedSessionID)
+            }) { [weak self] in self?.dispatchSendUser(expectedSessionID: expectedSessionID) ?? false }
+            Task { @MainActor in
+                do { _ = try await operation() }
+                catch { endpoint.onInputPreparationFailure?(error) }
+            }
+        } catch { endpoint.onInputPreparationFailure?(error) }
+    }
+
+    func requestSendObserve(expectedSessionID: UUID) {
+        guard let endpoint = sendEndpoint(expectedSessionID: expectedSessionID) else { return }
+        guard endpoint.requiresInputCommit else {
+            _ = performSendObserve(expectedSessionID: expectedSessionID)
+            return
+        }
+        do {
+            let operation = try endpoint.inputCommitOperation(validating: { [weak self] in
+                guard let self else { throw HanlinComposerInputCommitError.replaced }
+                try self.requireCurrentEndpoint(endpoint, expectedSessionID: expectedSessionID)
+            }) { [weak self] in self?.dispatchSendObserve(expectedSessionID: expectedSessionID) ?? false }
+            Task { @MainActor in
+                do { _ = try await operation() }
+                catch { endpoint.onInputPreparationFailure?(error) }
+            }
+        } catch { endpoint.onInputPreparationFailure?(error) }
+    }
+
+    private func sendEndpoint(expectedSessionID: UUID) -> Endpoint? {
+        guard let endpoint = activeEndpoint, endpoint.sessionID == expectedSessionID,
+              expectedActiveSessionID == nil || expectedActiveSessionID == expectedSessionID,
+              endpoint.isReadyToSend, !endpoint.isResponding.wrappedValue,
+              endpoint.modelTemp.indices.contains(endpoint.selectedModelIndex.wrappedValue) else { return nil }
+        return endpoint
+    }
+
+    private func requireCurrentEndpoint(_ endpoint: Endpoint, expectedSessionID: UUID) throws {
+        guard let current = sendEndpoint(expectedSessionID: expectedSessionID),
+              current.registrationToken == endpoint.registrationToken,
+              current.chatRecord === endpoint.chatRecord else {
+            throw HanlinComposerInputCommitError.replaced
+        }
+    }
+
+    // MARK: - Original Home Input and Navigation
+
+    var requiresNavigationPreparation: Bool { activeEndpoint?.requiresInputCommit == true }
+
+    func requestNavigationWithRecovery(
+        expectedSessionID: UUID?, validating: @escaping @MainActor () throws -> Void,
+        perform: @escaping @MainActor () throws -> Void
+    ) {
+        // Repeated native selection/button delivery while preparing is not a
+        // second destination. Only the current original request can complete.
+        guard navigationPreparationID == nil else { return }
+        dismissNavigationFailure()
+        let endpoint = activeEndpoint
+        let request = NavigationRequest(expectedSessionID: expectedSessionID,
+            endpointID: endpoint?.sessionID, registration: endpoint?.registrationToken,
+            row: endpoint.map { ObjectIdentifier($0.chatRecord) }, inputID: endpoint?.readInputCommit?()?.id,
+            validating: validating, perform: perform)
+        requestNavigation(request, choice: .save)
+    }
+
+    func retryNavigationFailure(id: UUID, choice: HanlinComposerInputCommit.LeaveChoice) {
+        guard let failure = navigationFailure, failure.id == id,
+              navigationPreparationID == nil else { return }
+        let request = failure.request
+        dismissNavigationFailure()
+        requestNavigation(request, choice: choice)
+    }
+
+    func dismissNavigationFailure() {
+        showsNavigationFailure = false
+        navigationFailure = nil
+    }
+
+    private func requestNavigation(_ request: NavigationRequest, choice: HanlinComposerInputCommit.LeaveChoice) {
+        guard (try? request.requireCurrent(self)) != nil else { return }
+        requestNavigation(expectedSessionID: request.expectedSessionID, choice: choice,
+            validating: { [weak self] in
+                guard let self else { throw HanlinComposerInputCommitError.replaced }
+                try request.requireCurrent(self)
+            }, performThrowing: request.perform, onFailure: { [weak self] error in
+                guard let self, (try? request.requireCurrent(self)) != nil else { return }
+                navigationFailure = .init(message: error.localizedDescription, request: request)
+                showsNavigationFailure = true
+            })
+    }
+
+    /// Capture the original UI event before starting its task. Navigation does
+    /// not require a selected model, an empty stream, or Send readiness. The
+    /// caller keeps ownership of the actual route and validates it across ACKs.
+    func requestNavigation(
+        expectedSessionID: UUID?,
+        choice: HanlinComposerInputCommit.LeaveChoice = .save,
+        validating: @escaping @MainActor () throws -> Void,
+        perform continuation: @escaping @MainActor () -> Void,
+        onFailure: @escaping @MainActor (Error) -> Void
+    ) {
+        requestNavigation(expectedSessionID: expectedSessionID, choice: choice, validating: validating,
+                          performThrowing: continuation, onFailure: onFailure)
+    }
+
+    private func requestNavigation(
+        expectedSessionID: UUID?, choice: HanlinComposerInputCommit.LeaveChoice,
+        validating: @escaping @MainActor () throws -> Void,
+        performThrowing continuation: @escaping @MainActor () throws -> Void,
+        onFailure: @escaping @MainActor (Error) -> Void
+    ) {
+        do {
+            guard navigationPreparationID == nil else { throw HanlinComposerInputCommitError.busy }
+            navigationCallbackID = nil
+            let endpoint = activeEndpoint
+            let requireRoute: @MainActor () throws -> Void = { [weak self] in
+                try Task.checkCancellation()
+                guard let self else { throw HanlinComposerInputCommitError.replaced }
+                guard expectedActiveSessionID == nil || expectedActiveSessionID == expectedSessionID else {
+                    throw HanlinComposerInputCommitError.replaced
+                }
+                if let endpoint {
+                    guard endpoint.sessionID == expectedSessionID,
+                          let current = activeEndpoint, current.sessionID == endpoint.sessionID,
+                          current.registrationToken == endpoint.registrationToken,
+                          current.chatRecord === endpoint.chatRecord else {
+                        throw HanlinComposerInputCommitError.replaced
+                    }
+                    if let validateNavigationOwner = endpoint.validateNavigationOwner {
+                        try validateNavigationOwner()
+                    } else {
+                        try endpoint.validateInputOwner?()
+                    }
+                } else if activeEndpoint != nil {
+                    throw HanlinComposerInputCommitError.replaced
+                }
+                try validating()
+            }
+            try requireRoute()
+            guard let endpoint, let input = endpoint.readInputCommit?() else {
+                if let endpoint { snapshotDraft(from: endpoint) }
+                let callbackID = UUID()
+                navigationCallbackID = callbackID
+                defer { if navigationCallbackID == callbackID { navigationCallbackID = nil } }
+                do { try continuation() }
+                catch {
+                    // Preserve immediate legacy navigation, while preventing
+                    // a cancelled or replaced callback from reopening its UI.
+                    guard navigationCallbackID == callbackID,
+                          (try? requireRoute()) != nil else { return }
+                    onFailure(error)
+                }
+                return
+            }
+            // A legacy commit-only form is not evidence that its host can be
+            // released. Fail closed instead of silently navigating around it.
+            guard let leave = input.prepareToLeave else { throw HanlinComposerInputCommitError.replaced }
+            let id = UUID()
+            navigationPreparationID = id
+            let requireInput: @MainActor () throws -> Void = { [weak self] in
+                try requireRoute()
+                guard self?.navigationPreparationID == id,
+                      endpoint.readInputCommit?()?.id == input.id else {
+                    throw HanlinComposerInputCommitError.replaced
+                }
+            }
+            navigationPreparationTask = Task { @MainActor [weak self] in
+                defer {
+                    if self?.navigationPreparationID == id {
+                        self?.navigationPreparationID = nil
+                        self?.navigationPreparationTask = nil
+                    }
+                    if self?.navigationCallbackID == id { self?.navigationCallbackID = nil }
+                }
+                do {
+                    _ = try await leave(choice, requireInput, requireInput) { [weak self] in
+                        try requireInput()
+                        guard let self else { throw HanlinComposerInputCommitError.replaced }
+                        snapshotDraft(from: endpoint)
+                        // Clear our own attempt before the original route's
+                        // synchronous unregister; it must not cancel itself.
+                        navigationCallbackID = id
+                        navigationPreparationID = nil
+                        navigationPreparationTask = nil
+                        try continuation()
+                        return true
+                    }
+                } catch {
+                    // Retained failure UI belongs to the same attempt, input
+                    // and route. Cancellation/replacement cannot report into
+                    // the next destination or reopen an obsolete alert.
+                    if self?.navigationCallbackID == id {
+                        // A failed destination must not mark leave accepted.
+                        // The Task no longer owns the callback's token after an
+                        // unregister, explicit cancellation or newer request.
+                        guard (try? requireRoute()) != nil,
+                              endpoint.readInputCommit?()?.id == input.id else { return }
+                    } else {
+                        guard (try? requireInput()) != nil else { return }
+                    }
+                    onFailure(error)
+                }
+            }
+        } catch { onFailure(error) }
+    }
+
+    func cancelNavigationPreparation() {
+        navigationPreparationTask?.cancel()
+        navigationPreparationTask = nil
+        navigationPreparationID = nil
+        navigationCallbackID = nil
+        dismissNavigationFailure()
     }
 
     @discardableResult
@@ -552,20 +1081,11 @@ final class HanlinActiveComposerSessionBridge {
         if homeSelectedPrompts.isEmpty {
             homeSelectedPrompts = pending.prompts
         }
-        homeSelectedModelIndex = pending.selectedModelIndex
-        homeIfSearch = pending.ifSearch
-        homeIfKnowledge = pending.ifKnowledge
-        homeIfToolUse = pending.ifToolUse
-        homeIfThink = pending.ifThink
-        homeThinkingLength = pending.thinkingLength
-        homeIfPlanning = pending.ifPlanning
-        homeIfAudio = pending.ifAudio
-        homeSelectedImageSize = pending.selectedImageSize
-        homeImageReversePrompt = pending.imageReversePrompt
     }
 
     func cancelPendingFirstTurn(reason: String = "Cancelled by navigation") {
         guard var pending = pendingFirstTurn, pending.isPendingHandoff else { return }
+        cancelFirstTurnInputPreparation(submissionID: pending.submissionID)
         restoreHomeDraft(from: pending)
         pending.status = .cancelled(reason: reason)
         pendingFirstTurn = pending
@@ -573,13 +1093,15 @@ final class HanlinActiveComposerSessionBridge {
 
     func failPendingFirstTurn(reason: String) {
         guard var pending = pendingFirstTurn, pending.isPendingHandoff else { return }
+        cancelFirstTurnInputPreparation(submissionID: pending.submissionID)
         restoreHomeDraft(from: pending)
         pending.status = .failed(reason: reason)
         pendingFirstTurn = pending
     }
 
     private func fulfillPendingFirstTurnIfReady() {
-        guard var pending = pendingFirstTurn,
+        guard firstTurnInputPreparation == nil,
+              let pending = pendingFirstTurn,
               case .awaitingEndpoint(let targetID) = pending.status,
               !completedSubmissionIDs.contains(pending.submissionID),
               let endpoint = activeEndpoint,
@@ -598,6 +1120,80 @@ final class HanlinActiveComposerSessionBridge {
             return
         }
 
+        guard endpoint.requiresInputCommit else {
+            dispatchPendingFirstTurn(pending, endpoint: endpoint, targetID: targetID)
+            return
+        }
+        // Keep the original immutable handoff and endpoint token. In particular,
+        // do not change the model/profile or overwrite a draft before its old
+        // mounted form has finished committing its original input.
+        let pendingModelID = endpoint.modelTemp[pending.selectedModelIndex].id
+        let promptWitness = pending.prompts.map(PromptWitness.init)
+        let operation: @MainActor () async throws -> Bool
+        do {
+            operation = try endpoint.inputCommitOperation(validating: { [weak self] in
+                guard let self else { throw HanlinComposerInputCommitError.replaced }
+                try self.requireCurrentEndpoint(endpoint, expectedSessionID: targetID)
+                guard let current = self.pendingFirstTurn,
+                      current.submissionID == pending.submissionID,
+                      case .awaitingEndpoint(let currentTarget) = current.status,
+                      currentTarget == targetID,
+                      !self.completedSubmissionIDs.contains(pending.submissionID),
+                      let mounted = self.activeEndpoint,
+                      mounted.modelTemp.indices.contains(pending.selectedModelIndex),
+                      mounted.modelTemp[pending.selectedModelIndex].id == pendingModelID else {
+                    throw HanlinComposerInputCommitError.replaced
+                }
+                guard current.prompts.map(PromptWitness.init) == promptWitness else {
+                    throw HanlinComposerInputCommitError.changedInput
+                }
+            }) { [weak self] in
+                guard let self, let current = self.activeEndpoint else { return false }
+                self.dispatchPendingFirstTurn(pending, endpoint: current, targetID: targetID)
+                return self.completedSubmissionIDs.contains(pending.submissionID)
+            }
+        } catch {
+            failPendingFirstTurn(reason: error.localizedDescription)
+            endpoint.onInputPreparationFailure?(error)
+            return
+        }
+        let task = Task { @MainActor [weak self] in
+            guard let self else { return }
+            defer {
+                if self.firstTurnInputPreparation?.submissionID == pending.submissionID,
+                   self.firstTurnInputPreparation?.registrationToken == endpoint.registrationToken {
+                    self.firstTurnInputPreparation = nil
+                }
+            }
+            do {
+                _ = try await operation()
+            } catch {
+                guard let current = self.pendingFirstTurn,
+                      current.submissionID == pending.submissionID,
+                      case .awaitingEndpoint = current.status else { return }
+                self.failPendingFirstTurn(reason: error.localizedDescription)
+                endpoint.onInputPreparationFailure?(error)
+            }
+        }
+        firstTurnInputPreparation = (pending.submissionID, endpoint.registrationToken, task)
+    }
+
+    private func cancelFirstTurnInputPreparation(submissionID: UUID) {
+        guard let preparation = firstTurnInputPreparation,
+              preparation.submissionID == submissionID else { return }
+        firstTurnInputPreparation = nil
+        preparation.task.cancel()
+    }
+
+    private func dispatchPendingFirstTurn(_ original: HanlinPendingFirstTurn, endpoint: Endpoint, targetID: UUID) {
+        var pending = original
+        // The catalog can change while input ACKs are in flight. Preserve the
+        // original invalid-model refusal before transferring any payload.
+        guard endpoint.modelTemp.indices.contains(pending.selectedModelIndex),
+              !endpoint.modelTemp[pending.selectedModelIndex].isHidden else {
+            failPendingFirstTurn(reason: "Selected model index \(pending.selectedModelIndex) is unavailable in target chat.")
+            return
+        }
         // Enter .dispatching state with the endpoint's registrationToken before invoking onSendUser
         pending.status = .dispatching(targetChatID: targetID, registrationToken: endpoint.registrationToken)
         pendingFirstTurn = pending

@@ -378,6 +378,7 @@ actor AutomaticWebSearchCoordinator {
                 try Task.checkCancellation()
 
                 let results = try await provider.search(query: query, count: count, timeout: self.perProviderTimeout)
+                try Task.checkCancellation()
                 let latency = clock().timeIntervalSince(providerStartTime)
 
                 // 2. Validate structural validity

@@ -971,7 +971,9 @@ func getCompanyIcon(for companyName: String) -> String {
 
 func getCompanyName(for companyName: String) -> String {
     let key = "company_\(companyName.uppercased())" // 生成动态 key
-    let localizedName = NSLocalizedString(key, tableName: "Localizable", bundle: HanlinLocalization.bundle, value: "未知", comment: "Company Name")
+    let fallback = String(localized: "Unknown", bundle: HanlinLocalization.bundle)
+    guard key != "company_UNKNOWN" else { return fallback }
+    let localizedName = NSLocalizedString(key, tableName: "Localizable", bundle: HanlinLocalization.bundle, value: fallback, comment: "Company Name")
     return localizedName
 }
 
@@ -979,7 +981,7 @@ func getCompanyName(for companyName: String) -> String {
 func getCompanyName(for apiKey: APIKeys) -> String {
     // 如果是自定义供应商，直接返回其名称
     if apiKey.from == .custom {
-        return apiKey.name ?? "自定义供应商"
+        return apiKey.name ?? ComposerTemplateCopy.text("provider.custom")
     }
     // 否则使用原有的本地化逻辑
     return getCompanyName(for: apiKey.company ?? "Unknown")

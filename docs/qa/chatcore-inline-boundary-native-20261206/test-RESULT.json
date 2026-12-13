@@ -1,0 +1,33 @@
+{
+  "stage": "test",
+  "argv": [
+    "/usr/bin/xcrun",
+    "swift",
+    "test",
+    "--package-path",
+    "/Users/m1/builds/hanlin-stream-inline-boundary-8c41bf36/native/HanlinPlatform",
+    "--scratch-path",
+    "/Users/m1/caches/managed/derived/220bb900161d2b2585f54b8c/swift-inline-boundary",
+    "--cache-path",
+    "/Users/m1/caches/managed/packages/2629bef21026acdbd8442fae",
+    "--config-path",
+    "/Users/m1/builds/hanlin-stream-inline-boundary-8c41bf36/native/config",
+    "--disable-automatic-resolution",
+    "--jobs",
+    "2",
+    "--filter",
+    "HanlinChatInlineThinkingBoundaryTests",
+    "--xunit-output",
+    "/Users/m1/builds/hanlin-stream-inline-boundary-8c41bf36/evidence/native-65deb34f-attempt02/results.xml"
+  ],
+  "pid": 29088,
+  "pgid": 29088,
+  "exit": 0,
+  "timeout": false,
+  "signals": [],
+  "seconds": 100.274,
+  "log": "/Users/m1/builds/hanlin-stream-inline-boundary-8c41bf36/evidence/native-65deb34f-attempt02/test.log",
+  "logSHA256": "150e63318c42c3da1c1bf8248ae458d8213515a38b4029eea69a13e2f0121acd",
+  "ownedGroupRemaining": [],
+  "groupEmpty": true
+}

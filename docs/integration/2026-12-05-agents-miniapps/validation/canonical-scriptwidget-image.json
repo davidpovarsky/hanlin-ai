@@ -1,0 +1,17 @@
+{
+  "command": [
+    "/Users/m1/builds/hanlin-integration-agents-7d404929/tooling/node-v24.5.0-darwin-arm64/bin/node",
+    "--test",
+    "--test-concurrency=1",
+    "Scripts/MiniApps/Tests/scriptwidget-services.test.mjs",
+    "Scripts/MiniApps/Tests/w4-image-editor-model.test.mjs"
+  ],
+  "returncode": 0,
+  "elapsed": 1.7123639583587646,
+  "env": {
+    "PATH": "/Users/m1/builds/hanlin-integration-agents-7d404929/tooling/node-v24.5.0-darwin-arm64/bin:/opt/homebrew/bin:/opt/homebrew/sbin:/Users/m1/.local/bin:/usr/bin:/bin:/usr/sbin:/sbin",
+    "TMPDIR": "/Users/m1/builds/hanlin-integration-agents-7d404929/tmp",
+    "HANLIN_AUTHORING_TYPESCRIPT": "/Users/m1/builds/hanlin-integration-agents-7d404929/tooling/typescript-5.9.3/node_modules/typescript/lib/typescript.js",
+    "HANLIN_TYPESCRIPT_PATH": "/Users/m1/builds/hanlin-integration-agents-7d404929/tooling/typescript-5.9.3/node_modules/typescript/lib/typescript.js"
+  }
+}

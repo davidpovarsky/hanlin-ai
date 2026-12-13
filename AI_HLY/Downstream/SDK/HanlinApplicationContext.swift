@@ -1,5 +1,6 @@
 import Foundation
 import HanlinChatCore
+import HanlinHostContracts
 import HanlinLocalization
 import SwiftData
 
@@ -11,6 +12,7 @@ public final class HanlinApplicationContext {
     public let modelContainer: ModelContainer
     let dataManager: AppDataManager
     let applicationLifecycle = HanlinApplicationLifecycleState()
+    private var temporaryConversations: [UUID: HanlinTemporaryConversationOwner] = [:]
 
     /// Supply a container when the host owns persistence. Include
     /// `HanlinApplicationContext.schema` in that container's schema; no separate
@@ -51,6 +53,69 @@ public final class HanlinApplicationContext {
         let record = try HanlinConversationCreation.create(in: modelContainer.mainContext, title: title, modelID: modelID)
         guard let id = record.id else { throw HanlinApplicationError.invalidConversation }
         return id
+    }
+
+    /// Creates a conversation that has never belonged to SwiftData. Keep this
+    /// context alive for follow-up turns and explicitly close the conversation
+    /// when its owner finishes; a missing temporary ID is never recreated.
+    @discardableResult
+    public func createTemporaryConversation(title: String? = nil, modelID: UUID? = nil) throws -> UUID {
+        dataManager.preloadDataIfNeeded()
+        let record = try HanlinConversationCreation.makeDetached(
+            in: modelContainer.mainContext, title: title, modelID: modelID)
+        let owner = try HanlinTemporaryConversationOwner(application: self, record: record)
+        guard temporaryConversations[owner.conversationID] == nil else { throw HanlinHostError.invalidRecord }
+        temporaryConversations[owner.conversationID] = owner
+        try owner.requireCurrent()
+        return owner.conversationID
+    }
+
+    public func temporaryConversation(_ id: UUID) throws -> HanlinConversationSummary {
+        HanlinConversationSummary(try temporaryConversationOwner(id).record)
+    }
+
+    public func temporaryConversationController(_ id: UUID) throws -> HanlinConversationController {
+        let owner = try temporaryConversationOwner(id)
+        return try HanlinConversationControllerRegistry.controller(
+            application: self, conversationID: id, temporaryOwner: owner)
+    }
+
+    /// Reads the same original model selection without inserting the temporary
+    /// record or treating another detached object as an owned conversation.
+    public func selectedModel(forTemporaryConversation id: UUID) throws -> HanlinApplicationModel? {
+        let owner = try temporaryConversationOwner(id)
+        return try HanlinApplicationModelAccess(context: modelContainer.mainContext)
+            .selectedModel(for: owner.record, temporary: true).map(HanlinApplicationModel.init)
+    }
+
+    /// Revokes the existing run synchronously, then joins the same original
+    /// session and queued presentation writers before releasing its rows.
+    /// This removes the owned logical history; already returned value snapshots
+    /// and references retained by a caller are not secure memory erasure.
+    public func closeTemporaryConversation(_ id: UUID) async throws {
+        guard let owner = temporaryConversations[id] else {
+            throw HanlinApplicationError.conversationNotFound(id)
+        }
+        try await owner.close()
+        guard temporaryConversations[id] === owner else { throw HanlinHostError.staleContext }
+        temporaryConversations.removeValue(forKey: id)
+    }
+
+    func temporaryConversationOwner(_ id: UUID) throws -> HanlinTemporaryConversationOwner {
+        guard let owner = temporaryConversations[id] else {
+            throw HanlinApplicationError.conversationNotFound(id)
+        }
+        try owner.requireCurrent()
+        return owner
+    }
+
+    fileprivate func ownsTemporaryConversation(_ owner: HanlinTemporaryConversationOwner) -> Bool {
+        temporaryConversations[owner.conversationID] === owner
+    }
+
+    fileprivate func messageBelongsToAnotherTemporaryOwner(_ message: ChatMessages,
+                                                           excluding owner: HanlinTemporaryConversationOwner) -> Bool {
+        temporaryConversations.values.contains { $0 !== owner && $0.hasBoundIdentity(message) }
     }
 
     /// Host-only workflows keep the original agent/model selection and presentation while
@@ -115,6 +180,21 @@ enum HanlinConversationCreation {
 
     static func create(in context: ModelContext, title: String? = nil, modelID: UUID? = nil,
                        requiresProvider: Bool = true) throws -> ChatRecords {
+        let record = try makeDetached(in: context, title: title, modelID: modelID,
+                                      requiresProvider: requiresProvider)
+        context.insert(record)
+        do { try context.save() }
+        catch {
+            // Remove only this new insertion; unrelated host edits are not rolled back.
+            context.delete(record)
+            throw error
+        }
+        return record
+    }
+
+    /// The one original selection/presentation preparation, before persistence.
+    static func makeDetached(in context: ModelContext, title: String? = nil, modelID: UUID? = nil,
+                             requiresProvider: Bool = true) throws -> ChatRecords {
         let models = try context.fetch(FetchDescriptor<AllModels>(
             sortBy: [SortDescriptor(\AllModels.position, order: .forward)]))
         let providers = try context.fetch(FetchDescriptor<APIKeys>())
@@ -137,13 +217,244 @@ enum HanlinConversationCreation {
         record.metadataWasManuallyEdited = hasCustomTitle
         try HanlinAgentPresentation.applyToNewConversation(record,
             profile: models[selectedIndex].agentProfileSnapshot(), context: context)
-        context.insert(record)
-        do { try context.save() }
-        catch {
-            // Remove only this new insertion; unrelated host edits are not rolled back.
-            context.delete(record)
+        return record
+    }
+}
+
+/// A lifetime binding over the existing record, session/store and presentations.
+/// The original store retains its own transient canonical record across turns;
+/// this owner does not introduce another conversation store or writer.
+@MainActor
+final class HanlinTemporaryConversationOwner {
+    private final class MessageBinding {
+        weak var message: ChatMessages?
+        let id: UUID
+        init(_ message: ChatMessages) { self.message = message; id = message.id }
+    }
+
+    private weak var application: HanlinApplicationContext?
+    let record: ChatRecords
+    let conversationID: UUID
+    let context: ModelContext
+    let namespace: HanlinConversationNamespace
+    let sceneID = UUID()
+    let sessionOwner = HanlinAppAgentSessionOwner()
+    let runLifecycle = AgentRunLifecycleCoordinator()
+    lazy var richPresentation = HanlinAppRichPresentation(temporaryOwner: self)
+    #if HANLIN_A2UI_POC
+    let nativePresentation = HanlinA2UIAppPresentation()
+    #endif
+    private var messages: [ObjectIdentifier: MessageBinding] = [:]
+    private var messageIDs: [UUID: ObjectIdentifier] = [:]
+    private var producerRetirements: [UUID: Task<Void, Never>] = [:]
+    private var attachmentDirectories: [URL: OwnedAttachmentDirectory] = [:]
+    private var retirement: Task<Void, Error>?
+    private(set) var isClosed = false
+    private(set) var lastRequestID: UUID?
+
+    init(application: HanlinApplicationContext, record: ChatRecords) throws {
+        guard let id = record.id, record.modelContext == nil, !record.isDeleted,
+              record.messages?.isEmpty != false else { throw HanlinHostError.invalidRecord }
+        self.application = application
+        self.record = record
+        conversationID = id
+        context = application.modelContainer.mainContext
+        namespace = try application.configuration.namespace(conversationID: id, temporary: true)
+    }
+
+    var appIdentifier: String? { application?.configuration.appIdentifier }
+
+    func requireCurrent(in expectedApplication: HanlinApplicationContext? = nil) throws {
+        guard !isClosed else { throw HanlinHostError.staleContext }
+        try requireOriginalBinding(in: expectedApplication)
+    }
+
+    private func requireOriginalBinding(in expectedApplication: HanlinApplicationContext? = nil) throws {
+        guard let application,
+              expectedApplication == nil || expectedApplication === application,
+              application.ownsTemporaryConversation(self),
+              HanlinApplicationContextRegistry.context(for: context.container) === application,
+              application.modelContainer.mainContext === context,
+              record.id == conversationID, record.modelContext == nil, !record.isDeleted,
+              try application.configuration.namespace(conversationID: conversationID, temporary: true) == namespace
+        else { throw HanlinHostError.staleContext }
+    }
+
+    func hasBoundIdentity(_ message: ChatMessages) -> Bool {
+        messages[ObjectIdentifier(message)]?.message === message
+    }
+
+    func owns(_ message: ChatMessages) -> Bool {
+        guard let binding = messages[ObjectIdentifier(message)] else { return false }
+        return binding.message === message && binding.id == message.id
+            && messageIDs[message.id] == ObjectIdentifier(message)
+            && message.record === record && message.modelContext == nil && !message.isDeleted
+    }
+
+    /// Only the original controller/projection admits freshly created rows.
+    /// A mutable inverse or reused UUID cannot transfer another owner's row.
+    func admit(_ message: ChatMessages) throws {
+        try requireCurrent()
+        guard message.record === record, message.modelContext == nil, !message.isDeleted,
+              let application,
+              !application.messageBelongsToAnotherTemporaryOwner(message, excluding: self)
+        else { throw HanlinHostError.staleContext }
+        let identity = ObjectIdentifier(message)
+        if let existing = messages[identity] {
+            guard existing.message === message, existing.id == message.id else { throw HanlinHostError.staleContext }
+        } else {
+            guard messageIDs[message.id] == nil else { throw HanlinHostError.staleContext }
+            messages[identity] = MessageBinding(message)
+            messageIDs[message.id] = identity
+        }
+    }
+
+    func replaceProjection(_ rows: [ChatMessages]) throws {
+        try requireCurrent()
+        let originalRows = rows.filter { $0.record === record }
+        guard originalRows.allSatisfy(owns), rows.allSatisfy({
+            owns($0) || ($0.role == "information" && $0.record == nil && $0.modelContext == nil)
+        }) else { throw HanlinHostError.staleContext }
+        record.messages = originalRows
+        // Detect relationship auto-insertion instead of accepting a managed
+        // object merely because the caller requested a temporary conversation.
+        try requireCurrent()
+        guard originalRows.allSatisfy(owns) else { throw HanlinHostError.staleContext }
+    }
+
+    func performMutation(on conversation: ChatRecords, in modelContext: ModelContext,
+                         _ mutation: (_ save: () throws -> Void) throws -> Void) throws {
+        try requireCurrent()
+        guard conversation === record, modelContext === context else { throw HanlinHostError.staleContext }
+        try mutation { try self.requireCurrent() }
+        try requireCurrent()
+    }
+
+    /// Called synchronously by the original controller's admitted begin path.
+    /// A replacement controller shares this ceiling over late host cleanup.
+    func recordRequest(_ id: UUID) { lastRequestID = id }
+
+    /// The original input copier writes only into this newly created directory.
+    /// The owner retains its filesystem identity, not just a caller-supplied URL.
+    func reserveAttachmentDirectory() throws -> URL {
+        try requireCurrent()
+        let manager = FileManager.default
+        let url = manager.temporaryDirectory.appendingPathComponent(
+            "HanlinConversation-" + sceneID.uuidString + "-" + UUID().uuidString, isDirectory: true)
+        try manager.createDirectory(at: url, withIntermediateDirectories: false)
+        do {
+            let owned = try OwnedAttachmentDirectory(url: url)
+            try requireCurrent()
+            attachmentDirectories[url] = owned
+            return url
+        } catch {
+            try? manager.removeItem(at: url)
             throw error
         }
-        return record
+    }
+
+    func discardUnadmittedAttachmentDirectory(_ url: URL) throws {
+        try requireCurrent()
+        guard let owned = attachmentDirectories[url] else { throw HanlinHostError.staleContext }
+        try owned.removeIfOriginal()
+        attachmentDirectories.removeValue(forKey: url)
+    }
+
+    func ownsAttachment(_ url: URL) throws -> Bool {
+        try requireCurrent()
+        guard url.isFileURL else { return false }
+        let path = url.resolvingSymlinksInPath().standardizedFileURL.path
+        for owned in attachmentDirectories.values {
+            try owned.requireOriginal()
+            // Compare physical paths only after checking the original directory
+            // identity. External aliases may name its file; an inside symlink
+            // pointing outside still cannot authorize an unrelated file.
+            let root = owned.url.resolvingSymlinksInPath().standardizedFileURL.path
+            if path.hasPrefix(root + "/") { return true }
+        }
+        return false
+    }
+
+    private struct OwnedAttachmentDirectory {
+        let url: URL
+        let fileNumber: UInt64
+        let systemNumber: UInt64
+
+        init(url: URL) throws {
+            let attributes = try FileManager.default.attributesOfItem(atPath: url.path)
+            guard attributes[.type] as? FileAttributeType == .typeDirectory,
+                  let file = attributes[.systemFileNumber] as? NSNumber,
+                  let system = attributes[.systemNumber] as? NSNumber else { throw HanlinHostError.staleContext }
+            self.url = url.standardizedFileURL
+            fileNumber = file.uint64Value
+            systemNumber = system.uint64Value
+        }
+
+        func requireOriginal() throws {
+            let current = try Self(url: url)
+            guard current.fileNumber == fileNumber, current.systemNumber == systemNumber else {
+                throw HanlinHostError.staleContext
+            }
+        }
+
+        func removeIfOriginal() throws {
+            do { try requireOriginal() }
+            catch {
+                let value = error as NSError
+                if value.domain == NSCocoaErrorDomain,
+                   value.code == NSFileNoSuchFileError || value.code == NSFileReadNoSuchFileError { return }
+                throw error
+            }
+            try FileManager.default.removeItem(at: url)
+        }
+    }
+
+    /// Retain the actual original producer/diagnostics tail when its controller
+    /// releases the visible run. Completion removes only this exact task.
+    func trackRetirement(_ task: Task<Void, Never>) {
+        let id = UUID()
+        producerRetirements[id] = task
+        Task { @MainActor [weak self] in
+            await task.value
+            self?.producerRetirements.removeValue(forKey: id)
+        }
+    }
+
+    func close() async throws {
+        if let retirement { try await retirement.value; return }
+        try requireCurrent()
+        // Close admission before callbacks or any suspension. The original
+        // lease revokes this owner and its live children using its existing IDs.
+        isClosed = true
+        HanlinConversationRunLease.revoke(container: context.container, conversationID: conversationID)
+        let task = Task { @MainActor [self] in
+            var failure: (any Error)?
+            do { try await sessionOwner.invalidateAndDrain() }
+            catch { failure = error }
+            while !producerRetirements.isEmpty {
+                for (id, producer) in Array(producerRetirements) {
+                    await producer.value
+                    producerRetirements.removeValue(forKey: id)
+                }
+            }
+            do { try await richPresentation.drainSnapshotWrites() }
+            catch { if failure == nil { failure = error } }
+            if let failure { throw failure }
+            try requireOriginalBinding()
+            guard (record.messages ?? []).allSatisfy(owns) else { throw HanlinHostError.staleContext }
+            // Clear the original transient canonical record, children and
+            // secrets through its existing CAS/history barrier before release.
+            _ = try sessionOwner.clearHistory(conversation: record, conversationID: conversationID,
+                modelContext: context, temporary: true, replacementText: "")
+            record.messages = nil
+            messages.removeAll()
+            messageIDs.removeAll()
+            // No original producer, child or rich snapshot writer can still
+            // read these exact owned input copies after the joins above.
+            for owned in attachmentDirectories.values { try owned.removeIfOriginal() }
+            attachmentDirectories.removeAll()
+        }
+        retirement = task
+        try await task.value
     }
 }

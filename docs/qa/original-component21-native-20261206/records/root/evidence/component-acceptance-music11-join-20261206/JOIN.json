@@ -1,0 +1,727 @@
+{
+  "status": "SOURCE_BOUND_COMPONENT_ACCEPTANCE_JOIN_340",
+  "atUTC": "2026-12-06T20:45:21.444696+00:00",
+  "owner": "/root",
+  "priorAcceptedCount": 329,
+  "priorJoin": {
+    "path": "/Users/m1/builds/hanlin-integration-release-7d404929/evidence/component-acceptance-retry3-join-20261206/JOIN.json",
+    "sha256": "df413beb93828059e8b1799dbe78864782b5af55e6400df5f006b51452af3501"
+  },
+  "addedUniqueQualifiedInvocations": 11,
+  "cumulativeAcceptedCount": 340,
+  "newComponent": {
+    "source": "c806e88d37dee6667a5a23d173e22004f5a257c9",
+    "tree": "caadf269139e97ade79bcce0bf3bd9c76376a35a",
+    "qualification": {
+      "path": "/Users/m1/builds/hanlin-integration-unit-host-7d404929/evidence/apple-music-original11-native-c806e88d/QUALIFIED-NATIVE11.json",
+      "sha256": "b5a0de08b21585a9e6b96d831f4d5ce495896bcf72f7cac2b062461986831bd8"
+    },
+    "verifiedBindings": [
+      {
+        "path": "/Users/m1/builds/hanlin-integration-unit-host-7d404929/evidence/apple-music-original11-native-c806e88d/BOUND.json",
+        "sha256": "cfbd69f38cdff1572b440b9fea4a6f5f2707581340f64551bcbc13f80b562e44"
+      },
+      {
+        "path": "/Users/m1/builds/hanlin-integration-unit-host-7d404929/evidence/apple-music-original11-native-c806e88d/NATIVE-PLAN-c806e88d.json",
+        "sha256": "25d4b03e9b9d5b9180fdee684a7b01e5cfc13bd998d709bd9c35b424d82dc228"
+      },
+      {
+        "path": "/Users/m1/builds/hanlin-integration-unit-host-7d404929/evidence/apple-music-original11-native-c806e88d/SOURCE-PRODUCT-CLOSURE.json",
+        "sha256": "0edabff34cf54f14b71a0be49b352de7e7303d33427fee44bbde7fa9a165143d"
+      },
+      {
+        "path": "/Users/m1/builds/hanlin-integration-unit-host-7d404929/evidence/apple-music-original11-native-c806e88d/ROOT-SOURCE-PEER.json",
+        "sha256": "06703eecf05f9decc96ae32fceea51037a057b1ea850afa8a847a84f072bb99e"
+      },
+      {
+        "path": "/Users/m1/builds/hanlin-integration-unit-host-7d404929/evidence/apple-music-original11-native-c806e88d/PRIOR-LEDGER-LOOKUP.json",
+        "sha256": "19acd8ecb6a06da262c52615efdf80076911a64144def1249ef2cec7a8ceb056"
+      },
+      {
+        "path": "/Users/m1/builds/hanlin-integration-unit-host-7d404929/evidence/apple-music-original11-native-c806e88d/BEFORE-APPLE-MUSIC-APP.json",
+        "sha256": "b14f2720e509245411e95dce62260bd44efaab5afa75de35fe9e3cf8e851be0a"
+      },
+      {
+        "path": "/Users/m1/builds/hanlin-integration-unit-host-7d404929/acceptance-product-gaps-retry3-c806e88d/test-apple-music-app/receipt.json",
+        "sha256": "1a7f10e47fa34671559001d9b9c47461850c8ec7cbc0f78836f2758f83c6b1ee"
+      },
+      {
+        "path": "/Users/m1/builds/hanlin-integration-unit-host-7d404929/acceptance-product-gaps-retry3-c806e88d/test-apple-music-app/EXACT-INVOCATIONS.json",
+        "sha256": "a1623c5d5c9c309c5678f2af9f4fc81d89ab6dae50fb49f24be769dfc3a525dd"
+      },
+      {
+        "path": "/Users/m1/builds/hanlin-integration-unit-host-7d404929/acceptance-product-gaps-retry3-c806e88d/test-apple-music-app/results.json",
+        "sha256": "05baa9d22b07a6af12cf71bc6e937a06b643adbfa7a1b72c8dcf806330b0cc4d"
+      },
+      {
+        "path": "/Users/m1/builds/hanlin-integration-unit-host-7d404929/acceptance-product-gaps-retry3-c806e88d/test-apple-music-app/test-without-building.log",
+        "sha256": "7ccf67ddf4aad01c9f9f03c494ec024667fbcbb35db84e82acba7f04533250c6"
+      },
+      {
+        "path": "/Users/m1/builds/hanlin-integration-unit-host-7d404929/acceptance-product-gaps-retry3-c806e88d/build/receipt.json",
+        "sha256": "14c6eacfba9dc06d5d8cb480e0d2aa733825ee3534f52bc10fae8a44c3d8c597"
+      }
+    ],
+    "newInvocations": [
+      {
+        "method": "HanlinAppleMusicNativeAppTests/routeOnlyPresentsAndRejectsCallerAuthority()",
+        "nodeIdentifierURL": "test://com.apple.xcode/AI_HLY/AI_HLYTests/HanlinAppleMusicNativeAppTests/routeOnlyPresentsAndRejectsCallerAuthority()",
+        "arguments": null,
+        "status": "Passed",
+        "durationInSeconds": 0.011861085891723633,
+        "rawNativePassLine": "\u2714 Test routeOnlyPresentsAndRejectsCallerAuthority() passed after 0.011 seconds."
+      },
+      {
+        "method": "HanlinAppleMusicNativeAppTests/openingAndRefreshingNeverRequestAccess()",
+        "nodeIdentifierURL": "test://com.apple.xcode/AI_HLY/AI_HLYTests/HanlinAppleMusicNativeAppTests/openingAndRefreshingNeverRequestAccess()",
+        "arguments": null,
+        "status": "Passed",
+        "durationInSeconds": 0.002916097640991211,
+        "rawNativePassLine": "\u2714 Test openingAndRefreshingNeverRequestAccess() passed after 0.002 seconds."
+      },
+      {
+        "method": "HanlinAppleMusicNativeAppTests/explicitButtonUsesOneOriginalRequestAndThenReadsSubscription()",
+        "nodeIdentifierURL": "test://com.apple.xcode/AI_HLY/AI_HLYTests/HanlinAppleMusicNativeAppTests/explicitButtonUsesOneOriginalRequestAndThenReadsSubscription()",
+        "arguments": null,
+        "status": "Passed",
+        "durationInSeconds": 0.001779794692993164,
+        "rawNativePassLine": "\u2714 Test explicitButtonUsesOneOriginalRequestAndThenReadsSubscription() passed after 0.001 seconds."
+      },
+      {
+        "method": "HanlinAppleMusicNativeAppTests/deniedAndRestrictedAccessUsesSettingsWithoutImplicitRequest()",
+        "nodeIdentifierURL": "test://com.apple.xcode/AI_HLY/AI_HLYTests/HanlinAppleMusicNativeAppTests/deniedAndRestrictedAccessUsesSettingsWithoutImplicitRequest()",
+        "arguments": null,
+        "status": "Passed",
+        "durationInSeconds": 0.00021219253540039062,
+        "rawNativePassLine": "\u2714 Test deniedAndRestrictedAccessUsesSettingsWithoutImplicitRequest() passed after 0.001 seconds."
+      },
+      {
+        "method": "HanlinAppleMusicNativeAppTests/inactiveNativePromptDoesNotCancelOrReplay()",
+        "nodeIdentifierURL": "test://com.apple.xcode/AI_HLY/AI_HLYTests/HanlinAppleMusicNativeAppTests/inactiveNativePromptDoesNotCancelOrReplay()",
+        "arguments": null,
+        "status": "Passed",
+        "durationInSeconds": 0.000247955322265625,
+        "rawNativePassLine": "\u2714 Test inactiveNativePromptDoesNotCancelOrReplay() passed after 0.001 seconds."
+      },
+      {
+        "method": "HanlinAppleMusicNativeAppTests/backgroundedPromptPreservesReceiptAndRefreshesWithoutReplay()",
+        "nodeIdentifierURL": "test://com.apple.xcode/AI_HLY/AI_HLYTests/HanlinAppleMusicNativeAppTests/backgroundedPromptPreservesReceiptAndRefreshesWithoutReplay()",
+        "arguments": null,
+        "status": "Passed",
+        "durationInSeconds": 0.0002460479736328125,
+        "rawNativePassLine": "\u2714 Test backgroundedPromptPreservesReceiptAndRefreshesWithoutReplay() passed after 0.001 seconds."
+      },
+      {
+        "method": "HanlinAppleMusicNativeAppTests/closedOriginalOwnerCannotStartOrPopulateAnotherSession()",
+        "nodeIdentifierURL": "test://com.apple.xcode/AI_HLY/AI_HLYTests/HanlinAppleMusicNativeAppTests/closedOriginalOwnerCannotStartOrPopulateAnotherSession()",
+        "arguments": null,
+        "status": "Passed",
+        "durationInSeconds": 0.0002319812774658203,
+        "rawNativePassLine": "\u2714 Test closedOriginalOwnerCannotStartOrPopulateAnotherSession() passed after 0.001 seconds."
+      },
+      {
+        "method": "HanlinAppleMusicNativeAppTests/invalidResultCannotClaimSuccessfulAuthorization()",
+        "nodeIdentifierURL": "test://com.apple.xcode/AI_HLY/AI_HLYTests/HanlinAppleMusicNativeAppTests/invalidResultCannotClaimSuccessfulAuthorization()",
+        "arguments": null,
+        "status": "Passed",
+        "durationInSeconds": 0.0036580562591552734,
+        "rawNativePassLine": "\u2714 Test invalidResultCannotClaimSuccessfulAuthorization() passed after 0.003 seconds."
+      },
+      {
+        "method": "HanlinAppleMusicNativeAppTests/subscriptionReadFailureWithholdsSnapshotWithoutRepeatingPermission()",
+        "nodeIdentifierURL": "test://com.apple.xcode/AI_HLY/AI_HLYTests/HanlinAppleMusicNativeAppTests/subscriptionReadFailureWithholdsSnapshotWithoutRepeatingPermission()",
+        "arguments": null,
+        "status": "Passed",
+        "durationInSeconds": 0.002162933349609375,
+        "rawNativePassLine": "\u2714 Test subscriptionReadFailureWithholdsSnapshotWithoutRepeatingPermission() passed after 0.002 seconds."
+      },
+      {
+        "method": "HanlinAppleMusicNativeAppTests/screenCaptureProjectionDoesNotInventPersistentPermission()",
+        "nodeIdentifierURL": "test://com.apple.xcode/AI_HLY/AI_HLYTests/HanlinAppleMusicNativeAppTests/screenCaptureProjectionDoesNotInventPersistentPermission()",
+        "arguments": null,
+        "status": "Passed",
+        "durationInSeconds": 0.00023889541625976562,
+        "rawNativePassLine": "\u2714 Test screenCaptureProjectionDoesNotInventPersistentPermission() passed after 0.001 seconds."
+      },
+      {
+        "method": "HanlinAppleMusicNativeAppTests/canonicalProviderUsesOriginalNativeAccessScreen()",
+        "nodeIdentifierURL": "test://com.apple.xcode/AI_HLY/AI_HLYTests/HanlinAppleMusicNativeAppTests/canonicalProviderUsesOriginalNativeAccessScreen()",
+        "arguments": null,
+        "status": "Passed",
+        "durationInSeconds": 0.006642341613769531,
+        "rawNativePassLine": "\u2714 Test canonicalProviderUsesOriginalNativeAccessScreen() passed after 0.006 seconds."
+      }
+    ],
+    "nativeResultsUniquePassed": 11,
+    "closedProcessGroups": [
+      28593,
+      28624,
+      28697,
+      29012,
+      29849,
+      29860
+    ],
+    "sourceAndLocksUnchanged": true,
+    "sameOriginalBuildReused": true,
+    "priorLedgerLookup": {
+      "status": "ORIGINAL_ELEVEN_NOT_FOUND_IN_OWN_FULL_PRIOR_NATIVE_LEDGER",
+      "owner": "/root/backlog_product",
+      "atUTC": "2026-12-06T16:23:05.655105+00:00",
+      "testPath": "/Users/m1/builds/hanlin-integration-unit-host-7d404929/source/AI_HLYTests/HanlinAppleMusicNativeAppTests.swift",
+      "testSHA256": "197cf0f3727c2f36c7fb54860ee9699b870a15086ae11a6232da9db4dfca1fcb",
+      "selectors": [
+        "HanlinAppleMusicNativeAppTests/routeOnlyPresentsAndRejectsCallerAuthority()",
+        "HanlinAppleMusicNativeAppTests/openingAndRefreshingNeverRequestAccess()",
+        "HanlinAppleMusicNativeAppTests/explicitButtonUsesOneOriginalRequestAndThenReadsSubscription()",
+        "HanlinAppleMusicNativeAppTests/deniedAndRestrictedAccessUsesSettingsWithoutImplicitRequest()",
+        "HanlinAppleMusicNativeAppTests/inactiveNativePromptDoesNotCancelOrReplay()",
+        "HanlinAppleMusicNativeAppTests/backgroundedPromptPreservesReceiptAndRefreshesWithoutReplay()",
+        "HanlinAppleMusicNativeAppTests/closedOriginalOwnerCannotStartOrPopulateAnotherSession()",
+        "HanlinAppleMusicNativeAppTests/invalidResultCannotClaimSuccessfulAuthorization()",
+        "HanlinAppleMusicNativeAppTests/subscriptionReadFailureWithholdsSnapshotWithoutRepeatingPermission()",
+        "HanlinAppleMusicNativeAppTests/screenCaptureProjectionDoesNotInventPersistentPermission()",
+        "HanlinAppleMusicNativeAppTests/canonicalProviderUsesOriginalNativeAccessScreen()"
+      ],
+      "priorProofListPath": "/Users/m1/builds/hanlin-integration-unit-host-7d404929/evidence/ask-public-entry-native-async-join-07/PR30-PRIOR-LEDGER-ABSENCE.json",
+      "priorProofListSHA256": "487fa78914da1780d086e93c969ab7eeccfb042d9235a714008531f098df1de7",
+      "searchedProofs": [
+        {
+          "path": "/Users/m1/builds/hanlin-integration-unit-host-7d404929/acceptance-temporary-conversation-2fa0ef06/test-temporary-conversation/EXACT-INVOCATIONS.json",
+          "sha256": "a6ff03f9f7ee955147d08560209888b6194fc02cc1e397424eea62736fdf7573",
+          "bytes": 8240
+        },
+        {
+          "path": "/Users/m1/builds/hanlin-integration-unit-host-7d404929/acceptance-temporary-conversation-2fa0ef06/test-temporary-conversation/test-results.log",
+          "sha256": "89363bbfb719f147075017a7804e6a5d098bcda2aec0d84d62c03aac24902395",
+          "bytes": 16518
+        },
+        {
+          "path": "/Users/m1/builds/hanlin-integration-unit-host-7d404929/acceptance-temporary-conversation-2fa0ef06/test-temporary-conversation/receipt.json",
+          "sha256": "fe5acbdcfc0b17d7023317e3f1810e4a4200747a632222fdab50ed095f1ab371",
+          "bytes": 33027
+        },
+        {
+          "path": "/Users/m1/builds/hanlin-integration-unit-host-7d404929/acceptance-temporary-front-572c5e04/test-temporary-front/EXACT-INVOCATIONS.json",
+          "sha256": "41e7f6709a5a43cbb63e200f32a353dc38c2047be9912fcbdbd27bf71465dfe2",
+          "bytes": 3828
+        },
+        {
+          "path": "/Users/m1/builds/hanlin-integration-unit-host-7d404929/acceptance-temporary-front-572c5e04/test-temporary-front/test-results.log",
+          "sha256": "da8e9092bc844f6e73f5c0a8b02c94e995055ba4ae5e613365b114870c9fec40",
+          "bytes": 6231
+        },
+        {
+          "path": "/Users/m1/builds/hanlin-integration-unit-host-7d404929/acceptance-temporary-front-572c5e04/test-temporary-front/receipt.json",
+          "sha256": "061fcf8083f3aa68284771ba03b3f1fa013869c119cdfbf3c080cefafa0bc542",
+          "bytes": 25208
+        },
+        {
+          "path": "/Users/m1/builds/hanlin-integration-unit-host-7d404929/acceptance-workflow-screen-fix-78b601c5/test-workflow-screen-fix/test-results.log",
+          "sha256": "c5f54f621f02c202d16fd7da4a29349e6111c8668b1bd1ec59d1e9851241ddf1",
+          "bytes": 380
+        },
+        {
+          "path": "/Users/m1/builds/hanlin-integration-unit-host-7d404929/acceptance-workflow-screen-fix-78b601c5/test-workflow-screen-fix/receipt.json",
+          "sha256": "00ea36928e018bfe0169b26407db4021c7c22109a5364bb53cbdc0789699d19c",
+          "bytes": 20431
+        },
+        {
+          "path": "/Users/m1/builds/hanlin-integration-unit-host-7d404929/acceptance-agent10-apple-7d77f38c/test-agent-workflow/EXACT-INVOCATIONS.json",
+          "sha256": "06d2029c77ee66c527ce20373d769b0f938c74386404ec901ad976d92cfa43e6",
+          "bytes": 1583
+        },
+        {
+          "path": "/Users/m1/builds/hanlin-integration-unit-host-7d404929/acceptance-agent10-apple-7d77f38c/test-agent-workflow/test-results.log",
+          "sha256": "7980e028ec5ba6e48e94462e5d52114fecab0eff775e6e5705d1a17dc0cba3eb",
+          "bytes": 4107
+        },
+        {
+          "path": "/Users/m1/builds/hanlin-integration-unit-host-7d404929/acceptance-agent10-apple-7d77f38c/test-agent-workflow/receipt.json",
+          "sha256": "72537508539921baab632586e1badbc4e46a126d0f53abde95409011c35dfd5c",
+          "bytes": 21079
+        },
+        {
+          "path": "/Users/m1/builds/hanlin-integration-unit-host-7d404929/acceptance-agent10-apple-7d77f38c/test-apple-screen/EXACT-INVOCATIONS.json",
+          "sha256": "4ecfa7c5b1ff2f20d48aeecf566ac4e00848e274b5196df4c19fa17f2fae0fa3",
+          "bytes": 19852
+        },
+        {
+          "path": "/Users/m1/builds/hanlin-integration-unit-host-7d404929/acceptance-agent10-apple-7d77f38c/test-apple-screen/test-results.log",
+          "sha256": "d449cf7f12af76758574bb2a880426d8ee4cdd84207c431a7deabe3774da0e19",
+          "bytes": 28865
+        },
+        {
+          "path": "/Users/m1/builds/hanlin-integration-unit-host-7d404929/acceptance-agent10-apple-7d77f38c/test-apple-screen/receipt.json",
+          "sha256": "048f4823d47ea971ed1b67fc222c5b2b6cb3973b7ecdccba706bbf34906d7aaf",
+          "bytes": 42703
+        },
+        {
+          "path": "/Users/m1/builds/hanlin-integration-unit-host-7d404929/acceptance-agent10-apple-7d77f38c/test-apple-weather-host/test-results.log",
+          "sha256": "cc92922b7c8ecbd8f58d8105877e4edfa32d7c5f8d70c666be77f09404dbf753",
+          "bytes": 373
+        },
+        {
+          "path": "/Users/m1/builds/hanlin-integration-unit-host-7d404929/acceptance-agent10-apple-7d77f38c/test-apple-weather-host/receipt.json",
+          "sha256": "2b49b9fc4b85a70f64c6044ca37a2c00c4c4f23c638cad023d4197f25c0cc8de",
+          "bytes": 22219
+        },
+        {
+          "path": "/Users/m1/builds/hanlin-integration-unit-host-7d404929/acceptance-share-presentation-89228dfc/test-share-presentation/EXACT-INVOCATIONS.json",
+          "sha256": "d83810a59a16e4c825526e9bb342598cf8379e9440704bd4d2ada0656374e23f",
+          "bytes": 3155
+        },
+        {
+          "path": "/Users/m1/builds/hanlin-integration-unit-host-7d404929/acceptance-share-presentation-89228dfc/test-share-presentation/test-results.log",
+          "sha256": "08b52799a71611ef2e850e42d8adc43c1b83a9fa4f91bbcf26879e51159f8927",
+          "bytes": 5174
+        },
+        {
+          "path": "/Users/m1/builds/hanlin-integration-unit-host-7d404929/acceptance-share-presentation-89228dfc/test-share-presentation/receipt.json",
+          "sha256": "b069ad1f16b2cb421c782bbe245a7270f4375c22d9d094a351af26fd0bd6c4aa",
+          "bytes": 24227
+        },
+        {
+          "path": "/Users/m1/builds/hanlin-integration-unit-host-7d404929/acceptance-agent10-apple-7d77f38c-weather-retry02/test-apple-weather-host/EXACT-INVOCATIONS.json",
+          "sha256": "ee3263204d3729fe146d98577220ee09fd50e69c907fcc560abeb0b370b11572",
+          "bytes": 15103
+        },
+        {
+          "path": "/Users/m1/builds/hanlin-integration-unit-host-7d404929/acceptance-agent10-apple-7d77f38c-weather-retry02/test-apple-weather-host/test-results.log",
+          "sha256": "80d3b2475a2c310632ed9bab2408e5d5a13a3285648961905f70093a2f1e4524",
+          "bytes": 21957
+        },
+        {
+          "path": "/Users/m1/builds/hanlin-integration-unit-host-7d404929/acceptance-agent10-apple-7d77f38c-weather-retry02/test-apple-weather-host/receipt.json",
+          "sha256": "61f87b098e3c89927d075e98398cd5bec5ea04f9177a2d158ced602e2673faa0",
+          "bytes": 38116
+        },
+        {
+          "path": "/Users/m1/builds/hanlin-integration-unit-host-7d404929/acceptance-public-entry-9b5a0d77/test-public-entry/EXACT-INVOCATIONS.json",
+          "sha256": "9bf7449ea82560a4dd94fe7e5b0dba53f9df0bcd783e2aadfec850885b6d374f",
+          "bytes": 2609
+        },
+        {
+          "path": "/Users/m1/builds/hanlin-integration-unit-host-7d404929/acceptance-public-entry-9b5a0d77/test-public-entry/test-results.log",
+          "sha256": "502b3439905561fd5edb3fbaeaf489e93fd0acf0e148bdfe284b2dd9dec75a2d",
+          "bytes": 8654
+        },
+        {
+          "path": "/Users/m1/builds/hanlin-integration-unit-host-7d404929/acceptance-public-entry-9b5a0d77/test-public-entry/receipt.json",
+          "sha256": "4b9ca2a2d5d35158001bfcd60ff3146e5f7fb4dede41f3975c7ce84ee440c224",
+          "bytes": 23494
+        },
+        {
+          "path": "/Users/m1/builds/hanlin-integration-unit-host-7d404929/acceptance-workflow-screen-fix-78b601c5-retry02/test-workflow-screen-fix/EXACT-INVOCATIONS.json",
+          "sha256": "d2f603a6a1684aa30f6b9a72f28fe2cbaad584f97b5208a55d244fd42265969d",
+          "bytes": 7917
+        },
+        {
+          "path": "/Users/m1/builds/hanlin-integration-unit-host-7d404929/acceptance-workflow-screen-fix-78b601c5-retry02/test-workflow-screen-fix/test-results.log",
+          "sha256": "91d5c0e26c3e901631d9b30f9ab45f5cb3582cde1cc86669fd2b14577aeafdeb",
+          "bytes": 12844
+        },
+        {
+          "path": "/Users/m1/builds/hanlin-integration-unit-host-7d404929/acceptance-workflow-screen-fix-78b601c5-retry02/test-workflow-screen-fix/receipt.json",
+          "sha256": "4f2cca2c6c4a5711e2a1dbd36248a8a34574e23b02177ee3f9fd1e1b27b0447c",
+          "bytes": 28814
+        },
+        {
+          "path": "/Users/m1/builds/hanlin-integration-unit-host-7d404929/acceptance-ask-shortcuts-84b8d570/test-ask-shortcuts/EXACT-INVOCATIONS.json",
+          "sha256": "6cbcebe94f1b18e13835321a5b250ed2f2d67eb04525b86007a2de20b5ff4092",
+          "bytes": 5264
+        },
+        {
+          "path": "/Users/m1/builds/hanlin-integration-unit-host-7d404929/acceptance-ask-shortcuts-84b8d570/test-ask-shortcuts/test-results.log",
+          "sha256": "4f9cff49a8f2d005d60dc7abb3800b9f2fee736f9036b59cf3897d0957fe8389",
+          "bytes": 7951
+        },
+        {
+          "path": "/Users/m1/builds/hanlin-integration-unit-host-7d404929/acceptance-ask-shortcuts-84b8d570/test-ask-shortcuts/receipt.json",
+          "sha256": "cb76f7abc69ced6c58afcba082f9ef5081b5f305cf96f274072ecc0ec488bd9e",
+          "bytes": 26763
+        },
+        {
+          "path": "/Users/m1/builds/hanlin-integration-unit-host-7d404929/acceptance-public-entry-92f5bc9f/test-public-entry/EXACT-INVOCATIONS.json",
+          "sha256": "9f73a922a407771528af2da13df723b41550364b65a6e7fb595b4b062f6c621d",
+          "bytes": 2229
+        },
+        {
+          "path": "/Users/m1/builds/hanlin-integration-unit-host-7d404929/acceptance-public-entry-92f5bc9f/test-public-entry/test-results.log",
+          "sha256": "6965a4b832d1b8251e72bb185acb75f8e3f35f49c6b2dcf95cb89406e63daa97",
+          "bytes": 4228
+        },
+        {
+          "path": "/Users/m1/builds/hanlin-integration-unit-host-7d404929/acceptance-public-entry-92f5bc9f/test-public-entry/receipt.json",
+          "sha256": "b8016a7bada548c5726c6d7d6f1eeab621cc5e99054e80002382ca59272c7292",
+          "bytes": 22743
+        },
+        {
+          "path": "/Users/m1/builds/hanlin-integration-unit-host-7d404929/acceptance-temporary-conversation-9b9abdd2/test-temporary-conversation-retry/test-results.log",
+          "sha256": "d8c558b1e00b3b045301d48d4a20a59f4c43d3b0c29adea957f91ba0003000ec",
+          "bytes": 392
+        },
+        {
+          "path": "/Users/m1/builds/hanlin-integration-unit-host-7d404929/acceptance-temporary-conversation-9b9abdd2/test-temporary-conversation-retry/receipt.json",
+          "sha256": "2c5b229869f9aa4d686eab52b9aff09e5d1bc881fc3b3d3779d018ddb9bf2c84",
+          "bytes": 20681
+        },
+        {
+          "path": "/Users/m1/builds/hanlin-integration-unit-host-7d404929/acceptance-agent10-4bb69cac/test-agent-workflow/EXACT-INVOCATIONS.json",
+          "sha256": "9c1c96f4b57114d32d17976f70938857c33192603ad50d31142447af8dcef181",
+          "bytes": 1583
+        },
+        {
+          "path": "/Users/m1/builds/hanlin-integration-unit-host-7d404929/acceptance-agent10-4bb69cac/test-agent-workflow/test-results.log",
+          "sha256": "82f2f44117ccfaf2f98c088d95c2001e76c9cbd383e39387c22381c2bde81522",
+          "bytes": 8114
+        },
+        {
+          "path": "/Users/m1/builds/hanlin-integration-unit-host-7d404929/acceptance-agent10-4bb69cac/test-agent-workflow/receipt.json",
+          "sha256": "a6dcb2a3d7528ab7b5198655aa8c0b56cc21767f48da8ecdc1a54e8453ba36ce",
+          "bytes": 20585
+        },
+        {
+          "path": "/Users/m1/builds/hanlin-integration-unit-host-7d404929/acceptance-agent10-4bb69cac/test-agent-history/EXACT-INVOCATIONS.json",
+          "sha256": "cf0fc3462bff1dd40ff636a9462dd3059aeb8685695a7a095c240e7894cb0bce",
+          "bytes": 8611
+        },
+        {
+          "path": "/Users/m1/builds/hanlin-integration-unit-host-7d404929/acceptance-agent10-4bb69cac/test-agent-history/test-results.log",
+          "sha256": "02a2506bd3a26a041c6ac24bac5a7174878ad59a96fb4f72fab4649c2855e6bd",
+          "bytes": 13165
+        },
+        {
+          "path": "/Users/m1/builds/hanlin-integration-unit-host-7d404929/acceptance-agent10-4bb69cac/test-agent-history/receipt.json",
+          "sha256": "a5ae805be9dad2a1a2be88d608b9f7c60e3eb997fe45dee5aa439c2b8ea4cbaa",
+          "bytes": 29639
+        },
+        {
+          "path": "/Users/m1/builds/hanlin-integration-unit-host-7d404929/acceptance-e4147889/test-skills/EXACT-INVOCATIONS.json",
+          "sha256": "268165038fa4e65e76ae2f0d9e7bcff8f9f1aecf613239752aa1f280905831c1",
+          "bytes": 5646
+        },
+        {
+          "path": "/Users/m1/builds/hanlin-integration-unit-host-7d404929/acceptance-e4147889/test-skills/test-results.log",
+          "sha256": "d85ad1393ba547e35fdd0df0c49090262d1e3cc4d7dac240d8f730bb62cc26d9",
+          "bytes": 9337
+        },
+        {
+          "path": "/Users/m1/builds/hanlin-integration-unit-host-7d404929/acceptance-e4147889/test-skills/receipt.json",
+          "sha256": "a4fd359006563949facb7f19e0f404088952de38403326c7dff3024520552f1c",
+          "bytes": 24527
+        },
+        {
+          "path": "/Users/m1/builds/hanlin-integration-unit-host-7d404929/acceptance-selected-capabilities-1a92fc5b/test-selected-capabilities/EXACT-INVOCATIONS.json",
+          "sha256": "ae64ff9d1e777cb1f6b8ed2c39310c16b5c35c67ba8770806bb33c7326dcb9c6",
+          "bytes": 8171
+        },
+        {
+          "path": "/Users/m1/builds/hanlin-integration-unit-host-7d404929/acceptance-selected-capabilities-1a92fc5b/test-selected-capabilities/test-results.log",
+          "sha256": "2aa052bd7844abb4f0faac63384450bfacdbbdf365f575bbc380aed395e9b9cf",
+          "bytes": 12333
+        },
+        {
+          "path": "/Users/m1/builds/hanlin-integration-unit-host-7d404929/acceptance-selected-capabilities-1a92fc5b/test-selected-capabilities/receipt.json",
+          "sha256": "9ec0bf350664104aa4a9644c7e102ff5dfa5d0a4d9471d0db86648b7e6cb810c",
+          "bytes": 32143
+        },
+        {
+          "path": "/Users/m1/builds/hanlin-integration-unit-host-7d404929/acceptance-temporary-conversation-74d4037f/test-temporary-conversation/EXACT-INVOCATIONS.json",
+          "sha256": "96fffb68a4db658471ae0b378c8c1a136fe94766195ee43e94ec6c7d3e9ae4b8",
+          "bytes": 7041
+        },
+        {
+          "path": "/Users/m1/builds/hanlin-integration-unit-host-7d404929/acceptance-temporary-conversation-74d4037f/test-temporary-conversation/test-results.log",
+          "sha256": "9034ff3a0f163c346ee0aeb1bcd463e968ef674df15cc175ac22803913204919",
+          "bytes": 12299
+        },
+        {
+          "path": "/Users/m1/builds/hanlin-integration-unit-host-7d404929/acceptance-temporary-conversation-74d4037f/test-temporary-conversation/receipt.json",
+          "sha256": "4708c6cac9fcc08aed608dc3365dcb30191c47ab9940d901af84ea47fd0ad2d1",
+          "bytes": 30650
+        },
+        {
+          "path": "/Users/m1/builds/hanlin-integration-unit-host-7d404929/acceptance-temporary-conversation-9b9abdd2-infra02/test-temporary-conversation-retry/EXACT-INVOCATIONS.json",
+          "sha256": "9219d99b27314dbf5dc7f3aaed72646eb525b221b4f9f0cf003a34e993311ad6",
+          "bytes": 2463
+        },
+        {
+          "path": "/Users/m1/builds/hanlin-integration-unit-host-7d404929/acceptance-temporary-conversation-9b9abdd2-infra02/test-temporary-conversation-retry/test-results.log",
+          "sha256": "85651294de665afd5daa23ca1b5279731734db5283af5759d3825bac0a72bcfa",
+          "bytes": 4359
+        },
+        {
+          "path": "/Users/m1/builds/hanlin-integration-unit-host-7d404929/acceptance-temporary-conversation-9b9abdd2-infra02/test-temporary-conversation-retry/receipt.json",
+          "sha256": "12c9281e5bac9205177bb9c6895299c9b8197b77cb2770a82028b630266fe56d",
+          "bytes": 23308
+        },
+        {
+          "path": "/Users/m1/builds/hanlin-integration-unit-host-7d404929/acceptance-62582149/test-schemas/EXACT-INVOCATIONS.json",
+          "sha256": "cc259474ab527ef4962547969460c0bf1d14be4348cf80c791edaafbf5b003ad",
+          "bytes": 1608
+        },
+        {
+          "path": "/Users/m1/builds/hanlin-integration-unit-host-7d404929/acceptance-62582149/test-schemas/test-results.log",
+          "sha256": "2b8d4b99a7ccc5205bbd41127698c42554caafe84dfee0104295ae391dc3fb47",
+          "bytes": 3833
+        },
+        {
+          "path": "/Users/m1/builds/hanlin-integration-unit-host-7d404929/acceptance-62582149/test-schemas/receipt.json",
+          "sha256": "24689d03368cde00cbfbf7d3751f3c124173660013d872a12e713da0132c8427",
+          "bytes": 20108
+        },
+        {
+          "path": "/Users/m1/builds/hanlin-integration-unit-host-7d404929/acceptance-62582149/test-skills/EXACT-INVOCATIONS.json",
+          "sha256": "cb71c295e98fe9106bfed29f207a1d8a8aa4469d47663039bc754612a621bef6",
+          "bytes": 5646
+        },
+        {
+          "path": "/Users/m1/builds/hanlin-integration-unit-host-7d404929/acceptance-62582149/test-skills/test-results.log",
+          "sha256": "7809ce483b6e2b9698b9d6ffdc5cd774504223fd153dce5f88dadbbcfb4d0ffe",
+          "bytes": 9337
+        },
+        {
+          "path": "/Users/m1/builds/hanlin-integration-unit-host-7d404929/acceptance-62582149/test-skills/receipt.json",
+          "sha256": "5ce5c30cd7104de240a1b37601926ce5d45ecc584ea19b25bf6055bd2df66298",
+          "bytes": 24546
+        },
+        {
+          "path": "/Users/m1/builds/hanlin-integration-unit-host-7d404929/acceptance-62582149/test-decimal-shadow/EXACT-INVOCATIONS.json",
+          "sha256": "a294889847087e95004f13c2a94ab27386263c748ef7bbdc4fce968540ab8884",
+          "bytes": 4661
+        },
+        {
+          "path": "/Users/m1/builds/hanlin-integration-unit-host-7d404929/acceptance-62582149/test-decimal-shadow/test-results.log",
+          "sha256": "3efe09733256e417e4b381d5105b5c0460952934e53b255423244de8b4f8a7ab",
+          "bytes": 8075
+        },
+        {
+          "path": "/Users/m1/builds/hanlin-integration-unit-host-7d404929/acceptance-62582149/test-decimal-shadow/receipt.json",
+          "sha256": "2e1142c98d726c15d6308ce2e262d8ebf9c6da073214dfef085eb9d79f0c293f",
+          "bytes": 24079
+        },
+        {
+          "path": "/Users/m1/builds/hanlin-integration-unit-host-7d404929/acceptance-62582149/test-schema-authorship/EXACT-INVOCATIONS.json",
+          "sha256": "8c14f4c83262636ca054e2973d3422cffb8ad2bf00992bbcbf88831b9ecbee11",
+          "bytes": 2285
+        },
+        {
+          "path": "/Users/m1/builds/hanlin-integration-unit-host-7d404929/acceptance-62582149/test-schema-authorship/test-results.log",
+          "sha256": "b66ba12af8cb19f6bb7b83269921e65ab039919c66ad066593e8c92b0c67fa44",
+          "bytes": 4725
+        },
+        {
+          "path": "/Users/m1/builds/hanlin-integration-unit-host-7d404929/acceptance-62582149/test-schema-authorship/receipt.json",
+          "sha256": "41ea38bc514d1efd2acfde35a26edf277adc6cde99c5d8b426d4590506da2b76",
+          "bytes": 20933
+        },
+        {
+          "path": "/Users/m1/builds/hanlin-integration-unit-host-7d404929/acceptance-62582149/test-stream/test-results.log",
+          "sha256": "e1b68cfda437d909fad618b3254681fcefbecec5bcc157d9b54f1dda4f5ff4d7",
+          "bytes": 347
+        },
+        {
+          "path": "/Users/m1/builds/hanlin-integration-unit-host-7d404929/acceptance-62582149/test-stream/receipt.json",
+          "sha256": "27d3f2e6995d63c968255df84bae705972fc5cc81e2a232f580db1b26c58eeb9",
+          "bytes": 18721
+        },
+        {
+          "path": "/Users/m1/builds/hanlin-integration-unit-host-7d404929/acceptance-43f8d023/test-schemas/EXACT-INVOCATIONS.json",
+          "sha256": "6f3b0e825fa2c7fc1135d443133d33dfacd81b0684c4bed1cad970685b6c3ad7",
+          "bytes": 1906
+        },
+        {
+          "path": "/Users/m1/builds/hanlin-integration-unit-host-7d404929/acceptance-43f8d023/test-schemas/test-results.log",
+          "sha256": "3a0ccec750a681cffe82ffae9a197014fa4582385cdd0a7feb229f7ef113f733",
+          "bytes": 5148
+        },
+        {
+          "path": "/Users/m1/builds/hanlin-integration-unit-host-7d404929/acceptance-43f8d023/test-schemas/receipt.json",
+          "sha256": "0d69fe2a7b1cb5eb2da2eaa9de0adb84f9c05d2d9ae3dc1e7e70859edd65ab74",
+          "bytes": 20711
+        },
+        {
+          "path": "/Users/m1/builds/hanlin-integration-unit-host-7d404929/acceptance-43f8d023/test-decimal-shadow/EXACT-INVOCATIONS.json",
+          "sha256": "047c03ab39de6aa47d29ad978e2a21c3e483007195dd5dfd62365679173fb2ca",
+          "bytes": 4661
+        },
+        {
+          "path": "/Users/m1/builds/hanlin-integration-unit-host-7d404929/acceptance-43f8d023/test-decimal-shadow/test-results.log",
+          "sha256": "332f15e6f5ff1dc89e0bc3e4ca986b62e8dfc4e9ba4ed689fd4754d379e2cc74",
+          "bytes": 8071
+        },
+        {
+          "path": "/Users/m1/builds/hanlin-integration-unit-host-7d404929/acceptance-43f8d023/test-decimal-shadow/receipt.json",
+          "sha256": "681f0e39d4f198ba246241622c71fb74e3c82d01559fab7adf92bdc70ac9c287",
+          "bytes": 24084
+        },
+        {
+          "path": "/Users/m1/builds/hanlin-integration-unit-host-7d404929/acceptance-d6df08ba/test-schemas/EXACT-INVOCATIONS.json",
+          "sha256": "f07ce5db80e8edb010574eeac077efab4c706d98816b5797d784de6fec7871c1",
+          "bytes": 1906
+        },
+        {
+          "path": "/Users/m1/builds/hanlin-integration-unit-host-7d404929/acceptance-d6df08ba/test-schemas/test-results.log",
+          "sha256": "4839ac6100fc01b2a451df91d93f20954e44cbebce0d88d9459f21b8e02f9714",
+          "bytes": 5147
+        },
+        {
+          "path": "/Users/m1/builds/hanlin-integration-unit-host-7d404929/acceptance-d6df08ba/test-schemas/receipt.json",
+          "sha256": "b4ef9d218c723bad623c3f3f156b9c9b55b7ca79a25a0fcb1932baed30e3eab2",
+          "bytes": 20585
+        },
+        {
+          "path": "/Users/m1/builds/hanlin-integration-unit-host-7d404929/acceptance-d6df08ba/test-skills/EXACT-INVOCATIONS.json",
+          "sha256": "132abb9a5289b6337d3b09f21d67247aa4c912e70684f0c3c9d1a96471bcd74b",
+          "bytes": 5646
+        },
+        {
+          "path": "/Users/m1/builds/hanlin-integration-unit-host-7d404929/acceptance-d6df08ba/test-skills/test-results.log",
+          "sha256": "2de93e28251025a05890d7b0ddea12e5b5b1a7b3b983f3fd31c5346093d8195b",
+          "bytes": 9327
+        },
+        {
+          "path": "/Users/m1/builds/hanlin-integration-unit-host-7d404929/acceptance-d6df08ba/test-skills/receipt.json",
+          "sha256": "c5e55010d7d72f2f47ed5fc6cf8704ea5a31d8e7936b53433668b53cb875c8c3",
+          "bytes": 24419
+        },
+        {
+          "path": "/Users/m1/builds/hanlin-integration-unit-host-7d404929/acceptance-d6df08ba/test-schema-authorship/test-results.log",
+          "sha256": "e0962ba4d2c92518dde4ccae4a7715c9eb54697ede23b9a787969e65740e7f7f",
+          "bytes": 358
+        },
+        {
+          "path": "/Users/m1/builds/hanlin-integration-unit-host-7d404929/acceptance-d6df08ba/test-schema-authorship/receipt.json",
+          "sha256": "46a73ce497c489274e05203a6caa1e7e2dd9d9a867d2aaf99a7f84583adac13b",
+          "bytes": 18404
+        },
+        {
+          "path": "/Users/m1/builds/hanlin-integration-unit-host-7d404929/acceptance-d6df08ba/test-stream/EXACT-INVOCATIONS.json",
+          "sha256": "50fb380a35adaac4720b88cd35d500c4c57d7332f04d27ceed70e8fa912ec272",
+          "bytes": 1559
+        },
+        {
+          "path": "/Users/m1/builds/hanlin-integration-unit-host-7d404929/acceptance-d6df08ba/test-stream/test-results.log",
+          "sha256": "d5c7609213067ec610d93c5358a08fdb8fe76d20c0f03d73bfa30fab59b9e8e3",
+          "bytes": 3413
+        },
+        {
+          "path": "/Users/m1/builds/hanlin-integration-unit-host-7d404929/acceptance-d6df08ba/test-stream/receipt.json",
+          "sha256": "65da0a1bcc78a79e011e72e0d8c6b60a46dd0e625bd5c546bb1a34a65f376706",
+          "bytes": 20213
+        },
+        {
+          "path": "/Users/m1/builds/hanlin-integration-unit-host-7d404929/acceptance-62582149-stream-attempt02/test-stream/EXACT-INVOCATIONS.json",
+          "sha256": "c1b2b603ddfdda31fed9745bf0318dc343b021c05d748ecf2dff530313726d9d",
+          "bytes": 1559
+        },
+        {
+          "path": "/Users/m1/builds/hanlin-integration-unit-host-7d404929/acceptance-62582149-stream-attempt02/test-stream/test-results.log",
+          "sha256": "12ce4a39904bdbd4d1517d7b6b465f6b1fc1c51fa6032f9f0b944cfc10cc0277",
+          "bytes": 3429
+        },
+        {
+          "path": "/Users/m1/builds/hanlin-integration-unit-host-7d404929/acceptance-62582149-stream-attempt02/test-stream/receipt.json",
+          "sha256": "ff5fcca14c43aec152357ddd6e26002bf0390f92f3dff540041168f29635cec6",
+          "bytes": 20495
+        },
+        {
+          "path": "/Users/m1/builds/hanlin-integration-unit-host-7d404929/evidence/FINAL-32-NATIVE-ACCEPTANCE-62582149.json",
+          "sha256": "67f9d0076ff9b9f70f026cb4359333954f37f35b9313a41c2b841bb3a4d24910",
+          "bytes": 40940
+        },
+        {
+          "path": "/Users/m1/builds/hanlin-integration-unit-host-7d404929/evidence/FINAL-32-UNIT-IMPACT-ACCEPTANCE-e4147889.json",
+          "sha256": "8388d8b55946cf16090fb67024b4e4bbb4637f0d5448a5285645d18806937f66",
+          "bytes": 96172
+        }
+      ],
+      "matches": {
+        "routeOnlyPresentsAndRejectsCallerAuthority": [],
+        "openingAndRefreshingNeverRequestAccess": [],
+        "explicitButtonUsesOneOriginalRequestAndThenReadsSubscription": [],
+        "deniedAndRestrictedAccessUsesSettingsWithoutImplicitRequest": [],
+        "inactiveNativePromptDoesNotCancelOrReplay": [],
+        "backgroundedPromptPreservesReceiptAndRefreshesWithoutReplay": [],
+        "closedOriginalOwnerCannotStartOrPopulateAnotherSession": [],
+        "invalidResultCannotClaimSuccessfulAuthorization": [],
+        "subscriptionReadFailureWithholdsSnapshotWithoutRepeatingPermission": [],
+        "screenCaptureProjectionDoesNotInventPersistentPermission": [],
+        "canonicalProviderUsesOriginalNativeAccessScreen": []
+      },
+      "projectSHA256": "1d4e0128618b960cb2729139e017c61df50bac6ba5cdd43921c659bb2769eb00",
+      "projectMembershipExcerpts": [
+        {
+          "line": 1133,
+          "context": "\t\tA10000000000000000000062 /* commandDictionary.plist */ = {isa = PBXFileReference; explicitFileType = text; name = commandDictionary.plist; path = Packages/IOSSystemLite/Sources/IOSSystemLite/Resources/commandDictionary.plist; sourceTree = SOURCE_ROOT; };\n\t\tA10000000000000000000063 /* extraCommandsDictionary.plist */ = {isa = PBXFileReference; explicitFileType = text; name = extraCommandsDictionary.plist; path = Packages/IOSSystemLite/Sources/IOSSystemLite/Resources/extraCommandsDictionary.plist; sourceTree = SOURCE_ROOT; };\n\t\tD7B6C3C12D50A55D004E3AD6 /* AI_Hanlin.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = AI_Hanlin.app; sourceTree = BUILT_PRODUCTS_DIR; };\n\t\tB10000000000000000000002 /* AI_HLYTests.xctest */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = AI_HLYTests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };\n\t\tE30000000000000000000001 /* AI_HLYUITests.xctest */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = AI_HLYUITests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };\n\t\tD20000000000000000000020 /* HanlinScriptingWidgets.appex */ = {isa = PBXFileReference; explicitFileType = \"wrapper.app-extension\"; includeInIndex = 0; path = HanlinScriptingWidgets.appex; sourceTree = BUILT_PRODUCTS_DIR; };\n\t\tE40000000000000000000020 /* ChavrusaChatShare.appex */ = {isa = PBXFileReference; explicitFileType = \"wrapper.app-extension\"; includeInIndex = 0; path = ChavrusaChatShare.appex; sourceTree = BUILT_PRODUCTS_DIR; };\n\t\tE50000000000000000000020 /* ChavrusaChatTranslationProvider.appex */ = {isa = PBXFileReference; explicitFileType = \"wrapper.extensionkit-extension\"; includeInIndex = 0; path = ChavrusaChatTranslationProvider.appex; sourceTree = BUILT_PRODUCTS_DIR; };\n\t\tE60000000000000000000020 /* ChavrusaChatNotificationService.appex */ = {isa = PBXFileReference; explicitFileType = \"wrapper.app-extension\"; includeInIndex = 0; path = ChavrusaChatNotificationService.appex; sourceTree = BUILT_PRODUCTS_DIR; };\n\t\tD7C6558C2E6C731A0041F1C7 /* Config.xcconfig */ = {isa = PBXFileReference; lastKnownFileType = text.xcconfig; path = Config.xcconfig; sourceTree = \"<group>\"; };"
+        },
+        {
+          "line": 1862,
+          "context": "/* Begin PBXFileSystemSynchronizedBuildFileExceptionSet section */\n\t\tD20000000000000000000031 /* Exceptions for HanlinScriptingWidgets folder */ = {\n\t\t\tisa = PBXFileSystemSynchronizedBuildFileExceptionSet;\n\t\t\tmembershipExceptions = (\n\t\t\t\tHanlinScriptingWidgets.entitlements,\n\t\t\t\tInfo.plist,\n\t\t\t);\n\t\t\ttarget = D20000000000000000000050 /* HanlinScriptingWidgets */;\n\t\t};\n\t\tE40000000000000000000031 /* Exceptions for ChavrusaChatShare folder */ = {"
+        },
+        {
+          "line": 1870,
+          "context": "\t\t};\n\t\tE40000000000000000000031 /* Exceptions for ChavrusaChatShare folder */ = {\n\t\t\tisa = PBXFileSystemSynchronizedBuildFileExceptionSet;\n\t\t\tmembershipExceptions = (\n\t\t\t\tChavrusaChatShare.entitlements,\n\t\t\t\tInfo.plist,\n\t\t\t);\n\t\t\ttarget = E40000000000000000000050 /* ChavrusaChatShare */;\n\t\t};\n\t\tE50000000000000000000031 /* Exceptions for ChavrusaChatTranslationProvider folder */ = {"
+        },
+        {
+          "line": 1878,
+          "context": "\t\t};\n\t\tE50000000000000000000031 /* Exceptions for ChavrusaChatTranslationProvider folder */ = {\n\t\t\tisa = PBXFileSystemSynchronizedBuildFileExceptionSet;\n\t\t\tmembershipExceptions = (\n\t\t\t\tChavrusaChatTranslationProvider.entitlements,\n\t\t\t\tInfo.plist,\n\t\t\t);\n\t\t\ttarget = E50000000000000000000050 /* ChavrusaChatTranslationProvider */;\n\t\t};\n\t\tE60000000000000000000031 /* Exceptions for ChavrusaChatNotificationService folder */ = {"
+        },
+        {
+          "line": 1886,
+          "context": "\t\t};\n\t\tE60000000000000000000031 /* Exceptions for ChavrusaChatNotificationService folder */ = {\n\t\t\tisa = PBXFileSystemSynchronizedBuildFileExceptionSet;\n\t\t\tmembershipExceptions = (\n\t\t\t\tChavrusaChatNotificationService.entitlements,\n\t\t\t\tInfo.plist,\n\t\t\t);\n\t\t\ttarget = E60000000000000000000050 /* ChavrusaChatNotificationService */;\n\t\t};\n\t\tA10000000000000000000030 /* Exceptions for AI_HLY folder in AI_Hanlin target */ = {"
+        },
+        {
+          "line": 1894,
+          "context": "\t\t};\n\t\tA10000000000000000000030 /* Exceptions for AI_HLY folder in AI_Hanlin target */ = {\n\t\t\tisa = PBXFileSystemSynchronizedBuildFileExceptionSet;\n\t\t\tmembershipExceptions = (\n\t\t\t\t\"ChatView.swift\" ,\n\t\t\t\t\"Downstream\" ,\n\t\t\t\t\"Downstream/AgentActivity/AgentActivityModels.swift\" ,\n\t\t\t\t\"Downstream/AgentActivity/AgentActivityPersistence.swift\" ,\n\t\t\t\t\"Downstream/AgentActivity/AgentActivityStepView.swift\" ,\n\t\t\t\t\"Downstream/AgentActivity/AgentEvent.swift\" ,"
+        },
+        {
+          "line": 2755,
+          "context": "\t\t};\n\t\tAC1ABB952E27F64536D6C1FE = {\n\t\t\t\"isa\" = \"PBXFileSystemSynchronizedBuildFileExceptionSet\";\n\t\t\t\"membershipExceptions\" = (\n\t\t\t\t\"Info.plist\",\n\t\t\t\t\"HanlinMiniAppsWidgets.entitlements\",\n\t\t\t);\n\t\t\t\"target\" = \"AC1A01653B049EEFD4A02BC6\";\n\t\t};\n\t\tAC1A0045A8A564CE7C1E3CB5 = {"
+        },
+        {
+          "line": 2763,
+          "context": "\t\t};\n\t\tAC1A0045A8A564CE7C1E3CB5 = {\n\t\t\t\"isa\" = \"PBXFileSystemSynchronizedBuildFileExceptionSet\";\n\t\t\t\"membershipExceptions\" = (\n\t\t\t\t\"Info.plist\",\n\t\t\t\t\"HanlinMiniAppsShare.entitlements\",\n\t\t\t);\n\t\t\t\"target\" = \"AC1AF61019ACF70564084A0F\";\n\t\t};\n\t\tAC1A2BAB113A8C47D3948678 = {"
+        },
+        {
+          "line": 2771,
+          "context": "\t\t};\n\t\tAC1A2BAB113A8C47D3948678 = {\n\t\t\t\"isa\" = \"PBXFileSystemSynchronizedBuildFileExceptionSet\";\n\t\t\t\"membershipExceptions\" = (\n\t\t\t\t\"Info.plist\",\n\t\t\t\t\"HanlinMiniAppsTranslationProvider.entitlements\",\n\t\t\t);\n\t\t\t\"target\" = \"AC1AAB1214124A3513123C79\";\n\t\t};\n\t\tAC1A9185B3B115E3031BE620 = {"
+        },
+        {
+          "line": 2779,
+          "context": "\t\t};\n\t\tAC1A9185B3B115E3031BE620 = {\n\t\t\t\"isa\" = \"PBXFileSystemSynchronizedBuildFileExceptionSet\";\n\t\t\t\"membershipExceptions\" = (\n\t\t\t\t\"Info.plist\",\n\t\t\t\t\"HanlinMiniAppsNotificationService.entitlements\",\n\t\t\t);\n\t\t\t\"target\" = \"AC1AB2E6EF07D8BD19B35EDC\";\n\t\t};\n\t\tAC1A38C2CBF0EB3ECA0010C4 = {"
+        },
+        {
+          "line": 2787,
+          "context": "\t\t};\n\t\tAC1A38C2CBF0EB3ECA0010C4 = {\n\t\t\t\"isa\" = \"PBXFileSystemSynchronizedBuildFileExceptionSet\";\n\t\t\t\"membershipExceptions\" = (\n\t\t\t\t\"Info.plist\",\n\t\t\t\t\"HanlinMiniAppsKeyboard.entitlements\",\n\t\t\t);\n\t\t\t\"target\" = \"AC1A9D0BD4FE0767C06C27EC\";\n\t\t};\n\t\tAC1AC4EF69FA4B761338875B = {"
+        },
+        {
+          "line": 2795,
+          "context": "\t\t};\n\t\tAC1AC4EF69FA4B761338875B = {\n\t\t\t\"isa\" = \"PBXFileSystemSynchronizedBuildFileExceptionSet\";\n\t\t\t\"membershipExceptions\" = (\n\t\t\t\t\"Info.plist\",\n\t\t\t\t\"HanlinMiniAppsNotificationContent.entitlements\",\n\t\t\t);\n\t\t\t\"target\" = \"AC1A7D240E2DB977937226A0\";\n\t\t};\n\t\tAC1A70D09DF905CBD552311D = {"
+        },
+        {
+          "line": 2803,
+          "context": "\t\t};\n\t\tAC1A70D09DF905CBD552311D = {\n\t\t\t\"isa\" = \"PBXFileSystemSynchronizedBuildFileExceptionSet\";\n\t\t\t\"membershipExceptions\" = (\n\t\t\t\t\"Info.plist\",\n\t\t\t\t\"HanlinMiniAppsCameraCapture.entitlements\",\n\t\t\t);\n\t\t\t\"target\" = \"AC1A7134E61D322FB5CC2B3A\";\n\t\t};\n/* End PBXFileSystemSynchronizedBuildFileExceptionSet section */"
+        },
+        {
+          "line": 2822,
+          "context": "\t\t};\n\t\tB10000000000000000000003 /* AI_HLYTests */ = {\n\t\t\tisa = PBXFileSystemSynchronizedRootGroup;\n\t\t\tpath = AI_HLYTests;\n\t\t\tsourceTree = \"<group>\";\n\t\t};\n\t\tE30000000000000000000002 /* AI_HLYUITests */ = {\n\t\t\tisa = PBXFileSystemSynchronizedRootGroup;\n\t\t\tpath = AI_HLYUITests;\n\t\t\tsourceTree = \"<group>\";"
+        },
+        {
+          "line": 6204,
+          "context": "\t\t};\n\t\t7FE313BA594C7AB411944585 = {\n\t\t\t\"isa\" = \"PBXFileSystemSynchronizedBuildFileExceptionSet\";\n\t\t\t\"membershipExceptions\" = (\"HanlinMiniApps.entitlements\", \"Info.plist\", );\n\t\t\t\"target\" = \"F80000000000000000000001\";\n\t\t};\n\t\t8D33A066854EE7E205101D10 = {\n\t\t\t\"isa\" = \"PBXResourcesBuildPhase\";\n\t\t\t\"buildActionMask\" = \"2147483647\";\n\t\t\t\"files\" = ();"
+        }
+      ],
+      "nativeExecutions": 0,
+      "notAddedToCurrentCombined10": true,
+      "limits": "Own exact90-file ledger only. Original8 component methods/45 accepted executions are distinct and must not be replayed. Does not claim absence from other owners."
+    },
+    "priorSourcePeerSHA256": "06703eecf05f9decc96ae32fceea51037a057b1ea850afa8a847a84f072bb99e"
+  },
+  "newNativeExecutionsByJoin": 0,
+  "limits": [
+    "Each accepted component invocation retains its own source and runtime identity.",
+    "This adds11 original app-host Music component cases only; prior8 component45 results were not replayed.",
+    "No live Music account authorization, fullapp UI or TestFlight acceptance is implied."
+  ]
+}

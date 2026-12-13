@@ -1,0 +1,37 @@
+{
+  "status": "CLOSED_NATIVE_PRODUCTS_AND_INPUTS_CUSTODY_VERIFIED",
+  "startedAtUTC": "2026-12-06T20:35:23.335899+00:00",
+  "source": "644a15a3a39c9450169109890da9268962ab661d",
+  "proofOnlyHEAD": "cc7075d22d60c29568d22408cf5f89b4a3dd4623",
+  "qualificationSHA256": "d03c4ef7d150fdd4303cca7b9bbd4bfdf20e1e8330de09828c053929de8b4c9b",
+  "groups": [
+    {
+      "label": "copy-products",
+      "pgid": 98359,
+      "exit": 0,
+      "remaining": []
+    },
+    {
+      "label": "copy-original-native-evidence",
+      "pgid": 98360,
+      "exit": 0,
+      "remaining": []
+    }
+  ],
+  "sourceInputs": 70,
+  "originalsRemain": true,
+  "endedAtUTC": "2026-12-06T20:35:24.146724+00:00",
+  "productsPath": "/Users/m1/builds/hanlin-provider-refusal-8c41bf36/closed-native-custody-644a15a3-before-inline-eof-requalification-attempt02/Products",
+  "productEntries": 142,
+  "productBytes": 223040688,
+  "productManifestSHA256": "9a1a44821a150deffd1f6449cbebe63be0c8509ee5cb6d37d9ca8273c345130b",
+  "originalSourceManifestSHA256": "0fefc9eff6483a7a60b5e7fb33d26639feaff428bafe0f9e99e00dd4cfcc99d1",
+  "rawWrapperSHA256": "c83150601a36fdaec4b998ea8ae8a00558da801ce8aee5d351233a3f0ebcbac5",
+  "nativeQualificationSHA256": "d03c4ef7d150fdd4303cca7b9bbd4bfdf20e1e8330de09828c053929de8b4c9b",
+  "allCriticalProductsReverified": 10,
+  "allOriginalInputsReverified": 70,
+  "pinsUntouched": true,
+  "originalSourceAndEvidenceUntouched": true,
+  "noTestsExecuted": true,
+  "freeBytesAfter": 14623461376
+}

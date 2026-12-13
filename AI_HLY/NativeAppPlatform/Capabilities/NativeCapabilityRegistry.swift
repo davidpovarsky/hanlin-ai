@@ -1,5 +1,8 @@
 import Foundation
 import HanlinScriptDeviceServices
+#if canImport(MusicKit)
+import MusicKit
+#endif
 
 @MainActor
 final class NativeCapabilityRegistry {
@@ -11,6 +14,23 @@ final class NativeCapabilityRegistry {
         switch request.capability {
         case .network, .pasteboardRead, .pasteboardWrite, .translation:
             return .available
+        case .screenCapture:
+            // Screen selection grants belong to the original capture session.
+            // No previous picker or type availability establishes a new grant.
+            return .notRequested
+        case .music:
+            #if canImport(MusicKit)
+            // Passive discovery only. The visible native Music app owns the
+            // explicit user action that may request system authorization.
+            switch MusicAuthorization.currentStatus {
+            case .authorized: return .allowed
+            case .denied, .restricted: return .denied
+            case .notDetermined: return .notRequested
+            @unknown default: return .unavailable
+            }
+            #else
+            return .unavailable
+            #endif
         case .photos:
             #if canImport(Photos)
             switch HanlinApplePhotosService.authorizationStatus() {

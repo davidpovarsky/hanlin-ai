@@ -77,14 +77,32 @@ public struct HanlinWorkspaceView: View {
 public struct HanlinSettingsView: View {
     private let context: HanlinApplicationContext
     private let onDone: (() -> Void)?
+    private let onOpenLibrary: (() -> Void)?
+    private let onOpenMiniApps: (() -> Void)?
 
     public init(context: HanlinApplicationContext, onDone: (() -> Void)? = nil) {
         self.context = context
         self.onDone = onDone
+        self.onOpenLibrary = nil
+        self.onOpenMiniApps = nil
+    }
+
+    /// Adds host-owned destinations without creating another workspace or store.
+    /// The original initializer remains available to existing SDK consumers.
+    public init(context: HanlinApplicationContext,
+                onOpenLibrary: (() -> Void)?,
+                onOpenMiniApps: (() -> Void)?,
+                onDone: (() -> Void)? = nil) {
+        self.context = context
+        self.onDone = onDone
+        self.onOpenLibrary = onOpenLibrary
+        self.onOpenMiniApps = onOpenMiniApps
     }
 
     public var body: some View {
-        SettingsView(onDone: onDone).hanlinApplicationContext(context)
+        SettingsView(onDone: onDone, onOpenLibrary: onOpenLibrary,
+            onOpenMiniApps: onOpenMiniApps)
+            .hanlinApplicationContext(context)
     }
 }
 

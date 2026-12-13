@@ -69,11 +69,11 @@ class NativeListReaderTests(unittest.TestCase):
         return reader.terminal_result(request, IDENTITY, set(), commands, armed)
 
     def test_retained_real_emitted_dictionary_has_four_native_arrays(self):
-        document = json.loads((Path(__file__).parent / "fixtures/native_lists_actionsdata.json").read_text())
+        document = json.loads((Path(__file__).parent / "Fixtures/native_lists_actionsdata.json").read_text())
         self.assertEqual(len(reader.metadata_contract(document)["parameters"]), 9)
 
     def test_missing_or_scalar_array_metadata_is_rejected(self):
-        original = json.loads((Path(__file__).parent / "fixtures/native_lists_actionsdata.json").read_text())
+        original = json.loads((Path(__file__).parent / "Fixtures/native_lists_actionsdata.json").read_text())
         for mutation in ("missing", "scalar", "wrongPrimitive", "wrongSwitch"):
             document = copy.deepcopy(original)
             action = document["actions"]["HanlinRunMiniAppShortcutIntent"]

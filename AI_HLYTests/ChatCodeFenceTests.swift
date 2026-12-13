@@ -75,6 +75,11 @@ struct ChatCodeFenceTests {
     }
 
     @Test func assetsFailClosedOnTamperingAndVisibleDocumentDisablesScripts() async throws {
+        // Verify the actual Objective-C protocol entry, not only a similarly named Swift method.
+        let policySelector = NSSelectorFromString("webView:decidePolicyForNavigationAction:decisionHandler:")
+        let engine = ChatCodeFenceEngine()
+        #expect(engine.responds(to: policySelector),
+                "The rendering worker must register its original navigation policy delegate.")
         let assets = try ChatCodeFenceDocument.loadAssets()
         let worker = ChatCodeFenceDocument.workerHTML(assets: assets)
         #expect(worker.contains("connect-src 'none'") && worker.contains("frame-src 'none'"))
@@ -97,6 +102,9 @@ struct ChatCodeFenceTests {
         defer { window.isHidden = true }
         host.view.layoutIfNeeded()
         let view = try #require(findWebView(host.view))
+        let delegate = try #require(view.navigationDelegate)
+        #expect(delegate.responds(to: policySelector),
+                "The actual mounted preview must register its original navigation policy delegate.")
         #expect(!view.configuration.defaultWebpagePreferences.allowsContentJavaScript)
         #expect(!view.configuration.websiteDataStore.isPersistent)
         #expect(!view.allowsLinkPreview)

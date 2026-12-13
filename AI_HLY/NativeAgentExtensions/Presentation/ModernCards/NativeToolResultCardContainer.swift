@@ -31,7 +31,7 @@ struct NativeToolResultCardContainer<Content: View>: View {
     var body: some View {
         VStack(alignment: .leading, spacing: NativeToolResultCardStyle.sectionSpacing) {
             HStack(alignment: .firstTextBaseline, spacing: 9) {
-                Image(systemName: systemImage)
+                HanlinResultIcon(fallback: systemImage)
                     .font(HanlinTypography.fixed(size: 20, weight: .medium))
                     .foregroundStyle(.secondary)
                     .frame(width: 22)

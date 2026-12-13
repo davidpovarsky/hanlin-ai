@@ -1,0 +1,41 @@
+{
+  "schemaVersion": 1,
+  "mode": "direct-swift-with-original-plan-workspace-lock-and-private-active-pins",
+  "globalManagerModified": false,
+  "managedPlan": {
+    "workspace": "/Users/m1/builds/hanlin-share-cancellation-native-8c41bf36/package",
+    "workspace_lock_key": "063fce0814ace0ae9d61d625.workspace.lock",
+    "project": "Hanlin AI",
+    "profile": "share-cancellation-native-8c41bf36",
+    "job_key": "be9175d3720562ac6dae4317",
+    "package_key": "23ef8779a5f0f00ead84e6e4",
+    "derived": "/Users/m1/caches/managed/derived/be9175d3720562ac6dae4317",
+    "sources": "/Users/m1/caches/managed/sources/be9175d3720562ac6dae4317",
+    "packages": "/Users/m1/caches/managed/packages/23ef8779a5f0f00ead84e6e4"
+  },
+  "estimateIncrementalBytes": 1073741824,
+  "marginBytes": 4294967296,
+  "availableBeforeBytes": 130121629696,
+  "sourceSHA": "2f82b4970dc761e8ace8dd44111122c8bca228e8",
+  "sourceManifestSHA256": "d8b48c48630315ac81e8ff7d001ac483165a1286efef4a4c36f1410e14d4ec1c",
+  "developerDir": "/Applications/Xcode.app/Contents/Developer",
+  "swiftVersion": "Apple Swift version 6.4 (swiftlang-6.4.0.34.1 clang-2100.3.34.1)\nTarget: arm64-apple-macosx27.0.0",
+  "argv": [
+    "/usr/bin/xcrun",
+    "swift",
+    "test",
+    "--package-path",
+    "/Users/m1/builds/hanlin-share-cancellation-native-8c41bf36/package",
+    "--scratch-path",
+    "/Users/m1/caches/managed/derived/be9175d3720562ac6dae4317/swift-share",
+    "--cache-path",
+    "/Users/m1/caches/managed/packages/23ef8779a5f0f00ead84e6e4",
+    "--jobs",
+    "1",
+    "--filter",
+    "HanlinShareExtensionItemIntakeTests/bodyOnlyPreservesUnicodeWhitespaceAndPublishesOriginalBatch"
+  ],
+  "selectedMethods": [
+    "bodyOnlyPreservesUnicodeWhitespaceAndPublishesOriginalBatch"
+  ]
+}

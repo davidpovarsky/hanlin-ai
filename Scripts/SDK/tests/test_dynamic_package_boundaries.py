@@ -183,6 +183,48 @@ class DynamicPackageBoundaryTests(unittest.TestCase):
         self.assertIn("/" + NODE_BINARY + "/Package.swift", patterns)
         self.assertNotIn("/" + NODE_BINARY + "/Package.swift/", patterns)
 
+
+    def test_nativescript_dynamic_owner_keeps_original_sibling_binary_locations(self):
+        folder = "Packages/HanlinNativeScriptRuntime/Sources/HanlinNativeScriptCoreSupport"
+        runtime = "Packages/HanlinNativeScriptRuntime/Sources/HanlinNativeScriptRuntime"
+        native = {"name": "HanlinNativeScriptCoreSupport",
+                  "products": [product("HanlinNativeScriptCoreSupport", ["HanlinNativeScriptCoreSupport"], True)],
+                  "dependencies": [{"sourceControl": [{
+                      "identity": "ios-spm",
+                      "location": {"remote": [{"urlString": "https://github.com/NativeScript/ios-spm.git"}]},
+                      "requirement": {"exact": ["9.1.1"]}}]}],
+                  "targets": [
+                      target("HanlinNativeScriptCoreSupport", ".", [
+                          edge("NativeScript", "ios-spm"),
+                          {"byName": ["TNSWidgets", None]}, {"byName": ["NSCWinterTC", None]}]),
+                      target("TNSWidgets", "../../Artifacts/TNSWidgets.xcframework", kind="binary"),
+                      target("NSCWinterTC", "../../Artifacts/NSCWinterTC.xcframework", kind="binary")]}
+        self.manifests[folder] = native
+        for name, text in ((folder + "/Package.swift", "// original package fixture"),
+                           (folder + "/Original.mm", "// original native bridge"),
+                           (runtime + "/Original.swift", "// original Runtime consumer")):
+            path = self.root / name
+            path.parent.mkdir(parents=True, exist_ok=True)
+            path.write_text(text + "\n")
+        self.description["dependencies"].append(
+            local("HanlinNativeScriptCoreSupport", "hanlinnativescriptcoresupport", folder))
+        self.description["targets"][0]["dependencies"].append({"byName": ["HanlinNativeScriptRuntime", None]})
+        self.description["targets"].append(target("HanlinNativeScriptRuntime", runtime,
+            [edge("HanlinNativeScriptCoreSupport", "HanlinNativeScriptCoreSupport")]))
+        graph = self.graph()
+        self.assertEqual({item["name"] for item in graph["binaryTargets"]},
+                         {"Libffi", "NodeMobile", "TNSWidgets", "NSCWinterTC"})
+        self.assertEqual(len(graph["binaryTargets"]), 4)
+        self.assertIn(folder, graph["sourcePaths"])
+        self.assertIn(folder + "/Package.swift", graph["sourcePaths"])
+        self.assertIn(runtime, graph["sourcePaths"])
+        self.assertEqual(graph["targetOwners"]["HanlinNativeScriptCoreSupport"]["packagePath"], folder)
+        for name in ("TNSWidgets", "NSCWinterTC"):
+            binary = next(item for item in graph["binaryTargets"] if item["name"] == name)
+            self.assertEqual(binary["path"], "../../Artifacts/" + name + ".xcframework")
+            self.assertEqual(graph["targetOwners"][name]["targetPath"],
+                "Packages/HanlinNativeScriptRuntime/Artifacts/" + name + ".xcframework")
+
     def test_unreferenced_nested_product_never_materializes_its_sources(self):
         description = copy.deepcopy(self.description)
         description["targets"][0]["dependencies"] = [edge("HanlinExpoNativeCore", "HanlinExpoNativeCore")]

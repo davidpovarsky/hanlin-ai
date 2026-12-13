@@ -1,0 +1,1548 @@
+diff --git a/Packages/HanlinPresentationSDK/Sources/HanlinChatUI/HanlinComponentCatalogView.swift b/Packages/HanlinPresentationSDK/Sources/HanlinChatUI/HanlinComponentCatalogView.swift
+index 5307d3f9b51358050486c9d9c08535756b9e4a82..506b1920dafeaa275064ba8fe20db27375331931 100644
+--- a/Packages/HanlinPresentationSDK/Sources/HanlinChatUI/HanlinComponentCatalogView.swift
++++ b/Packages/HanlinPresentationSDK/Sources/HanlinChatUI/HanlinComponentCatalogView.swift
+@@ -1,6 +1,7 @@
+ import HanlinLocalization
+ import SwiftUI
+ import HanlinPresentationKit
++import HanlinRichUI
+ 
+ /// A native, live catalogue of the exact tokens used by the app and chat SDK.
+ /// Sample controls own local state and never call tools or modify preferences.
+@@ -9,37 +10,25 @@ public struct HanlinComponentCatalogView: View {
+     @State private var isEnabled = true
+     @State private var selected = 0
+     @State private var amount = 0.5
++    @State private var actionCount = 0
++    @State private var previewPreset = ChatMotionPreset.relaxed
++    @State private var previewExpanded = true
++    @Environment(\.locale) private var locale
+ 
+-    public init() {}
++    private let onUseComponent: (@MainActor (OpenUIComponentMetadata, HanlinComponentDefinition) -> Void)?
++
++    /// Preserves the original read-only gallery initializer.
++    public init() { onUseComponent = nil }
++
++    /// Sends the selected original OpenUI definition and its authenticated
++    /// provenance only after an explicit user action. The host decides how to
++    /// use that design reference; the gallery never starts authoring.
++    public init(onUseComponent: (@MainActor (OpenUIComponentMetadata, HanlinComponentDefinition) -> Void)?) {
++        self.onUseComponent = onUseComponent
++    }
+ 
+     public var body: some View {
+         List {
+-            Section(hanlin: "Typography") {
+-                Text("Large title", bundle: HanlinLocalization.bundle).font(HanlinTypography.largeTitle)
+-                Text("Title", bundle: HanlinLocalization.bundle).font(HanlinTypography.title)
+-                Text("Section heading", bundle: HanlinLocalization.bundle).font(HanlinTypography.title2)
+-                Text("Subsection heading", bundle: HanlinLocalization.bundle).font(HanlinTypography.title3)
+-                Text("Headline", bundle: HanlinLocalization.bundle).font(HanlinTypography.headline)
+-                Text("Body · עברית · English · 中文", bundle: HanlinLocalization.bundle).font(HanlinTypography.body)
+-                Text("Secondary text", bundle: HanlinLocalization.bundle).font(HanlinTypography.subheadline)
+-                Text("Callout", bundle: HanlinLocalization.bundle).font(HanlinTypography.callout)
+-                Text("Supporting text", bundle: HanlinLocalization.bundle).font(HanlinTypography.footnote)
+-                Text("Caption", bundle: HanlinLocalization.bundle).font(HanlinTypography.caption)
+-                Text("Metadata", bundle: HanlinLocalization.bundle).font(HanlinTypography.caption2)
+-            }
+-            Section(hanlin: "System controls") {
+-                Toggle(hanlin: "Enabled", isOn: $isEnabled)
+-                Picker(hanlin: "Selection", selection: $selected) {
+-                    Text("First", bundle: HanlinLocalization.bundle).tag(0)
+-                    Text("Second", bundle: HanlinLocalization.bundle).tag(1)
+-                }
+-                Slider(value: $amount) { Text("Value", bundle: HanlinLocalization.bundle) }
+-                Button(hanlin: "Action", systemImage: "checkmark") {}
+-                Menu(hanlin: "Menu", systemImage: "ellipsis") {
+-                    Button(hanlin: "First action", systemImage: "star") {}
+-                    Button(hanlin: "Second action", systemImage: "square.and.arrow.up") {}
+-                }
+-            }
+             Section(hanlin: "Inline search") {
+                 #if canImport(UIKit)
+                 HanlinSearchField(text: $query, prompt: String(localized: "Search", bundle: HanlinLocalization.bundle),
+@@ -48,16 +37,90 @@ public struct HanlinComponentCatalogView: View {
+                 TextField(hanlin: "Search", text: $query)
+                 #endif
+             }
+-            Section(hanlin: "Appearance") {
+-                Label(hanlin: "Accent", systemImage: "circle.fill").foregroundStyle(.tint)
+-                Label(hanlin: "Primary text", systemImage: "textformat").foregroundStyle(.primary)
+-                Label(hanlin: "Secondary text", systemImage: "textformat").foregroundStyle(.secondary)
+-                LabeledContent(hanlin: "Minimum touch target", value: "\(Int(HanlinControlMetrics.minimumHitTarget)) pt")
+-                LabeledContent(hanlin: "Page inset", value: "\(Int(HanlinControlMetrics.pageInset)) pt")
++            if matches(["Typography", "Large title", "Title", "Section heading", "Subsection heading", "Headline", "Body · עברית · English · 中文", "Secondary text", "Callout", "Supporting text", "Caption", "Metadata"]) {
++                Section(hanlin: "Typography") {
++                    Text("Large title", bundle: HanlinLocalization.bundle).font(HanlinTypography.largeTitle)
++                    Text("Title", bundle: HanlinLocalization.bundle).font(HanlinTypography.title)
++                    Text("Section heading", bundle: HanlinLocalization.bundle).font(HanlinTypography.title2)
++                    Text("Subsection heading", bundle: HanlinLocalization.bundle).font(HanlinTypography.title3)
++                    Text("Headline", bundle: HanlinLocalization.bundle).font(HanlinTypography.headline)
++                    Text("Body · עברית · English · 中文", bundle: HanlinLocalization.bundle).font(HanlinTypography.body)
++                    Text("Secondary text", bundle: HanlinLocalization.bundle).font(HanlinTypography.subheadline)
++                    Text("Callout", bundle: HanlinLocalization.bundle).font(HanlinTypography.callout)
++                    Text("Supporting text", bundle: HanlinLocalization.bundle).font(HanlinTypography.footnote)
++                    Text("Caption", bundle: HanlinLocalization.bundle).font(HanlinTypography.caption)
++                    Text("Metadata", bundle: HanlinLocalization.bundle).font(HanlinTypography.caption2)
++                }
++            }
++            if matches(["System controls", "Enabled", "Selection", "First", "Second", "Value", "Action", "Menu"]) {
++                Section(hanlin: "System controls") {
++                    Toggle(hanlin: "Enabled", isOn: $isEnabled)
++                    Picker(hanlin: "Selection", selection: $selected) {
++                        Text("First", bundle: HanlinLocalization.bundle).tag(0)
++                        Text("Second", bundle: HanlinLocalization.bundle).tag(1)
++                    }
++                    Slider(value: $amount) { Text("Value", bundle: HanlinLocalization.bundle) }
++                    Button(hanlin: "Action", systemImage: "checkmark") { actionCount += 1 }
++                        .disabled(!isEnabled)
++                        .accessibilityIdentifier("hanlin-catalog-action")
++                    Menu(hanlin: "Menu", systemImage: "ellipsis") {
++                        Button(hanlin: "First action", systemImage: "star") { select(0) }
++                        Button(hanlin: "Second action", systemImage: "square.and.arrow.up") { select(1) }
++                    }
++                    .disabled(!isEnabled)
++                    LabeledContent(hanlin: "Action", value: actionCount.formatted())
++                        .accessibilityIdentifier("hanlin-catalog-action-count")
++                }
+             }
++            if matches(["Chat animations", "Smooth and relaxed", "Height reveal", "Gentle squeeze", "Quiet fade", "No animations"]) {
++                Section(hanlin: "Chat animations") {
++                    Picker(hanlin: "Selection", selection: $previewPreset) {
++                        Text("Smooth and relaxed", bundle: HanlinLocalization.bundle).tag(ChatMotionPreset.relaxed)
++                        Text("Height reveal", bundle: HanlinLocalization.bundle).tag(ChatMotionPreset.heightReveal)
++                        Text("Gentle squeeze", bundle: HanlinLocalization.bundle).tag(ChatMotionPreset.gentleSqueeze)
++                        Text("Quiet fade", bundle: HanlinLocalization.bundle).tag(ChatMotionPreset.quietFade)
++                        Text("No animations", bundle: HanlinLocalization.bundle).tag(ChatMotionPreset.none)
++                    }
++                    .accessibilityIdentifier("hanlin-catalog-motion-preset")
++                    DisclosureGroup(isExpanded: $previewExpanded) {
++                        Text("Body · עברית · English · 中文", bundle: HanlinLocalization.bundle)
++                    } label: {
++                        HanlinActivityTitle(String(localized: "Chat animations", bundle: HanlinLocalization.bundle),
++                            font: HanlinTypography.body, isActive: isEnabled)
++                    }
++                    .disclosureGroupStyle(HanlinMotionDisclosureStyle())
++                    .hanlinChatMotion(previewPreset)
++                    .accessibilityIdentifier("hanlin-catalog-motion-preview")
++                }
++            }
++            if matches(["Appearance", "Accent", "Primary text", "Secondary text", "Minimum touch target", "Page inset"]) {
++                Section(hanlin: "Appearance") {
++                    Label(hanlin: "Accent", systemImage: "circle.fill").foregroundStyle(.tint)
++                    Label(hanlin: "Primary text", systemImage: "textformat").foregroundStyle(.primary)
++                    Label(hanlin: "Secondary text", systemImage: "textformat").foregroundStyle(.secondary)
++                    LabeledContent(hanlin: "Minimum touch target", value: "\(Int(HanlinControlMetrics.minimumHitTarget)) pt")
++                    LabeledContent(hanlin: "Page inset", value: "\(Int(HanlinControlMetrics.pageInset)) pt")
++                }
++            }
++            #if canImport(WebKit) && (canImport(UIKit) || canImport(AppKit))
++            HanlinComponentPreviewCatalogSection(query: query, onUseComponent: onUseComponent)
++            #endif
+         }
+         .font(HanlinTypography.body)
+         .navigationTitle(Text("Interface catalogue", bundle: HanlinLocalization.bundle))
+         .accessibilityIdentifier("hanlin-component-catalogue")
+     }
++
++    private func matches(_ keys: [String]) -> Bool {
++        let term = query.trimmingCharacters(in: .whitespacesAndNewlines)
++        return term.isEmpty || keys.contains { key in
++            key.localizedStandardContains(term) || String(localized: String.LocalizationValue(key),
++                bundle: HanlinLocalization.bundle, locale: locale).localizedStandardContains(term)
++        }
++    }
++
++    private func select(_ value: Int) {
++        selected = value
++        actionCount += 1
++    }
+ }
+diff --git a/Packages/HanlinPresentationSDK/Sources/HanlinChatUI/HanlinComponentPreviewCatalog.swift b/Packages/HanlinPresentationSDK/Sources/HanlinChatUI/HanlinComponentPreviewCatalog.swift
+new file mode 100644
+index 0000000000000000000000000000000000000000..9c39986025f784622ca93a86c2fd7aa1239d62cd
+--- /dev/null
++++ b/Packages/HanlinPresentationSDK/Sources/HanlinChatUI/HanlinComponentPreviewCatalog.swift
+@@ -0,0 +1,394 @@
++#if canImport(SwiftUI) && canImport(WebKit) && (canImport(UIKit) || canImport(AppKit))
++import Foundation
++import Observation
++import SwiftUI
++import HanlinLocalization
++import HanlinPresentationKit
++import HanlinRichUI
++
++/// The catalogue enumerates the bundled protocol descriptors. A sample is a
++/// local composition, never a component registration or an upstream import.
++struct HanlinComponentPreviewExample: Identifiable, Sendable {
++    let id: String
++    let components: Set<String>
++    let program: String
++
++    static func example(for component: String) -> Self? {
++        guard let example = all.first(where: { $0.components.contains(component) }) else {
++            return nil
++        }
++        // A selected chart is the visible root. The Tabs example still owns
++        // the multi-chart composition; selecting Radar must not open Bar.
++        let chartRoots = ["BarChart": "bar", "LineChart": "line",
++                          "RadarChart": "radar", "RadialChart": "radial"]
++        guard let root = chartRoots[component] else { return example }
++        return .init(id: example.id, components: [component], program: chartProgram(root: root))
++    }
++
++    // Signatures come from the bundled original-prompt and the original native
++    // selection/Boolean fixtures. All data is explicitly local demonstration data.
++    static let all: [Self] = [
++        .init(id: "form", components: ["Form", "FormControl", "Input", "TextArea", "Select", "SelectItem", "Slider"], program: """
++        $name = "Example · דוגמה"
++        $notes = ""
++        $choice = "first"
++        $level = [40]
++        name = Input("name", "Name · שם", "text", {required: true}, $name)
++        notes = TextArea("notes", "Notes · הערות", 3, null, $notes)
++        choice = Select("choice", [SelectItem("first", "First · ראשון"), SelectItem("second", "Second · שני")], "Choose · בחירה", null, $choice)
++        level = Slider("level", "discrete", 0, 100, 10, [40], "Value · ערך", null, $level)
++        submit = Button("Use local example · שימוש בדוגמה", @ToAssistant("Local form example", {example: "form", name: $name, notes: $notes, choice: $choice, level: $level}))
++        root = Form("catalogForm", Buttons([submit]), [FormControl("Name · שם", name), FormControl("Notes · הערות", notes), FormControl("Selection · בחירה", choice), FormControl("Value · ערך", level)])
++        """),
++        .init(id: "selections", components: ["Chips", "ChipItem", "OptionCards", "OptionCard"], program: """
++        red = ChipItem("red", "Red · אדום")
++        blue = ChipItem("blue", "Blue · כחול")
++        locked = ChipItem("locked", "Disabled · לא זמין", null, true)
++        chips = Chips("choices", "multiple", [red, blue, locked], {required: true}, "red")
++        first = OptionCard("first", "First · ראשון", "Local example · דוגמה מקומית")
++        second = OptionCard("second", "Second · שני", "Local example · דוגמה מקומית")
++        cards = OptionCards("cards", "single", [first, second], {required: true})
++        submit = Button("Use local choices · שימוש בבחירות", @ToAssistant("Local selection example", {example: "selections"}))
++        root = Form("catalogChoices", Buttons([submit]), [FormControl("Choices · בחירות", chips), FormControl("Cards · כרטיסים", cards)])
++        """),
++        .init(id: "booleans", components: ["CheckBoxGroup", "CheckBoxItem", "SwitchGroup", "SwitchItem"], program: """
++        $checks = {first: true, second: false}
++        $switches = {first: false, second: true}
++        cfirst = CheckBoxItem("First · ראשון", "Local checkbox · תיבת סימון מקומית", "first", true)
++        csecond = CheckBoxItem("Second · שני", "Local checkbox · תיבת סימון מקומית", "second", false)
++        checks = CheckBoxGroup("checks", [cfirst, csecond], null, $checks)
++        sfirst = SwitchItem("First · ראשון", "Local switch · מתג מקומי", "first", false)
++        ssecond = SwitchItem("Second · שני", "Local switch · מתג מקומי", "second", true)
++        switches = SwitchGroup("switches", [sfirst, ssecond], "clear", $switches)
++        submit = Button("Use local values · שימוש בערכים", @ToAssistant("Local Boolean example", {example: "booleans", checks: $checks, switches: $switches}))
++        root = Stack([checks, switches, Buttons([submit])])
++        """),
++        .init(id: "charts", components: ["BarChart", "LineChart", "RadarChart", "RadialChart", "Series", "Tabs", "TabItem"],
++            program: chartProgram(root: "tabs")),
++        .init(id: "collections", components: ["Card", "CardHeader", "Table", "Col", "Carousel", "TextContent", "Stack", "Button", "Buttons"], program: """
++        table = Table([Col("Example · דוגמה", ["First · ראשון", "Second · שני"]), Col("Value · ערך", [10, 20], "number")])
++        first = CardHeader("First · ראשון", "Local example · דוגמה מקומית")
++        second = CardHeader("Second · שני", "Local example · דוגמה מקומית")
++        firstText = TextContent("Editable local source · מקור מקומי ניתן לעריכה")
++        secondText = TextContent("Original native components · רכיבים מקוריים")
++        cards = Carousel([[first, firstText], [second, secondText]], "card")
++        submit = Button("Use local collection · שימוש באוסף", @ToAssistant("Local collection example", {example: "collections"}))
++        root = Stack([Card([table]), cards, Buttons([submit])])
++        """)
++    ]
++
++    private static func chartProgram(root: String) -> String {
++        """
++        series = [Series("Example A · דוגמה א", [10, 0, 5]), Series("Example B · דוגמה ב", [2, 4, 6])]
++        labels = ["First · ראשון", "Second · שני", "Third · שלישי"]
++        bar = BarChart(labels, series, "grouped")
++        line = LineChart(labels, series, "linear")
++        radar = RadarChart(labels, series)
++        radial = RadialChart(labels, [25, 50, 0])
++        tabs = Tabs([TabItem("bar", "Bar · עמודות", [bar]), TabItem("line", "Line · קו", [line]), TabItem("radar", "Radar · מכ״ם", [radar]), TabItem("radial", "Radial · מעגלי", [radial])])
++        submit = Button("Use local chart · שימוש בגרף", @ToAssistant("Local chart example", {example: "charts", values: [10, 0, 5]}))
++        root = Stack([\(root), Buttons([submit])])
++        """
++    }
++}
++
++enum HanlinComponentPreviewError: LocalizedError {
++    case unavailable
++    var errorDescription: String? {
++        String(localized: "Preview unavailable", table: "ComponentCatalog", bundle: HanlinLocalization.bundle)
++    }
++}
++
++/// Owns one ephemeral original message state. There is no conversation, engine,
++/// persistence hook or production action dispatcher in this catalogue session.
++@MainActor @Observable
++final class HanlinComponentPreviewSession {
++    let state: MessageOpenUIStateStore
++    let part: MessageRichPart
++    let program: String
++    private(set) var lastAction: PresentationAction?
++
++    init(catalog: ComponentCatalogDescriptor, program: String) throws {
++        guard program.utf8.count <= 64_000 else { throw HanlinComponentPreviewError.unavailable }
++        let torah = try OpenUICatalogs.torah()
++        let host = try OpenUICatalogs.host(appID: "hanlin.component-catalogue.preview",
++            research: catalog.reference == torah.reference, capabilities: ["original-host-actions"])
++        let identity = PresentationMessageIdentity(appID: host.appID, conversationID: UUID(), messageID: UUID())
++        let profile = try ProfileResolver.resolve(host: host, conversationID: identity.conversationID)
++        guard profile.catalogs.contains(catalog), profile.renderTargets.contains(.swiftui) else {
++            throw HanlinComponentPreviewError.unavailable
++        }
++        self.program = program
++        state = MessageOpenUIStateStore(snapshot: .init(identity: identity, profile: profile))
++        part = .init(id: "component-preview", identity: identity, streamOrder: 0,
++            catalogVersions: profile.catalogs.map(\.reference),
++            payload: .openUI(program: program, target: .swiftui), isComplete: true)
++    }
++
++    func receive(_ action: PresentationAction) throws {
++        guard action.identity == state.identity, action.partID == part.id,
++              action.name == "action",
++              action.parameters["event"]?.object?["type"] == .string("continue_conversation") else {
++            throw HanlinComponentPreviewError.unavailable
++        }
++        lastAction = action
++    }
++
++    var configuration: OpenUIRendererConfiguration {
++        .init(policy: .localPreview, onPreviewAction: { [weak self] action in
++            guard let self else { throw HanlinComponentPreviewError.unavailable }
++            try self.receive(action)
++        })
++    }
++
++    static func json<T: Encodable>(_ value: T) -> String {
++        let encoder = JSONEncoder()
++        encoder.outputFormatting = [.prettyPrinted, .sortedKeys, .withoutEscapingSlashes]
++        do { return String(decoding: try encoder.encode(value), as: UTF8.self) }
++        catch { return error.localizedDescription }
++    }
++}
++
++@MainActor
++struct HanlinComponentPreviewCatalogSection: View {
++    let query: String
++    let onUseComponent: (@MainActor (OpenUIComponentMetadata, HanlinComponentDefinition) -> Void)?
++    @State private var catalogs: [ComponentCatalogDescriptor] = []
++    @State private var loadError: String?
++
++    var body: some View {
++        Group {
++            if let loadError {
++                Section { Text(loadError).foregroundStyle(.secondary) }
++            }
++            ForEach(catalogs, id: \.reference) { catalog in
++                let names = catalog.componentNames.sorted().filter { name in
++                    let text = query.trimmingCharacters(in: .whitespacesAndNewlines)
++                    return text.isEmpty || name.localizedStandardContains(text)
++                        || catalog.reference.id.localizedStandardContains(text)
++                }
++                if !names.isEmpty {
++                    Section {
++                        ForEach(names, id: \.self) { name in
++                            NavigationLink {
++                                HanlinComponentPreviewDetail(catalog: catalog, component: name,
++                                    onUseComponent: onUseComponent)
++                            } label: {
++                                HStack {
++                                    Text(verbatim: name)
++                                    Spacer()
++                                    if HanlinComponentPreviewExample.example(for: name) == nil {
++                                        catalogText("Preview unavailable")
++                                            .font(HanlinTypography.caption)
++                                            .foregroundStyle(.secondary)
++                                    }
++                                }
++                                .frame(minHeight: HanlinControlMetrics.minimumHitTarget)
++                            }
++                            .accessibilityIdentifier("hanlin-catalog-component-\(catalog.reference.id)-\(name)")
++                        }
++                    } header: {
++                        Text(verbatim: "\(catalog.reference.id) @ \(catalog.reference.version)")
++                    }
++                }
++            }
++        }
++        .task {
++            guard catalogs.isEmpty, loadError == nil else { return }
++            do { catalogs = [try OpenUICatalogs.original(), try OpenUICatalogs.torah()] }
++            catch { loadError = error.localizedDescription }
++        }
++    }
++}
++
++@MainActor
++private struct HanlinComponentPreviewDetail: View {
++    let catalog: ComponentCatalogDescriptor
++    let component: String
++    let onUseComponent: (@MainActor (OpenUIComponentMetadata, HanlinComponentDefinition) -> Void)?
++    @State private var source = ""
++    @State private var session: HanlinComponentPreviewSession?
++    @State private var loadError: String?
++    @State private var metadata: OpenUIComponentMetadata?
++    @State private var metadataLoaded = false
++
++    private var example: HanlinComponentPreviewExample? {
++        HanlinComponentPreviewExample.example(for: component)
++    }
++
++    var body: some View {
++        ScrollView {
++            VStack(alignment: .leading, spacing: 16) {
++                catalogText("Local preview. Changes stay in this screen.")
++                    .font(HanlinTypography.footnote).foregroundStyle(.secondary)
++                Text(verbatim: "\(catalog.reference.id) @ \(catalog.reference.version)")
++                    .font(HanlinTypography.caption).foregroundStyle(.secondary)
++                componentDetails
++                if let session {
++                    OpenUIBlock(part: session.part, state: session.state,
++                        configuration: session.configuration) { _ in
++                            // The original local-preview policy must never enter a
++                            // production callback, even for edited source.
++                            throw HanlinComponentPreviewError.unavailable
++                        }
++                        .id(session.state.identity)
++                        .accessibilityIdentifier("hanlin-catalog-native-preview")
++                    DisclosureGroup {
++                        sourceEditor
++                        if source.utf8.count > 64_000 {
++                            catalogText("Source exceeds the 64 KB preview limit.")
++                                .font(HanlinTypography.caption).foregroundStyle(.secondary)
++                        }
++                        ViewThatFits(in: .horizontal) {
++                            HStack { sourceActions(for: session) }
++                                .fixedSize(horizontal: true, vertical: false)
++                            VStack(alignment: .leading) { sourceActions(for: session) }
++                        }
++                    } label: { catalogText("Preview source").frame(minHeight: HanlinControlMetrics.minimumHitTarget) }
++                    DisclosureGroup {
++                        code(HanlinComponentPreviewSession.json(session.state.values))
++                            .accessibilityIdentifier("hanlin-catalog-preview-state")
++                    } label: { catalogText("Original state").frame(minHeight: HanlinControlMetrics.minimumHitTarget) }
++                    DisclosureGroup {
++                        if let action = session.lastAction {
++                            code(HanlinComponentPreviewSession.json(action))
++                                .accessibilityIdentifier("hanlin-catalog-preview-action")
++                        } else {
++                            catalogText("No local action received")
++                                .foregroundStyle(.secondary)
++                        }
++                    } label: { catalogText("Last local action").frame(minHeight: HanlinControlMetrics.minimumHitTarget) }
++                } else if example == nil {
++                    catalogText("Preview unavailable")
++                        .font(HanlinTypography.headline)
++                    catalogText("This bundled component does not yet have a local example.")
++                        .foregroundStyle(.secondary)
++                }
++                if let loadError {
++                    Text(loadError).foregroundStyle(.red).textSelection(.enabled)
++                }
++            }
++            .padding(HanlinControlMetrics.pageInset)
++            .frame(maxWidth: .infinity, alignment: .leading)
++        }
++        .navigationTitle(Text(verbatim: component))
++        .accessibilityIdentifier("hanlin-catalog-preview-detail")
++        .task {
++            if session == nil, source.isEmpty, let example {
++                source = example.program
++                apply(source)
++            }
++            guard !metadataLoaded else { return }
++            // Preview rendering starts immediately. Optional inspection uses
++            // the immutable bundle cache and never replaces its profile/state.
++            let loaded = try? await OpenUICatalogs.componentMetadata(for: catalog.reference)
++            guard !Task.isCancelled else { return }
++            metadata = loaded
++            metadataLoaded = true
++        }
++    }
++
++    private var componentDetails: some View {
++        DisclosureGroup {
++            if let metadata, let definition = metadata.definition(named: component) {
++                if metadata.childOnlyComponentNames.contains(component) {
++                    catalogText("This option is rendered inside its original parent control.")
++                        .font(HanlinTypography.caption).foregroundStyle(.secondary)
++                }
++                code(HanlinComponentPreviewSession.json(definition))
++                    .accessibilityIdentifier("hanlin-catalog-component-metadata")
++                catalogText("Descriptive properties. The original renderer validates inputs and actions.")
++                    .font(HanlinTypography.caption).foregroundStyle(.secondary)
++                if let onUseComponent, metadata.catalog == catalog.reference {
++                    Button {
++                        // Re-read the current loaded metadata at activation.
++                        // A previous detail's selection is never a fallback.
++                        guard let currentMetadata = self.metadata,
++                              currentMetadata.catalog == catalog.reference,
++                              let selectedDefinition = currentMetadata.definition(named: component) else { return }
++                        onUseComponent(currentMetadata, selectedDefinition)
++                    } label: {
++                        Label {
++                            catalogText("Use as design reference")
++                                .fixedSize(horizontal: false, vertical: true)
++                        } icon: {
++                            Image(systemName: "doc.badge.plus")
++                        }
++                        .frame(minHeight: HanlinControlMetrics.minimumHitTarget)
++                    }
++                    .buttonStyle(.bordered)
++                    .accessibilityIdentifier("hanlin-catalog-use-component")
++                }
++                DisclosureGroup {
++                    code(HanlinComponentPreviewSession.json(metadata.sourcePackages))
++                    code(HanlinComponentPreviewSession.json(metadata.resourceSHA256))
++                } label: {
++                    catalogText("Bundled source")
++                        .frame(minHeight: HanlinControlMetrics.minimumHitTarget)
++                }
++            } else {
++                catalogText("Metadata unavailable for this component.")
++                    .foregroundStyle(.secondary)
++            }
++        } label: {
++            catalogText("Component details")
++                .frame(minHeight: HanlinControlMetrics.minimumHitTarget)
++        }
++    }
++
++    @ViewBuilder
++    private func sourceActions(for session: HanlinComponentPreviewSession) -> some View {
++        Button { apply(source) } label: {
++            catalogText("Apply")
++                .frame(minWidth: HanlinControlMetrics.minimumHitTarget, minHeight: HanlinControlMetrics.minimumHitTarget)
++        }
++        .buttonStyle(.borderedProminent)
++        .disabled(source == session.program || source.utf8.count > 64_000)
++        Button {
++            guard let example else { return }
++            source = example.program
++            apply(source)
++        } label: {
++            catalogText("Reset")
++                .frame(minWidth: HanlinControlMetrics.minimumHitTarget, minHeight: HanlinControlMetrics.minimumHitTarget)
++        }
++        .buttonStyle(.bordered)
++        ShareLink(item: source) {
++            catalogText("Share source")
++                .frame(minWidth: HanlinControlMetrics.minimumHitTarget, minHeight: HanlinControlMetrics.minimumHitTarget)
++        }
++        .buttonStyle(.bordered)
++    }
++
++    private var sourceEditor: some View {
++        TextEditor(text: $source)
++            .font(.system(.caption, design: .monospaced))
++            .frame(minHeight: 180, maxHeight: 240)
++            .environment(\.layoutDirection, .leftToRight)
++            .accessibilityLabel(catalogText("Preview source"))
++            .accessibilityIdentifier("hanlin-catalog-preview-source")
++    }
++
++    private func code(_ value: String) -> some View {
++        Text(verbatim: value)
++            .font(.system(.caption, design: .monospaced))
++            .textSelection(.enabled)
++            .frame(maxWidth: .infinity, alignment: .leading)
++            .environment(\.layoutDirection, .leftToRight)
++    }
++
++    private func apply(_ program: String) {
++        do {
++            let replacement = try HanlinComponentPreviewSession(catalog: catalog, program: program)
++            session = replacement
++            loadError = nil
++        } catch {
++            loadError = error.localizedDescription
++        }
++    }
++}
++
++private func catalogText(_ key: String) -> Text {
++    Text(LocalizedStringKey(key), tableName: "ComponentCatalog", bundle: HanlinLocalization.bundle)
++}
++#endif
+diff --git a/Packages/HanlinPresentationSDK/Sources/HanlinLocalization/Resources/ComponentCatalog.xcstrings b/Packages/HanlinPresentationSDK/Sources/HanlinLocalization/Resources/ComponentCatalog.xcstrings
+new file mode 100644
+index 0000000000000000000000000000000000000000..f11094d616b822e7b7ab4b90fa87c990414f0921
+--- /dev/null
++++ b/Packages/HanlinPresentationSDK/Sources/HanlinLocalization/Resources/ComponentCatalog.xcstrings
+@@ -0,0 +1,284 @@
++{
++  "sourceLanguage": "en",
++  "strings": {
++    "Preview unavailable": {
++      "localizations": {
++        "en": {
++          "stringUnit": {
++            "state": "translated",
++            "value": "Preview unavailable"
++          }
++        },
++        "he": {
++          "stringUnit": {
++            "state": "translated",
++            "value": "תצוגה מקדימה אינה זמינה"
++          }
++        }
++      }
++    },
++    "Local preview. Changes stay in this screen.": {
++      "localizations": {
++        "en": {
++          "stringUnit": {
++            "state": "translated",
++            "value": "Local preview. Changes stay in this screen."
++          }
++        },
++        "he": {
++          "stringUnit": {
++            "state": "translated",
++            "value": "תצוגה מקדימה מקומית. השינויים נשארים במסך זה."
++          }
++        }
++      }
++    },
++    "Apply": {
++      "localizations": {
++        "en": {
++          "stringUnit": {
++            "state": "translated",
++            "value": "Apply"
++          }
++        },
++        "he": {
++          "stringUnit": {
++            "state": "translated",
++            "value": "החלה"
++          }
++        }
++      }
++    },
++    "Reset": {
++      "localizations": {
++        "en": {
++          "stringUnit": {
++            "state": "translated",
++            "value": "Reset"
++          }
++        },
++        "he": {
++          "stringUnit": {
++            "state": "translated",
++            "value": "איפוס"
++          }
++        }
++      }
++    },
++    "Share source": {
++      "localizations": {
++        "en": {
++          "stringUnit": {
++            "state": "translated",
++            "value": "Share source"
++          }
++        },
++        "he": {
++          "stringUnit": {
++            "state": "translated",
++            "value": "שיתוף המקור"
++          }
++        }
++      }
++    },
++    "Preview source": {
++      "localizations": {
++        "en": {
++          "stringUnit": {
++            "state": "translated",
++            "value": "Preview source"
++          }
++        },
++        "he": {
++          "stringUnit": {
++            "state": "translated",
++            "value": "מקור התצוגה המקדימה"
++          }
++        }
++      }
++    },
++    "Original state": {
++      "localizations": {
++        "en": {
++          "stringUnit": {
++            "state": "translated",
++            "value": "Original state"
++          }
++        },
++        "he": {
++          "stringUnit": {
++            "state": "translated",
++            "value": "המצב המקורי"
++          }
++        }
++      }
++    },
++    "Last local action": {
++      "localizations": {
++        "en": {
++          "stringUnit": {
++            "state": "translated",
++            "value": "Last local action"
++          }
++        },
++        "he": {
++          "stringUnit": {
++            "state": "translated",
++            "value": "הפעולה המקומית האחרונה"
++          }
++        }
++      }
++    },
++    "No local action received": {
++      "localizations": {
++        "en": {
++          "stringUnit": {
++            "state": "translated",
++            "value": "No local action received"
++          }
++        },
++        "he": {
++          "stringUnit": {
++            "state": "translated",
++            "value": "טרם התקבלה פעולה מקומית"
++          }
++        }
++      }
++    },
++    "This bundled component does not yet have a local example.": {
++      "localizations": {
++        "en": {
++          "stringUnit": {
++            "state": "translated",
++            "value": "This bundled component does not yet have a local example."
++          }
++        },
++        "he": {
++          "stringUnit": {
++            "state": "translated",
++            "value": "לרכיב זה עדיין אין דוגמה מקומית."
++          }
++        }
++      }
++    },
++    "Source exceeds the 64 KB preview limit.": {
++      "localizations": {
++        "en": {
++          "stringUnit": {
++            "state": "translated",
++            "value": "Source exceeds the 64 KB preview limit."
++          }
++        },
++        "he": {
++          "stringUnit": {
++            "state": "translated",
++            "value": "המקור חורג ממגבלת התצוגה המקדימה של 64 KB."
++          }
++        }
++      }
++    },
++    "Component details": {
++      "localizations": {
++        "en": {
++          "stringUnit": {
++            "state": "translated",
++            "value": "Component details"
++          }
++        },
++        "he": {
++          "stringUnit": {
++            "state": "translated",
++            "value": "פרטי הרכיב"
++          }
++        }
++      }
++    },
++    "Bundled source": {
++      "localizations": {
++        "en": {
++          "stringUnit": {
++            "state": "translated",
++            "value": "Bundled source"
++          }
++        },
++        "he": {
++          "stringUnit": {
++            "state": "translated",
++            "value": "המקור הכלול בחבילה"
++          }
++        }
++      }
++    },
++    "Metadata unavailable for this component.": {
++      "localizations": {
++        "en": {
++          "stringUnit": {
++            "state": "translated",
++            "value": "Metadata unavailable for this component."
++          }
++        },
++        "he": {
++          "stringUnit": {
++            "state": "translated",
++            "value": "מטא־דאטה אינו זמין לרכיב זה."
++          }
++        }
++      }
++    },
++    "Descriptive properties. The original renderer validates inputs and actions.": {
++      "localizations": {
++        "en": {
++          "stringUnit": {
++            "state": "translated",
++            "value": "Descriptive properties. The original renderer validates inputs and actions."
++          }
++        },
++        "he": {
++          "stringUnit": {
++            "state": "translated",
++            "value": "מאפיינים לתיאור הרכיב. מנגנון התצוגה המקורי מאמת קלט ופעולות."
++          }
++        }
++      }
++    },
++    "This option is rendered inside its original parent control.": {
++      "localizations": {
++        "en": {
++          "stringUnit": {
++            "state": "translated",
++            "value": "This option is rendered inside its original parent control."
++          }
++        },
++        "he": {
++          "stringUnit": {
++            "state": "translated",
++            "value": "אפשרות זו מוצגת בתוך רכיב האב המקורי שלה."
++          }
++        }
++      }
++    },
++    "Use as design reference": {
++      "localizations": {
++        "en": {
++          "stringUnit": {
++            "state": "translated",
++            "value": "Use as design reference"
++          }
++        },
++        "he": {
++          "stringUnit": {
++            "state": "translated",
++            "value": "שימוש כרפרנס לעיצוב"
++          }
++        },
++        "zh-Hans": {
++          "stringUnit": {
++            "state": "translated",
++            "value": "用作设计参考"
++          }
++        }
++      }
++    }
++  },
++  "version": "1.0"
++}
+diff --git a/Packages/HanlinPresentationSDK/Sources/HanlinRichUI/OpenUICatalogs.swift b/Packages/HanlinPresentationSDK/Sources/HanlinRichUI/OpenUICatalogs.swift
+index 3f42d9a850194cdff58f6d9bce99799f83ea4af0..e233bd4b93a83d1aa2eed3c92f1f3bc144578ad2 100644
+--- a/Packages/HanlinPresentationSDK/Sources/HanlinRichUI/OpenUICatalogs.swift
++++ b/Packages/HanlinPresentationSDK/Sources/HanlinRichUI/OpenUICatalogs.swift
+@@ -5,6 +5,13 @@ public enum OpenUICatalogs {
+     public static func original() throws -> ComponentCatalogDescriptor { try catalog("original", prompt: "original-prompt") }
+     public static func torah() throws -> ComponentCatalogDescriptor { try catalog("torah", prompt: "torah-prompt") }
+ 
++    /// Descriptive SDK metadata for the exact bundled catalog and interpreter.
++    /// The result is separate from catalog registration and persisted profiles.
++    /// Nil means the catalog version or resource provenance is not reviewed.
++    public static func componentMetadata(for reference: PresentationReference) async throws -> OpenUIComponentMetadata? {
++        try await OpenUIComponentMetadataBundleCache.shared.metadata(for: reference)
++    }
++
+     public static func host(appID: String, research: Bool = false, capabilities: Set<String> = []) throws -> HostPresentationDescriptor {
+         let original = try original()
+         let torah = try torah()
+diff --git a/Packages/HanlinPresentationSDK/Sources/HanlinRichUI/OpenUIComponentMetadata.swift b/Packages/HanlinPresentationSDK/Sources/HanlinRichUI/OpenUIComponentMetadata.swift
+new file mode 100644
+index 0000000000000000000000000000000000000000..f96368c29922ad4494e52d33a82df5445c191d6b
+--- /dev/null
++++ b/Packages/HanlinPresentationSDK/Sources/HanlinRichUI/OpenUIComponentMetadata.swift
+@@ -0,0 +1,282 @@
++import CryptoKit
++import Foundation
++import HanlinPlatformContracts
++import HanlinPresentationKit
++
++/// An on-demand description of the original bundled renderer. This value does
++/// not register a catalog, change persisted profiles, validate wire programs,
++/// install an implementation or grant permission to execute an action.
++public struct OpenUIComponentMetadata: Encodable, Hashable, Sendable {
++    public let schemaVersion: Int
++    public let catalog: PresentationReference
++    public let sourcePackages: [String: String]
++    public let resourceSHA256: [String: String]
++    public let definitions: [HanlinComponentDefinition]
++    /// These option nodes are rendered through their original parent controls,
++    /// not as standalone cards. Context only; the original protocol admits topology.
++    public let childOnlyComponentNames: [String]
++    /// A missing definition is explicit; a catalog name alone is not a claim
++    /// that its metadata or every renderer variant has been reviewed.
++    public let unavailableComponentNames: [String]
++
++    public func definition(named typeName: String) -> HanlinComponentDefinition? {
++        definitions.first { $0.mapping.typeName == typeName }
++    }
++}
++
++/// Only immutable bundled descriptions are cached. This is not a form or
++/// conversation store. Unknown catalog references cannot grow the cache.
++actor OpenUIComponentMetadataBundleCache {
++    static let shared = OpenUIComponentMetadataBundleCache()
++    private var requests: [PresentationReference: Task<OpenUIComponentMetadata?, any Error>] = [:]
++
++    func metadata(for reference: PresentationReference) async throws -> OpenUIComponentMetadata? {
++        guard reference == .init("openui.original", version: 1)
++                || reference == .init("hanlin.torah", version: 1) else { return nil }
++        if let request = requests[reference] { return try await request.value }
++        // Resource reads and SHA-256 of the bundled interpreter must not block
++        // the main actor when a native catalogue detail first appears.
++        let request = Task.detached(priority: .utility) {
++            guard let directory = OpenUICatalogs.resourceDirectory else { throw CocoaError(.fileNoSuchFile) }
++            return try OpenUIComponentMetadataSource.load(catalog: reference, resourceDirectory: directory)
++        }
++        requests[reference] = request
++        do { return try await request.value }
++        catch {
++            requests[reference] = nil
++            throw error
++        }
++    }
++}
++
++/// These descriptions follow the original wire property names after binding
++/// resolution. Runtime-only currentValue/validationError projections are not a
++/// second public schema. The original parser, form store and action planner
++/// remain authoritative, including rules, aggregate values and child topology.
++enum OpenUIComponentMetadataSource {
++    private struct Manifest: Decodable {
++        struct Catalog: Decodable {
++            let id: String
++            let version: Int
++            let components: [String]
++        }
++        let original: Catalog
++        let torah: Catalog
++        let native: [String]
++        let packages: [String: String]
++    }
++
++    private static let reviewedHashes = [
++        "catalog-manifest.json": "96e45bc8bbcef66e46acaf96afc516545001cca4250d5f3d2c06b1ea5ab92b5d",
++        "original-prompt.txt": "8cf6090c981376a29530f10cc27c6d53173887bccb2320b384ec8b48841be678",
++        "torah-prompt.txt": "f3bfca8a3b749d706860574eafdf5eb967b72d012078d98d33fb71937ba96781",
++        "bridge.js": "0648b7da23b307d60a6c8e7d4836af0ca732dd9c37264bc9f7939eafe33ea59f"
++    ]
++
++    static func load(
++        catalog reference: PresentationReference, resourceDirectory: URL
++    ) throws -> OpenUIComponentMetadata? {
++        let manifestData = try Data(contentsOf: resourceDirectory.appending(path: "catalog-manifest.json"))
++        let manifest = try JSONDecoder().decode(Manifest.self, from: manifestData)
++        let catalog: Manifest.Catalog
++        let prompt: String
++        if reference == .init(manifest.original.id, version: manifest.original.version) {
++            catalog = manifest.original
++            prompt = "original-prompt.txt"
++        } else if reference == .init(manifest.torah.id, version: manifest.torah.version) {
++            catalog = manifest.torah
++            prompt = "torah-prompt.txt"
++        } else {
++            return nil
++        }
++
++        // A future asset or catalog version needs its own reviewed mapping.
++        // Never attach these descriptions to a different bundled interpreter.
++        var hashes = ["catalog-manifest.json": digest(manifestData)]
++        for resource in [prompt, "bridge.js"] {
++            hashes[resource] = digest(try Data(contentsOf: resourceDirectory.appending(path: resource)))
++        }
++        guard hashes.allSatisfy({ reviewedHashes[$0.key] == $0.value }) else { return nil }
++
++        let available = Set(catalog.components).intersection(manifest.native)
++        let definitions = definitions(catalog: reference).filter { available.contains($0.mapping.typeName) }
++        for definition in definitions { try definition.validateMetadata() }
++        return .init(
++            schemaVersion: 1, catalog: reference,
++            sourcePackages: manifest.packages, resourceSHA256: hashes,
++            definitions: definitions,
++            childOnlyComponentNames: ["CheckBoxItem", "RadioItem", "SelectItem", "SwitchItem"]
++                .filter { name in definitions.contains { $0.mapping.typeName == name } }.sorted(),
++            unavailableComponentNames: catalog.components.filter { name in
++                !definitions.contains { $0.mapping.typeName == name }
++            }.sorted()
++        )
++    }
++
++    private static func digest(_ data: Data) -> String {
++        SHA256.hash(data: data).map { String(format: "%02x", $0) }.joined()
++    }
++
++    private static let string: HanlinValueSchema = .string(minLength: nil, maxLength: nil, pattern: nil)
++    private static let number: HanlinValueSchema = .number(minimum: nil, maximum: nil)
++    private static let rules: HanlinValueSchema = .object(
++        properties: [
++            "required": .boolean, "email": .boolean, "url": .boolean, "numeric": .boolean,
++            "min": number, "max": number, "minLength": number, "maxLength": number,
++            "pattern": string
++        ], required: [], additionalProperties: false
++    )
++
++    private static func optional(_ schema: HanlinValueSchema) -> HanlinValueSchema {
++        .oneOf([schema, .null])
++    }
++
++    private static func values(_ strings: [String]) -> HanlinValueSchema {
++        .enumeration(strings.map(HanlinValue.string))
++    }
++
++    private static func array(_ schema: HanlinValueSchema) -> HanlinValueSchema {
++        .array(items: schema, minItems: nil, maxItems: nil)
++    }
++
++    private static func definitions(catalog: PresentationReference) -> [HanlinComponentDefinition] {
++        let fieldBinding = HanlinComponentBindingDefinition(
++            property: "value", access: .readWrite, fieldIdentityProperty: "name"
++        )
++        let textValue = optional(string)
++        let numericValues = optional(array(number))
++        // HanlinValueSchema can describe the aggregate object shape, but does
++        // not have typed additionalProperties. The original Boolean-group
++        // schema still owns each declared key's Boolean value and defaults.
++        let aggregate = optional(HanlinValueSchema.object(
++            properties: [:], required: [], additionalProperties: true
++        ))
++        let commonField: [String: HanlinValueSchema] = [
++            "name": string, "rules": optional(rules), "value": textValue
++        ]
++
++        func fieldProperties(_ extras: [String: HanlinValueSchema]) -> [String: HanlinValueSchema] {
++            commonField.merging(extras) { _, new in new }
++        }
++
++        func definition(
++            _ name: String, semanticID: String,
++            properties: [String: HanlinValueSchema],
++            required: Set<String> = [],
++            examples: [String: PresentationValue] = [:],
++            bindings: [HanlinComponentBindingDefinition] = [],
++            actions: [HanlinComponentActionDefinition] = [],
++            children: [HanlinComponentChildSlotDefinition] = [],
++            label: HanlinComponentAccessibilityRequirements.LabelSource = .hostProvided,
++            value: String? = nil, interactive: Bool = false
++        ) -> HanlinComponentDefinition {
++            .init(
++                reference: .init(semanticID, version: 1),
++                mapping: .init(format: .openUI, catalog: catalog, typeName: name),
++                usage: .responseContent,
++                resolvedPropertySchema: .object(
++                    properties: properties, required: required, additionalProperties: false
++                ),
++                exampleProperties: examples, bindings: bindings, actions: actions, childSlots: children,
++                requirements: .init(
++                    platforms: [.iOS, .macOS], renderTargets: [.swiftui, .react],
++                    width: .containerWidth,
++                    minimumHitTargetPoints: interactive ? 44 : nil,
++                    accessibility: .init(
++                        labelSource: label, valueProperty: value,
++                        requiredBehaviors: [.dynamicType, .rightToLeft, .reduceMotion, .reduceTransparency]
++                    )
++                )
++            )
++        }
++
++        return [
++            definition("Input", semanticID: "hanlin.component.text-input",
++                properties: fieldProperties([
++                    "placeholder": optional(string),
++                    "type": optional(values(["text", "email", "password", "number", "url"]))
++                ]), required: ["name"], examples: ["name": .string("query"), "value": .string("")],
++                bindings: [fieldBinding], value: "value", interactive: true),
++            definition("TextArea", semanticID: "hanlin.component.text-area",
++                properties: fieldProperties(["placeholder": optional(string), "rows": optional(number)]),
++                required: ["name"], examples: ["name": .string("notes"), "rows": .number(3)],
++                bindings: [fieldBinding], value: "value", interactive: true),
++            definition("Select", semanticID: "hanlin.component.select",
++                properties: fieldProperties([
++                    "placeholder": optional(string),
++                    "size": optional(values(["small", "medium", "large"]))
++                ]), required: ["name"], examples: ["name": .string("choice")],
++                bindings: [fieldBinding], children: [.init(property: "items", cardinality: .list)],
++                label: .property("name"), value: "value", interactive: true),
++            definition("SelectItem", semanticID: "hanlin.component.select-item",
++                properties: ["value": string, "label": string], required: ["value", "label"],
++                examples: ["value": .string("first"), "label": .string("First")],
++                label: .property("label")),
++            definition("Slider", semanticID: "hanlin.component.slider",
++                properties: fieldProperties([
++                    "variant": values(["continuous", "discrete"]), "min": number, "max": number,
++                    "step": optional(number), "defaultValue": numericValues,
++                    "label": optional(string), "value": numericValues
++                ]), required: ["name", "variant", "min", "max"],
++                examples: ["name": .string("level"), "variant": .string("discrete"),
++                    "min": .number(0), "max": .number(100), "step": .number(10),
++                    "label": .string("Value"), "value": .array([.number(40)])],
++                bindings: [fieldBinding], value: "value", interactive: true),
++            definition("Button", semanticID: "hanlin.component.button",
++                properties: [
++                    "label": string, "variant": optional(values(["primary", "secondary", "tertiary"])),
++                    "type": optional(values(["normal", "destructive"])),
++                    "size": optional(values(["extra-small", "small", "medium", "large"]))
++                ], required: ["label"], examples: ["label": .string("Continue")],
++                actions: [.init(property: "action", intent: .activate)],
++                label: .property("label"), interactive: true),
++            definition("Buttons", semanticID: "hanlin.component.buttons",
++                properties: ["direction": optional(values(["row", "column"]))],
++                children: [.init(property: "buttons", cardinality: .list)], label: .notApplicable),
++            definition("Form", semanticID: "hanlin.component.form",
++                properties: ["name": string], required: ["name"],
++                examples: ["name": .string("example")],
++                children: [.init(property: "buttons", cardinality: .single),
++                    .init(property: "fields", cardinality: .list)]),
++            definition("FormControl", semanticID: "hanlin.component.form-control",
++                properties: ["label": string, "hint": optional(string)], required: ["label"],
++                examples: ["label": .string("Name")],
++                children: [.init(property: "input", cardinality: .single)], label: .property("label")),
++            definition("Label", semanticID: "hanlin.component.label",
++                properties: ["text": string], required: ["text"],
++                examples: ["text": .string("Name")], label: .property("text")),
++            definition("CheckBoxGroup", semanticID: "hanlin.component.checkbox-group",
++                properties: fieldProperties(["value": aggregate]), required: ["name"],
++                examples: ["name": .string("choices"), "value": .object(["first": .bool(true)])],
++                bindings: [fieldBinding], children: [.init(property: "items", cardinality: .list)],
++                value: "value", interactive: true),
++            definition("CheckBoxItem", semanticID: "hanlin.component.checkbox-item",
++                properties: ["label": string, "description": string, "name": string,
++                    "defaultChecked": optional(.boolean)],
++                required: ["label", "description", "name"],
++                examples: ["label": .string("First"), "description": .string("Example"),
++                    "name": .string("first"), "defaultChecked": .bool(true)],
++                label: .property("label")),
++            definition("SwitchGroup", semanticID: "hanlin.component.switch-group",
++                properties: ["name": string, "variant": optional(values(["clear", "card", "sunk"])),
++                    "value": aggregate], required: ["name"], examples: ["name": .string("switches")],
++                bindings: [fieldBinding], children: [.init(property: "items", cardinality: .list)],
++                value: "value", interactive: true),
++            definition("SwitchItem", semanticID: "hanlin.component.switch-item",
++                properties: ["label": optional(string), "description": optional(string),
++                    "name": string, "defaultChecked": optional(.boolean)],
++                required: ["name"], examples: ["name": .string("first"), "label": .string("First")],
++                label: .property("name")),
++            definition("RadioGroup", semanticID: "hanlin.component.radio-group",
++                properties: fieldProperties(["defaultValue": optional(string)]), required: ["name"],
++                examples: ["name": .string("choice")],
++                bindings: [fieldBinding], children: [.init(property: "items", cardinality: .list)],
++                label: .property("name"), value: "value", interactive: true),
++            definition("RadioItem", semanticID: "hanlin.component.radio-item",
++                properties: ["label": string, "description": string, "value": string],
++                required: ["label", "description", "value"],
++                examples: ["label": .string("First"), "description": .string("Example"),
++                    "value": .string("first")], label: .property("label"))
++        ]
++    }
++}
+diff --git a/Packages/HanlinPresentationSDK/Tests/HanlinChatUITests/HanlinComponentPreviewCatalogTests.swift b/Packages/HanlinPresentationSDK/Tests/HanlinChatUITests/HanlinComponentPreviewCatalogTests.swift
+new file mode 100644
+index 0000000000000000000000000000000000000000..212181587ed02591bc071a1aa1c88bce9e2f432e
+--- /dev/null
++++ b/Packages/HanlinPresentationSDK/Tests/HanlinChatUITests/HanlinComponentPreviewCatalogTests.swift
+@@ -0,0 +1,222 @@
++#if canImport(SwiftUI) && canImport(UIKit) && canImport(WebKit)
++import Foundation
++import SwiftUI
++import Testing
++import UIKit
++import WebKit
++import HanlinPresentationKit
++import HanlinRichUI
++@testable import HanlinChatUI
++
++/// New catalogue integration cases. The native cases mount the shipping block
++/// and bundled WK interpreter. Its entry points are programmatic; these are not
++/// touch, VoiceOver, cross-host, or complete variant-gallery acceptance.
++@Suite(.serialized)
++@MainActor
++struct HanlinComponentPreviewCatalogTests {
++    @MainActor private final class Recorder {
++        var production: [PresentationAction] = []
++    }
++
++    @Test func replacingLocalSourceSeparatesStateAndRejectsRetiredMessageActions() async throws {
++        let catalog = try OpenUICatalogs.original()
++        let example = try #require(HanlinComponentPreviewExample.example(for: "Input"))
++        let original = try HanlinComponentPreviewSession(catalog: catalog, program: example.program)
++        original.state.set(.string("Unsubmitted draft · טיוטה"), for: "$name")
++        let retiredAction = action(for: original)
++        let originalCallback = try #require(original.configuration.onPreviewAction)
++        try await originalCallback(retiredAction)
++
++        let replacement = try HanlinComponentPreviewSession(catalog: catalog, program: example.program)
++        #expect(replacement.state.identity != original.state.identity)
++        #expect(replacement.state.values.isEmpty)
++        #expect(replacement.lastAction == nil)
++        #expect(original.state.values["$name"] == .string("Unsubmitted draft · טיוטה"))
++        #expect(original.lastAction == retiredAction)
++        let replacementCallback = try #require(replacement.configuration.onPreviewAction)
++        await #expect(throws: HanlinComponentPreviewError.self) {
++            try await replacementCallback(retiredAction)
++        }
++        #expect(replacement.lastAction == nil)
++
++        let currentAction = action(for: replacement)
++        try await replacementCallback(currentAction)
++        #expect(replacement.lastAction == currentAction)
++        #expect(original.lastAction == retiredAction)
++    }
++
++    @Test func releasedPreviewRejectsItsOutstandingCallback() async throws {
++        let current = try HanlinComponentPreviewSession(catalog: OpenUICatalogs.original(),
++            program: "root = Button(\"Local\", @ToAssistant(\"Local\"))")
++        let callback = try #require(current.configuration.onPreviewAction)
++        let pending = action(for: current)
++        // The helper owns its separate session only until it returns the callback.
++        // A callback must not retain that retired preview session.
++        let released = try detachedCallback(catalog: OpenUICatalogs.original())
++        await #expect(throws: HanlinComponentPreviewError.self) {
++            try await released.callback(released.action)
++        }
++        // A still-owned sibling callback remains usable.
++        try await callback(pending)
++        #expect(current.lastAction == pending)
++    }
++
++    private func detachedCallback(catalog: ComponentCatalogDescriptor) throws
++        -> (callback: @MainActor (PresentationAction) async throws -> Void, action: PresentationAction) {
++        let session = try HanlinComponentPreviewSession(catalog: catalog,
++            program: "root = Button(\"Local\", @ToAssistant(\"Local\"))")
++        return (try #require(session.configuration.onPreviewAction), action(for: session))
++    }
++
++    @Test(arguments: [false, true], HanlinComponentPreviewExample.all)
++    func bundledExamplesKeepOriginalBindingsAndCanonicalLocalActions(
++        _ research: Bool, _ example: HanlinComponentPreviewExample
++    ) async throws {
++        let catalog = research ? try OpenUICatalogs.torah() : try OpenUICatalogs.original()
++        let session = try HanlinComponentPreviewSession(catalog: catalog, program: example.program)
++        let recorder = Recorder()
++        #expect(session.configuration.policy == .localPreview)
++        #expect(session.lastAction == nil)
++        #expect(example.components.isSubset(of: Set(catalog.componentNames)))
++        let block = OpenUIBlock(part: session.part, state: session.state,
++            configuration: session.configuration) { action in
++                recorder.production.append(action)
++                return .null
++            }
++        try await withHost(block) { host in
++            let web = try await readyWebView(in: host.view)
++            #expect(session.lastAction == nil)
++            // Observe the shipping caller echo before changing its original
++            // message state. Raw JS field edits would skip Swift's input
++            // sequence owner and are not a valid native-control simulation.
++            _ = try await web.callAsyncJavaScript("""
++                const update = window.hanlinOpenUI.update;
++                window.hanlinOpenUI.update = input => {
++                  window.__hanlinCatalogInput = input;
++                  return update(input);
++                };
++                """, arguments: [:], in: nil, contentWorld: .page)
++            // Action IDs were independently observed from these exact examples
++            // through the shipping bundled evaluator, not inferred from labels.
++            let actionID: String
++            switch example.id {
++            case "form":
++                session.state.set(.string("מרים / Miriam"), for: "$name")
++                host.view.layoutIfNeeded()
++                try await eventuallyJavaScript(in: web,
++                    "return window.__hanlinCatalogInput?.state?.['$name'] === 'מרים / Miriam'")
++                actionID = "root/root/buttons/buttons/0/submit"
++            case "selections":
++                session.state.set(.object([
++                    "choices": .object(["value": .array([.string("red")]), "componentType": .string("Chips")]),
++                    "cards": .object(["value": .string("first"), "componentType": .string("OptionCards")])
++                ]), for: "catalogChoices")
++                host.view.layoutIfNeeded()
++                try await eventuallyJavaScript(in: web,
++                    "return window.__hanlinCatalogInput?.state?.catalogChoices?.cards?.value === 'first'")
++                actionID = "root/root/buttons/buttons/0/submit"
++            case "booleans":
++                session.state.set(.object(["first": .bool(false), "second": .bool(true)]), for: "$checks")
++                host.view.layoutIfNeeded()
++                try await eventuallyJavaScript(in: web, """
++                    return window.__hanlinCatalogInput?.state?.['$checks']?.first === false
++                      && window.__hanlinCatalogInput?.state?.['$checks']?.second === true
++                    """)
++                actionID = "root/root/children/2/buttons/0/submit"
++            case "charts":
++                actionID = "root/root/children/1/buttons/0/submit"
++            case "collections":
++                actionID = "root/root/children/2/buttons/0/submit"
++            default:
++                Issue.record("New catalogue examples require a qualified original action/field boundary")
++                return
++            }
++            _ = try await web.callAsyncJavaScript("window.hanlinOpenUI.action(id, 1)",
++                arguments: ["id": actionID], in: nil, contentWorld: .page)
++            try await eventually { session.lastAction != nil }
++            #expect(recorder.production.isEmpty)
++            let received = try #require(session.lastAction)
++            #expect(received.identity == session.state.identity)
++            #expect(received.partID == session.part.id)
++            let event = try #require(received.parameters["event"]?.object)
++            #expect(event["type"] == .string("continue_conversation"))
++            #expect(event["params"]?.object?["context"]?.object?["example"] == .string(example.id))
++            let values = try #require(event["formState"]?.object)
++            switch example.id {
++            case "form":
++                #expect(values["$name"] == .string("מרים / Miriam"))
++                #expect(session.state.values["$name"] == .string("מרים / Miriam"))
++            case "selections":
++                #expect(values["catalogChoices"]?.object?["cards"]?.object?["value"] == .string("first"))
++            case "booleans":
++                #expect(values["$checks"] == .object(["first": .bool(false), "second": .bool(true)]))
++            default: break
++            }
++        }
++    }
++
++    private func action(for session: HanlinComponentPreviewSession) -> PresentationAction {
++        .init(identity: session.state.identity, partID: session.part.id, name: "action",
++            parameters: ["event": .object(["type": .string("continue_conversation")])])
++    }
++
++    private func eventuallyJavaScript(in web: WKWebView, _ script: String) async throws {
++        let clock = ContinuousClock(), deadline = ContinuousClock.now.advanced(by: .seconds(10))
++        var observed = false
++        while !observed, clock.now < deadline {
++            observed = try await web.callAsyncJavaScript(script, arguments: [:],
++                in: nil, contentWorld: .page) as? Bool == true
++            if !observed { try await Task.sleep(for: .milliseconds(20)) }
++        }
++        try #require(observed, "The shipping WK runtime did not receive the current original state")
++    }
++
++    private func readyWebView(in view: UIView) async throws -> WKWebView {
++        try await eventually { findWebView(in: view) != nil }
++        let web = try #require(findWebView(in: view))
++        let clock = ContinuousClock(), deadline = ContinuousClock.now.advanced(by: .seconds(10))
++        var ready = false
++        while !ready, clock.now < deadline {
++            do {
++                ready = try await web.callAsyncJavaScript(
++                    "if (!window.hanlinOpenUI) return false; await window.hanlinOpenUI.commit(1, 0); return true",
++                    arguments: [:], in: nil, contentWorld: .page) as? Bool == true
++            } catch { ready = false }
++            if !ready { try await Task.sleep(for: .milliseconds(20)) }
++        }
++        try #require(ready, "The shipping bundled evaluator did not acknowledge its actual generation")
++        return web
++    }
++
++    private func eventually(_ condition: @MainActor () -> Bool) async throws {
++        let clock = ContinuousClock(), deadline = ContinuousClock.now.advanced(by: .seconds(10))
++        while !condition(), clock.now < deadline { try await Task.sleep(for: .milliseconds(20)) }
++        try #require(condition(), "The actual original block did not reach the expected local state")
++    }
++
++    private func findWebView(in view: UIView) -> WKWebView? {
++        if let web = view as? WKWebView { return web }
++        return view.subviews.lazy.compactMap { findWebView(in: $0) }.first
++    }
++
++    private func withHost<Content: View>(_ content: Content,
++        operation: @MainActor (UIHostingController<Content>) async throws -> Void) async throws {
++        let scene = try #require(UIApplication.shared.connectedScenes
++            .compactMap { $0 as? UIWindowScene }.first { $0.activationState == .foregroundActive },
++            "This native suite requires an actual foreground test-host scene")
++        let previous = scene.windows.first { $0.isKeyWindow }
++        let window = UIWindow(windowScene: scene), host = UIHostingController(rootView: content)
++        window.rootViewController = host
++        window.makeKeyAndVisible()
++        host.loadViewIfNeeded()
++        host.view.layoutIfNeeded()
++        defer {
++            host.view.endEditing(true)
++            window.isHidden = true
++            window.rootViewController = nil
++            previous?.makeKey()
++        }
++        try await operation(host)
++    }
++}
++#endif
+diff --git a/Packages/HanlinPresentationSDK/Tests/HanlinChatUITests/OpenUIComponentMetadataTests.swift b/Packages/HanlinPresentationSDK/Tests/HanlinChatUITests/OpenUIComponentMetadataTests.swift
+new file mode 100644
+index 0000000000000000000000000000000000000000..ce9d4f423de0b0d713106b7bf46f3b26f59b9542
+--- /dev/null
++++ b/Packages/HanlinPresentationSDK/Tests/HanlinChatUITests/OpenUIComponentMetadataTests.swift
+@@ -0,0 +1,156 @@
++import CryptoKit
++import Foundation
++import Testing
++import HanlinPlatformContracts
++import HanlinPresentationKit
++@testable import HanlinRichUI
++
++struct OpenUIComponentMetadataTests {
++    @Test(arguments: ["original", "torah"])
++    func exactBundledProvenanceAndExistingMappings(_ key: String) async throws {
++        let catalog = try key == "torah" ? OpenUICatalogs.torah() : OpenUICatalogs.original()
++        let metadata = try await requiredMetadata(catalog.reference)
++        #expect(metadata.schemaVersion == 1)
++        #expect(metadata.catalog == catalog.reference)
++        let directory = try #require(OpenUICatalogs.resourceDirectory)
++        let manifestData = try Data(contentsOf: directory.appending(path: "catalog-manifest.json"))
++        let manifest = try #require(JSONSerialization.jsonObject(with: manifestData) as? [String: Any])
++        let nativeNames = Set(try #require(manifest["native"] as? [String]))
++        #expect(metadata.sourcePackages == (manifest["packages"] as? [String: String]))
++        #expect(metadata.sourcePackages["@openuidev/lang-core"] == "1.1.1")
++        #expect(metadata.sourcePackages["@openuidev/react-ui"] == "0.18.9")
++        #expect(Set(metadata.resourceSHA256.keys) == [
++            "catalog-manifest.json", key + "-prompt.txt", "bridge.js"
++        ])
++        for (resource, digest) in metadata.resourceSHA256 {
++            let bytes = try Data(contentsOf: directory.appending(path: resource))
++            #expect(digest == SHA256.hash(data: bytes).map { String(format: "%02x", $0) }.joined())
++        }
++        let names = Set(metadata.definitions.map { $0.mapping.typeName })
++        #expect(names.count == metadata.definitions.count)
++        #expect(!names.isEmpty)
++        #expect(metadata.childOnlyComponentNames == [
++            "CheckBoxItem", "RadioItem", "SelectItem", "SwitchItem"
++        ])
++        #expect(Set(metadata.childOnlyComponentNames).isSubset(of: names))
++        #expect(names.isSubset(of: Set(catalog.componentNames)))
++        #expect(names.isSubset(of: nativeNames))
++        #expect(Set(metadata.unavailableComponentNames) == Set(catalog.componentNames).subtracting(names))
++        for definition in metadata.definitions {
++            try definition.validateMetadata()
++            #expect(definition.mapping.format == .openUI)
++            #expect(definition.mapping.catalog == catalog.reference)
++            #expect(definition.usage == .responseContent)
++            #expect(definition.requirements.requiredHostCapabilities.isEmpty)
++            #expect(!definition.requirements.ownsScrolling)
++            #expect(definition.requirements.accessibility.requiredBehaviors == [
++                .dynamicType, .rightToLeft, .reduceMotion, .reduceTransparency
++            ])
++        }
++    }
++
++    @Test func descriptionsDoNotMutateHistoricalProfilesOrInstallCatalogs() async throws {
++        let conversation = UUID()
++        let hostBefore = try OpenUICatalogs.host(appID: "metadata.contract", capabilities: [])
++        let profileBefore = try ProfileResolver.resolve(host: hostBefore, conversationID: conversation)
++        for catalog in hostBefore.catalogProviders {
++            let metadata = try await requiredMetadata(catalog.reference)
++            #expect(!metadata.definitions.isEmpty)
++        }
++        let hostAfter = try OpenUICatalogs.host(appID: "metadata.contract", capabilities: [])
++        let profileAfter = try ProfileResolver.resolve(host: hostAfter, conversationID: conversation)
++        #expect(hostBefore == hostAfter)
++        #expect(profileBefore == profileAfter)
++        #expect(profileAfter.capabilities.isEmpty)
++        for catalog in hostAfter.catalogProviders {
++            #expect(catalog.componentDefinitions.isEmpty)
++            let json = try #require(JSONSerialization.jsonObject(
++                with: JSONEncoder().encode(catalog)
++            ) as? [String: Any])
++            #expect(json["componentDefinitions"] == nil)
++        }
++        // Existing registries accept the unchanged descriptors. The metadata
++        // accessor must not create a different descriptor at the same @1 key.
++        var registry = try ComponentCatalogRegistry(hostBefore.catalogProviders)
++        for catalog in hostAfter.catalogProviders {
++            try registry.register(catalog)
++            #expect(try registry.catalog(catalog.reference) == catalog)
++        }
++    }
++
++    @Test func unsupportedReferencesAndUnmappedComponentsRemainUnavailable() async throws {
++        #expect(try await OpenUICatalogs.componentMetadata(for: .init("openui.original", version: 2)) == nil)
++        #expect(try await OpenUICatalogs.componentMetadata(for: .init("hanlin.torah", version: 0)) == nil)
++        #expect(try await OpenUICatalogs.componentMetadata(for: .init("external.catalog", version: 1)) == nil)
++        let original = try OpenUICatalogs.original()
++        let metadata = try await requiredMetadata(original.reference)
++        #expect(original.componentNames.contains("Icon"))
++        #expect(metadata.definition(named: "Icon") == nil)
++        #expect(metadata.unavailableComponentNames.contains("Icon"))
++        #expect(metadata.definition(named: "unknown") == nil)
++        #expect(metadata.definition(named: "Input")?.mapping.catalog == original.reference)
++    }
++
++    @Test func changedBundledInterpreterCannotReuseReviewedDescriptions() throws {
++        let directory = try #require(OpenUICatalogs.resourceDirectory)
++        let owned = FileManager.default.temporaryDirectory.appending(path: UUID().uuidString)
++        try FileManager.default.createDirectory(at: owned, withIntermediateDirectories: true)
++        defer { try? FileManager.default.removeItem(at: owned) }
++        for name in ["catalog-manifest.json", "original-prompt.txt", "bridge.js"] {
++            try FileManager.default.copyItem(
++                at: directory.appending(path: name), to: owned.appending(path: name)
++            )
++        }
++        let reference = try OpenUICatalogs.original().reference
++        #expect(try OpenUIComponentMetadataSource.load(catalog: reference, resourceDirectory: owned) != nil)
++        let bridge = owned.appending(path: "bridge.js")
++        var changed = try Data(contentsOf: bridge)
++        changed.append(contentsOf: Array("\n// changed source\n".utf8))
++        try changed.write(to: bridge)
++        #expect(try OpenUIComponentMetadataSource.load(catalog: reference, resourceDirectory: owned) == nil)
++    }
++
++    @Test func fieldAndActionMetadataPreservesOriginalProtocolBoundaries() async throws {
++        let metadata = try await requiredMetadata(.init("openui.original"))
++        let input = try #require(metadata.definition(named: "Input"))
++        #expect(input.reference == .init("hanlin.component.text-input"))
++        #expect(input.bindings == [
++            .init(property: "value", access: .readWrite, fieldIdentityProperty: "name")
++        ])
++        #expect(input.actions.isEmpty)
++        #expect(input.requirements.minimumHitTargetPoints == 44)
++        guard case let .object(properties, required, additionalProperties) = input.resolvedPropertySchema else {
++            Issue.record("Expected original resolved property object"); return
++        }
++        #expect(required == ["name"])
++        #expect(!additionalProperties)
++        #expect(properties["value"] == .oneOf([
++            .string(minLength: nil, maxLength: nil, pattern: nil), .null
++        ]))
++        #expect(properties["action"] == nil)
++        // The runtime's currentValue and validationError projections are not new
++        // model-writable fields or replacements for the original $binding.
++        #expect(properties["currentValue"] == nil)
++        #expect(properties["validationError"] == nil)
++        let button = try #require(metadata.definition(named: "Button"))
++        #expect(button.actions == [.init(property: "action", intent: .activate)])
++        #expect(button.bindings.isEmpty)
++        #expect(button.requirements.accessibility.labelSource == .property("label"))
++        let form = try #require(metadata.definition(named: "Form"))
++        #expect(form.childSlots == [
++            .init(property: "buttons", cardinality: .single),
++            .init(property: "fields", cardinality: .list)
++        ])
++        #expect(form.actions.isEmpty)
++        let torah = try await requiredMetadata(.init("hanlin.torah"))
++        let torahInput = try #require(torah.definition(named: "Input"))
++        #expect(torahInput.reference == input.reference)
++        #expect(torahInput.mapping.catalog != input.mapping.catalog)
++        #expect(torahInput.resolvedPropertySchema == input.resolvedPropertySchema)
++    }
++}
++
++private func requiredMetadata(_ reference: PresentationReference) async throws -> OpenUIComponentMetadata {
++    let result = try await OpenUICatalogs.componentMetadata(for: reference)
++    return try #require(result)
++}

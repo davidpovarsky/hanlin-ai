@@ -39,9 +39,36 @@ public enum HanlinAgentAuthoringValidation {
                     "The configured model does not declare reasoning support.")
             }
         }
-        if profile.runtime.fallbackModel != nil {
-            add("runtime.fallbackModel", profile.runtime.fallbackModel?.modelID ?? "", "HanlinAgentSession", .unsupported,
-                "Automatic fallback is not connected in this execution path. Choose an actual primary model or create an explicit routed team.")
+        if let fallback = profile.runtime.fallbackModel {
+            let matches = inventory.models.filter { $0.reference == fallback }
+            if matches.count != 1 {
+                add("runtime.fallbackModel", fallback.modelID, "AllModels", .unavailable,
+                    "The selected fallback is missing or ambiguous in the original model catalog.")
+            } else if let model = matches.first {
+                if let reason = model.unavailabilityReason {
+                    add("runtime.fallbackModel", model.id.uuidString, "AllModels", .unavailable, reason)
+                } else {
+                    add("runtime.fallbackModel", model.id.uuidString, "AllModels", .requiresRuntimeCheck,
+                        "The selected fallback is declared. Its original host resolver still checks current credentials, capabilities and admission after an eligible initial acquisition failure.")
+                }
+                if !model.features.contains(.text) {
+                    add("runtime.fallbackModel", model.id.uuidString, "AllModels", .unsupported,
+                        "The selected fallback does not declare text generation.")
+                }
+                if (profile.defaultToolExposure == .direct || profile.tools.contains { $0.exposure == .direct }),
+                   !model.features.contains(.toolUse) {
+                    add("runtime.fallbackModel", model.id.uuidString, "AllModels", .unsupported,
+                        "The selected fallback cannot receive this profile's directly exposed tools.")
+                }
+                if profile.runtime.responseSchema != nil, !model.features.contains(.structuredOutput) {
+                    add("runtime.fallbackModel", model.id.uuidString, "AllModels", .unsupported,
+                        "The selected fallback does not declare the requested structured output contract.")
+                }
+                if profile.runtime.reasoningEffort != nil, !model.features.contains(.reasoning) {
+                    add("runtime.fallbackModel", model.id.uuidString, "AllModels", .unsupported,
+                        "The selected fallback does not declare the requested reasoning support.")
+                }
+            }
         }
 
         func capability(_ reference: HanlinCapabilityReference, field: String, actionID: String? = nil,
@@ -97,12 +124,21 @@ public enum HanlinAgentAuthoringValidation {
         func child(_ reference: HanlinAgentChildReference, field: String) {
             let matches = inventory.agents.filter { $0.id == reference.agentID && $0.id != profile.id }
             guard matches.count == 1, let agent = matches.first,
-                  reference.revision.map({ $0 == agent.revision }) ?? true else {
+                  agent.revision > 0,
+                  Set(agent.retainedRevisions).count == agent.retainedRevisions.count,
+                  agent.retainedRevisions.allSatisfy({ $0 > 0 && $0 < agent.revision }) else {
                 add(field, reference.agentID.uuidString, "AllModels.agentProfileHistory", .unavailable,
-                    "The selected child is missing, self-referential or pinned to an unavailable current execution revision."); return
+                    "The selected child is missing, self-referential or has inconsistent original revision history."); return
             }
-            add(field, agent.id.uuidString + "@" + String(agent.revision), "AllModels.agentProfileJSON", .requiresRuntimeCheck,
-                "This actual child profile will be admitted by its independent original Session.")
+            let revision = reference.revision ?? agent.revision
+            guard revision == agent.revision || agent.retainedRevisions.contains(revision) else {
+                add(field, reference.agentID.uuidString, "AllModels.agentProfileHistory", .unavailable,
+                    "The explicitly pinned child revision is not retained in the original history."); return
+            }
+            add(field, agent.id.uuidString + "@" + String(revision),
+                revision == agent.revision ? "AllModels.agentProfileJSON" : "AllModels.agentProfileHistory",
+                .requiresRuntimeCheck,
+                "This exact original revision will be resolved under current host authority and admitted by its independent original Session.")
         }
         for value in profile.children { child(value, field: "children") }
         for team in profile.teams {

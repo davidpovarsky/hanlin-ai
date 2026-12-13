@@ -91,6 +91,11 @@ public struct HanlinMapOperationRequest: Codable, Sendable {
     }
 
     public static func decode(_ json: String) throws -> Self {
+        try decode(json, inputBudget: .standard)
+    }
+
+    public static func decode(_ json: String, inputBudget: HanlinAppleMapInputBudget) throws -> Self {
+        try inputBudget.validateWireByteCount(json.utf8.count)
         let data = Data(json.utf8)
         try HanlinAppleWireRequest.validateObject(data, keys: [
             "operation", "query", "coordinate", "region", "radiusMeters", "categories", "excludedCategories",
@@ -98,12 +103,19 @@ public struct HanlinMapOperationRequest: Codable, Sendable {
             "departureDate", "arrivalDate", "avoidTolls", "avoidHighways", "includeGeometry", "name"
         ])
         let value = try HanlinAppleWireRequest.decoder().decode(Self.self, from: data)
-        try value.validate()
+        try value.validate(inputBudget: inputBudget)
         return value
     }
 
     public func validate() throws {
-        try HanlinAppleWireRequest.validateObject(JSONEncoder().encode(self), keys: operation.requestKeys)
+        try validate(inputBudget: .standard)
+    }
+
+    public func validate(inputBudget: HanlinAppleMapInputBudget) throws {
+        try inputBudget.validateRequestValues(self)
+        let data = try JSONEncoder().encode(self)
+        try inputBudget.validateWireByteCount(data.count)
+        try HanlinAppleWireRequest.validateObject(data, keys: operation.requestKeys)
         try coordinate?.validate(); try region?.validate(); try source?.validate(); try destination?.validate()
         if let radiusMeters, !radiusMeters.isFinite || radiusMeters <= 0 {
             throw HanlinAppleDeviceServiceError.invalidRequest("positive_map_radius")

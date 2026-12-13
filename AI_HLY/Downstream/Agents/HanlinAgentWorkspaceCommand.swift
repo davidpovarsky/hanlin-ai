@@ -4,7 +4,7 @@ import HanlinHostContracts
 import HanlinPlatformContracts
 
 public struct HanlinAgentWorkspaceCommand: Codable, Sendable {
-    public enum Operation: String, Codable, Hashable, Sendable { case list, get, read, create, register, update, export, forget, cleanup }
+    public enum Operation: String, Codable, Hashable, Sendable { case list, get, read, create, register, update, export, restore, forget, cleanup }
     public var operation: Operation
     public var reference: String? = nil
     public var artifactID: UUID? = nil

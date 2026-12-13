@@ -6,6 +6,10 @@ import SwiftUI
 import UIKit
 import QuickLook
 
+func hanlinRichMediaString(_ key: String) -> String {
+    String(localized: String.LocalizationValue(key), table: "RichMediaUI", bundle: HanlinLocalization.bundle)
+}
+
 public struct HanlinGalleryImage: Identifiable, Hashable {
     public let id: String
     public let image: URL
@@ -63,37 +67,76 @@ public struct HanlinSourceCardDescriptor: Hashable {
 public struct HanlinImageGallery: View {
     public let items: [HanlinGalleryImage]
 
-    public init(items: [HanlinGalleryImage]) { self.items = items }
+    public init(items: [HanlinGalleryImage]) { self.init(items: items, store: .shared) }
+
+    // The original view and actor are also used by the mounted lifetime fixture.
+    init(items: [HanlinGalleryImage], store: HanlinRichMediaStore) {
+        self.items = items
+        self.store = store
+        _admissions = State(initialValue: items.reduce(into: [ImageIdentity: UUID]()) {
+            $0[ImageIdentity($1)] = UUID()
+        })
+    }
+
+    private struct ImageIdentity: Hashable {
+        let id: String
+        let image: URL
+        init(_ item: HanlinGalleryImage) { id = item.id; image = item.image }
+    }
+
+    private let store: HanlinRichMediaStore
     @Environment(\.isEnabled) private var isEnabled
     @Environment(\.scenePhase) private var scenePhase
     @State private var requested = false
-    @State private var files: [String: URL] = [:]
+    @State private var files: [ImageIdentity: HanlinRichMediaStore.ImagePresentationLease] = [:]
+    @State private var admissions: [ImageIdentity: UUID]
+    @State private var appearanceID: UUID?
+    @State private var isVisible = false
     @State private var selected: URL?
 
     private var active: Bool { isEnabled && scenePhase == .active }
-    private var orderedFiles: [URL] { items.compactMap { files[$0.id] } }
+    private var orderedFiles: [URL] { items.compactMap { files[ImageIdentity($0)]?.file.url } }
+    private var previewSelection: Binding<URL?> {
+        Binding(get: { selected }, set: { value in
+            guard value == nil || files.values.contains(where: { $0.file.url == value }) else { return }
+            selected = value
+        })
+    }
 
     public var body: some View {
+        let appearance = appearanceID
         VStack(alignment: .leading, spacing: 12) {
             if !requested {
-                Button(hanlin: "Load images", systemImage: "photo.on.rectangle") { requested = true }
+                Button { requested = true } label: {
+                    Label(hanlinRichMediaString("Load images"), systemImage: "photo.on.rectangle")
+                        .frame(minHeight: 44)
+                }
                     .buttonStyle(.bordered)
                     .disabled(!active)
             }
             ScrollView(.horizontal) {
                 LazyHStack(alignment: .top, spacing: 16) {
                     ForEach(items) { item in
+                        let identity = ImageIdentity(item)
+                        let admission = admissions[identity]
                         VStack(alignment: .leading, spacing: 6) {
                             HanlinRichMediaThumbnail(url: item.image, description: item.description,
-                                requested: requested && active,
-                                onLoaded: { files[item.id] = $0 },
-                                onOpen: { selected = $0 })
+                                requested: requested && active && appearance != nil && admission != nil,
+                                onResourceLoaded: { resource in
+                                    guard accepts(identity, admission: admission, appearance: appearance) else { return }
+                                    files[identity] = resource
+                                }, onResourceOpen: { resource in
+                                    guard accepts(identity, admission: admission, appearance: appearance),
+                                          files[identity]?.file.url == resource.file.url else { return }
+                                    selected = resource.file.url
+                                }, store: store)
+                                .id(identity)
                             Text(item.title).font(HanlinTypography.subheadline).lineLimit(3)
                             Link(destination: item.source) {
-                                Label(item.source.host ?? String(localized: "Source", bundle: HanlinLocalization.bundle), systemImage: "link")
+                                Label(item.source.host ?? hanlinRichMediaString("Source"), systemImage: "link")
                                     .font(HanlinTypography.caption)
                             }
-                            .accessibilityLabel(Text("Open source: \(item.title)", bundle: HanlinLocalization.bundle))
+                            .accessibilityLabel(Text("Open source: \(item.title)", tableName: "RichMediaUI", bundle: HanlinLocalization.bundle))
                         }
                         .frame(width: 180, alignment: .leading)
                     }
@@ -101,11 +144,37 @@ public struct HanlinImageGallery: View {
                 .scrollTargetLayout()
             }
             .scrollTargetBehavior(.viewAligned)
-            .accessibilityLabel(Text("Image gallery", bundle: HanlinLocalization.bundle))
+            .accessibilityLabel(Text(hanlinRichMediaString("Image gallery")))
         }
-        .quickLookPreview($selected, in: orderedFiles)
-        .onChange(of: active) { _, active in if !active { reset() } }
-        .onDisappear { if selected == nil { reset() } }
+        .quickLookPreview(previewSelection, in: orderedFiles)
+        .onAppear {
+            isVisible = true
+            reconcile(items.map(ImageIdentity.init))
+            appearanceID = active ? UUID() : nil
+        }
+        .onChange(of: items.map(ImageIdentity.init)) { _, current in reconcile(current) }
+        .onChange(of: active) { _, active in
+            appearanceID = active && isVisible ? UUID() : nil
+            if !active { reset() }
+        }
+        .onDisappear {
+            isVisible = false
+            appearanceID = nil
+            if selected == nil { reset() }
+        }
+    }
+
+    private func accepts(_ identity: ImageIdentity, admission: UUID?, appearance: UUID?) -> Bool {
+        guard let admission, let appearance, isVisible, requested,
+              appearanceID == appearance, admissions[identity] == admission else { return false }
+        return true
+    }
+
+    private func reconcile(_ current: [ImageIdentity]) {
+        let retained = Set(current)
+        admissions = current.reduce(into: [:]) { $0[$1] = admissions[$1] ?? UUID() }
+        files = files.filter { retained.contains($0.key) }
+        if let selected, !files.values.contains(where: { $0.file.url == selected }) { self.selected = nil }
     }
 
     private func reset() {
@@ -125,43 +194,60 @@ public struct HanlinSourceCard: View {
     @State private var attempt = 0
     @State private var metadata: HanlinRichMediaStore.LinkMetadata?
     @State private var failed = false
-    @State private var preview: URL?
+    @State private var preview: HanlinRichMediaStore.ImagePresentationLease?
 
     private var active: Bool { isEnabled && scenePhase == .active }
-    private var title: String { metadata?.title ?? descriptor.title ?? descriptor.source.host ?? String(localized: "Source", bundle: HanlinLocalization.bundle) }
+    private var title: String { metadata?.title ?? descriptor.title ?? descriptor.source.host ?? hanlinRichMediaString("Source") }
     private var summary: String { metadata?.summary ?? descriptor.summary ?? "" }
     private var thumbnail: URL? { metadata?.thumbnail ?? descriptor.thumbnail }
+    private var previewURL: Binding<URL?> {
+        Binding(get: { preview?.file.url }, set: { if $0 == nil { preview = nil } })
+    }
 
     public var body: some View {
         VStack(alignment: .leading, spacing: 10) {
             if let thumbnail {
                 HanlinRichMediaThumbnail(url: thumbnail, description: title,
-                    requested: attempt > 0 && active, onLoaded: { _ in }, onOpen: { preview = $0 })
+                    requested: attempt > 0 && active,
+                    onResourceLoaded: { _ in }, onResourceOpen: { preview = $0 })
                     .id(thumbnail)
             }
             Text(title).font(HanlinTypography.headline).textSelection(.enabled)
             if !summary.isEmpty { Text(summary).font(HanlinTypography.subheadline).lineLimit(4).textSelection(.enabled) }
+            if let siteName = metadata?.siteName {
+                LabeledContent {
+                    Text(verbatim: siteName).textSelection(.enabled)
+                } label: {
+                    Text(hanlinRichMediaString("Site"))
+                }
+                .font(HanlinTypography.caption)
+                .foregroundStyle(.secondary)
+            }
             Link(destination: descriptor.source) {
-                Label(descriptor.source.host ?? String(localized: "Open source", bundle: HanlinLocalization.bundle), systemImage: "link")
+                Label(descriptor.source.host ?? hanlinRichMediaString("Open source"), systemImage: "link")
                     .font(HanlinTypography.caption)
             }
-            .accessibilityLabel(Text("Open linked source", bundle: HanlinLocalization.bundle))
+            .accessibilityLabel(Text(hanlinRichMediaString("Open linked source")))
             if attempt == 0 || failed {
-                Button(failed ? "Retry preview" : "Load link preview", systemImage: "arrow.down.doc") {
+                Button {
                     failed = false
                     attempt += 1
+                } label: {
+                    Label(hanlinRichMediaString(failed ? "Retry preview" : "Load link preview"),
+                        systemImage: "arrow.down.doc")
+                        .frame(minHeight: 44)
                 }
                 .buttonStyle(.bordered)
                 .disabled(!active)
             } else if metadata == nil {
-                ProgressView(hanlin: "Loading link preview")
+                ProgressView(hanlinRichMediaString("Loading link preview"))
             }
-            if failed { Text("Preview unavailable. You can still open the source.", bundle: HanlinLocalization.bundle).font(HanlinTypography.caption).foregroundStyle(.secondary) }
+            if failed { Text(hanlinRichMediaString("Preview unavailable. You can still open the source.")).font(HanlinTypography.caption).foregroundStyle(.secondary) }
         }
         .padding(12)
         .frame(maxWidth: .infinity, alignment: .leading)
         .background(.quaternary, in: RoundedRectangle(cornerRadius: 14))
-        .quickLookPreview($preview)
+        .quickLookPreview(previewURL)
         .task(id: active && attempt > 0 ? attempt : nil) {
             guard active, attempt > 0 else { return }
             do {
@@ -185,13 +271,44 @@ public struct HanlinSourceCard: View {
 }
 
 @MainActor
-private struct HanlinRichMediaThumbnail: View {
+struct HanlinRichMediaThumbnail: View {
     let url: URL
     let description: String
     let requested: Bool
-    let onLoaded: (URL) -> Void
-    let onOpen: (URL) -> Void
-    @State private var file: URL?
+    let width: CGFloat?
+    let height: CGFloat
+    let openHint: String
+    let onResourceLoaded: (HanlinRichMediaStore.ImagePresentationLease) -> Void
+    let onResourceOpen: (HanlinRichMediaStore.ImagePresentationLease) -> Void
+    private let store: HanlinRichMediaStore
+
+    init(url: URL, description: String, requested: Bool,
+         width: CGFloat? = 180, height: CGFloat = 132,
+         openHint: String = hanlinRichMediaString("Open full-size image"),
+         onLoaded: @escaping (URL) -> Void, onOpen: @escaping (URL) -> Void) {
+        self.init(url: url, description: description, requested: requested,
+            width: width, height: height, openHint: openHint,
+            onResourceLoaded: { onLoaded($0.file.url) },
+            onResourceOpen: { onOpen($0.file.url) })
+    }
+
+    init(url: URL, description: String, requested: Bool,
+         width: CGFloat? = 180, height: CGFloat = 132,
+         openHint: String = hanlinRichMediaString("Open full-size image"),
+         onResourceLoaded: @escaping (HanlinRichMediaStore.ImagePresentationLease) -> Void,
+         onResourceOpen: @escaping (HanlinRichMediaStore.ImagePresentationLease) -> Void,
+         store: HanlinRichMediaStore = .shared) {
+        self.url = url
+        self.description = description
+        self.requested = requested
+        self.width = width
+        self.height = height
+        self.openHint = openHint
+        self.onResourceLoaded = onResourceLoaded
+        self.onResourceOpen = onResourceOpen
+        self.store = store
+    }
+    @State private var file: HanlinRichMediaStore.ImagePresentationLease?
     @State private var image: UIImage?
     @State private var failed = false
     @State private var retry = 0
@@ -200,43 +317,51 @@ private struct HanlinRichMediaThumbnail: View {
 
     var body: some View {
         Group {
-            if let image, let file {
-                Button { onOpen(file) } label: {
+            if let image, file != nil {
+                Button {
+                    // A retained native button must not itself keep a retired
+                    // file lease alive after the original State is cleared.
+                    guard let current = file else { return }
+                    onResourceOpen(current)
+                } label: {
                     Image(uiImage: image).resizable().scaledToFit()
-                        .frame(width: 180, height: 132)
+                        .frame(width: width, height: height)
+                        .frame(maxWidth: width == nil ? .infinity : nil)
                         .contentShape(Rectangle())
                 }
                 .buttonStyle(.plain)
                 .accessibilityLabel(description)
-                .accessibilityHint(Text("Open full-size image", bundle: HanlinLocalization.bundle))
+                .accessibilityHint(Text(openHint))
             } else if requested {
                 if failed {
                     VStack(spacing: 8) {
                         Image(systemName: "photo.badge.exclamationmark").foregroundStyle(.secondary)
-                        Button(hanlin: "Retry image") { failed = false; retry += 1 }
+                        Button(hanlinRichMediaString("Retry image")) { failed = false; retry += 1 }
+                            .frame(minHeight: 44)
                     }
-                    .accessibilityLabel(Text("Image unavailable", bundle: HanlinLocalization.bundle))
-                } else { ProgressView(hanlin: "Loading image") }
+                    .accessibilityLabel(Text(hanlinRichMediaString("Image unavailable")))
+                } else { ProgressView(hanlinRichMediaString("Loading image")) }
             } else {
                 Image(systemName: "photo").font(HanlinTypography.largeTitle).foregroundStyle(.secondary)
                     .accessibilityLabel(description)
             }
         }
-        .frame(width: 180, height: 132)
+        .frame(width: width, height: height)
+                        .frame(maxWidth: width == nil ? .infinity : nil)
         .background(.quaternary, in: RoundedRectangle(cornerRadius: 10))
         .clipped()
         .task(id: requested ? Request(url: url, retry: retry) : nil) {
             guard requested else { clear(); return }
             do {
-                let result = try await HanlinRichMediaStore.shared.image(for: url)
+                let result = try await store.imageForPresentation(for: url)
                 try Task.checkCancellation()
-                guard let loaded = UIImage(contentsOfFile: result.url.path) else {
+                guard let loaded = UIImage(contentsOfFile: result.file.url.path) else {
                     throw HanlinRichMediaStore.Failure.unsupportedContent
                 }
-                file = result.url
+                file = result
                 image = loaded
                 failed = false
-                onLoaded(result.url)
+                onResourceLoaded(result)
             } catch {
                 if !Task.isCancelled { failed = true }
             }

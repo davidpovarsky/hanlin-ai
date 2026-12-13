@@ -491,7 +491,7 @@ private struct HanlinDocumentPickerController: UIViewControllerRepresentable {
     }
 }
 
-private struct HanlinDocumentExportController: UIViewControllerRepresentable {
+struct HanlinDocumentExportController: UIViewControllerRepresentable {
     let urls: [URL]
     let initialDirectory: URL?
     let completion: (Result<HanlinScriptingSystemUIResult, any Error>) -> Void

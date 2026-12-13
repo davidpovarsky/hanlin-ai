@@ -1,0 +1,22 @@
+{
+  "at": "2026-12-06T08:03:48.292442+00:00",
+  "status": "PASS",
+  "exitCode": 0,
+  "argv": [
+    "/opt/homebrew/opt/python@3.12/bin/python3.12",
+    "-m",
+    "unittest",
+    "-v",
+    "test_run_app_cohort_control.CohortControlTests.test_main_dispatch_stops_after_original_cleanup_and_keeps_full_verification"
+  ],
+  "executedControlMethods": 1,
+  "integratedScenarios": 2,
+  "reusedExactUnchangedControlMethods": 12,
+  "reusedTestSourceSHA256": "8ebbcebab42374883e66160c4a67e9d6d28f110e98c744c56343fac2752a71ba",
+  "reusedReceipt": "/Users/m1/builds/hanlin-ui-cohort-control-8c41bf36/evidence/cohort-controls.json",
+  "reusedLogSHA256": "c9052046e35b17a86de719e13bcf4ea2bd2b4872111ea00e47ccf4cf2af62b06",
+  "currentTestSHA256": "1afbec4c9af57d62c4952534fcfb6bc3edfeb3003a1aded3ba966db7b5469061",
+  "runAppSHA256": "7ba32bc948f2e3f3d015c8f467126093abc5d7dad4219bc310fc9e8f042da0ef",
+  "logSHA256": "0e321440f428711fcce18fd9697d02188839871c0ff4552dd1c93ebe17395811",
+  "nativeUITests": 0
+}

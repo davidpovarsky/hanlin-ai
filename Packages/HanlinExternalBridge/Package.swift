@@ -11,7 +11,8 @@ let package = Package(
     ],
     dependencies: [
         .package(path: "../HanlinAgentSDK"),
-        .package(path: "../HanlinPlatform")
+        .package(path: "../HanlinPlatform"),
+        .package(path: "../HanlinPresentationSDK")
     ],
     targets: [
         .target(name: "HanlinExternalBridge", dependencies: [
@@ -19,7 +20,10 @@ let package = Package(
             .product(name: "HanlinAgentCore", package: "HanlinAgentSDK"),
             .product(name: "HanlinPlatformContracts", package: "HanlinPlatform")
         ]),
-        .target(name: "HanlinExternalBridgeUI", dependencies: ["HanlinExternalBridge"], resources: [.process("Resources")]),
+        .target(name: "HanlinExternalBridgeUI", dependencies: [
+            "HanlinExternalBridge",
+            .product(name: "HanlinPresentationKit", package: "HanlinPresentationSDK")
+        ], resources: [.process("Resources")]),
         .testTarget(name: "HanlinExternalBridgeTests", dependencies: ["HanlinExternalBridge", "HanlinExternalBridgeUI"]),
         .testTarget(name: "HanlinExternalBridgeUITests", dependencies: ["HanlinExternalBridgeUI"])
     ],

@@ -48,6 +48,7 @@ public struct HanlinMessageActionState: Equatable, Sendable {
 public struct HanlinMessageActions {
     public var copy: (() -> Void)?
     public var select: (() -> Void)?
+    public var quote: (() -> Void)?
     public var speech: (() -> Void)?
     public var translate: (() -> Void)?
     public var savePersonal: (() -> Void)?
@@ -60,11 +61,11 @@ public struct HanlinMessageActions {
                 speech: (() -> Void)? = nil, translate: (() -> Void)? = nil,
                 savePersonal: (() -> Void)? = nil, saveKnowledge: (() -> Void)? = nil,
                 delete: (() -> Void)? = nil, retry: (() -> Void)? = nil,
-                continueResponse: (() -> Void)? = nil) {
+                continueResponse: (() -> Void)? = nil, quote: (() -> Void)? = nil) {
         self.copy = copy; self.select = select; self.speech = speech
         self.translate = translate; self.savePersonal = savePersonal
         self.saveKnowledge = saveKnowledge; self.delete = delete
-        self.retry = retry; self.continueResponse = continueResponse
+        self.retry = retry; self.continueResponse = continueResponse; self.quote = quote
     }
 
     public var userMenu: [HanlinMessageAction] {
@@ -80,6 +81,10 @@ public struct HanlinMessageActions {
         [
             action("copy", "复制内容", "square.on.square", copy),
             action("select", "选择文本", "text.redaction", select),
+            quote.map { perform in
+                HanlinMessageAction(id: "quote", title: HanlinQuoteCopyStrings.quote,
+                    symbol: "quote.bubble") { perform() }
+            },
             action("speech", "生成语音", "waveform", speech),
             action("translate", state.isTranslated ? "删除译文" : "翻译内容",
                    "character.bubble", translate, enabled: !state.isTranslating),

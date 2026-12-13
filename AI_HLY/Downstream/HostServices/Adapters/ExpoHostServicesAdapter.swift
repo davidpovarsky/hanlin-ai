@@ -118,44 +118,9 @@ public final class ExpoHostServicesAdapter: NSObject, @unchecked Sendable, Hanli
         case "runtime.execute":
             return try await HanlinRuntimeWireProtocol.execute(payloadJSON, context: context)
 
-        case "files.read":
-            let request = try JSONDecoder().decode(FileRequest.self, from: payloadData)
-            let data = try await HanlinHostServicesBroker.shared.readFile(
-                virtualPath: request.path,
-                area: try Self.area(request.area),
-                context: context
-            )
-            return try Self.encode(["base64": data?.base64EncodedString()])
-
-        case "files.write":
-            let request = try JSONDecoder().decode(FileWriteRequest.self, from: payloadData)
-            guard let data = Data(base64Encoded: request.base64) else {
-                throw HanlinHostServiceError.invalidRequest("files.write requires valid base64 data")
-            }
-            try await HanlinHostServicesBroker.shared.writeFile(
-                virtualPath: request.path,
-                area: try Self.area(request.area),
-                data: data,
-                context: context
-            )
-            return "{\"ok\":true}"
-
-        case "files.delete":
-            let request = try JSONDecoder().decode(FileRequest.self, from: payloadData)
-            try await HanlinHostServicesBroker.shared.deleteFile(
-                virtualPath: request.path,
-                area: try Self.area(request.area),
-                context: context
-            )
-            return "{\"ok\":true}"
-
-        case "files.list":
-            let request = try JSONDecoder().decode(FileListRequest.self, from: payloadData)
-            let files = try await HanlinHostServicesBroker.shared.listFiles(
-                area: try Self.area(request.area),
-                context: context
-            )
-            return try Self.encode(["files": files])
+        case "files.read", "files.write", "files.delete", "files.list":
+            return try await HanlinHostServicesBroker.shared.invokeHost(
+                operation: operation, payloadJSON: payloadJSON, context: context)
 
         case "liveActivities.areEnabled", "liveActivities.list", "liveActivities.start", "liveActivities.update", "liveActivities.end":
             return try await HanlinScriptingPlatform.shared.invokeLiveActivity(operation: operation, payloadJSON: payloadJSON, context: context)
@@ -316,16 +281,6 @@ public final class ExpoHostServicesAdapter: NSObject, @unchecked Sendable, Hanli
         return "HTTPS \(http.statusCode), \(data.count) bytes"
     }
 
-    private static func area(_ value: String) throws -> HanlinMiniAppDataArea {
-        switch value.lowercased() {
-        case "data": .data
-        case "documents": .documents
-        case "state": .state
-        case "cache": .cache
-        default: throw HanlinHostServiceError.invalidRequest("Unknown MiniApp data area: \(value)")
-        }
-    }
-
     private static func encode<T: Encodable>(_ value: T) throws -> String {
         let data = try JSONEncoder().encode(value)
         guard let result = String(data: data, encoding: .utf8) else {
@@ -337,21 +292,6 @@ public final class ExpoHostServicesAdapter: NSObject, @unchecked Sendable, Hanli
 
 private struct CapabilityRequest: Decodable {
     let capability: String
-}
-
-private struct FileRequest: Decodable {
-    let path: String
-    let area: String
-}
-
-private struct FileWriteRequest: Decodable {
-    let path: String
-    let area: String
-    let base64: String
-}
-
-private struct FileListRequest: Decodable {
-    let area: String
 }
 
 extension ExpoHostServicesAdapter {

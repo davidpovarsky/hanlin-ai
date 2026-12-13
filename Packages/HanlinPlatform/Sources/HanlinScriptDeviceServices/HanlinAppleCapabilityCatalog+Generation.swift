@@ -4,7 +4,14 @@ extension HanlinAppleCapabilityCatalog {
     /// Generates transport types from the same request/response schemas used by
     /// discovery. Local JSON Schema definitions become reusable named types.
     public static func typeScriptDeclarations() throws -> String {
-        let entries = try operations.map { entry in
+        try typeScriptDeclarations(for: operations)
+    }
+
+    /// Generates the same transport declarations for an explicit native catalog
+    /// selection or installed Host projection. This never registers new APIs or
+    /// changes their execution, consumer exposure, or authorization.
+    public static func typeScriptDeclarations(for descriptors: [HanlinAppleCapabilityDescriptor]) throws -> String {
+        let entries = try descriptors.map { entry in
             let request = try JSONSerialization.jsonObject(with: Data(entry.requestSchemaJSON.utf8)) as? [String: Any] ?? [:]
             let response = try JSONSerialization.jsonObject(with: Data(entry.responseSchemaJSON.utf8)) as? [String: Any] ?? [:]
             return (entry: entry, request: request, response: response)
@@ -77,7 +84,14 @@ extension HanlinAppleCapabilityCatalog {
         } catch { preconditionFailure("Invalid string in Apple schema") }
     }
 
-    private static func typeScriptType(_ schema: [String: Any], definitions: Set<String>) throws -> String {
+    private static func typeScriptType(
+        _ schema: [String: Any], definitions: Set<String>,
+        inheritedProperties: [String: Any] = [:]
+    ) throws -> String {
+        // JSON Schema keywords constrain the same value. A oneOf/anyOf does
+        // not replace sibling properties, and a $ref may have sibling rules.
+        let properties = inheritedProperties.merging(schema["properties"] as? [String: Any] ?? [:]) { _, value in value }
+        var constraints: [String] = []
         if let reference = schema["$ref"] as? String {
             let prefix = "#/$defs/"
             guard reference.hasPrefix(prefix) else {
@@ -85,19 +99,70 @@ extension HanlinAppleCapabilityCatalog {
             }
             let name = String(reference.dropFirst(prefix.count))
             guard definitions.contains(name) else { throw HanlinAppleSchemaGenerationError.missingDefinition(name) }
-            return name
+            constraints.append(name)
         }
-        if let constant = schema["const"] as? String { return quoted(constant) }
-        if let values = schema["enum"] as? [String] {
-            return values.isEmpty ? "never" : values.map(quoted).joined(separator: " | ")
+        if let constant = schema["const"] {
+            constraints.append(try typeScriptLiteral(constant))
         }
-        if let choices = (schema["anyOf"] ?? schema["oneOf"]) as? [[String: Any]] {
-            return try choices.map { try typeScriptType($0, definitions: definitions) }.joined(separator: " | ")
+        if let values = schema["enum"] as? [Any] {
+            constraints.append(try typeScriptUnion(values.map(typeScriptLiteral)))
         }
+        let base = try typeScriptBase(schema, definitions: definitions, inheritedProperties: properties)
+        if base != "unknown" { constraints.append(base) }
+        for choiceKey in ["allOf", "anyOf", "oneOf"] {
+            guard let choices = schema[choiceKey] as? [[String: Any]] else { continue }
+            let types = try choices.map {
+                try typeScriptType($0, definitions: definitions, inheritedProperties: properties)
+            }
+            if choiceKey == "allOf" { constraints.append(contentsOf: types) }
+            else { constraints.append(typeScriptUnion(types)) }
+        }
+        // For an object, not:{required:[a,b]} means at least one named key is
+        // absent. Keep that union; forbidding every key would reject valid input.
+        if let excluded = schema["not"] as? [String: Any],
+           Set(excluded.keys) == ["required"],
+           let keys = excluded["required"] as? [String] {
+            constraints.append(typeScriptUnion(keys.map { "{ \(quoted($0))?: never; }" }))
+        }
+        let useful = constraints.filter { $0 != "unknown" }
+        if useful.contains("never") { return "never" }
+        guard !useful.isEmpty else { return "unknown" }
+        if useful.count == 1 { return useful[0] }
+        return useful.map { "(\($0))" }.joined(separator: " & ")
+    }
+
+    private static func typeScriptLiteral(_ value: Any) throws -> String {
+        guard value is String || value is NSNumber || value is NSNull else {
+            throw HanlinAppleSchemaGenerationError.unsupportedLiteral
+        }
+        // JSONSerialization preserves the distinction between Bool and numeric
+        // NSNumber, as well as escaping strings for TypeScript string literals.
+        let data = try JSONSerialization.data(withJSONObject: value, options: [.fragmentsAllowed])
+        return String(decoding: data, as: UTF8.self)
+    }
+
+    private static func typeScriptUnion(_ types: [String]) -> String {
+        var seen: Set<String> = []
+        let distinct = types.filter { seen.insert($0).inserted }
+        if distinct.contains("unknown") { return "unknown" }
+        let useful = distinct.filter { $0 != "never" }
+        return useful.isEmpty ? "never" : useful.joined(separator: " | ")
+    }
+
+    private static func typeScriptBase(
+        _ schema: [String: Any], definitions: Set<String>, inheritedProperties: [String: Any]
+    ) throws -> String {
         if let types = schema["type"] as? [String] {
-            return try types.map { try typeScriptType(["type": $0], definitions: definitions) }.joined(separator: " | ")
+            return try typeScriptUnion(types.map { type in
+                var member = schema
+                member["type"] = type
+                return try typeScriptBase(member, definitions: definitions, inheritedProperties: inheritedProperties)
+            })
         }
-        switch schema["type"] as? String {
+        let required = Set(schema["required"] as? [String] ?? [])
+        let declared = schema["properties"] as? [String: Any]
+        let inferredObject = declared != nil || !required.isEmpty || schema["additionalProperties"] != nil
+        switch schema["type"] as? String ?? (inferredObject ? "object" : "") {
         case "string": return "string"
         case "number", "integer": return "number"
         case "boolean": return "boolean"
@@ -105,19 +170,21 @@ extension HanlinAppleCapabilityCatalog {
         case "array":
             return "Array<\(try typeScriptType(schema["items"] as? [String: Any] ?? [:], definitions: definitions))>"
         case "object":
-            guard let properties = schema["properties"] as? [String: Any], !properties.isEmpty else {
+            var properties = declared ?? [:]
+            for key in required where properties[key] == nil {
+                properties[key] = inheritedProperties[key] ?? [:]
+            }
+            guard !properties.isEmpty else {
                 if let additional = schema["additionalProperties"] as? [String: Any] {
                     return "Record<string, \(try typeScriptType(additional, definitions: definitions))>"
                 }
                 return schema["additionalProperties"] as? Bool == false ? "Record<string, never>" : "Record<string, unknown>"
             }
-            let required = Set(schema["required"] as? [String] ?? [])
             var fields = try properties.keys.sorted().map { key in
                 let optional = required.contains(key) ? "" : "?"
                 return "\(quoted(key))\(optional): \(try typeScriptType(properties[key] as? [String: Any] ?? [:], definitions: definitions));"
             }
             if let additional = schema["additionalProperties"] as? [String: Any] {
-                // A TypeScript index signature must also accept named properties.
                 var values = Set(try properties.values.map { try typeScriptType($0 as? [String: Any] ?? [:], definitions: definitions) })
                 values.insert(try typeScriptType(additional, definitions: definitions))
                 if required.count < properties.count { values.insert("undefined") }
@@ -136,4 +203,5 @@ private enum HanlinAppleSchemaGenerationError: Error {
     case conflictingDefinition(String)
     case unsupportedReference(String)
     case missingDefinition(String)
+    case unsupportedLiteral
 }

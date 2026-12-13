@@ -78,6 +78,11 @@ struct AgentTranscriptToolResultView: View {
            embeddedLifetime.hasResolvedCurrentLifetime { return }
         embeddedLifetime.close(); activeRenderKey = nil; activeWorkspaceReceipt = nil
         awaitingReceipt = false
+        #if HANLIN_A2UI_POC
+        // An explicit official envelope cannot fall through to another runtime
+        // when its exact saved catalog or live receipt is unavailable.
+        guard item.embeddedResultPayload?.isOfficialA2UIResult != true else { return }
+        #endif
         guard !key.usesA2UI, let handler = key.presentation?.handler else { return }
         // Adapter output can reach chat before the original Session commits its
         // Host receipt. Wait on that original owner's observed callback, not a
@@ -127,6 +132,8 @@ struct AgentTranscriptToolResultView: View {
         HanlinA2UIProjectedResultView(projection: projection)
       }
       .accessibilityIdentifier("hanlin-a2ui-host")
+    } else if item.embeddedResultPayload?.isOfficialA2UIResult == true {
+      HanlinEmbeddedResultStatusView(isLoading: false)
     } else {
       existingResult
     }

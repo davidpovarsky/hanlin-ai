@@ -12,8 +12,15 @@ public struct HanlinAppleSpeechService: Sendable {
 
     public func execute(_ request: HanlinSpeechOperationRequest, input: HanlinAppleResourceInput? = nil,
                         progress: ProgressHandler? = nil) async throws -> HanlinSpeechOperationResult {
+        try await execute(request, input: input, progress: progress,
+                          inputBudget: HanlinSpeechOperationRequest.defaultFileInputBudget)
+    }
+
+    public func execute(_ request: HanlinSpeechOperationRequest, input: HanlinAppleResourceInput? = nil,
+                        progress: ProgressHandler? = nil,
+                        inputBudget: HanlinAppleMediaInputBudget) async throws -> HanlinSpeechOperationResult {
         try Task.checkCancellation()
-        try request.validate(externalAudioProvided: input != nil)
+        try request.validate(externalAudioProvided: input != nil, inputBudget: inputBudget)
         var result = HanlinSpeechOperationResult(operation: request.operation)
         var acknowledgedMutation = false
         do {
@@ -55,10 +62,12 @@ public struct HanlinAppleSpeechService: Sendable {
                     result.authorizationStatus = Self.authorizationStatus()
                 } else {
                     do {
-                        let selected = try await Self.module(request)
+                        let selected = try await Self.moduleSet(request, forAnalysis: false)
                         result.effectiveLocale = selected.locale
-                        result.isAvailable = true
-                        result.assetStatus = Self.assetStatus(await AssetInventory.status(forModules: [selected.native]))
+                        result.companionEngine = request.companionEngine
+                        result.requiresCompanionTranscriber = request.effectiveEngine == .detector && selected.companion == nil
+                        result.isAvailable = result.requiresCompanionTranscriber != true
+                        result.assetStatus = Self.assetStatus(await AssetInventory.status(forModules: selected.nativeModules))
                     } catch HanlinAppleSpeechError.unsupportedLocale(_, _) {
                         result.isAvailable = false
                     } catch HanlinAppleSpeechError.unavailableEngine(_) {
@@ -92,14 +101,27 @@ public struct HanlinAppleSpeechService: Sendable {
                 await SpeechModels.endRetention()
                 acknowledgedMutation = true
                 result.warnings.append("The native request to end model retention completed. Actual memory reclamation remains managed by Apple.")
+            case .streamFormat:
+                result = try await Self.streamFormat(request)
+            case .transcribePCM, .detectActivityPCM:
+                // The request validation above rejects external files and
+                // admits the entire finite PCM payload before native work.
+                guard let format = request.pcmFormat, let chunks = request.chunks else {
+                    throw HanlinSpeechOperationRequest.invalid("pcm_format_and_nonempty_chunks_required")
+                }
+                var streamRequest = request
+                streamRequest.pcmFormat = nil; streamRequest.chunks = nil
+                result = try await analyzePCMStream(streamRequest, format: format,
+                    chunks: SpeechFinitePCMSequence(chunks), progress: progress)
             case .transcribeFile, .detectActivity:
+                try Self.requireSupportedAnalyzerConfiguration(request)
                 if request.effectiveEngine == .legacy {
                     guard SFSpeechRecognizer.authorizationStatus() == .authorized else {
                         throw HanlinAppleSpeechError.authorizationRequired(Self.authorizationStatus())
                     }
                 }
                 await progress?(.init(stage: "preparingAudio"))
-                let resource = try Self.audioSnapshot(request, input: input)
+                let resource = try Self.audioSnapshot(request, input: input, inputBudget: inputBudget)
                 defer { resource.cleanup() }
                 guard case .fileURL(let url) = resource.input else { throw HanlinAppleSpeechError.audioPreparationFailed }
                 if request.effectiveEngine == .legacy {
@@ -155,6 +177,18 @@ public struct HanlinAppleSpeechService: Sendable {
         }
     }
 
+    /// Installed Speech SDK27 terminates the process when a detector-only
+    /// analyzer allocates its worker. Reject before native construction; asset
+    /// discovery alone is not evidence of standalone analysis support.
+    static func requireSupportedAnalyzerConfiguration(_ request: HanlinSpeechOperationRequest) throws {
+        if request.effectiveEngine == .detector {
+            guard let companion = request.companionEngine, [.transcriber, .dictation].contains(companion),
+                  let locale = request.locale, !locale.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty else {
+                throw HanlinAppleSpeechError.detectorRequiresTranscriber
+            }
+        }
+    }
+
     static func assetStatus(_ status: AssetInventory.Status) -> String {
         switch status {
         case .unsupported: "unsupported"
@@ -195,13 +229,36 @@ public struct HanlinAppleSpeechService: Sendable {
         }
     }
 
-    private static func audioSnapshot(_ request: HanlinSpeechOperationRequest,
-                                      input: HanlinAppleResourceInput?) throws -> HanlinAppleResourceSnapshot {
+    /// The original preparation boundary, shared by execution and focused native
+    /// input tests. It never constructs a recognizer/analyzer or touches assets.
+    static func audioSnapshot(_ request: HanlinSpeechOperationRequest,
+                              input: HanlinAppleResourceInput?,
+                              inputBudget: HanlinAppleMediaInputBudget) throws -> HanlinAppleResourceSnapshot {
+        var admission = try HanlinAppleMediaInputAdmission(budget: inputBudget)
         let original: HanlinAppleResourceInput
         if let input { original = input }
-        else if let value = request.audioBase64, let data = Data(base64Encoded: value), !data.isEmpty { original = .data(data) }
+        else if let value = request.audioBase64 {
+            original = .data(try HanlinSpeechOperationRequest.fileAudioData(value, admission: admission))
+        }
         else { throw HanlinSpeechOperationRequest.invalid("invalid_audio_base64") }
-        return try HanlinAppleResourceAccess.fileSnapshot(original, checkCancellation: { try Task.checkCancellation() })
+        let kind: HanlinAppleMediaInputAdmission.SourceKind
+        switch original { case .data: kind = .inline; case .fileURL: kind = .file }
+        let resource = try HanlinAppleResourceAccess.fileSnapshot(original,
+            maximumByteCount: try admission.maximumNextReadByteCount(for: kind),
+            checkCancellation: { try Task.checkCancellation() })
+        do {
+            guard case .fileURL(let url) = resource.input else { throw HanlinAppleSpeechError.audioPreparationFailed }
+            let file = try FileHandle(forReadingFrom: url)
+            defer { try? file.close() }
+            guard let count = Int(exactly: try file.seekToEnd()) else {
+                throw HanlinMediaRequest.invalid("snapshot_byte_count_overflow")
+            }
+            try admission.recordByteCount(count, kind: kind)
+            return resource
+        } catch {
+            resource.cleanup()
+            throw error
+        }
     }
 
     static func timeRange(_ value: CMTimeRange) -> HanlinAppleSpeechTimeRange? {
@@ -224,6 +281,7 @@ public enum HanlinAppleSpeechError: Error, Equatable, Sendable, LocalizedError {
     case audioPreparationFailed
     case noFinalRecognitionResult
     case requiresOS27(String)
+    case detectorRequiresTranscriber
 
     public var errorDescription: String? {
         switch self {
@@ -236,6 +294,7 @@ public enum HanlinAppleSpeechError: Error, Equatable, Sendable, LocalizedError {
         case .audioPreparationFailed: "The authorized audio could not be prepared for native analysis."
         case .noFinalRecognitionResult: "Native speech recognition finished without a final result."
         case .requiresOS27(let option): "The \(option) option requires iOS 27 or macOS 27."
+        case .detectorRequiresTranscriber: "The native SpeechDetector requires an explicit companion transcriber and locale; a detector-only analyzer cannot be constructed."
         }
     }
 }

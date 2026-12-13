@@ -390,6 +390,11 @@ class CICacheAndOptimizationTests(unittest.TestCase):
             expo.mkdir(parents=True)
             dd.mkdir(parents=True)
 
+            # DerivedData staging consumes the original React module declaration.
+            react_map = expo / "React.xcframework" / "ios-arm64_x86_64-simulator" / "React.framework" / "Modules" / "module.modulemap"
+            react_map.parent.mkdir(parents=True)
+            react_map.write_text('framework module React { umbrella header "React-umbrella.h" export * }\n', encoding="utf-8")
+
             # Create an unpatched umbrella header containing unwanted lines
             hdr_dir = expo / "ReactNativeHeaders.xcframework" / "ios-arm64_x86_64-simulator" / "Headers"
             hdr_dir.mkdir(parents=True)
@@ -417,6 +422,11 @@ class CICacheAndOptimizationTests(unittest.TestCase):
             sp.mkdir(parents=True)
             expo.mkdir(parents=True)
             dd.mkdir(parents=True)
+
+            # DerivedData staging consumes the original React module declaration.
+            react_map = expo / "React.xcframework" / "ios-arm64_x86_64-simulator" / "React.framework" / "Modules" / "module.modulemap"
+            react_map.parent.mkdir(parents=True)
+            react_map.write_text('framework module React { umbrella header "React-umbrella.h" export * }\n', encoding="utf-8")
 
             # Set up source headers
             hdr_dir = expo / "ReactNativeHeaders.xcframework" / "ios-arm64_x86_64-simulator" / "Headers"

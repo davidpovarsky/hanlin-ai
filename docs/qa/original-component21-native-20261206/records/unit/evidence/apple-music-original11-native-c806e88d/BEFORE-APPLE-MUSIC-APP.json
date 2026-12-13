@@ -1,0 +1,38 @@
+{
+  "atUTC": "2026-12-06T20:32:55.850217+00:00",
+  "phase": "apple-music-app",
+  "source": "c806e88d37dee6667a5a23d173e22004f5a257c9",
+  "buildReceiptSHA256": "14c6eacfba9dc06d5d8cb480e0d2aa733825ee3534f52bc10fae8a44c3d8c597",
+  "samples": [
+    {
+      "utc": "2026-12-06T20:32:53.653243+00:00",
+      "freePercentage": 60,
+      "pressure": 1,
+      "sysctl": "kern.maxprocperuid: 2666\nkern.maxproc: 4000\nvm.swapusage: total = 3072.00M  used = 1788.94M  free = 1283.06M  (encrypted)\nkern.memorystatus_vm_pressure_level: 1\n",
+      "maxPerUID": 2666,
+      "maxAll": 4000
+    },
+    {
+      "utc": "2026-12-06T20:32:55.849980+00:00",
+      "freePercentage": 60,
+      "pressure": 1,
+      "sysctl": "kern.maxprocperuid: 2666\nkern.maxproc: 4000\nvm.swapusage: total = 3072.00M  used = 1788.94M  free = 1283.06M  (encrypted)\nkern.memorystatus_vm_pressure_level: 1\n",
+      "maxPerUID": 2666,
+      "maxAll": 4000
+    }
+  ],
+  "realUID501Count": 1190,
+  "allProcesses": 1483,
+  "rlimitNPROC": [
+    2666,
+    4000
+  ],
+  "processHeadroom": 1476,
+  "originalCoreSimulatorForkReserve": 266,
+  "freeBytes": 11021721600,
+  "originalPhaseFloorBytes": 9663676416,
+  "nativeJobCountIsNotAnAdmissionGate": true,
+  "launcherSHA256": "21f8eaec15b31e88dd252fc1fcef561deb61034f32a80ad6acd4ec7ec1732f7a",
+  "runtimeOnlyOriginalMusic11": true,
+  "priorPassingCasesReplayed": false
+}

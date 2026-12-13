@@ -40,8 +40,16 @@ public struct HanlinApplePhotosService: Sendable {
     public func execute(_ request: HanlinPhotosOperationRequest,
                         inputs: [HanlinAppleResourceInput] = [],
                         progress: (@Sendable (HanlinApplePhotosProgress) -> Void)? = nil) async throws -> HanlinPhotosOperationResult {
+        try await execute(request, inputs: inputs, inputBudget: .standard, progress: progress)
+    }
+
+    @concurrent
+    public func execute(_ request: HanlinPhotosOperationRequest,
+                        inputs: [HanlinAppleResourceInput] = [],
+                        inputBudget: HanlinAppleMediaInputBudget,
+                        progress: (@Sendable (HanlinApplePhotosProgress) -> Void)? = nil) async throws -> HanlinPhotosOperationResult {
         try Task.checkCancellation()
-        try request.validate(externalInputCount: inputs.count)
+        try request.validate(externalInputCount: inputs.count, inputBudget: inputBudget)
         let level = request.accessLevel ?? .readWrite
         var result = HanlinPhotosOperationResult(operation: request.operation,
             authorizationStatus: Self.authorizationStatus(for: level), accessLevel: level)
@@ -54,7 +62,7 @@ public struct HanlinApplePhotosService: Sendable {
         }
         try Self.requireAuthorization(level)
         if request.operation.changesData {
-            return try await mutate(request, inputs: inputs, progress: progress)
+            return try await mutate(request, inputs: inputs, inputBudget: inputBudget, progress: progress)
         }
         switch request.operation {
         case .queryAssets:
@@ -356,6 +364,11 @@ public struct HanlinApplePhotosService: Sendable {
         throw HanlinApplePhotosError.unsupported("PhotoKit_framework_unavailable")
     }
     public func execute(_ request: HanlinPhotosOperationRequest, inputs: [HanlinAppleResourceInput] = [],
+                        progress: (@Sendable (HanlinApplePhotosProgress) -> Void)? = nil) async throws -> HanlinPhotosOperationResult {
+        try await execute(request, inputs: inputs, inputBudget: .standard, progress: progress)
+    }
+    public func execute(_ request: HanlinPhotosOperationRequest, inputs: [HanlinAppleResourceInput] = [],
+                        inputBudget: HanlinAppleMediaInputBudget,
                         progress: (@Sendable (HanlinApplePhotosProgress) -> Void)? = nil) async throws -> HanlinPhotosOperationResult {
         throw HanlinApplePhotosError.unsupported("PhotoKit_framework_unavailable")
     }

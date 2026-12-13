@@ -235,6 +235,61 @@ enum HanlinAppleHealthTypes {
         return value
     }
 
+    // Explicit public ordinary sample types for this mutation unit. This is
+    // implementation support, never a declaration that sharing was granted.
+    static let writableQuantityIdentifiers: Set<HKQuantityTypeIdentifier> = [
+        .stepCount, .distanceWalkingRunning, .activeEnergyBurned, .basalEnergyBurned, .heartRate,
+        .height, .bodyMass, .bodyFatPercentage, .leanBodyMass, .bodyMassIndex,
+        .dietaryBiotin,
+        .dietaryCaffeine,
+        .dietaryCalcium,
+        .dietaryCarbohydrates,
+        .dietaryChloride,
+        .dietaryCholesterol,
+        .dietaryChromium,
+        .dietaryCopper,
+        .dietaryEnergyConsumed,
+        .dietaryFatMonounsaturated,
+        .dietaryFatPolyunsaturated,
+        .dietaryFatSaturated,
+        .dietaryFatTotal,
+        .dietaryFiber,
+        .dietaryFolate,
+        .dietaryIodine,
+        .dietaryIron,
+        .dietaryMagnesium,
+        .dietaryManganese,
+        .dietaryMolybdenum,
+        .dietaryNiacin,
+        .dietaryPantothenicAcid,
+        .dietaryPhosphorus,
+        .dietaryPotassium,
+        .dietaryProtein,
+        .dietaryRiboflavin,
+        .dietarySelenium,
+        .dietarySodium,
+        .dietarySugar,
+        .dietaryThiamin,
+        .dietaryVitaminA,
+        .dietaryVitaminB12,
+        .dietaryVitaminB6,
+        .dietaryVitaminC,
+        .dietaryVitaminD,
+        .dietaryVitaminE,
+        .dietaryVitaminK,
+        .dietaryWater,
+        .dietaryZinc,
+    ]
+    static let writableCategoryIdentifiers: Set<HKCategoryTypeIdentifier> = [.sleepAnalysis, .mindfulSession]
+
+    static func writableDefinition(_ identifier: String) throws -> Definition {
+        let value = try definition(identifier)
+        let supported = value.kind == .quantity && writableQuantityIdentifiers.contains(.init(rawValue: identifier))
+            || value.kind == .category && writableCategoryIdentifiers.contains(.init(rawValue: identifier))
+        guard supported else { throw HanlinAppleHealthError.invalidRequest("unsupported_health_mutation_type_" + identifier) }
+        return value
+    }
+
     static func sampleType(_ identifier: String) throws -> HKSampleType {
         guard let value = try definition(identifier).type as? HKSampleType else {
             throw HanlinAppleHealthError.invalidRequest("sample_type_required")
@@ -260,6 +315,8 @@ enum HanlinAppleHealthTypes {
         case .workout: operations += ["health.query_samples", "health.query_changes", "health.sources", "health.workouts"]
         case .activitySummary: operations += ["health.activity_summaries"]
         }
+        let mutationImplemented = (try? writableDefinition(definition.type.identifier)) != nil
+        if mutationImplemented { operations += ["health.write_samples", "health.delete_own_samples"] }
         let sample = definition.type as? HKSampleType
         let quantity = definition.type as? HKQuantityType
         let aggregation: String?
@@ -276,7 +333,7 @@ enum HanlinAppleHealthTypes {
             aggregationStyle: aggregation,
             compatibleUnitIDs: try quantity.map { try HanlinAppleHealthUnits.compatible(with: $0).map(\.id) } ?? [],
             categoryValues: definition.categoryValues, supportedOperations: operations,
-            writesImplemented: false, deletionsImplemented: false,
+            writesImplemented: mutationImplemented, deletionsImplemented: mutationImplemented,
             minimumDurationSeconds: sample.flatMap { $0.isMinimumDurationRestricted ? $0.minimumAllowedDuration : nil },
             maximumDurationSeconds: sample.flatMap { $0.isMaximumDurationRestricted ? $0.maximumAllowedDuration : nil })
     }

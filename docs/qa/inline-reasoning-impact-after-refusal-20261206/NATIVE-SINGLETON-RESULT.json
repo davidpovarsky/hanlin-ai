@@ -1,0 +1,152 @@
+{
+  "status": "EXECUTED_PASS",
+  "source": "cc7075d22d60c29568d22408cf5f89b4a3dd4623",
+  "attempt": "attempt01",
+  "startedUTC": "2026-12-06T20:42:37.492537+00:00",
+  "nativeExecutions": 1,
+  "stages": [
+    {
+      "stage": "resolve",
+      "argv": [
+        "/usr/bin/xcrun",
+        "swift",
+        "package",
+        "--package-path",
+        "/Users/m1/builds/hanlin-stream-inline-boundary-8c41bf36/native/HanlinPlatform",
+        "--scratch-path",
+        "/Users/m1/caches/managed/derived/220bb900161d2b2585f54b8c/swift-inline-boundary",
+        "--cache-path",
+        "/Users/m1/caches/managed/packages/2629bef21026acdbd8442fae",
+        "--config-path",
+        "/Users/m1/builds/hanlin-stream-inline-boundary-8c41bf36/native/config",
+        "--skip-update",
+        "resolve"
+      ],
+      "pid": 5897,
+      "pgid": 5897,
+      "exit": 0,
+      "timeout": false,
+      "signals": [],
+      "seconds": 5.076,
+      "log": "/Users/m1/builds/hanlin-provider-refusal-8c41bf36/evidence/native-inline-eof-cc7075d2-attempt01/resolve.log",
+      "logSHA256": "8f5a27566d5c702628e39c360ac595b0388a55f569ed630dc7ec5ee61ad465a3",
+      "ownedGroupRemaining": [],
+      "groupEmpty": true
+    },
+    {
+      "stage": "test",
+      "argv": [
+        "/usr/bin/xcrun",
+        "swift",
+        "test",
+        "--package-path",
+        "/Users/m1/builds/hanlin-stream-inline-boundary-8c41bf36/native/HanlinPlatform",
+        "--scratch-path",
+        "/Users/m1/caches/managed/derived/220bb900161d2b2585f54b8c/swift-inline-boundary",
+        "--cache-path",
+        "/Users/m1/caches/managed/packages/2629bef21026acdbd8442fae",
+        "--config-path",
+        "/Users/m1/builds/hanlin-stream-inline-boundary-8c41bf36/native/config",
+        "--disable-automatic-resolution",
+        "--jobs",
+        "2",
+        "--filter",
+        "originalOfflineReplayDrainsNaturalEOFWithoutClaimingAProviderCompletion",
+        "--xunit-output",
+        "/Users/m1/builds/hanlin-provider-refusal-8c41bf36/evidence/native-inline-eof-cc7075d2-attempt01/results.xml"
+      ],
+      "pid": 5984,
+      "pgid": 5984,
+      "exit": 0,
+      "timeout": false,
+      "signals": [],
+      "seconds": 7.43,
+      "log": "/Users/m1/builds/hanlin-provider-refusal-8c41bf36/evidence/native-inline-eof-cc7075d2-attempt01/test.log",
+      "logSHA256": "c291b3d9d85c5b9a585a63f2309a1238cd7fb329f2a9fdf65d8434055574f07a",
+      "ownedGroupRemaining": [],
+      "groupEmpty": true
+    }
+  ],
+  "owner": "/root/backlog_product",
+  "sourceReview": "069cdab209f79b4151abfa9024a878c66763f60f928112861bc91cf293524620",
+  "fixtureSourceReview": "ffc996118be18597816550d25039bf1c0d2c7dc4bff9aa8e662c1bffcd816c51",
+  "preservedPrior36Qualification": "0fc4042143848c18331c78f145663b35c1d6e29e955d7db9245e1649f3a40471",
+  "original35PreservedWithoutReplay": true,
+  "aggregateUniqueCountIncrease": 0,
+  "originalCaseRequalificationOnly": true,
+  "admissionSHA256": "1e83cd41741988974c3bdf28db2d65def75897b0d0d6c779c17a2e8f76dcfd10",
+  "postResolveResources": {
+    "atUTC": "2026-12-06T20:42:48.380964+00:00",
+    "positiveControlPID": 5861,
+    "native": [],
+    "nativeArgumentHashes": [],
+    "otherNativeGroups": [],
+    "nativeGroupCountIsNotAnAdmissionGate": true,
+    "memory": "The system has 17179869184 (1048576 pages with a page size of 16384).\nSystem-wide memory free percentage: 60%\n",
+    "freePercentage": 60,
+    "freeBytes": 11740409856,
+    "uid501Processes": 1030,
+    "uid501Means": "real UID from original ruid observation; effective UID retained separately",
+    "memorySamples": [
+      {
+        "monotonic": 1073583.1747785,
+        "memory": "The system has 17179869184 (1048576 pages with a page size of 16384).\nSystem-wide memory free percentage: 60%\n",
+        "freePercentage": 60,
+        "physicalBytes": 17179869184,
+        "pressureLevel": 1,
+        "swapUsedBytes": 2081297530,
+        "swapOutBytes": 833039712256,
+        "maxProcesses": 4000,
+        "maxProcessesPerRealUID": 3500,
+        "sysctl": "hw.memsize: 17179869184\nkern.maxproc: 4000\nkern.maxprocperuid: 3500\nvm.swapusage: total = 3072.00M  used = 1984.88M  free = 1087.12M  (encrypted)\nkern.memorystatus_vm_pressure_level: 1\n",
+        "vmStat": "Mach Virtual Memory Statistics: (page size of 16384 bytes)\nPages free:                                    34113.\nPages active:                                 292319.\nPages inactive:                               287346.\nPages speculative:                              4388.\nPages throttled:                                   0.\nPages wired down:                             228286.\nPages purgeable:                                1637.\n\"Translation faults\":                    50496978061.\nPages copy-on-write:                      1408517141.\nPages zero filled:                       21512981721.\nPages reactivated:                        3096564412.\nPages purged:                              173096209.\nFile-backed pages:                            363945.\nAnonymous pages:                              220108.\nPages stored in compressor:                   664930.\nPages occupied by compressor:                 168596.\nDecompressions:                           2830400128.\nCompressions:                             4118051306.\nPageins:                                  2421067781.\nPageouts:                                   10545029.\nSwapins:                                    42203673.\nSwapouts:                                   50844709.\n"
+      },
+      {
+        "monotonic": 1073585.236635,
+        "memory": "The system has 17179869184 (1048576 pages with a page size of 16384).\nSystem-wide memory free percentage: 60%\n",
+        "freePercentage": 60,
+        "physicalBytes": 17179869184,
+        "pressureLevel": 1,
+        "swapUsedBytes": 2081297530,
+        "swapOutBytes": 833039712256,
+        "maxProcesses": 4000,
+        "maxProcessesPerRealUID": 3500,
+        "sysctl": "hw.memsize: 17179869184\nkern.maxproc: 4000\nkern.maxprocperuid: 3500\nvm.swapusage: total = 3072.00M  used = 1984.88M  free = 1087.12M  (encrypted)\nkern.memorystatus_vm_pressure_level: 1\n",
+        "vmStat": "Mach Virtual Memory Statistics: (page size of 16384 bytes)\nPages free:                                    93402.\nPages active:                                 262805.\nPages inactive:                               258042.\nPages speculative:                              4325.\nPages throttled:                                   0.\nPages wired down:                             228070.\nPages purgeable:                                1549.\n\"Translation faults\":                    50496984262.\nPages copy-on-write:                      1408517670.\nPages zero filled:                       21512983091.\nPages reactivated:                        3096564412.\nPages purged:                              173096209.\nFile-backed pages:                            304896.\nAnonymous pages:                              220276.\nPages stored in compressor:                   664603.\nPages occupied by compressor:                 168404.\nDecompressions:                           2830400455.\nCompressions:                             4118051306.\nPageins:                                  2421067788.\nPageouts:                                   10545029.\nSwapins:                                    42203673.\nSwapouts:                                   50844709.\n"
+      }
+    ],
+    "swapGrowthBytes": 0,
+    "swapOutGrowthBytes": 0,
+    "sampleSeconds": 2.0618564998731017,
+    "processHeadroom": 2470,
+    "additionalProcessReserve": 16
+  },
+  "actualCases": 1,
+  "expectedInvocations": 1,
+  "expectedMethods": {
+    "originalOfflineReplayDrainsNaturalEOFWithoutClaimingAProviderCompletion": 1
+  },
+  "observedInvocations": [
+    {
+      "suite": "HanlinChatInlineThinkingBoundaryTests",
+      "method": "originalOfflineReplayDrainsNaturalEOFWithoutClaimingAProviderCompletion",
+      "invocations": 1,
+      "actualPassLine": "✔ Test originalOfflineReplayDrainsNaturalEOFWithoutClaimingAProviderCompletion() passed after 0.009 seconds.",
+      "identities": [
+        {
+          "method": "originalOfflineReplayDrainsNaturalEOFWithoutClaimingAProviderCompletion",
+          "arguments": [],
+          "outcome": "PASS"
+        }
+      ]
+    }
+  ],
+  "sourceInputsUnchanged": true,
+  "nativeCaseReadbackSHA256": "784d8b4311e504e576c0b9b3d956348e9c77c2f81e56a003c56a50a2622a1192",
+  "ownedGroupRemaining": [],
+  "allOwnedGroupsEmpty": true,
+  "finishedUTC": "2026-12-06T20:42:55.847268+00:00",
+  "nativePlatform": "macOS",
+  "iOSAccepted": false,
+  "fullApplicationBuild": false
+}

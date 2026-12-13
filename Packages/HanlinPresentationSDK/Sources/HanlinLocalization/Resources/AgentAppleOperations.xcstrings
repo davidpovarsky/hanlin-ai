@@ -1,0 +1,470 @@
+{
+  "sourceLanguage": "en",
+  "strings": {
+    "agent.apple.open": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Choose Apple operations"
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "בחירת פעולות Apple"
+          }
+        }
+      }
+    },
+    "agent.apple.advanced": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Advanced operation IDs"
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "מזהי פעולות — עריכה מתקדמת"
+          }
+        }
+      }
+    },
+    "agent.apple.ids": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Apple operation IDs"
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "מזהי פעולות Apple"
+          }
+        }
+      }
+    },
+    "agent.apple.title": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Apple operations"
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "פעולות Apple"
+          }
+        }
+      }
+    },
+    "agent.apple.search": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Search names, IDs or frameworks"
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "חיפוש שם, מזהה או ספרייה"
+          }
+        }
+      }
+    },
+    "agent.apple.cancel": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Cancel"
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ביטול"
+          }
+        }
+      }
+    },
+    "agent.apple.apply": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Apply"
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "החל"
+          }
+        }
+      }
+    },
+    "agent.apple.selected": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Selected operations"
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "פעולות שנבחרו"
+          }
+        }
+      }
+    },
+    "agent.apple.selectedFooter": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "An empty selected list allows no Apple operations. Saved IDs stay in this draft until you explicitly remove them."
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "רשימה ריקה אינה מתירה פעולות Apple. מזהים שמורים נשמרים בטיוטה עד להסרה מפורשת."
+          }
+        }
+      }
+    },
+    "agent.apple.none": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "No operations selected"
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "לא נבחרו פעולות"
+          }
+        }
+      }
+    },
+    "agent.apple.remove": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Remove this occurrence"
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "הסרת הרשומה הזו"
+          }
+        }
+      }
+    },
+    "agent.apple.missing": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "This saved ID is not in the current catalog."
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "המזהה השמור אינו מופיע בקטלוג הנוכחי."
+          }
+        }
+      }
+    },
+    "agent.apple.ambiguous": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "More than one catalog entry has this exact ID. It cannot be added as a new choice."
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "יותר מרשומה אחת בקטלוג כוללת את המזהה המדויק הזה. אי אפשר להוסיף אותו כבחירה חדשה."
+          }
+        }
+      }
+    },
+    "agent.apple.notImplemented": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "The catalog does not declare this operation as implemented."
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "הקטלוג אינו מציין שהפעולה הזו ממומשת."
+          }
+        }
+      }
+    },
+    "agent.apple.catalog": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Original Apple catalog"
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "קטלוג Apple המקורי"
+          }
+        }
+      }
+    },
+    "agent.apple.emptyCatalog": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "The original catalog has no operation entries. Saved IDs have been kept."
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "אין רשומות פעולה בקטלוג המקורי. המזהים השמורים נשמרו."
+          }
+        }
+      }
+    },
+    "agent.apple.noMatches": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "No catalog operations match this search."
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "לא נמצאו פעולות בקטלוג שמתאימות לחיפוש."
+          }
+        }
+      }
+    },
+    "agent.apple.runtimeFooter": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Availability and system permission are checked when the operation runs. Choosing an operation here only changes this draft."
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "זמינות המערכת והרשאות נבדקות בעת הפעלת הפעולה. בחירה כאן משנה רק את הטיוטה."
+          }
+        }
+      }
+    },
+    "agent.apple.details": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Operation details"
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "פרטי הפעולה"
+          }
+        }
+      }
+    },
+    "agent.apple.implementation": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Declared implementation"
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "מימוש מוצהר"
+          }
+        }
+      }
+    },
+    "agent.apple.availability": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Declared runtime availability"
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "זמינות מוצהרת בזמן הרצה"
+          }
+        }
+      }
+    },
+    "agent.apple.source": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Original source and documentation"
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "מקור ותיעוד מקוריים"
+          }
+        }
+      }
+    },
+    "agent.apple.requestSchema": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Request schema"
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "סכמת הבקשה"
+          }
+        }
+      }
+    },
+    "agent.apple.loading": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Reading the original catalog…"
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "קריאת הקטלוג המקורי…"
+          }
+        }
+      }
+    },
+    "agent.apple.cannotRead": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "The current configuration could not be read. Your saved selection has not been replaced. Close this editor and reopen it."
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "לא ניתן לקרוא את התצורה הנוכחית. הבחירה השמורה לא הוחלפה. יש לסגור את העורך ולפתוח אותו מחדש."
+          }
+        }
+      }
+    },
+    "agent.apple.changed": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "The agent or catalog changed while this editor was open. This selection draft is kept. Cancel and reopen to review the current configuration."
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "הסוכן או הקטלוג השתנו בזמן שהעורך היה פתוח. טיוטת הבחירה נשמרת. יש לבטל ולפתוח מחדש כדי לעיין בתצורה העדכנית."
+          }
+        }
+      }
+    },
+    "agent.apple.policyChanged": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Direct API access or the selected-list policy changed. This editor cannot enable it. This selection draft is kept."
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "הגישה הישירה ל־API או מדיניות הרשימה השתנו. העורך אינו יכול להפעיל אותן. טיוטת הבחירה נשמרת."
+          }
+        }
+      }
+    },
+    "agent.apple.notSelectable": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "A new choice must refer to one implemented operation in the original catalog. Saved unavailable IDs can still be kept or removed."
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "בחירה חדשה חייבת להפנות לפעולה ממומשת אחת בקטלוג המקורי. אפשר לשמור מזהים ישנים שאינם זמינים או להסיר אותם."
+          }
+        }
+      }
+    },
+    "agent.apple.extraDuplicate": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "This edit would add another occurrence of an operation ID. Existing duplicate occurrences have been kept."
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "העריכה תוסיף מופע נוסף של מזהה פעולה. המופעים הכפולים הקיימים נשמרו."
+          }
+        }
+      }
+    }
+  },
+  "version": "1.0"
+}

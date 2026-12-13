@@ -23,6 +23,7 @@ public actor HanlinHostDispatcher {
     private var executingCalls = Set<CallKey>()
     private var drainWaiters: [RunKey: [CheckedContinuation<Void, Never>]] = [:]
     private var hostDrainTasks: [RunKey: Task<[HanlinHostResultEvent], Never>] = [:]
+    private var hostInvocationDrainTasks: [CallKey: Task<HanlinHostExecutionResult?, Never>] = [:]
     private struct NavigationKey: Hashable { let session: UUID; let request: UUID }
     private struct NavigationState {
         let session: HanlinHostSession
@@ -95,6 +96,9 @@ public actor HanlinHostDispatcher {
             resultID: resultID, alias: alias, arguments: bytes, limits: limits)
         executingCalls.insert(key)
         let owner = RunKey(session: session, run: runID)
+        // A previous aggregate join cannot cover this newly reserved original call.
+        // Its in-flight invocation joins remain shared with any later drain or Stop.
+        hostDrainTasks[owner] = nil
         defer { finishExecution(key, owner: owner) }
         let result: HanlinHostExecutionResult
         do {
@@ -196,8 +200,9 @@ public actor HanlinHostDispatcher {
     }
 
     /// A confirmed receipt can precede release of the native worker's lease.
-    /// EOF and explicit Stop share one original-worker join per run; normal EOF
-    /// does not cancel the host or turn successful completion into cancellation.
+    /// EOF and explicit Stop share each original invocation's native join. A new
+    /// reservation invalidates only the aggregate receipt cache; normal EOF does
+    /// not cancel the host or turn successful completion into cancellation.
     public func drainOriginalWorkers(runID: UUID, session: HanlinHostSession) async -> [HanlinHostResultEvent] {
         let run = RunKey(session: session, run: runID)
         if let task = hostDrainTasks[run] { return await task.value }
@@ -211,21 +216,41 @@ public actor HanlinHostDispatcher {
 
     private func joinOriginalWorkers(runID: UUID, session: HanlinHostSession) async -> [HanlinHostResultEvent] {
         let run = RunKey(session: session, run: runID)
-        if isExecuting(run) {
-            await withCheckedContinuation { drainWaiters[run, default: []].append($0) }
-        }
-        let reserved = calls.filter { $0.value.identity.session == session && $0.key.run == runID }
-        if let drain = host as? any HanlinHostCancellationDrainSource {
-            for (key, state) in reserved {
-                if let receipt = await drain.drainCancelledInvocation(state.invocationID),
-                   receipt.result.invocationID == state.invocationID,
-                   receipt.result.logicalToolID == state.identity.logicalToolID,
-                   receipt.context == state.identity.session.context,
-                   let bytes = try? JSONEncoder().encode(receipt),
-                   bytes.count <= state.limits.maximumOutputBytes {
-                    calls[key]?.result = receipt.metadataReceipt()
+        while true {
+            // New execution can enter while an earlier wait or native join is suspended.
+            while isExecuting(run) {
+                await withCheckedContinuation { drainWaiters[run, default: []].append($0) }
+            }
+            let reserved = calls.filter { $0.value.identity.session == session && $0.key.run == runID }
+            if let drain = host as? any HanlinHostCancellationDrainSource {
+                for (key, state) in reserved {
+                    let task: Task<HanlinHostExecutionResult?, Never>
+                    if let existing = hostInvocationDrainTasks[key] {
+                        task = existing
+                    } else {
+                        let invocationID = state.invocationID
+                        let logicalToolID = state.identity.logicalToolID
+                        let context = state.identity.session.context
+                        let maximumOutputBytes = state.limits.maximumOutputBytes
+                        task = Task {
+                            guard let receipt = await drain.drainCancelledInvocation(invocationID),
+                                  receipt.result.invocationID == invocationID,
+                                  receipt.result.logicalToolID == logicalToolID,
+                                  receipt.context == context,
+                                  let bytes = try? JSONEncoder().encode(receipt),
+                                  bytes.count <= maximumOutputBytes else { return nil }
+                            // Retain metadata only; admission still checks the original raw reply.
+                            return receipt.metadataReceipt()
+                        }
+                        hostInvocationDrainTasks[key] = task
+                    }
+                    if let receipt = await task.value { calls[key]?.result = receipt }
                 }
             }
+            let currentKeys = Set(calls.filter {
+                $0.value.identity.session == session && $0.key.run == runID
+            }.keys)
+            if !isExecuting(run), currentKeys == Set(reserved.keys) { break }
         }
         return calls.filter { $0.value.identity.session == session && $0.key.run == runID }
             .values.compactMap { state in

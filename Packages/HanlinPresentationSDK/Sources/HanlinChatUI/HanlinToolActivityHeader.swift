@@ -2,12 +2,6 @@ import HanlinLocalization
 #if canImport(SwiftUI)
 import SwiftUI
 import HanlinPresentationKit
-#if canImport(UIKit)
-import UIKit
-#elseif canImport(AppKit)
-import AppKit
-#endif
-
 /// V17's live surface and compact result share one call identity. Only trusted
 /// execution families select motion, and source counts contain observed URLs.
 public struct HanlinToolActivityHeader: View {
@@ -35,6 +29,7 @@ public struct HanlinToolActivityHeader: View {
     private let isCancelled: Bool
     private let sources: [HanlinSourceReference]
     private let completedAt: Date?
+    private let presentationIconKey: String?
     private let icons: HanlinToolIconSet?
 
     @Environment(\.chatMotion) private var motion
@@ -43,14 +38,14 @@ public struct HanlinToolActivityHeader: View {
     @Environment(\.accessibilityVoiceOverEnabled) private var voiceOver
     @Environment(\.hanlinActivityBranchVisible) private var branchIsVisible
     @Environment(\.layoutDirection) private var direction
-    @Environment(\.colorScheme) private var colorScheme
     @ScaledMetric(relativeTo: .footnote) private var liveFontSize: CGFloat = 14
     @State private var liveSurfaceMounted: Bool
     @State private var liveOpacity: Double
     @State private var startedAt: Date
     @State private var stoppedAt: Date?
-    @State private var loadedIconURL: URL?
-    @State private var loadedIconData: Data?
+    @State private var isPresented = false
+    @State private var animatesTransition = false
+    @State private var transitionGeneration: UInt = 0
 
     @Environment(\.hanlinChatAppearance) private var appearance
     private var blue: Color { appearance.toolAccent ?? Color(red: 0.28, green: 0.49, blue: 0.80) }
@@ -59,12 +54,14 @@ public struct HanlinToolActivityHeader: View {
                 isActive: Bool, showsShimmer: Bool? = nil, isExpanded: Bool = false, isFailure: Bool = false,
                 isCancelled: Bool = false,
                 startedAt: Date? = nil, completedAt: Date? = nil,
-                sources: [HanlinSourceReference] = [], icons: HanlinToolIconSet? = nil) {
+                sources: [HanlinSourceReference] = [], icons: HanlinToolIconSet? = nil,
+                presentationIconKey: String? = nil) {
         self.title = title; self.status = status; self.symbol = symbol
         self.family = family; self.active = isActive; self.expanded = isExpanded
         self.shimmerActive = showsShimmer ?? isActive
         self.isFailure = isFailure; self.isCancelled = isCancelled
         self.sources = sources; self.completedAt = completedAt
+        self.presentationIconKey = presentationIconKey
         self.icons = icons
         let hasSurface = isActive && Self.supportsLiveSurface(family)
         _liveSurfaceMounted = State(initialValue: hasSurface)
@@ -74,7 +71,7 @@ public struct HanlinToolActivityHeader: View {
 
     private static func supportsLiveSurface(_ family: Family) -> Bool {
         switch family {
-        case .webSearch, .sourceSearch, .codeExecution, .command, .map,
+        case .codeExecution, .command, .map,
              .calendarSearch, .calendarRead, .calendarCreate, .calendarUpdate, .calendarDelete, .calendarComplete, .calendarAccess,
              .memorySave, .memoryRecall, .memoryUpdate: true
         // A file percentage, flight path or price requires structured Host
@@ -84,57 +81,87 @@ public struct HanlinToolActivityHeader: View {
     }
 
     private var showsLiveSurface: Bool { active && Self.supportsLiveSurface(family) }
-    private var animates: Bool {
-        active && branchIsVisible && motion.isAnimated && !reduceMotion && !voiceOver && scenePhase == .active
+    private var allowsMotion: Bool {
+        isPresented && branchIsVisible && motion.isAnimated
+            && !reduceMotion && !voiceOver && scenePhase == .active
     }
+    private var animates: Bool { active && allowsMotion }
 
     public var body: some View {
-        ZStack(alignment: .leading) {
-            compactTitle
-                .opacity(1 - liveOpacity)
-                .accessibilityHidden(liveSurfaceMounted && liveOpacity > 0.5)
-            if liveSurfaceMounted {
-                liveSurface
-                    .opacity(liveOpacity)
-                    .accessibilityHidden(liveOpacity <= 0.5)
-            }
-        }
+        HanlinToolActivityCrossfade(progress: liveOpacity,
+            usesAnimatedProgress: allowsMotion && animatesTransition,
+            showsLiveSurface: showsLiveSurface, liveSurfaceMounted: liveSurfaceMounted,
+            compactTitle: compactTitle, liveSurface: liveSurface)
         .frame(maxWidth: .infinity, alignment: .leading)
-        .task(id: iconCandidates) { await loadDeclaredIcon() }
-        .task(id: showsLiveSurface) {
-            if showsLiveSurface {
-                stoppedAt = nil
-                liveSurfaceMounted = true
-                withAnimation(motion.resultAnimation) { liveOpacity = 1 }
-            } else {
-                guard liveSurfaceMounted else { return }
-                // Capture the current clock position, fade it in place, then
-                // unmount. There is no final lap or zero-width collapse.
-                stoppedAt = completedAt ?? Date()
-                if !motion.isAnimated || reduceMotion || voiceOver || !branchIsVisible {
-                    liveOpacity = 0
-                    liveSurfaceMounted = false
-                    return
-                }
-                withAnimation(motion.resultAnimation) { liveOpacity = 0 }
-                do { try await Task.sleep(for: .seconds(motion.resultDuration)) }
-                catch { return }
-                guard !Task.isCancelled else { return }
-                liveSurfaceMounted = false
-            }
+        .onAppear {
+            isPresented = true
+            settle()
         }
+        .onDisappear {
+            isPresented = false
+            settle()
+        }
+        .onChange(of: showsLiveSurface) { _, _ in transition() }
+        .onChange(of: allowsMotion) { _, allowed in
+            if !allowed { settle() }
+        }
+        .onChange(of: motion) { _, _ in settle() }
         .onChange(of: animates) { _, running in
             if running { stoppedAt = nil }
             else if stoppedAt == nil { stoppedAt = completedAt ?? Date() }
         }
     }
 
+    private func settle() {
+        var transaction = Transaction(animation: nil)
+        transaction.disablesAnimations = true
+        withTransaction(transaction) {
+            transitionGeneration &+= 1
+            animatesTransition = false
+            liveSurfaceMounted = showsLiveSurface
+            liveOpacity = showsLiveSurface ? 1 : 0
+            if animates { stoppedAt = nil }
+            else if stoppedAt == nil { stoppedAt = completedAt ?? Date() }
+        }
+    }
+
+    private func transition() {
+        guard allowsMotion, motion.resultDuration > 0 else { settle(); return }
+        let presentsLiveSurface = showsLiveSurface
+        guard presentsLiveSurface || liveSurfaceMounted else { settle(); return }
+        transitionGeneration &+= 1
+        let generation = transitionGeneration
+        animatesTransition = true
+        if presentsLiveSurface {
+            liveSurfaceMounted = true
+            stoppedAt = nil
+        } else {
+            // Freeze the existing activity clock while its actual result fades
+            // in. The native completion owns unmounting; there is no sleep timer.
+            stoppedAt = completedAt ?? Date()
+        }
+        withAnimation(motion.resultAnimation, completionCriteria: .removed) {
+            liveOpacity = presentsLiveSurface ? 1 : 0
+        } completion: {
+            // Reversal, policy changes and disappearance retire this completion.
+            guard transitionGeneration == generation else { return }
+            var transaction = Transaction(animation: nil)
+            transaction.disablesAnimations = true
+            withTransaction(transaction) {
+                animatesTransition = false
+                liveSurfaceMounted = presentsLiveSurface
+                liveOpacity = presentsLiveSurface ? 1 : 0
+            }
+        }
+    }
+
     private var compactTitle: some View {
         HStack(spacing: 8) {
-            toolIcon(color: iconColor, width: 20)
+            toolIcon(width: 20)
             HanlinActivityTitle(title, font: appearance.headlineFont ?? HanlinTypography.subheadline,
                 baseColor: Color.primary.opacity(0.71),
-                isActive: active && shimmerActive && !Self.supportsLiveSurface(family))
+                isActive: active && shimmerActive && !Self.supportsLiveSurface(family),
+                revealsOnCompletion: false)
                 .fixedSize(horizontal: false, vertical: true)
                 .layoutPriority(1)
             HanlinActivityDisclosureArrow(isExpanded: expanded)
@@ -164,68 +191,21 @@ public struct HanlinToolActivityHeader: View {
         .frame(minHeight: 41)
     }
 
-    private var iconColor: Color {
-        switch family {
-        case .webSearch, .sourceSearch, .map,
-             .calendarSearch, .calendarRead, .calendarCreate, .calendarUpdate, .calendarDelete, .calendarComplete, .calendarAccess,
-             .memorySave, .memoryRecall, .memoryUpdate: blue
-        case .fileOperation: Color(red: 0.40, green: 0.50, blue: 0.70)
-        default: .gray
-        }
-    }
-
-    private var iconCandidates: [URL] {
-        icons?.candidateURLs(for: colorScheme == .dark ? .dark : .light) ?? []
-    }
-
-    private var declaredIcon: Image? {
-        guard let loadedIconURL, iconCandidates.contains(loadedIconURL),
-              let loadedIconData else { return nil }
-        #if canImport(UIKit)
-        return UIImage(data: loadedIconData).map { Image(uiImage: $0) }
-        #elseif canImport(AppKit)
-        return NSImage(data: loadedIconData).map { Image(nsImage: $0) }
-        #else
-        return nil
-        #endif
-    }
-
-    private func toolIcon(color: Color, width: CGFloat) -> some View {
-        Group {
-            if let declaredIcon {
-                declaredIcon.resizable().scaledToFit()
-            } else {
-                Image(systemName: symbol)
-                    .font(HanlinTypography.body.weight(.medium))
-                    .foregroundStyle(color)
-            }
-        }
-        .frame(width: width, height: 22)
-        .accessibilityHidden(true)
-    }
-
-    private func loadDeclaredIcon() async {
-        let candidates = iconCandidates
-        if loadedIconURL == candidates.first, loadedIconData != nil { return }
-        loadedIconURL = nil; loadedIconData = nil
-        // At most two tool URLs then two server URLs. The original symbol
-        // remains visible throughout loading, rejection and network failure.
-        for url in candidates {
-            guard !Task.isCancelled else { return }
-            guard let data = try? await HanlinIconThumbnailLoader.png(from: url) else { continue }
-            guard !Task.isCancelled, candidates == iconCandidates else { return }
-            loadedIconURL = url; loadedIconData = data
-            return
-        }
+    private func toolIcon(width: CGFloat) -> some View {
+        HanlinToolIdentityIcon(key: presentationIconKey ?? HanlinToolIdentityKey.tool(symbol),
+                               symbol: symbol, icons: icons, size: width)
+            .frame(width: width, height: 22)
+            .accessibilityHidden(true)
     }
 
     private var liveSurface: some View {
         HStack(spacing: 8) {
-            toolIcon(color: blue, width: 19)
+            toolIcon(width: 19)
             HanlinActivityTitle(title,
                 font: appearance.headlineFont ?? HanlinTypography.fixed(size: liveFontSize, weight: .medium),
                 baseColor: Color(red: 0.25, green: 0.37, blue: 0.54),
-                isActive: active && shimmerActive, startedAt: startedAt, stoppedAt: stoppedAt)
+                isActive: active && shimmerActive, startedAt: startedAt, stoppedAt: stoppedAt,
+                revealsOnCompletion: false)
                 .fixedSize(horizontal: false, vertical: true)
                 .layoutPriority(1)
             HanlinActivityDisclosureArrow(isExpanded: expanded)
@@ -274,10 +254,7 @@ public struct HanlinToolActivityHeader: View {
         // The adjacent real count and the details retain the complete list.
         HStack(spacing: -7) {
             ForEach(compact ? Array(sources.prefix(8)) : Array(sources.suffix(6))) { source in
-                AsyncImage(url: source.iconURL) { image in image.resizable().scaledToFit() }
-                placeholder: {
-                    Image(systemName: "globe").font(HanlinTypography.caption2).foregroundStyle(.secondary)
-                }
+                HanlinSourceIcon(url: source.iconURL)
                 .frame(width: 17, height: 17)
                 .padding(3)
                 .background(.white, in: Circle())
@@ -324,6 +301,123 @@ public struct HanlinToolActivityHeader: View {
             }
         }
         .frame(maxWidth: .infinity)
+    }
+}
+
+/// Preserve the original two surfaces in one stable native interpolation. The
+/// lifecycle gate is nonanimatable, so even an already-targeted fade settles in
+/// the next committed frame without replacing the call's content identity.
+private nonisolated struct HanlinToolActivityCrossfade<CompactTitle: View, LiveSurface: View>: View, Animatable {
+    var progress: Double
+    let usesAnimatedProgress: Bool
+    let showsLiveSurface: Bool
+    let liveSurfaceMounted: Bool
+    let compactTitle: CompactTitle
+    let liveSurface: LiveSurface
+
+    var animatableData: Double {
+        get { progress }
+        set { progress = newValue }
+    }
+
+    var body: some View {
+        let fraction = usesAnimatedProgress ? min(1, max(0, progress)) : (showsLiveSurface ? 1.0 : 0.0)
+        ZStack(alignment: .leading) {
+            compactTitle
+                .opacity(1 - fraction)
+                .accessibilityHidden(liveSurfaceMounted && showsLiveSurface)
+            if liveSurfaceMounted {
+                liveSurface
+                    .opacity(fraction)
+                    .accessibilityHidden(!showsLiveSurface)
+            }
+        }
+    }
+}
+
+/// Compact, adaptive source controls shared by the original activity renderer.
+/// A native grid wraps domains; links and menus retain exact returned URLs.
+public struct HanlinSearchSourceDomains: View {
+    public let sources: [HanlinSourceReference]
+    @State private var availableWidth: CGFloat = 0
+    @State private var showsAll = false
+    @ScaledMetric(relativeTo: .caption) private var chipWidth: CGFloat = 140
+
+    public init(sources: [HanlinSourceReference]) { self.sources = sources }
+
+    public var body: some View {
+        let groups = HanlinSourceDomainGroup.make(from: sources)
+        let columns = max(1, Int((max(availableWidth, chipWidth) + 6) / (chipWidth + 6)))
+        let capacity = max(2, columns * 2)
+        let visibleCount = showsAll || groups.count <= capacity ? groups.count : capacity - 1
+        let hiddenCount = groups.count - visibleCount
+        if !groups.isEmpty {
+            LazyVGrid(columns: [.init(.adaptive(minimum: availableWidth > 0 ? min(availableWidth, chipWidth) : chipWidth),
+                                    spacing: 6, alignment: .leading)], alignment: .leading, spacing: 6) {
+                ForEach(groups.prefix(visibleCount)) { group in
+                    domainControl(group)
+                }
+                if hiddenCount > 0 {
+                    Button { showsAll = true } label: {
+                        HStack(spacing: 4) {
+                            Text(hiddenCount, format: .number)
+                            Text("More", bundle: HanlinLocalization.bundle)
+                        }
+                        .font(HanlinTypography.caption)
+                        .frame(maxWidth: .infinity, minHeight: 44)
+                        .contentShape(Capsule())
+                    }
+                    .buttonStyle(.plain)
+                    .accessibilityIdentifier("hanlin-search-more-domains")
+                }
+            }
+            .frame(maxWidth: .infinity, alignment: .leading)
+            .onGeometryChange(for: CGFloat.self, of: { $0.size.width }) { availableWidth = $0 }
+            .accessibilityElement(children: .contain)
+            .accessibilityIdentifier("hanlin-search-source-domains")
+        }
+    }
+
+    @ViewBuilder
+    private func domainControl(_ group: HanlinSourceDomainGroup) -> some View {
+        if group.sources.count == 1, let source = group.sources.first, let url = source.url {
+            Link(destination: url) { domainLabel(group) }
+                .buttonStyle(.plain)
+                .accessibilityLabel(source.title + ", " + (source.displayAddress ?? group.id))
+        } else {
+            Menu {
+                ForEach(group.sources) { source in
+                    if let url = source.url {
+                        Link(destination: url) {
+                            Text(source.title)
+                            if let address = source.displayAddress { Text(verbatim: address) }
+                        }
+                        .accessibilityLabel(Text(verbatim: source.title))
+                        .accessibilityValue(Text(verbatim: source.displayAddress ?? group.id))
+                    }
+                }
+            } label: { domainLabel(group) }
+                .buttonStyle(.plain)
+                .accessibilityLabel(group.id)
+                .accessibilityValue(Text("Sources: \(group.sources.count)", bundle: HanlinLocalization.bundle))
+        }
+    }
+
+    private func domainLabel(_ group: HanlinSourceDomainGroup) -> some View {
+        HStack(spacing: 5) {
+            HanlinSourceIcon(url: group.sources.first?.iconURL)
+            Text(group.id)
+                .font(HanlinTypography.caption)
+                .lineLimit(1)
+                .truncationMode(.middle)
+                .environment(\.layoutDirection, .leftToRight)
+        }
+        .padding(.horizontal, 10)
+        .padding(.vertical, 5)
+        .frame(maxWidth: .infinity, alignment: .leading)
+        .background(Color.secondary.opacity(0.10), in: Capsule())
+        .frame(minHeight: 44)
+        .contentShape(Rectangle())
     }
 }
 #endif

@@ -1,0 +1,147 @@
+{
+  "status": "BOUND_ORIGINAL_CATALOG39_NATIVE_PENDING",
+  "atUTC": "2026-12-06T21:43:44.330322+00:00",
+  "source": "7e120ec0c6cf4f7fdca51081ed086ad3fdc55396",
+  "tree": "cdec7dd846f50b0fccf357081156d8fdfdcf684d",
+  "sourceIntakeSHA256": "540bcb598e405e2066487e5be2d5531ce7fdaafc0982e8a68b45dd352ffa43e2",
+  "old36ReviewSHA256": "b8045e5d66a8ebc0c384dcf293205b73d2748c05d656534f66135a5d2bc81fc8",
+  "driverSHA256": "cd84175ed11af879fb77bc0452b8c2017b818a15b650ed5ee01924d6df5c06c0",
+  "driverDiffSHA256": "c8f97a7433b8fe329c146dc757f68048a937046227dee1b383b23fbbe512da40",
+  "launcherSHA256": "abbdbd459cb38b4ee69038af3f1ce9055eb37e912ba42f6554c734db87d35c15",
+  "launcherDiffSHA256": "a24052db0a40ea6235a8caf0aeed391500093b8a247ed9306a87dfeedc90642f",
+  "planSHA256": "0622f10b23d6a2414c6b69558a5f382fad0594de65e9d1fd620c8d8eb3f43ce9",
+  "sourceOriginalThreeImpactSHA256": "b3968f30ecc8da733e7a4568c8b244b40b0b092cca584664ff48556216a99d57",
+  "originalThreeLedgerSHA256": "402ea72bdd3295780a9cc84e18d3916692b2bd4710982981081a7a388e284c9c",
+  "sixOriginalFunctionASTsExact": true,
+  "buildEnumeration": {
+    "sourceFiles": 20,
+    "methods": 147,
+    "invocations": 258
+  },
+  "runtimeOnly": {
+    "ProviderModelCatalogTests/originalCatalogReadRejectsChangedWireIdentity(_:)": [
+      [
+        "different-model"
+      ],
+      [
+        "different-provider"
+      ],
+      [
+        "nil-model"
+      ],
+      [
+        "nil-provider"
+      ],
+      [
+        "canonical-slug"
+      ],
+      [
+        "different-duplicate-suffix"
+      ]
+    ],
+    "ProviderModelCatalogTests/originalCatalogReadRejectsUntrustedPersistedProvenance(_:)": [
+      [
+        "future-schema"
+      ],
+      [
+        "older-schema"
+      ],
+      [
+        "foreign-provider"
+      ],
+      [
+        "lowercase-payload-provider"
+      ],
+      [
+        "empty-model"
+      ],
+      [
+        "http-source"
+      ],
+      [
+        "foreign-source"
+      ],
+      [
+        "lookalike-host"
+      ],
+      [
+        "wrong-path"
+      ],
+      [
+        "userinfo-source"
+      ],
+      [
+        "fragment-source"
+      ],
+      [
+        "wrong-port"
+      ]
+    ],
+    "ProviderModelCatalogTests/originalCatalogReadKeepsAuthoritativeEndpointForms(_:)": [
+      [
+        "https://openrouter.ai/api/v1/models"
+      ],
+      [
+        "https://openrouter.ai/api/v1/models?output_modalities=all"
+      ],
+      [
+        "https://openrouter.ai:443/api/v1/models?output_modalities=all"
+      ]
+    ],
+    "ProviderModelCatalogTests/originalCatalogReadKeepsOnlyTheExistingDuplicateNameRule(_:)": [
+      [
+        "direct"
+      ],
+      [
+        "legacy-duplicate"
+      ],
+      [
+        "lowercase-row-provider"
+      ],
+      [
+        "lowercase-legacy-duplicate"
+      ]
+    ],
+    "ProviderModelCatalogTests/originalCatalogFreshnessHasFiniteNonfutureBounds(_:)": [
+      [
+        "current"
+      ],
+      [
+        "last-fresh-second"
+      ],
+      [
+        "exact-expiry"
+      ],
+      [
+        "expired"
+      ],
+      [
+        "future"
+      ],
+      [
+        "distant-future"
+      ]
+    ],
+    "ProviderModelCatalogTests/originalCatalogPresentationRejectsFutureAndExpiredVerification(_:)": [
+      [
+        "3600.0"
+      ],
+      [
+        "-90000.0"
+      ]
+    ],
+    "ProviderModelCatalogTests/originalCatalogFreshnessRejectsNonfiniteClockValues()": null,
+    "ProviderModelCatalogTests/originalSavedCatalogRowStopsLendingBadgesAfterItsWireModelChanges()": null,
+    "ProviderModelCatalogTests/originalNoncatalogModelKeepsItsManualPresentation()": null,
+    "ProviderModelCatalogTests/conditionalPricingPreservesCatalogAndNeverClaimsFree()": null,
+    "ProviderModelCatalogTests/freePaidUnknownAndMalformedPricesNeverUseTheModelName()": null,
+    "ProviderModelCatalogTests/imageInputDoesNotClaimImageOutputAndExpiredDataIsNotFresh()": null
+  },
+  "runtimeMethods": 12,
+  "runtimeInvocations": 39,
+  "newMethods": 9,
+  "newInvocations": 36,
+  "originalPreviouslyUnqualifiedMethods": 3,
+  "prior340Replayed": false,
+  "nativeExecutions": 0
+}

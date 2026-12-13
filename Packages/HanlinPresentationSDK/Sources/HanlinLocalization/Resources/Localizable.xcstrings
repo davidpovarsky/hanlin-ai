@@ -1,6 +1,121 @@
 {
   "sourceLanguage": "zh-Hans",
   "strings": {
+    "Close action center": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Close action center"
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "סגירת מרכז הפעולות"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "关闭操作中心"
+          }
+        }
+      }
+    },
+    "Interactive conversation": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Interactive conversation"
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "שיחה אינטראקטיבית"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "交互式对话"
+          }
+        }
+      }
+    },
+    "Open action center": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Open action center"
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "פתיחת מרכז הפעולות"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "打开操作中心"
+          }
+        }
+      }
+    },
+    "Show Sidebar": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Show Sidebar"
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "הצגת סרגל הצד"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "显示侧边栏"
+          }
+        }
+      }
+    },
+    "Hide Sidebar": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Hide Sidebar"
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "הסתרת סרגל הצד"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "隐藏侧边栏"
+          }
+        }
+      }
+    },
     "": {},
     " 临 时 对 话 模 式 ": {
       "localizations": {
@@ -603,7 +718,7 @@
         "he": {
           "stringUnit": {
             "state": "translated",
-            "value": "1000 free points/month"
+            "value": "1,000 נקודות חינם בחודש"
           }
         }
       }
@@ -619,7 +734,7 @@
         "he": {
           "stringUnit": {
             "state": "translated",
-            "value": "100 free uses/day"
+            "value": "100 שימושים חינם ביום"
           }
         }
       }
@@ -635,7 +750,7 @@
         "he": {
           "stringUnit": {
             "state": "translated",
-            "value": "2000 free uses/month"
+            "value": "2,000 שימושים חינם בחודש"
           }
         }
       }
@@ -761,7 +876,7 @@
         "he": {
           "stringUnit": {
             "state": "translated",
-            "value": "APPLEMAP does not require API Key configuration."
+            "value": "אין צורך במפתח API עבור מפות Apple."
           }
         }
       }
@@ -2462,6 +2577,23 @@
         }
       }
     },
+    "Chat animations": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Chat animations"
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "הנפשות בשיחה"
+          }
+        }
+      }
+    },
     "Check actual usage": {
       "extractionState": "manual",
       "localizations": {
@@ -3140,6 +3272,29 @@
           "stringUnit": {
             "state": "translated",
             "value": "收起"
+          }
+        }
+      }
+    },
+    "Collapse organizer panel": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Collapse organizer panel"
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "צמצום חלונית הארגון"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "收起整理面板"
           }
         }
       }
@@ -5631,6 +5786,23 @@
         }
       }
     },
+    "Gentle squeeze": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Gentle squeeze"
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "כיווץ עדין"
+          }
+        }
+      }
+    },
     "Get Article Summary": {
       "localizations": {
         "en": {
@@ -5840,6 +6012,23 @@
           "stringUnit": {
             "state": "translated",
             "value": "醒目标题"
+          }
+        }
+      }
+    },
+    "Height reveal": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Height reveal"
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "חשיפה לפי גובה"
           }
         }
       }
@@ -7879,6 +8068,121 @@
         }
       }
     },
+    "Rename conversation": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Rename conversation"
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "שינוי שם השיחה"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "重命名对话"
+          }
+        }
+      }
+    },
+    "Thinking animation": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Thinking animation"
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "אנימציית חשיבה"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "思考动画"
+          }
+        }
+      }
+    },
+    "Original thinking": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Original thinking"
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "חשיבה מקורית"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "原版思考"
+          }
+        }
+      }
+    },
+    "Dot Orb in chat": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Dot Orb in chat"
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Dot Orb בשיחה"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "对话内 Dot Orb"
+          }
+        }
+      }
+    },
+    "Dot Orb in toolbar": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Dot Orb in toolbar"
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Dot Orb בסרגל העליון"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "工具栏 Dot Orb"
+          }
+        }
+      }
+    },
     "New chat": {
       "extractionState": "manual",
       "localizations": {
@@ -7966,6 +8270,23 @@
           "stringUnit": {
             "state": "translated",
             "value": "暂无可用提示词"
+          }
+        }
+      }
+    },
+    "No animations": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "No animations"
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ללא הנפשות"
           }
         }
       }
@@ -9842,6 +10163,23 @@
           "stringUnit": {
             "state": "translated",
             "value": "Python Code"
+          }
+        }
+      }
+    },
+    "Quiet fade": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Quiet fade"
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "דעיכה שקטה"
           }
         }
       }
@@ -13238,6 +13576,23 @@
           "stringUnit": {
             "state": "translated",
             "value": "小型"
+          }
+        }
+      }
+    },
+    "Smooth and relaxed": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Smooth and relaxed"
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "חלקה ונינוחה"
           }
         }
       }
@@ -19607,7 +19962,7 @@
         "he": {
           "stringUnit": {
             "state": "translated",
-            "value": "Code Execution"
+            "value": "הרצת קוד"
           }
         }
       }
@@ -19703,7 +20058,7 @@
         "he": {
           "stringUnit": {
             "state": "translated",
-            "value": "For example: https://api.example.com/v1/chat/completions"
+            "value": "לדוגמה https://api.example.com/v1/chat/completions"
           }
         }
       }
@@ -19719,7 +20074,7 @@
         "he": {
           "stringUnit": {
             "state": "translated",
-            "value": "Supplier Name"
+            "value": "שם הספק"
           }
         }
       }
@@ -19918,7 +20273,7 @@
         "he": {
           "stringUnit": {
             "state": "translated",
-            "value": "בריא וחיים"
+            "value": "בריאות"
           }
         }
       }
@@ -19934,7 +20289,7 @@
         "he": {
           "stringUnit": {
             "state": "translated",
-            "value": "Free"
+            "value": "חינם"
           }
         }
       }
@@ -20140,7 +20495,7 @@
         "he": {
           "stringUnit": {
             "state": "translated",
-            "value": "Nutritional Intake"
+            "value": "תיעוד תזונה"
           }
         }
       }
@@ -20172,7 +20527,7 @@
         "he": {
           "stringUnit": {
             "state": "translated",
-            "value": "Create an Information Canvas"
+            "value": "יצירת לוח מידע"
           }
         }
       }
@@ -20316,7 +20671,7 @@
         "he": {
           "stringUnit": {
             "state": "translated",
-            "value": "Function List"
+            "value": "פעולות זמינות"
           }
         }
       }
@@ -20636,7 +20991,7 @@
         "he": {
           "stringUnit": {
             "state": "translated",
-            "value": "Enable Code"
+            "value": "הפעלת הרצת קוד"
           }
         }
       }
@@ -20652,7 +21007,7 @@
         "he": {
           "stringUnit": {
             "state": "translated",
-            "value": "Enable Health"
+            "value": "הפעלת נתוני בריאות"
           }
         }
       }
@@ -20668,7 +21023,7 @@
         "he": {
           "stringUnit": {
             "state": "translated",
-            "value": "Enable Maps"
+            "value": "הפעלת מפות"
           }
         }
       }
@@ -20684,7 +21039,7 @@
         "he": {
           "stringUnit": {
             "state": "translated",
-            "value": "Enable Weather"
+            "value": "הפעלת מזג האוויר"
           }
         }
       }
@@ -20700,7 +21055,7 @@
         "he": {
           "stringUnit": {
             "state": "translated",
-            "value": "Enable Calendar"
+            "value": "הפעלת היומן"
           }
         }
       }
@@ -20716,7 +21071,7 @@
         "he": {
           "stringUnit": {
             "state": "translated",
-            "value": "Enable Canvas"
+            "value": "הפעלת לוח המידע"
           }
         }
       }
@@ -20812,7 +21167,7 @@
         "he": {
           "stringUnit": {
             "state": "translated",
-            "value": "מפה ותכנון"
+            "value": "מפות ומסלולים"
           }
         }
       }
@@ -21020,7 +21375,7 @@
         "he": {
           "stringUnit": {
             "state": "translated",
-            "value": "Weather Enquiry"
+            "value": "מזג אוויר"
           }
         }
       }
@@ -21116,7 +21471,7 @@
         "he": {
           "stringUnit": {
             "state": "translated",
-            "value": "API KEY"
+            "value": "מפתח API"
           }
         }
       }
@@ -21372,7 +21727,7 @@
         "he": {
           "stringUnit": {
             "state": "translated",
-            "value": "Help"
+            "value": "עזרה"
           }
         }
       }
@@ -21404,7 +21759,7 @@
         "he": {
           "stringUnit": {
             "state": "translated",
-            "value": "It is recommended to access its open platform to obtain the API key."
+            "value": "אפשר לקבל מפתח API באתר הספק."
           }
         }
       }
@@ -21420,7 +21775,7 @@
         "he": {
           "stringUnit": {
             "state": "translated",
-            "value": "It is recommended to access its open platform to obtain the API key."
+            "value": "אפשר לקבל מפתח API באתר הספק."
           }
         }
       }
@@ -21713,7 +22068,7 @@
         "he": {
           "stringUnit": {
             "state": "translated",
-            "value": "Cost"
+            "value": "עלויות"
           }
         }
       }
@@ -22344,7 +22699,7 @@
         "he": {
           "stringUnit": {
             "state": "translated",
-            "value": "Add New Reminder"
+            "value": "הוספת תזכורת"
           }
         }
       }
@@ -22360,7 +22715,7 @@
         "he": {
           "stringUnit": {
             "state": "translated",
-            "value": "Add Calendar Events"
+            "value": "הוספת אירוע"
           }
         }
       }
@@ -22376,7 +22731,7 @@
         "he": {
           "stringUnit": {
             "state": "translated",
-            "value": "Add Custom Supplier"
+            "value": "הוספת ספק מותאם אישית"
           }
         }
       }
@@ -22520,7 +22875,7 @@
         "he": {
           "stringUnit": {
             "state": "translated",
-            "value": "Unable to Enable Vendor"
+            "value": "לא ניתן להפעיל את הספק"
           }
         }
       }
@@ -22568,7 +22923,7 @@
         "he": {
           "stringUnit": {
             "state": "translated",
-            "value": "לוח שנה ותזכורת"
+            "value": "יומן ותזכורות"
           }
         }
       }
@@ -22960,7 +23315,7 @@
         "he": {
           "stringUnit": {
             "state": "translated",
-            "value": "Update Notes"
+            "value": "מה חדש"
           }
         }
       }
@@ -23078,7 +23433,7 @@
         "he": {
           "stringUnit": {
             "state": "translated",
-            "value": "Future Weather Forecast"
+            "value": "תחזית לימים הקרובים"
           }
         }
       }
@@ -23238,7 +23593,7 @@
         "he": {
           "stringUnit": {
             "state": "translated",
-            "value": "Find Reminders"
+            "value": "חיפוש תזכורות"
           }
         }
       }
@@ -23254,7 +23609,7 @@
         "he": {
           "stringUnit": {
             "state": "translated",
-            "value": "Find Calendar Events"
+            "value": "חיפוש אירועים"
           }
         }
       }
@@ -23318,7 +23673,7 @@
         "he": {
           "stringUnit": {
             "state": "translated",
-            "value": "Check Real-time Weather"
+            "value": "מזג האוויר כעת"
           }
         }
       }
@@ -23334,7 +23689,7 @@
         "he": {
           "stringUnit": {
             "state": "translated",
-            "value": "Query Step Distance"
+            "value": "צעדים ומרחק"
           }
         }
       }
@@ -23350,7 +23705,7 @@
         "he": {
           "stringUnit": {
             "state": "translated",
-            "value": "Query Energy Consumption"
+            "value": "צריכת אנרגיה"
           }
         }
       }
@@ -23366,7 +23721,7 @@
         "he": {
           "stringUnit": {
             "state": "translated",
-            "value": "Enquire Nutritional Intake"
+            "value": "נתוני תזונה"
           }
         }
       }
@@ -23478,7 +23833,7 @@
         "he": {
           "stringUnit": {
             "state": "translated",
-            "value": "Models actively search when needed"
+            "value": "חיפוש אוטומטי לפי הצורך"
           }
         }
       }
@@ -23494,7 +23849,7 @@
         "he": {
           "stringUnit": {
             "state": "translated",
-            "value": "The model actively searches through its knowledge base when needed."
+            "value": "חיפוש אוטומטי בתיק הידע לפי הצורך"
           }
         }
       }
@@ -23712,13 +24067,13 @@
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Requesting..."
+            "value": "Preparing audio…"
           }
         },
         "he": {
           "stringUnit": {
             "state": "translated",
-            "value": "Requesting..."
+            "value": "השמע בהכנה…"
           }
         }
       }
@@ -23798,7 +24153,7 @@
         "he": {
           "stringUnit": {
             "state": "translated",
-            "value": "Test Failed"
+            "value": "הבדיקה נכשלה"
           }
         }
       }
@@ -23814,7 +24169,7 @@
         "he": {
           "stringUnit": {
             "state": "translated",
-            "value": "Test Model"
+            "value": "בדיקת מודל"
           }
         }
       }
@@ -23830,7 +24185,7 @@
         "he": {
           "stringUnit": {
             "state": "translated",
-            "value": "Test Passed"
+            "value": "הבדיקה עברה"
           }
         }
       }
@@ -24006,7 +24361,7 @@
         "he": {
           "stringUnit": {
             "state": "translated",
-            "value": "Add a custom API provider that uses an API service compatible with the OpenAI format."
+            "value": "הוספת ספק שתומך בממשק של OpenAI"
           }
         }
       }
@@ -24102,7 +24457,7 @@
         "he": {
           "stringUnit": {
             "state": "translated",
-            "value": "Render Canvas Webpage"
+            "value": "הצגת דף אינטרנט בלוח"
           }
         }
       }
@@ -24118,7 +24473,7 @@
         "he": {
           "stringUnit": {
             "state": "translated",
-            "value": "Render Web Content"
+            "value": "הצגת דפי אינטרנט"
           }
         }
       }
@@ -24310,7 +24665,7 @@
         "he": {
           "stringUnit": {
             "state": "translated",
-            "value": "User Location Search"
+            "value": "איתור המיקום הנוכחי"
           }
         }
       }
@@ -25107,7 +25462,7 @@
         "he": {
           "stringUnit": {
             "state": "translated",
-            "value": "Edit Canvas Contents"
+            "value": "עריכת תוכן הלוח"
           }
         }
       }
@@ -25171,7 +25526,7 @@
         "he": {
           "stringUnit": {
             "state": "translated",
-            "value": "Online Document Reading"
+            "value": "קריאת מסמכים מקוונים"
           }
         }
       }
@@ -25187,7 +25542,7 @@
         "he": {
           "stringUnit": {
             "state": "translated",
-            "value": "Web Content Reading"
+            "value": "קריאת דפי אינטרנט"
           }
         }
       }
@@ -25475,7 +25830,7 @@
         "he": {
           "stringUnit": {
             "state": "translated",
-            "value": "Automatic Route Planning"
+            "value": "תכנון מסלול אוטומטי"
           }
         }
       }
@@ -25571,7 +25926,7 @@
         "he": {
           "stringUnit": {
             "state": "translated",
-            "value": "Complete /v1/chat/completions"
+            "value": "השלמת הנתיב /v1/chat/completions"
           }
         }
       }
@@ -25843,7 +26198,7 @@
         "he": {
           "stringUnit": {
             "state": "translated",
-            "value": "Enable the code function to allow supported models to run Python code or generate web content during conversations."
+            "value": "מאפשר למודלים תומכים להריץ Python ולהציג דפי אינטרנט אינטראקטיביים."
           }
         }
       }
@@ -25859,7 +26214,7 @@
         "he": {
           "stringUnit": {
             "state": "translated",
-            "value": "Enable health functions so supported models can access or record your health and dietary information."
+            "value": "מאפשר למודלים תומכים לקרוא ולתעד נתוני בריאות ותזונה."
           }
         }
       }
@@ -25875,7 +26230,7 @@
         "he": {
           "stringUnit": {
             "state": "translated",
-            "value": "Enable the map function to allow the model to access location-related information and display maps during conversations."
+            "value": "מאפשר למודלים תומכים למצוא מקומות ולהציג מפות."
           }
         }
       }
@@ -25891,7 +26246,7 @@
         "he": {
           "stringUnit": {
             "state": "translated",
-            "value": "Enable the weather feature to obtain real-time weather information and future forecasts when conversing with models that support this tool."
+            "value": "מאפשר למודלים תומכים לבדוק את מזג האוויר כעת ואת התחזית לימים הקרובים."
           }
         }
       }
@@ -25923,7 +26278,7 @@
         "he": {
           "stringUnit": {
             "state": "translated",
-            "value": "Enable calendar functions to let supported models retrieve schedules and reminders or add events to your calendar."
+            "value": "מאפשר למודלים תומכים לקרוא ולהוסיף אירועים ותזכורות."
           }
         }
       }
@@ -25987,7 +26342,7 @@
         "he": {
           "stringUnit": {
             "state": "translated",
-            "value": "Not Supported"
+            "value": "הספק עדיין אינו נתמך"
           }
         }
       }
@@ -26264,7 +26619,7 @@
         "he": {
           "stringUnit": {
             "state": "translated",
-            "value": "Request Address"
+            "value": "כתובת הבקשה"
           }
         }
       }
@@ -26312,7 +26667,7 @@
         "he": {
           "stringUnit": {
             "state": "translated",
-            "value": "Request URLs"
+            "value": "כתובת הבקשה"
           }
         }
       }
@@ -26392,7 +26747,7 @@
         "he": {
           "stringUnit": {
             "state": "translated",
-            "value": "Please enter the supplier name."
+            "value": "הזינו את שם הספק"
           }
         }
       }
@@ -26520,7 +26875,7 @@
         "he": {
           "stringUnit": {
             "state": "translated",
-            "value": "Please enter the request URLs"
+            "value": "הזינו את כתובת הבקשה"
           }
         }
       }
@@ -26646,7 +27001,7 @@
         "he": {
           "stringUnit": {
             "state": "translated",
-            "value": "Software"
+            "value": "אפליקציה"
           }
         }
       }
@@ -26662,7 +27017,7 @@
         "he": {
           "stringUnit": {
             "state": "translated",
-            "value": "Software Introduction"
+            "value": "על האפליקציה"
           }
         }
       }
@@ -26678,7 +27033,7 @@
         "he": {
           "stringUnit": {
             "state": "translated",
-            "value": "Software Information"
+            "value": "פרטי האפליקציה"
           }
         }
       }
@@ -26774,7 +27129,7 @@
         "he": {
           "stringUnit": {
             "state": "translated",
-            "value": "Run Canvas Codes"
+            "value": "הרצת קוד בלוח"
           }
         }
       }
@@ -26790,7 +27145,7 @@
         "he": {
           "stringUnit": {
             "state": "translated",
-            "value": "Run Program Codes"
+            "value": "הרצת קוד"
           }
         }
       }
@@ -27062,7 +27417,7 @@
         "he": {
           "stringUnit": {
             "state": "translated",
-            "value": "General"
+            "value": "כללי"
           }
         }
       }
@@ -27299,7 +27654,7 @@
         "he": {
           "stringUnit": {
             "state": "translated",
-            "value": "Verification Failed"
+            "value": "האימות נכשל"
           }
         }
       }
@@ -27361,7 +27716,7 @@
         "he": {
           "stringUnit": {
             "state": "translated",
-            "value": "Default"
+            "value": "ברירת מחדל"
           }
         }
       }
@@ -27576,6 +27931,2290 @@
           "stringUnit": {
             "state": "translated",
             "value": "מיומנויות"
+          }
+        }
+      }
+    },
+    "Retry extension update": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Retry extension update"
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ניסיון נוסף לעדכון ההרחבה"
+          }
+        }
+      }
+    },
+    "The key was saved, but the translation extension could not be updated. Retry the extension update or close these settings.": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "The key was saved, but the translation extension could not be updated. Retry the extension update or close these settings."
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "המפתח נשמר, אך עדכון הרחבת התרגום נכשל. אפשר לנסות שוב או לסגור את ההגדרות."
+          }
+        }
+      }
+    },
+    "运行模式": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Operating mode"
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "מצב פעולה"
+          }
+        }
+      }
+    },
+    "内置三级自动回退策略：": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Three automatic fallback options"
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "שלוש חלופות אוטומטיות"
+          }
+        }
+      }
+    },
+    "服务说明与限制": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Service limits"
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "השירות ומגבלותיו"
+          }
+        }
+      }
+    },
+    "无需 API Key。公共端点受网络连通性、服务商速率及配额限制，不承诺无限制可用。": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "No API key is required. Availability depends on connectivity and provider limits."
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "אין צורך במפתח API. הזמינות תלויה בחיבור לרשת ובמכסות הספק."
+          }
+        }
+      }
+    },
+    "诊断测试": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Diagnostics"
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "בדיקת תקינות"
+          }
+        }
+      }
+    },
+    "测试自动搜索": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Test automatic search"
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "בדיקת חיפוש אוטומטי"
+          }
+        }
+      }
+    },
+    "响应服务商: %@": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Responding provider · %@"
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ספק שהשיב · %@"
+          }
+        }
+      }
+    },
+    "耗时: %.2fs": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Elapsed · %.2f seconds"
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "משך הבדיקה · %.2f שניות"
+          }
+        }
+      }
+    },
+    "首选结果: %@": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "First result · %@"
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "תוצאה ראשונה · %@"
+          }
+        }
+      }
+    },
+    "失败原因: %@": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Failure reason · %@"
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "סיבת הכשל · %@"
+          }
+        }
+      }
+    },
+    "Key settings": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Key settings"
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "הגדרות מפתח"
+          }
+        }
+      }
+    },
+    "OK": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "OK"
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "אישור"
+          }
+        }
+      }
+    },
+    "New and changed keys are saved in Keychain. Update Hanlin and enable iCloud Keychain on your other devices to use them there. Synchronization can take time.": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "New and changed keys are saved in Keychain. Update Hanlin and enable iCloud Keychain on your other devices to use them there. Synchronization can take time."
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "מפתחות חדשים ומעודכנים נשמרים בצרור המפתחות. לשימוש במכשירים נוספים, עדכנו בהם את Hanlin והפעילו את צרור המפתחות של iCloud. הסנכרון עשוי להימשך זמן מה."
+          }
+        }
+      }
+    },
+    "Move this key to Keychain": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Move this key to Keychain"
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "העברת המפתח לצרור המפתחות"
+          }
+        }
+      }
+    },
+    "Some shared items are unavailable.": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Some shared items are unavailable."
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "חלק מהפריטים המשותפים אינם זמינים."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "部分共享项目不可用。"
+          }
+        }
+      }
+    },
+    "Some saved actions couldn’t be read.": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Some saved actions couldn’t be read."
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "לא ניתן לקרוא חלק מהפעולות שנשמרו."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "部分已保存的操作无法读取。"
+          }
+        }
+      }
+    },
+    "Remove from Shared Items": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Remove from Shared Items"
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "הסר מפריטים משותפים"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "从共享项目中移除"
+          }
+        }
+      }
+    },
+    "Shared item actions": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Shared item actions"
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "פעולות לפריט משותף"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "共享项目操作"
+          }
+        }
+      }
+    },
+    "Shared Items removal confirmation": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Remove from Shared Items?"
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "להסיר מפריטים משותפים?"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "从共享项目中移除？"
+          }
+        }
+      }
+    },
+    "Original files and completed action results are kept.": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Original files and completed action results are kept."
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "קובצי המקור ותוצאות הפעולות שהושלמו נשמרים."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "原始文件和已完成操作的结果将保留。"
+          }
+        }
+      }
+    },
+    "Run this action again?": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Run this action again?"
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "להפעיל את הפעולה שוב?"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "再次运行此操作？"
+          }
+        }
+      }
+    },
+    "Try again": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Try again"
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "נסה שוב"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "重试"
+          }
+        }
+      }
+    },
+    "Couldn’t remove shared item": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Couldn’t remove shared item"
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "לא ניתן להסיר את הפריט המשותף"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "无法移除共享项目"
+          }
+        }
+      }
+    },
+    "The item was kept. Try again after its action has stopped.": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "The item was kept. Try again after its action has stopped."
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "הפריט נשמר. נסה שוב לאחר שהפעולה תיעצר."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "项目已保留。请在操作停止后重试。"
+          }
+        }
+      }
+    },
+    "Shared file": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Shared file"
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "קובץ משותף"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "共享文件"
+          }
+        }
+      }
+    },
+    "File unavailable": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "File unavailable"
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "הקובץ אינו זמין"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "文件不可用"
+          }
+        }
+      }
+    },
+    "Item unavailable": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Item unavailable"
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "הפריט אינו זמין"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "项目不可用"
+          }
+        }
+      }
+    },
+    "Cancel action": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Cancel action"
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "בטל פעולה"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "取消操作"
+          }
+        }
+      }
+    },
+    "Action status": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Action status"
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "מצב הפעולה"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "操作状态"
+          }
+        }
+      }
+    },
+    "Waiting": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Waiting"
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ממתין"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "等待中"
+          }
+        }
+      }
+    },
+    "Cancelling…": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Cancelling…"
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "מבטל…"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "正在取消…"
+          }
+        }
+      }
+    },
+    "MiniApp changed": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "MiniApp changed"
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "המיני־אפליקציה השתנתה"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "小程序已更改"
+          }
+        }
+      }
+    },
+    "Open the target app to continue": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Open the target app to continue"
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "פתח את האפליקציה כדי להמשיך"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "打开目标应用以继续"
+          }
+        }
+      }
+    },
+    "Acknowledged": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Acknowledged"
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "התקבל"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "已确认"
+          }
+        }
+      }
+    },
+    "Expired": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Expired"
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "פג תוקף"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "已过期"
+          }
+        }
+      }
+    },
+    "Choose MiniApp action": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Choose MiniApp action"
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "בחר פעולה במיני־אפליקציה"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "选择小程序操作"
+          }
+        }
+      }
+    },
+    "The action could not be submitted": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "The action could not be submitted"
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "לא ניתן לשלוח את הפעולה"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "无法提交操作"
+          }
+        }
+      }
+    },
+    "The saved items were kept. Refresh to check the original action’s status before trying again.": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "The saved items were kept. Refresh to check the original action’s status before trying again."
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "הפריטים נשמרו. רענן לבדיקת מצב הפעולה לפני ניסיון נוסף."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "已保存的项目已保留。请刷新以查看原始操作的状态，然后再重试。"
+          }
+        }
+      }
+    },
+    "No Hidden Apps": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "No Hidden Apps"
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "אין אפליקציות מוסתרות"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "没有隐藏的应用"
+          }
+        }
+      }
+    },
+    "This package could not be imported.": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "This package could not be imported."
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "לא ניתן לייבא את החבילה."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "无法导入此软件包。"
+          }
+        }
+      }
+    },
+    "Choose a MiniApp package to review before installing.": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Choose a MiniApp package to review before installing."
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "בחר חבילת מיני־אפליקציה לעיון לפני ההתקנה."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "选择一个小程序软件包，在安装前查看。"
+          }
+        }
+      }
+    },
+    "Action interrupted": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Action interrupted"
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "הפעולה נקטעה"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "操作已中断"
+          }
+        }
+      }
+    },
+    "Loading shared items…": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Loading shared items…"
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "טוען פריטים משותפים…"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "正在加载共享项目…"
+          }
+        }
+      }
+    },
+    "This import is no longer active. Choose the package again.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "This import is no longer active. Choose the package again."
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "הייבוא הזה כבר אינו פעיל. יש לבחור שוב את החבילה."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "此次导入已失效。请重新选择软件包。"
+          }
+        }
+      }
+    },
+    "Package installed.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Package installed."
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "החבילה הותקנה."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "软件包已安装。"
+          }
+        }
+      }
+    },
+    "Ask Hanlin": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ask Hanlin"
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "שאל את Hanlin"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "询问 Hanlin"
+          }
+        }
+      }
+    },
+    "Send a question and attachments through your Hanlin model or agent and return its response.": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Send a question and attachments through your Hanlin model or agent and return its response."
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "שלח שאלה וקבצים באמצעות המודל או הסוכן שלך ב־Hanlin וקבל את תשובתו."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "通过 Hanlin 模型或智能体发送问题和附件并返回答复。"
+          }
+        }
+      }
+    },
+    "Question": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Question"
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "שאלה"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "问题"
+          }
+        }
+      }
+    },
+    "URLs": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "URLs"
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "כתובות אינטרנט"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "网址"
+          }
+        }
+      }
+    },
+    "Model or Agent": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Model or Agent"
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "מודל או סוכן"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "模型或智能体"
+          }
+        }
+      }
+    },
+    "Conversation ID": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Conversation ID"
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "מזהה שיחה"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "对话 ID"
+          }
+        }
+      }
+    },
+    "Leave empty to start a new conversation. Use a previous response's Conversation ID to continue.": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Leave empty to start a new conversation. Use a previous response's Conversation ID to continue."
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "השאר ריק כדי להתחיל שיחה חדשה. כדי להמשיך, השתמש במזהה השיחה מהתשובה הקודמת."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "留空以开始新对话。使用上次答复的对话 ID 继续。"
+          }
+        }
+      }
+    },
+    "Response Mode": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Response Mode"
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "מצב תשובה"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "答复模式"
+          }
+        }
+      }
+    },
+    "Use Tools": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Use Tools"
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "שימוש בכלים"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "使用工具"
+          }
+        }
+      }
+    },
+    "Attached Capabilities": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Attached Capabilities"
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "יכולות מצורפות"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "附加能力"
+          }
+        }
+      }
+    },
+    "Attach available tools, skills, MiniApps, or MCP servers using the same selection as chat.": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Attach available tools, skills, MiniApps, or MCP servers using the same selection as chat."
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "צרף כלים, Skills, מיני־אפליקציות או שרתי MCP זמינים באמצעות אותה בחירה שבצ׳אט."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "使用与聊天相同的选择方式附加可用的工具、技能、MiniApps 或 MCP 服务器。"
+          }
+        }
+      }
+    },
+    "Use Search": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Use Search"
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "שימוש בחיפוש"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "使用搜索"
+          }
+        }
+      }
+    },
+    "Use Reasoning": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Use Reasoning"
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "שימוש בחשיבה"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "使用推理"
+          }
+        }
+      }
+    },
+    "Thinking Length": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Thinking Length"
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "עומק חשיבה"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "思考长度"
+          }
+        }
+      }
+    },
+    "System Message": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "System Message"
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "הודעת מערכת"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "系统消息"
+          }
+        }
+      }
+    },
+    "Allow": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Allow"
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "אפשר"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "允许"
+          }
+        }
+      }
+    },
+    "Decline": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Decline"
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "דחה"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "拒绝"
+          }
+        }
+      }
+    },
+    "Ask More": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ask More"
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "שאל עוד"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "继续询问"
+          }
+        }
+      }
+    },
+    "Finish": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Finish"
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "סיים"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "结束"
+          }
+        }
+      }
+    },
+    "Hanlin Model or Agent": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Hanlin Model or Agent"
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "מודל או סוכן של Hanlin"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Hanlin 模型或智能体"
+          }
+        }
+      }
+    },
+    "Hanlin Capability": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Hanlin Capability"
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "יכולת של Hanlin"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Hanlin 能力"
+          }
+        }
+      }
+    },
+    "Hanlin Response Mode": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Hanlin Response Mode"
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "מצב תשובה של Hanlin"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Hanlin 答复模式"
+          }
+        }
+      }
+    },
+    "Return Only": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Return Only"
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "החזר בלבד"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "仅返回"
+          }
+        }
+      }
+    },
+    "Show Response": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Show Response"
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "הצג תשובה"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "显示答复"
+          }
+        }
+      }
+    },
+    "Hanlin Response": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Hanlin Response"
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "תשובת Hanlin"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Hanlin 答复"
+          }
+        }
+      }
+    },
+    "Response": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Response"
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "תשובה"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "答复"
+          }
+        }
+      }
+    },
+    "Model ID": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Model ID"
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "מזהה מודל"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "模型 ID"
+          }
+        }
+      }
+    },
+    "Model Record ID": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Model Record ID"
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "מזהה רשומת המודל"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "模型记录 ID"
+          }
+        }
+      }
+    },
+    "Schema Version": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Schema Version"
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "גרסת מבנה"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "结构版本"
+          }
+        }
+      }
+    },
+    "Response JSON": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Response JSON"
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "תשובה כ־JSON"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "答复 JSON"
+          }
+        }
+      }
+    },
+    "Open Hanlin to finish configuring your models, then run this shortcut again.": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Open Hanlin to finish configuring your models, then run this shortcut again."
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "פתח את Hanlin כדי להשלים את הגדרת המודלים, ואז הפעל שוב את קיצור הדרך."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "打开 Hanlin 完成模型配置，然后重新运行此快捷指令。"
+          }
+        }
+      }
+    },
+    "Add a question, file, or URL.": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Add a question, file, or URL."
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "הוסף שאלה, קובץ או כתובת אינטרנט."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "添加问题、文件或网址。"
+          }
+        }
+      }
+    },
+    "Choose an existing conversation ID or start a new conversation.": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Choose an existing conversation ID or start a new conversation."
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "בחר מזהה של שיחה קיימת או התחל שיחה חדשה."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "选择现有对话 ID 或开始新对话。"
+          }
+        }
+      }
+    },
+    "The selected model is no longer available. Choose a model in Hanlin.": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "The selected model is no longer available. Choose a model in Hanlin."
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "המודל שנבחר אינו זמין עוד. בחר מודל ב־Hanlin."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "所选模型已不可用。请在 Hanlin 中选择模型。"
+          }
+        }
+      }
+    },
+    "The selected model does not accept images.": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "The selected model does not accept images."
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "המודל שנבחר אינו מקבל תמונות."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "所选模型不接受图像。"
+          }
+        }
+      }
+    },
+    "The selected model does not support search.": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "The selected model does not support search."
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "המודל שנבחר אינו תומך בחיפוש."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "所选模型不支持搜索。"
+          }
+        }
+      }
+    },
+    "The selected model does not support reasoning.": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "The selected model does not support reasoning."
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "המודל שנבחר אינו תומך בחשיבה."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "所选模型不支持推理。"
+          }
+        }
+      }
+    },
+    "Enable tools to attach capabilities.": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Enable tools to attach capabilities."
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "הפעל שימוש בכלים כדי לצרף יכולות."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "启用工具以附加能力。"
+          }
+        }
+      }
+    },
+    "This tool needs your existing approval. Run Ask Hanlin with Show Response to review it.": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "This tool needs your existing approval. Run Ask Hanlin with Show Response to review it."
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "כלי זה מחייב את אישורך לפי ההגדרות הקיימות. הפעל את Ask Hanlin במצב הצג תשובה כדי לעיין בבקשה."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "此工具需要根据现有设置获得您的批准。请以“显示答复”模式运行“询问 Hanlin”以查看请求。"
+          }
+        }
+      }
+    },
+    "The selected attachment is not a readable file.": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "The selected attachment is not a readable file."
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "הקובץ המצורף שנבחר אינו קובץ קריא."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "所选附件不是可读取的文件。"
+          }
+        }
+      }
+    },
+    "Hanlin did not complete this response.": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Hanlin did not complete this response."
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Hanlin לא השלים את התשובה הזאת."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Hanlin 未完成此答复。"
+          }
+        }
+      }
+    },
+    "Use Knowledge": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Use Knowledge"
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "השתמש במאגר הידע"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "使用知识库"
+          }
+        }
+      }
+    },
+    "Temperature": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Temperature"
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "טמפרטורה"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "温度"
+          }
+        }
+      }
+    },
+    "Top P": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Top P"
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Top P"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Top P"
+          }
+        }
+      }
+    },
+    "Maximum Output Tokens": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Maximum Output Tokens"
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "מספר אסימוני הפלט המרבי"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "最大输出令牌数"
+          }
+        }
+      }
+    },
+    "The selected model does not support knowledge retrieval.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "The selected model does not support knowledge retrieval."
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "המודל שנבחר אינו תומך באחזור ממאגר הידע."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "所选模型不支持知识检索。"
+          }
+        }
+      }
+    },
+    "Tool Mode": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tool Mode"
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "מצב כלים"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "工具模式"
+          }
+        }
+      }
+    },
+    "Off": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Off"
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "כבוי"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "关闭"
+          }
+        }
+      }
+    },
+    "App Defaults": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "App Defaults"
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ברירות המחדל של האפליקציה"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "应用默认设置"
+          }
+        }
+      }
+    },
+    "Selected Only": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Selected Only"
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "יכולות נבחרות בלבד"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "仅所选能力"
+          }
+        }
+      }
+    },
+    "Conversation Storage": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Conversation Storage"
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "שמירת השיחה"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "对话存储"
+          }
+        }
+      }
+    },
+    "Saved Conversation": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Saved Conversation"
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "שיחה שמורה"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "已保存的对话"
+          }
+        }
+      }
+    },
+    "Temporary Conversation": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Temporary Conversation"
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "שיחה זמנית"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "临时对话"
+          }
+        }
+      }
+    },
+    "Temporary conversations stay in memory while Hanlin is running. Reuse their ID with Temporary Conversation. Finish closes them.": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Temporary conversations stay in memory while Hanlin is running. Reuse their ID with Temporary Conversation. Finish closes them."
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "שיחות זמניות נשמרות בזיכרון כל עוד Hanlin פועל. להמשך, יש להשתמש במזהה השיחה ולבחור ״שיחה זמנית״. ״סיים״ סוגר את השיחה."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "临时对话仅在 Hanlin 运行期间保留在内存中。选择“临时对话”并使用原对话 ID 即可继续。“结束”会关闭对话。"
+          }
+        }
+      }
+    },
+    "Original streaming": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Original streaming"
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "סטרימינג מקורי"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "原始流式显示"
+          }
+        }
+      }
+    },
+    "Word reveal": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Word reveal"
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "הופעת מילים"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "逐词显示"
+          }
+        }
+      }
+    },
+    "Streaming animation": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Streaming animation"
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "אנימציית סטרימינג"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "流式显示动画"
           }
         }
       }

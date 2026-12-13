@@ -1,0 +1,35 @@
+{
+  "at": "2026-12-06T08:07:27.963439+00:00",
+  "base": "e414788966becca0d0f5565b7ac23aac7a473cf0",
+  "runAppSHA256": "7ba32bc948f2e3f3d015c8f467126093abc5d7dad4219bc310fc9e8f042da0ef",
+  "unchangedOriginalFunctions": [
+    "command",
+    "recorded_freshness_probe",
+    "freshness_group_closed",
+    "freshness_completed",
+    "qualified_app_absence",
+    "require_fresh_app_container",
+    "production_import_settings",
+    "build_arguments",
+    "managed_execution",
+    "original_output_from_managed",
+    "verify_managed_log",
+    "verify_production_settings",
+    "capture_settings",
+    "snapshot",
+    "map_attachments"
+  ],
+  "originalNativeCallASTUnchanged": true,
+  "originalGateExecutionContractBytesUnchanged": true,
+  "newHelpers": [
+    "checkpoint_cohort",
+    "ordered_variants",
+    "pending_cohorts",
+    "start_cohort_execution"
+  ],
+  "newOptions": [
+    "--cohort-order",
+    "--fail-fast-cohorts"
+  ],
+  "nativeUITests": 0
+}

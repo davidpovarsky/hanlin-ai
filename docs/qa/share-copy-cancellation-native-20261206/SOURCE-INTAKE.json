@@ -1,0 +1,19 @@
+{
+  "status": "SOURCE_INTAKE_READY_NATIVE_NOT_RUN",
+  "atUTC": "2026-12-06T17:57:19.401801+00:00",
+  "source": "a6d197116e31a249807ed468df7763ae15bea0f6",
+  "recordsVerified": 69,
+  "changedPaths": [
+    "Sources/HanlinScriptStore/HanlinShareInboxStore.swift",
+    "Sources/HanlinScriptStore/HanlinShareItemLoader.swift",
+    "Tests/HanlinScriptStoreTests/HanlinShareFileCopyCancellationTests.swift"
+  ],
+  "manifestSHA256": "d66b05eef3fbf361b468fb20957396fa385ebfed84e07dd8f746768863b1be30",
+  "custody": "/Users/m1/builds/hanlin-share-cancellation-native-8c41bf36/closed-package-custody-8d0e97f3-before-copy-cancellation-a6d19711/proof/CUSTODY.json",
+  "custodySHA256": "5722dc985da167a7cb83624279f2732e5600aa61bc094f7ba5e0bf1b84463718",
+  "driver": "/Users/m1/builds/hanlin-share-cancellation-native-8c41bf36/run-native-copy-cancellation-a6d19711-attempt01.py",
+  "driverSHA256": "d7722aac10f5cd7e9e7124cbb4de70cac0aae59b963a21d1f036fbced1ae7d89",
+  "originalDriverSHA256": "4ceecaed63e0ac2b528ec3e8acd9e6342a477f10e6f3dba78eeaaccabdf1b8e4",
+  "originalTargetDefinitionsUnchanged": true,
+  "nativeExecutions": 0
+}

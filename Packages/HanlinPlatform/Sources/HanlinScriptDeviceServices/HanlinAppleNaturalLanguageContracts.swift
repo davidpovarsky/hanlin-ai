@@ -132,6 +132,12 @@ public struct HanlinNaturalLanguageRequest: Codable, Sendable {
     public init(operation: HanlinNaturalLanguageOperation) { self.operation = operation }
 
     public static func decode(_ json: String) throws -> Self {
+        try decode(json, inputBudget: .standard)
+    }
+
+    public static func decode(_ json: String,
+                              inputBudget: HanlinAppleNaturalLanguageInputBudget) throws -> Self {
+        try inputBudget.validateWireByteCount(json.utf8.count)
         let bytes = Data(json.utf8)
         guard let object = try JSONSerialization.jsonObject(with: bytes) as? [String: Any],
               let raw = object["operation"] as? String,
@@ -151,13 +157,23 @@ public struct HanlinNaturalLanguageRequest: Codable, Sendable {
             throw HanlinAppleDeviceServiceError.invalidRequest("unknown_gazetteer_field")
         }
         let request = try JSONDecoder().decode(Self.self, from: bytes)
-        try request.validate()
+        try request.validate(inputBudget: inputBudget)
         return request
     }
 
     public func validate() throws {
+        try validate(inputBudget: .standard)
+    }
+
+    public func validate(inputBudget: HanlinAppleNaturalLanguageInputBudget) throws {
+        // Admission precedes all encoding, collection copies, Base64 decoding
+        // and native work; it does not replace the original operation validation.
+        try inputBudget.validateInput(self)
         // The direct Swift surface enforces the same field ownership as JSON.
-        let encoded = try JSONEncoder().encode(self)
+        let encoder = JSONEncoder()
+        encoder.outputFormatting = [.withoutEscapingSlashes]
+        let encoded = try encoder.encode(self)
+        try inputBudget.validateWireByteCount(encoded.count)
         guard let fields = try JSONSerialization.jsonObject(with: encoded) as? [String: Any],
               Set(fields.keys).isSubset(of: operation.requestKeys) else { throw invalid("fields_do_not_belong_to_operation") }
         for value in [language, modelIdentifier, script].compactMap({ $0 }) {
@@ -223,7 +239,7 @@ public struct HanlinNaturalLanguageRequest: Codable, Sendable {
             guard gazetteer != nil else { throw invalid("gazetteer_required") }
         case .gazetteerLookup:
             guard (gazetteer != nil) != (gazetteerDataBase64 != nil), text != nil else { throw invalid("choose_gazetteer_source_and_text") }
-            if let data = gazetteerDataBase64, Data(base64Encoded: data)?.isEmpty != false { throw invalid("invalid_gazetteer_data") }
+            if let encoded = gazetteerDataBase64 { _ = try inputBudget.decodedGazetteerData(encoded) }
         case .requestContextualAssets, .contextualVectors:
             guard [modelIdentifier, language, script].compactMap({ $0 }).count == 1 else {
                 throw invalid("choose_one_contextual_model_selector")

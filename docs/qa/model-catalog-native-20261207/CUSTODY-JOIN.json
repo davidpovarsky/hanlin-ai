@@ -1,0 +1,45 @@
+{
+  "status": "ORIGINAL_NATIVE_CATALOG39_AND_CLOSED_CUSTODY_QUALIFIED",
+  "atUTC": "2026-12-07T01:19:57.288911+00:00",
+  "sourceLeaf": "3817bf6650e2537457a2df06df10ac76c8f59163",
+  "testedUnitSource": "7e120ec0c6cf4f7fdca51081ed086ad3fdc55396",
+  "nativeMethods": 12,
+  "nativeInvocations": 39,
+  "newInvocations": 36,
+  "previouslyUnqualifiedOriginalInvocations": 3,
+  "failures": 0,
+  "sourcePeerSHA256": "53816ec9fddca2fff5422b7931f7359cdad5ba72872313191265fbfc6b1e92ac",
+  "qualification": {
+    "path": "QUALIFICATION.json",
+    "sha256": "bf8445d39376caeaa03d8a7b7e65929b0c3bf4a5280dd359cf045729e48dc313"
+  },
+  "closedCustody": {
+    "path": "CUSTODY.json",
+    "sha256": "87f0dd3acb83dbc17f7c25996fea828ed2cf33098d34e329c957ed8624bfbc3e",
+    "originalLocation": "/Users/m1/builds/hanlin-integration-unit-host-7d404929/closed-model-catalog39-custody-7e120ec0/CUSTODY.json"
+  },
+  "custodyClosesPreIntakePendingFieldInImmutableQualification": true,
+  "retainedOriginalQualificationUnmodified": true,
+  "fullRawResultsAndProductsRemainAtOriginalAndClosedCustodyPaths": true,
+  "acceptedPriorCasesReplayed": false,
+  "sourceChangesInThisCommit": false,
+  "limits": [
+    "Exact original application-host model metadata/provenance/freshness and persisted SwiftData behavior only.",
+    "No live OpenRouter request, provider billing verification or visual UI claim.",
+    "Earlier 340 source-bound results are not executed or counted by this qualification."
+  ],
+  "files": {
+    "BOUND.json": "971558a1fd666fadcc187df4b1bce7b83fb1ab3d9779b7a39c09910569c8852b",
+    "BUILD-RECEIPT.json": "e1584389fc34688df4edb884e3e786d5932d5ebec4cfba4d2995cc28a6ed4cb5",
+    "CUSTODY.json": "87f0dd3acb83dbc17f7c25996fea828ed2cf33098d34e329c957ed8624bfbc3e",
+    "EXACT-INVOCATIONS.json": "499f295300c507acf702fd572f13ed5339581edde9b049a10ad68f36bbf310d7",
+    "INDEPENDENT-SOURCE-REVIEW.json": "53816ec9fddca2fff5422b7931f7359cdad5ba72872313191265fbfc6b1e92ac",
+    "NATIVE-PLAN.json": "0622f10b23d6a2414c6b69558a5f382fad0594de65e9d1fd620c8d8eb3f43ce9",
+    "NATIVE-RECEIPT.json": "64980e3cbb4f693e340d5c9c252f628e5653f21a1ade5eb709b44d81be56ce4b",
+    "NATIVE-RESULTS.json": "6590153e6c616ec040d9cad0daa21b98cb31776f9543f7f53f3853621c4e2440",
+    "NATIVE.log": "d318b97afedc79aa78b0743489ccfb722cb94c7b40f05b2b0331decf3e7791a8",
+    "QUALIFICATION.json": "bf8445d39376caeaa03d8a7b7e65929b0c3bf4a5280dd359cf045729e48dc313",
+    "ROOT-PROCEDURE-REVIEW.json": "d532685bc825e497c4fea2c32a0b67ba8fb7dae897323369a46f9564651c0b76",
+    "SOURCE-INTAKE.json": "540bcb598e405e2066487e5be2d5531ce7fdaafc0982e8a68b45dd352ffa43e2"
+  }
+}

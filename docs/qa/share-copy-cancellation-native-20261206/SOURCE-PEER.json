@@ -1,0 +1,53 @@
+{
+  "status": "SOURCE_PEER_PASS_NATIVE_NOT_RUN",
+  "reviewer": "/root/backlog_product",
+  "author": "/root/hanlin_release",
+  "atUTC": "2026-12-06T17:34:57.422959+00:00",
+  "base": "d2544423033c7d490ed3a91d7c1885fa0fdbd594",
+  "sourceManifestSHA256": "669a78e16da03409c34a9fba86083f9a2a0c2c28763d5820ec1ff1e8cc624208",
+  "diffSHA256": "8e0d8752c3a6f0d8bdae38f0656f75196b15d5abb5395fb845be214c9f4f8770",
+  "planSHA256": "69ce0a6055624ac1f2b8ae57c6e83ba49d71a378ac50a59ec5238df90ebf480d",
+  "files": [
+    {
+      "path": "Packages/HanlinPlatform/Sources/HanlinScriptStore/HanlinShareItemLoader.swift",
+      "afterSHA256": "00dceecd78d23cdbecc25a0d7e5076811aa9c8bf46734eaebb561535a1ba1592",
+      "livePostimageMatches": true,
+      "beforeSHA256": "96586adfb8d8ac954c2bf8893174a980a318f8e637a7d32e7d8210e0a4cac807",
+      "originalGitPreimageMatches": true
+    },
+    {
+      "path": "Packages/HanlinPlatform/Sources/HanlinScriptStore/HanlinShareInboxStore.swift",
+      "afterSHA256": "36b6a5d9217f3dad964afaf8c83c8fdd03fd0773789f2e8e91e8c99baf941c2d",
+      "livePostimageMatches": true,
+      "beforeSHA256": "15e8e558d319a9880b2b03719d812656f93d58b000f650014f96c64eea30d092",
+      "originalGitPreimageMatches": true
+    },
+    {
+      "path": "Packages/HanlinPlatform/Tests/HanlinScriptStoreTests/HanlinShareFileCopyCancellationTests.swift",
+      "afterSHA256": "861f57bb93b2345efd3d1a678b16880e8bc53b1c4a0f33de0661ce9cb14c5102",
+      "livePostimageMatches": true
+    }
+  ],
+  "resolverTailUnchangedAfterRemovingOnlyNewCheck": true,
+  "methods": [
+    "cancelledCopyDoesNotCreateAnOwnedOutput",
+    "cancellationAfterARealPartialWriteStopsCopyAndRejectsItsLateCompletion",
+    "completedOriginalCopyKeepsItsSnapshotWhenCancellationArrivesLater",
+    "originalAsyncFileProviderRetainsItsCompleteOwnedSnapshot"
+  ],
+  "findings": [],
+  "verifiedReasoning": [
+    "Same original async pending lifetime reaches nontext file, fileURL and rich-text file copies; public callback/synchronous APIs keep original behavior.",
+    "Checking cancellation calls only the original locked wasCancelled snapshot, outside any OS or external callback under lock.",
+    "Original FD flags, regular-file check, file protection, security-scoped-resource lifetime, SHA/bytes and incomplete-output defer are preserved.",
+    "Gate occurs before output creation, before and after each 1MiB read, and around synchronize; thrown cancellation takes the existing partial-output cleanup.",
+    "Mid-copy test observes a real partial destination, cancels a real waiting Task, awaits original copyworker and consumer before fixture removal, and checks independent committed batch/source integrity.",
+    "Completion-wins case preserves original resolved outcome and full snapshot; real NSItemProvider positive case validates actual async loader ownership."
+  ],
+  "limits": [
+    "Cooperative cancellation cannot interrupt an in-progress OS read/write/synchronize.",
+    "A completed copy retains original completion and caller-owned batch lifecycle; this does not claim atomic cancellation versus every final return instruction.",
+    "Four new runtime cases remain AUTHORED_NOT_RUN; no OS Share UI, iOS app or device acceptance.",
+    "Original already-accepted cases were not executed by this review."
+  ]
+}

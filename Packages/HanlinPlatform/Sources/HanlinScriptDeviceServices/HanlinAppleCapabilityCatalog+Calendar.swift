@@ -10,6 +10,14 @@ extension HanlinAppleCapabilityCatalog {
             var request = shared
             var properties = request["properties"] as? [String: Any] ?? [:]
             properties["operation"] = ["type": "string", "const": operation.rawValue]
+            if var entityTypeSchema = properties["entity_type"] as? [String: Any] {
+                if let entityType = operation.authorizationEntityType {
+                    entityTypeSchema["enum"] = [entityType]
+                } else if [.getCalendar, .defaultCalendar, .createCalendar, .updateCalendar, .deleteCalendar].contains(operation) {
+                    entityTypeSchema["enum"] = ["event", "reminder"]
+                }
+                properties["entity_type"] = entityTypeSchema
+            }
             request["properties"] = properties
             var required = ["operation"]
             if operation.requiresIdentifier { required.append("identifier") }

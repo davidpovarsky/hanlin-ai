@@ -1,0 +1,26 @@
+{
+  "status": "ORIGINAL_PREVIOUSLY_PASSED_CASE_REQUALIFICATION_PENDING",
+  "suite": "HanlinChatInlineThinkingBoundaryTests",
+  "displayName": "Original inline reasoning boundaries",
+  "methodCount": 1,
+  "invocations": 1,
+  "methods": [
+    {
+      "method": "originalOfflineReplayDrainsNaturalEOFWithoutClaimingAProviderCompletion",
+      "arguments": null,
+      "invocations": 1
+    }
+  ],
+  "source": "cc7075d22d60c29568d22408cf5f89b4a3dd4623",
+  "codeSource": "644a15a3a39c9450169109890da9268962ab661d",
+  "nativeInputManifestSHA256": "f78102feb7d99c55b8fcd7b0b32bc708d4e30e4e952b28c5aa83f3f82247d983",
+  "all70CompiledInputsByteIdenticalToClosed644": true,
+  "closed644CustodySHA256": "1bfc5e2a2494e75ee255ef6ed987fb4238f4f12015126bc2f3a687d22cea4817",
+  "prior35DoNotRerun": true,
+  "inline36ImpactSHA256": "7fa437e8a85228cc92c9071e53b7a54148426aafb8df6600a82c5dc915739352",
+  "aggregateUniqueCountIncrease": 0,
+  "newAuthoredMethods": 0,
+  "originalNativeJobs": 2,
+  "originalResolveLimitSeconds": 240,
+  "originalTestLimitSeconds": 1500
+}

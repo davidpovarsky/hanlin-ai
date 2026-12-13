@@ -1,0 +1,215 @@
+{
+  "schemaVersion": 1,
+  "status": "NATIVE_SELECTED_CAPABILITY_AND_HOST_METADATA_ACCEPTED",
+  "nativeSource": "1a92fc5b9779c5bc20b2f9fd0642a67daacb047b",
+  "nativeTree": "efe79813789aaf1e408bab5b7aae81060d1099ef",
+  "featureSource": "ce9db16f50c3e6eac8e64b2144da02f26ff7bea0",
+  "hostProjectionLeaf": "da8a35705564b9da3b962942432cb41566291eff",
+  "taskURL": "https://app.asana.com/0/0/1220085834918274/f",
+  "conversation": "conv-8c41bf36fbf9486abf72060e38d617e3",
+  "toolchain": "Xcode 27.2 / 27B52, iPhoneSimulator27.2 SDK",
+  "runtime": "iOS 27.0 / iPhone 18 Pro",
+  "testReceiptSHA256": "9ec0bf350664104aa4a9644c7e102ff5dfa5d0a4d9471d0db86648b7e6cb810c",
+  "exactInvocationProofSHA256": "ae64ff9d1e777cb1f6b8ed2c39310c16b5c35c67ba8770806bb33c7326dcb9c6",
+  "rawResultsSHA256": "2aa052bd7844abb4f0faac63384450bfacdbbdf365f575bbc380aed395e9b9cf",
+  "buildReceiptSHA256": "484616090ba84a6bc889e4ae25fff8a65cb346359e11c9da2442c4906b2196f6",
+  "custody": {
+    "path": "/Users/m1/builds/hanlin-integration-unit-host-7d404929/closed-selected-capabilities-custody-1a92fc5b/CUSTODY.json",
+    "sha256": "d8a1a0d52fa242655f32f7348a615742a9a48f263cb52cbb609c61fec1da4ad5"
+  },
+  "buildNativeSeconds": 320.9205093383789,
+  "runtimeCommandSeconds": 153.7498869895935,
+  "swiftTestingSeconds": 1.607,
+  "newInvocations": 18,
+  "newPassed": 18,
+  "newFailed": 0,
+  "prior196Reexecuted": 0,
+  "observed": [
+    {
+      "arguments": null,
+      "method": "HanlinAskRestrictedCapabilityTests/nilAndEmptySelectionsDifferAtPublicationAndDispatch()",
+      "nodeIdentifierURL": "test://com.apple.xcode/AI_HLY/AI_HLYTests/HanlinAskRestrictedCapabilityTests/nilAndEmptySelectionsDifferAtPublicationAndDispatch()",
+      "status": "Passed"
+    },
+    {
+      "arguments": null,
+      "method": "HanlinAskRestrictedCapabilityTests/onlyOriginalSelectedIdentityPublishesAndDispatches()",
+      "nodeIdentifierURL": "test://com.apple.xcode/AI_HLY/AI_HLYTests/HanlinAskRestrictedCapabilityTests/onlyOriginalSelectedIdentityPublishesAndDispatches()",
+      "status": "Passed"
+    },
+    {
+      "arguments": null,
+      "method": "HanlinAskRestrictedCapabilityTests/unknownSelectionCannotFallBackToTheDefaultCatalog()",
+      "nodeIdentifierURL": "test://com.apple.xcode/AI_HLY/AI_HLYTests/HanlinAskRestrictedCapabilityTests/unknownSelectionCannotFallBackToTheDefaultCatalog()",
+      "status": "Passed"
+    },
+    {
+      "arguments": null,
+      "method": "HanlinAskRestrictedCapabilityTests/staleSelectionRevisionFailsBeforeAnyExecution()",
+      "nodeIdentifierURL": "test://com.apple.xcode/AI_HLY/AI_HLYTests/HanlinAskRestrictedCapabilityTests/staleSelectionRevisionFailsBeforeAnyExecution()",
+      "status": "Passed"
+    },
+    {
+      "arguments": null,
+      "method": "HanlinAskRestrictedCapabilityTests/refreshCannotRemoveOrReplaceTheFrozenRestriction()",
+      "nodeIdentifierURL": "test://com.apple.xcode/AI_HLY/AI_HLYTests/HanlinAskRestrictedCapabilityTests/refreshCannotRemoveOrReplaceTheFrozenRestriction()",
+      "status": "Passed"
+    },
+    {
+      "arguments": null,
+      "method": "HanlinAskRestrictedCapabilityTests/refreshedAliasCannotTransferPermissionToAnotherLogicalTool()",
+      "nodeIdentifierURL": "test://com.apple.xcode/AI_HLY/AI_HLYTests/HanlinAskRestrictedCapabilityTests/refreshedAliasCannotTransferPermissionToAnotherLogicalTool()",
+      "status": "Passed"
+    },
+    {
+      "arguments": null,
+      "method": "HanlinAskRestrictedCapabilityTests/childUsesTheParentsLogicalCeilingAndLiveRevocation()",
+      "nodeIdentifierURL": "test://com.apple.xcode/AI_HLY/AI_HLYTests/HanlinAskRestrictedCapabilityTests/childUsesTheParentsLogicalCeilingAndLiveRevocation()",
+      "status": "Passed"
+    },
+    {
+      "arguments": null,
+      "method": "HanlinAskRestrictedCapabilityTests/inheritedRestrictionCannotOutliveItsOriginalParent()",
+      "nodeIdentifierURL": "test://com.apple.xcode/AI_HLY/AI_HLYTests/HanlinAskRestrictedCapabilityTests/inheritedRestrictionCannotOutliveItsOriginalParent()",
+      "status": "Passed"
+    },
+    {
+      "arguments": null,
+      "method": "HanlinAskRestrictedCapabilityTests/cancelledChildInvocationCannotDispatchOrRevokeItsParent()",
+      "nodeIdentifierURL": "test://com.apple.xcode/AI_HLY/AI_HLYTests/HanlinAskRestrictedCapabilityTests/cancelledChildInvocationCannotDispatchOrRevokeItsParent()",
+      "status": "Passed"
+    },
+    {
+      "arguments": null,
+      "method": "HanlinAskRestrictedCapabilityTests/resolutionAndResetCannotReopenRemovedPermissions()",
+      "nodeIdentifierURL": "test://com.apple.xcode/AI_HLY/AI_HLYTests/HanlinAskRestrictedCapabilityTests/resolutionAndResetCannotReopenRemovedPermissions()",
+      "status": "Passed"
+    },
+    {
+      "arguments": null,
+      "method": "HanlinAskRestrictedCapabilityTests/mcpManagementCannotExpandOrRestoreARestrictedRequest()",
+      "nodeIdentifierURL": "test://com.apple.xcode/AI_HLY/AI_HLYTests/HanlinAskRestrictedCapabilityTests/mcpManagementCannotExpandOrRestoreARestrictedRequest()",
+      "status": "Passed"
+    },
+    {
+      "arguments": null,
+      "method": "HanlinAskRestrictedCapabilityTests/skillRestrictionUsesOriginalPreferredAliasesAndInvocationPolicy()",
+      "nodeIdentifierURL": "test://com.apple.xcode/AI_HLY/AI_HLYTests/HanlinAskRestrictedCapabilityTests/skillRestrictionUsesOriginalPreferredAliasesAndInvocationPolicy()",
+      "status": "Passed"
+    },
+    {
+      "arguments": null,
+      "method": "HanlinAskRestrictedCapabilityTests/unselectedSkillsCannotLoadInstructionsResourcesOrToolHints()",
+      "nodeIdentifierURL": "test://com.apple.xcode/AI_HLY/AI_HLYTests/HanlinAskRestrictedCapabilityTests/unselectedSkillsCannotLoadInstructionsResourcesOrToolHints()",
+      "status": "Passed"
+    },
+    {
+      "arguments": null,
+      "method": "HanlinAskRestrictedCapabilityTests/selectedWorkflowCannotAcquireTheProfilesRawAppleAPIPermission()",
+      "nodeIdentifierURL": "test://com.apple.xcode/AI_HLY/AI_HLYTests/HanlinAskRestrictedCapabilityTests/selectedWorkflowCannotAcquireTheProfilesRawAppleAPIPermission()",
+      "status": "Passed"
+    },
+    {
+      "arguments": null,
+      "method": "HanlinAskRestrictedCapabilityTests/instructionLoaderCannotPublishAfterItsSelectedParentIsRevoked()",
+      "nodeIdentifierURL": "test://com.apple.xcode/AI_HLY/AI_HLYTests/HanlinAskRestrictedCapabilityTests/instructionLoaderCannotPublishAfterItsSelectedParentIsRevoked()",
+      "status": "Passed"
+    },
+    {
+      "arguments": null,
+      "method": "HanlinAskRestrictedCapabilityTests/cancelledInstructionLoadCannotPublishOrRevokeItsParent()",
+      "nodeIdentifierURL": "test://com.apple.xcode/AI_HLY/AI_HLYTests/HanlinAskRestrictedCapabilityTests/cancelledInstructionLoadCannotPublishOrRevokeItsParent()",
+      "status": "Passed"
+    },
+    {
+      "arguments": null,
+      "method": "HanlinAskRestrictedCapabilityTests/explicitSelectionPreparationCannotPublishAfterItsParentIsRevoked()",
+      "nodeIdentifierURL": "test://com.apple.xcode/AI_HLY/AI_HLYTests/HanlinAskRestrictedCapabilityTests/explicitSelectionPreparationCannotPublishAfterItsParentIsRevoked()",
+      "status": "Passed"
+    },
+    {
+      "arguments": null,
+      "method": "HanlinAskRestrictedCapabilityTests/originalResourceResolverCannotReadAfterRevokingItsSelectedOwner()",
+      "nodeIdentifierURL": "test://com.apple.xcode/AI_HLY/AI_HLYTests/HanlinAskRestrictedCapabilityTests/originalResourceResolverCannotReadAfterRevokingItsSelectedOwner()",
+      "status": "Passed"
+    }
+  ],
+  "processGroups": [
+    {
+      "name": "create-simulator",
+      "group": 79555,
+      "status": "CONFIRMED_EMPTY",
+      "seconds": 0.4532358646392822
+    },
+    {
+      "name": "boot-simulator",
+      "group": 79567,
+      "status": "CONFIRMED_EMPTY",
+      "seconds": 1.2848191261291504
+    },
+    {
+      "name": "bootstatus",
+      "group": 79637,
+      "status": "CONFIRMED_EMPTY",
+      "seconds": 32.66791772842407
+    },
+    {
+      "name": "test-without-building",
+      "group": 79964,
+      "status": "CONFIRMED_EMPTY",
+      "seconds": 153.7498869895935
+    },
+    {
+      "name": "test-results",
+      "group": 82015,
+      "status": "CONFIRMED_EMPTY",
+      "seconds": 0.3429141044616699
+    },
+    {
+      "name": "shutdown-owned-simulator",
+      "group": 82023,
+      "status": "CONFIRMED_EMPTY",
+      "seconds": 3.573103904724121
+    }
+  ],
+  "allProcessGroupsConfirmedEmpty": true,
+  "simulatorShutdownExitCode": 0,
+  "native18ScopeLimits": [
+    "The direct workflow Apple test exercises the exact final restriction gate; it does not dispatch an OS operation.",
+    "Recording native executors verify original canonical publication/dispatch authority; no external model/provider success is inferred.",
+    "The existing 196 accepted invocations remain claims on their separately recorded original sources, not rerun results on this binary."
+  ],
+  "hostMetadata": {
+    "path": "/Users/m1/builds/hanlin-integration-unit-host-7d404929/evidence/selected-capabilities-native-1a92fc5b/host-metadata/BFT-BOUND.json",
+    "proofSHA256": "75281e6ffdc5a3935ad7f7180e7f4a925d0627306a99bb49c9213e9309dd3e1c",
+    "extractedSHA256": "ec7a7b13e7205114d3e763f81f7b657def8a7fb241ce0dfe1b25aa2306183f7d",
+    "shortcutIDs": [
+      "AskHanlinIntent",
+      "ScheduleChavrusaAlarmIntent",
+      "EnableChavrusaNotificationsIntent"
+    ],
+    "exactOriginalBuilderDefinitionsRetained": true,
+    "askParameters": 16,
+    "typedReturn": "HanlinAskResponseEntity",
+    "openAppWhenRun": false
+  },
+  "sourceReviewSHA256": "9f35c19dc773acda45f3b6ab48843ea90b7ce6b722aa598babdbc52a634426df",
+  "hostReviewSHA256": "2f22f854e1fbbde2fe3851eb57d80241e9c3d1b3329178f83f0c6595af4523c6",
+  "preservedFailure": {
+    "source": "df19f23fe6c71cc7a4c563fd91e304060be9cfb1",
+    "path": "/Users/m1/builds/hanlin-integration-unit-host-7d404929/acceptance-selected-capabilities-df19f23f/build",
+    "reason": "Apple metadata exporter requires AppShortcutsBuilder syntax; returning the original array from the host is rejected.",
+    "newRuntimeExecutions": 0
+  },
+  "remaining": [
+    "Original temporary conversation owner/controller/projection lifetime.",
+    "Actual Shortcuts system indexing and two-button host UI on devices.",
+    "Real model/tool execution, chained Shortcut continuation, approval/cancel, attachment-only/multifile, locked/background and accessibility acceptance."
+  ],
+  "publicationScope": "The isolated feature checkout at da8 differs from the native-tested source only by the separate two-path Share presentation leaf; no full-application acceptance is transferred to an unbuilt tree.",
+  "verifiedWholeSourceDifferenceFromNative": [
+    "AI_HLY/Downstream/SDK/HanlinConversationComposerView.swift",
+    "AI_HLYTests/HanlinConversationSharedDraftPresentationTests.swift"
+  ],
+  "createdUTC": "2026-12-06T10:48:06.546268+00:00"
+}

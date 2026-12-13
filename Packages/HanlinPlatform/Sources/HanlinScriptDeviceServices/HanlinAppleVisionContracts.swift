@@ -118,15 +118,30 @@ public struct HanlinVisionOperationRequest: Codable, Sendable {
 
     public static func decode(_ json: String, externalImageProvided: Bool = false,
                               externalComparisonProvided: Bool = false) throws -> Self {
+        try decode(json, externalImageProvided: externalImageProvided,
+                   externalComparisonProvided: externalComparisonProvided, inputBudget: .standard)
+    }
+
+    public static func decode(_ json: String, externalImageProvided: Bool = false,
+                              externalComparisonProvided: Bool = false,
+                              inputBudget: HanlinAppleVisionInputBudget) throws -> Self {
+        try inputBudget.validateWireByteCount(json.utf8.count)
         let data = Data(json.utf8)
         let request = try JSONDecoder().decode(Self.self, from: data)
         try validateObject(data, keys: request.operation.requestKeys)
         try request.validate(externalImageProvided: externalImageProvided,
-                             externalComparisonProvided: externalComparisonProvided)
+                             externalComparisonProvided: externalComparisonProvided, inputBudget: inputBudget)
         return request
     }
 
     public func validate(externalImageProvided: Bool = false, externalComparisonProvided: Bool = false) throws {
+        try validate(externalImageProvided: externalImageProvided,
+                     externalComparisonProvided: externalComparisonProvided, inputBudget: .standard)
+    }
+
+    public func validate(externalImageProvided: Bool = false, externalComparisonProvided: Bool = false,
+                         inputBudget: HanlinAppleVisionInputBudget) throws {
+        try inputBudget.validate()
         let supplied: [String: Bool] = [
             "imageBase64": imageBase64 != nil,
             "comparisonImageBase64": comparisonImageBase64 != nil,
@@ -179,6 +194,7 @@ public struct HanlinVisionOperationRequest: Codable, Sendable {
         for text in [imageBase64, comparisonImageBase64].compactMap({ $0 }) {
             guard !text.isEmpty else { throw HanlinAppleDeviceServiceError.invalidRequest("empty_vision_image") }
         }
+        try inputBudget.validateInlineSourceValues(primary: imageBase64, comparison: comparisonImageBase64)
         for value in [orientation, comparisonOrientation].compactMap({ $0 }) {
             guard (1...8).contains(value) else { throw HanlinAppleDeviceServiceError.invalidRequest("vision_exif_orientation_1_to_8") }
         }

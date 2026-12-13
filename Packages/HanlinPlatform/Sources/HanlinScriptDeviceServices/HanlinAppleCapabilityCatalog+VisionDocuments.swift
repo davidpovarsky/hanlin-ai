@@ -19,7 +19,7 @@ extension HanlinAppleCapabilityCatalog {
                 "direction": ["type": "string", "enum": ["leftToRight", "rightToLeft", "topToBottom", "unknown"]]
             ], required: ["id", "text", "confidence", "region", "candidates", "recognitionLanguages", "isTitle"]),
             "HanlinAppleVisionDocumentText": object([
-                "text": string, "region": region,
+                "text": string, "region": region, "layoutRegion": region,
                 "lines": ["type": "array", "items": ["$ref": "#/$defs/HanlinAppleVisionDocumentLine"]],
                 "alignment": ["type": "string", "enum": ["center", "leading", "trailing", "unknown"]]
             ], required: ["text", "region", "lines"]),

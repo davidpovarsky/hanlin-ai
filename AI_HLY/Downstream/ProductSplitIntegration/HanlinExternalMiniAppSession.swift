@@ -255,6 +255,9 @@ final class HanlinExternalMiniAppSession {
         let mailbox = try mailbox()
         if let saved = try mailbox.result(id: requestID) {
             result = saved
+            // The original store verifies exact persisted payload bytes and
+            // rejects a conflicting completion before its callback can open.
+            try mailbox.complete(receipt)
         } else {
             try mailbox.complete(receipt)
             result = receipt

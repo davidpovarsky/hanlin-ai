@@ -2,16 +2,25 @@ import HanlinLocalization
 #if canImport(UIKit) && canImport(WebKit)
 import SwiftUI
 import WebKit
+import HanlinPresentationKit
 
 /// The sanctioned YouTube player is created only on a user request. Direct native media
 /// remains with the official A2UI Video/AudioPlayer components.
 public struct HanlinYouTubePlayerView: View {
     public let video: HanlinYouTubeVideo
+    public let preview: HanlinYouTubePreview?
 
-    public init(video: HanlinYouTubeVideo) { self.video = video }
+    public init(video: HanlinYouTubeVideo) {
+        self.init(video: video, preview: nil)
+    }
+
+    public init(video: HanlinYouTubeVideo, preview: HanlinYouTubePreview?) {
+        self.video = video
+        self.preview = preview
+    }
 
     public var body: some View {
-        HanlinRequestedYouTubePlayer(video: video).id(video.id)
+        HanlinRequestedYouTubePlayer(video: video, preview: preview).id(video.id)
     }
 }
 
@@ -19,6 +28,7 @@ public struct HanlinYouTubePlayerView: View {
 /// alone could let a newly identified WebView load before that reset is applied.
 private struct HanlinRequestedYouTubePlayer: View {
     let video: HanlinYouTubeVideo
+    let preview: HanlinYouTubePreview?
     @Environment(\.scenePhase) private var scenePhase
     @Environment(\.isEnabled) private var isEnabled
     @State private var requested = false
@@ -33,7 +43,7 @@ private struct HanlinRequestedYouTubePlayer: View {
                     onReady: { ready = true }, onFailure: { failed = true })
                     .aspectRatio(16 / 9, contentMode: .fit)
                     .frame(minWidth: 200, minHeight: 200)
-                    .accessibilityLabel(Text("YouTube video", bundle: HanlinLocalization.bundle))
+                    .accessibilityLabel(preview?.caption ?? hanlinRichMediaString("YouTube video"))
                     .accessibilityIdentifier("hanlin-youtube-player")
                     .id(video.id)
                     .task {
@@ -41,24 +51,78 @@ private struct HanlinRequestedYouTubePlayer: View {
                         if !ready { failed = true }
                     }
             } else {
-                Button {
-                    ready = false
-                    failed = HanlinYouTubeDocument.origin(bundleID: Bundle.main.bundleIdentifier) == nil
-                    requested = !failed
-                } label: {
-                    Label(failed ? String(localized: "Retry YouTube player", bundle: HanlinLocalization.bundle) : String(localized: "Load YouTube player", bundle: HanlinLocalization.bundle), systemImage: "play.rectangle")
+                if let posterURL = preview?.posterURL {
+                    HanlinRequestedYouTubePreview(url: posterURL,
+                        description: preview?.caption ?? hanlinRichMediaString("Video preview"),
+                        onPlay: requestPlayer)
+                        .id(posterURL)
+                }
+                Button(action: requestPlayer) {
+                    Label(hanlinRichMediaString(failed ? "Retry YouTube player" : "Load YouTube player"),
+                        systemImage: "play.rectangle")
+                        .frame(minHeight: 44)
                 }
                 .accessibilityIdentifier("hanlin-youtube-load")
                 .disabled(!isEnabled || scenePhase != .active)
-                if failed { Text("This video could not be played here.", bundle: HanlinLocalization.bundle).foregroundStyle(.secondary) }
+                if failed { Text(hanlinRichMediaString("This video could not be played here.")).foregroundStyle(.secondary) }
             }
-            Link(hanlin: "Open in YouTube", destination: video.sourceURL)
+            if let caption = preview?.caption {
+                Text(caption)
+                    .font(HanlinTypography.caption)
+                    .textSelection(.enabled)
+                    .accessibilityIdentifier("hanlin-youtube-caption")
+            }
+            Link(hanlinRichMediaString("Open in YouTube"), destination: video.sourceURL)
+                .frame(minHeight: 44, alignment: .leading)
                 .accessibilityIdentifier("hanlin-youtube-source")
                 .disabled(!isEnabled || scenePhase != .active)
         }
         .onChange(of: video) { requested = false; ready = false; failed = false }
         .onChange(of: scenePhase) { _, phase in if phase != .active { requested = false } }
         .onChange(of: isEnabled) { _, enabled in if !enabled { requested = false } }
+        .onDisappear { requested = false }
+    }
+
+    private func requestPlayer() {
+        guard isEnabled, scenePhase == .active else { return }
+        ready = false
+        failed = HanlinYouTubeDocument.origin(bundleID: Bundle.main.bundleIdentifier) == nil
+        requested = !failed
+    }
+}
+
+/// Consent belongs to the exact poster URL, independently of player identity.
+/// A changed bound URL recreates this view before any new image request.
+private struct HanlinRequestedYouTubePreview: View {
+    let url: URL
+    let description: String
+    let onPlay: () -> Void
+    @Environment(\.scenePhase) private var scenePhase
+    @Environment(\.isEnabled) private var isEnabled
+    @State private var requested = false
+
+    private var active: Bool { isEnabled && scenePhase == .active }
+
+    var body: some View {
+        VStack(alignment: .leading, spacing: 8) {
+            HanlinRichMediaThumbnail(url: url, description: description,
+                requested: requested && active, width: nil, height: 200,
+                openHint: hanlinRichMediaString("Load YouTube player"),
+                onLoaded: { _ in }, onOpen: { _ in if active { onPlay() } })
+                .accessibilityIdentifier("hanlin-youtube-preview")
+            if !requested {
+                Button {
+                    guard active else { return }
+                    requested = true
+                } label: {
+                    Label(hanlinRichMediaString("Load video preview"), systemImage: "photo")
+                        .frame(minHeight: 44)
+                }
+                .accessibilityIdentifier("hanlin-youtube-preview-load")
+                .disabled(!active)
+            }
+        }
+        .onChange(of: active) { _, active in if !active { requested = false } }
         .onDisappear { requested = false }
     }
 }

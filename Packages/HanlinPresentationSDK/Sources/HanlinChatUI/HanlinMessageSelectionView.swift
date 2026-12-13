@@ -12,6 +12,8 @@ public struct HanlinMessageSelectionView<Document: View>: View {
     private let writingActions: [HanlinMessageAction]
     private let saveKnowledge: (() -> Void)?
     private let copy: (() -> Void)?
+    private let quote: (() -> Void)?
+    private let canQuote: Bool
     private let isCopy: Bool
     private let isSaved: Bool
     @Binding private var shouldSelectAll: Bool
@@ -23,11 +25,12 @@ public struct HanlinMessageSelectionView<Document: View>: View {
                 isCopied: Bool = false, isSaved: Bool = false,
                 writingActions: [HanlinMessageAction] = [],
                 saveKnowledge: (() -> Void)? = nil, copy: (() -> Void)? = nil,
+                quote: (() -> Void)? = nil, canQuote: Bool = true,
                 @ViewBuilder document: () -> Document) {
         self.text = text; self._shouldSelectAll = shouldSelectAll
         self.isCopy = isCopied; self.isSaved = isSaved
         self.writingActions = writingActions; self.saveKnowledge = saveKnowledge
-        self.copy = copy; self.document = document()
+        self.copy = copy; self.quote = quote; self.canQuote = canQuote; self.document = document()
     }
 
     public var body: some View {
@@ -97,21 +100,32 @@ public struct HanlinMessageSelectionView<Document: View>: View {
 
                 }
 
-                // 复制按钮：点击后图标从“rectangle.on.rectangle.circle”切换到“checkmark.circle”
-                if let copy {
-                Button(action: copy) {
-                    Image(systemName: isCopy ? "checkmark" : "square.on.square")
-                        .font(HanlinTypography.fixed(size: size_16, weight: .medium))
-                        .foregroundColor(isCopy ? .hanlinHLGreen : .hanlinHLBluefont)
-                        .frame(width: buttonSize, height: buttonSize)
+                if let quote {
+                    Button(action: quote) {
+                        Image(systemName: "quote.bubble")
+                            .font(HanlinTypography.fixed(size: size_16, weight: .medium))
+                            .frame(width: buttonSize, height: buttonSize)
+                            .foregroundStyle(.secondary)
+                    }
+                    .buttonStyle(.plain)
+                    .background(.regularMaterial, in: Circle())
+                    .disabled(!canQuote)
+                    .accessibilityLabel(HanlinQuoteCopyStrings.quote)
+                    .accessibilityIdentifier("hanlin-text-selection-quote")
                 }
-                .background(
-                    HanlinVisualEffectBlur(style: .systemUltraThinMaterial)
-                        .clipShape(Circle())
-                        .shadow(color: isCopy ? .hanlinHLGreen : .hanlinHLBlue, radius: 1)
-                )
-                .modifier(HanlinFeedbackModifier(.success, trigger: isCopy))
-                .animation(.spring(response: 0.3, dampingFraction: 0.7), value: isCopy)
+
+                if let copy {
+                    Button(action: copy) {
+                        HanlinCopyFeedbackGlyph(isCopied: isCopy)
+                            .font(HanlinTypography.fixed(size: size_16, weight: .medium))
+                            .frame(width: buttonSize, height: buttonSize)
+                    }
+                    .buttonStyle(.plain)
+                    .background(.regularMaterial, in: Circle())
+                    .accessibilityLabel(HanlinQuoteCopyStrings.copy)
+                    .accessibilityValue(isCopy ? HanlinQuoteCopyStrings.copied : "")
+                    .accessibilityIdentifier("hanlin-text-selection-copy")
+                    .modifier(HanlinFeedbackModifier(.success, trigger: isCopy))
                 }
             }
             .padding()

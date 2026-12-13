@@ -1700,6 +1700,125 @@
           }
         }
       }
+    },
+    "playground.savedRuns": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Saved runs"
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "הרצות שמורות"
+          }
+        }
+      }
+    },
+    "playground.noSavedRuns": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "No saved runs"
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "אין הרצות שמורות"
+          }
+        }
+      }
+    },
+    "playground.historyMissingReceipt": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "No completion receipt was saved. The outcome is unknown; check the current state before repeating a write."
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "לא נשמר תיעוד השלמה. התוצאה אינה ידועה; לפני חזרה על פעולת כתיבה יש לבדוק את המצב העדכני."
+          }
+        }
+      }
+    },
+    "playground.historyInvalidReceipt": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "This saved run has an invalid or mismatched completion receipt."
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "תיעוד ההשלמה של ההרצה השמורה אינו תקין או אינו תואם לה."
+          }
+        }
+      }
+    },
+    "playground.historyMissingSource": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "The original source for this saved result is unavailable."
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "קוד המקור המקורי של התוצאה השמורה אינו זמין."
+          }
+        }
+      }
+    },
+    "playground.historyChangedSource": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "The saved source no longer matches this result."
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "קוד המקור השמור כבר אינו תואם לתוצאה הזו."
+          }
+        }
+      }
+    },
+    "playground.historyCopyHelp": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "A copy uses your current profile and API definition. Review it before running."
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "עותק משתמש בפרופיל ובהגדרת ה־API העדכניים. יש לבדוק אותו לפני ההרצה."
+          }
+        }
+      }
     }
   },
   "version": "1.0"

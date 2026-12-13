@@ -187,6 +187,8 @@ enum NativeAppCanonicalShadowAdapter {
         case .microphone: "microphone.capture"
         case .speech: "speech.recognize"
         case .translation: "translation.perform"
+        case .music: "music"
+        case .screenCapture: "screen_capture"
         }
         let capabilityID = try HanlinCapabilityID(validating: capabilityRawValue)
         let constraints: HanlinValue = request.domain.map {

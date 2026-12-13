@@ -102,6 +102,7 @@ export type AgentWorkspaceCommand =
   | ({operation: 'register'; file: AgentWorkspaceFileReference; title?: string} & AgentWorkspaceVersionOptions)
   | {operation: 'update'; reference: string; expectedMetadataRevision: number; title?: string; retention?: AgentWorkspaceRetention}
   | {operation: 'export'; reference: string; fileName: string}
+  | {operation: 'restore'; reference: string; expectedLatestVersion: number; fileName: string}
   | {operation: 'forget'; reference: string; expectedMetadataRevision: number}
   | {operation: 'cleanup'};
 export interface AgentWorkspaceFileReceipt {
@@ -115,7 +116,7 @@ export interface AgentWorkspaceResults {
   read: {reference: string; encoding: 'text' | 'base64'; content: string; offset: number;
     bytes: number; totalBytes: number; nextOffset: number | null};
   create: AgentWorkspaceArtifact; register: AgentWorkspaceArtifact; update: AgentWorkspaceArtifact;
-  export: AgentWorkspaceFileReceipt;
+  export: AgentWorkspaceFileReceipt; restore: AgentWorkspaceFileReceipt;
   forget: {forgottenReference: string; canonicalEffectReceiptsPreserved: true};
   cleanup: {removedExpiredCacheReferences: string[]};
 }

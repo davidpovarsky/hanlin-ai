@@ -1,0 +1,98 @@
+{
+  "devices" : [
+    {
+      "architecture" : "arm64",
+      "deviceId" : "3FCAD402-F787-4665-82B9-12DC835D8F8C",
+      "deviceName" : "Hanlin-P0-Schemas-89228dfc-acceptance-share-presentation-89228dfc",
+      "modelName" : "iPhone 18 Pro",
+      "osBuildNumber" : "24A434",
+      "osVersion" : "27.0",
+      "platform" : "iOS Simulator"
+    }
+  ],
+  "testNodes" : [
+    {
+      "children" : [
+        {
+          "children" : [
+            {
+              "children" : [
+                {
+                  "duration" : "0,095s",
+                  "durationInSeconds" : 0.09482812881469727,
+                  "name" : "realBatchPreservesCurrentNativeTextAndFilesWithoutSending()",
+                  "nodeIdentifier" : "HanlinConversationSharedDraftPresentationTests/realBatchPreservesCurrentNativeTextAndFilesWithoutSending()",
+                  "nodeIdentifierURL" : "test://com.apple.xcode/AI_HLY/AI_HLYTests/HanlinConversationSharedDraftPresentationTests/realBatchPreservesCurrentNativeTextAndFilesWithoutSending()",
+                  "nodeType" : "Test Case",
+                  "result" : "Passed"
+                },
+                {
+                  "duration" : "0,11s",
+                  "durationInSeconds" : 0.1082000732421875,
+                  "name" : "replacingSameConversationMountDiscardsCopyAndAllowsExplicitRetry()",
+                  "nodeIdentifier" : "HanlinConversationSharedDraftPresentationTests/replacingSameConversationMountDiscardsCopyAndAllowsExplicitRetry()",
+                  "nodeIdentifierURL" : "test://com.apple.xcode/AI_HLY/AI_HLYTests/HanlinConversationSharedDraftPresentationTests/replacingSameConversationMountDiscardsCopyAndAllowsExplicitRetry()",
+                  "nodeType" : "Test Case",
+                  "result" : "Passed"
+                },
+                {
+                  "duration" : "0,086s",
+                  "durationInSeconds" : 0.08608484268188477,
+                  "name" : "capacityChangeDuringPreparationPreservesLatestDraftAndDiscardsCopy()",
+                  "nodeIdentifier" : "HanlinConversationSharedDraftPresentationTests/capacityChangeDuringPreparationPreservesLatestDraftAndDiscardsCopy()",
+                  "nodeIdentifierURL" : "test://com.apple.xcode/AI_HLY/AI_HLYTests/HanlinConversationSharedDraftPresentationTests/capacityChangeDuringPreparationPreservesLatestDraftAndDiscardsCopy()",
+                  "nodeType" : "Test Case",
+                  "result" : "Passed"
+                },
+                {
+                  "duration" : "0,12s",
+                  "durationInSeconds" : 0.12328004837036133,
+                  "name" : "actualTaskCancellationAfterPreparationDiscardsOnlyItsOwnedCopy()",
+                  "nodeIdentifier" : "HanlinConversationSharedDraftPresentationTests/actualTaskCancellationAfterPreparationDiscardsOnlyItsOwnedCopy()",
+                  "nodeIdentifierURL" : "test://com.apple.xcode/AI_HLY/AI_HLYTests/HanlinConversationSharedDraftPresentationTests/actualTaskCancellationAfterPreparationDiscardsOnlyItsOwnedCopy()",
+                  "nodeType" : "Test Case",
+                  "result" : "Passed"
+                },
+                {
+                  "duration" : "0,035s",
+                  "durationInSeconds" : 0.03519392013549805,
+                  "name" : "unmountedPresentationCannotPrepareOrSendARealBatch()",
+                  "nodeIdentifier" : "HanlinConversationSharedDraftPresentationTests/unmountedPresentationCannotPrepareOrSendARealBatch()",
+                  "nodeIdentifierURL" : "test://com.apple.xcode/AI_HLY/AI_HLYTests/HanlinConversationSharedDraftPresentationTests/unmountedPresentationCannotPrepareOrSendARealBatch()",
+                  "nodeType" : "Test Case",
+                  "result" : "Passed"
+                },
+                {
+                  "duration" : "0,042s",
+                  "durationInSeconds" : 0.042066335678100586,
+                  "name" : "sameIdentifierFromAnotherModelOwnerCannotReceiveSharedContent()",
+                  "nodeIdentifier" : "HanlinConversationSharedDraftPresentationTests/sameIdentifierFromAnotherModelOwnerCannotReceiveSharedContent()",
+                  "nodeIdentifierURL" : "test://com.apple.xcode/AI_HLY/AI_HLYTests/HanlinConversationSharedDraftPresentationTests/sameIdentifierFromAnotherModelOwnerCannotReceiveSharedContent()",
+                  "nodeType" : "Test Case",
+                  "result" : "Passed"
+                }
+              ],
+              "name" : "Original mounted Composer Share batch presentation",
+              "nodeIdentifierURL" : "test://com.apple.xcode/AI_HLY/AI_HLYTests/HanlinConversationSharedDraftPresentationTests",
+              "nodeType" : "Test Suite",
+              "result" : "Passed"
+            }
+          ],
+          "name" : "AI_HLYTests",
+          "nodeIdentifierURL" : "test://com.apple.xcode/AI_HLY/AI_HLYTests",
+          "nodeType" : "Unit test bundle",
+          "result" : "Passed"
+        }
+      ],
+      "name" : "AI_HLY",
+      "nodeType" : "Test Plan",
+      "result" : "Passed"
+    }
+  ],
+  "testPlanConfigurations" : [
+    {
+      "configurationId" : "1",
+      "configurationName" : "Test Scheme Action"
+    }
+  ]
+}

@@ -1,0 +1,5 @@
+[
+  "    root = Stack([MotionParallaxPhotos([{id:\"planet-0\",src:\"https://science.nasa.gov/wp-content/uploads/2024/03/blue-marble-apollo-17-16x9-1.jpg?w=1024\",alt:\"כדור הארץ\"},{id:\"planet-1\",src:\"https://science.nasa.gov/wp-content/uploads/2024/03/mars-full-globe-16x9-1.jpg?w=1024\",alt:\"מאדים\"},{id:\"planet-2\",src:\"https://science.nasa.gov/wp-content/uploads/2024/03/jupiter-marble-pia22946-16x9-1.jpg?w=1024\",alt:\"צדק\"},{id:\"planet-3\",src:\"https://science.nasa.gov/wp-content/uploads/2023/05/saturn-farewell-pia21345-sse-banner-1920x640-1.jpg?w=1024\",alt:\"שבתאי\"}],230,\"layered\")])\n    ",
+  "    root = Stack([MotionProgressRing(0.71,\"כיסוי המים על פני כדור הארץ\")])\n    ",
+  "    $venus = false\n    $earth = false\n    root = Stack([MotionStudyCard(\"venus\",\"מדוע נוגה חם יותר מחמה?\",\"האטמוספירה הצפופה של נוגה יוצרת אפקט חממה חזק.\",$venus),MotionStudyCard(\"earth\",\"מהו כוכב הלכת היחיד שבו ידוע על חיים?\",\"כדור הארץ.\",$earth)])\n    "
+]

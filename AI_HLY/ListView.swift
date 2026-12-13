@@ -2,6 +2,7 @@ import HanlinLocalization
 import HanlinChatUI
 import SwiftUI
 import SwiftData
+import UIKit
 import HanlinHostContracts
 
 struct ListView: View {
@@ -17,7 +18,19 @@ struct ListView: View {
          onOpenMiniApps: @escaping () -> Void = {},
          onOpenVision: @escaping () -> Void = {},
          onOpenLibrary: @escaping () -> Void = {}) {
+        self.init(requestedSelection: requestedSelection, sessionBridge: HanlinActiveComposerSessionBridge(),
+                  onOpenProfile: onOpenProfile, onOpenMiniApps: onOpenMiniApps,
+                  onOpenVision: onOpenVision, onOpenLibrary: onOpenLibrary)
+    }
+
+    init(requestedSelection: Binding<HanlinConversationSelection?> = .constant(nil),
+         sessionBridge: HanlinActiveComposerSessionBridge,
+         onOpenProfile: @escaping () -> Void = {},
+         onOpenMiniApps: @escaping () -> Void = {},
+         onOpenVision: @escaping () -> Void = {},
+         onOpenLibrary: @escaping () -> Void = {}) {
         self._requestedSelection = requestedSelection
+        self._sessionBridge = State(initialValue: sessionBridge)
         self.onOpenProfile = onOpenProfile
         self.onOpenMiniApps = onOpenMiniApps
         self.onOpenVision = onOpenVision
@@ -45,11 +58,15 @@ struct ListView: View {
     @State private var editingColor: Color = .hanlinHLBlue
     @State private var editingTitle: String = "title"
     
-    @State private var navigationPath: [ChatRecords] = []
     @State private var compactWorkspacePath: [HanlinCompactWorkspaceRoute] = []
-    @State private var sessionBridge = HanlinActiveComposerSessionBridge()
+    @State private var sessionBridge: HanlinActiveComposerSessionBridge
+    @State private var navigationEpoch = UUID()
     @State private var measuredContainerWidth: CGFloat = 0
     @State private var selectedChatRecord: ChatRecords? = nil
+    @State private var wideColumnVisibility: NavigationSplitViewVisibility = .automatic
+    @State private var compactColumnVisibility: NavigationSplitViewVisibility = .automatic
+    @State private var preferredCompactColumn: NavigationSplitViewColumn = .detail
+    @State private var hasInitializedWorkspaceRoute = false
     #if DEBUG || HANLIN_TESTING
     private final class FollowLatestActionDiagnostics {
         var conversationID: UUID?
@@ -135,19 +152,139 @@ struct ListView: View {
         )
     }
 
+    // The original path is now shared by both native column presentations. A
+    // resize changes visibility, never the identity or destination of its Chat.
+    private var workspacePath: Binding<[HanlinCompactWorkspaceRoute]> {
+        Binding(get: { compactWorkspacePath }, set: { proposed in
+            setWorkspacePath(proposed)
+        })
+    }
+
+    private var columnVisibility: Binding<NavigationSplitViewVisibility> {
+        // Native compact navigation must be able to reconcile its visibility.
+        // Its updates retain the separate wide sidebar preference.
+        Binding(get: { useCompactWorkspace ? compactColumnVisibility : wideColumnVisibility }, set: { proposed in
+            if useCompactWorkspace {
+                compactColumnVisibility = proposed
+            } else {
+                wideColumnVisibility = proposed
+            }
+        })
+    }
+
+    private func setWorkspacePath(_ proposed: [HanlinCompactWorkspaceRoute]) {
+        if compactWorkspacePath != proposed { compactWorkspacePath = proposed }
+        // These are the existing sidebar projections, not a second router.
+        // They never write back into the path from an onChange callback.
+        let record: ChatRecords?
+        if case .chat(let id) = proposed.last {
+            // The original create/fetch continuation can precede @Query's next
+            // projection. Keep its exact admitted row, never a copied draft.
+            record = visibleLegacyChatRecords.first { $0.id == id }
+                ?? (selectedChatRecord?.id == id && selectedChatRecord?.modelContext === modelContext
+                    && !migratedConversationIDs.contains(id) ? selectedChatRecord : nil)
+        } else { record = nil }
+        if selectedChatRecord !== record { selectedChatRecord = record }
+        let history = proposed.last?.sharedHistoryRoute
+        if sharedHistoryRoute != history { sharedHistoryRoute = history }
+        let selectedID: UUID?
+        if case .chat(let id) = proposed.last { selectedID = id } else { selectedID = nil }
+        if sessionBridge.expectedActiveSessionID != selectedID {
+            sessionBridge.expectedActiveSessionID = selectedID
+        }
+    }
+
+    private func selectWorkspaceConversation(_ record: ChatRecords?) {
+        guard let record, let id = record.id else { setWorkspacePath([]); return }
+        if selectedChatRecord !== record { selectedChatRecord = record }
+        // A source jump in the same Chat must retain its actual library ancestor
+        // and native mount, just as a size change does.
+        setWorkspacePath(compactWorkspacePath.last == .chat(id) ? compactWorkspacePath : [.chat(id)])
+    }
+
+    private func initializeWorkspaceRouteIfNeeded() {
+        guard !hasInitializedWorkspaceRoute, measuredContainerWidth > 0 else { return }
+        hasInitializedWorkspaceRoute = true
+        if compactWorkspacePath.isEmpty, !useCompactWorkspace, let initial = defaultInitialChatRecord {
+            selectWorkspaceConversation(initial)
+        }
+    }
+
+    private func navigate(preservingChat id: UUID? = nil,
+                          validating: @escaping @MainActor () throws -> Void = {},
+                          perform: @escaping @MainActor () throws -> Void) {
+        let visibleID: UUID? = {
+            if case .chat(let active) = compactWorkspacePath.last { return active }
+            return nil
+        }()
+        if let id, id == visibleID {
+            // Updating a source anchor or handing off into the SAME chat does
+            // not unmount Home. The original first-turn input boundary still
+            // owns any resulting Send; do not release its form underneath it.
+            guard sessionBridge.navigationPreparationID == nil else { return }
+            do { try validating(); try perform() }
+            catch { conversationUnavailable = true }
+            return
+        }
+        let epoch = $navigationEpoch, expectedEpoch = navigationEpoch
+        let selected = $selectedChatRecord, expectedSelected = selectedChatRecord.map(ObjectIdentifier.init)
+        let path = $compactWorkspacePath, expectedPath = compactWorkspacePath
+        let history = $sharedHistoryRoute, expectedHistory = sharedHistoryRoute
+        sessionBridge.requestNavigationWithRecovery(
+            expectedSessionID: sessionBridge.activeEndpoint?.sessionID ?? sessionBridge.expectedActiveSessionID,
+            validating: {
+                guard epoch.wrappedValue == expectedEpoch,
+                      selected.wrappedValue.map(ObjectIdentifier.init) == expectedSelected,
+                      path.wrappedValue == expectedPath, history.wrappedValue == expectedHistory else {
+                    throw HanlinComposerInputCommitError.replaced
+                }
+                try validating()
+            }, perform: perform)
+    }
+
+    private func navigateFromSidebar(validating: @escaping @MainActor () throws -> Void = {},
+                                     perform: @escaping @MainActor () throws -> Void) {
+        // A retained control from the removed wide sidebar cannot initiate a
+        // new route in compact. An already admitted request keeps its original
+        // route/input witness and may finish while the same detail resizes.
+        guard !useCompactWorkspace else { return }
+        navigate(validating: validating, perform: perform)
+    }
+
+    private func requireDestination(_ record: ChatRecords) throws {
+        guard let id = record.id, record.modelContext === modelContext,
+              !migratedConversationIDs.contains(id) else { throw HanlinComposerInputCommitError.replaced }
+        let rows = try modelContext.fetch(FetchDescriptor<ChatRecords>(predicate: #Predicate { $0.id == id }))
+        guard rows.count == 1, rows.first === record else { throw HanlinComposerInputCommitError.replaced }
+    }
+
+    private var guardedSelection: Binding<ChatRecords?> {
+        Binding(get: { selectedChatRecord }, set: { record in
+            guard record !== selectedChatRecord else { return }
+            navigateFromSidebar(validating: { if let record { try requireDestination(record) } }) {
+                selectWorkspaceConversation(record)
+            }
+        })
+    }
+
     private func dispatchPendingMiniAppRepair() {
         guard let repair = MiniAppRepairCoordinator.shared.pending(for: receivingWindowID) else { return }
         let id = repair.conversationID
         do {
             let rows = try modelContext.fetch(FetchDescriptor<ChatRecords>(predicate: #Predicate { $0.id == id }))
             guard rows.count == 1, let record = rows.first else { return }
-            guard sessionBridge.beginImportedFirstTurn(submissionID: repair.id,
-                text: repair.text, documentURLs: repair.documents,
-                targetChatID: repair.conversationID, selectedModelIndex: repair.selectedModelIndex)
-            else { return }
-            selectedChatRecord = record
-            sessionBridge.expectedActiveSessionID = id
-            if useCompactWorkspace { compactWorkspacePath = [.chat(id)] }
+            navigate(preservingChat: id, validating: {
+                try requireDestination(record)
+                guard MiniAppRepairCoordinator.shared.pending(for: receivingWindowID)?.id == repair.id else {
+                    throw HanlinComposerInputCommitError.replaced
+                }
+            }) {
+                guard sessionBridge.beginImportedFirstTurn(submissionID: repair.id,
+                    text: repair.text, documentURLs: repair.documents,
+                    targetChatID: repair.conversationID, selectedModelIndex: repair.selectedModelIndex)
+                else { throw HanlinComposerInputCommitError.destinationUnavailable }
+                selectWorkspaceConversation(record)
+            }
         } catch {
             conversationUnavailable = true
         }
@@ -173,68 +310,76 @@ struct ListView: View {
         #endif
     }
 
-    var body: some View {
-        Group {
-            if !useCompactWorkspace {
-                NavigationSplitView {
-                    sidebarContent
-                        .navigationTitle(Text("Hanlin", bundle: HanlinLocalization.bundle))
-                        .safeAreaInset(edge: .bottom, spacing: 0) {
-                            HanlinSidebarActions(onOpenProfile: onOpenProfile,
-                                onOpenLibrary: onOpenLibrary,
-                                onOpenMiniApps: onOpenMiniApps, onOpenVision: onOpenVision,
-                                onOpenGuide: { showSafariGuide = true })
-                        }
-                        .toolbar {
-                            commonToolbar
-                        }
-                } detail: {
-                    if let sharedHistoryRoute {
-                        NavigationStack { sharedHistoryPanel(sharedHistoryRoute) }
-                    } else if let selected = selectedChatRecord,
-                              selected.id.map({ !migratedConversationIDs.contains($0) }) ?? true {
-                        let snippetPair = matchedSnippets[selected.id ?? UUID()]
-                        let messageID = snippetPair?.1
-                        NavigationStack {
-                            ChatViewWrapper(chatRecord: selected, matchedMessageID: messageID)
-                        }
-                        .id(selected.id)
-                        // Resolve the transcript's anchor inside its detail pane.
-                        // A sibling sidebar can never own this control's coordinates.
-                        .hanlinFollowLatestOverlayHost(selectedConversationID: Binding(
-                            get: { useCompactWorkspace ? nil : selectedChatRecord?.id },
-                            set: { _ in }
-                        )) { request in
-                            HanlinFollowLatestButton(isTemporaryRecord: request.isTemporaryRecord) {
-                                traceFollowLatestHostAction(request)
-                                request.perform()
-                            }
-                        }
-                    } else {
-                        ContentUnavailableView(hanlin: "请选择一个对话", systemImage: "bubble.left.and.bubble.right")
-                    }
-                }
-            } else {
-                HanlinCompactChatWorkspace(
-                    chatRecords: visibleLegacyChatRecords,
-                    allModels: allModels,
-                    path: $compactWorkspacePath,
-                    searchText: $searchText,
-                    matchedSnippets: matchedSnippets,
-                    loadHistoryMessages: loadHistoryMessages,
-                    forceRefresh: forceRefresh,
-                    onOpenSafariGuide: { showSafariGuide = true },
-                    onCreateAuthorizedNewChat: { createAuthorizedNewChatRecord(modelID: $0) },
-                    onTogglePin: { record in togglePin(record) },
-                    onEditRecord: { record in beginEditingRecord(record) },
-                    onDeleteRecord: { record in deleteChat(record) },
-                    onRefresh: { handleOnAppear() },
-                    sessionBridge: sessionBridge,
-                    onOpenProfile: onOpenProfile, onOpenMiniApps: onOpenMiniApps,
-                    onOpenVision: onOpenVision, onOpenLibrary: onOpenLibrary
-                )
+    private var retainedWorkspaceDetail: some View {
+        // Keep this detail, its NavigationStack and its one native editor at
+        // the same structural position when the window changes width.
+        HanlinCompactChatWorkspace(
+            chatRecords: visibleLegacyChatRecords,
+            allModels: allModels,
+            path: workspacePath,
+            searchText: $searchText,
+            matchedSnippets: matchedSnippets,
+            loadHistoryMessages: loadHistoryMessages,
+            forceRefresh: forceRefresh,
+            onOpenSafariGuide: { showSafariGuide = true },
+            onCreateAuthorizedNewChat: { createAuthorizedNewChatRecord(modelID: $0) },
+            onTogglePin: { record in togglePin(record) },
+            onEditRecord: { record in beginEditingRecord(record) },
+            onDeleteRecord: { record in deleteChat(record) },
+            onRefresh: { handleOnAppear() },
+            sessionBridge: sessionBridge,
+            onOpenProfile: onOpenProfile, onOpenMiniApps: onOpenMiniApps,
+            onOpenVision: onOpenVision, onOpenLibrary: onOpenLibrary,
+            onCreateAuthorizedNewChatForNavigation: { try createAuthorizedNewChatRecordThrowing(modelID: $0) },
+            compactPresentation: Binding(get: { useCompactWorkspace }, set: { _ in })
+        )
+        .environment(\.hanlinFollowLatestHostedExternally, !useCompactWorkspace)
+        // The nearer environment keeps compact's original local control.
+        // Wide still resolves the original anchor in this detail, not in
+        // its sibling sidebar or a copied geometry cache.
+        .hanlinFollowLatestOverlayHost(selectedConversationID: Binding(
+            get: { useCompactWorkspace ? nil : selectedChatRecord?.id }, set: { _ in }
+        )) { request in
+            HanlinFollowLatestButton(isTemporaryRecord: request.isTemporaryRecord) {
+                traceFollowLatestHostAction(request)
+                request.perform()
             }
         }
+    }
+
+    @ViewBuilder
+    private var workspaceNavigation: some View {
+        // The device idiom is stable across rotation and window resizing.
+        // Phones retain their original direct native stack; iPad keeps this
+        // same split/detail owner at every width instead of remounting Chat.
+        if UIDevice.current.userInterfaceIdiom == .phone {
+            retainedWorkspaceDetail
+        } else {
+            HanlinNativeWorkspaceSplit(columnVisibility: columnVisibility,
+                                       preferredCompactColumn: $preferredCompactColumn,
+                                       compactPresentation: useCompactWorkspace,
+                                       showSidebarTitle: String(localized: "Show Sidebar", bundle: HanlinLocalization.bundle),
+                                       hideSidebarTitle: String(localized: "Hide Sidebar", bundle: HanlinLocalization.bundle)) {
+                NavigationStack {
+                    if !useCompactWorkspace {
+                        sidebarContent
+                            .navigationTitle(Text("Hanlin", bundle: HanlinLocalization.bundle))
+                            .safeAreaInset(edge: .bottom, spacing: 0) {
+                                HanlinSidebarActions(onOpenSettings: { navigateFromSidebar(perform: onOpenProfile) },
+                                    onOpenVision: { navigateFromSidebar(perform: onOpenVision) })
+                            }
+                            .toolbar { commonToolbar }
+                    }
+                }
+            } detail: {
+                retainedWorkspaceDetail
+            }
+        }
+    }
+
+    var body: some View {
+        workspaceNavigation
+        .toolbar(removing: useCompactWorkspace ? .sidebarToggle : nil)
         .onReceive(NotificationCenter.default.publisher(for: HanlinConversationMutation.didChange)) { notification in
             guard let change = HanlinConversationMutation.change(from: notification, in: modelContext.container) else { return }
             if case .deleted = change.kind {
@@ -258,9 +403,15 @@ struct ListView: View {
             guard let id = MiniAppRepairCoordinator.shared.destination(for: receivingWindowID),
                   let rows = try? modelContext.fetch(FetchDescriptor<ChatRecords>(predicate: #Predicate { $0.id == id })),
                   rows.count == 1, let record = rows.first else { return }
-            selectedChatRecord = record
-            sessionBridge.expectedActiveSessionID = id
-            if useCompactWorkspace { compactWorkspacePath = [.chat(id)] }
+            navigate(preservingChat: id, validating: {
+                try requireDestination(record)
+                guard MiniAppRepairCoordinator.shared.destination(for: receivingWindowID) == id else {
+                    throw HanlinComposerInputCommitError.replaced
+                }
+            }) {
+                selectWorkspaceConversation(record)
+                dispatchPendingMiniAppRepair()
+            }
         }
         .task(id: MiniAppRepairCoordinator.shared.pending(for: receivingWindowID)?.id) {
             dispatchPendingMiniAppRepair()
@@ -283,18 +434,25 @@ struct ListView: View {
                     requestedSelection = nil
                     return
                 }
-                savedSourceDestination = request.source
-                if let source = request.source {
-                    matchedSnippets[id] = (AttributedString(source.quote), source.messageID)
-                } else if let messageID = request.messageID {
-                    matchedSnippets[id] = (AttributedString(""), messageID)
-                } else {
-                    matchedSnippets.removeValue(forKey: id)
+                let requested = $requestedSelection
+                navigate(preservingChat: id, validating: {
+                    try requireDestination(record)
+                    guard requested.wrappedValue?.id == request.id,
+                          splitCoordinator.acceptedOrigin(forReceivingWindowID: receivingWindowID) == nil else {
+                        throw HanlinComposerInputCommitError.replaced
+                    }
+                }) {
+                    savedSourceDestination = request.source
+                    if let source = request.source {
+                        matchedSnippets[id] = (AttributedString(source.quote), source.messageID)
+                    } else if let messageID = request.messageID {
+                        matchedSnippets[id] = (AttributedString(""), messageID)
+                    } else {
+                        matchedSnippets.removeValue(forKey: id)
+                    }
+                    selectWorkspaceConversation(record)
+                    requestedSelection = nil
                 }
-                selectedChatRecord = record
-                sessionBridge.expectedActiveSessionID = id
-                if useCompactWorkspace { compactWorkspacePath = [.chat(id)] }
-                requestedSelection = nil
             } catch {
                 conversationUnavailable = true
                 requestedSelection = nil
@@ -310,38 +468,65 @@ struct ListView: View {
             guard let rows = try? modelContext.fetch(FetchDescriptor<ChatRecords>(predicate: #Predicate { $0.id == id })),
                   rows.count == 1, let original = rows.first,
                   splitCoordinator.acceptedOrigin(forReceivingWindowID: receivingWindowID)?.id == request.id else { return }
-            selectedChatRecord = original
-            sessionBridge.expectedActiveSessionID = id
-            if useCompactWorkspace { compactWorkspacePath = [.chat(id)] }
+            navigate(preservingChat: id, validating: {
+                try requireDestination(original)
+                guard splitCoordinator.acceptedOrigin(forReceivingWindowID: receivingWindowID)?.id == request.id else {
+                    throw HanlinComposerInputCommitError.replaced
+                }
+            }) {
+                selectWorkspaceConversation(original)
+            }
             // ChatViewWrapper acknowledges only after this exact existing chat mounts.
         }
         .environment(\.hanlinComposerSessionBridge, sessionBridge)
+        .confirmationDialog(
+            String(localized: "home_navigation_exit_failed_title", table: "AgentHomeLive", bundle: HanlinLocalization.bundle),
+            isPresented: Binding(
+                get: { sessionBridge.showsNavigationFailure && !showValidationAlert && !showSettingSheet },
+                set: { sessionBridge.showsNavigationFailure = $0 }
+            ), titleVisibility: .visible,
+            presenting: sessionBridge.navigationFailure
+        ) { failure in
+            Button(String(localized: "home_navigation_retry", table: "AgentHomeLive", bundle: HanlinLocalization.bundle)) {
+                sessionBridge.retryNavigationFailure(id: failure.id, choice: .save)
+            }
+            Button(String(localized: "home_navigation_discard_and_leave", table: "AgentHomeLive", bundle: HanlinLocalization.bundle),
+                   role: .destructive) {
+                sessionBridge.retryNavigationFailure(id: failure.id, choice: .discard)
+            }
+            Button(String(localized: "home_navigation_stay", table: "AgentHomeLive", bundle: HanlinLocalization.bundle), role: .cancel) {
+                sessionBridge.dismissNavigationFailure()
+            }
+        } message: { failure in
+            Text(verbatim: failure.message + "\n\n" + String(localized: "home_navigation_discard_message",
+                table: "AgentHomeLive", bundle: HanlinLocalization.bundle))
+        }
+        .onDisappear {
+            navigationEpoch = UUID()
+            sessionBridge.cancelNavigationPreparation()
+        }
         .environment(\.chatSourceDestination, savedSourceDestination)
         .environment(\.chatOpenSavedSource, { record, destination in
-            savedSourceDestination = destination
-            matchedSnippets[destination.chatRecordID] = (AttributedString(destination.quote), destination.messageID)
-            selectedChatRecord = record
-            if useCompactWorkspace { compactWorkspacePath = [.chat(destination.chatRecordID)] }
+            navigate(preservingChat: destination.chatRecordID, validating: { try requireDestination(record) }) {
+                savedSourceDestination = destination
+                matchedSnippets[destination.chatRecordID] = (AttributedString(destination.quote), destination.messageID)
+                selectWorkspaceConversation(record)
+            }
         })
+        .onChange(of: useCompactWorkspace) { _, compact in
+            // The native sidebar is removed in compact layout. Select the
+            // retained detail once at this layout boundary; native navigation
+            // still owns subsequent writes to its preferred-column binding.
+            if compact, preferredCompactColumn != .detail {
+                preferredCompactColumn = .detail
+            }
+        }
         .onGeometryChange(for: CGFloat.self) { proxy in
             proxy.size.width
         } action: { newWidth in
-            if abs(measuredContainerWidth - newWidth) > 1 {
-                let wasCompact = useCompactWorkspace
-                let nextEffective = HanlinCompactChatWorkspace.effectiveContainerWidth(measuredWidth: newWidth)
-                let willBeCompact = HanlinCompactChatWorkspace.shouldUseCompactWorkspace(
-                    isPhoneIdiom: UIDevice.current.userInterfaceIdiom == .phone,
-                    horizontalSizeClass: horizontalSizeClass,
-                    availableWidth: nextEffective
-                )
-                if wasCompact != willBeCompact {
-                    sessionBridge.beginLayoutModeTransition()
-                    DispatchQueue.main.asyncAfter(deadline: .now() + 0.5) {
-                        sessionBridge.endLayoutModeTransition()
-                    }
-                }
-                measuredContainerWidth = newWidth
-            }
+            guard newWidth.isFinite, newWidth > 0 else { return }
+            if abs(measuredContainerWidth - newWidth) > 1 { measuredContainerWidth = newWidth }
+            initializeWorkspaceRouteIfNeeded()
         }
         .onChange(of: migratedConversationIDs) { _, migratedIDs in
             if let id = selectedChatRecord?.id, migratedIDs.contains(id) {
@@ -370,52 +555,10 @@ struct ListView: View {
             persistSharedHistoryNavigation(route)
         }
         .onChange(of: compactWorkspacePath) { _, path in
-            guard useCompactWorkspace else { return }
-            let route = path.last?.sharedHistoryRoute
-            if route != nil { selectedChatRecord = nil }
-            sharedHistoryRoute = route
-            persistSharedHistoryNavigation(route)
-        }
-        .onChange(of: selectedChatRecord) { _, newSelected in
-            if newSelected != nil { sharedHistoryRoute = nil }
-            if !useCompactWorkspace {
-                sessionBridge.expectedActiveSessionID = newSelected?.id
-            }
-        }
-        .onChange(of: useCompactWorkspace) { _, isCompact in
-            sessionBridge.beginLayoutModeTransition()
-            if isCompact {
-                if let sharedHistoryRoute {
-                    compactWorkspacePath = HanlinCompactWorkspaceRoute.path(for: sharedHistoryRoute)
-                } else if compactWorkspacePath.isEmpty, let selectedID = selectedChatRecord?.id {
-                    compactWorkspacePath = [.chat(selectedID)]
-                }
-                if case .chat(let activeID) = compactWorkspacePath.last {
-                    sessionBridge.expectedActiveSessionID = activeID
-                } else {
-                    sessionBridge.expectedActiveSessionID = nil
-                }
-            } else {
-                switch compactWorkspacePath.last {
-                case .appHistory(let appID)?:
-                    selectedChatRecord = nil
-                    sharedHistoryRoute = .appHistory(appID)
-                case .sharedConversation(let id, let appID)?:
-                    selectedChatRecord = nil
-                    sharedHistoryRoute = .conversation(id, originApp: appID)
-                case .chat(let activeID)?:
-                    sharedHistoryRoute = nil
-                    selectedChatRecord = visibleLegacyChatRecords.first(where: { $0.id == activeID })
-                default:
-                    if sharedHistoryRoute == nil, selectedChatRecord == nil {
-                        selectedChatRecord = defaultInitialChatRecord
-                    }
-                }
-                sessionBridge.expectedActiveSessionID = sharedHistoryRoute == nil ? selectedChatRecord?.id : nil
-            }
-            DispatchQueue.main.asyncAfter(deadline: .now() + 0.5) {
-                sessionBridge.endLayoutModeTransition()
-            }
+            // Direct original removals (deleted/migrated rows) also update the
+            // sidebar projection. Equal paths never cause a write-back loop.
+            guard path == compactWorkspacePath else { return }
+            setWorkspacePath(path)
         }
         .onChange(of: searchText) {
             searchTask?.cancel()
@@ -432,10 +575,7 @@ struct ListView: View {
             handleOnAppear()
             searchText = ""
             restoreSharedHistoryNavigation()
-            if !useCompactWorkspace && selectedChatRecord == nil && sharedHistoryRoute == nil {
-                selectedChatRecord = defaultInitialChatRecord
-                sessionBridge.expectedActiveSessionID = selectedChatRecord?.id
-            }
+            initializeWorkspaceRouteIfNeeded()
         }
         .sheet(isPresented: $showIconSheet) {
             IconAndColorPicker(
@@ -459,9 +599,10 @@ struct ListView: View {
         }
         .alert(Text("无法新建对话", bundle: HanlinLocalization.bundle), isPresented: $showValidationAlert) {
             Button(hanlin: "前往设置") {
+                sessionBridge.dismissNavigationFailure()
                 showSettingSheet = true
             }
-            Button(hanlin: "取消", role: .cancel) { }
+            Button(hanlin: "取消", role: .cancel) { sessionBridge.dismissNavigationFailure() }
         } message: {
             Text(validationAlertMessage)
         }
@@ -527,52 +668,21 @@ struct ListView: View {
             clearSharedHistoryNavigation()
             return
         }
-        selectedChatRecord = nil
-        sharedHistoryRoute = route
-        sessionBridge.expectedActiveSessionID = nil
-        if useCompactWorkspace { compactWorkspacePath = HanlinCompactWorkspaceRoute.path(for: route) }
+        setWorkspacePath(HanlinCompactWorkspaceRoute.path(for: route))
     }
 
     private func clearSharedHistoryNavigation() {
-        sharedHistoryRoute = nil
         savedSharedHistoryRoute = ""
         if compactWorkspacePath.contains(where: { $0.sharedHistoryRoute != nil }) {
-            compactWorkspacePath = []
-        }
-    }
-
-    @ViewBuilder
-    private func sharedHistoryPanel(_ route: HanlinSharedHistoryRoute) -> some View {
-        if let sharedHistory {
-            switch route {
-            case .appHistory(let appID):
-                HanlinAppHistoryView(coordinator: sharedHistory, appID: appID) { summary in
-                    openSharedConversation(summary)
-                }
-            case .conversation(let id, let appID):
-                HanlinSharedHistoryConversationView(coordinator: sharedHistory,
-                    conversationID: id, originApp: appID)
-                    .id(id)
-                    .toolbar {
-                        ToolbarItem(placement: .topBarLeading) {
-                            Button {
-                                sharedHistoryRoute = .appHistory(appID)
-                            } label: {
-                                Label(HanlinSharedHistoryText.value("back_to_history", "Back to app history"),
-                                      systemImage: "chevron.backward")
-                            }
-                            .accessibilityIdentifier("hanlin-shared-back-to-history")
-                        }
-                    }
-            }
-        } else {
-            HanlinSharedHistoryUnavailable()
+            setWorkspacePath([])
         }
     }
 
     private func openSharedConversation(_ summary: HanlinSharedConversationSummary) {
-        selectedChatRecord = nil
-        sharedHistoryRoute = .conversation(summary.conversationID, originApp: summary.origin.app)
+        navigateFromSidebar {
+            setWorkspacePath(HanlinCompactWorkspaceRoute.path(for:
+                .conversation(summary.conversationID, originApp: summary.origin.app)))
+        }
     }
 
     // MARK: - Main Content
@@ -580,12 +690,13 @@ struct ListView: View {
     
     @ViewBuilder
     private var sidebarContent: some View {
-        List(selection: $selectedChatRecord) {
+        List(selection: guardedSelection) {
             if let sharedHistory {
                 HanlinSharedApplicationShortcuts(coordinator: sharedHistory,
                     selectedAppID: sharedHistoryRoute?.appID) { appID in
-                        selectedChatRecord = nil
-                        sharedHistoryRoute = .appHistory(appID)
+                        navigateFromSidebar {
+                            setWorkspacePath([.appHistory(appID)])
+                        }
                     }
                 HanlinSharedHistoryRecentSection(coordinator: sharedHistory,
                     excludingIDs: Set(visibleLegacyChatRecords.compactMap(\.id)), search: searchText) { summary in
@@ -596,10 +707,13 @@ struct ListView: View {
             chatRecordsSection
         }
         .listStyle(.sidebar)
+        .contentMargins(.horizontal, 0, for: .scrollContent)
+        .listSectionMargins(.horizontal, HanlinConversationSidebarLayout.horizontalMargin)
         .scrollContentBackground(.hidden)
         .background {
             Color.hanlinHLSidebarBackground.ignoresSafeArea(.container)
         }
+        .accessibilityIdentifier("hanlin-sidebar-conversation-library")
         .searchable(text: $searchText, prompt: Text("搜索聊天与消息内容", bundle: HanlinLocalization.bundle))
         .onChange(of: searchText) {
             searchTask?.cancel()
@@ -623,6 +737,8 @@ struct ListView: View {
             chatRecordsSection
         }
         .listStyle(.sidebar)
+        .contentMargins(.horizontal, 0, for: .scrollContent)
+        .listSectionMargins(.horizontal, HanlinConversationSidebarLayout.horizontalMargin)
         .scrollContentBackground(.hidden)
         .background {
             Color.hanlinHLSidebarBackground.ignoresSafeArea(.container)
@@ -645,15 +761,8 @@ struct ListView: View {
                 }
             }
         }
-        .onChange(of: navigationPath) { oldPath, newPath in
-            let isHidden = !newPath.isEmpty
-            NotificationCenter.default.post(name: .hideTabBar, object: isHidden)
-        }
         .refreshable {
             handleOnAppear()
-        }
-        .navigationDestination(for: ChatRecords.self) { chat in
-            ChatViewWrapper(chatRecord: chat)
         }
     }
     
@@ -664,8 +773,10 @@ struct ListView: View {
         let snippet = snippetPair?.0
 
         Button {
-            sharedHistoryRoute = nil
-            selectedChatRecord = record
+            guard record !== selectedChatRecord || sharedHistoryRoute != nil else { return }
+            navigateFromSidebar(validating: { try requireDestination(record) }) {
+                selectWorkspaceConversation(record)
+            }
         } label: {
             ChatRowView(
                 record: record,
@@ -700,7 +811,7 @@ struct ListView: View {
             }
         }
         .buttonStyle(.plain)
-        .listRowInsets(EdgeInsets(top: 2, leading: 12, bottom: 2, trailing: 12))
+        .listRowInsets(HanlinConversationSidebarLayout.rowInsets)
         .listRowBackground(Color.clear)
         .listRowSeparator(.hidden)
         .swipeActions(edge: .trailing, allowsFullSwipe: true) {
@@ -822,7 +933,7 @@ struct ListView: View {
     /// 找到第一条包含 searchText 的消息，并返回 (带前后文高亮的片段, 消息ID)
     private func findMatchSnippet(messages: [ChatMessages], searchText: String) -> (AttributedString, UUID)? {
         for msg in messages.reversed() {
-            guard let msgText = msg.text, !msgText.isEmpty else { continue }
+            guard let msgText = HanlinConversationHistory.searchText(for: msg), !msgText.isEmpty else { continue }
             if let snippetString = Self.messageSearchSnippet(in: msgText, searchText: searchText) {
                 
                 var attributed = AttributedString(snippetString)
@@ -868,27 +979,348 @@ struct ListView: View {
 
     @discardableResult
     private func createAuthorizedNewChatRecord(modelID: UUID? = nil) -> ChatRecords? {
+        try? createAuthorizedNewChatRecordThrowing(modelID: modelID)
+    }
+
+    private func createAuthorizedNewChatRecordThrowing(modelID: UUID? = nil) throws -> ChatRecords {
         do {
             return try HanlinConversationCreation.create(in: modelContext, modelID: modelID)
         } catch HanlinApplicationError.noChatModelReady {
             validationAlertMessage = String(localized: "No chat model is ready. Enable a provider or make an on-device model available in Settings.", bundle: HanlinLocalization.bundle)
             validationSettingType = .apiKeys
             showValidationAlert = true
-            return nil
+            throw HanlinApplicationError.noChatModelReady
         } catch {
             print("Error saving new chat: \(error.localizedDescription)")
-            return nil
+            throw error
         }
     }
 
     private func addNewChat() {
-        guard let newChat = createAuthorizedNewChatRecord() else { return }
-        DispatchQueue.main.async {
-            if !useCompactWorkspace {
-                selectedChatRecord = newChat
-            } else if let id = newChat.id {
-                compactWorkspacePath.append(.chat(id))
+        navigateFromSidebar {
+            let newChat = try createAuthorizedNewChatRecordThrowing()
+            selectWorkspaceConversation(newChat)
+        }
+    }
+}
+
+
+/// UIKit owns the two columns; the existing SwiftUI workspace owns its one
+/// navigation stack and persistent composer. A SwiftUI NavigationSplitView
+/// adopts the nested stack and pushes the entire workspace root offscreen.
+@MainActor
+private struct HanlinNativeWorkspaceSplit<Sidebar: View, Detail: View>: UIViewControllerRepresentable {
+    let columnVisibility: Binding<NavigationSplitViewVisibility>
+    let preferredCompactColumn: Binding<NavigationSplitViewColumn>
+    let compactPresentation: Bool
+    let showSidebarTitle: String
+    let hideSidebarTitle: String
+    let sidebar: Sidebar
+    let detail: Detail
+
+    init(columnVisibility: Binding<NavigationSplitViewVisibility>,
+         preferredCompactColumn: Binding<NavigationSplitViewColumn>,
+         compactPresentation: Bool,
+         showSidebarTitle: String,
+         hideSidebarTitle: String,
+         @ViewBuilder sidebar: () -> Sidebar,
+         @ViewBuilder detail: () -> Detail) {
+        self.columnVisibility = columnVisibility
+        self.preferredCompactColumn = preferredCompactColumn
+        self.compactPresentation = compactPresentation
+        self.showSidebarTitle = showSidebarTitle
+        self.hideSidebarTitle = hideSidebarTitle
+        self.sidebar = sidebar()
+        self.detail = detail()
+    }
+
+    struct HostedContent<Content: View>: View {
+        let content: Content
+        let environment: EnvironmentValues
+
+        var body: some View {
+            content.environment(\.self, environment)
+        }
+    }
+
+    @MainActor
+    final class WholeWorkspaceHost<Content: View>: UIHostingController<Content> {
+        var didLayout: (() -> Void)?
+
+        override func viewDidLayoutSubviews() {
+            super.viewDidLayoutSubviews()
+            didLayout?()
+        }
+    }
+
+    @MainActor
+    final class WorkspaceSlot: UIViewController {
+        var mountWorkspace: ((WorkspaceSlot) -> Void)?
+
+        init() { super.init(nibName: nil, bundle: nil) }
+        required init?(coder: NSCoder) { return nil }
+
+        override func viewDidLoad() {
+            super.viewDidLoad()
+            view.backgroundColor = .clear
+        }
+
+        override func viewWillAppear(_ animated: Bool) {
+            super.viewWillAppear(animated)
+            mountWorkspace?(self)
+        }
+    }
+
+    @MainActor
+    final class Coordinator: NSObject, UISplitViewControllerDelegate {
+        var parent: HanlinNativeWorkspaceSplit
+        var sidebarHost: UIHostingController<HostedContent<Sidebar>>?
+        var detailHost: WholeWorkspaceHost<HostedContent<Detail>>?
+        var secondarySlot: WorkspaceSlot?
+        var compactSlot: WorkspaceSlot?
+        private var hostConstraints: [NSLayoutConstraint] = []
+        weak var split: UISplitViewController?
+        private var appliedVisibility: NavigationSplitViewVisibility?
+        private var appliedCompactPresentation: Bool?
+        private var applyingPresentation = false
+        private var reconcilingChrome = false
+        private var sidebarGroup: UIBarButtonItemGroup?
+        private weak var sidebarNavigationItem: UINavigationItem?
+
+        init(_ parent: HanlinNativeWorkspaceSplit) {
+            self.parent = parent
+        }
+
+        /// UIKit adds an empty navigation wrapper around the secondary slot.
+        /// Hide only that exact wrapper; the workspace's original navigation
+        /// controller, Back item and navigation bar remain untouched.
+        func reconcileNativeChrome() {
+            guard !reconcilingChrome, let host = detailHost, let split else { return }
+            reconcilingChrome = true
+            defer { reconcilingChrome = false }
+            let canShowSidebar = !parent.compactPresentation && !split.isCollapsed &&
+                host.parent === secondarySlot
+            if !canShowSidebar { removeSidebarItem() }
+            let navigations = host.children.flatMap { child -> [UINavigationController] in
+                if let navigation = child as? UINavigationController { return [navigation] }
+                guard let foreground = child as? any HanlinSidebarForegroundNavigationOwner else { return [] }
+                foreground.sidebarForegroundDidLayout = { [weak self] in
+                    self?.reconcileNativeChrome()
+                }
+                return foreground.sidebarForegroundNavigationControllers
+            }
+            guard navigations.count == 1, let navigation = navigations.first else {
+                removeSidebarItem()
+                return
+            }
+            if let secondarySlot,
+               let outer = secondarySlot.parent as? UINavigationController,
+               outer !== navigation, outer.parent === split,
+               outer.viewControllers.count == 1, outer.viewControllers.first === secondarySlot,
+               !outer.isNavigationBarHidden {
+                outer.setNavigationBarHidden(true, animated: false)
+            }
+            guard canShowSidebar else { return }
+            guard let item = navigation.topViewController?.navigationItem else { return }
+            if sidebarGroup == nil {
+                // A column-style split uses the public column actions. Its
+                // classic displayModeButtonItem does not control these columns.
+                let action = UIAction(title: "", image: UIImage(systemName: "sidebar.left")) { [weak self, weak split] _ in
+                    guard let self, let split, self.split === split,
+                          split.viewIfLoaded?.window != nil, !split.isCollapsed,
+                          !self.parent.compactPresentation,
+                          self.detailHost?.parent === self.secondarySlot else { return }
+                    if split.isShowing(.primary) { split.hide(.primary) }
+                    else { split.show(.primary) }
+                }
+                let button = UIBarButtonItem(primaryAction: action)
+                button.accessibilityIdentifier = "ToggleSidebar"
+                sidebarGroup = UIBarButtonItemGroup(barButtonItems: [button], representativeItem: nil)
+            }
+            guard let sidebarGroup else { return }
+            sidebarGroup.barButtonItems.first?.accessibilityLabel =
+                split.isShowing(.primary) ? parent.hideSidebarTitle : parent.showSidebarTitle
+            if sidebarNavigationItem !== item {
+                removeSidebarItem()
+                sidebarNavigationItem = item
+            }
+            if !item.leadingItemGroups.contains(where: { $0 === sidebarGroup }) {
+                item.leadingItemGroups = [sidebarGroup] + item.leadingItemGroups
             }
         }
+
+        func removeSidebarItem() {
+            if let sidebarGroup, let sidebarNavigationItem {
+                sidebarNavigationItem.leadingItemGroups =
+                    sidebarNavigationItem.leadingItemGroups.filter { $0 !== sidebarGroup }
+            }
+            sidebarNavigationItem = nil
+        }
+
+        /// Both native slots are stable and distinct. Only this one complete
+        /// hosting controller moves; UIKit never extracts its navigation stack
+        /// into the primary column or creates another composer.
+        func mountWholeWorkspace(in slot: WorkspaceSlot) {
+            guard let host = detailHost, host.parent !== slot else { return }
+            if host.parent != nil {
+                host.willMove(toParent: nil)
+                NSLayoutConstraint.deactivate(hostConstraints)
+                host.view.removeFromSuperview()
+                host.removeFromParent()
+            }
+            slot.addChild(host)
+            host.view.translatesAutoresizingMaskIntoConstraints = false
+            slot.view.addSubview(host.view)
+            hostConstraints = [
+                host.view.leadingAnchor.constraint(equalTo: slot.view.leadingAnchor),
+                host.view.trailingAnchor.constraint(equalTo: slot.view.trailingAnchor),
+                host.view.topAnchor.constraint(equalTo: slot.view.topAnchor),
+                host.view.bottomAnchor.constraint(equalTo: slot.view.bottomAnchor)
+            ]
+            NSLayoutConstraint.activate(hostConstraints)
+            host.didMove(toParent: slot)
+            reconcileNativeChrome()
+        }
+
+        private var requestedVisibility: NavigationSplitViewVisibility {
+            parent.compactPresentation ? .detailOnly : parent.columnVisibility.wrappedValue
+        }
+
+        private func displayMode(for visibility: NavigationSplitViewVisibility) -> UISplitViewController.DisplayMode {
+            if visibility == .detailOnly { return .secondaryOnly }
+            if visibility == .all || visibility == .doubleColumn { return .oneBesideSecondary }
+            return .automatic
+        }
+
+        func updatePresentation(_ split: UISplitViewController) {
+            applyingPresentation = true
+            defer { applyingPresentation = false }
+
+            let visibility = requestedVisibility
+            if appliedVisibility != visibility || appliedCompactPresentation != parent.compactPresentation {
+                appliedVisibility = visibility
+                appliedCompactPresentation = parent.compactPresentation
+                split.presentsWithGesture = !parent.compactPresentation
+                split.displayModeButtonVisibility = parent.compactPresentation ? .never : .automatic
+                split.preferredDisplayMode = displayMode(for: visibility)
+            }
+
+            // The explicit compact slot contains this same original detail.
+            // Do not ask UIKit to transfer its inner stack to another column.
+            reconcileNativeChrome()
+        }
+
+        private func recordNativePresentation(_ controller: UISplitViewController) {
+            guard !applyingPresentation else { return }
+            let compact = parent.compactPresentation
+            // Delegate callbacks can arrive during a SwiftUI update. Reconcile
+            // the actual native presentation after that update, without writing
+            // the conversation path or remounting either column.
+            Task { @MainActor [weak self, weak controller] in
+                guard let self, let controller, self.split === controller,
+                      controller.viewIfLoaded?.window != nil,
+                      self.parent.compactPresentation == compact else { return }
+                if controller.isCollapsed {
+                    // With an explicit compact controller UIKit reports only
+                    // .compact as showing, even though it hosts our detail.
+                    let showsDetail = controller.isShowing(.compact) || controller.isShowing(.secondary)
+                    let column: NavigationSplitViewColumn = showsDetail ? .detail : .sidebar
+                    if self.parent.preferredCompactColumn.wrappedValue != column {
+                        self.parent.preferredCompactColumn.wrappedValue = column
+                    }
+                } else {
+                    let visibility: NavigationSplitViewVisibility = controller.isShowing(.primary) ? .all : .detailOnly
+                    if self.parent.columnVisibility.wrappedValue != visibility {
+                        self.parent.columnVisibility.wrappedValue = visibility
+                    }
+                }
+                self.reconcileNativeChrome()
+            }
+        }
+
+        func splitViewController(_ svc: UISplitViewController,
+                                 topColumnForCollapsingToProposedTopColumn proposedTopColumn: UISplitViewController.Column)
+            -> UISplitViewController.Column {
+            parent.preferredCompactColumn.wrappedValue == .sidebar ? .primary : .secondary
+        }
+
+        func splitViewController(_ svc: UISplitViewController,
+                                 displayModeForExpandingToProposedDisplayMode proposedDisplayMode: UISplitViewController.DisplayMode)
+            -> UISplitViewController.DisplayMode {
+            let requested = displayMode(for: requestedVisibility)
+            return requested == .automatic ? proposedDisplayMode : requested
+        }
+
+        func splitViewControllerDidCollapse(_ svc: UISplitViewController) {
+            recordNativePresentation(svc)
+        }
+
+        func splitViewControllerDidExpand(_ svc: UISplitViewController) {
+            recordNativePresentation(svc)
+        }
+
+        func splitViewController(_ svc: UISplitViewController, didShow column: UISplitViewController.Column) {
+            recordNativePresentation(svc)
+        }
+
+        func splitViewController(_ svc: UISplitViewController, didHide column: UISplitViewController.Column) {
+            recordNativePresentation(svc)
+        }
+    }
+
+    func makeCoordinator() -> Coordinator { Coordinator(self) }
+
+    func makeUIViewController(context: Context) -> UISplitViewController {
+        let controller = UISplitViewController(style: .doubleColumn)
+        let sidebarHost = UIHostingController(rootView: HostedContent(content: sidebar, environment: context.environment))
+        let detailHost = WholeWorkspaceHost(rootView: HostedContent(content: detail, environment: context.environment))
+        let secondarySlot = WorkspaceSlot()
+        let compactSlot = WorkspaceSlot()
+        let coordinator = context.coordinator
+        coordinator.sidebarHost = sidebarHost
+        coordinator.detailHost = detailHost
+        coordinator.secondarySlot = secondarySlot
+        coordinator.compactSlot = compactSlot
+        coordinator.split = controller
+        detailHost.didLayout = { [weak coordinator] in
+            coordinator?.reconcileNativeChrome()
+        }
+        secondarySlot.mountWorkspace = { [weak coordinator] slot in
+            coordinator?.mountWholeWorkspace(in: slot)
+        }
+        compactSlot.mountWorkspace = { [weak coordinator] slot in
+            coordinator?.mountWholeWorkspace(in: slot)
+        }
+        coordinator.mountWholeWorkspace(in: secondarySlot)
+        controller.delegate = coordinator
+        controller.setViewController(sidebarHost, for: .primary)
+        controller.setViewController(secondarySlot, for: .secondary)
+        controller.setViewController(compactSlot, for: .compact)
+        coordinator.updatePresentation(controller)
+        return controller
+    }
+
+    func updateUIViewController(_ controller: UISplitViewController, context: Context) {
+        context.coordinator.parent = self
+        // Keep both hosting controllers and the entire detail subtree alive.
+        // The original model context, window authority, preferences and
+        // animation transaction travel together across this UIKit boundary.
+        withTransaction(context.transaction) {
+            context.coordinator.sidebarHost?.rootView = HostedContent(content: sidebar, environment: context.environment)
+            context.coordinator.detailHost?.rootView = HostedContent(content: detail, environment: context.environment)
+        }
+        context.coordinator.updatePresentation(controller)
+    }
+
+    static func dismantleUIViewController(_ controller: UISplitViewController, coordinator: Coordinator) {
+        controller.delegate = nil
+        coordinator.detailHost?.didLayout = nil
+        for child in coordinator.detailHost?.children ?? [] {
+            (child as? any HanlinSidebarForegroundNavigationOwner)?.sidebarForegroundDidLayout = nil
+        }
+        coordinator.removeSidebarItem()
+        coordinator.secondarySlot?.mountWorkspace = nil
+        coordinator.compactSlot?.mountWorkspace = nil
+        coordinator.split = nil
     }
 }

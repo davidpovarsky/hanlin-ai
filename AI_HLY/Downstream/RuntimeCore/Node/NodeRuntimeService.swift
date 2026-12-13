@@ -684,13 +684,51 @@ actor NodeRuntimeService {
     /// unsaved editor buffer. Uses the same SDK resolution as validate/build.
     func inspectMiniAppSource(project: URL, engine: String, file: String, source: String,
                               position: Int, version: Int, completionName: String? = nil,
-                              runtimeKind: RuntimeKind? = nil) async throws -> RuntimeJSONValue {
+                              runtimeKind: RuntimeKind? = nil,
+                              visualEdit: RuntimeJSONValue? = nil,
+                              includeComponentOutline: Bool = false,
+                              includeVisualBindings: Bool = false,
+                              visualBindingEdit: RuntimeJSONValue? = nil,
+                              includeVisualPropertyInsertion: Bool = false,
+                              visualPropertyInsertionEdit: RuntimeJSONValue? = nil,
+                              includeVisualComposition: Bool = false,
+                              compositionComponentID: String? = nil,
+                              visualCompositionEdit: RuntimeJSONValue? = nil,
+                              includeVisualStructure: Bool = false,
+                              visualStructureEdit: RuntimeJSONValue? = nil,
+                              includeVisualStructuredValues: Bool = false,
+                              visualStructuredValuesEdit: RuntimeJSONValue? = nil) async throws -> RuntimeJSONValue {
         let workspace = try fileLayout.validatedWorkspace(project)
         var body: [String: Any] = ["operation": "editor", "engine": engine, "projectRoot": workspace.path,
                                   "file": file, "source": source, "position": position, "version": version,
                                   "appleDeclarations": try HanlinAppleCapabilityCatalog.typeScriptDeclarations()]
         if let completionName { body["completionName"] = completionName }
         if let runtimeKind { body["runtimeKind"] = runtimeKind.rawValue }
+        if includeComponentOutline { body["includeComponentOutline"] = true }
+        if includeVisualBindings { body["includeVisualBindings"] = true }
+        if includeVisualPropertyInsertion { body["includeVisualPropertyInsertion"] = true }
+        if includeVisualComposition { body["includeVisualComposition"] = true }
+        if includeVisualStructure { body["includeVisualStructure"] = true }
+        if includeVisualStructuredValues { body["includeVisualStructuredValues"] = true }
+        if let visualStructuredValuesEdit {
+            body["visualStructuredValuesEdit"] = try JSONSerialization.jsonObject(with: JSONEncoder().encode(visualStructuredValuesEdit))
+        }
+        if let compositionComponentID { body["compositionComponentID"] = compositionComponentID }
+        if let visualCompositionEdit {
+            body["visualCompositionEdit"] = try JSONSerialization.jsonObject(with: JSONEncoder().encode(visualCompositionEdit))
+        }
+        if let visualStructureEdit {
+            body["visualStructureEdit"] = try JSONSerialization.jsonObject(with: JSONEncoder().encode(visualStructureEdit))
+        }
+        if let visualPropertyInsertionEdit {
+            body["visualPropertyInsertionEdit"] = try JSONSerialization.jsonObject(with: JSONEncoder().encode(visualPropertyInsertionEdit))
+        }
+        if let visualBindingEdit {
+            body["visualBindingEdit"] = try JSONSerialization.jsonObject(with: JSONEncoder().encode(visualBindingEdit))
+        }
+        if let visualEdit {
+            body["visualEdit"] = try JSONSerialization.jsonObject(with: JSONEncoder().encode(visualEdit))
+        }
         return try await runMiniAppAuthoring(RuntimeJSONValue.self, body: body, workspace: workspace)
     }
 

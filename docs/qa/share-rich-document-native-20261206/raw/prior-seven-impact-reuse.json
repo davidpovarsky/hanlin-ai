@@ -1,0 +1,34 @@
+{
+  "status": "SEVEN_ORIGINAL_PASSES_PRESERVED_WITH_EXPLICIT_TWO_PATH_IMPACT",
+  "source": "c806e88d37dee6667a5a23d173e22004f5a257c9",
+  "base": "e751bc12644d8dcdf62c310ec9b0ec4b2df4fc69",
+  "closedCustodySHA256": "fff76c1356453f05b93f9bcd2600ed475bdd523c04540c98a4cd1d8c775fb72c",
+  "originalQualified7SHA256": "20e52e02fb6c9cc80a304940ded389e99e30d9acf47e636616b39624fa9b4875",
+  "allSevenMethodBodiesUnchanged": true,
+  "sourceDeltaOnly": [
+    "AI_HLYTests/HanlinAppAgentSessionOwnerTests.swift",
+    "Packages/HanlinPresentationSDK/Sources/HanlinChatUI/HanlinRichDocumentController.swift"
+  ],
+  "cases": [
+    {
+      "group": "Workspace3",
+      "basis": "Preview owner and all3 filesystem cases byte-identical. RichDocument marked-input commit does not participate in preview-copy identity/cleanup."
+    },
+    {
+      "group": "Ask saved1",
+      "basis": "Original public intent, metadata request, model/context/history and original local fixture unchanged. This ReturnOnly path never mounts a RichDocument input view and cannot call the changed window input method."
+    },
+    {
+      "group": "Share identity3",
+      "basis": "Original unmounted/detached controllers still have no admitted window; an independently mounted foreign window is still outside the original inputHost set. New pre/post-unmark live-window guards retain that exact authority. Same3 tests and view bytes; peer5fa11 explicitly reviewed this impact."
+    }
+  ],
+  "onlyRuntimeRetrySelectors": [
+    "HanlinRichDocumentMountedInputTests/originalDocumentCommitEndsMarkedNativeInputBeforeItsSnapshot()",
+    "HanlinRichDocumentMountedInputTests/originalEmptyEditorRegistersItsOwnNativeHost()",
+    "HanlinAppAgentSessionOwnerTests/failedChildDrainKeepsApparentlyEmptyPreparationRowAndRemainsObservable()"
+  ],
+  "priorPassingReplay": false,
+  "prior240StillSourceBoundNotBlindlyRelabeled": true,
+  "noRuntimeExecutedByInventory": true
+}

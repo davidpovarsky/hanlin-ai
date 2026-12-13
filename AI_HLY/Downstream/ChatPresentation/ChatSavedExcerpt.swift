@@ -2,6 +2,7 @@ import CryptoKit
 import Foundation
 import SwiftData
 import SwiftUI
+import HanlinPresentationKit
 
 /// A personal bookmark, deliberately independent of KnowledgeRecords and agent memory.
 /// Scalar source IDs keep the snapshot after the original conversation is deleted.
@@ -112,6 +113,7 @@ struct ChatExcerptSource: Sendable {
 
 extension EnvironmentValues {
     @Entry var chatExcerptSource: ChatExcerptSource? = nil
+    @Entry var chatAttachReplyQuote: (@MainActor @Sendable (String, ChatTextQuote?) -> Void)? = nil
     @Entry var chatSourceDestination: ChatSourceDestination? = nil
     @Entry var chatOpenSavedSource: (@MainActor (ChatRecords, ChatSourceDestination) -> Void)? = nil
     @Entry var chatMarkdownSelectionActivity: (@MainActor @Sendable (UUID, Bool) -> Void)? = nil
@@ -149,6 +151,20 @@ struct ChatSourceDestination: Sendable, Equatable, Identifiable {
         case translation
     }
 
+    init(replyQuote: HanlinMessageQuote, markdown: String) {
+        chatRecordID = replyQuote.conversationID
+        messageID = replyQuote.messageID
+        quote = replyQuote.text
+        sourceDigest = ChatSavedExcerpt.digest(markdown)
+        prefix = ""
+        suffix = ""
+        if let rendered = replyQuote.renderedText, let range = replyQuote.range {
+            let candidate = ChatTextQuote(text: replyQuote.text, renderedText: rendered,
+                range: range, sourceBlockID: replyQuote.sourceBlockID)
+            selection = candidate.isExactRenderedRange ? candidate : nil
+        } else { selection = nil }
+    }
+
     init?(excerpt: ChatSavedExcerpt) {
         guard let chatID = excerpt.chatRecordID, let messageID = excerpt.messageID else { return nil }
         self.chatRecordID = chatID
@@ -164,6 +180,52 @@ struct ChatSourceDestination: Sendable, Equatable, Identifiable {
                 range: NSRange(location: location, length: length), sourceBlockID: excerpt.sourceBlockID)
             selection = saved.isExactRenderedRange ? saved : nil
         } else { selection = nil }
+    }
+
+
+    /// Revalidate the exact captured rows at action time; UUID lookup alone cannot
+    /// authorize a replacement object or a message moved into another conversation.
+    @MainActor
+    @discardableResult
+    func openOriginalSource(
+        excerpt: ChatSavedExcerpt,
+        record: ChatRecords,
+        message: ChatMessages,
+        in context: ModelContext,
+        perform: @MainActor (ChatRecords, ChatSourceDestination) -> Void
+    ) throws -> Bool {
+        guard excerpt.modelContext === context, !excerpt.isDeleted,
+              record.modelContext === context, !record.isDeleted,
+              message.modelContext === context, !message.isDeleted else { return false }
+
+        let excerptID = excerpt.id
+        let selectedRecordID: UUID? = chatRecordID
+        let selectedMessageID = messageID
+        guard excerpt.chatRecordID == selectedRecordID, excerpt.messageID == selectedMessageID,
+              record.id == selectedRecordID, message.id == selectedMessageID else { return false }
+
+        var excerpts = FetchDescriptor<ChatSavedExcerpt>(predicate: #Predicate { $0.id == excerptID })
+        var records = FetchDescriptor<ChatRecords>(predicate: #Predicate { $0.id == selectedRecordID })
+        var messages = FetchDescriptor<ChatMessages>(predicate: #Predicate { $0.id == selectedMessageID })
+        excerpts.fetchLimit = 2
+        records.fetchLimit = 2
+        messages.fetchLimit = 2
+        let currentExcerpts = try context.fetch(excerpts)
+        let currentRecords = try context.fetch(records)
+        let currentMessages = try context.fetch(messages)
+        guard currentExcerpts.count == 1, currentExcerpts.first === excerpt,
+              currentRecords.count == 1, currentRecords.first === record,
+              currentMessages.count == 1, currentMessages.first === message,
+              excerpt.modelContext === context, !excerpt.isDeleted,
+              record.modelContext === context, !record.isDeleted,
+              message.modelContext === context, !message.isDeleted,
+              excerpt.chatRecordID == selectedRecordID, excerpt.messageID == selectedMessageID,
+              record.id == selectedRecordID, message.id == selectedMessageID,
+              message.record === record,
+              record.messages?.contains(where: { $0 === message }) == true else { return false }
+
+        perform(record, self)
+        return true
     }
 
     func matchingSurface(original: String, translation: String) -> Surface? {

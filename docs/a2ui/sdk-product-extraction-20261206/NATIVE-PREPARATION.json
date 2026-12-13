@@ -1,0 +1,74 @@
+{
+  "schemaVersion": 1,
+  "createdAt": "2026-12-06T06:43:13.668555+00:00",
+  "owner": "/root/hanlin_release",
+  "parentConversation": "conv-8c41bf36fbf9486abf72060e38d617e3",
+  "sourceBase": "e414788966becca0d0f5565b7ac23aac7a473cf0",
+  "sourceRows": [
+    {
+      "path": "Packages/HanlinPresentationSDK/Sources/HanlinA2UIAgentPresentation/HanlinA2UIAgentPresentationAdapter.swift",
+      "sha256": "9e703d9f8d48800b6571083ac8f90babae93c91a9232f849a7b817f54cfddbf4",
+      "bytes": 18388
+    },
+    {
+      "path": "Packages/HanlinPresentationSDK/Sources/HanlinA2UIAgentPresentation/HanlinA2UICompleteBatchValidator.swift",
+      "sha256": "4a4c65071a906ebfcc0e1c0f9a459c0ad32076901924125a4d36cd2aab1d965e",
+      "bytes": 5075
+    },
+    {
+      "path": "Packages/HanlinPresentationSDK/Sources/HanlinA2UIAgentPresentation/HanlinA2UIPresentationConsumer.swift",
+      "sha256": "8ce2e0dfb9282601159126b1857108386b0e159edc826e4ba2be65a3c4078662",
+      "bytes": 4889
+    },
+    {
+      "path": "AI_HLY/Downstream/ChatPresentation/AgentSDK/HanlinA2UIAgentPresentationAdapter.swift",
+      "sha256": "c9a3c3825f0a4babc4249012da70c10c75f15965c618a50ec5ca86c5ea929b1f",
+      "bytes": 225
+    },
+    {
+      "path": "AI_HLY/Downstream/ChatPresentation/AgentSDK/HanlinA2UICompleteBatchValidator.swift",
+      "sha256": "5582046f01070bde9e2d848cbfdd2193d2049e2c4d8bfb10508ed5ecba9d56f2",
+      "bytes": 221
+    },
+    {
+      "path": "AI_HLY/Downstream/ChatPresentation/AgentSDK/HanlinA2UIPresentationConsumer.swift",
+      "sha256": "d36a7887ce71a842362e858e9d268791ee3dbfc70f3d17276c9de16079502ade",
+      "bytes": 224
+    }
+  ],
+  "frozenDependencySource": "e414788966becca0d0f5565b7ac23aac7a473cf0",
+  "custodyProof": "/Users/m1/builds/hanlin-integration-unit-host-7d404929/closed-cache-custody-90b4-e4147889/proof/RESULT.json",
+  "custodyProofSHA256": "452503f511454876a27283d45d775ec6f08c43aa2647a7ce9669632c819a4e8b",
+  "moduleRows": [
+    {
+      "path": "/Users/m1/builds/hanlin-integration-unit-host-7d404929/closed-cache-custody-90b4-e4147889/derived/Build/Products/Debug-iphonesimulator/HanlinA2UI.swiftmodule/arm64-apple-ios-simulator.swiftmodule",
+      "sha256": "c77c5ab6d4ca2fe1c18aa72e221c94ea53a7267cfd2e2161d1c967e955ab9db6",
+      "bytes": 461864
+    },
+    {
+      "path": "/Users/m1/builds/hanlin-integration-unit-host-7d404929/closed-cache-custody-90b4-e4147889/derived/Build/Products/Debug-iphonesimulator/HanlinAgentCore.swiftmodule/arm64-apple-ios-simulator.swiftmodule",
+      "sha256": "afaf22757b8c05566ba9433923b925c76fcc49dbdb51b7ff6af434647cd29de4",
+      "bytes": 667448
+    },
+    {
+      "path": "/Users/m1/builds/hanlin-integration-unit-host-7d404929/closed-cache-custody-90b4-e4147889/derived/Build/Products/Debug-iphonesimulator/HanlinHostContracts.swiftmodule/arm64-apple-ios-simulator.swiftmodule",
+      "sha256": "54920a94c44ccb6510aa4ef1cc0f08647766865da55809bc219996e1660bbb7c",
+      "bytes": 1520188
+    },
+    {
+      "path": "/Users/m1/builds/hanlin-integration-unit-host-7d404929/closed-cache-custody-90b4-e4147889/derived/Build/Products/Debug-iphonesimulator/HanlinPlatformContracts.swiftmodule/arm64-apple-ios-simulator.swiftmodule",
+      "sha256": "4cca6575b43946852b1eef5dd1d122011dc737d4071c7bf67e5ce914698530f1",
+      "bytes": 2366244
+    }
+  ],
+  "products": "/Users/m1/builds/hanlin-integration-unit-host-7d404929/closed-cache-custody-90b4-e4147889/derived/Build/Products/Debug-iphonesimulator",
+  "developerDir": "/Applications/Xcode_27.2.app/Contents/Developer",
+  "swift": "/Applications/Xcode_27.2.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/swiftc",
+  "swiftVersion": "Apple Swift version 6.4.2 (swiftlang-6.4.2.1.9 clang-2100.4.1.1)\nTarget: arm64-apple-macosx27.0.0",
+  "sdk": "/Applications/Xcode_27.2.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/SDKs/iPhoneSimulator27.2.sdk",
+  "freeBytes": 22417932288,
+  "headerProvenance": "/Users/m1/builds/hanlin-a2ui-sdk-adapter-8c41bf36/native-header-inputs-e414/PROVENANCE.json",
+  "headerProvenanceSHA256": "997a36a58b1a2d17b2f0e5314abbf88890c571605cc5967a43704823756cb1ad",
+  "iosMathProvenance": "/Users/m1/builds/hanlin-a2ui-sdk-adapter-8c41bf36/native-iosmath-inputs-e414/PROVENANCE.json",
+  "iosMathProvenanceSHA256": "8078d12c5b6296dc4e4b944f9fc22aafab21d418d530d5bfd980ad9f180af957"
+}

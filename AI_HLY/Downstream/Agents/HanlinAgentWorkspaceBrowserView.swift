@@ -13,22 +13,30 @@ enum HanlinWorkspaceText {
 struct HanlinAgentWorkspaceBrowserView: View {
     let profileID: UUID?
     let original: HanlinWorkspaceConversationOrigin?
+    private let recordedRun: HanlinWorkspaceRecordedRun?
     @Environment(\.modelContext) private var modelContext
     @Environment(\.scenePhase) private var scenePhase
     @State private var center: HanlinWorkspaceBrowserCenter?
     @State private var initializationError: String?
 
-    init(profileID: UUID) { self.profileID = profileID; original = nil }
+    init(profileID: UUID) { self.profileID = profileID; original = nil; recordedRun = nil }
     init(conversation: ChatRecords, conversationID: UUID, owner: HanlinAppAgentSessionOwner,
          modelContext: ModelContext, temporary: Bool) {
-        profileID = nil
+        profileID = nil; recordedRun = nil
         original = .init(conversation: conversation, conversationID: conversationID, owner: owner,
             modelContext: modelContext, temporary: temporary)
     }
 
+    /// Use a run actually returned by the current application's agentWorkspaceRuns.
+    /// Discovery and open revalidate the exact persisted root/run on every refresh.
+    init(rootConversationID: UUID, runID: UUID) {
+        profileID = nil; original = nil
+        recordedRun = .init(rootConversationID: rootConversationID, runID: runID)
+    }
+
     var body: some View {
         Group {
-            if let center { HanlinWorkspaceRunList(center: center) }
+            if let center, center.recordedRun == recordedRun { HanlinWorkspaceLibrary(center: center) }
             else if let initializationError {
                 ContentUnavailableView(HanlinWorkspaceText.value("workspace.unavailable"),
                     systemImage: "folder.badge.questionmark", description: Text(initializationError))
@@ -36,13 +44,15 @@ struct HanlinAgentWorkspaceBrowserView: View {
         }
         .navigationTitle(HanlinWorkspaceText.value("workspace.title"))
         .navigationBarTitleDisplayMode(.inline)
-        .task {
-            guard center == nil else { return }
+        .task(id: recordedRun) {
+            if let center, center.recordedRun == recordedRun { return }
+            center = nil; initializationError = nil
             guard let application = HanlinApplicationContextRegistry.context(for: modelContext.container) else {
                 initializationError = HanlinWorkspaceText.value("workspace.contextUnavailable")
                 return
             }
-            let value = HanlinWorkspaceBrowserCenter(application: application, profileID: profileID, original: original)
+            let value = HanlinWorkspaceBrowserCenter(application: application, profileID: profileID,
+                original: original, recordedRun: recordedRun)
             center = value; value.refresh()
         }
         .onChange(of: scenePhase) { _, phase in if phase == .active { center?.refresh() } }
@@ -50,158 +60,86 @@ struct HanlinAgentWorkspaceBrowserView: View {
 }
 
 @MainActor
-private struct HanlinWorkspaceRunList: View {
+private struct HanlinWorkspaceLibrary: View {
     let center: HanlinWorkspaceBrowserCenter
+    @State private var search = ""
+    @State private var showsRemoved = false
+    @State private var filters = HanlinWorkspaceArtifactFilters()
+    @State private var showsFilters = false
+    @State private var creating: HanlinWorkspaceShelf?
+    @State private var actionFailed = false
+
+    private struct Item: Identifiable {
+        let shelf: HanlinWorkspaceShelf
+        let group: HanlinWorkspaceArtifactGroup
+        let current: HanlinAgentArtifactDescriptor
+        var id: String { shelf.id + "/" + group.id.uuidString }
+    }
+
+    private func unfilteredItems(search: String) -> [Item] {
+        center.shelves.flatMap { shelf in
+            HanlinWorkspaceArtifactPresentation.visibleGroups(shelf.center.artifacts,
+                search: search, showsRemoved: showsRemoved).compactMap { group -> Item? in
+                    guard let current = group.versions.first else { return nil }
+                    return Item(shelf: shelf, group: group, current: current)
+                }
+        }.sorted {
+            if $0.current.updatedAt != $1.current.updatedAt { return $0.current.updatedAt > $1.current.updatedAt }
+            return $0.id < $1.id
+        }
+    }
+
+    private var items: [Item] {
+        unfilteredItems(search: search).filter {
+            filters.includes(sourceKind: $0.current.source.kind.rawValue,
+                retentionKind: $0.current.retention.kind.rawValue, mimeType: $0.current.mimeType,
+                workspaceID: $0.shelf.id)
+        }
+    }
+
+    private var filterOptions: HanlinWorkspaceArtifactFilters.Options {
+        let available = unfilteredItems(search: "")
+        return .init(
+            sources: available.map { .init(value: $0.current.source.kind.rawValue,
+                title: HanlinWorkspaceArtifactFilterText.source($0.current.source.kind.rawValue)) },
+            retentions: available.map { .init(value: $0.current.retention.kind.rawValue,
+                title: HanlinWorkspaceArtifactFilterText.retention($0.current.retention.kind.rawValue)) },
+            mimeTypes: available.map { .init(value: $0.current.mimeType, title: $0.current.mimeType) },
+            workspaces: available.map { .init(value: $0.shelf.id, title: destinationName($0.shelf)) })
+    }
+
     private func text(_ key: String) -> String { HanlinWorkspaceText.value(key) }
 
     var body: some View {
+        let visible = items
+        let receipts = center.publicationWarnings
         List {
-            Section {
-                if center.entries.isEmpty {
-                    ContentUnavailableView(text("workspace.noRuns"), systemImage: "folder",
-                        description: Text(text("workspace.noRunsDetail")))
-                }
-                ForEach(center.entries) { entry in
-                    NavigationLink {
-                        HanlinWorkspaceRunDestination(browser: center, entry: entry).id(entry.id)
-                    } label: {
-                        VStack(alignment: .leading, spacing: 5) {
-                            Label(entry.run.profileName ?? text("workspace.originalRun"),
-                                systemImage: entry.run.isDelegated ? "person.2" : "person.crop.circle")
-                                .font(.headline)
-                            if !entry.conversationTitle.isEmpty { Text(entry.conversationTitle).font(.subheadline) }
-                            Text(text(entry.run.isDelegated ? "workspace.childRun" : "workspace.rootRun"))
-                                .font(.caption).foregroundStyle(.secondary)
-                            Text(entry.run.id.uuidString).font(.system(.caption2, design: .monospaced))
-                                .foregroundStyle(.secondary).textSelection(.enabled)
-                            if entry.temporary { Text(text("workspace.temporary")).font(.caption).foregroundStyle(.secondary) }
+            if center.error != nil || !center.warnings.isEmpty {
+                Label(text("workspace.partial"), systemImage: "exclamationmark.triangle")
+                    .foregroundStyle(.secondary)
+            }
+            if filters.isActive {
+                HanlinWorkspaceArtifactFilterSummary(filters: $filters)
+            }
+            if visible.isEmpty && receipts.isEmpty && center.error == nil && center.warnings.isEmpty {
+                ContentUnavailableView(text(search.isEmpty && !filters.isActive ? "workspace.empty" : "workspace.noArtifacts"),
+                    systemImage: "folder")
+                    .accessibilityIdentifier("hanlin-artifacts-empty")
+            }
+            ForEach(visible) { item in
+                Section {
+                    link(item.current, center: item.shelf.center)
+                    if item.group.versions.count > 1 {
+                        DisclosureGroup(text("workspace.versions")) {
+                            ForEach(item.group.versions.dropFirst(), id: \.referenceID) { version in
+                                link(version, center: item.shelf.center)
+                            }
                         }
                     }
-                    .accessibilityIdentifier("hanlin-workspace-run-" + entry.run.id.uuidString)
-                }
-            } footer: { Text(text("workspace.runSourceFooter")) }
-            if !center.warnings.isEmpty {
-                Section(text("workspace.historyWarnings")) {
-                    ForEach(Array(center.warnings.enumerated()), id: \.offset) {
-                        Text($0.element).font(.callout).textSelection(.enabled)
-                    }
                 }
             }
-        }
-        .refreshable { center.refresh() }
-        .toolbar {
-            ToolbarItem(placement: .primaryAction) {
-                Button { center.refresh() } label: { Label(text("workspace.refresh"), systemImage: "arrow.clockwise") }
-            }
-        }
-        .alert(text("workspace.requestFailed"), isPresented: Binding(
-            get: { center.error != nil }, set: { if !$0 { center.error = nil } })) {
-                Button(text("workspace.ok"), role: .cancel) {}
-            } message: { Text(center.error ?? "") }
-    }
-}
-
-@MainActor
-private struct HanlinWorkspaceRunDestination: View {
-    let browser: HanlinWorkspaceBrowserCenter
-    let entry: HanlinWorkspaceRunEntry
-    @State private var center: HanlinWorkspaceArtifactCenter?
-    @State private var error: String?
-
-    var body: some View {
-        Group {
-            if let center {
-                HanlinWorkspaceArtifactGallery(center: center, entry: entry, application: browser.application)
-            } else if let error {
-                ContentUnavailableView(HanlinWorkspaceText.value("workspace.unavailable"),
-                    systemImage: "folder.badge.questionmark", description: Text(error))
-            } else { ProgressView() }
-        }
-        .navigationTitle(HanlinWorkspaceText.value("workspace.artifacts"))
-        .navigationBarTitleDisplayMode(.inline)
-        .task {
-            guard center == nil else { return }
-            do { let value = HanlinWorkspaceArtifactCenter(handle: try browser.open(entry)); center = value; value.refresh() }
-            catch { self.error = error.localizedDescription }
-        }
-    }
-}
-
-@MainActor
-private struct HanlinWorkspaceArtifactGallery: View {
-    let center: HanlinWorkspaceArtifactCenter
-    let entry: HanlinWorkspaceRunEntry
-    let application: HanlinApplicationContext
-    @State private var showsRemoved = false
-    @State private var search = ""
-    @State private var creating = false
-    private func text(_ key: String) -> String { HanlinWorkspaceText.value(key) }
-
-    private var groups: [HanlinWorkspaceArtifactGroup] {
-        HanlinWorkspaceArtifactPresentation.groups(center.artifacts).compactMap { group in
-            let versions = group.versions.filter {
-                (showsRemoved || $0.removedAt == nil) && (search.isEmpty ||
-                    [$0.title, $0.mimeType, $0.referenceID].contains { $0.localizedCaseInsensitiveContains(search) })
-            }
-            return versions.isEmpty ? nil : .init(id: group.id, versions: versions)
-        }
-    }
-
-    var body: some View {
-        List {
-            Section {
-                Text(entry.run.profileName ?? text("workspace.originalRun")).font(.headline)
-                LabeledContent(text("workspace.runID"), value: entry.run.id.uuidString).font(.caption).textSelection(.enabled)
-                if !entry.temporary {
-                    NavigationLink(text("workspace.openConversation")) {
-                        HanlinConversationView(context: application, conversationID: entry.rootConversationID,
-                            matchedMessageID: entry.run.isDelegated ? nil : entry.run.rowID)
-                    }
-                }
-                Toggle(text("workspace.showRemoved"), isOn: $showsRemoved)
-                DisclosureGroup(text("workspace.originalOwner")) {
-                    HanlinWorkspaceIdentityView(identity: center.handle.identity)
-                }
-            } footer: { Text(text(entry.temporary ? "workspace.temporaryFooter" : "workspace.ownerFooter")) }
-            if groups.isEmpty {
-                ContentUnavailableView(text("workspace.noArtifacts"), systemImage: "archivebox",
-                    description: Text(text("workspace.noArtifactsDetail")))
-            }
-            ForEach(groups) { group in
-                Section {
-                    ForEach(group.versions, id: \.referenceID) { artifact in
-                        NavigationLink {
-                            HanlinWorkspaceArtifactDetailView(center: center, reference: artifact.referenceID)
-                        } label: { HanlinWorkspaceArtifactSummary(artifact: artifact) }
-                        .accessibilityIdentifier("hanlin-artifact-" + artifact.referenceID)
-                    }
-                } header: { Text(group.versions.first?.title ?? group.id.uuidString) }
-            }
-            if let last = center.lastCreated {
-                Section(text("workspace.savedVersion")) {
-                    HanlinWorkspaceArtifactSummary(artifact: center.artifact(last.referenceID) ?? last)
-                }
-            }
-            if let forgotten = center.lastForgotten {
-                Section(text("workspace.versionForgotten")) { Text(forgotten).font(.caption).textSelection(.enabled) }
-            }
-            if let cleaned = center.lastCleanedReferences {
-                Section(text("workspace.cleanupReceipt")) {
-                    LabeledContent(text("workspace.removedCount"), value: cleaned.count.formatted())
-                    ForEach(cleaned, id: \.self) { Text($0).font(.caption).textSelection(.enabled) }
-                }
-            }
-            if !center.exports.isEmpty {
-                Section(text("workspace.exportReceipts")) {
-                    ForEach(center.exports) { HanlinWorkspaceFileReceiptView(receipt: $0.receipt, handle: center.handle) }
-                }
-            }
-            if !center.imports.isEmpty {
-                Section(text("workspace.importReceipts")) {
-                    ForEach(center.imports, id: \.file.virtualPath) {
-                        HanlinWorkspaceFileReceiptView(receipt: $0, handle: center.handle)
-                    }
-                }
+            ForEach(receipts) { row in
+                HanlinWorkspaceFileReceiptView(receipt: row.receipt, handle: row.handle)
             }
         }
         .searchable(text: $search, prompt: text("workspace.search"))
@@ -209,21 +147,56 @@ private struct HanlinWorkspaceArtifactGallery: View {
         .toolbar {
             ToolbarItem(placement: .primaryAction) {
                 Menu {
-                    Button { creating = true } label: { Label(text("workspace.newArtifact"), systemImage: "plus") }
+                    Button { showsFilters = true } label: {
+                        Label(HanlinWorkspaceArtifactFilterText.value("Filter artifacts"),
+                              systemImage: filters.isActive ? "line.3.horizontal.decrease.circle.fill" : "line.3.horizontal.decrease.circle")
+                    }
+                    .accessibilityIdentifier("hanlin-artifact-filters")
+                    if let shelf = center.shelves.first, center.shelves.count == 1 {
+                        Button { creating = shelf } label: { Label(text("workspace.newArtifact"), systemImage: "plus") }
+                    } else if !center.shelves.isEmpty {
+                        Menu(text("workspace.newArtifact")) {
+                            ForEach(center.shelves) { shelf in
+                                Button(destinationName(shelf)) { creating = shelf }
+                            }
+                        }
+                    }
+                    Toggle(text("workspace.showRemoved"), isOn: $showsRemoved)
                     Button { center.refresh() } label: { Label(text("workspace.refresh"), systemImage: "arrow.clockwise") }
-                    Button {
-                        do { try center.cleanUpExpiredCache() } catch { center.error = error.localizedDescription }
-                    } label: { Label(text("workspace.cleanExpired"), systemImage: "trash") }
+                    if !center.shelves.isEmpty {
+                        Menu(text("workspace.cleanExpired")) {
+                            ForEach(center.shelves) { shelf in
+                                Button(destinationName(shelf), role: .destructive) {
+                                    do { try shelf.center.cleanUpExpiredCache() }
+                                    catch { actionFailed = true }
+                                }
+                            }
+                        }
+                    }
                 } label: { Label(text("workspace.actions"), systemImage: "ellipsis.circle") }
             }
         }
-        .sheet(isPresented: $creating) {
-            NavigationStack { HanlinWorkspaceArtifactEditorView(center: center, mode: .create) }
+        .sheet(item: $creating) { shelf in
+            NavigationStack { HanlinWorkspaceArtifactEditorView(center: shelf.center, mode: .create) }
         }
-        .alert(text("workspace.requestFailed"), isPresented: Binding(
-            get: { center.error != nil }, set: { if !$0 { center.error = nil } })) {
-                Button(text("workspace.ok"), role: .cancel) {}
-            } message: { Text(center.error ?? "") }
+        .sheet(isPresented: $showsFilters) {
+            NavigationStack { HanlinWorkspaceArtifactFilterView(filters: $filters, options: filterOptions) }
+        }
+        .alert(text("workspace.requestFailed"), isPresented: $actionFailed) {
+            Button(text("workspace.ok"), role: .cancel) {}
+        }
+    }
+
+    private func destinationName(_ shelf: HanlinWorkspaceShelf) -> String {
+        let entry = shelf.entry
+        return entry.run.profileName ?? (entry.conversationTitle.isEmpty ? text("workspace.originalRun") : entry.conversationTitle)
+    }
+
+    private func link(_ artifact: HanlinAgentArtifactDescriptor, center: HanlinWorkspaceArtifactCenter) -> some View {
+        NavigationLink {
+            HanlinWorkspaceArtifactDetailView(center: center, reference: artifact.referenceID)
+        } label: { HanlinWorkspaceArtifactSummary(artifact: artifact) }
+        .accessibilityIdentifier("hanlin-artifact-" + artifact.referenceID)
     }
 }
 
@@ -232,49 +205,39 @@ struct HanlinWorkspaceArtifactSummary: View {
     private func text(_ key: String) -> String { HanlinWorkspaceText.value(key) }
     var body: some View {
         VStack(alignment: .leading, spacing: 4) {
-            Label(artifact.title, systemImage: artifact.removedAt == nil ? "doc" : "doc.badge.ellipsis")
+            Label(HanlinWorkspaceArtifactPresentation.displayTitle(artifact), systemImage: HanlinWorkspaceArtifactPresentation.icon(artifact))
                 .font(.headline)
-            Text(text("workspace.version") + " " + artifact.version.formatted() + " · " + artifact.mimeType)
-                .font(.caption).foregroundStyle(.secondary)
             HStack {
                 Text(ByteCountFormatter.string(fromByteCount: Int64(artifact.byteCount), countStyle: .file))
-                Text("·")
-                Text(text(artifact.removedAt == nil ? "workspace.active" : "workspace.removed"))
+                if artifact.version > 1 { Text(text("workspace.version") + " " + artifact.version.formatted()) }
+                if artifact.removedAt != nil { Text(text("workspace.removed")) }
             }.font(.caption).foregroundStyle(.secondary)
             Text(artifact.updatedAt, style: .relative).font(.caption).foregroundStyle(.secondary)
         }
     }
 }
 
-struct HanlinWorkspaceIdentityView: View {
-    let identity: HanlinAgentWorkspaceIdentity
-    private func text(_ key: String) -> String { HanlinWorkspaceText.value(key) }
-    var body: some View {
-        LabeledContent(text("workspace.app"), value: identity.app)
-        LabeledContent(text("workspace.account"), value: identity.account)
-        LabeledContent(text("workspace.namespace"), value: identity.workspace)
-        LabeledContent(text("workspace.space"), value: identity.space)
-        LabeledContent(text("workspace.conversationID"), value: identity.conversationID.uuidString)
-        if let id = identity.profileID { LabeledContent(text("workspace.profileID"), value: id.uuidString) }
-    }
-}
-
 @MainActor
 struct HanlinWorkspaceFileReceiptView: View {
     let receipt: HanlinAgentArtifactFileReceipt
-    let handle: HanlinAgentWorkspaceAccess
+    let handle: HanlinAgentWorkspaceAccess?
     var body: some View {
         VStack(alignment: .leading, spacing: 8) {
-            NativeRetainedFileRow(reference: receipt.file, onLaunchRequest: nil)
-                .environment(\.nativeUIRetainedFileAccess, .workspace(handle))
+            Label(HanlinWorkspaceArtifactPresentation.receiptTitle(receipt), systemImage: "doc")
             if receipt.publicationDurable == false {
                 Text(HanlinWorkspaceText.value("workspace.exportDurabilityNote"))
                     .font(.callout).foregroundStyle(.secondary)
             }
-            if let error = receipt.registrationError {
+            if receipt.registrationError != nil {
                 Text(HanlinWorkspaceText.value("workspace.fileIndexWarning"))
                     .font(.callout).foregroundStyle(.secondary)
-                Text(error).font(.caption).textSelection(.enabled)
+            }
+            if let handle {
+                NativeRetainedFileRow(reference: receipt.file, onLaunchRequest: nil, showsMetadata: false)
+                    .environment(\.nativeUIRetainedFileAccess, .workspace(handle))
+            } else {
+                Text(HanlinWorkspaceText.value("workspace.contextUnavailable"))
+                    .font(.callout).foregroundStyle(.secondary)
             }
         }
     }

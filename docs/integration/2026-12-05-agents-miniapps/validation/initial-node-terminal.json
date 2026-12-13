@@ -1,0 +1,36 @@
+{
+  "startUTC": "2026-12-05T17:09:53.988437+00:00",
+  "head": "4cba5dc60084c464ea14e1e5aef927057d140413",
+  "command": [
+    "/Users/m1/builds/hanlin-integration-core-7d404929/toolchains/node-v24.22.0-darwin-arm64/bin/node",
+    "--test",
+    "--test-concurrency=1",
+    "--test-reporter=tap",
+    "AI_HLY/Downstream/RuntimeCore/Node/Host/Tests/host-bootstrap.test.mjs",
+    "AI_HLY/Downstream/RuntimeCore/Node/Host/Tests/host-operations.test.mjs",
+    "AI_HLY/Downstream/RuntimeCore/Node/Host/Tests/miniapp-authoring.test.mjs",
+    "AI_HLY/Downstream/RuntimeCore/Node/Host/Tests/miniapp-component-outline.test.mjs",
+    "AI_HLY/Downstream/RuntimeCore/Node/Host/Tests/miniapp-editor.test.mjs",
+    "AI_HLY/Downstream/RuntimeCore/Node/Host/Tests/miniapp-visual-bindings.test.mjs",
+    "AI_HLY/Downstream/RuntimeCore/Node/Host/Tests/miniapp-visual-composition.test.mjs",
+    "AI_HLY/Downstream/RuntimeCore/Node/Host/Tests/miniapp-visual-property-insertion.test.mjs",
+    "AI_HLY/Downstream/RuntimeCore/Node/Host/Tests/miniapp-visual-structure.test.mjs",
+    "AI_HLY/Downstream/RuntimeCore/Node/Host/Tests/miniapp-visual-structured-values.test.mjs",
+    "Scripts/MiniApps/Tests/scriptwidget-services.test.mjs",
+    "Scripts/MiniApps/Tests/w4-dashboard-game-models.test.mjs",
+    "Scripts/MiniApps/Tests/w4-demo-models.test.mjs",
+    "Scripts/MiniApps/Tests/w4-image-editor-model.test.mjs",
+    "Scripts/NativeScript/host-service-files.test.mjs"
+  ],
+  "env": {
+    "PATH": "/Users/m1/builds/hanlin-integration-core-7d404929/toolchains/node-v24.22.0-darwin-arm64/bin:/opt/homebrew/bin:/opt/homebrew/sbin:/Users/m1/.local/bin:/usr/bin:/bin:/usr/sbin:/sbin",
+    "TMPDIR": "/Users/m1/builds/hanlin-integration-agents-7d404929/tmp",
+    "HANLIN_AUTHORING_TMP": "/Users/m1/builds/hanlin-integration-agents-7d404929/tmp",
+    "HANLIN_EXPO_TYPESCRIPT_PATH": "/Users/m1/builds/hanlin-integration-agents-7d404929/tooling/typescript-5.9.3/node_modules/typescript"
+  },
+  "endUTC": "2026-12-05T17:12:31.125190+00:00",
+  "returncode": 1,
+  "elapsedSeconds": 157.1365020275116,
+  "stdoutSHA256": "0d84421b3fdb0ab2176962d87abdf13bed488540927af3cc9011477dc6fe4ec1",
+  "stderrSHA256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+}

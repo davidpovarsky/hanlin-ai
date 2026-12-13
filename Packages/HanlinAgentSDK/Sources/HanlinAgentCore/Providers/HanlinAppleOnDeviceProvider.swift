@@ -35,13 +35,22 @@ public enum HanlinAppleOnDeviceProvider {
     }
 
     public static func makeEngine(configuration: HanlinChatModelConfiguration) throws -> HanlinAISDKAgentEngine {
+        HanlinAISDKAgentEngine(candidate: try makeCandidate(configuration: configuration))
+    }
+
+    /// Resolves the same original native model for an explicitly selected candidate.
+    public static func makeCandidate(configuration: HanlinChatModelConfiguration) throws -> HanlinAISDKModelCandidate {
         guard availability == .available else { throw HanlinAppleProviderError.unavailable }
         guard configuration.baseModelID == modelID,
               HanlinAISDKProviderFactory.descriptor(for: configuration).kind == .appleOnDevice,
               !configuration.supportsToolUse, !configuration.supportsReasoning else { throw HanlinAppleProviderError.unsupportedSettings }
-        return HanlinAISDKAgentEngine(configuration: configuration, model: .v3(HanlinAppleLanguageModel()),
-                                      descriptor: HanlinAISDKProviderFactory.descriptor(for: configuration))
+        return HanlinAISDKModelCandidate(configuration: configuration, model: .v3(HanlinAppleLanguageModel()),
+                                        descriptor: HanlinAISDKProviderFactory.descriptor(for: configuration))
     }
+}
+
+extension HanlinAppleProviderError: HanlinAISDKAcquisitionAvailabilityError {
+    public var isModelUnavailableForAcquisition: Bool { self == .unavailable }
 }
 
 #if canImport(FoundationModels)

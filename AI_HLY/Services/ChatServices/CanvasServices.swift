@@ -54,6 +54,27 @@ class CanvasServices {
         to chatRecord: ChatRecords,
         in context: ModelContext
     ) throws -> CanvasData {
+        let scope = HanlinApplicationLegacyWriteAuthority.capture(for: chatRecord, in: context)
+        return try saveCanvas(canvas, to: chatRecord, in: context, legacyWriteScope: scope)
+    }
+
+    /// An asynchronous original caller captures this scope before suspension.
+    /// A later admission cannot authorize the old Canvas operation.
+    static func saveCanvas(
+        _ canvas: CanvasData,
+        to chatRecord: ChatRecords,
+        in context: ModelContext,
+        legacyWriteScope: HanlinApplicationLegacyWriteAuthority.MutationScope
+    ) throws -> CanvasData {
+        try legacyWriteScope.perform(on: chatRecord, in: context) { save in
+            try applyCanvas(canvas, to: chatRecord, saving: save)
+        }
+    }
+
+    /// The original normalization and mutation body, also used by the stream
+    /// projection while it holds the SAME original authority/save transaction.
+    static func applyCanvas(_ canvas: CanvasData, to chatRecord: ChatRecords,
+                            saving save: () throws -> Void) throws -> CanvasData {
         var updated = canvas
 
         // 1. 确保 ID
@@ -88,7 +109,7 @@ class CanvasServices {
         // 4. 写入 chatRecord 并持久化
         chatRecord.canvas = updated
         do {
-            try context.save()
+            try save()
             return updated
         } catch {
             throw CanvasServiceError.saveFailed(error)

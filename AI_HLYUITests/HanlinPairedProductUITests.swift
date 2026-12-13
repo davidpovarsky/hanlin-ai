@@ -87,15 +87,14 @@ final class HanlinPairedProductUITests: XCTestCase {
         ai.launchEnvironment["HANLIN_SCRIPTUI_E2E"] = "1"
         ai.launch()
         tap(ai, "hanlin-apps-add")
-        tap(ai, "hanlin-import-script-package")
-        tap(ai, "HanlinTransferAcceptance")
+        ai.hanlinSelectPackageArchive("HanlinTransferAcceptance")
         let install = ai.buttons["hanlin-package-install"].firstMatch
         XCTAssertTrue(install.waitForExistence(timeout: 30) && install.isEnabled)
         install.tap()
         // The importer returns after the real install/update and snapshot read.
         // A compiler failure can hide Install behind an alert without installing.
-        let importer = ai.buttons["hanlin-file-importer"].firstMatch
-        XCTAssertTrue(importer.waitForExistence(timeout: 60),
+        let catalog = ai.descendants(matching: .any)["hanlin-apps-catalog"].firstMatch
+        XCTAssertTrue(catalog.waitForExistence(timeout: 60) && ai.buttons["hanlin-apps-add"].isHittable,
                       "Original package installation did not complete. \(ai.alerts.debugDescription)")
         XCTAssertFalse(item(ai, "hanlin-import-error-message").exists)
         XCTAssertFalse(ai.alerts["Script App Error"].exists)

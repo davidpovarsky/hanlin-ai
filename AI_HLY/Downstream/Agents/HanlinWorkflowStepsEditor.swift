@@ -90,8 +90,8 @@ private struct HanlinWorkflowStepEditor: View {
             Section { actionFields } header: { Text(HanlinWorkflowEditing.title(step.kind)) }
             if [.tool, .appleAPI, .agent, .workflow].contains(step.kind) {
                 Section(text("Arguments")) {
-                    HanlinWorkflowCodableField(text("Arguments expression"), key: path + "/arguments",
-                        value: $step.arguments, validity: validity)
+                    HanlinWorkflowVisualValueField(title: text("Arguments expression"), key: path + "/arguments",
+                        value: $step.arguments, references: expressionReferences, validity: validity)
                         .id(argumentGeneration)
                 }
             }
@@ -185,17 +185,20 @@ private struct HanlinWorkflowStepEditor: View {
                 .disabled(!agents.contains(where: { $0.id == reference.agentID }) && reference.revision == nil)
                 if let revision = reference.revision { LabeledContent(text("Revision"), value: revision.formatted()) }
             }
-            HanlinWorkflowCodableField(text("Task expression"), key: path + "/value", value: value, validity: validity)
+            HanlinWorkflowVisualValueField(title: text("Task expression"), key: path + "/value",
+                value: value, references: expressionReferences, validity: validity)
         case .assign:
             TextField(text("Variable name"), text: variable).textInputAutocapitalization(.never).autocorrectionDisabled()
-            HanlinWorkflowCodableField(text("Value expression"), key: path + "/value", value: value, validity: validity)
+            HanlinWorkflowVisualValueField(title: text("Value expression"), key: path + "/value",
+                value: value, references: expressionReferences, validity: validity)
         case .branch:
-            HanlinWorkflowCodableField(text("Condition expression"), key: path + "/condition",
-                value: Binding(get: { step.condition ?? .exists("/inputs/value") }, set: { step.condition = $0 }),
-                validity: validity)
+            HanlinWorkflowVisualConditionField(title: text("Condition expression"), key: path + "/condition",
+                condition: Binding(get: { step.condition ?? .exists("/inputs/value") }, set: { step.condition = $0 }),
+                references: expressionReferences, validity: validity)
         case .forEach:
             TextField(text("Item variable"), text: variable).textInputAutocapitalization(.never).autocorrectionDisabled()
-            HanlinWorkflowCodableField(text("Items expression"), key: path + "/value", value: value, validity: validity)
+            HanlinWorkflowVisualValueField(title: text("Items expression"), key: path + "/value",
+                value: value, references: expressionReferences, validity: validity)
             Text(text("The items expression must produce an array. Repeated steps can read the item variable and its Index companion."))
                 .font(.caption).foregroundStyle(.secondary)
         case .workflow:
@@ -211,6 +214,22 @@ private struct HanlinWorkflowStepEditor: View {
             Text(text("The run waits until this variable is supplied through live intervention, then resumes from its saved checkpoint."))
                 .font(.caption).foregroundStyle(.secondary)
         }
+    }
+
+
+    private var expressionReferences: [HanlinWorkflowExpressionReference] {
+        var result: [HanlinWorkflowExpressionReference] = [
+            .init(title: HanlinWorkflowFieldText.string("Workflow inputs"), pointer: "/inputs"),
+            .init(title: HanlinWorkflowFieldText.string("Workflow variables"), pointer: "/variables")
+        ]
+        let dependencyIDs = Set(step.dependencies)
+        for source in siblings where dependencyIDs.contains(source.id) {
+            let token = source.id.replacingOccurrences(of: "~", with: "~0")
+                .replacingOccurrences(of: "/", with: "~1")
+            result.append(.init(title: source.title.isEmpty ? source.id : source.title,
+                                pointer: "/steps/\(token)/output"))
+        }
+        return result
     }
 
     private var dependencies: some View {

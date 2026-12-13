@@ -18,6 +18,7 @@ let package = Package(
         .package(path: "../HanlinExpoRuntime")
     ],
     targets: [
+        .testTarget(name: "HanlinNotificationExtensionTests", dependencies: ["HanlinNotificationExtension"]),
         .target(name: "HanlinCameraCaptureUI"),
         .target(name: "HanlinShareExtensionUI", dependencies: [
             .product(name: "HanlinExtensionContracts", package: "HanlinPlatform"),

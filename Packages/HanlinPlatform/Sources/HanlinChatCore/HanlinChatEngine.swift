@@ -196,30 +196,70 @@ public actor HanlinChatEngine {
                 ))
 
                 let parser = HanlinChatStreamParser(apiType: configuration.apiType)
+                var refusal = HanlinProviderRefusalState()
+                func publish(_ event: HanlinChatStreamEvent) {
+                    refusal.observe(fragment: event.refusal, finishReason: event.finishReason)
+                    var admitted = event
+                    if refusal.hasRefusal {
+                        // Keep partial answer/reasoning and diagnostics, but a refusal
+                        // must not finalize a tool call or report ordinary success.
+                        admitted.toolCalls = nil
+                        admitted.audioDelta = nil
+                        admitted.finishReason = nil
+                        admitted.isDone = false
+                    }
+                    continuation.yield(admitted)
+                }
 
                 // Frame UTF-8 only after a complete line. Capture the very same
                 // bytes once, before decoding, including a trailing fragment.
                 var pending = Data()
+                var isFirstLine = true
+                func decodeLine(_ data: Data) -> String {
+                    defer { isFirstLine = false }
+                    // SSE ignores exactly one UTF-8 BOM at the stream start.
+                    // Raw transport tracing above the call sites retains it.
+                    if isFirstLine && data.starts(with: [0xEF, 0xBB, 0xBF]) {
+                        return String(decoding: data.dropFirst(3), as: UTF8.self)
+                    }
+                    return String(decoding: data, as: UTF8.self)
+                }
+                var previousWasCarriageReturn = false
                 for try await byte in bytes {
                     try Task.checkCancellation()
-                    pending.append(byte)
                     tracePending.append(byte)
-                    if byte == 0x0A || tracePending.count >= 1024 {
+                    if byte == 0x0A || byte == 0x0D || tracePending.count >= 1024 {
                         transportObserver?(.bytes(id: traceID, data: tracePending))
                         tracePending.removeAll(keepingCapacity: true)
                     }
-                    guard byte == 0x0A else { continue }
-                    let line = String(decoding: pending, as: UTF8.self)
+                    // SSE permits CR, LF, and CRLF. A CR completes its line
+                    // immediately; a following LF belongs to that same ending.
+                    if previousWasCarriageReturn && byte == 0x0A {
+                        previousWasCarriageReturn = false
+                        continue
+                    }
+                    pending.append(byte)
+                    previousWasCarriageReturn = byte == 0x0D
+                    guard byte == 0x0A || previousWasCarriageReturn else { continue }
+                    let line = decodeLine(pending)
                     pending.removeAll(keepingCapacity: true)
-                    if let event = parser.parse(line: line) {
-                        continuation.yield(event)
+                    if let event = try parser.parseLive(line: line) {
+                        publish(event)
                         if event.isDone { break }
                     }
                 }
                 if !pending.isEmpty {
-                    if let event = parser.parse(line: String(decoding: pending, as: UTF8.self)) {
-                        continuation.yield(event)
+                    if let event = try parser.parseLive(line: decodeLine(pending)) {
+                        publish(event)
                     }
+                }
+                if let tail = parser.finishLive() {
+                    try Task.checkCancellation()
+                    publish(tail)
+                }
+                if let error = refusal.error {
+                    try Task.checkCancellation()
+                    throw error
                 }
                 if !tracePending.isEmpty { transportObserver?(.bytes(id: traceID, data: tracePending)) }
                 transportObserver?(.end(id: traceID, error: nil))

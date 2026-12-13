@@ -1,6 +1,5 @@
 import SwiftUI
 import HanlinLocalization
-import CryptoKit
 import CoreFoundation
 import Foundation
 import HanlinPlatformContracts
@@ -52,6 +51,10 @@ final class HanlinScriptingPlatform {
         var registerExpoDefines: () -> Void
         var makeExtensionStore: () throws -> HanlinScriptExtensionStore
         var enqueuePublication: (@escaping @MainActor () -> Void) -> Void
+        // Existing application-composition fixtures may suspend these original
+        // await boundaries; no compiler, analyzer or store is replaced.
+        var beforeImportInspection: (@MainActor @Sendable (UUID) async throws -> Void)? = nil
+        var beforeInstallArtifact: (@MainActor @Sendable (UUID) async throws -> Void)? = nil
 
         static var live: Self {
             .init(
@@ -85,6 +88,21 @@ final class HanlinScriptingPlatform {
     private(set) var authoringReport: HanlinMiniAppAuthoringReport?
     private(set) var importAttemptID = UUID()
     private var importOperationID: UUID?
+    // A later preview may replace the visible attempt, but cannot remove
+    // files still read by that attempt's original inspection/install worker.
+    private var importArtifactReaders: Set<UUID> = []
+    private var installingImportAttempts: Set<UUID> = []
+
+    var currentImportAttemptID: UUID? { importOperationID }
+
+    enum ImportInstallationResult: Sendable {
+        case installed(HanlinInstalledPackageID)
+        case rejected(String)
+    }
+
+    func isInstallingImport(_ attemptID: UUID) -> Bool {
+        installingImportAttempts.contains(attemptID)
+    }
     private var retainedImportArchive: URL?
     private var repairWakeURL: URL?
     private var importPresentations: Set<UUID> = []
@@ -118,7 +136,8 @@ final class HanlinScriptingPlatform {
         return rows
     }
 
-    func importDiagnosticJSON() throws -> Data {
+    func importDiagnosticJSON(expectedAttemptID: UUID? = nil) throws -> Data {
+        try requireCurrentImport(expectedAttemptID)
         let report = HanlinMiniAppAuthoringReport(
             engine: authoringReport?.engine ?? preview?.manifest?.hanlinRuntime ?? "unknown",
             operation: "import", succeeded: canInstallPreview,
@@ -129,7 +148,8 @@ final class HanlinScriptingPlatform {
         return try encoder.encode(report)
     }
 
-    func prepareImportRepair() throws -> URL {
+    func prepareImportRepair(expectedAttemptID: UUID? = nil) throws -> URL {
+        try requireCurrentImport(expectedAttemptID)
         if let repairWakeURL { return repairWakeURL }
         guard let archive = stagedPackage?.archiveURL ?? retainedImportArchive else {
             throw MiniAppAuthoringTransferStore.StoreError.missingPayload
@@ -137,10 +157,17 @@ final class HanlinScriptingPlatform {
         let url = try MiniAppAuthoringDelivery.prepareRepair(
             archive: archive,
             originalFileName: preview?.source.originalFileName ?? archive.lastPathComponent,
-            diagnostics: importDiagnosticJSON())
+            diagnostics: importDiagnosticJSON(expectedAttemptID: expectedAttemptID))
         repairWakeURL = url
         return url
     }
+    private func requireCurrentImport(_ expectedAttemptID: UUID?) throws {
+        if let expectedAttemptID, importOperationID != expectedAttemptID {
+            throw NSError(domain: "HanlinMiniApps.Import", code: 1,
+                userInfo: [NSLocalizedDescriptionKey: "This import is no longer current."])
+        }
+    }
+
     private(set) var installedPackages: [HanlinStoredPackageSnapshot] = []
     private(set) var bootstrapError: String?
     private(set) var pendingResumeCommands: [HanlinScriptResumeCommand] = []
@@ -917,35 +944,50 @@ final class HanlinScriptingPlatform {
         return nil
     }
 
-    func importPackage(from sourceURL: URL) async {
-        guard !isTransferringProductData else { return }
+    @discardableResult
+    func importPackage(from sourceURL: URL, attemptID: UUID = UUID()) async -> UUID? {
+        guard !isTransferringProductData, !Task.isCancelled,
+              importOperationID != attemptID, !importArtifactReaders.contains(attemptID) else { return nil }
         activeStoreOperations += 1
         defer { activeStoreOperations -= 1 }
         print("HANLIN_IMPORT_PACKAGE_STARTED: url=\(sourceURL.path(percentEncoded: false))")
         discardPreview()
-        let operationID = UUID()
+        let operationID = attemptID
         importOperationID = operationID
         importAttemptID = operationID
+        importArtifactReaders.insert(operationID)
+        var ownedArchive: URL?
+        var inspectedPackage: HanlinStagedPackage?
+        defer {
+            importArtifactReaders.remove(operationID)
+            if importOperationID != operationID || retainedImportArchive != ownedArchive {
+                discardImportArtifacts(package: inspectedPackage, archive: ownedArchive)
+            }
+        }
         guard let analyzer, let stagingRoot else {
             let message = bootstrapError ?? "Scripting platform is unavailable."
             print("HANLIN_IMPORT_PACKAGE_BOOTSTRAP_GUARD_FAILED: \(message)")
             activity = .failed(message)
-            return
+            return operationID
         }
         activity = .importing
         do {
             let copyRoot = stagingRoot.appending(path: "repair-input-\(operationID.uuidString.lowercased())",
                 directoryHint: .isDirectory)
             try FileManager.default.createDirectory(at: copyRoot, withIntermediateDirectories: true)
-            let ownedArchive = copyRoot.appending(path: sourceURL.lastPathComponent)
+            let archive = copyRoot.appending(path: sourceURL.lastPathComponent)
+            ownedArchive = archive
             let accessed = sourceURL.startAccessingSecurityScopedResource()
             defer { if accessed { sourceURL.stopAccessingSecurityScopedResource() } }
-            try FileManager.default.copyItem(at: sourceURL, to: ownedArchive)
-            retainedImportArchive = ownedArchive
+            try FileManager.default.copyItem(at: sourceURL, to: archive)
+            retainedImportArchive = archive
             let center = packageCenter
-            let result = try await Task.detached(priority: .userInitiated) {
+            let checkpoint = initialization.beforeImportInspection
+            let inspection = Task.detached(priority: .userInitiated) {
+                try await checkpoint?(operationID)
+                try Task.checkCancellation()
                 let staged = try center.stageAndInspect(
-                    sourceURL: ownedArchive,
+                    sourceURL: archive,
                     stagingParent: stagingRoot
                 )
                 do {
@@ -954,11 +996,17 @@ final class HanlinScriptingPlatform {
                     try? center.discard(staged)
                     throw error
                 }
-            }.value
-            guard importOperationID == operationID else {
-                try? center.discard(result.0)
-                return
             }
+            // Cancellation requests the original worker to stop, but its input
+            // remains owned until that worker has actually returned.
+            let result = try await withTaskCancellationHandler {
+                try await inspection.value
+            } onCancel: {
+                inspection.cancel()
+            }
+            inspectedPackage = result.0
+            try Task.checkCancellation()
+            guard importOperationID == operationID else { return nil }
             var checkedReport: HanlinMiniAppAuthoringReport?
             if FileManager.default.fileExists(atPath:
                 result.0.packageRoot.appending(path: "hanlin.authoring.json").path) {
@@ -973,40 +1021,65 @@ final class HanlinScriptingPlatform {
                 }
                 do {
                     checkedReport = try await MiniAppAuthoringService.validate(project: result.0.packageRoot, engine: engine)
+                } catch is CancellationError {
+                    throw CancellationError()
                 } catch {
                     checkedReport = .init(engine: engine, operation: "validate", succeeded: false,
                         diagnostics: [.init(code: "AUTHORING_VALIDATION", category: "error",
                             message: error.localizedDescription)])
                 }
             }
-            guard importOperationID == operationID else {
-                try? center.discard(result.0)
-                return
-            }
+            try Task.checkCancellation()
+            guard importOperationID == operationID else { return nil }
             authoringReport = checkedReport
             stagedPackage = result.0
             preview = result.1
             capabilityApprovals = .init(requests: result.1.requestedCapabilities)
             activity = .previewReady
             print("HANLIN_IMPORT_PACKAGE_PREVIEW: canInstall=\(canInstallPreview) entrypoints=\(result.1.entrypoints.count)")
+            return operationID
+        } catch is CancellationError {
+            discardPreview(expectedAttemptID: operationID)
+            return nil
         } catch {
-            guard importOperationID == operationID else { return }
+            guard importOperationID == operationID else { return nil }
             let message = Self.safeMessage(error)
             print("HANLIN_IMPORT_PACKAGE_CATCH_ERROR: \(message)")
             activity = .failed(message)
+            return operationID
         }
     }
 
-    func installPreview() async {
-        guard !isTransferringProductData else { return }
+    @discardableResult
+    func installPreview(expectedAttemptID: UUID? = nil) async -> ImportInstallationResult {
+        guard !isTransferringProductData else {
+            return .rejected("Package storage is temporarily busy.")
+        }
+        guard let operationID = importOperationID,
+              expectedAttemptID == nil || expectedAttemptID == operationID else {
+            return .rejected("This import is no longer current.")
+        }
+        guard !installingImportAttempts.contains(operationID) else {
+            return .rejected("This package is already being installed.")
+        }
         activeStoreOperations += 1
         defer { activeStoreOperations -= 1 }
-        guard activity != .installing else { return }
         print("HANLIN_INSTALL_PREVIEW_STARTED: canInstall=\(canInstallPreview)")
         guard let preview, canInstallPreview, let stagedPackage,
               let store, let bundler, let stagingRoot else {
-            activity = .failed("This package did not pass Import Preview.")
-            return
+            let message = "This package did not pass Import Preview."
+            activity = .failed(message)
+            return .rejected(message)
+        }
+        let ownedArchive = retainedImportArchive
+        importArtifactReaders.insert(operationID)
+        installingImportAttempts.insert(operationID)
+        defer {
+            installingImportAttempts.remove(operationID)
+            importArtifactReaders.remove(operationID)
+            if importOperationID != operationID {
+                discardImportArtifacts(package: stagedPackage, archive: ownedArchive)
+            }
         }
         activity = .installing
         let artifactRoot = stagingRoot.appending(
@@ -1024,8 +1097,10 @@ final class HanlinScriptingPlatform {
                 throw HanlinScriptExtensionStoreError.appGroupUnavailable
             }
             let publicationStore = extensionStore
+            let checkpoint = initialization.beforeInstallArtifact
             let installed = try await Task.detached(priority: .userInitiated) {
                 defer { try? FileManager.default.removeItem(at: artifactRoot) }
+                try await checkpoint?(operationID)
                 let contexts = Set(preview.entrypoints
                     .filter { ![.hanlinPython, .hanlinNativeScript, .hanlinExpo].contains($0.runtimeProfile)
                         && !($0.kind == .widget && $0.widgetEngine == .scriptwidget)
@@ -1091,10 +1166,9 @@ final class HanlinScriptingPlatform {
                 )
             }.value
             installedPackages = try await store.snapshots()
-            discardPreview()
+            discardPreview(expectedAttemptID: operationID)
             do {
                 try await refreshExtensionSnapshot()
-                activity = .idle
             } catch {
                 print("HANLIN_INSTALL_PREVIEW_PUBLICATION_FAILED: \(error)")
                 let diag = Self.makePublicationDiagnostic(
@@ -1105,11 +1179,13 @@ final class HanlinScriptingPlatform {
                 )
                 widgetPublicationDiagnostics[installed.installedPackageID] = diag
                 lastWidgetStorageDiagnostic = diag
-                activity = .idle
             }
+            return .installed(installed.installedPackageID)
         } catch {
             print("HANLIN_INSTALL_PREVIEW_FAILED: \(error)")
-            activity = .failed(Self.safeMessage(error))
+            let message = Self.safeMessage(error)
+            if importOperationID == operationID { activity = .failed(message) }
+            return .rejected(message)
         }
     }
 
@@ -1119,24 +1195,39 @@ final class HanlinScriptingPlatform {
         capabilityApprovals = updated
     }
 
-    func discardPreview() {
+    @discardableResult
+    func discardPreview(expectedAttemptID: UUID? = nil) -> Bool {
+        guard expectedAttemptID == nil || importOperationID == expectedAttemptID else { return false }
+        let operationID = importOperationID
+        let package = stagedPackage
+        let archive = retainedImportArchive
         importOperationID = nil
         authoringReport = nil
         repairWakeURL = nil
-        if let retainedImportArchive {
-            try? FileManager.default.removeItem(at: retainedImportArchive.deletingLastPathComponent())
-        }
         retainedImportArchive = nil
-        if let stagedPackage { try? packageCenter.discard(stagedPackage) }
         stagedPackage = nil
         preview = nil
         capabilityApprovals = .init(requests: [])
         if case .failed = activity {} else { activity = .idle }
+        if operationID.map({ importArtifactReaders.contains($0) }) != true {
+            discardImportArtifacts(package: package, archive: archive)
+        }
+        return true
     }
 
-    func reportImportFailure(_ error: Error) {
+    private func discardImportArtifacts(package: HanlinStagedPackage?, archive: URL?) {
+        if let archive { try? FileManager.default.removeItem(at: archive.deletingLastPathComponent()) }
+        if let package { try? packageCenter.discard(package) }
+    }
+
+    @discardableResult
+    func reportImportFailure(_ error: Error) -> UUID {
         discardPreview()
+        let operationID = UUID()
+        importOperationID = operationID
+        importAttemptID = operationID
         activity = .failed(Self.safeMessage(error))
+        return operationID
     }
 
     func clearFailure() {
@@ -2761,99 +2852,6 @@ final class HanlinScriptingPlatform {
         return value
     }
 
-    private func performSystemOperation(
-        _ operation: String,
-        payloadJSON: String
-    ) async throws -> HanlinScriptingSystemResult {
-        if operation.hasPrefix("miniapps."), let externalMiniAppOperation {
-            return .string(try await externalMiniAppOperation(operation, payloadJSON))
-        }
-        guard payloadJSON.utf8.count <= 24 * 1_024 * 1_024,
-              let data = payloadJSON.data(using: .utf8),
-              let payload = try JSONSerialization.jsonObject(with: data) as? [String: Any] else {
-            throw HanlinScriptingPlatformError.invalidSystemServicePayload
-        }
-        let pasteboard = UIPasteboard.general
-        switch operation {
-        case "pasteboard.changeCount": return .integer(pasteboard.changeCount)
-        case "pasteboard.hasStrings": return .bool(pasteboard.hasStrings)
-        case "pasteboard.hasImages": return .bool(pasteboard.hasImages)
-        case "pasteboard.hasURLs": return .bool(pasteboard.hasURLs)
-        case "pasteboard.numberOfItems": return .integer(pasteboard.numberOfItems)
-        case "pasteboard.getString": return .string(pasteboard.string)
-        case "pasteboard.getStrings": return .strings(pasteboard.strings)
-        case "pasteboard.getURL": return .string(pasteboard.url?.absoluteString)
-        case "pasteboard.getURLs": return .strings(pasteboard.urls?.map(\.absoluteString))
-        case "pasteboard.getImage":
-            return .string(try pasteboard.image.map(Self.encodedPasteboardImage)?.base64EncodedString())
-        case "pasteboard.getImages":
-            return .strings(try pasteboard.images?.prefix(16).map {
-                try Self.encodedPasteboardImage($0).base64EncodedString()
-            })
-        case "pasteboard.setString":
-            pasteboard.string = try Self.optionalBoundedString(payload["value"], limit: 1_048_576)
-            return .null
-        case "pasteboard.setStrings":
-            pasteboard.strings = try Self.optionalBoundedStrings(payload["value"])
-            return .null
-        case "pasteboard.setURL":
-            pasteboard.url = try Self.optionalURL(payload["value"])
-            return .null
-        case "pasteboard.setURLs":
-            pasteboard.urls = try Self.optionalURLs(payload["value"])
-            return .null
-        case "pasteboard.setImage":
-            pasteboard.image = try Self.optionalPasteboardImage(payload["value"])
-            return .null
-        case "pasteboard.setImages":
-            guard let values = payload["values"] else {
-                pasteboard.images = nil
-                return .null
-            }
-            guard let values = values as? [Any], values.count <= 16 else {
-                throw HanlinScriptingPlatformError.invalidSystemServicePayload
-            }
-            var totalBytes = 0
-            pasteboard.images = try values.map { value in
-                guard let encoded = value as? String,
-                      encoded.utf8.count <= 24 * 1_024 * 1_024,
-                      let data = Data(base64Encoded: encoded) else {
-                    throw HanlinScriptingPlatformError.invalidSystemServicePayload
-                }
-                totalBytes += data.count
-                guard totalBytes <= 16 * 1_024 * 1_024, let image = UIImage(data: data) else {
-                    throw HanlinScriptingPlatformError.invalidSystemServicePayload
-                }
-                return image
-            }
-            return .null
-        case "pasteboard.addItems":
-            pasteboard.addItems(try Self.pasteboardItems(from: payload["items"]))
-            return .null
-        case "pasteboard.setItems":
-            let items = try Self.pasteboardItems(from: payload["items"])
-            var options: [UIPasteboard.OptionsKey: Any] = [:]
-            if let localOnly = try Self.optionalBoolean(payload["localOnly"]) {
-                options[.localOnly] = localOnly
-            }
-            if let milliseconds = try Self.optionalFiniteNumber(payload["expirationMilliseconds"]) {
-                options[.expirationDate] = Date(timeIntervalSince1970: milliseconds / 1_000)
-            }
-            pasteboard.setItems(items, options: options)
-            return .null
-        case "pasteboard.getItems":
-            return .pasteboardItems(try Self.encodedPasteboardItems(pasteboard.items))
-        case "safari.openURL":
-            guard let urlString = try Self.optionalBoundedString(payload["url"], limit: 8_192),
-                  let url = URL(string: urlString), url.scheme != nil else {
-                throw HanlinScriptingPlatformError.invalidSystemServicePayload
-            }
-            return .bool(await UIApplication.shared.open(url, options: [:]))
-        default:
-            throw HanlinScriptingPlatformError.invalidSystemServicePayload
-        }
-    }
-
     private static func encodeJPEG(_ encodedImage: Data, compressionQuality: Double) throws -> Data {
         guard let image = UIImage(data: encodedImage),
               let data = image.jpegData(compressionQuality: compressionQuality) else {
@@ -2863,176 +2861,6 @@ final class HanlinScriptingPlatform {
             )
         }
         return data
-    }
-
-    private static func encodedPasteboardImage(_ image: UIImage) throws -> Data {
-        guard let data = image.pngData(), data.count <= 16 * 1_024 * 1_024 else {
-            throw HanlinScriptingPlatformError.invalidSystemServicePayload
-        }
-        return data
-    }
-
-    private static func optionalPasteboardImage(_ value: Any?) throws -> UIImage? {
-        guard let value, !(value is NSNull) else { return nil }
-        guard let encoded = value as? String,
-              encoded.utf8.count <= 24 * 1_024 * 1_024,
-              let data = Data(base64Encoded: encoded), data.count <= 16 * 1_024 * 1_024,
-              let image = UIImage(data: data) else {
-            throw HanlinScriptingPlatformError.invalidSystemServicePayload
-        }
-        return image
-    }
-
-    private static func pasteboardItems(from value: Any?) throws -> [[String: Any]] {
-        guard let wireItems = value as? [Any], wireItems.count <= 64 else {
-            throw HanlinScriptingPlatformError.invalidSystemServicePayload
-        }
-        var totalBytes = 0
-        return try wireItems.map { wireItem in
-            guard let representations = wireItem as? [String: Any], representations.count <= 64 else {
-                throw HanlinScriptingPlatformError.invalidSystemServicePayload
-            }
-            return try representations.reduce(into: [String: Any]()) { item, entry in
-                let identifier = entry.key
-                guard !identifier.isEmpty, identifier.utf8.count <= 512, !identifier.contains("\0"),
-                      let wireValue = entry.value as? [String: Any],
-                      let kind = wireValue["kind"] as? String,
-                      let encodedValue = wireValue["value"] as? String else {
-                    throw HanlinScriptingPlatformError.invalidSystemServicePayload
-                }
-                switch kind {
-                case "string":
-                    let byteCount = encodedValue.utf8.count
-                    guard byteCount <= 1_048_576 else {
-                        throw HanlinScriptingPlatformError.invalidSystemServicePayload
-                    }
-                    totalBytes += byteCount
-                    item[identifier] = encodedValue
-                case "data", "image":
-                    guard encodedValue.utf8.count <= 24 * 1_024 * 1_024,
-                          let data = Data(base64Encoded: encodedValue) else {
-                        throw HanlinScriptingPlatformError.invalidSystemServicePayload
-                    }
-                    totalBytes += data.count
-                    if kind == "image" {
-                        guard let image = UIImage(data: data) else {
-                            throw HanlinScriptingPlatformError.invalidSystemServicePayload
-                        }
-                        item[identifier] = image
-                    } else {
-                        item[identifier] = data
-                    }
-                default:
-                    throw HanlinScriptingPlatformError.invalidSystemServicePayload
-                }
-                guard totalBytes <= 16 * 1_024 * 1_024 else {
-                    throw HanlinScriptingPlatformError.invalidSystemServicePayload
-                }
-            }
-        }
-    }
-
-    private static func encodedPasteboardItems(
-        _ items: [[String: Any]]
-    ) throws -> [HanlinScriptingPasteboardItem] {
-        guard items.count <= 64 else {
-            throw HanlinScriptingPlatformError.invalidSystemServicePayload
-        }
-        var totalBytes = 0
-        return try items.map { item in
-            guard item.count <= 64 else {
-                throw HanlinScriptingPlatformError.invalidSystemServicePayload
-            }
-            var representations: [String: HanlinScriptingPasteboardItem.Representation] = [:]
-            for (identifier, value) in item {
-                guard !identifier.isEmpty, identifier.utf8.count <= 512, !identifier.contains("\0") else {
-                    throw HanlinScriptingPlatformError.invalidSystemServicePayload
-                }
-                let representation: HanlinScriptingPasteboardItem.Representation?
-                if let string = value as? String {
-                    let byteCount = string.utf8.count
-                    guard byteCount <= 1_048_576 else {
-                        throw HanlinScriptingPlatformError.invalidSystemServicePayload
-                    }
-                    totalBytes += byteCount
-                    representation = .string(string)
-                } else if let image = value as? UIImage {
-                    let data = try encodedPasteboardImage(image)
-                    totalBytes += data.count
-                    representation = .image(data)
-                } else if let data = value as? Data {
-                    totalBytes += data.count
-                    representation = .data(data)
-                } else if let url = value as? URL {
-                    let string = url.absoluteString
-                    totalBytes += string.utf8.count
-                    representation = .string(string)
-                } else {
-                    representation = nil
-                }
-                guard totalBytes <= 16 * 1_024 * 1_024 else {
-                    throw HanlinScriptingPlatformError.invalidSystemServicePayload
-                }
-                if let representation { representations[identifier] = representation }
-            }
-            return HanlinScriptingPasteboardItem(representations: representations)
-        }
-    }
-
-    private static func optionalBoolean(_ value: Any?) throws -> Bool? {
-        if value == nil || value is NSNull { return nil }
-        guard let number = value as? NSNumber, CFGetTypeID(number) == CFBooleanGetTypeID() else {
-            throw HanlinScriptingPlatformError.invalidSystemServicePayload
-        }
-        return number.boolValue
-    }
-
-    private static func optionalFiniteNumber(_ value: Any?) throws -> Double? {
-        if value == nil || value is NSNull { return nil }
-        guard let number = value as? NSNumber,
-              CFGetTypeID(number) != CFBooleanGetTypeID(), number.doubleValue.isFinite else {
-            throw HanlinScriptingPlatformError.invalidSystemServicePayload
-        }
-        return number.doubleValue
-    }
-
-    nonisolated private static func optionalBoundedString(_ value: Any?, limit: Int) throws -> String? {
-        if value == nil || value is NSNull { return nil }
-        guard let value = value as? String, value.utf8.count <= limit, !value.contains("\0") else {
-            throw HanlinScriptingPlatformError.invalidSystemServicePayload
-        }
-        return value
-    }
-
-    nonisolated private static func optionalBoundedStrings(_ value: Any?) throws -> [String]? {
-        if value == nil || value is NSNull { return nil }
-        guard let values = value as? [Any], values.count <= 128 else {
-            throw HanlinScriptingPlatformError.invalidSystemServicePayload
-        }
-        return try values.map {
-            guard let value = try optionalBoundedString($0, limit: 1_048_576) else {
-                throw HanlinScriptingPlatformError.invalidSystemServicePayload
-            }
-            return value
-        }
-    }
-
-    nonisolated private static func optionalURL(_ value: Any?) throws -> URL? {
-        guard let string = try optionalBoundedString(value, limit: 8_192) else { return nil }
-        guard let url = URL(string: string), url.scheme != nil else {
-            throw HanlinScriptingPlatformError.invalidSystemServicePayload
-        }
-        return url
-    }
-
-    nonisolated private static func optionalURLs(_ value: Any?) throws -> [URL]? {
-        guard let strings = try optionalBoundedStrings(value) else { return nil }
-        return try strings.map {
-            guard $0.utf8.count <= 8_192, let url = URL(string: $0), url.scheme != nil else {
-                throw HanlinScriptingPlatformError.invalidSystemServicePayload
-            }
-            return url
-        }
     }
 
     private func performLocation(
@@ -3509,18 +3337,6 @@ final class HanlinScriptingPlatform {
 #endif
     }
 
-    nonisolated static func stablePackageID(for manifest: HanlinScriptingManifest) throws -> HanlinPackageID {
-        if let explicitID = manifest.hanlinAppID {
-            return try HanlinPackageID(validating: explicitID)
-        }
-        if case let .string(explicitID)? = manifest.unknownFields["hanlinAppID"] {
-            return try HanlinPackageID(validating: explicitID)
-        }
-        let digest = SHA256.hash(data: Data(manifest.name.precomposedStringWithCanonicalMapping.utf8))
-            .map { String(format: "%02x", $0) }.joined()
-        return try HanlinPackageID(validating: "script-\(digest.prefix(24))")
-    }
-
     private static func applicationSupportDirectory() throws -> URL {
         guard let url = FileManager.default.urls(for: .applicationSupportDirectory, in: .userDomainMask).first else {
             throw HanlinPackageCenterError.stagingFailed
@@ -3539,117 +3355,9 @@ final class HanlinScriptingPlatform {
         }
         return String(String(describing: error).prefix(512))
     }
-
-    nonisolated private static func compiledPath(for sourcePath: String) throws -> String {
-        guard sourcePath.hasPrefix("source/"), !sourcePath.contains(".."), !sourcePath.contains("\\") else {
-            throw HanlinScriptingPlatformError.invalidEntrypointPath
-        }
-        let relative = String(sourcePath.dropFirst("source/".count))
-        guard let dot = relative.lastIndex(of: "."), dot > relative.startIndex else {
-            throw HanlinScriptingPlatformError.invalidEntrypointPath
-        }
-        let extensionName = relative[relative.index(after: dot)...].lowercased()
-        guard ["ts", "tsx", "js", "jsx"].contains(extensionName) else {
-            throw HanlinScriptingPlatformError.invalidEntrypointPath
-        }
-        return "compiled/\(relative[..<dot]).js"
-    }
-
-    nonisolated private static func pythonSourceBundle(
-        preview: HanlinImportPreview
-    ) throws -> HanlinScriptingBundle {
-        let metadata = try HanlinScriptingSDK.metadata()
-        let optionsHash = SHA256.hash(data: Data("python-source-v1".utf8))
-            .map { String(format: "%02x", $0) }.joined()
-        let fingerprint = SHA256.hash(data: Data([
-            preview.source.contentSHA256,
-            "CPython-3.14.6",
-            "200ef60eb67be0483ceb638daa9048f84f41a9a952707a5ad4c3198037c7b583",
-            metadata.baselineID,
-            metadata.baselineDigest,
-            optionsHash,
-        ].joined(separator: "\n").utf8)).map { String(format: "%02x", $0) }.joined()
-        return .init(
-            manifest: .init(
-                compilerVersion: "CPython-3.14.6",
-                compilerIntegrity: "200ef60eb67be0483ceb638daa9048f84f41a9a952707a5ad4c3198037c7b583",
-                compilerOptionsHash: optionsHash,
-                baselineID: metadata.baselineID,
-                baselineDigest: metadata.baselineDigest,
-                hanlinABIVersion: HanlinScriptContractSupport.multiRuntime.abiVersion.description,
-                packageContentDigest: preview.source.contentSHA256,
-                cacheFingerprint: fingerprint,
-                files: []
-            ),
-            modules: [],
-            diagnostics: []
-        )
-    }
-
-    nonisolated private static func nativeScriptSourceBundle(
-        preview: HanlinImportPreview
-    ) throws -> HanlinScriptingBundle {
-        let metadata = try HanlinScriptingSDK.metadata()
-        let runtimeIdentity = "NativeScript-\(HanlinMiniAppHostVersions.nativeScriptRuntimeVersion)"
-        let optionsHash = SHA256.hash(data: Data("nativescript-source-v1".utf8))
-            .map { String(format: "%02x", $0) }.joined()
-        let fingerprint = SHA256.hash(data: Data([
-            preview.source.contentSHA256,
-            runtimeIdentity,
-            metadata.baselineID,
-            metadata.baselineDigest,
-            optionsHash,
-        ].joined(separator: "\n").utf8)).map { String(format: "%02x", $0) }.joined()
-        return .init(
-            manifest: .init(
-                compilerVersion: "\(runtimeIdentity)-prepared",
-                compilerIntegrity: preview.source.contentSHA256,
-                compilerOptionsHash: optionsHash,
-                baselineID: metadata.baselineID,
-                baselineDigest: metadata.baselineDigest,
-                hanlinABIVersion: HanlinScriptContractSupport.multiRuntime.abiVersion.description,
-                packageContentDigest: preview.source.contentSHA256,
-                cacheFingerprint: fingerprint,
-                files: []
-            ),
-            modules: [],
-            diagnostics: []
-        )
-    }
-
-    nonisolated private static func preparedSourceBundle(
-        preview: HanlinImportPreview,
-        compilerVersion: String
-    ) throws -> HanlinScriptingBundle {
-        let metadata = try HanlinScriptingSDK.metadata()
-        let optionsHash = SHA256.hash(data: Data(compilerVersion.utf8))
-            .map { String(format: "%02x", $0) }.joined()
-        let fingerprint = SHA256.hash(data: Data([
-            preview.source.contentSHA256,
-            compilerVersion,
-            metadata.baselineID,
-            metadata.baselineDigest,
-            optionsHash,
-        ].joined(separator: "\n").utf8)).map { String(format: "%02x", $0) }.joined()
-        return .init(
-            manifest: .init(
-                compilerVersion: compilerVersion,
-                compilerIntegrity: preview.source.contentSHA256,
-                compilerOptionsHash: optionsHash,
-                baselineID: metadata.baselineID,
-                baselineDigest: metadata.baselineDigest,
-                hanlinABIVersion: HanlinScriptContractSupport.multiRuntime.abiVersion.description,
-                packageContentDigest: preview.source.contentSHA256,
-                cacheFingerprint: fingerprint,
-                files: []
-            ),
-            modules: [],
-            diagnostics: []
-        )
-    }
 }
 
-private enum HanlinScriptingPlatformError: Error {
+enum HanlinScriptingPlatformError: Error {
     case artifactEnumerationFailed
     case compiledEntrypointTooLarge
     case invalidEntrypointPath

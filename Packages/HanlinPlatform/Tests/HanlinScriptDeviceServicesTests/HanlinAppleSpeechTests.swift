@@ -135,7 +135,9 @@ struct HanlinAppleSpeechTests {
         }
         do { _ = try await work.value; Issue.record("Cancelled discovery must not publish a result") }
         catch is CancellationError {}
-        let request = HanlinSpeechOperationRequest(operation: .detectActivity)
+        var request = HanlinSpeechOperationRequest(operation: .detectActivity)
+        request.companionEngine = .transcriber
+        request.locale = "en-US"
         do {
             _ = try await HanlinAppleSpeechService().execute(request,
                 input: .fileURL(URL(string: "https://example.invalid/audio.wav")!))

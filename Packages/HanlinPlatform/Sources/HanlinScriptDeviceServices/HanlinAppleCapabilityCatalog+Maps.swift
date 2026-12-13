@@ -62,6 +62,9 @@ extension HanlinAppleCapabilityCatalog {
         ]
         return specs.map { operation, english, hebrew, required, presentation in
             var request = properties.filter { operation.requestKeys.contains($0.key) }
+            if operation == .directions {
+                request["transport"] = ["type": "string", "enum": ["automobile", "walking", "cycling", "any"]]
+            }
             request["operation"] = ["type": "string", "const": operation.rawValue]
             var record = descriptor(
                 operationID: "maps." + operation.rawValue, family: "maps", framework: "MapKit",

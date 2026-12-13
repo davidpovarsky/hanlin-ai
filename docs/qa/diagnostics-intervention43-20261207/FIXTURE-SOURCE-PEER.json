@@ -1,0 +1,76 @@
+{
+  "actualReadSHA256": "81bea0ebd10612d1b1724127ca6eb65b56b65bf2715764ae0ccb2acda589d522",
+  "bindings": {
+    "/Users/m1/builds/hanlin-live-intervention-frontdoor-8c41bf36/evidence/source-review-03-original-contract-fixture-20261207/MANIFEST.json": "46002a885e186013b799661dce0472c7182bfb312f02507c177d85e1f6fa6900",
+    "/Users/m1/builds/hanlin-live-intervention-frontdoor-8c41bf36/evidence/source-review-03-original-contract-fixture-20261207/ORIGINAL-CONTRACT.json": "4106e65e96eefef6a97f8a844d8f087607bef7341726aebb22203a20ddc06fb9",
+    "/Users/m1/builds/hanlin-live-intervention-frontdoor-8c41bf36/evidence/source-review-03-original-contract-fixture-20261207/PLAN.json": "048ba65c68f180bcb345beb56a0280cae8c2ff6f5cf97ba3213f5549eeec6c87",
+    "/Users/m1/builds/hanlin-live-intervention-frontdoor-8c41bf36/evidence/source-review-03-original-contract-fixture-20261207/after.swift": "cc8749829b73dd3caa650c93ce9b880d41c19a9856c7699ec106132384040399",
+    "/Users/m1/builds/hanlin-live-intervention-frontdoor-8c41bf36/evidence/source-review-03-original-contract-fixture-20261207/before.swift": "0d04b7ccbe15cc33b1be816429866a71c361879268df0a0de1a4df84defc1b62",
+    "/Users/m1/builds/hanlin-live-intervention-frontdoor-8c41bf36/evidence/source-review-03-original-contract-fixture-20261207/change.diff": "e7d4b69d22678c1c6fad7bf772b39c2d16667d4d82acd4d596ea40d20a2bc4a4"
+  },
+  "changedMethods": [
+    "originalUUIDPayloadAndSequenceRulesRemainUnchanged",
+    "publicControllerAdmitsTheOriginalInstructionIntoTheNextHTTPBody"
+  ],
+  "checksExecuted": [
+    "read-only exact Git preimage and original SDK/API blobs",
+    "actual frozen/live hashes",
+    "full-file transformation equality"
+  ],
+  "commands": [
+    {
+      "empty": true,
+      "group": 47479,
+      "label": "exact-git-preimage",
+      "receipt": "/Users/m1/builds/hanlin-studio-native-values-recovery-8c41bf36/evidence/peer-agent09-original-contract-fixture03-20261207/exact-git-preimage.process.json",
+      "sha256": "c682316c5c1b46e19f4b62082f0f944a1dfe43e0c2a11b18d1218f9c73732aeb"
+    },
+    {
+      "empty": true,
+      "group": 47480,
+      "label": "original-sdk",
+      "receipt": "/Users/m1/builds/hanlin-studio-native-values-recovery-8c41bf36/evidence/peer-agent09-original-contract-fixture03-20261207/original-sdk.process.json",
+      "sha256": "bad00e7b8cf6ada5c49e45cf817fe65cbe2e669b31686d4a8798d5daae2107f0"
+    },
+    {
+      "empty": true,
+      "group": 47481,
+      "label": "original-api",
+      "receipt": "/Users/m1/builds/hanlin-studio-native-values-recovery-8c41bf36/evidence/peer-agent09-original-contract-fixture03-20261207/original-api.process.json",
+      "sha256": "f157197692ef3236a67548d9fd4b67a1f63774c21b08f33f39ceb083cd624a63"
+    }
+  ],
+  "createdAtUTC": "2026-12-07T03:01:50.675728+00:00",
+  "findings": [
+    "Original active same-session foreign-run request reaches requireActive before the later staleContext guard; cancelled is the actual unmodified SDK contract.",
+    "The HTTP fixture intentionally produces an unknown-tool result. Original APIManager builds preparedAssistantTools only with tools enabled and requires that adapter for toolResult consumption, so tools:true restores the real fixture prerequisite.",
+    "The first actual captured HTTP body must advertise tools while the invented unknown function remains absent. No external provider or host tool invocation is introduced.",
+    "Exact whole-file reconstruction proves all other eight methods, helpers, HTTP response bytes and the original history/sequence/zero-persistence assertions unchanged.",
+    "Original failed runtime remains failed. The two corrected methods require actual native execution; the other 41 passes are not replayed or newly credited by this source review."
+  ],
+  "fullFileReconstructedFromExactGitPreimage": true,
+  "nativeExecuted": false,
+  "originalAPIManager": "dd5b767af5b7051ad5f737c948c3ab75bc5dcba75bf84dc9c4f8db3f9f6cf033",
+  "originalSDK": "c8d9fe61f0258c304f2c81e83b0420e3fdc035157339143ea01e5abff95969d8",
+  "productionInputsUnchanged": {
+    "AI_HLY/Downstream/ChatCore/HanlinAppAgentSessionOwner.swift": "21c7ba45aa87a25292342d3a26531155a8c2302685b6fa710761e189da76c47f",
+    "AI_HLY/Downstream/SDK/HanlinConversationController.swift": "b8dcd4e946de1da9b6702f24a46203a2e24dceff7f5ce50ccde2e79b1a7f4d4f"
+  },
+  "reviewer": "/root/miniapps_release",
+  "runtimeBindingFromAuthenticatedPlan": {
+    "actualFailures": [
+      "originalUUIDPayloadAndSequenceRulesRemainUnchanged",
+      "publicControllerAdmitsTheOriginalInstructionIntoTheNextHTTPBody"
+    ],
+    "logSHA256": "3fb1c98228eb297e28ee40fc4d23a682e5f2a84b66f49167a53d30057423fb7d",
+    "overallStatus": "FAILED",
+    "receiptSHA256": "187d4f1e304b9cb2718077f3ce35d8acab7737473692f15b0d407409b3a7e488",
+    "resultSHA256": "f34d2bae971568f20397d191cbff7588604a3b2440a8b851d316bfca10913fa7",
+    "source": "65554f1d3ab34439c406540efaa2c092af08c65e"
+  },
+  "runtimeRawIndependentlyRead": false,
+  "sourceBase": "097ab5275ca4e44d864c69f4099544925eca59e3",
+  "sourceModified": false,
+  "sourceRoot": "/Users/m1/builds/hanlin-live-intervention-frontdoor-8c41bf36/source",
+  "status": "SOURCE_PEER_PASS"
+}

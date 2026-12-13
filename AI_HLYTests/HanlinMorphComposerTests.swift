@@ -1,5 +1,6 @@
 import CoreGraphics
 import HanlinPresentationKit
+import SwiftUI
 import Testing
 @testable import AI_Hanlin
 
@@ -45,6 +46,22 @@ struct HanlinMorphComposerTests {
         #expect(keyboard.inputHeight - keyboard.editorHeight == original.inputHeight - original.editorHeight)
         #expect(layout(800) == original)
         #expect(keyboard.editorHeight >= HanlinMorphStyle.editorMinimumHeight)
+    }
+
+    @Test("Landscape keyboard makes room for a full accessibility line before decorative padding")
+    func landscapeAccessibilityLine() {
+        func layout(_ height: CGFloat) -> HanlinMorphGeometry.Layout {
+            HanlinMorphGeometry.layout(availableHeight: height, accessoryNaturalHeight: 0,
+                capabilitiesHeight: 36, naturalEditorHeight: 59, toolbarHeight: 44,
+                isPanelExpanded: false, isEditorExpanded: false, minimumLineHeight: 80)
+        }
+        let compact = layout(178)
+        #expect(compact.editorHeight >= 80)
+        #expect(compact.editorMaximumHeight >= 80)
+        #expect(compact.inputHeight >= compact.editorHeight + HanlinMorphStyle.inputControlHitSize)
+        let outer = HanlinMorphStyle.topInset + HanlinMorphStyle.bottomInset
+        #expect(compact.hostOverhead + compact.inputHeight + outer * compact.inputSpacingScale <= 178.001)
+        #expect(layout(546).inputSpacingScale == 1)
     }
 
     @Test("Natural page height is bounded by the reference viewport")
@@ -136,6 +153,26 @@ struct HanlinMorphComposerTests {
         #expect(!HanlinMorphGeometry.isBackSwipe(horizontal: -100, vertical: 90))
     }
 
+    @Test("The actual leading edge accepts only inward Back movement in either layout", arguments: [false, true])
+    func leadingEdgeBackSwipeUsesLayoutDirection(rightToLeft: Bool) {
+        let direction: LayoutDirection = rightToLeft ? .rightToLeft : .leftToRight
+        let inward: CGFloat = rightToLeft ? -1 : 1
+        #expect(HanlinMorphGeometry.isBackSwipe(horizontal: inward * 66,
+            vertical: 10, layoutDirection: direction))
+        #expect(!HanlinMorphGeometry.isBackSwipe(horizontal: inward * 65,
+            vertical: 10, layoutDirection: direction))
+        #expect(!HanlinMorphGeometry.isBackSwipe(horizontal: -inward * 100,
+            vertical: 0, layoutDirection: direction))
+        #expect(!HanlinMorphGeometry.isBackSwipe(horizontal: inward * 100,
+            vertical: 90, layoutDirection: direction))
+        #expect(!HanlinMorphGeometry.isBackSwipe(horizontal: 0,
+            vertical: 100, layoutDirection: direction))
+        // Preserve the original callable API and its reference-direction contract.
+        let legacy: (CGFloat, CGFloat) -> Bool = HanlinMorphGeometry.isBackSwipe(horizontal:vertical:)
+        #expect(legacy(-66, 10))
+        #expect(!legacy(66, 10))
+    }
+
     @Test("Home and detail tags remain distinct across page changes")
     func pageIdentity() {
         let home = HanlinMorphPageID<String>.home
@@ -198,6 +235,39 @@ struct HanlinMorphComposerTests {
         #expect(HanlinMorphGeometry.expandedEditorHeight(availableHeight: 200, editorBudget: 50) == 50)
         #expect(HanlinMorphGeometry.expandedEditorHeight(availableHeight: 0, editorBudget: 0) == 0)
         #expect(HanlinMorphGeometry.expandedEditorHeight(availableHeight: .nan, editorBudget: .infinity) == 0)
+    }
+
+    @MainActor
+    @Test("Late native dismissal cannot close a reopened picker")
+    func modelDismissalRespectsGeneration() {
+        let coordinator = HanlinComposerPopupCoordinator()
+        coordinator.open(.tools)
+        for _ in 0..<10 {
+            coordinator.toggle(.model)
+            let previous = coordinator.modelPresentationGeneration
+            coordinator.pushModelSubroute()
+            coordinator.toggle(.model)
+            coordinator.toggle(.model)
+            coordinator.modelDidDismiss(presentationID: previous)
+            #expect(coordinator.isModelPresented)
+            #expect(coordinator.modelNavigationPath.isEmpty)
+            let current = coordinator.modelPresentationGeneration
+            coordinator.modelDidDismiss(presentationID: current)
+            coordinator.modelDidDismiss(presentationID: current)
+            #expect(!coordinator.isModelPresented)
+            #expect(coordinator.activePopup == .tools)
+        }
+    }
+
+    @MainActor
+    @Test("Custom provider labels preserve names and never expose generated IDs")
+    func modelProviderLabels() {
+        let code = "CUSTOM_ABC01234"
+        let provider = APIKeys(name: "  My provider  ", company: code, from: .custom)
+        #expect(HanlinModelPickerPopover.providerTitle(company: code, providers: [provider]) == "My provider")
+        provider.name = code
+        #expect(HanlinModelPickerPopover.providerTitle(company: code, providers: [provider]) != code)
+        #expect(HanlinModelPickerPopover.providerTitle(company: code, providers: []) != code)
     }
 
     @MainActor

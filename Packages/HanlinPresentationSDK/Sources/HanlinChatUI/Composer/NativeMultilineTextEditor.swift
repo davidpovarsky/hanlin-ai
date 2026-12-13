@@ -20,6 +20,42 @@ public struct ComposerHeightPreferenceKey: PreferenceKey {
     }
 }
 
+/// Reads the selection from the existing editor without taking over its delegate.
+/// The host applies the returned edit to its authoritative draft and SelectionRequest.
+@MainActor
+public final class HanlinPromptEditorAnchor {
+    private weak var editor: UITextView?
+
+    public init() {}
+
+    public func observe(_ view: UITextView, event: NativeMultilineTextEditor.LifecycleEvent) {
+        switch event {
+        case .attached, .focusChanged:
+            editor = view
+        case .detached:
+            if editor === view { editor = nil }
+        }
+    }
+
+    public func inserting(_ content: String, into draft: String) -> (text: String, selection: NSRange)? {
+        guard !content.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty else { return nil }
+        guard editor?.markedTextRange == nil else { return nil }
+        var insertion = draft.endIndex
+        if let editor, let shown = editor.text, shown.utf8.elementsEqual(draft.utf8),
+           let selection = Range(editor.selectedRange, in: draft) {
+            // A selected passage is often the text the prompt is meant to act on.
+            // Insert before it instead of deleting it.
+            insertion = selection.lowerBound
+        }
+        let before = draft[..<insertion]
+        let after = draft[insertion...]
+        let leading = before.last?.isWhitespace == false && content.first?.isWhitespace == false ? "\n" : ""
+        let trailing = after.first?.isWhitespace == false && content.last?.isWhitespace == false ? "\n" : ""
+        let prefix = String(before) + leading + content + trailing
+        return (prefix + String(after), NSRange(location: prefix.utf16.count, length: 0))
+    }
+}
+
 public struct NativeMultilineTextEditor: UIViewRepresentable {
     /// One host-owned draft value, with explicit ownership and write identity.
     /// A host changes revision for every authoritative write, including an
@@ -132,6 +168,17 @@ public struct NativeMultilineTextEditor: UIViewRepresentable {
         maxHeight: CGFloat = 140
     ) -> Bool {
         fittingHeight > maxHeight
+    }
+
+    private static let editorInsets = UIEdgeInsets(top: 8, left: 4, bottom: 8, right: 4)
+
+    @MainActor private static func editorFont(surface: HanlinHostSurface, dynamicTypeSize: DynamicTypeSize) -> UIFont {
+        surface.uiFont(for: .composer, dynamicTypeSize: dynamicTypeSize) ?? HanlinTypography.uiFont(.body)
+    }
+
+    @MainActor public static func minimumLineHeight(surface: HanlinHostSurface, dynamicTypeSize: DynamicTypeSize) -> CGFloat {
+        let font = editorFont(surface: surface, dynamicTypeSize: dynamicTypeSize)
+        return ceil(font.lineHeight + editorInsets.top + editorInsets.bottom)
     }
 
     public static func automaticHeightBounds(for textView: UITextView, isEmpty: Bool, availableHeight: CGFloat) -> (min: CGFloat, max: CGFloat) {
@@ -343,14 +390,14 @@ public struct NativeMultilineTextEditor: UIViewRepresentable {
     public func makeUIView(context: Context) -> MultilineInnerTextView {
         let textView = MultilineInnerTextView()
         textView.delegate = context.coordinator
-        context.coordinator.updatePreferredFont(context.environment.hanlinHostSurface.uiFont(for: .composer,
-            dynamicTypeSize: context.environment.dynamicTypeSize) ?? HanlinTypography.uiFont(.body), in: textView)
+        context.coordinator.updatePreferredFont(Self.editorFont(surface: context.environment.hanlinHostSurface,
+            dynamicTypeSize: context.environment.dynamicTypeSize), in: textView)
         textView.onCompositionEnded = { [weak coordinator = context.coordinator] view in
             coordinator?.compositionEnded(in: view)
         }
         textView.adjustsFontForContentSizeCategory = true
         textView.backgroundColor = .clear
-        textView.textContainerInset = UIEdgeInsets(top: 8, left: 4, bottom: 8, right: 4)
+        textView.textContainerInset = Self.editorInsets
         textView.textContainer.lineFragmentPadding = 0
         textView.tintColor = UIColor.tintColor
         textView.isScrollEnabled = false
@@ -387,8 +434,8 @@ public struct NativeMultilineTextEditor: UIViewRepresentable {
 
         // Remember the latest font even while an IME owns marked text. A real
         // composition end applies it even when cancellation makes no Binding write.
-        context.coordinator.updatePreferredFont(context.environment.hanlinHostSurface.uiFont(for: .composer,
-            dynamicTypeSize: context.environment.dynamicTypeSize) ?? HanlinTypography.uiFont(.body), in: uiView)
+        context.coordinator.updatePreferredFont(Self.editorFont(surface: context.environment.hanlinHostSurface,
+            dynamicTypeSize: context.environment.dynamicTypeSize), in: uiView)
 
         guard uiView.markedTextRange == nil else { return }
 
@@ -514,17 +561,38 @@ public struct NativeMultilineTextEditor: UIViewRepresentable {
         #if DEBUG || HANLIN_TESTING
         private let editDiagnosticsEnabled = ProcessInfo.processInfo.environment["HANLIN_COMPOSER_EDIT_DIAGNOSTICS"] == "1"
         private var editDiagnosticSequence = 0
+        // Long, uninterrupted XCUI typing can exhaust the ordinary trace
+        // before the first hundred characters. Compare delivered delegate
+        // deltas against native storage and the bound draft without text.
+        private let measuresDelivery = ProcessInfo.processInfo.environment["HANLIN_COMPOSER_DELIVERY_COUNTS"] == "1"
+        private var deliveredChanges = 0
+        private var deliveredUTF16Delta = 0
+        private var publishedChanges = 0
+        private var sampleScheduled = false
+
+        private func scheduleDeliverySample(in view: UITextView) {
+            guard editDiagnosticsEnabled, measuresDelivery, !sampleScheduled else { return }
+            sampleScheduled = true
+            DispatchQueue.main.asyncAfter(deadline: .now() + 0.5) { [weak self, weak view] in
+                guard let self, let view else { return }
+                self.sampleScheduled = false
+                self.traceEdit("delivery-sample", in: view)
+            }
+        }
         private let editDiagnosticID = UUID().uuidString
 
         /// Opt-in native acceptance trace. Never includes text, prompts or hashes.
         private func traceEdit(_ event: String, in textView: UITextView,
                                detail: String = "") {
             guard editDiagnosticsEnabled, editDiagnosticSequence < 512 else { return }
+            if measuresDelivery {
+                guard ["delivery-sample", "focus-begin", "focus-end", "model-reconcile"].contains(event) else { return }
+            }
             editDiagnosticSequence += 1
             let native = textView.text ?? ""
             let model = parent.currentText
             let selection = textView.selectedRange
-            print("HANLIN_COMPOSER_EDIT id=\(editDiagnosticID) nativeID=\(ObjectIdentifier(textView)) sequence=\(editDiagnosticSequence) event=\(event) nativeUTF16=\(native.utf16.count) modelUTF16=\(model.utf16.count) renderedUTF16=\(parent.text.utf16.count) synchronizedUTF16=\(lastSynchronizedModelText.utf16.count) nativeEqualsModel=\(native.utf8.elementsEqual(model.utf8)) selection=\(selection.location):\(selection.length) editing=\(isEditing) firstResponder=\(textView.isFirstResponder) marked=\(textView.markedTextRange != nil) \(detail)")
+            print("HANLIN_COMPOSER_EDIT id=\(editDiagnosticID) nativeID=\(ObjectIdentifier(textView)) sequence=\(editDiagnosticSequence) event=\(event) nativeUTF16=\(native.utf16.count) modelUTF16=\(model.utf16.count) renderedUTF16=\(parent.text.utf16.count) synchronizedUTF16=\(lastSynchronizedModelText.utf16.count) nativeEqualsModel=\(native.utf8.elementsEqual(model.utf8)) selection=\(selection.location):\(selection.length) editing=\(isEditing) firstResponder=\(textView.isFirstResponder) marked=\(textView.markedTextRange != nil) deliveredChanges=\(deliveredChanges) deliveredUTF16Delta=\(deliveredUTF16Delta) publishedChanges=\(publishedChanges) \(detail)")
         }
         #endif
 
@@ -726,6 +794,10 @@ public struct NativeMultilineTextEditor: UIViewRepresentable {
                 #endif
                 let changed = publishNativeTextIfChanged(nativeText)
                 #if DEBUG || HANLIN_TESTING
+                if measuresDelivery {
+                    publishedChanges += 1
+                    scheduleDeliverySample(in: textView)
+                }
                 traceEdit("native-after-publish", in: textView)
                 #endif
                 if changed && nativeText.hasSuffix("@") {
@@ -742,18 +814,30 @@ public struct NativeMultilineTextEditor: UIViewRepresentable {
             replacementText text: String
         ) -> Bool {
             #if DEBUG || HANLIN_TESTING
+            if measuresDelivery {
+                deliveredChanges += 1
+                deliveredUTF16Delta += text.utf16.count - range.length
+                scheduleDeliverySample(in: textView)
+            }
             traceEdit("native-should-change", in: textView,
                       detail: "range=\(range.location):\(range.length) replacementUTF16=\(text.utf16.count)")
             #endif
-            guard text.isEmpty, textView.textColor != .placeholderText else { return true }
+            guard text.isEmpty else { return true }
+            return !deleteMentionIfNeeded(in: textView, range: range)
+        }
+
+        /// One policy serves both delegate-driven edits and UIKit's direct
+        /// UIKeyInput deletion, which can publish didChange without shouldChange.
+        fileprivate func deleteMentionIfNeeded(in textView: UITextView, range: NSRange) -> Bool {
+            guard textView.markedTextRange == nil, textView.textColor != .placeholderText,
+                  range.length > 0 else { return false }
             let raw = textView.text ?? ""
-            let ns = raw as NSString
-            if let match = Self.matchContaining(index: range.location, in: raw) {
-                textView.text = ns.replacingCharacters(in: match.range, with: "")
-                textView.selectedRange = NSRange(location: match.range.location, length: 0)
-                textViewDidChange(textView)
-                return false
-            }
+            guard Range(range, in: raw) != nil,
+                  let match = Self.matchContaining(index: range.location, in: raw) else { return false }
+            let deletionRange = NSUnionRange(range, match.range)
+            textView.text = (raw as NSString).replacingCharacters(in: deletionRange, with: "")
+            textView.selectedRange = NSRange(location: deletionRange.location, length: 0)
+            textViewDidChange(textView)
             return true
         }
 
@@ -808,6 +892,21 @@ public final class MultilineInnerTextView: UITextView {
         return result
     }
     #endif
+
+    public override func deleteBackward() {
+        // Keep marked text under UIKit/IME ownership. Ordinary text and editors
+        // without the original coordinator retain their native deletion path.
+        if markedTextRange == nil,
+           let coordinator = delegate as? NativeMultilineTextEditor.Coordinator {
+            let nativeText = (text ?? "") as NSString
+            var range = selectedRange
+            if range.length == 0, range.location > 0, range.location <= nativeText.length {
+                range = nativeText.rangeOfComposedCharacterSequence(at: range.location - 1)
+            }
+            if coordinator.deleteMentionIfNeeded(in: self, range: range) { return }
+        }
+        super.deleteBackward()
+    }
 
     public override var keyCommands: [UIKeyCommand]? {
         let returnCommand = UIKeyCommand(
@@ -865,7 +964,7 @@ public final class MultilineInnerTextView: UITextView {
 
         // Only a registered host can consume a staged file. Without one,
         // retain UIKit's ordinary text paste behavior and create no temporary import.
-        guard onPasteFile != nil else {
+        guard let onPasteFile else {
             super.paste(sender)
             return
         }
@@ -894,7 +993,7 @@ public final class MultilineInnerTextView: UITextView {
                 do {
                     try data.write(to: tmpURL)
                     DispatchQueue.main.async {
-                        self.onPasteFile?(tmpURL)
+                        onPasteFile(tmpURL)
                     }
                 } catch {
                     print("写入临时文件失败：\(error)")

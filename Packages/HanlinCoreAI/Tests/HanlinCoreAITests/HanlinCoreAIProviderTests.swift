@@ -12,6 +12,7 @@ struct HanlinCoreAIProviderTests {
             resourcesURL: URL(filePath: "/models/example"), displayName: "Example",
             temperature: 0.2, maxTokens: 32)
         #expect(HanlinCoreAIProvider.isCoreAI(config))
+        #expect(config.company == "COREAI")
         #expect(config.baseModelID == "coreai-test-model")
         #expect(config.endpoint.isFileURL)
         #expect(config.apiKey.isEmpty)
@@ -74,6 +75,42 @@ struct HanlinCoreAIProviderTests {
         }
     }
 
+    @Test("Nested resources and contained symlinks stay within the selected export")
+    func nestedResourcesAndContainedSymlinksResolve() throws {
+        let fixture = try BundleFixture()
+        defer { fixture.remove() }
+        try Data("{}".utf8).write(to: fixture.root.appending(path: "metadata.json"))
+        let nested = fixture.root.appending(path: "tokenizer/מילון local", directoryHint: .isDirectory)
+        try FileManager.default.createDirectory(at: nested, withIntermediateDirectories: true)
+        let vocabulary = nested.appending(path: "vocab.json")
+        try Data("{}".utf8).write(to: vocabulary)
+        try FileManager.default.createSymbolicLink(
+            at: fixture.root.appending(path: "tokenizer/shared.json"), withDestinationURL: vocabulary)
+
+        #expect(try HanlinCoreAIProvider.resourcesDirectory(for: fixture.root) == fixture.root)
+        #expect(try HanlinCoreAIProvider.resourceURL(for: "tokenizer/shared.json", in: fixture.root)
+            == vocabulary.standardizedFileURL.resolvingSymlinksInPath())
+    }
+
+    @Test("A sibling export with the same path prefix cannot extend the selected scope")
+    func rejectsSiblingDirectorySymlink() throws {
+        let fixture = try BundleFixture()
+        let sibling = URL(filePath: fixture.root.path + "-other", directoryHint: .isDirectory)
+        try FileManager.default.createDirectory(at: sibling, withIntermediateDirectories: true)
+        defer { fixture.remove(); try? FileManager.default.removeItem(at: sibling) }
+        try Data("{}".utf8).write(to: fixture.root.appending(path: "metadata.json"))
+        try Data("{}".utf8).write(to: sibling.appending(path: "tokenizer.json"))
+        try FileManager.default.createSymbolicLink(
+            at: fixture.root.appending(path: "tokenizer"), withDestinationURL: sibling)
+
+        do {
+            _ = try HanlinCoreAIProvider.resourcesDirectory(for: fixture.root)
+            Issue.record("A sibling directory must not extend the selected resource scope.")
+        } catch HanlinCoreAIProviderError.resourceOutsideBundle(let path) {
+            #expect(path == "tokenizer")
+        }
+    }
+
     @Test("Metadata resource paths cannot escape, become URLs or select the root",
         arguments: ["../escape.aimodel", "/tmp/escape.aimodel", "https://example.com/model.aimodel", "."])
     func rejectsEscapingMetadataPath(_ path: String) throws {
@@ -116,10 +153,11 @@ struct HanlinCoreAIProviderTests {
     private struct BundleFixture {
         let root: URL
         init() throws {
-            root = FileManager.default.temporaryDirectory
+            let directory = FileManager.default.temporaryDirectory
                 .appending(path: "HanlinCoreAI-\(UUID().uuidString)", directoryHint: .isDirectory)
-                .standardizedFileURL.resolvingSymlinksInPath()
-            try FileManager.default.createDirectory(at: root, withIntermediateDirectories: true)
+            try FileManager.default.createDirectory(at: directory, withIntermediateDirectories: true)
+            // Resolve after creation so URL identity includes the directory hint.
+            root = directory.standardizedFileURL.resolvingSymlinksInPath()
         }
         func remove() { try? FileManager.default.removeItem(at: root) }
     }

@@ -1,3 +1,5 @@
+import HanlinChatUI
+import HanlinPlatformContracts
 import SwiftUI
 
 // The full application keeps its original native tool catalogue. Component
@@ -27,7 +29,9 @@ struct RuntimeToolsSettingsView: View {
                         Text(entry.summary).font(HanlinTypography.caption).foregroundStyle(.secondary)
                         if entry.isSensitive { Text(RuntimeL10n.string("Sensitive capability — review every command")) .font(HanlinTypography.caption2).foregroundStyle(.orange) }
                     }
-                } icon: { Image(systemName: entry.systemImage) }
+                } icon: {
+                    HanlinToolIdentityIcon(key: HanlinToolIdentityKey.tool(entry.name), symbol: entry.systemImage)
+                }
             }
             .accessibilityIdentifier("hanlin-tool-permission-\(entry.name)")
         }

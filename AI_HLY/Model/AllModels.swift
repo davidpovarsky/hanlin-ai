@@ -110,8 +110,10 @@ extension AllModels {
     }
 
     var catalogMetadata: ProviderModelCatalogMetadata? {
-        guard let data = catalogMetadataJSON?.data(using: .utf8) else { return nil }
-        return try? JSONDecoder().decode(ProviderModelCatalogMetadata.self, from: data)
+        guard let data = catalogMetadataJSON?.data(using: .utf8),
+              let metadata = try? JSONDecoder().decode(ProviderModelCatalogMetadata.self, from: data),
+              metadata.applies(toModelName: name, providerName: company) else { return nil }
+        return metadata
     }
     var catalogPriceTier: Int16 {
         guard company?.uppercased() == "OPENROUTER" else { return price }
@@ -147,7 +149,7 @@ extension AllModels {
             guard profile.id == id else { throw HanlinAgentProfileError.identityMismatch }
             return profile
         }
-        let baseName = (name ?? "").components(separatedBy: "_agent_").first ?? ""
+        let baseName = restoreBaseModelName(from: name ?? "")
         let references = (relatedKnowledge ?? "").split(separator: "\n").map(String.init)
         let migrated = HanlinAgentProfile(id: id, name: displayName ?? name ?? "Agent",
             icon: icon ?? "", summary: briefDescription ?? "", instructions: characterDesign ?? "",

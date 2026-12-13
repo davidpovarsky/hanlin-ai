@@ -57,7 +57,9 @@ struct NativeToolCatalogEntry: Identifiable, Hashable {
         self.sourceAppTitle = sourceAppTitle
         self.isEnabledByDefault = isEnabledByDefault
         self.isVisibleInSettings = isVisibleInSettings
-        self.presentationProfile = presentationProfile
+        var display = presentationProfile
+        display.activity.presentationIconKey = display.activity.presentationIconKey ?? HanlinToolIdentityKey.tool(name)
+        self.presentationProfile = display
         self.composerConfiguration = composerConfiguration
     }
 }

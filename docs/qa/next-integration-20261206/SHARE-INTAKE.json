@@ -1,0 +1,220 @@
+{
+  "atUTC": "2026-12-06T14:24:11.140113+00:00",
+  "base": "2c357ae395c2298cf1495b3e58ba6f24183cd7b9",
+  "donor": "cc72bdb79ad3ded119e55368606fcdf8e7d9e8b8",
+  "exactDonorCount": 38,
+  "leafMapping": [
+    {
+      "parentBefore": "2c357ae395c2298cf1495b3e58ba6f24183cd7b9",
+      "source": "14f750a104e20658b2750aa642705698b956b3e8",
+      "target": "51a8bd86ff777856c5ee5aba00d32e1680ccc0f3",
+      "tree": "c4746413c4931d22b044a5bfde962271ede4b8c0"
+    },
+    {
+      "parentBefore": "51a8bd86ff777856c5ee5aba00d32e1680ccc0f3",
+      "source": "fe05edb32cd1449df57d8a678b74e165402feb2d",
+      "target": "ab1c7c879356cde304f81aa6bd7d1557e156f5b8",
+      "tree": "1013b76f76c6399e44e2ed5c97ce39e92fae7806"
+    },
+    {
+      "parentBefore": "ab1c7c879356cde304f81aa6bd7d1557e156f5b8",
+      "source": "b59ae61d5d5fc4c4471975c06106ead8323b3ecf",
+      "target": "70e2c847ed4431e83067ece95030ca87225cfada",
+      "tree": "ec9cb581bb54002e3f1e1874d654aa31384a13dd"
+    },
+    {
+      "parentBefore": "70e2c847ed4431e83067ece95030ca87225cfada",
+      "source": "2f82b4970dc761e8ace8dd44111122c8bca228e8",
+      "target": "7d3caec2b410a42ca52514475253d2b40e8c53b3",
+      "tree": "f49b50a3194adf3c1ca2b2e9dffda4ba4ba99059"
+    },
+    {
+      "parentBefore": "7d3caec2b410a42ca52514475253d2b40e8c53b3",
+      "source": "f7e70bd3b4430f34360ab9229f929f45fc7e1d60",
+      "target": "46cd7f1ead95dcf1843d21a6ce5e3e8ed7aed5ff",
+      "tree": "8e0081b34cbaaf8b8483af410409d54b76415daa"
+    },
+    {
+      "parentBefore": "46cd7f1ead95dcf1843d21a6ce5e3e8ed7aed5ff",
+      "source": "8d0e97f32d1a41ec846fa3fca6e7eba0915737c3",
+      "target": "35db7e1652f1393101b0b2d58cb278150b0edc63",
+      "tree": "f788383e7134c800f67962ed1712e2cb678cad61"
+    },
+    {
+      "parentBefore": "35db7e1652f1393101b0b2d58cb278150b0edc63",
+      "source": "cc72bdb79ad3ded119e55368606fcdf8e7d9e8b8",
+      "target": "2f61e294317cb690afe61c81ed2d5cbe64e505b3",
+      "tree": "a4a7acd2fa762b5c56ddbf450bf3dc2b3f888a39"
+    }
+  ],
+  "limits": [
+    "Full Share extension chat UI/account/history/permissions remains pending",
+    "No Lab/diagnostic source or current149203 branch change",
+    "Combined Release/UI/Archive not claimed"
+  ],
+  "nativeInvocations": 0,
+  "originalIntakeSHA256": "188ad6ad6fe82f99ee50bf083b01b299870cd3ad9dd2b451be9ed4b67431e252",
+  "originalProofScopes": {
+    "extensionItemBody8": "Original macOS component;0554a539a1a5eb00093b99284a232983b3c47463ffe6bb3ad2ec87170071f09e",
+    "publicAppendSharedBatch6": "Original application host;3f735d5646e2148317b1bf318d89144fe1b4d884599d32bca372febcacf925c4",
+    "richTextFile9": "Original macOS NSItemProvider;85ad0861552d933bbf58ecfae86a13f09073f3b16b39d8de9382ab35027646d4"
+  },
+  "owner": "/root",
+  "rows": [
+    {
+      "path": "AI_HLY/Downstream/SDK/HanlinConversationComposerView.swift",
+      "sha256": "721db790fa09c70588048c9e5032071b5cbf76afebd279b865c17e525ef270ae"
+    },
+    {
+      "path": "AI_HLYTests/HanlinConversationSharedDraftPresentationTests.swift",
+      "sha256": "a06e2d1d2d83d4637fc361ea5227bc2e7f7bb79a433065c66060880e9a65e163"
+    },
+    {
+      "path": "Packages/HanlinAppExtensionsSDK/Sources/HanlinShareExtensionUI/HanlinShareViewController.swift",
+      "sha256": "961d4d4f58e2acdc15bacf6e4464226483e7d7cdcc075f6008ca74a3d18835ae"
+    },
+    {
+      "path": "Packages/HanlinPlatform/Sources/HanlinScriptStore/HanlinShareItemLoader.swift",
+      "sha256": "96586adfb8d8ac954c2bf8893174a980a318f8e637a7d32e7d8210e0a4cac807"
+    },
+    {
+      "path": "Packages/HanlinPlatform/Tests/HanlinScriptStoreTests/HanlinShareExtensionItemIntakeTests.swift",
+      "sha256": "b6f4693d6fbcacc5f7c63ece9e26f718c364fcad937a7e9c7fc03f2caba0a561"
+    },
+    {
+      "path": "Packages/HanlinPlatform/Tests/HanlinScriptStoreTests/HanlinShareRichTextFileIntakeTests.swift",
+      "sha256": "4f876204386205e3186c39f4375e55aa14917c50e60e14ccaf395e289065ef80"
+    },
+    {
+      "path": "docs/qa/share-extension-item-intake-native-20261206/QUALIFICATION.json",
+      "sha256": "0554a539a1a5eb00093b99284a232983b3c47463ffe6bb3ad2ec87170071f09e"
+    },
+    {
+      "path": "docs/qa/share-extension-item-intake-native-20261206/README.md",
+      "sha256": "3acac35faf34aabbf282406ae84748a2b53c9e525a7219e5fde55615bc27db65"
+    },
+    {
+      "path": "docs/qa/share-extension-item-intake-native-20261206/correctedAdmission.json",
+      "sha256": "9c0ad6e4d9979ae0e4c9e2b3d1289dffe8a34a0713ece550a7f5a98e428d55bd"
+    },
+    {
+      "path": "docs/qa/share-extension-item-intake-native-20261206/correctedSingletonReceipt.json",
+      "sha256": "8d98636c8f6b0e3fd3c6332a9a9c10626f334c09980a97465cbe6f6cfe62b2c8"
+    },
+    {
+      "path": "docs/qa/share-extension-item-intake-native-20261206/correctedSourceManifest.json",
+      "sha256": "d8b48c48630315ac81e8ff7d001ac483165a1286efef4a4c36f1410e14d4ec1c"
+    },
+    {
+      "path": "docs/qa/share-extension-item-intake-native-20261206/diagnostic-preflight-failure.json",
+      "sha256": "a3fd3f6a651f5a3ccf38dfe5686d0d7eb7d57455eb68696034fc2bc98283930d"
+    },
+    {
+      "path": "docs/qa/share-extension-item-intake-native-20261206/initialAdmission.json",
+      "sha256": "8f3c28838f1710392c8e459d1928ed187fbe8703e31362e92ce9a8fe11e90b4f"
+    },
+    {
+      "path": "docs/qa/share-extension-item-intake-native-20261206/initialNativeReceipt.json",
+      "sha256": "26f2da4b854c1bcda04946e383a167609bee7b87b1bb7557b32fd06d117264d7"
+    },
+    {
+      "path": "docs/qa/share-extension-item-intake-native-20261206/nativeFoundationBytes.json",
+      "sha256": "1b63ede6e9c95ba05e0c32581ccd043ffbf74ea2c7857752bed3fe0b94329a50"
+    },
+    {
+      "path": "docs/qa/share-extension-item-intake-native-20261206/nativeFoundationWitness.json",
+      "sha256": "ceadf842a6c33f529dfc47e1a0d89d6357859a89b021de2cf349b4b7911c61d5"
+    },
+    {
+      "path": "docs/qa/share-extension-item-intake-native-20261206/originalRunner.py",
+      "sha256": "fa19de8196e8bb382eb4616a67f14ca11b3e2cf068a1f5760bd7548c54736479"
+    },
+    {
+      "path": "docs/qa/share-extension-item-intake-native-20261206/singletonRunner.py",
+      "sha256": "2e18282331cf289423afe2bb9b873f57d22499f717e46fa11ee2fd23959ed6ee"
+    },
+    {
+      "path": "docs/qa/share-public-presentation-native-20261206/NATIVE-RESULT.json",
+      "sha256": "3f735d5646e2148317b1bf318d89144fe1b4d884599d32bca372febcacf925c4"
+    },
+    {
+      "path": "docs/qa/share-public-presentation-native-20261206/README.md",
+      "sha256": "0b5a75e69edb9853bdb622633eac3f5e170a80503f398e79cdf80ed354bb969d"
+    },
+    {
+      "path": "docs/qa/share-public-presentation-native-20261206/build-receipt.json",
+      "sha256": "003aa887a07e750378f691db917a978ce20b227bc3d3ed2b5999741820045438"
+    },
+    {
+      "path": "docs/qa/share-public-presentation-native-20261206/dependency-compatibility.json",
+      "sha256": "715cdf718d1c107b15c7d4544cf89768f6587ba7c549450b0b0a74d05f24b715"
+    },
+    {
+      "path": "docs/qa/share-public-presentation-native-20261206/exact-invocations.json",
+      "sha256": "d83810a59a16e4c825526e9bb342598cf8379e9440704bd4d2ada0656374e23f"
+    },
+    {
+      "path": "docs/qa/share-public-presentation-native-20261206/native-receipt.json",
+      "sha256": "b069ad1f16b2cb421c782bbe245a7270f4375c22d9d094a351af26fd0bd6c4aa"
+    },
+    {
+      "path": "docs/qa/share-public-presentation-native-20261206/results.json",
+      "sha256": "08b52799a71611ef2e850e42d8adc43c1b83a9fa4f91bbcf26879e51159f8927"
+    },
+    {
+      "path": "docs/qa/share-rich-text-file-intake-native-20261206/INDEPENDENT-REVIEW.json",
+      "sha256": "a00e07edf6893de3a0e94666cb833c85a62fdcdb556d0a3b2ae3767567e846cc"
+    },
+    {
+      "path": "docs/qa/share-rich-text-file-intake-native-20261206/LAUNCH-GUARD.json",
+      "sha256": "b2520eb9b520be24929327e7382ddcd5e9ca1804d4ef01ef6e9a755dcab2c9dd"
+    },
+    {
+      "path": "docs/qa/share-rich-text-file-intake-native-20261206/MANAGED-PLAN.json",
+      "sha256": "9bded175ca39e5463ae048b1f08b7d828d7161b0986410fc15598488e6fb6ce2"
+    },
+    {
+      "path": "docs/qa/share-rich-text-file-intake-native-20261206/NATIVE-ADMISSION.json",
+      "sha256": "e022bf3689231fb0e05e59f8991141ab754fd9208a177013f6f24f10f78380cd"
+    },
+    {
+      "path": "docs/qa/share-rich-text-file-intake-native-20261206/NATIVE-RESULT.json",
+      "sha256": "85ad0861552d933bbf58ecfae86a13f09073f3b16b39d8de9382ab35027646d4"
+    },
+    {
+      "path": "docs/qa/share-rich-text-file-intake-native-20261206/PREDECESSOR-CUSTODY.json",
+      "sha256": "41f414634686c8ed9b1fad41bb9fd9aa3b7f6da44b1d58742110651e7a8ef90c"
+    },
+    {
+      "path": "docs/qa/share-rich-text-file-intake-native-20261206/QUALIFICATION.json",
+      "sha256": "de4d60d06ca2524d0de46257f2b1ea8433a7343945b1f9e34433797322cab975"
+    },
+    {
+      "path": "docs/qa/share-rich-text-file-intake-native-20261206/README.md",
+      "sha256": "42fef5a284d67c858b7a5e279e2333b4a5c97674a4fd97fa5b29e08623186b70"
+    },
+    {
+      "path": "docs/qa/share-rich-text-file-intake-native-20261206/RUNNER-BINDING.json",
+      "sha256": "4bebe65bd4349987afc0aa762cced904c10e47f39138175edd04f84e11ab8c3a"
+    },
+    {
+      "path": "docs/qa/share-rich-text-file-intake-native-20261206/RUNNER.py",
+      "sha256": "4ceecaed63e0ac2b528ec3e8acd9e6342a477f10e6f3dba78eeaaccabdf1b8e4"
+    },
+    {
+      "path": "docs/qa/share-rich-text-file-intake-native-20261206/SOURCE-INTAKE.json",
+      "sha256": "c1889f870b838f2581b7899888375c75eda450ca4f55464d7fb0563a21c752c0"
+    },
+    {
+      "path": "docs/qa/share-rich-text-file-intake-native-20261206/SOURCE_MANIFEST.json",
+      "sha256": "8d433bf2108b8786ef9ff587713cbe5188e8304ba9be196a198d171b6ee66ba1"
+    },
+    {
+      "path": "docs/qa/share-rich-text-file-intake-native-20261206/swift-share-rich-files.log",
+      "sha256": "42123a960edcba5d42831e19bfd29fe3e3f6b0e285f4875d784a73e5f011fe7f"
+    }
+  ],
+  "schema": 1,
+  "sourceBeforeProof": "2f61e294317cb690afe61c81ed2d5cbe64e505b3",
+  "status": "EXACT_SOURCE_INTEGRATION_ONLY_COMBINED_NATIVE_PENDING"
+}

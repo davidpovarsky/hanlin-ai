@@ -79,16 +79,24 @@ final class AgentDiagnosticsJournal: @unchecked Sendable {
     }
 
     func checkpoint(status: String) async {
+        enqueueCheckpoint(status: status)
+        await drain()
+    }
+
+    // Always queue the checkpoint behind accepted events, even when the normal
+    // byte budget is exhausted. The queue retains the journal until it finishes.
+    func enqueueCheckpoint(status: String) {
+        queue.async {
+            self.initialize()
+            if status == "completed" || status == "failed" || status == "cancelled" { self.terminalStatus = status }
+            self.event("checkpoint", fields: ["status": status])
+            self.manifest(status: status)
+        }
+    }
+
+    func drain() async {
         await withCheckedContinuation { continuation in
-            // The serial barrier drains all accepted events, including when the
-            // normal queue budget is exhausted, before a terminal snapshot.
-            queue.async {
-                self.initialize()
-                if status == "completed" || status == "failed" || status == "cancelled" { self.terminalStatus = status }
-                self.event("checkpoint", fields: ["status": status])
-                self.manifest(status: status)
-                continuation.resume()
-            }
+            queue.async { continuation.resume() }
         }
     }
 
@@ -135,14 +143,17 @@ final class AgentDiagnosticsJournal: @unchecked Sendable {
             requests[id] = (roundID, 0, 0, Data())
             let body = request.httpBody ?? Data()
             let rawHeaders = request.allHTTPHeaderFields ?? [:]
-            for (name, value) in rawHeaders where name.lowercased().contains("authorization") || name.lowercased().contains("api-key") {
-                let secret = value.hasPrefix("Bearer ") ? String(value.dropFirst(7)) : value
-                if secret.count >= 4 { credentials.insert(secret) }
-            }
+            let object = (try? JSONSerialization.jsonObject(with: body)) ?? [:]
+            // Use the same request-secret policy as deliberate review/export.
+            // A provider can echo a credential in an otherwise ordinary text field.
+            credentials.formUnion(AgentDiagnosticsRedactor.credentials(in: [
+                "url": request.url?.absoluteString ?? "",
+                "headers": rawHeaders,
+                "body": object
+            ]))
             let raw: [String: Any] = ["url": request.url?.absoluteString ?? "", "headers": rawHeaders,
                                       "method": request.httpMethod ?? "", "bodyBase64": body.base64EncodedString()]
             if let data = try? JSONSerialization.data(withJSONObject: raw) { encrypted(data, request: id, kind: "request") }
-            let object = (try? JSONSerialization.jsonObject(with: body)) ?? [:]
             event("transport.request", request: id, fields: [
                 "url": AgentDiagnosticsRedactor.sanitize(request.url?.absoluteString ?? ""),
                 "headers": AgentDiagnosticsRedactor.sanitizeJSONObject(rawHeaders),
@@ -298,12 +309,9 @@ final class AgentDiagnosticsJournal: @unchecked Sendable {
             "diskBudgetBytes": diskBudget, "queueBudgetBytes": queueBudget]
         do {
             if full {
-                var snapshots = readableSnapshots.mapValues(AgentDiagnosticsRedactor.sanitize)
-                for (name, value) in snapshots {
-                    var safe = value
-                    for credential in credentials { safe = safe.replacingOccurrences(of: credential, with: "<redacted>") }
-                    snapshots[name] = safe
-                }
+                let snapshots = AgentDiagnosticsRedactor.redactKnownCredentials(
+                    in: readableSnapshots.mapValues(AgentDiagnosticsRedactor.sanitize),
+                    credentials: credentials)
                 let snapshotData = try JSONSerialization.data(withJSONObject: snapshots, options: [.prettyPrinted, .sortedKeys])
                 try snapshotData.write(to: URL(filePath: baseURL.path + "-stage-snapshots.json"), options: [.atomic, .completeFileProtectionUntilFirstUserAuthentication])
             }

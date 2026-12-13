@@ -28,6 +28,15 @@ struct AgentDiagnosticsRecorderPersistenceTests {
         recorder.journal.transportObserver(.bytes(id: attempt, data: Data("data: {\"choices\":[{\"delta\":{\"content\":\"ACTUAL_RECORDER_CAPTURE_שלום🙂\"}}]}\n\ndata: [DONE]\n\n".utf8)))
         recorder.journal.transportObserver(.end(id: attempt, error: nil))
         await recorder.complete(status: "completed")
+        let eventsURL = URL(filePath: files.json.deletingPathExtension().path + "-stage-events.jsonl")
+        let events = try String(contentsOf: eventsURL, encoding: .utf8).split(separator: "\n").map {
+            try JSONSerialization.jsonObject(with: Data($0.utf8)) as? [String: Any] ?? [:]
+        }
+        #expect(events.first?["stage"] as? String == "checkpoint")
+        #expect(events.first?["status"] as? String == "running")
+        #expect(events.contains { $0["stage"] as? String == "transport.request" })
+        #expect(events.last?["stage"] as? String == "checkpoint")
+        #expect(events.last?["status"] as? String == "completed")
         let session = try AgentDiagnosticsSession.decodeStoredFile(Data(contentsOf: files.json))
         #expect(session.runID == runID && session.isComplete && session.level == .fullLocalDebug)
         let review = try await AgentDiagnosticsRawReviewer.reviewLocally(sessionJSON: files.json, runID: runID, modelID: "recorder-test", apiType: "OpenAI")

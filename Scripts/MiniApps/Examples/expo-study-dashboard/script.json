@@ -1,0 +1,22 @@
+{
+  "name": "Study Dashboard",
+  "version": "1.0.0",
+  "description": "A native chart of seven daily study values entered by the user, with explicit package-scoped saving.",
+  "localizedNames": {
+    "he": "לוח לימוד",
+    "en": "Study Dashboard"
+  },
+  "localizedDescriptions": {
+    "he": "תרשים נייטיבי לשבעה ערכי לימוד יומיים שהוזנו ידנית, עם שמירה מפורשת ומבודדת לחבילה.",
+    "en": "A native chart of seven daily study values entered by the user, with explicit package-scoped saving."
+  },
+  "entry": "bundle.js",
+  "runInApp": true,
+  "hanlinAppID": "hanlin.example.study-dashboard",
+  "hanlinRuntime": "hanlin-expo",
+  "capabilities": [
+    "files"
+  ],
+  "icon": "chart.bar",
+  "color": "#146C78"
+}

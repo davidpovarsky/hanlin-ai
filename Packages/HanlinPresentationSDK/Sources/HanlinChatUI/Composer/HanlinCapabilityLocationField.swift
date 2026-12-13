@@ -90,11 +90,13 @@ struct HanlinCapabilityLocationField: View {
                 HanlinCapabilityNumberField(
                     title: String(localized: "hanlin.composer.capabilities.latitude", bundle: HanlinLocalization.bundle),
                     value: member("latitude"),
-                    accessibilityID: "hanlin-capability-input-\(fieldKey).latitude")
+                    accessibilityID: "hanlin-capability-input-\(fieldKey).latitude",
+                    usesRemainingWidth: true)
                 HanlinCapabilityNumberField(
                     title: String(localized: "hanlin.composer.capabilities.longitude", bundle: HanlinLocalization.bundle),
                     value: member("longitude"),
-                    accessibilityID: "hanlin-capability-input-\(fieldKey).longitude")
+                    accessibilityID: "hanlin-capability-input-\(fieldKey).longitude",
+                    usesRemainingWidth: true)
                 HanlinCapabilityNumberField(
                     title: String(localized: "hanlin.composer.capabilities.radius", bundle: HanlinLocalization.bundle),
                     value: member("radiusMeters"),

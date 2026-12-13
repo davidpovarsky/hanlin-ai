@@ -199,8 +199,8 @@ public actor HanlinAtomicScriptStore {
     @discardableResult
     public func restore() throws -> [HanlinStoredPackageSnapshot] {
         return try HanlinStoreFileAccess.withExclusiveAccess {
-            try recoverTransactions()
             registry = try Self.loadRegistry(root: root, fileManager: fileManager)
+            try recoverTransactions()
             try discardUnreferencedStaging()
             return try snapshots()
         }

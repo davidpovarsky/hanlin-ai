@@ -1,0 +1,45 @@
+{
+  "status": "SOURCE_PEER_PASS_REVIEW02_ORIGINAL_TWO_NATIVE_RETRY_PENDING",
+  "reviewer": "/root/backlog_product",
+  "author": "/root/hanlin_release",
+  "atUTC": "2026-12-06T19:54:25.447425+00:00",
+  "manifestSHA256": "35fa856110c53cba9f87ceb6959adb7bbdd6a731d9346756a05842563f2a05ad",
+  "fullDiffSHA256": "cbf282ea26cf654d6ffc441d942a27041a5469fa746296f894fd16f7a3106e9b",
+  "beforeSHA256": "f8ba2e81e10256b3aa4af1aaf6d4de04b4e2ecab01e12df03f501659559e9fda",
+  "afterSHA256": "fa04cc8b029ea3e04b67ca82cef656badafdd7faec3d1ac7bdc8ca41bbdf9f9c",
+  "changedPath": "Packages/HanlinPresentationSDK/Sources/HanlinChatUI/HanlinRichDocumentController.swift",
+  "originalGitPreimageAndLivePostimageVerified": true,
+  "review02ExactlyAddsPreOperationLiveWindowGuard": true,
+  "resolvedFinding": "Earlier authorized-window unmark callbacks could invalidate a later snapshotted window. The new pre-lookup live-mount guard blocks that later-window operation; original post-callback guard remains before endEditing.",
+  "review": [
+    "Actual first responder lookup traverses only current original registered windows; no UIApplication/scene/global responder search",
+    "Only existing marked UITextInput receives public unmarkText before original endEditing(false)",
+    "Current native window identity is checked before lookup and again after synchronous input callbacks",
+    "Original weak mount registration, detach identity, sessions/revisions,15sec commit deadline,ACK/input frontier and cancellation checks unchanged",
+    "Same-window authority stays intentionally window-wide; this patch does not grant another window",
+    "Original five test bodies/View are byte-identical; no expectation or fixture weakening"
+  ],
+  "publicHeaderSHA256": "2569b0460e7a2d45ad9683ff4c9d725d058e4fcf06a1d84ecc6f74c2c245f683",
+  "publicHeaderExcerpt": "y\n * inserted text that has yet to be confirmed by the user.  It requires unique visual\n * treatment in its display.  If there is any marked text, the selection, whether a\n * caret or an extended range, always resides within.\n *\n * Setting marked text either replaces the existing marked text or, if none is present,\n * inserts it from the current selection. */ \n\n@property (nullable, nonatomic, readonly) UITextRange *markedTextRange; // Nil if no marked text.\n@property (nullable, nonatomic, copy) NSDictionary<NSAttributedStringKey, id> *markedTextStyle; // Describes how the marked text should be drawn.\n- (void)setMarkedText:(nullable NSString *)markedText selectedRange:(NSRange)selectedRange; // selectedRange is a range within the markedText\n- (void)unmarkText;\n\n/* The end and beginning of the the text document. */\n@property (nonatomic, readonly) UITextPosition *beginningOfDocument;\n@prope",
+  "nativeFailureLogSHA256": "4d8f08e54656b3130e3545742835cf6886a677e87412bcb86db49d1911d422d5",
+  "retryOnly": [
+    "AI_HLYTests/HanlinRichDocumentMountedInputTests/originalDocumentCommitEndsMarkedNativeInputBeforeItsSnapshot()",
+    "AI_HLYTests/HanlinRichDocumentMountedInputTests/originalEmptyEditorRegistersItsOwnNativeHost()"
+  ],
+  "preservedPassed3Impact": [
+    {
+      "selector": "AI_HLYTests/HanlinRichDocumentMountedInputTests/mountedControllerCannotDismissASeparateMountedWindowEditor()",
+      "reason": "Another mounted window is still absent from this controller registered-window set; no new lookup or unmark can reach it."
+    },
+    {
+      "selector": "AI_HLYTests/HanlinRichDocumentMountedInputTests/unmountedControllerCannotDismissAnotherOriginalHostEditor()",
+      "reason": "An unmounted controller still produces no windows and executes no responder operation."
+    },
+    {
+      "selector": "AI_HLYTests/HanlinRichDocumentMountedInputTests/detachedDocumentCannotDismissAnEditorInItsFormerWindow()",
+      "reason": "Unregistered detached native host is still absent from inputHosts and former window; no operation reaches it."
+    }
+  ],
+  "nativeExecutions": 0,
+  "blockingFindings": []
+}

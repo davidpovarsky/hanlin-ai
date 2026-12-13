@@ -12,6 +12,7 @@ import SwiftUI
 public final class HanlinSharedHistoryInstallation {
     let coordinator: HanlinSharedHistoryCoordinator
     private let access: HanlinSharedConversationAccess
+    private let store: HanlinSQLiteConversationStore
 
     deinit { access.revoke() }
 
@@ -28,6 +29,7 @@ public final class HanlinSharedHistoryInstallation {
             throw HanlinHostError.staleContext
         }
         self.access = access
+        self.store = store
         coordinator = try .init(store: store, applications: applications,
             migratedConversationIDs: migratedConversationIDs,
             conversationView: conversationView, openSource: openSource)
@@ -159,5 +161,119 @@ struct HanlinSharedHistoryInstallationModifier: ViewModifier {
         installation?.invalidate()
         installation = nil
         failed = false
+    }
+}
+
+/// A cursor issued by one live installation for one ordered SQLite transcript.
+@MainActor
+public struct HanlinSharedTranscriptCursor {
+    fileprivate weak var installation: HanlinSharedHistoryInstallation?
+    fileprivate let conversationID: UUID
+    fileprivate let originApp: String
+    fileprivate let version: HanlinPublishedTranscriptVersion
+    fileprivate let ordinal: Int64
+}
+
+public struct HanlinSharedTranscriptRow: Identifiable, Sendable {
+    public var id: UUID { message.id }
+    /// Exact canonical value, including opaque source bytes and historical references.
+    public let message: HanlinSharedConversationMessage
+    /// Read-only display projection. Host-local URLs, active content, capability
+    /// attachments and historical execution/grant payloads stay in the original bytes.
+    public let snapshot: HanlinConversationMessageSnapshot
+}
+
+@MainActor
+public struct HanlinSharedTranscriptPage {
+    public let rows: [HanlinSharedTranscriptRow]
+    public let revision: UInt64
+    public let nextCursor: HanlinSharedTranscriptCursor?
+}
+
+@MainActor
+public extension HanlinSharedHistoryInstallation {
+    /// Reads one page without joining a membership, restoring a Session or fetching a blob.
+    /// Supply a displayed summary's revision when opening it. Subsequent cursors always
+    /// carry their publication identity and revision. A conflict requires reloading from the beginning.
+    func transcriptPage(conversationID: UUID, originApp: String,
+                        after cursor: HanlinSharedTranscriptCursor? = nil,
+                        expectedRevision: UInt64? = nil, limit: Int = 50) async throws -> HanlinSharedTranscriptPage {
+        try Task.checkCancellation()
+        if let cursor {
+            guard cursor.installation === self, cursor.conversationID == conversationID,
+                  cursor.originApp.utf8.elementsEqual(originApp.utf8) else { throw HanlinHostError.staleContext }
+        }
+        guard isValid else { throw HanlinHostError.staleContext }
+        let (page, version) = try await store.publishedMessages(conversationID, originApp: originApp,
+            after: cursor?.ordinal, limit: limit, expecting: cursor?.version, expectedRevision: expectedRevision)
+        try Task.checkCancellation()
+        guard isValid else { throw HanlinHostError.staleContext }
+        let rows = try await projectTranscript(page.messages, receiving: context.namespace)
+        // A republished UUID can reuse revision zero while the native envelope is decoding.
+        try await store.validatePublishedTranscript(version, originApp: originApp)
+        try Task.checkCancellation()
+        guard isValid else { throw HanlinHostError.staleContext }
+        let next = page.nextCursor.map {
+            HanlinSharedTranscriptCursor(installation: self, conversationID: conversationID, originApp: originApp,
+                version: version, ordinal: $0)
+        }
+        return .init(rows: rows, revision: version.revision, nextCursor: next)
+    }
+}
+
+// Keep decoding off the receiving scene's actor; SQLite already bounded the encoded page bytes.
+@concurrent
+private func projectTranscript(_ messages: [HanlinSharedConversationMessage],
+                               receiving: HanlinConversationNamespace) async throws -> [HanlinSharedTranscriptRow] {
+    try messages.map { message in
+        try Task.checkCancellation()
+        let author = message.namespace
+        if author.app.utf8.elementsEqual(receiving.app.utf8),
+           author.account.utf8.elementsEqual(receiving.account.utf8),
+           author.workspace.utf8.elementsEqual(receiving.workspace.utf8),
+           message.legacyMediaType == "application/vnd.hanlin.legacy-message+json;version=1",
+           let bytes = message.legacyPayload,
+           let snapshot = try? HanlinLegacyDisplayFields(bytes).snapshot(for: message) {
+            return .init(message: message, snapshot: snapshot)
+        }
+        return .init(message: message, snapshot: .init(id: message.id, role: message.role.rawValue,
+            text: message.text, reasoning: message.reasoning, modelName: message.model?.modelID,
+            timestamp: message.createdAt))
+    }
+}
+
+/// The v1 exporter serializes each field independently inside a JSON dictionary of Data.
+/// Decode only the inert fields consumed by the display projection. Unrecognized raw fields
+/// and action-bearing payloads remain available verbatim on HanlinSharedTranscriptRow.message.
+private struct HanlinLegacyDisplayFields {
+    let fields: [String: Data]
+
+    init(_ bytes: Data) throws {
+        fields = try JSONDecoder().decode([String: Data].self, from: bytes)
+    }
+
+    func read<Value: Decodable>(_ key: String, as type: Value.Type) throws -> Value {
+        guard let value = fields[key] else { throw HanlinHostError.invalidRecord }
+        return try JSONDecoder().decode(type, from: value)
+    }
+
+    func snapshot(for message: HanlinSharedConversationMessage) throws -> HanlinConversationMessageSnapshot {
+        let role = try read("role", as: String.self)
+        guard (HanlinSharedMessageRole(rawValue: role) ?? .system) == message.role,
+              try read("text", as: String.self).utf8.elementsEqual(message.text.utf8),
+              try read("reasoning", as: String.self).utf8.elementsEqual(message.reasoning.utf8),
+              try read("timestamp", as: Date.self) == message.createdAt else { throw HanlinHostError.invalidRecord }
+        let snapshot = try HanlinConversationMessageSnapshot(id: message.id, role: message.role.rawValue,
+            text: message.text, reasoning: message.reasoning,
+            reasoningTime: read("reasoningTime", as: String?.self),
+            searchEngine: read("searchEngine", as: String?.self), imageData: read("images", as: Data?.self),
+            documentText: read("documentText", as: String?.self),
+            modelName: message.model?.modelID, modelDisplayName: read("modelDisplayName", as: String?.self),
+            groupID: read("groupID", as: UUID.self), timestamp: message.createdAt,
+            finishReason: read("finishReason", as: String?.self))
+        // The exporter also preserves malformed legacy image bytes. Promote only
+        // a value the original snapshot's image reader can actually consume.
+        _ = try snapshot.decodedImageData()
+        return snapshot
     }
 }

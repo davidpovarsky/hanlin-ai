@@ -13,17 +13,25 @@ public struct HanlinMessageImageAttachments: View {
     private let onOpen: ((UIImage) -> Void)?
     private let copyImage: ((UIImage) -> Void)?
     private let saveImage: ((UIImage) -> Void)?
+    private let inlineMaxWidth: CGFloat?
+    private let sendFrameKeys: [String]
+    private let sendFrameStore: HanlinSendFrameStore?
+    @Environment(\.layoutDirection) private var direction
 
     public init(images: [UIImage], isAssistant: Bool = false, temporaryRecord: Bool = false,
                 onOpen: ((UIImage) -> Void)? = nil, copyImage: ((UIImage) -> Void)? = nil,
-                saveImage: ((UIImage) -> Void)? = nil) {
+                saveImage: ((UIImage) -> Void)? = nil, inlineMaxWidth: CGFloat? = nil, sendFrameKeys: [String] = [], sendFrameStore: HanlinSendFrameStore? = nil) {
         self.images = images; self.isAssistant = isAssistant
         self.temporaryRecord = temporaryRecord; self.onOpen = onOpen
         self.copyImage = copyImage; self.saveImage = saveImage
+        self.inlineMaxWidth = inlineMaxWidth
+        self.sendFrameKeys = sendFrameKeys; self.sendFrameStore = sendFrameStore
     }
 
     public var body: some View {
-        if isAssistant { assistantBody } else { userBody }
+        if isAssistant { assistantBody }
+        else if let width = inlineMaxWidth { inlineUserBody(width: width) }
+        else { userBody }
     }
 
     private func imageActions(for image: UIImage) -> [HanlinMessageAction] {
@@ -39,6 +47,69 @@ public struct HanlinMessageImageAttachments: View {
                 symbol: "square.and.arrow.down") { saveImage(image) })
         }
         return actions
+    }
+
+    /// Single images retain their aspect ratio. Multiple images form a
+    /// compact, right-anchored gallery of equal square previews, with the
+    /// original uncropped image available through the existing open action.
+    private func inlineUserBody(width: CGFloat) -> some View {
+        let media = images ?? []
+        let right: HorizontalAlignment = direction == .rightToLeft ? .leading : .trailing
+        let columns = min(3, max(1, media.count))
+        let gap: CGFloat = 5
+        let limit = max(1, min(420, width))
+        let side = max(1, min(136, (limit - CGFloat(columns - 1) * gap) / CGFloat(columns)))
+        let galleryWidth = CGFloat(columns) * side + CGFloat(columns - 1) * gap
+        return VStack(alignment: right, spacing: gap) {
+            if media.count == 1, let image = media.first {
+                inlineImage(image, index: 0,
+                    size: Self.inlineSize(image.size, maxWidth: min(240, limit), maxHeight: 272), crop: false)
+            } else {
+                ForEach(Array(stride(from: 0, to: media.count, by: columns)), id: \.self) { start in
+                    HStack(spacing: gap) {
+                        ForEach(start..<min(start + columns, media.count), id: \.self) { index in
+                            inlineImage(media[index], index: index,
+                                size: CGSize(width: side, height: side), crop: true)
+                        }
+                    }
+                    .frame(width: galleryWidth, alignment: Alignment(horizontal: right, vertical: .center))
+                }
+            }
+        }
+    }
+
+    private func inlineImage(_ image: UIImage, index: Int, size: CGSize, crop: Bool) -> some View {
+        Button { onOpen?(image) } label: {
+            // A fixed, independent layout surface owns both the clip and
+            // the touch/VoiceOver rectangle. The oversized aspect-fill
+            // image is only an overlay; it cannot enlarge the button.
+            Color.clear
+                .frame(width: size.width, height: size.height)
+                .overlay {
+                    Image(uiImage: image)
+                        .resizable()
+                        .aspectRatio(contentMode: crop ? .fill : .fit)
+                        .frame(width: size.width, height: size.height)
+                        .clipped()
+                        .accessibilityHidden(true)
+                }
+                .clipShape(RoundedRectangle(cornerRadius: 16, style: .continuous))
+                .contentShape(Rectangle())
+        }
+        .buttonStyle(.plain)
+        .hanlinSendFrame(sendFrameKeys.indices.contains(index) ? sendFrameKeys[index] : nil, store: sendFrameStore)
+        .contextMenu {
+            HanlinMessageActionMenu(actions: imageActions(for: image))
+        }
+        .accessibilityLabel(String(localized: "Image", bundle: HanlinLocalization.bundle))
+        .accessibilityIdentifier("hanlin-sent-image-\(index)")
+    }
+
+    public static func inlineSize(_ original: CGSize, maxWidth: CGFloat, maxHeight: CGFloat) -> CGSize {
+        guard original.width > 0, original.height > 0,
+              original.width.isFinite, original.height.isFinite else { return CGSize(width: 1, height: 1) }
+        let scale = min(1, max(1, maxWidth) / original.width, max(1, maxHeight) / original.height)
+        return CGSize(width: original.width * scale, height: original.height * scale)
     }
 
     private var userBody: some View {

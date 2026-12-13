@@ -764,6 +764,7 @@ private enum HanlinAgentTestingCopy {
     static func event(_ event: HanlinAgentTestEventKind) -> String {
         switch event {
         case .runStarted: testingText("Run started")
+        case .modelAttempt: testingText("Model attempt")
         case .stepStarted: testingText("Step started")
         case .text: testingText("Response text")
         case .structuredPart: testingText("Structured content")

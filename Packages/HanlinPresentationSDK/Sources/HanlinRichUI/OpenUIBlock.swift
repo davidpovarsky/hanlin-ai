@@ -12,25 +12,109 @@ public struct OpenUIBlock: View {
     public let part: MessageRichPart
     public let state: MessageOpenUIStateStore
     public let configuration: OpenUIRendererConfiguration
+    public let onRendererLifecycle: (@MainActor (PresentationRendererLifecycleEvent) -> Void)?
+    public let onActionCompleted: (@MainActor (PresentationAction, PresentationRendererGeneration) -> Void)?
     public let perform: @MainActor (PresentationAction) async throws -> PresentationValue
     private let commitScope: OpenUICommitScope?
     private let validateState: (@MainActor (MessagePresentationSnapshot) throws -> Void)?
     @State private var runtime = OpenUIBridgeModel()
     @Environment(\.openURL) private var inheritedOpenURL
+    @Environment(\.locale) private var editorialLocale
+    @Environment(\.layoutDirection) private var editorialDirection
+
+    private var editorialKey: HanlinEditorialProjectionKey? {
+        guard commitScope == nil, validateState == nil,
+              onRendererLifecycle == nil, onActionCompleted == nil else { return nil }
+        return HanlinEditorialProjectionKey.admit(part: part, state: state,
+            configuration: configuration, locale: editorialLocale.identifier,
+            isRTL: editorialDirection == .rightToLeft)
+    }
 
     public init(part: MessageRichPart, state: MessageOpenUIStateStore,
                 configuration: OpenUIRendererConfiguration = .bundled,
                 perform: @escaping @MainActor (PresentationAction) async throws -> PresentationValue) {
+        self.init(part: part, state: state, configuration: configuration,
+                  onRendererLifecycle: nil, perform: perform)
+    }
+
+    /// A mounted generation retains its original lifecycle recipient. Replacing
+    /// the owner must replace its actual part/state generation, not only this closure.
+    public init(part: MessageRichPart, state: MessageOpenUIStateStore,
+                configuration: OpenUIRendererConfiguration = .bundled,
+                onRendererLifecycle: (@MainActor (PresentationRendererLifecycleEvent) -> Void)?,
+                perform: @escaping @MainActor (PresentationAction) async throws -> PresentationValue) {
+        self.init(part: part, state: state, configuration: configuration,
+                  onRendererLifecycle: onRendererLifecycle, onActionCompleted: nil, perform: perform)
+    }
+
+    /// Reports successful submission of the original reply, after Host action
+    /// accounting is cleared. It is not a JavaScript receipt or paint event.
+    /// The admitted action retains this recipient across its suspension; the
+    /// recipient must check its actual host/renderer before changing screens.
+    /// Rejected, cancelled or failed actions never report completion.
+    public init(part: MessageRichPart, state: MessageOpenUIStateStore,
+                configuration: OpenUIRendererConfiguration = .bundled,
+                onRendererLifecycle: (@MainActor (PresentationRendererLifecycleEvent) -> Void)?,
+                onActionCompleted: (@MainActor (PresentationAction, PresentationRendererGeneration) -> Void)?,
+                perform: @escaping @MainActor (PresentationAction) async throws -> PresentationValue) {
         self.part = part; self.state = state; self.configuration = configuration; self.perform = perform
         self.commitScope = nil; self.validateState = nil
+        self.onRendererLifecycle = onRendererLifecycle
+        self.onActionCompleted = onActionCompleted
     }
     package init(part: MessageRichPart, state: MessageOpenUIStateStore,
                  configuration: OpenUIRendererConfiguration = .bundled,
                  commitScope: OpenUICommitScope, validateState: @escaping @MainActor (MessagePresentationSnapshot) throws -> Void,
                  perform: @escaping @MainActor (PresentationAction) async throws -> PresentationValue) {
+        self.init(part: part, state: state, configuration: configuration,
+                  commitScope: commitScope, onRendererLifecycle: nil,
+                  validateState: validateState, perform: perform)
+    }
+
+    /// Binds an existing state owner to the original input commit transport.
+    /// The host retains this scope for the mounted part, commits it before an
+    /// explicit Save, and persists that same state only after a successful ACK.
+    /// No document session, state copy or Host execution authority is created.
+    public init(part: MessageRichPart, state: MessageOpenUIStateStore,
+                configuration: OpenUIRendererConfiguration = .bundled,
+                commitScope: OpenUICommitScope,
+                onRendererLifecycle: (@MainActor (PresentationRendererLifecycleEvent) -> Void)?,
+                validateState: @escaping @MainActor (MessagePresentationSnapshot) throws -> Void,
+                perform: @escaping @MainActor (PresentationAction) async throws -> PresentationValue) {
+        self.init(part: part, state: state, configuration: configuration,
+                  commitScope: commitScope, onRendererLifecycle: onRendererLifecycle,
+                  onActionCompleted: nil, validateState: validateState, perform: perform)
+    }
+
+    /// Uses the same input ACK and original action completion boundary as the
+    /// unscoped overload. A continuation may replace its host only after the
+    /// successful reply is submitted and this action leaves the commit scope.
+    public init(part: MessageRichPart, state: MessageOpenUIStateStore,
+                configuration: OpenUIRendererConfiguration = .bundled,
+                commitScope: OpenUICommitScope,
+                onRendererLifecycle: (@MainActor (PresentationRendererLifecycleEvent) -> Void)?,
+                onActionCompleted: (@MainActor (PresentationAction, PresentationRendererGeneration) -> Void)?,
+                validateState: @escaping @MainActor (MessagePresentationSnapshot) throws -> Void,
+                perform: @escaping @MainActor (PresentationAction) async throws -> PresentationValue) {
         self.part = part; self.state = state; self.configuration = configuration; self.perform = perform
         self.commitScope = commitScope; self.validateState = validateState
+        self.onRendererLifecycle = onRendererLifecycle
+        self.onActionCompleted = onActionCompleted
     }
+    private var hasSettledProjection: Bool {
+        guard let key = editorialKey else { return false }
+        return runtime.editorialProjection?.key == key || HanlinEditorialProjectionCache.value(for: key) != nil
+    }
+
+    private func webRuntime(program: String, target: OpenUIRenderTarget) -> some View {
+        OpenUIWebRuntime(part: part, program: program, target: target,
+            state: state, revision: state.revision, runtime: runtime, configuration: configuration,
+            commitScope: commitScope, validateState: validateState,
+            onRendererLifecycle: onRendererLifecycle,
+            onActionCompleted: onActionCompleted, perform: perform)
+            .id(configuration.resourceDirectory?.standardizedFileURL)
+    }
+
     public var body: some View {
         if case .openUI(let program, let target) = part.payload,
            part.identity == state.identity, state.profile.renderTargets.contains(target),
@@ -38,19 +122,51 @@ public struct OpenUIBlock: View {
             if configuration.supports(target),
                configuration.policy == .live || (commitScope == nil && validateState == nil) {
                 VStack(alignment: .leading, spacing: 8) {
-                    if target == .swiftui, let tree = runtime.tree {
-                        NativeOpenUINode(value: tree, runtime: runtime, configuration: configuration)
+                    let settled = editorialKey.flatMap { key in
+                        runtime.editorialProjection?.key == key ? runtime.editorialProjection?.tree :
+                            HanlinEditorialProjectionCache.value(for: key)
                     }
-                    OpenUIWebRuntime(part: part, program: program, target: target,
-                        state: state, revision: state.revision, runtime: runtime, configuration: configuration,
-                        commitScope: commitScope, validateState: validateState, perform: perform)
-                        .id(configuration.resourceDirectory?.standardizedFileURL)
-                        .frame(height: target == .react ? max(1, runtime.height) : 1)
-                        .opacity(target == .react ? 1 : 0)
-                        .accessibilityHidden(target == .swiftui)
-                        .allowsHitTesting(target == .react)
+                    // Keep the same native view location when a completed
+                    // read-only projection retires the invisible evaluator.
+                    if target == .swiftui, let tree = settled ?? runtime.visibleTree(for: part, state: state, configuration: configuration) {
+                        NativeOpenUINode(value: tree, runtime: runtime, configuration: configuration)
+                            .environment(\.hanlinInspectionScope,
+                                HanlinInspectionScope(state: state, part: part, policy: configuration.policy))
+                            .onChange(of: settled, initial: true) { _, finalTree in
+                                if let finalTree, HanlinEditorialProjectionCache.isInert(finalTree) {
+                                    state.recordRenderedClipboardText(
+                                        NativeOpenUINode.renderedClipboardText(finalTree), part: part)
+                                }
+                            }
+                    }
+                    if settled == nil && target == .react {
+                        webRuntime(program: program, target: target)
+                            .frame(height: max(1, runtime.height))
+                    }
+                    if settled == nil {
                     if let error = runtime.error {
                         Text(error).font(HanlinTypography.caption).foregroundStyle(.secondary).textSelection(.enabled)
+                        if runtime.hasDocumentFailure, let directory = configuration.resourceDirectory {
+                            Button {
+                                _ = runtime.reloadDocument(from: directory)
+                            } label: {
+                                Label(String(localized: "Refresh", bundle: HanlinLocalization.bundle),
+                                      systemImage: "arrow.clockwise")
+                                    .frame(minHeight: 44)
+                            }
+                            .buttonStyle(.bordered)
+                            .accessibilityIdentifier("hanlin-openui-document-refresh")
+                        }
+                    }
+                    }
+                }
+                .background(alignment: .topLeading) {
+                    if target == .swiftui && !hasSettledProjection {
+                        // Hidden evaluator must not contribute one point plus
+                        // VStack spacing to transcript height on mount/retire.
+                        webRuntime(program: program, target: target)
+                            .frame(width: 1, height: 1).opacity(0)
+                            .accessibilityHidden(true).allowsHitTesting(false)
                     }
                 }
                 .accessibilityElement(children: .contain)
@@ -72,7 +188,23 @@ final class OpenUIBridgeModel: OpenUICommitParticipant {
     var commitPart: OpenUICommitPart?
     var hostActionCount = 0
     var isReady = false { didSet { commitScope?.refresh() } }
+    var hasDocumentFailure = false
     var tree: PresentationValue?
+    var treePart: MessageRichPart?
+    var treeOwner: ObjectIdentifier?
+    var treePolicy: OpenUIRendererPolicy?
+    var treeDirectory: URL?
+    var treeAllowsPreviewAction = false
+    func visibleTree(for part: MessageRichPart, state: MessageOpenUIStateStore,
+                     configuration: OpenUIRendererConfiguration) -> PresentationValue? {
+        guard let treePart, treeOwner == ObjectIdentifier(state),
+              treePolicy == configuration.policy,
+              treeDirectory == configuration.resourceDirectory?.standardizedFileURL,
+              treeAllowsPreviewAction == configuration.allowsPreviewAction,
+              OpenUIStreamContinuity.retainsRenderer(from: treePart, to: part) else { return nil }
+        return tree
+    }
+    var editorialProjection: HanlinEditorialProjection?
     var height: CGFloat = 1
     var error: String? { didSet { commitScope?.refresh() } }
     var nativeInput = OpenUINativeInputState()
@@ -80,6 +212,10 @@ final class OpenUIBridgeModel: OpenUICommitParticipant {
     @ObservationIgnored private var commandTail: Task<Void, Never>?
     @ObservationIgnored private var commandID: UUID?
     @ObservationIgnored private weak var commitScope: OpenUICommitScope?
+    typealias LifecycleHandler = @MainActor (PresentationRendererLifecycleEvent) -> Void
+    @ObservationIgnored var onRendererLifecycle: LifecycleHandler?
+    @ObservationIgnored private var activeRenderer: (generation: PresentationRendererGeneration, handler: LifecycleHandler?)?
+    @ObservationIgnored private var lifecycleTail: Task<Void, Never>?
     private struct CommitRequest {
         let continuation: CheckedContinuation<Void, any Error>
         let timeout: Task<Void, Never>
@@ -90,6 +226,7 @@ final class OpenUIBridgeModel: OpenUICommitParticipant {
     var commitGeneration: Int { nativeInput.generation }
     var isReadyForCommit: Bool { isReady && webView != nil }
     var commitReadinessError: String? { error }
+    var rendererGeneration: PresentationRendererGeneration? { activeRenderer?.generation }
     func discardPendingInput() { beginGeneration() }
 
     func attach(_ scope: OpenUICommitScope?, part: MessageRichPart) {
@@ -110,29 +247,98 @@ final class OpenUIBridgeModel: OpenUICommitParticipant {
         nativeInput.value(for: field, fallback: fallback)
     }
 
-    func beginGeneration(initialMount: Bool = false) {
+    func beginGeneration(initialMount: Bool = false, rendererIsReady: Bool? = nil) {
+        let canMount = rendererIsReady ?? isReady
+        invalidateRendererGeneration()
         if !initialMount { commitScope?.invalidatePendingReadiness(OpenUICommitError.replaced) }
         failCommits(OpenUICommitError.replaced)
         nativeInput.beginGeneration()
+        // The Coordinator may admit its genuine ready document before exposing
+        // commit readiness. A local discard/reset cannot revive a failed page.
+        if canMount, let part = commitPart, webView != nil {
+            let generation = PresentationRendererGeneration(rendererID: commitID, identity: part.identity,
+                partID: part.partID, generation: nativeInput.generation)
+            activeRenderer = (generation, onRendererLifecycle)
+            if let onRendererLifecycle { enqueueLifecycle(.mounted(generation), handler: onRendererLifecycle) }
+        }
         tree = nil
-        error = nil
+        treePart = nil
+        treeOwner = nil
+        treePolicy = nil
+        treeDirectory = nil
+        treeAllowsPreviewAction = false
+        editorialProjection = nil
+        if canMount { hasDocumentFailure = false }
+        if !hasDocumentFailure { error = nil }
         commitScope?.refresh()
     }
 
     func disconnect(_ view: WKWebView) {
         guard webView === view else { return }
+        invalidateRendererGeneration()
+        onRendererLifecycle = nil
         failCommits(OpenUICommitError.closed)
         commandTail?.cancel()
         webView = nil
         isReady = false
+        hasDocumentFailure = false
         commitScope?.detach(self)
         commitScope = nil
     }
 
-    func loadingFailed(_ failure: any Error) {
+    private func invalidateRendererGeneration() {
+        guard let previous = activeRenderer else { return }
+        activeRenderer = nil
+        if let handler = previous.handler { enqueueLifecycle(.invalidated(previous.generation), handler: handler) }
+    }
+
+    private func enqueueLifecycle(_ event: PresentationRendererLifecycleEvent, handler: @escaping LifecycleHandler) {
+        let previous = lifecycleTail
+        lifecycleTail = Task { @MainActor [weak self] in
+            await previous?.value
+            // A fast replacement may supersede a mount before its notification
+            // runs. Invalidation still reaches the original recipient; an old
+            // mount is never announced as the newly admissible generation.
+            if case .mounted(let generation) = event, self?.rendererGeneration != generation { return }
+            handler(event)
+        }
+    }
+
+    func requireRendererGeneration(_ expected: PresentationRendererGeneration) async throws {
+        await lifecycleTail?.value
+        try Task.checkCancellation()
+        guard rendererGeneration == expected, webView != nil else { throw OpenUICommitError.replaced }
+    }
+
+    func documentWillLoad() {
+        let replacing = activeRenderer != nil
+        invalidateRendererGeneration()
+        if replacing { commitScope?.invalidatePendingReadiness(OpenUICommitError.replaced) }
         isReady = false
+        hasDocumentFailure = false
+        error = nil
+        failCommits(OpenUICommitError.replaced)
+    }
+
+    func loadingFailed(_ failure: any Error) {
+        invalidateRendererGeneration()
+        isReady = false
+        hasDocumentFailure = true
         error = failure.localizedDescription
         failCommits(failure)
+    }
+
+    /// Explicitly reloads the same local renderer; committed form state stays
+    /// in its original owner. No tool or Mutation action is retried here.
+    @discardableResult
+    func reloadDocument(from directory: URL) -> Bool {
+        guard hasDocumentFailure, let webView, directory.isFileURL else { return false }
+        hasDocumentFailure = false
+        guard webView.loadFileURL(directory.appending(path: "index.html"), allowingReadAccessTo: directory) != nil else {
+            hasDocumentFailure = true
+            return false
+        }
+        return true
     }
 
     func field(_ id: String, value: PresentationValue) {
@@ -149,20 +355,23 @@ final class OpenUIBridgeModel: OpenUICommitParticipant {
                 completion: (@MainActor (Result<Any, any Error>) -> Void)? = nil) {
         let previous = commandTail
         let generation = nativeInput.generation
+        let renderer = rendererGeneration
         let id = UUID()
         commandID = id
         commandTail = Task { @MainActor [weak self] in
             await previous?.value
             guard let self else { completion?(.failure(OpenUICommitError.closed)); return }
             defer { if commandID == id { commandTail = nil; commandID = nil } }
-            guard !Task.isCancelled, generation == nativeInput.generation, let webView else {
+            guard !Task.isCancelled, generation == nativeInput.generation,
+                  let renderer, renderer == rendererGeneration, let webView else {
                 completion?(.failure(OpenUICommitError.replaced)); return
             }
             do {
                 let result = try await webView.callAsyncJavaScript(script, arguments: arguments, in: nil, contentWorld: .page)
+                guard renderer == rendererGeneration, self.webView === webView else { throw OpenUICommitError.replaced }
                 completion?(.success(result ?? NSNull()))
             } catch {
-                if generation == nativeInput.generation {
+                if generation == nativeInput.generation, renderer == rendererGeneration, self.webView === webView {
                     self.error = error.localizedDescription; commitScope?.refresh()
                 }
                 completion?(.failure(error))
@@ -227,6 +436,8 @@ private struct OpenUIWebRuntime {
     let configuration: OpenUIRendererConfiguration
     let commitScope: OpenUICommitScope?
     let validateState: (@MainActor (MessagePresentationSnapshot) throws -> Void)?
+    let onRendererLifecycle: (@MainActor (PresentationRendererLifecycleEvent) -> Void)?
+    let onActionCompleted: (@MainActor (PresentationAction, PresentationRendererGeneration) -> Void)?
     let perform: @MainActor (PresentationAction) async throws -> PresentationValue
     @Environment(\.layoutDirection) private var layoutDirection
     @Environment(\.locale) private var locale
@@ -244,7 +455,11 @@ private struct OpenUIWebRuntime {
         view.underPageBackgroundColor = .clear
         #endif
         view.navigationDelegate = coordinator
+        // Replacing the WK owner retires its prior tuple synchronously, before
+        // any delegate or script message from the old document can return.
+        runtime.documentWillLoad()
         runtime.webView = view
+        runtime.onRendererLifecycle = onRendererLifecycle
         runtime.attach(commitScope, part: part)
         if let directory = self.configuration.resourceDirectory {
             view.loadFileURL(directory.appending(path: "index.html"), allowingReadAccessTo: directory)
@@ -252,7 +467,9 @@ private struct OpenUIWebRuntime {
         return view
     }
     func updateWebView(_ view: WKWebView, coordinator: Coordinator) {
+        guard !coordinator.invalidated, runtime.webView === view else { return }
         coordinator.parent = self
+        runtime.onRendererLifecycle = onRendererLifecycle
         runtime.attach(commitScope, part: part)
         coordinator.update(view)
     }
@@ -266,39 +483,104 @@ private struct OpenUIWebRuntime {
         var parent: OpenUIWebRuntime
         var ready = false
         var invalidated = false
+        var currentNavigation: WKNavigation?
+        var hasCurrentNavigation = false
+        var awaitingDocumentReady = false
         var lastInput: Data?
         var sourcePart: MessageRichPart?
         var sourceState: ObjectIdentifier?
         var sourcePolicy: OpenUIRendererPolicy?
         var sourceAllowsPreviewAction: Bool?
         var updateSequence = 0
+        private var streamFlush: Task<Void, Never>?
+        private var streamUpdateInFlight = false
+        private var streamNeedsFlush = false
         var pending: [UUID: Task<Void, Never>] = [:]
+        @MainActor private final class ReadyReply {
+            var reply: (@MainActor @Sendable (Any?, String?) -> Void)?
+            var timeout: Task<Void, Never>?
+            init(_ reply: @escaping @MainActor @Sendable (Any?, String?) -> Void) { self.reply = reply }
+            func finish(_ value: Any?, error: String?) {
+                guard let reply else { return }
+                self.reply = nil
+                timeout?.cancel(); timeout = nil
+                reply(value, error)
+            }
+        }
+        private var readyReplies: [UUID: ReadyReply] = [:]
         init(parent: OpenUIWebRuntime) { self.parent = parent }
         func invalidate(_ view: WKWebView) {
+            cancelStreamFlush()
+            cancelReadyReplies(OpenUICommitError.closed)
             for task in pending.values { task.cancel() }
             pending.removeAll()
             ready = false
             invalidated = true
+            currentNavigation = nil
+            hasCurrentNavigation = false
+            awaitingDocumentReady = false
             parent.runtime.disconnect(view)
         }
 
         func update(_ view: WKWebView) {
-            guard ready else { return }
+            guard !invalidated, parent.runtime.webView === view, ready else { return }
             let policyChanged = sourcePolicy != parent.configuration.policy ||
                 sourceAllowsPreviewAction != parent.configuration.allowsPreviewAction
-            if sourcePart != parent.part || sourceState != ObjectIdentifier(parent.state) || policyChanged {
+            let sameStream = sourcePart.map {
+                OpenUIStreamContinuity.retainsRenderer(from: $0, to: parent.part)
+            } ?? false
+            let replace = !sameStream || sourceState != ObjectIdentifier(parent.state) ||
+                policyChanged || parent.runtime.rendererGeneration == nil
+            if replace {
                 let initialMount = sourcePart == nil && sourceState == nil
-                if !initialMount && policyChanged {
+                cancelStreamFlush()
+                if !initialMount {
                     for task in pending.values { task.cancel() }
                 }
-                sourcePart = parent.part
-                sourceState = ObjectIdentifier(parent.state)
-                sourcePolicy = parent.configuration.policy
-                sourceAllowsPreviewAction = parent.configuration.allowsPreviewAction
                 lastInput = nil
                 updateSequence = 0
-                parent.runtime.beginGeneration(initialMount: initialMount)
+                parent.runtime.beginGeneration(initialMount: initialMount, rendererIsReady: ready)
             }
+            sourcePart = parent.part
+            sourceState = ObjectIdentifier(parent.state)
+            sourcePolicy = parent.configuration.policy
+            sourceAllowsPreviewAction = parent.configuration.allowsPreviewAction
+            // Only incomplete native chat blocks are coalesced. Explicit
+            // commit surfaces, completed controls, initial mount and the
+            // final frontier retain the original immediate command ordering.
+            if !replace && parent.target == .swiftui && !parent.part.isComplete && parent.commitScope == nil {
+                scheduleStreamFlush(view)
+            } else {
+                streamFlush?.cancel()
+                streamFlush = nil
+                streamNeedsFlush = false
+                sendInput(streaming: parent.target == .swiftui && !parent.part.isComplete && parent.commitScope == nil)
+            }
+        }
+
+        private func cancelStreamFlush() {
+            streamFlush?.cancel()
+            streamFlush = nil
+            streamNeedsFlush = false
+            streamUpdateInFlight = false
+        }
+
+        private func scheduleStreamFlush(_ view: WKWebView) {
+            streamNeedsFlush = true
+            guard streamFlush == nil, !streamUpdateInFlight else { return }
+            streamFlush = Task { @MainActor [weak self, weak view] in
+                do { try await Task.sleep(for: .milliseconds(32)) } catch { return }
+                guard let self, let view else { return }
+                self.streamFlush = nil
+                guard !self.invalidated, self.ready, self.parent.runtime.webView === view,
+                      !self.parent.part.isComplete, self.streamNeedsFlush else { return }
+                self.streamNeedsFlush = false
+                self.sendInput(streaming: true)
+            }
+        }
+
+        private func sendInput(streaming: Bool) {
+            guard !invalidated, ready else { return }
             var input: [String: PresentationValue] = [
                 "program": .string(parent.program), "complete": .bool(parent.part.isComplete),
                 "target": .string(parent.target.rawValue), "state": .object(parent.state.values),
@@ -315,23 +597,31 @@ private struct OpenUIWebRuntime {
             lastInput = data
             updateSequence += 1
             input["updateSequence"] = .number(Double(updateSequence))
+            if streaming { streamUpdateInFlight = true }
+            let sentGeneration = parent.runtime.nativeInput.generation
             parent.runtime.invoke("document.documentElement.dir = input.direction; document.documentElement.lang = input.locale; window.hanlinOpenUI.update(input)",
-                arguments: ["input": PresentationValue.object(input).bridgeObject])
+                arguments: ["input": PresentationValue.object(input).bridgeObject]) { [weak self] _ in
+                    guard streaming, let self, sentGeneration == self.parent.runtime.nativeInput.generation else { return }
+                    self.streamUpdateInFlight = false
+                    if self.streamNeedsFlush, !self.parent.part.isComplete, let view = self.parent.runtime.webView {
+                        self.scheduleStreamFlush(view)
+                    }
+                }
         }
 
         func userContentController(_ userContentController: WKUserContentController, didReceive message: WKScriptMessage,
                                    replyHandler: @escaping @MainActor @Sendable (Any?, String?) -> Void) {
+            guard !invalidated, let view = message.webView, parent.runtime.webView === view else {
+                replyHandler(nil, "Presentation closed"); return
+            }
             guard message.frameInfo.isMainFrame, let body = message.body as? [String: Any],
                   let kind = body["kind"] as? String else { replyHandler(nil, "Invalid bridge message"); return }
-            guard !invalidated, ready || kind == "ready" else { replyHandler(nil, "Presentation closed"); return }
+            guard ready || kind == "ready" else { replyHandler(nil, "Presentation closed"); return }
             do {
                 switch kind {
                 case "ready":
-                    ready = true
-                    if let view = parent.runtime.webView { update(view) }
-                    // Queue the first original program/generation before a
-                    // waiting Save may freeze its frontier and enqueue an ACK.
-                    parent.runtime.isReady = true
+                    admitReadyDocument(in: view, replyHandler: replyHandler)
+                    return
                 case "height":
                     if let height = body["height"] as? Double, height.isFinite, height > 0,
                        abs(parent.runtime.height - height) > 0.5 { parent.runtime.height = height }
@@ -344,7 +634,53 @@ private struct OpenUIWebRuntime {
                             editSequence: editSequence, eventSequence: eventSequence) else {
                         replyHandler(NSNull(), nil); return
                     }
-                    parent.runtime.tree = tree
+                    // Upstream can temporarily lack a root while a statement
+                    // is incomplete. Keep the last valid native tree until
+                    // the final authoritative update, never across replacement.
+                    if tree != .null || (parent.part.isComplete &&
+                        body["updateSequence"] as? Int == updateSequence && body["complete"] as? Bool == true) {
+                        let next: PresentationValue? = tree == .null ? nil : tree
+                        if parent.runtime.tree != next {
+                            parent.runtime.tree = next
+                            parent.runtime.treePart = parent.part
+                            parent.runtime.treeOwner = ObjectIdentifier(parent.state)
+                            parent.runtime.treePolicy = parent.configuration.policy
+                            parent.runtime.treeDirectory = parent.configuration.resourceDirectory?.standardizedFileURL
+                            parent.runtime.treeAllowsPreviewAction = parent.configuration.allowsPreviewAction
+                        } else if parent.runtime.treePart == nil, next != nil {
+                            parent.runtime.treePart = parent.part
+                            parent.runtime.treeOwner = ObjectIdentifier(parent.state)
+                            parent.runtime.treePolicy = parent.configuration.policy
+                            parent.runtime.treeDirectory = parent.configuration.resourceDirectory?.standardizedFileURL
+                            parent.runtime.treeAllowsPreviewAction = parent.configuration.allowsPreviewAction
+                        }
+                    }
+                    if parent.target == .swiftui, parent.part.isComplete,
+                       sourcePart == parent.part, sourceState == ObjectIdentifier(parent.state),
+                       body["updateSequence"] as? Int == updateSequence,
+                       body["complete"] as? Bool == true, body["valid"] as? Bool == true,
+                       body["readOnly"] as? Bool == true, HanlinEditorialProjectionCache.isInert(tree) {
+                        parent.state.recordRenderedClipboardText(
+                            NativeOpenUINode.renderedClipboardText(tree), part: parent.part)
+                    }
+                    // Capture only a current, completed, inert projection. Do
+                    // not retain pending/interactive/failed/other-owner trees.
+                    if sourcePart == parent.part,
+                       sourceState == ObjectIdentifier(parent.state),
+                       body["updateSequence"] as? Int == updateSequence,
+                       body["complete"] as? Bool == true,
+                       body["valid"] as? Bool == true,
+                       body["readOnly"] as? Bool == true,
+                       let key = HanlinEditorialProjectionKey.admit(part: parent.part, state: parent.state,
+                            configuration: parent.configuration, locale: parent.locale.identifier,
+                            isRTL: parent.layoutDirection == .rightToLeft),
+                       parent.commitScope == nil, parent.validateState == nil,
+                       parent.onRendererLifecycle == nil, parent.onActionCompleted == nil,
+                       HanlinEditorialProjectionCache.isInert(tree) {
+                        let projection = HanlinEditorialProjection(key: key, tree: tree)
+                        parent.runtime.editorialProjection = projection
+                        HanlinEditorialProjectionCache.store(projection)
+                    }
                 case "state":
                     if let generation = body["generation"] as? Int,
                        generation != parent.runtime.nativeInput.generation { replyHandler(NSNull(), nil); return }
@@ -381,27 +717,43 @@ private struct OpenUIWebRuntime {
                        body["generation"] as? Int != parent.runtime.nativeInput.generation {
                         replyHandler(nil, "Presentation replaced"); return
                     }
+                    guard let renderer = parent.runtime.rendererGeneration,
+                          renderer.identity == parent.part.identity, renderer.partID == parent.part.id else {
+                        replyHandler(nil, "Presentation replaced"); return
+                    }
                     let parameters = try PresentationValue.bridgeValue(body).object ?? [:]
+                    let toolInvocation: PresentationToolInvocationContext?
+                    if let value = parameters["invocation"] {
+                        guard kind == "tool" else { replyHandler(nil, "Unexpected tool invocation context"); return }
+                        toolInvocation = try .init(bridge: value, renderer: renderer)
+                    } else {
+                        toolInvocation = nil
+                    }
                     let action = PresentationAction(identity: parent.part.identity, partID: parent.part.id,
-                        name: kind, parameters: parameters)
+                        name: kind, parameters: parameters, toolInvocation: toolInvocation)
                     if parent.configuration.policy == .localPreview {
                         try parent.configuration.validatePreviewAction(action)
                     }
                     let id = UUID()
                     let generation = parent.runtime.nativeInput.generation
+                    let onActionCompleted = parent.onActionCompleted
                     pending[id] = Task { @MainActor [weak self] in
                         guard let self else { replyHandler(nil, "Presentation closed"); return }
                         var performing = false
+                        var repliedSuccessfully = false
                         defer {
                             pending.removeValue(forKey: id)
                             if performing { parent.runtime.hostActionCount -= 1 }
+                            if repliedSuccessfully { onActionCompleted?(action, renderer) }
                         }
                         do {
+                            try await parent.runtime.requireRendererGeneration(renderer)
                             // Flush sibling fields before entering a host action.
                             // The callback itself must never await this scope.
                             try await parent.commitScope?.commitPendingChanges()
                             try Task.checkCancellation()
-                            guard !invalidated, generation == parent.runtime.nativeInput.generation else { throw OpenUICommitError.replaced }
+                            guard !invalidated, generation == parent.runtime.nativeInput.generation,
+                                  renderer == parent.runtime.rendererGeneration else { throw OpenUICommitError.replaced }
                             parent.runtime.hostActionCount += 1; performing = true
                             let result: PresentationValue
                             if parent.configuration.policy == .localPreview {
@@ -416,8 +768,10 @@ private struct OpenUIWebRuntime {
                                 result = try await parent.perform(action)
                             }
                             try Task.checkCancellation()
-                            guard !invalidated, generation == parent.runtime.nativeInput.generation else { throw OpenUICommitError.replaced }
+                            guard !invalidated, generation == parent.runtime.nativeInput.generation,
+                                  renderer == parent.runtime.rendererGeneration else { throw OpenUICommitError.replaced }
                             replyHandler(result.bridgeObject, nil)
+                            repliedSuccessfully = true
                         } catch { replyHandler(nil, error.localizedDescription) }
                     }
                     return
@@ -427,36 +781,126 @@ private struct OpenUIWebRuntime {
             } catch { replyHandler(nil, error.localizedDescription) }
         }
 
+        private func admitReadyDocument(in view: WKWebView,
+                                       replyHandler: @escaping @MainActor @Sendable (Any?, String?) -> Void) {
+            guard let navigation = currentNavigation, isCurrentNavigation(navigation, in: view),
+                  awaitingDocumentReady || ready else { replyHandler(nil, "Presentation is not ready"); return }
+            // A duplicate from an already admitted document cannot remount it.
+            if ready { replyHandler(NSNull(), nil); return }
+            let id = UUID(), reply = ReadyReply(replyHandler)
+            readyReplies[id] = reply
+            reply.timeout = Task { @MainActor [weak self, weak view, weak reply] in
+                do { try await Task.sleep(for: .seconds(5)) } catch { return }
+                guard let reply else { return }
+                guard let self, let view, readyReplies.removeValue(forKey: id) === reply else {
+                    reply.finish(nil, error: OpenUICommitError.closed.localizedDescription); return
+                }
+                reply.finish(nil, error: OpenUICommitError.timedOut.localizedDescription)
+                if isCurrentNavigation(navigation, in: view), awaitingDocumentReady {
+                    failDocument(OpenUICommitError.timedOut, in: view)
+                }
+            }
+            // Native didCommit identifies a navigation, but a delayed ready from
+            // the previous document does not prove this page loaded its bridge.
+            // Read only the current page; never run an action or consume its ready
+            // slot until that original bridge is actually available.
+            view.evaluateJavaScript("typeof window.hanlinOpenUI?.update === 'function'") { [weak self, weak view] value, error in
+                guard let self, let view, readyReplies.removeValue(forKey: id) === reply else {
+                    reply.finish(nil, error: OpenUICommitError.closed.localizedDescription); return
+                }
+                guard isCurrentNavigation(navigation, in: view), awaitingDocumentReady || ready else {
+                    reply.finish(nil, error: OpenUICommitError.replaced.localizedDescription); return
+                }
+                if ready { reply.finish(NSNull(), error: nil); return }
+                guard error == nil, value as? Bool == true else {
+                    reply.finish(nil, error: "Presentation is not ready"); return
+                }
+                awaitingDocumentReady = false
+                ready = true
+                update(view)
+                // Queue the first original program/generation before a waiting
+                // Save may freeze its frontier and enqueue an ACK.
+                parent.runtime.isReady = true
+                reply.finish(NSNull(), error: nil)
+            }
+        }
+
+        private func cancelReadyReplies(_ error: any Error) {
+            let replies = Array(readyReplies.values)
+            readyReplies.removeAll()
+            for reply in replies { reply.finish(nil, error: error.localizedDescription) }
+        }
+
+        func webView(_ webView: WKWebView, didStartProvisionalNavigation navigation: WKNavigation!) {
+            guard !invalidated, parent.runtime.webView === webView else { return }
+            cancelStreamFlush()
+            cancelReadyReplies(OpenUICommitError.replaced)
+            currentNavigation = navigation
+            hasCurrentNavigation = true
+            awaitingDocumentReady = false
+            ready = false
+            parent.runtime.documentWillLoad()
+        }
+
+        func webView(_ webView: WKWebView, didCommit navigation: WKNavigation!) {
+            guard isCurrentNavigation(navigation, in: webView) else { return }
+            awaitingDocumentReady = true
+        }
+
+        private func isCurrentNavigation(_ navigation: WKNavigation?, in webView: WKWebView) -> Bool {
+            !invalidated && parent.runtime.webView === webView && hasCurrentNavigation &&
+                currentNavigation === navigation
+        }
+
+        private func failDocument(_ failure: any Error, in webView: WKWebView) {
+            guard !invalidated, parent.runtime.webView === webView else { return }
+            cancelReadyReplies(failure)
+            ready = false
+            awaitingDocumentReady = false
+            hasCurrentNavigation = false
+            currentNavigation = nil
+            parent.runtime.loadingFailed(failure)
+        }
+
         func webView(_ webView: WKWebView, didFail navigation: WKNavigation!, withError error: any Error) {
-            guard !invalidated else { return }
-            parent.runtime.loadingFailed(error)
+            guard isCurrentNavigation(navigation, in: webView) else { return }
+            failDocument(error, in: webView)
         }
 
         func webView(_ webView: WKWebView, didFailProvisionalNavigation navigation: WKNavigation!, withError error: any Error) {
-            guard !invalidated else { return }
-            parent.runtime.loadingFailed(error)
+            guard isCurrentNavigation(navigation, in: webView) else { return }
+            failDocument(error, in: webView)
         }
 
         func webViewWebContentProcessDidTerminate(_ webView: WKWebView) {
-            guard !invalidated else { return }
-            parent.runtime.loadingFailed(OpenUICommitError.closed)
+            failDocument(OpenUICommitError.closed, in: webView)
         }
 
         func webView(_ webView: WKWebView, decidePolicyFor navigationAction: WKNavigationAction,
                      decisionHandler: @escaping @MainActor @Sendable (WKNavigationActionPolicy) -> Void) {
+            guard !invalidated, parent.runtime.webView === webView else { decisionHandler(.cancel); return }
             if navigationAction.navigationType == .linkActivated, let url = navigationAction.request.url {
                 guard !invalidated, parent.configuration.policy == .live else {
                     decisionHandler(.cancel); return
                 }
                 let generation = parent.runtime.nativeInput.generation
+                guard let renderer = parent.runtime.rendererGeneration else { decisionHandler(.cancel); return }
                 let action = PresentationAction(identity: parent.part.identity, partID: parent.part.id,
                     name: "action", parameters: ["event": .object(["type": .string("open_url"), "params": .object(["url": .string(url.absoluteString)])])])
                 Task { @MainActor in
                     guard !invalidated, generation == parent.runtime.nativeInput.generation,
                           parent.configuration.policy == .live else { return }
-                    do { _ = try await parent.perform(action) }
+                    do {
+                        try await parent.runtime.requireRendererGeneration(renderer)
+                        guard !invalidated, renderer == parent.runtime.rendererGeneration,
+                              parent.configuration.policy == .live else { return }
+                        _ = try await parent.perform(action)
+                        guard !invalidated, renderer == parent.runtime.rendererGeneration,
+                              parent.configuration.policy == .live else { return }
+                    }
                     catch {
                         if !invalidated, generation == parent.runtime.nativeInput.generation,
+                           renderer == parent.runtime.rendererGeneration,
                            parent.configuration.policy == .live { parent.runtime.error = error.localizedDescription }
                     }
                 }

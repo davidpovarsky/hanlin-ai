@@ -10,14 +10,50 @@ import UniformTypeIdentifiers
 
 extension UTType {
     static let hanlinScriptingPackage = UTType(importedAs: "com.hanlin.scripting-package")
+
+    // Both products declare this canonical UTI for .scripting,
+    // .hanlinNativeScript and .hanlinExpo. ZIP remains supported by the
+    // same validating package pipeline; arbitrary documents are not admitted.
+    static let hanlinMiniAppPackageTypes: [UTType] = [.hanlinScriptingPackage, .zip]
 }
 
 struct ScriptingPackageImportView: View {
     let platform: HanlinScriptingPlatform
+    var initialImportURL: URL? = nil
+    var existingImportAttemptID: UUID? = nil
+    var onInstalled: (() -> Void)? = nil
     @Environment(\.dismiss) private var dismiss
     @State private var showsImporter = false
     @State private var diagnosticsSelection: MiniAppImportDiagnosticsSelection?
     @State private var importPresentationID = UUID()
+    @State private var didImportInitialURL = false
+    @State private var ownedImportAttemptID: UUID?
+    @State private var selectionTask: Task<Void, Never>?
+    @State private var isPreparingImport = false
+    @State private var isInstallingOwnImport = false
+    @State private var installedPackageID: HanlinInstalledPackageID?
+    @State private var installationFailure: String?
+
+    init(platform: HanlinScriptingPlatform, initialImportURL: URL? = nil,
+         existingImportAttemptID: UUID? = nil, onInstalled: (() -> Void)? = nil) {
+        self.platform = platform
+        self.initialImportURL = initialImportURL
+        self.existingImportAttemptID = existingImportAttemptID
+        self.onInstalled = onInstalled
+        _ownedImportAttemptID = State(initialValue: existingImportAttemptID)
+    }
+
+    private var displayedAttemptID: UUID? { ownedImportAttemptID }
+    private var isCurrentAttempt: Bool {
+        guard let displayedAttemptID else { return false }
+        return platform.currentImportAttemptID == displayedAttemptID
+    }
+    private var currentPreview: HanlinImportPreview? { isCurrentAttempt ? platform.preview : nil }
+    private var currentFailure: String? {
+        if let installationFailure { return installationFailure }
+        if isCurrentAttempt, case let .failed(message) = platform.activity { return message }
+        return nil
+    }
     private var stagedDocumentPackages: [URL] {
         guard let documentsURL = FileManager.default.urls(for: .documentDirectory, in: .userDomainMask).first,
               let contents = try? FileManager.default.contentsOfDirectory(at: documentsURL, includingPropertiesForKeys: nil) else {
@@ -29,53 +65,62 @@ struct ScriptingPackageImportView: View {
     }
 
     var body: some View {
-        @Bindable var platform = platform
         List {
-            Section {
-                NavigationLink { ChavrusaShareInboxView(platform: platform) } label: {
-                    Label(hanlin: "Shared Items", systemImage: "tray.and.arrow.down")
-                }
-                .accessibilityIdentifier("hanlin-share-inbox-link")
-            }
-            if !platform.resumeCommandRejections.isEmpty {
-                Section(hanlin: "Queued Actions") {
-                    Label(hanlin: "Some saved actions couldn’t be read.", systemImage: "exclamationmark.triangle")
-                        .foregroundStyle(.orange)
-                        .accessibilityIdentifier("hanlin-pending-action-warning")
-                    Text("Other actions can still run. The unreadable items were kept for recovery.", bundle: HanlinLocalization.bundle)
-                        .font(HanlinTypography.footnote).foregroundStyle(.secondary)
-                }
-            }
-            if case let .failed(message) = platform.activity {
+            if installedPackageID != nil {
                 Section {
-                    Label(message, systemImage: "exclamationmark.triangle")
+                    Label(hanlin: "Package installed.", systemImage: "checkmark.circle")
+                        .accessibilityIdentifier("hanlin-import-installed")
+                }
+            } else if displayedAttemptID != nil && !isCurrentAttempt
+                        && !isPreparingImport && !isInstallingOwnImport {
+                Section {
+                    Text("This import is no longer active. Choose the package again.", bundle: HanlinLocalization.bundle)
+                        .foregroundStyle(.secondary)
+                        .accessibilityIdentifier("hanlin-import-replaced")
+                }
+            }
+            if let message = currentFailure {
+                Section {
+                    Label(hanlin: "This package could not be imported.", systemImage: "exclamationmark.triangle")
                         .foregroundStyle(.red)
                         .accessibilityIdentifier("hanlin-import-error-message")
+                    DisclosureGroup {
+                        Text(message).textSelection(.enabled)
+                    } label: {
+                        Text("Details", bundle: HanlinLocalization.bundle)
+                    }
                 } header: {
                     Text("Import Error", bundle: HanlinLocalization.bundle)
                         .accessibilityIdentifier("hanlin-import-error")
                 }
             }
 
-            if !platform.importDiagnostics.isEmpty {
+            if isCurrentAttempt, !platform.importDiagnostics.isEmpty, let attemptID = displayedAttemptID {
                 Section {
                     Button {
-                        diagnosticsSelection = .init(id: platform.importAttemptID)
+                        diagnosticsSelection = .init(id: attemptID)
                     } label: {
                         Label(hanlin: "Review package diagnostics", systemImage: "list.bullet.rectangle")
                     }
                     .accessibilityIdentifier("hanlin-import-diagnostics-open")
                 }
             }
-            if let preview = platform.preview {
+            if let preview = currentPreview, let attemptID = displayedAttemptID {
                 Section {
-                    Button(hanlin: "Install") { Task { await platform.installPreview() } }
-                        .accessibilityIdentifier("hanlin-package-install")
-                        .disabled(
-                            !platform.canInstallPreview
-                                || platform.activity == .installing
-                        )
-                    Button(hanlin: "Discard", role: .destructive) { platform.discardPreview() }
+                    Button(hanlin: "Install") {
+                        install(attemptID)
+                    }
+                    .accessibilityIdentifier("hanlin-package-install")
+                    .disabled(!platform.canInstallPreview || isInstallingOwnImport
+                        || platform.isInstallingImport(attemptID))
+                    Button(hanlin: "Discard", role: .destructive) {
+                        guard !isInstallingOwnImport, displayedAttemptID == attemptID else { return }
+                        platform.discardPreview(expectedAttemptID: attemptID)
+                        ownedImportAttemptID = nil
+                        installationFailure = nil
+                        diagnosticsSelection = nil
+                    }
+                    .disabled(isInstallingOwnImport || platform.isInstallingImport(attemptID))
                 }
                 ScriptingImportPreviewSections(preview: preview, platform: platform)
             } else {
@@ -85,8 +130,9 @@ struct ScriptingPackageImportView: View {
                     } label: {
                         Label(hanlin: "Import Script Package", systemImage: "doc.badge.plus")
                     }
+                    .disabled(isInstallingOwnImport)
                     .accessibilityIdentifier("hanlin-file-importer")
-                    Text("Choose a .scripting, .hanlinNativeScript, .hanlinExpo, or .zip package. Hanlin copies it into private staging and performs Import Preview without executing package code.", bundle: HanlinLocalization.bundle)
+                    Text("Choose a MiniApp package to review before installing.", bundle: HanlinLocalization.bundle)
                         .font(HanlinTypography.footnote)
                         .foregroundStyle(.secondary)
                 }
@@ -96,7 +142,7 @@ struct ScriptingPackageImportView: View {
                         ForEach(stagedFiles, id: \.self) { fileURL in
                             Button {
                                 print("HANLIN_IMPORT_PACKAGE_TAPPED url=\(fileURL.lastPathComponent)")
-                                Task { await platform.importPackage(from: fileURL) }
+                                selectPackage(fileURL)
                             } label: {
                                 HStack {
                                     Label(fileURL.deletingPathExtension().lastPathComponent, systemImage: "shippingbox")
@@ -105,62 +151,144 @@ struct ScriptingPackageImportView: View {
                                 .contentShape(Rectangle())
                             }
                             .buttonStyle(.borderless)
+                            .disabled(isInstallingOwnImport)
                             .accessibilityIdentifier(fileURL.deletingPathExtension().lastPathComponent)
                             .accessibilityLabel(fileURL.deletingPathExtension().lastPathComponent)
                         }
                     }
                 }
-
             }
         }
-        // Only the list contents change identity between browse and preview.
-        // Keep this screen's presentation registration and diagnostics sheet
-        // outside that identity so replacing content cannot release its owner.
-        .id(platform.preview == nil ? "browse" : "preview")
-        .onAppear {
-            platform.setImportPresentation(importPresentationID, visible: true)
-            if platform.activity == .idle && platform.preview != nil {
-                platform.discardPreview()
-            }
+        // Keep presentation ownership outside the list's changing identity.
+        // A window never adopts another window's global preview or result.
+        .id(currentPreview == nil ? "browse" : "preview")
+        .onAppear { platform.setImportPresentation(importPresentationID, visible: true) }
+        .onDisappear {
+            selectionTask?.cancel()
+            platform.setImportPresentation(importPresentationID, visible: false)
         }
-        .onDisappear { platform.setImportPresentation(importPresentationID, visible: false) }
-        .onChange(of: platform.importAttemptID) { diagnosticsSelection = nil }
+        .task {
+            guard let initialImportURL, !didImportInitialURL else { return }
+            didImportInitialURL = true
+            selectPackage(initialImportURL)
+        }
+        .onChange(of: existingImportAttemptID) {
+            selectionTask?.cancel()
+            ownedImportAttemptID = existingImportAttemptID
+            isPreparingImport = false
+            installedPackageID = nil
+            installationFailure = nil
+            diagnosticsSelection = nil
+        }
+        .onChange(of: platform.importAttemptID) {
+            if !isCurrentAttempt { diagnosticsSelection = nil }
+        }
         .onChange(of: platform.activity, initial: true) {
+            guard isCurrentAttempt, let attemptID = displayedAttemptID else {
+                diagnosticsSelection = nil
+                return
+            }
             if platform.activity == .idle { diagnosticsSelection = nil }
             else if platform.activity != .importing && platform.activity != .installing,
-               platform.importDiagnostics.contains(where: { $0.category == "error" }) {
-                diagnosticsSelection = .init(id: platform.importAttemptID)
+                    platform.importDiagnostics.contains(where: { $0.category == "error" }) {
+                diagnosticsSelection = .init(id: attemptID)
             }
         }
-        .sheet(item: $diagnosticsSelection) { _ in
-            NavigationStack { MiniAppImportDiagnosticsView(platform: platform) }
+        .sheet(item: $diagnosticsSelection) { selection in
+            NavigationStack {
+                MiniAppImportDiagnosticsView(platform: platform, expectedAttemptID: selection.id)
+            }
         }
         .accessibilityIdentifier("hanlin-package-import-list")
-        .navigationTitle(Text("Script Package", bundle: HanlinLocalization.bundle))
+        .navigationTitle(Text("Import Package", bundle: HanlinLocalization.bundle))
         .navigationBarTitleDisplayMode(.inline)
         .overlay {
-            if platform.activity == .importing || platform.activity == .installing {
-                ProgressView(platform.activity == .importing ? "Inspecting…" : "Installing…")
-            }
-        }
-        .fileImporter(
-            isPresented: $showsImporter,
-            allowedContentTypes: [.hanlinScriptingPackage, .zip],
-            allowsMultipleSelection: false
-        ) { result in
-            switch result {
-            case let .success(urls):
-                if let url = urls.first { Task { await platform.importPackage(from: url) } }
-            case let .failure(error):
-                Task { @MainActor in
-                    platform.reportImportFailure(error)
+            if isPreparingImport || isInstallingOwnImport {
+                ProgressView {
+                    Text(isPreparingImport ? "Inspecting…" : "Installing…", bundle: HanlinLocalization.bundle)
                 }
             }
+        }
+        .hanlinPackageFileImporter(isPresented: $showsImporter, platform: platform) { url in
+            selectPackage(url)
+        } onFailure: { attemptID in
+            selectionTask?.cancel()
+            ownedImportAttemptID = attemptID
+            isPreparingImport = false
+            installedPackageID = nil
+            installationFailure = nil
         }
         .toolbar {
             ToolbarItem(placement: .confirmationAction) {
                 Button(hanlin: "Done") { dismiss() }
                     .accessibilityIdentifier("hanlin-package-import-done")
+            }
+        }
+    }
+
+    private func selectPackage(_ url: URL) {
+        guard !isInstallingOwnImport else { return }
+        selectionTask?.cancel()
+        let attemptID = UUID()
+        ownedImportAttemptID = attemptID
+        installedPackageID = nil
+        installationFailure = nil
+        diagnosticsSelection = nil
+        isPreparingImport = true
+        selectionTask = Task {
+            _ = await platform.importPackage(from: url, attemptID: attemptID)
+            guard ownedImportAttemptID == attemptID else { return }
+            isPreparingImport = false
+            selectionTask = nil
+        }
+    }
+
+    private func install(_ attemptID: UUID) {
+        guard !isInstallingOwnImport, displayedAttemptID == attemptID else { return }
+        isInstallingOwnImport = true
+        installationFailure = nil
+        Task {
+            let result = await platform.installPreview(expectedAttemptID: attemptID)
+            isInstallingOwnImport = false
+            guard displayedAttemptID == attemptID else { return }
+            switch result {
+            case .installed(let packageID):
+                installedPackageID = packageID
+                onInstalled?()
+            case .rejected(let message):
+                installationFailure = message
+            }
+        }
+    }
+}
+
+/// The same system picker and cancellation behavior are used by the catalog
+/// and the original import screen. All selected files still enter the single
+/// security-scoped staging, validation and installation pipeline.
+extension View {
+    @MainActor
+    func hanlinPackageFileImporter(
+        isPresented: Binding<Bool>,
+        platform: HanlinScriptingPlatform,
+        onSelection: @escaping @MainActor (URL) -> Void,
+        onFailure: (@MainActor (UUID) -> Void)? = nil
+    ) -> some View {
+        fileImporter(
+            isPresented: isPresented,
+            allowedContentTypes: UTType.hanlinMiniAppPackageTypes,
+            allowsMultipleSelection: false
+        ) { result in
+            Task { @MainActor in
+                switch result {
+                case let .success(urls):
+                    if let url = urls.first { onSelection(url) }
+                case let .failure(error):
+                    let failure = error as NSError
+                    guard failure.domain != NSCocoaErrorDomain
+                        || failure.code != CocoaError.userCancelled.rawValue else { return }
+                    let attemptID = platform.reportImportFailure(error)
+                    onFailure?(attemptID)
+                }
             }
         }
     }
@@ -176,6 +304,21 @@ private struct ScriptingImportPreviewSections: View {
             if let version = preview.manifest?.version { LabeledContent(hanlin: "Version", value: version) }
             LabeledContent(hanlin: "Trust", value: preview.source.trust.rawValue)
             LabeledContent(hanlin: "SHA-256", value: String(preview.source.contentSHA256.prefix(16)) + "…")
+        }
+        if !capabilities.isEmpty {
+            Section(hanlin: "Capabilities") {
+                ForEach(capabilities, id: \.self) { capability in
+                    VStack(alignment: .leading, spacing: 4) {
+                        Text(capability.rawValue)
+                        if let request = preview.requestedCapabilities.first(where: { $0.capabilityID == capability }),
+                           !request.purpose.isEmpty {
+                            Text(request.purpose)
+                                .font(HanlinTypography.caption)
+                                .foregroundStyle(.secondary)
+                        }
+                    }
+                }
+            }
         }
         Section(hanlin: "Entry Points") {
             ForEach(preview.entrypoints, id: \.id) { entrypoint in
@@ -201,6 +344,12 @@ private struct ScriptingImportPreviewSections: View {
                 }
             }
         }
+    }
+
+    private var capabilities: [HanlinCapabilityID] {
+        Set(preview.requestedCapabilities.map(\.capabilityID)
+            + (preview.manifest?.declaredCapabilities ?? []))
+            .sorted { $0.rawValue < $1.rawValue }
     }
 
     private func runtimeReason(_ profile: HanlinRuntimeProfile) -> String {
@@ -516,6 +665,7 @@ struct ScriptingApplicationContainerView: View {
     let ownsApplicationLifetime: Bool
     private let onClose: (@MainActor () -> Void)?
     @Environment(\.dismiss) private var dismiss
+    @State private var didClose = false
 
     init(platform: HanlinScriptingPlatform, ownsApplicationLifetime: Bool = true,
          onClose: (@MainActor () -> Void)? = nil) {
@@ -525,31 +675,32 @@ struct ScriptingApplicationContainerView: View {
     }
 
     var body: some View {
-        NavigationStack {
-            Group {
-                if let model = platform.activeApplicationModel {
-                    HanlinScriptUIView(model: model)
-                } else if let controller = platform.activeNativeScriptController {
-                    HanlinHostedViewController(controller: controller)
-                } else if let controller = platform.activeExpoController {
-                    HanlinHostedViewController(controller: controller)
-                } else {
-                    ContentUnavailableView(hanlin: "Script App Unavailable", systemImage: "exclamationmark.triangle")
-                }
-            }
-            .toolbar {
-                if ownsApplicationLifetime {
-                    ToolbarItem(placement: .topBarTrailing) {
-                        Button(hanlin: "Close") {
-                            if let onClose { onClose() }
-                            else { platform.dismissActiveApplication() }
-                            dismiss()
+        Group {
+            if let controller = platform.activeNativeScriptController {
+                nativeApplication(controller)
+            } else if let controller = platform.activeExpoController {
+                nativeApplication(controller)
+            } else {
+                NavigationStack {
+                    Group {
+                        if let model = platform.activeApplicationModel {
+                            HanlinScriptUIView(model: model)
+                        } else {
+                            ContentUnavailableView(hanlin: "Script App Unavailable", systemImage: "exclamationmark.triangle")
                         }
-                        .accessibilityIdentifier("hanlin-script-app-close")
+                    }
+                    .toolbar {
+                        if ownsApplicationLifetime {
+                            ToolbarItem(placement: .topBarTrailing) {
+                                Button(hanlin: "Close", action: close)
+                                    .accessibilityIdentifier("hanlin-script-app-close")
+                            }
+                        }
                     }
                 }
             }
         }
+        .accessibilityIdentifier("hanlin-script-app-presentation")
         .sheet(item: Binding(
             get: { platform.systemUIPresentation },
             set: { value in if value == nil { platform.cancelSystemUI() } }
@@ -562,11 +713,48 @@ struct ScriptingApplicationContainerView: View {
         .onDisappear {
             // An external invocation supplies its own close/return controls and
             // owns the runtime across this container's nested presentations.
-            if ownsApplicationLifetime {
-                if let onClose { onClose() }
-                else { platform.dismissActiveApplication() }
-            }
+            if ownsApplicationLifetime { closeRuntimeOnce() }
         }
+    }
+
+    // Native Expo and NativeScript own their original navigation hierarchy.
+    // Do not wrap a native NavigationStack in a second host NavigationStack.
+    // Expand only the container safe area; the native view controller's own
+    // safeAreaLayoutGuide remains authoritative for text, controls and keyboard.
+    private func nativeApplication(_ controller: UIViewController) -> some View {
+        HanlinHostedViewController(controller: controller)
+            .frame(maxWidth: .infinity, maxHeight: .infinity)
+            .ignoresSafeArea(.container, edges: [.top, .bottom])
+            .background(Color(uiColor: .systemGroupedBackground).ignoresSafeArea(.container))
+            .accessibilityIdentifier("hanlin-native-app-content")
+            .overlay(alignment: .bottomTrailing) {
+                if ownsApplicationLifetime {
+                    // A compact independent close control takes no layout space
+                    // and does not consume an additional navigation/safe-area bar.
+                    Button(action: close) {
+                        Image(systemName: "xmark")
+                            .font(.system(size: 15, weight: .semibold))
+                            .frame(width: 44, height: 44)
+                    }
+                    .buttonStyle(.glass)
+                    .buttonBorderShape(.circle)
+                    .padding(12)
+                    .accessibilityLabel(Text("Close", bundle: HanlinLocalization.bundle))
+                    .accessibilityIdentifier("hanlin-script-app-close")
+                }
+            }
+    }
+
+    private func closeRuntimeOnce() {
+        guard !didClose else { return }
+        didClose = true
+        if let onClose { onClose() }
+        else { platform.dismissActiveApplication() }
+    }
+
+    private func close() {
+        closeRuntimeOnce()
+        dismiss()
     }
 }
 

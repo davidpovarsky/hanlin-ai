@@ -182,8 +182,10 @@ final class HanlinWorkflowProtectedInputs {
             // expression; their resolved value is protected before every durable checkpoint.
             if isSensitive(schema: schema, key: key) {
                 if !text.contains("${") { return .literal(try protect(.string(text), schema: schema, key: key)) }
-                if text.hasPrefix("${"), text.hasSuffix("}"), !text.dropFirst(2).contains("${") {
-                    return .reference(String(text.dropFirst(2).dropLast()))
+                let scalars = text.unicodeScalars
+                if text.hasPrefix("${"), let end = scalars.firstIndex(of: "}"),
+                   scalars.index(after: end) == scalars.endIndex, !text.dropFirst(2).contains("${") {
+                    return .reference(String(scalars.dropFirst(2).dropLast()))
                 }
                 throw HanlinAgentProfileError.invalid("Use an input or variable reference for a protected field; keep secret text out of template literals.")
             }

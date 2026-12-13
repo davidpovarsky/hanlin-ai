@@ -314,25 +314,33 @@ def reconcile(summary, tree, expected_rows, excluded, owner, simulator_contract,
 
 
 class Runner:
-    def __init__(self, lane, contract):
+    def __init__(self, lane, contract, *, contract_sha256=CONTRACT_SHA256, execution_context=None):
         self.started = time.monotonic()
         self.original_seconds = 0.0
         self.cleanup_seconds = 0.0
         self.lane, self.contract = lane, contract
-        self.root = Path(os.environ["GITHUB_WORKSPACE"]).resolve()
+        self.execution_binding = execution_context
+        self.root = (Path(os.environ["GITHUB_WORKSPACE"]).resolve() if execution_context is None
+                     else execution_context["workspace"])
         self.package = self.root / "Packages/HanlinPlatform"
-        self.run_id, self.attempt = os.environ["GITHUB_RUN_ID"], os.environ["GITHUB_RUN_ATTEMPT"]
-        self.proof = self.root / "build/original-native-validation" / (self.run_id + "-" + self.attempt) / lane
+        self.run_id, self.attempt = ((os.environ["GITHUB_RUN_ID"], os.environ["GITHUB_RUN_ATTEMPT"])
+                                    if execution_context is None else
+                                    (execution_context["runID"], str(execution_context["runAttempt"])))
+        self.proof = (self.root / "build/original-native-validation" / (self.run_id + "-" + self.attempt) / lane
+                      if execution_context is None else execution_context["proofRoot"])
         self.proof.mkdir(parents=True, exist_ok=False)
         self.receipt = self.proof / "receipt.json"
         self.env = os.environ.copy()
+        if execution_context is not None:
+            self.env.update(execution_context["environment"])
         self.env["NSUnbufferedIO"] = "YES"
         self.owner = None
         self.bindings = {"<SOURCE>": str(self.root), "<EVIDENCE>": str(self.proof)}
-        self.data = {"source": os.environ["GITHUB_SHA"], "lane": lane, "status": "PREPARING",
+        self.data = {"source": (os.environ["GITHUB_SHA"] if execution_context is None
+                                else execution_context["sourceSHA"]), "lane": lane, "status": "PREPARING",
                      "startedAt": now(), "controllerPID": os.getpid(), "commandsStarted": 0,
                      "buildCommandsStarted": 0, "testCommandsStarted": 0,
-                     "controllerSHA256": sha_file(Path(__file__)), "contractSHA256": CONTRACT_SHA256,
+                     "controllerSHA256": sha_file(Path(__file__)), "contractSHA256": contract_sha256,
                      "runID": self.run_id, "runAttempt": self.attempt, "phases": [],
                      "toolchainPortability": contract["toolchain"], "sourceContract": contract["provenance"],
                      "selection": {"originalSelectors": contract["originalSelectors"],
@@ -346,6 +354,18 @@ class Runner:
 
     def free(self):
         return shutil.disk_usage(self.root).free
+
+    def temporary_root(self):
+        return (Path(os.environ["RUNNER_TEMP"]).resolve() if self.execution_binding is None
+                else self.execution_binding["temporaryRoot"])
+
+    def disk_admission(self, stage, label):
+        spec = self.contract["ios"][stage + "Admission"]
+        enough = self.free() > spec["requiredBytes"] if spec["operator"] == ">" else self.free() >= spec["requiredBytes"]
+        require(enough, "Original " + label + " disk allowance unavailable")
+
+    def execution_source_paths(self):
+        return ()
 
     def elapsed(self):
         return time.monotonic() - self.started
@@ -467,7 +487,7 @@ class Runner:
 
     def source_snapshot(self):
         head = self.read(["git", "rev-parse", "HEAD"]).decode().strip()
-        require(head == os.environ["GITHUB_SHA"], "Checkout differs from the dispatched source")
+        require(head == self.data["source"], "Checkout differs from the dispatched source")
         status = self.read(["git", "status", "--porcelain", "--untracked-files=all"]).decode()
         require(status == "", "Source checkout is dirty")
         trees = {path: self.read(["git", "rev-parse", "HEAD:" + path]).decode().strip()
@@ -605,14 +625,14 @@ class Runner:
     def run_ios(self):
         spec = self.contract["ios"]
         self.data["freeAtAdmission"] = self.free()
-        require(self.free() > spec["buildAdmission"]["requiredBytes"], "Original build disk allowance unavailable")
+        self.disk_admission("build", "build")
         build = spec["buildPhases"]
         xcode = self.original_phase(build[0], interval=15)
         sdk = self.original_phase(build[1], interval=15)
         self.toolchain(xcode, sdk)
         self.original_phase(build[2], interval=15)
         self.create_device()
-        derived_data = Path(os.environ["RUNNER_TEMP"]).resolve() / (
+        derived_data = self.temporary_root() / (
             "hanlin-original95-" + self.run_id + "-" + self.attempt)
         require(not derived_data.exists(), "Fresh derived-data root already exists")
         self.bindings["<IOS79_DERIVED_DATA>"] = str(derived_data)
@@ -629,7 +649,7 @@ class Runner:
         self.bindings["<GENERATED_SCHEME>"] = scheme
         self.data["generatedScheme"] = scheme
         self.pins(derived_data / "SourcePackages/checkouts", "after-original-discovery")
-        require(self.free() > spec["buildAdmission"]["requiredBytes"], "Original pre-build disk allowance unavailable")
+        self.disk_admission("build", "pre-build")
         self.original_phase(build[4], interval=15)
         products_root = derived_data / "Build/Products"
         sdk_name = self.contract["toolchain"]["hosted"]["simulatorSDK"]
@@ -669,7 +689,7 @@ class Runner:
             require(device["state"] == "Booted", "Owned device cannot boot from current state")
         self.original_phase(tests[2], interval=10)
         self.data["freeBeforeTest"] = self.free()
-        require(self.free() >= spec["testAdmission"]["requiredBytes"], "Original test disk allowance unavailable")
+        self.disk_admission("test", "test")
         native = self.original_phase(tests[3], interval=10, allow_failure=True)
         result = self.proof / "ios79/test/PlatformTests.xcresult"
         self.data["nativeExitCode"] = native["exitCode"]
@@ -685,16 +705,19 @@ class Runner:
                     and stat.S_IMODE(Path(product["path"]).stat().st_mode) == product["mode"],
                     "Selected product bytes/mode changed")
         self.pins(derived_data / "SourcePackages/checkouts", "after-original-native")
-        result = reconcile(json.loads(Path(summary_row["log"]).read_text()),
-                           json.loads(Path(tests_row["log"]).read_text()),
-                           self.contract["expectedTests"], self.contract["excludedCollateralIdentifiers"],
-                           self.owner, self.contract["simulator"], native)
+        result = self.reconcile_native(json.loads(Path(summary_row["log"]).read_text()),
+                                       json.loads(Path(tests_row["log"]).read_text()), native)
         write_json(self.proof / "strict-reconciliation.json", result)
         self.data["strictReconciliationSHA256"] = sha_file(self.proof / "strict-reconciliation.json")
         self.data["sourceAfter"] = self.source_snapshot()
         require(self.data["sourceAfter"] == self.data["sourceBefore"], "Source/fixtures/pins changed")
         require(result["acceptancePassed"], "Original native scope has actual failures")
         self.data["status"] = "PASSED"
+
+    def reconcile_native(self, summary, tree, native):
+        return reconcile(summary, tree, self.contract["expectedTests"],
+                         self.contract["excludedCollateralIdentifiers"], self.owner,
+                         self.contract["simulator"], native)
 
     def run_generic(self):
         spec = self.contract["generic"]
@@ -766,7 +789,7 @@ class Runner:
                 locks.append(lock)
             self.data["coordinationLocks"] = {"native": "exclusive", "maintenance": "shared"}
             self.data["sourceBefore"] = self.source_snapshot()
-            if self.lane == "ios-original95":
+            if self.lane in ("ios-original95", "ios-gauge"):
                 self.run_ios()
             else:
                 self.run_generic()
@@ -787,16 +810,24 @@ class Runner:
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--lane", required=True, choices=("ios-original95", "generic5"))
+    parser.add_argument("--lane", required=True, choices=("ios-original95", "generic5", "ios-gauge"))
     args = parser.parse_args()
     inputs = json.loads(os.environ.get("HANLIN_ORIGINAL_NATIVE_INPUTS", "{}"))
-    admit_request(os.environ, inputs)
-    contract = load_contract()
+    if args.lane == "ios-gauge":
+        sys.modules.setdefault("run_original_native", sys.modules[__name__])
+        from original_native import gauge
+        gauge.admit_request(os.environ, inputs)
+        contract = gauge.load_contract()
+        runner_type = gauge.GaugeRunner
+    else:
+        admit_request(os.environ, inputs)
+        contract = load_contract()
+        runner_type = Runner
     def interrupted(signum, frame):
         raise InterruptedError("Hosted controller received signal " + str(signum))
     signal.signal(signal.SIGTERM, interrupted)
     signal.signal(signal.SIGINT, interrupted)
-    return Runner(args.lane, contract).run()
+    return runner_type(args.lane, contract).run()
 
 
 if __name__ == "__main__":

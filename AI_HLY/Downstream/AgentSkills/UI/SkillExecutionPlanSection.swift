@@ -53,7 +53,11 @@ struct SkillExecutionPlanSection: View {
     let resources: [SkillResourceFile]
     @State private var path = ""
     @State private var engine: RuntimeKind = .node
+    @State private var arguments = SkillInvocationArguments()
+    @State private var plannedSelection: SkillInvocationSelection?
+    @State private var pendingRunSelection: SkillInvocationSelection?
     @State private var plan: SkillRuntimeContract.ExecutionPlan?
+    @State private var runPlan: SkillRuntimeContract.ExecutionPlan?
     @State private var receipt: SkillRuntimeService.Receipt?
     @State private var originalPolicy: SkillRuntimeOpenClaw.Report?
     @State private var output = ""
@@ -67,11 +71,32 @@ struct SkillExecutionPlanSection: View {
     private var scripts: [SkillResourceFile] {
         resources.filter { SkillRuntimeRequirements.suggestedEngine(path: $0.relativePath) != nil }
     }
-    private var selectionID: String {
-        skillID.rawValue + ":" + path + ":" + engine.rawValue + ":" + String(SkillStore.shared.revision)
+    private var selectionID: SkillInvocationSelection {
+        SkillInvocationSelection(skillID: skillID.rawValue, path: path, engine: engine.rawValue,
+            arguments: path.isEmpty ? [] : arguments.values, storeRevision: SkillStore.shared.revision)
+    }
+
+    private var canRun: Bool {
+        !working && !path.isEmpty && SkillStore.shared.isSkillEnabled(id: skillID)
+            && originalPolicy?.invocation.userInvocable != false
+            && selectionID.matchesPublishedPlan(plannedSelection, isExecutable: runPlan?.isExecutable == true)
+            && runPlan?.action == plan?.action && runPlan?.binding == plan?.binding
     }
 
     var body: some View {
+        let store = SkillStore.shared
+        let _ = store.revision
+        if HanlinSkillCatalog.shared.isInlineSystemInstruction(skillID) {
+            Section(SkillL10n.string("Compatibility")) {
+                statusRow(store.isSkillEnabled(id: skillID) ? SkillL10n.string("Unknown") : "DISABLED")
+                lastTestRow(SkillL10n.string("Not recorded"))
+            }
+        } else {
+            packageSection
+        }
+    }
+
+    private var packageSection: some View {
         Section(SkillL10n.string("Compatibility")) {
             Picker(hanlin: "Action", selection: $path) {
                 Text("Instructions", bundle: HanlinLocalization.bundle).tag("")
@@ -85,10 +110,10 @@ struct SkillExecutionPlanSection: View {
                 }
                 .pickerStyle(.menu)
                 .accessibilityIdentifier("hanlin-skill-engine-picker")
+                SkillInvocationArgumentsEditor(arguments: $arguments)
+                    .disabled(working)
             }
-            LabeledContent(SkillL10n.string("Status"), value: status)
-                .accessibilityValue(status)
-                .accessibilityIdentifier("hanlin-skill-detail-compatibility-status")
+            statusRow(status)
             if let plan {
                 LabeledContent(hanlin: "Source", value: String(plan.action.actionFingerprint.prefix(12)))
                 if let binding = plan.binding {
@@ -129,9 +154,7 @@ struct SkillExecutionPlanSection: View {
                     Text("\(finding.confidence.rawValue) · \(finding.reason)", bundle: HanlinLocalization.bundle).foregroundStyle(.secondary)
                 }.font(HanlinTypography.caption)
             }
-            LabeledContent(SkillL10n.string("Last tested"), value: lastTest)
-                .accessibilityValue(lastTest)
-                .accessibilityIdentifier("hanlin-skill-detail-compatibility-last-tested")
+            lastTestRow(lastTest)
             if let receipt {
                 Text("\(receiptIsCurrent ? receipt.status.rawValue : "Historical \(receipt.status.rawValue) — source or engine changed") · \(receipt.result.executionID.uuidString.prefix(8))", bundle: HanlinLocalization.bundle)
                     .font(HanlinTypography.caption).textSelection(.enabled)
@@ -144,10 +167,13 @@ struct SkillExecutionPlanSection: View {
                     .disabled(working || !SkillStore.shared.isSkillEnabled(id: skillID))
             }
             if !path.isEmpty {
-                Button(hanlin: "Run with approval") { confirmRun = true }
+                Button(hanlin: "Run with approval") {
+                    guard canRun else { return }
+                    pendingRunSelection = selectionID
+                    confirmRun = true
+                }
                     .accessibilityIdentifier("hanlin-skill-run")
-                    .disabled(working || !SkillStore.shared.isSkillEnabled(id: skillID)
-                              || originalPolicy?.invocation.userInvocable == false)
+                    .disabled(!canRun)
             }
             if working {
                 ProgressView()
@@ -163,7 +189,7 @@ struct SkillExecutionPlanSection: View {
         }
         .task(id: selectionID) {
             guard !Task.isCancelled else { return }
-            operation?.cancel(); revision = UUID(); working = false; plan = nil; receipt = nil; originalPolicy = nil; findings = []; output = ""; error = nil
+            operation?.cancel(); revision = UUID(); working = false; plan = nil; runPlan = nil; plannedSelection = nil; pendingRunSelection = nil; confirmRun = false; receipt = nil; originalPolicy = nil; findings = []; output = ""; error = nil
             let token = revision, selectedID = selectionID
             let selectedSkillID = skillID, selectedPath = path, selectedEngine = engine
             let isCurrent: @MainActor @Sendable () -> Bool = { revision == token && selectionID == selectedID }
@@ -171,22 +197,25 @@ struct SkillExecutionPlanSection: View {
             guard SkillStore.shared.isSkillEnabled(id: selectedSkillID) else { return }
             do {
                 try await SkillExecutionPlanSelection.refresh {
-                    try await SkillRuntimeService.shared.plan(skillID: selectedSkillID,
-                        path: selectedPath.isEmpty ? nil : selectedPath,
-                        engine: selectedPath.isEmpty ? nil : SkillRuntimeRequirements.engine(selectedEngine))
+                    try await loadPlans(for: selectedID, skillID: selectedSkillID, engine: selectedEngine)
                 } loadPolicy: {
                     await SkillRuntimeService.shared.policyReport(skillID: selectedSkillID)
                 } isCurrent: {
                     isCurrent()
-                } publish: { value, policy in
+                } publish: { plans, policy in
+                    let value = plans.display
+                    runPlan = plans.execution
                     let currentReceipt = try SkillRuntimeService.shared.receipt(skillID: selectedSkillID, path: selectedPath)
                     let currentFindings = SkillRuntimeService.shared.findings(skillID: selectedSkillID, path: selectedPath.isEmpty ? nil : selectedPath)
                     plan = value
+                    plannedSelection = selectedID
                     originalPolicy = policy
                     findings = currentFindings
                     receipt = currentReceipt
                     if let receipt = currentReceipt, receipt.test?.sourceFingerprint == value.action.sourceFingerprint,
-                       receipt.test?.actionFingerprint == value.action.actionFingerprint {
+                       receipt.test?.actionFingerprint == value.action.actionFingerprint,
+                       receipt.test?.invocationFingerprint == value.action.invocationFingerprint,
+                       receipt.test?.binding == value.binding {
                         output = receipt.result.stdout + receipt.result.stderr
                     }
                 }
@@ -198,9 +227,28 @@ struct SkillExecutionPlanSection: View {
         }
         .onDisappear { revision = UUID(); operation?.cancel() }
         .confirmationDialog(Text("Run imported code?", bundle: HanlinLocalization.bundle), isPresented: $confirmRun, titleVisibility: .visible) {
-            Button(hanlin: "Allow once") { begin(run: true) }
-            Button(hanlin: "Cancel", role: .cancel) {}
-        } message: { Text("\(skillID.rawValue) · \(path) · \(engine.rawValue)", bundle: HanlinLocalization.bundle) }
+            Button(hanlin: "Allow once") {
+                guard pendingRunSelection == selectionID, canRun else { return }
+                begin(run: true)
+            }
+            Button(hanlin: "Cancel", role: .cancel) { pendingRunSelection = nil }
+        } message: {
+            if let selection = pendingRunSelection {
+                Text("\(selection.skillID) · \(selection.path) · \(selection.engine)\n\(SkillInvocationArgumentsL10n.string("Arguments")): \(selection.argumentReview)")
+            }
+        }
+    }
+
+    private func statusRow(_ value: String) -> some View {
+        LabeledContent(SkillL10n.string("Status"), value: value)
+            .accessibilityValue(value)
+            .accessibilityIdentifier("hanlin-skill-detail-compatibility-status")
+    }
+
+    private func lastTestRow(_ value: String) -> some View {
+        LabeledContent(SkillL10n.string("Last tested"), value: value)
+            .accessibilityValue(value)
+            .accessibilityIdentifier("hanlin-skill-detail-compatibility-last-tested")
     }
 
     private var status: String {
@@ -231,7 +279,7 @@ struct SkillExecutionPlanSection: View {
     }
 
     private func begin(run: Bool) {
-        guard SkillStore.shared.isSkillEnabled(id: skillID) else { return }
+        guard SkillStore.shared.isSkillEnabled(id: skillID), !run || canRun else { return }
         operation?.cancel()
         let token = UUID(); revision = token
         let selectedID = selectionID, selectedSkillID = skillID
@@ -248,8 +296,7 @@ struct SkillExecutionPlanSection: View {
                     try Task.checkCancellation()
                     guard isCurrent() else { return }
                     session.recordSkillLoaded(id: selectedSkillID, instructionText: instructions)
-                    let args = try JSONSerialization.data(withJSONObject: ["skill_id": selectedSkillID.rawValue,
-                        "relative_path": selectedPath, "engine": selectedEngine.rawValue])
+                    let args = try selectedID.argumentsJSON()
                     let result = await RuntimeJobProgress.$reporter.withValue({ job in
                         guard isCurrent(), job.stdoutBytes > 0 else { return }
                         let file = AppRuntimeCore.shared.jobs.directory(id: job.executionID, kind: selectedEngine).appending(path: "stdout.log")
@@ -259,8 +306,10 @@ struct SkillExecutionPlanSection: View {
                     }) {
                         await SkillRuntimeAuthorization.$invocationSource.withValue(.user) {
                             await SkillRuntimeAuthorization.$approved.withValue(true) {
-                                await SkillResourceExecutor().execute(argumentsJSON: String(decoding: args, as: UTF8.self),
-                                    session: session)
+                                await SkillResourceExecutor().execute(argumentsJSON: args, session: session,
+                                    beforeDispatch: {
+                                        guard isCurrent() else { throw CancellationError() }
+                                    })
                             }
                         }
                     }
@@ -278,31 +327,52 @@ struct SkillExecutionPlanSection: View {
                     // passive facts outside the cancelled observer, rather than compare it with
                     // the pre-start Unknown plan and falsely label it historical.
                     try await SkillExecutionPlanSelection.refreshCancelledPlan {
-                        try await SkillRuntimeService.shared.plan(skillID: selectedSkillID, path: selectedPath.isEmpty ? nil : selectedPath,
-                            engine: selectedPath.isEmpty ? nil : SkillRuntimeRequirements.engine(selectedEngine))
+                        try await loadPlans(for: selectedID, skillID: selectedSkillID, engine: selectedEngine)
                     } isCurrent: {
                         isCurrent()
                     } publish: {
-                        plan = $0
+                        plan = $0.display
+                        runPlan = $0.execution
+                        plannedSelection = selectedID
                     }
                     return
                 }
                 try await SkillExecutionPlanSelection.refresh {
-                    try await SkillRuntimeService.shared.plan(skillID: selectedSkillID, path: selectedPath.isEmpty ? nil : selectedPath,
-                        engine: selectedPath.isEmpty ? nil : SkillRuntimeRequirements.engine(selectedEngine))
+                    try await loadPlans(for: selectedID, skillID: selectedSkillID, engine: selectedEngine)
                 } loadPolicy: {
                     await SkillRuntimeService.shared.policyReport(skillID: selectedSkillID)
                 } isCurrent: {
                     isCurrent()
-                } publish: { value, policy in
+                } publish: { plans, policy in
+                    let value = plans.display
+                    runPlan = plans.execution
                     let currentReceipt = try SkillRuntimeService.shared.receipt(skillID: selectedSkillID, path: selectedPath)
                     let currentFindings = SkillRuntimeService.shared.findings(skillID: selectedSkillID, path: selectedPath.isEmpty ? nil : selectedPath)
                     plan = value
+                    plannedSelection = selectedID
                     receipt = currentReceipt
                     originalPolicy = policy
                     findings = currentFindings
                 }
             } catch { if isCurrent() { self.error = error.localizedDescription } }
         }
+    }
+    /// Keep the original failed receipt visible while allowing an explicitly
+    /// approved retry through the same Runtime05 plan the executor requests.
+    /// Both observations must still match before Run can become available.
+    private func loadPlans(for selection: SkillInvocationSelection, skillID: HanlinSkillID,
+                           engine: RuntimeKind) async throws
+        -> (display: SkillRuntimeContract.ExecutionPlan, execution: SkillRuntimeContract.ExecutionPlan) {
+        let path = selection.path.isEmpty ? nil : selection.path
+        let selectedEngine = path == nil ? nil : SkillRuntimeRequirements.engine(engine)
+        let display = try await SkillRuntimeService.shared.plan(skillID: skillID, path: path,
+            engine: selectedEngine, arguments: selection.arguments)
+        guard display.issues.contains(where: { $0.code == .previousTestFailed }) else {
+            return (display, display)
+        }
+        try Task.checkCancellation()
+        let execution = try await SkillRuntimeService.shared.plan(skillID: skillID, path: path,
+            engine: selectedEngine, arguments: selection.arguments, forExecution: true)
+        return (display, execution)
     }
 }

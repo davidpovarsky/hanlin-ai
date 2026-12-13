@@ -24,6 +24,8 @@ public struct HanlinChatStreamEvent: @unchecked Sendable {
     public var finishReason: String?
     public var isDone: Bool
     public var responseMetadata: HanlinChatResponseMetadata?
+    /// Original Chat Completions refusal delta, distinct from answer text.
+    public var refusal: String?
 
     public init(
         content: String? = nil,
@@ -33,7 +35,8 @@ public struct HanlinChatStreamEvent: @unchecked Sendable {
         tokenUsage: HanlinChatTokenUsage? = nil,
         finishReason: String? = nil,
         isDone: Bool = false,
-        responseMetadata: HanlinChatResponseMetadata? = nil
+        responseMetadata: HanlinChatResponseMetadata? = nil,
+        refusal: String? = nil
     ) {
         self.content = content
         self.reasoning = reasoning
@@ -43,5 +46,6 @@ public struct HanlinChatStreamEvent: @unchecked Sendable {
         self.finishReason = finishReason
         self.isDone = isDone
         self.responseMetadata = responseMetadata
+        self.refusal = refusal
     }
 }

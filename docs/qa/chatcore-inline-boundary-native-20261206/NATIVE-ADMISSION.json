@@ -1,0 +1,99 @@
+{
+  "source": "65deb34f7ded7e957a074b5eb79a7a81d5b34235",
+  "sourceManifestSHA256": "d591a1effd1cca216bc1a977325165615b3eb8a587746dd0e7e755fe8a88de34",
+  "managedPlan": {
+    "workspace": "/Users/m1/builds/hanlin-stream-inline-boundary-8c41bf36/native/HanlinPlatform",
+    "workspace_lock_key": "16fe683afd6ce50f13e8835d.workspace.lock",
+    "project": "Hanlin AI",
+    "profile": "chatcore-inline-boundary-xcode27.2-8c41bf36",
+    "job_key": "220bb900161d2b2585f54b8c",
+    "package_key": "2629bef21026acdbd8442fae",
+    "derived": "/Users/m1/caches/managed/derived/220bb900161d2b2585f54b8c",
+    "sources": "/Users/m1/caches/managed/sources/220bb900161d2b2585f54b8c",
+    "packages": "/Users/m1/caches/managed/packages/2629bef21026acdbd8442fae"
+  },
+  "originalLockSHA256": "453087cb3345b7c6bb24c00a682f41ffa9708ebd328e60b583f6e04276bf789d",
+  "managedDependencyInput": "/Users/m1/builds/hanlin-stream-inline-boundary-8c41bf36/native/HanlinPlatform/Native-Pinned-Package.resolved",
+  "sourcePeerSHA256": "e5eb5d4086a9c1b33f4ed48df1de0215dc1960c4bd24d4b5d7b8f8bb8a0933f3",
+  "freshResources": {
+    "atUTC": "2026-12-06T18:28:44.754240+00:00",
+    "positiveControlPID": 28611,
+    "native": [
+      {
+        "pid": 25931,
+        "ppid": 5285,
+        "pgid": 25931,
+        "uid": 501,
+        "ruid": 501,
+        "lstart": "darwin:1796581351.185449",
+        "start_tvsec": 1796581351,
+        "start_tvusec": 185449,
+        "native_status": 2,
+        "comm": "xcodebuild",
+        "native_identity_api": "proc_pidinfo/PROC_PIDTBSDINFO",
+        "executable": "/Applications/Xcode.app/Contents/Developer/usr/bin/xcodebuild",
+        "executable_status": "NATIVE_PATH"
+      }
+    ],
+    "nativeArgumentHashes": [
+      {
+        "pid": 25931,
+        "argvSHA256": "6a8b36de3cce4f3920fa625dbadc8b2d6b9d5a2470dcd8215feac946298ac04c"
+      }
+    ],
+    "otherNativeGroups": [
+      25931
+    ],
+    "nativeGroupCountIsNotAnAdmissionGate": true,
+    "memory": "The system has 17179869184 (1048576 pages with a page size of 16384).\nSystem-wide memory free percentage: 40%\n",
+    "freePercentage": 40,
+    "freeBytes": 25833820160,
+    "uid501Processes": 2398,
+    "uid501Means": "real UID from original ruid observation; effective UID retained separately",
+    "memorySamples": [
+      {
+        "monotonic": 1065539.430772458,
+        "memory": "The system has 17179869184 (1048576 pages with a page size of 16384).\nSystem-wide memory free percentage: 40%\n",
+        "freePercentage": 40,
+        "physicalBytes": 17179869184,
+        "pressureLevel": 1,
+        "swapUsedBytes": 8077380157,
+        "swapOutBytes": 829882433536,
+        "maxProcesses": 4000,
+        "maxProcessesPerRealUID": 3500,
+        "sysctl": "hw.memsize: 17179869184\nkern.maxproc: 4000\nkern.maxprocperuid: 3500\nvm.swapusage: total = 9216.00M  used = 7703.19M  free = 1512.81M  (encrypted)\nkern.memorystatus_vm_pressure_level: 1\n",
+        "vmStat": "Mach Virtual Memory Statistics: (page size of 16384 bytes)\nPages free:                                     7691.\nPages active:                                 202960.\nPages inactive:                               200667.\nPages speculative:                              1671.\nPages throttled:                                   0.\nPages wired down:                             402531.\nPages purgeable:                                2457.\n\"Translation faults\":                    50187303502.\nPages copy-on-write:                      1398066470.\nPages zero filled:                       21391464199.\nPages reactivated:                        3083152474.\nPages purged:                              172378220.\nFile-backed pages:                            116405.\nAnonymous pages:                              288893.\nPages stored in compressor:                   597329.\nPages occupied by compressor:                 199528.\nDecompressions:                           2817979953.\nCompressions:                             4100092836.\nPageins:                                  2406862722.\nPageouts:                                   10520508.\nSwapins:                                    41820228.\nSwapouts:                                   50652004.\n"
+      },
+      {
+        "monotonic": 1065541.580847,
+        "memory": "The system has 17179869184 (1048576 pages with a page size of 16384).\nSystem-wide memory free percentage: 40%\n",
+        "freePercentage": 40,
+        "physicalBytes": 17179869184,
+        "pressureLevel": 1,
+        "swapUsedBytes": 8077380157,
+        "swapOutBytes": 829882433536,
+        "maxProcesses": 4000,
+        "maxProcessesPerRealUID": 3500,
+        "sysctl": "hw.memsize: 17179869184\nkern.maxproc: 4000\nkern.maxprocperuid: 3500\nvm.swapusage: total = 9216.00M  used = 7703.19M  free = 1512.81M  (encrypted)\nkern.memorystatus_vm_pressure_level: 1\n",
+        "vmStat": "Mach Virtual Memory Statistics: (page size of 16384 bytes)\nPages free:                                     5702.\nPages active:                                 203909.\nPages inactive:                               201718.\nPages speculative:                              1739.\nPages throttled:                                   0.\nPages wired down:                             402578.\nPages purgeable:                                2458.\n\"Translation faults\":                    50187325827.\nPages copy-on-write:                      1398068537.\nPages zero filled:                       21391469003.\nPages reactivated:                        3083152474.\nPages purged:                              172378220.\nFile-backed pages:                            116569.\nAnonymous pages:                              290797.\nPages stored in compressor:                   596746.\nPages occupied by compressor:                 199402.\nDecompressions:                           2817980644.\nCompressions:                             4100092836.\nPageins:                                  2406862849.\nPageouts:                                   10520508.\nSwapins:                                    41820256.\nSwapouts:                                   50652004.\n"
+      }
+    ],
+    "swapGrowthBytes": 0,
+    "swapOutGrowthBytes": 0,
+    "sampleSeconds": 2.1500745420344174,
+    "processHeadroom": 1102,
+    "additionalProcessReserve": 16
+  },
+  "developerDir": "/Users/m1/builds/hanlin-studio-native-values-recovery-8c41bf36/tools/Xcode_27.2.app/Contents/Developer",
+  "swiftVersion": "Apple Swift version 6.4.2 (swiftlang-6.4.2.1.9 clang-2100.4.1.1)\nTarget: arm64-apple-macosx27.0.0\n",
+  "macOSSDK": {
+    "version": "27.2",
+    "path": "/Users/m1/builds/hanlin-studio-native-values-recovery-8c41bf36/tools/Xcode_27.2.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX27.2.sdk"
+  },
+  "jobs": 2,
+  "newMethods": 14,
+  "newInvocations": 36,
+  "priorCasesReplayed": false,
+  "originalRunnerBasis": "/Users/m1/builds/hanlin-share-cancellation-native-8c41bf36/run-native-rich-files-8d0e97f3-attempt01.py",
+  "scope": "Original macOS component; no full app/iOS/device/historical incident acceptance"
+}

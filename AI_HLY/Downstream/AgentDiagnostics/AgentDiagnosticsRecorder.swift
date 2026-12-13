@@ -71,9 +71,12 @@ actor AgentDiagnosticsRecorder {
             directoryURL: directory,
             level: AgentDiagnosticsConfiguration.level
         )
-        AgentDiagnosticsRegistry.shared.register(recorder, for: runID)
         await recorder.persist()
-        await recorder.journal.checkpoint(status: "running")
+        // Journal initialization and its first disk write can stall independently
+        // of the model. Queue the checkpoint before publishing the recorder so
+        // every subsequent event follows it, including an explicit final drain.
+        recorder.journal.enqueueCheckpoint(status: "running")
+        AgentDiagnosticsRegistry.shared.register(recorder, for: runID)
         await recorder.cleanupRetention()
         let sessionPath = (await recorder.fileURLs()).json.path
         NativeToolTraceLogger.shared.log(
@@ -158,6 +161,7 @@ actor AgentDiagnosticsRecorder {
             return UUID()
         }
         let requestObject = (try? JSONSerialization.jsonObject(with: requestData)) ?? [:]
+        knownCredentials.formUnion(AgentDiagnosticsRedactor.credentials(in: requestObject))
         let sanitizedJSON = AgentDiagnosticsRedactor.sanitizedJSONString(from: requestObject, pretty: true)
         let metadataOnly = session.level != .fullLocalDebug
         let requestText = metadataOnly ? nil : sanitizedJSON
@@ -226,6 +230,10 @@ actor AgentDiagnosticsRecorder {
         }
 
         let requestObject = (try? JSONSerialization.jsonObject(with: requestData)) ?? [:]
+        knownCredentials.formUnion(AgentDiagnosticsRedactor.credentials(in: [
+            "headers": httpHeaders ?? [:],
+            "body": requestObject
+        ]))
         let sanitizedJSON = AgentDiagnosticsRedactor.sanitizedJSONString(from: requestObject, pretty: true)
         let metadataOnly = session.level != .fullLocalDebug
         let requestText = metadataOnly ? nil : sanitizedJSON
@@ -504,8 +512,9 @@ actor AgentDiagnosticsRecorder {
         session.isComplete
     }
 
-    func complete(status: String, error: String? = nil) async {
+    func complete(status: String, error: String? = nil, waitForJournal: Bool = true) async {
         guard !session.isComplete else {
+            if waitForJournal { await journal.drain() }
             return
         }
         let normalizedStatus: String
@@ -539,7 +548,8 @@ actor AgentDiagnosticsRecorder {
         default: eventName = "AgentRun\(normalizedStatus.capitalized)"
         }
         trace(eventName)
-        await journal.checkpoint(status: normalizedStatus)
+        journal.enqueueCheckpoint(status: normalizedStatus)
+        if waitForJournal { await journal.drain() }
     }
 
     func fileURLs() -> (json: URL, text: URL) { (jsonURL, textURL) }

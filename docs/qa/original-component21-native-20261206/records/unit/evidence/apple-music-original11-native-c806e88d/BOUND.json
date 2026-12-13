@@ -1,0 +1,30 @@
+{
+  "status": "BOUND_SOURCE_ONLY_NO_NEW_BUILD_OR_RUNTIME",
+  "source": "c806e88d37dee6667a5a23d173e22004f5a257c9",
+  "tree": "caadf269139e97ade79bcce0bf3bd9c76376a35a",
+  "atUTC": "2026-12-06T20:32:17.807535+00:00",
+  "driverSHA256": "f16f535fe2f99642c0cbe485688ded5e2dc5d5ca4ecf44734c87805dfcfe4b92",
+  "driverEntireBytesUnchanged": true,
+  "planSHA256": "25d4b03e9b9d5b9180fdee684a7b01e5cfc13bd998d709bd9c35b424d82dc228",
+  "launcherSHA256": "21f8eaec15b31e88dd252fc1fcef561deb61034f32a80ad6acd4ec7ec1732f7a",
+  "launcherDiffSHA256": "d8a5a559b8b4cbed93a660f528f70094950bd6ceff20f1bc5bc10f14856080ad",
+  "sourceProductClosureSHA256": "0edabff34cf54f14b71a0be49b352de7e7303d33427fee44bbde7fa9a165143d",
+  "buildReceiptSHA256": "14c6eacfba9dc06d5d8cb480e0d2aa733825ee3534f52bc10fae8a44c3d8c597",
+  "expected11": {
+    "HanlinAppleMusicNativeAppTests/routeOnlyPresentsAndRejectsCallerAuthority()": null,
+    "HanlinAppleMusicNativeAppTests/openingAndRefreshingNeverRequestAccess()": null,
+    "HanlinAppleMusicNativeAppTests/explicitButtonUsesOneOriginalRequestAndThenReadsSubscription()": null,
+    "HanlinAppleMusicNativeAppTests/deniedAndRestrictedAccessUsesSettingsWithoutImplicitRequest()": null,
+    "HanlinAppleMusicNativeAppTests/inactiveNativePromptDoesNotCancelOrReplay()": null,
+    "HanlinAppleMusicNativeAppTests/backgroundedPromptPreservesReceiptAndRefreshesWithoutReplay()": null,
+    "HanlinAppleMusicNativeAppTests/closedOriginalOwnerCannotStartOrPopulateAnotherSession()": null,
+    "HanlinAppleMusicNativeAppTests/invalidResultCannotClaimSuccessfulAuthorization()": null,
+    "HanlinAppleMusicNativeAppTests/subscriptionReadFailureWithholdsSnapshotWithoutRepeatingPermission()": null,
+    "HanlinAppleMusicNativeAppTests/screenCaptureProjectionDoesNotInventPersistentPermission()": null,
+    "HanlinAppleMusicNativeAppTests/canonicalProviderUsesOriginalNativeAccessScreen()": null
+  },
+  "original6FunctionASTsUnchanged": true,
+  "newTests": 0,
+  "nativeInvocations": 0,
+  "previousPassesReplayed": 0
+}

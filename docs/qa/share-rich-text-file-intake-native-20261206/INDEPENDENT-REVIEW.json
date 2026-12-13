@@ -1,0 +1,61 @@
+{
+  "at": "2026-12-06T13:24:47.162814+00:00",
+  "baseSource": "f7e70bd3b4430f34360ab9229f929f45fc7e1d60",
+  "diffSHA256": "caa3259c1d5b4a9cde5bededb7d0bdf85ae7071b59987e72ce70873e64316187",
+  "findings": [
+    {
+      "finding": "Every original non-text file, URL and plain-text branch returns its Progress immediately. The added fallback cannot run after a preferred branch fails, and rich-file provider failure retains providerFailed. It does not parse, decode or convert textual documents.",
+      "scope": "Original priority and failures"
+    },
+    {
+      "finding": "Existing body deduplication only compares .text UTF8 bytes. The fallback returns .file, so an equal HTML body and HTML file remain separate with original item ordering; plain-text deduplication and URL type remain unchanged.",
+      "scope": "Body versus file identity"
+    },
+    {
+      "finding": "The added route requires declared data+text and excludes plainText/URL, then copies through the unchanged helper inside the provider callback. The original store uses scoped access, O_NOFOLLOW, S_IFREG and exclusive owned output; directory and copy failures do not publish a file. RTFD is not deliberately promoted to a package route; its actual Foundation behavior remains subject to the authored native case.",
+      "scope": "File ownership and package boundaries"
+    },
+    {
+      "finding": "Returned Progress uses the original single-resolution cancellation continuation. The same copy helper retains failed-copy removal and original caller commit/abort ownership. No new unchecked continuation, task or independent store is introduced.",
+      "scope": "Cancellation and incomplete output"
+    },
+    {
+      "finding": "All nine bodies were reviewed. Tests exercise real registered NSItemProvider handlers, callbacks/counters, exact bytes/SHA/name/type, source removal followed by commit/reopen, priority and failure propagation, directory/package rejection, and cancellation of a provider that never calls completion. Directory test permits the two actual rejection boundaries while still requiring no owned output and unchanged source bytes.",
+      "scope": "Meaningful new cases"
+    }
+  ],
+  "limits": [
+    "Nine new methods remain authored NOT_RUN; source review is not native or UIKit/device acceptance.",
+    "The unchanged copy loop uses1MiB chunks but has no new byte quota. Existing downstream attachment limits are not replaced; do not claim a new file-size limit from this patch.",
+    "The new cancellation case proves progress/continuation cancellation with no callback. It does not establish immediate interruption of an in-progress synchronous copy.",
+    "No original Share9, presentation6 or item-ingress8 tests were replayed or edited by this review."
+  ],
+  "manifestSHA256": "cef3c4ea61431cc63724a5096cf33822ed917c3cbac66b079adfb33aa2c757f2",
+  "nativeExecutions": 0,
+  "originalLoaderReconstructedSHA256": "301dd9ad44168b570d64eae42a0a32f6047613dc908ee6dca1fa3a8e371db36a",
+  "originalUnchangedDependencyHashes": {
+    "Packages/HanlinAppExtensionsSDK/Sources/HanlinShareExtensionUI/HanlinShareViewController.swift": "961d4d4f58e2acdc15bacf6e4464226483e7d7cdcc075f6008ca74a3d18835ae",
+    "Packages/HanlinPlatform/Sources/HanlinScriptStore/HanlinShareInboxStore.swift": "15e8e558d319a9880b2b03719d812656f93d58b000f650014f96c64eea30d092",
+    "Packages/HanlinPlatform/Tests/HanlinScriptStoreTests/HanlinShareExtensionItemIntakeTests.swift": "b6f4693d6fbcacc5f7c63ece9e26f718c364fcad937a7e9c7fc03f2caba0a561"
+  },
+  "otherWorktreesMutated": false,
+  "outsideSixteenAddedLinesByteIdentical": true,
+  "planSHA256": "6080009952ee71e0414ff1eeb1b5741efcdbdb93ece19dbd174a3a4dc2f43a68",
+  "reviewedFiles": {
+    "Packages/HanlinPlatform/Sources/HanlinScriptStore/HanlinShareItemLoader.swift": "96586adfb8d8ac954c2bf8893174a980a318f8e637a7d32e7d8210e0a4cac807",
+    "Packages/HanlinPlatform/Tests/HanlinScriptStoreTests/HanlinShareRichTextFileIntakeTests.swift": "4f876204386205e3186c39f4375e55aa14917c50e60e14ccaf395e289065ef80"
+  },
+  "reviewedNewMethods": [
+    "rtfFileOnlyPreservesOriginalOwnedBytesAndMetadata",
+    "htmlFileOnlyKeepsBodyAndFileAsDistinctItems",
+    "plainTextRepresentationKeepsPriorityAndOriginalBodyDeduplication",
+    "urlRepresentationKeepsPriorityOverRichDocumentAndText",
+    "failedPlainTextRepresentationDoesNotFallThroughToRichDocument",
+    "richFileProviderFailureRetainsOriginalRejection",
+    "richFileDirectoryDoesNotCreateAnOwnedFile",
+    "rtfdPackageStaysUnsupported",
+    "cancellationCancelsRichFileProgressWithoutPublishing"
+  ],
+  "reviewer": "/root/backlog_product",
+  "status": "SOURCE_REVIEW_PASS_NO_BLOCKING_FINDING"
+}

@@ -1,7 +1,41 @@
 #if canImport(UIKit)
 import SwiftUI
+import Foundation
 import UIKit
 import HanlinLocalization
+
+/// Resolve the paragraph base once from the message, rather than from
+/// the surrounding application's language. Unicode first-strong direction
+/// ignores neutral punctuation, emoji and digits; neutral-only prompts
+/// inherit the host direction. Mixed-script text keeps native bidi shaping.
+public enum HanlinMessageDirection {
+    private static let strong = try? NSRegularExpression(pattern: #"[\p{Bidi_Class=L}\p{Bidi_Class=R}\p{Bidi_Class=AL}]"#)
+    private static let rtl = try? NSRegularExpression(pattern: #"[\p{Bidi_Class=R}\p{Bidi_Class=AL}]"#)
+
+    public static func isRightToLeft(_ text: String, fallback: Bool) -> Bool {
+        let full = NSRange(location: 0, length: text.utf16.count)
+        guard let first = strong?.firstMatch(in: text, range: full) else { return fallback }
+        return rtl?.firstMatch(in: text, range: first.range) != nil
+    }
+}
+
+/// The exact text layout shared by the sent message and the moving
+/// content. The flight scales the already-laid-out text rather than
+/// proposing a different wrapping width on every animation sample.
+struct HanlinUserMessageText: View {
+    let text: String
+    let rightToLeft: Bool
+    @Environment(\.hanlinChatAppearance) private var appearance
+
+    var body: some View {
+        Text(text)
+            .font(appearance.bodyFont ?? .body)
+            .lineLimit(nil)
+            .multilineTextAlignment(.leading)
+            .fixedSize(horizontal: false, vertical: true)
+            .environment(\.layoutDirection, rightToLeft ? .rightToLeft : .leftToRight)
+    }
+}
 
 /// Original Hanlin user-message chrome. The host supplies only its original
 /// context-menu actions and measured transcript width; layout, shape and motion
@@ -11,21 +45,29 @@ public struct HanlinUserMessageBubble<Menu: View>: View {
     public let containerWidth: CGFloat
     public let temporaryRecord: Bool
     private let menu: Menu
+    private let physicalRight: Bool
+    private let sendFrameKey: String?
+    private let sendFrameStore: HanlinSendFrameStore?
+    @Environment(\.layoutDirection) private var direction
     @Environment(\.hanlinChatAppearance) private var appearance
 
     public init(text: String, containerWidth: CGFloat, temporaryRecord: Bool = false,
-                @ViewBuilder contextMenu: () -> Menu) {
+                physicalRight: Bool = false, sendFrameKey: String? = nil, sendFrameStore: HanlinSendFrameStore? = nil, @ViewBuilder contextMenu: () -> Menu) {
         self.text = text; self.containerWidth = containerWidth
-        self.temporaryRecord = temporaryRecord; menu = contextMenu()
+        self.temporaryRecord = temporaryRecord; self.physicalRight = physicalRight; menu = contextMenu()
+        self.sendFrameKey = sendFrameKey; self.sendFrameStore = sendFrameStore
     }
 
+    private var messageRTL: Bool {
+        HanlinMessageDirection.isRightToLeft(text, fallback: direction == .rightToLeft)
+    }
     private var bubbleShape: HanlinMessageCorners {
-        HanlinMessageCorners(topLeft: 20, topRight: 20, bottomLeft: 20, bottomRight: 5)
+        HanlinMessageCorners.userMessage(rightToLeft: messageRTL)
     }
 
     public var body: some View {
         HStack {
-            Text(text)
+            HanlinUserMessageText(text: text, rightToLeft: messageRTL)
         }
         .padding(10)
         .background(temporaryRecord
@@ -40,11 +82,12 @@ public struct HanlinUserMessageBubble<Menu: View>: View {
         .contentShape(.contextMenuPreview, bubbleShape)
         .contextMenu { menu }
         .fixedSize(horizontal: false, vertical: true)
-        .frame(maxWidth: containerWidth * 0.75, alignment: .trailing)
+        .hanlinSendFrame(sendFrameKey, store: sendFrameStore)
+        .frame(maxWidth: containerWidth * 0.75, alignment: physicalRight && direction == .rightToLeft ? .leading : .trailing)
         .accessibilityElement(children: .combine)
         .accessibilityLabel(text)
         .accessibilityIdentifier("hanlin-user-bubble")
-        .transition(.move(edge: .trailing).combined(with: .opacity))
+        .transition(sendFrameKey == nil ? .move(edge: .trailing).combined(with: .opacity) : .identity)
         .animation(.spring(response: 0.5, dampingFraction: 0.7, blendDuration: 0.4), value: text.isEmpty)
     }
 
@@ -85,11 +128,29 @@ public struct HanlinMessageCorners: Shape {
     public var topRight: CGFloat = 0
     public var bottomLeft: CGFloat = 0
     public var bottomRight: CGFloat = 0
+    private var fixedDirection: Bool
+
+    public nonisolated var layoutDirectionBehavior: LayoutDirectionBehavior {
+        fixedDirection ? .fixed : .mirrors
+    }
 
     public init(topLeft: CGFloat = 0, topRight: CGFloat = 0,
-                bottomLeft: CGFloat = 0, bottomRight: CGFloat = 0) {
+                bottomLeft: CGFloat = 0, bottomRight: CGFloat = 0, fixedDirection: Bool = false) {
         self.topLeft = topLeft; self.topRight = topRight
         self.bottomLeft = bottomLeft; self.bottomRight = bottomRight
+        self.fixedDirection = fixedDirection
+    }
+
+    /// Shared physical contour for the ordinary bubble and the send flight.
+    /// Resolve direction once; an LTR animation canvas cannot mirror it again.
+    public nonisolated static func userMessage(rightToLeft: Bool, progress: CGFloat = 1) -> Self {
+        let t = min(1, max(0, progress))
+        let rounded = 12 + 8 * t
+        let small = 12 - 7 * t
+        return Self(topLeft: rounded, topRight: rounded,
+                    bottomLeft: rightToLeft ? rounded : small,
+                    bottomRight: rightToLeft ? small : rounded,
+                    fixedDirection: true)
     }
 
     public func path(in rect: CGRect) -> Path {

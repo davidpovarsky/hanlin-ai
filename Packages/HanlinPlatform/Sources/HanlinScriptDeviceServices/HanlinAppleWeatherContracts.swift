@@ -2,12 +2,14 @@ import Foundation
 
 public enum HanlinWeatherOperation: String, Codable, CaseIterable, Sendable {
     case current, hourly, daily, minute, alerts, availability, attribution, forecast
+    case dailySummary, hourlyStatistics, dailyStatistics, monthlyStatistics
 
     var requestKeys: Set<String> {
         switch self {
         case .attribution: ["operation"]
         case .current, .alerts, .availability: ["operation", "coordinate", "units"]
-        case .hourly, .daily: ["operation", "coordinate", "units", "startDate", "endDate", "limit", "offset"]
+        case .hourly, .daily, .dailySummary, .hourlyStatistics, .dailyStatistics, .monthlyStatistics:
+            ["operation", "coordinate", "units", "startDate", "endDate", "limit", "offset"]
         case .minute, .forecast: ["operation", "coordinate", "units", "limit", "offset"]
         }
     }
@@ -34,6 +36,11 @@ public struct HanlinWeatherOperationRequest: Codable, Sendable {
     }
 
     public static func decode(_ json: String) throws -> Self {
+        try decode(json, budget: .standard)
+    }
+
+    public static func decode(_ json: String, budget: HanlinAppleWeatherInputBudget) throws -> Self {
+        try budget.validateWireByteCount(json.utf8.count)
         let data = Data(json.utf8)
         let request = try HanlinAppleWireRequest.decoder().decode(Self.self, from: data)
         try HanlinAppleWireRequest.validateObject(data, keys: request.operation.requestKeys)
@@ -250,6 +257,10 @@ public struct HanlinWeatherOperationResult: Codable, Sendable {
     public var minute: [HanlinAppleWeatherMinute]?
     public var alerts: [HanlinAppleWeatherAlert]?
     public var availability: HanlinAppleWeatherAvailability?
+    public var dailySummary: HanlinAppleWeatherDailySummary?
+    public var hourlyStatistics: HanlinAppleWeatherHourlyStatistics?
+    public var dailyStatistics: HanlinAppleWeatherDailyStatistics?
+    public var monthlyStatistics: HanlinAppleWeatherMonthlyStatistics?
     public var metadata: [String: HanlinAppleWeatherMetadata] = [:]
     public var totalCounts: [String: Int] = [:]
     public var truncated: [String: Bool] = [:]

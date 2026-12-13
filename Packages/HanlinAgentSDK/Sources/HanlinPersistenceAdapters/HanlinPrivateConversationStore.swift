@@ -70,7 +70,8 @@ public actor HanlinPrivateConversationStore: HanlinConversationStore {
         try save(.init(namespace: namespace, conversationID: old.conversationID, revision: revision + 1,
                        model: old.model, draft: old.draft, entries: old.entries,
                        agentProfileSnapshots: old.agentProfileSnapshots, agentRunLineage: old.agentRunLineage,
-                       workflowRun: old.workflowRun), replacing: revision)
+                       workflowRun: old.workflowRun, modelAttempts: old.modelAttempts,
+                       agentHomeStates: old.agentHomeStates), replacing: revision)
     }
 
     /// Darwin exposes system directories through /var, /tmp and /etc aliases. Resolve

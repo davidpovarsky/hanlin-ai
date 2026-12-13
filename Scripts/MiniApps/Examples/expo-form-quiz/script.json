@@ -1,0 +1,22 @@
+{
+  "name": "Study Check",
+  "version": "1.0.0",
+  "description": "A native bilingual form and reading-skills quiz with explicit package-scoped saving.",
+  "localizedNames": {
+    "he": "בודקים הבנה",
+    "en": "Study Check"
+  },
+  "localizedDescriptions": {
+    "he": "טופס ושאלון הבנת הנקרא בעברית ובאנגלית, עם שמירה מפורשת ומבודדת לחבילה.",
+    "en": "A native bilingual form and reading-skills quiz with explicit package-scoped saving."
+  },
+  "entry": "bundle.js",
+  "runInApp": true,
+  "hanlinAppID": "hanlin.example.form-quiz",
+  "hanlinRuntime": "hanlin-expo",
+  "capabilities": [
+    "files"
+  ],
+  "icon": "checklist",
+  "color": "#146C78"
+}

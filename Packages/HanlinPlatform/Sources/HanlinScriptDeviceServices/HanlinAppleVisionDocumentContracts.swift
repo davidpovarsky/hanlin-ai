@@ -21,7 +21,11 @@ public struct HanlinAppleVisionDocumentLine: Codable, Sendable {
 
 public struct HanlinAppleVisionDocumentText: Codable, Sendable {
     public let text: String
+    /// Native line bounds for selecting the recognized text.
     public let region: HanlinAppleVisionDocumentRegion
+    /// Original native layout bounds, which can cover the containing table cell.
+    /// Optional so results persisted by earlier SDK versions still decode.
+    public let layoutRegion: HanlinAppleVisionDocumentRegion?
     public let lines: [HanlinAppleVisionDocumentLine]
     public let alignment: String?
 }

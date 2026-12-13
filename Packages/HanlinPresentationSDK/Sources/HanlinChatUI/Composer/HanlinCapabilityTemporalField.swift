@@ -37,7 +37,7 @@ struct HanlinCapabilityTemporalField: View {
     var body: some View {
         Group {
             if selectedDate != nil {
-                DatePicker(field.title, selection: selection, displayedComponents: components)
+                DatePicker(field.composerLabel, selection: selection, displayedComponents: components)
                     .environment(\.timeZone, pickerTimeZone)
                     .accessibilityIdentifier("hanlin-capability-input-\(field.key)")
                 if !field.required {
@@ -49,7 +49,7 @@ struct HanlinCapabilityTemporalField: View {
                     .accessibilityIdentifier("hanlin-capability-clear-\(field.key)")
                 }
             } else {
-                LabeledContent(field.title) {
+                LabeledContent(field.composerLabel) {
                     Button {
                         value = HanlinComposerTemporalValue.value(
                             from: Date(), kind: field.kind, timeZone: timeZone
@@ -85,7 +85,7 @@ struct HanlinCapabilityDateRangeField: View {
     }
 
     var body: some View {
-        GroupBox(field.title) {
+        GroupBox(field.composerLabel) {
             VStack(alignment: .leading, spacing: 10) {
                 HanlinCapabilityTemporalField(
                     field: .init(

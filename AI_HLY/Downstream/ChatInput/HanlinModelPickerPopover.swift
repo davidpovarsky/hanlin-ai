@@ -1,3 +1,6 @@
+import HanlinPlatformContracts
+import HanlinChatUI
+import HanlinPresentationKit
 import HanlinLocalization
 //
 //  HanlinModelPickerPopover.swift
@@ -15,8 +18,14 @@ import HanlinAgentCore
 
 @MainActor
 struct HanlinModelPickerPopover: View {
+    #if HANLIN_UI_LAB
+    // Only the data source is substituted in the offline UI consumer.
+    // The entire original picker and its native presentation are shared.
+    let providers: [APIKeys]
+    #else
     @Environment(\.modelContext) private var modelContext
     @Query private var providers: [APIKeys]
+    #endif
     @Bindable var coordinator: HanlinComposerPopupCoordinator
     let models: [AllModels]
     @Binding var selectedModelIndex: Int
@@ -27,16 +36,23 @@ struct HanlinModelPickerPopover: View {
     let ifAudio: Bool
     // Embedded hosts own their layout and do not send a native resize acknowledgement.
     var nativePopoverPresentation = true
+    var showsCloseButton = true
 
     @Environment(\.accessibilityReduceMotion) private var reduceMotion
     @State private var searchText: String = ""
+    #if HANLIN_UI_LAB && targetEnvironment(simulator)
+    @State private var measuredQAPopoverSize: CGSize = .zero
+    #endif
     @State private var appleOnDeviceAvailable = false
     @Environment(\.scenePhase) private var scenePhase
 
     private var reduceModelMotion: Bool { reduceMotion || !nativePopoverPresentation }
 
+    @Environment(\.hanlinChatAppearance) private var appearance
+    @Environment(\.hanlinHostSurface) private var hostSurface
     private var accentColor: Color {
-        temporaryRecord ? .primary : .hanlinHLBluefont
+        appearance.resolvedComposerControlAccent(hostAccent:hostSurface.accent,
+            fallback:temporaryRecord ? .primary : .hanlinHLBluefont)
     }
 
     // SDK owns registration and identity; this view only projects visibility.
@@ -119,9 +135,32 @@ struct HanlinModelPickerPopover: View {
             let display = m.presentationName.lowercased()
             let rawName = (m.name ?? "").lowercased()
             let company = (m.company ?? "").lowercased()
+            let provider = providerTitle(for: m.company).lowercased()
+            #if HANLIN_UI_LAB
+            let pinyin = ((m.displayName ?? "").applyingTransform(.toLatin, reverse: false) ?? "").lowercased()
+            #else
             let pinyin = (m.displayName ?? "").toPinyin().lowercased()
-            return display.contains(lower) || rawName.contains(lower) || company.contains(lower) || pinyin.contains(lower)
+            #endif
+            return display.contains(lower) || rawName.contains(lower) || company.contains(lower)
+                || provider.contains(lower) || pinyin.contains(lower)
         }
+    }
+
+    static func providerTitle(company: String?, providers: [APIKeys]) -> String {
+        let code = company ?? ""
+        if code.uppercased() == "COREAI" { return "Core AI" }
+        if code.uppercased() == "APPLE" { return "Apple" }
+        let provider = providers.first { $0.company == code }
+        let name = provider?.name?.trimmingCharacters(in: .whitespacesAndNewlines) ?? ""
+        let unknown = String(localized: "Unknown", bundle: HanlinLocalization.bundle)
+        let fallback = name.isEmpty || name.caseInsensitiveCompare(code) == .orderedSame ? unknown : name
+        if provider?.from == .custom || code.uppercased().hasPrefix("CUSTOM_") { return fallback }
+        return HanlinLocalization.bundle.localizedString(
+            forKey: "company_\(code.uppercased())", value: fallback, table: "Localizable")
+    }
+
+    private func providerTitle(for company: String?) -> String {
+        Self.providerTitle(company: company, providers: providers)
     }
 
     private struct ProviderGroup: Identifiable {
@@ -134,7 +173,7 @@ struct HanlinModelPickerPopover: View {
         var order: [String] = []
         var grouped: [String: [Int]] = [:]
         for idx in filteredAllIndices {
-            let provider = (models[safe: idx]?.company ?? "OTHER").uppercased()
+            let provider = models[idx].company ?? ""
             if grouped[provider] == nil {
                 order.append(provider)
                 grouped[provider] = []
@@ -145,18 +184,25 @@ struct HanlinModelPickerPopover: View {
     }
 
     var body: some View {
-        // The route and the native size change together. A second matched
-        // surface/scale transition produced the visible double entrance.
-        Group {
-            if coordinator.modelNavigationPath.isEmpty {
-                compactRootPage
-            } else {
-                allModelsDestinationPage
+        HanlinModelPickerContent(
+            isCatalogOpen: !coordinator.modelNavigationPath.isEmpty,
+            selectedProviderTitle: models[safe: selectedModelIndex].map { providerTitle(for: $0.company) },
+            visibleCount: coordinator.modelNavigationPath.isEmpty ? visibleIndices.count : 0,
+            compactFeaturedIndices: coordinator.modelNavigationPath.isEmpty ? compactFeaturedIndices : [],
+            groups: coordinator.modelNavigationPath.isEmpty ? [] : providerGroups.map {
+                .init(id: $0.id, title: providerTitle(for: $0.provider), indices: $0.indices)
+            },
+            searchText: $searchText,
+            showsCloseButton: nativePopoverPresentation && showsCloseButton,
+            accentColor: accentColor,
+            onShowAll: { coordinator.pushModelSubroute(.allModels, reduceMotion: reduceModelMotion) },
+            onBack: { coordinator.popModelSubroute(reduceMotion: reduceModelMotion) },
+            onClose: { coordinator.close(.model) }
+        ) { index, compact in
+            if let model = models[safe: index] {
+                modelRowButton(model: model, index: index, compact: compact)
             }
         }
-        // Fill the native hosting controller's actual bounds. Do not animate a
-        // second fixed SwiftUI frame independently of the popover's native mask.
-        .frame(maxWidth: .infinity, maxHeight: .infinity)
         .transaction { if reduceMotion { $0.disablesAnimations = true } }
         .onChange(of: coordinator.modelNavigationPath) { _, newPath in
             if !newPath.isEmpty {
@@ -170,6 +216,18 @@ struct HanlinModelPickerPopover: View {
         }
         .accessibilityElement(children: .contain)
         .accessibilityIdentifier("hanlin-model-picker-popover")
+        #if HANLIN_UI_LAB && targetEnvironment(simulator)
+        .onGeometryChange(for: CGSize.self) { $0.size } action: { size in
+            if ProcessInfo.processInfo.arguments.contains("-LabModelControlFixture"),
+               measuredQAPopoverSize != size {
+                measuredQAPopoverSize = size
+            }
+        }
+        .accessibilityValue(ProcessInfo.processInfo.arguments.contains("-LabModelControlFixture")
+            ? "layout-\(Int(measuredQAPopoverSize.width.rounded()))x\(Int(measuredQAPopoverSize.height.rounded()))"
+            : "")
+        #endif
+        .accessibilityAction(.escape) { coordinator.close(.model) }
         .onAppear { appleOnDeviceAvailable = Self.nativeModelIsAvailable() }
         .onChange(of: coordinator.isModelPresented) { _, isPresented in
             if isPresented { appleOnDeviceAvailable = Self.nativeModelIsAvailable() }
@@ -177,163 +235,9 @@ struct HanlinModelPickerPopover: View {
         .onChange(of: scenePhase) { _, phase in
             if phase == .active { appleOnDeviceAvailable = Self.nativeModelIsAvailable() }
         }
+        #if !HANLIN_UI_LAB
         .task { await ModelRefreshService.refreshOpenRouterMetadata(in: modelContext) }
-    }
-
-    // MARK: - Stage 1: Compact Root Page
-
-    private var compactRootPage: some View {
-        VStack(alignment: .leading, spacing: 0) {
-            HStack {
-                Label(String(localized: "Select Model", bundle: HanlinLocalization.bundle), systemImage: "cpu")
-                    .font(HanlinTypography.subheadline.weight(.semibold))
-                    .foregroundStyle(accentColor)
-                Spacer()
-                if models.indices.contains(selectedModelIndex),
-                   let current = models[safe: selectedModelIndex] {
-                    Text(current.company ?? "")
-                        .font(HanlinTypography.caption2.weight(.medium))
-                        .foregroundStyle(.secondary)
-                        .padding(.horizontal, 7)
-                        .padding(.vertical, 3)
-                        .background(accentColor.opacity(0.1), in: Capsule())
-                }
-            }
-            .padding(.horizontal, 14)
-            .padding(.top, 12)
-            .padding(.bottom, 8)
-
-            if visibleIndices.isEmpty {
-                ContentUnavailableView(
-                    String(localized: "No models available", bundle: HanlinLocalization.bundle),
-                    systemImage: "sparkles",
-                    description: Text(String(localized: "Please configure models in Settings", bundle: HanlinLocalization.bundle))
-                )
-                .frame(maxWidth: .infinity, maxHeight: .infinity)
-            } else {
-                ScrollView(.vertical, showsIndicators: false) {
-                    VStack(spacing: 4) {
-                        ForEach(compactFeaturedIndices, id: \.self) { index in
-                            if let model = models[safe: index] {
-                                modelRowButton(model: model, index: index, compact: true)
-                            }
-                        }
-                    }
-                    .padding(.horizontal, 8)
-                    .padding(.vertical, 4)
-                }
-
-                Divider()
-                    .padding(.horizontal, HanlinControlMetrics.pageInset)
-                    .padding(.vertical, 4)
-
-                // One action changes the page and preferred size together.
-                Button {
-                    searchText = ""
-                    coordinator.pushModelSubroute(.allModels, reduceMotion: reduceModelMotion)
-                } label: {
-                    HStack(spacing: 10) {
-                        Image(systemName: "square.grid.2x2")
-                            .font(HanlinTypography.subheadline.weight(.medium))
-                            .foregroundStyle(accentColor)
-                            .frame(width: HanlinControlMetrics.iconSize, height: HanlinControlMetrics.iconSize)
-                            .background(accentColor.opacity(0.12), in: Circle())
-
-                        Text(String(format: String(localized: "All Models (%lld)", bundle: HanlinLocalization.bundle), visibleIndices.count))
-                            .font(HanlinTypography.subheadline.weight(.medium))
-                            .foregroundStyle(.primary)
-
-                        Spacer(minLength: 4)
-
-                        Image(systemName: "chevron.forward")
-                            .font(HanlinTypography.caption.weight(.semibold))
-                            .foregroundStyle(.secondary)
-                    }
-                    .padding(.horizontal, HanlinControlMetrics.pageInset)
-                    .padding(.vertical, 9)
-                    .contentShape(.rect(cornerRadius: HanlinControlMetrics.rowCornerRadius))
-                }
-                .buttonStyle(.plain)
-                .background(accentColor.opacity(0.08),
-                            in: RoundedRectangle(cornerRadius: HanlinControlMetrics.rowCornerRadius))
-                .disabled(coordinator.isModelAnimatingExpand)
-                .padding(.horizontal, 6)
-                .padding(.bottom, 8)
-                .accessibilityIdentifier("hanlin-model-picker-all-models-button")
-            }
-        }
-    }
-
-    // MARK: - Stage 2: Expanded All Models Page (Provider Sections)
-
-    private var allModelsDestinationPage: some View {
-        let groups = providerGroups
-        let resultCount = groups.reduce(0) { $0 + $1.indices.count }
-        return VStack(alignment: .leading, spacing: 0) {
-            HStack(spacing: HanlinControlMetrics.rowSpacing) {
-                Button {
-                    coordinator.popModelSubroute(reduceMotion: reduceModelMotion)
-                } label: {
-                    HStack(spacing: 4) {
-                        Image(systemName: "chevron.backward")
-                            .font(HanlinTypography.subheadline.weight(.semibold))
-                        Text(String(localized: "Back", bundle: HanlinLocalization.bundle))
-                            .font(HanlinTypography.subheadline.weight(.medium))
-                    }
-                    .foregroundStyle(accentColor)
-                    .padding(.horizontal, 8)
-                    .padding(.vertical, 5)
-                    .background(accentColor.opacity(0.1), in: Capsule())
-                }
-                .buttonStyle(.plain)
-                .accessibilityIdentifier("hanlin-model-picker-back-button")
-
-                Spacer()
-
-                Text(String(format: String(localized: "All Models (%lld)", bundle: HanlinLocalization.bundle), resultCount))
-                    .font(HanlinTypography.subheadline.weight(.semibold))
-                    .foregroundStyle(.primary)
-
-                Spacer()
-                Color.clear.frame(width: 48, height: 24)
-            }
-            .padding(.horizontal, HanlinControlMetrics.pageInset)
-            .padding(.top, 10)
-            .padding(.bottom, 6)
-
-            HanlinSearchField(
-                text: $searchText,
-                prompt: String(localized: "Search models", bundle: HanlinLocalization.bundle),
-                accessibilityIdentifier: "hanlin-model-picker-search",
-                tint: accentColor
-            )
-            .padding(.horizontal, HanlinControlMetrics.pageInset)
-            .padding(.bottom, 6)
-
-            ScrollView(.vertical, showsIndicators: true) {
-                LazyVStack(alignment: .leading, spacing: 10) {
-                    ForEach(groups) { group in
-                        VStack(alignment: .leading, spacing: 4) {
-                            Text(group.provider)
-                                .font(HanlinTypography.caption2.weight(.semibold))
-                                .foregroundStyle(.secondary)
-                                .padding(.horizontal, 10)
-                                .padding(.top, 2)
-
-                            ForEach(group.indices, id: \.self) { index in
-                                if let model = models[safe: index] {
-                                    modelRowButton(model: model, index: index, compact: false)
-                                }
-                            }
-                        }
-                    }
-                }
-                .padding(.horizontal, 8)
-                .padding(.bottom, 10)
-            }
-        }
-        .accessibilityElement(children: .contain)
-        .accessibilityIdentifier("hanlin-model-picker-all-models-page")
+        #endif
     }
 
     // MARK: - Model Row
@@ -343,52 +247,28 @@ struct HanlinModelPickerPopover: View {
         let isSelected = (index == selectedModelIndex)
         let coreAIEnabled = Self.coreAISelectionIsEnabled(
             for: model, runtimeAvailable: HanlinCoreAIModelCatalogAdapter.runtimeAvailable)
-        Button {
-            guard Self.coreAISelectionIsEnabled(for: model,
-                runtimeAvailable: HanlinCoreAIModelCatalogAdapter.runtimeAvailable) else { return }
-            if model.id == Self.nativeCatalogID {
-                let available = Self.nativeModelIsAvailable()
-                appleOnDeviceAvailable = available
-                guard available else { return }
-            }
-            onSelectModel(index)
-            coordinator.close(.model)
-        } label: {
-            HStack(spacing: 10) {
-                modelIconView(for: model)
-                    .frame(width: 28, height: 28)
-
-                VStack(alignment: .leading, spacing: 3) {
-                    Text(model.presentationName)
-                        .font(HanlinTypography.subheadline.weight(isSelected ? .semibold : .regular))
-                        .foregroundStyle(isSelected ? accentColor : .primary)
-                        .lineLimit(1)
-                        .truncationMode(.middle)
-
-                    capabilityBadgesRow(for: model)
+        HanlinModelPickerRow(
+            title: model.presentationName, isSelected: isSelected, compact: compact,
+            isEnabled: coreAIEnabled, accentColor: accentColor,
+            accessibilityHint: coreAIEnabled ? "" : String(localized: "CoreAI is unavailable on this device.",
+                table: "CoreAIModelSelection", bundle: HanlinLocalization.bundle),
+            accessibilityID: "hanlin-model-picker-option-\(index)",
+            onSelect: {
+                guard Self.coreAISelectionIsEnabled(for: model,
+                    runtimeAvailable: HanlinCoreAIModelCatalogAdapter.runtimeAvailable) else { return }
+                if model.id == Self.nativeCatalogID {
+                    let available = Self.nativeModelIsAvailable()
+                    appleOnDeviceAvailable = available
+                    guard available else { return }
                 }
-
-                Spacer(minLength: 4)
-
-                if isSelected {
-                    Image(systemName: "checkmark.circle.fill")
-                        .font(HanlinTypography.subheadline)
-                        .foregroundStyle(accentColor)
-                }
+                onSelectModel(index)
+                coordinator.close(.model)
             }
-            .padding(.horizontal, 10)
-            .padding(.vertical, compact ? 7 : 8)
-            .background(
-                RoundedRectangle(cornerRadius: HanlinControlMetrics.rowCornerRadius, style: .continuous)
-                    .fill(isSelected ? accentColor.opacity(0.12) : Color.clear)
-            )
-            .contentShape(.rect(cornerRadius: HanlinControlMetrics.rowCornerRadius))
+        ) {
+            modelIconView(for: model)
+        } badges: {
+            capabilityBadgesRow(for: model)
         }
-        .buttonStyle(.plain)
-        .disabled(!coreAIEnabled)
-        .accessibilityHint(coreAIEnabled ? "" : String(localized: "CoreAI is unavailable on this device.",
-            table: "CoreAIModelSelection", bundle: HanlinLocalization.bundle))
-        .accessibilityIdentifier("hanlin-model-picker-option-\(index)")
     }
 
     @ViewBuilder
@@ -403,23 +283,17 @@ struct HanlinModelPickerPopover: View {
                     .font(HanlinTypography.title3)
                     .foregroundStyle(accentColor)
             } else {
-                Image(hanlinAsset: getCompanyIcon(for: model.company ?? "Unknown"))
-                    .resizable()
-                    .scaledToFit()
-                    .frame(width: 22, height: 22)
+                HanlinModelProviderGlyph(model: model, size: 22)
             }
         } else {
-            Image(systemName: model.icon ?? "circle.dotted.circle")
-                .resizable()
-                .scaledToFit()
-                .frame(width: 20, height: 20)
-                .foregroundStyle(accentColor)
+            HanlinToolIdentityIcon(key: HanlinToolIdentityKey.agent(model.id.uuidString.lowercased()),
+                                   symbol: model.icon ?? "circle.dotted.circle", size: 20)
         }
     }
 
     @ViewBuilder
     private func capabilityBadgesRow(for model: AllModels) -> some View {
-        HStack(spacing: 4) {
+        HanlinModelBadgeRows {
             if model.supportsToolUse {
                 badgePill(String(localized: "Tools", bundle: HanlinLocalization.bundle), color: ifToolUse ? .hanlinHLBrown : .secondary)
             }
@@ -454,11 +328,62 @@ struct HanlinModelPickerPopover: View {
     }
 
     private func badgePill(_ text: String, color: Color) -> some View {
-        Text(text)
-            .font(HanlinTypography.caption2.weight(.medium))
-            .foregroundStyle(color)
-            .padding(.horizontal, HanlinControlMetrics.badgeHorizontalInset)
-            .padding(.vertical, HanlinControlMetrics.badgeVerticalInset)
-            .background(color.opacity(0.12), in: Capsule())
+        HanlinModelBadgePill(text, color: color)
     }
 }
+
+/// Shared original provider glyph: the lab supplies only a local catalog icon.
+private struct HanlinModelProviderGlyph: View {
+    let model: AllModels
+    let size: CGFloat
+    @Environment(\.hanlinChatAppearance) private var appearance
+    @Environment(\.hanlinHostSurface) private var hostSurface
+    var body: some View {
+        #if HANLIN_UI_LAB
+        Image(systemName: model.icon ?? "cpu")
+            .resizable().scaledToFit().frame(width: size,height: size)
+            .foregroundStyle(appearance.resolvedComposerControlAccent(hostAccent:hostSurface.accent,fallback:.hanlinHLBluefont))
+        #else
+        Image(hanlinAsset: getCompanyIcon(for: model.company ?? "Unknown"))
+            .renderingMode(.original).resizable().scaledToFit()
+            .frame(width: size,height: size)
+        #endif
+    }
+}
+
+/// The existing production composer's capsule label, shared with the lab.
+/// No alternate model-button appearance.
+struct HanlinModelCapsuleLabel: View {
+    let model: AllModels?
+    let modelsEmpty: Bool
+    let temporaryRecord: Bool
+    let isOpen: Bool
+    let accent: Color
+    var body: some View {
+        HanlinChatUI.HanlinModelCapsuleLabel(
+            modelTitle: model?.presentationName, modelsEmpty: modelsEmpty,
+            temporaryRecord: temporaryRecord, isOpen: isOpen, accent: accent
+        ) {
+            if let model {
+                if model.identity == "model" {
+                    if HanlinCoreAIModelCatalogAdapter.isNative(model) {
+                        Image(systemName: "cpu")
+                            .font(HanlinTypography.fixed(size: 13, weight: .semibold))
+                            .foregroundStyle(accent)
+                            .frame(width: 16, height: 16)
+                    } else {
+                        HanlinModelProviderGlyph(model: model, size: 16)
+                    }
+                } else {
+                    HanlinToolIdentityIcon(key: HanlinToolIdentityKey.agent(model.id.uuidString.lowercased()),
+                                           symbol: model.icon ?? "circle.dotted.circle", size: 16)
+                }
+            }
+        }
+    }
+}
+#if HANLIN_UI_LAB
+private extension Array {
+    subscript(safe index: Int) -> Element? { indices.contains(index) ? self[index] : nil }
+}
+#endif

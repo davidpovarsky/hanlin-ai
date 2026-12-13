@@ -1,0 +1,59 @@
+{
+  "sourcePlan": "/Users/m1/builds/hanlin-integration-release-7d404929/ui-release-149203-e4147889-attempt03/plan.json",
+  "sourcePlanSHA256": "a88eb12eec6dc9a972a0d52f1d7c638e14d992948d31a15c2b50621bdb77d480",
+  "sourceCandidate": "e414788966becca0d0f5565b7ac23aac7a473cf0",
+  "fullFrozenCases": 28,
+  "executionOrder": [
+    {
+      "id": "iPad-en",
+      "selectors": [
+        "AI_HLYUITests/HanlinSimulatorAcceptanceUITests/testEnglishDraftSurvivesPortraitLandscapeRoundTrip",
+        "AI_HLYUITests/HanlinSimulatorAcceptanceUITests/testDraftSurvivesLeavingAndReturningToSeededChat",
+        "AI_HLYUITests/HanlinPost149201NavigationUITests/testEnglishSidebarOwnsFullScreenDestinationsAndPreservesDraft",
+        "AI_HLYUITests/AgentRuntimeConversationUITests/testUserBubbleLongPressKeepsNativeActionsAndOriginalMessage",
+        "AI_HLYUITests/AgentRuntimeConversationUITests/testUI07StopAndRetryRecoveryWithoutDuplicateBubbles",
+        "AI_HLYUITests/HanlinPost149201NavigationUITests/testIPadWindowedAppsKeepsEnglishSidebarAndDraftAcrossRealResize",
+        "AI_HLYUITests/HanlinDynamicTypeAcceptanceUITests/testEnglishObservedLargeTextKeyboardAndRotationPreserveDraft",
+        "AI_HLYUITests/HanlinSkillCenterUITests/testEnglishInvalidSkillFormRecoversAndPersists"
+      ]
+    },
+    {
+      "id": "iPhone-en",
+      "selectors": [
+        "AI_HLYUITests/HanlinSimulatorAcceptanceUITests/testEnglishDraftSurvivesPortraitLandscapeRoundTrip",
+        "AI_HLYUITests/HanlinSimulatorAcceptanceUITests/testDraftSurvivesLeavingAndReturningToSeededChat",
+        "AI_HLYUITests/HanlinPost149201NavigationUITests/testEnglishSidebarOwnsFullScreenDestinationsAndPreservesDraft",
+        "AI_HLYUITests/AgentRuntimeConversationUITests/testUserBubbleLongPressKeepsNativeActionsAndOriginalMessage",
+        "AI_HLYUITests/AgentRuntimeConversationUITests/testUI07StopAndRetryRecoveryWithoutDuplicateBubbles",
+        "AI_HLYUITests/HanlinDynamicTypeAcceptanceUITests/testEnglishObservedLargeTextKeyboardAndRotationPreserveDraft",
+        "AI_HLYUITests/HanlinSkillCenterUITests/testEnglishInvalidSkillFormRecoversAndPersists"
+      ]
+    },
+    {
+      "id": "iPad-he",
+      "selectors": [
+        "AI_HLYUITests/HanlinSimulatorAcceptanceUITests/testHebrewLargeTextPanelRoundTripPreservesDraft",
+        "AI_HLYUITests/HanlinPost149201NavigationUITests/testHebrewSidebarOwnsFullScreenDestinationsAndPreservesDraft",
+        "AI_HLYUITests/AgentRuntimeConversationUITests/testHebrewNewChatAndNativeMessageActions",
+        "AI_HLYUITests/AgentRuntimeConversationUITests/testHebrewUI07StopAndRetryRecoveryWithoutDuplicateBubbles",
+        "AI_HLYUITests/HanlinPost149201NavigationUITests/testIPadWindowedAppsKeepsHebrewSidebarAndDraftAcrossRealResize",
+        "AI_HLYUITests/HanlinDynamicTypeAcceptanceUITests/testHebrewObservedLargeTextKeyboardAndRotationPreserveDraft",
+        "AI_HLYUITests/HanlinSkillCenterUITests/testHebrewInvalidSkillFormRecoversAndPersists"
+      ]
+    },
+    {
+      "id": "iPhone-he",
+      "selectors": [
+        "AI_HLYUITests/HanlinSimulatorAcceptanceUITests/testHebrewLargeTextPanelRoundTripPreservesDraft",
+        "AI_HLYUITests/HanlinPost149201NavigationUITests/testHebrewSidebarOwnsFullScreenDestinationsAndPreservesDraft",
+        "AI_HLYUITests/AgentRuntimeConversationUITests/testHebrewNewChatAndNativeMessageActions",
+        "AI_HLYUITests/AgentRuntimeConversationUITests/testHebrewUI07StopAndRetryRecoveryWithoutDuplicateBubbles",
+        "AI_HLYUITests/HanlinDynamicTypeAcceptanceUITests/testHebrewObservedLargeTextKeyboardAndRotationPreserveDraft",
+        "AI_HLYUITests/HanlinSkillCenterUITests/testHebrewInvalidSkillFormRecoversAndPersists"
+      ]
+    }
+  ],
+  "frozenPlanUnchanged": true,
+  "caseSelectorsUnchanged": true,
+  "nativeExecution": "NOT_STARTED"
+}

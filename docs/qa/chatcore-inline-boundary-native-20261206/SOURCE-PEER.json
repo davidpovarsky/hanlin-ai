@@ -1,0 +1,63 @@
+{
+  "status": "SOURCE_REVIEW_PASS_NATIVE_NOT_RUN",
+  "atUTC": "2026-12-06T17:14:13.095712+00:00",
+  "reviewer": "/root/hanlin_release",
+  "scope": "Independent read-only review of original parser, existing engine/replay EOF joins, and all14 new methods/36 invocations",
+  "source_snapshot": "/Users/m1/builds/hanlin-stream-inline-boundary-8c41bf36/evidence/source-review-01",
+  "manifest_sha256": "f1c5ac95fa53c7795e899b732e3cf3af59945771d5c8546ed91abd03a00dd131",
+  "diff_sha256": "161022e110187272eabb224e75aef9b28de394504e1f89c4d85541206c7170a6",
+  "plan_sha256": "c4e63b4320ada338b27728dd6dd2a652110cbf467b9ce2d109d80070c2f93137",
+  "production_diff_sha256": "75d490ac942a0c78a54c24315184a136690590c9c2490fcb43d65028dc58dd20",
+  "files": [
+    {
+      "path": "Packages/HanlinPlatform/Sources/HanlinChatCore/HanlinChatStreamParser.swift",
+      "after_sha256": "cca7718ee0809566ef29a2894e7248b164e2e2eec98c3e8b9b5b84c09c70ac23",
+      "live_equals_snapshot": true,
+      "before_equals_exact_git_base": true,
+      "before_sha256": "2adcbbb6fdc9c526668444bc8cbd76e0b8eee2ee7062f6d0735b7c92750387b2"
+    },
+    {
+      "path": "Packages/HanlinPlatform/Sources/HanlinChatCore/HanlinChatEngine.swift",
+      "after_sha256": "f078fd9f400801704954c0eb99d4230d87ccf332a56fc7c07da47009e4ad2cee",
+      "live_equals_snapshot": true,
+      "before_equals_exact_git_base": true,
+      "before_sha256": "04fb53a01da89b2af0f3b9e4f0773891a7d52daec9e2e3bbb7596c81ac829a93"
+    },
+    {
+      "path": "Packages/HanlinPlatform/Sources/HanlinChatCore/HanlinCapturedStreamReplay.swift",
+      "after_sha256": "815907173511d57dd31cf800c46d7ce413ecb87149e1bef5e1b0cbbbe8a5a286",
+      "live_equals_snapshot": true,
+      "before_equals_exact_git_base": true,
+      "before_sha256": "ad4f7d48c49e918db2f826d02556b63a95e29f0b34637d1f853a9bc6c20169ce"
+    },
+    {
+      "path": "Packages/HanlinPlatform/Tests/HanlinChatCoreTests/ProviderConformance/HanlinChatInlineThinkingBoundaryTests.swift",
+      "after_sha256": "61032689f875aa49c5e24058ae78379c08e904db8a44a24b9e650bdf05f7cad0",
+      "live_equals_snapshot": true
+    }
+  ],
+  "verified_method_count": 14,
+  "planned_native_invocations": 36,
+  "findings": [],
+  "reviewed_properties": [
+    "Partial open/close delimiters retain only the unresolved ASCII prefix and preserve literal near-prefix fallback.",
+    "Interleaved dedicated reasoning keeps original order whether the pending closing delimiter resolves or remains literal.",
+    "Terminal DONE/finishReason and natural EOF drain once without inventing completion; repeated finish has no payload.",
+    "Original engine catches cancellation/error before the newly drained tail can publish; observer and original session lifetime remain unchanged.",
+    "Original replay direct path uses the same parser EOF drain and retains missing-completion warning.",
+    "Actual original transport tests bind a unique per-configuration exact-host URLProtocol; cancellation/failure observation paths cancel/join the consumer and wait for the original transport end before registry removal.",
+    "All three production preimages equal exact base e751; all four candidate live files equal frozen postimages. No existing tests or production transport hooks were replaced."
+  ],
+  "limitations": [
+    "Source-only candidate. No native compile, new test run, or pre-fix runtime reproduction has occurred.",
+    "Not evidence that the older NVIDIA/Build98201 incident had this cause; the historical first divergence remains not established.",
+    "While a closing delimiter prefix is unresolved, dedicated reasoning is buffered until prefix resolution or a normal completion boundary. This preserves text/channel order but delays those fragments.",
+    "Four terminal modes in each unfinished-prefix parameter case are internal assertions, not separately counted native test invocations.",
+    "The large-payload case verifies exact bytes and segment behavior, not an elapsed-time performance acceptance.",
+    "Actual transport cases use the original HanlinChatEngine and URLSession with a per-configuration, exact-host local URLProtocol. No external provider endpoint or account is called.",
+    "Cancellation closure proves original protocol stopLoading plus original transport trace end; it does not claim unrelated producers, OS UI, SDK-agent parity, or full-app acceptance.",
+    "Existing UTF8 trace and offline replay cases were inspected, not executed again."
+  ],
+  "executions_by_reviewer": 0,
+  "source_mutations_by_reviewer": 0
+}

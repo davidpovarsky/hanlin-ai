@@ -731,7 +731,6 @@ struct AddAgentView: View {
     @State private var displayName: String = ""
     @State private var icon: String = "circle.dotted.circle"
     @State private var characterDesign: String = ""
-    @State private var original: String = ""
     @State private var isHidden: Bool = false
     @State private var selectedModel: AllModels? = nil
     @State private var showAlert = false
@@ -740,8 +739,9 @@ struct AddAgentView: View {
     @State private var isFeedBack: Bool = false
     @State private var voiceExpanded: Bool = false
     @State private var inputExpanded: Bool = false
-    @State private var autoFilling: Bool = false
-    @State private var autoFilled: Bool = false
+    @State private var promptAutofill = HanlinAgentPromptAutofill()
+    private var autoFilling: Bool { promptAutofill.isRunning }
+    private var autoFilled: Bool { promptAutofill.canUndo(for: promptAutofillSnapshot) }
 
     @Query(filter: #Predicate<ChatRecords> { $0.agentCreationDraftData != nil },
            sort: \ChatRecords.lastEdited, order: .reverse) private var authoringRecords: [ChatRecords]
@@ -779,6 +779,13 @@ struct AddAgentView: View {
                 $0.company == updated.model.provider && restoreBaseModelName(from: $0.name ?? "") == updated.model.modelID
             }
         })
+    }
+
+    private var promptAutofillSnapshot: HanlinAgentPromptAutofill.Snapshot? {
+        guard loaded, !closed, saveRequest == nil else { return nil }
+        return .init(context: ObjectIdentifier(modelContext), row: nil,
+                     profileID: agentConfiguration.id, name: displayName,
+                     instructions: characterDesign)
     }
 
     let availableIcons = getIconList()
@@ -854,25 +861,11 @@ struct AddAgentView: View {
                         
                         Button(action: {
                             isFeedBack.toggle()
-                            Task {
-                                if autoFilled {
-                                    characterDesign = original
-                                    autoFilled = false
-                                } else {
-                                    autoFilled = false
-                                    autoFilling = true // 开始优化
-                                    original = characterDesign // 保留原句
-                                    do {
-                                        let optimizer = SystemOptimizer(context: modelContext)
-                                        let autoFillWords = try await optimizer.autoFillCharacterPrompt(inputName: displayName)
-                                        characterDesign = autoFillWords
-                                        autoFilled = true
-                                    } catch {
-                                        alertMessage = error.localizedDescription
-                                        showAlert = true
-                                    }
-                                    autoFilling = false // 优化结束
-                                }
+                            guard let snapshot = promptAutofillSnapshot else { return }
+                            if let original = promptAutofill.takeUndo(for: snapshot) {
+                                characterDesign = original
+                            } else {
+                                promptAutofill.begin(snapshot)
                             }
                         }) {
                             if autoFilling {
@@ -967,6 +960,7 @@ struct AddAgentView: View {
                 
                 HanlinAgentCreationSection(model: selectedModel, profile: agentProfileBinding.wrappedValue,
                     authoringConversation: { try persistDraft().id }, goal: $authoringGoal, result: $pendingReview) { result in
+                    promptAutofill.invalidate()
                     agentProfileBinding.wrappedValue = result.proposal.profile
                     generatedProfileID = result.proposal.profile.id
                     authoringSource = result.source
@@ -994,6 +988,13 @@ struct AddAgentView: View {
             }
             .accessibilityIdentifier("hanlin-agent-add-form")
             .onAppear { restorePreviousDraft() }
+            .task(id: promptAutofill.request?.id) {
+                guard let request = promptAutofill.request else { return }
+                await promptAutofill.run(request, current: { promptAutofillSnapshot },
+                    operation: { name in
+                        try await SystemOptimizer(context: modelContext).autoFillCharacterPrompt(inputName: name)
+                    }, apply: { characterDesign = $0 }, reportError: showDraftError)
+            }
             .task(id: currentDraft) {
                 do {
                     try await Task.sleep(for: .milliseconds(350))
@@ -1005,7 +1006,10 @@ struct AddAgentView: View {
             .onChange(of: scenePhase) { _, phase in
                 if phase != .active { do { try persistChanges() } catch { showDraftError(error) } }
             }
-            .onDisappear { do { try persistChanges() } catch { showDraftError(error) } }
+            .onDisappear {
+                promptAutofill.invalidate()
+                do { try persistChanges() } catch { showDraftError(error) }
+            }
             .interactiveDismissDisabled(loaded && !closed && lastPersisted != currentDraft)
             .disabled(saveRequest != nil)
             .navigationTitle(String(localized: "添加智能体", bundle: HanlinLocalization.bundle))
@@ -1015,6 +1019,7 @@ struct AddAgentView: View {
                     Button(HanlinAgentEditorText.string("Close")) {
                         do {
                             try persistChanges()
+                            promptAutofill.invalidate()
                             closed = true
                             isPresented = false
                         } catch { showDraftError(error) }
@@ -1022,7 +1027,10 @@ struct AddAgentView: View {
                 }
                 ToolbarItem(placement: .navigationBarTrailing) {
                     Button(String(localized: "保存", bundle: HanlinLocalization.bundle)) {
-                        if saveRequest == nil { saveRequest = UUID() }
+                        if saveRequest == nil {
+                            promptAutofill.invalidate()
+                            saveRequest = UUID()
+                        }
                     }
                 }
             }
@@ -1094,6 +1102,7 @@ struct AddAgentView: View {
             lastConversation = ""
             return
         }
+        promptAutofill.invalidate()
         agentProfileBinding.wrappedValue = draft.profile
         selectedModel = baseModel.first { $0.id == draft.selectedModelID && !$0.isDeleted }
         unavailableModelID = selectedModel == nil ? draft.selectedModelID : nil
@@ -1118,6 +1127,7 @@ struct AddAgentView: View {
         guard let draftHandle else { return }
         do {
             try HanlinNewAgentDrafts.discard(draftHandle, in: modelContext.container)
+            promptAutofill.invalidate()
             closed = true
             lastConversation = ""
             isPresented = false
@@ -1240,8 +1250,14 @@ struct EditModelSheetView: View {
     let model: AllModels
     @Environment(\.modelContext) private var modelContext
     @Environment(\.dismiss) private var dismiss
+    @Environment(\.scenePhase) private var scenePhase
 
     @State private var editedAgentProfile: HanlinAgentProfile?
+    @State private var agentDraftLoaded = false
+    @State private var agentEditorClosed = false
+    @State private var agentDraftHistoryRevision: UInt64?
+    @State private var agentDraftRevision: UInt64?
+    @State private var lastPersistedAgentProfile: HanlinAgentProfile?
 
     private func agentProfileBinding(_ initial: HanlinAgentProfile) -> Binding<HanlinAgentProfile> {
         Binding(get: {
@@ -1250,7 +1266,7 @@ struct EditModelSheetView: View {
             result.summary = editedBriefDescription
             result.instructions = editedCharacterDesign
             if let selectedBaseModel {
-                result.model = .init(provider: selectedBaseModel.company ?? "", modelID: selectedBaseModel.name ?? "")
+                result.model = .init(provider: selectedBaseModel.company ?? "", modelID: restoreBaseModelName(from: selectedBaseModel.name ?? ""))
             }
             return result
         }, set: { updated in
@@ -1258,7 +1274,9 @@ struct EditModelSheetView: View {
             editedDisplayName = updated.name
             editedBriefDescription = updated.summary
             editedCharacterDesign = updated.instructions
-            selectedBaseModel = baseModels.first { $0.company == updated.model.provider && $0.name == updated.model.modelID }
+            selectedBaseModel = baseModels.first {
+                $0.company == updated.model.provider && restoreBaseModelName(from: $0.name ?? "") == updated.model.modelID
+            }
         })
     }
 
@@ -1266,7 +1284,6 @@ struct EditModelSheetView: View {
     @State private var editedDisplayName: String
     @State private var editedBriefDescription: String
     @State private var editedCharacterDesign: String
-    @State private var original: String = ""
 
     @State private var explicitCacheSelection: HanlinPromptCachePolicySelection? = nil
     @State private var showSaveError = false
@@ -1298,8 +1315,9 @@ struct EditModelSheetView: View {
     @State private var isFeedBack: Bool = false
     @State private var voiceExpanded: Bool = false
     @State private var inputExpanded: Bool = false
-    @State private var autoFilling: Bool = false
-    @State private var autoFilled: Bool = false
+    @State private var promptAutofill = HanlinAgentPromptAutofill()
+    private var autoFilling: Bool { promptAutofill.isRunning }
+    private var autoFilled: Bool { promptAutofill.canUndo(for: promptAutofillSnapshot) }
 
     // 功能支持状态
     @State private var editedSupportsTextGen: Bool
@@ -1312,6 +1330,11 @@ struct EditModelSheetView: View {
     init(model: AllModels) {
         self.model = model
         _editedAgentProfile = State(initialValue: model.agentProfile)
+        var initialDraft = model.agentProfile
+        initialDraft?.name = HanlinModelDisplayName.clean(model.displayName ?? "")
+        initialDraft?.summary = model.briefDescription ?? ""
+        initialDraft?.instructions = model.characterDesign ?? ""
+        _lastPersistedAgentProfile = State(initialValue: initialDraft)
         _editedDisplayName = State(initialValue: HanlinModelDisplayName.clean(model.displayName ?? ""))
         _editedBriefDescription = State(initialValue: model.briefDescription ?? "")
         _editedCharacterDesign = State(initialValue: model.characterDesign ?? "")
@@ -1384,7 +1407,12 @@ struct EditModelSheetView: View {
                 if let profile = editedAgentProfile {
                     Section {
                         NavigationLink {
-                            HanlinAgentConfigurationView(profile: agentProfileBinding(profile), existingModel: model)
+                            HanlinAgentConfigurationView(profile: agentProfileBinding(profile), existingModel: model,
+                                historyActions: .init(prepare: prepareAgentVersionChange,
+                                    didSave: didSaveAgentVersion, persistDraft: {
+                                        do { try persistAgentDraftChanges() }
+                                        catch { showAgentDraftError(error); throw error }
+                                    }))
                         } label: {
                             Label(HanlinAgentEditorText.string("Agent configuration"), systemImage: "slider.horizontal.3")
                         }
@@ -1409,14 +1437,62 @@ struct EditModelSheetView: View {
                         }
                     }
                 }
-                
+
+                if agentDraftRevision != nil {
+                    Section {
+                        if let draft = currentAgentDraft, let live = model.agentProfile,
+                           draft.revision != live.revision {
+                            Text(HanlinAgentEditorText.string("This draft is based on an older agent version. Your draft is preserved; discard it to load the current version."))
+                                .foregroundStyle(.secondary)
+                                .accessibilityIdentifier("hanlin-agent-edit-stale-draft")
+                        }
+                        Button(HanlinAgentEditorText.string("Discard draft"), role: .destructive) {
+                            discardAgentDraft()
+                        }
+                        .accessibilityIdentifier("hanlin-agent-edit-discard-draft")
+                    } footer: {
+                        Text(HanlinAgentEditorText.string("Changes are saved as a draft. Save the agent to apply them."))
+                    }
+                }
             }
             .accessibilityIdentifier("hanlin-agent-edit-form")
+            .task(id: promptAutofill.request?.id) {
+                guard let request = promptAutofill.request else { return }
+                await promptAutofill.run(request, current: { promptAutofillSnapshot },
+                    operation: { name in
+                        try await SystemOptimizer(context: modelContext).autoFillCharacterPrompt(inputName: name)
+                    }, apply: { editedCharacterDesign = $0 }, reportError: showAgentDraftError)
+            }
+            .task(id: currentAgentDraft) {
+                do {
+                    try await Task.sleep(for: .milliseconds(350))
+                    try persistAgentDraftChanges()
+                } catch {
+                    if !Task.isCancelled { showAgentDraftError(error) }
+                }
+            }
+            .onChange(of: scenePhase) { _, phase in
+                if phase != .active { do { try persistAgentDraftChanges() } catch { showAgentDraftError(error) } }
+            }
+            .onDisappear {
+                promptAutofill.invalidate()
+                do { try persistAgentDraftChanges() } catch { showAgentDraftError(error) }
+            }
+            .interactiveDismissDisabled(model.identity == "agent" && !agentEditorClosed
+                && lastPersistedAgentProfile != currentAgentDraft)
             .navigationTitle(model.identity == "agent" ? String(localized: "编辑智能体", bundle: HanlinLocalization.bundle) : String(localized: "编辑模型", bundle: HanlinLocalization.bundle))
             .toolbar {
                 ToolbarItem(placement: .cancellationAction) {
-                    Button(String(localized: "取消", bundle: HanlinLocalization.bundle)) { dismiss() }
-                        .accessibilityIdentifier("hanlin-agent-edit-cancel")
+                    Button(model.identity == "agent" ? HanlinAgentEditorText.string("Close")
+                           : String(localized: "取消", bundle: HanlinLocalization.bundle)) {
+                        do {
+                            try persistAgentDraftChanges()
+                            promptAutofill.invalidate()
+                            agentEditorClosed = true
+                            dismiss()
+                        } catch { showAgentDraftError(error) }
+                    }
+                    .accessibilityIdentifier("hanlin-agent-edit-cancel")
                 }
                 ToolbarItem(placement: .confirmationAction) {
                     Button(String(localized: "保存", bundle: HanlinLocalization.bundle)) {
@@ -1453,7 +1529,8 @@ struct EditModelSheetView: View {
                         }
                         if model.identity == "agent" {
                             do {
-                                guard let profile = editedAgentProfile else {
+                                try persistAgentDraftChanges()
+                                guard agentDraftLoaded, let profile = editedAgentProfile else {
                                     _ = try model.agentProfileSnapshot()
                                     throw HanlinAgentProfileError.invalid(HanlinAgentEditorText.string("Could not load agent profile."))
                                 }
@@ -1462,7 +1539,11 @@ struct EditModelSheetView: View {
                                     base: selectedBaseModel, copyBase: selectedCopyBaseModel,
                                     copyPosition: nextPosition, cacheMutation: cacheMutation,
                                     cachePolicyJSON: validatedModelCachePolicyJSON,
-                                    copyCachePolicyJSON: validatedCopyCachePolicyJSON, context: modelContext)
+                                    copyCachePolicyJSON: validatedCopyCachePolicyJSON,
+                                    draftHistoryRevision: agentDraftRevision == nil ? nil : agentDraftHistoryRevision,
+                                    draftRevision: agentDraftRevision, context: modelContext)
+                                promptAutofill.invalidate()
+                                agentEditorClosed = true
                                 dismiss()
                             } catch {
                                 saveErrorMessage = error.localizedDescription
@@ -1503,17 +1584,104 @@ struct EditModelSheetView: View {
             .sheet(isPresented: $voiceExpanded) {
                 VoiceInputView(message: $editedCharacterDesign, voiceExpanded: $voiceExpanded)
             }
-            .onAppear {
-                // 延迟初始化 selectedBaseModel
-                if model.identity == "agent", selectedBaseModel == nil {
-                    if let profile = editedAgentProfile {
-                        selectedBaseModel = baseModels.first { $0.name == profile.model.modelID && $0.company == profile.model.provider }
-                    }
-                }
-            }
+            .onAppear { loadAgentDraft() }
         }
     }
     
+    private var promptAutofillSnapshot: HanlinAgentPromptAutofill.Snapshot? {
+        guard agentDraftLoaded, !agentEditorClosed, !model.isDeleted,
+              model.modelContext === modelContext, let profile = currentAgentDraft else { return nil }
+        return .init(context: ObjectIdentifier(modelContext), row: ObjectIdentifier(model),
+                     profileID: profile.id, name: editedDisplayName,
+                     instructions: editedCharacterDesign)
+    }
+
+    private var currentAgentDraft: HanlinAgentProfile? {
+        guard model.identity == "agent", let profile = editedAgentProfile else { return nil }
+        return agentProfileBinding(profile).wrappedValue
+    }
+
+    private func loadAgentDraft() {
+        guard model.identity == "agent", !agentDraftLoaded else { return }
+        do {
+            guard !model.isDeleted, model.modelContext === modelContext,
+                  let current = try model.agentProfileSnapshot() else { throw HanlinHostError.staleContext }
+            let history = try model.agentVersionHistory()
+            promptAutofill.invalidate()
+            agentDraftHistoryRevision = history.revision
+            agentDraftRevision = history.draft?.revision
+            agentProfileBinding(current).wrappedValue = history.draft?.profile ?? current
+            lastPersistedAgentProfile = currentAgentDraft
+            agentDraftLoaded = true
+        } catch { showAgentDraftError(error) }
+    }
+
+    private func persistAgentDraftChanges() throws {
+        guard model.identity == "agent", !agentEditorClosed,
+              let profile = currentAgentDraft, profile != lastPersistedAgentProfile else { return }
+        guard agentDraftLoaded, let expectedHistoryRevision = agentDraftHistoryRevision else { throw HanlinHostError.staleContext }
+        let history = try HanlinAgentEditorPersistence.stageDraft(profile, row: model,
+            expectedHistoryRevision: expectedHistoryRevision, expectedDraftRevision: agentDraftRevision,
+            context: modelContext)
+        guard let saved = history.draft else { throw HanlinHostError.invalidRecord }
+        agentDraftHistoryRevision = history.revision
+        agentDraftRevision = saved.revision
+        // Original protected inputs may replace literals with durable references.
+        // Keep the form aligned with the exact draft that Save will consume.
+        agentProfileBinding(profile).wrappedValue = saved.profile
+        lastPersistedAgentProfile = currentAgentDraft
+    }
+
+    private func prepareAgentVersionChange(_ selection: HanlinAgentEditorHistorySelection) throws -> HanlinAgentProfileHistory {
+        guard agentDraftLoaded, !agentEditorClosed, let profile = currentAgentDraft,
+              let application = HanlinApplicationContextRegistry.context(for: modelContext.container),
+              application.modelContainer.mainContext === modelContext else { throw HanlinHostError.staleContext }
+        let history = try HanlinAgentEditorPersistence.prepareVersionChange(
+            profile: profile, lastPersistedProfile: lastPersistedAgentProfile,
+            row: model, selection: selection, editorHistoryRevision: agentDraftHistoryRevision,
+            editorDraftRevision: agentDraftRevision, context: modelContext)
+        // Staging is already durable even if the following version action fails.
+        // Preserve these new tokens and the original protected draft values.
+        agentDraftHistoryRevision = history.revision
+        agentDraftRevision = history.draft?.revision
+        if let draft = history.draft { agentProfileBinding(profile).wrappedValue = draft.profile }
+        lastPersistedAgentProfile = currentAgentDraft
+        return history
+    }
+
+    private func didSaveAgentVersion(_ current: HanlinAgentProfile, _ history: HanlinAgentProfileHistory) {
+        promptAutofill.invalidate()
+        agentDraftHistoryRevision = history.revision
+        agentDraftRevision = history.draft?.revision
+        // A retained draft keeps its original base revision after Restore. Only
+        // an editor without a draft follows the newly restored live profile.
+        agentProfileBinding(current).wrappedValue = history.draft?.profile ?? current
+        lastPersistedAgentProfile = currentAgentDraft
+    }
+
+    private func discardAgentDraft() {
+        guard let expectedHistoryRevision = agentDraftHistoryRevision,
+              let expectedDraftRevision = agentDraftRevision else { return }
+        do {
+            let history = try HanlinAgentEditorPersistence.discardDraft(row: model,
+                expectedHistoryRevision: expectedHistoryRevision, expectedDraftRevision: expectedDraftRevision,
+                context: modelContext)
+            promptAutofill.invalidate()
+            guard let current = try model.agentProfileSnapshot() else { throw HanlinHostError.staleContext }
+            agentDraftHistoryRevision = history.revision
+            agentDraftRevision = nil
+            agentProfileBinding(current).wrappedValue = current
+            selectedCopyBaseModel = nil
+            explicitCacheSelection = nil
+            lastPersistedAgentProfile = currentAgentDraft
+        } catch { showAgentDraftError(error) }
+    }
+
+    private func showAgentDraftError(_ error: Error) {
+        saveErrorMessage = error.localizedDescription
+        showSaveError = true
+    }
+
     private var isEditableCacheAgent: Bool {
         model.identity?.lowercased() == "agent"
     }
@@ -1652,24 +1820,11 @@ struct EditModelSheetView: View {
         HStack(spacing: 8) {
             Button(action: {
                 isFeedBack.toggle()
-                Task {
-                    if autoFilled {
-                        editedCharacterDesign = original
-                        autoFilled = false
-                    } else {
-                        autoFilling = true
-                        original = editedCharacterDesign
-                        do {
-                            let optimizer = SystemOptimizer(context: modelContext)
-                            let prompt = try await optimizer.autoFillCharacterPrompt(inputName: editedDisplayName)
-                            editedCharacterDesign = prompt
-                            autoFilled = true
-                        } catch {
-                            saveErrorMessage = error.localizedDescription
-                            showSaveError = true
-                        }
-                        autoFilling = false
-                    }
+                guard let snapshot = promptAutofillSnapshot else { return }
+                if let original = promptAutofill.takeUndo(for: snapshot) {
+                    editedCharacterDesign = original
+                } else {
+                    promptAutofill.begin(snapshot)
                 }
             }) {
                 if autoFilling {

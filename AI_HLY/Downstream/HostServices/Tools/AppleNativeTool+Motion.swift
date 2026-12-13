@@ -8,7 +8,11 @@ extension AppleNativeTool {
 
     static func motionResultIsIncomplete(_ json: String) -> Bool {
         guard let result = try? decodeMotionResult(json) else { return true }
-        return ["partial", "cancelled", "interrupted"].contains(result.completionStatus)
+        return motionCompletionIsIncomplete(result.completionStatus)
+    }
+
+    private static func motionCompletionIsIncomplete(_ status: String) -> Bool {
+        ["partial", "cancelled", "interrupted"].contains(status)
     }
 
     private static func decodeMotionResult(_ json: String) throws -> HanlinMotionResult {
@@ -21,6 +25,7 @@ extension AppleNativeTool {
     /// are owned by the presentation lane; no renderer or navigation is added.
     static func motionResultBlocks(json: String) throws -> [NativeUIBlock] {
         let result = try decodeMotionResult(json)
+        let isIncomplete = motionCompletionIsIncomplete(result.completionStatus)
         var fields: [NativeUIKeyValue] = [
             .init(key: RuntimeL10n.string("Status"), value: result.completionStatus)
         ]
@@ -63,9 +68,9 @@ extension AppleNativeTool {
         let body: String
         if let failure = result.failure { body = failure.description }
         else if result.completionStatus == "noData" { body = RuntimeL10n.string("No motion measurements were received.") }
-        else if motionResultIsIncomplete(json) { body = RuntimeL10n.string("Motion capture ended before completion. Actual observations are retained.") }
+        else if isIncomplete { body = RuntimeL10n.string("Motion capture ended before completion. Actual observations are retained.") }
         else { body = RuntimeL10n.string("Native motion response received.") }
-        return [.init(type: motionResultIsIncomplete(json) ? .error : .keyValueList,
+        return [.init(type: isIncomplete ? .error : .keyValueList,
             title: RuntimeL10n.string("Motion and fitness"), body: body, systemImage: "sensor.fill", keyValues: fields,
             actions: [.init(type: .copyText, title: RuntimeL10n.string("Copy response"),
                 systemImage: "doc.on.doc", text: json)], allowsExpansion: true)]

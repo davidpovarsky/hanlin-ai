@@ -5,6 +5,115 @@ import Vision
 
 @MainActor
 final class AgentRuntimeConversationUITests: XCTestCase {
+    func testLivePlainReplyAndConversationContinuation() throws {
+        try XCTSkipUnless(ProcessInfo.processInfo.environment["HANLIN_LIVE_PROVIDER_CASE"] == "1",
+                          "Needs the isolated live account")
+        continueAfterFailure = false
+        executionTimeAllowance = 360
+        let app = XCUIApplication()
+        defer { app.terminate() }
+        app.launchArguments = ["-AppleLanguages", "(en)", "-AppleLocale", "en_US"]
+        app.launchEnvironment["HANLIN_UNIT_TEST_HOST"] = "0"
+        let local = ProcessInfo.processInfo.environment["HANLIN_LIVE_LOCAL_CASE"] == "1"
+        app.launchEnvironment[local ? "HANLIN_LIVE_LOCAL_ACCEPTANCE" : "HANLIN_LIVE_GEMINI_ACCEPTANCE"] = "1"
+        app.launchEnvironment["HANLIN_PHASE2_STORE_ID"] = UUID().uuidString
+        app.launch()
+        openChat(in: app)
+        let nonce = String(UUID().uuidString.prefix(8))
+        // Neither expected string occurs in the submitted text. A user bubble
+        // or a stale response cannot satisfy the assertion.
+        for (prompt, expected) in [
+            ("Remember \(nonce). Without tools, reply only with that code followed immediately by 73.", nonce + "73"),
+            ("Without tools, repeat the original code from my first message followed immediately by 94 instead.", nonce + "94")
+        ] {
+            sendPrompt(prompt, in: app)
+            let reply = app.descendants(matching: .any).matching(
+                NSPredicate(format: "label CONTAINS %@", expected)).firstMatch
+            XCTAssertTrue(reply.waitForExistence(timeout: 120))
+            XCTAssertTrue(app.buttons["hanlin-chat-stop"].firstMatch.waitForNonExistence(timeout: 30))
+            XCTAssertEqual(app.staticTexts["hanlin-phase2-request-count"].firstMatch.label, "0")
+            attachScreenshot("live-reply-" + expected, in: app)
+        }
+    }
+
+    func testLiveSwitchProviderKeepsConversation() throws {
+        try XCTSkipUnless(ProcessInfo.processInfo.environment["HANLIN_LIVE_SWITCH_CASE"] == "1",
+                          "Requires isolated Gemini and loopback inference")
+        continueAfterFailure = false
+        let app = XCUIApplication()
+        defer { app.terminate() }
+        app.launchArguments = ["-AppleLanguages", "(en)", "-AppleLocale", "en_US"]
+        app.launchEnvironment["HANLIN_UNIT_TEST_HOST"] = "0"
+        app.launchEnvironment["HANLIN_LIVE_GEMINI_ACCEPTANCE"] = "1"
+        app.launchEnvironment["HANLIN_LIVE_SWITCH_ACCEPTANCE"] = "1"
+        let store = UUID().uuidString
+        print("HANLIN_SWITCH_STORE=" + store)
+        app.launchEnvironment["HANLIN_PHASE2_STORE_ID"] = store
+        app.launch()
+        openChat(in: app)
+        let picker = app.buttons["hanlin-composer-model-picker"].firstMatch
+        let identity = app.staticTexts["hanlin-phase2-chat-id"].firstMatch
+        XCTAssertTrue(identity.waitForExistence(timeout: 15))
+        let conversation = identity.label
+        XCTAssertNotNil(UUID(uuidString: conversation))
+        XCTAssertTrue(picker.label.contains("Gemini"))
+        let nonce = String(UUID().uuidString.prefix(8))
+        func verify(_ prompt: String, _ suffix: String) {
+            sendPrompt(prompt, in: app)
+            let reply = app.descendants(matching: .any).matching(
+                NSPredicate(format: "label CONTAINS %@", nonce + suffix)).firstMatch
+            XCTAssertTrue(reply.waitForExistence(timeout: 180))
+            XCTAssertTrue(app.buttons["hanlin-chat-stop"].firstMatch.waitForNonExistence(timeout: 30))
+            XCTAssertEqual(identity.label, conversation)
+            XCTAssertEqual(app.staticTexts["hanlin-phase2-request-count"].firstMatch.label, "0")
+            attachScreenshot("live-switch-" + suffix, in: app)
+        }
+        verify("Remember \(nonce). Without tools reply only with that code followed immediately by 73.", "73")
+        tapElement(picker)
+        let all = app.buttons["hanlin-model-picker-all-models-button"].firstMatch
+        if all.waitForExistence(timeout: 3) { tapElement(all) }
+        let option = app.buttons.matching(NSPredicate(
+            format: "identifier BEGINSWITH %@ AND label CONTAINS %@", "hanlin-model-picker-option-", "Qwen3"
+        )).firstMatch
+        XCTAssertTrue(option.waitForExistence(timeout: 10))
+        tapElement(option)
+        XCTAssertTrue(option.waitForNonExistence(timeout: 10))
+        XCTAssertTrue(picker.label.contains("Qwen3"))
+        verify("Without tools repeat the original code from my first message followed immediately by 94 instead.", "94")
+    }
+
+    // Pair this UI result with the persisted run for the printed isolated store.
+    // A correct number alone does not establish skill or tool execution.
+    func testLiveSkillCalculationReply() throws {
+        try XCTSkipUnless(ProcessInfo.processInfo.environment["HANLIN_LIVE_PROVIDER_CASE"] == "1",
+                          "Needs an isolated live account")
+        continueAfterFailure = false
+        let app = XCUIApplication()
+        defer { app.terminate() }
+        let store = UUID().uuidString
+        print("HANLIN_LIVE_CALC_STORE=" + store)
+        app.launchArguments = ["-AppleLanguages", "(en)", "-AppleLocale", "en_US"]
+        app.launchEnvironment["HANLIN_UNIT_TEST_HOST"] = "0"
+        app.launchEnvironment["HANLIN_COMPOSER_EDIT_DIAGNOSTICS"] = "1"
+        app.launchEnvironment["HANLIN_COMPACT_KEYBOARD_WITNESS"] = "1"
+        let local = ProcessInfo.processInfo.environment["HANLIN_LIVE_LOCAL_CASE"] == "1"
+        app.launchEnvironment[local ? "HANLIN_LIVE_LOCAL_ACCEPTANCE" : "HANLIN_LIVE_GEMINI_ACCEPTANCE"] = "1"
+        app.launchEnvironment["HANLIN_PHASE2_STORE_ID"] = store
+        app.launch()
+        openChat(in: app)
+        let n = Int.random(in: 101...499)
+        sendPrompt("Use load_skill with skill_id code, then call quick_calculate with expression "
+            + String(n) + "*673. Use tool_search if necessary. Do not run scripts. "
+            + "After receiving the tool result reply with CALC followed immediately by the digits without separators.", in: app)
+        let expected = "CALC" + String(n * 673)
+        let reply = app.descendants(matching: .any).matching(
+            NSPredicate(format: "label CONTAINS %@", expected)).firstMatch
+        XCTAssertTrue(reply.waitForExistence(timeout: 180))
+        XCTAssertTrue(app.buttons["hanlin-chat-stop"].firstMatch.waitForNonExistence(timeout: 30))
+        XCTAssertEqual(app.staticTexts["hanlin-phase2-request-count"].firstMatch.label, "0")
+        attachScreenshot("live-skill-calculation", in: app)
+    }
+
     func testLiveGeminiPythonConsentAndColdReopen() throws {
         try XCTSkipUnless(ProcessInfo.processInfo.environment["HANLIN_LIVE_PROVIDER_CASE"] == "1",
             "Live provider acceptance requires its explicitly staged, owner-authorized account; ordinary fixture suites do not provide credentials")
@@ -30,7 +139,11 @@ final class AgentRuntimeConversationUITests: XCTestCase {
         print("HANLIN_LIVE_PROVIDER_CHALLENGE=" + nonce)
         XCTAssertEqual(app.staticTexts["hanlin-phase2-request-count"].label, "0")
         let source = "import sys\nprint('LIVE_HANLIN_" + nonce + ":' + sys.version.split()[0] + ':' + str(129 * 673))"
-        let arguments: [String: Any] = ["source": source, "arguments": [String](), "timeout_seconds": 15]
+        // The published tool schema also requires this display-only field.
+        // Pin it along with the executable inputs before granting consent.
+        let summary = "Run the requested local calculation."
+        let arguments: [String: Any] = ["source": source, "arguments": [String](), "timeout_seconds": 15,
+                                       "progress_summary": summary]
         let encoded = String(decoding: try JSONSerialization.data(withJSONObject: arguments, options: [.sortedKeys]), as: UTF8.self)
         sendPrompt("Call execute_local_python_code exactly once with exactly this JSON: " + encoded
             + ". You may use tool_search only if discovery is necessary. Wait for the actual result and then reply only with its stdout. Do not compute or invent a result.", in: app)
@@ -43,9 +156,12 @@ final class AgentRuntimeConversationUITests: XCTestCase {
         // Approve only the bounded, known harmless script, even though the tool
         // arguments arrived from a live model. Extra code cannot get consent.
         XCTAssertEqual(submitted["source"] as? String, source)
-        XCTAssertTrue(Set(submitted.keys).isSubset(of: ["source", "arguments", "timeout_seconds"]))
-        XCTAssertTrue((submitted["arguments"] as? [String] ?? []).isEmpty)
-        if let limit = submitted["timeout_seconds"] as? Int { XCTAssertTrue((1...30).contains(limit)) }
+        XCTAssertEqual(submitted["progress_summary"] as? String, summary)
+        let unexpected = Set(submitted.keys).subtracting(arguments.keys)
+        XCTAssertTrue(unexpected.isEmpty, "Unexpected tool fields: "+unexpected.sorted().joined(separator: ", "))
+        XCTAssertEqual(submitted["arguments"] as? [String], [])
+        XCTAssertEqual(submitted["timeout_seconds"] as? Int, 15)
+
         tapElement(app.buttons["hanlin-tool-consent-allow-once"].firstMatch)
         let expected = "LIVE_HANLIN_" + nonce + ":3.14.6:86817"
         let answer = app.descendants(matching: .any).matching(NSPredicate(
@@ -579,11 +695,8 @@ final class AgentRuntimeConversationUITests: XCTestCase {
     }
 
     func testRealChatUISendsPromptShowsToolActivityAndFinalAnswer() throws {
-        let app = XCUIApplication()
-        app.launchArguments += ["-AppleLanguages", "(en)", "-AppleLocale", "en_US"]
-        app.launchEnvironment["HANLIN_UNIT_TEST_HOST"] = "0"
-        app.launchEnvironment["HANLIN_AGENT_RUNTIME_UI_ACCEPTANCE"] = "1"
-        app.launch()
+        continueAfterFailure = false
+        let app = launchAcceptanceApp(isolatedStore: true)
 
         // Runtime status is observational; engine activation must not require a toggle.
         openRuntimeCenter(in: app)
@@ -602,9 +715,13 @@ final class AgentRuntimeConversationUITests: XCTestCase {
 
         // 2. Switch to Chat and prompt the Agent to execute Python
         openChat(in: app)
+        // The original Host remembers grants across chats. Revoke prior fixture grants
+        // through Settings and require a fresh, scoped review for this journey.
+        revokeRememberedToolPermissions(in: app)
 
         sendPrompt("Run the local Python acceptance tool and report the result.", in: app)
-        approveOriginalToolRequest(["source": "print('ui-' + 'tool-ok')"], in: app)
+        approveOriginalToolRequest(["source": "print('ui-' + 'tool-ok')",
+            "progress_summary": "Run the corrected local Python request."], in: app, remembersDecision: true)
 
         let finalAnswer = app.descendants(matching: .any).matching(
             NSPredicate(format: "label CONTAINS 'AGENT_UI_ACCEPTANCE_COMPLETE'")
@@ -638,11 +755,8 @@ final class AgentRuntimeConversationUITests: XCTestCase {
     }
 
     func testProductionCodeSkillLocalPythonNeedsNoUserNudge() throws {
-        let app = XCUIApplication()
-        app.launchArguments += ["-AppleLanguages", "(en)", "-AppleLocale", "en_US"]
-        app.launchEnvironment["HANLIN_UNIT_TEST_HOST"] = "0"
-        app.launchEnvironment["HANLIN_AGENT_RUNTIME_UI_ACCEPTANCE"] = "1"
-        app.launch()
+        continueAfterFailure = false
+        let app = launchAcceptanceApp(isolatedStore: true)
 
         // Runtime status is observational; engine activation must not require a toggle.
         openRuntimeCenter(in: app)
@@ -661,8 +775,12 @@ final class AgentRuntimeConversationUITests: XCTestCase {
 
         // 2. Open Chat and send prompt (single user turn, no second nudge required)
         openChat(in: app)
+        // The original Host remembers grants across chats. Revoke prior fixture grants
+        // through Settings and require a fresh, scoped review for this journey.
+        revokeRememberedToolPermissions(in: app)
         sendPrompt("Use Python to calculate 6*7 and tell me the result.", in: app)
-        approveOriginalToolRequest(["source": "print('HANLIN_LOCAL_PYTHON_RESULT:' + str(6 * 7))"], in: app)
+        approveOriginalToolRequest(["source": "print('HANLIN_LOCAL_PYTHON_RESULT:' + str(6 * 7))",
+            "progress_summary": "Calculate the requested result using local Python."], in: app, remembersDecision: true)
 
         // 3. Final answer renders in the same user turn without extra user nudge
         let finalAnswer = app.descendants(matching: .any).matching(
@@ -682,71 +800,110 @@ final class AgentRuntimeConversationUITests: XCTestCase {
     }
 
     func testStopThenNewMessageHasNoGhostOldRun() throws {
-        let app = XCUIApplication()
-        app.launchArguments += ["-AppleLanguages", "(en)", "-AppleLocale", "en_US"]
-        app.launchEnvironment["HANLIN_UNIT_TEST_HOST"] = "0"
-        app.launchEnvironment["HANLIN_AGENT_RUNTIME_UI_ACCEPTANCE"] = "1"
-        app.launch()
+        try verifyStopThenNewMessage(hebrew: false)
+    }
 
+    func testHebrewStopThenNewMessageHasNoGhostOldRun() throws {
+        try verifyStopThenNewMessage(hebrew: true)
+    }
+
+    private func verifyStopThenNewMessage(hebrew: Bool) throws {
+        continueAfterFailure = false
+        executionTimeAllowance = 180
+        let checkpointNonce = UUID().uuidString
+        let checkpointName = "com.itorah.hanlin.ui-acceptance.activity." + checkpointNonce
+        var checkpointToken: Int32 = 0
+        let registration = notify_register_check(checkpointName, &checkpointToken)
+        XCTAssertEqual(registration, UInt32(NOTIFY_STATUS_OK))
+        guard registration == UInt32(NOTIFY_STATUS_OK) else { return }
+        defer { notify_cancel(checkpointToken) }
+        XCTAssertEqual(notify_set_state(checkpointToken, 0), UInt32(NOTIFY_STATUS_OK))
+        let app = launchAcceptanceApp(language: hebrew ? "he" : "en",
+                                      locale: hebrew ? "he_IL" : "en_US",
+                                      isolatedStore: true, activityCheckpoint: checkpointNonce)
+        defer { app.terminate() }
+        let prefix = hebrew ? "stop-then-new-message-he" : "stop-then-new-message-en"
         openChat(in: app)
-        let input = chatInputElement(in: app)
-        XCTAssertTrue(input.waitForExistence(timeout: 20), "The real chat input did not appear.")
-        tapElement(input)
-        input.typeText("START_DELAYED_RUN_A")
+        sendPrompt("PROMPT_ACTIVITY_LIFECYCLE", in: app)
 
-        let send = app.buttons["hanlin-chat-send"].firstMatch
-        XCTAssertTrue(send.waitForExistence(timeout: 10))
-        tapElement(send)
+        // Pure reasoning is shown directly in the original root disclosure;
+        // nested reasoning-details controls belong to mixed tool activity.
+        let first = app.descendants(matching: .any).matching(NSPredicate(
+            format: "identifier == %@ AND label CONTAINS %@",
+            "hanlin-reasoning-expanded-text", "ACTIVITY_FIRST_CHECKPOINT")).firstMatch
+        XCTAssertTrue(first.waitForExistence(timeout: 20),
+                      "The actual streamed reasoning must arrive before this test can cancel its request")
+        let activity = app.buttons["hanlin-reasoning-toggle"].firstMatch
+        XCTAssertTrue(activity.waitForExistence(timeout: 5) && activity.isHittable)
+        tapElement(activity)
+        XCTAssertTrue(first.waitForNonExistence(timeout: 5))
 
-        // 1. Assert stop button appears while Run A is delayed and tap Stop
-        let stopButton = app.buttons["hanlin-chat-stop"].firstMatch
-        XCTAssertTrue(stopButton.waitForExistence(timeout: 10), "Stop button did not appear during delayed run A")
-        tapElement(stopButton)
-
-        // 2. Input becomes available again for Run B
-        XCTAssertTrue(input.waitForExistence(timeout: 10), "Input field did not become ready after stopping run A")
-        tapElement(input)
-        input.typeText("START_RUN_B")
-        XCTAssertTrue(send.waitForExistence(timeout: 5))
-        tapElement(send)
-
-        // 3. Run B finishes cleanly
+        var phase: UInt64 = 0
+        XCTAssertEqual(notify_get_state(checkpointToken, &phase), UInt32(NOTIFY_STATUS_OK))
+        XCTAssertEqual(phase, 0)
+        XCTAssertEqual(notify_set_state(checkpointToken, 1), UInt32(NOTIFY_STATUS_OK))
         let assistantBubbles = app.otherElements.matching(identifier: "hanlin-assistant-bubble")
-        // Native Markdown exposes a UITextView with value plus a nested text
-        // accessibility element. Match the owning value, not sidebar labels
-        // or StaticText-only descendants, and count that answer exactly once.
-        let runBAnswer = assistantBubbles.descendants(matching: .textView).matching(
-            NSPredicate(format: "value == %@", "RUN_B_COMPLETE")
-        ).firstMatch
-        let runBCompleted = runBAnswer.waitForExistence(timeout: 30)
-        if !runBCompleted {
-            let state = XCTAttachment(string: app.debugDescription)
-            state.name = "Stop then new run UI state"
-            state.lifetime = .keepAlways
-            add(state)
-        }
-        XCTAssertTrue(runBCompleted, "Run B did not complete with RUN_B_COMPLETE")
+        let interim = assistantBubbles.descendants(matching: .textView).matching(
+            NSPredicate(format: "value CONTAINS %@", "ACTIVITY_INTERIM_CHECKPOINT"))
+        XCTAssertTrue(interim.firstMatch.waitForExistence(timeout: 20))
+        let stop = app.buttons["hanlin-chat-stop"].firstMatch
+        XCTAssertTrue(stop.waitForExistence(timeout: 10) && stop.isHittable)
+        attachScreenshot(prefix + "-before-stop", in: app)
 
-        // 4. Wait beyond deterministic Run A delay interval (~1.5s)
-        Thread.sleep(forTimeInterval: 2.0)
+        // Phase 2 remains unacknowledged, so normal completion cannot imitate Stop.
+        // Reject a cancellation that occurred before the intended user action.
+        XCTAssertEqual(notify_get_state(checkpointToken, &phase), UInt32(NOTIFY_STATUS_OK))
+        XCTAssertEqual(phase, 1, "The original stream must still be waiting immediately before Stop")
+        print("HANLIN_ACTUAL_STOP_TAP uptime=\(ProcessInfo.processInfo.systemUptime)")
+        tapElement(stop)
 
-        // 5. Assert RUN_A_LATE_GHOST does not exist, RUN_B_COMPLETE exists exactly once in chat bubbles, no stale Stop, no stuck Thinking
-        let runAGhost = app.descendants(matching: .any).matching(
-            NSPredicate(format: "label CONTAINS 'RUN_A_LATE_GHOST'")
-        ).firstMatch
-        XCTAssertFalse(runAGhost.exists, "Run A late ghost answer RUN_A_LATE_GHOST must not appear after being cancelled")
+        let observedToken = checkpointToken
+        let cancellation = XCTNSPredicateExpectation(predicate: NSPredicate { _, _ in
+            var observed: UInt64 = 0
+            return notify_get_state(observedToken, &observed) == UInt32(NOTIFY_STATUS_OK)
+                && observed == UInt64.max
+        }, object: nil)
+        XCTAssertEqual(XCTWaiter.wait(for: [cancellation], timeout: 15), .completed,
+                       "The original stopped URLProtocol stream task must observe cancellation")
+        XCTAssertEqual(notify_get_state(checkpointToken, &phase), UInt32(NOTIFY_STATUS_OK))
+        XCTAssertEqual(phase, UInt64.max)
+        XCTAssertTrue(stop.waitForNonExistence(timeout: 10))
+        XCTAssertEqual(interim.count, 1, "Stopping must retain the one partial assistant response")
+        let receipt = XCTAttachment(string:
+            "channel=\(checkpointName)\nphase-before-stop=1\nobserved-after-stop=\(phase)\n"
+            + "meaning=original stopLoading marked stopped and its stream task caught CancellationError")
+        receipt.name = prefix + "-observed-cancellation"
+        receipt.lifetime = .keepAlways
+        add(receipt)
+        attachScreenshot(prefix + "-stopped-partial-response", in: app)
 
-        let runBMatches = assistantBubbles.descendants(matching: .textView).matching(
-            NSPredicate(format: "value == %@", "RUN_B_COMPLETE")
-        )
-        XCTAssertEqual(runBMatches.count, 1, "RUN_B_COMPLETE must exist exactly once")
-
-        XCTAssertFalse(stopButton.exists, "Stop button should not remain active after run completion")
-
+        sendPrompt("START_RUN_B", in: app)
+        let runB = assistantBubbles.descendants(matching: .textView).matching(
+            NSPredicate(format: "value == %@", "RUN_B_COMPLETE"))
+        XCTAssertTrue(runB.firstMatch.waitForExistence(timeout: 30))
+        XCTAssertTrue(stop.waitForNonExistence(timeout: 10))
+        XCTAssertEqual(runB.count, 1, "The next response must occur exactly once")
+        XCTAssertEqual(interim.count, 1, "The new request must not replace the cancelled partial response")
+        let finalFromCancelledRun = assistantBubbles.descendants(matching: .textView).matching(
+            NSPredicate(format: "value CONTAINS %@", "ACTIVITY_FINAL_COMPLETE"))
+        XCTAssertFalse(finalFromCancelledRun.firstMatch.exists,
+                       "The cancelled request must not complete in the subsequent conversation turn")
+        let prompts = app.descendants(matching: .any).matching(identifier: "hanlin-user-bubble")
+        XCTAssertEqual(prompts.count, 2, "Stop and the next send must not duplicate either user turn")
         let stuckProcessing = assistantBubbles.descendants(matching: .staticText).matching(
-            NSPredicate(format: "label == 'Thinking' OR label == 'Thinking…' OR label == 'Processing'")
+            NSPredicate(format: "label IN %@", [
+                "Thinking", "Thinking…", "Processing", "Working", "חושב", "חושב…", "עובד על הבקשה"
+            ] as NSArray)
         ).firstMatch
-        XCTAssertFalse(stuckProcessing.exists, "Chat should not be stuck in Thinking or Processing state")
+        XCTAssertTrue(stuckProcessing.waitForNonExistence(timeout: 5),
+                      "Neither completed turn may remain in Thinking or Processing")
+        let activeActivityRoot = app.descendants(matching: .any).matching(NSPredicate(
+            format: "identifier == %@ AND (label BEGINSWITH %@ OR label BEGINSWITH %@ OR label BEGINSWITH %@ OR label BEGINSWITH %@ OR label BEGINSWITH %@)",
+            "hanlin-reasoning-toggle", "Thinking", "חושב", "Processing", "Working", "עובד על הבקשה"
+        )).firstMatch
+        XCTAssertTrue(activeActivityRoot.waitForNonExistence(timeout: 5),
+                      "The cancelled stream must also leave the original activity header idle")
+        attachScreenshot(prefix + "-next-response-with-retained-partial", in: app)
     }
 
     // MARK: - P0 Source-First Classic Restoration & Full Agent Acceptance (UI-01 .. UI-08)
@@ -1006,6 +1163,14 @@ final class AgentRuntimeConversationUITests: XCTestCase {
             NSPredicate(format: "label CONTAINS 'UI03_SEARCH_COMPLETE'")
         ).firstMatch
         XCTAssertTrue(finalAnswer.waitForExistence(timeout: 45), "UI03 search final answer did not render")
+        // The marker can arrive while the Host is still streaming. Unpunctuated
+        // quotations are projected only after the original answer is complete.
+        let stop = app.buttons["hanlin-chat-stop"].firstMatch
+        if stop.exists { attachScreenshot(screenshotPrefix + "_BeforeCompletion", in: app) }
+        XCTAssertTrue(stop.waitForNonExistence(timeout: 45),
+                      "The original response must finish before checking its final citations")
+        XCTAssertTrue(finalAnswer.exists, "Finalization must preserve the original answer")
+        attachScreenshot(screenshotPrefix + "_AfterCompletion", in: app)
 
         let searchBubbles = app.descendants(matching: .any).matching(identifier: "hanlin-search-bubble")
         XCTAssertTrue(searchBubbles.firstMatch.waitForExistence(timeout: 10), "Classic role==search bubble did not render")
@@ -1493,8 +1658,21 @@ final class AgentRuntimeConversationUITests: XCTestCase {
         let summary = app.descendants(matching: .any).matching(NSPredicate(
             format: "identifier == %@ AND label CONTAINS %@", "hanlin-reasoning-expanded-text",
             "ACTIVITY_FIRST_CHECKPOINT")).firstMatch
-        XCTAssertTrue(summary.waitForExistence(timeout: 15), "Actual activity must expand without a tap")
-        XCTAssertGreaterThan(summary.label.count, 140, "Long displayable output stays visible")
+        let detailsPrefix = "hanlin-reasoning-details-"
+        let reasoningDetails = app.buttons.matching(NSPredicate(
+            format: "identifier BEGINSWITH %@", detailsPrefix))
+        let firstDetails = reasoningDetails.firstMatch
+        XCTAssertTrue(firstDetails.waitForExistence(timeout: 15) && firstDetails.isHittable,
+                      "Actual activity must expand without a tap and expose its compact reasoning disclosure")
+        XCTAssertEqual(reasoningDetails.count, 1)
+        let firstDetailsID = firstDetails.identifier
+        XCTAssertEqual(firstDetails.value as? String, "Collapsed")
+        XCTAssertFalse(summary.exists, "Long public reasoning stays behind its native details disclosure")
+        tapElement(firstDetails)
+        XCTAssertEqual(firstDetails.value as? String, "Expanded")
+        XCTAssertTrue(summary.waitForExistence(timeout: 5),
+                      "The original full permitted reasoning remains available after expansion")
+        XCTAssertGreaterThan(summary.label.count, 140, "Long displayable output is preserved")
         let toggle = app.descendants(matching: .any)["hanlin-reasoning-toggle"].firstMatch
         XCTAssertTrue(toggle.waitForExistence(timeout: 5))
         XCTAssertTrue(toggle.label.contains("Thinking"), "Expanded work keeps Thinking at the root")
@@ -1524,8 +1702,15 @@ final class AgentRuntimeConversationUITests: XCTestCase {
         let second = app.descendants(matching: .any).matching(NSPredicate(
             format: "identifier == %@ AND label CONTAINS %@", "hanlin-reasoning-expanded-text",
             "ACTIVITY_SECOND_CHECKPOINT")).firstMatch
+        let secondDetails = app.buttons.matching(NSPredicate(
+            format: "identifier BEGINSWITH %@ AND identifier != %@", detailsPrefix, firstDetailsID)).firstMatch
+        XCTAssertTrue(secondDetails.waitForExistence(timeout: 5) && secondDetails.isHittable)
+        let secondDetailsID = secondDetails.identifier
+        XCTAssertEqual(secondDetails.value as? String, "Collapsed")
+        XCTAssertFalse(second.exists, "The new long reasoning also starts compact")
+        tapElement(secondDetails)
         XCTAssertTrue(second.waitForExistence(timeout: 5))
-        XCTAssertTrue(toggle.label.contains("Thinking"), "New reasoning still uses the one root indicator")
+        XCTAssertTrue(toggle.label.contains("Thinking"), "Raw reasoning does not replace an explicitly attributed semantic title")
         XCTAssertFalse(app.descendants(matching: .any)["hanlin-reasoning-live-status"].exists)
         XCTAssertTrue(summary.exists, "The first completed summary is retained beside later work")
         acknowledgeCheckpoint(3)
@@ -1547,8 +1732,20 @@ final class AgentRuntimeConversationUITests: XCTestCase {
         app.launch()
         openChat(in: app)
         XCTAssertTrue(final.waitForExistence(timeout: 20))
-        if !summary.waitForExistence(timeout: 2) { tapElement(toggle) }
-        XCTAssertTrue(summary.waitForExistence(timeout: 5), "The saved summary survives a cold conversation reopen")
+        XCTAssertTrue(toggle.waitForExistence(timeout: 5))
+        XCTAssertTrue(["Expanded", "Collapsed"].contains(toggle.value as? String ?? ""),
+                      "The restored root exposes its actual native disclosure state")
+        if toggle.value as? String == "Collapsed" { tapElement(toggle) }
+        XCTAssertEqual(toggle.value as? String, "Expanded")
+        for (identifier, text) in [(firstDetailsID, summary), (secondDetailsID, second)] {
+            let details = app.buttons[identifier].firstMatch
+            XCTAssertTrue(details.waitForExistence(timeout: 5) && details.isHittable)
+            XCTAssertTrue(["Expanded", "Collapsed"].contains(details.value as? String ?? ""))
+            if details.value as? String == "Collapsed" { tapElement(details) }
+            XCTAssertTrue(text.waitForExistence(timeout: 5),
+                          "Every original permitted reasoning segment survives a cold conversation reopen")
+        }
+        XCTAssertGreaterThan(summary.label.count, 140)
         XCTAssertTrue(second.exists)
         XCTAssertEqual(app.staticTexts["hanlin-phase2-request-count"].label, "0",
             "Opening history does not replay a provider request")
@@ -1587,8 +1784,12 @@ final class AgentRuntimeConversationUITests: XCTestCase {
     }
 
     func testUI05RichCodeBlockHTMLCardAndAttachments() throws {
-        let app = launchAcceptanceApp()
+        continueAfterFailure = false
+        let app = launchAcceptanceApp(isolatedStore: true)
         openChat(in: app)
+        // The original Host remembers grants across chats. Revoke prior fixture grants
+        // through Settings and require a fresh, scoped review for this journey.
+        revokeRememberedToolPermissions(in: app)
 
         // Attach sample image and sample document via composer general `+` menu
         let generalMenu = app.descendants(matching: .any)["hanlin-composer-general-menu"].firstMatch
@@ -1611,8 +1812,10 @@ final class AgentRuntimeConversationUITests: XCTestCase {
         XCTAssertTrue(app.descendants(matching: .any)["hanlin-composer-document-attachment"].firstMatch.waitForExistence(timeout: 5))
 
         sendPrompt("PROMPT_UI05_RICH_CONTENT", in: app)
-        approveOriginalToolRequest(["source": "print('Code output: ' + str(6 * 7))"], in: app)
-        approveOriginalToolRequest(["code": "<h1>UI05 Interactive Card</h1><p>Rendered HTML surface</p>"], in: app)
+        approveOriginalToolRequest(["source": "print('Code output: ' + str(6 * 7))",
+            "progress_summary": "Run local Python and present its code result.", "result_presentation": "card"], in: app, remembersDecision: true)
+        approveOriginalToolRequest(["code": "<h1>UI05 Interactive Card</h1><p>Rendered HTML surface</p>",
+            "progress_summary": "Render the requested interactive HTML card.", "result_presentation": "card"], in: app, remembersDecision: true)
 
         let finalAnswer = app.descendants(matching: .any).matching(
             NSPredicate(format: "label CONTAINS 'UI05_RICH_COMPLETE'")
@@ -1620,6 +1823,107 @@ final class AgentRuntimeConversationUITests: XCTestCase {
         XCTAssertTrue(finalAnswer.waitForExistence(timeout: 45), "UI05 rich content final answer did not render")
 
         XCTAssertTrue(app.descendants(matching: .any)["hanlin-user-image-attachment"].firstMatch.exists, "User image attachment was not rendered in bubble")
+
+        // Exercise the same sent image and original host-owned clipboard callback.
+        // These are native view-lifetime observations; the existing shared-state
+        // tests own precise deadline arithmetic. Do not sleep across a UI timer.
+        let userImage = app.descendants(matching: .any)["hanlin-user-image-attachment"].firstMatch
+        let transcript = app.descendants(matching: .any)["hanlin-chat-transcript"].firstMatch
+        let imageCopy = app.buttons["hanlin-image-copy"].firstMatch
+        var imageCopyTimeline: [String] = []
+        func recordImageCopy(_ event: String, value: String? = nil) {
+            let row = "HANLIN_UI05_IMAGE_COPY event=\(event) uptime=\(ProcessInfo.processInfo.systemUptime) value=\(String(reflecting: value))"
+            imageCopyTimeline.append(row)
+            print(row)
+        }
+        defer {
+            let timing = XCTAttachment(string: imageCopyTimeline.joined(separator: "\n"))
+            timing.name = "UI-05_ImageCopyActualTransitions"
+            timing.lifetime = .keepAlways
+            add(timing)
+        }
+        func openSentImage(_ stage: String) {
+            XCTAssertTrue(transcript.waitForExistence(timeout: 10))
+            let imageButton = userImage.buttons.firstMatch
+            let imageTarget = imageButton.exists ? imageButton : userImage
+            for _ in 0..<4 where !imageTarget.isHittable {
+                if imageTarget.frame.maxY <= transcript.frame.minY { transcript.swipeDown() }
+                else { transcript.swipeUp() }
+            }
+            XCTAssertTrue(imageTarget.isHittable, "The original sent image must be reachable at \(stage)")
+            recordImageCopy(stage + "-open-start")
+            tapElement(imageTarget)
+            XCTAssertTrue(imageCopy.waitForExistence(timeout: 10), "The actual image viewer must expose its copy action")
+            let initialValue = imageCopy.value as? String ?? ""
+            recordImageCopy(stage + "-first-visible", value: initialValue)
+            XCTAssertEqual(imageCopy.label, "Copy", "The original English launch must use the localized copy label")
+            XCTAssertEqual(initialValue, "", "The image viewer must open neutral without waiting for an earlier feedback timer")
+            XCTAssertTrue(imageCopy.isHittable && imageCopy.isEnabled)
+        }
+        func waitForImageCopyValue(_ expected: String, stage: String) {
+            var observedValue: String?
+            let state = XCTNSPredicateExpectation(predicate: NSPredicate { _, _ in
+                guard imageCopy.exists else { return false }
+                observedValue = imageCopy.value as? String ?? ""
+                return observedValue == expected
+            }, object: nil)
+            let outcome = XCTWaiter.wait(for: [state], timeout: 10)
+            recordImageCopy(stage, value: observedValue)
+            XCTAssertEqual(outcome, .completed, "The actual image-copy AX value must become \(String(reflecting: expected)) at \(stage)")
+        }
+        func copyOriginalImage(_ stage: String) {
+            XCTAssertTrue(imageCopy.isHittable && imageCopy.isEnabled)
+            recordImageCopy(stage + "-tap-start")
+            tapElement(imageCopy)
+            recordImageCopy(stage + "-tap-returned")
+            waitForImageCopyValue("Copied", stage: stage + "-copied")
+        }
+        func dismissOriginalImage(_ stage: String, expectedValue: String) {
+            XCTAssertTrue(imageCopy.exists && imageCopy.isHittable)
+            // The original viewer dismisses when its image is tapped. Use the
+            // actual presented sheet's centre; UIKit may expose only its window.
+            let sheet = app.sheets.containing(.button, identifier: "hanlin-image-copy").firstMatch
+            let surface = sheet.exists ? sheet : app.windows.firstMatch
+            let frame = surface.frame
+            XCTAssertTrue(frame.width > 0 && frame.height > 0 && frame.contains(imageCopy.frame))
+            XCTAssertFalse(imageCopy.frame.contains(CGPoint(x: frame.midX, y: frame.midY)),
+                           "The image dismissal point must not hit Copy")
+            let dismissalPoint = surface.coordinate(withNormalizedOffset: CGVector(dx: 0.5, dy: 0.5))
+            let valueAtDismiss = imageCopy.value as? String ?? ""
+            recordImageCopy(stage + "-dismiss-start", value: valueAtDismiss)
+            XCTAssertEqual(valueAtDismiss, expectedValue, "The required feedback state must still be visible when dismissal starts")
+            dismissalPoint.tap()
+            XCTAssertTrue(imageCopy.waitForNonExistence(timeout: 10), "The original image-tap dismissal must close the viewer")
+            recordImageCopy(stage + "-dismissed")
+        }
+
+        openSentImage("initial")
+        let neutralCopyFrame = imageCopy.frame
+        attachScreenshot("UI-05_ImageViewerNeutral", in: app)
+        copyOriginalImage("first")
+        // Repeat immediately while the first successful feedback is observable.
+        // Capture after the repeat so screenshot latency cannot spend that window.
+        XCTAssertEqual(imageCopy.value as? String, "Copied")
+        copyOriginalImage("repeat")
+        XCTAssertEqual(imageCopy.frame.width, neutralCopyFrame.width, accuracy: 1)
+        XCTAssertEqual(imageCopy.frame.height, neutralCopyFrame.height, accuracy: 1)
+        attachScreenshot("UI-05_ImageViewerAfterRepeatedCopy", in: app)
+        waitForImageCopyValue("", stage: "repeat-reset")
+        attachScreenshot("UI-05_ImageViewerReset", in: app)
+
+        copyOriginalImage("before-dismiss")
+        dismissOriginalImage("pending-copy", expectedValue: "Copied")
+        openSentImage("reopened")
+        attachScreenshot("UI-05_ImageViewerReopenedNeutral", in: app)
+        copyOriginalImage("after-reopen")
+        attachScreenshot("UI-05_ImageViewerAfterReopenedCopy", in: app)
+        waitForImageCopyValue("", stage: "reopened-reset")
+        dismissOriginalImage("finished", expectedValue: "")
+        XCTAssertTrue(userImage.exists, "The original attachment must survive both viewer presentations")
+        XCTAssertTrue(finalAnswer.exists, "The image-copy journey must preserve the original response")
+        let followLatest = app.buttons["hanlin-chat-follow-latest"].firstMatch
+        if followLatest.exists && followLatest.isHittable { tapElement(followLatest) }
+
         XCTAssertTrue(app.descendants(matching: .any)["hanlin-user-document-attachment"].firstMatch.exists, "User document attachment was not rendered in bubble")
         XCTAssertTrue(app.descendants(matching: .any)["hanlin-code-block-row"].firstMatch.exists, "CodeBlockRow was not rendered in assistant bubble")
         XCTAssertTrue(app.descendants(matching: .any)["hanlin-code-view-source"].firstMatch.exists, "View Code button was not rendered in CodeBlockRow")
@@ -1656,6 +1960,44 @@ final class AgentRuntimeConversationUITests: XCTestCase {
         tapElement(attachDocBtn)
         let composerDoc = app.descendants(matching: .any)["hanlin-composer-document-attachment"].firstMatch
         XCTAssertTrue(composerDoc.waitForExistence(timeout: 5), "Composer document attachment strip did not appear")
+
+        // The original attachment opens the shared native Quick Look preview without removing it.
+        let previewDoc = app.buttons["hanlin-preview-document-attachment"].firstMatch
+        XCTAssertTrue(previewDoc.waitForExistence(timeout: 5), "Document chip must expose its native preview action")
+        tapElement(previewDoc)
+        let closePreview = app.buttons["hanlin-file-quicklook-close"].firstMatch
+        XCTAssertTrue(closePreview.waitForExistence(timeout: 10), "Native Quick Look dismissal must appear")
+        let previewNavigationBar = app.navigationBars.containing(
+            .button, identifier: "hanlin-file-quicklook-close"
+        ).firstMatch
+        XCTAssertTrue(previewNavigationBar.waitForExistence(timeout: 5), "Quick Look must provide its native navigation bar")
+        let previewTitle = previewNavigationBar.staticTexts.matching(
+            NSPredicate(format: "label == %@ OR label == %@", "sample-attachment.txt", "sample-attachment")
+        ).firstMatch
+        XCTAssertTrue(
+            previewTitle.waitForExistence(timeout: 5)
+                || previewNavigationBar.identifier == "sample-attachment.txt"
+                || previewNavigationBar.identifier == "sample-attachment"
+                || previewNavigationBar.label == "sample-attachment.txt"
+                || previewNavigationBar.label == "sample-attachment",
+            "Quick Look must show the selected sample document title"
+        )
+        XCTAssertGreaterThan(
+            previewNavigationBar.frame.width, app.windows.firstMatch.frame.width * 0.9,
+            "Native document preview must occupy the full app width"
+        )
+        XCTAssertLessThan(
+            previewNavigationBar.frame.minY, app.windows.firstMatch.frame.minY + 100,
+            "Native document preview must start at the top of the app"
+        )
+        attachScreenshot("UI-06_NativeQuickLookDocumentPreview", in: app)
+        tapElement(closePreview)
+        XCTAssertTrue(closePreview.waitForNonExistence(timeout: 5), "Quick Look must dismiss using its native close action")
+        XCTAssertTrue(
+            composerDoc.waitForExistence(timeout: 5) && previewDoc.exists,
+            "Closing Quick Look must preserve the selected document attachment"
+        )
+
         let removeDoc = app.buttons["hanlin-remove-document-attachment"].firstMatch
         XCTAssertTrue(removeDoc.waitForExistence(timeout: 5))
         tapElement(removeDoc)
@@ -1738,82 +2080,91 @@ final class AgentRuntimeConversationUITests: XCTestCase {
     }
 
     func testUI07StopAndRetryRecoveryWithoutDuplicateBubbles() throws {
-        let app = launchAcceptanceApp()
-        openChat(in: app)
-
-        sendPrompt("PROMPT_UI07_FAIL_ONCE", in: app)
-
-        let errorBubble = app.descendants(matching: .any)["hanlin-error-bubble"].firstMatch
-        XCTAssertTrue(errorBubble.waitForExistence(timeout: 20), "Error bubble did not appear on simulated HTTP 500 failure")
-
-        let retryButton = app.buttons["hanlin-error-retry-button"].firstMatch
-        XCTAssertTrue(retryButton.waitForExistence(timeout: 10), "Retry button inside error bubble did not appear")
-        tapElement(retryButton)
-
-        let assistantBubbles = app.otherElements.matching(identifier: "hanlin-assistant-bubble")
-        // Count canonical assistant rows containing the actual native paragraph.
-        // UITextView exposes both an outer and an inner accessibility text node;
-        // neither node duplication nor the sidebar preview is a second message.
-        let recoveredAnswers = assistantBubbles.containing(
-            .textView, identifier: "UI07_RETRY_RECOVERY_COMPLETE"
-        )
-        XCTAssertTrue(recoveredAnswers.firstMatch.waitForExistence(timeout: 30), "Retry did not recover with UI07_RETRY_RECOVERY_COMPLETE")
-
-        XCTAssertFalse(errorBubble.exists, "Stale error bubble must be removed on retry")
-        XCTAssertEqual(assistantBubbles.count, 1, "Assistant bubble must exist exactly once after retry")
-        XCTAssertEqual(recoveredAnswers.count, 1, "Retry must produce exactly 1 assistant bubble without duplicates")
-        let userPrompts = app.descendants(matching: .any).matching(
-            NSPredicate(format: "label CONTAINS 'PROMPT_UI07_FAIL_ONCE'")
-        )
-        XCTAssertEqual(userPrompts.count, 1, "Retry must not duplicate the user prompt bubble")
-
-        attachScreenshot("UI-07_StopAndRetryRecoveryWithoutDuplicateBubbles", in: app)
+        try verifyRetryRecovery(hebrew: false)
     }
 
-    /// Same original fail-once provider and recovery path in the real Hebrew app.
     func testHebrewUI07StopAndRetryRecoveryWithoutDuplicateBubbles() throws {
+        try verifyRetryRecovery(hebrew: true)
+    }
+
+    private func verifyRetryRecovery(hebrew: Bool) throws {
         continueAfterFailure = false
-        let app = launchAcceptanceApp(language: "he", locale: "he_IL")
+        let app = launchAcceptanceApp(language: hebrew ? "he" : "en",
+                                      locale: hebrew ? "he_IL" : "en_US", isolatedStore: true, retryWitness: true)
         defer { app.terminate() }
         openChat(in: app)
+        let prefix = hebrew ? "UI-07_Hebrew" : "UI-07_"
+        let counter = app.staticTexts["hanlin-retry-request-count"].firstMatch
+        let requestedStore = try XCTUnwrap(app.launchEnvironment["HANLIN_PHASE2_STORE_ID"])
+        let expectedStore = "store=\(requestedStore)"
+        func requireRequests(_ count: Int) {
+            let expected = "retry-requests=\(count)"
+            let observed = XCTNSPredicateExpectation(
+                predicate: NSPredicate(format: "label == %@", expected), object: counter)
+            XCTAssertEqual(XCTWaiter.wait(for: [observed], timeout: 5), .completed,
+                           "Expected the fail-once provider to receive exactly \(count) matching requests")
+            XCTAssertEqual(counter.label, expected)
+            XCTAssertEqual(counter.value as? String, expectedStore,
+                           "The mounted ModelContext must use this case's requested isolated disk store")
+        }
+
+        requireRequests(0)
+        let storeWitness = XCTAttachment(string: "requested=\(expectedStore)\nobserved=\(counter.value ?? "unavailable")")
+        storeWitness.name = prefix + "ActualStoreIdentity"
+        storeWitness.lifetime = .keepAlways
+        add(storeWitness)
 
         sendPrompt("PROMPT_UI07_FAIL_ONCE", in: app)
-
-        let errorBubble = app.descendants(matching: .any)["hanlin-error-bubble"].firstMatch
-        XCTAssertTrue(errorBubble.waitForExistence(timeout: 20), "Error bubble did not appear on original fail-once HTTP 400 fixture")
-
-        let retryButton = app.buttons["hanlin-error-retry-button"].firstMatch
-        XCTAssertTrue(retryButton.waitForExistence(timeout: 10), "Retry button inside error bubble did not appear")
-        XCTAssertEqual(retryButton.label, "ניסיון חוזר",
-                       "The real recovery action must use the Hebrew resource, not English fallback")
-        tapElement(retryButton)
+        let errorBubble = app.otherElements["hanlin-error-bubble"].firstMatch
+        XCTAssertTrue(errorBubble.waitForExistence(timeout: 20),
+                      "The original HTTP 400 must promptly expose a recoverable error")
+        XCTAssertTrue(errorBubble.staticTexts.matching(
+            NSPredicate(format: "label CONTAINS 'Simulated transient upstream failure'")
+        ).firstMatch.exists)
+        let retry = errorBubble.buttons["hanlin-error-retry-button"].firstMatch
+        XCTAssertTrue(retry.waitForExistence(timeout: 10))
+        XCTAssertEqual(retry.label, hebrew ? "ניסיון חוזר" : "Request Again")
+        XCTAssertTrue(retry.isHittable)
+        requireRequests(1)
+        attachScreenshot(prefix + "BeforeManualRetry", in: app)
+        retry.tap()
 
         let assistantBubbles = app.otherElements.matching(identifier: "hanlin-assistant-bubble")
-        // Count canonical assistant rows containing the actual native paragraph.
-        // UITextView exposes both an outer and an inner accessibility text node;
-        // neither node duplication nor the sidebar preview is a second message.
+        // Count native message rows, since a paragraph can expose multiple text nodes.
         let recoveredAnswers = assistantBubbles.containing(
             .textView, identifier: "UI07_RETRY_RECOVERY_COMPLETE"
         )
-        XCTAssertTrue(recoveredAnswers.firstMatch.waitForExistence(timeout: 30), "Retry did not recover with UI07_RETRY_RECOVERY_COMPLETE")
-
+        XCTAssertTrue(recoveredAnswers.firstMatch.waitForExistence(timeout: 30),
+                      "The actual Retry tap must recover the original turn")
+        XCTAssertTrue(app.buttons["hanlin-chat-stop"].firstMatch.waitForNonExistence(timeout: 10))
+        requireRequests(2)
         XCTAssertFalse(errorBubble.exists, "Stale error bubble must be removed on retry")
-        XCTAssertEqual(assistantBubbles.count, 1, "Assistant bubble must exist exactly once after retry")
-        XCTAssertEqual(recoveredAnswers.count, 1, "Retry must produce exactly 1 assistant bubble without duplicates")
-        let userPrompts = app.descendants(matching: .any).matching(
-            NSPredicate(format: "label CONTAINS 'PROMPT_UI07_FAIL_ONCE'")
-        )
-        XCTAssertEqual(userPrompts.count, 1, "Retry must not duplicate the user prompt bubble")
-
-        attachScreenshot("UI-07_HebrewStopAndRetryRecoveryWithoutDuplicateBubbles", in: app)
+        XCTAssertEqual(assistantBubbles.count, 1)
+        XCTAssertEqual(recoveredAnswers.count, 1)
+        let prompts = app.descendants(matching: .any).matching(identifier: "hanlin-user-bubble")
+        XCTAssertEqual(prompts.count, 1, "Retry must not duplicate the original prompt")
+        XCTAssertEqual(prompts.firstMatch.label, "PROMPT_UI07_FAIL_ONCE")
+        attachScreenshot(prefix + "StopAndRetryRecoveryWithoutDuplicateBubbles", in: app)
     }
 
     func testUI08ConversationalMCPLifecycleAndSecondTurnReuse() throws {
+        continueAfterFailure = false
         let app = launchAcceptanceApp(isolatedStore: true)
-        openChat(in: app)
+        let store = try XCTUnwrap(app.launchEnvironment["HANLIN_PHASE2_STORE_ID"])
+        // Review permissions from the launch sidebar. This helper returns
+        // through Settings and opens the verified seeded chat before sending.
+        revokeRememberedToolPermissions(in: app)
 
         // Turn 1: Install local .tgz MCP server via manage_mcp_servers and call mcp__hanlin_echo_mcp__echo_ping in the same turn
         sendPrompt("PROMPT_UI08_MCP_TURN_1", in: app)
+
+        approveOriginalToolRequest([
+            "action": "install", "entry_point": "server.mjs",
+            "progress_summary": "Install the local acceptance echo server."
+        ], in: app, remembersDecision: true, fixtureArchive: "hanlin-echo-mcp-\(store).tgz")
+        approveOriginalToolRequest([
+            "message": "turn1", "progress_summary": "Echo the acceptance message."
+        ], in: app, remembersDecision: true)
 
         let turn1Answer = app.descendants(matching: .any).matching(
             NSPredicate(format: "label CONTAINS 'UI08_MCP_TURN_1_COMPLETE'")
@@ -1904,39 +2255,44 @@ final class AgentRuntimeConversationUITests: XCTestCase {
     }
 
     func testUI10ModelPickerSearchSelectionAndPersistence() throws {
-        let app = launchAcceptanceApp()
+        continueAfterFailure = false
+        // Only the dock fixture installs the second model. Keep the same store
+        // across launches so a reseed cannot masquerade as persistence.
+        let app = XCUIApplication()
+        app.launchArguments = ["-AppleLanguages", "(en)", "-AppleLocale", "en_US"]
+        app.launchEnvironment["HANLIN_UNIT_TEST_HOST"] = "0"
+        app.launchEnvironment["HANLIN_AGENT_RUNTIME_UI_ACCEPTANCE"] = "1"
+        app.launchEnvironment["HANLIN_DOCK_ACCEPTANCE_FIXTURES"] = "1"
+        app.launchEnvironment["HANLIN_PHASE2_STORE_ID"] = UUID().uuidString
+        app.launch()
+        defer { app.terminate() }
         openChat(in: app)
 
-        let modelPicker = app.descendants(matching: .any)["hanlin-composer-model-picker"].firstMatch
-        XCTAssertTrue(modelPicker.waitForExistence(timeout: 5), "Compact model picker capsule must exist")
-        tapElement(modelPicker)
-
-        let modelPopover = app.descendants(matching: .any)["hanlin-model-picker-popover"].firstMatch
-        XCTAssertTrue(modelPopover.waitForExistence(timeout: 5), "Model picker popover must appear")
-
-        let allModelsButton = app.buttons["hanlin-model-picker-all-models-button"].firstMatch
-        XCTAssertTrue(allModelsButton.waitForExistence(timeout: 5), "All Models button must exist")
-        tapElement(allModelsButton)
-
-        let searchField = app.textFields["hanlin-model-picker-search"].firstMatch
-        XCTAssertTrue(searchField.waitForExistence(timeout: 5), "Search field must exist")
-        tapElement(searchField)
-        searchField.typeText("GPT")
-
-        let firstOption = app.descendants(matching: .any).matching(
-            NSPredicate(format: "identifier BEGINSWITH 'hanlin-model-picker-option-'")
-        ).firstMatch
-        if firstOption.waitForExistence(timeout: 5) {
-            tapElement(firstOption)
-            _ = modelPopover.waitForNonExistence(timeout: 5)
-        } else {
-            let backBtn = app.buttons["hanlin-model-picker-back-button"].firstMatch
-            if backBtn.waitForExistence(timeout: 5) {
-                tapElement(backBtn)
-                tapElement(modelPicker)
-            }
-        }
-
+        let picker = app.buttons["hanlin-composer-model-picker"].firstMatch
+        XCTAssertTrue(picker.waitForExistence(timeout: 10))
+        XCTAssertTrue(picker.label.contains("Agent Acceptance"))
+        tapElement(picker)
+        let popover = app.descendants(matching: .any)["hanlin-model-picker-popover"].firstMatch
+        XCTAssertTrue(popover.waitForExistence(timeout: 10))
+        tapElement(app.buttons["hanlin-model-picker-all-models-button"].firstMatch)
+        let search = app.textFields["hanlin-model-picker-search"].firstMatch
+        XCTAssertTrue(search.waitForExistence(timeout: 10))
+        tapElement(search)
+        search.typeText("GPT")
+        let target = "GPT-4o Acceptance"
+        let option = app.buttons.matching(NSPredicate(
+            format: "identifier BEGINSWITH %@ AND label CONTAINS %@", "hanlin-model-picker-option-", target
+        )).firstMatch
+        XCTAssertTrue(option.waitForExistence(timeout: 10))
+        attachScreenshot("UI-10_FilteredModel", in: app)
+        tapElement(option)
+        XCTAssertTrue(popover.waitForNonExistence(timeout: 10))
+        XCTAssertTrue(picker.label.contains(target))
+        app.terminate()
+        app.launch()
+        openChat(in: app)
+        XCTAssertTrue(picker.waitForExistence(timeout: 10))
+        XCTAssertTrue(picker.label.contains(target), "Selected model must survive a cold reopen")
         attachScreenshot("UI-10_ModelPickerSearchSelectionAndPersistence", in: app)
     }
 
@@ -2078,8 +2434,7 @@ final class AgentRuntimeConversationUITests: XCTestCase {
         XCTAssertTrue(composer.exists, "Closing the palette must preserve the same input")
     }
 
-    // Keep the existing test selector used by acceptance scripts. The approved
-    // Morph uses automatic native line growth and a sheet, not an input handle.
+    // The current composer grows automatically and expands its existing editor in place.
     func testDrawerHandleDragCloseOpenAndComposerResize() throws {
         let app = launchDockAcceptanceApp()
         openChat(in: app)
@@ -2088,7 +2443,6 @@ final class AgentRuntimeConversationUITests: XCTestCase {
         let composerShell = app.descendants(matching: .any)["hanlin-composer-surface"].firstMatch
         let generalBtn = app.buttons["hanlin-composer-general-menu"].firstMatch
         let panel = app.descendants(matching: .any)["morphing-action-panel"].firstMatch
-        XCTAssertTrue(expand.waitForExistence(timeout: 10), "The native expanded editor action must remain reachable")
         XCTAssertTrue(composerShell.waitForExistence(timeout: 10))
         XCTAssertTrue(generalBtn.exists && generalBtn.isHittable)
 
@@ -2120,23 +2474,30 @@ final class AgentRuntimeConversationUITests: XCTestCase {
         XCTAssertEqual(input.value as? String, draft)
         attachScreenshot("7B-05b_AutomaticComposerGrowth", in: app)
 
+        // The expand action becomes available when the draft has text.
+        XCTAssertTrue(expand.waitForExistence(timeout: 10))
+        let compactHeight = input.frame.height
         expand.tap()
-        let expandedSheet = app.descendants(matching: .any)["hanlin-expanded-editor-sheet"].firstMatch
-        XCTAssertTrue(expandedSheet.waitForExistence(timeout: 5))
-        let expandedText = expandedSheet.textViews.firstMatch
-        XCTAssertTrue(expandedText.waitForExistence(timeout: 5))
-        XCTAssertEqual(expandedText.value as? String, draft)
-        expandedText.tap()
-        let suffix = " — edited in the native sheet"
-        expandedText.typeText(suffix)
-        let editedDraft = (expandedText.value as? String) ?? ""
-        XCTAssertTrue(editedDraft.contains(suffix), "The expanded native editor must accept typing")
-        let sheetClose = app.buttons["hanlin-expanded-editor-close"].firstMatch
-        XCTAssertTrue(sheetClose.waitForExistence(timeout: 5))
-        sheetClose.tap()
-        XCTAssertTrue(expandedSheet.waitForNonExistence(timeout: 5))
-        XCTAssertEqual(input.value as? String, editedDraft,
-                       "Closing the expanded editor must preserve the same draft owner")
+        let expanded = XCTNSPredicateExpectation(predicate: NSPredicate { _, _ in
+            input.frame.height > compactHeight + 5 && input.isHittable
+        }, object: nil)
+        XCTAssertEqual(XCTWaiter.wait(for: [expanded], timeout: 10), .completed)
+        XCTAssertEqual(input.value as? String, draft)
+        attachScreenshot("7B-05c_ExpandedInlineEditor", in: app)
+        let expandedHeight = input.frame.height
+        input.tap()
+        let suffix = " edited"
+        input.typeText(suffix)
+        let editedDraft = (input.value as? String) ?? ""
+        XCTAssertTrue(editedDraft.contains(suffix))
+        XCTAssertEqual(editedDraft.replacingOccurrences(of: suffix, with: ""), draft)
+        expand.tap()
+        let collapsed = XCTNSPredicateExpectation(predicate: NSPredicate { _, _ in
+            input.frame.height < expandedHeight - 5 && input.isHittable
+        }, object: nil)
+        XCTAssertEqual(XCTWaiter.wait(for: [collapsed], timeout: 10), .completed)
+        XCTAssertEqual(input.value as? String, editedDraft)
+        attachScreenshot("7B-05d_CollapsedInlineEditor", in: app)
     }
 
     func testDirectToolsOneTapAndRealState() throws {
@@ -2617,13 +2978,18 @@ final class AgentRuntimeConversationUITests: XCTestCase {
     }
 
     private func launchAcceptanceApp(language: String = "en", locale: String = "en_US",
-                                     isolatedStore: Bool = false) -> XCUIApplication {
+                                     isolatedStore: Bool = false, retryWitness: Bool = false,
+                                     activityCheckpoint: String? = nil) -> XCUIApplication {
         let app = XCUIApplication()
         app.launchArguments += ["-AppleLanguages", "(\(language))", "-AppleLocale", locale]
         app.launchEnvironment["HANLIN_UNIT_TEST_HOST"] = "0"
         app.launchEnvironment["HANLIN_COMPOSER_EDIT_DIAGNOSTICS"] = "1"
         app.launchEnvironment["HANLIN_COMPACT_KEYBOARD_WITNESS"] = "1"
         app.launchEnvironment["HANLIN_AGENT_RUNTIME_UI_ACCEPTANCE"] = "1"
+        if retryWitness { app.launchEnvironment["HANLIN_RETRY_REQUEST_WITNESS"] = "1" }
+        if let activityCheckpoint {
+            app.launchEnvironment["HANLIN_ACTIVITY_FIXTURE_CHECKPOINT"] = activityCheckpoint
+        }
         if isolatedStore {
             // A fresh store cannot expose the previous case's rows before fixture seeding.
             app.launchEnvironment["HANLIN_PHASE2_STORE_ID"] = UUID().uuidString
@@ -2635,7 +3001,9 @@ final class AgentRuntimeConversationUITests: XCTestCase {
     private func chatInputElement(in app: XCUIApplication) -> XCUIElement {
         let tf = app.textFields["hanlin-chat-input"].firstMatch
         if tf.exists { return tf }
-        let tv = app.textViews["hanlin-chat-input"].firstMatch
+        let tv = app.textViews.matching(NSPredicate(
+            format: "identifier == 'hanlin-chat-input' OR identifier == 'hanlin-composer-surface'"
+        )).firstMatch
         if tv.exists { return tv }
         return app.descendants(matching: .any)["hanlin-chat-input"].firstMatch
     }
@@ -2676,6 +3044,16 @@ final class AgentRuntimeConversationUITests: XCTestCase {
         XCTAssertTrue(input.isHittable, "The original editor must be reachable", file: file, line: line)
         guard input.isHittable else { return }
         input.tap()
+        // A visible caret can precede keyboard ownership. The original tap
+        // must focus this exact editor, including with a hardware keyboard.
+        let focus = XCTNSPredicateExpectation(
+            predicate: NSPredicate(format: "hasKeyboardFocus == YES"), object: input)
+        guard XCTWaiter.wait(for: [focus], timeout: 10) == .completed else {
+            attachScreenshot("prompt-editor-focus-failure", in: app)
+            XCTFail("The selected chat editor did not retain keyboard focus after one tap",
+                    file: file, line: line)
+            return
+        }
         input.typeText(text)
         XCTAssertEqual(input.value as? String, text,
                        "Native editing must preserve the complete prompt before submission", file: file, line: line)
@@ -2693,6 +3071,7 @@ final class AgentRuntimeConversationUITests: XCTestCase {
     /// This is not another chat turn, an injected grant, or a tool-result stub.
     private func approveOriginalToolRequest(_ expected: [String: String], in app: XCUIApplication,
                                             remembersDecision: Bool = false,
+                                            fixtureArchive: String? = nil,
                                             inspectPendingCard: ((XCUIElement) -> Void)? = nil,
                                             file: StaticString = #filePath, line: UInt = #line) {
         let allowIdentifier = remembersDecision ? "hanlin-tool-consent-allow-remember" : "hanlin-tool-consent-allow-once"
@@ -2766,6 +3145,27 @@ final class AgentRuntimeConversationUITests: XCTestCase {
               let actual = (try? JSONSerialization.jsonObject(with: Data(review.label.utf8))) as? [String: Any] else {
             XCTFail("The original request must contain reviewable JSON", file: file, line: line); return
         }
+        var expected = expected
+        if let fixtureArchive {
+            // The UI runner and Hanlin have different data container UUIDs on
+            // the same disposable simulator. Accept only the per-run archive
+            // inside a sibling app's tmp directory, never a remote package.
+            guard let path = actual["package_spec"] as? String, path.hasPrefix("/"),
+                  !(path as NSString).pathComponents.contains("..") else {
+                XCTFail("Expected a local acceptance archive", file: file, line: line); return
+            }
+            let archive = URL(fileURLWithPath: path).resolvingSymlinksInPath()
+            let tmp = archive.deletingLastPathComponent()
+            let container = tmp.deletingLastPathComponent()
+            let root = FileManager.default.temporaryDirectory.resolvingSymlinksInPath()
+                .deletingLastPathComponent().deletingLastPathComponent()
+            guard archive.lastPathComponent == fixtureArchive, tmp.lastPathComponent == "tmp",
+                  UUID(uuidString: container.lastPathComponent) != nil,
+                  container.deletingLastPathComponent().path == root.path else {
+                XCTFail("Unexpected acceptance archive location", file: file, line: line); return
+            }
+            expected["package_spec"] = path
+        }
         let allowed = Set(expected.keys).union(["progress_summary", "result_presentation"])
         XCTAssertTrue(Set(actual.keys).isSubset(of: allowed), "Unexpected business arguments", file: file, line: line)
         for (key, value) in expected { XCTAssertEqual(actual[key] as? String, value, file: file, line: line) }
@@ -2818,8 +3218,8 @@ final class AgentRuntimeConversationUITests: XCTestCase {
 
     private func ensureChatListVisible(in app: XCUIApplication,
                                        file: StaticString = #filePath, line: UInt = #line) {
-        let profile = app.buttons["hanlin-sidebar-profile"].firstMatch
-        if profile.exists && profile.isHittable { return }
+        let vision = app.buttons["hanlin-vision-tab"].firstMatch
+        if vision.exists && vision.isHittable { return }
 
         let history = app.buttons["hanlin-history-open"].firstMatch
         if history.exists && history.isHittable {
@@ -2830,21 +3230,18 @@ final class AgentRuntimeConversationUITests: XCTestCase {
             )).firstMatch
             if sidebarToggle.exists && sidebarToggle.isHittable { sidebarToggle.tap() }
         }
-        XCTAssertTrue(profile.waitForExistence(timeout: 5) && profile.isHittable,
-                      "The actual sidebar and its shared profile control must be visible", file: file, line: line)
+        XCTAssertTrue(vision.waitForExistence(timeout: 5) && vision.isHittable,
+                      "The actual sidebar and its Vision control must be visible", file: file, line: line)
     }
 
     private func chatListToolbarButton(_ identifier: String, in app: XCUIApplication,
                                        file: StaticString = #filePath, line: UInt = #line) -> XCUIElement {
         ensureChatListVisible(in: app, file: file, line: line)
         if identifier == "hanlin-saved-messages-open" {
-            // Personal saved excerpts now live under the original profile menu's
-            // Library destination. Exercise that route rather than restoring a
-            // second toolbar shortcut just for the acceptance harness.
-            let profile = app.buttons["hanlin-sidebar-profile"].firstMatch
-            XCTAssertTrue(profile.isHittable, file: file, line: line)
-            if profile.isHittable { profile.tap() }
-            let library = app.buttons["hanlin-sidebar-library"].firstMatch
+            // Saved excerpts use the original Library destination, now reached
+            // through Settings after the owner's removal of the profile menu.
+            openSettings(in: app)
+            let library = app.buttons["hanlin-settings-library"].firstMatch
             XCTAssertTrue(library.waitForExistence(timeout: 5) && library.isHittable, file: file, line: line)
             if library.isHittable { library.tap() }
             let saved = app.buttons["hanlin-library-saved"].firstMatch
@@ -3026,10 +3423,12 @@ final class AgentRuntimeConversationUITests: XCTestCase {
         if currentChatIsReady() || selectVisibleSeededRow() { return }
 
         let compactHistory = app.buttons["hanlin-history-open"].firstMatch
-        if compactHistory.exists && compactHistory.isHittable {
-            compactHistory.tap()
-        } else if compactViewAll.exists && compactViewAll.isHittable {
+        if compactViewAll.exists && compactViewAll.isHittable {
+            // The full library is a real navigation destination. A retained
+            // drawer can expose its row before it has a finite activation point.
             compactViewAll.tap()
+        } else if compactHistory.exists && compactHistory.isHittable {
+            compactHistory.tap()
         } else {
             // These are the actual iOS 27 English/Hebrew "show" labels.
             // ToggleSidebar alone also matches "Hide Sidebar"; never tap that.
@@ -3044,8 +3443,11 @@ final class AgentRuntimeConversationUITests: XCTestCase {
         XCTAssertTrue(seededRow.waitForExistence(timeout: 15),
             "The original seeded conversation row must be available", file: file, line: line)
         guard seededRow.exists else { return }
-        let hittable = XCTNSPredicateExpectation(
-            predicate: NSPredicate(format: "hittable == true"), object: seededRow)
+        let hittable = XCTNSPredicateExpectation(predicate: NSPredicate { object, _ in
+            guard let row = object as? XCUIElement, row.exists else { return false }
+            let frame = row.frame
+            return frame.minX.isFinite && frame.minY.isFinite && !frame.isEmpty && row.isHittable
+        }, object: seededRow)
         let ready = XCTWaiter.wait(for: [hittable], timeout: 5)
         XCTAssertEqual(ready, .completed,
             "The seeded row must be visible before selection", file: file, line: line)

@@ -13,6 +13,16 @@ enum HanlinModelDisplayName {
         return original
     }
 
+    /// Older messages can persist a translated placeholder as their model label.
+    /// Only replace the exact sentinel in presentation, never rename a saved model.
+    static func messageLabel(_ value: String) -> String {
+        let label = clean(value)
+        if label.isEmpty || ["未知", "未知模型", "unknown", "unknown model"].contains(label.lowercased()) {
+            return ComposerTemplateCopy.text("model.unknown")
+        }
+        return label
+    }
+
     static func resolve(displayName: String?, modelName: String?, fallback: String = String(localized: "Model", bundle: HanlinLocalization.bundle)) -> String {
         if let displayName, !displayName.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty {
             let label = clean(displayName)

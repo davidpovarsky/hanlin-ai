@@ -1,3 +1,6 @@
+import HanlinPlatformContracts
+import HanlinChatUI
+import HanlinPresentationKit
 import HanlinLocalization
 import SwiftUI
 
@@ -44,7 +47,9 @@ struct MCPServersSettingsView: View {
                         }
                     } label: {
                         HStack {
-                            Image(systemName: server.remoteConfiguration == nil ? "server.rack" : "network")
+                            HanlinToolIdentityIcon(key: HanlinToolIdentityKey.mcp(server.id.uuidString.lowercased()),
+                                                   symbol: server.remoteConfiguration == nil ? "server.rack" : "network",
+                                                   icons: provider.presentationIcons(for: server.id))
                             VStack(alignment: .leading) {
                                 Text(server.displayName)
                                 if let remote = server.remoteConfiguration {

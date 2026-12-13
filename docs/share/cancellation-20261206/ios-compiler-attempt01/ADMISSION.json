@@ -1,0 +1,134 @@
+{
+  "schemaVersion": 1,
+  "sourceSHA": "1b5b7f000e7f6f738b635f654c9c37482acf0f58",
+  "sourceFiles": {
+    "Packages/HanlinPlatform/Sources/HanlinScriptStore/HanlinAtomicScriptStore.swift": {
+      "sha256": "7402b0237d625ad1c0f920b2a2b1824d488ab99896eb3393a25b73ded11fe78d",
+      "gitBlob": "a20d066aaaff53be71652a79a12160274aea2784",
+      "bytes": 40516
+    },
+    "Packages/HanlinPlatform/Sources/HanlinScriptStore/HanlinProductTransfer.swift": {
+      "sha256": "479c062a9c59a3ae2b040ee2c829686d83293b195a542847670b31152062972e",
+      "gitBlob": "31a50d0c0792ff70ca3251fc50d680b33b801546",
+      "bytes": 20798
+    },
+    "Packages/HanlinPlatform/Sources/HanlinScriptStore/HanlinScriptPackageDiscovery.swift": {
+      "sha256": "997d3531db8de5cf63fe7cf84374de5c39490debbc42cf88677b8f4bc8da8fe5",
+      "gitBlob": "e607cb892c79072885ed05b1d79357463b69a835",
+      "bytes": 1600
+    },
+    "Packages/HanlinPlatform/Sources/HanlinScriptStore/HanlinShareInboxStore.swift": {
+      "sha256": "15e8e558d319a9880b2b03719d812656f93d58b000f650014f96c64eea30d092",
+      "gitBlob": "a0ded0018072a8596fad6c6c412603ad46140bc7",
+      "bytes": 19140
+    },
+    "Packages/HanlinPlatform/Sources/HanlinScriptStore/HanlinShareItemLoader.swift": {
+      "sha256": "f270654544248759009fc75946bc95441feda16386fad08ada88200708358466",
+      "gitBlob": "597c3780660ee940cd51aa38ae81edd472165de2",
+      "bytes": 5985
+    },
+    "Packages/HanlinPlatform/Sources/HanlinScriptStore/HanlinStoredPackageSnapshot+MiniAppRegistration.swift": {
+      "sha256": "745392896eb986e52c56ececce7eeb1b2f7331bc28733d3580f30c5aa5fbf577",
+      "gitBlob": "c1f5f3d1769b83fa681713445143b94605aec961",
+      "bytes": 18072
+    },
+    "Packages/HanlinAppExtensionsSDK/Sources/HanlinShareExtensionUI/HanlinShareViewController.swift": {
+      "sha256": "09fce653c6a104c3738a8857cf7cb15ce61f061ef9ad07decc0dec33ec497ab8",
+      "gitBlob": "f8a5a478a1661c289ad1e121cef08f37dcc53509",
+      "bytes": 5917
+    }
+  },
+  "managedPlan": {
+    "workspace": "/Users/m1/builds/hanlin-share-compact-8c41bf36/source",
+    "workspace_lock_key": "ba84927d676c3d0701cf9026.workspace.lock",
+    "project": "Hanlin AI",
+    "profile": "share-ios-visibility-8c41bf36",
+    "job_key": "eee27771c06289a3c343f513",
+    "package_key": "f55dca9fccd53c3b7b1e7c28",
+    "derived": "/Users/m1/caches/managed/derived/eee27771c06289a3c343f513",
+    "sources": "/Users/m1/caches/managed/sources/eee27771c06289a3c343f513",
+    "packages": "/Users/m1/caches/managed/packages/f55dca9fccd53c3b7b1e7c28"
+  },
+  "globalManagerModified": false,
+  "availableBeforeBytes": 78704353280,
+  "estimateIncrementalBytes": 1073741824,
+  "marginBytes": 4294967296,
+  "swiftVersion": "Apple Swift version 6.4.2 (swiftlang-6.4.2.1.9 clang-2100.4.1.1)\nTarget: arm64-apple-macosx27.0.0",
+  "sdk": "/Applications/Xcode_27.2.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/SDKs/iPhoneSimulator27.2.sdk",
+  "developerDir": "/Applications/Xcode_27.2.app/Contents/Developer",
+  "stages": [
+    {
+      "name": "emit-original-updated-script-store",
+      "argv": [
+        "/Applications/Xcode_27.2.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/swiftc",
+        "-swift-version",
+        "6",
+        "-target",
+        "arm64-apple-ios27.0-simulator",
+        "-sdk",
+        "/Applications/Xcode_27.2.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/SDKs/iPhoneSimulator27.2.sdk",
+        "-module-cache-path",
+        "/Users/m1/caches/managed/derived/eee27771c06289a3c343f513/share-ios-proof/ModuleCache",
+        "-package-name",
+        "source",
+        "-D",
+        "SWIFT_PACKAGE",
+        "-D",
+        "DEBUG",
+        "-enable-testing",
+        "-parse-as-library",
+        "-I",
+        "/Users/m1/caches/managed/derived/eee27771c06289a3c343f513/share-ios-proof/Modules",
+        "-I",
+        "/Users/m1/builds/hanlin-integration-unit-host-7d404929/closed-cache-custody-90b4-e4147889/derived/Build/Products/Debug-iphonesimulator",
+        "-F",
+        "/Users/m1/builds/hanlin-integration-unit-host-7d404929/closed-cache-custody-90b4-e4147889/derived/Build/Products/Debug-iphonesimulator/PackageFrameworks",
+        "-emit-module",
+        "-module-name",
+        "HanlinScriptStore",
+        "-emit-module-path",
+        "/Users/m1/caches/managed/derived/eee27771c06289a3c343f513/share-ios-proof/Modules/HanlinScriptStore.swiftmodule",
+        "/Users/m1/builds/hanlin-share-compact-8c41bf36/source/Packages/HanlinPlatform/Sources/HanlinScriptStore/HanlinAtomicScriptStore.swift",
+        "/Users/m1/builds/hanlin-share-compact-8c41bf36/source/Packages/HanlinPlatform/Sources/HanlinScriptStore/HanlinProductTransfer.swift",
+        "/Users/m1/builds/hanlin-share-compact-8c41bf36/source/Packages/HanlinPlatform/Sources/HanlinScriptStore/HanlinScriptPackageDiscovery.swift",
+        "/Users/m1/builds/hanlin-share-compact-8c41bf36/source/Packages/HanlinPlatform/Sources/HanlinScriptStore/HanlinShareInboxStore.swift",
+        "/Users/m1/builds/hanlin-share-compact-8c41bf36/source/Packages/HanlinPlatform/Sources/HanlinScriptStore/HanlinShareItemLoader.swift",
+        "/Users/m1/builds/hanlin-share-compact-8c41bf36/source/Packages/HanlinPlatform/Sources/HanlinScriptStore/HanlinStoredPackageSnapshot+MiniAppRegistration.swift"
+      ]
+    },
+    {
+      "name": "typecheck-original-share-controller",
+      "argv": [
+        "/Applications/Xcode_27.2.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/swiftc",
+        "-swift-version",
+        "6",
+        "-target",
+        "arm64-apple-ios27.0-simulator",
+        "-sdk",
+        "/Applications/Xcode_27.2.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/SDKs/iPhoneSimulator27.2.sdk",
+        "-module-cache-path",
+        "/Users/m1/caches/managed/derived/eee27771c06289a3c343f513/share-ios-proof/ModuleCache",
+        "-package-name",
+        "source",
+        "-D",
+        "SWIFT_PACKAGE",
+        "-D",
+        "DEBUG",
+        "-enable-testing",
+        "-parse-as-library",
+        "-I",
+        "/Users/m1/caches/managed/derived/eee27771c06289a3c343f513/share-ios-proof/Modules",
+        "-I",
+        "/Users/m1/builds/hanlin-integration-unit-host-7d404929/closed-cache-custody-90b4-e4147889/derived/Build/Products/Debug-iphonesimulator",
+        "-F",
+        "/Users/m1/builds/hanlin-integration-unit-host-7d404929/closed-cache-custody-90b4-e4147889/derived/Build/Products/Debug-iphonesimulator/PackageFrameworks",
+        "-typecheck",
+        "-module-name",
+        "HanlinShareExtensionUI",
+        "/Users/m1/builds/hanlin-share-compact-8c41bf36/source/Packages/HanlinAppExtensionsSDK/Sources/HanlinShareExtensionUI/HanlinShareViewController.swift"
+      ]
+    }
+  ],
+  "runtimeTests": 0,
+  "uiAcceptance": false
+}

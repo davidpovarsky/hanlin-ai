@@ -1,0 +1,120 @@
+{
+  "schemaVersion": 1,
+  "at": "2026-12-06T12:13:54.444872+00:00",
+  "status": "QUALIFIED_PASS_8",
+  "candidateSourceSHA": "2f82b4970dc761e8ace8dd44111122c8bca228e8",
+  "productionSourceSHA": "b59ae61d5d5fc4c4471975c06106ead8323b3ecf",
+  "initialRun": {
+    "sourceSHA": "b59ae61d5d5fc4c4471975c06106ead8323b3ecf",
+    "executedPass": [
+      "bodiesAndAttachmentsKeepInputOrderAndRepeatedItems",
+      "onlyExactPlainTextBodyDuplicatesAreSuppressed",
+      "bodyInsertionPreservesOwnedFileIdentityAndMetadata",
+      "providerErrorsRemainVisibleBesideTheBodyAndFollowingItems",
+      "emptyExtensionItemsDoNotFabricateAnImport",
+      "allBodiesAndProviderMembershipAreSnapshottedBeforeTheFirstAwait",
+      "cancellationAfterAnOwnedFileDoesNotPublishAPartialBatch"
+    ],
+    "failedOriginalCase": [
+      "bodyOnlyPreservesUnicodeWhitespaceAndPublishesOriginalBatch"
+    ],
+    "elapsedSeconds": 15.253
+  },
+  "singletonCorrection": {
+    "sourceSHA": "2f82b4970dc761e8ace8dd44111122c8bca228e8",
+    "executedPass": [
+      "bodyOnlyPreservesUnicodeWhitespaceAndPublishesOriginalBatch"
+    ],
+    "elapsedSeconds": 5.845
+  },
+  "countsAtCandidate": {
+    "EXECUTED_PASS": 1,
+    "REUSED_VERIFIED_PASS": 7,
+    "FAILED": 0,
+    "NOT_RUN": 0
+  },
+  "reuseQualification": {
+    "unchangedOriginalManifestAndSourceRows": 66,
+    "changedTestFile": "Tests/HanlinScriptStoreTests/HanlinShareExtensionItemIntakeTests.swift",
+    "otherSevenBodiesAndSharedFixtures": "BYTE_IDENTICAL",
+    "suiteImportsAndActorIsolation": "BYTE_IDENTICAL",
+    "productionSources": "BYTE_IDENTICAL",
+    "toolchainAndManagedPlan": "EXACT",
+    "inputFixtures": "REAL_NSITEMPROVIDER_PRIVATE_TEMP_FILES_UNCHANGED",
+    "originalNineCancellationCases": "NOT_REPLAYED",
+    "previousPublicShareSix": "NOT_REPLAYED"
+  },
+  "nativePlatform": "native macOS",
+  "sourceTargets": [
+    "HanlinPlatformContracts",
+    "HanlinMiniAppCore",
+    "HanlinScriptContracts",
+    "HanlinScriptStore"
+  ],
+  "allNativeGroupsEmpty": true,
+  "nativeAppsLaunched": false,
+  "iOSUIKitCallerBuild": "NOT_RUN_FOR_THIS_NEW_LEAF",
+  "fullShareCompactChat": "OPEN_ORIGINAL_FEATURE_NOT_CLAIMED",
+  "rootCanonicalCandidateUntouched": "861770582464931a530a57164fea9920bf87585d",
+  "anchors": {
+    "initialNativeReceipt": {
+      "originalPath": "/Users/m1/builds/hanlin-share-cancellation-native-8c41bf36/evidence/intake-b59ae61d-attempt01/NATIVE-RESULT.json",
+      "retainedFile": "initialNativeReceipt.json",
+      "sha256": "26f2da4b854c1bcda04946e383a167609bee7b87b1bb7557b32fd06d117264d7"
+    },
+    "initialNativeLog": {
+      "originalPath": "/Users/m1/builds/hanlin-share-cancellation-native-8c41bf36/evidence/intake-b59ae61d-attempt01/swift-share-extension-item-intake.log",
+      "retainedFile": "initialNativeLog.log",
+      "sha256": "68a7c0ff21a5ac5db4f38b374bc44bd57cc686eb05de9d37c46a6763e4b5e469"
+    },
+    "initialAdmission": {
+      "originalPath": "/Users/m1/builds/hanlin-share-cancellation-native-8c41bf36/evidence/intake-b59ae61d-attempt01/NATIVE-ADMISSION.json",
+      "retainedFile": "initialAdmission.json",
+      "sha256": "8f3c28838f1710392c8e459d1928ed187fbe8703e31362e92ce9a8fe11e90b4f"
+    },
+    "correctedSingletonReceipt": {
+      "originalPath": "/Users/m1/builds/hanlin-share-cancellation-native-8c41bf36/evidence/intake-2f82b497-attempt02/NATIVE-RESULT.json",
+      "retainedFile": "correctedSingletonReceipt.json",
+      "sha256": "8d98636c8f6b0e3fd3c6332a9a9c10626f334c09980a97465cbe6f6cfe62b2c8"
+    },
+    "correctedSingletonLog": {
+      "originalPath": "/Users/m1/builds/hanlin-share-cancellation-native-8c41bf36/evidence/intake-2f82b497-attempt02/swift-share-body-retry.log",
+      "retainedFile": "correctedSingletonLog.log",
+      "sha256": "d40bf3bd5f9107e7ee9d29a64fa1449181deb36f6fd87b2293b89a4c1da4d927"
+    },
+    "correctedAdmission": {
+      "originalPath": "/Users/m1/builds/hanlin-share-cancellation-native-8c41bf36/evidence/intake-2f82b497-attempt02/NATIVE-ADMISSION.json",
+      "retainedFile": "correctedAdmission.json",
+      "sha256": "9c0ad6e4d9979ae0e4c9e2b3d1289dffe8a34a0713ece550a7f5a98e428d55bd"
+    },
+    "correctedSourceManifest": {
+      "originalPath": "/Users/m1/builds/hanlin-share-cancellation-native-8c41bf36/evidence/intake-2f82b497-attempt02/SOURCE_MANIFEST.json",
+      "retainedFile": "correctedSourceManifest.json",
+      "sha256": "d8b48c48630315ac81e8ff7d001ac483165a1286efef4a4c36f1410e14d4ec1c"
+    },
+    "nativeFoundationWitness": {
+      "originalPath": "/Users/m1/builds/hanlin-share-cancellation-native-8c41bf36/evidence/intake-b59ae61d-attempt01/body-boundary-diagnostic02/RESULT.json",
+      "retainedFile": "nativeFoundationWitness.json",
+      "sha256": "ceadf842a6c33f529dfc47e1a0d89d6357859a89b021de2cf349b4b7911c61d5"
+    },
+    "nativeFoundationBytes": {
+      "originalPath": "/Users/m1/builds/hanlin-share-cancellation-native-8c41bf36/evidence/intake-b59ae61d-attempt01/body-boundary-diagnostic02/stdout.json",
+      "retainedFile": "nativeFoundationBytes.json",
+      "sha256": "1b63ede6e9c95ba05e0c32581ccd043ffbf74ea2c7857752bed3fe0b94329a50"
+    },
+    "originalRunner": {
+      "originalPath": "/Users/m1/builds/hanlin-share-cancellation-native-8c41bf36/run-native-share-attempt02.py",
+      "retainedFile": "originalRunner.py",
+      "sha256": "fa19de8196e8bb382eb4616a67f14ca11b3e2cf068a1f5760bd7548c54736479"
+    },
+    "singletonRunner": {
+      "originalPath": "/Users/m1/builds/hanlin-share-cancellation-native-8c41bf36/run-native-intake-2f82b497-attempt02.py",
+      "retainedFile": "singletonRunner.py",
+      "sha256": "2e18282331cf289423afe2bb9b873f57d22499f717e46fa11ee2fd23959ed6ee"
+    }
+  },
+  "observedToolchain": {
+    "developerDir": "/Applications/Xcode.app/Contents/Developer",
+    "swiftVersion": "Apple Swift version 6.4 (swiftlang-6.4.0.34.1 clang-2100.3.34.1)\nTarget: arm64-apple-macosx27.0.0"
+  }
+}

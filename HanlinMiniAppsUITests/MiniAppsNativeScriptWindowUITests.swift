@@ -173,29 +173,13 @@ final class MiniAppsNativeScriptWindowUITests: XCTestCase {
         let addApp = app.buttons["hanlin-apps-add"].firstMatch
         XCTAssertTrue(addApp.waitForExistence(timeout: 40))
         addApp.tap()
-        let importPackage = app.buttons["hanlin-import-script-package"].firstMatch
-        XCTAssertTrue(importPackage.waitForExistence(timeout: 15))
-        importPackage.tap()
-        let packages = app.collectionViews["hanlin-package-import-list"].firstMatch
-        XCTAssertTrue(packages.waitForExistence(timeout: 15))
-        let archive = app.buttons["window-factory"].firstMatch
-        for _ in 0..<8 {
-            if archive.exists && archive.isHittable { break }
-            packages.swipeUp()
-        }
-        XCTAssertTrue(archive.exists && archive.isHittable)
-        archive.tap()
+        app.hanlinSelectPackageArchive("window-factory")
         let install = app.buttons["hanlin-package-install"].firstMatch
         XCTAssertTrue(install.waitForExistence(timeout: 30))
         XCTAssertTrue(install.isEnabled)
         install.tap()
         XCTAssertTrue(install.waitForNonExistence(timeout: 60), "The original package installer must finish.")
-        let done = app.buttons["hanlin-package-import-done"].firstMatch
-        XCTAssertTrue(done.waitForExistence(timeout: 15))
-        done.tap()
-        let closeAdd = app.buttons["hanlin-apps-add-done"].firstMatch
-        XCTAssertTrue(closeAdd.waitForExistence(timeout: 15))
-        closeAdd.tap()
+        app.hanlinFinishPackageImport()
         for _ in 0..<8 {
             if card.exists && card.isHittable { break }
             app.swipeUp()

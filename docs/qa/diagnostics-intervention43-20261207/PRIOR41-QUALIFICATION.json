@@ -1,0 +1,2144 @@
+{
+  "schemaVersion": "hanlin.native43.partial.exact-identity.v1",
+  "status": "ORIGINAL_NATIVE43_QUALIFIED_PARTIAL_41_PASS_2_FAIL",
+  "source": "65554f1d3ab34439c406540efaa2c092af08c65e",
+  "tree": "af269c7ad23eef097e81598126f9ecc0e270cdc0",
+  "createdAtUTC": "2026-12-07T02:54:40.618319+00:00",
+  "actualMethods": 17,
+  "actualInvocations": 43,
+  "passedInvocations": 41,
+  "failedInvocations": 2,
+  "overallNativeGate": "FAILED",
+  "originalStrictReceiptStatus": "FAILED",
+  "originalStrictMappedPasses": 40,
+  "originalStrictUnmappedDisplayCount": 1,
+  "originalStrictReceiptRetained": true,
+  "originalStrictVerifierUnchanged": true,
+  "bindings": [
+    {
+      "path": "/Users/m1/builds/hanlin-integration-unit-host-7d404929/evidence/diagnostics-intervention43-native-65554f1d/NATIVE-PLAN-65554f1d.json",
+      "sha256": "2f8943e260a8622fa8a7db3093c4fde5ac9e35c01c0d9fd4210b41b2f1a7c351"
+    },
+    {
+      "path": "/Users/m1/builds/hanlin-integration-unit-host-7d404929/evidence/diagnostics-intervention43-native-65554f1d/run_diagnostics_intervention_native_portable.py",
+      "sha256": "f3e1edba13078b0b16060812e1c7c9f13fee74183ad08469d6062e3f71311da9"
+    },
+    {
+      "path": "/Users/m1/builds/hanlin-integration-unit-host-7d404929/evidence/diagnostics-intervention43-native-65554f1d/BOUND.json",
+      "sha256": "ce2da1a033820d9337da2e1980cc693974ad5f9b3cd0918d8365ed6cdacde060"
+    },
+    {
+      "path": "/Users/m1/builds/hanlin-integration-unit-host-7d404929/evidence/diagnostics-intervention43-native-65554f1d/SOURCE-PREREQUISITES.json",
+      "sha256": "664e58ea69b42890c17b66f2bf4b7c53179dbed6981669328bbce7f845810dc3"
+    },
+    {
+      "path": "/Users/m1/builds/hanlin-integration-unit-host-7d404929/evidence/diagnostics-intervention43-native-65554f1d/SOURCE-ENUMERATION.json",
+      "sha256": "0395af94299857a833ef9de35f104263993b72e4082ade1b5675d3e8074f0127"
+    },
+    {
+      "path": "/Users/m1/builds/hanlin-integration-unit-host-7d404929/acceptance-diagnostics-intervention-65554f1d/build/receipt.json",
+      "sha256": "aadf48920f5f4f016a23d2fe71fa708bcd5feab20f2efd09a81ea34d50428a60"
+    },
+    {
+      "path": "/Users/m1/builds/hanlin-integration-unit-host-7d404929/acceptance-diagnostics-intervention-65554f1d/test-diagnostics-intervention/receipt.json",
+      "sha256": "187d4f1e304b9cb2718077f3ce35d8acab7737473692f15b0d407409b3a7e488"
+    },
+    {
+      "path": "/Users/m1/builds/hanlin-integration-unit-host-7d404929/acceptance-diagnostics-intervention-65554f1d/test-diagnostics-intervention/results.json",
+      "sha256": "f34d2bae971568f20397d191cbff7588604a3b2440a8b851d316bfca10913fa7"
+    },
+    {
+      "path": "/Users/m1/builds/hanlin-integration-unit-host-7d404929/acceptance-diagnostics-intervention-65554f1d/test-diagnostics-intervention/test-without-building.log",
+      "sha256": "3fb1c98228eb297e28ee40fc4d23a682e5f2a84b66f49167a53d30057423fb7d"
+    },
+    {
+      "path": "/Users/m1/builds/hanlin-integration-unit-host-7d404929/source/AI_HLYTests/AgentDiagnosticsRefusalReviewTests.swift",
+      "sha256": "1ed3fb55fd868ae8cedfb096da49901409417cc62fe525da76a56c418c1440f6"
+    },
+    {
+      "path": "/Users/m1/builds/hanlin-integration-unit-host-7d404929/source/AI_HLYTests/HanlinConversationLiveInterventionTests.swift",
+      "sha256": "0d04b7ccbe15cc33b1be816429866a71c361879268df0a0de1a4df84defc1b62"
+    }
+  ],
+  "observed": [
+    {
+      "method": "AgentDiagnosticsRefusalReviewTests/actualEncryptedUnicodeRefusalShowsBothOriginalTypedResults(_:)",
+      "arguments": [
+        "Refused"
+      ],
+      "status": "Passed",
+      "nodeIdentifierURL": "test://com.apple.xcode/AI_HLY/AI_HLYTests/AgentDiagnosticsRefusalReviewTests/actualEncryptedUnicodeRefusalShowsBothOriginalTypedResults(_:)?args=832a7e911382e48e449639cd5486df67f2ae19627774b649c79d66c231a141de",
+      "rawDisplay": "\"Refused\"",
+      "rawNode": {
+        "duration": "0,13s",
+        "durationInSeconds": 0.1280059814453125,
+        "name": "\"Refused\"",
+        "nodeIdentifierURL": "test://com.apple.xcode/AI_HLY/AI_HLYTests/AgentDiagnosticsRefusalReviewTests/actualEncryptedUnicodeRefusalShowsBothOriginalTypedResults(_:)?args=832a7e911382e48e449639cd5486df67f2ae19627774b649c79d66c231a141de",
+        "nodeType": "Arguments",
+        "result": "Passed"
+      }
+    },
+    {
+      "method": "AgentDiagnosticsRefusalReviewTests/actualEncryptedUnicodeRefusalShowsBothOriginalTypedResults(_:)",
+      "arguments": [
+        "לא אוכל לעזור"
+      ],
+      "status": "Passed",
+      "nodeIdentifierURL": "test://com.apple.xcode/AI_HLY/AI_HLYTests/AgentDiagnosticsRefusalReviewTests/actualEncryptedUnicodeRefusalShowsBothOriginalTypedResults(_:)?args=37b0108c41ff36951c1ad53168f102b0277ba954f47a4494c30b6fe5521bfffe",
+      "rawDisplay": "\"לא אוכל לעזור\"",
+      "rawNode": {
+        "duration": "0,047s",
+        "durationInSeconds": 0.04741501808166504,
+        "name": "\"לא אוכל לעזור\"",
+        "nodeIdentifierURL": "test://com.apple.xcode/AI_HLY/AI_HLYTests/AgentDiagnosticsRefusalReviewTests/actualEncryptedUnicodeRefusalShowsBothOriginalTypedResults(_:)?args=37b0108c41ff36951c1ad53168f102b0277ba954f47a4494c30b6fe5521bfffe",
+        "nodeType": "Arguments",
+        "result": "Passed"
+      }
+    },
+    {
+      "method": "AgentDiagnosticsRefusalReviewTests/actualEncryptedUnicodeRefusalShowsBothOriginalTypedResults(_:)",
+      "arguments": [
+        "无法提供🙂"
+      ],
+      "status": "Passed",
+      "nodeIdentifierURL": "test://com.apple.xcode/AI_HLY/AI_HLYTests/AgentDiagnosticsRefusalReviewTests/actualEncryptedUnicodeRefusalShowsBothOriginalTypedResults(_:)?args=2f3fcc4677f08d7d6a771215634f8f3a325b8f9a7f8dd527c41ea7dc52e691a5",
+      "rawDisplay": "\"无法提供🙂\"",
+      "rawNode": {
+        "duration": "0,029s",
+        "durationInSeconds": 0.029048919677734375,
+        "name": "\"无法提供🙂\"",
+        "nodeIdentifierURL": "test://com.apple.xcode/AI_HLY/AI_HLYTests/AgentDiagnosticsRefusalReviewTests/actualEncryptedUnicodeRefusalShowsBothOriginalTypedResults(_:)?args=2f3fcc4677f08d7d6a771215634f8f3a325b8f9a7f8dd527c41ea7dc52e691a5",
+        "nodeType": "Arguments",
+        "result": "Passed"
+      }
+    },
+    {
+      "method": "AgentDiagnosticsRefusalReviewTests/actualEncryptedUnicodeRefusalShowsBothOriginalTypedResults(_:)",
+      "arguments": [
+        "é"
+      ],
+      "status": "Passed",
+      "nodeIdentifierURL": "test://com.apple.xcode/AI_HLY/AI_HLYTests/AgentDiagnosticsRefusalReviewTests/actualEncryptedUnicodeRefusalShowsBothOriginalTypedResults(_:)?args=3d68ce21f2899a475713cdbe7562ba9bdb6b1dfde8af1f221bdff4a0935b53b2",
+      "rawDisplay": "\"é\"",
+      "rawNode": {
+        "duration": "0,028s",
+        "durationInSeconds": 0.028464078903198242,
+        "name": "\"é\"",
+        "nodeIdentifierURL": "test://com.apple.xcode/AI_HLY/AI_HLYTests/AgentDiagnosticsRefusalReviewTests/actualEncryptedUnicodeRefusalShowsBothOriginalTypedResults(_:)?args=3d68ce21f2899a475713cdbe7562ba9bdb6b1dfde8af1f221bdff4a0935b53b2",
+        "nodeType": "Arguments",
+        "result": "Passed"
+      }
+    },
+    {
+      "method": "AgentDiagnosticsRefusalReviewTests/actualEncryptedUnicodeRefusalShowsBothOriginalTypedResults(_:)",
+      "arguments": [
+        "👩🏽‍💻"
+      ],
+      "status": "Passed",
+      "nodeIdentifierURL": "test://com.apple.xcode/AI_HLY/AI_HLYTests/AgentDiagnosticsRefusalReviewTests/actualEncryptedUnicodeRefusalShowsBothOriginalTypedResults(_:)?args=80706a998fb3f2f1e707217d7540882af5d12dfbef49703f7858439a7182f5a9",
+      "rawDisplay": "\"👩🏽‍💻\"",
+      "rawNode": {
+        "duration": "0,064s",
+        "durationInSeconds": 0.0636141300201416,
+        "name": "\"👩🏽‍💻\"",
+        "nodeIdentifierURL": "test://com.apple.xcode/AI_HLY/AI_HLYTests/AgentDiagnosticsRefusalReviewTests/actualEncryptedUnicodeRefusalShowsBothOriginalTypedResults(_:)?args=80706a998fb3f2f1e707217d7540882af5d12dfbef49703f7858439a7182f5a9",
+        "nodeType": "Arguments",
+        "result": "Passed"
+      }
+    },
+    {
+      "method": "AgentDiagnosticsRefusalReviewTests/actualEncryptedUnicodeRefusalShowsBothOriginalTypedResults(_:)",
+      "arguments": [
+        " \t\r\n "
+      ],
+      "status": "Passed",
+      "nodeIdentifierURL": "test://com.apple.xcode/AI_HLY/AI_HLYTests/AgentDiagnosticsRefusalReviewTests/actualEncryptedUnicodeRefusalShowsBothOriginalTypedResults(_:)?args=853f22cb64afbbdae1d7fd2409bb9b778b6fbf8acf2c65ee9c41b437b142f15d",
+      "rawDisplay": "\" \t\r  \"",
+      "rawNode": {
+        "duration": "0,021s",
+        "durationInSeconds": 0.021298885345458984,
+        "name": "\" \t\r  \"",
+        "nodeIdentifierURL": "test://com.apple.xcode/AI_HLY/AI_HLYTests/AgentDiagnosticsRefusalReviewTests/actualEncryptedUnicodeRefusalShowsBothOriginalTypedResults(_:)?args=853f22cb64afbbdae1d7fd2409bb9b778b6fbf8acf2c65ee9c41b437b142f15d",
+        "nodeType": "Arguments",
+        "result": "Passed"
+      }
+    },
+    {
+      "method": "AgentDiagnosticsRefusalReviewTests/originalProviderFinishReasonIsSeparateFromSuccessfulSDKCompletion(_:)",
+      "arguments": [
+        "stop"
+      ],
+      "status": "Passed",
+      "nodeIdentifierURL": "test://com.apple.xcode/AI_HLY/AI_HLYTests/AgentDiagnosticsRefusalReviewTests/originalProviderFinishReasonIsSeparateFromSuccessfulSDKCompletion(_:)?args=6f2be2fe58ca2ba48e809c9588269fb710ce2535ba22acafb1123cdbb7421a02",
+      "rawDisplay": "\"stop\"",
+      "rawNode": {
+        "duration": "0,23s",
+        "durationInSeconds": 0.22754502296447754,
+        "name": "\"stop\"",
+        "nodeIdentifierURL": "test://com.apple.xcode/AI_HLY/AI_HLYTests/AgentDiagnosticsRefusalReviewTests/originalProviderFinishReasonIsSeparateFromSuccessfulSDKCompletion(_:)?args=6f2be2fe58ca2ba48e809c9588269fb710ce2535ba22acafb1123cdbb7421a02",
+        "nodeType": "Arguments",
+        "result": "Passed"
+      }
+    },
+    {
+      "method": "AgentDiagnosticsRefusalReviewTests/originalProviderFinishReasonIsSeparateFromSuccessfulSDKCompletion(_:)",
+      "arguments": [
+        "length"
+      ],
+      "status": "Passed",
+      "nodeIdentifierURL": "test://com.apple.xcode/AI_HLY/AI_HLYTests/AgentDiagnosticsRefusalReviewTests/originalProviderFinishReasonIsSeparateFromSuccessfulSDKCompletion(_:)?args=30f825decffd0dc7f2f4a7e3b65fd154fb6bccf6bf5eb834d02154107cdf4d82",
+      "rawDisplay": "\"length\"",
+      "rawNode": {
+        "duration": "0,088s",
+        "durationInSeconds": 0.08782005310058594,
+        "name": "\"length\"",
+        "nodeIdentifierURL": "test://com.apple.xcode/AI_HLY/AI_HLYTests/AgentDiagnosticsRefusalReviewTests/originalProviderFinishReasonIsSeparateFromSuccessfulSDKCompletion(_:)?args=30f825decffd0dc7f2f4a7e3b65fd154fb6bccf6bf5eb834d02154107cdf4d82",
+        "nodeType": "Arguments",
+        "result": "Passed"
+      }
+    },
+    {
+      "method": "AgentDiagnosticsRefusalReviewTests/originalProviderFinishReasonIsSeparateFromSuccessfulSDKCompletion(_:)",
+      "arguments": [
+        "content_filter"
+      ],
+      "status": "Passed",
+      "nodeIdentifierURL": "test://com.apple.xcode/AI_HLY/AI_HLYTests/AgentDiagnosticsRefusalReviewTests/originalProviderFinishReasonIsSeparateFromSuccessfulSDKCompletion(_:)?args=23ab05e0766d16f5399ea3ed0738a6741f149814412b9fcedecbfe736933a37e",
+      "rawDisplay": "\"content_filter\"",
+      "rawNode": {
+        "duration": "0,1s",
+        "durationInSeconds": 0.10383176803588867,
+        "name": "\"content_filter\"",
+        "nodeIdentifierURL": "test://com.apple.xcode/AI_HLY/AI_HLYTests/AgentDiagnosticsRefusalReviewTests/originalProviderFinishReasonIsSeparateFromSuccessfulSDKCompletion(_:)?args=23ab05e0766d16f5399ea3ed0738a6741f149814412b9fcedecbfe736933a37e",
+        "nodeType": "Arguments",
+        "result": "Passed"
+      }
+    },
+    {
+      "method": "AgentDiagnosticsRefusalReviewTests/originalProviderFinishReasonIsSeparateFromSuccessfulSDKCompletion(_:)",
+      "arguments": [
+        "done"
+      ],
+      "status": "Passed",
+      "nodeIdentifierURL": "test://com.apple.xcode/AI_HLY/AI_HLYTests/AgentDiagnosticsRefusalReviewTests/originalProviderFinishReasonIsSeparateFromSuccessfulSDKCompletion(_:)?args=58bf5b5478e5d1fb7441daeff9fd1ed60a4ad5fbfabc64715cd8608f3f59f6da",
+      "rawDisplay": "\"done\"",
+      "rawNode": {
+        "duration": "0,16s",
+        "durationInSeconds": 0.1606910228729248,
+        "name": "\"done\"",
+        "nodeIdentifierURL": "test://com.apple.xcode/AI_HLY/AI_HLYTests/AgentDiagnosticsRefusalReviewTests/originalProviderFinishReasonIsSeparateFromSuccessfulSDKCompletion(_:)?args=58bf5b5478e5d1fb7441daeff9fd1ed60a4ad5fbfabc64715cd8608f3f59f6da",
+        "nodeType": "Arguments",
+        "result": "Passed"
+      }
+    },
+    {
+      "method": "AgentDiagnosticsRefusalReviewTests/originalProviderFinishReasonIsSeparateFromSuccessfulSDKCompletion(_:)",
+      "arguments": [
+        "eof"
+      ],
+      "status": "Passed",
+      "nodeIdentifierURL": "test://com.apple.xcode/AI_HLY/AI_HLYTests/AgentDiagnosticsRefusalReviewTests/originalProviderFinishReasonIsSeparateFromSuccessfulSDKCompletion(_:)?args=6fd323ed2c2e8385192eb57c25830459a2d9fea66c8fbc37c8585b32b699c805",
+      "rawDisplay": "\"eof\"",
+      "rawNode": {
+        "duration": "0,15s",
+        "durationInSeconds": 0.1509721279144287,
+        "name": "\"eof\"",
+        "nodeIdentifierURL": "test://com.apple.xcode/AI_HLY/AI_HLYTests/AgentDiagnosticsRefusalReviewTests/originalProviderFinishReasonIsSeparateFromSuccessfulSDKCompletion(_:)?args=6fd323ed2c2e8385192eb57c25830459a2d9fea66c8fbc37c8585b32b699c805",
+        "nodeType": "Arguments",
+        "result": "Passed"
+      }
+    },
+    {
+      "method": "AgentDiagnosticsRefusalReviewTests/splitCapturedCredentialsAreRedactedFromTheWholeRefusalComparison()",
+      "arguments": null,
+      "status": "Passed",
+      "nodeIdentifierURL": "test://com.apple.xcode/AI_HLY/AI_HLYTests/AgentDiagnosticsRefusalReviewTests/splitCapturedCredentialsAreRedactedFromTheWholeRefusalComparison()",
+      "rawNode": {
+        "duration": "2s",
+        "durationInSeconds": 2.058375120162964,
+        "name": "splitCapturedCredentialsAreRedactedFromTheWholeRefusalComparison()",
+        "nodeIdentifier": "AgentDiagnosticsRefusalReviewTests/splitCapturedCredentialsAreRedactedFromTheWholeRefusalComparison()",
+        "nodeIdentifierURL": "test://com.apple.xcode/AI_HLY/AI_HLYTests/AgentDiagnosticsRefusalReviewTests/splitCapturedCredentialsAreRedactedFromTheWholeRefusalComparison()",
+        "nodeType": "Test Case",
+        "result": "Passed"
+      }
+    },
+    {
+      "method": "AgentDiagnosticsRefusalReviewTests/ordinaryOrWrongTypedRefusalDoesNotCreateAnExplicitRefusalSection(_:)",
+      "arguments": [
+        "absent"
+      ],
+      "status": "Passed",
+      "nodeIdentifierURL": "test://com.apple.xcode/AI_HLY/AI_HLYTests/AgentDiagnosticsRefusalReviewTests/ordinaryOrWrongTypedRefusalDoesNotCreateAnExplicitRefusalSection(_:)?args=15dbb2c4361b809a46b847b3b6c071f3c27c096057d31c45351902b79fe39efd",
+      "rawDisplay": "\"absent\"",
+      "rawNode": {
+        "duration": "0,026s",
+        "durationInSeconds": 0.02557086944580078,
+        "name": "\"absent\"",
+        "nodeIdentifierURL": "test://com.apple.xcode/AI_HLY/AI_HLYTests/AgentDiagnosticsRefusalReviewTests/ordinaryOrWrongTypedRefusalDoesNotCreateAnExplicitRefusalSection(_:)?args=15dbb2c4361b809a46b847b3b6c071f3c27c096057d31c45351902b79fe39efd",
+        "nodeType": "Arguments",
+        "result": "Passed"
+      }
+    },
+    {
+      "method": "AgentDiagnosticsRefusalReviewTests/ordinaryOrWrongTypedRefusalDoesNotCreateAnExplicitRefusalSection(_:)",
+      "arguments": [
+        "null"
+      ],
+      "status": "Passed",
+      "nodeIdentifierURL": "test://com.apple.xcode/AI_HLY/AI_HLYTests/AgentDiagnosticsRefusalReviewTests/ordinaryOrWrongTypedRefusalDoesNotCreateAnExplicitRefusalSection(_:)?args=f072cbec3bf8841871d4284230c5e983dc211a56837aed862487148f947d1a1f",
+      "rawDisplay": "\"null\"",
+      "rawNode": {
+        "duration": "0,021s",
+        "durationInSeconds": 0.020905017852783203,
+        "name": "\"null\"",
+        "nodeIdentifierURL": "test://com.apple.xcode/AI_HLY/AI_HLYTests/AgentDiagnosticsRefusalReviewTests/ordinaryOrWrongTypedRefusalDoesNotCreateAnExplicitRefusalSection(_:)?args=f072cbec3bf8841871d4284230c5e983dc211a56837aed862487148f947d1a1f",
+        "nodeType": "Arguments",
+        "result": "Passed"
+      }
+    },
+    {
+      "method": "AgentDiagnosticsRefusalReviewTests/ordinaryOrWrongTypedRefusalDoesNotCreateAnExplicitRefusalSection(_:)",
+      "arguments": [
+        "empty"
+      ],
+      "status": "Passed",
+      "nodeIdentifierURL": "test://com.apple.xcode/AI_HLY/AI_HLYTests/AgentDiagnosticsRefusalReviewTests/ordinaryOrWrongTypedRefusalDoesNotCreateAnExplicitRefusalSection(_:)?args=e6845188b1d2aebdf19d13c1613d7a49b5806a7fe336ec775fa182b36719bbc1",
+      "rawDisplay": "\"empty\"",
+      "rawNode": {
+        "duration": "0,022s",
+        "durationInSeconds": 0.021745681762695312,
+        "name": "\"empty\"",
+        "nodeIdentifierURL": "test://com.apple.xcode/AI_HLY/AI_HLYTests/AgentDiagnosticsRefusalReviewTests/ordinaryOrWrongTypedRefusalDoesNotCreateAnExplicitRefusalSection(_:)?args=e6845188b1d2aebdf19d13c1613d7a49b5806a7fe336ec775fa182b36719bbc1",
+        "nodeType": "Arguments",
+        "result": "Passed"
+      }
+    },
+    {
+      "method": "AgentDiagnosticsRefusalReviewTests/ordinaryOrWrongTypedRefusalDoesNotCreateAnExplicitRefusalSection(_:)",
+      "arguments": [
+        "number"
+      ],
+      "status": "Passed",
+      "nodeIdentifierURL": "test://com.apple.xcode/AI_HLY/AI_HLYTests/AgentDiagnosticsRefusalReviewTests/ordinaryOrWrongTypedRefusalDoesNotCreateAnExplicitRefusalSection(_:)?args=fd1a55ee2217c1ac278ab485236d6c199517334ee91e965cf2f6b8575701cd1c",
+      "rawDisplay": "\"number\"",
+      "rawNode": {
+        "duration": "0,026s",
+        "durationInSeconds": 0.02629685401916504,
+        "name": "\"number\"",
+        "nodeIdentifierURL": "test://com.apple.xcode/AI_HLY/AI_HLYTests/AgentDiagnosticsRefusalReviewTests/ordinaryOrWrongTypedRefusalDoesNotCreateAnExplicitRefusalSection(_:)?args=fd1a55ee2217c1ac278ab485236d6c199517334ee91e965cf2f6b8575701cd1c",
+        "nodeType": "Arguments",
+        "result": "Passed"
+      }
+    },
+    {
+      "method": "AgentDiagnosticsRefusalReviewTests/ordinaryOrWrongTypedRefusalDoesNotCreateAnExplicitRefusalSection(_:)",
+      "arguments": [
+        "object"
+      ],
+      "status": "Passed",
+      "nodeIdentifierURL": "test://com.apple.xcode/AI_HLY/AI_HLYTests/AgentDiagnosticsRefusalReviewTests/ordinaryOrWrongTypedRefusalDoesNotCreateAnExplicitRefusalSection(_:)?args=626992da9517ee49930ee1340383a0cc334563d9aa429619a17842d0eeecb524",
+      "rawDisplay": "\"object\"",
+      "rawNode": {
+        "duration": "0,025s",
+        "durationInSeconds": 0.02530503273010254,
+        "name": "\"object\"",
+        "nodeIdentifierURL": "test://com.apple.xcode/AI_HLY/AI_HLYTests/AgentDiagnosticsRefusalReviewTests/ordinaryOrWrongTypedRefusalDoesNotCreateAnExplicitRefusalSection(_:)?args=626992da9517ee49930ee1340383a0cc334563d9aa429619a17842d0eeecb524",
+        "nodeType": "Arguments",
+        "result": "Passed"
+      }
+    },
+    {
+      "method": "AgentDiagnosticsRefusalReviewTests/ordinaryOrWrongTypedRefusalDoesNotCreateAnExplicitRefusalSection(_:)",
+      "arguments": [
+        "finish_only"
+      ],
+      "status": "Passed",
+      "nodeIdentifierURL": "test://com.apple.xcode/AI_HLY/AI_HLYTests/AgentDiagnosticsRefusalReviewTests/ordinaryOrWrongTypedRefusalDoesNotCreateAnExplicitRefusalSection(_:)?args=abf44dd0e04a8008f94f2484e1d8b6e18d25634ae541f507a79dd0779e15caf0",
+      "rawDisplay": "\"finish_only\"",
+      "rawNode": {
+        "duration": "0,024s",
+        "durationInSeconds": 0.023747920989990234,
+        "name": "\"finish_only\"",
+        "nodeIdentifierURL": "test://com.apple.xcode/AI_HLY/AI_HLYTests/AgentDiagnosticsRefusalReviewTests/ordinaryOrWrongTypedRefusalDoesNotCreateAnExplicitRefusalSection(_:)?args=abf44dd0e04a8008f94f2484e1d8b6e18d25634ae541f507a79dd0779e15caf0",
+        "nodeType": "Arguments",
+        "result": "Passed"
+      }
+    },
+    {
+      "method": "AgentDiagnosticsRefusalReviewTests/providerErrorAfterRefusalIsVisibleWithoutClaimingComparableTypedRefusals()",
+      "arguments": null,
+      "status": "Passed",
+      "nodeIdentifierURL": "test://com.apple.xcode/AI_HLY/AI_HLYTests/AgentDiagnosticsRefusalReviewTests/providerErrorAfterRefusalIsVisibleWithoutClaimingComparableTypedRefusals()",
+      "rawNode": {
+        "duration": "0,04s",
+        "durationInSeconds": 0.04041457176208496,
+        "name": "providerErrorAfterRefusalIsVisibleWithoutClaimingComparableTypedRefusals()",
+        "nodeIdentifier": "AgentDiagnosticsRefusalReviewTests/providerErrorAfterRefusalIsVisibleWithoutClaimingComparableTypedRefusals()",
+        "nodeIdentifierURL": "test://com.apple.xcode/AI_HLY/AI_HLYTests/AgentDiagnosticsRefusalReviewTests/providerErrorAfterRefusalIsVisibleWithoutClaimingComparableTypedRefusals()",
+        "nodeType": "Test Case",
+        "result": "Passed"
+      }
+    },
+    {
+      "method": "AgentDiagnosticsRefusalReviewTests/refusalComparisonPrecedesLargeOriginalRequestInTheReviewPreview()",
+      "arguments": null,
+      "status": "Passed",
+      "nodeIdentifierURL": "test://com.apple.xcode/AI_HLY/AI_HLYTests/AgentDiagnosticsRefusalReviewTests/refusalComparisonPrecedesLargeOriginalRequestInTheReviewPreview()",
+      "rawNode": {
+        "duration": "0,17s",
+        "durationInSeconds": 0.16794490814208984,
+        "name": "refusalComparisonPrecedesLargeOriginalRequestInTheReviewPreview()",
+        "nodeIdentifier": "AgentDiagnosticsRefusalReviewTests/refusalComparisonPrecedesLargeOriginalRequestInTheReviewPreview()",
+        "nodeIdentifierURL": "test://com.apple.xcode/AI_HLY/AI_HLYTests/AgentDiagnosticsRefusalReviewTests/refusalComparisonPrecedesLargeOriginalRequestInTheReviewPreview()",
+        "nodeType": "Test Case",
+        "result": "Passed"
+      }
+    },
+    {
+      "method": "AgentDiagnosticsRefusalReviewTests/multipleOriginalAttemptsKeepRefusalTextBoundToItsOwnAttempt()",
+      "arguments": null,
+      "status": "Passed",
+      "nodeIdentifierURL": "test://com.apple.xcode/AI_HLY/AI_HLYTests/AgentDiagnosticsRefusalReviewTests/multipleOriginalAttemptsKeepRefusalTextBoundToItsOwnAttempt()",
+      "rawNode": {
+        "duration": "0,077s",
+        "durationInSeconds": 0.0771028995513916,
+        "name": "multipleOriginalAttemptsKeepRefusalTextBoundToItsOwnAttempt()",
+        "nodeIdentifier": "AgentDiagnosticsRefusalReviewTests/multipleOriginalAttemptsKeepRefusalTextBoundToItsOwnAttempt()",
+        "nodeIdentifierURL": "test://com.apple.xcode/AI_HLY/AI_HLYTests/AgentDiagnosticsRefusalReviewTests/multipleOriginalAttemptsKeepRefusalTextBoundToItsOwnAttempt()",
+        "nodeType": "Test Case",
+        "result": "Passed"
+      }
+    },
+    {
+      "method": "HanlinConversationLiveInterventionTests/originalRootAndRegisteredChildReceiveTheUnmodifiedRequest(childTarget:)",
+      "arguments": [
+        false
+      ],
+      "status": "Passed",
+      "nodeIdentifierURL": "test://com.apple.xcode/AI_HLY/AI_HLYTests/HanlinConversationLiveInterventionTests/originalRootAndRegisteredChildReceiveTheUnmodifiedRequest(childTarget:)?args=fcbcf165908dd18a9e49f7ff27810176db8e9f63b4352213741664245224f8aa",
+      "rawDisplay": "false",
+      "rawNode": {
+        "duration": "0,29s",
+        "durationInSeconds": 0.2856419086456299,
+        "name": "false",
+        "nodeIdentifierURL": "test://com.apple.xcode/AI_HLY/AI_HLYTests/HanlinConversationLiveInterventionTests/originalRootAndRegisteredChildReceiveTheUnmodifiedRequest(childTarget:)?args=fcbcf165908dd18a9e49f7ff27810176db8e9f63b4352213741664245224f8aa",
+        "nodeType": "Arguments",
+        "result": "Passed"
+      }
+    },
+    {
+      "method": "HanlinConversationLiveInterventionTests/originalRootAndRegisteredChildReceiveTheUnmodifiedRequest(childTarget:)",
+      "arguments": [
+        true
+      ],
+      "status": "Passed",
+      "nodeIdentifierURL": "test://com.apple.xcode/AI_HLY/AI_HLYTests/HanlinConversationLiveInterventionTests/originalRootAndRegisteredChildReceiveTheUnmodifiedRequest(childTarget:)?args=b5bea41b6c623f7c09f1bf24dcae58ebab3c0cdd90ad966bc43a45b44867e12b",
+      "rawDisplay": "true",
+      "rawNode": {
+        "duration": "0,15s",
+        "durationInSeconds": 0.1519026756286621,
+        "name": "true",
+        "nodeIdentifierURL": "test://com.apple.xcode/AI_HLY/AI_HLYTests/HanlinConversationLiveInterventionTests/originalRootAndRegisteredChildReceiveTheUnmodifiedRequest(childTarget:)?args=b5bea41b6c623f7c09f1bf24dcae58ebab3c0cdd90ad966bc43a45b44867e12b",
+        "nodeType": "Arguments",
+        "result": "Passed"
+      }
+    },
+    {
+      "method": "HanlinConversationLiveInterventionTests/originalUUIDPayloadAndSequenceRulesRemainUnchanged()",
+      "arguments": null,
+      "status": "Failed",
+      "nodeIdentifierURL": "test://com.apple.xcode/AI_HLY/AI_HLYTests/HanlinConversationLiveInterventionTests/originalUUIDPayloadAndSequenceRulesRemainUnchanged()",
+      "rawNode": {
+        "children": [
+          {
+            "name": "Expectation failed: expected error \".staleContext\" of type HanlinHostError, but \".cancelled\" of type HanlinHostError was thrown instead: HanlinHostError.staleContext",
+            "nodeType": "Failure Message",
+            "sourceLocation": {
+              "filePath": "/Users/m1/builds/hanlin-integration-unit-host-7d404929/source/AI_HLYTests/HanlinConversationLiveInterventionTests.swift",
+              "lineNumber": 327
+            }
+          }
+        ],
+        "duration": "0,11s",
+        "durationInSeconds": 0.11064505577087402,
+        "name": "originalUUIDPayloadAndSequenceRulesRemainUnchanged()",
+        "nodeIdentifier": "HanlinConversationLiveInterventionTests/originalUUIDPayloadAndSequenceRulesRemainUnchanged()",
+        "nodeIdentifierURL": "test://com.apple.xcode/AI_HLY/AI_HLYTests/HanlinConversationLiveInterventionTests/originalUUIDPayloadAndSequenceRulesRemainUnchanged()",
+        "nodeType": "Test Case",
+        "result": "Failed"
+      }
+    },
+    {
+      "method": "HanlinConversationLiveInterventionTests/originalRequestAuthorityIsRequiredAtEveryFrontdoor(field:)",
+      "arguments": [
+        "context"
+      ],
+      "status": "Passed",
+      "nodeIdentifierURL": "test://com.apple.xcode/AI_HLY/AI_HLYTests/HanlinConversationLiveInterventionTests/originalRequestAuthorityIsRequiredAtEveryFrontdoor(field:)?args=28b8c501c87f18578903305c7401cd4442a59d22af37a90fc558e694189456fc",
+      "rawDisplay": "\"context\"",
+      "rawNode": {
+        "duration": "0,14s",
+        "durationInSeconds": 0.14081072807312012,
+        "name": "\"context\"",
+        "nodeIdentifierURL": "test://com.apple.xcode/AI_HLY/AI_HLYTests/HanlinConversationLiveInterventionTests/originalRequestAuthorityIsRequiredAtEveryFrontdoor(field:)?args=28b8c501c87f18578903305c7401cd4442a59d22af37a90fc558e694189456fc",
+        "nodeType": "Arguments",
+        "result": "Passed"
+      }
+    },
+    {
+      "method": "HanlinConversationLiveInterventionTests/originalRequestAuthorityIsRequiredAtEveryFrontdoor(field:)",
+      "arguments": [
+        "record"
+      ],
+      "status": "Passed",
+      "nodeIdentifierURL": "test://com.apple.xcode/AI_HLY/AI_HLYTests/HanlinConversationLiveInterventionTests/originalRequestAuthorityIsRequiredAtEveryFrontdoor(field:)?args=d88a7ce5a47d826a6fa4463c9423b177b0df662ca6a121997e591f944facd332",
+      "rawDisplay": "\"record\"",
+      "rawNode": {
+        "duration": "0,028s",
+        "durationInSeconds": 0.027720212936401367,
+        "name": "\"record\"",
+        "nodeIdentifierURL": "test://com.apple.xcode/AI_HLY/AI_HLYTests/HanlinConversationLiveInterventionTests/originalRequestAuthorityIsRequiredAtEveryFrontdoor(field:)?args=d88a7ce5a47d826a6fa4463c9423b177b0df662ca6a121997e591f944facd332",
+        "nodeType": "Arguments",
+        "result": "Passed"
+      }
+    },
+    {
+      "method": "HanlinConversationLiveInterventionTests/originalRequestAuthorityIsRequiredAtEveryFrontdoor(field:)",
+      "arguments": [
+        "conversation"
+      ],
+      "status": "Passed",
+      "nodeIdentifierURL": "test://com.apple.xcode/AI_HLY/AI_HLYTests/HanlinConversationLiveInterventionTests/originalRequestAuthorityIsRequiredAtEveryFrontdoor(field:)?args=71584965a493f60e101775f20fe4380376c8e47ac71270e7cc66fa2e83528043",
+      "rawDisplay": "\"conversation\"",
+      "rawNode": {
+        "duration": "0,03s",
+        "durationInSeconds": 0.030410051345825195,
+        "name": "\"conversation\"",
+        "nodeIdentifierURL": "test://com.apple.xcode/AI_HLY/AI_HLYTests/HanlinConversationLiveInterventionTests/originalRequestAuthorityIsRequiredAtEveryFrontdoor(field:)?args=71584965a493f60e101775f20fe4380376c8e47ac71270e7cc66fa2e83528043",
+        "nodeType": "Arguments",
+        "result": "Passed"
+      }
+    },
+    {
+      "method": "HanlinConversationLiveInterventionTests/originalRequestAuthorityIsRequiredAtEveryFrontdoor(field:)",
+      "arguments": [
+        "scene"
+      ],
+      "status": "Passed",
+      "nodeIdentifierURL": "test://com.apple.xcode/AI_HLY/AI_HLYTests/HanlinConversationLiveInterventionTests/originalRequestAuthorityIsRequiredAtEveryFrontdoor(field:)?args=e8f625c40b0e710f847d6eb25a05c7e10e6291793baf29fdd0adfba55e1e2579",
+      "rawDisplay": "\"scene\"",
+      "rawNode": {
+        "duration": "0,03s",
+        "durationInSeconds": 0.0298309326171875,
+        "name": "\"scene\"",
+        "nodeIdentifierURL": "test://com.apple.xcode/AI_HLY/AI_HLYTests/HanlinConversationLiveInterventionTests/originalRequestAuthorityIsRequiredAtEveryFrontdoor(field:)?args=e8f625c40b0e710f847d6eb25a05c7e10e6291793baf29fdd0adfba55e1e2579",
+        "nodeType": "Arguments",
+        "result": "Passed"
+      }
+    },
+    {
+      "method": "HanlinConversationLiveInterventionTests/originalRequestAuthorityIsRequiredAtEveryFrontdoor(field:)",
+      "arguments": [
+        "row"
+      ],
+      "status": "Passed",
+      "nodeIdentifierURL": "test://com.apple.xcode/AI_HLY/AI_HLYTests/HanlinConversationLiveInterventionTests/originalRequestAuthorityIsRequiredAtEveryFrontdoor(field:)?args=32d78dbd6700ffcd6e9b0a3ee27eacb94a9d577f27cabb6e08b6447fab06785c",
+      "rawDisplay": "\"row\"",
+      "rawNode": {
+        "duration": "0,031s",
+        "durationInSeconds": 0.031410932540893555,
+        "name": "\"row\"",
+        "nodeIdentifierURL": "test://com.apple.xcode/AI_HLY/AI_HLYTests/HanlinConversationLiveInterventionTests/originalRequestAuthorityIsRequiredAtEveryFrontdoor(field:)?args=32d78dbd6700ffcd6e9b0a3ee27eacb94a9d577f27cabb6e08b6447fab06785c",
+        "nodeType": "Arguments",
+        "result": "Passed"
+      }
+    },
+    {
+      "method": "HanlinConversationLiveInterventionTests/originalRequestAuthorityIsRequiredAtEveryFrontdoor(field:)",
+      "arguments": [
+        "uiRun"
+      ],
+      "status": "Passed",
+      "nodeIdentifierURL": "test://com.apple.xcode/AI_HLY/AI_HLYTests/HanlinConversationLiveInterventionTests/originalRequestAuthorityIsRequiredAtEveryFrontdoor(field:)?args=48262b60ee029ba5b7a02f16ffff81f0acdb093614fd04a52e146dce90ab7b27",
+      "rawDisplay": "\"uiRun\"",
+      "rawNode": {
+        "duration": "0,03s",
+        "durationInSeconds": 0.030186891555786133,
+        "name": "\"uiRun\"",
+        "nodeIdentifierURL": "test://com.apple.xcode/AI_HLY/AI_HLYTests/HanlinConversationLiveInterventionTests/originalRequestAuthorityIsRequiredAtEveryFrontdoor(field:)?args=48262b60ee029ba5b7a02f16ffff81f0acdb093614fd04a52e146dce90ab7b27",
+        "nodeType": "Arguments",
+        "result": "Passed"
+      }
+    },
+    {
+      "method": "HanlinConversationLiveInterventionTests/originalRequestAuthorityIsRequiredAtEveryFrontdoor(field:)",
+      "arguments": [
+        "temporary"
+      ],
+      "status": "Passed",
+      "nodeIdentifierURL": "test://com.apple.xcode/AI_HLY/AI_HLYTests/HanlinConversationLiveInterventionTests/originalRequestAuthorityIsRequiredAtEveryFrontdoor(field:)?args=329a7f9fd9c23776ea37aa625fe04b6d5ff06453dd193e93ccc16122b75bedcb",
+      "rawDisplay": "\"temporary\"",
+      "rawNode": {
+        "duration": "0,034s",
+        "durationInSeconds": 0.03408670425415039,
+        "name": "\"temporary\"",
+        "nodeIdentifierURL": "test://com.apple.xcode/AI_HLY/AI_HLYTests/HanlinConversationLiveInterventionTests/originalRequestAuthorityIsRequiredAtEveryFrontdoor(field:)?args=329a7f9fd9c23776ea37aa625fe04b6d5ff06453dd193e93ccc16122b75bedcb",
+        "nodeType": "Arguments",
+        "result": "Passed"
+      }
+    },
+    {
+      "method": "HanlinConversationLiveInterventionTests/serializedScopeCannotSelectAnUnregisteredIdentity(field:)",
+      "arguments": [
+        "session"
+      ],
+      "status": "Passed",
+      "nodeIdentifierURL": "test://com.apple.xcode/AI_HLY/AI_HLYTests/HanlinConversationLiveInterventionTests/serializedScopeCannotSelectAnUnregisteredIdentity(field:)?args=d4cd9053a12d5c8ed47e7b71a96e426a7ba4be9cf2deb5ae0b514f1c6749ed1d",
+      "rawDisplay": "\"session\"",
+      "rawNode": {
+        "duration": "0,037s",
+        "durationInSeconds": 0.0371401309967041,
+        "name": "\"session\"",
+        "nodeIdentifierURL": "test://com.apple.xcode/AI_HLY/AI_HLYTests/HanlinConversationLiveInterventionTests/serializedScopeCannotSelectAnUnregisteredIdentity(field:)?args=d4cd9053a12d5c8ed47e7b71a96e426a7ba4be9cf2deb5ae0b514f1c6749ed1d",
+        "nodeType": "Arguments",
+        "result": "Passed"
+      }
+    },
+    {
+      "method": "HanlinConversationLiveInterventionTests/serializedScopeCannotSelectAnUnregisteredIdentity(field:)",
+      "arguments": [
+        "conversation"
+      ],
+      "status": "Passed",
+      "nodeIdentifierURL": "test://com.apple.xcode/AI_HLY/AI_HLYTests/HanlinConversationLiveInterventionTests/serializedScopeCannotSelectAnUnregisteredIdentity(field:)?args=71584965a493f60e101775f20fe4380376c8e47ac71270e7cc66fa2e83528043",
+      "rawDisplay": "\"conversation\"",
+      "rawNode": {
+        "duration": "0,032s",
+        "durationInSeconds": 0.03226804733276367,
+        "name": "\"conversation\"",
+        "nodeIdentifierURL": "test://com.apple.xcode/AI_HLY/AI_HLYTests/HanlinConversationLiveInterventionTests/serializedScopeCannotSelectAnUnregisteredIdentity(field:)?args=71584965a493f60e101775f20fe4380376c8e47ac71270e7cc66fa2e83528043",
+        "nodeType": "Arguments",
+        "result": "Passed"
+      }
+    },
+    {
+      "method": "HanlinConversationLiveInterventionTests/serializedScopeCannotSelectAnUnregisteredIdentity(field:)",
+      "arguments": [
+        "namespace"
+      ],
+      "status": "Passed",
+      "nodeIdentifierURL": "test://com.apple.xcode/AI_HLY/AI_HLYTests/HanlinConversationLiveInterventionTests/serializedScopeCannotSelectAnUnregisteredIdentity(field:)?args=c664670b10d6de79c5aa1711e1d470907125878fa14bbb52c356482498e6aab6",
+      "rawDisplay": "\"namespace\"",
+      "rawNode": {
+        "duration": "0,034s",
+        "durationInSeconds": 0.03372931480407715,
+        "name": "\"namespace\"",
+        "nodeIdentifierURL": "test://com.apple.xcode/AI_HLY/AI_HLYTests/HanlinConversationLiveInterventionTests/serializedScopeCannotSelectAnUnregisteredIdentity(field:)?args=c664670b10d6de79c5aa1711e1d470907125878fa14bbb52c356482498e6aab6",
+        "nodeType": "Arguments",
+        "result": "Passed"
+      }
+    },
+    {
+      "method": "HanlinConversationLiveInterventionTests/serializedScopeCannotSelectAnUnregisteredIdentity(field:)",
+      "arguments": [
+        "scene"
+      ],
+      "status": "Passed",
+      "nodeIdentifierURL": "test://com.apple.xcode/AI_HLY/AI_HLYTests/HanlinConversationLiveInterventionTests/serializedScopeCannotSelectAnUnregisteredIdentity(field:)?args=e8f625c40b0e710f847d6eb25a05c7e10e6291793baf29fdd0adfba55e1e2579",
+      "rawDisplay": "\"scene\"",
+      "rawNode": {
+        "duration": "0,03s",
+        "durationInSeconds": 0.030006885528564453,
+        "name": "\"scene\"",
+        "nodeIdentifierURL": "test://com.apple.xcode/AI_HLY/AI_HLYTests/HanlinConversationLiveInterventionTests/serializedScopeCannotSelectAnUnregisteredIdentity(field:)?args=e8f625c40b0e710f847d6eb25a05c7e10e6291793baf29fdd0adfba55e1e2579",
+        "nodeType": "Arguments",
+        "result": "Passed"
+      }
+    },
+    {
+      "method": "HanlinConversationLiveInterventionTests/serializedScopeCannotSelectAnUnregisteredIdentity(field:)",
+      "arguments": [
+        "generation"
+      ],
+      "status": "Passed",
+      "nodeIdentifierURL": "test://com.apple.xcode/AI_HLY/AI_HLYTests/HanlinConversationLiveInterventionTests/serializedScopeCannotSelectAnUnregisteredIdentity(field:)?args=521df8bdffbb831fe00579ccd847d78725251293841a2b197978cc80db856810",
+      "rawDisplay": "\"generation\"",
+      "rawNode": {
+        "duration": "0,029s",
+        "durationInSeconds": 0.028554916381835938,
+        "name": "\"generation\"",
+        "nodeIdentifierURL": "test://com.apple.xcode/AI_HLY/AI_HLYTests/HanlinConversationLiveInterventionTests/serializedScopeCannotSelectAnUnregisteredIdentity(field:)?args=521df8bdffbb831fe00579ccd847d78725251293841a2b197978cc80db856810",
+        "nodeType": "Arguments",
+        "result": "Passed"
+      }
+    },
+    {
+      "method": "HanlinConversationLiveInterventionTests/parentRevocationClosesItsRegisteredChildFrontdoor(replaceRequest:)",
+      "arguments": [
+        false
+      ],
+      "status": "Passed",
+      "nodeIdentifierURL": "test://com.apple.xcode/AI_HLY/AI_HLYTests/HanlinConversationLiveInterventionTests/parentRevocationClosesItsRegisteredChildFrontdoor(replaceRequest:)?args=fcbcf165908dd18a9e49f7ff27810176db8e9f63b4352213741664245224f8aa",
+      "rawDisplay": "false",
+      "rawNode": {
+        "duration": "0,071s",
+        "durationInSeconds": 0.0709989070892334,
+        "name": "false",
+        "nodeIdentifierURL": "test://com.apple.xcode/AI_HLY/AI_HLYTests/HanlinConversationLiveInterventionTests/parentRevocationClosesItsRegisteredChildFrontdoor(replaceRequest:)?args=fcbcf165908dd18a9e49f7ff27810176db8e9f63b4352213741664245224f8aa",
+        "nodeType": "Arguments",
+        "result": "Passed"
+      }
+    },
+    {
+      "method": "HanlinConversationLiveInterventionTests/parentRevocationClosesItsRegisteredChildFrontdoor(replaceRequest:)",
+      "arguments": [
+        true
+      ],
+      "status": "Passed",
+      "nodeIdentifierURL": "test://com.apple.xcode/AI_HLY/AI_HLYTests/HanlinConversationLiveInterventionTests/parentRevocationClosesItsRegisteredChildFrontdoor(replaceRequest:)?args=b5bea41b6c623f7c09f1bf24dcae58ebab3c0cdd90ad966bc43a45b44867e12b",
+      "rawDisplay": "true",
+      "rawNode": {
+        "duration": "0,062s",
+        "durationInSeconds": 0.062201738357543945,
+        "name": "true",
+        "nodeIdentifierURL": "test://com.apple.xcode/AI_HLY/AI_HLYTests/HanlinConversationLiveInterventionTests/parentRevocationClosesItsRegisteredChildFrontdoor(replaceRequest:)?args=b5bea41b6c623f7c09f1bf24dcae58ebab3c0cdd90ad966bc43a45b44867e12b",
+        "nodeType": "Arguments",
+        "result": "Passed"
+      }
+    },
+    {
+      "method": "HanlinConversationLiveInterventionTests/newAdmissionCannotAdoptThePreviousOwnerRequest()",
+      "arguments": null,
+      "status": "Passed",
+      "nodeIdentifierURL": "test://com.apple.xcode/AI_HLY/AI_HLYTests/HanlinConversationLiveInterventionTests/newAdmissionCannotAdoptThePreviousOwnerRequest()",
+      "rawNode": {
+        "duration": "0,08s",
+        "durationInSeconds": 0.08027410507202148,
+        "name": "newAdmissionCannotAdoptThePreviousOwnerRequest()",
+        "nodeIdentifier": "HanlinConversationLiveInterventionTests/newAdmissionCannotAdoptThePreviousOwnerRequest()",
+        "nodeIdentifierURL": "test://com.apple.xcode/AI_HLY/AI_HLYTests/HanlinConversationLiveInterventionTests/newAdmissionCannotAdoptThePreviousOwnerRequest()",
+        "nodeType": "Test Case",
+        "result": "Passed"
+      }
+    },
+    {
+      "method": "HanlinConversationLiveInterventionTests/cancelledReceiptCallerDoesNotWithdrawAnAcceptedInstruction()",
+      "arguments": null,
+      "status": "Passed",
+      "nodeIdentifierURL": "test://com.apple.xcode/AI_HLY/AI_HLYTests/HanlinConversationLiveInterventionTests/cancelledReceiptCallerDoesNotWithdrawAnAcceptedInstruction()",
+      "rawNode": {
+        "duration": "0,049s",
+        "durationInSeconds": 0.04935097694396973,
+        "name": "cancelledReceiptCallerDoesNotWithdrawAnAcceptedInstruction()",
+        "nodeIdentifier": "HanlinConversationLiveInterventionTests/cancelledReceiptCallerDoesNotWithdrawAnAcceptedInstruction()",
+        "nodeIdentifierURL": "test://com.apple.xcode/AI_HLY/AI_HLYTests/HanlinConversationLiveInterventionTests/cancelledReceiptCallerDoesNotWithdrawAnAcceptedInstruction()",
+        "nodeType": "Test Case",
+        "result": "Passed"
+      }
+    },
+    {
+      "method": "HanlinConversationLiveInterventionTests/publicControllerAdmitsTheOriginalInstructionIntoTheNextHTTPBody()",
+      "arguments": null,
+      "status": "Failed",
+      "nodeIdentifierURL": "test://com.apple.xcode/AI_HLY/AI_HLYTests/HanlinConversationLiveInterventionTests/publicControllerAdmitsTheOriginalInstructionIntoTheNextHTTPBody()",
+      "rawNode": {
+        "children": [
+          {
+            "name": "Caught error: .unsupportedTools",
+            "nodeType": "Failure Message",
+            "sourceLocation": {
+              "filePath": "/Users/m1/builds/hanlin-integration-unit-host-7d404929/source/AI_HLYTests/HanlinConversationLiveInterventionTests.swift",
+              "lineNumber": 0
+            }
+          }
+        ],
+        "duration": "0,63s",
+        "durationInSeconds": 0.6275680065155029,
+        "name": "publicControllerAdmitsTheOriginalInstructionIntoTheNextHTTPBody()",
+        "nodeIdentifier": "HanlinConversationLiveInterventionTests/publicControllerAdmitsTheOriginalInstructionIntoTheNextHTTPBody()",
+        "nodeIdentifierURL": "test://com.apple.xcode/AI_HLY/AI_HLYTests/HanlinConversationLiveInterventionTests/publicControllerAdmitsTheOriginalInstructionIntoTheNextHTTPBody()",
+        "nodeType": "Test Case",
+        "result": "Failed"
+      }
+    },
+    {
+      "method": "HanlinConversationLiveInterventionTests/publicStopRevokesTheOriginalScopeAndDrainsThePausedHTTPProducer()",
+      "arguments": null,
+      "status": "Passed",
+      "nodeIdentifierURL": "test://com.apple.xcode/AI_HLY/AI_HLYTests/HanlinConversationLiveInterventionTests/publicStopRevokesTheOriginalScopeAndDrainsThePausedHTTPProducer()",
+      "rawNode": {
+        "duration": "0,3s",
+        "durationInSeconds": 0.2994251251220703,
+        "name": "publicStopRevokesTheOriginalScopeAndDrainsThePausedHTTPProducer()",
+        "nodeIdentifier": "HanlinConversationLiveInterventionTests/publicStopRevokesTheOriginalScopeAndDrainsThePausedHTTPProducer()",
+        "nodeIdentifierURL": "test://com.apple.xcode/AI_HLY/AI_HLYTests/HanlinConversationLiveInterventionTests/publicStopRevokesTheOriginalScopeAndDrainsThePausedHTTPProducer()",
+        "nodeType": "Test Case",
+        "result": "Passed"
+      }
+    },
+    {
+      "method": "HanlinConversationLiveInterventionTests/plainTextRequestCannotInventACanonicalInterventionRun()",
+      "arguments": null,
+      "status": "Passed",
+      "nodeIdentifierURL": "test://com.apple.xcode/AI_HLY/AI_HLYTests/HanlinConversationLiveInterventionTests/plainTextRequestCannotInventACanonicalInterventionRun()",
+      "rawNode": {
+        "duration": "0,43s",
+        "durationInSeconds": 0.4335029125213623,
+        "name": "plainTextRequestCannotInventACanonicalInterventionRun()",
+        "nodeIdentifier": "HanlinConversationLiveInterventionTests/plainTextRequestCannotInventACanonicalInterventionRun()",
+        "nodeIdentifierURL": "test://com.apple.xcode/AI_HLY/AI_HLYTests/HanlinConversationLiveInterventionTests/plainTextRequestCannotInventACanonicalInterventionRun()",
+        "nodeType": "Test Case",
+        "result": "Passed"
+      }
+    }
+  ],
+  "qualifiedPasses": [
+    {
+      "method": "AgentDiagnosticsRefusalReviewTests/actualEncryptedUnicodeRefusalShowsBothOriginalTypedResults(_:)",
+      "arguments": [
+        "Refused"
+      ],
+      "status": "Passed",
+      "nodeIdentifierURL": "test://com.apple.xcode/AI_HLY/AI_HLYTests/AgentDiagnosticsRefusalReviewTests/actualEncryptedUnicodeRefusalShowsBothOriginalTypedResults(_:)?args=832a7e911382e48e449639cd5486df67f2ae19627774b649c79d66c231a141de",
+      "rawDisplay": "\"Refused\"",
+      "rawNode": {
+        "duration": "0,13s",
+        "durationInSeconds": 0.1280059814453125,
+        "name": "\"Refused\"",
+        "nodeIdentifierURL": "test://com.apple.xcode/AI_HLY/AI_HLYTests/AgentDiagnosticsRefusalReviewTests/actualEncryptedUnicodeRefusalShowsBothOriginalTypedResults(_:)?args=832a7e911382e48e449639cd5486df67f2ae19627774b649c79d66c231a141de",
+        "nodeType": "Arguments",
+        "result": "Passed"
+      }
+    },
+    {
+      "method": "AgentDiagnosticsRefusalReviewTests/actualEncryptedUnicodeRefusalShowsBothOriginalTypedResults(_:)",
+      "arguments": [
+        "לא אוכל לעזור"
+      ],
+      "status": "Passed",
+      "nodeIdentifierURL": "test://com.apple.xcode/AI_HLY/AI_HLYTests/AgentDiagnosticsRefusalReviewTests/actualEncryptedUnicodeRefusalShowsBothOriginalTypedResults(_:)?args=37b0108c41ff36951c1ad53168f102b0277ba954f47a4494c30b6fe5521bfffe",
+      "rawDisplay": "\"לא אוכל לעזור\"",
+      "rawNode": {
+        "duration": "0,047s",
+        "durationInSeconds": 0.04741501808166504,
+        "name": "\"לא אוכל לעזור\"",
+        "nodeIdentifierURL": "test://com.apple.xcode/AI_HLY/AI_HLYTests/AgentDiagnosticsRefusalReviewTests/actualEncryptedUnicodeRefusalShowsBothOriginalTypedResults(_:)?args=37b0108c41ff36951c1ad53168f102b0277ba954f47a4494c30b6fe5521bfffe",
+        "nodeType": "Arguments",
+        "result": "Passed"
+      }
+    },
+    {
+      "method": "AgentDiagnosticsRefusalReviewTests/actualEncryptedUnicodeRefusalShowsBothOriginalTypedResults(_:)",
+      "arguments": [
+        "无法提供🙂"
+      ],
+      "status": "Passed",
+      "nodeIdentifierURL": "test://com.apple.xcode/AI_HLY/AI_HLYTests/AgentDiagnosticsRefusalReviewTests/actualEncryptedUnicodeRefusalShowsBothOriginalTypedResults(_:)?args=2f3fcc4677f08d7d6a771215634f8f3a325b8f9a7f8dd527c41ea7dc52e691a5",
+      "rawDisplay": "\"无法提供🙂\"",
+      "rawNode": {
+        "duration": "0,029s",
+        "durationInSeconds": 0.029048919677734375,
+        "name": "\"无法提供🙂\"",
+        "nodeIdentifierURL": "test://com.apple.xcode/AI_HLY/AI_HLYTests/AgentDiagnosticsRefusalReviewTests/actualEncryptedUnicodeRefusalShowsBothOriginalTypedResults(_:)?args=2f3fcc4677f08d7d6a771215634f8f3a325b8f9a7f8dd527c41ea7dc52e691a5",
+        "nodeType": "Arguments",
+        "result": "Passed"
+      }
+    },
+    {
+      "method": "AgentDiagnosticsRefusalReviewTests/actualEncryptedUnicodeRefusalShowsBothOriginalTypedResults(_:)",
+      "arguments": [
+        "é"
+      ],
+      "status": "Passed",
+      "nodeIdentifierURL": "test://com.apple.xcode/AI_HLY/AI_HLYTests/AgentDiagnosticsRefusalReviewTests/actualEncryptedUnicodeRefusalShowsBothOriginalTypedResults(_:)?args=3d68ce21f2899a475713cdbe7562ba9bdb6b1dfde8af1f221bdff4a0935b53b2",
+      "rawDisplay": "\"é\"",
+      "rawNode": {
+        "duration": "0,028s",
+        "durationInSeconds": 0.028464078903198242,
+        "name": "\"é\"",
+        "nodeIdentifierURL": "test://com.apple.xcode/AI_HLY/AI_HLYTests/AgentDiagnosticsRefusalReviewTests/actualEncryptedUnicodeRefusalShowsBothOriginalTypedResults(_:)?args=3d68ce21f2899a475713cdbe7562ba9bdb6b1dfde8af1f221bdff4a0935b53b2",
+        "nodeType": "Arguments",
+        "result": "Passed"
+      }
+    },
+    {
+      "method": "AgentDiagnosticsRefusalReviewTests/actualEncryptedUnicodeRefusalShowsBothOriginalTypedResults(_:)",
+      "arguments": [
+        "👩🏽‍💻"
+      ],
+      "status": "Passed",
+      "nodeIdentifierURL": "test://com.apple.xcode/AI_HLY/AI_HLYTests/AgentDiagnosticsRefusalReviewTests/actualEncryptedUnicodeRefusalShowsBothOriginalTypedResults(_:)?args=80706a998fb3f2f1e707217d7540882af5d12dfbef49703f7858439a7182f5a9",
+      "rawDisplay": "\"👩🏽‍💻\"",
+      "rawNode": {
+        "duration": "0,064s",
+        "durationInSeconds": 0.0636141300201416,
+        "name": "\"👩🏽‍💻\"",
+        "nodeIdentifierURL": "test://com.apple.xcode/AI_HLY/AI_HLYTests/AgentDiagnosticsRefusalReviewTests/actualEncryptedUnicodeRefusalShowsBothOriginalTypedResults(_:)?args=80706a998fb3f2f1e707217d7540882af5d12dfbef49703f7858439a7182f5a9",
+        "nodeType": "Arguments",
+        "result": "Passed"
+      }
+    },
+    {
+      "method": "AgentDiagnosticsRefusalReviewTests/actualEncryptedUnicodeRefusalShowsBothOriginalTypedResults(_:)",
+      "arguments": [
+        " \t\r\n "
+      ],
+      "status": "Passed",
+      "nodeIdentifierURL": "test://com.apple.xcode/AI_HLY/AI_HLYTests/AgentDiagnosticsRefusalReviewTests/actualEncryptedUnicodeRefusalShowsBothOriginalTypedResults(_:)?args=853f22cb64afbbdae1d7fd2409bb9b778b6fbf8acf2c65ee9c41b437b142f15d",
+      "rawDisplay": "\" \t\r  \"",
+      "rawNode": {
+        "duration": "0,021s",
+        "durationInSeconds": 0.021298885345458984,
+        "name": "\" \t\r  \"",
+        "nodeIdentifierURL": "test://com.apple.xcode/AI_HLY/AI_HLYTests/AgentDiagnosticsRefusalReviewTests/actualEncryptedUnicodeRefusalShowsBothOriginalTypedResults(_:)?args=853f22cb64afbbdae1d7fd2409bb9b778b6fbf8acf2c65ee9c41b437b142f15d",
+        "nodeType": "Arguments",
+        "result": "Passed"
+      }
+    },
+    {
+      "method": "AgentDiagnosticsRefusalReviewTests/originalProviderFinishReasonIsSeparateFromSuccessfulSDKCompletion(_:)",
+      "arguments": [
+        "stop"
+      ],
+      "status": "Passed",
+      "nodeIdentifierURL": "test://com.apple.xcode/AI_HLY/AI_HLYTests/AgentDiagnosticsRefusalReviewTests/originalProviderFinishReasonIsSeparateFromSuccessfulSDKCompletion(_:)?args=6f2be2fe58ca2ba48e809c9588269fb710ce2535ba22acafb1123cdbb7421a02",
+      "rawDisplay": "\"stop\"",
+      "rawNode": {
+        "duration": "0,23s",
+        "durationInSeconds": 0.22754502296447754,
+        "name": "\"stop\"",
+        "nodeIdentifierURL": "test://com.apple.xcode/AI_HLY/AI_HLYTests/AgentDiagnosticsRefusalReviewTests/originalProviderFinishReasonIsSeparateFromSuccessfulSDKCompletion(_:)?args=6f2be2fe58ca2ba48e809c9588269fb710ce2535ba22acafb1123cdbb7421a02",
+        "nodeType": "Arguments",
+        "result": "Passed"
+      }
+    },
+    {
+      "method": "AgentDiagnosticsRefusalReviewTests/originalProviderFinishReasonIsSeparateFromSuccessfulSDKCompletion(_:)",
+      "arguments": [
+        "length"
+      ],
+      "status": "Passed",
+      "nodeIdentifierURL": "test://com.apple.xcode/AI_HLY/AI_HLYTests/AgentDiagnosticsRefusalReviewTests/originalProviderFinishReasonIsSeparateFromSuccessfulSDKCompletion(_:)?args=30f825decffd0dc7f2f4a7e3b65fd154fb6bccf6bf5eb834d02154107cdf4d82",
+      "rawDisplay": "\"length\"",
+      "rawNode": {
+        "duration": "0,088s",
+        "durationInSeconds": 0.08782005310058594,
+        "name": "\"length\"",
+        "nodeIdentifierURL": "test://com.apple.xcode/AI_HLY/AI_HLYTests/AgentDiagnosticsRefusalReviewTests/originalProviderFinishReasonIsSeparateFromSuccessfulSDKCompletion(_:)?args=30f825decffd0dc7f2f4a7e3b65fd154fb6bccf6bf5eb834d02154107cdf4d82",
+        "nodeType": "Arguments",
+        "result": "Passed"
+      }
+    },
+    {
+      "method": "AgentDiagnosticsRefusalReviewTests/originalProviderFinishReasonIsSeparateFromSuccessfulSDKCompletion(_:)",
+      "arguments": [
+        "content_filter"
+      ],
+      "status": "Passed",
+      "nodeIdentifierURL": "test://com.apple.xcode/AI_HLY/AI_HLYTests/AgentDiagnosticsRefusalReviewTests/originalProviderFinishReasonIsSeparateFromSuccessfulSDKCompletion(_:)?args=23ab05e0766d16f5399ea3ed0738a6741f149814412b9fcedecbfe736933a37e",
+      "rawDisplay": "\"content_filter\"",
+      "rawNode": {
+        "duration": "0,1s",
+        "durationInSeconds": 0.10383176803588867,
+        "name": "\"content_filter\"",
+        "nodeIdentifierURL": "test://com.apple.xcode/AI_HLY/AI_HLYTests/AgentDiagnosticsRefusalReviewTests/originalProviderFinishReasonIsSeparateFromSuccessfulSDKCompletion(_:)?args=23ab05e0766d16f5399ea3ed0738a6741f149814412b9fcedecbfe736933a37e",
+        "nodeType": "Arguments",
+        "result": "Passed"
+      }
+    },
+    {
+      "method": "AgentDiagnosticsRefusalReviewTests/originalProviderFinishReasonIsSeparateFromSuccessfulSDKCompletion(_:)",
+      "arguments": [
+        "done"
+      ],
+      "status": "Passed",
+      "nodeIdentifierURL": "test://com.apple.xcode/AI_HLY/AI_HLYTests/AgentDiagnosticsRefusalReviewTests/originalProviderFinishReasonIsSeparateFromSuccessfulSDKCompletion(_:)?args=58bf5b5478e5d1fb7441daeff9fd1ed60a4ad5fbfabc64715cd8608f3f59f6da",
+      "rawDisplay": "\"done\"",
+      "rawNode": {
+        "duration": "0,16s",
+        "durationInSeconds": 0.1606910228729248,
+        "name": "\"done\"",
+        "nodeIdentifierURL": "test://com.apple.xcode/AI_HLY/AI_HLYTests/AgentDiagnosticsRefusalReviewTests/originalProviderFinishReasonIsSeparateFromSuccessfulSDKCompletion(_:)?args=58bf5b5478e5d1fb7441daeff9fd1ed60a4ad5fbfabc64715cd8608f3f59f6da",
+        "nodeType": "Arguments",
+        "result": "Passed"
+      }
+    },
+    {
+      "method": "AgentDiagnosticsRefusalReviewTests/originalProviderFinishReasonIsSeparateFromSuccessfulSDKCompletion(_:)",
+      "arguments": [
+        "eof"
+      ],
+      "status": "Passed",
+      "nodeIdentifierURL": "test://com.apple.xcode/AI_HLY/AI_HLYTests/AgentDiagnosticsRefusalReviewTests/originalProviderFinishReasonIsSeparateFromSuccessfulSDKCompletion(_:)?args=6fd323ed2c2e8385192eb57c25830459a2d9fea66c8fbc37c8585b32b699c805",
+      "rawDisplay": "\"eof\"",
+      "rawNode": {
+        "duration": "0,15s",
+        "durationInSeconds": 0.1509721279144287,
+        "name": "\"eof\"",
+        "nodeIdentifierURL": "test://com.apple.xcode/AI_HLY/AI_HLYTests/AgentDiagnosticsRefusalReviewTests/originalProviderFinishReasonIsSeparateFromSuccessfulSDKCompletion(_:)?args=6fd323ed2c2e8385192eb57c25830459a2d9fea66c8fbc37c8585b32b699c805",
+        "nodeType": "Arguments",
+        "result": "Passed"
+      }
+    },
+    {
+      "method": "AgentDiagnosticsRefusalReviewTests/splitCapturedCredentialsAreRedactedFromTheWholeRefusalComparison()",
+      "arguments": null,
+      "status": "Passed",
+      "nodeIdentifierURL": "test://com.apple.xcode/AI_HLY/AI_HLYTests/AgentDiagnosticsRefusalReviewTests/splitCapturedCredentialsAreRedactedFromTheWholeRefusalComparison()",
+      "rawNode": {
+        "duration": "2s",
+        "durationInSeconds": 2.058375120162964,
+        "name": "splitCapturedCredentialsAreRedactedFromTheWholeRefusalComparison()",
+        "nodeIdentifier": "AgentDiagnosticsRefusalReviewTests/splitCapturedCredentialsAreRedactedFromTheWholeRefusalComparison()",
+        "nodeIdentifierURL": "test://com.apple.xcode/AI_HLY/AI_HLYTests/AgentDiagnosticsRefusalReviewTests/splitCapturedCredentialsAreRedactedFromTheWholeRefusalComparison()",
+        "nodeType": "Test Case",
+        "result": "Passed"
+      }
+    },
+    {
+      "method": "AgentDiagnosticsRefusalReviewTests/ordinaryOrWrongTypedRefusalDoesNotCreateAnExplicitRefusalSection(_:)",
+      "arguments": [
+        "absent"
+      ],
+      "status": "Passed",
+      "nodeIdentifierURL": "test://com.apple.xcode/AI_HLY/AI_HLYTests/AgentDiagnosticsRefusalReviewTests/ordinaryOrWrongTypedRefusalDoesNotCreateAnExplicitRefusalSection(_:)?args=15dbb2c4361b809a46b847b3b6c071f3c27c096057d31c45351902b79fe39efd",
+      "rawDisplay": "\"absent\"",
+      "rawNode": {
+        "duration": "0,026s",
+        "durationInSeconds": 0.02557086944580078,
+        "name": "\"absent\"",
+        "nodeIdentifierURL": "test://com.apple.xcode/AI_HLY/AI_HLYTests/AgentDiagnosticsRefusalReviewTests/ordinaryOrWrongTypedRefusalDoesNotCreateAnExplicitRefusalSection(_:)?args=15dbb2c4361b809a46b847b3b6c071f3c27c096057d31c45351902b79fe39efd",
+        "nodeType": "Arguments",
+        "result": "Passed"
+      }
+    },
+    {
+      "method": "AgentDiagnosticsRefusalReviewTests/ordinaryOrWrongTypedRefusalDoesNotCreateAnExplicitRefusalSection(_:)",
+      "arguments": [
+        "null"
+      ],
+      "status": "Passed",
+      "nodeIdentifierURL": "test://com.apple.xcode/AI_HLY/AI_HLYTests/AgentDiagnosticsRefusalReviewTests/ordinaryOrWrongTypedRefusalDoesNotCreateAnExplicitRefusalSection(_:)?args=f072cbec3bf8841871d4284230c5e983dc211a56837aed862487148f947d1a1f",
+      "rawDisplay": "\"null\"",
+      "rawNode": {
+        "duration": "0,021s",
+        "durationInSeconds": 0.020905017852783203,
+        "name": "\"null\"",
+        "nodeIdentifierURL": "test://com.apple.xcode/AI_HLY/AI_HLYTests/AgentDiagnosticsRefusalReviewTests/ordinaryOrWrongTypedRefusalDoesNotCreateAnExplicitRefusalSection(_:)?args=f072cbec3bf8841871d4284230c5e983dc211a56837aed862487148f947d1a1f",
+        "nodeType": "Arguments",
+        "result": "Passed"
+      }
+    },
+    {
+      "method": "AgentDiagnosticsRefusalReviewTests/ordinaryOrWrongTypedRefusalDoesNotCreateAnExplicitRefusalSection(_:)",
+      "arguments": [
+        "empty"
+      ],
+      "status": "Passed",
+      "nodeIdentifierURL": "test://com.apple.xcode/AI_HLY/AI_HLYTests/AgentDiagnosticsRefusalReviewTests/ordinaryOrWrongTypedRefusalDoesNotCreateAnExplicitRefusalSection(_:)?args=e6845188b1d2aebdf19d13c1613d7a49b5806a7fe336ec775fa182b36719bbc1",
+      "rawDisplay": "\"empty\"",
+      "rawNode": {
+        "duration": "0,022s",
+        "durationInSeconds": 0.021745681762695312,
+        "name": "\"empty\"",
+        "nodeIdentifierURL": "test://com.apple.xcode/AI_HLY/AI_HLYTests/AgentDiagnosticsRefusalReviewTests/ordinaryOrWrongTypedRefusalDoesNotCreateAnExplicitRefusalSection(_:)?args=e6845188b1d2aebdf19d13c1613d7a49b5806a7fe336ec775fa182b36719bbc1",
+        "nodeType": "Arguments",
+        "result": "Passed"
+      }
+    },
+    {
+      "method": "AgentDiagnosticsRefusalReviewTests/ordinaryOrWrongTypedRefusalDoesNotCreateAnExplicitRefusalSection(_:)",
+      "arguments": [
+        "number"
+      ],
+      "status": "Passed",
+      "nodeIdentifierURL": "test://com.apple.xcode/AI_HLY/AI_HLYTests/AgentDiagnosticsRefusalReviewTests/ordinaryOrWrongTypedRefusalDoesNotCreateAnExplicitRefusalSection(_:)?args=fd1a55ee2217c1ac278ab485236d6c199517334ee91e965cf2f6b8575701cd1c",
+      "rawDisplay": "\"number\"",
+      "rawNode": {
+        "duration": "0,026s",
+        "durationInSeconds": 0.02629685401916504,
+        "name": "\"number\"",
+        "nodeIdentifierURL": "test://com.apple.xcode/AI_HLY/AI_HLYTests/AgentDiagnosticsRefusalReviewTests/ordinaryOrWrongTypedRefusalDoesNotCreateAnExplicitRefusalSection(_:)?args=fd1a55ee2217c1ac278ab485236d6c199517334ee91e965cf2f6b8575701cd1c",
+        "nodeType": "Arguments",
+        "result": "Passed"
+      }
+    },
+    {
+      "method": "AgentDiagnosticsRefusalReviewTests/ordinaryOrWrongTypedRefusalDoesNotCreateAnExplicitRefusalSection(_:)",
+      "arguments": [
+        "object"
+      ],
+      "status": "Passed",
+      "nodeIdentifierURL": "test://com.apple.xcode/AI_HLY/AI_HLYTests/AgentDiagnosticsRefusalReviewTests/ordinaryOrWrongTypedRefusalDoesNotCreateAnExplicitRefusalSection(_:)?args=626992da9517ee49930ee1340383a0cc334563d9aa429619a17842d0eeecb524",
+      "rawDisplay": "\"object\"",
+      "rawNode": {
+        "duration": "0,025s",
+        "durationInSeconds": 0.02530503273010254,
+        "name": "\"object\"",
+        "nodeIdentifierURL": "test://com.apple.xcode/AI_HLY/AI_HLYTests/AgentDiagnosticsRefusalReviewTests/ordinaryOrWrongTypedRefusalDoesNotCreateAnExplicitRefusalSection(_:)?args=626992da9517ee49930ee1340383a0cc334563d9aa429619a17842d0eeecb524",
+        "nodeType": "Arguments",
+        "result": "Passed"
+      }
+    },
+    {
+      "method": "AgentDiagnosticsRefusalReviewTests/ordinaryOrWrongTypedRefusalDoesNotCreateAnExplicitRefusalSection(_:)",
+      "arguments": [
+        "finish_only"
+      ],
+      "status": "Passed",
+      "nodeIdentifierURL": "test://com.apple.xcode/AI_HLY/AI_HLYTests/AgentDiagnosticsRefusalReviewTests/ordinaryOrWrongTypedRefusalDoesNotCreateAnExplicitRefusalSection(_:)?args=abf44dd0e04a8008f94f2484e1d8b6e18d25634ae541f507a79dd0779e15caf0",
+      "rawDisplay": "\"finish_only\"",
+      "rawNode": {
+        "duration": "0,024s",
+        "durationInSeconds": 0.023747920989990234,
+        "name": "\"finish_only\"",
+        "nodeIdentifierURL": "test://com.apple.xcode/AI_HLY/AI_HLYTests/AgentDiagnosticsRefusalReviewTests/ordinaryOrWrongTypedRefusalDoesNotCreateAnExplicitRefusalSection(_:)?args=abf44dd0e04a8008f94f2484e1d8b6e18d25634ae541f507a79dd0779e15caf0",
+        "nodeType": "Arguments",
+        "result": "Passed"
+      }
+    },
+    {
+      "method": "AgentDiagnosticsRefusalReviewTests/providerErrorAfterRefusalIsVisibleWithoutClaimingComparableTypedRefusals()",
+      "arguments": null,
+      "status": "Passed",
+      "nodeIdentifierURL": "test://com.apple.xcode/AI_HLY/AI_HLYTests/AgentDiagnosticsRefusalReviewTests/providerErrorAfterRefusalIsVisibleWithoutClaimingComparableTypedRefusals()",
+      "rawNode": {
+        "duration": "0,04s",
+        "durationInSeconds": 0.04041457176208496,
+        "name": "providerErrorAfterRefusalIsVisibleWithoutClaimingComparableTypedRefusals()",
+        "nodeIdentifier": "AgentDiagnosticsRefusalReviewTests/providerErrorAfterRefusalIsVisibleWithoutClaimingComparableTypedRefusals()",
+        "nodeIdentifierURL": "test://com.apple.xcode/AI_HLY/AI_HLYTests/AgentDiagnosticsRefusalReviewTests/providerErrorAfterRefusalIsVisibleWithoutClaimingComparableTypedRefusals()",
+        "nodeType": "Test Case",
+        "result": "Passed"
+      }
+    },
+    {
+      "method": "AgentDiagnosticsRefusalReviewTests/refusalComparisonPrecedesLargeOriginalRequestInTheReviewPreview()",
+      "arguments": null,
+      "status": "Passed",
+      "nodeIdentifierURL": "test://com.apple.xcode/AI_HLY/AI_HLYTests/AgentDiagnosticsRefusalReviewTests/refusalComparisonPrecedesLargeOriginalRequestInTheReviewPreview()",
+      "rawNode": {
+        "duration": "0,17s",
+        "durationInSeconds": 0.16794490814208984,
+        "name": "refusalComparisonPrecedesLargeOriginalRequestInTheReviewPreview()",
+        "nodeIdentifier": "AgentDiagnosticsRefusalReviewTests/refusalComparisonPrecedesLargeOriginalRequestInTheReviewPreview()",
+        "nodeIdentifierURL": "test://com.apple.xcode/AI_HLY/AI_HLYTests/AgentDiagnosticsRefusalReviewTests/refusalComparisonPrecedesLargeOriginalRequestInTheReviewPreview()",
+        "nodeType": "Test Case",
+        "result": "Passed"
+      }
+    },
+    {
+      "method": "AgentDiagnosticsRefusalReviewTests/multipleOriginalAttemptsKeepRefusalTextBoundToItsOwnAttempt()",
+      "arguments": null,
+      "status": "Passed",
+      "nodeIdentifierURL": "test://com.apple.xcode/AI_HLY/AI_HLYTests/AgentDiagnosticsRefusalReviewTests/multipleOriginalAttemptsKeepRefusalTextBoundToItsOwnAttempt()",
+      "rawNode": {
+        "duration": "0,077s",
+        "durationInSeconds": 0.0771028995513916,
+        "name": "multipleOriginalAttemptsKeepRefusalTextBoundToItsOwnAttempt()",
+        "nodeIdentifier": "AgentDiagnosticsRefusalReviewTests/multipleOriginalAttemptsKeepRefusalTextBoundToItsOwnAttempt()",
+        "nodeIdentifierURL": "test://com.apple.xcode/AI_HLY/AI_HLYTests/AgentDiagnosticsRefusalReviewTests/multipleOriginalAttemptsKeepRefusalTextBoundToItsOwnAttempt()",
+        "nodeType": "Test Case",
+        "result": "Passed"
+      }
+    },
+    {
+      "method": "HanlinConversationLiveInterventionTests/originalRootAndRegisteredChildReceiveTheUnmodifiedRequest(childTarget:)",
+      "arguments": [
+        false
+      ],
+      "status": "Passed",
+      "nodeIdentifierURL": "test://com.apple.xcode/AI_HLY/AI_HLYTests/HanlinConversationLiveInterventionTests/originalRootAndRegisteredChildReceiveTheUnmodifiedRequest(childTarget:)?args=fcbcf165908dd18a9e49f7ff27810176db8e9f63b4352213741664245224f8aa",
+      "rawDisplay": "false",
+      "rawNode": {
+        "duration": "0,29s",
+        "durationInSeconds": 0.2856419086456299,
+        "name": "false",
+        "nodeIdentifierURL": "test://com.apple.xcode/AI_HLY/AI_HLYTests/HanlinConversationLiveInterventionTests/originalRootAndRegisteredChildReceiveTheUnmodifiedRequest(childTarget:)?args=fcbcf165908dd18a9e49f7ff27810176db8e9f63b4352213741664245224f8aa",
+        "nodeType": "Arguments",
+        "result": "Passed"
+      }
+    },
+    {
+      "method": "HanlinConversationLiveInterventionTests/originalRootAndRegisteredChildReceiveTheUnmodifiedRequest(childTarget:)",
+      "arguments": [
+        true
+      ],
+      "status": "Passed",
+      "nodeIdentifierURL": "test://com.apple.xcode/AI_HLY/AI_HLYTests/HanlinConversationLiveInterventionTests/originalRootAndRegisteredChildReceiveTheUnmodifiedRequest(childTarget:)?args=b5bea41b6c623f7c09f1bf24dcae58ebab3c0cdd90ad966bc43a45b44867e12b",
+      "rawDisplay": "true",
+      "rawNode": {
+        "duration": "0,15s",
+        "durationInSeconds": 0.1519026756286621,
+        "name": "true",
+        "nodeIdentifierURL": "test://com.apple.xcode/AI_HLY/AI_HLYTests/HanlinConversationLiveInterventionTests/originalRootAndRegisteredChildReceiveTheUnmodifiedRequest(childTarget:)?args=b5bea41b6c623f7c09f1bf24dcae58ebab3c0cdd90ad966bc43a45b44867e12b",
+        "nodeType": "Arguments",
+        "result": "Passed"
+      }
+    },
+    {
+      "method": "HanlinConversationLiveInterventionTests/originalRequestAuthorityIsRequiredAtEveryFrontdoor(field:)",
+      "arguments": [
+        "context"
+      ],
+      "status": "Passed",
+      "nodeIdentifierURL": "test://com.apple.xcode/AI_HLY/AI_HLYTests/HanlinConversationLiveInterventionTests/originalRequestAuthorityIsRequiredAtEveryFrontdoor(field:)?args=28b8c501c87f18578903305c7401cd4442a59d22af37a90fc558e694189456fc",
+      "rawDisplay": "\"context\"",
+      "rawNode": {
+        "duration": "0,14s",
+        "durationInSeconds": 0.14081072807312012,
+        "name": "\"context\"",
+        "nodeIdentifierURL": "test://com.apple.xcode/AI_HLY/AI_HLYTests/HanlinConversationLiveInterventionTests/originalRequestAuthorityIsRequiredAtEveryFrontdoor(field:)?args=28b8c501c87f18578903305c7401cd4442a59d22af37a90fc558e694189456fc",
+        "nodeType": "Arguments",
+        "result": "Passed"
+      }
+    },
+    {
+      "method": "HanlinConversationLiveInterventionTests/originalRequestAuthorityIsRequiredAtEveryFrontdoor(field:)",
+      "arguments": [
+        "record"
+      ],
+      "status": "Passed",
+      "nodeIdentifierURL": "test://com.apple.xcode/AI_HLY/AI_HLYTests/HanlinConversationLiveInterventionTests/originalRequestAuthorityIsRequiredAtEveryFrontdoor(field:)?args=d88a7ce5a47d826a6fa4463c9423b177b0df662ca6a121997e591f944facd332",
+      "rawDisplay": "\"record\"",
+      "rawNode": {
+        "duration": "0,028s",
+        "durationInSeconds": 0.027720212936401367,
+        "name": "\"record\"",
+        "nodeIdentifierURL": "test://com.apple.xcode/AI_HLY/AI_HLYTests/HanlinConversationLiveInterventionTests/originalRequestAuthorityIsRequiredAtEveryFrontdoor(field:)?args=d88a7ce5a47d826a6fa4463c9423b177b0df662ca6a121997e591f944facd332",
+        "nodeType": "Arguments",
+        "result": "Passed"
+      }
+    },
+    {
+      "method": "HanlinConversationLiveInterventionTests/originalRequestAuthorityIsRequiredAtEveryFrontdoor(field:)",
+      "arguments": [
+        "conversation"
+      ],
+      "status": "Passed",
+      "nodeIdentifierURL": "test://com.apple.xcode/AI_HLY/AI_HLYTests/HanlinConversationLiveInterventionTests/originalRequestAuthorityIsRequiredAtEveryFrontdoor(field:)?args=71584965a493f60e101775f20fe4380376c8e47ac71270e7cc66fa2e83528043",
+      "rawDisplay": "\"conversation\"",
+      "rawNode": {
+        "duration": "0,03s",
+        "durationInSeconds": 0.030410051345825195,
+        "name": "\"conversation\"",
+        "nodeIdentifierURL": "test://com.apple.xcode/AI_HLY/AI_HLYTests/HanlinConversationLiveInterventionTests/originalRequestAuthorityIsRequiredAtEveryFrontdoor(field:)?args=71584965a493f60e101775f20fe4380376c8e47ac71270e7cc66fa2e83528043",
+        "nodeType": "Arguments",
+        "result": "Passed"
+      }
+    },
+    {
+      "method": "HanlinConversationLiveInterventionTests/originalRequestAuthorityIsRequiredAtEveryFrontdoor(field:)",
+      "arguments": [
+        "scene"
+      ],
+      "status": "Passed",
+      "nodeIdentifierURL": "test://com.apple.xcode/AI_HLY/AI_HLYTests/HanlinConversationLiveInterventionTests/originalRequestAuthorityIsRequiredAtEveryFrontdoor(field:)?args=e8f625c40b0e710f847d6eb25a05c7e10e6291793baf29fdd0adfba55e1e2579",
+      "rawDisplay": "\"scene\"",
+      "rawNode": {
+        "duration": "0,03s",
+        "durationInSeconds": 0.0298309326171875,
+        "name": "\"scene\"",
+        "nodeIdentifierURL": "test://com.apple.xcode/AI_HLY/AI_HLYTests/HanlinConversationLiveInterventionTests/originalRequestAuthorityIsRequiredAtEveryFrontdoor(field:)?args=e8f625c40b0e710f847d6eb25a05c7e10e6291793baf29fdd0adfba55e1e2579",
+        "nodeType": "Arguments",
+        "result": "Passed"
+      }
+    },
+    {
+      "method": "HanlinConversationLiveInterventionTests/originalRequestAuthorityIsRequiredAtEveryFrontdoor(field:)",
+      "arguments": [
+        "row"
+      ],
+      "status": "Passed",
+      "nodeIdentifierURL": "test://com.apple.xcode/AI_HLY/AI_HLYTests/HanlinConversationLiveInterventionTests/originalRequestAuthorityIsRequiredAtEveryFrontdoor(field:)?args=32d78dbd6700ffcd6e9b0a3ee27eacb94a9d577f27cabb6e08b6447fab06785c",
+      "rawDisplay": "\"row\"",
+      "rawNode": {
+        "duration": "0,031s",
+        "durationInSeconds": 0.031410932540893555,
+        "name": "\"row\"",
+        "nodeIdentifierURL": "test://com.apple.xcode/AI_HLY/AI_HLYTests/HanlinConversationLiveInterventionTests/originalRequestAuthorityIsRequiredAtEveryFrontdoor(field:)?args=32d78dbd6700ffcd6e9b0a3ee27eacb94a9d577f27cabb6e08b6447fab06785c",
+        "nodeType": "Arguments",
+        "result": "Passed"
+      }
+    },
+    {
+      "method": "HanlinConversationLiveInterventionTests/originalRequestAuthorityIsRequiredAtEveryFrontdoor(field:)",
+      "arguments": [
+        "uiRun"
+      ],
+      "status": "Passed",
+      "nodeIdentifierURL": "test://com.apple.xcode/AI_HLY/AI_HLYTests/HanlinConversationLiveInterventionTests/originalRequestAuthorityIsRequiredAtEveryFrontdoor(field:)?args=48262b60ee029ba5b7a02f16ffff81f0acdb093614fd04a52e146dce90ab7b27",
+      "rawDisplay": "\"uiRun\"",
+      "rawNode": {
+        "duration": "0,03s",
+        "durationInSeconds": 0.030186891555786133,
+        "name": "\"uiRun\"",
+        "nodeIdentifierURL": "test://com.apple.xcode/AI_HLY/AI_HLYTests/HanlinConversationLiveInterventionTests/originalRequestAuthorityIsRequiredAtEveryFrontdoor(field:)?args=48262b60ee029ba5b7a02f16ffff81f0acdb093614fd04a52e146dce90ab7b27",
+        "nodeType": "Arguments",
+        "result": "Passed"
+      }
+    },
+    {
+      "method": "HanlinConversationLiveInterventionTests/originalRequestAuthorityIsRequiredAtEveryFrontdoor(field:)",
+      "arguments": [
+        "temporary"
+      ],
+      "status": "Passed",
+      "nodeIdentifierURL": "test://com.apple.xcode/AI_HLY/AI_HLYTests/HanlinConversationLiveInterventionTests/originalRequestAuthorityIsRequiredAtEveryFrontdoor(field:)?args=329a7f9fd9c23776ea37aa625fe04b6d5ff06453dd193e93ccc16122b75bedcb",
+      "rawDisplay": "\"temporary\"",
+      "rawNode": {
+        "duration": "0,034s",
+        "durationInSeconds": 0.03408670425415039,
+        "name": "\"temporary\"",
+        "nodeIdentifierURL": "test://com.apple.xcode/AI_HLY/AI_HLYTests/HanlinConversationLiveInterventionTests/originalRequestAuthorityIsRequiredAtEveryFrontdoor(field:)?args=329a7f9fd9c23776ea37aa625fe04b6d5ff06453dd193e93ccc16122b75bedcb",
+        "nodeType": "Arguments",
+        "result": "Passed"
+      }
+    },
+    {
+      "method": "HanlinConversationLiveInterventionTests/serializedScopeCannotSelectAnUnregisteredIdentity(field:)",
+      "arguments": [
+        "session"
+      ],
+      "status": "Passed",
+      "nodeIdentifierURL": "test://com.apple.xcode/AI_HLY/AI_HLYTests/HanlinConversationLiveInterventionTests/serializedScopeCannotSelectAnUnregisteredIdentity(field:)?args=d4cd9053a12d5c8ed47e7b71a96e426a7ba4be9cf2deb5ae0b514f1c6749ed1d",
+      "rawDisplay": "\"session\"",
+      "rawNode": {
+        "duration": "0,037s",
+        "durationInSeconds": 0.0371401309967041,
+        "name": "\"session\"",
+        "nodeIdentifierURL": "test://com.apple.xcode/AI_HLY/AI_HLYTests/HanlinConversationLiveInterventionTests/serializedScopeCannotSelectAnUnregisteredIdentity(field:)?args=d4cd9053a12d5c8ed47e7b71a96e426a7ba4be9cf2deb5ae0b514f1c6749ed1d",
+        "nodeType": "Arguments",
+        "result": "Passed"
+      }
+    },
+    {
+      "method": "HanlinConversationLiveInterventionTests/serializedScopeCannotSelectAnUnregisteredIdentity(field:)",
+      "arguments": [
+        "conversation"
+      ],
+      "status": "Passed",
+      "nodeIdentifierURL": "test://com.apple.xcode/AI_HLY/AI_HLYTests/HanlinConversationLiveInterventionTests/serializedScopeCannotSelectAnUnregisteredIdentity(field:)?args=71584965a493f60e101775f20fe4380376c8e47ac71270e7cc66fa2e83528043",
+      "rawDisplay": "\"conversation\"",
+      "rawNode": {
+        "duration": "0,032s",
+        "durationInSeconds": 0.03226804733276367,
+        "name": "\"conversation\"",
+        "nodeIdentifierURL": "test://com.apple.xcode/AI_HLY/AI_HLYTests/HanlinConversationLiveInterventionTests/serializedScopeCannotSelectAnUnregisteredIdentity(field:)?args=71584965a493f60e101775f20fe4380376c8e47ac71270e7cc66fa2e83528043",
+        "nodeType": "Arguments",
+        "result": "Passed"
+      }
+    },
+    {
+      "method": "HanlinConversationLiveInterventionTests/serializedScopeCannotSelectAnUnregisteredIdentity(field:)",
+      "arguments": [
+        "namespace"
+      ],
+      "status": "Passed",
+      "nodeIdentifierURL": "test://com.apple.xcode/AI_HLY/AI_HLYTests/HanlinConversationLiveInterventionTests/serializedScopeCannotSelectAnUnregisteredIdentity(field:)?args=c664670b10d6de79c5aa1711e1d470907125878fa14bbb52c356482498e6aab6",
+      "rawDisplay": "\"namespace\"",
+      "rawNode": {
+        "duration": "0,034s",
+        "durationInSeconds": 0.03372931480407715,
+        "name": "\"namespace\"",
+        "nodeIdentifierURL": "test://com.apple.xcode/AI_HLY/AI_HLYTests/HanlinConversationLiveInterventionTests/serializedScopeCannotSelectAnUnregisteredIdentity(field:)?args=c664670b10d6de79c5aa1711e1d470907125878fa14bbb52c356482498e6aab6",
+        "nodeType": "Arguments",
+        "result": "Passed"
+      }
+    },
+    {
+      "method": "HanlinConversationLiveInterventionTests/serializedScopeCannotSelectAnUnregisteredIdentity(field:)",
+      "arguments": [
+        "scene"
+      ],
+      "status": "Passed",
+      "nodeIdentifierURL": "test://com.apple.xcode/AI_HLY/AI_HLYTests/HanlinConversationLiveInterventionTests/serializedScopeCannotSelectAnUnregisteredIdentity(field:)?args=e8f625c40b0e710f847d6eb25a05c7e10e6291793baf29fdd0adfba55e1e2579",
+      "rawDisplay": "\"scene\"",
+      "rawNode": {
+        "duration": "0,03s",
+        "durationInSeconds": 0.030006885528564453,
+        "name": "\"scene\"",
+        "nodeIdentifierURL": "test://com.apple.xcode/AI_HLY/AI_HLYTests/HanlinConversationLiveInterventionTests/serializedScopeCannotSelectAnUnregisteredIdentity(field:)?args=e8f625c40b0e710f847d6eb25a05c7e10e6291793baf29fdd0adfba55e1e2579",
+        "nodeType": "Arguments",
+        "result": "Passed"
+      }
+    },
+    {
+      "method": "HanlinConversationLiveInterventionTests/serializedScopeCannotSelectAnUnregisteredIdentity(field:)",
+      "arguments": [
+        "generation"
+      ],
+      "status": "Passed",
+      "nodeIdentifierURL": "test://com.apple.xcode/AI_HLY/AI_HLYTests/HanlinConversationLiveInterventionTests/serializedScopeCannotSelectAnUnregisteredIdentity(field:)?args=521df8bdffbb831fe00579ccd847d78725251293841a2b197978cc80db856810",
+      "rawDisplay": "\"generation\"",
+      "rawNode": {
+        "duration": "0,029s",
+        "durationInSeconds": 0.028554916381835938,
+        "name": "\"generation\"",
+        "nodeIdentifierURL": "test://com.apple.xcode/AI_HLY/AI_HLYTests/HanlinConversationLiveInterventionTests/serializedScopeCannotSelectAnUnregisteredIdentity(field:)?args=521df8bdffbb831fe00579ccd847d78725251293841a2b197978cc80db856810",
+        "nodeType": "Arguments",
+        "result": "Passed"
+      }
+    },
+    {
+      "method": "HanlinConversationLiveInterventionTests/parentRevocationClosesItsRegisteredChildFrontdoor(replaceRequest:)",
+      "arguments": [
+        false
+      ],
+      "status": "Passed",
+      "nodeIdentifierURL": "test://com.apple.xcode/AI_HLY/AI_HLYTests/HanlinConversationLiveInterventionTests/parentRevocationClosesItsRegisteredChildFrontdoor(replaceRequest:)?args=fcbcf165908dd18a9e49f7ff27810176db8e9f63b4352213741664245224f8aa",
+      "rawDisplay": "false",
+      "rawNode": {
+        "duration": "0,071s",
+        "durationInSeconds": 0.0709989070892334,
+        "name": "false",
+        "nodeIdentifierURL": "test://com.apple.xcode/AI_HLY/AI_HLYTests/HanlinConversationLiveInterventionTests/parentRevocationClosesItsRegisteredChildFrontdoor(replaceRequest:)?args=fcbcf165908dd18a9e49f7ff27810176db8e9f63b4352213741664245224f8aa",
+        "nodeType": "Arguments",
+        "result": "Passed"
+      }
+    },
+    {
+      "method": "HanlinConversationLiveInterventionTests/parentRevocationClosesItsRegisteredChildFrontdoor(replaceRequest:)",
+      "arguments": [
+        true
+      ],
+      "status": "Passed",
+      "nodeIdentifierURL": "test://com.apple.xcode/AI_HLY/AI_HLYTests/HanlinConversationLiveInterventionTests/parentRevocationClosesItsRegisteredChildFrontdoor(replaceRequest:)?args=b5bea41b6c623f7c09f1bf24dcae58ebab3c0cdd90ad966bc43a45b44867e12b",
+      "rawDisplay": "true",
+      "rawNode": {
+        "duration": "0,062s",
+        "durationInSeconds": 0.062201738357543945,
+        "name": "true",
+        "nodeIdentifierURL": "test://com.apple.xcode/AI_HLY/AI_HLYTests/HanlinConversationLiveInterventionTests/parentRevocationClosesItsRegisteredChildFrontdoor(replaceRequest:)?args=b5bea41b6c623f7c09f1bf24dcae58ebab3c0cdd90ad966bc43a45b44867e12b",
+        "nodeType": "Arguments",
+        "result": "Passed"
+      }
+    },
+    {
+      "method": "HanlinConversationLiveInterventionTests/newAdmissionCannotAdoptThePreviousOwnerRequest()",
+      "arguments": null,
+      "status": "Passed",
+      "nodeIdentifierURL": "test://com.apple.xcode/AI_HLY/AI_HLYTests/HanlinConversationLiveInterventionTests/newAdmissionCannotAdoptThePreviousOwnerRequest()",
+      "rawNode": {
+        "duration": "0,08s",
+        "durationInSeconds": 0.08027410507202148,
+        "name": "newAdmissionCannotAdoptThePreviousOwnerRequest()",
+        "nodeIdentifier": "HanlinConversationLiveInterventionTests/newAdmissionCannotAdoptThePreviousOwnerRequest()",
+        "nodeIdentifierURL": "test://com.apple.xcode/AI_HLY/AI_HLYTests/HanlinConversationLiveInterventionTests/newAdmissionCannotAdoptThePreviousOwnerRequest()",
+        "nodeType": "Test Case",
+        "result": "Passed"
+      }
+    },
+    {
+      "method": "HanlinConversationLiveInterventionTests/cancelledReceiptCallerDoesNotWithdrawAnAcceptedInstruction()",
+      "arguments": null,
+      "status": "Passed",
+      "nodeIdentifierURL": "test://com.apple.xcode/AI_HLY/AI_HLYTests/HanlinConversationLiveInterventionTests/cancelledReceiptCallerDoesNotWithdrawAnAcceptedInstruction()",
+      "rawNode": {
+        "duration": "0,049s",
+        "durationInSeconds": 0.04935097694396973,
+        "name": "cancelledReceiptCallerDoesNotWithdrawAnAcceptedInstruction()",
+        "nodeIdentifier": "HanlinConversationLiveInterventionTests/cancelledReceiptCallerDoesNotWithdrawAnAcceptedInstruction()",
+        "nodeIdentifierURL": "test://com.apple.xcode/AI_HLY/AI_HLYTests/HanlinConversationLiveInterventionTests/cancelledReceiptCallerDoesNotWithdrawAnAcceptedInstruction()",
+        "nodeType": "Test Case",
+        "result": "Passed"
+      }
+    },
+    {
+      "method": "HanlinConversationLiveInterventionTests/publicStopRevokesTheOriginalScopeAndDrainsThePausedHTTPProducer()",
+      "arguments": null,
+      "status": "Passed",
+      "nodeIdentifierURL": "test://com.apple.xcode/AI_HLY/AI_HLYTests/HanlinConversationLiveInterventionTests/publicStopRevokesTheOriginalScopeAndDrainsThePausedHTTPProducer()",
+      "rawNode": {
+        "duration": "0,3s",
+        "durationInSeconds": 0.2994251251220703,
+        "name": "publicStopRevokesTheOriginalScopeAndDrainsThePausedHTTPProducer()",
+        "nodeIdentifier": "HanlinConversationLiveInterventionTests/publicStopRevokesTheOriginalScopeAndDrainsThePausedHTTPProducer()",
+        "nodeIdentifierURL": "test://com.apple.xcode/AI_HLY/AI_HLYTests/HanlinConversationLiveInterventionTests/publicStopRevokesTheOriginalScopeAndDrainsThePausedHTTPProducer()",
+        "nodeType": "Test Case",
+        "result": "Passed"
+      }
+    },
+    {
+      "method": "HanlinConversationLiveInterventionTests/plainTextRequestCannotInventACanonicalInterventionRun()",
+      "arguments": null,
+      "status": "Passed",
+      "nodeIdentifierURL": "test://com.apple.xcode/AI_HLY/AI_HLYTests/HanlinConversationLiveInterventionTests/plainTextRequestCannotInventACanonicalInterventionRun()",
+      "rawNode": {
+        "duration": "0,43s",
+        "durationInSeconds": 0.4335029125213623,
+        "name": "plainTextRequestCannotInventACanonicalInterventionRun()",
+        "nodeIdentifier": "HanlinConversationLiveInterventionTests/plainTextRequestCannotInventACanonicalInterventionRun()",
+        "nodeIdentifierURL": "test://com.apple.xcode/AI_HLY/AI_HLYTests/HanlinConversationLiveInterventionTests/plainTextRequestCannotInventACanonicalInterventionRun()",
+        "nodeType": "Test Case",
+        "result": "Passed"
+      }
+    }
+  ],
+  "failedCases": [
+    {
+      "method": "HanlinConversationLiveInterventionTests/originalUUIDPayloadAndSequenceRulesRemainUnchanged()",
+      "arguments": null,
+      "status": "Failed",
+      "nodeIdentifierURL": "test://com.apple.xcode/AI_HLY/AI_HLYTests/HanlinConversationLiveInterventionTests/originalUUIDPayloadAndSequenceRulesRemainUnchanged()",
+      "rawNode": {
+        "children": [
+          {
+            "name": "Expectation failed: expected error \".staleContext\" of type HanlinHostError, but \".cancelled\" of type HanlinHostError was thrown instead: HanlinHostError.staleContext",
+            "nodeType": "Failure Message",
+            "sourceLocation": {
+              "filePath": "/Users/m1/builds/hanlin-integration-unit-host-7d404929/source/AI_HLYTests/HanlinConversationLiveInterventionTests.swift",
+              "lineNumber": 327
+            }
+          }
+        ],
+        "duration": "0,11s",
+        "durationInSeconds": 0.11064505577087402,
+        "name": "originalUUIDPayloadAndSequenceRulesRemainUnchanged()",
+        "nodeIdentifier": "HanlinConversationLiveInterventionTests/originalUUIDPayloadAndSequenceRulesRemainUnchanged()",
+        "nodeIdentifierURL": "test://com.apple.xcode/AI_HLY/AI_HLYTests/HanlinConversationLiveInterventionTests/originalUUIDPayloadAndSequenceRulesRemainUnchanged()",
+        "nodeType": "Test Case",
+        "result": "Failed"
+      }
+    },
+    {
+      "method": "HanlinConversationLiveInterventionTests/publicControllerAdmitsTheOriginalInstructionIntoTheNextHTTPBody()",
+      "arguments": null,
+      "status": "Failed",
+      "nodeIdentifierURL": "test://com.apple.xcode/AI_HLY/AI_HLYTests/HanlinConversationLiveInterventionTests/publicControllerAdmitsTheOriginalInstructionIntoTheNextHTTPBody()",
+      "rawNode": {
+        "children": [
+          {
+            "name": "Caught error: .unsupportedTools",
+            "nodeType": "Failure Message",
+            "sourceLocation": {
+              "filePath": "/Users/m1/builds/hanlin-integration-unit-host-7d404929/source/AI_HLYTests/HanlinConversationLiveInterventionTests.swift",
+              "lineNumber": 0
+            }
+          }
+        ],
+        "duration": "0,63s",
+        "durationInSeconds": 0.6275680065155029,
+        "name": "publicControllerAdmitsTheOriginalInstructionIntoTheNextHTTPBody()",
+        "nodeIdentifier": "HanlinConversationLiveInterventionTests/publicControllerAdmitsTheOriginalInstructionIntoTheNextHTTPBody()",
+        "nodeIdentifierURL": "test://com.apple.xcode/AI_HLY/AI_HLYTests/HanlinConversationLiveInterventionTests/publicControllerAdmitsTheOriginalInstructionIntoTheNextHTTPBody()",
+        "nodeType": "Test Case",
+        "result": "Failed"
+      }
+    }
+  ],
+  "parameterIdentityEvidence": [
+    {
+      "method": "AgentDiagnosticsRefusalReviewTests/actualEncryptedUnicodeRefusalShowsBothOriginalTypedResults(_:)",
+      "arguments": [
+        "Refused"
+      ],
+      "actualOpaqueArgumentID": "832a7e911382e48e449639cd5486df67f2ae19627774b649c79d66c231a141de",
+      "JSONScalarUTF8Hex": "225265667573656422",
+      "observedEqualityToJSONScalarSHA256": true
+    },
+    {
+      "method": "AgentDiagnosticsRefusalReviewTests/actualEncryptedUnicodeRefusalShowsBothOriginalTypedResults(_:)",
+      "arguments": [
+        "לא אוכל לעזור"
+      ],
+      "actualOpaqueArgumentID": "37b0108c41ff36951c1ad53168f102b0277ba954f47a4494c30b6fe5521bfffe",
+      "JSONScalarUTF8Hex": "22d79cd79020d790d795d79bd79c20d79cd7a2d796d795d7a822",
+      "observedEqualityToJSONScalarSHA256": true
+    },
+    {
+      "method": "AgentDiagnosticsRefusalReviewTests/actualEncryptedUnicodeRefusalShowsBothOriginalTypedResults(_:)",
+      "arguments": [
+        "无法提供🙂"
+      ],
+      "actualOpaqueArgumentID": "2f3fcc4677f08d7d6a771215634f8f3a325b8f9a7f8dd527c41ea7dc52e691a5",
+      "JSONScalarUTF8Hex": "22e697a0e6b395e68f90e4be9bf09f998222",
+      "observedEqualityToJSONScalarSHA256": true
+    },
+    {
+      "method": "AgentDiagnosticsRefusalReviewTests/actualEncryptedUnicodeRefusalShowsBothOriginalTypedResults(_:)",
+      "arguments": [
+        "é"
+      ],
+      "actualOpaqueArgumentID": "3d68ce21f2899a475713cdbe7562ba9bdb6b1dfde8af1f221bdff4a0935b53b2",
+      "JSONScalarUTF8Hex": "2265cc8122",
+      "observedEqualityToJSONScalarSHA256": true
+    },
+    {
+      "method": "AgentDiagnosticsRefusalReviewTests/actualEncryptedUnicodeRefusalShowsBothOriginalTypedResults(_:)",
+      "arguments": [
+        "👩🏽‍💻"
+      ],
+      "actualOpaqueArgumentID": "80706a998fb3f2f1e707217d7540882af5d12dfbef49703f7858439a7182f5a9",
+      "JSONScalarUTF8Hex": "22f09f91a9f09f8fbde2808df09f92bb22",
+      "observedEqualityToJSONScalarSHA256": true
+    },
+    {
+      "method": "AgentDiagnosticsRefusalReviewTests/actualEncryptedUnicodeRefusalShowsBothOriginalTypedResults(_:)",
+      "arguments": [
+        " \t\r\n "
+      ],
+      "actualOpaqueArgumentID": "853f22cb64afbbdae1d7fd2409bb9b778b6fbf8acf2c65ee9c41b437b142f15d",
+      "JSONScalarUTF8Hex": "22205c745c725c6e2022",
+      "observedEqualityToJSONScalarSHA256": true
+    },
+    {
+      "method": "AgentDiagnosticsRefusalReviewTests/originalProviderFinishReasonIsSeparateFromSuccessfulSDKCompletion(_:)",
+      "arguments": [
+        "stop"
+      ],
+      "actualOpaqueArgumentID": "6f2be2fe58ca2ba48e809c9588269fb710ce2535ba22acafb1123cdbb7421a02",
+      "JSONScalarUTF8Hex": "2273746f7022",
+      "observedEqualityToJSONScalarSHA256": true
+    },
+    {
+      "method": "AgentDiagnosticsRefusalReviewTests/originalProviderFinishReasonIsSeparateFromSuccessfulSDKCompletion(_:)",
+      "arguments": [
+        "length"
+      ],
+      "actualOpaqueArgumentID": "30f825decffd0dc7f2f4a7e3b65fd154fb6bccf6bf5eb834d02154107cdf4d82",
+      "JSONScalarUTF8Hex": "226c656e67746822",
+      "observedEqualityToJSONScalarSHA256": true
+    },
+    {
+      "method": "AgentDiagnosticsRefusalReviewTests/originalProviderFinishReasonIsSeparateFromSuccessfulSDKCompletion(_:)",
+      "arguments": [
+        "content_filter"
+      ],
+      "actualOpaqueArgumentID": "23ab05e0766d16f5399ea3ed0738a6741f149814412b9fcedecbfe736933a37e",
+      "JSONScalarUTF8Hex": "22636f6e74656e745f66696c74657222",
+      "observedEqualityToJSONScalarSHA256": true
+    },
+    {
+      "method": "AgentDiagnosticsRefusalReviewTests/originalProviderFinishReasonIsSeparateFromSuccessfulSDKCompletion(_:)",
+      "arguments": [
+        "done"
+      ],
+      "actualOpaqueArgumentID": "58bf5b5478e5d1fb7441daeff9fd1ed60a4ad5fbfabc64715cd8608f3f59f6da",
+      "JSONScalarUTF8Hex": "22646f6e6522",
+      "observedEqualityToJSONScalarSHA256": true
+    },
+    {
+      "method": "AgentDiagnosticsRefusalReviewTests/originalProviderFinishReasonIsSeparateFromSuccessfulSDKCompletion(_:)",
+      "arguments": [
+        "eof"
+      ],
+      "actualOpaqueArgumentID": "6fd323ed2c2e8385192eb57c25830459a2d9fea66c8fbc37c8585b32b699c805",
+      "JSONScalarUTF8Hex": "22656f6622",
+      "observedEqualityToJSONScalarSHA256": true
+    },
+    {
+      "method": "AgentDiagnosticsRefusalReviewTests/ordinaryOrWrongTypedRefusalDoesNotCreateAnExplicitRefusalSection(_:)",
+      "arguments": [
+        "absent"
+      ],
+      "actualOpaqueArgumentID": "15dbb2c4361b809a46b847b3b6c071f3c27c096057d31c45351902b79fe39efd",
+      "JSONScalarUTF8Hex": "22616273656e7422",
+      "observedEqualityToJSONScalarSHA256": true
+    },
+    {
+      "method": "AgentDiagnosticsRefusalReviewTests/ordinaryOrWrongTypedRefusalDoesNotCreateAnExplicitRefusalSection(_:)",
+      "arguments": [
+        "null"
+      ],
+      "actualOpaqueArgumentID": "f072cbec3bf8841871d4284230c5e983dc211a56837aed862487148f947d1a1f",
+      "JSONScalarUTF8Hex": "226e756c6c22",
+      "observedEqualityToJSONScalarSHA256": true
+    },
+    {
+      "method": "AgentDiagnosticsRefusalReviewTests/ordinaryOrWrongTypedRefusalDoesNotCreateAnExplicitRefusalSection(_:)",
+      "arguments": [
+        "empty"
+      ],
+      "actualOpaqueArgumentID": "e6845188b1d2aebdf19d13c1613d7a49b5806a7fe336ec775fa182b36719bbc1",
+      "JSONScalarUTF8Hex": "22656d70747922",
+      "observedEqualityToJSONScalarSHA256": true
+    },
+    {
+      "method": "AgentDiagnosticsRefusalReviewTests/ordinaryOrWrongTypedRefusalDoesNotCreateAnExplicitRefusalSection(_:)",
+      "arguments": [
+        "number"
+      ],
+      "actualOpaqueArgumentID": "fd1a55ee2217c1ac278ab485236d6c199517334ee91e965cf2f6b8575701cd1c",
+      "JSONScalarUTF8Hex": "226e756d62657222",
+      "observedEqualityToJSONScalarSHA256": true
+    },
+    {
+      "method": "AgentDiagnosticsRefusalReviewTests/ordinaryOrWrongTypedRefusalDoesNotCreateAnExplicitRefusalSection(_:)",
+      "arguments": [
+        "object"
+      ],
+      "actualOpaqueArgumentID": "626992da9517ee49930ee1340383a0cc334563d9aa429619a17842d0eeecb524",
+      "JSONScalarUTF8Hex": "226f626a65637422",
+      "observedEqualityToJSONScalarSHA256": true
+    },
+    {
+      "method": "AgentDiagnosticsRefusalReviewTests/ordinaryOrWrongTypedRefusalDoesNotCreateAnExplicitRefusalSection(_:)",
+      "arguments": [
+        "finish_only"
+      ],
+      "actualOpaqueArgumentID": "abf44dd0e04a8008f94f2484e1d8b6e18d25634ae541f507a79dd0779e15caf0",
+      "JSONScalarUTF8Hex": "2266696e6973685f6f6e6c7922",
+      "observedEqualityToJSONScalarSHA256": true
+    },
+    {
+      "method": "HanlinConversationLiveInterventionTests/originalRootAndRegisteredChildReceiveTheUnmodifiedRequest(childTarget:)",
+      "arguments": [
+        false
+      ],
+      "actualOpaqueArgumentID": "fcbcf165908dd18a9e49f7ff27810176db8e9f63b4352213741664245224f8aa",
+      "JSONScalarUTF8Hex": "66616c7365",
+      "observedEqualityToJSONScalarSHA256": true
+    },
+    {
+      "method": "HanlinConversationLiveInterventionTests/originalRootAndRegisteredChildReceiveTheUnmodifiedRequest(childTarget:)",
+      "arguments": [
+        true
+      ],
+      "actualOpaqueArgumentID": "b5bea41b6c623f7c09f1bf24dcae58ebab3c0cdd90ad966bc43a45b44867e12b",
+      "JSONScalarUTF8Hex": "74727565",
+      "observedEqualityToJSONScalarSHA256": true
+    },
+    {
+      "method": "HanlinConversationLiveInterventionTests/originalRequestAuthorityIsRequiredAtEveryFrontdoor(field:)",
+      "arguments": [
+        "context"
+      ],
+      "actualOpaqueArgumentID": "28b8c501c87f18578903305c7401cd4442a59d22af37a90fc558e694189456fc",
+      "JSONScalarUTF8Hex": "22636f6e7465787422",
+      "observedEqualityToJSONScalarSHA256": true
+    },
+    {
+      "method": "HanlinConversationLiveInterventionTests/originalRequestAuthorityIsRequiredAtEveryFrontdoor(field:)",
+      "arguments": [
+        "record"
+      ],
+      "actualOpaqueArgumentID": "d88a7ce5a47d826a6fa4463c9423b177b0df662ca6a121997e591f944facd332",
+      "JSONScalarUTF8Hex": "227265636f726422",
+      "observedEqualityToJSONScalarSHA256": true
+    },
+    {
+      "method": "HanlinConversationLiveInterventionTests/originalRequestAuthorityIsRequiredAtEveryFrontdoor(field:)",
+      "arguments": [
+        "conversation"
+      ],
+      "actualOpaqueArgumentID": "71584965a493f60e101775f20fe4380376c8e47ac71270e7cc66fa2e83528043",
+      "JSONScalarUTF8Hex": "22636f6e766572736174696f6e22",
+      "observedEqualityToJSONScalarSHA256": true
+    },
+    {
+      "method": "HanlinConversationLiveInterventionTests/originalRequestAuthorityIsRequiredAtEveryFrontdoor(field:)",
+      "arguments": [
+        "scene"
+      ],
+      "actualOpaqueArgumentID": "e8f625c40b0e710f847d6eb25a05c7e10e6291793baf29fdd0adfba55e1e2579",
+      "JSONScalarUTF8Hex": "227363656e6522",
+      "observedEqualityToJSONScalarSHA256": true
+    },
+    {
+      "method": "HanlinConversationLiveInterventionTests/originalRequestAuthorityIsRequiredAtEveryFrontdoor(field:)",
+      "arguments": [
+        "row"
+      ],
+      "actualOpaqueArgumentID": "32d78dbd6700ffcd6e9b0a3ee27eacb94a9d577f27cabb6e08b6447fab06785c",
+      "JSONScalarUTF8Hex": "22726f7722",
+      "observedEqualityToJSONScalarSHA256": true
+    },
+    {
+      "method": "HanlinConversationLiveInterventionTests/originalRequestAuthorityIsRequiredAtEveryFrontdoor(field:)",
+      "arguments": [
+        "uiRun"
+      ],
+      "actualOpaqueArgumentID": "48262b60ee029ba5b7a02f16ffff81f0acdb093614fd04a52e146dce90ab7b27",
+      "JSONScalarUTF8Hex": "22756952756e22",
+      "observedEqualityToJSONScalarSHA256": true
+    },
+    {
+      "method": "HanlinConversationLiveInterventionTests/originalRequestAuthorityIsRequiredAtEveryFrontdoor(field:)",
+      "arguments": [
+        "temporary"
+      ],
+      "actualOpaqueArgumentID": "329a7f9fd9c23776ea37aa625fe04b6d5ff06453dd193e93ccc16122b75bedcb",
+      "JSONScalarUTF8Hex": "2274656d706f7261727922",
+      "observedEqualityToJSONScalarSHA256": true
+    },
+    {
+      "method": "HanlinConversationLiveInterventionTests/serializedScopeCannotSelectAnUnregisteredIdentity(field:)",
+      "arguments": [
+        "session"
+      ],
+      "actualOpaqueArgumentID": "d4cd9053a12d5c8ed47e7b71a96e426a7ba4be9cf2deb5ae0b514f1c6749ed1d",
+      "JSONScalarUTF8Hex": "2273657373696f6e22",
+      "observedEqualityToJSONScalarSHA256": true
+    },
+    {
+      "method": "HanlinConversationLiveInterventionTests/serializedScopeCannotSelectAnUnregisteredIdentity(field:)",
+      "arguments": [
+        "conversation"
+      ],
+      "actualOpaqueArgumentID": "71584965a493f60e101775f20fe4380376c8e47ac71270e7cc66fa2e83528043",
+      "JSONScalarUTF8Hex": "22636f6e766572736174696f6e22",
+      "observedEqualityToJSONScalarSHA256": true
+    },
+    {
+      "method": "HanlinConversationLiveInterventionTests/serializedScopeCannotSelectAnUnregisteredIdentity(field:)",
+      "arguments": [
+        "namespace"
+      ],
+      "actualOpaqueArgumentID": "c664670b10d6de79c5aa1711e1d470907125878fa14bbb52c356482498e6aab6",
+      "JSONScalarUTF8Hex": "226e616d65737061636522",
+      "observedEqualityToJSONScalarSHA256": true
+    },
+    {
+      "method": "HanlinConversationLiveInterventionTests/serializedScopeCannotSelectAnUnregisteredIdentity(field:)",
+      "arguments": [
+        "scene"
+      ],
+      "actualOpaqueArgumentID": "e8f625c40b0e710f847d6eb25a05c7e10e6291793baf29fdd0adfba55e1e2579",
+      "JSONScalarUTF8Hex": "227363656e6522",
+      "observedEqualityToJSONScalarSHA256": true
+    },
+    {
+      "method": "HanlinConversationLiveInterventionTests/serializedScopeCannotSelectAnUnregisteredIdentity(field:)",
+      "arguments": [
+        "generation"
+      ],
+      "actualOpaqueArgumentID": "521df8bdffbb831fe00579ccd847d78725251293841a2b197978cc80db856810",
+      "JSONScalarUTF8Hex": "2267656e65726174696f6e22",
+      "observedEqualityToJSONScalarSHA256": true
+    },
+    {
+      "method": "HanlinConversationLiveInterventionTests/parentRevocationClosesItsRegisteredChildFrontdoor(replaceRequest:)",
+      "arguments": [
+        false
+      ],
+      "actualOpaqueArgumentID": "fcbcf165908dd18a9e49f7ff27810176db8e9f63b4352213741664245224f8aa",
+      "JSONScalarUTF8Hex": "66616c7365",
+      "observedEqualityToJSONScalarSHA256": true
+    },
+    {
+      "method": "HanlinConversationLiveInterventionTests/parentRevocationClosesItsRegisteredChildFrontdoor(replaceRequest:)",
+      "arguments": [
+        true
+      ],
+      "actualOpaqueArgumentID": "b5bea41b6c623f7c09f1bf24dcae58ebab3c0cdd90ad966bc43a45b44867e12b",
+      "JSONScalarUTF8Hex": "74727565",
+      "observedEqualityToJSONScalarSHA256": true
+    }
+  ],
+  "displayOnlyReconciliation": [
+    {
+      "method": "AgentDiagnosticsRefusalReviewTests/actualEncryptedUnicodeRefusalShowsBothOriginalTypedResults(_:)",
+      "originalArguments": [
+        " \t\r\n "
+      ],
+      "rawDisplay": "\" \t\r  \"",
+      "originalDisplay": "\" \t\r\n \"",
+      "originalUTF8Hex": "20090d0a20",
+      "jsonArgumentUTF8Hex": "22205c745c725c6e2022",
+      "actualOpaqueArgumentID": "853f22cb64afbbdae1d7fd2409bb9b778b6fbf8acf2c65ee9c41b437b142f15d",
+      "result": "Passed",
+      "identityEvidence": "Actual identifier equals the SHA256 of the original JSON scalar bytes; the same equality is checked for all parameterized invocations. Original raw log contains the exact CR/LF input start and escaped typed refusal; no input or expected bytes are normalized."
+    }
+  ],
+  "originalMethodPassLines": [
+    {
+      "method": "AgentDiagnosticsRefusalReviewTests/actualEncryptedUnicodeRefusalShowsBothOriginalTypedResults(_:)",
+      "passLine": "​✔ Test actualEncryptedUnicodeRefusalShowsBothOriginalTypedResults(_:) with 6 test cases passed after 0.318 seconds."
+    },
+    {
+      "method": "AgentDiagnosticsRefusalReviewTests/originalProviderFinishReasonIsSeparateFromSuccessfulSDKCompletion(_:)",
+      "passLine": "​✔ Test originalProviderFinishReasonIsSeparateFromSuccessfulSDKCompletion(_:) with 5 test cases passed after 0.731 seconds."
+    },
+    {
+      "method": "AgentDiagnosticsRefusalReviewTests/splitCapturedCredentialsAreRedactedFromTheWholeRefusalComparison()",
+      "passLine": "✔ Test splitCapturedCredentialsAreRedactedFromTheWholeRefusalComparison() passed after 2.058 seconds."
+    },
+    {
+      "method": "AgentDiagnosticsRefusalReviewTests/ordinaryOrWrongTypedRefusalDoesNotCreateAnExplicitRefusalSection(_:)",
+      "passLine": "​✔ Test ordinaryOrWrongTypedRefusalDoesNotCreateAnExplicitRefusalSection(_:) with 6 test cases passed after 0.144 seconds."
+    },
+    {
+      "method": "AgentDiagnosticsRefusalReviewTests/providerErrorAfterRefusalIsVisibleWithoutClaimingComparableTypedRefusals()",
+      "passLine": "✔ Test providerErrorAfterRefusalIsVisibleWithoutClaimingComparableTypedRefusals() passed after 0.040 seconds."
+    },
+    {
+      "method": "AgentDiagnosticsRefusalReviewTests/refusalComparisonPrecedesLargeOriginalRequestInTheReviewPreview()",
+      "passLine": "✔ Test refusalComparisonPrecedesLargeOriginalRequestInTheReviewPreview() passed after 0.168 seconds."
+    },
+    {
+      "method": "AgentDiagnosticsRefusalReviewTests/multipleOriginalAttemptsKeepRefusalTextBoundToItsOwnAttempt()",
+      "passLine": "✔ Test multipleOriginalAttemptsKeepRefusalTextBoundToItsOwnAttempt() passed after 0.077 seconds."
+    },
+    {
+      "method": "HanlinConversationLiveInterventionTests/originalRootAndRegisteredChildReceiveTheUnmodifiedRequest(childTarget:)",
+      "passLine": "​✔ Test originalRootAndRegisteredChildReceiveTheUnmodifiedRequest(childTarget:) with 2 test cases passed after 0.440 seconds."
+    },
+    {
+      "method": "HanlinConversationLiveInterventionTests/originalRequestAuthorityIsRequiredAtEveryFrontdoor(field:)",
+      "passLine": "​✔ Test originalRequestAuthorityIsRequiredAtEveryFrontdoor(field:) with 7 test cases passed after 0.327 seconds."
+    },
+    {
+      "method": "HanlinConversationLiveInterventionTests/serializedScopeCannotSelectAnUnregisteredIdentity(field:)",
+      "passLine": "​✔ Test serializedScopeCannotSelectAnUnregisteredIdentity(field:) with 5 test cases passed after 0.162 seconds."
+    },
+    {
+      "method": "HanlinConversationLiveInterventionTests/parentRevocationClosesItsRegisteredChildFrontdoor(replaceRequest:)",
+      "passLine": "​✔ Test parentRevocationClosesItsRegisteredChildFrontdoor(replaceRequest:) with 2 test cases passed after 0.136 seconds."
+    },
+    {
+      "method": "HanlinConversationLiveInterventionTests/newAdmissionCannotAdoptThePreviousOwnerRequest()",
+      "passLine": "✔ Test newAdmissionCannotAdoptThePreviousOwnerRequest() passed after 0.080 seconds."
+    },
+    {
+      "method": "HanlinConversationLiveInterventionTests/cancelledReceiptCallerDoesNotWithdrawAnAcceptedInstruction()",
+      "passLine": "✔ Test cancelledReceiptCallerDoesNotWithdrawAnAcceptedInstruction() passed after 0.049 seconds."
+    },
+    {
+      "method": "HanlinConversationLiveInterventionTests/publicStopRevokesTheOriginalScopeAndDrainsThePausedHTTPProducer()",
+      "passLine": "✔ Test publicStopRevokesTheOriginalScopeAndDrainsThePausedHTTPProducer() passed after 0.299 seconds."
+    },
+    {
+      "method": "HanlinConversationLiveInterventionTests/plainTextRequestCannotInventACanonicalInterventionRun()",
+      "passLine": "✔ Test plainTextRequestCannotInventACanonicalInterventionRun() passed after 0.433 seconds."
+    }
+  ],
+  "featureActualCounts": {
+    "diagnostics": {
+      "methods": 7,
+      "invocations": 21,
+      "passed": 21,
+      "failed": 0
+    },
+    "agent09": {
+      "methods": 10,
+      "invocations": 22,
+      "passed": 20,
+      "failed": 2
+    }
+  },
+  "closedGroups": [
+    {
+      "group": 96121,
+      "exit": 0,
+      "termination": {
+        "exit_code": 0,
+        "finished_utc": "2026-12-07T02:34:13.426765+00:00",
+        "forced_kill": false,
+        "owned_group_status": "CONFIRMED_EMPTY",
+        "owned_process_group": 96121,
+        "owned_process_group_empty": true,
+        "signal_sent": false,
+        "started_utc": "2026-12-07T02:34:13.424377+00:00",
+        "terminal_observation": {
+          "group": 96121,
+          "method": "killpg-zero",
+          "observedAtUTC": "2026-12-07T02:34:13.426740+00:00",
+          "state": "EMPTY"
+        }
+      }
+    },
+    {
+      "group": 96143,
+      "exit": 0,
+      "termination": {
+        "exit_code": 0,
+        "finished_utc": "2026-12-07T02:39:19.941327+00:00",
+        "forced_kill": false,
+        "owned_group_status": "CONFIRMED_EMPTY",
+        "owned_process_group": 96143,
+        "owned_process_group_empty": true,
+        "signal_sent": false,
+        "started_utc": "2026-12-07T02:39:19.941121+00:00",
+        "terminal_observation": {
+          "group": 96143,
+          "method": "killpg-zero",
+          "observedAtUTC": "2026-12-07T02:39:19.941305+00:00",
+          "state": "EMPTY"
+        }
+      }
+    },
+    {
+      "group": 98947,
+      "exit": 0,
+      "termination": {
+        "exit_code": 0,
+        "finished_utc": "2026-12-07T02:41:07.980374+00:00",
+        "forced_kill": false,
+        "owned_group_status": "CONFIRMED_EMPTY",
+        "owned_process_group": 98947,
+        "owned_process_group_empty": true,
+        "signal_sent": false,
+        "started_utc": "2026-12-07T02:41:07.979262+00:00",
+        "terminal_observation": {
+          "group": 98947,
+          "method": "killpg-zero",
+          "observedAtUTC": "2026-12-07T02:41:07.980344+00:00",
+          "state": "EMPTY"
+        }
+      }
+    },
+    {
+      "group": 98956,
+      "exit": 0,
+      "termination": {
+        "exit_code": 0,
+        "finished_utc": "2026-12-07T02:41:09.479409+00:00",
+        "forced_kill": false,
+        "owned_group_status": "CONFIRMED_EMPTY",
+        "owned_process_group": 98956,
+        "owned_process_group_empty": true,
+        "signal_sent": false,
+        "started_utc": "2026-12-07T02:41:09.479285+00:00",
+        "terminal_observation": {
+          "group": 98956,
+          "method": "killpg-zero",
+          "observedAtUTC": "2026-12-07T02:41:09.479388+00:00",
+          "state": "EMPTY"
+        }
+      }
+    },
+    {
+      "group": 99018,
+      "exit": 0,
+      "termination": {
+        "exit_code": 0,
+        "finished_utc": "2026-12-07T02:41:40.752232+00:00",
+        "forced_kill": false,
+        "owned_group_status": "CONFIRMED_EMPTY",
+        "owned_process_group": 99018,
+        "owned_process_group_empty": true,
+        "signal_sent": false,
+        "started_utc": "2026-12-07T02:41:40.752100+00:00",
+        "terminal_observation": {
+          "group": 99018,
+          "method": "killpg-zero",
+          "observedAtUTC": "2026-12-07T02:41:40.752206+00:00",
+          "state": "EMPTY"
+        }
+      }
+    },
+    {
+      "group": 99292,
+      "exit": 65,
+      "termination": {
+        "exit_code": 65,
+        "finished_utc": "2026-12-07T02:43:24.430048+00:00",
+        "forced_kill": false,
+        "owned_group_status": "CONFIRMED_EMPTY",
+        "owned_process_group": 99292,
+        "owned_process_group_empty": true,
+        "signal_sent": false,
+        "started_utc": "2026-12-07T02:43:24.429801+00:00",
+        "terminal_observation": {
+          "group": 99292,
+          "method": "killpg-zero",
+          "observedAtUTC": "2026-12-07T02:43:24.429996+00:00",
+          "state": "EMPTY"
+        }
+      }
+    },
+    {
+      "group": 99829,
+      "exit": 0,
+      "termination": {
+        "exit_code": 0,
+        "finished_utc": "2026-12-07T02:43:24.689068+00:00",
+        "forced_kill": false,
+        "owned_group_status": "CONFIRMED_EMPTY",
+        "owned_process_group": 99829,
+        "owned_process_group_empty": true,
+        "signal_sent": false,
+        "started_utc": "2026-12-07T02:43:24.688983+00:00",
+        "terminal_observation": {
+          "group": 99829,
+          "method": "killpg-zero",
+          "observedAtUTC": "2026-12-07T02:43:24.689052+00:00",
+          "state": "EMPTY"
+        }
+      }
+    },
+    {
+      "group": 99834,
+      "exit": 0,
+      "termination": {
+        "exit_code": 0,
+        "finished_utc": "2026-12-07T02:43:28.154333+00:00",
+        "forced_kill": false,
+        "owned_group_status": "CONFIRMED_EMPTY",
+        "owned_process_group": 99834,
+        "owned_process_group_empty": true,
+        "signal_sent": false,
+        "started_utc": "2026-12-07T02:43:28.154178+00:00",
+        "terminal_observation": {
+          "group": 99834,
+          "method": "killpg-zero",
+          "observedAtUTC": "2026-12-07T02:43:28.154307+00:00",
+          "state": "EMPTY"
+        }
+      }
+    }
+  ],
+  "ownedSimulator": "5E62438C-31C9-4B28-9DE0-6F94172E3F59",
+  "ownedSimulatorShutdownExitCode": 0,
+  "scope": "Original source-bound actual app-host tests only. No original result edited, no invented XML, no native execution by this reconciliation, no full 43-case success, no UI/provider/account or whole-Next claim. No test replay. JSON-SHA equality is an observed identity relation for these pinned raw records, not a claim about every future Xcode format.",
+  "qualifiedAtUTC": "2026-12-07T02:59:24.411181+00:00",
+  "independentIdentityReview": {
+    "path": "/Users/m1/builds/hanlin-integration-unit-host-7d404929/evidence/peer-native41-identity-20261207/REVIEW.json",
+    "sha256": "3b57e719b58643b07f5d6153d2167a1615b04f20f2cbc6dd6659dbdc5025d003",
+    "review": {
+      "schema": "hanlin.independent-native43-partial-review.v1",
+      "reviewer": "/root",
+      "status": "41_ACTUAL_INVOCATIONS_QUALIFIED_OVERALL43_STILL_FAILED",
+      "atUTC": "2026-12-07T02:57:26.562229+00:00",
+      "qualificationSHA256": "c59b0950d0e06b0590d4f4218c484cc61fcea2e6912e8cab2f627e9ffcec0323",
+      "source": "65554f1d3ab34439c406540efaa2c092af08c65e",
+      "tree": "af269c7ad23eef097e81598126f9ecc0e270cdc0",
+      "boundFilesReadAndHashVerified": {
+        "/Users/m1/builds/hanlin-integration-unit-host-7d404929/evidence/diagnostics-intervention43-native-65554f1d/NATIVE-PLAN-65554f1d.json": "2f8943e260a8622fa8a7db3093c4fde5ac9e35c01c0d9fd4210b41b2f1a7c351",
+        "/Users/m1/builds/hanlin-integration-unit-host-7d404929/evidence/diagnostics-intervention43-native-65554f1d/run_diagnostics_intervention_native_portable.py": "f3e1edba13078b0b16060812e1c7c9f13fee74183ad08469d6062e3f71311da9",
+        "/Users/m1/builds/hanlin-integration-unit-host-7d404929/evidence/diagnostics-intervention43-native-65554f1d/BOUND.json": "ce2da1a033820d9337da2e1980cc693974ad5f9b3cd0918d8365ed6cdacde060",
+        "/Users/m1/builds/hanlin-integration-unit-host-7d404929/evidence/diagnostics-intervention43-native-65554f1d/SOURCE-PREREQUISITES.json": "664e58ea69b42890c17b66f2bf4b7c53179dbed6981669328bbce7f845810dc3",
+        "/Users/m1/builds/hanlin-integration-unit-host-7d404929/evidence/diagnostics-intervention43-native-65554f1d/SOURCE-ENUMERATION.json": "0395af94299857a833ef9de35f104263993b72e4082ade1b5675d3e8074f0127",
+        "/Users/m1/builds/hanlin-integration-unit-host-7d404929/acceptance-diagnostics-intervention-65554f1d/build/receipt.json": "aadf48920f5f4f016a23d2fe71fa708bcd5feab20f2efd09a81ea34d50428a60",
+        "/Users/m1/builds/hanlin-integration-unit-host-7d404929/acceptance-diagnostics-intervention-65554f1d/test-diagnostics-intervention/receipt.json": "187d4f1e304b9cb2718077f3ce35d8acab7737473692f15b0d407409b3a7e488",
+        "/Users/m1/builds/hanlin-integration-unit-host-7d404929/acceptance-diagnostics-intervention-65554f1d/test-diagnostics-intervention/results.json": "f34d2bae971568f20397d191cbff7588604a3b2440a8b851d316bfca10913fa7",
+        "/Users/m1/builds/hanlin-integration-unit-host-7d404929/acceptance-diagnostics-intervention-65554f1d/test-diagnostics-intervention/test-without-building.log": "3fb1c98228eb297e28ee40fc4d23a682e5f2a84b66f49167a53d30057423fb7d",
+        "/Users/m1/builds/hanlin-integration-unit-host-7d404929/source/AI_HLYTests/AgentDiagnosticsRefusalReviewTests.swift": "1ed3fb55fd868ae8cedfb096da49901409417cc62fe525da76a56c418c1440f6",
+        "/Users/m1/builds/hanlin-integration-unit-host-7d404929/source/AI_HLYTests/HanlinConversationLiveInterventionTests.swift": "0d04b7ccbe15cc33b1be816429866a71c361879268df0a0de1a4df84defc1b62"
+      },
+      "rawMethods": 17,
+      "rawInvocations": 43,
+      "actualPASS": 41,
+      "actualFAIL": 2,
+      "originalStrict42MappedRowsExact": true,
+      "parameterizedExactJSONScalarSHAIdentities": 33,
+      "whitespaceUniqueIdentifier": "test://com.apple.xcode/AI_HLY/AI_HLYTests/AgentDiagnosticsRefusalReviewTests/actualEncryptedUnicodeRefusalShowsBothOriginalTypedResults(_:)?args=853f22cb64afbbdae1d7fd2409bb9b778b6fbf8acf2c65ee9c41b437b142f15d",
+      "exactWhitespaceUTF8Hex": "20090d0a20",
+      "originalRawWhitespaceStartOccurrences": 1,
+      "originalTypedWhitespaceRefusalObserved": true,
+      "original15MethodPassLinesEachUnique": true,
+      "rawReceiptUnchanged": "FAILED",
+      "runtimeOwnedGroupsClosed": 6,
+      "rawResultsChanged": false,
+      "nativeExecutions": 0,
+      "scope": "Only pinned source65554 native43 evidence. No future-format generalization, source normalization, test replay or full43 success."
+    }
+  },
+  "closedCustody": {
+    "path": "/Users/m1/builds/hanlin-integration-unit-host-7d404929/closed-diagnostics-intervention43-partial-custody-65554f1d/CUSTODY.json",
+    "sha256": "0d39ecd0d46a27c13f5be939d0931e5894b9cc0ddaf3af50e142854ce8298f79",
+    "productsRoot": "/Users/m1/builds/hanlin-integration-unit-host-7d404929/closed-diagnostics-intervention43-partial-custody-65554f1d/Build/Products",
+    "rawRuntimeRoot": "/Users/m1/builds/hanlin-integration-unit-host-7d404929/closed-diagnostics-intervention43-partial-custody-65554f1d/acceptance-diagnostics-intervention-65554f1d/test-diagnostics-intervention",
+    "productEntries": 25853,
+    "productBytes": 6281419634
+  },
+  "originalReconciliation": {
+    "path": "/Users/m1/builds/hanlin-integration-unit-host-7d404929/evidence/diagnostics-intervention43-partial-qualification-65554f1d/QUALIFIED-PASS41.json",
+    "sha256": "c59b0950d0e06b0590d4f4218c484cc61fcea2e6912e8cab2f627e9ffcec0323"
+  },
+  "boundOriginalSourceOnly": true,
+  "acceptedAggregateIncrementClaim": null,
+  "noRepeatedNativeInvocations": true
+}

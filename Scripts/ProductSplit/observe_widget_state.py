@@ -298,9 +298,9 @@ def require_transition(before, current, step):
     expected = copy.deepcopy(old["values"])
     old_count, _ = count_and_value(old)
     if action == "toggle":
-        expected.update(enabled=desired, count=float(old_count + 1))
+        expected.update(enabled=desired, count=old_count + 1)
     elif action == "add":
-        expected.update(count=float(old_count + 1))
+        expected.update(count=old_count + 1)
     require(type(new["state"].get("revision")) is int
             and new["state"]["revision"] == old["state"]["revision"] + 1
             and original.equal_typed_json(new["values"], expected),
@@ -380,6 +380,42 @@ def retain_configurations(directory, evidence, bindings):
 def retain_response(directory, evidence, name, response):
     original.write_response(directory, name, response)
     (evidence / name).write_text(json.dumps(response, ensure_ascii=False, sort_keys=True, indent=2) + "\n")
+
+
+def retain_rejected_transition(case, directory, request, pair, error):
+    """Retain the first actual rejected pair without changing the original assertion."""
+    try:
+        step = request["step"]
+        fields = ("identity", "state", "values", "snapshotSHA256", "otherStatesSHA256")
+        payload = {
+            "schema": 1, "status": "ORIGINAL_TRANSITION_ASSERTION_REJECTED",
+            "runID": request["runID"], "sourceSHA": request["sourceSHA"],
+            "attemptID": request["attemptID"],
+            "inputManifestSHA256": case["inputs"]["sha256"],
+            "step": step, "armedAt": case["armed"]["armedAt"],
+            "observedAt": time.time() * 1000,
+            "error": {"type": type(error).__name__, "message": str(error)},
+            "before": {key: {field: case["armed"]["before"][key][field]
+                             for field in fields} for key in ("A", "B")},
+            "current": {key: {field: pair[key][field] for field in fields}
+                        for key in ("A", "B")},
+            "scope": "Actual observer inputs at the unchanged rejection; no acceptance credit.",
+        }
+        raw = json.dumps(payload, ensure_ascii=False, allow_nan=False,
+                         sort_keys=True, indent=2) + "\n"
+        require(len(raw.encode("utf-8")) <= 64 * 1024,
+                "Rejected-transition diagnostic exceeds its evidence-only bound")
+        path = directory / ("rejected-transition-" + str(step["index"]) + ".json")
+        with path.open("x", encoding="utf-8") as stream:
+            stream.write(raw)
+    except FileExistsError:
+        pass  # Keep the first actual rejection instead of overwriting it during polling.
+    except Exception as retention_error:
+        try:
+            print("Rejected-transition evidence was not retained: "
+                  + type(retention_error).__name__ + ": " + str(retention_error), flush=True)
+        except Exception:
+            pass  # Diagnostic output must never replace the original rejection.
 
 
 def observe_case(args, request, directory, evidence, seen, fixture):
@@ -474,7 +510,11 @@ def observe_case(args, request, directory, evidence, seen, fixture):
         target = step["instance"]
         if pair[target]["state"]["revision"] == armed["before"][target]["state"]["revision"]:
             return
-        nonce = require_transition(armed["before"], pair, step)
+        try:
+            nonce = require_transition(armed["before"], pair, step)
+        except original.ObservationError as error:
+            retain_rejected_transition(case, target_evidence, request, pair, error)
+            raise
         require_ui(request["ui"], pair, case["placed"], case["frames"])
         require(original.equal_typed_json(request.get("configurationBindings"), case["bindings"]),
                 "A saved physical-instance association changed during the actual tap")

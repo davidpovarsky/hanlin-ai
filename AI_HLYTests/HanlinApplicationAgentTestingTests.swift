@@ -7,6 +7,7 @@ import Security
 import SwiftData
 import Synchronization
 import Testing
+import UIKit
 @testable import AI_Hanlin
 
 /// Uses the real HanlinChatEngine fetch and original SDK provider parser. Only HTTP bytes
@@ -101,7 +102,238 @@ private final class ApplicationAgentTestingURLProtocol: URLProtocol, @unchecked 
     var transportCreations = 0
 }
 
+
+@MainActor private final class ApplicationFixtureObservations {
+    var values: [(reference: HanlinAttachmentReference, session: HanlinHostSession, requestID: String)] = []
+}
+
 @Suite @MainActor struct HanlinApplicationAgentTestingTests {
+
+    @Test(.timeLimit(.minutes(1)), arguments: ["text", "binary", "image"])
+    func inlineFixturesUseOriginalFactoryRegistryAndProvider(_ kind: String) async throws {
+        let fixture = try ApplicationAgentTestingFixture(), captured = ApplicationFixtureObservations()
+        defer { fixture.removeOwnedCredentials() }
+        fixture.model.supportsMultimodal = kind == "image"
+        try fixture.context.save()
+        let bytes: Data
+        let mediaType: String
+        if kind == "image" {
+            bytes = UIGraphicsImageRenderer(size: CGSize(width: 4, height: 4)).pngData { renderer in
+                UIColor.blue.setFill(); renderer.fill(CGRect(x: 0, y: 0, width: 4, height: 4))
+            }
+            mediaType = "image/png"
+        } else if kind == "binary" {
+            bytes = Data([0, 255, 1, 254]); mediaType = "application/octet-stream"
+        } else {
+            bytes = Data("מקור בדיקה\n原始资料".utf8); mediaType = "text/plain"
+        }
+        let attachment: HanlinJSONValue = kind == "text"
+            ? .object(["mediaType": .string(mediaType), "text": .string(String(decoding: bytes, as: UTF8.self))])
+            : .object(["mediaType": .string(mediaType), "dataBase64": .string(bytes.base64EncodedString())])
+        var suite = fixture.suite()
+        suite.cases[0].fixtureInputs = .object(["schemaVersion": .integer(1), "attachments": .array([attachment])])
+        let original = try fixture.preparation()
+        let preparation = HanlinAgentTestHostPreparation(namespaceForConversation: original.namespaceForConversation,
+            prepare: { request in
+                let prepared = try await original.prepare(request)
+                do {
+                    #expect(prepared.fixtureMessages.count == 1)
+                    let message = try #require(prepared.fixtureMessages.first)
+                    #expect(message.role == .user)
+                    let text = try #require(message.parts.compactMap { part -> String? in
+                        if case .text(let value) = part { return value }; return nil
+                    }.first)
+                    let prefix = "[Authorized attachment metadata for this message]\n"
+                    #expect(text.hasPrefix(prefix))
+                    let metadata = try #require(JSONSerialization.jsonObject(
+                        with: Data(text.dropFirst(prefix.count).utf8)) as? [[String: Any]])
+                    #expect(metadata.count == 1)
+                    let handle = try #require(metadata.first?["handle"] as? String)
+                    #expect(metadata.first?["mediaType"] as? String == mediaType)
+                    #expect((metadata.first?["byteCount"] as? NSNumber)?.intValue == bytes.count)
+                    // Read the original opaque binding; never invent a request/Session ID.
+                    let rowReference = try #require(prepared.presentationReference)
+                    let referencePrefix = "hanlin.app.row.v1:"
+                    #expect(rowReference.hasPrefix(referencePrefix))
+                    let encoded = try #require(Data(base64Encoded: String(rowReference.dropFirst(referencePrefix.count))))
+                    let binding = try #require(JSONSerialization.jsonObject(with: encoded) as? [String: Any])
+                    let row = try #require(binding["reference"] as? [String: Any])
+                    let requestID = try #require(row["uiRunID"] as? String)
+                    let reference = try await AuthorizedAttachmentRegistry.shared.reference(forLegacyHandle: handle,
+                        session: prepared.session.identity, requestID: requestID)
+                    #expect(try await AuthorizedAttachmentRegistry.shared.read(reference,
+                        session: prepared.session.identity) == bytes)
+                    if let previous = captured.values.last {
+                        do {
+                            _ = try await AuthorizedAttachmentRegistry.shared.reference(forLegacyHandle: handle,
+                                session: previous.session, requestID: previous.requestID)
+                            Issue.record("A different actual test conversation adopted this attachment")
+                        } catch {}
+                    }
+                    if kind == "image" {
+                        #expect(message.parts.contains(.imageData(bytes, mediaType: mediaType)))
+                    } else {
+                        #expect(message.parts.count == 1)
+                    }
+                    captured.values.append((reference, prepared.session.identity, requestID))
+                    return prepared
+                } catch {
+                    try await prepared.finishAndDrain()
+                    throw error
+                }
+            })
+        let report = try await HanlinAgentTestRunner().run(suite: suite, variants: [fixture.variant()],
+            hostPreparation: preparation, repetitions: 2)
+        #expect(report.allDeterministicAssertionsPassed && report.observations.count == 2)
+        #expect(captured.values.count == 2)
+        #expect(Set(captured.values.map { $0.reference.handle }).count == 2)
+        #expect(Set(captured.values.map { $0.session.conversationID }).count == 2)
+        let requests = ApplicationAgentTestingURLProtocol.snapshot(fixture.host)
+        #expect(requests.count == 2)
+        for request in requests {
+            let body = try #require(request.httpBody)
+            let json = try #require(JSONSerialization.jsonObject(with: body) as? [String: Any])
+            let messages = try #require(json["messages"] as? [[String: Any]])
+            let last = try #require(messages.last)
+            let text = (last["content"] as? String)
+                ?? (last["content"] as? [[String: Any]])?.compactMap { $0["text"] as? String }.joined()
+            #expect(last["role"] as? String == "user" && text == suite.cases[0].prompt)
+            #expect(String(decoding: try #require(request.httpBody), as: UTF8.self)
+                .contains("Authorized attachment metadata for this message"))
+        }
+        for observed in captured.values {
+            do {
+                _ = try await AuthorizedAttachmentRegistry.shared.read(observed.reference, session: observed.session)
+                Issue.record("A completed original test kept attachment authority")
+            } catch { #expect(error as? HanlinHostError == .staleContext) }
+        }
+        #expect(fixture.unrelated.agentSDKRecordData == nil && (fixture.unrelated.messages ?? []).isEmpty)
+    }
+
+    @Test(.timeLimit(.minutes(1)), arguments: ["mime", "image"])
+    func invalidFixtureMediaCleansPartialOriginalPreparation(_ kind: String) async throws {
+        let fixture = try ApplicationAgentTestingFixture()
+        defer { fixture.removeOwnedCredentials() }
+        var suite = fixture.suite()
+        suite.cases[0].fixtureInputs = .object(["schemaVersion": .integer(1), "attachments": .array([
+            .object(["mediaType": .string("text/plain"), "text": .string("first actual import")]),
+            .object(["mediaType": .string(kind == "image" ? "image/png" : "not a MIME type"),
+                     "dataBase64": .string(Data("not an image".utf8).base64EncodedString())])
+        ])])
+        let runner = HanlinAgentTestRunner()
+        let report = try await runner.run(suite: suite, variants: [fixture.variant()],
+            hostPreparation: fixture.preparation())
+        #expect(report.observations.isEmpty && report.unpreparedObservations?.first?.status == .blocked)
+        #expect(ApplicationAgentTestingURLProtocol.snapshot(fixture.host).isEmpty)
+        let rows = try fixture.context.fetch(FetchDescriptor<ChatRecords>())
+        #expect(rows.count == 1 && rows[0] === fixture.unrelated)
+        #expect(rows[0].agentSDKRecordData == nil && (rows[0].messages ?? []).isEmpty)
+        let next = try await runner.run(suite: fixture.suite(), variants: [fixture.variant()],
+            hostPreparation: fixture.preparation())
+        #expect(next.allDeterministicAssertionsPassed)
+    }
+
+    @Test(.timeLimit(.minutes(1)), arguments: [false, true])
+    func cancelledInlineFixturePreparationKeepsOriginalCleanup(cancelPreparationImmediately: Bool) async throws {
+        let fixture = try ApplicationAgentTestingFixture(), cancellation = ApplicationPreparationCancellation()
+        defer { fixture.removeOwnedCredentials() }
+        var suite = fixture.suite(count: 2)
+        for index in suite.cases.indices {
+            suite.cases[index].fixtureInputs = .object(["schemaVersion": .integer(1), "attachments": .array([
+                .object(["mediaType": .string("text/plain"), "text": .string("owned fixture \(index)")])
+            ])])
+        }
+        let preparation = try HanlinApplicationAgentTesting.makeHostPreparation(modelContext: fixture.context,
+            evidence: fixture.evidence, chatEngineFactory: {
+                cancellation.transportCreations += 1
+                cancellation.work?.cancel()
+                if cancelPreparationImmediately { withUnsafeCurrentTask { $0?.cancel() } }
+                return fixture.engine
+            })
+        let runner = HanlinAgentTestRunner()
+        let capturedSuite = suite
+        let work = Task { try await runner.run(suite: capturedSuite, variants: [fixture.variant()],
+            hostPreparation: preparation) }
+        cancellation.work = work
+        let report = try await work.value
+        cancellation.work = nil
+        #expect(cancellation.transportCreations == 1 && ApplicationAgentTestingURLProtocol.snapshot(fixture.host).isEmpty)
+        #expect(report.observations.allSatisfy { $0.status == .cancelled && $0.runID == nil })
+        #expect((report.unpreparedObservations?.count ?? 0) + report.observations.count == 2)
+        #expect(report.unpreparedObservations?.last?.status == .notRun)
+        if cancelPreparationImmediately {
+            #expect(report.observations.isEmpty && report.unpreparedObservations?.map(\.status) == [.cancelled, .notRun])
+        }
+        let rows = try fixture.context.fetch(FetchDescriptor<ChatRecords>())
+        #expect(rows.count == 1 + report.observations.count && rows.contains { $0 === fixture.unrelated })
+        #expect(rows.allSatisfy { $0.agentSDKRecordData == nil } && !runner.isRunning)
+        let next = try await runner.run(suite: capturedSuite, variants: [fixture.variant()],
+            hostPreparation: fixture.preparation())
+        #expect(next.allDeterministicAssertionsPassed && next.observations.count == 2)
+    }
+
+
+    @Test func inlineFixtureEnvelopePreservesExactDeclaredBytesAndNullCompatibility() throws {
+        #expect(try HanlinApplicationAgentTesting.decodeFixtureAttachments(.null).isEmpty)
+        #expect(try HanlinApplicationAgentTesting.decodeFixtureAttachments(.object([
+            "schemaVersion": .integer(1), "attachments": .array([])
+        ])).isEmpty)
+        let text = "שורת בדיקה\n原始资料\n\u{0000}"
+        let binary = Data([0, 255, 1, 254, 0])
+        let input: HanlinJSONValue = .object([
+            "schemaVersion": .integer(1), "attachments": .array([
+                .object(["mediaType": .string("text/plain; charset=utf-8"), "text": .string(text)]),
+                .object(["mediaType": .string("application/octet-stream"),
+                         "dataBase64": .string(binary.base64EncodedString())]),
+                .object(["mediaType": .string("application/octet-stream"), "dataBase64": .string("")])
+            ])
+        ])
+        let decoded = try HanlinApplicationAgentTesting.decodeFixtureAttachments(input)
+        #expect(decoded.count == 3)
+        #expect(decoded[0].data == Data(text.utf8) && decoded[0].mediaType == "text/plain; charset=utf-8")
+        #expect(decoded[1].data == binary && decoded[1].mediaType == "application/octet-stream")
+        #expect(decoded[2].data.isEmpty)
+        #expect(try HanlinJSONValue.decodeCanonicalJSON(input.canonicalJSONData()) == input)
+    }
+
+    @Test(arguments: [
+        "top-level-array", "missing-version", "wrong-version", "floating-version", "extra-envelope-key",
+        "attachments-not-array", "attachment-not-object", "missing-type", "non-string-type",
+        "missing-bytes", "both-byte-fields", "non-string-text", "bad-base64", "noncanonical-base64",
+        "path", "url", "handle", "scope"
+    ])
+    func inlineFixtureEnvelopeRejectsAmbiguousDataAndSerializedAuthority(_ kind: String) throws {
+        let valid: HanlinJSONValue = .object(["mediaType": .string("text/plain"), "text": .string("owned bytes")])
+        var input: HanlinJSONValue = .object(["schemaVersion": .integer(1), "attachments": .array([valid])])
+        let attachment: HanlinJSONValue?
+        switch kind {
+        case "top-level-array": input = .array([]); attachment = nil
+        case "missing-version": input = .object(["attachments": .array([valid])]); attachment = nil
+        case "wrong-version": input = .object(["schemaVersion": .integer(2), "attachments": .array([valid])]); attachment = nil
+        case "floating-version": input = .object(["schemaVersion": .number(1), "attachments": .array([valid])]); attachment = nil
+        case "extra-envelope-key":
+            input = .object(["schemaVersion": .integer(1), "attachments": .array([valid]), "path": .string("/private/data")])
+            attachment = nil
+        case "attachments-not-array": input = .object(["schemaVersion": .integer(1), "attachments": valid]); attachment = nil
+        case "attachment-not-object": attachment = .string("not an attachment")
+        case "missing-type": attachment = .object(["text": .string("bytes")])
+        case "non-string-type": attachment = .object(["mediaType": .null, "text": .string("bytes")])
+        case "missing-bytes": attachment = .object(["mediaType": .string("text/plain")])
+        case "both-byte-fields":
+            attachment = .object(["mediaType": .string("text/plain"), "text": .string("bytes"), "dataBase64": .string("YQ==")])
+        case "non-string-text": attachment = .object(["mediaType": .string("text/plain"), "text": .integer(1)])
+        case "bad-base64": attachment = .object(["mediaType": .string("text/plain"), "dataBase64": .string("!!!")])
+        case "noncanonical-base64": attachment = .object(["mediaType": .string("text/plain"), "dataBase64": .string("YR==")])
+        default: attachment = .object(["mediaType": .string("text/plain"), kind: .string("/unimported-or-foreign")])
+        }
+        if let attachment {
+            input = .object(["schemaVersion": .integer(1), "attachments": .array([attachment])])
+        }
+        #expect(throws: HanlinAgentTestingError.invalidDefinition) {
+            try HanlinApplicationAgentTesting.decodeFixtureAttachments(input)
+        }
+    }
+
     @Test(.timeLimit(.minutes(1)))
     func freshOriginalRowsKeepFrozenProfilesAndResolveCurrentProtectedCredentials() async throws {
         let fixture = try ApplicationAgentTestingFixture()

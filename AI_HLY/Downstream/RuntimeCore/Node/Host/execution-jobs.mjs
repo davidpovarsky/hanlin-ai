@@ -171,6 +171,9 @@ export class ExecutionJobs {
         body=claimed.body;header.inputArtifact=claimed.receipt;
         await this.#persist(header);
       }
+      // Pass the reserved canonical identity to callbacks, including file-backed input.
+      // Keep the submitted object and authenticated request bytes unchanged.
+      body={...body,executionID:id};
       if(body.timeoutMilliseconds!=null)throw new Error('Host operations support cancellation, not an implicit HTTP deadline.');
       maximumOutputBytes=body.maximumOutputBytes??1_048_576;
       if(!Number.isSafeInteger(maximumOutputBytes)||maximumOutputBytes<1)throw new Error('Invalid operation preview budget.');

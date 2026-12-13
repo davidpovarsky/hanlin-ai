@@ -48,6 +48,8 @@ enum HanlinOriginalToolCatalog {
         // change the catalog generation. No process-random Hasher is used for public revision.
         let canonicalTools = try tools.map { tool in HanlinJSONValue.object([
             "alias": .string(tool.route.alias),
+            // Effect-policy changes invalidate snapshots even when schema and descriptor stay equal.
+            "writeGuarantee": .string(tool.writeGuarantee.rawValue),
             // Definition bytes are emitted with sorted keys at the existing declaration boundary.
             // Bind their exact numeric/key content too; the portable descriptor may be lossy.
             "originalSchemaBase64": .string(tool.originalInputSchemaJSON?.base64EncodedString() ?? ""),

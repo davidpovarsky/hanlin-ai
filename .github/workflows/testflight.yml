@@ -6,6 +6,10 @@ on:
       upload_to_testflight:
         required: true
         type: boolean
+      hold_before_upload:
+        required: false
+        default: false
+        type: boolean
       skip_simulator_tests:
         required: false
         default: false
@@ -29,6 +33,11 @@ on:
         required: true
         type: boolean
         default: true
+      hold_before_upload:
+        description: Retain the signed candidate after all original release gates, without uploading
+        required: false
+        default: false
+        type: boolean
       skip_simulator_tests:
         description: Direct TestFlight device preview without simulator UI tests (explicit opt-in)
         required: false
@@ -74,11 +83,25 @@ env:
 
 jobs:
   build-sign-and-upload:
-    if: ${{ inputs.existing_build_number == '' }}
+    if: ${{ inputs.existing_build_number == '' || inputs.hold_before_upload }}
     runs-on: xcode-27
     timeout-minutes: 120
 
     steps:
+      - name: Validate retained-candidate mode
+        if: ${{ inputs.hold_before_upload }}
+        shell: bash
+        env:
+          UPLOAD_REQUESTED: ${{ inputs.upload_to_testflight }}
+          SKIP_SIMULATOR_TESTS: ${{ inputs.skip_simulator_tests }}
+          EXISTING_BUILD: ${{ inputs.existing_build_number }}
+        run: |
+          set -euo pipefail
+          if [[ "$UPLOAD_REQUESTED" != true || "$SKIP_SIMULATOR_TESTS" == true || -n "$EXISTING_BUILD" ]]; then
+            echo "::error::Retained-candidate mode requires a new release candidate with all simulator UI gates enabled."
+            exit 1
+          fi
+
       - name: Live Activity · refresh
         timeout-minutes: 1
         uses: davidpovarsky/github-automation/live-refresh@main
@@ -600,8 +623,33 @@ jobs:
           device_id: ${{ secrets.NOTIFY_DEVICE_ID }}
           token: ${{ secrets.NOTIFY_DEVICE_TOKEN }}
           github_token: ${{ github.token }}
+      - name: Record the retained signed candidate
+        if: ${{ inputs.hold_before_upload }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          python3 - <<'PY'
+          import json, os
+          from pathlib import Path
+          ipa = Path(os.environ["IPA_PATH"])
+          receipt = {
+              "status": "held_before_upload",
+              "upload_attempted": False,
+              "source_sha": os.environ["GITHUB_SHA"],
+              "build_number": os.environ["BUILD_NUMBER"],
+              "workflow_run_id": os.environ["GITHUB_RUN_ID"],
+              "ipa_name": ipa.name,
+              "ipa_sha256": Path(str(ipa) + ".sha256").read_text().split()[0],
+          }
+          destination = Path(os.environ["BUILD_DIR"]) / "logs" / "retained-candidate.json"
+          destination.write_text(json.dumps(receipt, indent=2) + "\n")
+          with open(os.environ["GITHUB_STEP_SUMMARY"], "a") as summary:
+              summary.write("### Signed candidate retained; no TestFlight upload\n")
+              summary.write("Build " + receipt["build_number"] + " from " + receipt["source_sha"] + "\n")
+          PY
+
       - name: Upload to App Store Connect and TestFlight
-        if: ${{ inputs.upload_to_testflight }}
+        if: ${{ inputs.upload_to_testflight && !inputs.hold_before_upload }}
         run: xcrun altool --upload-app -f "$IPA_PATH" -t ios --apiKey "$ASC_KEY_ID" --apiIssuer "$ASC_ISSUER_ID"
 
       - name: Live Activity · refresh
@@ -615,7 +663,7 @@ jobs:
           token: ${{ secrets.NOTIFY_DEVICE_TOKEN }}
           github_token: ${{ github.token }}
       - name: Verify uploaded build appears in TestFlight
-        if: ${{ inputs.upload_to_testflight }}
+        if: ${{ inputs.upload_to_testflight && !inputs.hold_before_upload }}
         shell: bash
         env:
           AUDIENCE_SOURCE: ${{ inputs.audience_source_build }}
@@ -640,7 +688,7 @@ jobs:
           token: ${{ secrets.NOTIFY_DEVICE_TOKEN }}
           github_token: ${{ github.token }}
       - name: Bind the uploaded App Store build identity to its UI proof
-        if: ${{ inputs.upload_to_testflight && !inputs.skip_simulator_tests }}
+        if: ${{ inputs.upload_to_testflight && !inputs.skip_simulator_tests && !inputs.hold_before_upload }}
         run: |
           python3 Scripts/CI/SimulatorAcceptance/release_gate.py uploaded \
             --evidence "$BUILD_DIR/ui-acceptance" --build-number "$BUILD_NUMBER" \
@@ -690,7 +738,7 @@ jobs:
           rm -f "$HOME/.private_keys/AuthKey_${ASC_KEY_ID:-missing}.p8"
 
   distribute-existing-build:
-    if: ${{ inputs.existing_build_number != '' && inputs.upload_to_testflight }}
+    if: ${{ inputs.existing_build_number != '' && inputs.upload_to_testflight && !inputs.hold_before_upload }}
     runs-on: ubuntu-latest
     timeout-minutes: 30
     steps:

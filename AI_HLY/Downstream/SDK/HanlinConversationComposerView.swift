@@ -1,6 +1,7 @@
 import Foundation
 import Observation
 import SwiftUI
+import SwiftData
 import HanlinPlatformContracts
 
 enum HanlinConversationSurface: Equatable { case full, composer }
@@ -15,6 +16,7 @@ public final class HanlinConversationPresentation {
     public private(set) var composerHeight: CGFloat = 0
     let context: HanlinApplicationContext
     let bridge = HanlinActiveComposerSessionBridge()
+    @ObservationIgnored private var isPreparingSharedBatch = false
 
     public init(context: HanlinApplicationContext, conversationID: UUID) throws {
         _ = try context.record(conversationID)
@@ -36,13 +38,83 @@ public final class HanlinConversationPresentation {
     }
 
     public var availableCapabilities: [HanlinComposerCapabilityDescriptor] {
-        HanlinComposerCapabilities.catalog()
+        guard let rows = try? context.modelContainer.mainContext.fetch(FetchDescriptor<AllModels>()) else {
+            return HanlinComposerCapabilities.catalog()
+        }
+        return HanlinComposerCapabilities.catalog(agentModels: rows)
     }
 
     @discardableResult
     public func send() -> Bool { bridge.performSendUser(expectedSessionID: conversationID) }
+    /// Commits a currently mounted form before the original synchronous send.
+    /// Failure preserves the latest draft and is surfaced to the calling host.
+    /// The legacy synchronous send() returns false while this await is needed.
+    @discardableResult
+    public func sendCommittingInput() async throws -> Bool {
+        try await bridge.performSendUserCommittingInput(expectedSessionID: conversationID)
+    }
     @discardableResult
     public func stop() -> Bool { bridge.performCancel(expectedSessionID: conversationID) }
+
+    /// Adds an immutable Share Inbox batch to this mounted original Composer.
+    /// Preparation keeps the source batch and uses the existing verified file
+    /// copies. It never sends a message or changes the selected conversation.
+    public func appendSharedBatch(_ batchID: UUID) async throws {
+        try Task.checkCancellation()
+        guard !isPreparingSharedBatch else { throw HanlinComposerInputCommitError.busy }
+        let endpoint = try sharedDraftEndpoint()
+        isPreparingSharedBatch = true
+        defer { isPreparingSharedBatch = false }
+
+        let prepared = try await context.prepareSharedDraft(
+            batchID: batchID,
+            availableFileSlots: 5 - endpoint.selectedDocumentURLs.wrappedValue.count
+        )
+        do {
+            let current = try sharedDraftEndpoint(matching: endpoint)
+            guard current.selectedDocumentURLs.wrappedValue.count + prepared.files.count <= 5 else {
+                throw ChavrusaShareDraftError.fileLimit
+            }
+            // Read the original draft owner again after preparation so typing
+            // during the await is preserved, including native unrendered edits.
+            if !prepared.text.isEmpty {
+                let message = current.currentMessage
+                current.message.wrappedValue = message.isEmpty
+                    ? prepared.text : message + "\n\n" + prepared.text
+            }
+            current.selectedDocumentURLs.wrappedValue.append(contentsOf: prepared.files)
+        } catch {
+            await context.discardPreparedSharedDraft(prepared)
+            throw error
+        }
+    }
+
+    private func sharedDraftEndpoint(
+        matching previous: HanlinActiveComposerSessionBridge.Endpoint? = nil
+    ) throws -> HanlinActiveComposerSessionBridge.Endpoint {
+        try Task.checkCancellation()
+        guard let endpoint = bridge.activeEndpoint,
+              endpoint.sessionID == conversationID,
+              bridge.expectedActiveSessionID == conversationID else { throw CancellationError() }
+        try endpoint.validateInputOwner?()
+        try Task.checkCancellation()
+        // The host validator can revoke the mount synchronously. Re-read the
+        // original registration before touching any live draft binding.
+        guard let current = bridge.activeEndpoint,
+              current.sessionID == conversationID,
+              bridge.expectedActiveSessionID == conversationID,
+              current.registrationToken == endpoint.registrationToken,
+              current.chatRecord === endpoint.chatRecord,
+              !current.isResponding.wrappedValue else { throw CancellationError() }
+        if let previous {
+            guard current.registrationToken == previous.registrationToken,
+                  current.chatRecord === previous.chatRecord else { throw CancellationError() }
+        }
+        guard current.chatRecord === (try context.record(conversationID)) else {
+            throw CancellationError()
+        }
+        return current
+    }
 
     func measuredComposer(_ height: CGFloat) {
         guard height.isFinite, height >= 0, abs(composerHeight - height) > 1 else { return }

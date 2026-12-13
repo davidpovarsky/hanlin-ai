@@ -1,4 +1,7 @@
+import HanlinAgentActivityCore
+import HanlinChatUI
 import HanlinLocalization
+import HanlinRichUI
 //
 //  NativeUIRenderer.swift
 //  AI_HLY
@@ -241,6 +244,24 @@ private struct NativeUIBlockView: View {
     }
 }
 
+extension EnvironmentValues {
+    @Entry var hanlinResultProfile: ToolPresentationProfile? = nil
+}
+
+struct HanlinResultIcon: View {
+    @Environment(\.hanlinResultProfile) private var profile
+    let fallback: String
+
+    var body: some View {
+        if let profile {
+            HanlinToolIdentityIcon(key: profile.resolvedIconKey, symbol: profile.activity.systemImage,
+                                   icons: profile.activity.icons, size: 22)
+        } else {
+            Image(systemName: fallback)
+        }
+    }
+}
+
 private struct NativeCardView: View {
     let block: NativeUIBlock
     let presentationMode: NativeUIPresentationMode
@@ -249,6 +270,7 @@ private struct NativeCardView: View {
     var body: some View {
         GroupBox {
             VStack(alignment: .leading, spacing: 10) {
+                NativeUIEmbeddedMap(block: block, presentationMode: presentationMode)
                 if let subtitle = block.subtitle, !subtitle.isEmpty {
                     Text(subtitle)
                         .font(HanlinTypography.subheadline)
@@ -293,10 +315,11 @@ private struct NativeCardView: View {
                 }
             }
         } label: {
-            Label(
-                block.title ?? defaultTitle(for: block.type),
-                systemImage: block.systemImage ?? defaultSystemImage(for: block.type)
-            )
+            Label {
+                Text(block.title ?? defaultTitle(for: block.type))
+            } icon: {
+                HanlinResultIcon(fallback: block.systemImage ?? defaultSystemImage(for: block.type))
+            }
         }
     }
 
@@ -350,18 +373,93 @@ private struct NativeSearchResultsView: View {
     }
 }
 
+/// Both original card presentations share the same native map component.
+/// A result ID is the lifetime boundary; changing geometry within that result
+/// uses HanlinMapView's original snapshot reconciliation. This surface has no
+/// launch callback, location request, provider lookup or automatic Open action.
+struct NativeUIEmbeddedMap: View {
+    let block: NativeUIBlock
+    var presentationMode: NativeUIPresentationMode = .expanded
+
+    var body: some View {
+        if let content = block.mapPresentation {
+            HanlinMapView(content: content)
+                .frame(maxWidth: .infinity)
+                .frame(height: presentationMode == .compact ? 160 : 420)
+                .clipShape(RoundedRectangle(cornerRadius: 12, style: .continuous))
+                .id(block.id)
+        }
+    }
+}
+
 /// The same image surface serves legacy, modern and expanded native cards.
 struct NativeUIEmbeddedImage: View {
     let block: NativeUIBlock
     var presentationMode: NativeUIPresentationMode = .expanded
+
+    private struct LegacyRequest: Equatable {
+        let blockID: String
+        let dataURI: String
+    }
+
+    private struct LegacyPreview {
+        let request: LegacyRequest
+        let generation: UUID
+        let image: UIImage
+    }
+
+    @State private var legacyPreview: LegacyPreview?
+    @State private var legacyGeneration = UUID()
+
+    private var legacyRequest: LegacyRequest? {
+        guard let value = block.legacyInlineImageDataURI else { return nil }
+        return LegacyRequest(blockID: block.id, dataURI: value)
+    }
+
     var body: some View {
-        if let analysis = block.imageAnalysis {
-            NativeUIImageAnalysisView(analysis: analysis, presentationMode: presentationMode)
-        } else if let base64 = block.embeddedImageBase64,
-           let data = Data(base64Encoded: base64), let image = UIImage(data: data) {
-            Image(uiImage: image)
-                .resizable().scaledToFit()
-                .accessibilityLabel(block.title ?? String(localized: "Image", bundle: HanlinLocalization.bundle))
+        Group {
+            if let analysis = block.imageAnalysis {
+                NativeUIImageAnalysisView(analysis: analysis, presentationMode: presentationMode)
+            } else if let base64 = block.embeddedImageBase64,
+               let data = Data(base64Encoded: base64), let image = UIImage(data: data) {
+                Image(uiImage: image)
+                    .resizable().scaledToFit()
+                    .accessibilityLabel(block.title ?? String(localized: "Image", bundle: HanlinLocalization.bundle))
+            } else if let request = legacyRequest {
+                if let preview = legacyPreview, preview.request == request,
+                   preview.generation == legacyGeneration {
+                    Image(uiImage: preview.image)
+                        .resizable().scaledToFit()
+                        .accessibilityLabel(block.title ?? String(localized: "Image", bundle: HanlinLocalization.bundle))
+                } else {
+                    // Keep the original task mounted while its off-main decoder
+                    // prepares this source; unavailable input contributes no image.
+                    Color.clear.frame(width: 0, height: 0).accessibilityHidden(true)
+                }
+            }
+        }
+        .task(id: legacyRequest) {
+            let request = legacyRequest
+            let generation = UUID()
+            legacyGeneration = generation
+            legacyPreview = nil
+            guard let request else { return }
+            do {
+                let preview = try await NativeUIImagePreviewDecoder.readLegacyDataURI(request.dataURI)
+                try Task.checkCancellation()
+                guard legacyGeneration == generation else { return }
+                let image = try preview.image()
+                try Task.checkCancellation()
+                guard legacyGeneration == generation else { return }
+                legacyPreview = LegacyPreview(request: request, generation: generation, image: image)
+            } catch {
+                // Invalid, denied or cancelled historical input stays unavailable.
+                // It must not borrow another source, acquire a file or start a fetch.
+            }
+        }
+        .onDisappear {
+            legacyGeneration = UUID()
+            legacyPreview = nil
         }
     }
 }
@@ -521,15 +619,19 @@ struct NativeRetainedFileRow: View {
     let reference: NativeUIFileReference
     let onLaunchRequest: ((NativeAppLaunchRequest) -> Void)?
 
+    var showsMetadata = true
+
     var body: some View {
         VStack(alignment: .leading, spacing: 8) {
-            Label(reference.fileName, systemImage: "doc")
-                .font(HanlinTypography.headline)
-                .textSelection(.enabled)
-            Text(reference.mimeType + " · " + ByteCountFormatter.string(
-                fromByteCount: Int64(reference.byteCount), countStyle: .file))
-                .font(HanlinTypography.caption)
-                .foregroundStyle(.secondary)
+            if showsMetadata {
+                Label(reference.fileName, systemImage: "doc")
+                    .font(HanlinTypography.headline)
+                    .textSelection(.enabled)
+                Text(reference.mimeType + " · " + ByteCountFormatter.string(
+                    fromByteCount: Int64(reference.byteCount), countStyle: .file))
+                    .font(HanlinTypography.caption)
+                    .foregroundStyle(.secondary)
+            }
             NativeActionControlGroup(actions: [
                 NativeUIAction(id: "preview-" + reference.sha256, type: .previewFile,
                     title: NativeResultText.value("nativeResults.previewFile"), file: reference),
@@ -687,6 +789,14 @@ private extension View {
 }
 
 extension NativeUIBlock {
+    // Route eligibility only. The original decoder still validates the bounded
+    // envelope and raster payload when this shared image surface is mounted.
+    fileprivate var legacyInlineImageDataURI: String? {
+        guard imageAnalysis == nil, embeddedImageBase64 == nil,
+              let value = imageURL, value.hasPrefix("data:image/") else { return nil }
+        return value
+    }
+
     fileprivate var recursiveItemCount: Int {
         items.count + children.reduce(0) { $0 + $1.recursiveItemCount }
     }
@@ -701,5 +811,7 @@ extension NativeUIBlock {
             || !items.isEmpty
             || file != nil
             || imageAnalysis != nil
+            || mapPresentation != nil
+            || legacyInlineImageDataURI != nil
     }
 }

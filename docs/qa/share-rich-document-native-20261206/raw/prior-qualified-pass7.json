@@ -1,0 +1,244 @@
+{
+  "status": "SEVEN_EXACT_NATIVE_PASSES_QUALIFIED_THREE_FAILURES_RETAINED",
+  "atUTC": "2026-12-06T19:42:35.744492+00:00",
+  "source": "e751bc12644d8dcdf62c310ec9b0ec4b2df4fc69",
+  "tree": "155c395e9879c3b4c9a97840c9f0bbe7c84914a3",
+  "buildReceiptSHA256": "cae93b89c951dca5027bf167c8edadff30cc9faae520aa2b4c213170e36019de",
+  "originalRuntimeReceiptSHA256": "8dc7bb342d246bbf2be4d4cb8d0a296d6356681ff7cbc602a564f4fc317cb5e6",
+  "originalRuntimeStatus": "FAILED",
+  "strictOriginalAll10AcceptanceStillFailed": true,
+  "originalResultsSHA256": "7e1680c9f67f8526772804190b3a26547342223a24f984464571ac402fb5c607",
+  "exactVerifierSHA256": "190200ec4b01d4e626c56d415b489c368182fb5e62bf98743d13370bb5558756",
+  "nativeLogSHA256": "4d8f08e54656b3130e3545742835cf6886a677e87412bcb86db49d1911d422d5",
+  "qualifiedInvocations": [
+    {
+      "method": "HanlinAskTemporaryConversationTests/publicReturnOnlyUsesTheOriginalSavedDefaultAndTypedValue()",
+      "nodeIdentifierURL": "test://com.apple.xcode/AI_HLY/AI_HLYTests/HanlinAskTemporaryConversationTests/publicReturnOnlyUsesTheOriginalSavedDefaultAndTypedValue()",
+      "arguments": null,
+      "status": "Passed",
+      "durationInSeconds": 1.0414237976074219,
+      "rawNativePassLine": "✔ Test publicReturnOnlyUsesTheOriginalSavedDefaultAndTypedValue() passed after 1.041 seconds."
+    },
+    {
+      "method": "HanlinRichDocumentMountedInputTests/mountedControllerCannotDismissASeparateMountedWindowEditor()",
+      "nodeIdentifierURL": "test://com.apple.xcode/AI_HLY/AI_HLYTests/HanlinRichDocumentMountedInputTests/mountedControllerCannotDismissASeparateMountedWindowEditor()",
+      "arguments": null,
+      "status": "Passed",
+      "durationInSeconds": 0.5193109512329102,
+      "rawNativePassLine": "✔ Test mountedControllerCannotDismissASeparateMountedWindowEditor() passed after 0.519 seconds."
+    },
+    {
+      "method": "HanlinRichDocumentMountedInputTests/unmountedControllerCannotDismissAnotherOriginalHostEditor()",
+      "nodeIdentifierURL": "test://com.apple.xcode/AI_HLY/AI_HLYTests/HanlinRichDocumentMountedInputTests/unmountedControllerCannotDismissAnotherOriginalHostEditor()",
+      "arguments": null,
+      "status": "Passed",
+      "durationInSeconds": 0.18627667427062988,
+      "rawNativePassLine": "✔ Test unmountedControllerCannotDismissAnotherOriginalHostEditor() passed after 0.186 seconds."
+    },
+    {
+      "method": "HanlinRichDocumentMountedInputTests/detachedDocumentCannotDismissAnEditorInItsFormerWindow()",
+      "nodeIdentifierURL": "test://com.apple.xcode/AI_HLY/AI_HLYTests/HanlinRichDocumentMountedInputTests/detachedDocumentCannotDismissAnEditorInItsFormerWindow()",
+      "arguments": null,
+      "status": "Passed",
+      "durationInSeconds": 0.37134313583374023,
+      "rawNativePassLine": "✔ Test detachedDocumentCannotDismissAnEditorInItsFormerWindow() passed after 0.371 seconds."
+    },
+    {
+      "method": "HanlinWorkspacePreviewOwnershipTests/originalPreviewCleanupRemovesItsOwnDirectoryAndKeepsASibling()",
+      "nodeIdentifierURL": "test://com.apple.xcode/AI_HLY/AI_HLYTests/HanlinWorkspacePreviewOwnershipTests/originalPreviewCleanupRemovesItsOwnDirectoryAndKeepsASibling()",
+      "arguments": null,
+      "status": "Passed",
+      "durationInSeconds": 0.05244898796081543,
+      "rawNativePassLine": "✔ Test originalPreviewCleanupRemovesItsOwnDirectoryAndKeepsASibling() passed after 0.052 seconds."
+    },
+    {
+      "method": "HanlinWorkspacePreviewOwnershipTests/replacedPreviewDirectoryCannotBecomeCleanupAuthority()",
+      "nodeIdentifierURL": "test://com.apple.xcode/AI_HLY/AI_HLYTests/HanlinWorkspacePreviewOwnershipTests/replacedPreviewDirectoryCannotBecomeCleanupAuthority()",
+      "arguments": null,
+      "status": "Passed",
+      "durationInSeconds": 0.0038700103759765625,
+      "rawNativePassLine": "✔ Test replacedPreviewDirectoryCannotBecomeCleanupAuthority() passed after 0.003 seconds."
+    },
+    {
+      "method": "HanlinWorkspacePreviewOwnershipTests/replacementPreviewSymlinkCannotBeRetiredByTheOldCopy()",
+      "nodeIdentifierURL": "test://com.apple.xcode/AI_HLY/AI_HLYTests/HanlinWorkspacePreviewOwnershipTests/replacementPreviewSymlinkCannotBeRetiredByTheOldCopy()",
+      "arguments": null,
+      "status": "Passed",
+      "durationInSeconds": 0.003583669662475586,
+      "rawNativePassLine": "✔ Test replacementPreviewSymlinkCannotBeRetiredByTheOldCopy() passed after 0.003 seconds."
+    }
+  ],
+  "qualifiedCount": 7,
+  "failedNotQualified": [
+    {
+      "children": [
+        {
+          "name": "Crash: AI_Hanlin at <deduplicated_symbol>",
+          "nodeType": "Failure Message"
+        }
+      ],
+      "name": "failedChildDrainKeepsApparentlyEmptyPreparationRowAndRemainsObservable()",
+      "nodeIdentifier": "HanlinAppAgentSessionOwnerTests/failedChildDrainKeepsApparentlyEmptyPreparationRowAndRemainsObservable()",
+      "nodeIdentifierURL": "test://com.apple.xcode/AI_HLY/AI_HLYTests/HanlinAppAgentSessionOwnerTests/failedChildDrainKeepsApparentlyEmptyPreparationRowAndRemainsObservable()",
+      "nodeType": "Test Case",
+      "result": "Failed"
+    },
+    {
+      "children": [
+        {
+          "name": "Expectation failed: !field.isFirstResponder && field.markedTextRange == nil\n!field.isFirstResponder → true\nfield.markedTextRange == nil → false",
+          "nodeType": "Failure Message",
+          "sourceLocation": {
+            "filePath": "/Users/m1/builds/hanlin-integration-unit-host-7d404929/source/Packages/HanlinPresentationSDK/Tests/HanlinChatUITests/HanlinRichDocumentMountedInputTests.swift",
+            "lineNumber": 34
+          }
+        }
+      ],
+      "duration": "4s",
+      "durationInSeconds": 4.062698125839233,
+      "name": "originalDocumentCommitEndsMarkedNativeInputBeforeItsSnapshot()",
+      "nodeIdentifier": "HanlinRichDocumentMountedInputTests/originalDocumentCommitEndsMarkedNativeInputBeforeItsSnapshot()",
+      "nodeIdentifierURL": "test://com.apple.xcode/AI_HLY/AI_HLYTests/HanlinRichDocumentMountedInputTests/originalDocumentCommitEndsMarkedNativeInputBeforeItsSnapshot()",
+      "nodeType": "Test Case",
+      "result": "Failed"
+    },
+    {
+      "children": [
+        {
+          "name": "Expectation failed: !field.isFirstResponder && field.markedTextRange == nil\n!field.isFirstResponder → true\nfield.markedTextRange == nil → false",
+          "nodeType": "Failure Message",
+          "sourceLocation": {
+            "filePath": "/Users/m1/builds/hanlin-integration-unit-host-7d404929/source/Packages/HanlinPresentationSDK/Tests/HanlinChatUITests/HanlinRichDocumentMountedInputTests.swift",
+            "lineNumber": 59
+          }
+        }
+      ],
+      "duration": "0,38s",
+      "durationInSeconds": 0.378875732421875,
+      "name": "originalEmptyEditorRegistersItsOwnNativeHost()",
+      "nodeIdentifier": "HanlinRichDocumentMountedInputTests/originalEmptyEditorRegistersItsOwnNativeHost()",
+      "nodeIdentifierURL": "test://com.apple.xcode/AI_HLY/AI_HLYTests/HanlinRichDocumentMountedInputTests/originalEmptyEditorRegistersItsOwnNativeHost()",
+      "nodeType": "Test Case",
+      "result": "Failed"
+    }
+  ],
+  "failedCount": 3,
+  "allOriginalSourceAndLockChanges": {
+    "source": [],
+    "locks": []
+  },
+  "testSourceSHA256": {
+    "AI_HLYTests/FoundationJSONShadowAdapterTests.swift": "0143e376dab5abb27f7dd1ac29adcbd62f18a5a7e8ebfcf8794bc87dfe954110",
+    "AI_HLYTests/HanlinAgentHomeFactoryTests.swift": "322b5814aee125fac46dc7535c4652ae38db75490c34dfff0b4f18a1ba914aaa",
+    "AI_HLYTests/HanlinAgentVersionPersistenceTests.swift": "a1fdb467b27fcf0bd24aee9f63ee303822a5387c21050ab6540973789df2fc02",
+    "AI_HLYTests/HanlinAgentWorkflowWireTests.swift": "7227a898b9f64b3e0f7b5f5778dff991b8b2d2a74969bf26ba3b8852c156a38a",
+    "AI_HLYTests/HanlinAppAgentSessionOwnerTests.swift": "b0b4d6d3590f5eda54a9c1241aa1661ec232aa8a0fd36f43f97a3fc242d9e9cf",
+    "AI_HLYTests/HanlinAppleMusicNativeAppTests.swift": "197cf0f3727c2f36c7fb54860ee9699b870a15086ae11a6232da9db4dfca1fcb",
+    "AI_HLYTests/HanlinApplePhotosHostTests.swift": "f8719bc6579486c31b92b6779edbac6f99da66154bebb11d1b60e02f89896c7a",
+    "AI_HLYTests/HanlinAppleScreenCaptureResultDecodingTests.swift": "4b1367ec26efd541344e0026582e2210f1d5fe544c38a660b04cbba2b2420560",
+    "AI_HLYTests/HanlinAppleWeatherInputAdmissionHostTests.swift": "902a9937573969290063a508dd89603c6b27acdf1e239b2d4ff5a3d1bff46bea",
+    "AI_HLYTests/HanlinAskShortcutsTests.swift": "6976d6c93a35f55def110323c34d30a6d60ef283755b4284f555eb419d5c6b5d",
+    "AI_HLYTests/HanlinConversationProjectionTests.swift": "5689f0ed337357edaabe99cb7fa1ea0c9d7d9792614a39c5dd6ff56e8f5d2da6",
+    "AI_HLYTests/HanlinConversationSharedDraftPresentationTests.swift": "a06e2d1d2d83d4637fc361ea5227bc2e7f7bb79a433065c66060880e9a65e163",
+    "AI_HLYTests/HanlinLegacyStreamProjectionAuthorityTests.swift": "89406b1a3f931aec7558315a2cc69b8a5c85878d297c8e4d8212aaf03ae570f5",
+    "AI_HLYTests/HanlinNativeCatalogPublicationTests.swift": "02c86675d2fd6751230351549d4d4030c38add9da12f7cbdcc6453b94e3967ab",
+    "AI_HLYTests/HanlinWorkspacePreviewOwnershipTests.swift": "b6799fc3c0f0129bac8f39943290bd4f1aad4a9f9cdb09de9367f34f92f0fa38",
+    "AI_HLYTests/SkillResourceDraftTests.swift": "5b00953ea2cac2faa86858e00c2e4d81e79695a651af752f0f9426f21b8c98b6",
+    "AI_HLYTests/SkillStoreAndImportTests.swift": "1823a7c7feb5308c69cd45aadf822b00ef9a4acd5a3997bb15220eee0573eb31",
+    "Packages/HanlinPlatform/Sources/HanlinScriptDeviceServices/HanlinAppleWeatherContracts.swift": "1ee79288d290cb0ce0e633a65def57c08d2d0d12709c7b71cbc04b6b8f13886c",
+    "Packages/HanlinPresentationSDK/Tests/HanlinChatUITests/HanlinRichDocumentMountedInputTests.swift": "5f11b00fb0663d31d146b74bbddb6385e94e08b12ca844cdad372ff5f37d766b"
+  },
+  "unitHostIdentity": {
+    "appBundleIdentifier": "com.itorah.chavrusachat",
+    "configuration": "Debug",
+    "isUITestBundle": false,
+    "module": "AI_HLYTests",
+    "originalApplicationPackage": {
+      "bundleIdentifier": "source.HanlinApplication",
+      "bytes": 304134720,
+      "executable": "/Users/m1/caches/managed/derived/90b41f2454038356325f696d/Build/Products/Debug-iphonesimulator/AI_Hanlin.app/Frameworks/HanlinApplication_3ED3A7D0B493F0DF_PackageProduct.framework/HanlinApplication_3ED3A7D0B493F0DF_PackageProduct",
+      "framework": "/Users/m1/caches/managed/derived/90b41f2454038356325f696d/Build/Products/Debug-iphonesimulator/AI_Hanlin.app/Frameworks/HanlinApplication_3ED3A7D0B493F0DF_PackageProduct.framework",
+      "product": "HanlinApplication",
+      "sourceTarget": "AI_Hanlin"
+    },
+    "originalSDKResourceBundles": [
+      {
+        "entries": 49,
+        "files": 45,
+        "inventorySHA256": "b611d32082e312007b967605eca87c935e83a5bf7899b3fd830bbd582568006a",
+        "path": "HanlinSDK_AI_Hanlin.bundle"
+      },
+      {
+        "entries": 49,
+        "files": 45,
+        "inventorySHA256": "b611d32082e312007b967605eca87c935e83a5bf7899b3fd830bbd582568006a",
+        "path": "Frameworks/HanlinApplication_3ED3A7D0B493F0DF_PackageProduct.framework/HanlinSDK_AI_Hanlin.bundle"
+      },
+      {
+        "entries": 49,
+        "files": 45,
+        "inventorySHA256": "b611d32082e312007b967605eca87c935e83a5bf7899b3fd830bbd582568006a",
+        "path": "PlugIns/AI_HLYTests.xctest/Frameworks/HanlinApplication_3ED3A7D0B493F0DF_PackageProduct.framework/HanlinSDK_AI_Hanlin.bundle"
+      },
+      {
+        "entries": 49,
+        "files": 45,
+        "inventorySHA256": "b611d32082e312007b967605eca87c935e83a5bf7899b3fd830bbd582568006a",
+        "path": "PlugIns/AI_HLYTests.xctest/HanlinSDK_AI_Hanlin.bundle"
+      }
+    ],
+    "productSHA256": {
+      "/Users/m1/caches/managed/derived/90b41f2454038356325f696d/Build/Products/Debug-iphonesimulator/AI_Hanlin.app/AI_Hanlin": "9722ee590e9ca9ca56232cf6c90f9bbdab142b9ae04c7aba32de7ecf0f664e92",
+      "/Users/m1/caches/managed/derived/90b41f2454038356325f696d/Build/Products/Debug-iphonesimulator/AI_Hanlin.app/AI_Hanlin.debug.dylib": "c653c17dfffd63fe60344b815b9878ee81033b8221d8b7271b42e78f58e501df",
+      "/Users/m1/caches/managed/derived/90b41f2454038356325f696d/Build/Products/Debug-iphonesimulator/AI_Hanlin.app/Frameworks/HanlinApplication_3ED3A7D0B493F0DF_PackageProduct.framework/HanlinApplication_3ED3A7D0B493F0DF_PackageProduct": "14adb5ea6d6d05785a892408194b6ba1931004ea75aa1c362ccfb616c58d902e",
+      "/Users/m1/caches/managed/derived/90b41f2454038356325f696d/Build/Products/Debug-iphonesimulator/AI_Hanlin.app/Frameworks/HanlinApplication_3ED3A7D0B493F0DF_PackageProduct.framework/Info.plist": "e33a1a287a8b549d53e9561bfda0537fd457b8fad3080d3bab1f279479da7d7a",
+      "/Users/m1/caches/managed/derived/90b41f2454038356325f696d/Build/Products/Debug-iphonesimulator/AI_Hanlin.app/HanlinSDK_AI_Hanlin.bundle/RuntimeHostResources.zip": "324f990b8c122de4d60f8d0a70b882a71381839658e815e002e88fcd67ba0868",
+      "/Users/m1/caches/managed/derived/90b41f2454038356325f696d/Build/Products/Debug-iphonesimulator/AI_Hanlin.app/Info.plist": "932741d0abf7dd1a5c6cc3c8a951ea65dbf204d96e2bdf7c55fbb41379d61312",
+      "/Users/m1/caches/managed/derived/90b41f2454038356325f696d/Build/Products/Debug-iphonesimulator/AI_Hanlin.app/PlugIns/AI_HLYTests.xctest/AI_HLYTests": "a63ffcfcd25815c0c42e512fbe37aed3cfef121cb30e36d5389f0b7d3a68a7dc",
+      "/Users/m1/caches/managed/derived/90b41f2454038356325f696d/Build/Products/Debug-iphonesimulator/AI_Hanlin.app/PlugIns/AI_HLYTests.xctest/Info.plist": "6adbbd97f5f10830323e9948d7539e04a9fee754e66e0946c60fff1d7f9edf28"
+    },
+    "target": "AI_HLYTests",
+    "testBundle": "/Users/m1/caches/managed/derived/90b41f2454038356325f696d/Build/Products/Debug-iphonesimulator/AI_Hanlin.app/PlugIns/AI_HLYTests.xctest",
+    "testBundleIdentifier": "com.itorah.chavrusachat.tests",
+    "testHost": "/Users/m1/caches/managed/derived/90b41f2454038356325f696d/Build/Products/Debug-iphonesimulator/AI_Hanlin.app",
+    "unitHostEnvironment": "1"
+  },
+  "allOriginalGroupsFreshlyEmpty": [
+    54865,
+    54874,
+    54939,
+    55153,
+    56843,
+    56866
+  ],
+  "ownedSimulatorReadback": {
+    "dataPath": "/Users/m1/Library/Developer/CoreSimulator/Devices/9D381D16-9EF5-4A3E-BB0F-561EEE003F1D/data",
+    "dataPathSize": 5500157952,
+    "logPath": "/Users/m1/Library/Logs/CoreSimulator/9D381D16-9EF5-4A3E-BB0F-561EEE003F1D",
+    "udid": "9D381D16-9EF5-4A3E-BB0F-561EEE003F1D",
+    "lastUsedAt": "2026-12-06T19:32:17Z",
+    "isAvailable": true,
+    "logPathSize": 229376,
+    "deviceTypeIdentifier": "com.apple.CoreSimulator.SimDeviceType.iPhone-18-Pro",
+    "state": "Shutdown",
+    "name": "Hanlin-P0-Schemas-e751bc12-acceptance-product-gaps-e751bc12"
+  },
+  "deviceRuntime": [
+    {
+      "architecture": "arm64",
+      "deviceId": "9D381D16-9EF5-4A3E-BB0F-561EEE003F1D",
+      "deviceName": "Hanlin-P0-Schemas-e751bc12-acceptance-product-gaps-e751bc12",
+      "modelName": "iPhone 18 Pro",
+      "osBuildNumber": "24A434",
+      "osVersion": "27.0",
+      "platform": "iOS Simulator"
+    }
+  ],
+  "oldAcceptedCasesReplayed": 0,
+  "newExecutionByQualification": 0,
+  "fullAppAccepted": false,
+  "sourceScope": "Only these seven actual selected cases on exacte751; no aggregate ten-case success. PR30 fixture crashed before owner setup; two marked-input assertions failed and remain pending.",
+  "rootPriorComponentBaseline": 280,
+  "rootPriorJoinSHA256": "4d9286a8bd8d1fe9f4ad4f5aec288a58c616ccf43e100bab21d71cc387090613",
+  "potentialRootJoinAfterIndependentReview": 287
+}

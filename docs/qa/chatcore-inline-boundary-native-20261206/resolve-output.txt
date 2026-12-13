@@ -1,0 +1,45 @@
+warning: '--skip-update' option is deprecated and will be removed in a future release
+Fetching file:///Users/m1/builds/hanlin-stream-inline-boundary-8c41bf36/native/dependency-mirrors/swift-ai-sdk
+[1/2124] Fetching swift-ai-sdk
+Fetched file:///Users/m1/builds/hanlin-stream-inline-boundary-8c41bf36/native/dependency-mirrors/swift-ai-sdk (0.17s)
+Fetching file:///Users/m1/builds/hanlin-stream-inline-boundary-8c41bf36/native/dependency-mirrors/opentelemetry-swift-core
+Fetching file:///Users/m1/builds/hanlin-stream-inline-boundary-8c41bf36/native/dependency-mirrors/swift-argument-parser
+Fetching file:///Users/m1/builds/hanlin-stream-inline-boundary-8c41bf36/native/dependency-mirrors/swift-atomics
+[1/179] Fetching swift-atomics
+[44/724] Fetching swift-atomics, opentelemetry-swift-core
+[111/1048] Fetching swift-atomics, opentelemetry-swift-core, swift-argument-parser
+Fetched file:///Users/m1/builds/hanlin-stream-inline-boundary-8c41bf36/native/dependency-mirrors/swift-atomics (0.08s)
+Fetched file:///Users/m1/builds/hanlin-stream-inline-boundary-8c41bf36/native/dependency-mirrors/opentelemetry-swift-core (0.08s)
+Fetched file:///Users/m1/builds/hanlin-stream-inline-boundary-8c41bf36/native/dependency-mirrors/swift-argument-parser (0.09s)
+Computing version for file:///Users/m1/builds/hanlin-stream-inline-boundary-8c41bf36/native/dependency-mirrors/swift-argument-parser
+Computed file:///Users/m1/builds/hanlin-stream-inline-boundary-8c41bf36/native/dependency-mirrors/swift-argument-parser at 1.8.2 (0.58s)
+Computing version for file:///Users/m1/builds/hanlin-stream-inline-boundary-8c41bf36/native/dependency-mirrors/opentelemetry-swift-core
+warning: 'opentelemetry-swift-core': /Package.swift:13:15: warning: 'v4' is deprecated: watchOS 9.0 is the oldest supported version [#DeprecatedDeclaration]
+11 |     .iOS(.v12),
+12 |     .tvOS(.v12),
+13 |     .watchOS(.v4),
+   |               `- warning: 'v4' is deprecated: watchOS 9.0 is the oldest supported version [#DeprecatedDeclaration]
+14 |     .visionOS(.v1),
+15 |   ],
+
+[#DeprecatedDeclaration]: <https://docs.swift.org/compiler/documentation/diagnostics/deprecated-declaration>
+Computed file:///Users/m1/builds/hanlin-stream-inline-boundary-8c41bf36/native/dependency-mirrors/opentelemetry-swift-core at 2.6.0 (2.16s)
+Computing version for file:///Users/m1/builds/hanlin-stream-inline-boundary-8c41bf36/native/dependency-mirrors/swift-atomics
+Computed file:///Users/m1/builds/hanlin-stream-inline-boundary-8c41bf36/native/dependency-mirrors/swift-atomics at 1.3.1 (0.44s)
+Creating working copy for file:///Users/m1/builds/hanlin-stream-inline-boundary-8c41bf36/native/dependency-mirrors/swift-argument-parser
+Working copy of file:///Users/m1/builds/hanlin-stream-inline-boundary-8c41bf36/native/dependency-mirrors/swift-argument-parser resolved at 1.8.2
+Creating working copy for file:///Users/m1/builds/hanlin-stream-inline-boundary-8c41bf36/native/dependency-mirrors/opentelemetry-swift-core
+Working copy of file:///Users/m1/builds/hanlin-stream-inline-boundary-8c41bf36/native/dependency-mirrors/opentelemetry-swift-core resolved at 2.6.0
+Creating working copy for file:///Users/m1/builds/hanlin-stream-inline-boundary-8c41bf36/native/dependency-mirrors/swift-atomics
+Working copy of file:///Users/m1/builds/hanlin-stream-inline-boundary-8c41bf36/native/dependency-mirrors/swift-atomics resolved at 1.3.1
+Creating working copy for file:///Users/m1/builds/hanlin-stream-inline-boundary-8c41bf36/native/dependency-mirrors/swift-ai-sdk
+Working copy of file:///Users/m1/builds/hanlin-stream-inline-boundary-8c41bf36/native/dependency-mirrors/swift-ai-sdk resolved at abf0921c6e89e6521cc2b510ff11016b45a0ef08
+warning: 'opentelemetry-swift-core': /Users/m1/caches/managed/derived/220bb900161d2b2585f54b8c/swift-inline-boundary/checkouts/opentelemetry-swift-core/Package.swift:13:15: warning: 'v4' is deprecated: watchOS 9.0 is the oldest supported version [#DeprecatedDeclaration]
+11 |     .iOS(.v12),
+12 |     .tvOS(.v12),
+13 |     .watchOS(.v4),
+   |               `- warning: 'v4' is deprecated: watchOS 9.0 is the oldest supported version [#DeprecatedDeclaration]
+14 |     .visionOS(.v1),
+15 |   ],
+
+[#DeprecatedDeclaration]: <https://docs.swift.org/compiler/documentation/diagnostics/deprecated-declaration>

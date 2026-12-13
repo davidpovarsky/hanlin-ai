@@ -22,6 +22,8 @@ actor HanlinHostServicesBroker {
         switch operation {
         case "apple.invoke", "apple.catalog":
             return try await invokeApple(operation: operation, payloadJSON: payloadJSON, context: context)
+        case "files.read", "files.write", "files.delete", "files.list":
+            return try await invokeFiles(operation: operation, payloadJSON: payloadJSON, context: context)
         case "agent.workspace":
             guard let access = context.agentWorkspaceAccess else {
                 throw HanlinHostServiceError.invalidRequest("Workspace access requires an original SDK or active Session handle.")
@@ -33,6 +35,59 @@ actor HanlinHostServicesBroker {
         default:
             throw HanlinHostServiceError.invalidRequest("The requested Host operation is not supported.")
         }
+    }
+
+    /// Original file wire shared by Expo and NativeScript. Identity and scope
+    /// come only from the captured native context, never from JSON fields.
+    private func invokeFiles(operation: String, payloadJSON: String, context: HanlinHostCallContext) async throws -> String {
+        try Task.checkCancellation()
+        guard let payloadData = payloadJSON.data(using: .utf8) else {
+            throw HanlinHostServiceError.invalidRequest("Invalid UTF-8 payload")
+        }
+        switch operation {
+        case "files.read":
+            let request = try JSONDecoder().decode(HostFileRequest.self, from: payloadData)
+            let data = try await readFile(
+                virtualPath: request.path, area: try Self.fileArea(request.area), context: context)
+            return try Self.encodeFileResult(["base64": data?.base64EncodedString()])
+        case "files.write":
+            let request = try JSONDecoder().decode(HostFileWriteRequest.self, from: payloadData)
+            guard let data = Data(base64Encoded: request.base64) else {
+                throw HanlinHostServiceError.invalidRequest("files.write requires valid base64 data")
+            }
+            try await writeFile(
+                virtualPath: request.path, area: try Self.fileArea(request.area), data: data, context: context)
+            return "{\"ok\":true}"
+        case "files.delete":
+            let request = try JSONDecoder().decode(HostFileRequest.self, from: payloadData)
+            try await deleteFile(
+                virtualPath: request.path, area: try Self.fileArea(request.area), context: context)
+            return "{\"ok\":true}"
+        case "files.list":
+            let request = try JSONDecoder().decode(HostFileListRequest.self, from: payloadData)
+            let files = try await listFiles(area: try Self.fileArea(request.area), context: context)
+            return try Self.encodeFileResult(["files": files])
+        default:
+            throw HanlinHostServiceError.invalidRequest("The requested Host operation is not supported.")
+        }
+    }
+
+    private static func fileArea(_ value: String) throws -> HanlinMiniAppDataArea {
+        switch value.lowercased() {
+        case "data": .data
+        case "documents": .documents
+        case "state": .state
+        case "cache": .cache
+        default: throw HanlinHostServiceError.invalidRequest("Unknown MiniApp data area: \(value)")
+        }
+    }
+
+    private static func encodeFileResult<T: Encodable>(_ value: T) throws -> String {
+        let data = try JSONEncoder().encode(value)
+        guard let result = String(data: data, encoding: .utf8) else {
+            throw HanlinHostServiceError.invalidRequest("Host Services produced invalid UTF-8 JSON")
+        }
+        return result
     }
 
     private init() {}
@@ -86,12 +141,14 @@ actor HanlinHostServicesBroker {
         context: HanlinHostCallContext
     ) async throws -> Data? {
         try await requireCapability("files", context: context)
+        try Task.checkCancellation()
         let fileURL = try await HanlinFileService.physicalURL(
             for: virtualPath,
             area: area,
             scope: context.storageScope,
             context: context
         )
+        try Task.checkCancellation()
         guard FileManager.default.fileExists(atPath: fileURL.path(percentEncoded: false)) else {
             return nil
         }
@@ -105,12 +162,14 @@ actor HanlinHostServicesBroker {
         context: HanlinHostCallContext
     ) async throws {
         try await requireCapability("files", context: context)
+        try Task.checkCancellation()
         let fileURL = try await HanlinFileService.physicalURL(
             for: virtualPath,
             area: area,
             scope: context.storageScope,
             context: context
         )
+        try Task.checkCancellation()
         let parent = fileURL.deletingLastPathComponent()
         try FileManager.default.createDirectory(at: parent, withIntermediateDirectories: true)
         try data.write(to: fileURL, options: .atomic)
@@ -122,12 +181,14 @@ actor HanlinHostServicesBroker {
         context: HanlinHostCallContext
     ) async throws {
         try await requireCapability("files", context: context)
+        try Task.checkCancellation()
         let fileURL = try await HanlinFileService.physicalURL(
             for: virtualPath,
             area: area,
             scope: context.storageScope,
             context: context
         )
+        try Task.checkCancellation()
         if FileManager.default.fileExists(atPath: fileURL.path(percentEncoded: false)) {
             try FileManager.default.removeItem(at: fileURL)
         }
@@ -138,8 +199,11 @@ actor HanlinHostServicesBroker {
         context: HanlinHostCallContext
     ) async throws -> [String] {
         try await requireCapability("files", context: context)
+        try Task.checkCancellation()
         if case .app(let appID) = context.storageScope {
-            return try await resolveDataStore().list(appID: appID, area: area)
+            let store = await resolveDataStore()
+            try Task.checkCancellation()
+            return try await store.list(appID: appID, area: area)
         }
         let areaDir = try await HanlinFileService.physicalURL(
             for: "temp-probe",
@@ -147,10 +211,26 @@ actor HanlinHostServicesBroker {
             scope: context.storageScope,
             context: context
         ).deletingLastPathComponent()
+        try Task.checkCancellation()
         let fm = FileManager.default
         guard fm.fileExists(atPath: areaDir.path(percentEncoded: false)) else {
             return []
         }
         return try fm.contentsOfDirectory(atPath: areaDir.path(percentEncoded: false))
     }
+}
+
+private struct HostFileRequest: Decodable {
+    let path: String
+    let area: String
+}
+
+private struct HostFileWriteRequest: Decodable {
+    let path: String
+    let area: String
+    let base64: String
+}
+
+private struct HostFileListRequest: Decodable {
+    let area: String
 }

@@ -314,7 +314,10 @@ final class HanlinOpenUINativeSelectionChartUITests: XCTestCase {
         XCTAssertEqual(option.label, language.agentTitle)
         tap(option)
         let suffix = id.uuidString.lowercased()
-        let row = item("hanlin-model-row-" + suffix)
+        // The row identifier is inherited by decorative descendants. Scope the
+        // native title to this fixture's original UUID-bound scroll view.
+        let row = app.scrollViews["hanlin-model-row-" + suffix]
+            .staticTexts["Presentation Preview Agent"].firstMatch
         reveal(row, in: "hanlin-models-list")
         if language == .hebrew { row.swipeLeft() }
         else { row.swipeRight() }

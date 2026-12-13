@@ -7,6 +7,7 @@
 	objects = {
 
 /* Begin PBXBuildFile section */
+		CA901104521AF00000000002 /* Original LevelPicker.swift in HanlinApp Sources */ = {isa = PBXBuildFile; fileRef = CA901104521AF00000000001 /* Original LevelPicker.swift */; };
 		AC1800000000000000000012 /* HanlinPresentationKit in Frameworks */ = {isa = PBXBuildFile; productRef = AC1800000000000000000002; };
 		AC1800000000000000000022 /* HanlinPresentationKit in Frameworks */ = {isa = PBXBuildFile; productRef = AC1800000000000000000002; };
 		AC1800000000000000000013 /* HanlinRichUI in Frameworks */ = {isa = PBXBuildFile; productRef = AC1800000000000000000003; };
@@ -19,7 +20,6 @@
 		AC1500000000000000000006 /* HanlinAgentCore in Frameworks */ = {isa = PBXBuildFile; productRef = AC1500000000000000000003 /* HanlinAgentCore */; };
 		AC1500000000000000000007 /* HanlinPersistenceAdapters in Frameworks */ = {isa = PBXBuildFile; productRef = AC1500000000000000000004 /* HanlinPersistenceAdapters */; };
 		AC1500000000000000000008 /* HanlinAgentCore in Test Frameworks */ = {isa = PBXBuildFile; productRef = AC1500000000000000000003 /* HanlinAgentCore */; };
-        C60000000000000000000001 /* SwiftStreamingMarkdown in Frameworks */ = {isa = PBXBuildFile; productRef = C60000000000000000000002 /* SwiftStreamingMarkdown */; };
 		E3A100000000000000000003 /* HanlinExpoWidgetNative in Test Frameworks */ = {isa = PBXBuildFile; productRef = E3A100000000000000000004 /* HanlinExpoWidgetNative */; };
 		E3A100000000000000000001 /* HanlinExpoWidgetNative in Frameworks */ = {isa = PBXBuildFile; productRef = E3A100000000000000000002 /* HanlinExpoWidgetNative */; };
 		A10000000000000000000001 /* MCP in Frameworks */ = {isa = PBXBuildFile; productRef = A10000000000000000000011 /* MCP */; };
@@ -279,6 +279,14 @@
 		F9177D0AF8E6DED4A308A0DB /* W1-007 */ = {
 			"isa" = "PBXBuildFile";
 			"fileRef" = "F99657AB9B8FB8BAE81DD275";
+		};
+		F9331CA5D419FB61CB768B49 /* HanlinScriptingPlatform+PackageBundles.swift */ = {
+			"isa" = "PBXBuildFile";
+			"fileRef" = "F9428A89E5DE8CC26664E552";
+		};
+		F9A2C8471A31B5A667AE3D35 /* HanlinScriptingPlatform+SystemOperations.swift */ = {
+			"isa" = "PBXBuildFile";
+			"fileRef" = "F9DD117250369FB5F324D3D1";
 		};
 		F922B22F23B0A6225B65497E /* W1-007 */ = {
 			"isa" = "PBXBuildFile";
@@ -935,6 +943,18 @@
 			"isa" = "PBXBuildFile";
 			"productRef" = "AC1900000000000000000056";
 		};
+		53686B1690BB962A860C7733 /* Shared package picker */ = {
+			"isa" = "PBXBuildFile";
+			"fileRef" = "30071647927F11218120B245";
+		};
+		E4321B9DAF591928E3F6E4F1 /* MiniApps original component catalogue */ = {
+			"isa" = "PBXBuildFile";
+			"productRef" = "AC1800000000000000000004";
+		};
+		AC1900000000000000000123 = {
+			isa = PBXBuildFile;
+			fileRef = AC1900000000000000000122;
+		};
 /* End PBXBuildFile section */
 
 /* Begin PBXContainerItemProxy section */
@@ -1112,6 +1132,7 @@
 /* End PBXCopyFilesBuildPhase section */
 
 /* Begin PBXFileReference section */
+		CA901104521AF00000000001 /* Original LevelPicker.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = LevelPicker.swift; path = Examples/HanlinLauncherLab/Sources/EmbeddedSwiftPieces/LevelPicker.swift; sourceTree = SOURCE_ROOT; };
 		A10000000000000000000020 /* NodeMobile.xcframework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.xcframework; path = Vendor/NodeMobile/NodeMobile.xcframework; sourceTree = SOURCE_ROOT; };
 		A10000000000000000000021 /* Python.xcframework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.xcframework; path = Vendor/Python/Python.xcframework; sourceTree = SOURCE_ROOT; };
 		A10000000000000000000022 /* JavaScriptCore.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = JavaScriptCore.framework; path = System/Library/Frameworks/JavaScriptCore.framework; sourceTree = SDKROOT; };
@@ -1424,6 +1445,18 @@
 			"isa" = "PBXFileReference";
 			"lastKnownFileType" = "sourcecode.swift";
 			"path" = "AI_HLY/Downstream/ScriptingPlatform/HanlinScriptingPlatform.swift";
+			"sourceTree" = "SOURCE_ROOT";
+		};
+		F9428A89E5DE8CC26664E552 /* HanlinScriptingPlatform+PackageBundles.swift */ = {
+			"isa" = "PBXFileReference";
+			"lastKnownFileType" = "sourcecode.swift";
+			"path" = "AI_HLY/Downstream/ScriptingPlatform/HanlinScriptingPlatform+PackageBundles.swift";
+			"sourceTree" = "SOURCE_ROOT";
+		};
+		F9DD117250369FB5F324D3D1 /* HanlinScriptingPlatform+SystemOperations.swift */ = {
+			"isa" = "PBXFileReference";
+			"lastKnownFileType" = "sourcecode.swift";
+			"path" = "AI_HLY/Downstream/ScriptingPlatform/HanlinScriptingPlatform+SystemOperations.swift";
 			"sourceTree" = "SOURCE_ROOT";
 		};
 		F9D282FD3FA832B7C20A6C34 /* W1-007 */ = {
@@ -1830,6 +1863,18 @@
 			"path" = "HanlinMiniAppsCameraCapture.appex";
 			"sourceTree" = "BUILT_PRODUCTS_DIR";
 		};
+		30071647927F11218120B245 /* Shared package picker */ = {
+			"isa" = "PBXFileReference";
+			"lastKnownFileType" = "sourcecode.swift";
+			"path" = "AI_HLYUITests/HanlinPackagePickerSupport.swift";
+			"sourceTree" = "SOURCE_ROOT";
+		};
+		AC1900000000000000000122 = {
+			isa = PBXFileReference;
+			lastKnownFileType = sourcecode.swift;
+			path = "Packages/HanlinPresentationSDK/Tests/HanlinChatUITests/HanlinRichDocumentMountedInputTests.swift";
+			sourceTree = SOURCE_ROOT;
+		};
 /* End PBXFileReference section */
 
 /* Begin PBXFileSystemSynchronizedBuildFileExceptionSet section */
@@ -1951,13 +1996,26 @@
 				"Downstream/AgentSkills/UI/SkillCenterView.swift" ,
 				"Downstream/AgentSkills/UI/SkillCompatibilityUnknownSection.swift" ,
 				"Downstream/AgentSkills/UI/SkillDetailView.swift" ,
+				"Downstream/AgentSkills/UI/SkillEditorSaveGuard.swift" ,
 				"Downstream/AgentSkills/UI/SkillEditorView.swift" ,
 				"Downstream/AgentSkills/UI/SkillExecutionPlanSection.swift" ,
 				"Downstream/AgentSkills/UI/SkillImportPresentationState.swift" ,
+				"Downstream/AgentSkills/UI/SkillImportRequirementsSummary.swift" ,
+				"Downstream/AgentSkills/UI/SkillImportRequirementsView.swift" ,
 				"Downstream/AgentSkills/UI/SkillImportView.swift" ,
+				"Downstream/AgentSkills/UI/SkillInvocationArguments.swift" ,
+				"Downstream/AgentSkills/UI/SkillInvocationArgumentsEditor.swift" ,
 				"Downstream/AgentSkills/UI/SkillL10n.swift" ,
+				"Downstream/AgentSkills/UI/SkillResourceDraft.swift" ,
+				"Downstream/AgentSkills/UI/SkillResourceEditorView.swift" ,
+				"Downstream/AgentSkills/UI/SkillResourceImportDraft.swift" ,
+				"Downstream/AgentSkills/UI/SkillResourceImportView.swift" ,
+				"Downstream/Agents/HanlinAgentAppleOperationEditing.swift" ,
+				"Downstream/Agents/HanlinAgentAppleOperationPicker.swift" ,
 				"Downstream/Agents/HanlinAgentArtifactDescriptor.swift" ,
 				"Downstream/Agents/HanlinAgentConfigurationView.swift" ,
+				"Downstream/Agents/HanlinAgentCreationReviewProjection.swift" ,
+				"Downstream/Agents/HanlinAgentCreationReviewView.swift" ,
 				"Downstream/Agents/HanlinAgentCreationSection.swift" ,
 				"Downstream/Agents/HanlinAgentEditorPersistence.swift" ,
 				"Downstream/Agents/HanlinAgentEditorSupport.swift" ,
@@ -1965,10 +2023,17 @@
 				"Downstream/Agents/HanlinAgentPresentation.swift" ,
 				"Downstream/Agents/HanlinAgentPresentationPreview.swift" ,
 				"Downstream/Agents/HanlinAgentPresentationSection.swift" ,
+				"Downstream/Agents/HanlinAgentPromptAutofill.swift" ,
+				"Downstream/Agents/HanlinAgentSchemaEditing.swift" ,
+				"Downstream/Agents/HanlinAgentSchemaEditor.swift" ,
 				"Downstream/Agents/HanlinAgentTeamHostAvailability.swift" ,
 				"Downstream/Agents/HanlinAgentTeamLibraryView.swift" ,
 				"Downstream/Agents/HanlinAgentTeamRunsView.swift" ,
+				"Downstream/Agents/HanlinAgentTemplateBrowserView.swift" ,
+				"Downstream/Agents/HanlinAgentTemplateSelection.swift" ,
 				"Downstream/Agents/HanlinAgentTestingLaunchView.swift" ,
+				"Downstream/Agents/HanlinAgentToolReuseBrowser.swift" ,
+				"Downstream/Agents/HanlinAgentToolReuseEditing.swift" ,
 				"Downstream/Agents/HanlinAgentTriggerDeliveriesView.swift" ,
 				"Downstream/Agents/HanlinAgentTriggerLibraryView.swift" ,
 				"Downstream/Agents/HanlinAgentWorkflowLibraryView.swift" ,
@@ -1981,16 +2046,31 @@
 				"Downstream/Agents/HanlinTeamEditorSupport.swift" ,
 				"Downstream/Agents/HanlinTeamMembersEditor.swift" ,
 				"Downstream/Agents/HanlinTeamRunCenter.swift" ,
+				"Downstream/Agents/HanlinTeamSchemaEditing.swift" ,
 				"Downstream/Agents/HanlinTriggerDeliveryCenter.swift" ,
 				"Downstream/Agents/HanlinTriggerEditorSupport.swift" ,
+				"Downstream/Agents/HanlinTriggerExpressionEditing.swift" ,
+				"Downstream/Agents/HanlinTriggerExpressionEditor.swift" ,
 				"Downstream/Agents/HanlinTriggerScheduleSection.swift" ,
 				"Downstream/Agents/HanlinWorkflowAppleReceiptAdapter.swift" ,
+				"Downstream/Agents/HanlinWorkflowConditionEditor.swift" ,
 				"Downstream/Agents/HanlinWorkflowEditorSupport.swift" ,
+				"Downstream/Agents/HanlinWorkflowExpressionEditing.swift" ,
+				"Downstream/Agents/HanlinWorkflowInterfaceEditing.swift" ,
+				"Downstream/Agents/HanlinWorkflowInterfaceEditor.swift" ,
+				"Downstream/Agents/HanlinWorkflowJSONValueEditor.swift" ,
 				"Downstream/Agents/HanlinWorkflowProtectedInputs.swift" ,
 				"Downstream/Agents/HanlinWorkflowRunCenter.swift" ,
 				"Downstream/Agents/HanlinWorkflowStepsEditor.swift" ,
+				"Downstream/Agents/HanlinWorkflowValueEditor.swift" ,
+				"Downstream/Agents/HanlinWorkflowVisualExpressionField.swift" ,
 				"Downstream/Agents/HanlinWorkspaceArtifactDetailView.swift" ,
 				"Downstream/Agents/HanlinWorkspaceArtifactEditorView.swift" ,
+				"Downstream/Agents/HanlinWorkspaceArtifactFilterView.swift" ,
+				"Downstream/Agents/HanlinWorkspaceArtifactFilters.swift" ,
+				"Downstream/Agents/HanlinWorkspaceArtifactProvenance.swift" ,
+				"Downstream/Agents/HanlinWorkspaceArtifactProvenanceView.swift" ,
+				"Downstream/Agents/HanlinWorkspaceArtifactTextLoading.swift" ,
 				"Downstream/CanonicalAdapters/HanlinFoundationJSONShadowAdapter.swift" ,
 				"Downstream/CanonicalAdapters/MCPCanonicalShadowAdapter.swift" ,
 				"Downstream/CanonicalAdapters/NativeAppCanonicalShadowAdapter.swift" ,
@@ -2002,6 +2082,8 @@
 				"Downstream/CanonicalTools/HanlinCanonicalToolAuthority.swift" ,
 				"Downstream/CanonicalTools/Legacy/LegacyToolCanonicalAdapter.swift" ,
 				"Downstream/CanonicalTools/Legacy/LegacyToolExecutor.swift" ,
+				"Downstream/ChatCore/ChatTurnStateOperations+CapturedWrites.swift" ,
+				"Downstream/ChatCore/ChatTurnStateOperations.swift" ,
 				"Downstream/ChatCore/HanlinAIReceivingWindowRoot.swift" ,
 				"Downstream/ChatCore/HanlinAppAgentPresentationContracts.swift" ,
 				"Downstream/ChatCore/HanlinAppAgentSessionOwner.swift" ,
@@ -2010,6 +2092,7 @@
 				"Downstream/ChatCore/HanlinAppHostSplitTool.swift" ,
 				"Downstream/ChatCore/HanlinAppSplitOriginCoordinator.swift" ,
 				"Downstream/ChatCore/HanlinAppToolConsent.swift" ,
+				"Downstream/ChatCore/HanlinApplicationLegacyWriteAuthority.swift" ,
 				"Downstream/ChatCore/HanlinConversationMutation.swift" ,
 				"Downstream/ChatCore/HanlinConversationRunLease.swift" ,
 				"Downstream/ChatCore/HanlinConversationStreamProjection.swift" ,
@@ -2017,6 +2100,7 @@
 				"Downstream/ChatCore/HanlinInlineToolError.swift" ,
 				"Downstream/ChatCore/HanlinModelPromptCachePreferences.swift" ,
 				"Downstream/ChatCore/HanlinNativeA2UIAcceptanceProvider.swift" ,
+				"Downstream/ChatCore/HanlinSDKMessageConversion.swift" ,
 				"Downstream/ChatCore/HanlinSystemPromptSections.swift" ,
 				"Downstream/ChatCore/HanlinToolApprovalScopeFactory.swift" ,
 				"Downstream/ChatCore/HanlinToolApprovalStore.swift" ,
@@ -2033,6 +2117,7 @@
 				"Downstream/ChatInput/HanlinModelPickerPopover.swift" ,
 				"Downstream/ChatInput/HanlinModelZoomPopover.swift" ,
 				"Downstream/ChatInput/HanlinMorphComposer.swift" ,
+				"Downstream/ChatInput/HanlinThinkingLevelPicker.swift" ,
 				"Downstream/ChatInput/NativeMultilineTextEditor.swift" ,
 				"Downstream/ChatInput/OrganizerDock/HanlinCompactChatWorkspace.swift" ,
 				"Downstream/ChatInput/OrganizerDock/HanlinCompactConversationLibrary.swift" ,
@@ -2077,6 +2162,7 @@
 				"Downstream/ChatPresentation/HanlinAgentRunReadCache.swift" ,
 				"Downstream/ChatPresentation/HanlinChatContentView.swift" ,
 				"Downstream/ChatPresentation/HanlinChatStreamBuffer.swift" ,
+				"Downstream/ChatPresentation/HanlinConversationProfileStyle.swift" ,
 				"Downstream/ChatPresentation/HanlinDesignCatalogBridge.swift" ,
 				"Downstream/ChatPresentation/HanlinMessageCitations.swift" ,
 				"Downstream/ChatPresentation/HanlinModelDisplayName.swift" ,
@@ -2119,12 +2205,47 @@
 				"Downstream/HostServices/Runtime/HanlinRuntimeBroker.swift" ,
 				"Downstream/HostServices/Runtime/HanlinRuntimeWireProtocol.swift" ,
 				"Downstream/HostServices/Runtime/RuntimeAvailabilityStore.swift" ,
+				"Downstream/HostServices/System/HanlinSystemServicesBroker+AccessorySetup.swift" ,
+				"Downstream/HostServices/System/HanlinSystemServicesBroker+Bluetooth.swift" ,
+				"Downstream/HostServices/System/HanlinSystemServicesBroker+Cloud.swift" ,
+				"Downstream/HostServices/System/HanlinSystemServicesBroker+ContactsPresentation.swift" ,
 				"Downstream/HostServices/System/HanlinSystemServicesBroker+Health.swift" ,
 				"Downstream/HostServices/System/HanlinSystemServicesBroker+Media.swift" ,
+				"Downstream/HostServices/System/HanlinSystemServicesBroker+MediaAudioConversion.swift" ,
+				"Downstream/HostServices/System/HanlinSystemServicesBroker+MediaVideoCodec.swift" ,
+				"Downstream/HostServices/System/HanlinSystemServicesBroker+MessageCompose.swift" ,
+				"Downstream/HostServices/System/HanlinSystemServicesBroker+NFC.swift" ,
+				"Downstream/HostServices/System/HanlinSystemServicesBroker+RoomPlan.swift" ,
+				"Downstream/HostServices/System/HanlinSystemServicesBroker+ScreenCapture.swift" ,
+				"Downstream/HostServices/System/HanlinSystemServicesBroker+SpeechSynthesis.swift" ,
+				"Downstream/HostServices/System/HanlinSystemServicesBroker+VisionKit.swift" ,
 				"Downstream/HostServices/System/HanlinSystemServicesBroker.swift" ,
+				"Downstream/HostServices/Tools/AppleNativeTool+AccessorySetup.swift" ,
+				"Downstream/HostServices/Tools/AppleNativeTool+Bluetooth.swift" ,
+				"Downstream/HostServices/Tools/AppleNativeTool+Cloud.swift" ,
+				"Downstream/HostServices/Tools/AppleNativeTool+DataDetection.swift" ,
+				"Downstream/HostServices/Tools/AppleNativeTool+DiscoveryInputs.swift" ,
+				"Downstream/HostServices/Tools/AppleNativeTool+Haptics.swift" ,
 				"Downstream/HostServices/Tools/AppleNativeTool+Health.swift" ,
+				"Downstream/HostServices/Tools/AppleNativeTool+Image.swift" ,
+				"Downstream/HostServices/Tools/AppleNativeTool+MapsPresentation.swift" ,
 				"Downstream/HostServices/Tools/AppleNativeTool+Media.swift" ,
+				"Downstream/HostServices/Tools/AppleNativeTool+MediaAudioConversion.swift" ,
+				"Downstream/HostServices/Tools/AppleNativeTool+MediaVideoCodec.swift" ,
+				"Downstream/HostServices/Tools/AppleNativeTool+MessageCompose.swift" ,
 				"Downstream/HostServices/Tools/AppleNativeTool+Motion.swift" ,
+				"Downstream/HostServices/Tools/AppleNativeTool+MusicAuthorization.swift" ,
+				"Downstream/HostServices/Tools/AppleNativeTool+MusicDiscovery.swift" ,
+				"Downstream/HostServices/Tools/AppleNativeTool+NFC.swift" ,
+				"Downstream/HostServices/Tools/AppleNativeTool+NetworkInformation.swift" ,
+				"Downstream/HostServices/Tools/AppleNativeTool+RoomPlan.swift" ,
+				"Downstream/HostServices/Tools/AppleNativeTool+ScreenCapture.swift" ,
+				"Downstream/HostServices/Tools/AppleNativeTool+SpeechStreaming.swift" ,
+				"Downstream/HostServices/Tools/AppleNativeTool+SpeechSynthesis.swift" ,
+				"Downstream/HostServices/Tools/AppleNativeTool+Tabular.swift" ,
+				"Downstream/HostServices/Tools/AppleNativeTool+VisionKit.swift" ,
+				"Downstream/HostServices/Tools/AppleNativeTool+VisionTracking.swift" ,
+				"Downstream/HostServices/Tools/AppleNativeTool+WeatherHistory.swift" ,
 				"Downstream/HostServices/Tools/AppleNativeTool.swift" ,
 				"Downstream/MCP/Core/MCPChatSelection.swift" ,
 				"Downstream/MCP/Core/MCPCompatibilityReport.swift" ,
@@ -2370,6 +2491,7 @@
 				"Downstream/SDK/HanlinAgentWorkspaceAccess.swift" ,
 				"Downstream/SDK/HanlinApplicationAgentAuthoring.swift" ,
 				"Downstream/SDK/HanlinApplicationAgentCreator.swift" ,
+				"Downstream/SDK/HanlinApplicationAgentHome.swift" ,
 				"Downstream/SDK/HanlinApplicationAgentTesting.swift" ,
 				"Downstream/SDK/HanlinApplicationBridge.swift" ,
 				"Downstream/SDK/HanlinApplicationComponents.swift" ,
@@ -2418,6 +2540,8 @@
 				"Downstream/ScriptingPlatform/HanlinNotificationApplicationDelegate.swift" ,
 				"Downstream/ScriptingPlatform/HanlinScriptingApplicationRuntimeBridge.swift" ,
 				"Downstream/ScriptingPlatform/HanlinScriptingAssistantProviderAdapter.swift" ,
+				"Downstream/ScriptingPlatform/HanlinScriptingPlatform+PackageBundles.swift" ,
+				"Downstream/ScriptingPlatform/HanlinScriptingPlatform+SystemOperations.swift" ,
 				"Downstream/ScriptingPlatform/HanlinScriptingPlatform.swift" ,
 				"Downstream/ScriptingPlatform/HanlinScriptingPlatformAIIntegration.swift" ,
 				"Downstream/ScriptingPlatform/HanlinScriptingSystemUI.swift" ,
@@ -2428,10 +2552,13 @@
 				"Downstream/SharedConversations/HanlinLegacyConversationExport.swift" ,
 				"Downstream/SharedConversations/HanlinSharedHistoryCoordinator.swift" ,
 				"Downstream/SharedConversations/HanlinSharedHistoryInstallation.swift" ,
+				"Downstream/SystemIntegrations/AskHanlinIntent.swift" ,
 				"Downstream/SystemIntegrations/ChavrusaShareActionTarget.swift" ,
 				"Downstream/SystemIntegrations/ChavrusaShareInbox.swift" ,
 				"Downstream/SystemIntegrations/ChavrusaShareInboxView.swift" ,
 				"Downstream/SystemIntegrations/ChavrusaSystemIntegrations.swift" ,
+				"Downstream/SystemIntegrations/HanlinAskConversation.swift" ,
+				"Downstream/SystemIntegrations/HanlinAskEntities.swift" ,
 				"Downstream/TorahStudy/AuthorizedAttachmentRegistry.swift" ,
 				"Downstream/TorahStudy/TorahOCRService.swift" ,
 				"Downstream/TorahStudy/TorahPhotoStudyCaptureView.swift" ,
@@ -2498,15 +2625,53 @@
 				"NativeAppPlatform/BuiltinApps/AppleAlarms/HanlinAppleAlarmsController.swift" ,
 				"NativeAppPlatform/BuiltinApps/AppleAlarms/HanlinAppleAlarmsNativeAppModule.swift" ,
 				"NativeAppPlatform/BuiltinApps/AppleAlarms/HanlinAppleAlarmsView.swift" ,
+				"NativeAppPlatform/BuiltinApps/AppleBluetooth/HanlinAppleBluetoothAccessorySetupController.swift" ,
+				"NativeAppPlatform/BuiltinApps/AppleBluetooth/HanlinAppleBluetoothAccessorySetupView.swift" ,
+				"NativeAppPlatform/BuiltinApps/AppleBluetooth/HanlinAppleBluetoothNativeAppController.swift" ,
+				"NativeAppPlatform/BuiltinApps/AppleBluetooth/HanlinAppleBluetoothNativeAppModule.swift" ,
+				"NativeAppPlatform/BuiltinApps/AppleBluetooth/HanlinAppleBluetoothNativeAppView.swift" ,
+				"NativeAppPlatform/BuiltinApps/AppleBluetooth/HanlinAppleBluetoothRoute+AccessorySetup.swift" ,
+				"NativeAppPlatform/BuiltinApps/AppleBluetooth/HanlinAppleBluetoothRoute.swift" ,
+				"NativeAppPlatform/BuiltinApps/AppleContacts/HanlinAppleContactsController.swift" ,
+				"NativeAppPlatform/BuiltinApps/AppleContacts/HanlinAppleContactsNativeAppModule.swift" ,
+				"NativeAppPlatform/BuiltinApps/AppleContacts/HanlinAppleContactsNativeViews.swift" ,
+				"NativeAppPlatform/BuiltinApps/AppleContacts/HanlinAppleContactsRoute.swift" ,
+				"NativeAppPlatform/BuiltinApps/AppleContacts/HanlinAppleContactsView.swift" ,
+				"NativeAppPlatform/BuiltinApps/AppleMessageCompose/HanlinAppleMessageComposeController.swift" ,
+				"NativeAppPlatform/BuiltinApps/AppleMessageCompose/HanlinAppleMessageComposeNativeAppModule.swift" ,
+				"NativeAppPlatform/BuiltinApps/AppleMessageCompose/HanlinAppleMessageComposeNativeViews.swift" ,
+				"NativeAppPlatform/BuiltinApps/AppleMessageCompose/HanlinAppleMessageComposeRoute.swift" ,
+				"NativeAppPlatform/BuiltinApps/AppleMessageCompose/HanlinAppleMessageComposeView.swift" ,
+				"NativeAppPlatform/BuiltinApps/AppleMusic/HanlinAppleMusicAccessState.swift" ,
+				"NativeAppPlatform/BuiltinApps/AppleMusic/HanlinAppleMusicController.swift" ,
+				"NativeAppPlatform/BuiltinApps/AppleMusic/HanlinAppleMusicNativeAppModule.swift" ,
+				"NativeAppPlatform/BuiltinApps/AppleMusic/HanlinAppleMusicRoute.swift" ,
+				"NativeAppPlatform/BuiltinApps/AppleMusic/HanlinAppleMusicView.swift" ,
+				"NativeAppPlatform/BuiltinApps/AppleNFC/HanlinAppleNFCController.swift" ,
+				"NativeAppPlatform/BuiltinApps/AppleNFC/HanlinAppleNFCNativeAppModule.swift" ,
+				"NativeAppPlatform/BuiltinApps/AppleNFC/HanlinAppleNFCRoute.swift" ,
+				"NativeAppPlatform/BuiltinApps/AppleNFC/HanlinAppleNFCView.swift" ,
 				"NativeAppPlatform/BuiltinApps/ApplePhotos/HanlinApplePhotosController.swift" ,
 				"NativeAppPlatform/BuiltinApps/ApplePhotos/HanlinApplePhotosNativeAppModule.swift" ,
 				"NativeAppPlatform/BuiltinApps/ApplePhotos/HanlinApplePhotosRoute.swift" ,
 				"NativeAppPlatform/BuiltinApps/ApplePhotos/HanlinApplePhotosView.swift" ,
+				"NativeAppPlatform/BuiltinApps/AppleScreenCapture/HanlinAppleScreenCaptureController.swift" ,
+				"NativeAppPlatform/BuiltinApps/AppleScreenCapture/HanlinAppleScreenCaptureNativeAppModule.swift" ,
+				"NativeAppPlatform/BuiltinApps/AppleScreenCapture/HanlinAppleScreenCaptureRoute.swift" ,
+				"NativeAppPlatform/BuiltinApps/AppleScreenCapture/HanlinAppleScreenCaptureView.swift" ,
 				"NativeAppPlatform/BuiltinApps/AppleTranslation/HanlinAppleTranslationController.swift" ,
 				"NativeAppPlatform/BuiltinApps/AppleTranslation/HanlinAppleTranslationDraft.swift" ,
 				"NativeAppPlatform/BuiltinApps/AppleTranslation/HanlinAppleTranslationNativeAppModule.swift" ,
 				"NativeAppPlatform/BuiltinApps/AppleTranslation/HanlinAppleTranslationRoute.swift" ,
 				"NativeAppPlatform/BuiltinApps/AppleTranslation/HanlinAppleTranslationView.swift" ,
+				"NativeAppPlatform/BuiltinApps/AppleVisionKit/HanlinAppleRoomPlanController.swift" ,
+				"NativeAppPlatform/BuiltinApps/AppleVisionKit/HanlinAppleRoomPlanView.swift" ,
+				"NativeAppPlatform/BuiltinApps/AppleVisionKit/HanlinAppleVisionKitController.swift" ,
+				"NativeAppPlatform/BuiltinApps/AppleVisionKit/HanlinAppleVisionKitNativeAppModule.swift" ,
+				"NativeAppPlatform/BuiltinApps/AppleVisionKit/HanlinAppleVisionKitNativeViews.swift" ,
+				"NativeAppPlatform/BuiltinApps/AppleVisionKit/HanlinAppleVisionKitRoute+RoomPlan.swift" ,
+				"NativeAppPlatform/BuiltinApps/AppleVisionKit/HanlinAppleVisionKitRoute.swift" ,
+				"NativeAppPlatform/BuiltinApps/AppleVisionKit/HanlinAppleVisionKitView.swift" ,
 				"NativeAppPlatform/BuiltinApps/BuiltinAppsIndex.swift" ,
 				"NativeAppPlatform/BuiltinApps/BuiltinCanonicalRegistrations.swift" ,
 				"NativeAppPlatform/BuiltinApps/NativeBuiltinRuntimeBinding.swift" ,
@@ -2582,6 +2747,8 @@
 				"Services/DataServices/HanlinAppProviderCredentials.swift" ,
 				"Services/DataServices/InfoServices.swift" ,
 				"Services/DataServices/PreLoad.swift" ,
+				"Services/KnowledgeServices/HanlinKnowledgeChunking.swift" ,
+				"Services/KnowledgeServices/HanlinKnowledgeEmbeddingSnapshot.swift" ,
 				"Services/KnowledgeServices/KnowledgeAPI.swift" ,
 				"Services/ModelServices/ModelDown.swift" ,
 				"Services/ModelServices/ModelServices.swift" ,
@@ -2858,7 +3025,8 @@
 			"isa" = "PBXFrameworksBuildPhase";
 			"buildActionMask" = "2147483647";
 			files = (
-				AC1500000000000000000005 /* HanlinHostContracts in Frameworks */,
+				"AC1500000000000000000005" ,
+				"E4321B9DAF591928E3F6E4F1" ,
 				"AA2EE09EBEA951A8D246ABF6" ,
 				"5C9E09846872D07C4D50662E" ,
 				"F800000000000000000000B5" ,
@@ -3007,6 +3175,7 @@
 		D7B6C3B82D50A55D004E3AD6 = {
 			"isa" = "PBXGroup";
 			children = (
+				"CA901104521AF00000000001" ,
 				"F80000000000000000000003" ,
 				"D7B6C3C32D50A55D004E3AD6" ,
 				"B10000000000000000000003" ,
@@ -3021,6 +3190,7 @@
 				"D7C6558C2E6C731A0041F1C7" ,
 				"F9F4C452EBF2FA6B1274B4D7" ,
 				"F9B7E7C84FC34223BA56BFA6" ,
+				"30071647927F11218120B245" ,
 				"FA8159CB799005F585B0200D" ,
 				"FAF7E5E7F0B960B85183BF07" ,
 				"C1D9E69575D3B7BC691961CD" ,
@@ -3117,6 +3287,8 @@
 				"F941675901BB82DB8BF84659" ,
 				"F99900BD4709971816C29FD8" ,
 				"F99657AB9B8FB8BAE81DD275" ,
+				"F9428A89E5DE8CC26664E552" ,
+				"F9DD117250369FB5F324D3D1" ,
 				"F9D282FD3FA832B7C20A6C34" ,
 				"F9BB20C2A2B42D250EE7C619" ,
 				"F9363FB7EB6D146290FAA257" ,
@@ -3362,7 +3534,8 @@
 			"fileSystemSynchronizedGroups" = ("F80000000000000000000003", );
 			"name" = "HanlinMiniApps";
 			packageProductDependencies = (
-				AC1500000000000000000002 /* HanlinHostContracts */,
+				"AC1500000000000000000002" ,
+				"AC1800000000000000000004" ,
 				"C0F20F8DB55A21AFC010BCE2" ,
 				"26B9238591CBD8BD492D137C" ,
 				"F80000000000000000000051" ,
@@ -3661,7 +3834,6 @@
 				"D7D5EE402DD58D3800B89AAD" ,
 				"D7D5EE462DD58D7F00B89AAD" ,
 				"D7D5EE492DD590A100B89AAD" ,
-				"C60000000000000000000003" ,
 				"D7D5EE4C2DD590C500B89AAD" ,
 				"D786F6AE2E63DE70004DAC20" ,
 				"AC1900000000000000000001" ,
@@ -4050,6 +4222,7 @@
 			buildActionMask = 2147483647;
 			files = (
 				"AC1900000000000000000121" ,
+				"AC1900000000000000000123" ,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -4064,6 +4237,7 @@
 			isa = PBXSourcesBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
+				CA901104521AF00000000002 /* Original LevelPicker.swift in HanlinApp Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -4150,6 +4324,8 @@
 				"F9F64CADDE7E75DEDCB05CFB" ,
 				"F9756D2C1FF0ECE8B74A8AB0" ,
 				"F9177D0AF8E6DED4A308A0DB" ,
+				"F9331CA5D419FB61CB768B49" ,
+				"F9A2C8471A31B5A667AE3D35" ,
 				"F922B22F23B0A6225B65497E" ,
 				"F92551E2D7B5EE512BC1A77D" ,
 				"F94C943A8C4DA36C05990D69" ,
@@ -4197,6 +4373,7 @@
 				"A1B493CA26A1406FA702F002",
 				"FD2B21070BBD04C64242ADD1" ,
 				"F927041F0B429D7A68AD6E86" ,
+				"53686B1690BB962A860C7733",
 				"AC4F02D6D50561F3F8BF1799" ,
 				"D0AD25D376AEA6B0A4824621" ,
 			);
@@ -4532,7 +4709,7 @@
 				INFOPLIST_KEY_UIApplicationSceneManifest_Generation = YES;
 				INFOPLIST_KEY_UIApplicationSupportsIndirectInputEvents = YES;
 				INFOPLIST_KEY_UILaunchStoryboardName = "Launch Screen";
-				INFOPLIST_KEY_UISupportedInterfaceOrientations = UIInterfaceOrientationPortrait;
+				INFOPLIST_KEY_UISupportedInterfaceOrientations = "UIInterfaceOrientationPortrait UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight";
 				INFOPLIST_KEY_UISupportedInterfaceOrientations_iPad = "UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight UIInterfaceOrientationPortrait UIInterfaceOrientationPortraitUpsideDown";
 				IPHONEOS_DEPLOYMENT_TARGET = 27.0;
 				HEADER_SEARCH_PATHS = (
@@ -4841,7 +5018,7 @@
 				INFOPLIST_KEY_UIApplicationSceneManifest_Generation = YES;
 				INFOPLIST_KEY_UIApplicationSupportsIndirectInputEvents = YES;
 				INFOPLIST_KEY_UILaunchStoryboardName = "Launch Screen";
-				INFOPLIST_KEY_UISupportedInterfaceOrientations = UIInterfaceOrientationPortrait;
+				INFOPLIST_KEY_UISupportedInterfaceOrientations = "UIInterfaceOrientationPortrait UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight";
 				INFOPLIST_KEY_UISupportedInterfaceOrientations_iPad = "UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight UIInterfaceOrientationPortrait UIInterfaceOrientationPortraitUpsideDown";
 				IPHONEOS_DEPLOYMENT_TARGET = 27.0;
 				HEADER_SEARCH_PATHS = (
@@ -5641,11 +5818,6 @@
 /* End XCLocalSwiftPackageReference section */
 
 /* Begin XCRemoteSwiftPackageReference section */
-        C60000000000000000000003 /* XCRemoteSwiftPackageReference "hanlin-streaming-markdown" */ = {
-            isa = XCRemoteSwiftPackageReference;
-            repositoryURL = "https://github.com/davidpovarsky/hanlin-streaming-markdown";
-            requirement = { kind = revision; revision = 3ab0999269666f68b0721a90fe2a7996a359dd8f; };
-        };
 		A10000000000000000000040 /* XCRemoteSwiftPackageReference "swift-sdk" */ = {
 			isa = XCRemoteSwiftPackageReference;
 			repositoryURL = "https://github.com/modelcontextprotocol/swift-sdk.git";
@@ -5740,11 +5912,6 @@
 		AC1500000000000000000002 /* HanlinHostContracts */ = {isa = XCSwiftPackageProductDependency; package = AC1900000000000000000001 /* HanlinSDK */; productName = HanlinHostContracts; };
 		AC1500000000000000000003 /* HanlinAgentCore */ = {isa = XCSwiftPackageProductDependency; package = AC1900000000000000000001 /* HanlinSDK */; productName = HanlinAgentCore; };
 		AC1500000000000000000004 /* HanlinPersistenceAdapters */ = {isa = XCSwiftPackageProductDependency; package = AC1900000000000000000001 /* HanlinSDK */; productName = HanlinPersistenceAdapters; };
-        C60000000000000000000002 /* SwiftStreamingMarkdown */ = {
-            isa = XCSwiftPackageProductDependency;
-            package = C60000000000000000000003;
-            productName = SwiftStreamingMarkdown;
-        };
 		E3A100000000000000000004 /* HanlinExpoWidgetNative */ = {isa = XCSwiftPackageProductDependency; package = AC1900000000000000000001 /* HanlinSDK */; productName = HanlinExpoWidgetNative; };
 		E3A100000000000000000002 /* HanlinExpoWidgetNative */ = {
 			isa = XCSwiftPackageProductDependency;

@@ -6,11 +6,18 @@ import UIKit
 @MainActor
 final class HanlinPost149201NavigationUITests: XCTestCase {
     private let app = XCUIApplication()
+    private var restoreFullScreenAppsAfterResize = false
 
     override func setUpWithError() throws { continueAfterFailure = false }
-    override func tearDownWithError() throws {
+    @MainActor
+    override func tearDown() async throws {
         app.terminate()
         XCUIDevice.shared.orientation = .portrait
+        if restoreFullScreenAppsAfterResize {
+            let restored = try restoreFullScreenAppsMode()
+            XCTAssertTrue(restored,
+                          "The real iPadOS Full Screen Apps mode must be restored before another test")
+        }
     }
 
     private var editor: XCUIElement {
@@ -66,9 +73,154 @@ final class HanlinPost149201NavigationUITests: XCTestCase {
         element.tap()
     }
 
+    func testEnglishSidebarWidthAndDirectVision() throws {
+        try verifySidebarWidthAndDirectVision(hebrew: false)
+    }
+
+    func testHebrewSidebarWidthAndDirectVision() throws {
+        try verifySidebarWidthAndDirectVision(hebrew: true)
+    }
+
+    private func verifySidebarWidthAndDirectVision(hebrew: Bool) throws {
+        launch(hebrew: hebrew)
+        openSidebar()
+        let actions = app.descendants(matching: .any)["hanlin-sidebar-actions"].firstMatch
+        XCTAssertTrue(actions.waitForExistence(timeout: 10))
+        XCTAssertEqual(actions.buttons.count, 2, "The sidebar has only Settings and direct Vision")
+        XCTAssertFalse(app.buttons["hanlin-sidebar-profile"].firstMatch.exists)
+        for id in ["hanlin-vision-tab", "hanlin-settings-tab"] {
+            let button = app.buttons[id].firstMatch
+            XCTAssertTrue(button.isHittable, id)
+            XCTAssertGreaterThanOrEqual(button.frame.width, 44, id)
+            XCTAssertGreaterThanOrEqual(button.frame.height, 44, id)
+        }
+        try assertSidebarRowUsesAvailableWidth(hebrew ? "sidebar-width-he" : "sidebar-width-en")
+        tap("hanlin-vision-tab")
+        let close = app.buttons["hanlin-vision-close"].firstMatch
+        XCTAssertTrue(close.waitForExistence(timeout: 10), "One tap must mount the original Vision screen")
+        attach(hebrew ? "sidebar-direct-vision-he" : "sidebar-direct-vision-en")
+        if close.isHittable {
+            tap("hanlin-vision-close")
+        } else {
+            // A fixture without a multimodal model uses the original Vision
+            // unavailable-model alert. It must return through its real action.
+            let unavailable = app.alerts.firstMatch
+            XCTAssertTrue(unavailable.waitForExistence(timeout: 5))
+            XCTAssertEqual(unavailable.buttons.count, 1)
+            unavailable.buttons.firstMatch.tap()
+        }
+        XCTAssertTrue(close.waitForNonExistence(timeout: 10))
+        openSidebar()
+        tap("hanlin-settings-tab")
+        XCTAssertTrue(app.buttons["hanlin-settings-library"].firstMatch.waitForExistence(timeout: 10))
+        tap("hanlin-settings-library")
+        let library = app.descendants(matching: .any)["hanlin-personal-library"].firstMatch
+        XCTAssertTrue(library.waitForExistence(timeout: 10))
+        XCTAssertFalse(app.descendants(matching: .any)["hanlin-settings-list"].firstMatch.exists,
+                       "The original presentation owner must replace Settings with Library")
+        tap("hanlin-library-done")
+        XCTAssertTrue(library.waitForNonExistence(timeout: 10))
+        openSidebar()
+    }
+
+    private func assertSidebarRowUsesAvailableWidth(_ name: String,
+                                                    file: StaticString = #filePath,
+                                                    line: UInt = #line) throws {
+        let compact = app.descendants(matching: .any)["hanlin-compact-conversation-library"].firstMatch
+        let sidebar = compact.exists ? compact
+            : app.descendants(matching: .any)["hanlin-sidebar-conversation-library"].firstMatch
+        XCTAssertTrue(sidebar.waitForExistence(timeout: 10), file: file, line: line)
+        let row = try XCTUnwrap(app.buttons.matching(NSPredicate(
+            format: "identifier BEGINSWITH %@", "hanlin-chat-row-")).allElementsBoundByIndex
+            .first(where: { $0.exists && $0.isHittable }), file: file, line: line)
+        let left = row.frame.minX - sidebar.frame.minX
+        let right = sidebar.frame.maxX - row.frame.maxX
+        let frames = XCTAttachment(string: "window=\(app.windows.firstMatch.frame) sidebar=\(sidebar.frame) row=\(row.frame) left=\(left) right=\(right)")
+        frames.name = name + "-frames"
+        frames.lifetime = .keepAlways
+        add(frames)
+        attach(name)
+        XCTAssertGreaterThanOrEqual(left, -1, "Row must stay inside the sidebar", file: file, line: line)
+        XCTAssertGreaterThanOrEqual(right, -1, "Row must stay inside the sidebar", file: file, line: line)
+        XCTAssertLessThanOrEqual(left, 12, "No accumulated outer and row margins", file: file, line: line)
+        XCTAssertLessThanOrEqual(right, 12, "Selection and row content use the full available column", file: file, line: line)
+        XCTAssertEqual(left, right, accuracy: 2, "Native margins remain balanced in RTL and LTR", file: file, line: line)
+    }
+
+    func testStandaloneHasNoHostBridgeEnglish() { verifyClientOnly(hebrew: false) }
+    func testStandaloneHasNoHostBridgeHebrew() { verifyClientOnly(hebrew: true) }
+
+    private func verifyClientOnly(hebrew: Bool) {
+        launch(hebrew: hebrew)
+        let elements = app.descendants(matching: .any)
+        func assertNoHostControls() {
+            for identifier in ["hanlin.bridge.settings", "hanlin.bridge.activity",
+                               "hanlin.bridge.statusStrip", "hanlin.bridge.hostNotice"] {
+                XCTAssertFalse(elements[identifier].firstMatch.exists, identifier)
+            }
+        }
+        assertNoHostControls()
+        attach(hebrew ? "client-chat-he" : "client-chat-en")
+        openSidebar()
+        tap("hanlin-settings-tab")
+        let list = elements["hanlin-settings-list"].firstMatch
+        XCTAssertTrue(list.waitForExistence(timeout: 10))
+        let mcp = elements["hanlin-mcp-servers-link"].firstMatch
+        for _ in 0..<8 {
+            assertNoHostControls()
+            if mcp.isHittable { break }
+            list.swipeUp()
+        }
+        XCTAssertTrue(mcp.isHittable)
+        assertNoHostControls()
+        attach(hebrew ? "client-settings-he" : "client-settings-en")
+        tap("hanlin-profile-done")
+        XCTAssertTrue(list.waitForNonExistence(timeout: 10))
+        assertNoHostControls()
+    }
+
+    func testEnglishIconPreference() { verifyIconPreference(hebrew: false) }
+    func testHebrewIconPreference() { verifyIconPreference(hebrew: true) }
+
+    private func verifyIconPreference(hebrew: Bool) {
+        let language = hebrew ? "he" : "en"
+        func openEditor() {
+            launch(hebrew: hebrew)
+            openSidebar()
+            tap("hanlin-settings-tab")
+            let list = app.descendants(matching: .any)["hanlin-settings-list"].firstMatch
+            XCTAssertTrue(list.waitForExistence(timeout: 10))
+            let weather = app.buttons["hanlin-weather-settings"].firstMatch
+            for _ in 0..<8 {
+                if weather.isHittable { break }
+                list.swipeUp()
+            }
+            XCTAssertTrue(weather.isHittable)
+            if hebrew { XCTAssertTrue(weather.label.contains("אוויר"), weather.label) }
+            attach("settings-icons-" + language)
+            weather.tap()
+            let disclosure = app.buttons[hebrew ? "סמל" : "Icon"].firstMatch
+            XCTAssertTrue(disclosure.waitForExistence(timeout: 10))
+            disclosure.tap()
+        }
+        openEditor()
+        let choice = app.buttons["hanlin-icon-symbol-book.closed.fill"].firstMatch
+        XCTAssertTrue(choice.waitForExistence(timeout: 10))
+        XCTAssertFalse(choice.isSelected)
+        choice.tap()
+        XCTAssertTrue(choice.isSelected)
+        attach("icon-editor-" + language)
+        app.terminate()
+        openEditor()
+        XCTAssertTrue(choice.waitForExistence(timeout: 10))
+        XCTAssertTrue(choice.isSelected)
+        tap("hanlin-icon-reset")
+        XCTAssertFalse(choice.isSelected)
+    }
+
     private func openSidebar() {
-        let profile = app.buttons["hanlin-sidebar-profile"].firstMatch
-        if profile.exists && profile.isHittable { return }
+        let vision = app.buttons["hanlin-vision-tab"].firstMatch
+        if vision.exists && vision.isHittable { return }
         let compact = app.buttons["hanlin-history-open"].firstMatch
         if compact.exists && compact.isHittable {
             compact.tap()
@@ -78,7 +230,7 @@ final class HanlinPost149201NavigationUITests: XCTestCase {
             XCTAssertTrue(show.waitForExistence(timeout: 5) && show.isHittable)
             show.tap()
         }
-        XCTAssertTrue(profile.waitForExistence(timeout: 10) && profile.isHittable)
+        XCTAssertTrue(vision.waitForExistence(timeout: 10) && vision.isHittable)
     }
 
     private func showConversationAfterDestination() {
@@ -163,30 +315,73 @@ final class HanlinPost149201NavigationUITests: XCTestCase {
         control.tap()
     }
 
+    private func restoreFullScreenAppsMode() throws -> Bool {
+        let settings = XCUIApplication(bundleIdentifier: "com.apple.Preferences")
+        settings.launchArguments = ["-AppleLanguages", "(en)", "-AppleLocale", "en_US"]
+        settings.launch()
+        defer { settings.terminate() }
+        try tapOSSetting("Multitasking & Gestures", in: settings)
+        try tapOSSetting("Full Screen Apps", in: settings)
+        let fullScreen = settings.descendants(matching: .any)
+            .matching(NSPredicate(format: "label == %@", "Full Screen Apps"))
+        let windowed = settings.descendants(matching: .any)
+            .matching(NSPredicate(format: "label == %@", "Windowed Apps"))
+        let restored = XCTNSPredicateExpectation(predicate: NSPredicate { _, _ in
+            fullScreen.allElementsBoundByIndex.contains { $0.isSelected }
+                && windowed.firstMatch.exists
+                && !windowed.allElementsBoundByIndex.contains { $0.isSelected }
+        }, object: nil)
+        let result = XCTWaiter.wait(for: [restored], timeout: 10)
+        attachWindowState("ipad-settings-restored-full-screen-apps", application: settings)
+        return result == .completed
+    }
+
+    private func prepareWideWindow(_ name: String) -> CGRect {
+        // iPadOS preserves the previous size across languages and failed runs.
+        // Use the physical display in points, never a simulated container width.
+        let display = UIScreen.main.bounds
+        if app.windows.firstMatch.frame.width < 700 {
+            resizeOSWindow(to: CGPoint(x: display.maxX, y: display.maxY),
+                           compact: false, name: name)
+        }
+        return app.windows.firstMatch.frame
+    }
+
     private func resizeOSWindow(to corner: CGPoint, compact: Bool, name: String) {
         let window = app.windows.firstMatch
-        let frame = window.frame
         attachWindowState(name + "-before-corner-drag")
-        XCTAssertGreaterThan(frame.width, 100)
-        XCTAssertGreaterThan(frame.height, 100)
-        let origin = window.coordinate(withNormalizedOffset: .zero)
-        let start = origin.withOffset(CGVector(dx: frame.width - 6, dy: frame.height - 6))
-        let end = origin.withOffset(CGVector(
-            dx: corner.x - frame.minX - 6, dy: corner.y - frame.minY - 6))
-        let geometry = XCTAttachment(string:
-            "Original window: \(frame)\nRequested physical corner: \(corner)\n"
-            + "Gesture begins 6 points inside the measured bottom-right corner.")
-        geometry.name = name + "-physical-drag-geometry"
-        geometry.lifetime = .keepAlways
-        add(geometry)
-        start.press(forDuration: 0.2, thenDragTo: end)
-        let resized = XCTNSPredicateExpectation(predicate: NSPredicate { _, _ in
+        // After a drag iPadOS can snap and recenter the window. For example,
+        // a 375pt window at x=230 reaches only 645pt at the screen edge.
+        // Continue from the new physical handle until the requested width is real.
+        for attempt in 1...4 {
+            let frame = window.frame
+            XCTAssertGreaterThan(frame.width, 100)
+            XCTAssertGreaterThan(frame.height, 100)
+            let origin = window.coordinate(withNormalizedOffset: .zero)
+            let start = origin.withOffset(CGVector(dx: frame.width - 6, dy: frame.height - 6))
+            let end = origin.withOffset(CGVector(
+                dx: corner.x - frame.minX - 6, dy: corner.y - frame.minY - 6))
+            let geometry = XCTAttachment(string:
+                "Original window: \(frame)\nRequested physical corner: \(corner)\n"
+                + "Gesture begins 6 points inside the measured bottom-right corner.")
+            geometry.name = name + "-physical-drag-geometry-\(attempt)"
+            geometry.lifetime = .keepAlways
+            add(geometry)
+            start.press(forDuration: 0.2, thenDragTo: end)
+            let moved = XCTNSPredicateExpectation(predicate: NSPredicate { _, _ in
+                let width = window.frame.width
+                return width > 0 && (compact ? width < 700 : width > frame.width + 1)
+            }, object: nil)
+            let result = XCTWaiter.wait(for: [moved], timeout: 15)
             let width = window.frame.width
-            return width > 0 && (compact ? width < 700 : width >= 700)
-        }, object: nil)
-        let result = XCTWaiter.wait(for: [resized], timeout: 15)
-        attachWindowState(name + "-after-corner-drag")
-        XCTAssertEqual(result, .completed, "The OS must resize the actual app window")
+            if width > 0 && (compact ? width < 700 : width >= 700) {
+                attachWindowState(name + "-after-corner-drag")
+                return
+            }
+            attachWindowState(name + "-intermediate-\(attempt)")
+            if result != .completed { break }
+        }
+        XCTFail("The OS must resize the actual app window. Measured \(window.frame)")
     }
 
     private func exerciseDestinations(hebrew: Bool, temporary: Bool = false) {
@@ -198,6 +393,7 @@ final class HanlinPost149201NavigationUITests: XCTestCase {
             openSidebar()
             tap("hanlin-new-chat-button")
             XCTAssertTrue(editor.waitForExistence(timeout: 10) && editor.isEnabled)
+            tap("hanlin-chat-more-menu")
             tap("hanlin-temporary-chat-toggle")
             assertTemporaryMode()
         } else {
@@ -228,8 +424,8 @@ final class HanlinPost149201NavigationUITests: XCTestCase {
         if temporary { assertTemporaryMode() }
 
         openSidebar()
-        tap("hanlin-sidebar-profile")
-        tap("hanlin-sidebar-library")
+        tap("hanlin-settings-tab")
+        tap("hanlin-settings-library")
         let library = app.descendants(matching: .any)["hanlin-personal-library"].firstMatch
         XCTAssertTrue(library.waitForExistence(timeout: 10))
         XCTAssertEqual(library.frame.minX, window.minX, accuracy: 3)
@@ -264,12 +460,14 @@ final class HanlinPost149201NavigationUITests: XCTestCase {
         settings.launch()
         defer { settings.terminate() }
         try tapOSSetting("Multitasking & Gestures", in: settings)
+        // Teardown must restore the OS mode even if a later resize assertion fails.
+        restoreFullScreenAppsAfterResize = true
         try tapOSSetting("Windowed Apps", in: settings)
         attachWindowState("ipad-settings-windowed-apps-selected", application: settings)
         settings.terminate()
 
         launch(hebrew: true)
-        let originalFrame = app.windows.firstMatch.frame
+        let originalFrame = prepareWideWindow("ipad-hebrew-initial-wide")
         XCTAssertGreaterThanOrEqual(originalFrame.width, 700)
         let reveal = app.descendants(matching: .any)["hanlin-sidebar-reveal"].firstMatch
         XCTAssertFalse(reveal.exists, "The initial wide iPad must use native split navigation")
@@ -293,18 +491,18 @@ final class HanlinPost149201NavigationUITests: XCTestCase {
         XCTAssertEqual(library.frame.maxX, narrowFrame.maxX, accuracy: 3,
                        "The actual narrow Hebrew iPad must reveal history from the right")
         XCTAssertLessThan(library.frame.width, narrowFrame.width * 0.9)
-        XCTAssertTrue(app.buttons["hanlin-sidebar-profile"].firstMatch.isHittable)
+        XCTAssertTrue(app.buttons["hanlin-vision-tab"].firstMatch.isHittable)
         XCTAssertTrue(app.buttons["hanlin-settings-tab"].firstMatch.isHittable)
-        attachWindowState("ipad-narrow-hebrew-sidebar-profile-and-settings")
+        attachWindowState("ipad-narrow-hebrew-sidebar-vision-and-settings")
         tap("hanlin-history-done")
         XCTAssertEqual(editor.value as? String, draft)
 
-        resizeOSWindow(to: CGPoint(x: originalFrame.maxX, y: originalFrame.maxY),
+        resizeOSWindow(to: CGPoint(x: UIScreen.main.bounds.maxX, y: UIScreen.main.bounds.maxY),
                        compact: false, name: "ipad-hebrew-narrow-to-original-wide")
         XCTAssertTrue(reveal.waitForNonExistence(timeout: 10),
                       "Wide iPad must restore native split navigation, without compact reveal")
         openSidebar()
-        XCTAssertTrue(app.buttons["hanlin-sidebar-profile"].firstMatch.isHittable)
+        XCTAssertTrue(app.buttons["hanlin-vision-tab"].firstMatch.isHittable)
         XCTAssertTrue(app.buttons["hanlin-settings-tab"].firstMatch.isHittable)
         XCTAssertTrue(editor.waitForExistence(timeout: 10))
         XCTAssertEqual(editor.value as? String, draft, "OS resizing must preserve the original conversation draft")
@@ -323,12 +521,14 @@ final class HanlinPost149201NavigationUITests: XCTestCase {
         settings.launch()
         defer { settings.terminate() }
         try tapOSSetting("Multitasking & Gestures", in: settings)
+        // Teardown must restore the OS mode even if a later resize assertion fails.
+        restoreFullScreenAppsAfterResize = true
         try tapOSSetting("Windowed Apps", in: settings)
         attachWindowState("ipad-settings-windowed-apps-selected-en", application: settings)
         settings.terminate()
 
         launch(hebrew: false)
-        let originalFrame = app.windows.firstMatch.frame
+        let originalFrame = prepareWideWindow("ipad-english-initial-wide")
         XCTAssertGreaterThanOrEqual(originalFrame.width, 700)
         let reveal = app.descendants(matching: .any)["hanlin-sidebar-reveal"].firstMatch
         XCTAssertFalse(reveal.exists, "The initial wide iPad must use native split navigation")
@@ -352,18 +552,18 @@ final class HanlinPost149201NavigationUITests: XCTestCase {
         XCTAssertEqual(library.frame.minX, narrowFrame.minX, accuracy: 3,
                        "The actual narrow English iPad must reveal history from the left")
         XCTAssertLessThan(library.frame.width, narrowFrame.width * 0.9)
-        XCTAssertTrue(app.buttons["hanlin-sidebar-profile"].firstMatch.isHittable)
+        XCTAssertTrue(app.buttons["hanlin-vision-tab"].firstMatch.isHittable)
         XCTAssertTrue(app.buttons["hanlin-settings-tab"].firstMatch.isHittable)
-        attachWindowState("ipad-narrow-english-sidebar-profile-and-settings")
+        attachWindowState("ipad-narrow-english-sidebar-vision-and-settings")
         tap("hanlin-history-done")
         XCTAssertEqual(editor.value as? String, draft)
 
-        resizeOSWindow(to: CGPoint(x: originalFrame.maxX, y: originalFrame.maxY),
+        resizeOSWindow(to: CGPoint(x: UIScreen.main.bounds.maxX, y: UIScreen.main.bounds.maxY),
                        compact: false, name: "ipad-english-narrow-to-original-wide")
         XCTAssertTrue(reveal.waitForNonExistence(timeout: 10),
                       "Wide iPad must restore native split navigation, without compact reveal")
         openSidebar()
-        XCTAssertTrue(app.buttons["hanlin-sidebar-profile"].firstMatch.isHittable)
+        XCTAssertTrue(app.buttons["hanlin-vision-tab"].firstMatch.isHittable)
         XCTAssertTrue(app.buttons["hanlin-settings-tab"].firstMatch.isHittable)
         XCTAssertTrue(editor.waitForExistence(timeout: 10))
         XCTAssertEqual(editor.value as? String, draft, "OS resizing must preserve the original conversation draft")
@@ -372,12 +572,21 @@ final class HanlinPost149201NavigationUITests: XCTestCase {
     }
 
     private func assertTemporaryMode(file: StaticString = #filePath, line: UInt = #line) {
-        let toggle = app.buttons["hanlin-temporary-chat-toggle"].firstMatch
-        XCTAssertTrue(toggle.waitForExistence(timeout: 10), file: file, line: line)
-        XCTAssertEqual(toggle.value as? String, "on", "The actual temporary mode must stay enabled",
-                       file: file, line: line)
         XCTAssertTrue(app.descendants(matching: .any)["hanlin-temporary-chat-mode"].firstMatch.exists,
-                      file: file, line: line)
+                      "The actual temporary mode must stay enabled", file: file, line: line)
+        assertTemporaryMenuValue("on", file: file, line: line)
+    }
+
+    private func assertTemporaryMenuValue(_ expected: String, file: StaticString = #filePath, line: UInt = #line) {
+        let menu = app.buttons["hanlin-chat-more-menu"].firstMatch
+        XCTAssertTrue(menu.waitForExistence(timeout: 10), file: file, line: line)
+        menu.tap()
+        let toggle = app.descendants(matching: .any)["hanlin-temporary-chat-toggle"].firstMatch
+        XCTAssertTrue(toggle.waitForExistence(timeout: 10), file: file, line: line)
+        XCTAssertEqual(toggle.value as? String, expected, "Original mode state in native More menu",
+                       file: file, line: line)
+        app.navigationBars.firstMatch.coordinate(withNormalizedOffset: CGVector(dx: 0.5, dy: 0.5)).tap()
+        XCTAssertTrue(toggle.waitForNonExistence(timeout: 5), file: file, line: line)
     }
 
     private struct UpgradedStoreInput {
@@ -513,14 +722,15 @@ final class HanlinPost149201NavigationUITests: XCTestCase {
         XCTAssertTrue(original.waitForExistence(timeout: 10) && original.isHittable)
         original.tap()
         XCTAssertTrue(editor.waitForExistence(timeout: 10))
+        tap("hanlin-chat-more-menu")
         tap("hanlin-temporary-chat-toggle")
         assertTemporaryMode()
         editor.tap()
         editor.typeText("Temporary draft must leave with its original chat")
 
         openSidebar()
-        tap("hanlin-sidebar-profile")
-        tap("hanlin-sidebar-library")
+        tap("hanlin-settings-tab")
+        tap("hanlin-settings-library")
         tap("hanlin-library-canvas")
         let canvasList = app.descendants(matching: .any)["hanlin-canvas-library"].firstMatch
         XCTAssertTrue(canvasList.waitForExistence(timeout: 10))
@@ -530,7 +740,8 @@ final class HanlinPost149201NavigationUITests: XCTestCase {
         destination.tap()
         XCTAssertTrue(canvasList.waitForNonExistence(timeout: 10))
         XCTAssertTrue(editor.waitForExistence(timeout: 10))
-        XCTAssertEqual(app.buttons["hanlin-temporary-chat-toggle"].firstMatch.value as? String, "off")
+        XCTAssertFalse(app.descendants(matching: .any)["hanlin-temporary-chat-mode"].firstMatch.exists)
+        assertTemporaryMenuValue("off")
         XCTAssertNotEqual(editor.value as? String, "Temporary draft must leave with its original chat")
         openSidebar()
         XCTAssertTrue(original.waitForNonExistence(timeout: 10),

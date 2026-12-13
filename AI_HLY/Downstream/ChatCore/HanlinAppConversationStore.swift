@@ -19,15 +19,19 @@ final class HanlinAppConversationStore: HanlinConversationStore {
     private weak var conversation: ChatRecords?
     private let temporary: Bool
     private var transientRecord: HanlinConversationRecord?
+    private let legacyWriteScope: HanlinApplicationLegacyWriteAuthority.MutationScope
 
     init(context: ModelContext, conversation: ChatRecords, namespace: HanlinConversationNamespace,
-         conversationID: UUID, temporary: Bool, childConversationID: UUID? = nil) {
+         conversationID: UUID, temporary: Bool, childConversationID: UUID? = nil,
+         legacyWriteAuthority: HanlinApplicationLegacyWriteAuthority? = nil) {
         self.storageOwner = context.container
         self.context = context; self.conversation = conversation; self.namespace = namespace
         self.ownerConversationID = conversationID
         self.conversationID = childConversationID ?? conversationID
         self.childStorageGeneration = conversation.agentChildStorageGeneration
         self.temporary = temporary
+        self.legacyWriteScope = legacyWriteAuthority?.capturedScope(for: conversation, in: context)
+            ?? HanlinApplicationLegacyWriteAuthority.capture(for: conversation, in: context)
     }
 
     func requireOriginalConversation() throws -> ChatRecords {
@@ -86,6 +90,19 @@ final class HanlinAppConversationStore: HanlinConversationStore {
     }
 
     func save(_ record: HanlinConversationRecord, replacing revision: UInt64?) async throws {
+        try saveRecord(record, replacing: revision)
+    }
+
+    private func saveRecord(_ record: HanlinConversationRecord, replacing revision: UInt64?) throws {
+        if temporary { try saveOriginal(record, replacing: revision, save: { throw HanlinHostError.denied }); return }
+        let row = try requireOriginalConversation()
+        try legacyWriteScope.perform(on: row, in: context) { save in
+            try saveOriginal(record, replacing: revision, save: save)
+        }
+    }
+
+    private func saveOriginal(_ record: HanlinConversationRecord, replacing revision: UInt64?,
+                              save: () throws -> Void) throws {
         try record.validate()
         let old = try readOriginalRecord(record.conversationID, namespace: record.namespace)
         guard old?.revision == revision,
@@ -107,17 +124,54 @@ final class HanlinAppConversationStore: HanlinConversationStore {
             children[conversationID] = record
             let original = row.agentChildSDKRecordsData
             row.agentChildSDKRecordsData = try JSONEncoder().encode(children)
-            do { try context.save() }
+            do { try save() }
             catch { row.agentChildSDKRecordsData = original; throw error }
         } else {
             let original = row.agentSDKRecordData
             row.agentSDKRecordData = bytes
-            do { try context.save() }
+            do { try save() }
             catch { row.agentSDKRecordData = original; throw error }
         }
     }
 
+    /// The owner holds original conversation admission across this synchronous
+    /// read/check/write. A stale UI snapshot cannot overwrite a newer model save.
+    func homeState(_ key: HanlinAgentHomeStateKey) throws -> HanlinAgentHomeStateSnapshot {
+        guard !isChild, key.conversationID == conversationID, key.profileRevision > 0 else {
+            throw HanlinHostError.invalidContext
+        }
+        let record = try readOriginalRecord(conversationID, namespace: namespace)
+        guard record?.workflowRun == nil else { throw HanlinHostError.invalidRecord }
+        return .init(recordRevision: record?.revision, state: record?.agentHomeStates?.first { $0.key == key })
+    }
+
+    func saveHomeState(_ state: HanlinAgentHomeState, replacing revision: UInt64?) throws -> HanlinAgentHomeStateSnapshot {
+        guard !isChild else { throw HanlinHostError.denied }
+        try state.validate(conversationID: conversationID)
+        let old = try readOriginalRecord(conversationID, namespace: namespace)
+        guard old?.revision == revision, old?.workflowRun == nil else { throw HanlinHostError.storeConflict }
+        guard revision != UInt64.max else { throw HanlinHostError.storageLimitExceeded }
+        var states = old?.agentHomeStates ?? []
+        if let index = states.firstIndex(where: { $0.key == state.key }) { states[index] = state }
+        else { states.append(state) }
+        let next = HanlinConversationRecord(namespace: namespace, conversationID: conversationID,
+            revision: revision.map { $0 + 1 } ?? 0, model: old?.model, draft: old?.draft ?? "",
+            entries: old?.entries ?? [], agentProfileSnapshots: old?.agentProfileSnapshots,
+            agentRunLineage: old?.agentRunLineage, modelAttempts: old?.modelAttempts, agentHomeStates: states)
+        try saveRecord(next, replacing: revision)
+        return .init(recordRevision: next.revision, state: state)
+    }
+
     func delete(_ id: UUID, namespace: HanlinConversationNamespace, replacing revision: UInt64) async throws {
+        if temporary { try deleteOriginal(id, namespace: namespace, replacing: revision, save: { throw HanlinHostError.denied }); return }
+        let row = try requireOriginalConversation()
+        try legacyWriteScope.perform(on: row, in: context) { save in
+            try deleteOriginal(id, namespace: namespace, replacing: revision, save: save)
+        }
+    }
+
+    private func deleteOriginal(_ id: UUID, namespace: HanlinConversationNamespace, replacing revision: UInt64,
+                                save: () throws -> Void) throws {
         guard try readOriginalRecord(id, namespace: namespace)?.revision == revision else { throw HanlinHostError.storeConflict }
         let row = try requireOriginalConversation()
         if temporary {
@@ -132,12 +186,12 @@ final class HanlinAppConversationStore: HanlinConversationStore {
             children.removeValue(forKey: conversationID)
             let original = row.agentChildSDKRecordsData
             row.agentChildSDKRecordsData = try JSONEncoder().encode(children)
-            do { try context.save() }
+            do { try save() }
             catch { row.agentChildSDKRecordsData = original; throw error }
         } else {
             let original = row.agentSDKRecordData
             row.agentSDKRecordData = nil
-            do { try context.save() }
+            do { try save() }
             catch { row.agentSDKRecordData = original; throw error }
         }
     }
@@ -159,7 +213,21 @@ final class HanlinAppConversationStore: HanlinConversationStore {
     /// An empty canonical revision remains as the CAS barrier, including revision zero when
     /// a producer has not yet made its first save. Resetting to nil would admit that old create.
     /// This is logical conversation-history deletion, not physical-store or account erasure.
-    func clearHistory(replacementText: String) throws -> ChatMessages {
+    /// Run provenance and retained Home form state are cleared with that history.
+    func clearHistory(replacementText: String, beforeMutation: (() -> Void)? = nil) throws -> ChatMessages {
+        guard !isChild else { throw HanlinHostError.denied }
+        let row = try requireOriginalConversation()
+        if temporary && row.modelContext == nil {
+            beforeMutation?()
+            return try clearOriginalHistory(replacementText: replacementText, save: { throw HanlinHostError.denied })
+        }
+        return try legacyWriteScope.perform(on: row, in: context) { save in
+            beforeMutation?()
+            return try clearOriginalHistory(replacementText: replacementText, save: save)
+        }
+    }
+
+    private func clearOriginalHistory(replacementText: String, save: () throws -> Void) throws -> ChatMessages {
         guard !isChild else { throw HanlinHostError.denied }
         let row = try requireOriginalConversation()
         let old = try readOriginalRecord(conversationID, namespace: namespace)
@@ -185,7 +253,7 @@ final class HanlinAppConversationStore: HanlinConversationStore {
 
         // Preserve unrelated pending edits before establishing the rollback boundary.
         // No await separates this checkpoint, the deletion and the final save.
-        if context.hasChanges { try context.save() }
+        if context.hasChanges { try save() }
         do {
             for message in row.messages ?? [] { context.delete(message) }
             let replacement = ChatMessages(role: "information", text: replacementText,
@@ -196,7 +264,7 @@ final class HanlinAppConversationStore: HanlinConversationStore {
             if !temporary { row.agentSDKRecordData = bytes }
             row.agentChildSDKRecordsData = nil
             row.agentChildStorageGeneration = UUID()
-            try context.save()
+            try save()
             row.agentTransientChildSDKRecordsData = nil
             row.agentTransientWorkflowSecrets = [:]
             if temporary { transientRecord = cleared }
@@ -267,7 +335,8 @@ final class HanlinAppConversationStore: HanlinConversationStore {
         try await save(.init(namespace: namespace, conversationID: conversationID, revision: old.revision + 1,
             model: old.model, draft: old.draft, entries: entries,
             agentProfileSnapshots: old.agentProfileSnapshots, agentRunLineage: old.agentRunLineage,
-            workflowRun: old.workflowRun), replacing: old.revision)
+            workflowRun: old.workflowRun, modelAttempts: old.modelAttempts,
+            agentHomeStates: old.agentHomeStates), replacing: old.revision)
     }
 
 }

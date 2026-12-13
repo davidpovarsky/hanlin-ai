@@ -1,0 +1,1106 @@
+TAP version 13
+# Subtest: Host readiness and unauthorized requests do not initialize optional package or shell modules
+ok 1 - Host readiness and unauthorized requests do not initialize optional package or shell modules
+  ---
+  duration_ms: 138.807166
+  type: 'test'
+  ...
+# Subtest: A delayed package import leaves health responsive and then runs original package and capability routes
+not ok 2 - A delayed package import leaves health responsive and then runs original package and capability routes
+  ---
+  duration_ms: 354.708541
+  type: 'test'
+  location: '/Users/m1/builds/hanlin-integration-agents-7d404929/source/AI_HLY/Downstream/RuntimeCore/Node/Host/Tests/host-bootstrap.test.mjs:133:1'
+  failureType: 'testCodeFailure'
+  error: |-
+    Expected values to be strictly equal:
+    
+    400 !== 200
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: 200
+  actual: 400
+  operator: 'strictEqual'
+  stack: |-
+    TestContext.<anonymous> (file:///Users/m1/builds/hanlin-integration-agents-7d404929/source/AI_HLY/Downstream/RuntimeCore/Node/Host/Tests/host-bootstrap.test.mjs:168:10)
+    process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+    async Test.run (node:internal/test_runner/test:1409:7)
+    async Test.processPendingSubtests (node:internal/test_runner/test:974:7)
+  ...
+# Subtest: A durable install is admitted and cancellable while its original package module is still loading
+ok 3 - A durable install is admitted and cancellable while its original package module is still loading
+  ---
+  duration_ms: 123.754166
+  type: 'test'
+  ...
+# Subtest: An optional module initialization failure settles its admitted job and preserves the ready Host
+ok 4 - An optional module initialization failure settles its admitted job and preserves the ready Host
+  ---
+  duration_ms: 106.673125
+  type: 'test'
+  ...
+# Subtest: Install HTTP progress uses the admitted journal identity: generated
+ok 5 - Install HTTP progress uses the admitted journal identity: generated
+  ---
+  duration_ms: 119.229
+  type: 'test'
+  ...
+# Subtest: Install HTTP progress uses the admitted journal identity: uppercase
+ok 6 - Install HTTP progress uses the admitted journal identity: uppercase
+  ---
+  duration_ms: 116.478459
+  type: 'test'
+  ...
+# Subtest: Execution HTTP requires a declared workspace: omitted
+ok 7 - Execution HTTP requires a declared workspace: omitted
+  ---
+  duration_ms: 81.99125
+  type: 'test'
+  ...
+# Subtest: Execution HTTP requires a declared workspace: empty
+ok 8 - Execution HTTP requires a declared workspace: empty
+  ---
+  duration_ms: 78.291959
+  type: 'test'
+  ...
+# Subtest: Execution HTTP requires a declared workspace: null
+ok 9 - Execution HTTP requires a declared workspace: null
+  ---
+  duration_ms: 79.293291
+  type: 'test'
+  ...
+# Subtest: Execution HTTP requires a declared workspace: array
+ok 10 - Execution HTTP requires a declared workspace: array
+  ---
+  duration_ms: 81.563375
+  type: 'test'
+  ...
+# Subtest: Execution HTTP keeps explicit external, relative and linked workspaces available
+ok 11 - Execution HTTP keeps explicit external, relative and linked workspaces available
+  ---
+  duration_ms: 145.378625
+  type: 'test'
+  ...
+# Subtest: Host operation survives observer loss and retains complete progress, UTF8 previews, digests and reopen
+ok 12 - Host operation survives observer loss and retains complete progress, UTF8 previews, digests and reopen
+  ---
+  duration_ms: 8.865667
+  type: 'test'
+  ...
+# Subtest: Host cancellation stays requested until the real asynchronous operation drains
+ok 13 - Host cancellation stays requested until the real asynchronous operation drains
+  ---
+  duration_ms: 4.046584
+  type: 'test'
+  ...
+# Subtest: a real Host journal failure aborts extraction and exposes failed in-memory status with partial output
+ok 14 - a real Host journal failure aborts extraction and exposes failed in-memory status with partial output
+  ---
+  duration_ms: 2.919583
+  type: 'test'
+  ...
+# Subtest: Host operation claims real oversized owned inputs before invoking the existing callback and never replays
+ok 15 - Host operation claims real oversized owned inputs before invoking the existing callback and never replays
+  ---
+  duration_ms: 93.357459
+  type: 'test'
+  ...
+# Subtest: Host operation ingress rejects changed input identity without executing its callback and retains the real bytes
+ok 16 - Host operation ingress rejects changed input identity without executing its callback and retains the real bytes
+  ---
+  duration_ms: 2.261333
+  type: 'test'
+  ...
+# Subtest: Host operation callback receives its reserved journal identity: generated
+ok 17 - Host operation callback receives its reserved journal identity: generated
+  ---
+  duration_ms: 2.859333
+  type: 'test'
+  ...
+# Subtest: Host operation callback receives its reserved journal identity: uppercase
+ok 18 - Host operation callback receives its reserved journal identity: uppercase
+  ---
+  duration_ms: 2.767041
+  type: 'test'
+  ...
+# Subtest: Host operation callback receives its reserved journal identity: artifact
+ok 19 - Host operation callback receives its reserved journal identity: artifact
+  ---
+  duration_ms: 4.216791
+  type: 'test'
+  ...
+# Subtest: real TypeScript reports semantic errors with original source locations
+ok 20 - real TypeScript reports semantic errors with original source locations
+  ---
+  duration_ms: 536.2125
+  type: 'test'
+  ...
+# Subtest: validation uses actual original package declarations from the supplied SDK
+ok 21 - validation uses actual original package declarations from the supplied SDK
+  ---
+  duration_ms: 541.36925
+  type: 'test'
+  ...
+# Subtest: NativeScript package emits a runnable ESM graph and retains exact editable sources
+ok 22 - NativeScript package emits a runnable ESM graph and retains exact editable sources
+  ---
+  duration_ms: 897.149042
+  type: 'test'
+  ...
+# Subtest: NativeScript preserves authored CommonJS JavaScript and its source-map mode
+ok 23 - NativeScript preserves authored CommonJS JavaScript and its source-map mode
+  ---
+  duration_ms: 914.120042
+  type: 'test'
+  ...
+# Subtest: import rechecks retained source and ignores a stale successful report
+ok 24 - import rechecks retained source and ignores a stale successful report
+  ---
+  duration_ms: 1135.44075
+  type: 'test'
+  ...
+# Subtest: ScriptWidget keeps original source and its explicit ABI declaration
+ok 25 - ScriptWidget keeps original source and its explicit ABI declaration
+  ---
+  duration_ms: 2499.793167
+  type: 'test'
+  ...
+# Subtest: failed typecheck emits no package
+ok 26 - failed typecheck emits no package
+  ---
+  duration_ms: 401.618291
+  type: 'test'
+  ...
+# Subtest: a requested existing output directory is preserved
+ok 27 - a requested existing output directory is preserved
+  ---
+  duration_ms: 387.367875
+  type: 'test'
+  ...
+# Subtest: SDK discovery reads its real manifest and requested documentation
+ok 28 - SDK discovery reads its real manifest and requested documentation
+  ---
+  duration_ms: 3.9865
+  type: 'test'
+  ...
+# Subtest: bundle-only imports do not receive a fabricated source typecheck pass
+ok 29 - bundle-only imports do not receive a fabricated source typecheck pass
+  ---
+  duration_ms: 3.799875
+  type: 'test'
+  ...
+# Subtest: modified compiled output is rejected even when retained TypeScript is still valid
+ok 30 - modified compiled output is rejected even when retained TypeScript is still valid
+  ---
+  duration_ms: 1103.074625
+  type: 'test'
+  ...
+# Subtest: the real CLI archives and revalidates retained source, diagnostics and output identity
+ok 31 - the real CLI archives and revalidates retained source, diagnostics and output identity
+  ---
+  duration_ms: 2550.798792
+  type: 'test'
+  ...
+# Subtest: compiler-used sources named build or dist survive source retention and archive revalidation
+ok 32 - compiler-used sources named build or dist survive source retention and archive revalidation
+  ---
+  duration_ms: 1099.44025
+  type: 'test'
+  ...
+# Subtest: NativeScript preserves the original npm runtime package rather than leaving an unresolved bare import
+ok 33 - NativeScript preserves the original npm runtime package rather than leaving an unresolved bare import
+  ---
+  duration_ms: 1404.149708
+  type: 'test'
+  ...
+# Subtest: dedicated assistant build preserves the app entry without executing it and validates named exports
+ok 34 - dedicated assistant build preserves the app entry without executing it and validates named exports
+  ---
+  duration_ms: 1483.107834
+  type: 'test'
+  ...
+# Subtest: widget Host metadata validates both app engines and preserves ordinary JSON or explicit null through build
+ok 35 - widget Host metadata validates both app engines and preserves ordinary JSON or explicit null through build
+  ---
+  duration_ms: 3868.679083
+  type: 'test'
+  ...
+# Subtest: invalid widget Host declarations return structured diagnostics and never create a package
+ok 36 - invalid widget Host declarations return structured diagnostics and never create a package
+  ---
+  duration_ms: 7867.4595
+  type: 'test'
+  ...
+# Subtest: the exported system-surface declaration is checked by the real TypeScript compiler
+ok 37 - the exported system-surface declaration is checked by the real TypeScript compiler
+  ---
+  duration_ms: 1904.999834
+  type: 'test'
+  ...
+# Subtest: prepared capture and Spotlight actions validate against each containing app engine
+ok 38 - prepared capture and Spotlight actions validate against each containing app engine
+  ---
+  duration_ms: 804.733417
+  type: 'test'
+  ...
+# Subtest: invalid prepared capture actions stop packaging with actionable source diagnostics
+ok 39 - invalid prepared capture actions stop packaging with actionable source diagnostics
+  ---
+  duration_ms: 2441.982375
+  type: 'test'
+  ...
+# Subtest: system native presentations require keyboard and notification source declarations
+ok 40 - system native presentations require keyboard and notification source declarations
+  ---
+  duration_ms: 378.183916
+  type: 'test'
+  ...
+# Subtest: custom output inside the source project is excluded from retained authoring sources
+ok 41 - custom output inside the source project is excluded from retained authoring sources
+  ---
+  duration_ms: 1077.388584
+  type: 'test'
+  ...
+# Subtest: retained source rejects a link outside the authored project and cleans only its new output
+ok 42 - retained source rejects a link outside the authored project and cleans only its new output
+  ---
+  duration_ms: 566.068167
+  type: 'test'
+  ...
+# Subtest: retained source materializes internal relative links without collecting aliased build output
+ok 43 - retained source materializes internal relative links without collecting aliased build output
+  ---
+  duration_ms: 694.17075
+  type: 'test'
+  ...
+# Subtest: resource selection excludes the whole canonical package output from source and runtime resources
+ok 44 - resource selection excludes the whole canonical package output from source and runtime resources
+  ---
+  duration_ms: 797.3415
+  type: 'test'
+  ...
+# Subtest: authoring build receipt failure cannot publish success or keep its partial package
+ok 45 - authoring build receipt failure cannot publish success or keep its partial package
+  ---
+  duration_ms: 371.346
+  type: 'test'
+  ...
+# Subtest: authoring build receipt success agrees with the returned package and survives revalidation
+ok 46 - authoring build receipt success agrees with the returned package and survives revalidation
+  ---
+  duration_ms: 1105.612208
+  type: 'test'
+  ...
+# Subtest: outline navigates nested original components without evaluating source
+ok 47 - outline navigates nested original components without evaluating source
+  ---
+  duration_ms: 1251.401542
+  type: 'test'
+  ...
+# Subtest: outline retains verified descendants when a local wrapper is not from the SDK
+ok 48 - outline retains verified descendants when a local wrapper is not from the SDK
+  ---
+  duration_ms: 218.567375
+  type: 'test'
+  ...
+# Subtest: outline delegates spread and callback eligibility to original visual authority
+ok 49 - outline delegates spread and callback eligibility to original visual authority
+  ---
+  duration_ms: 185.980583
+  type: 'test'
+  ...
+# Subtest: outline NativeScript assignments preserve original read-only properties
+ok 50 - outline NativeScript assignments preserve original read-only properties
+  ---
+  duration_ms: 252.917458
+  type: 'test'
+  ...
+# Subtest: outline source IDs and caret ranges preserve exact Unicode bytes and UTF-16
+ok 51 - outline source IDs and caret ranges preserve exact Unicode bytes and UTF-16
+  ---
+  duration_ms: 378.061417
+  type: 'test'
+  ...
+# Subtest: outline does not accept absent SDK package-version provenance
+ok 52 - outline does not accept absent SDK package-version provenance
+  ---
+  duration_ms: 194.223375
+  type: 'test'
+  ...
+# Subtest: outline is opt-in and runtime source never claims MiniApp component support
+ok 53 - outline is opt-in and runtime source never claims MiniApp component support
+  ---
+  duration_ms: 411.929917
+  type: 'test'
+  ...
+# Subtest: outline rejects malformed opt-in instead of silently treating it as a request
+ok 54 - outline rejects malformed opt-in instead of silently treating it as a request
+  ---
+  duration_ms: 8.218417
+  type: 'test'
+  ...
+# Subtest: outline authenticates every repeated component and records query cost
+ok 55 - outline authenticates every repeated component and records query cost
+  ---
+  duration_ms: 285.29625
+  type: 'test'
+  ...
+# {"componentCount":41,"elapsedMilliseconds":276.4609169999999,"compiler":"6.0.3"}
+# Subtest: outline omits incomplete original inspections while preserving valid descendants
+ok 56 - outline omits incomplete original inspections while preserving valid descendants
+  ---
+  duration_ms: 354.3305
+  type: 'test'
+  ...
+# Subtest: original TypeScript supplies member completion and declaration documentation
+ok 57 - original TypeScript supplies member completion and declaration documentation
+  ---
+  duration_ms: 802.37475
+  type: 'test'
+  ...
+# Subtest: original TypeScript provides active parameter hints and UTF-16 positions
+ok 58 - original TypeScript provides active parameter hints and UTF-16 positions
+  ---
+  duration_ms: 559.414833
+  type: 'test'
+  ...
+# Subtest: unsaved overlay diagnostics use canonical strict compiler and never rewrite source
+ok 59 - unsaved overlay diagnostics use canonical strict compiler and never rewrite source
+  ---
+  duration_ms: 368.078417
+  type: 'test'
+  ...
+# Subtest: editor refuses cursor and project path escapes, including symlinks
+ok 60 - editor refuses cursor and project path escapes, including symlinks
+  ---
+  duration_ms: 23.314459
+  type: 'test'
+  ...
+# Subtest: original runtime editor completes catalog operation IDs, parameters and results
+ok 61 - original runtime editor completes catalog operation IDs, parameters and results
+  ---
+  duration_ms: 256.710959
+  type: 'test'
+  ...
+# Subtest: original MiniApp facade receives generated native parameter and result help
+ok 62 - original MiniApp facade receives generated native parameter and result help
+  ---
+  duration_ms: 468.914458
+  type: 'test'
+  ...
+# Subtest: same source revision receives fresh completions when native catalog bytes change
+ok 63 - same source revision receives fresh completions when native catalog bytes change
+  ---
+  duration_ms: 183.835708
+  type: 'test'
+  ...
+# Subtest: JavaScriptCore completion follows the existing synchronous Apple global
+ok 64 - JavaScriptCore completion follows the existing synchronous Apple global
+  ---
+  duration_ms: 93.41575
+  type: 'test'
+  ...
+# Subtest: visual Expo literals come from the original checker and exact SDK declaration
+ok 65 - visual Expo literals come from the original checker and exact SDK declaration
+  ---
+  duration_ms: 238.273792
+  type: 'test'
+  ...
+# Subtest: visual Expo proposal preserves UTF-16 surroundings and validates through the original compiler
+ok 66 - visual Expo proposal preserves UTF-16 surroundings and validates through the original compiler
+  ---
+  duration_ms: 847.146
+  type: 'test'
+  ...
+# Subtest: visual NativeScript assignment uses its actual class and round-trips a numeric setter
+ok 67 - visual NativeScript assignment uses its actual class and round-trips a numeric setter
+  ---
+  duration_ms: 386.792042
+  type: 'test'
+  ...
+# Subtest: visual original literal enum rejects values that are absent from its declaration
+ok 68 - visual original literal enum rejects values that are absent from its declaration
+  ---
+  duration_ms: 742.526833
+  type: 'test'
+  ...
+# Subtest: visual edit rejects stale source versions and equal-version changed bytes
+ok 69 - visual edit rejects stale source versions and equal-version changed bytes
+  ---
+  duration_ms: 449.92875
+  type: 'test'
+  ...
+# Subtest: visual edit rejects changed original SDK and native declaration identities
+ok 70 - visual edit rejects changed original SDK and native declaration identities
+  ---
+  duration_ms: 807.755458
+  type: 'test'
+  ...
+# Subtest: visual JSX spreads and dynamic callbacks never authorize literal rewrites
+ok 71 - visual JSX spreads and dynamic callbacks never authorize literal rewrites
+  ---
+  duration_ms: 212.573416
+  type: 'test'
+  ...
+# Subtest: visual NativeScript readonly and nonliteral properties remain explicit unsupported nodes
+ok 72 - visual NativeScript readonly and nonliteral properties remain explicit unsupported nodes
+  ---
+  duration_ms: 652.178667
+  type: 'test'
+  ...
+# Subtest: visual local components cannot impersonate this engine original SDK declarations
+ok 73 - visual local components cannot impersonate this engine original SDK declarations
+  ---
+  duration_ms: 117.4415
+  type: 'test'
+  ...
+# Subtest: visual implicit boolean insertion is AST-bounded and validates without rewriting its neighbors
+ok 74 - visual implicit boolean insertion is AST-bounded and validates without rewriting its neighbors
+  ---
+  duration_ms: 322.6645
+  type: 'test'
+  ...
+# Subtest: visual requests cannot supply their own spans or nonfinite numeric values
+ok 75 - visual requests cannot supply their own spans or nonfinite numeric values
+  ---
+  duration_ms: 422.484417
+  type: 'test'
+  ...
+# Subtest: visual declaration revision changes retire old property identities without a fabricated edit
+ok 76 - visual declaration revision changes retire old property identities without a fabricated edit
+  ---
+  duration_ms: 200.415584
+  type: 'test'
+  ...
+# Subtest: visual declaration symlinks outside the original SDK never expose editable provenance
+ok 77 - visual declaration symlinks outside the original SDK never expose editable provenance
+  ---
+  duration_ms: 98.141667
+  type: 'test'
+  ...
+# Subtest: visual provenance rejects both missing version authority
+ok 78 - visual provenance rejects both missing version authority
+  ---
+  duration_ms: 118.787375
+  type: 'test'
+  ...
+# Subtest: visual provenance rejects empty version authority
+ok 79 - visual provenance rejects empty version authority
+  ---
+  duration_ms: 103.314041
+  type: 'test'
+  ...
+# Subtest: visual provenance rejects whitespace version authority
+ok 80 - visual provenance rejects whitespace version authority
+  ---
+  duration_ms: 127.9925
+  type: 'test'
+  ...
+# Subtest: visual provenance rejects padded version authority
+ok 81 - visual provenance rejects padded version authority
+  ---
+  duration_ms: 149.870542
+  type: 'test'
+  ...
+# Subtest: visual provenance rejects missing manifest entry version authority
+ok 82 - visual provenance rejects missing manifest entry version authority
+  ---
+  duration_ms: 131.94875
+  type: 'test'
+  ...
+# Subtest: visual provenance rejects inherited manifest entry version authority
+ok 83 - visual provenance rejects inherited manifest entry version authority
+  ---
+  duration_ms: 294.769375
+  type: 'test'
+  ...
+# Subtest: visual provenance rejects inherited package field version authority
+ok 84 - visual provenance rejects inherited package field version authority
+  ---
+  duration_ms: 106.720125
+  type: 'test'
+  ...
+# Subtest: bindings use original concrete types for values and event handlers
+ok 85 - bindings use original concrete types for values and event handlers
+  ---
+  duration_ms: 690.217334
+  type: 'test'
+  ...
+# Subtest: bindings exclude any, unknown, nested any, type-only imports and unsafe lexical values
+ok 86 - bindings exclude any, unknown, nested any, type-only imports and unsafe lexical values
+  ---
+  duration_ms: 411.95475
+  type: 'test'
+  ...
+# Subtest: bindings accept destructured state and current dynamic references without declaring state
+ok 87 - bindings accept destructured state and current dynamic references without declaring state
+  ---
+  duration_ms: 288.40025
+  type: 'test'
+  ...
+# Subtest: binding proposal preserves UTF16 bytes, unrelated diagnostics, original snapshot and saved source
+ok 88 - binding proposal preserves UTF16 bytes, unrelated diagnostics, original snapshot and saved source
+  ---
+  duration_ms: 3073.881834
+  type: 'test'
+  ...
+# Subtest: binding proposal rejects new identical errors at a different original compiler span
+ok 89 - binding proposal rejects new identical errors at a different original compiler span
+  ---
+  duration_ms: 2826.488541
+  type: 'test'
+  ...
+# Subtest: binding proposal reauthenticates source revision, SDK manifest and Apple types
+ok 90 - binding proposal reauthenticates source revision, SDK manifest and Apple types
+  ---
+  duration_ms: 1903.771917
+  type: 'test'
+  ...
+# Subtest: binding proposal rechecks an imported project value when its type changes on disk
+ok 91 - binding proposal rechecks an imported project value when its type changes on disk
+  ---
+  duration_ms: 762.518583
+  type: 'test'
+  ...
+# Subtest: NativeScript bindings retain original writable-property policy and assignment printer
+ok 92 - NativeScript bindings retain original writable-property policy and assignment printer
+  ---
+  duration_ms: 3374.21525
+  type: 'test'
+  ...
+# Subtest: binding inspection preserves spread, duplicate and non-MiniApp rejection
+ok 93 - binding inspection preserves spread, duplicate and non-MiniApp rejection
+  ---
+  duration_ms: 3590.280417
+  type: 'test'
+  ...
+# Subtest: binding candidate IDs reject arbitrary code and malformed or combined edit requests
+ok 94 - binding candidate IDs reject arbitrary code and malformed or combined edit requests
+  ---
+  duration_ms: 2339.926792
+  type: 'test'
+  ...
+# Subtest: binding collection is opt-in and component outline never enumerates binding candidates
+ok 95 - binding collection is opt-in and component outline never enumerates binding candidates
+  ---
+  duration_ms: 683.299542
+  type: 'test'
+  ...
+# Subtest: a failed original proposal analysis restores source and snapshot generation before disposal
+ok 96 - a failed original proposal analysis restores source and snapshot generation before disposal
+  ---
+  duration_ms: 1770.1795
+  type: 'test'
+  ...
+# Subtest: catalog and import enumeration are opt-in and use original public JSX exports only
+ok 97 - catalog and import enumeration are opt-in and use original public JSX exports only
+  ---
+  duration_ms: 1360.7565
+  type: 'test'
+  ...
+# Subtest: original import producer and JSX factory compose a typed Unicode child without writing the project
+ok 98 - original import producer and JSX factory compose a typed Unicode child without writing the project
+  ---
+  duration_ms: 3687.245666
+  type: 'test'
+  ...
+# Subtest: existing aliases and namespaces preserve nested children and require no import mutation
+ok 99 - existing aliases and namespaces preserve nested children and require no import mutation
+  ---
+  duration_ms: 4128.496
+  type: 'test'
+  ...
+# Subtest: original import actions can add a public SDK module and can edit imports following the selected parent
+ok 100 - original import actions can add a public SDK module and can edit imports following the selected parent
+  ---
+  duration_ms: 3103.910334
+  type: 'test'
+  ...
+# Subtest: required handlers and objects use safe original bindings including imported project values
+ok 101 - required handlers and objects use safe original bindings including imported project values
+  ---
+  duration_ms: 2065.321083
+  type: 'test'
+  ...
+# Subtest: required text children are explicit and unsupported required values remain unavailable
+ok 102 - required text children are explicit and unsupported required values remain unavailable
+  ---
+  duration_ms: 2656.728542
+  type: 'test'
+  ...
+# Subtest: void, explicit, spread, duplicate, incomplete and foreign parents cannot accept a child edit
+ok 103 - void, explicit, spread, duplicate, incomplete and foreign parents cannot accept a child edit
+  ---
+  duration_ms: 1215.889708
+  type: 'test'
+  ...
+# Subtest: name collisions, type-only imports and foreign original import edits cannot introduce unrelated code
+ok 104 - name collisions, type-only imports and foreign original import edits cannot introduce unrelated code
+  ---
+  duration_ms: 1693.758584
+  type: 'test'
+  ...
+# Subtest: composition rejects malformed, stale and incomplete requests before proposing source
+ok 105 - composition rejects malformed, stale and incomplete requests before proposing source
+  ---
+  duration_ms: 2373.903291
+  type: 'test'
+  ...
+# Subtest: combined import and child edits preserve shifted diagnostics and reject newly unused expect-error directives
+ok 106 - combined import and child edits preserve shifted diagnostics and reject newly unused expect-error directives
+  ---
+  duration_ms: 3535.586667
+  type: 'test'
+  ...
+# Subtest: temporary import and proposal programs restore source and versions on success and compiler failure
+ok 107 - temporary import and proposal programs restore source and versions on success and compiler failure
+  ---
+  duration_ms: 2035.337083
+  type: 'test'
+  ...
+# Subtest: composition remains unavailable for non-JSX original runtimes without creating a substitute runtime
+ok 108 - composition remains unavailable for non-JSX original runtimes without creating a substitute runtime
+  ---
+  duration_ms: 168.588459
+  type: 'test'
+  ...
+# Subtest: missing properties come from original props and omit existing attributes, children and unresolved types
+ok 109 - missing properties come from original props and omit existing attributes, children and unresolved types
+  ---
+  duration_ms: 346.569292
+  type: 'test'
+  ...
+# Subtest: literal insertion uses the original attribute factory for Unicode strings, numbers, booleans and enums
+ok 110 - literal insertion uses the original attribute factory for Unicode strings, numbers, booleans and enums
+  ---
+  duration_ms: 3279.651875
+  type: 'test'
+  ...
+# Subtest: named property insertion reuses imported aliases, handler assignability and safe lexical candidates
+ok 111 - named property insertion reuses imported aliases, handler assignability and safe lexical candidates
+  ---
+  duration_ms: 1769.142542
+  type: 'test'
+  ...
+# Subtest: one zero-length attribute insertion preserves both JSX forms, whitespace and child content
+ok 112 - one zero-length attribute insertion preserves both JSX forms, whitespace and child content
+  ---
+  duration_ms: 3361.228208
+  type: 'test'
+  ...
+# Subtest: missing required property can be explicitly added and original diagnostics are restored after analysis
+ok 113 - missing required property can be explicitly added and original diagnostics are restored after analysis
+  ---
+  duration_ms: 1099.935584
+  type: 'test'
+  ...
+# Subtest: property creation preserves rejection for spreads, duplicate attributes, incomplete JSX and local components
+ok 114 - property creation preserves rejection for spreads, duplicate attributes, incomplete JSX and local components
+  ---
+  duration_ms: 692.41575
+  type: 'test'
+  ...
+# Subtest: property insertion rejects malformed requests, unsupported values and arbitrary candidate source
+ok 115 - property insertion rejects malformed requests, unsupported values and arbitrary candidate source
+  ---
+  duration_ms: 1362.304458
+  type: 'test'
+  ...
+# Subtest: insertion reauthenticates source revision, exact bytes, SDK and still-missing property identity
+ok 116 - insertion reauthenticates source revision, exact bytes, SDK and still-missing property identity
+  ---
+  duration_ms: 1363.107209
+  type: 'test'
+  ...
+# Subtest: zero-span proposals preserve unrelated shifted diagnostics and reject a new identical error at another span
+ok 117 - zero-span proposals preserve unrelated shifted diagnostics and reject a new identical error at another span
+  ---
+  duration_ms: 1798.214333
+  type: 'test'
+  ...
+# Subtest: insertion restores original source and snapshot generation when original proposal analysis fails
+ok 118 - insertion restores original source and snapshot generation when original proposal analysis fails
+  ---
+  duration_ms: 710.427208
+  type: 'test'
+  ...
+# Subtest: missing-property enumeration is opt-in, absent from outline, and unavailable for NativeScript
+ok 119 - missing-property enumeration is opt-in, absent from outline, and unavailable for NativeScript
+  ---
+  duration_ms: 714.710792
+  type: 'test'
+  ...
+# Subtest: structure is opt-in and shares exactly one original canonical outline per explicit request
+ok 120 - structure is opt-in and shares exactly one original canonical outline per explicit request
+  ---
+  duration_ms: 767.326125
+  type: 'test'
+  ...
+# Subtest: move up and down preserve exact Unicode child bytes, bindings, separators and surrounding source
+ok 121 - move up and down preserve exact Unicode child bytes, bindings, separators and surrounding source
+  ---
+  duration_ms: 2359.05075
+  type: 'test'
+  ...
+# Subtest: removal deletes only the authenticated direct child and never evaluates or saves project source
+ok 122 - removal deletes only the authenticated direct child and never evaluates or saves project source
+  ---
+  duration_ms: 867.32125
+  type: 'test'
+  ...
+# Subtest: comments, dynamic expressions, fragments, text and unverified components are visible direct-child barriers
+ok 123 - comments, dynamic expressions, fragments, text and unverified components are visible direct-child barriers
+  ---
+  duration_ms: 363.23025
+  type: 'test'
+  ...
+# Subtest: ambiguous, incomplete, void and unresolved original parents do not expose structural actions
+ok 124 - ambiguous, incomplete, void and unresolved original parents do not expose structural actions
+  ---
+  duration_ms: 1164.481458
+  type: 'test'
+  ...
+# Subtest: empty parents and direct-child boundaries remain truthful while each existing child can be removed
+ok 125 - empty parents and direct-child boundaries remain truthful while each existing child can be removed
+  ---
+  duration_ms: 1330.441375
+  type: 'test'
+  ...
+# Subtest: source, SDK, canonical identities, action and adjacent-neighbor request guards reject stale or forged edits
+ok 126 - source, SDK, canonical identities, action and adjacent-neighbor request guards reject stale or forged edits
+  ---
+  duration_ms: 2434.247209
+  type: 'test'
+  ...
+# Subtest: the original compiler rejects removal of a required last child and identical-source swaps are not reported as edits
+ok 127 - the original compiler rejects removal of a required last child and identical-source swaps are not reported as edits
+  ---
+  duration_ms: 1401.369625
+  type: 'test'
+  ...
+# Subtest: whole-program diagnostics preserve shifted identical errors and reject a newly duplicated unused directive
+ok 128 - whole-program diagnostics preserve shifted identical errors and reject a newly duplicated unused directive
+  ---
+  duration_ms: 2014.156291
+  type: 'test'
+  ...
+# Subtest: the same original service restores its opening source and revision after a proposal or compiler exception
+ok 129 - the same original service restores its opening source and revision after a proposal or compiler exception
+  ---
+  duration_ms: 1491.81575
+  type: 'test'
+  ...
+# Subtest: existing alias and namespace components retain original identities when reordered without import changes
+ok 130 - existing alias and namespace components retain original identities when reordered without import changes
+  ---
+  duration_ms: 1794.899459
+  type: 'test'
+  ...
+# Subtest: request exclusivity and original runtime boundaries remain enforced before any structural action
+ok 131 - request exclusivity and original runtime boundaries remain enforced before any structural action
+  ---
+  duration_ms: 170.063667
+  type: 'test'
+  ...
+# Subtest: original schemas expose mixed scalar kinds, optional opaque branches and exact source member order
+ok 132 - original schemas expose mixed scalar kinds, optional opaque branches and exact source member order
+  ---
+  duration_ms: 346.545375
+  type: 'test'
+  ...
+# Subtest: array record edits preserve number versus string, Unicode and every byte outside the original JSX span
+ok 133 - array record edits preserve number versus string, Unicode and every byte outside the original JSX span
+  ---
+  duration_ms: 1204.636208
+  type: 'test'
+  ...
+# Subtest: missing arrays and records are inserted as one original attribute with explicit typed values
+ok 134 - missing arrays and records are inserted as one original attribute with explicit typed values
+  ---
+  duration_ms: 3177.469916
+  type: 'test'
+  ...
+# Subtest: bound values, calls, spreads, accessors and nonliteral members are preserved as read-only
+ok 135 - bound values, calls, spreads, accessors and nonliteral members are preserved as read-only
+  ---
+  duration_ms: 1958.022041
+  type: 'test'
+  ...
+# Subtest: unsupported original shapes and exact row, depth, member and byte budgets decline visibly
+ok 136 - unsupported original shapes and exact row, depth, member and byte budgets decline visibly
+  ---
+  duration_ms: 1699.127666
+  type: 'test'
+  ...
+# Subtest: ordered input rejects exact and canonical duplicate keys, prototype names, missing fields and invalid scalar kinds
+ok 137 - ordered input rejects exact and canonical duplicate keys, prototype names, missing fields and invalid scalar kinds
+  ---
+  duration_ms: 2414.727666
+  type: 'test'
+  ...
+# Subtest: record enum choices, unchanged values and unknown targets cannot introduce source
+ok 138 - record enum choices, unchanged values and unknown targets cannot introduce source
+  ---
+  duration_ms: 1025.829833
+  type: 'test'
+  ...
+# Subtest: exact source revisions and original SDK revisions are reauthenticated at Apply
+ok 139 - exact source revisions and original SDK revisions are reauthenticated at Apply
+  ---
+  duration_ms: 1262.44825
+  type: 'test'
+  ...
+# Subtest: original component authentication rejects spreads, duplicate attributes, incomplete JSX and local components
+ok 140 - original component authentication rejects spreads, duplicate attributes, incomplete JSX and local components
+  ---
+  duration_ms: 1168.94075
+  type: 'test'
+  ...
+# Subtest: original factory keeps comments for value edits and declines structural changes in commented literals
+ok 141 - original factory keeps comments for value edits and declines structural changes in commented literals
+  ---
+  duration_ms: 1434.710375
+  type: 'test'
+  ...
+# Subtest: required structured creation preserves original diagnostic multiplicity and restores source after a proposal
+ok 142 - required structured creation preserves original diagnostic multiplicity and restores source after a proposal
+  ---
+  duration_ms: 2476.792084
+  type: 'test'
+  ...
+# Subtest: the same original service restores exact source and revision after proposal-analysis failure
+ok 143 - the same original service restores exact source and revision after proposal-analysis failure
+  ---
+  duration_ms: 796.815375
+  type: 'test'
+  ...
+# Subtest: structured enumeration is opt-in, does not collect bindings and never evaluates the authored source
+ok 144 - structured enumeration is opt-in, does not collect bindings and never evaluates the authored source
+  ---
+  duration_ms: 541.732
+  type: 'test'
+  ...
+# node:internal/modules/run_main:107
+#     triggerUncaughtException(
+#     ^
+# AssertionError [ERR_ASSERTION]: Set HANLIN_AUTHORING_TYPESCRIPT to the original installed TypeScript compiler.
+#     at file:///Users/m1/builds/hanlin-integration-agents-7d404929/source/Scripts/MiniApps/Tests/scriptwidget-services.test.mjs:12:8 {
+#   generatedMessage: false,
+#   code: 'ERR_ASSERTION',
+#   actual: undefined,
+#   expected: true,
+#   operator: '==',
+#   diff: 'simple'
+# }
+# Node.js v24.22.0
+# Subtest: Scripts/MiniApps/Tests/scriptwidget-services.test.mjs
+not ok 11 - Scripts/MiniApps/Tests/scriptwidget-services.test.mjs
+  ---
+  duration_ms: 46.274875
+  type: 'test'
+  location: '/Users/m1/builds/hanlin-integration-agents-7d404929/source/Scripts/MiniApps/Tests/scriptwidget-services.test.mjs:1:1'
+  failureType: 'testCodeFailure'
+  exitCode: 1
+  signal: ~
+  error: 'test failed'
+  code: 'ERR_TEST_FAILURE'
+  ...
+# Subtest: dashboard starts empty and calculates totals only from entered values
+ok 146 - dashboard starts empty and calculates totals only from entered values
+  ---
+  duration_ms: 0.9515
+  type: 'test'
+  ...
+# Subtest: dashboard chart points retain values and day order in both language directions
+ok 147 - dashboard chart points retain values and day order in both language directions
+  ---
+  duration_ms: 0.145542
+  type: 'test'
+  ...
+# Subtest: dashboard editing preserves previous snapshots and validates every bound
+ok 148 - dashboard editing preserves previous snapshots and validates every bound
+  ---
+  duration_ms: 0.211292
+  type: 'test'
+  ...
+# Subtest: dashboard rejects stale versions, forged summaries, sparse series and unknown fields
+ok 149 - dashboard rejects stale versions, forged summaries, sparse series and unknown fields
+  ---
+  duration_ms: 0.127708
+  type: 'test'
+  ...
+# Subtest: dashboard save/reopen preserves the real chart, selection, goal and language
+ok 150 - dashboard save/reopen preserves the real chart, selection, goal and language
+  ---
+  duration_ms: 0.20475
+  type: 'test'
+  ...
+# Subtest: Lights uses exact orthogonal neighbors without row wrapping
+ok 151 - Lights uses exact orthogonal neighbors without row wrapping
+  ---
+  duration_ms: 0.23525
+  type: 'test'
+  ...
+# Subtest: Lights reaches a real solved board, refuses post-win moves and permits undo
+ok 152 - Lights reaches a real solved board, refuses post-win moves and permits undo
+  ---
+  duration_ms: 0.40725
+  type: 'test'
+  ...
+# Subtest: Lights repeated presses reverse and every original puzzle is actually solvable
+ok 153 - Lights repeated presses reverse and every original puzzle is actually solvable
+  ---
+  duration_ms: 0.298792
+  type: 'test'
+  ...
+# Subtest: Lights replays persisted history and rejects impossible, oversized or forged payloads
+ok 154 - Lights replays persisted history and rejects impossible, oversized or forged payloads
+  ---
+  duration_ms: 0.198875
+  type: 'test'
+  ...
+# Subtest: Lights bounds history, supports recovery at its limit and retains exact moves on reopen
+ok 155 - Lights bounds history, supports recovery at its limit and retains exact moves on reopen
+  ---
+  duration_ms: 1.003542
+  type: 'test'
+  ...
+# Subtest: dashboard and Lights reject corrupt bytes and cross-example saved payloads
+ok 156 - dashboard and Lights reject corrupt bytes and cross-example saved payloads
+  ---
+  duration_ms: 0.532625
+  type: 'test'
+  ...
+# Subtest: dashboard and Lights extend the original index with files-only manifests and syntactically valid UI
+ok 157 - dashboard and Lights extend the original index with files-only manifests and syntactically valid UI
+  ---
+  duration_ms: 6.285458
+  type: 'test'
+  ...
+# Subtest: form + quiz checks all answers and derives the score instead of trusting stored totals
+ok 158 - form + quiz checks all answers and derives the score instead of trusting stored totals
+  ---
+  duration_ms: 0.927167
+  type: 'test'
+  ...
+# Subtest: quiz refuses incomplete submission and rejects answers from other questions
+ok 159 - quiz refuses incomplete submission and rejects answers from other questions
+  ---
+  duration_ms: 0.169958
+  type: 'test'
+  ...
+# Subtest: editing a checked quiz removes the old result and preserves the original snapshot
+ok 160 - editing a checked quiz removes the old result and preserves the original snapshot
+  ---
+  duration_ms: 0.094042
+  type: 'test'
+  ...
+# Subtest: quiz persisted schema rejects extra, missing, inherited and malformed fields
+ok 161 - quiz persisted schema rejects extra, missing, inherited and malformed fields
+  ---
+  duration_ms: 0.153125
+  type: 'test'
+  ...
+# Subtest: quiz JSON preserves exact Hebrew, emoji and canonically distinct strings across save/reopen
+ok 162 - quiz JSON preserves exact Hebrew, emoji and canonically distinct strings across save/reopen
+  ---
+  duration_ms: 1.133333
+  type: 'test'
+  ...
+# Subtest: both readers reject empty, oversized, corrupt and invalid UTF-8 saved data
+ok 163 - both readers reject empty, oversized, corrupt and invalid UTF-8 saved data
+  ---
+  duration_ms: 0.225416
+  type: 'test'
+  ...
+# Subtest: reading progress records explicit reversible marks and remains sorted without duplicates
+ok 164 - reading progress records explicit reversible marks and remains sorted without duplicates
+  ---
+  duration_ms: 0.177584
+  type: 'test'
+  ...
+# Subtest: reading navigation and bookmarks never change read progress or escape the content
+ok 165 - reading navigation and bookmarks never change read progress or escape the content
+  ---
+  duration_ms: 0.110167
+  type: 'test'
+  ...
+# Subtest: reading persisted schema binds content and validates all bounds and unique mark order
+ok 166 - reading persisted schema binds content and validates all bounds and unique mark order
+  ---
+  duration_ms: 0.175333
+  type: 'test'
+  ...
+# Subtest: reading save/reopen retains language, font, bookmark, position and actual progress
+ok 167 - reading save/reopen retains language, font, bookmark, position and actual progress
+  ---
+  duration_ms: 0.198333
+  type: 'test'
+  ...
+# Subtest: original example index and manifests bind both projects to Expo and files-only authority
+ok 168 - original example index and manifests bind both projects to Expo and files-only authority
+  ---
+  duration_ms: 6.378708
+  type: 'test'
+  ...
+# file:///Users/m1/builds/hanlin-integration-agents-7d404929/source/Scripts/MiniApps/Tests/w4-image-editor-model.test.mjs:10
+# if (!compilerPath) throw new Error('Set HANLIN_TYPESCRIPT_PATH to the original NativeScript TypeScript compiler.');
+#                          ^
+# Error: Set HANLIN_TYPESCRIPT_PATH to the original NativeScript TypeScript compiler.
+#     at file:///Users/m1/builds/hanlin-integration-agents-7d404929/source/Scripts/MiniApps/Tests/w4-image-editor-model.test.mjs:10:26
+#     at ModuleJob.run (node:internal/modules/esm/module_job:561:25)
+#     at async node:internal/modules/esm/loader:647:26
+#     at async asyncRunEntryPointWithESMLoader (node:internal/modules/run_main:101:5)
+# Node.js v24.22.0
+# Subtest: Scripts/MiniApps/Tests/w4-image-editor-model.test.mjs
+not ok 14 - Scripts/MiniApps/Tests/w4-image-editor-model.test.mjs
+  ---
+  duration_ms: 34.036792
+  type: 'test'
+  location: '/Users/m1/builds/hanlin-integration-agents-7d404929/source/Scripts/MiniApps/Tests/w4-image-editor-model.test.mjs:1:1'
+  failureType: 'testCodeFailure'
+  exitCode: 1
+  signal: ~
+  error: 'test failed'
+  code: 'ERR_TEST_FAILURE'
+  ...
+# Subtest: files transport retains original wire operations, areas and missing versus empty bytes
+ok 170 - files transport retains original wire operations, areas and missing versus empty bytes
+  ---
+  duration_ms: 1.599875
+  type: 'test'
+  ...
+# Subtest: files transport captures independent providers across reverse-order completion
+ok 171 - files transport captures independent providers across reverse-order completion
+  ---
+  duration_ms: 0.1325
+  type: 'test'
+  ...
+# Subtest: files transport propagates actual native errors without retry or a fallback route
+ok 172 - files transport propagates actual native errors without retry or a fallback route
+  ---
+  duration_ms: 0.32025
+  type: 'test'
+  ...
+# Subtest: files transport rejects missing, malformed or false read/write/delete/list receipts
+ok 173 - files transport rejects missing, malformed or false read/write/delete/list receipts
+  ---
+  duration_ms: 0.304459
+  type: 'test'
+  ...
+# Subtest: files transport reports a write only after the original operation acknowledges it
+ok 174 - files transport reports a write only after the original operation acknowledges it
+  ---
+  duration_ms: 0.102666
+  type: 'test'
+  ...
+1..174
+# tests 174
+# suites 0
+# pass 171
+# fail 3
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 156976.402709

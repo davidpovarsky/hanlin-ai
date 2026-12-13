@@ -80,7 +80,7 @@ public struct MiniAppBridgeStore: Sendable {
         let url = try Self.launchURL(for: request)
         try transaction {
             if let existing = try readRecord(request.id) {
-                guard existing.request == request else { throw MiniAppBridgeError.duplicateIdentity }
+                guard try Self.encoded(existing.request) == Self.encoded(request) else { throw MiniAppBridgeError.duplicateIdentity }
                 return
             }
             try writeRecord(.init(request: request))
@@ -107,7 +107,7 @@ public struct MiniAppBridgeStore: Sendable {
         try transaction {
             guard var record = try readRecord(result.requestID) else { throw MiniAppBridgeError.missingRequest }
             if let existing = record.result {
-                guard existing == result else { throw MiniAppBridgeError.conflictingResult }
+                guard try Self.encoded(existing) == Self.encoded(result) else { throw MiniAppBridgeError.conflictingResult }
                 return
             }
             record.result = result
@@ -231,10 +231,16 @@ public struct MiniAppBridgeStore: Sendable {
         return try JSONDecoder().decode(Value.self, from: Data(contentsOf: url))
     }
 
-    private func write<Value: Encodable>(_ value: Value, to url: URL) throws {
+    /// Bind retries to the same persisted payload bytes. Swift String equality
+    /// alone accepts canonically equivalent, byte-distinct document content.
+    private static func encoded<Value: Encodable>(_ value: Value) throws -> Data {
         let encoder = JSONEncoder()
         encoder.outputFormatting = [.sortedKeys]
-        try encoder.encode(value).write(to: url, options: .atomic)
+        return try encoder.encode(value)
+    }
+
+    private func write<Value: Encodable>(_ value: Value, to url: URL) throws {
+        try Self.encoded(value).write(to: url, options: .atomic)
     }
 
     private func transaction<Value>(_ operation: () throws -> Value) throws -> Value {

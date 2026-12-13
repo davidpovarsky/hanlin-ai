@@ -16,7 +16,7 @@ struct HanlinAppleHealthNativeValueTests {
         return request
     }
 
-    @Test func knownNativeTypesExposeOnlyImplementedReadOperations() throws {
+    @Test func knownNativeTypesExposeOnlyTheirImplementedOperations() throws {
         let names = [HKQuantityTypeIdentifier.stepCount.rawValue, HKQuantityTypeIdentifier.dietaryWater.rawValue,
             HKQuantityTypeIdentifier.heartRateVariabilityRMSSD.rawValue, HKCategoryTypeIdentifier.sleepAnalysis.rawValue,
             HKCategoryTypeIdentifier.menopausalState.rawValue, HKCharacteristicTypeIdentifier.dateOfBirth.rawValue]
@@ -24,8 +24,11 @@ struct HanlinAppleHealthNativeValueTests {
             let definition = try HanlinAppleHealthTypes.definition(identifier)
             let descriptor = try HanlinAppleHealthTypes.descriptor(definition)
             #expect(descriptor.identifier == definition.type.identifier)
-            #expect(!descriptor.writesImplemented && !descriptor.deletionsImplemented)
-            #expect(descriptor.supportedOperations.allSatisfy { !$0.contains("write") && !$0.contains("delete") })
+            let writable = [HKQuantityTypeIdentifier.stepCount.rawValue, HKQuantityTypeIdentifier.dietaryWater.rawValue,
+                HKCategoryTypeIdentifier.sleepAnalysis.rawValue].contains(identifier)
+            #expect(descriptor.writesImplemented == writable && descriptor.deletionsImplemented == writable)
+            #expect(descriptor.supportedOperations.contains("health.write_samples") == writable)
+            #expect(descriptor.supportedOperations.contains("health.delete_own_samples") == writable)
         }
         #expect(throws: HanlinAppleHealthError.unsupportedType("HKQuantityTypeIdentifierUnknown")) {
             _ = try HanlinAppleHealthTypes.definition("HKQuantityTypeIdentifierUnknown")
@@ -166,6 +169,224 @@ struct HanlinAppleHealthNativeValueTests {
             return try await service.execute(request)
         }
         await #expect(throws: CancellationError.self) { _ = try await task.value }
+    }
+}
+
+private actor HealthMutationCompletionFixture {
+    private var callback: (@Sendable (HanlinHealthNativeMutationCompletion) -> Void)?
+    private var entered: CheckedContinuation<Void, Never>?
+    private(set) var submissions = 0
+    func register(_ callback: @escaping @Sendable (HanlinHealthNativeMutationCompletion) -> Void) {
+        submissions += 1; self.callback = callback
+        entered?.resume(); entered = nil
+    }
+    func waitForSubmission() async {
+        if submissions > 0 { return }
+        await withCheckedContinuation { entered = $0 }
+    }
+    func complete(_ completion: HanlinHealthNativeMutationCompletion) {
+        let retained = callback; callback = nil; retained?(completion)
+    }
+}
+
+/// Original native constructors plus the production callback-lifetime helper.
+/// Controlled callbacks are explicitly fixtures, not Health-store acknowledgments.
+/// No test in this suite prompts, queries records, saves or deletes Health data.
+@Suite("Shared Health mutation values and completion lifetime")
+struct HanlinAppleHealthMutationNativeValueTests {
+    private func water() -> HanlinHealthWriteSample {
+        .init(typeIdentifier: HKQuantityTypeIdentifier.dietaryWater.rawValue,
+            startDate: Date(timeIntervalSince1970: 1_000.125), endDate: Date(timeIntervalSince1970: 1_060.625),
+            value: 0, unitID: .milliliter,
+            metadata: .init(wasUserEntered: true, foodType: "Water", timeZoneIdentifier: "UTC"))
+    }
+
+    @Test func actualNativeWaterSampleRetainsZeroDatesAndClosedMetadata() throws {
+        let input = water()
+        let actual = try #require(HanlinAppleHealthService.nativeWriteSample(input) as? HKQuantitySample)
+        #expect(actual.quantity.doubleValue(for: .literUnit(with: .milli)) == 0)
+        #expect(actual.startDate == input.startDate && actual.endDate == input.endDate)
+        #expect(actual.metadata?[HKMetadataKeyWasUserEntered] as? Bool == true)
+        #expect(actual.metadata?[HKMetadataKeyFoodType] as? String == "Water")
+        #expect(actual.metadata?[HKMetadataKeyTimeZone] as? String == "UTC")
+        #expect(Set(actual.metadata?.keys.map { $0 } ?? []) == [HKMetadataKeyWasUserEntered, HKMetadataKeyFoodType, HKMetadataKeyTimeZone])
+        // A native object UUID is not a saved-record receipt. Do not access its
+        // sourceRevision or present it as actual store ownership.
+    }
+
+    @Test func everyAdvertisedWritableQuantityHasACompatibleNativeConstructor() throws {
+        #expect(HanlinAppleHealthTypes.writableQuantityIdentifiers.count == 49)
+        for identifier in HanlinAppleHealthTypes.writableQuantityIdentifiers.sorted(by: { $0.rawValue < $1.rawValue }) {
+            let type = HKQuantityType(identifier)
+            let unit = try #require(HanlinAppleHealthUnits.compatible(with: type).first)
+            var input = water(); input.typeIdentifier = identifier.rawValue; input.unitID = unit.id; input.metadata = nil
+            let actual = try #require(HanlinAppleHealthService.nativeWriteSample(input) as? HKQuantitySample)
+            #expect(actual.quantityType == type)
+            #expect(actual.quantity.doubleValue(for: try HanlinAppleHealthUnits.native(unit.id)) == 0)
+        }
+    }
+
+    @Test(arguments: [HKCategoryValueSleepAnalysis.inBed.rawValue, HKCategoryValueSleepAnalysis.asleepUnspecified.rawValue,
+        HKCategoryValueSleepAnalysis.awake.rawValue, HKCategoryValueSleepAnalysis.asleepCore.rawValue,
+        HKCategoryValueSleepAnalysis.asleepDeep.rawValue, HKCategoryValueSleepAnalysis.asleepREM.rawValue])
+    func sleepCategoriesUseActualNativeCodes(_ value: Int) throws {
+        let input = HanlinHealthWriteSample(typeIdentifier: HKCategoryTypeIdentifier.sleepAnalysis.rawValue,
+            startDate: Date(timeIntervalSince1970: 1_000), endDate: Date(timeIntervalSince1970: 4_600), categoryValue: value)
+        let actual = try #require(HanlinAppleHealthService.nativeWriteSample(input) as? HKCategorySample)
+        #expect(actual.value == value && actual.categoryType == HKCategoryType(.sleepAnalysis))
+    }
+
+    @Test func mindfulnessUsesNotApplicableAndInvalidTypesUnitsCodesFailEarly() throws {
+        var input = HanlinHealthWriteSample(typeIdentifier: HKCategoryTypeIdentifier.mindfulSession.rawValue,
+            startDate: Date(timeIntervalSince1970: 1_000), endDate: Date(timeIntervalSince1970: 1_060),
+            categoryValue: HKCategoryValue.notApplicable.rawValue)
+        let actual = try #require(HanlinAppleHealthService.nativeWriteSample(input) as? HKCategorySample)
+        #expect(actual.value == HKCategoryValue.notApplicable.rawValue)
+        input.categoryValue = 99
+        #expect(throws: (any Error).self) { try HanlinAppleHealthService.validateWriteSample(input) }
+        input = water(); input.unitID = .meter
+        #expect(throws: HanlinAppleHealthError.unsupportedUnit("meter")) { try HanlinAppleHealthService.validateWriteSample(input) }
+        input = water(); input.typeIdentifier = HKQuantityTypeIdentifier.stepCount.rawValue; input.unitID = .count
+        #expect(throws: HanlinAppleHealthError.invalidRequest("food_type_metadata_requires_nutrition_sample")) {
+            try HanlinAppleHealthService.validateWriteSample(input)
+        }
+        for identifier in [HKQuantityTypeIdentifier.appleExerciseTime.rawValue, HKCategoryTypeIdentifier.appleStandHour.rawValue,
+                           HKCharacteristicTypeIdentifier.dateOfBirth.rawValue, HKObjectType.workoutType().identifier] {
+            #expect(throws: (any Error).self) { _ = try HanlinAppleHealthTypes.writableDefinition(identifier) }
+        }
+    }
+
+    @Test func sharingGuardRequiresEveryCurrentNativeTypeObservation() throws {
+        let id = HKQuantityTypeIdentifier.dietaryWater.rawValue
+        #expect(throws: Never.self) { try HanlinAppleHealthService.requireSharingAuthorization([id: .sharingAuthorized]) }
+        for status in [HKAuthorizationStatus.notDetermined, .sharingDenied] {
+            #expect(throws: HanlinAppleHealthError.sharingAuthorizationRequired([id])) {
+                try HanlinAppleHealthService.requireSharingAuthorization([id: status, "other": .sharingAuthorized])
+            }
+        }
+    }
+
+    @Test func unresolvedOwnershipNeverBecomesAnUnscopedDeletion() {
+        let id = UUID()
+        #expect(throws: HanlinAppleHealthError.ownedSamplesNotResolved([id.uuidString])) {
+            try HanlinAppleHealthService.validateOwnedSamples([], requested: [id],
+                typeIdentifier: HKQuantityTypeIdentifier.dietaryWater.rawValue, source: HKSource.default())
+        }
+        // Positive/foreign-source ownership requires actual retrieved records;
+        // an unsaved sample with a fabricated source is deliberately not used.
+    }
+
+    @Test func currentAppSourceUsesOnlyTheActualApplicationIdentity() throws {
+        let bundle = Bundle.main
+        let identifier = bundle.bundleIdentifier?.trimmingCharacters(in: .whitespacesAndNewlines)
+        if ["app", "appex"].contains(bundle.bundleURL.pathExtension.lowercased()),
+           let identifier, !identifier.isEmpty {
+            let source = try HanlinAppleHealthService.currentAppSource()
+            #expect(source.bundleIdentifier == identifier)
+        } else {
+            #expect(throws: HanlinAppleHealthError.nativeValue("application_source_requires_application_bundle")) {
+                _ = try HanlinAppleHealthService.currentAppSource()
+            }
+        }
+    }
+
+    @Test func matchingRecordIDsDoNotBypassSourceResolution() throws {
+        let sample = try HanlinAppleHealthService.nativeWriteSample(water())
+        let expected = HanlinAppleHealthError.nativeValue("controlled_source_unavailable")
+        func unavailableSource() throws -> HKSource { throw expected }
+        #expect(throws: expected) {
+            try HanlinAppleHealthService.validateOwnedSamples([sample], requested: [sample.uuid],
+                typeIdentifier: sample.sampleType.identifier, source: try unavailableSource())
+        }
+        // This is an unsaved native value. The throwing source resolver must
+        // prevent reading its nonexistent sourceRevision; no source is forged.
+    }
+
+    @Test(arguments: [HanlinHealthOperation.writeSamples, .deleteOwnSamples])
+    func preCancelledMutationDoesNotEnterTheNativeStore(_ operation: HanlinHealthOperation) async {
+        let service = HanlinAppleHealthService()
+        var request = HanlinHealthRequest(operation: operation)
+        if operation == .writeSamples { request.samples = [water()] }
+        else { request.typeIdentifier = HKQuantityTypeIdentifier.dietaryWater.rawValue; request.sampleIDs = [UUID().uuidString] }
+        let input = request
+        let task = Task {
+            withUnsafeCurrentTask { $0?.cancel() }
+            return try await service.execute(input)
+        }
+        await #expect(throws: CancellationError.self) { _ = try await task.value }
+    }
+
+    @Test func preCancelledCompletionHandoffDoesNotInvokeItsSubmitClosure() async {
+        let fixture = HealthMutationCompletionFixture()
+        let task = Task {
+            withUnsafeCurrentTask { $0?.cancel() }
+            return try await HanlinAppleHealthService.awaitMutationCompletion(operation: .writeSamples, requestID: nil,
+                submittedSampleIDs: [UUID().uuidString], requestedDeletionIDs: [], typeIdentifiers: [HKQuantityTypeIdentifier.dietaryWater.rawValue]) { callback in
+                    Task { await fixture.register(callback) }
+                }
+        }
+        await #expect(throws: CancellationError.self) { _ = try await task.value }
+        #expect(await fixture.submissions == 0)
+    }
+
+    @Test func lateCancellationRetainsTheControlledCompletionAndNeverResubmits() async throws {
+        let fixture = HealthMutationCompletionFixture()
+        let id = UUID().uuidString
+        let task = Task {
+            try await HanlinAppleHealthService.awaitMutationCompletion(operation: .writeSamples, requestID: "correlation",
+                submittedSampleIDs: [id], requestedDeletionIDs: [], typeIdentifiers: [HKQuantityTypeIdentifier.dietaryWater.rawValue]) { callback in
+                    Task { await fixture.register(callback) }
+                }
+        }
+        await fixture.waitForSubmission()
+        task.cancel()
+        let completion = HanlinHealthNativeMutationCompletion(success: true, deletionCount: nil, error: nil)
+        await fixture.complete(completion)
+        let receipt = try await task.value
+        #expect(receipt.outcome == .committed && receipt.confirmedSavedSampleIDs == [id])
+        #expect(receipt.cancellationRequestedAfterSubmission && !receipt.automaticRetryAllowed)
+        #expect(receipt.requestID == "correlation" && receipt.nativeError == nil)
+        #expect(await fixture.submissions == 1)
+        #expect(receipt.completedAt.timestampSecondsSince1970 == completion.observedAt.timeIntervalSince1970)
+        #expect(receipt.submittedAt.timestampSecondsSince1970.isFinite)
+    }
+
+    @Test(arguments: ["atomicSaveFailure", "contradictorySave", "failedDeletion", "invalidDeletionCount", "zeroDeletion"])
+    func controlledNativeCallbackOutcomesStayDistinct(_ scenario: String) async throws {
+        let deletion = scenario.contains("Deletion")
+        let operation: HanlinHealthOperation = deletion ? .deleteOwnSamples : .writeSamples
+        let id = UUID().uuidString
+        let success = scenario != "atomicSaveFailure" && scenario != "failedDeletion"
+        let count = scenario == "invalidDeletionCount" ? String(Int.max) : deletion ? "0" : nil
+        let hasError = ["atomicSaveFailure", "contradictorySave", "failedDeletion"].contains(scenario)
+        let error: NSError? = hasError ? NSError(domain: "ControlledNativeCompletionFixture", code: 17,
+            userInfo: [NSLocalizedDescriptionKey: "Fixture callback error; no store call."]) : nil
+        let receipt = try await HanlinAppleHealthService.awaitMutationCompletion(operation: operation, requestID: nil,
+            submittedSampleIDs: deletion ? [] : [id], requestedDeletionIDs: deletion ? [id] : [],
+            typeIdentifiers: [HKQuantityTypeIdentifier.dietaryWater.rawValue]) { callback in
+                callback(.init(success: success, deletionCount: count, error: error))
+            }
+        let expected: HanlinHealthMutationOutcome = scenario == "atomicSaveFailure" ? .notCommitted
+            : scenario == "zeroDeletion" ? .committed : .unconfirmed
+        #expect(receipt.outcome == expected && receipt.nativeCompletionSucceeded == success)
+        #expect(receipt.confirmedSavedSampleIDs.isEmpty && !receipt.automaticRetryAllowed)
+        #expect(receipt.nativeReportedDeletionCount == count)
+        #expect(receipt.confirmedDeletedCount == (scenario == "zeroDeletion" ? "0" : nil))
+        #expect(receipt.nativeError?.domain == (hasError ? "ControlledNativeCompletionFixture" : nil))
+        #expect(receipt.nativeError?.code == (hasError ? 17 : nil))
+    }
+
+    @Test func correlationDoesNotPretendToBeAnIdempotencyKey() async throws {
+        let id = UUID().uuidString
+        func fixtureReceipt() async throws -> HanlinHealthMutationReceipt {
+            try await HanlinAppleHealthService.awaitMutationCompletion(operation: .writeSamples, requestID: "same-correlation",
+                submittedSampleIDs: [id], requestedDeletionIDs: [], typeIdentifiers: [HKQuantityTypeIdentifier.dietaryWater.rawValue]) {
+                    $0(.init(success: true, deletionCount: nil, error: nil))
+                }
+        }
+        let first = try await fixtureReceipt(); let second = try await fixtureReceipt()
+        #expect(first.requestID == second.requestID && first.attemptID != second.attemptID)
+        #expect(!first.automaticRetryAllowed && !second.automaticRetryAllowed)
     }
 }
 #endif

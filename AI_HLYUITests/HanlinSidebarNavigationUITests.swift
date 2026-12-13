@@ -78,8 +78,8 @@ final class HanlinSidebarNavigationUITests: XCTestCase {
         XCTAssertFalse(app.buttons["hanlin-history-delete-action"].firstMatch.isHittable)
     }
 
-    private func drag(fromX: CGFloat, toX: CGFloat, y: CGFloat) {
-        let viewport = app.descendants(matching: .any)["hanlin-sidebar-reveal"].firstMatch
+    private func drag(fromX: CGFloat, toX: CGFloat, y: CGFloat, in window: XCUIElement? = nil) {
+        let viewport = (window ?? app).descendants(matching: .any)["hanlin-sidebar-reveal"].firstMatch
         XCTAssertTrue(viewport.exists)
         viewport.coordinate(withNormalizedOffset: CGVector(dx: fromX, dy: y))
             .press(forDuration: 0.05, thenDragTo:
@@ -163,7 +163,13 @@ final class HanlinSidebarNavigationUITests: XCTestCase {
         editor.tap()
         XCTAssertTrue(app.keyboards.firstMatch.waitForExistence(timeout: 10))
         editor.typeText(fixtureDraft)
+        // UIKit may still be delivering this single burst after XCTest returns.
+        // Observe the full draft without retyping or repairing any missing input.
+        let delivered = XCTNSPredicateExpectation(
+            predicate: NSPredicate(format: "value == %@", fixtureDraft), object: editor)
+        let delivery = XCTWaiter.wait(for: [delivered], timeout: 15)
         XCTAssertEqual(editor.value as? String, fixtureDraft)
+        XCTAssertEqual(delivery, .completed)
 
         tap("hanlin-history-open")
         assertOpen()
@@ -226,6 +232,128 @@ final class HanlinSidebarNavigationUITests: XCTestCase {
         attachEditorDiagnostics("history-editor-positive-control", allowedFixtureValues: [editedDraft])
     }
 
+    /// On a narrow phone the visible strip can contain the launcher while
+    /// almost the entire editor lies offscreen. Exercise that exact control.
+    /// The wider phone still runs the separate physical editor interception test.
+    func testNarrowHistoryStripInterceptsLauncherAndKeepsDraft() throws {
+        launch()
+        let window = app.windows.firstMatch
+        let plus = app.buttons["hanlin-composer-general-menu"].firstMatch
+        let panel = app.descendants(matching: .any)["morphing-action-panel"].firstMatch
+        let keyboard = app.keyboards.firstMatch
+        let history = app.buttons["hanlin-history-open"].firstMatch
+        let draft = "Narrow sidebar draft"
+        editor.tap()
+        XCTAssertTrue(keyboard.waitForExistence(timeout: 10))
+        editor.typeText(draft)
+        XCTAssertEqual(editor.value as? String, draft)
+        waitUntilHittable(history)
+        // A duplicated keyboard inset previously placed the editor over the
+        // navigation bar, leaving a keyboard-sized blank area below the dock.
+        XCTAssertGreaterThan(editor.frame.minY, history.frame.maxY)
+        attach("narrow-keyboard-and-history")
+        // On iOS 27, XCUI reports the keys and the system prediction strip
+        // as separate siblings. Measure the visible keyboard's top edge.
+        let focusedLauncher = plus.frame
+        XCTAssertGreaterThanOrEqual(focusedLauncher.width, 44)
+        XCTAssertEqual(focusedLauncher.width, 52, accuracy: 1)
+        XCTAssertEqual(focusedLauncher.height, focusedLauncher.width, accuracy: 1)
+        let keys = keyboard.frame
+        var top = keys.minY
+        let predictions = app.otherElements["Typing Predictions"].firstMatch
+        if predictions.exists {
+            let strip = predictions.frame
+            XCTAssertGreaterThan(strip.height, 0)
+            XCTAssertEqual(strip.maxY, keys.minY, accuracy: 1)
+            XCTAssertTrue(strip.minX <= plus.frame.midX && strip.maxX >= plus.frame.midX)
+            top = strip.minY
+            print("Keyboard predictions \(strip), keys \(keys), launcher \(plus.frame)")
+        }
+        XCTAssertLessThanOrEqual(plus.frame.maxY, top + 1)
+        XCTAssertLessThan(top - plus.frame.maxY, plus.frame.height)
+        history.tap()
+        assertOpen()
+        XCTAssertTrue(keyboard.waitForNonExistence(timeout: 10))
+        // Opening history dismisses the keyboard. Measure this same draft's
+        // launcher in its settled keyboard-down layout before translating it.
+        // Its accessible bounds must stay on the circle after glass recomposes.
+        tap("hanlin-history-done")
+        assertClosed()
+        XCTAssertFalse(keyboard.exists)
+        XCTAssertEqual(editor.value as? String, draft)
+        waitUntilHittable(plus)
+        let closedWindow = window.frame
+        let closedLauncher = plus.frame
+        XCTAssertTrue(closedWindow.contains(closedLauncher))
+        XCTAssertEqual(closedLauncher.width, focusedLauncher.width, accuracy: 1)
+        XCTAssertEqual(closedLauncher.height, focusedLauncher.height, accuracy: 1)
+        attach("narrow-launcher-before-reveal")
+
+        history.tap()
+        assertOpen()
+        XCTAssertTrue(plus.exists)
+        XCTAssertFalse(plus.isEnabled)
+        let bounds = window.frame
+        XCTAssertEqual(bounds, closedWindow)
+        let drawer = library.frame
+        let displacement = drawer.maxX - bounds.minX
+        XCTAssertGreaterThan(displacement, 0)
+        let strip = CGRect(x: drawer.maxX, y: bounds.minY,
+                           width: bounds.maxX - drawer.maxX, height: bounds.height)
+        let projected = closedLauncher.offsetBy(dx: displacement, dy: 0)
+        let disabledLauncher = plus.frame
+        XCTAssertEqual(disabledLauncher.minX, projected.minX, accuracy: 1)
+        XCTAssertEqual(disabledLauncher.minY, projected.minY, accuracy: 1)
+        XCTAssertEqual(disabledLauncher.width, projected.width, accuracy: 1)
+        XCTAssertEqual(disabledLauncher.height, projected.height, accuracy: 1)
+        let visible = projected.intersection(strip).intersection(bounds)
+        let geometry = XCTAttachment(string:
+            "window=\(bounds) drawer=\(drawer) closedLauncher=\(closedLauncher)"
+            + " disabledAX=\(plus.frame) projected=\(projected) visible=\(visible)")
+        geometry.name = "narrow-launcher-measured-geometry"
+        geometry.lifetime = .keepAlways
+        add(geometry)
+        attach("narrow-exposed-launcher")
+        guard !visible.isNull, visible.width > 4, visible.height > 4 else {
+            XCTFail("The physical strip must expose a measurable part of the launcher.")
+            return
+        }
+        let point = CGPoint(x: visible.midX, y: visible.midY)
+        XCTAssertTrue(bounds.contains(point))
+        XCTAssertGreaterThan(point.x, drawer.maxX)
+        XCTAssertTrue(projected.contains(point))
+        let localPoint = CGPoint(x: point.x - displacement, y: point.y)
+        XCTAssertTrue(closedLauncher.contains(localPoint))
+        window.coordinate(withNormalizedOffset: .zero).withOffset(CGVector(
+            dx: point.x - bounds.minX, dy: point.y - bounds.minY
+        )).tap()
+        assertClosed()
+        waitUntilHittable(plus)
+        XCTAssertTrue(plus.frame.contains(localPoint))
+        XCTAssertFalse(panel.exists)
+        XCTAssertFalse(keyboard.exists)
+        XCTAssertFalse(app.buttons["hanlin-chat-stop"].firstMatch.exists)
+        XCTAssertTrue(app.buttons["hanlin-compact-view-all-button"].firstMatch.exists)
+        XCTAssertEqual(editor.value as? String, draft)
+
+        // Positive control at the identical physical position on the launcher,
+        // with only the measured drawer displacement removed.
+        window.coordinate(withNormalizedOffset: .zero).withOffset(CGVector(
+            dx: localPoint.x - bounds.minX, dy: localPoint.y - bounds.minY
+        )).tap()
+        XCTAssertTrue(panel.waitForExistence(timeout: 10))
+        attach("narrow-launcher-positive-control")
+        plus.tap()
+        XCTAssertTrue(panel.waitForNonExistence(timeout: 10))
+        editor.tap()
+        XCTAssertTrue(keyboard.waitForExistence(timeout: 10))
+        editor.typeText("7")
+        let edited = try XCTUnwrap(editor.value as? String)
+        XCTAssertEqual(edited.utf16.count, draft.utf16.count + 1)
+        XCTAssertEqual(edited.replacingOccurrences(of: "7", with: ""), draft)
+        attach("narrow-restored-editor")
+    }
+
     func testHistoryRevealKeepsDraftAndOriginalProfileRoute() throws {
         launch()
         editor.tap()
@@ -273,14 +401,31 @@ final class HanlinSidebarNavigationUITests: XCTestCase {
 
         // The same mounted recognizer is disabled while inactive, then enabled
         // again without changing the app window or creating another recognizer.
-        let previousFrame = app.windows.firstMatch.frame
+        assertClosed()
+        let window = app.windows.containing(.any, identifier: "hanlin-compact-chat-workspace").firstMatch
+        XCTAssertTrue(window.waitForExistence(timeout: 10))
+        let previousFrame = window.frame
         XCUIDevice.shared.press(.home)
         app.activate()
-        XCTAssertEqual(app.windows.firstMatch.frame.width, previousFrame.width, accuracy: 2)
-        drag(fromX: 0.20, toX: 0.95, y: 0.25)
+        // UIKit exposes the Home zoom's intermediate window geometry even
+        // after activate returns. Require the original interactive viewport.
+        let history = window.buttons["hanlin-history-open"].firstMatch
+        let foreground = app.wait(for: .runningForeground, timeout: 10)
+        let restored = XCTNSPredicateExpectation(predicate: NSPredicate { _, _ in
+            window.exists && abs(window.frame.width - previousFrame.width) <= 2 &&
+                history.exists && history.isHittable
+        }, object: nil)
+        let result = XCTWaiter.wait(for: [restored], timeout: 10)
+        guard foreground, result == .completed else {
+            attach("reactivation-window-unavailable")
+            XCTFail("Compact workspace did not recover its interactive window of width \(previousFrame.width)")
+            return
+        }
+        XCTAssertEqual(window.frame.width, previousFrame.width, accuracy: 2)
+        drag(fromX: 0.20, toX: 0.95, y: 0.25, in: window)
         assertOpen()
         attach("history-reopened-after-scene-reactivation")
-        drag(fromX: 0.96, toX: 0.08, y: 0.25)
+        drag(fromX: 0.96, toX: 0.08, y: 0.25, in: window)
         assertClosed()
     }
 

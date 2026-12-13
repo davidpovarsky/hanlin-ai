@@ -272,6 +272,14 @@ public struct HanlinPhotosOperationRequest: Codable, Sendable {
     public init(operation: HanlinPhotosOperation) { self.operation = operation }
 
     public static func decode(_ json: String, externalInputCount: Int = 0) throws -> Self {
+        try decode(json, externalInputCount: externalInputCount, inputBudget: .standard)
+    }
+
+    public static func decode(_ json: String, externalInputCount: Int = 0,
+                              inputBudget: HanlinAppleMediaInputBudget) throws -> Self {
+        guard externalInputCount >= 0 else { throw HanlinPhotosValidation.invalid("negative_external_input_count") }
+        try inputBudget.validateWireByteCount(json.utf8.count, externalInputs: externalInputCount > 0)
+        if externalInputCount > 0 { try inputBudget.validateInputCount(externalInputCount) }
         let data = Data(json.utf8)
         guard let object = try JSONSerialization.jsonObject(with: data) as? [String: Any],
               let operation = (object["operation"] as? String).flatMap(HanlinPhotosOperation.init(rawValue:)) else {
@@ -303,12 +311,22 @@ public struct HanlinPhotosOperationRequest: Codable, Sendable {
             for resource in resources { try HanlinPhotosValidation.object(resource, keys: ["type", "filename", "contentType"]) }
         }
         let result = try JSONDecoder().decode(Self.self, from: data)
-        try result.validate(externalInputCount: externalInputCount)
+        try result.validate(externalInputCount: externalInputCount, inputBudget: inputBudget)
         return result
     }
 
     public func validate(externalInputCount: Int = 0) throws {
-        let object = try JSONSerialization.jsonObject(with: JSONEncoder().encode(self)) as! [String: Any]
+        try validate(externalInputCount: externalInputCount, inputBudget: .standard)
+    }
+
+    public func validate(externalInputCount: Int = 0, inputBudget: HanlinAppleMediaInputBudget) throws {
+        let inlineBytes = try HanlinApplePhotosInputAdmission.validateSourceValues(self,
+            externalInputCount: externalInputCount, inputBudget: inputBudget)
+        let encoder = JSONEncoder()
+        encoder.outputFormatting = .withoutEscapingSlashes
+        let encoded = try encoder.encode(self)
+        try inputBudget.validateSerializedRequestByteCount(encoded.count, inlineEncodedByteCount: inlineBytes)
+        let object = try JSONSerialization.jsonObject(with: encoded) as! [String: Any]
         try HanlinPhotosValidation.object(object, keys: operation.requestKeys)
         guard externalInputCount >= 0 else { throw HanlinPhotosValidation.invalid("negative_external_input_count") }
         for id in [assetID, albumID].compactMap({ $0 }) { try HanlinPhotosValidation.identifier(id) }
@@ -354,9 +372,8 @@ public struct HanlinPhotosOperationRequest: Codable, Sendable {
                 }
                 if let type = resource.contentType, type.isEmpty { throw HanlinPhotosValidation.invalid("empty_content_type") }
             }
-            for value in inputsBase64 ?? [] {
-                guard Data(base64Encoded: value)?.isEmpty == false else { throw HanlinPhotosValidation.invalid("invalid_or_empty_resource_data") }
-            }
+            var admission = try HanlinAppleMediaInputAdmission(budget: inputBudget)
+            for value in inputsBase64 ?? [] { try admission.decodeInline(value) }
         } else if externalInputCount != 0 {
             throw HanlinPhotosValidation.invalid("external_inputs_not_applicable")
         }

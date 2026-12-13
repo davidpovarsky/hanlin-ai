@@ -54,7 +54,7 @@ public struct HanlinAgentTestCase: Codable, Hashable, Sendable, Identifiable {
 }
 
 public enum HanlinAgentTestEventKind: String, Codable, Hashable, Sendable {
-    case runStarted, stepStarted, text, structuredPart, source, file
+    case runStarted, modelAttempt, stepStarted, text, structuredPart, source, file
     case toolCall, toolResult, toolApproval, stepFinished, finished, cancelled
 }
 
@@ -194,6 +194,9 @@ public struct HanlinAgentTestObservation: Codable, Hashable, Sendable, Identifia
     public var startedAt: Date?
     public var elapsedSeconds: Double?
     public var usage: HanlinChatTokenUsage?
+    /// Original producer admission evidence, read only from this run's drained record.
+    /// Nil preserves historical reports and never means a fallback executed successfully.
+    public var modelAttempts: [HanlinModelAttemptEvent]? = nil
     public var finalText: String
     public var eventKinds: [HanlinAgentTestEventKind]
     public var requestedToolNames: [String]

@@ -26,6 +26,49 @@ KEYS = (
     "Title",
     "Schedule Alarm",
     "Enable Notifications",
+    'Ask Hanlin',
+    'Send a question and attachments through your Hanlin model or agent and return its response.',
+    'Question',
+    'Files',
+    'URLs',
+    'Model or Agent',
+    'Conversation ID',
+    "Leave empty to start a new conversation. Use a previous response's Conversation ID to continue.",
+    'Response Mode',
+    'Use Tools',
+    'Attached Capabilities',
+    'Attach available tools, skills, MiniApps, or MCP servers using the same selection as chat.',
+    'Use Search',
+    'Use Reasoning',
+    'Thinking Length',
+    'System Message',
+    'Allow',
+    'Decline',
+    'Ask More',
+    'Finish',
+    'Hanlin Model or Agent',
+    'Hanlin Capability',
+    'Hanlin Response Mode',
+    'Return Only',
+    'Show Response',
+    'Hanlin Response',
+    'Response',
+    'Status',
+    'Model ID',
+    'Model Record ID',
+    'Schema Version',
+    'Response JSON',
+    'Open Hanlin to finish configuring your models, then run this shortcut again.',
+    'Add a question, file, or URL.',
+    'Choose an existing conversation ID or start a new conversation.',
+    'The selected model is no longer available. Choose a model in Hanlin.',
+    'The selected model does not accept images.',
+    'The selected model does not support search.',
+    'The selected model does not support reasoning.',
+    'Enable tools to attach capabilities.',
+    'This tool needs your existing approval. Run Ask Hanlin with Show Response to review it.',
+    'The selected attachment is not a readable file.',
+    'Hanlin did not complete this response.',
 )
 
 # New standalone Shortcuts and shared receipt UI use the same canonical table.
@@ -91,6 +134,15 @@ KEYS += (
     "Alarm ID",
 )
 
+# Ask Hanlin forwards these optional values to the original request policy.
+KEYS += ('Use Knowledge', 'Temperature', 'Top P', 'Maximum Output Tokens', 'The selected model does not support knowledge retrieval.')
+
+# Ask tool mode binds the original request policy, including an explicit empty bound.
+KEYS += ('Tool Mode', 'Off', 'App Defaults', 'Selected Only')
+
+# Temporary Ask storage uses the original canonical host-localized table.
+KEYS += ('Conversation Storage', 'Saved Conversation', 'Temporary Conversation', 'Temporary conversations stay in memory while Hanlin is running. Reuse their ID with Temporary Conversation. Finish closes them.')
+
 def render():
     catalog = json.loads(SOURCE.read_text())
     selected = {}
@@ -107,18 +159,50 @@ def render():
         "version": catalog["version"],
     }, ensure_ascii=False, indent=2) + "\n"
 
+
+SHORTCUT_SOURCE = ROOT / "AI_HLY/Downstream/SystemIntegrations/ChavrusaSystemIntegrations.swift"
+HOST_SOURCE = ROOT / "AI_HLY/AI_HLY.swift"
+HOST_BEGIN = "// BEGIN GENERATED HANLIN APP SHORTCUTS"
+HOST_END = "// END GENERATED HANLIN APP SHORTCUTS"
+
+def render_shortcuts_host():
+    """Apple's extractor requires builder syntax in the actual application target."""
+    source = SHORTCUT_SOURCE.read_text()
+    declaration = "public struct ChavrusaChatShortcuts: AppShortcutsProvider {\n"
+    if source.count(declaration) != 1:
+        raise ValueError("Expected the one original SDK AppShortcuts provider")
+    start = source.index(declaration)
+    end = source.index("\n}\n", start) + len("\n}")
+    original = source[start:end]
+    # Project the original declaration without re-authoring intents, phrases or titles.
+    projected = original.replace(
+        "public struct ChavrusaChatShortcuts:", "struct HanlinAppShortcuts:", 1
+    ).replace("    public static var appShortcuts:", "    static var appShortcuts:", 1)
+    if projected == original or projected.count("AppShortcut(") == 0:
+        raise ValueError("Original SDK shortcut builder is missing")
+    host = HOST_SOURCE.read_text()
+    if host.count(HOST_BEGIN) != 1 or host.count(HOST_END) != 1:
+        raise ValueError("Expected the one generated application shortcut region")
+    prefix, region = host.split(HOST_BEGIN + "\n", 1)
+    _, suffix = region.split(HOST_END, 1)
+    return (prefix + HOST_BEGIN + "\n"
+            + "// Generated from ChavrusaChatShortcuts by Scripts/SDK/generate_app_intents_resources.py.\n"
+            + "// Edit the original SDK provider; --check verifies this host projection.\n"
+            + projected + "\n" + HOST_END + suffix)
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--check", action="store_true")
     args = parser.parse_args()
-    expected = render()
-    if args.check:
-        if not OUTPUT.exists() or OUTPUT.read_text() != expected:
-            raise SystemExit("AppIntents host projection is stale; run Scripts/SDK/generate_app_intents_resources.py")
-    else:
-        OUTPUT.parent.mkdir(parents=True, exist_ok=True)
-        OUTPUT.write_text(expected)
-    print(f"AppIntents host projection: {len(KEYS)} keys (18 original retained), en/he/zh-Hans; canonical translations retained")
+    outputs = {OUTPUT: render(), HOST_SOURCE: render_shortcuts_host()}
+    for path, expected in outputs.items():
+        if args.check:
+            if not path.exists() or path.read_text() != expected:
+                raise SystemExit(f"AppIntents host projection is stale: {path.relative_to(ROOT)}; run Scripts/SDK/generate_app_intents_resources.py")
+        else:
+            path.parent.mkdir(parents=True, exist_ok=True)
+            path.write_text(expected)
+    print(f"AppIntents host projection: {len(KEYS)} keys (18 original retained), en/he/zh-Hans; canonical translations and original shortcut builder retained")
 
 if __name__ == "__main__":
     main()

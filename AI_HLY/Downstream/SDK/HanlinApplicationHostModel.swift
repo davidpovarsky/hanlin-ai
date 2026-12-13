@@ -29,34 +29,7 @@ public extension HanlinApplicationContext {
         try requireCurrentHost()
         let admission = try HanlinApplicationHostModelAdmission(
             context: modelContainer.mainContext, id: id, requireCurrentHost: requireCurrentHost)
-        try admission.requireCurrent()
-        let model = admission.originalModel
-        let configuration = try admission.configuration()
-        let engine: HanlinAISDKAgentEngine
-        if admission.isLocal {
-            let backend = HanlinApplicationLocalTextBackend(modelURL: configuration.endpoint,
-                supportsReasoning: configuration.supportsReasoning, requireCurrent: { [admission] in
-                    try admission.requireCurrent()
-                })
-            engine = try HanlinLocalTextProvider.makeEngine(configuration: configuration, backend: backend,
-                requireCurrent: { [admission] in try admission.requireCurrent() })
-        } else if admission.isNative {
-            engine = try HanlinAppleOnDeviceProvider.makeEngine(configuration: configuration)
-        } else {
-            let requestAdmission: HanlinChatRequestAdmission = { [admission] _ in
-                try await admission.requireCurrent()
-            }
-            let fetch = await HanlinChatEngine().makeAISDKFetch(requestAdmission: requestAdmission)
-            try Task.checkCancellation()
-            try admission.requireCurrent()
-            engine = try HanlinAISDKAgentEngine(configuration: configuration, fetch: fetch)
-        }
-        try Task.checkCancellation()
-        try admission.requireCurrent()
-        return .init(model: model,
-            reference: .init(provider: HanlinAISDKProviderFactory.descriptor(for: configuration).kind.rawValue,
-                             modelID: configuration.baseModelID),
-            engine: engine, systemPrompt: try admission.personalityPrompt())
+        return try await admission.prepare()
     }
 }
 
@@ -109,6 +82,7 @@ final class HanlinApplicationHostModelAdmission {
     let originalModel: HanlinApplicationModel
     let isNative: Bool
     let isLocal: Bool
+    let isCoreAI: Bool
     private let localFile: HanlinLocalModelFileIdentity?
 
     init(context: ModelContext, id: UUID,
@@ -127,7 +101,8 @@ final class HanlinApplicationHostModelAdmission {
         capturedModel = .init(row)
         isNative = HanlinAppleModelCatalogAdapter.isNative(row)
         isLocal = row.company?.uppercased() == "LOCAL"
-        if isNative {
+        isCoreAI = HanlinCoreAIModelCatalogAdapter.isNative(row)
+        if isNative || isCoreAI {
             capturedProvider = nil; credential = nil; localFile = nil
         } else {
             let provider = try access.provider(row.company ?? "")
@@ -142,6 +117,41 @@ final class HanlinApplicationHostModelAdmission {
                 credential = value; localFile = nil
             }
         }
+    }
+
+    /// The public host API and its admission tests use this single preparation path.
+    /// Native factories retain their own asset validation and execution lifetime.
+    func prepare() async throws -> HanlinApplicationHostModel {
+        try requireCurrent()
+        let model = originalModel
+        let configuration = try configuration()
+        let engine: HanlinAISDKAgentEngine
+        if isLocal {
+            let backend = HanlinApplicationLocalTextBackend(modelURL: configuration.endpoint,
+                supportsReasoning: configuration.supportsReasoning, requireCurrent: { [self] in
+                    try self.requireCurrent()
+                })
+            engine = try HanlinLocalTextProvider.makeEngine(configuration: configuration, backend: backend,
+                requireCurrent: { [self] in try self.requireCurrent() })
+        } else if isNative {
+            engine = try HanlinAppleOnDeviceProvider.makeEngine(configuration: configuration)
+        } else if isCoreAI {
+            engine = try await HanlinCoreAIModelCatalogAdapter.makeEngine(configuration: configuration)
+        } else {
+            let requestAdmission: HanlinChatRequestAdmission = { [self] _ in
+                try await self.requireCurrent()
+            }
+            let fetch = await HanlinChatEngine().makeAISDKFetch(requestAdmission: requestAdmission)
+            try Task.checkCancellation()
+            try requireCurrent()
+            engine = try HanlinAISDKAgentEngine(configuration: configuration, fetch: fetch)
+        }
+        try Task.checkCancellation()
+        try requireCurrent()
+        return .init(model: model,
+            reference: .init(provider: model.provider,
+                             modelID: configuration.baseModelID),
+            engine: engine, systemPrompt: try personalityPrompt())
     }
 
     func requireCurrent() throws {
@@ -177,6 +187,11 @@ final class HanlinApplicationHostModelAdmission {
                     throw HanlinHostError.staleContext
                 }
             }
+        } else if isCoreAI {
+            // requireSelectable above checks the actual optional runtime and the
+            // original export boundary. A provider-shaped row cannot supply it.
+            guard HanlinCoreAIModelCatalogAdapter.isNative(row),
+                  HanlinCoreAIModelCatalogAdapter.runtimeAvailable else { throw HanlinHostError.staleContext }
         } else {
             guard isNative, HanlinAppleModelCatalogAdapter.isNative(row),
                   HanlinAppleModelCatalogAdapter.isAvailable else { throw HanlinHostError.staleContext }
@@ -216,6 +231,11 @@ final class HanlinApplicationHostModelAdmission {
         }
         if isNative {
             return try HanlinAppleModelCatalogAdapter.configuration(for: row,
+                temperature: HanlinDefaultChatPolicy.temperature, topP: HanlinDefaultChatPolicy.topP,
+                maxTokens: HanlinDefaultChatPolicy.maxTokens)
+        }
+        if isCoreAI {
+            return try HanlinCoreAIModelCatalogAdapter.configuration(for: row,
                 temperature: HanlinDefaultChatPolicy.temperature, topP: HanlinDefaultChatPolicy.topP,
                 maxTokens: HanlinDefaultChatPolicy.maxTokens)
         }

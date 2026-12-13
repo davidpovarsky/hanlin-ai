@@ -2,6 +2,9 @@ import CryptoKit
 import Foundation
 import HanlinLocalization
 import HanlinPlatformContracts
+#if !HANLIN_ASSISTANT_CAPABILITIES_SDK
+import SwiftData
+#endif
 
 /// Projects existing registries into one picker. Reading this catalog does not
 /// start a MiniApp, connect an MCP server, run a Skill, or change preferences.
@@ -32,9 +35,8 @@ enum HanlinComposerCapabilities {
             + String(decoding: projection, as: UTF8.self)
     }
 
-    static func catalog() -> [HanlinComposerCapabilityDescriptor] {
-        let native = NativeToolCatalog.shared
-        let entries = native.allEntries().filter(\.isVisibleInSettings)
+    static func toolCatalog() -> [HanlinComposerCapabilityDescriptor] {
+        let entries = NativeToolCatalog.shared.allEntries().filter(\.isVisibleInSettings)
         var result = entries.compactMap { entry -> HanlinComposerCapabilityDescriptor? in
             guard let provider = try? NativeToolCanonicalShadowAdapter.providerInstanceID(for: entry) else { return nil }
             return .init(reference: .init(kind: .tool, sourceID: provider.rawValue, capabilityID: entry.name),
@@ -43,17 +45,37 @@ enum HanlinComposerCapabilities {
         }
         for source in LegacyToolCanonicalAdapter.sources() {
             let name = source.toolName
+            let declared = source.descriptor.presentation.executionPresentation?.systemImage?
+                .trimmingCharacters(in: .whitespacesAndNewlines)
+            let fallback: String = switch LegacyToolCanonicalAdapter.category(for: name) {
+            case "memory": "brain"
+            case "calendar": "calendar"
+            case "map": "map"
+            case "weather": "cloud.sun.fill"
+            case "search": "magnifyingglass"
+            case "knowledge": "backpack"
+            case "canvas": "pencil.and.outline"
+            case "code": "terminal"
+            case "health": "heart"
+            default: "wrench.and.screwdriver"
+            }
             result.append(.init(reference: .init(kind: .tool,
                 sourceID: LegacyToolCanonicalAdapter.providerInstanceIDString, capabilityID: name),
                 title: source.descriptor.title.preferredValue(), summary: source.descriptor.summary.preferredValue(),
-                systemImage: LegacyToolCanonicalAdapter.category(for: name) == "map" ? "map" : "wrench.and.screwdriver",
+                systemImage: HanlinToolIdentityKey.displaySymbol(for: HanlinToolIdentityKey.tool(name),
+                    declared: declared.flatMap { $0.isEmpty || $0 == "wrench.and.screwdriver" ? nil : $0 } ?? fallback),
                 configuration: name == "search_nearby_locations" ? .init(panels: [
                     .init(id: "region", title: RuntimeL10n.string("Nearby search area"), fields: [
                         .init(key: "location", title: RuntimeL10n.string("Nearby search area"), kind: .location, required: true)
                     ])
                 ]) : nil))
         }
-        for group in native.settingsGroups() {
+        return result
+    }
+
+    static func catalog() -> [HanlinComposerCapabilityDescriptor] {
+        var result = toolCatalog()
+        for group in NativeToolCatalog.shared.settingsGroups() {
             result.append(.init(reference: .init(kind: .miniApp, sourceID: group.id, capabilityID: "assistantTools"),
                 title: group.title, summary: group.summary, systemImage: group.systemImage,
                 actions: group.toolEntries.map { .init(id: $0.name, title: $0.title, summary: $0.summary) },
@@ -87,9 +109,44 @@ enum HanlinComposerCapabilities {
         }
     }
 
+    /// The mounted composer reads the original live host rows. Agent and
+    /// workflow exports keep the same provider identity and request authority
+    /// used by AssistantToolBridge; catalog projection executes nothing.
+    static func catalog(agentModels: [AllModels]) -> [HanlinComposerCapabilityDescriptor] {
+        let profiles = agentModels.filter {
+            $0.identity == "agent" && !$0.isDeleted && $0.modelContext != nil
+        }.compactMap { try? $0.agentProfileSnapshot() }
+        return (catalog() + HanlinAgentAssistantToolExports.descriptors(profiles: profiles)).sorted {
+            let order = $0.title.localizedStandardCompare($1.title)
+            return order == .orderedSame ? $0.id < $1.id : order == .orderedAscending
+        }
+    }
+
+    /// Resolve admission from this application's live store, using the same
+    /// original projection as its mounted picker. No host-global authority is added.
+    static func catalog(in context: ModelContext) throws -> [HanlinComposerCapabilityDescriptor] {
+        catalog(agentModels: try context.fetch(FetchDescriptor<AllModels>()))
+    }
+
     #else
     static func catalog() -> [HanlinComposerCapabilityDescriptor] { assistantCatalog() }
     #endif
+
+    nonisolated static func skillSymbol(_ id: String) -> String {
+        switch id {
+        case "code": "apple.terminal"
+        case "memory": "archivebox"
+        case "calendar": "calendar"
+        case "maps_location": "map"
+        case "web_research": "magnifyingglass"
+        case "knowledge": "backpack"
+        case "canvas": "pencil.and.outline"
+        case "weather": "cloud.sun"
+        case "health": "heart"
+        case "mcp_servers": "server.rack"
+        default: "sparkles.rectangle.stack"
+        }
+    }
 
     /// Original Skills and MCP metadata; no runtime or tool is started here.
     static func assistantCatalog() -> [HanlinComposerCapabilityDescriptor] {
@@ -104,15 +161,16 @@ enum HanlinComposerCapabilities {
             if let document = skills.markdownDocument(for: skill.id) { bytes.append(document.originalSource) }
             let revision = SHA256.hash(data: bytes).map { String(format: "%02x", $0) }.joined()
             result.append(.init(reference: .init(kind: .skill, sourceID: "hanlin.skills",
-                capabilityID: skill.id.rawValue, revision: revision), title: skill.title.preferredValue(),
-                summary: skill.summary.preferredValue(), systemImage: "sparkles"))
+                capabilityID: skill.id.rawValue, revision: revision), title: skill.composerDisplayTitle,
+                summary: skill.summary.preferredValue(), systemImage: skillSymbol(skill.id.rawValue)))
         }
         let mcp = MCPRuntimeProvider.shared
         if mcp.configuration.isEnabled {
             for server in mcp.servers where server.isGloballyEnabled {
                 result.append(.init(reference: .init(kind: .mcp, sourceID: server.id.uuidString.lowercased(),
                     capabilityID: "*"), title: server.displayName, summary: server.packageName,
-                    systemImage: "server.rack"))
+                    systemImage: server.remoteConfiguration == nil ? "server.rack" : "network",
+                    presentationIcons: mcp.presentationIcons(for: server.id)))
             }
         }
         return result.sorted {
@@ -150,6 +208,9 @@ enum HanlinComposerCapabilities {
                       attachments: [HanlinCapabilityAttachment],
                       catalog: [HanlinComposerCapabilityDescriptor]? = nil) throws -> AssistantToolRequestScope {
         try validate(attachments, catalog: catalog)
+        if let restriction = original.capabilityRestriction {
+            try validate(restriction, catalog: catalog)
+        }
         var scope = original
         scope.capabilityAttachments = attachments
         for attachment in attachments where attachment.reference.kind == .mcp {
@@ -162,6 +223,39 @@ enum HanlinComposerCapabilities {
             scope.mcpServerIDs.insert(id)
         }
         return scope
+    }
+
+    /// Resolve a request's upper bound through the same capability identities,
+    /// Skill invocation policy and provider aliases used by explicit selections.
+    /// A missing selection never becomes the unrestricted catalog.
+    static func resolveRestriction(_ attachments: [HanlinCapabilityAttachment],
+                                   availableAliases: Set<String>,
+                                   resolveAliases: @MainActor (HanlinCapabilityAttachment) throws -> [String],
+                                   catalog: HanlinSkillCatalog = .shared,
+                                   store: SkillStore = .shared,
+                                   capabilityCatalog: [HanlinComposerCapabilityDescriptor]? = nil) async throws
+        -> (aliases: Set<String>, skills: Set<HanlinSkillID>) {
+        try validate(attachments, catalog: capabilityCatalog)
+        var aliases = Set<String>()
+        var skills = Set<HanlinSkillID>()
+        for attachment in attachments {
+            if attachment.reference.kind == .skill {
+                guard let skill = catalog.resolve(rawID: attachment.reference.capabilityID),
+                      try await catalog.permitsInvocation(skill.id, source: .user, store: store) else {
+                    throw HanlinComposerCapabilityError.unavailable(attachment.title)
+                }
+                try Task.checkCancellation()
+                skills.insert(skill.id)
+                aliases.formUnion(skill.preferredToolIDs.filter(availableAliases.contains))
+            } else {
+                let resolved = try resolveAliases(attachment).filter(availableAliases.contains)
+                guard !resolved.isEmpty else {
+                    throw HanlinComposerCapabilityError.unavailable(attachment.title)
+                }
+                aliases.formUnion(resolved)
+            }
+        }
+        return (aliases, skills)
     }
 
     #if !HANLIN_ASSISTANT_CAPABILITIES_SDK
@@ -194,4 +288,13 @@ enum HanlinComposerCapabilities {
         return LegacyToolCanonicalAdapter.sources().filter { names.contains($0.toolName) }
     }
     #endif
+}
+
+extension HanlinSkillDescriptor {
+    @MainActor var composerDisplayTitle: String {
+        let language = HanlinLocalization.bundle.preferredLocalizations.first ?? "en"
+        let supplied = title.preferredValue(forLocale: language)
+        guard HanlinSkillCatalog.shared.isSystemSkill(self) else { return supplied }
+        return ComposerTemplateCopy.text("skill." + id.rawValue, fallback: supplied, language: language)
+    }
 }

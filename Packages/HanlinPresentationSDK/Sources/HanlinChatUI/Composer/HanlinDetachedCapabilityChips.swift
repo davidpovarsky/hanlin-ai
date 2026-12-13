@@ -17,7 +17,7 @@ public enum HanlinDetachedCapability: String, CaseIterable, Identifiable, Sendab
         case .search: return String(localized: "Search", bundle: HanlinLocalization.bundle)
         case .thinking: return String(localized: "composer.capability.thinking", bundle: HanlinLocalization.bundle)
         case .tools: return String(localized: "Tools", bundle: HanlinLocalization.bundle)
-        case .skills: return "Skills"
+        case .skills: return String(localized: "Skills", bundle: HanlinLocalization.bundle)
         case .mcp: return "MCP"
         case .runtimes: return String(localized: "composer.capability.runtimes", bundle: HanlinLocalization.bundle)
         case .creative: return String(localized: "Creative", bundle: HanlinLocalization.bundle)
@@ -89,7 +89,15 @@ public struct HanlinDetachedCapabilityChips: View {
                             Image(systemName: capability.symbol)
                                 .font(HanlinTypography.fixed(size: 13, weight: .medium))
                             if !compact {
-                                Text(capability.title).font(HanlinTypography.caption2.weight(.medium)).lineLimit(1)
+                                // Keep the original compact icon and accessible label
+                                // when a full-size title cannot fit the capsule.
+                                ViewThatFits(in: .vertical) {
+                                    Text(capability.title)
+                                        .font(HanlinTypography.caption2.weight(.medium))
+                                        .lineLimit(1)
+                                        .fixedSize(horizontal: false, vertical: true)
+                                    Color.clear.frame(width: 0, height: 0)
+                                }
                             }
                         }
                         .foregroundStyle(blue)

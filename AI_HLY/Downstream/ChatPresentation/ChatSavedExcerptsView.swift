@@ -41,7 +41,7 @@ struct ChatSavedExcerptsView: View {
             }
             .overlay {
                 if filtered.isEmpty {
-                    ContentUnavailableView(query.isEmpty ? "No saved messages" : "No results", systemImage: "bookmark")
+                    ContentUnavailableView(hanlin: query.isEmpty ? "No saved messages" : "No results", systemImage: "bookmark")
                 }
             }
             .navigationTitle(Text("Saved messages", bundle: HanlinLocalization.bundle))
@@ -79,8 +79,11 @@ struct ChatSavedExcerptsView: View {
                             .font(HanlinTypography.caption).foregroundStyle(.secondary)
                     }
                     Button {
-                        openSource(chat, destination)
-                        dismiss()
+                        do {
+                            if try destination.openOriginalSource(
+                                excerpt: excerpt, record: chat, message: message, in: context, perform: openSource
+                            ) { dismiss() }
+                        } catch { self.error = error.localizedDescription }
                     } label: {
                         Label(hanlin: "Open in conversation", systemImage: "bubble.left.and.text.bubble.right")
                     }

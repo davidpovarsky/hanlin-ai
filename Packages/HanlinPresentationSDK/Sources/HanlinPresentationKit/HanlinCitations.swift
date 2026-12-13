@@ -15,8 +15,51 @@ public struct HanlinSourceReference: Hashable, Sendable, Identifiable {
         self.alternateURLs = alternateURLs
     }
 
+    /// Uses the existing source favicon service with only the URL's host.
+    /// Loading and network admission remain with the original caller.
+    public static func fallbackIconURL(for url: URL?) -> URL? {
+        guard let url, ["https", "http"].contains(url.scheme?.lowercased() ?? ""),
+              let host = url.host, !host.isEmpty, host.lowercased() != "search.local" else { return nil }
+        var icon = URLComponents()
+        icon.scheme = "https"; icon.host = "www.google.com"; icon.path = "/s2/favicons"
+        icon.queryItems = [.init(name: "domain", value: host), .init(name: "sz", value: "64")]
+        return icon.url
+    }
+
+    /// A display-only web address. The original destination remains unchanged,
+    /// including credentials, query values and fragments omitted from this label.
+    /// Query-only variants intentionally remain separate sources with the same label.
+    public var displayAddress: String? {
+        guard let url, ["https", "http"].contains(url.scheme?.lowercased() ?? ""),
+              let host = url.host(), !host.isEmpty else { return nil }
+        return URL.FormatStyle(
+            scheme: .always, user: .never, password: .never, host: .always,
+            port: .always, path: .always, query: .never, fragment: .never
+        ).format(url)
+    }
+
     fileprivate func admits(_ candidate: URL) -> Bool {
         url == candidate || alternateURLs.contains(candidate)
+    }
+}
+
+/// Display-only grouping. Canonical references, citation anchors and original
+/// destinations remain intact; a domain never replaces a source URL.
+public struct HanlinSourceDomainGroup: Hashable, Sendable, Identifiable {
+    public let id: String
+    public let sources: [HanlinSourceReference]
+
+    public static func make(from sources: [HanlinSourceReference]) -> [Self] {
+        var domains: [String] = []
+        var grouped: [String: [HanlinSourceReference]] = [:]
+        for source in sources {
+            guard let url = source.url,
+                  ["https", "http"].contains(url.scheme?.lowercased() ?? ""),
+                  let host = url.host?.lowercased(), !host.isEmpty else { continue }
+            if grouped[host] == nil { domains.append(host) }
+            grouped[host, default: []].append(source)
+        }
+        return domains.map { .init(id: $0, sources: grouped[$0] ?? []) }
     }
 }
 

@@ -1,0 +1,66 @@
+{
+  "at": "2026-12-06T09:22:49.051472+00:00",
+  "boundary": "Source compatibility for isolated six-case acceptance; does not substitute for actual native BFT/runtime or whole Share extension acceptance.",
+  "candidate": "14f750a104e20658b2750aa642705698b956b3e8",
+  "composerBaselineSHA256": "ccf8321e2cc20b31cfb668f8ac35737f6f7839ac847d9834acbc5add1a3de794",
+  "exactOriginalDependencyCount": 8,
+  "nativeInvocations": 0,
+  "necessarySourcePicks": [
+    "14f750a104e20658b2750aa642705698b956b3e8"
+  ],
+  "originalDependencies": [
+    {
+      "identical": true,
+      "path": "AI_HLY/Downstream/SDK/HanlinApplicationComponents.swift",
+      "shareSHA256": "1cc06db34d359a1dbe3923ad4ede2f50a31e96302b11fb3b33bc83b210ea4e4d",
+      "unitSHA256": "1cc06db34d359a1dbe3923ad4ede2f50a31e96302b11fb3b33bc83b210ea4e4d"
+    },
+    {
+      "identical": true,
+      "path": "AI_HLY/Downstream/SDK/HanlinApplicationContext.swift",
+      "shareSHA256": "6736435a819e426288579ded237bf11705c7dcb3b113de95d438509cffcf11a9",
+      "unitSHA256": "6736435a819e426288579ded237bf11705c7dcb3b113de95d438509cffcf11a9"
+    },
+    {
+      "identical": true,
+      "path": "AI_HLY/Downstream/SystemIntegrations/ChavrusaShareInbox.swift",
+      "shareSHA256": "d860b5c0cdbca3dee7b841a8d3b4cc75090bf26dcc5b1c29ec2f7cbdbf3e0db7",
+      "unitSHA256": "d860b5c0cdbca3dee7b841a8d3b4cc75090bf26dcc5b1c29ec2f7cbdbf3e0db7"
+    },
+    {
+      "identical": true,
+      "path": "Packages/HanlinPlatform/Sources/HanlinExtensionContracts/HanlinExtensionHostConfiguration.swift",
+      "shareSHA256": "447e9a0b9671b237ca2a20263c0e134c4ab7b3dbf82e9407171835c8adcba3a5",
+      "unitSHA256": "447e9a0b9671b237ca2a20263c0e134c4ab7b3dbf82e9407171835c8adcba3a5"
+    },
+    {
+      "identical": true,
+      "path": "Packages/HanlinPlatform/Sources/HanlinScriptStore/HanlinShareInboxStore.swift",
+      "shareSHA256": "15e8e558d319a9880b2b03719d812656f93d58b000f650014f96c64eea30d092",
+      "unitSHA256": "15e8e558d319a9880b2b03719d812656f93d58b000f650014f96c64eea30d092"
+    },
+    {
+      "identical": true,
+      "path": "Packages/HanlinPresentationSDK/Sources/HanlinChatUI/Composer/HanlinComposerDraft.swift",
+      "shareSHA256": "976a6dbebdc5e681e29ea0b44a1e79e51e36ea81dfcc49b88c7366097f981682",
+      "unitSHA256": "976a6dbebdc5e681e29ea0b44a1e79e51e36ea81dfcc49b88c7366097f981682"
+    },
+    {
+      "identical": true,
+      "path": "AI_HLY/Downstream/ChatInput/OrganizerDock/HanlinComposerSessionBridge.swift",
+      "shareSHA256": "ac1640847fef57e235058012d8aec8b19c381cecc91159d615dedac9e47da36b",
+      "unitSHA256": "ac1640847fef57e235058012d8aec8b19c381cecc91159d615dedac9e47da36b"
+    },
+    {
+      "identical": true,
+      "path": "AI_HLY/Downstream/SDK/HanlinApplicationConfiguration.swift",
+      "shareSHA256": "f31d3b1835d24c63e77ef28525deac9d901d0ad9f18f4a75f4252a44fb9219f9",
+      "unitSHA256": "f31d3b1835d24c63e77ef28525deac9d901d0ad9f18f4a75f4252a44fb9219f9"
+    }
+  ],
+  "qualificationExpandedToOriginalBridgeAndRegistry": true,
+  "reason": "New presentation forwards through original prepareSharedDraft and original direct AppGroup store/batch contracts; it does not invoke the separate NSItemProvider loader/UI foundation. Exact source bodies of original context/bridge/store/contracts match unit84.",
+  "shareLoaderFoundationRequiredForTheseSixCases": false,
+  "status": "SOURCE_DEPENDENCY_COMPATIBLE_NO_FOUNDATION_PREREQUISITE",
+  "unitBaseline": "84b8d5702c1f18b498ffbe981e65c2680ee52903"
+}

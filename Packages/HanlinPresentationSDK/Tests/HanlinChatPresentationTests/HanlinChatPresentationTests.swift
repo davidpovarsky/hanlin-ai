@@ -2,6 +2,60 @@ import XCTest
 @testable import HanlinChatPresentation
 
 final class HanlinChatPresentationTests: XCTestCase {
+    func testClosedAndInactivePanelsDoNotMountContent() {
+        for mode in HanlinChatPresentationMode.allCases {
+            var state = HanlinChatPresentationState()
+            XCTAssertFalse(state.shouldMountContent(for: .sheet))
+            XCTAssertFalse(state.shouldMountContent(for: .inspector))
+            state.open(mode)
+            for candidate in HanlinChatPresentationMode.allCases {
+                XCTAssertEqual(state.shouldMountContent(for: candidate), candidate == mode)
+            }
+        }
+    }
+
+    func testOutgoingPanelRemainsMountedUntilNativeDismissal() {
+        for mode in HanlinChatPresentationMode.allCases {
+            let other: HanlinChatPresentationMode = mode == .sheet ? .inspector : .sheet
+            var state = HanlinChatPresentationState()
+            state.open(mode)
+            state.request(other)
+            XCTAssertTrue(state.shouldMountContent(for: mode))
+            XCTAssertFalse(state.shouldMountContent(for: other))
+            state.finishDismissal(other)
+            XCTAssertTrue(state.shouldMountContent(for: mode))
+            XCTAssertFalse(state.shouldMountContent(for: other))
+            state.finishDismissal(mode)
+            XCTAssertFalse(state.shouldMountContent(for: mode))
+            XCTAssertTrue(state.shouldMountContent(for: other))
+            state.systemDismissed(other)
+            XCTAssertTrue(state.shouldMountContent(for: other))
+            state.finishDismissal(other)
+            XCTAssertFalse(state.shouldMountContent(for: .sheet))
+            XCTAssertFalse(state.shouldMountContent(for: .inspector))
+        }
+    }
+
+    func testCancelledAndCompactHandoffsMountOnlyTheOutgoingPanel() {
+        var state = HanlinChatPresentationState()
+        state.open(.sheet)
+        state.request(.inspector)
+        state.close()
+        XCTAssertTrue(state.shouldMountContent(for: .sheet))
+        XCTAssertFalse(state.shouldMountContent(for: .inspector))
+        state.finishDismissal(.sheet)
+        XCTAssertFalse(state.shouldMountContent(for: .sheet))
+        XCTAssertFalse(state.shouldMountContent(for: .inspector))
+
+        state.open(.inspector)
+        state.updateInspectorAvailability(false)
+        XCTAssertTrue(state.shouldMountContent(for: .inspector))
+        XCTAssertFalse(state.shouldMountContent(for: .sheet))
+        state.finishDismissal(.inspector)
+        XCTAssertFalse(state.shouldMountContent(for: .inspector))
+        XCTAssertTrue(state.shouldMountContent(for: .sheet))
+    }
+
     func testSingleModePolicies() {
         var sheet = HanlinChatPresentationState(policy: .init(modes: [.sheet], initialMode: .inspector))
         sheet.open()

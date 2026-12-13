@@ -2,6 +2,7 @@
 from __future__ import annotations
 
 import copy
+import errno
 import json
 import os
 from pathlib import Path
@@ -133,6 +134,220 @@ class PreparedIdentityTests(unittest.TestCase):
                             run_app.snapshot(self.root)["prepared_sha256"]["docs/agent-sdk/unified-package-manifest.json"])
 
 
+class DarwinGroupObservationTests(unittest.TestCase):
+    """Synthetic public-ABI returns; no test here reads or signals a real PGID."""
+    own_pid = 101
+    own_group = 77
+    target_group = 345
+
+    def run_probe(self, replies, *, observer=False, table=None, platform="darwin",
+                  load_error=None, library_missing=False, group=None, initial_time=0,
+                  final_own_group=None):
+        replies = list(replies)
+        calls = []
+        clock = [initial_time]
+
+        def native(selector, pgid, buffer, capacity):
+            self.assertEqual(selector, 2)
+            self.assertEqual(capacity, 16384)
+            self.assertIsNotNone(buffer, "A NULL sizing/all-process query is not permitted")
+            self.assertEqual(execution.ctypes.get_errno(), 0, "Reset stale errno before every ABI call")
+            self.assertTrue(replies, "The bounded native sequence made an extra call")
+            expected_group, reply = replies.pop(0)
+            self.assertEqual(pgid, expected_group)
+            calls.append((selector, pgid, capacity))
+            values = reply.get("pids", [])
+            for index, pid in enumerate(values):
+                buffer[index] = pid
+            execution.ctypes.set_errno(reply.get("errno", 0))
+            clock[0] += reply.get("elapsed", 0)
+            return reply.get("bytes", len(values) * 4)
+
+        function = mock.Mock(side_effect=native)
+        library = object() if library_missing else SimpleNamespace(proc_listpids=function)
+        selected_group = self.target_group if group is None else group
+        groups = [self.own_group, final_own_group] if final_own_group is not None else None
+        with mock.patch.object(execution.sys, "platform", platform), \
+             mock.patch.object(execution.os, "getpid", return_value=self.own_pid), \
+             mock.patch.object(execution.os, "getpgrp", return_value=self.own_group,
+                               side_effect=groups), \
+             mock.patch.object(execution.time, "monotonic", side_effect=lambda: clock[0]), \
+             mock.patch.object(execution.ctypes, "CDLL", return_value=library,
+                               side_effect=load_error) as loader, \
+             mock.patch.object(execution.os, "killpg", side_effect=PermissionError("synthetic EPERM")) as zero, \
+             mock.patch.object(execution.subprocess, "run",
+                               side_effect=None if table is not None else AssertionError("Unexpected ps query"),
+                               return_value=subprocess.CompletedProcess(["synthetic-ps"], 0, table, "")) as ps:
+            execution.ctypes.set_errno(123)
+            if observer:
+                result = execution.observe_owned_group(selected_group, fallback_timeout=2)
+            else:
+                result = execution._observe_darwin_group(selected_group, until=2)
+            execution.ctypes.set_errno(0)
+        return result, calls, function, loader, zero, ps
+
+    def control(self):
+        return (self.own_group, {"pids": [self.own_pid]})
+
+    def empty(self):
+        return (self.target_group, {"pids": []})
+
+    def test_positive_exact_group_preserves_live_members_without_ps_or_signals(self):
+        row, calls, function, loader, zero, ps = self.run_probe([
+            self.control(), (self.target_group, {"pids": [222, 333]})])
+        self.assertEqual(row["state"], "PRESENT")
+        self.assertEqual(row["matchingPIDs"], [222, 333])
+        self.assertEqual([item[1] for item in calls], [self.own_group, self.target_group])
+        loader.assert_called_once_with("/usr/lib/libproc.dylib", use_errno=True)
+        self.assertEqual(function.argtypes,
+                         [execution.ctypes.c_uint32, execution.ctypes.c_uint32,
+                          execution.ctypes.c_void_p, execution.ctypes.c_int])
+        self.assertIs(function.restype, execution.ctypes.c_int)
+        zero.assert_not_called()
+        ps.assert_not_called()
+
+    def test_empty_requires_two_clean_target_reads_and_both_positive_controls(self):
+        row, calls, _, _, zero, ps = self.run_probe([
+            self.control(), self.empty(), self.empty(), self.control()])
+        self.assertEqual(row["state"], "EMPTY")
+        self.assertEqual(row["completeEmptyReads"], 2)
+        self.assertEqual(row["matchingPIDs"], [])
+        self.assertEqual([item[1] for item in calls],
+                         [self.own_group, self.target_group, self.target_group, self.own_group])
+        self.assertTrue(all(item["errno"] == 0 for item in row["reads"]))
+        zero.assert_not_called()
+        ps.assert_not_called()
+
+    def test_member_appearing_on_second_read_prevents_empty(self):
+        row, calls, *_ = self.run_probe([
+            self.control(), self.empty(), (self.target_group, {"pids": [222]})])
+        self.assertEqual(row["state"], "PRESENT")
+        self.assertEqual(row["matchingPIDs"], [222])
+        self.assertEqual(len(calls), 3)
+        self.assertNotIn("completeEmptyReads", row)
+
+    def test_zero_or_positive_with_errno_never_proves_empty(self):
+        for error in (errno.EPERM, errno.EACCES, errno.EINVAL, errno.EIO, errno.ENOMEM):
+            for pids in ([], [222]):
+                with self.subTest(error=error, pids=pids):
+                    row, *_ = self.run_probe([
+                        self.control(), (self.target_group, {"pids": pids, "errno": error})])
+                    self.assertEqual(row["state"], "UNRESOLVED")
+                    self.assertEqual(row["reads"][-1]["errno"], error)
+                    self.assertNotIn("completeEmptyReads", row)
+
+    def test_overflow_negative_and_misaligned_byte_counts_remain_unknown(self):
+        for count in (-1, 1, 3, 16384, 16388):
+            with self.subTest(count=count):
+                row, *_ = self.run_probe([
+                    self.control(), (self.target_group, {"bytes": count})])
+                self.assertEqual(row["state"], "UNRESOLVED")
+                self.assertIn("byte count", row["error"])
+
+    def test_invalid_or_duplicate_native_pids_remain_unknown(self):
+        for pids in ([0], [-1], [222, 222]):
+            with self.subTest(pids=pids):
+                row, *_ = self.run_probe([self.control(), (self.target_group, {"pids": pids})])
+                self.assertEqual(row["state"], "UNRESOLVED")
+                self.assertIn("PID entries", row["error"])
+
+    def test_missing_positive_control_never_queries_target_or_proves_empty(self):
+        for pids in ([], [102]):
+            with self.subTest(pids=pids):
+                row, calls, *_ = self.run_probe([(self.own_group, {"pids": pids})])
+                self.assertEqual(row["state"], "UNRESOLVED")
+                self.assertEqual(len(calls), 1)
+
+    def test_lost_or_changed_final_control_rejects_two_empty_target_reads(self):
+        for control in ({"pids": []}, {"pids": [self.own_pid], "errno": errno.EPERM}):
+            with self.subTest(control=control):
+                row, *_ = self.run_probe([
+                    self.control(), self.empty(), self.empty(), (self.own_group, control)])
+                self.assertEqual(row["state"], "UNRESOLVED")
+        row, *_ = self.run_probe([
+            self.control(), self.empty(), self.empty(), self.control()], final_own_group=78)
+        self.assertEqual(row["state"], "UNRESOLVED")
+
+    def test_unsupported_or_unavailable_native_api_cannot_prove_empty(self):
+        for kwargs in ({"platform": "linux"}, {"load_error": OSError("no libproc")},
+                       {"library_missing": True}):
+            with self.subTest(kwargs=kwargs):
+                row, calls, *_ = self.run_probe([], **kwargs)
+                self.assertEqual(row["state"], "UNRESOLVED")
+                self.assertEqual(calls, [])
+
+    def test_invalid_group_cannot_wrap_into_another_native_group(self):
+        for group in (0, -1, True, 0x80000000, 1.5, "345"):
+            with self.subTest(group=group):
+                row, calls, _, loader, *_ = self.run_probe([], group=group)
+                self.assertEqual(row["state"], "UNRESOLVED")
+                self.assertEqual(calls, [])
+                loader.assert_not_called()
+
+    def test_expired_or_late_native_observation_is_not_accepted(self):
+        row, calls, *_ = self.run_probe([], initial_time=2)
+        self.assertEqual(row["state"], "UNRESOLVED")
+        self.assertEqual(calls, [])
+        row, calls, *_ = self.run_probe([
+            (self.own_group, {"pids": [self.own_pid], "elapsed": 3})])
+        self.assertEqual(row["state"], "UNRESOLVED")
+        self.assertEqual(len(calls), 1)
+        self.assertIn("deadline", row["error"])
+
+    def test_eperm_native_empty_keeps_original_error_and_avoids_full_ps(self):
+        row, _, _, _, zero, ps = self.run_probe([
+            self.control(), self.empty(), self.empty(), self.control()], observer=True)
+        self.assertEqual(row["state"], "EMPTY")
+        self.assertEqual(row["method"], "libproc-after-EPERM")
+        self.assertIn("synthetic EPERM", row["zeroSignalError"])
+        self.assertEqual(row["nativeProcessGroup"]["completeEmptyReads"], 2)
+        zero.assert_called_once_with(self.target_group, 0)
+        ps.assert_not_called()
+
+    def test_unavailable_native_api_retains_original_complete_ps_fallback(self):
+        row, _, _, _, zero, ps = self.run_probe(
+            [], observer=True, load_error=OSError("no libproc"), table=SIGNED_UID_PROCESS_TABLE)
+        self.assertEqual(row["state"], "EMPTY")
+        self.assertEqual(row["method"], "complete-ps-after-EPERM")
+        self.assertEqual(row["observedProcessCount"], 5)
+        self.assertEqual(row["nativeProcessGroup"]["state"], "UNRESOLVED")
+        self.assertGreater(ps.call_args.kwargs["timeout"], 0)
+        self.assertLessEqual(ps.call_args.kwargs["timeout"], 2)
+        zero.assert_called_once_with(self.target_group, 0)
+
+    def test_failed_native_and_incomplete_ps_preserve_unresolved_state(self):
+        row, *_ = self.run_probe(
+            [self.control(), (self.target_group, {"errno": errno.EPERM})],
+            observer=True, table="incomplete process observation\n")
+        self.assertEqual(row["state"], "UNRESOLVED")
+        self.assertIn("parseError", row["completeProcessTable"])
+        self.assertEqual(row["nativeProcessGroup"]["reads"][-1]["errno"], errno.EPERM)
+
+    def test_native_read_does_not_grant_an_additional_ps_timeout_window(self):
+        row, _, _, _, _, ps = self.run_probe([
+            (self.own_group, {"pids": [self.own_pid], "elapsed": 3})], observer=True)
+        self.assertEqual(row["state"], "UNRESOLVED")
+        self.assertIn("budget exhausted", row["fallbackError"])
+        ps.assert_not_called()
+        row, _, _, _, _, ps = self.run_probe([
+            (self.own_group, {"errno": errno.EPERM, "elapsed": 0.75})],
+            observer=True, table=SIGNED_UID_PROCESS_TABLE)
+        self.assertEqual(row["state"], "EMPTY")
+        self.assertEqual(ps.call_args.kwargs["timeout"], 1.25)
+
+    def test_non_eperm_zero_signal_results_do_not_invoke_native_or_ps(self):
+        for outcome, expected in ((None, "PRESENT"), (ProcessLookupError(), "EMPTY"),
+                                  (OSError(errno.EIO, "synthetic"), "UNRESOLVED")):
+            with self.subTest(expected=expected), \
+                 mock.patch.object(execution.os, "killpg", side_effect=outcome) as zero, \
+                 mock.patch.object(execution, "_observe_darwin_group") as native, \
+                 mock.patch.object(execution.subprocess, "run") as ps:
+                self.assertEqual(execution.observe_owned_group(self.target_group)["state"], expected)
+                zero.assert_called_once_with(self.target_group, 0)
+                native.assert_not_called()
+                ps.assert_not_called()
+
+
 class OwnedExecutionTests(unittest.TestCase):
     def test_captured_timeout_retains_partial_output_and_never_reports_success(self):
         with mock.patch.object(execution, "deadline", return_value=1):
@@ -143,9 +358,22 @@ class OwnedExecutionTests(unittest.TestCase):
         self.assertTrue(record["timed_out"])
         self.assertNotEqual(record["process_exit_code"], 0)
 
-    def test_original_deadlines_remain_unchanged(self):
+
+    def test_captured_explicit_deadline_can_only_tighten_the_original_bound(self):
+        for value in [0, -1, float("inf"), float("-inf"), float("nan"), 121, "30", True]:
+            with self.subTest(value=value), mock.patch.object(execution.subprocess, "Popen") as popen:
+                with self.assertRaises(ValueError):
+                    execution.captured(["synthetic-control"], timeout_seconds=value)
+                popen.assert_not_called()
+        model = OwnedGroupModel()
+        with model.installed():
+            _, receipt = execution.captured(["synthetic-control"], timeout_seconds=30)
+        self.assertEqual(receipt["deadline_seconds"], 30)
+        self.assertEqual(model.process.communicate.call_args_list[0].kwargs["timeout"], 30)
+
+    def test_complete_cohort_budget_preserves_build_and_utility_limits(self):
         self.assertEqual(execution.deadline(["xcodebuild", "build-for-testing"]), 1800)
-        self.assertEqual(execution.deadline(["xcodebuild", "test-without-building"]), 900)
+        self.assertEqual(execution.deadline(["xcodebuild", "test-without-building"]), 1200)
         self.assertEqual(execution.deadline(["xcrun", "simctl", "boot"]), 120)
 
     def test_refuses_foreign_process_group(self):
@@ -271,6 +499,178 @@ class OwnedExecutionTests(unittest.TestCase):
                     record = json.loads(path.read_text())
                     self.assertEqual(record["termination"], failure)
                     self.assertIn("finished_utc", record)
+
+
+
+class FreshSimulatorReadinessTests(unittest.TestCase):
+    device = "11111111-1111-4111-8111-111111111111"
+    bundle = "com.itorah.chavrusachat"
+    enoent = "An error was encountered processing the command (domain=NSPOSIXErrorDomain, code=2):\nNo such file or directory\n"
+    catalog = {"com.apple.Preferences": {"CFBundleIdentifier": "com.apple.Preferences"}}
+    openstep = '{ "com.apple.Preferences" = { CFBundleIdentifier = "com.apple.Preferences"; }; }'
+
+    def setUp(self):
+        self.temp = tempfile.TemporaryDirectory()
+        self.addCleanup(self.temp.cleanup)
+        self.folder = Path(self.temp.name)
+
+    @staticmethod
+    def reply(code=0, stdout="", stderr="", *, timeout=False, closed=True, forced=False):
+        process_code = -signal.SIGKILL if timeout else code
+        receipt = {"owned_process_group": 9876, "process_exit_code": process_code,
+                   "timed_out": timeout, "started_utc": "2026-12-05T20:00:00+00:00",
+                   "finished_utc": "2026-12-05T20:00:01+00:00",
+                   "termination": {"owned_process_group": 9876, "exit_code": process_code,
+                                   "forced_kill": forced or timeout,
+                                   "owned_process_group_empty": closed,
+                                   "owned_group_status": "CONFIRMED_EMPTY" if closed else "UNRESOLVED"}}
+        return subprocess.CompletedProcess([], code, stdout, stderr), receipt
+
+    def invoke(self, replies):
+        calls = []
+        def capture(args, *, timeout_seconds=None):
+            calls.append((list(args), timeout_seconds))
+            if len(calls) > len(replies):
+                self.fail("A readiness command or retry exceeded the finite sequence")
+            reply = replies[len(calls) - 1]
+            if isinstance(reply, BaseException):
+                raise reply
+            result, receipt = copy.deepcopy(reply)
+            result.args = list(args)
+            receipt.update(argv=list(args), deadline_seconds=timeout_seconds)
+            return result, receipt
+        with mock.patch.object(run_app, "captured", side_effect=capture):
+            try:
+                run_app.require_fresh_app_container(self.device, self.bundle, self.folder)
+            except BaseException as error:
+                return calls, error
+        return calls, None
+
+    def readiness(self, catalog=None):
+        if catalog is None:
+            catalog = self.catalog
+        return [self.reply(124, "partial first probe", "service not ready", timeout=True),
+                self.reply(), self.reply(stdout=self.openstep),
+                self.reply(stdout=json.dumps(catalog))]
+
+    def test_first_qualified_enoent_advances_without_retry_and_keeps_receipt(self):
+        calls, error = self.invoke([self.reply(2, stderr=self.enoent)])
+        self.assertIsNone(error)
+        self.assertEqual(len(calls), 1)
+        self.assertEqual(calls[0][1], 30)
+        self.assertEqual(calls[0][0], ["xcrun", "simctl", "get_app_container", self.device, self.bundle, "data"])
+        proof = json.loads((self.folder / "freshness-verification.json").read_text())
+        self.assertEqual(proof["qualified_probe_attempt"], 1)
+        self.assertFalse(proof["first_probe_was_timeout"])
+
+    def test_terminal_errors_existing_data_wrong_errno_and_bad_lifecycle_never_retry(self):
+        bad = [self.reply(stdout="/existing/app/data"), self.reply(1, stderr="transport failed"),
+               self.reply(2, stderr="(domain=OtherErrorDomain, code=2)"),
+               self.reply(2, stderr="(domain=NSPOSIXErrorDomain, code=20)"),
+               self.reply(2, stdout="/unexpected/path", stderr=self.enoent),
+               self.reply(2, stderr=self.enoent, closed=False),
+               self.reply(2, stderr=self.enoent, forced=True),
+               self.reply(124, timeout=True, closed=False)]
+        for index, reply in enumerate(bad):
+            with self.subTest(index=index), tempfile.TemporaryDirectory() as folder:
+                self.folder = Path(folder)
+                calls, error = self.invoke([reply])
+                self.assertIsInstance(error, gate.GateError)
+                self.assertEqual(len(calls), 1)
+                self.assertFalse((self.folder / "freshness-verification.json").exists())
+                self.assertTrue((self.folder / "freshness-probe-01.process.json").exists())
+
+    def test_timeout_recovery_has_one_ordered_readiness_sequence_and_one_second_probe(self):
+        replies = self.readiness() + [self.reply(2, stderr=self.enoent)]
+        calls, error = self.invoke(replies)
+        self.assertIsNone(error)
+        self.assertEqual([c[1] for c in calls], [30, 120, 30, 30, 30])
+        self.assertEqual(calls[1][0], ["xcrun", "simctl", "bootstatus", self.device, "-b"])
+        self.assertEqual(calls[2][0], ["xcrun", "simctl", "listapps", self.device])
+        self.assertEqual(calls[3][0], ["/usr/bin/plutil", "-convert", "json", "-o", "-",
+                                     str(self.folder / "freshness-readiness-apps.stdout")])
+        self.assertEqual(calls[0], calls[4])
+        first = json.loads((self.folder / "freshness-probe-01.process.json").read_text())
+        self.assertTrue(first["timed_out"])
+        self.assertTrue(first["termination"]["forced_kill"])
+        self.assertEqual((self.folder / "freshness-probe-01.stdout").read_text(), "partial first probe")
+        self.assertEqual((self.folder / "freshness-readiness-apps.stdout").read_text(), self.openstep)
+        proof = json.loads((self.folder / "freshness-verification.json").read_text())
+        self.assertEqual(proof["qualified_probe_attempt"], 2)
+        self.assertFalse(proof["first_timeout_is_absence_evidence"])
+
+    def test_readiness_errors_and_invalid_or_preexisting_catalog_block_second_probe(self):
+        scenarios = [
+            self.readiness()[:1] + [self.reply(1, stderr="boot failed")],
+            self.readiness()[:1] + [self.reply(124, timeout=True)],
+            self.readiness()[:2] + [self.reply(1, stderr="listapps failed")],
+            self.readiness()[:2] + [self.reply(124, timeout=True)],
+            self.readiness()[:3] + [self.reply(1, stderr="invalid OpenStep plist")],
+            self.readiness()[:3] + [self.reply(stdout="invalid JSON")],
+        ]
+        for value in [[], {}, {"error": "not a catalog"},
+                      {"different.key": {"CFBundleIdentifier": "com.apple.Preferences"}},
+                      {self.bundle: {"CFBundleIdentifier": self.bundle}}]:
+            scenarios.append(self.readiness(value))
+        for index, replies in enumerate(scenarios):
+            with self.subTest(index=index), tempfile.TemporaryDirectory() as folder:
+                self.folder = Path(folder)
+                calls, error = self.invoke(replies)
+                self.assertIsInstance(error, gate.GateError)
+                self.assertEqual(len(calls), len(replies))
+                self.assertFalse((self.folder / "freshness-probe-02.process.json").exists())
+                self.assertFalse((self.folder / "freshness-verification.json").exists())
+
+    def test_second_timeout_or_terminal_error_blocks_with_no_third_probe(self):
+        for last in [self.reply(124, timeout=True), self.reply(stdout="/existing/data"),
+                     self.reply(1, stderr="connection interrupted")]:
+            with self.subTest(code=last[0].returncode), tempfile.TemporaryDirectory() as folder:
+                self.folder = Path(folder)
+                calls, error = self.invoke(self.readiness() + [last])
+                self.assertIsInstance(error, gate.GateError)
+                self.assertEqual(len(calls), 5)
+                self.assertTrue((self.folder / "freshness-probe-01.process.json").exists())
+                self.assertTrue((self.folder / "freshness-probe-02.process.json").exists())
+                self.assertFalse((self.folder / "freshness-verification.json").exists())
+
+    def test_unresolved_capture_exception_preserves_failure_and_never_retries(self):
+        problem = RuntimeError("owned group observation unresolved")
+        calls, error = self.invoke([problem])
+        self.assertIs(error, problem)
+        self.assertEqual(len(calls), 1)
+        failure = json.loads((self.folder / "freshness-probe-01.process.json").read_text())
+        self.assertIn("unresolved", failure["error"])
+        self.assertFalse((self.folder / "freshness-verification.json").exists())
+
+    def test_group_identity_and_exit_identity_must_match(self):
+        for field, value in [("owned_process_group", 9999), ("exit_code", 0)]:
+            with self.subTest(field=field), tempfile.TemporaryDirectory() as folder:
+                self.folder = Path(folder)
+                result, receipt = self.reply(2, stderr=self.enoent)
+                receipt["termination"][field] = value
+                calls, error = self.invoke([(result, receipt)])
+                self.assertIsInstance(error, gate.GateError)
+                self.assertEqual(len(calls), 1)
+
+    @unittest.skipUnless(sys.platform == "darwin", "Native macOS property-list converter")
+    def test_actual_openstep_converter_retains_raw_catalog_bytes(self):
+        raw = self.folder / "original-listapps.stdout"
+        raw.write_text(self.openstep)
+        original = raw.read_bytes()
+        result, receipt = run_app.recorded_freshness_probe(
+            ["/usr/bin/plutil", "-convert", "json", "-o", "-", str(raw)],
+            self.folder, "native-openstep-conversion", 30)
+        self.assertTrue(run_app.freshness_completed(result, receipt, 0))
+        self.assertEqual(json.loads(result.stdout), self.catalog)
+        self.assertEqual(raw.read_bytes(), original)
+
+    def test_existing_probe_evidence_cannot_be_overwritten(self):
+        original = b"retained original failed probe"
+        (self.folder / "freshness-probe-01.stderr").write_bytes(original)
+        calls, error = self.invoke([self.reply(2, stderr=self.enoent)])
+        self.assertIsInstance(error, gate.GateError)
+        self.assertEqual(calls, [])
+        self.assertEqual((self.folder / "freshness-probe-01.stderr").read_bytes(), original)
 
 
 class RecordingBoundaryTests(unittest.TestCase):

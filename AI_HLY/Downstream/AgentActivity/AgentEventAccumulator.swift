@@ -1,3 +1,4 @@
+import HanlinPlatformContracts
 import HanlinLocalization
 //
 //  AgentEventAccumulator.swift
@@ -8,6 +9,17 @@ import Foundation
 import HanlinPresentationKit
 
 struct AgentEventAccumulator {
+  private static func displayProfile(for call: AgentToolCall) -> ToolPresentationProfile {
+    var profile = call.presentationProfile
+    if ["load_skill", "read_skill_resource"].contains(call.name),
+       let args = try? JSONSerialization.jsonObject(with: Data(call.sanitizedArgumentsJSON.utf8)) as? [String: Any],
+       let id = args["skill_id"] as? String, !id.isEmpty, id.utf8.count <= 256 {
+      profile.activity.presentationIconKey = HanlinToolIdentityKey.skill(id)
+      profile.activity.systemImage = HanlinComposerCapabilities.skillSymbol(id)
+    }
+    return profile
+  }
+
   private(set) var run: AgentRun
   private var transcript: AgentTranscriptAccumulator
   private var evidence: AgentEvidenceAccumulator
@@ -146,7 +158,7 @@ struct AgentEventAccumulator {
       )
 
     case .toolCallStarted(let call):
-      let profile = call.presentationProfile
+      let profile = Self.displayProfile(for: call)
       let presentation = ToolPresentationRegistry.presentation(for: call.name, profile: profile)
       let visibleKeys = profile.activity.visibleArgumentKeys
       let userFacingArguments = ToolProgressSummary.userFacingArguments(
@@ -197,7 +209,7 @@ struct AgentEventAccumulator {
 
     case .toolCallCompleted(let call):
       toolCallByID[call.id] = call
-      profileByCallID[call.id] = call.presentationProfile
+      profileByCallID[call.id] = Self.displayProfile(for: call)
       let externalID = "call:\(call.id)"
       if stepIndexByExternalID[externalID] == nil {
         apply(.toolCallStarted(call))

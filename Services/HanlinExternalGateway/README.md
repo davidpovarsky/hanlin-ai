@@ -71,8 +71,13 @@ array), valid integer `exp`, and nonempty `sub`, `client_id`, `account_id`,
 `HanlinConversationNamespace`; it is never inferred from an email address.
 `tenant_id`, `sub` and `account_id` must all match across a client and native route.
 Tokens are introspected on each request and again before delivering a pending
-native result or poll command. Revocation suppresses private reply delivery.
-Token values are never placed in device commands, audit logs or receipt storage.
+native result or poll command. Before an invocation leaves its queue, its
+originating client grant is revalidated for the same subject, tenant, account and
+client, with read scope and any required write scope. Revocation or a changed
+grant settles the queued operation as `notDispatched`; the original request ID
+remains reserved and cannot be replayed. Revocation also suppresses private reply
+delivery. Token values are never placed in device commands, audit logs or receipt
+storage.
 
 ## Native wire version 1
 
@@ -179,6 +184,13 @@ excessive nesting and undeclared wrapper arguments are refused. Native JSON Sche
 and authority are revalidated by the original host. External schema references
 are rejected; internal references keep their native schema scope inside the MCP
 wrapper.
+
+Only one poll owns a route while it awaits device and originating-client
+authorization. After those awaits, the broker rechecks cancellation, the current
+device grant, the original route/session and the native deadline before journaling
+or returning any command. A poll cancelled before delivery keeps a still-valid
+command queued for the next poll; a cancelled invocation or revoked route cannot
+be revived by reconnecting.
 
 Every invocation is durably reserved before enqueueing; delivery is journaled
 before returning a poll response. Commands are never re-delivered. A timeout,

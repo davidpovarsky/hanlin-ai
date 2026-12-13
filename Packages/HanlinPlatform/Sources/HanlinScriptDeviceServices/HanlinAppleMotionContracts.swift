@@ -48,6 +48,11 @@ public struct HanlinMotionRequest: Codable, Sendable {
     public init(operation: HanlinMotionOperation) { self.operation = operation }
 
     public static func decode(_ json: String) throws -> Self {
+        try decode(json, budget: .standard)
+    }
+
+    public static func decode(_ json: String, budget: HanlinAppleMotionInputBudget) throws -> Self {
+        try budget.validateWireByteCount(json.utf8.count)
         let data = Data(json.utf8)
         let request = try HanlinAppleWireRequest.decoder().decode(Self.self, from: data)
         try validateObject(data, keys: request.operation.requestKeys)

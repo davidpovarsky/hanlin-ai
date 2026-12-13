@@ -26,6 +26,7 @@ import AVFoundation
 import HanlinPlatformContracts
 import HanlinChatUI
 import HanlinPresentationKit
+import HanlinRichUI
 
 
 // Original implementations are shared with standalone SDK consumers.
@@ -54,6 +55,7 @@ struct ChatBubbleView: View {
     @Environment(\.modelContext) private var modelContext
     @Environment(\.openWindow) private var openWindow
     @Environment(\.chatExcerptSource) private var excerptSource
+    @Environment(\.chatAttachReplyQuote) private var attachReplyQuote
     @Environment(\.chatSourceDestination) private var selectionSourceDestination
     @Environment(\.locale) private var previewLocale
     @Environment(\.layoutDirection) private var previewLayoutDirection
@@ -127,13 +129,12 @@ struct ChatBubbleView: View {
     @State private var isTextSelectionSheetPresented: Bool = false // 文本选择
     @State private var translatedTextSelectionSheetPresented: Bool = false // 翻译文本选择
     @StateObject private var tts = TextToSpeech() // 持续保留实例
-    @State private var isCopy: Bool = false // 是否复制
+    @State private var messageCopyFeedback = HanlinMessageCopyFeedback()
     @State private var translated: Bool = false // 是否翻译
     @State private var isTranslating: Bool = false // 是否翻译中
     @State private var showErrorAlert: Bool = false // 显示错误提示
     @State private var errorMessage: String = "" // 错误信息
     @State private var translatedText: String = "" // 翻译后的文本
-    @State private var isSuccess = false // 是否需要震动
     @State private var isFeedBack = false // 是否需要震动
     @State var showDeleteConfirmation: Bool = false //删除确认框
     // 保存知识相关
@@ -307,6 +308,7 @@ struct ChatBubbleView: View {
         .sheet(isPresented: $translatedTextSelectionSheetPresented) {
             TextSelectionView(text: translatedText,
                 savePersonal: { savePersonalExcerpt($0.text, markdown: translatedText, selection: $0) })
+                .environment(\.chatAttachReplyQuote, nil)
                 .environment(\.chatSourceDestination, savedSourceSurface == .translation ? selectionSourceDestination : nil)
         }
         .sheet(isPresented: $isKnowledgeWritingSheetPresented) {
@@ -553,7 +555,7 @@ struct ChatBubbleView: View {
                                 )
                         )
                 }
-                Text(HanlinModelDisplayName.clean(model))
+                Text(HanlinModelDisplayName.messageLabel(model))
                     .font(HanlinTypography.caption)
                     .foregroundColor(.secondary)
             }
@@ -659,6 +661,10 @@ struct ChatBubbleView: View {
                 }
                 // 新型交互式小程序 / NativeScript / 脚本界面内嵌宿主
                 if !embeddedInteractiveItems.isEmpty {
+                    let profiles = Dictionary((agentRun?.steps ?? []).compactMap { step -> (String, ToolPresentationProfile)? in
+                        guard let id = step.toolCallID, let profile = step.presentationProfile else { return nil }
+                        return (id, profile)
+                    }, uniquingKeysWith: { first, _ in first })
                     ForEach(embeddedInteractiveItems) { item in
                         #if HANLIN_A2UI_POC
                         AgentTranscriptToolResultView(
@@ -669,6 +675,7 @@ struct ChatBubbleView: View {
                                 runID: agentRun?.id, resultID: item.id, callID: item.callID
                             )
                         )
+                        .environment(\.hanlinResultProfile, item.callID.flatMap { profiles[$0] })
                         .transition(chatMotion.resultTransition)
                         #else
                         AgentTranscriptToolResultView(
@@ -676,6 +683,7 @@ struct ChatBubbleView: View {
                             temporaryRecord: temporaryRecord,
                             onLaunchRequest: launchNativeApp
                         )
+                        .environment(\.hanlinResultProfile, item.callID.flatMap { profiles[$0] })
                         .transition(chatMotion.resultTransition)
                         #endif
                     }
@@ -1495,7 +1503,7 @@ struct ChatBubbleView: View {
     }
 
     private var originalMessageActionState: HanlinMessageActionState {
-        .init(isCopied: isCopy, copyFeedback: isSuccess,
+        .init(isCopied: messageCopyFeedback.isCopied, copyFeedback: messageCopyFeedback.feedbackPulse,
               isSpeechPreparing: tts.isAsking, isSpeaking: tts.isSpeaking,
               isTranslating: isTranslating, isTranslated: translated,
               isPersonallySaved: isPersonallySaved, canSavePersonal: excerptSource != nil,
@@ -1503,7 +1511,7 @@ struct ChatBubbleView: View {
     }
 
     private var originalMessageActions: HanlinMessageActions {
-        .init(copy: copyToClipboard,
+        var actions = HanlinMessageActions(copy: copyToClipboard,
               select: { isTextSelectionSheetPresented = true },
               speech: {
                   tts.setContextIfNeeded(modelContext)
@@ -1516,6 +1524,10 @@ struct ChatBubbleView: View {
               saveKnowledge: { createAndSaveKnowledgeRecord(with: text) },
               delete: onDelete == nil ? nil : { showDeleteConfirmation = true },
               retry: onRetry, continueResponse: onContinue)
+        if role == "assistant", attachReplyQuote != nil {
+            actions.quote = { quoteFullResponse() }
+        }
+        return actions
     }
 
     // MARK: - AI 助手消息内容
@@ -1525,11 +1537,17 @@ struct ChatBubbleView: View {
     }
     #endif
 
+    /// A conversation-wide busy flag cannot animate earlier rows in the same
+    /// assistant group. The original row identity selects the one growing answer.
+    private var isStreamingAnswer: Bool {
+        role == "assistant" && isResponding && isLastAssistant
+    }
+
     @ViewBuilder
     private var existingAssistantMarkdown: some View {
         if !text.isEmpty {
             HanlinInlineMessageDocument(parts: [.init(id: "answer", content: .markdown(text: text, sourcePrefix: ""))],
-                messageText: text,
+                messageText: text, isStreaming: isStreamingAnswer,
                 savePersonal: { savePersonalExcerpt($0.text, selection: $0) },
                 saveKnowledge: { createAndSaveKnowledgeRecord(with: $0) })
             .padding(.vertical, 4)
@@ -1585,7 +1603,7 @@ struct ChatBubbleView: View {
             
             #if HANLIN_A2UI_POC
             if let projection = orderedModelContent {
-                HanlinChatContentView(projection: projection,
+                HanlinChatContentView(projection: projection, isStreaming: isStreamingAnswer,
                     savePersonal: { savePersonalExcerpt($0.text, selection: $0) },
                     saveKnowledge: { createAndSaveKnowledgeRecord(with: $0) })
                     .environment(\.chatMessageLongPressPreview, { source, point in
@@ -2072,12 +2090,41 @@ struct ChatBubbleView: View {
         }
     }
 
+    private func renderedAnswerClipboard() async -> HanlinRenderedClipboardPayload {
+        if role == "user" { return HanlinRenderedMessageClipboard.selection(text) }
+        let identity = richMessageContext?.state.identity ?? PresentationMessageIdentity(
+            appID: "hanlin.app", conversationID: excerptSource?.chatRecordID ?? id, messageID: id)
+        let parts = OpenUIInlineParts.split(text, identity: identity,
+            catalogs: richMessageContext?.state.profile.catalogs.map(\.reference) ?? [], isStreaming: false)
+        let citations = HanlinMessageCitations(messageID: id, evidence: agentRun?.evidenceItems ?? [],
+            transcript: agentRun?.transcriptItems ?? [], resources: resources ?? [], isComplete: !isResponding)
+        var labels: [String: String] = [:]
+        let projected = parts.map { part -> MessageRichPart in
+            guard case .markdown(let markdown) = part.payload else { return part }
+            let projection = citations.projection(for: markdown, partID: part.id)
+            for group in projection.groups {
+                labels[group.url.absoluteString] = group.sources.map(\.title).joined(separator: ", ")
+            }
+            return .init(id: part.id, identity: part.identity, streamOrder: part.streamOrder,
+                catalogVersions: part.catalogVersions, payload: .markdown(projection.markdown), isComplete: part.isComplete)
+        }
+        return await HanlinRenderedMessageClipboard.payload(parts: projected, citationLabels: labels,
+            renderedRichText: richMessageContext?.state.renderedClipboardText(for: parts) ?? [:])
+    }
+
     private func copyToClipboard() {
-        UIPasteboard.general.string = markdownToPlainText(text)
-        isCopy = true
-        isSuccess.toggle()
-        DispatchQueue.main.asyncAfter(deadline: .now() + 3) {
-            isCopy = false
+        Task { @MainActor in
+            let payload = await renderedAnswerClipboard()
+            if HanlinRenderedMessageClipboard.copy(payload) { messageCopyFeedback.recordCopy() }
+        }
+    }
+
+    private func quoteFullResponse() {
+        guard role == "assistant", let attachReplyQuote else { return }
+        Task { @MainActor in
+            let payload = await renderedAnswerClipboard()
+            guard !payload.isEmpty else { return }
+            attachReplyQuote(payload.plainText, nil)
         }
     }
 }
@@ -2177,7 +2224,7 @@ struct WebView: UIViewRepresentable {
     }
 }
 
-// 地图视图
+// The existing chat wrapper retains provider lookup and its original selection.
 struct MapMessageBubble: View {
     let temporaryRecord: Bool
     let locations: [Location]
@@ -2185,6 +2232,7 @@ struct MapMessageBubble: View {
     let routes: [RouteInfo]?
 
     @State private var fetchedItems: [String: MKMapItem] = [:]
+    @State private var fetchedSource: [Location]?
     @Binding var selectedPoint: MapSelection<MKMapItem>?
 
     init(temporaryRecord: Bool,
@@ -2200,64 +2248,72 @@ struct MapMessageBubble: View {
     }
 
     var body: some View {
-        Map(selection: $selectedPoint) {
-            
-            // 路线信息：如果存在路线数据，则绘制折线
-            if let routes = routes, !routes.isEmpty {
-                ForEach(routes, id: \.distance) { route in
-                    // 将 RouteInfo 的 routePoints 转换为 CLLocationCoordinate2D 数组
-                    let polylineCoordinates = route.routePoints.map {
-                        CLLocationCoordinate2D(latitude: $0.latitude, longitude: $0.longitude)
-                    }
-                    MapPolyline(coordinates: polylineCoordinates)
-                        .stroke(Color.hanlinHLBluefont, lineWidth: 5)
+        if let content = mapContent {
+            HanlinMapView(content: content, selection: $selectedPoint,
+                resolvedMapItems: resolvedMapItems(for: content),
+                imageStyle: imageStyle, showsUserLocation: true,
+                markerTint: temporaryRecord ? .primary : Color.hanlinHLBluefont,
+                routeTint: Color.hanlinHLBluefont)
+                .task(id: locations) {
+                    await loadMapItems(for: locations)
                 }
+        } else {
+            Label {
+                Text("Unavailable", tableName: "RuntimeLocalizable",
+                     bundle: HanlinLocalization.bundle)
+            } icon: {
+                Image(systemName: "map")
             }
-            
-            // 标注信息：绘制各地点标注
-            ForEach(locations, id: \.identifier) { location in
-                let mapItem: MKMapItem = {
-                    if let fetched = fetchedItems[location.identifier ?? "Unknown"] {
-                        return fetched
-                    }
-                    let fallback = MKMapItem(
-                        placemark: MKPlacemark(
-                            coordinate: CLLocationCoordinate2D(latitude: location.latitude, longitude: location.longitude)
-                        )
-                    )
-                    fallback.name = location.name
-                    return fallback
-                }()
-                
-                Marker(item: mapItem)
-                    .tint(temporaryRecord ? .primary : Color.hanlinHLBluefont)
-                    .tag(MapSelection(mapItem))
-            }
-            .mapItemDetailSelectionAccessory(.callout)
-            
-            // 用户当前位置标注
-            UserAnnotation()
         }
-        .mapFeatureSelectionAccessory(.callout)
-        .mapStyle(imageStyle ? .hybrid(elevation: .realistic) : .standard(elevation: .realistic))
-        .mapControls {
-            MapUserLocationButton()
-                .buttonBorderShape(.circle)
-            MapCompass()
-            MapScaleView()
-        }
-        .task {
-            // 获取各地点的 MKMapItem
-            for location in locations {
-                if let id = MKMapItem.Identifier(rawValue: location.identifier ?? "Unknown") {
-                    let request = MKMapItemRequest(mapItemIdentifier: id)
-                    do {
-                        let item = try await request.mapItem
-                        fetchedItems[location.identifier ?? "Unknown"] = item
-                    } catch {
-                        print("从 identifier 获取 MapItem 失败:", error)
+    }
+
+    private var mapContent: HanlinMapContent? {
+        try? HanlinMapContent(
+            points: locations.enumerated().map { index, location in
+                .init(id: "location/\(index)", sourceIndex: index,
+                    providerIdentifier: location.identifier, name: location.name,
+                    coordinate: try .init(latitude: location.latitude,
+                                          longitude: location.longitude))
+            },
+            routes: (routes ?? []).enumerated().map { index, route in
+                let geometry: [HanlinMapCoordinate]?
+                if route.routePoints.isEmpty {
+                    geometry = nil
+                } else {
+                    geometry = try route.routePoints.map {
+                        try .init(latitude: $0.latitude, longitude: $0.longitude)
                     }
                 }
+                return .init(id: "route/\(index)", sourceIndex: index,
+                    distance: route.distance, expectedTravelTime: route.expectedTravelTime,
+                    geometry: geometry)
+            })
+    }
+
+    private func resolvedMapItems(for content: HanlinMapContent) -> [String: MKMapItem] {
+        guard fetchedSource == locations else { return [:] }
+        return Dictionary(uniqueKeysWithValues: content.points.compactMap { point in
+            guard let providerID = point.providerIdentifier,
+                  let item = fetchedItems[providerID] else { return nil }
+            return (point.id, item)
+        })
+    }
+
+    private func loadMapItems(for source: [Location]) async {
+        fetchedSource = source
+        fetchedItems = [:]
+        for location in source {
+            guard !Task.isCancelled, fetchedSource == source else { return }
+            // Missing provider identity is not the fabricated identifier "Unknown".
+            guard let providerID = location.identifier,
+                  let id = MKMapItem.Identifier(rawValue: providerID) else { continue }
+            do {
+                let item = try await MKMapItemRequest(mapItemIdentifier: id).mapItem
+                guard !Task.isCancelled, fetchedSource == source else { return }
+                fetchedItems[providerID] = item
+            } catch {
+                guard !Task.isCancelled, fetchedSource == source else { return }
+                // The supplied coordinate/name remain the original display fallback.
             }
         }
     }
@@ -2669,8 +2725,11 @@ struct TextSelectionView: View {
     @Environment(\.dismiss) private var dismiss
     @State private var writingRequest: WritingRequest?
     @State private var selectedText: String?
+    @State private var selectedReplyQuote: ChatTextQuote?
+    @Environment(\.chatAttachReplyQuote) private var attachReplyQuote
+    @Environment(\.chatExcerptSource) private var excerptSource
     @Environment(\.modelContext) private var modelContext
-    @State private var isCopy: Bool = false      // 复制按钮状态：true 表示复制成功
+    @State private var copyFeedback = HanlinMessageCopyFeedback()
     @State private var isSaved: Bool = false       // 存为知识按钮状态：true 表示保存成功
     @State private var shouldSelectAll: Bool = false // 全选触发状态
     @State private var showErrorAlert = false
@@ -2683,22 +2742,36 @@ struct TextSelectionView: View {
     @ScaledMetric(relativeTo: .body) var size_16: CGFloat = 16
     private let buttonSize: CGFloat = 36
 
+    private var selectableMarkdown: String {
+        guard attachReplyQuote != nil else { return text }
+        let identity = PresentationMessageIdentity(appID: "hanlin.app",
+            conversationID: excerptSource?.chatRecordID ?? UUID(),
+            messageID: excerptSource?.messageID ?? UUID())
+        return OpenUIInlineParts.split(text, identity: identity, catalogs: [], isStreaming: false)
+            .compactMap { part in
+                if case .markdown(let markdown) = part.payload { return markdown }
+                return nil
+            }.joined(separator: "\n\n")
+    }
+
     var body: some View {
-        HanlinMessageSelectionView(text: text, shouldSelectAll: $shouldSelectAll,
-            isCopied: isCopy, isSaved: isSaved,
+        HanlinMessageSelectionView(text: selectableMarkdown, shouldSelectAll: $shouldSelectAll,
+            isCopied: copyFeedback.isCopied, isSaved: isSaved,
             writingActions: WritingTool.allCases.map { tool in
                 .init(id: tool.rawValue, title: tool.title, symbol: "wand.and.stars") {
                     let selection = selectedText.flatMap { $0.isEmpty ? nil : $0 } ?? text
                     writingRequest = WritingRequest(tool: tool, text: selection)
                 }
-            }, saveKnowledge: saveKnowledge, copy: copyToClipboard) {
-            ChatMarkdownView(text: text,
+            }, saveKnowledge: saveKnowledge, copy: copyToClipboard,
+            quote: replySelectionAction, canQuote: selectedReplyQuote != nil) {
+            ChatMarkdownView(text: selectableMarkdown, messageText: text,
                 savePersonal: savePersonal,
                 saveKnowledge: { selection in
                     selectedText = selection
                     saveKnowledge()
                 }, documentSelectionMode: true,
                 onSelectionChanged: { selection in
+                    selectedReplyQuote = selection.text.isEmpty ? nil : selection
                     let next = selection.text.isEmpty ? nil : selection.text
                     if selectedText != next { selectedText = next }
                 }, selectAllRequest: $shouldSelectAll)
@@ -2741,13 +2814,29 @@ struct TextSelectionView: View {
     }
 
     // 复制操作：复制后状态切换2秒后恢复
+    private var replySelectionAction: (() -> Void)? {
+        guard let attachReplyQuote else { return nil }
+        return {
+            guard let selection = selectedReplyQuote else { return }
+            let scoped = ChatTextQuote(text: selection.text, renderedText: selection.renderedText,
+                range: selection.range, sourceBlockID: selection.sourceBlockID.map { "hanlin-message:" + $0 })
+            attachReplyQuote(selection.text, scoped)
+            dismiss()
+        }
+    }
+
     private func copyToClipboard() {
-        UIPasteboard.general.string = selectedText ?? text
-        isCopy = true
-        DispatchQueue.main.asyncAfter(deadline: .now() + 2) {
-            withAnimation {
-                isCopy = false
+        Task { @MainActor in
+            let payload: HanlinRenderedClipboardPayload
+            if let selectedText, !selectedText.isEmpty {
+                payload = HanlinRenderedMessageClipboard.selection(selectedText)
+            } else {
+                let identity = PresentationMessageIdentity(appID: "hanlin.app",
+                    conversationID: excerptSource?.chatRecordID ?? UUID(),
+                    messageID: excerptSource?.messageID ?? UUID())
+                payload = await HanlinRenderedMessageClipboard.payload(markdown: text, identity: identity)
             }
+            if HanlinRenderedMessageClipboard.copy(payload) { copyFeedback.recordCopy() }
         }
     }
     

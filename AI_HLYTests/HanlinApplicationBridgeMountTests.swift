@@ -11,6 +11,13 @@ import Testing
 /// tests stop before network authorization; they do not claim a live device route.
 @Suite(.timeLimit(.minutes(1))) @MainActor
 struct HanlinApplicationBridgeMountTests {
+    @Test func standaloneIsAClientAndExistingEmbeddedHostsKeepTheirRole() {
+        #expect(HanlinApplicationConfiguration.hanlin.externalAIRole == .client)
+        #expect(HanlinApplicationConfiguration(appIdentifier: "notebook").externalAIRole == .host)
+        #expect(HanlinApplicationConfiguration(appIdentifier: "other", externalAIRole: .client)
+            .externalAIRole == .client)
+    }
+
     @Test func existingSceneInitializersRemainExactCallables() {
         let original: @MainActor (HanlinApplicationContext) -> HanlinApplicationScene =
             HanlinApplicationScene.init(context:)
@@ -21,7 +28,7 @@ struct HanlinApplicationBridgeMountTests {
         _ = (original, shared, configured)
     }
 
-    @Test func defaultWindowShowsUnavailableSetupWithoutInventingScopeOrAuthority() async throws {
+    @Test func unconfiguredHostShowsUnavailableSetupWithoutInventingScopeOrAuthority() async throws {
         let application = MainBridgeApplicationToken()
         let windowID = UUID()
         let owner = HanlinApplicationBridgeOwner(deviceDisplayName: "iPad")

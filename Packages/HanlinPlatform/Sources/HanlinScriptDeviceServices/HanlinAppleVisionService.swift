@@ -16,10 +16,17 @@ public struct HanlinAppleVisionService: Sendable {
 
     public func execute(_ request: HanlinVisionOperationRequest, input: HanlinAppleVisionInput? = nil,
                         comparisonInput: HanlinAppleVisionInput? = nil) async throws -> HanlinVisionOperationResult {
+        try await execute(request, input: input, comparisonInput: comparisonInput, inputBudget: .standard)
+    }
+
+    public func execute(_ request: HanlinVisionOperationRequest, input: HanlinAppleVisionInput? = nil,
+                        comparisonInput: HanlinAppleVisionInput? = nil,
+                        inputBudget: HanlinAppleVisionInputBudget) async throws -> HanlinVisionOperationResult {
         try Task.checkCancellation()
-        try request.validate(externalImageProvided: input != nil, externalComparisonProvided: comparisonInput != nil)
+        try request.validate(externalImageProvided: input != nil, externalComparisonProvided: comparisonInput != nil,
+                             inputBudget: inputBudget)
         if request.operation == .recognizeDocument || request.operation == .documentCapabilities {
-            return try await executeDocument(request, input: input)
+            return try await executeDocument(request, input: input, inputBudget: inputBudget)
         }
         let cancellation = HanlinAppleVisionCancellation()
         return try await withTaskCancellationHandler {
@@ -29,7 +36,7 @@ public struct HanlinAppleVisionService: Sendable {
                         let result = try autoreleasepool {
                             try cancellation.check()
                             return try Self.perform(request, input: input, comparisonInput: comparisonInput,
-                                                    cancellation: cancellation)
+                                                    inputBudget: inputBudget, cancellation: cancellation)
                         }
                         try cancellation.check()
                         continuation.resume(returning: result)
@@ -40,7 +47,7 @@ public struct HanlinAppleVisionService: Sendable {
     }
 
     private static func perform(_ options: HanlinVisionOperationRequest, input: HanlinAppleVisionInput?,
-                                comparisonInput: HanlinAppleVisionInput?,
+                                comparisonInput: HanlinAppleVisionInput?, inputBudget: HanlinAppleVisionInputBudget,
                                 cancellation: HanlinAppleVisionCancellation) throws -> HanlinVisionOperationResult {
         var result = HanlinVisionOperationResult(operation: options.operation)
         if options.operation == .supportedLanguages {
@@ -58,8 +65,10 @@ public struct HanlinAppleVisionService: Sendable {
             result.supportedSymbologies = try request.supportedSymbologies().map(\.rawValue)
             return result
         }
+        var admission = try HanlinAppleVisionInputAdmission(budget: inputBudget)
         let prepared = try prepare(input: input, base64: options.imageBase64, orientation: options.orientation,
-                                   maximumDimension: options.maximumImageDimension, cancellation: cancellation)
+                                   maximumDimension: options.maximumImageDimension, admission: &admission,
+                                   cancellation: cancellation)
         result.image = prepared.info
         defer { prepared.resource.cleanup() }
         let handler = prepared.handler
@@ -247,7 +256,7 @@ public struct HanlinAppleVisionService: Sendable {
             } else {
                 let other = try prepare(input: comparisonInput, base64: options.comparisonImageBase64,
                     orientation: options.comparisonOrientation, maximumDimension: options.maximumImageDimension,
-                    cancellation: cancellation)
+                    admission: &admission, cancellation: cancellation)
                 defer { other.resource.cleanup() }
                 let comparison = VNGenerateImageFeaturePrintRequest()
                 try configure(comparison, options: options)
@@ -437,19 +446,33 @@ public struct HanlinAppleVisionService: Sendable {
     }
 
     static func prepare(input: HanlinAppleVisionInput?, base64: String?, orientation: Int?,
-                                maximumDimension: Int?, cancellation: HanlinAppleVisionCancellation) throws -> Prepared {
+                        maximumDimension: Int?, admission: inout HanlinAppleVisionInputAdmission,
+                        cancellation: HanlinAppleVisionCancellation) throws -> Prepared {
         try cancellation.check()
+        let maximum = try admission.maximumNextReadByteCount()
         let originalInput: HanlinAppleResourceInput
         if let input { originalInput = input }
         else {
-            guard let base64, let decoded = Data(base64Encoded: base64), !decoded.isEmpty else {
+            guard let base64 else {
                 throw HanlinAppleDeviceServiceError.invalidRequest("invalid_vision_image_base64")
             }
-            originalInput = .data(decoded)
+            originalInput = .data(try admission.inlineData(base64))
         }
-        let resource = try HanlinAppleResourceAccess.snapshot(originalInput, checkCancellation: cancellation.check)
+        let resource = try HanlinAppleResourceAccess.snapshot(originalInput, maximumByteCount: maximum,
+            checkCancellation: cancellation.check)
         var preparedSuccessfully = false
         defer { if !preparedSuccessfully { resource.cleanup() } }
+        try cancellation.check()
+        let byteCount: Int
+        switch resource.input {
+        case .data(let data): byteCount = data.count
+        case .fileURL(let url):
+            guard let size = try url.resourceValues(forKeys: [.fileSizeKey]).fileSize, size >= 0 else {
+                throw HanlinAppleVisionInputBudget.invalid("snapshot_size_unavailable")
+            }
+            byteCount = size
+        }
+        try admission.recordByteCount(byteCount)
         let source: CGImageSource?
         switch resource.input {
         case .data(let data): source = CGImageSourceCreateWithData(data as CFData, nil)

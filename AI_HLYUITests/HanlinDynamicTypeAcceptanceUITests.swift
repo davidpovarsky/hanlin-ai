@@ -18,15 +18,14 @@ final class HanlinDynamicTypeAcceptanceUITests: XCTestCase {
         continueAfterFailure = false
         savedArguments = app.launchArguments
         savedEnvironment = app.launchEnvironment
-        savedOrientation = XCUIDevice.shared.orientation
-        XCTAssertTrue([UIDeviceOrientation.portrait, .portraitUpsideDown, .landscapeLeft, .landscapeRight]
-            .contains(savedOrientation), "The runner must expose the device's original orientation.")
     }
 
     @MainActor
     override func tearDown() async throws {
-        capture("Final Dynamic Type application screen")
-        attachRawRuntime(name: "Final actual Dynamic Type readback")
+        if app.state == .runningForeground {
+            capture("Final Dynamic Type application screen")
+            attachRawRuntime(name: "Final actual Dynamic Type readback")
+        }
         // Normal completion restores the draft before each relaunch. If a UI
         // assertion failed, attempt the same original editing route before closing
         // this test's app; do not mutate the database to manufacture restoration.
@@ -77,7 +76,6 @@ final class HanlinDynamicTypeAcceptanceUITests: XCTestCase {
                               language: String, locale: String, fixtureID: String,
                               draft: String) throws -> EditorReadback {
         app.terminate()
-        XCUIDevice.shared.orientation = .portrait
         app.launchArguments = argumentsWithoutOwnedPreferences() + [
             "-AppleLanguages", "(\(language))", "-AppleLocale", locale,
             "-UIPreferredContentSizeCategoryName", category.rawValue
@@ -95,21 +93,45 @@ final class HanlinDynamicTypeAcceptanceUITests: XCTestCase {
         app.launch()
 
         let input = HanlinSidebarAcceptanceNavigation(app: app).openSeededConversation()
+        // A fresh simulator can report unknown before the first scene mounts.
+        // Preserve the actual starting direction before requesting any rotation.
+        if savedOrientation == .unknown {
+            let device = XCUIDevice.shared.orientation
+            if device.isPortrait || device.isLandscape {
+                savedOrientation = device
+            } else {
+                let start = try observed(input, category: category, swiftUICategory: swiftUICategory)
+                attach(start.runtime, name: "Original mounted scene orientation")
+                switch UIInterfaceOrientation(rawValue: start.runtime.interfaceOrientation) {
+                case .portrait: savedOrientation = .portrait
+                case .portraitUpsideDown: savedOrientation = .portraitUpsideDown
+                case .landscapeLeft: savedOrientation = .landscapeRight
+                case .landscapeRight: savedOrientation = .landscapeLeft
+                default: throw NSError(domain: "HanlinDynamicTypeAcceptance", code: 1, userInfo: [NSLocalizedDescriptionKey: "Neither device nor mounted scene reported its starting orientation"])
+                }
+            }
+        }
+        XCUIDevice.shared.orientation = .portrait
         let initial = try observed(input, category: category, swiftUICategory: swiftUICategory)
+        let editorIdentity = initial.editor.identity
+        XCTAssertFalse(editorIdentity.isEmpty)
         let originalDraft = initial.editor.isPlaceholder ? "" : try XCTUnwrap(input.value as? String)
         draftToRestore = originalDraft
         try replaceDraft(draft, in: input)
 
         let portrait = try assertKeyboardLayout(input, draft: draft, category: category,
                                                 swiftUICategory: swiftUICategory, isLandscape: false,
+                                                editorIdentity: editorIdentity,
                                                 name: "\(language)-\(swiftUICategory)-portrait")
         XCUIDevice.shared.orientation = .landscapeLeft
         _ = try assertKeyboardLayout(input, draft: draft, category: category,
                                      swiftUICategory: swiftUICategory, isLandscape: true,
+                                     editorIdentity: editorIdentity,
                                      name: "\(language)-\(swiftUICategory)-landscape")
         XCUIDevice.shared.orientation = .portrait
         _ = try assertKeyboardLayout(input, draft: draft, category: category,
                                      swiftUICategory: swiftUICategory, isLandscape: false,
+                                     editorIdentity: editorIdentity,
                                      name: "\(language)-\(swiftUICategory)-portrait-return")
 
         let launcher = app.buttons["hanlin-composer-general-menu"].firstMatch
@@ -118,10 +140,14 @@ final class HanlinDynamicTypeAcceptanceUITests: XCTestCase {
         let panel = app.descendants(matching: .any)["morphing-action-panel"].firstMatch
         waitUntilReachable(panel)
         let panelReadback = try observed(input, category: category, swiftUICategory: swiftUICategory)
+        XCTAssertEqual(panelReadback.editor.identity, editorIdentity,
+                       "The original mounted editor must survive opening the original panel.")
         assertInside(panel.frame, window: panelReadback.runtime.windowFrame.rect, name: "Original Morph panel")
+        XCTAssertGreaterThanOrEqual(panel.frame.minY, try observedNavigationBottom(panelReadback) - 2,
+                                    "The original Morph panel must remain below the actual navigation bar.")
         XCTAssertEqual(input.value as? String, draft)
         attach(panelReadback.runtime, name: "\(language)-\(swiftUICategory)-panel-runtime")
-        capture("\(language)-\(swiftUICategory)-original-Morph-panel")
+        capture("\(language)-\(swiftUICategory)-original-Morph-panel", isLandscape: false)
 
         let close = app.buttons["composer-toolbar-close"].firstMatch
         waitUntilReachable(close)
@@ -131,9 +157,12 @@ final class HanlinDynamicTypeAcceptanceUITests: XCTestCase {
         input.tap()
         _ = try assertKeyboardLayout(input, draft: draft, category: category,
                                      swiftUICategory: swiftUICategory, isLandscape: false,
+                                     editorIdentity: editorIdentity,
                                      name: "\(language)-\(swiftUICategory)-keyboard-after-panel")
         try replaceDraft(originalDraft, in: input)
         let restored = try observed(input, category: category, swiftUICategory: swiftUICategory)
+        XCTAssertEqual(restored.editor.identity, editorIdentity,
+                       "Draft restoration must use the same original mounted editor.")
         if originalDraft.isEmpty {
             XCTAssertTrue(restored.editor.isPlaceholder || (input.value as? String) == "")
         } else {
@@ -156,17 +185,28 @@ final class HanlinDynamicTypeAcceptanceUITests: XCTestCase {
 
     private func assertKeyboardLayout(_ input: XCUIElement, draft: String,
                                       category: UIContentSizeCategory, swiftUICategory: String,
-                                      isLandscape: Bool, name: String) throws -> Observed {
+                                      isLandscape: Bool, editorIdentity: String, name: String) throws -> Observed {
         let keyboard = app.keyboards.firstMatch
         let orientation = XCTNSPredicateExpectation(predicate: NSPredicate { _, _ in
             guard let runtime = self.runtime(), runtime.status == "ready" else { return false }
             let frame = runtime.windowFrame.rect
-            return isLandscape ? frame.width > frame.height : frame.height > frame.width
+            let scene = UIInterfaceOrientation(rawValue: runtime.interfaceOrientation)
+            let device = XCUIDevice.shared.orientation
+            guard isLandscape
+                ? (frame.width > frame.height && scene?.isLandscape == true && device.isLandscape)
+                : (frame.height > frame.width && scene?.isPortrait == true && device.isPortrait)
+            else { return false }
+            // app.screenshot() can retain a portrait crop after the scene has
+            // rotated. Observe the real screen before accepting a capture.
+            let screen = XCUIScreen.main.screenshot().image.size
+            return isLandscape ? screen.width > screen.height : screen.height > screen.width
         }, object: app)
         XCTAssertEqual(XCTWaiter.wait(for: [orientation], timeout: 15), .completed,
                        "The original app window must actually complete the requested rotation.")
         waitForSoftwareKeyboard()
         let value = try observed(input, category: category, swiftUICategory: swiftUICategory)
+        XCTAssertEqual(value.editor.identity, editorIdentity,
+                       "Rotation and layout must preserve the same original mounted editor.")
         XCTAssertTrue(value.editor.firstResponder)
         XCTAssertEqual(input.value as? String, draft)
         XCTAssertTrue(value.editor.adjustsFont)
@@ -182,13 +222,41 @@ final class HanlinDynamicTypeAcceptanceUITests: XCTestCase {
         let launcher = app.buttons["hanlin-composer-general-menu"].firstMatch
         waitUntilReachable(launcher)
         assertInside(launcher.frame, window: value.runtime.windowFrame.rect, name: "Original action launcher")
-        XCTAssertLessThanOrEqual(input.frame.maxY, keyboard.frame.minY + 2,
+        let navigationBottom = try observedNavigationBottom(value)
+        XCTAssertGreaterThanOrEqual(value.editor.frame.y, navigationBottom - 2,
+                                    "The original editor must remain below the actual navigation bar.")
+        XCTAssertGreaterThanOrEqual(launcher.frame.minY, navigationBottom - 2,
+                                    "The original action launcher must remain below the actual navigation bar.")
+        let chips = app.descendants(matching: .any)["active-tool-chips-above-composer"].firstMatch
+        XCTAssertTrue(chips.waitForExistence(timeout: 10), "The original seeded capability chips must remain present.")
+        assertInside(chips.frame, window: value.runtime.windowFrame.rect, name: "Original capability chips")
+        XCTAssertGreaterThanOrEqual(chips.frame.minY, navigationBottom - 2,
+                                    "The original capability chips must not cover the navigation title or buttons.")
+        let keyboardTop = min(keyboard.frame.minY, value.runtime.keyboardFrame.rect.minY)
+        XCTAssertLessThanOrEqual(input.frame.maxY, keyboardTop + 2,
                                  "The actual keyboard must not cover the original editor.")
-        XCTAssertLessThanOrEqual(launcher.frame.maxY, keyboard.frame.minY + 2,
+        XCTAssertLessThanOrEqual(launcher.frame.maxY, keyboardTop + 2,
                                  "The actual keyboard must not cover the original launcher.")
         attach(value.runtime, name: name + "-runtime")
-        capture(name)
+        capture(name, isLandscape: isLandscape)
         return value
+    }
+
+    private func observedNavigationBottom(_ value: Observed) throws -> CGFloat {
+        let window = value.runtime.windowFrame.rect
+        let editorMidX = value.editor.frame.rect.midX
+        func overlapsEditorColumn(_ frame: CGRect) -> Bool {
+            frame.width > 0 && frame.height > 0 && frame.intersects(window)
+                && frame.minX <= editorMidX && frame.maxX >= editorMidX
+        }
+        let nativeBars = value.runtime.navigationBars.map(\.rect).filter(overlapsEditorColumn)
+        let accessibleBars = app.navigationBars.allElementsBoundByIndex
+            .filter(\.exists).map(\.frame).filter(overlapsEditorColumn)
+        let nativeBottom = try XCTUnwrap(nativeBars.map(\.maxY).max(),
+                                        "UIKit must report the actual visible navigation bar above this editor.")
+        let accessibleBottom = try XCTUnwrap(accessibleBars.map(\.maxY).max(),
+                                            "The original navigation bar must remain exposed to accessibility.")
+        return max(nativeBottom, accessibleBottom)
     }
 
     private func observed(_ input: XCUIElement, category: UIContentSizeCategory,
@@ -217,9 +285,15 @@ final class HanlinDynamicTypeAcceptanceUITests: XCTestCase {
     }
 
     private func correlatedEditor(in runtime: RuntimeReadback, input: XCUIElement) -> EditorReadback? {
-        let frame = input.frame
+        guard let snapshot = try? input.snapshot() else { return nil }
+        return correlatedEditor(in: runtime, snapshot: snapshot)
+    }
+
+    private func correlatedEditor(in runtime: RuntimeReadback,
+                                  snapshot: any XCUIElementSnapshot) -> EditorReadback? {
+        let frame = snapshot.frame
         let matches = runtime.editors.filter {
-            $0.identifier == input.identifier && sameFrame($0.frame.rect, frame)
+            $0.identifier == snapshot.identifier && sameFrame($0.frame.rect, frame)
         }
         return matches.count == 1 ? matches[0] : nil
     }
@@ -239,35 +313,73 @@ final class HanlinDynamicTypeAcceptanceUITests: XCTestCase {
         let current = editor.isPlaceholder ? "" : try XCTUnwrap(input.value as? String)
         if current == draft { return }
         if !current.isEmpty {
-            // Use the real native edit menu, rather than assuming a caret location
-            // and sending a fixed number of Delete events to a long/RTL draft.
-            input.press(forDuration: 1.1)
-            let predicate = NSPredicate(format: "label IN %@", ["Select All", "בחר הכל", "בחר הכול"])
-            let selectAllButton = app.buttons.matching(predicate).firstMatch
-            let selectAllMenuItem = app.menuItems.matching(predicate).firstMatch
-            let available = XCTNSPredicateExpectation(predicate: NSPredicate { _, _ in
-                [selectAllButton, selectAllMenuItem].contains { $0.exists && $0.isHittable }
-            }, object: app)
-            XCTAssertEqual(XCTWaiter.wait(for: [available], timeout: 5), .completed,
-                           "The original native Select All action must be reachable for exact draft restoration.")
-            let selectAll = selectAllButton.exists && selectAllButton.isHittable ? selectAllButton : selectAllMenuItem
-            selectAll.tap()
+            // A second tap can open the native edit menu. At accessibility5,
+            // Select All can be on a later page while Paste fills the first.
+            // Use that menu before sending a shortcut which it can intercept.
+            if !tapNativeSelectAll() {
+                input.typeKey("a", modifierFlags: .command)
+                if let current = runtime(), correlatedEditor(in: current, input: input)?.allSelected == false {
+                    _ = tapNativeSelectAll()
+                }
+            }
+            let selected = XCTNSPredicateExpectation(predicate: NSPredicate { _, _ in
+                guard let runtime = self.runtime(),
+                      let editor = self.correlatedEditor(in: runtime, input: input) else { return false }
+                return editor.firstResponder && editor.allSelected
+            }, object: input)
+            XCTAssertEqual(XCTWaiter.wait(for: [selected], timeout: 10), .completed,
+                           "UIKit must select the entire original draft before replacement.")
         }
         input.typeText(draft.isEmpty ? XCUIKeyboardKey.delete.rawValue : draft)
         let restored = XCTNSPredicateExpectation(predicate: NSPredicate { _, _ in
-            guard let runtime = self.runtime(),
-                  let editor = self.correlatedEditor(in: runtime, input: input) else { return false }
-            return draft.isEmpty ? (editor.isPlaceholder || (input.value as? String) == "")
-                : (input.value as? String) == draft
+            // Keep identity and geometry in one snapshot, but request the full value.
+            // XCTest can populate a snapshot with its truncated accessibility value.
+            guard let runtime = self.runtime(), let snapshot = try? input.snapshot(),
+                  let editor = self.correlatedEditor(in: runtime, snapshot: snapshot) else { return false }
+            let value = input.value as? String
+            return draft.isEmpty ? (editor.isPlaceholder || value == "") : value == draft
         }, object: input)
         XCTAssertEqual(XCTWaiter.wait(for: [restored], timeout: 10), .completed,
                        "Native editing must produce the exact requested draft.")
     }
 
+    private func tapNativeSelectAll() -> Bool {
+        let labels = NSPredicate(format: "label IN %@", ["Select All", "בחר הכל", "בחר הכול", "בחירת הכול"])
+        let actions = [app.menuItems.matching(labels).firstMatch, app.buttons.matching(labels).firstMatch]
+        // UIKit's own localized pagination action; no coordinate or generic
+        // Next/More button can accidentally activate a composer control.
+        let moreLabels = NSPredicate(format: "label IN %@", ["Show more items", "הצגת פריטים נוספים"])
+        let nextPages = [app.menuItems.matching(moreLabels).firstMatch, app.buttons.matching(moreLabels).firstMatch]
+        for _ in 0..<4 {
+            if let action = actions.first(where: { $0.exists && $0.isHittable }) {
+                action.tap()
+                return true
+            }
+            guard let next = nextPages.first(where: { $0.exists && $0.isHittable }) else { return false }
+            next.tap()
+        }
+        return false
+    }
+
     private func waitForSoftwareKeyboard() {
         let keyboard = app.keyboards.firstMatch
         let visible = XCTNSPredicateExpectation(predicate: NSPredicate { _, _ in
-            keyboard.exists && keyboard.frame.height > 0 && keyboard.keys.firstMatch.isHittable
+            // iOS 27 exposes the key plane as a leaf. Correlate it with the
+            // UIKit end frame, including the prediction strip.
+            guard keyboard.exists, let runtime = self.runtime() else { return false }
+            let keys = keyboard.frame
+            let reported = runtime.keyboardFrame.rect
+            let visible = keys.intersection(runtime.windowFrame.rect)
+            guard !visible.isEmpty, reported.intersects(visible) else { return false }
+            // The first AX key can be outside the active plane. Require the
+            // plane or a visible key to accept hits and the native editor to
+            // own focus. Exact real typing and per-rotation screenshots follow.
+            guard runtime.editors.contains(where: { $0.firstResponder }) else { return false }
+            guard keyboard.isHittable || keyboard.keys.allElementsBoundByIndex.contains(where: {
+                $0.exists && visible.intersects($0.frame) && $0.isHittable
+            }) else { return false }
+            return reported.intersection(visible).height >= visible.height - 2
+                && reported.intersection(visible).width >= visible.width - 2
         }, object: keyboard)
         XCTAssertEqual(XCTWaiter.wait(for: [visible], timeout: 10), .completed,
                        "A real visible software keyboard is required; hardware-only input is not acceptance.")
@@ -320,8 +432,14 @@ final class HanlinDynamicTypeAcceptanceUITests: XCTestCase {
         add(attachment)
     }
 
-    private func capture(_ name: String) {
-        let attachment = XCTAttachment(screenshot: app.screenshot())
+    private func capture(_ name: String, isLandscape: Bool? = nil) {
+        let screenshot = XCUIScreen.main.screenshot()
+        if let isLandscape {
+            let size = screenshot.image.size
+            XCTAssertTrue(isLandscape ? size.width > size.height : size.height > size.width,
+                          "The retained full-screen capture must match the observed scene orientation.")
+        }
+        let attachment = XCTAttachment(screenshot: screenshot)
         attachment.name = name
         attachment.lifetime = .keepAlways
         add(attachment)
@@ -337,19 +455,24 @@ private struct RuntimeReadback: Codable {
     let schema: Int
     let status: String
     let swiftUICategory: String
+    let interfaceOrientation: Int
     let windowCategory: String
     let windowFrame: FrameReadback
+    let keyboardFrame: FrameReadback
+    let navigationBars: [FrameReadback]
     let editors: [EditorReadback]
 }
 
 private struct EditorReadback: Codable {
     let identifier: String
+    let identity: String
     let frame: FrameReadback
     let visibleFrame: FrameReadback
     let category: String
     let isAccessibilityCategory: Bool
     let adjustsFont: Bool
     let firstResponder: Bool
+    let allSelected: Bool
     let scrollEnabled: Bool
     let isPlaceholder: Bool
     let insetTop: Double

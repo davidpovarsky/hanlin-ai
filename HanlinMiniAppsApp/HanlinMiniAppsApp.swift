@@ -68,6 +68,7 @@ struct HanlinMiniAppsWindow: View {
     @State private var incomingURLs: [URL] = []
     private var incomingURL: URL? { incomingURLs.first }
     @State private var showsImport = false
+    @State private var importAttemptID: UUID?
     @State private var bootstrap = HanlinMiniAppsBootstrap(preparation: Self.prepareStorage)
 
     private func openReturnURL(_ url: URL) async -> Bool {
@@ -157,16 +158,19 @@ struct HanlinMiniAppsWindow: View {
                     // control. Completing publication after it was dismissed
                     // must not reopen an empty importer over the installed app.
                     let hadImportPresentation = HanlinScriptingPlatform.shared.hasImportPresentation
+                    var failedAttemptID: UUID?
                     do {
-                        try await MiniAppAuthoringDelivery.receiveImport(transferID, platform: .shared)
+                        failedAttemptID = try await MiniAppAuthoringDelivery.receiveImport(transferID, platform: .shared)
                     } catch {
-                        HanlinScriptingPlatform.shared.reportImportFailure(error)
+                        failedAttemptID = HanlinScriptingPlatform.shared.reportImportFailure(error)
                         if let store = try? MiniAppAuthoringDelivery.store() {
                             try? store.record(.init(transferID: transferID, status: .failed,
                                 message: error.localizedDescription))
                         }
                     }
-                    if !hadImportPresentation && !HanlinScriptingPlatform.shared.hasImportPresentation {
+                    if let failedAttemptID, !hadImportPresentation,
+                       !HanlinScriptingPlatform.shared.hasImportPresentation {
+                        importAttemptID = failedAttemptID
                         showsImport = true
                     }
                 } else if url.scheme?.lowercased() == "hanlinminiapps",
@@ -191,15 +195,17 @@ struct HanlinMiniAppsWindow: View {
                     // The existing root is already the catalog. Never execute an
                     // action or discard an in-flight operation on a catalog wake.
                 } else if url.isFileURL {
-                    await HanlinScriptingPlatform.shared.importPackage(from: url)
-                    showsImport = true
+                    importAttemptID = await HanlinScriptingPlatform.shared.importPackage(from: url)
+                    showsImport = importAttemptID != nil
                 } else {
                     await foreground.open(url)
                 }
                 if incomingURLs.first == url { incomingURLs.removeFirst() }
             }
             .sheet(isPresented: $showsImport) {
-                NavigationStack { ScriptingPackageImportView(platform: .shared) }
+                NavigationStack {
+                    ScriptingPackageImportView(platform: .shared, existingImportAttemptID: importAttemptID)
+                }
             }
             .fullScreenCover(item: $foreground.presentation) { destination in
                 NavigationStack {

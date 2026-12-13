@@ -8,6 +8,7 @@ import importlib.util
 import json
 import os
 from pathlib import Path
+import plistlib
 import shutil
 import subprocess
 import tempfile
@@ -71,10 +72,22 @@ class NativeSourceFixture:
         self.git("commit", "-m", "Pinned preparation and Host source fixture")
         producer = self.git("rev-parse", "HEAD")
         self.archives = {}
+        # Structurally valid, explicitly synthetic static libraries let the real
+        # installer verify slice metadata and bytes without native runtime claims.
+        prepared = root / "NodeMobile.xcframework"
+        prepared.mkdir()
+        libraries = []
+        for variant in ("device", "simulator"):
+            identifier = "ios-arm64" + ("-simulator" if variant == "simulator" else "")
+            library = prepared / identifier / "libNodeMobile.a"
+            library.parent.mkdir()
+            library.write_bytes(b"!<arch>\nprotocol-only-native-slice-fixture")
+            libraries.append({"LibraryIdentifier": identifier, "LibraryPath": library.name,
+                "SupportedPlatform": "ios", "SupportedArchitectures": ["arm64"],
+                **({"SupportedPlatformVariant": "simulator"} if variant == "simulator" else {})})
+        (prepared / "Info.plist").write_bytes(plistlib.dumps({"AvailableLibraries": libraries}))
         framework = root / "NodeMobile.xcframework.zip"
-        with zipfile.ZipFile(framework, "w") as archive:
-            archive.writestr("NodeMobile.xcframework/selection.txt",
-                             "cached-framework-selection-fixture")
+        native.archive_paths(framework, [(prepared, native.PurePosixPath(prepared.name))])
         self.archives["NodeMobile"] = framework
         self.host_archive = self.sdk / "AI_HLY/RuntimeHostResources.zip"
         with zipfile.ZipFile(self.host_archive, "w") as archive:
@@ -98,6 +111,7 @@ class NativeSourceFixture:
                     "bytes": archive.stat().st_size}
             if name == "NodeMobile":
                 item["installPath"] = native.TARGETS[name]
+                item["libraries"] = native.framework_libraries(prepared, name)
             else:
                 group = native.SUPPORT_GROUPS[name]
                 item.update(installPaths=list(group["paths"]), requiredBy=list(group["targets"]))
@@ -115,8 +129,8 @@ class NativeSourceFixture:
         self.git("add", ".")
         self.git("commit", "-m", "Content-addressed fixture catalog")
         installed = self.sdk / native.TARGETS["NodeMobile"]
-        installed.mkdir(parents=True)
-        (installed / "selection.txt").write_text("cached-framework-selection-fixture")
+        installed.parent.mkdir(parents=True)
+        shutil.copytree(prepared, installed)
         self.native_receipt = self.sdk / ".hanlin-sdk/native-artifacts-installed.json"
         native.json_write(self.native_receipt, {"releaseTag": tag, "paths": {
             native.TARGETS["NodeMobile"]: records[0]["checksum"],
@@ -194,6 +208,47 @@ class NativeProvenanceTests(unittest.TestCase):
         self.assertIn(expected, error.lower())
         self.assertTrue(result["receiptPreserved"])
         self.assertTrue(result["archivePreserved"])
+
+    def test_check_and_cached_install_reject_changed_native_slice(self):
+        for operation in ("check", "install"):
+            with self.subTest(operation=operation):
+                fixture = self.fixture()
+                item = fixture.catalog["artifacts"][0]
+                binary = fixture.sdk / item["installPath"] / item["libraries"][0]["binary"]
+                changed = b"!<arch>\nchanged-protocol-only-native-slice"
+                binary.write_bytes(changed)
+                action = fixture.check if operation == "check" else lambda: native.install(
+                    fixture.catalog, fixture.sdk, fixture.cache, ["NodeMobile"], True)
+                with patch.object(native, "download", side_effect=AssertionError("cached validation must not download")):
+                    self.rejection(fixture, "changed-native-" + operation, action, "native slice identity")
+                self.assertEqual(binary.read_bytes(), changed)
+
+    def test_check_and_cached_install_reject_changed_slice_metadata(self):
+        for operation in ("check", "install"):
+            with self.subTest(operation=operation):
+                fixture = self.fixture()
+                item = fixture.catalog["artifacts"][0]
+                path = fixture.sdk / item["installPath"] / "Info.plist"
+                metadata = plistlib.loads(path.read_bytes())
+                metadata["AvailableLibraries"][0]["SupportedArchitectures"].append("x86_64")
+                changed = plistlib.dumps(metadata)
+                path.write_bytes(changed)
+                action = fixture.check if operation == "check" else lambda: native.install(
+                    fixture.catalog, fixture.sdk, fixture.cache, ["NodeMobile"], True)
+                with patch.object(native, "download", side_effect=AssertionError("cached validation must not download")):
+                    self.rejection(fixture, "changed-slice-metadata-" + operation, action, "native slice identity")
+                self.assertEqual(path.read_bytes(), changed)
+
+    def test_new_install_rejects_catalog_slice_mismatch_before_replacement(self):
+        fixture = self.fixture()
+        item = fixture.catalog["artifacts"][0]
+        installed = fixture.sdk / item["installPath"]
+        shutil.rmtree(installed)
+        item["libraries"][0]["binarySHA256"] = "0" * 64
+        with patch.object(native, "download", return_value=fixture.archives["NodeMobile"]):
+            self.rejection(fixture, "new-slice-mismatch", lambda: native.install(
+                fixture.catalog, fixture.sdk, fixture.cache, ["NodeMobile"], True), "native slice identity")
+        self.assertFalse(installed.exists())
 
     def test_install_rejects_stale_incomplete_or_modified_preparation_before_io(self):
         for case in ("pinned-input-sparse", "dirty-input", "missing-input"):

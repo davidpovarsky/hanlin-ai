@@ -86,6 +86,399 @@ private final class MockDownloaderURLProtocol: URLProtocol, @unchecked Sendable 
 @Suite("Skill Store, Markdown Parser, and Importer Tests", .serialized)
 struct SkillStoreAndImportTests {
 
+    @Test("Failed enable persistence keeps durable choices, legacy API and revision")
+    func failedEnablePersistenceKeepsDurableChoices() throws {
+        let root = FileManager.default.temporaryDirectory.appending(path: "skill-state-failure-\(UUID().uuidString)")
+        defer { try? FileManager.default.removeItem(at: root) }
+        var rejectWrite = false, notifications = 0
+        let store = SkillStore(rootDirectoryURL: root, onCatalogChange: { notifications += 1 },
+            writeState: { bytes, url in
+                // The actual state file remains readable. Writing through that
+                // regular file as a parent produces a real filesystem failure.
+                try bytes.write(to: rejectWrite ? url.appending(path: "not-a-directory") : url, options: .atomic)
+            })
+        let id = try HanlinSkillID(validating: "durable-enable")
+        let legacy: (HanlinSkillID, Bool) -> Void = store.setSkillEnabled(id:enabled:)
+        legacy(id, false)
+        let state = root.appending(path: "state.json"), original = try Data(contentsOf: state)
+        let revision = store.revision, changes = notifications
+        rejectWrite = true
+        legacy(id, true)
+        #expect(!store.isSkillEnabled(id: id) && store.isStateAvailable)
+        #expect(store.persistenceFailure != nil && store.revision == revision && notifications == changes)
+        #expect(try Data(contentsOf: state) == original)
+        #expect(throws: Error.self) { try store.setSkillEnabledPersisting(id: id, enabled: true) }
+        let reopened = SkillStore(rootDirectoryURL: root, onCatalogChange: {})
+        #expect(reopened.isStateAvailable && !reopened.isSkillEnabled(id: id))
+        rejectWrite = false
+        try store.setSkillEnabledPersisting(id: id, enabled: true)
+        #expect(store.isSkillEnabled(id: id) && store.persistenceFailure == nil)
+        #expect(store.revision == revision + 1 && notifications == changes + 1)
+    }
+
+    @Test("Unreadable existing state never defaults to enabled",
+          arguments: ["malformed", "directory", "symlink"])
+    func unreadableSkillStateNeverDefaultsToEnabled(_ fixture: String) throws {
+        let fixtureRoot = FileManager.default.temporaryDirectory.appending(path: "skill-state-read-\(UUID().uuidString)")
+        defer { try? FileManager.default.removeItem(at: fixtureRoot) }
+        let root = fixtureRoot.appending(path: "store")
+        let store = SkillStore(rootDirectoryURL: root, onCatalogChange: {})
+        let id = try HanlinSkillID(validating: "durable-read")
+        try store.saveCustomSkill(id: id, title: "Original", description: "Original", instructions: "Original source")
+        try store.setSkillEnabledPersisting(id: id, enabled: false)
+        let state = root.appending(path: "state.json"), original = try Data(contentsOf: state)
+        try FileManager.default.removeItem(at: state)
+        let corrupt = Data("{broken".utf8)
+        let outside = fixtureRoot.appending(path: "outside.json")
+        switch fixture {
+        case "malformed": try corrupt.write(to: state)
+        case "directory": try FileManager.default.createDirectory(at: state, withIntermediateDirectories: false)
+        default:
+            try original.write(to: outside)
+            try FileManager.default.createSymbolicLink(at: state, withDestinationURL: outside)
+        }
+        let reopened = SkillStore(rootDirectoryURL: root, onCatalogChange: {})
+        let code = try HanlinSkillID(validating: "code")
+        #expect(!reopened.isStateAvailable && !reopened.isSkillEnabled(id: id) && !reopened.isSkillEnabled(id: code))
+        #expect(reopened.persistenceFailure != nil && reopened.revision == 0)
+        let catalog = HanlinSkillCatalog()
+        catalog.useInstalledSkillProvider { [] }
+        catalog.refreshFromStore(skillStore: reopened)
+        #expect(catalog.allSkills().isEmpty)
+        #expect(catalog.allInstalledSkills().contains { $0.id == id })
+        reopened.setSkillEnabled(id: code, enabled: true)
+        #expect(reopened.revision == 0 && !reopened.isStateAvailable)
+        if fixture == "malformed" { #expect(try Data(contentsOf: state) == corrupt) }
+        if fixture == "symlink" { #expect(try Data(contentsOf: outside) == original) }
+        try FileManager.default.removeItem(at: state)
+        #expect(throws: Error.self) { try reopened.retryStateRecovery() }
+        #expect(!reopened.isStateAvailable && reopened.revision == 0)
+        try original.write(to: state, options: .atomic)
+        try reopened.retryStateRecovery()
+        #expect(reopened.isStateAvailable && !reopened.isSkillEnabled(id: id) && reopened.isSkillEnabled(id: code))
+        #expect(reopened.persistenceFailure == nil && reopened.revision == 1)
+    }
+
+    @Test("Reload preserves known missing state until the original bytes return")
+    func missingKnownSkillStateRequiresOriginalRecovery() throws {
+        let root = FileManager.default.temporaryDirectory.appending(path: "skill-state-missing-\(UUID().uuidString)")
+        defer { try? FileManager.default.removeItem(at: root) }
+        let store = SkillStore(rootDirectoryURL: root, onCatalogChange: {})
+        let id = try HanlinSkillID(validating: "durable-missing")
+        let other = try HanlinSkillID(validating: "unconfigured")
+        #expect(store.isStateAvailable && store.isSkillEnabled(id: other))
+        try store.retryStateRecovery()
+        try store.setSkillEnabledPersisting(id: id, enabled: false)
+        let state = root.appending(path: "state.json"), original = try Data(contentsOf: state)
+        let revision = store.revision
+        try FileManager.default.removeItem(at: state)
+        #expect(throws: Error.self) { try store.setSkillEnabledPersisting(id: other, enabled: false) }
+        #expect(!store.isStateAvailable && store.revision == revision)
+        #expect(throws: Error.self) { try store.retryStateRecovery() }
+        #expect(!store.isStateAvailable && !store.isSkillEnabled(id: id) && !store.isSkillEnabled(id: other))
+        #expect(store.persistenceFailure?.kind == .unavailableState && store.revision == revision)
+        #expect(!FileManager.default.fileExists(atPath: state.path))
+        try original.write(to: state, options: .atomic)
+        try store.retryStateRecovery()
+        #expect(store.isStateAvailable && !store.isSkillEnabled(id: id) && store.isSkillEnabled(id: other))
+        #expect(store.persistenceFailure == nil && store.revision == revision + 1)
+        #expect(try Data(contentsOf: state) == original)
+    }
+
+    @Test("Cold reopening retained sources without state cannot default-enable Skills",
+          arguments: ["custom", "override"])
+    func coldReopenWithoutStateRequiresOriginalSettings(_ source: String) throws {
+        let root = FileManager.default.temporaryDirectory.appending(path: "skill-state-cold-missing-\(UUID().uuidString)")
+        defer { try? FileManager.default.removeItem(at: root) }
+        let store = SkillStore(rootDirectoryURL: root, onCatalogChange: {})
+        let id = try HanlinSkillID(validating: "cold-missing")
+        let other = try HanlinSkillID(validating: "unconfigured")
+        // A genuinely new, empty original store still has its documented default.
+        #expect(store.isStateAvailable && store.isSkillEnabled(id: other) && store.revision == 0)
+        try store.retryStateRecovery()
+        #expect(store.isStateAvailable && store.revision == 0)
+        if source == "custom" {
+            try store.saveCustomSkill(id: id, title: "Original", description: "Original", instructions: "Original")
+        } else {
+            let descriptor = try HanlinSkillDescriptor(id: id, title: "Original", summary: "Original",
+                instructions: .inline("Original"), keywords: [], triggerHints: [], preferredToolIDs: [])
+            try store.createOrUpdateOverride(for: descriptor, newInstructions: "Original override")
+        }
+        try store.setSkillEnabledPersisting(id: id, enabled: false)
+        let state = root.appending(path: "state.json"), saved = try Data(contentsOf: state)
+        let original = try skillPersistenceBytes(in: root)
+        try FileManager.default.removeItem(at: state)
+        let retained = try skillPersistenceBytes(in: root)
+        var notifications = 0
+        let reopened = SkillStore(rootDirectoryURL: root, onCatalogChange: { notifications += 1 })
+        #expect(!reopened.isStateAvailable && !reopened.isSkillEnabled(id: id) && !reopened.isSkillEnabled(id: other))
+        #expect(reopened.persistenceFailure?.kind == .unavailableState && reopened.revision == 0)
+        #expect(try skillPersistenceBytes(in: root) == retained)
+        #expect(throws: Error.self) { try reopened.retryStateRecovery() }
+        reopened.setSkillEnabled(id: id, enabled: true)
+        #expect(!reopened.isStateAvailable && reopened.revision == 0 && notifications == 0)
+        #expect(try skillPersistenceBytes(in: root) == retained)
+        #expect(!FileManager.default.fileExists(atPath: state.path))
+        try saved.write(to: state, options: .atomic)
+        try reopened.retryStateRecovery()
+        #expect(reopened.isStateAvailable && !reopened.isSkillEnabled(id: id) && reopened.isSkillEnabled(id: other))
+        #expect(reopened.persistenceFailure == nil && reopened.revision == 1 && notifications == 1)
+        #expect(try skillPersistenceBytes(in: root) == original)
+    }
+
+    @Test("First-install journal recovery precedes the fresh empty-store state check")
+    func firstInstallRecoveryPrecedesMissingStateEligibility() throws {
+        let fixture = FileManager.default.temporaryDirectory.appending(path: "skill-first-install-recovery-\(UUID().uuidString)")
+        defer { try? FileManager.default.removeItem(at: fixture) }
+        let root = fixture.appending(path: "store"), snapshot = fixture.appending(path: "snapshot")
+        let target = root.appending(path: "skills/first-install-recovery")
+        var token: String?
+        let store = SkillStore(rootDirectoryURL: root, onCatalogChange: {}, writeState: { bytes, url in
+            let transactions = try FileManager.default.contentsOfDirectory(at: root.appending(path: ".transactions"),
+                includingPropertiesForKeys: nil)
+            let current = try #require(transactions.first { FileManager.default.fileExists(atPath: $0.appending(path: "receipt.json").path) })
+            token = current.lastPathComponent
+            try FileManager.default.copyItem(at: current, to: snapshot)
+            try FileManager.default.copyItem(at: target, to: fixture.appending(path: "replacement"))
+            // No authoritative state has ever existed; this is an actual failed first write.
+            #expect(!FileManager.default.fileExists(atPath: url.path))
+            try bytes.write(to: url.appending(path: "missing-parent"), options: .atomic)
+        })
+        let source = fixture.appending(path: "first.md")
+        try Data("---\nname: first-install-recovery\ndescription: First install\n---\nOriginal fixture\n".utf8).write(to: source)
+        let staged = try SkillImporter().stageAndInspect(fileURL: source)
+        defer { staged.cleanup() }
+        #expect(throws: Error.self) { _ = try store.install(stagedPackage: staged) }
+        #expect(store.isStateAvailable && store.revision == 0 && store.allCustomSkillDescriptors().isEmpty)
+        let record = try #require(JSONSerialization.jsonObject(with: Data(contentsOf: snapshot.appending(path: "receipt.json"))) as? [String: Any])
+        #expect(record["originalState"] == nil && record["originalSource"] == nil)
+        #expect(record["stateCommitted"] as? Bool == false)
+        // Restore the genuine captured pre-commit phase, not an invented recovery record.
+        let current = root.appending(path: ".transactions").appending(path: try #require(token))
+        try FileManager.default.copyItem(at: snapshot, to: current)
+        try FileManager.default.copyItem(at: fixture.appending(path: "replacement"), to: target)
+        let reopened = SkillStore(rootDirectoryURL: root, onCatalogChange: {})
+        let id = try HanlinSkillID(validating: "first-install-recovery")
+        #expect(reopened.isStateAvailable && reopened.isSkillEnabled(id: id) && reopened.persistenceFailure == nil)
+        #expect(reopened.revision == 0 && reopened.allCustomSkillDescriptors().isEmpty)
+        #expect(!FileManager.default.fileExists(atPath: root.appending(path: "state.json").path))
+        #expect(!FileManager.default.fileExists(atPath: current.appending(path: "receipt.json").path))
+        #expect(try FileManager.default.contentsOfDirectory(at: root.appending(path: "skills"), includingPropertiesForKeys: nil).isEmpty)
+        #expect(try FileManager.default.contentsOfDirectory(at: root.appending(path: "overrides"), includingPropertiesForKeys: nil).isEmpty)
+    }
+
+    @Test("Stale store instances cannot overwrite another window's durable choices")
+    func staleSkillStoreCannotOverwriteAnotherWindow() throws {
+        let root = FileManager.default.temporaryDirectory.appending(path: "skill-state-cas-\(UUID().uuidString)")
+        defer { try? FileManager.default.removeItem(at: root) }
+        let first = SkillStore(rootDirectoryURL: root, onCatalogChange: {})
+        let second = SkillStore(rootDirectoryURL: root, onCatalogChange: {})
+        let a = try HanlinSkillID(validating: "window-a"), b = try HanlinSkillID(validating: "window-b")
+        try first.setSkillEnabledPersisting(id: a, enabled: false)
+        let state = root.appending(path: "state.json"), original = try Data(contentsOf: state)
+        #expect(throws: Error.self) { try second.setSkillEnabledPersisting(id: b, enabled: false) }
+        #expect(second.persistenceFailure?.kind == .staleState && second.revision == 0)
+        #expect(!second.isStateAvailable && !second.isSkillEnabled(id: a))
+        #expect(try Data(contentsOf: state) == original)
+        try second.retryStateRecovery()
+        try second.setSkillEnabledPersisting(id: b, enabled: false)
+        first.setSkillEnabled(id: a, enabled: true)
+        #expect(first.persistenceFailure?.kind == .staleState && first.revision == 1)
+        try first.retryStateRecovery()
+        #expect(!first.isSkillEnabled(id: a) && !first.isSkillEnabled(id: b))
+    }
+
+    @Test("Resource file replacement preserves the original on source failure and supports identical paths",
+          arguments: ["missing", "same", "replacement"])
+    func resourceFileReplacementPreservesOriginalAndHandlesIdentity(_ source: String) throws {
+        let fixture = FileManager.default.temporaryDirectory.appending(path: "skill-resource-copy-\(UUID().uuidString)")
+        defer { try? FileManager.default.removeItem(at: fixture) }
+        let root = fixture.appending(path: "store")
+        let store = SkillStore(rootDirectoryURL: root, onCatalogChange: {})
+        let id = try HanlinSkillID(validating: "resource-copy")
+        let relative = "references/original.txt"
+        try store.saveCustomSkill(id: id, title: "Original", description: "Original", instructions: "Original")
+        try store.addOrUpdateTextResource(for: id, relativePath: relative, content: "Original resource")
+        try store.setSkillEnabledPersisting(id: id, enabled: false)
+        let target = try #require(store.safeResourceURL(for: id, relativePath: relative))
+        let incoming = source == "same" ? target : fixture.appending(path: "incoming.txt")
+        if source == "replacement" { try Data("Replacement resource".utf8).write(to: incoming) }
+        let original = try skillPersistenceBytes(in: root), revision = store.revision
+        if source == "missing" {
+            #expect(throws: Error.self) { try store.addResourceFile(for: id, relativePath: relative, sourceFileURL: incoming) }
+            #expect(try skillPersistenceBytes(in: root) == original)
+            #expect(store.persistenceFailure != nil && store.revision == revision)
+        } else {
+            try store.addResourceFile(for: id, relativePath: relative, sourceFileURL: incoming)
+            #expect(store.persistenceFailure == nil && store.revision == revision + 1)
+            #expect(try Data(contentsOf: root.appending(path: "state.json")) == original["state.json"])
+            if source == "same" { #expect(try skillPersistenceBytes(in: root) == original) }
+        }
+        #expect(store.isStateAvailable && !store.isSkillEnabled(id: id))
+        let reopened = SkillStore(rootDirectoryURL: root, onCatalogChange: {})
+        #expect(reopened.isStateAvailable && !reopened.isSkillEnabled(id: id))
+        #expect(try String(contentsOf: target, encoding: .utf8) == (source == "replacement" ? "Replacement resource" : "Original resource"))
+        if source == "replacement" { #expect(try String(contentsOf: incoming, encoding: .utf8) == "Replacement resource") }
+        // An identical but nonexistent source/destination must still report a failure.
+        let absent = target.deletingLastPathComponent().appending(path: "absent.txt")
+        #expect(throws: Error.self) {
+            try reopened.addResourceFile(for: id, relativePath: "references/absent.txt", sourceFileURL: absent)
+        }
+        #expect(!FileManager.default.fileExists(atPath: absent.path))
+        #expect(reopened.revision == 0)
+    }
+
+    @Test("Source changes roll back when the original state commit fails",
+          arguments: ["edit", "override", "reset", "delete", "install", "resource-text", "resource-file", "resource-delete"])
+    func failedSkillSourceMutationRestoresOriginalBytes(_ mutation: String) throws {
+        let fixture = FileManager.default.temporaryDirectory.appending(path: "skill-source-rollback-\(UUID().uuidString)")
+        defer { try? FileManager.default.removeItem(at: fixture) }
+        let root = fixture.appending(path: "store")
+        var rejectWrite = false, notifications = 0
+        let store = SkillStore(rootDirectoryURL: root, onCatalogChange: { notifications += 1 },
+            writeState: { bytes, url in
+                try bytes.write(to: rejectWrite ? url.appending(path: "not-a-directory") : url, options: .atomic)
+            })
+        let id = try HanlinSkillID(validating: "durable-source")
+        try store.saveCustomSkill(id: id, title: "Original", description: "Original", instructions: "Original שלום")
+        try store.addOrUpdateTextResource(for: id, relativePath: ".original.txt", content: "Preserved original resource")
+        let base = try #require(store.allCustomSkillDescriptors().first { $0.id == id })
+        if ["override", "reset"].contains(mutation) {
+            try store.createOrUpdateOverride(for: base, newInstructions: "Original override")
+        }
+        try store.setSkillEnabledPersisting(id: id, enabled: false)
+        let replacement = fixture.appending(path: "replacement.md")
+        try Data("---\nname: durable-source\ndescription: Replacement\n---\nReplacement source\n".utf8).write(to: replacement)
+        let staged = try SkillImporter().stageAndInspect(fileURL: replacement)
+        defer { staged.cleanup() }
+        let original = try skillPersistenceBytes(in: root)
+        let revision = store.revision, changes = notifications
+        rejectWrite = true
+        #expect(throws: Error.self) {
+            switch mutation {
+            case "edit": try store.saveCustomSkill(id: id, title: "Changed", description: "Changed", instructions: "Changed")
+            case "override": try store.createOrUpdateOverride(for: base, newInstructions: "Changed override")
+            case "reset": try store.resetOverridePersisting(skillID: id)
+            case "delete": try store.deleteCustomSkillPersisting(skillID: id)
+            case "resource-text": try store.addOrUpdateTextResource(for: id, relativePath: ".original.txt", content: "Changed")
+            case "resource-file": try store.addResourceFile(for: id, relativePath: ".original.txt", sourceFileURL: replacement)
+            case "resource-delete": try store.deleteResource(for: id, relativePath: ".original.txt")
+            default: _ = try store.install(stagedPackage: staged)
+            }
+        }
+        #expect(try skillPersistenceBytes(in: root) == original)
+        #expect(store.revision == revision && notifications == changes)
+        #expect(store.isStateAvailable && !store.isSkillEnabled(id: id) && store.persistenceFailure != nil)
+        #expect(FileManager.default.fileExists(atPath: staged.skillRootDirectoryURL.appending(path: "SKILL.md").path))
+        let reopened = SkillStore(rootDirectoryURL: root, onCatalogChange: {})
+        #expect(reopened.isStateAvailable && !reopened.isSkillEnabled(id: id))
+        #expect(try skillPersistenceBytes(in: root) == original)
+        if mutation == "install" {
+            rejectWrite = false
+            let installed = try store.install(stagedPackage: staged)
+            #expect(installed.descriptor.summary.preferredValue() == "Replacement")
+            #expect(!installed.isEnabled && store.revision == revision + 1)
+        }
+    }
+
+    @Test("Interrupted source transactions recover only exact recorded state and sources",
+          arguments: ["before-source", "after-source", "committed", "tampered-source", "tampered-state", "unsafe-id",
+                      "ambiguous-state", "resource-unacknowledged", "resource-acknowledged"])
+    func interruptedSkillMutationRecoversOnlyExactSources(_ phase: String) throws {
+        let fixture = FileManager.default.temporaryDirectory.appending(path: "skill-source-recovery-\(UUID().uuidString)")
+        defer { try? FileManager.default.removeItem(at: fixture) }
+        let root = fixture.appending(path: "store"), snapshot = fixture.appending(path: "snapshot")
+        let target = root.appending(path: "skills/recovery-source")
+        let resourceOnly = phase.hasPrefix("resource-")
+        var capture = false
+        var capturedState: Data?
+        var token: String?
+        let store = SkillStore(rootDirectoryURL: root, onCatalogChange: {}, writeState: { bytes, url in
+            if capture {
+                // Snapshot the ORIGINAL transaction at its real pre-commit I/O
+                // boundary, then cause a real filesystem error. No invented receipt.
+                let transactions = try FileManager.default.contentsOfDirectory(at: root.appending(path: ".transactions"),
+                    includingPropertiesForKeys: nil)
+                let current = try #require(transactions.first { FileManager.default.fileExists(atPath: $0.appending(path: "receipt.json").path) })
+                token = current.lastPathComponent
+                capturedState = bytes
+                try FileManager.default.copyItem(at: current, to: snapshot)
+                try FileManager.default.copyItem(at: target, to: fixture.appending(path: "replacement"))
+                try bytes.write(to: url.appending(path: "not-a-directory"), options: .atomic)
+            } else {
+                try bytes.write(to: url, options: .atomic)
+            }
+        })
+        let id = try HanlinSkillID(validating: "recovery-source")
+        try store.saveCustomSkill(id: id, title: "Original", description: "Original", instructions: "Original")
+        try store.addOrUpdateTextResource(for: id, relativePath: "original.txt", content: "Original resource")
+        try store.setSkillEnabledPersisting(id: id, enabled: false)
+        let stateURL = root.appending(path: "state.json"), originalState = try Data(contentsOf: stateURL)
+        capture = true
+        #expect(throws: Error.self) {
+            if resourceOnly {
+                try store.addOrUpdateTextResource(for: id, relativePath: "original.txt", content: "Replacement resource")
+            } else {
+                try store.saveCustomSkill(id: id, title: "Replacement", description: "Replacement", instructions: "Replacement",
+                    preferredToolIDs: ["quick_calculate"])
+            }
+        }
+        if resourceOnly { #expect(capturedState == originalState) }
+        let current = root.appending(path: ".transactions").appending(path: try #require(token))
+        try FileManager.default.copyItem(at: snapshot, to: current)
+        if phase == "before-source" {
+            try FileManager.default.removeItem(at: current.appending(path: "original"))
+            try FileManager.default.copyItem(at: fixture.appending(path: "replacement"), to: current.appending(path: "replacement"))
+        } else {
+            try FileManager.default.removeItem(at: target)
+            try FileManager.default.copyItem(at: fixture.appending(path: "replacement"), to: target)
+        }
+        if phase == "committed" { try #require(capturedState).write(to: stateURL, options: .atomic) }
+        if phase == "tampered-source" { try Data("unrecognized source".utf8).write(to: target.appending(path: "SKILL.md")) }
+        if phase == "tampered-state" {
+            try HanlinSkillMetadata.encoder().encode(SkillStore.StoreState(disabledSkillIDs: ["unexpected"])).write(to: stateURL)
+        }
+        let receiptURL = current.appending(path: "receipt.json")
+        if phase == "unsafe-id" || phase == "ambiguous-state" || phase == "resource-acknowledged" {
+            var record = try #require(JSONSerialization.jsonObject(with: Data(contentsOf: receiptURL)) as? [String: Any])
+            if phase == "unsafe-id" { record["skillID"] = "../outside" }
+            else if phase == "resource-acknowledged" { record["stateCommitted"] = true }
+            else { record["replacementState"] = record["originalState"] }
+            try JSONSerialization.data(withJSONObject: record).write(to: receiptURL)
+        }
+        let before = try skillPersistenceBytes(in: root, includeTransactions: true)
+        let reopened = SkillStore(rootDirectoryURL: root, onCatalogChange: {})
+        if phase.hasPrefix("tampered") || phase == "unsafe-id" || phase == "ambiguous-state" || phase == "resource-unacknowledged" {
+            #expect(!reopened.isStateAvailable && !reopened.isSkillEnabled(id: id))
+            #expect(reopened.persistenceFailure != nil && reopened.revision == 0)
+            #expect(try skillPersistenceBytes(in: root, includeTransactions: true) == before)
+        } else {
+            #expect(reopened.isStateAvailable && !reopened.isSkillEnabled(id: id))
+            let descriptor = try #require(reopened.allCustomSkillDescriptors().first { $0.id == id })
+            #expect(descriptor.title.preferredValue() == (phase == "committed" ? "Replacement" : "Original"))
+            #expect(try Data(contentsOf: stateURL) == (phase == "committed" ? capturedState : originalState))
+            #expect(!FileManager.default.fileExists(atPath: receiptURL.path))
+            if resourceOnly {
+                #expect(try String(contentsOf: target.appending(path: "original.txt"), encoding: .utf8) == "Replacement resource")
+            }
+        }
+    }
+
+    private func skillPersistenceBytes(in root: URL, includeTransactions: Bool = false) throws -> [String: Data] {
+        var result: [String: Data] = [:]
+        let files = try #require(FileManager.default.enumerator(at: root,
+            includingPropertiesForKeys: [.isRegularFileKey]))
+        for case let url as URL in files {
+            let relative = String(url.path.dropFirst(root.path.count + 1))
+            if relative == ".state.lock" || (!includeTransactions && relative.hasPrefix(".transactions/")) { continue }
+            if try url.resourceValues(forKeys: [.isRegularFileKey]).isRegularFile == true {
+                result[relative] = try Data(contentsOf: url)
+            }
+        }
+        return result
+    }
+
+
     @Test("SkillMarkdownParser parses frontmatter and serializes roundtrip")
     func markdownParserRoundtrip() throws {
         let content = """

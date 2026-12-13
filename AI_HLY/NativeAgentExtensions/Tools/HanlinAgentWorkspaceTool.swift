@@ -11,7 +11,7 @@ struct HanlinAgentWorkspaceTool: NativeTool {
     static var descriptor: HanlinComposerCapabilityDescriptor {
         .init(reference: .init(kind: .tool, sourceID: HanlinAgentAssistantToolExports.providerID,
             capabilityID: toolName), title: "Agent workspace",
-            summary: "Inspect, version, read and export actual retained artifacts in the original workspace.",
+            summary: "Inspect, version, restore, read and export actual retained artifacts in the original workspace.",
             systemImage: "archivebox")
     }
     var catalogEntry: NativeToolCatalogEntry {
@@ -35,14 +35,17 @@ struct HanlinAgentWorkspaceTool: NativeTool {
         register verifies and indexes an already-retained NativeUIFileReference without copying its bytes.
         update uses expectedMetadataRevision and changes only title/retention.
         export writes the selected version once through the original Host file service and returns a file reference.
-        A registrationError after export means bytes were already saved; repair metadata, never repeat that export automatically.
+        restore requires reference, expectedLatestVersion and fileName. It copies the selected retained version's verified bytes
+        into a new version of the same artifact, preserving its title, MIME type and retention, with the source version as a dependency.
+        Removed bytes cannot be restored. Earlier versions and tombstones remain unchanged.
+        A registrationError after export or restore means bytes were already saved; repair metadata, never repeat that write automatically.
         forget requires expectedMetadataRevision and removes this index entry plus its owned tool-result payload.
         It preserves externally retained native files and all canonical execution/effect receipts.
         cleanup explicitly removes only cache entries whose expiresAt has passed; durable and unspecified-expiry entries remain.
         Retention defaults to durable with no artificial count/byte cap. expiresAt is an ISO 8601 timestamp.
         """, parameters: NativeToolSchema.object(properties: [
             "operation": NativeToolSchema.string(description: "Workspace operation", enumValues:
-                ["list","get","read","create","register","update","export","forget","cleanup"]),
+                ["list","get","read","create","register","update","export","restore","forget","cleanup"]),
             "reference": ["type": "string"], "artifactID": ["type": "string", "format": "uuid"],
             "expectedLatestVersion": ["type": "integer", "minimum": 1],
             "expectedMetadataRevision": ["type": "integer", "minimum": 1],

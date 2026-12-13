@@ -128,6 +128,60 @@ struct HanlinDualWidgetEnginesTests {
             "memoryPeak": "NOT_MEASURED", "deviceOrWidgetKitLatency": "NOT_MEASURED", "measurements": records])
     }
     #if os(macOS)
+    @Test func originalSettingsTextValidationPreservesDiagnosticsForInvalidLimits() throws {
+        func diagnostics(maximum: Double?, defaultValue: Any, placeholder: String? = nil) throws -> [(code: String, message: String)] {
+            var declaration: [String: Any] = ["key": "title", "type": "text", "title": "Title", "default": defaultValue]
+            if let maximum { declaration["maxLength"] = maximum }
+            if let placeholder { declaration["placeholder"] = placeholder }
+            // These are finite JSON-representable declarations, decoded by the
+            // same original native type before its real Settings validator runs.
+            let data = try JSONSerialization.data(withJSONObject: declaration)
+            let setting = try JSONDecoder().decode(WidgetPackageSetting.self, from: data)
+            var manifest = WidgetPackageManifest.newProject(name: "Settings validation")
+            manifest.minimumRuntimeVersion = "1.7"
+            manifest.settings = [setting]
+            var issues: [(code: String, message: String)] = []
+            WidgetPackageSettings.validate(manifest) { issues.append((code: $0, message: $1)) }
+            return issues
+        }
+
+        let valid: [(Double?, String)] = [(nil, String(repeating: "x", count: 100)),
+                                         (1, "x"), (500, String(repeating: "x", count: 500))]
+        for (maximum, value) in valid {
+            let issues = try diagnostics(maximum: maximum, defaultValue: value)
+            #expect(issues.isEmpty)
+        }
+
+        let defaultLimit = try diagnostics(maximum: nil, defaultValue: String(repeating: "x", count: 101))
+        #expect(defaultLimit.map(\.code) == ["invalid_setting_default"])
+        #expect(defaultLimit.first?.message == "Setting title needs a text default of at most 100 characters.")
+
+        let invalidDefault = try diagnostics(maximum: 3, defaultValue: "four")
+        #expect(invalidDefault.map(\.code) == ["invalid_setting_default"])
+        #expect(invalidDefault.first?.message == "Setting title needs a text default of at most 3 characters.")
+
+        let invalidType = try diagnostics(maximum: 3, defaultValue: false)
+        #expect(invalidType.map(\.code) == ["invalid_setting_default"])
+        #expect(invalidType.first?.message == "Setting title needs a text default of at most 3 characters.")
+
+        let invalidLength = try diagnostics(maximum: 501, defaultValue: "x")
+        #expect(invalidLength.map(\.code) == ["invalid_setting_length"])
+
+        let fractionalLength = try diagnostics(maximum: 3.5, defaultValue: "four")
+        #expect(fractionalLength.map(\.code) == ["invalid_setting_length", "invalid_setting_default"])
+        #expect(fractionalLength.last?.message == "Setting title needs a text default of at most 3 characters.")
+
+        // Int.max rounds upward when represented by Double on this platform.
+        // Neither that boundary nor the larger finite limits may trap while
+        // formatting a rejected declaration, or skip the later placeholder error.
+        for maximum in [-1e100, 1e100, Double(Int.max)] {
+            let issues = try diagnostics(maximum: maximum, defaultValue: 0,
+                                         placeholder: String(repeating: "x", count: 81))
+            #expect(issues.map(\.code) == ["invalid_setting_length", "invalid_setting_default", "invalid_setting_placeholder"])
+            #expect(issues.dropFirst().first?.message == "Setting title needs a text default of at most \(String(maximum)) characters.")
+        }
+    }
+
     @Test func originalScriptWidgetHTTPUsesBoundedRealTransport() throws {
         let root = try temporary()
         let stagesFile = root.appending(path: "native-stages.jsonl")

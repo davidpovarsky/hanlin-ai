@@ -24,6 +24,7 @@ public struct ToolActivityPresentationDescriptor: Codable, Hashable, Sendable {
   public var completedTitle: String
   public var failedTitle: String
   public var visibleArgumentKeys: [String]
+  public var presentationIconKey: String? = nil
   public var icons: HanlinToolIconSet? = nil
 
     public init(
@@ -33,7 +34,8 @@ public struct ToolActivityPresentationDescriptor: Codable, Hashable, Sendable {
         completedTitle: String,
         failedTitle: String,
         visibleArgumentKeys: [String],
-        icons: HanlinToolIconSet? = nil
+        icons: HanlinToolIconSet? = nil,
+        presentationIconKey: String? = nil
     ) {
         self.kind = kind
         self.systemImage = systemImage
@@ -41,6 +43,7 @@ public struct ToolActivityPresentationDescriptor: Codable, Hashable, Sendable {
         self.completedTitle = completedTitle
         self.failedTitle = failedTitle
         self.visibleArgumentKeys = visibleArgumentKeys
+        self.presentationIconKey = presentationIconKey
         self.icons = icons
     }
 }
@@ -91,6 +94,20 @@ public struct ToolPresentationProfile: Codable, Hashable, Sendable {
     self.resultDisplayPolicy = resultDisplayPolicy
     self.canonicalExecutionPresentation = canonicalExecutionPresentation
     self.canonicalEmbeddedPresentation = canonicalEmbeddedPresentation
+  }
+
+  /// Historical profiles predate explicit artwork keys. Recover only known
+  /// identity formats, without interpreting a translated title or call ID.
+  public var resolvedIconKey: String {
+    if let key = activity.presentationIconKey { return key }
+    let parts = identity.split(separator: ".", maxSplits: 2)
+    if parts.count == 3, parts[0] == "mcp", let server = UUID(uuidString: String(parts[1])) {
+      return HanlinToolIdentityKey.mcpTool(server.uuidString.lowercased(), String(parts[2]))
+    }
+    for prefix in ["legacy.", "semantic.", "native.", "generic."] where identity.hasPrefix(prefix) {
+      return HanlinToolIdentityKey.tool(String(identity.dropFirst(prefix.count)))
+    }
+    return HanlinToolIdentityKey.tool(identity)
   }
 
   /// Uses explicit provider/native profile metadata, never tool-name heuristics.

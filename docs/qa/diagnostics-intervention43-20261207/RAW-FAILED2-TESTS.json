@@ -1,0 +1,62 @@
+{
+  "devices" : [
+    {
+      "architecture" : "arm64",
+      "deviceId" : "04194573-B8B0-49AE-9669-16C6D4EFAE7F",
+      "deviceName" : "Hanlin-P0-Schemas-6eb62b84-acceptance-live-intervention-failed2-6eb62b84",
+      "modelName" : "iPhone 18 Pro",
+      "osBuildNumber" : "24A434",
+      "osVersion" : "27.0",
+      "platform" : "iOS Simulator"
+    }
+  ],
+  "testNodes" : [
+    {
+      "children" : [
+        {
+          "children" : [
+            {
+              "children" : [
+                {
+                  "duration" : "0,24s",
+                  "durationInSeconds" : 0.24486708641052246,
+                  "name" : "originalUUIDPayloadAndSequenceRulesRemainUnchanged()",
+                  "nodeIdentifier" : "HanlinConversationLiveInterventionTests/originalUUIDPayloadAndSequenceRulesRemainUnchanged()",
+                  "nodeIdentifierURL" : "test://com.apple.xcode/AI_HLY/AI_HLYTests/HanlinConversationLiveInterventionTests/originalUUIDPayloadAndSequenceRulesRemainUnchanged()",
+                  "nodeType" : "Test Case",
+                  "result" : "Passed"
+                },
+                {
+                  "duration" : "5s",
+                  "durationInSeconds" : 5.176685094833374,
+                  "name" : "publicControllerAdmitsTheOriginalInstructionIntoTheNextHTTPBody()",
+                  "nodeIdentifier" : "HanlinConversationLiveInterventionTests/publicControllerAdmitsTheOriginalInstructionIntoTheNextHTTPBody()",
+                  "nodeIdentifierURL" : "test://com.apple.xcode/AI_HLY/AI_HLYTests/HanlinConversationLiveInterventionTests/publicControllerAdmitsTheOriginalInstructionIntoTheNextHTTPBody()",
+                  "nodeType" : "Test Case",
+                  "result" : "Passed"
+                }
+              ],
+              "name" : "Original live-intervention frontdoor",
+              "nodeIdentifierURL" : "test://com.apple.xcode/AI_HLY/AI_HLYTests/HanlinConversationLiveInterventionTests",
+              "nodeType" : "Test Suite",
+              "result" : "Passed"
+            }
+          ],
+          "name" : "AI_HLYTests",
+          "nodeIdentifierURL" : "test://com.apple.xcode/AI_HLY/AI_HLYTests",
+          "nodeType" : "Unit test bundle",
+          "result" : "Passed"
+        }
+      ],
+      "name" : "AI_HLY",
+      "nodeType" : "Test Plan",
+      "result" : "Passed"
+    }
+  ],
+  "testPlanConfigurations" : [
+    {
+      "configurationId" : "1",
+      "configurationName" : "Test Scheme Action"
+    }
+  ]
+}

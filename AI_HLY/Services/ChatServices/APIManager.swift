@@ -84,6 +84,9 @@ class APIManager: HanlinCredentialResolver, HanlinMemoryStore {
     private var agentSDKRequest: HanlinAppAgentSessionOwner.Request?
     private var dataAccess: HanlinAppAgentSessionOwner.DataAccess?
     private var dataModel: HanlinModelReference?
+    private var preparedHomeBinding: HanlinAppAgentSessionOwner.HomeBinding?
+    private var inheritedHomeOperation: HanlinAppAgentSessionOwner.HomeOperationScope?
+    @TaskLocal private static var originalHomeOperation: HanlinAppAgentSessionOwner.HomeOperationScope?
     
     // MARK: 属性声明
     var searchResources: [Resource]?
@@ -123,6 +126,8 @@ class APIManager: HanlinCredentialResolver, HanlinMemoryStore {
     private let runLifecycle: AgentRunLifecycleCoordinator
     private let userInitiated: Bool
     private let expectedAgentProfile: HanlinAgentProfile?
+    /// Only an admitted explicit historical child receives this current-row binding.
+    private var retainedAgentAuthority: HanlinAgentProfile?
     private let providerCredentials: HanlinAppProviderCredentials
     private let chatEngineFactory: () -> HanlinChatEngine
     private var currentTask: URLSessionDataTask? // 当前流式请求任务
@@ -200,6 +205,8 @@ class APIManager: HanlinCredentialResolver, HanlinMemoryStore {
     func bindDataAccess(request: HanlinAppAgentSessionOwner.Request, model: HanlinModelReference) throws -> HanlinAppAgentSessionOwner.DataAccess {
         let access = try agentSessionOwner.prepareDataAccess(request: request, modelContext: context)
         agentSDKRequest = request
+        preparedHomeBinding = nil
+        inheritedHomeOperation = nil
         dataAccess = access
         dataModel = model
         return access
@@ -207,11 +214,34 @@ class APIManager: HanlinCredentialResolver, HanlinMemoryStore {
 
     private func requireDataAccess(namespace: HanlinConversationNamespace? = nil,
                                    expected: HanlinAppAgentSessionOwner.DataAccess? = nil) throws -> HanlinAppAgentSessionOwner.DataAccess {
-        guard !isCancelled, let dataAccess, let request = agentSDKRequest,
-              namespace.map({ $0 == dataAccess.namespace }) ?? true,
-              expected.map({ $0 == dataAccess }) ?? true else { throw HanlinHostError.staleContext }
-        try agentSessionOwner.requireDataAccess(dataAccess, request: request, modelContext: context)
-        return dataAccess
+        try originalDataScope(namespace: namespace, expected: expected).access
+    }
+
+    private func originalDataScope(namespace: HanlinConversationNamespace? = nil,
+                                   expected: HanlinAppAgentSessionOwner.DataAccess? = nil) throws
+        -> (request: HanlinAppAgentSessionOwner.RequestScope, access: HanlinAppAgentSessionOwner.DataAccess,
+            home: HanlinAppAgentSessionOwner.HomeOperationScope?) {
+        guard !isCancelled else { throw HanlinHostError.staleContext }
+        if let current = retainedAgentAuthority {
+            guard let selected = expectedAgentProfile else { throw HanlinHostError.staleContext }
+            try HanlinAgentAssistantToolExports.requireSelected(selected, current: current, context: context)
+        }
+        if let request = agentSDKRequest {
+            guard let dataAccess, namespace.map({ $0 == dataAccess.namespace }) ?? true,
+                  expected.map({ $0 == dataAccess }) ?? true else { throw HanlinHostError.staleContext }
+            try agentSessionOwner.requireDataAccess(dataAccess, request: request, modelContext: context)
+            return (.init(request), dataAccess, nil)
+        }
+        // A preparation/mount grants no memory or credential access. Only the
+        // actual captured Host operation, or its original child, reaches this path.
+        guard let operation = inheritedHomeOperation ?? (preparedHomeBinding == nil ? nil : Self.originalHomeOperation),
+              namespace.map({ $0 == operation.access.namespace }) ?? true,
+              expected.map({ $0 == operation.access }) ?? true,
+              dataAccess.map({ $0 == operation.access }) ?? true else { throw HanlinHostError.staleContext }
+        if let binding = preparedHomeBinding { try agentSessionOwner.requireAgentHome(binding) }
+        try agentSessionOwner.requireAgentHomeOperation(operation)
+        try agentSessionOwner.requireDataAccess(operation.access, request: operation.request, modelContext: context)
+        return (operation.request, operation.access, operation)
     }
 
     func credential(for model: HanlinModelReference, namespace: HanlinConversationNamespace) throws -> String {
@@ -279,6 +309,11 @@ class APIManager: HanlinCredentialResolver, HanlinMemoryStore {
                 throw HanlinHostError.denied
             }
         } else if crossSession && !isCrossMemoryEnabled() { throw HanlinHostError.denied }
+        let original = try originalDataScope(expected: access)
+        if let home = original.home {
+            guard let actualProfile = HanlinAgentProfileContext.current,
+                  actualProfile == (expectedAgentProfile ?? home.profile) else { throw HanlinHostError.staleContext }
+        }
         return access
     }
 
@@ -287,7 +322,7 @@ class APIManager: HanlinCredentialResolver, HanlinMemoryStore {
         _ = try requireMemoryAccess(crossSession: true)
         // Originless legacy notes remain visible only through the existing explicit shared setting.
         // New agent notes retain their actual host/conversation ownership.
-        guard let request = agentSDKRequest else { throw HanlinHostError.staleContext }
+        let request = try originalDataScope(namespace: namespace).request
         return try context.fetch(FetchDescriptor<MemoryArchive>(
             sortBy: [SortDescriptor(\.timestamp, order: .reverse)])).filter {
                 $0.isVisible(namespace: namespace, conversationID: request.conversationID,
@@ -306,9 +341,12 @@ class APIManager: HanlinCredentialResolver, HanlinMemoryStore {
     func saveMemory(content: String) -> Bool {
         do {
             let access = try requireMemoryAccess(crossSession: false)
+            let request = try originalDataScope(expected: access).request
             let newMemory = MemoryArchive(content: content, timestamp: Date())
-            if let profile = HanlinAgentProfileContext.current, let request = agentSDKRequest {
+            if let profile = HanlinAgentProfileContext.current {
                 try newMemory.bindOrigin(namespace: access.namespace, conversationID: request.conversationID, profile: profile)
+            } else if request.rowID == nil {
+                throw HanlinHostError.staleContext
             }
             context.insert(newMemory)
             try context.save()
@@ -487,7 +525,7 @@ class APIManager: HanlinCredentialResolver, HanlinMemoryStore {
         do {
             // 2. 执行查询
             let access = try requireMemoryAccess(crossSession: true)
-            guard let request = agentSDKRequest else { throw HanlinHostError.staleContext }
+            let request = try originalDataScope(expected: access).request
             let results = try context.fetch(descriptor).filter {
                 $0.isVisible(namespace: access.namespace, conversationID: request.conversationID,
                              profile: HanlinAgentProfileContext.current)
@@ -1525,6 +1563,13 @@ class APIManager: HanlinCredentialResolver, HanlinMemoryStore {
     }
     
     // MARK: - 任务取消
+    /// The original producer already joins any preceding retirement before a
+    /// new request starts. A lifetime owner may retain this exact tail without
+    /// acquiring dispatch authority or constructing another producer.
+    var retainedAgentProducerTail: Task<Void, Never>? {
+        activeAgentProducerTask ?? pendingAgentProducerDrain
+    }
+
     @discardableResult
     private func retireAgentProducer() -> Task<Void, Never>? {
         guard let producer = activeAgentProducerTask else { return pendingAgentProducerDrain }
@@ -1558,6 +1603,8 @@ class APIManager: HanlinCredentialResolver, HanlinMemoryStore {
         isCancelled = true
         dataAccess = nil
         dataModel = nil
+        preparedHomeBinding = nil
+        inheritedHomeOperation = nil
         agentSessionOwner.cancel()
         activeLocalLLMDriver?.stop()
         activeLocalLLMDriver = nil
@@ -2606,6 +2653,7 @@ class APIManager: HanlinCredentialResolver, HanlinMemoryStore {
         }
         try modelInfo.persistAgentProfileMigration()
         if frozenProfile?.tools.contains(where: { $0.exposure == .direct }) == true,
+           assistantToolScope.capabilityRestriction?.isEmpty != true,
            !modelInfo.agentCapabilities.supportsNativeToolCalling || !ifToolUse {
             throw HanlinComposerCapabilityError.toolsUnsupported
         }
@@ -2615,6 +2663,7 @@ class APIManager: HanlinCredentialResolver, HanlinMemoryStore {
             chatID: stableChatID,
             isTemporaryChat: assistantToolScope.isTemporaryChat,
             capabilityAttachments: assistantToolScope.capabilityAttachments,
+            capabilityRestriction: assistantToolScope.capabilityRestriction,
             agentProfile: frozenProfile,
             availableAgentProfiles: availableAgentProfiles
         )
@@ -2622,7 +2671,8 @@ class APIManager: HanlinCredentialResolver, HanlinMemoryStore {
             attachments: session.catalogAttachments, catalog: HanlinComposerCapabilities.catalog()
                 + HanlinAgentAssistantToolExports.descriptors(profiles: availableAgentProfiles))
         session.boundToolScope = agentToolScope
-        guard session.capabilityAttachments == assistantToolScope.capabilityAttachments else {
+        guard session.capabilityAttachments == assistantToolScope.capabilityAttachments,
+              session.capabilityRestriction == assistantToolScope.capabilityRestriction else {
             throw HanlinHostError.staleContext
         }
         let currentRunID = runID ?? session.id
@@ -2775,6 +2825,26 @@ class APIManager: HanlinCredentialResolver, HanlinMemoryStore {
                     
                     continuation.yield(StreamData(operationalState: currentLanguagePrefix ? "正在发送请求" : "Sending request"))
                     
+                    // LOCAL shares the original request, Session and conversation lifetime.
+                    if modelInfo.company?.uppercased() == "LOCAL" {
+                        guard !ifToolUse, session.capabilityAttachments.isEmpty,
+                              session.agentProfile?.defaultToolExposure != .direct,
+                              session.agentProfile?.tools.contains(where: { $0.exposure != .disabled }) != true else {
+                            throw HanlinComposerCapabilityError.toolsUnsupported
+                        }
+                        let local = try self.makeLocalTextCandidate(model: modelInfo,
+                            access: self.requireDataAccess(),
+                            temperature: session.agentProfile?.runtime.temperature ?? temperature,
+                            topP: topP, maxTokens: maxTokens)
+                        await self.agentDiagnosticsRecorder?.setAgentEngineKind("local")
+                        try await self.processSDKAgentEngine(runID: currentRunID,
+                            formattedMessages: finalFormattedMessages, modelInfo: modelInfo,
+                            chatConfig: local.configuration, preparedAssistantTools: nil, session: session,
+                            currentLanguage: currentLanguage, currentLanguagePrefix: currentLanguagePrefix,
+                            continuation: continuation, modelCandidate: local.candidate)
+                        return
+                    }
+
                     // 获取与模型厂商匹配的完整 Provider 配置。
                     if HanlinAppleModelCatalogAdapter.isNative(modelInfo) {
                         let nativeConfiguration = try HanlinAppleModelCatalogAdapter.configuration(
@@ -2913,13 +2983,14 @@ class APIManager: HanlinCredentialResolver, HanlinMemoryStore {
                         }
 
                         // Build model-visible tool schemas strictly from session + meta tools
+                        try session.requireCurrentCapabilityRestriction()
                         var visibleTools: [[String: Any]] = []
                         visibleTools.append(LoadSkillTool.schema)
                         visibleTools.append(ToolSearchTool.schema)
                         visibleTools.append(ReadToolResultTool.schema)
                         visibleTools.append(ReadSkillResourceTool.schema)
                         if let prepared = preparedAssistantTools {
-                            let exposed = prepared.schemas(for: session.exposedToolAliases)
+                            let exposed = prepared.schemas(for: Set(session.exposedToolAliases.filter(session.permitsToolAlias)))
                             visibleTools.append(contentsOf: exposed)
                         }
                         visibleTools = ToolSchemaDecorator.decorate(
@@ -2929,7 +3000,7 @@ class APIManager: HanlinCredentialResolver, HanlinMemoryStore {
                         if modelInfo.agentCapabilities.supportsReportProgressTool {
                             visibleTools.append(ToolSchemaDecorator.reportProgressSchema())
                         }
-                        tools = visibleTools
+                        tools = session.capabilityRestriction?.isEmpty == true ? [] : visibleTools
                     }
 
                     if HanlinCoreAIProvider.isCoreAI(chatConfig)
@@ -3319,7 +3390,7 @@ class APIManager: HanlinCredentialResolver, HanlinMemoryStore {
                     }
                     if depth == 0 {
                         try userOperation?.markSucceeded()
-                        await self.agentDiagnosticsRecorder?.complete(status: "completed")
+                        await self.agentDiagnosticsRecorder?.complete(status: "completed", waitForJournal: false)
                     }
                     // 流完成
                     RuntimeUserOperation.finishStream(continuation)
@@ -3337,9 +3408,12 @@ class APIManager: HanlinCredentialResolver, HanlinMemoryStore {
                         )
                     }
                     if depth == 0 {
+                        // Publish the terminal snapshot and queue its ordered checkpoint.
+                        // The failed stream must not wait for earlier diagnostic writes.
                         await self.agentDiagnosticsRecorder?.complete(
                             status: userOperation?.snapshot.reason == nil ? "failed" : "interrupted",
-                            error: userOperation?.snapshot.reason ?? AgentSafeError(error).message
+                            error: userOperation?.snapshot.reason ?? AgentSafeError(error).message,
+                            waitForJournal: false
                         )
                     }
                     if let userOperation, let reason = userOperation.snapshot.reason {
@@ -3843,6 +3917,8 @@ class APIManager: HanlinCredentialResolver, HanlinMemoryStore {
         self.agentSDKRequest = agentSDKRequest
         dataAccess = nil
         dataModel = nil
+        preparedHomeBinding = nil
+        inheritedHomeOperation = nil
         guard await self.runLifecycle.beginRun(admission: lifecycleAdmission, recorder: nil) else {
             throw HanlinChatError.cancelled
         }
@@ -4035,7 +4111,11 @@ class APIManager: HanlinCredentialResolver, HanlinMemoryStore {
         if !assistantToolScope.capabilityAttachments.isEmpty && !ifToolUse {
             throw HanlinComposerCapabilityError.toolsUnsupported
         }
-        try HanlinComposerCapabilities.validate(assistantToolScope.capabilityAttachments)
+        let capabilityCatalog = try HanlinComposerCapabilities.catalog(in: context)
+        try HanlinComposerCapabilities.validate(assistantToolScope.capabilityAttachments, catalog: capabilityCatalog)
+        if let restriction = assistantToolScope.capabilityRestriction {
+            try HanlinComposerCapabilities.validate(restriction, catalog: capabilityCatalog)
+        }
         if let agentSDKRequest, agentSDKRequest.uiRunID != runID { throw HanlinHostError.resultMismatch }
         let admission = try await admitRequest(agentSDKRequest, runID: runID)
         let admissionEpoch = admission.epoch, ownerAdmission = admission.owner, lifecycleAdmission = admission.lifecycle
@@ -4074,12 +4154,12 @@ class APIManager: HanlinCredentialResolver, HanlinMemoryStore {
             try requireRequestAdmission(epoch: admissionEpoch, ownerAdmission: ownerAdmission,
                                     lifecycleAdmission: lifecycleAdmission)
         } catch {
-            await recorder?.complete(status: "cancelled")
+            await recorder?.complete(status: "cancelled", waitForJournal: false)
             throw error
         }
         guard !isCancelled, !Task.isCancelled,
               self.runLifecycle.attachRecorder(recorder, for: runID) else {
-            await recorder?.complete(status: "cancelled")
+            await recorder?.complete(status: "cancelled", waitForJournal: false)
             throw HanlinChatError.cancelled
         }
         agentDiagnosticsRecorder = recorder
@@ -4095,22 +4175,8 @@ class APIManager: HanlinCredentialResolver, HanlinMemoryStore {
             supportsImageGen: modelInfo.supportsImageGen
         )
         switch executionRoute {
-        case .localText:
-            await agentDiagnosticsRecorder?.setAgentEngineKind("local")
-            try requireRequestAdmission(epoch: admissionEpoch, ownerAdmission: ownerAdmission,
-                                    lifecycleAdmission: lifecycleAdmission)
-            return try await processLocalModel(messages: messages,
-                                               modelInfo: modelInfo,
-                                               currentLanguage: currentLanguage,
-                                               temperature: temperature,
-                                               topP: topP,
-                                               maxTokens: maxTokens,
-                                               selectedPromptsContent: selectedPromptsContent,
-                                               systemMessage: systemMessage,
-                                               isObservation: isObservation
-            )
-        case .remoteText:
-            if !modelInfo.supportsTextGen {
+        case .localText, .remoteText:
+            if case .remoteText = executionRoute, !modelInfo.supportsTextGen {
                 modelInfo.supportsTextGen = true
                 try? context.save()
             }
@@ -4166,92 +4232,8 @@ class APIManager: HanlinCredentialResolver, HanlinMemoryStore {
     static func convertFormattedMessagesToSDKMessages(
         _ formattedMessages: [[String: Any]]
     ) -> (baseSystemPrompt: String?, messages: [HanlinAISDKMessage]) {
-        var systemParts: [String] = []
-        var sdkMessages: [HanlinAISDKMessage] = []
-
-        for msg in formattedMessages {
-            let role = (msg["role"] as? String ?? "").lowercased()
-            let parts = extractMessageParts(from: msg["content"])
-
-            if role == "system" || role == "developer" {
-                let text = parts.compactMap { part -> String? in
-                    if case .text(let value) = part { return value }
-                    return nil
-                }.joined(separator: "\n")
-                if !text.isEmpty && !systemParts.contains(text) {
-                    // The generated prompt's first block contains stable
-                    // instructions; subsequent system blocks retain their
-                    // authority and distinct provider-cache boundaries.
-                    sdkMessages.append(HanlinAISDKMessage(
-                        role: .system, text: text, cacheBreakpoint: systemParts.isEmpty
-                    ))
-                    systemParts.append(text)
-                }
-            } else if role == "assistant" {
-                let text = parts.compactMap { part -> String? in
-                    if case .text(let value) = part { return value }
-                    return nil
-                }.joined(separator: "\n")
-                sdkMessages.append(HanlinAISDKMessage(role: .assistant, text: text))
-            } else {
-                guard !parts.isEmpty else { continue }
-                sdkMessages.append(HanlinAISDKMessage(role: .user, parts: parts))
-            }
-        }
-
-        if !sdkMessages.contains(where: { $0.role != .system }) {
-            sdkMessages.append(HanlinAISDKMessage(role: .user, text: ""))
-        }
-
-        // nil selects the shared engine's structured system-message path.
-        // Collapsing these blocks back to one string loses the stable boundary.
-        return (nil, sdkMessages)
+        HanlinSDKMessageConversion.convertFormattedMessagesToSDKMessages(formattedMessages)
     }
-
-    private static func extractMessageParts(from rawContent: Any?) -> [HanlinAISDKMessagePart] {
-        if let stringContent = rawContent as? String {
-            return [.text(stringContent)]
-        }
-
-        guard let arrayContent = rawContent as? [[String: Any]] else {
-            return []
-        }
-
-        var parts: [HanlinAISDKMessagePart] = []
-        for item in arrayContent {
-            let itemType = (item["type"] as? String ?? "").lowercased()
-            if itemType == "text", let text = item["text"] as? String {
-                parts.append(.text(text))
-            } else if itemType == "image_url" {
-                let urlString: String?
-                if let dict = item["image_url"] as? [String: Any] {
-                    urlString = dict["url"] as? String
-                } else {
-                    urlString = item["image_url"] as? String
-                }
-                guard let rawURL = urlString?.trimmingCharacters(in: .whitespacesAndNewlines),
-                      !rawURL.isEmpty else { continue }
-
-                if rawURL.lowercased().hasPrefix("data:") {
-                    // Format: data:image/jpeg;base64,<payload>
-                    let withoutPrefix = String(rawURL.dropFirst("data:".count))
-                    let segments = withoutPrefix.components(separatedBy: ";base64,")
-                    if segments.count == 2,
-                       let data = Data(base64Encoded: segments[1], options: .ignoreUnknownCharacters) {
-                        let mediaType = segments[0].isEmpty ? "image/jpeg" : segments[0]
-                        parts.append(.imageData(data, mediaType: mediaType))
-                    }
-                } else if rawURL.lowercased().hasPrefix("http://") || rawURL.lowercased().hasPrefix("https://"),
-                          let url = URL(string: rawURL) {
-                    parts.append(.imageURL(url, mediaType: nil))
-                } else if let data = Data(base64Encoded: rawURL, options: .ignoreUnknownCharacters) {
-                    parts.append(.imageData(data, mediaType: "image/jpeg"))
-                }
-            }
-        }
-        return parts
-    }
-
 
     private func profileKnowledgeMessages(_ profile: HanlinAgentProfile?) throws -> [HanlinAISDKMessage] {
         guard let profile, !profile.knowledgeReferences.isEmpty else { return [] }
@@ -4273,11 +4255,155 @@ class APIManager: HanlinCredentialResolver, HanlinMemoryStore {
             + "Cite their source IDs when using their content.\n" + String(decoding: data, as: UTF8.self))]
     }
 
+    /// Prepare the original rowless Home through the same capability/legacy executor.
+    /// Model selection, credentials and provider acquisition occur only in real child runs.
+    func prepareAgentHome(conversation: ChatRecords, conversationID: UUID, sceneID: UUID,
+                          temporary: Bool, profile: HanlinAgentProfile, localeIdentifier: String,
+                          requireCurrentProfile: @escaping @MainActor () throws -> Void) async throws
+        -> HanlinAppAgentSessionOwner.HomeBinding {
+        try Task.checkCancellation()
+        try profile.validate()
+        guard expectedAgentProfile == nil || expectedAgentProfile == profile else { throw HanlinHostError.staleContext }
+        let epoch = UUID()
+        var installed: HanlinAppAgentSessionOwner.HomeBinding?
+        do {
+            let binding = try await agentSessionOwner.prepareAgentHome(conversation: conversation,
+                conversationID: conversationID, sceneID: sceneID, temporary: temporary,
+                modelContext: context, profile: profile,
+                prepareToolAdapter: { [weak self] preparation in
+                    guard let self else { throw HanlinHostError.staleContext }
+                    try preparation.requireCurrent()
+                    self.requestAdmissionEpoch = epoch
+                    self.agentSDKRequest = nil
+                    self.dataAccess = nil
+                    self.dataModel = profile.model
+                    self.preparedHomeBinding = nil
+                    self.inheritedHomeOperation = nil
+                    self.isCancelled = false
+                    let completedProducer = self.retireAgentProducer()
+                    await completedProducer?.value
+                    let requirePreparation: @MainActor () throws -> Void = { [weak self] in
+                        guard let self, !self.isCancelled, self.requestAdmissionEpoch == epoch else {
+                            throw HanlinHostError.staleContext
+                        }
+                        try preparation.requireCurrent()
+                    }
+                    try requirePreparation()
+                    let prepared = try await self.prepareOriginalAgentCapabilities(request: preparation.request,
+                        profile: profile, supportsTools: true, localeIdentifier: localeIdentifier,
+                        progressSummaryRequired: false, supportsReportProgress: false,
+                        expectedAccess: nil, requirePreparation: requirePreparation)
+                    try requirePreparation()
+                    guard let adapter = prepared.adapter else { throw HanlinHostError.staleContext }
+                    return adapter
+                }, requireCurrentProfile: { [weak self] in
+                    guard let self, self.expectedAgentProfile == nil || self.expectedAgentProfile == profile else {
+                        throw HanlinHostError.staleContext
+                    }
+                    try requireCurrentProfile()
+                })
+            installed = binding
+            try Task.checkCancellation()
+            guard !isCancelled, requestAdmissionEpoch == epoch,
+                  try agentSessionOwner.agentHomeProfile(binding) == profile else { throw HanlinHostError.staleContext }
+            preparedHomeBinding = binding
+            return binding
+        } catch {
+            let failure = error
+            if let installed { try await agentSessionOwner.releaseAgentHome(installed) }
+            if requestAdmissionEpoch == epoch {
+                preparedHomeBinding = nil; inheritedHomeOperation = nil
+                dataAccess = nil; dataModel = nil
+            }
+            throw failure
+        }
+    }
+
+    /// The application owns conversation allocation; this reuses the existing provider,
+    /// capability preparation and original owner without creating another executor/store.
+    func prepareAgentTestingSession(request: HanlinAppAgentSessionOwner.Request, model: AllModels,
+                                    profile: HanlinAgentProfile, configurationID: String,
+                                    evidence: HanlinAgentTestExecutionEvidence,
+                                    localeIdentifier: String,
+                                    prepareFixtureMessages: (@MainActor @Sendable (HanlinAppAgentSessionOwner.DataAccess) async throws -> [HanlinAISDKMessage])? = nil) async throws -> HanlinAgentTestPreparedSession {
+        try Task.checkCancellation()
+        try profile.validate()
+        guard model.modelContext === context, !model.isDeleted, model.identity == "model",
+              model.company == profile.model.provider,
+              restoreBaseModelName(from: model.name ?? "") == profile.model.modelID,
+              expectedAgentProfile == nil || expectedAgentProfile == profile else { throw HanlinHostError.staleContext }
+        let admission = try agentSessionOwner.beginRequestAdmission(replacing: nil,
+            request: request, modelContext: context)
+        try await agentSessionOwner.drainRequestAdmission(admission)
+        let access = try bindDataAccess(request: request, model: profile.model)
+        let native = HanlinAppleModelCatalogAdapter.isNative(model) || model.company?.uppercased() == "LOCAL"
+        let supportsTools = model.agentCapabilities.supportsNativeToolCalling && !native
+        guard supportsTools || (profile.defaultToolExposure != .direct &&
+            !profile.tools.contains(where: { $0.exposure != .disabled })) else {
+            throw HanlinComposerCapabilityError.toolsUnsupported
+        }
+        // The original App factory interprets only its declared inline fixture schema.
+        // Import under this actual request lease before creating the provider engine.
+        let fixtureMessages = try await prepareFixtureMessages?(access) ?? []
+        try Task.checkCancellation()
+        _ = try requireDataAccess(expected: access)
+        guard model.modelContext === context, !model.isDeleted, model.identity == "model",
+              model.company == profile.model.provider,
+              restoreBaseModelName(from: model.name ?? "") == profile.model.modelID,
+              expectedAgentProfile == nil || expectedAgentProfile == profile else { throw HanlinHostError.staleContext }
+        try HanlinApplicationModelAccess(context: context).requireSelectable(model)
+        guard (HanlinAppleModelCatalogAdapter.isNative(model) || model.company?.uppercased() == "LOCAL") == native,
+              (model.agentCapabilities.supportsNativeToolCalling && !native) == supportsTools else {
+            throw HanlinHostError.staleContext
+        }
+        let progressSummaryRequired = model.agentCapabilities.supportsProgressSummaryField
+        let supportsReportProgress = model.agentCapabilities.supportsReportProgressTool
+        let runtime = try await makeProfileAgentEngine(profile: profile, model: model,
+            access: access, supportsTools: supportsTools)
+        try Task.checkCancellation()
+        _ = try requireDataAccess(expected: access)
+        let preparedCapabilities = try await prepareOriginalAgentCapabilities(
+            request: HanlinAppAgentSessionOwner.RequestScope(request), profile: profile,
+            supportsTools: supportsTools, localeIdentifier: localeIdentifier,
+            progressSummaryRequired: progressSummaryRequired, supportsReportProgress: supportsReportProgress,
+            expectedAccess: access, requirePreparation: { [weak self] in
+                guard let self else { throw HanlinHostError.staleContext }
+                _ = try self.requireDataAccess(expected: access)
+            })
+        let capabilities = preparedCapabilities.session, adapter = preparedCapabilities.adapter
+        let knowledge = try profileKnowledgeMessages(profile)
+        try Task.checkCancellation()
+        _ = try requireDataAccess(expected: access)
+        return try await agentSessionOwner.prepareAgentTestingSession(request: request, modelContext: context,
+            configuration: runtime.configuration, engine: runtime.engine, toolAdapter: adapter, dataAccess: access,
+            profile: profile, configurationID: configurationID, evidence: evidence,
+            localeIdentifier: localeIdentifier, fixtureMessages: knowledge + fixtureMessages,
+            fallbackResolver: makeAgentFallbackResolver(profile: profile, request: request, access: access),
+            retainingProvider: { [self] in withExtendedLifetime(self) {} },
+            inspectArtifacts: { runID in
+                guard let identity = capabilities.hostSession else { return [] }
+                return try capabilities.resultStore.artifacts().compactMap { artifact in
+                    // Read only the original registry. Uncorrelated metadata is not proof
+                    // of an artifact produced by this actual Session run.
+                    guard artifact.provenance.call?.session == identity,
+                          artifact.provenance.call?.runID == runID else { return nil }
+                    try artifact.validate()
+                    return .init(runID: runID, source: .hostInspection, reference: artifact.referenceID,
+                        mediaType: artifact.mimeType, byteCount: artifact.byteCount, sha256: artifact.sha256)
+                }
+            })
+    }
+}
+
+// MARK: - Agent workflows and delegation
+
+extension APIManager {
     private func handleWorkflow(_ command: HanlinAgentWorkflowCommand, exportedProfile: HanlinAgentProfile?,
                                 parent: HanlinAgentSession, capabilitySession: AssistantCapabilitySession,
                                 parentToolCallID: String?) async throws -> HanlinJSONValue {
         let access = try requireDataAccess()
-        guard let original = agentSDKRequest, let selected = exportedProfile ?? capabilitySession.agentProfile,
+        let original = try originalDataScope(expected: access).request
+        guard let selected = exportedProfile ?? capabilitySession.agentProfile,
               let parentRunID = parent.currentRunID else { throw HanlinHostError.staleContext }
         try agentSessionOwner.requireDataAccess(access, request: original, modelContext: context)
         if let exportedProfile {
@@ -4287,22 +4413,25 @@ class APIManager: HanlinCredentialResolver, HanlinMemoryStore {
         }
         guard let row = try context.fetch(FetchDescriptor<AllModels>()).first(where: { $0.identity == "agent" && $0.id == selected.id }),
               !row.isDeleted, var current = try row.agentProfileSnapshot() else { throw HanlinHostError.staleContext }
+        try capabilitySession.requireAgentProfile(selected, context: context)
 
         let protectedInputs = try HanlinWorkflowProtectedInputs(profileID: selected.id, namespace: access.namespace,
             keychain: providerCredentials.toolValueStore(in: context),
             temporaryConversation: original.temporary ? original.conversation : nil,
-            inputSchema: capabilitySession.workflowInputSchema, requireAuthority: { [weak self] in
-                guard let self else { throw HanlinHostError.staleContext }
+            inputSchema: capabilitySession.workflowInputSchema, requireAuthority: { [weak self, weak capabilitySession] in
+                guard let self, let capabilitySession else { throw HanlinHostError.staleContext }
                 _ = try self.requireDataAccess(expected: access)
-                try HanlinAgentAssistantToolExports.requireCurrent(selected, context: self.context)
+                try capabilitySession.requireAgentProfile(selected, context: self.context)
             })
 
         switch command.operation {
-        case .list: return try HanlinAgentWorkflowTools.json(current.workflows)
+        case .list: return try HanlinAgentWorkflowTools.json(selected.workflows)
         case .show:
-            guard let definition = current.workflows.first(where: { $0.id == command.workflowID }) else { throw HanlinHostError.invalidArguments }
+            guard let definition = selected.workflows.first(where: { $0.id == command.workflowID }) else { throw HanlinHostError.invalidArguments }
             return try HanlinAgentWorkflowTools.json(definition)
         case .save, .delete, .duplicate:
+            // Retained execution never edits or replaces the current saved version.
+            try HanlinAgentAssistantToolExports.requireCurrent(selected, context: context)
             let definition: HanlinAgentWorkflowDefinition?
             if command.operation == .save {
                 guard var requested = command.definition else { throw HanlinHostError.invalidArguments }
@@ -4358,7 +4487,7 @@ class APIManager: HanlinCredentialResolver, HanlinMemoryStore {
                     parentToolCallID: parentToolCallID, protectedInputs: protectedInputs)
             })
         if command.operation == .run {
-            try HanlinAgentAssistantToolExports.requireCurrent(selected, context: context)
+            try capabilitySession.requireAgentProfile(selected, context: context)
             guard let definition = selected.workflows.first(where: { $0.id == command.workflowID }) else {
                 throw HanlinAgentProfileError.invalid("The workflow is not in this request's saved profile revision. Use its current profile for the next run.")
             }
@@ -4389,7 +4518,7 @@ class APIManager: HanlinCredentialResolver, HanlinMemoryStore {
                 return try await self.reconcileWorkflowStep(checkpoint, parent: parent, original: original, access: access)
             }
         case .resume:
-            try HanlinAgentAssistantToolExports.requireCurrent(snapshot.profile, context: context)
+            try capabilitySession.requireAgentProfile(snapshot.profile, context: context)
             return try HanlinAgentWorkflowTools.json(await coordinator.resume(runID))
         default: throw HanlinHostError.invalidArguments
         }
@@ -4401,14 +4530,16 @@ class APIManager: HanlinCredentialResolver, HanlinMemoryStore {
                                      capabilitySession: AssistantCapabilitySession,
                                      parentToolCallID: String?, protectedInputs: HanlinWorkflowProtectedInputs) async throws -> HanlinWorkflowStepOutcome {
         let access: HanlinAppAgentSessionOwner.DataAccess
-        let original: HanlinAppAgentSessionOwner.Request
+        let original: HanlinAppAgentSessionOwner.RequestScope
         let parentRunID: UUID
         do {
             access = try requireDataAccess()
-            guard let request = agentSDKRequest, let actualRun = parent.currentRunID else { throw HanlinHostError.staleContext }
+            let request = try originalDataScope(expected: access).request
+            guard let actualRun = parent.currentRunID else { throw HanlinHostError.staleContext }
             original = request; parentRunID = actualRun
             try agentSessionOwner.requireDataAccess(access, request: original, modelContext: context)
-            try HanlinAgentAssistantToolExports.requireCurrent(invocation.profile, context: context)
+            try capabilitySession.requireAgentProfile(invocation.profile, context: context)
+            try capabilitySession.requireCurrentCapabilityRestriction()
         } catch {
             throw HanlinWorkflowStepFailure(message: error.localizedDescription,
                 receipt: .init(invocationID: invocation.invocationID, effectState: .notDispatched))
@@ -4475,12 +4606,11 @@ class APIManager: HanlinCredentialResolver, HanlinMemoryStore {
             }
         case .agent:
             guard let reference = invocation.step.agent,
-                  let childProfile = capabilitySession.availableAgentProfiles.first(where: { $0.id == reference.agentID }),
-                  reference.revision.map({ $0 == childProfile.revision }) ?? true,
-                  case .string(let task)? = invocation.value else { throw HanlinHostError.invalidArguments }
-            let results = try await performAgentDelegations([.init(id: invocation.invocationID, profile: childProfile,
-                task: reference.instructions.isEmpty ? task : reference.instructions + "\n\n" + task,
-                role: reference.role, parentToolCallID: parentToolCallID)], parent: parent, capabilitySession: capabilitySession,
+                  case .string(_)? = invocation.value else { throw HanlinHostError.invalidArguments }
+            let childProfile = try HanlinAgentAssistantToolExports.resolveSavedProfile(reference,
+                availableProfiles: capabilitySession.availableAgentProfiles, context: context)
+            let delegation = try invocation.agentDelegation(profile: childProfile, parentToolCallID: parentToolCallID)
+            let results = try await performAgentDelegations([delegation], parent: parent, capabilitySession: capabilitySession,
                 parentProfileOverride: invocation.profile, coordinationID: invocation.workflowRunID)
             guard let result = results.first, results.count == 1 else { throw HanlinHostError.invalidRecord }
             let recordStore = try agentSessionOwner.workflowStore(id: invocation.invocationID, parent: parent,
@@ -4502,6 +4632,16 @@ class APIManager: HanlinCredentialResolver, HanlinMemoryStore {
                     receipt: .init(invocationID: invocation.invocationID, effectState: .uncertain))
             }
             let result = try await HanlinAgentProfileContext.$current.withValue(invocation.profile) {
+                do {
+                    _ = try requireDataAccess(expected: access)
+                    guard parent.currentRunID == parentRunID else { throw HanlinHostError.staleContext }
+                    try agentSessionOwner.requireDataAccess(access, request: original, modelContext: context)
+                    try capabilitySession.requireAgentProfile(invocation.profile, context: context)
+                    try capabilitySession.requireUnrestrictedAppleAPI()
+                } catch {
+                    throw HanlinWorkflowStepFailure(message: error.localizedDescription,
+                        receipt: .init(invocationID: invocation.invocationID, effectState: .notDispatched))
+                }
                 let callContext = HanlinHostCallContext.forAgent(session: parent.identity,
                     profileID: invocation.profile.id, temporary: original.temporary, isFreeCode: true)
                 let envelope = HanlinJSONValue.object(["operationID": .string(operationID),
@@ -4540,7 +4680,7 @@ class APIManager: HanlinCredentialResolver, HanlinMemoryStore {
     }
 
     private func reconcileWorkflowStep(_ checkpoint: HanlinWorkflowStepCheckpoint, parent: HanlinAgentSession,
-                                       original: HanlinAppAgentSessionOwner.Request,
+                                       original: HanlinAppAgentSessionOwner.RequestScope,
                                        access: HanlinAppAgentSessionOwner.DataAccess) async throws -> HanlinWorkflowStepOutcome {
         _ = try requireDataAccess(expected: access)
         let store = try agentSessionOwner.workflowStore(id: checkpoint.invocationID, parent: parent,
@@ -4596,7 +4736,8 @@ class APIManager: HanlinCredentialResolver, HanlinMemoryStore {
                                          capabilitySession: AssistantCapabilitySession,
                                          parentProfileOverride: HanlinAgentProfile? = nil, coordinationID: UUID? = nil) async throws -> [HanlinAgentDelegationResult] {
         let access = try requireDataAccess()
-        guard let original = agentSDKRequest, let dataModel else { throw HanlinHostError.staleContext }
+        let original = try originalDataScope(expected: access).request
+        guard let dataModel else { throw HanlinHostError.staleContext }
         let parentProfile = parentProfileOverride ?? capabilitySession.agentProfile ?? HanlinAgentProfile(id: capabilitySession.id,
             name: "Assistant", model: dataModel)
         let authorizedToolAgents = Set(capabilitySession.availableAgentProfiles.filter { profile in
@@ -4624,6 +4765,48 @@ class APIManager: HanlinCredentialResolver, HanlinMemoryStore {
         }
         return try await coordinator.runTeam(bound)
     }
+}
+
+// MARK: - Agent model selection and fallbacks
+
+extension APIManager {
+    /// Prepare the original file-backed provider under this actual request lease.
+    /// The Host admission retains its durable catalog and installed-file checks.
+    private func makeLocalTextCandidate(model: AllModels,
+                                        access: HanlinAppAgentSessionOwner.DataAccess,
+                                        temperature: Double? = nil, topP: Double? = nil,
+                                        maxTokens: Int? = nil,
+                                        admissionValidator: (@MainActor @Sendable () throws -> Void)? = nil) throws
+        -> (configuration: HanlinChatModelConfiguration, candidate: HanlinAISDKModelCandidate) {
+        let admission = try HanlinApplicationHostModelAdmission(context: context, id: model.id,
+            requireCurrentHost: { [weak self] in
+                guard let self else { throw HanlinHostError.staleContext }
+                _ = try self.requireDataAccess(expected: access)
+                try admissionValidator?()
+            })
+        guard admission.isLocal else { throw HanlinHostError.unsupportedProviderCapability }
+        let original = try admission.configuration()
+        let configuration = HanlinChatModelConfiguration(
+            modelID: original.modelID, baseModelID: original.baseModelID,
+            displayName: original.displayName, company: original.company, apiType: original.apiType,
+            endpoint: original.endpoint, apiKey: original.apiKey,
+            temperature: temperature ?? original.temperature, topP: topP ?? original.topP,
+            maxTokens: maxTokens ?? original.maxTokens,
+            supportsReasoning: original.supportsReasoning,
+            supportReasoningChange: original.supportReasoningChange,
+            thinkingLength: original.thinkingLength, reasoningEffort: original.reasoningEffort,
+            supportsToolUse: false, supportsTextGen: original.supportsTextGen,
+            systemPrompt: original.systemPrompt, promptCachePolicy: original.promptCachePolicy,
+            updatedAt: original.updatedAt)
+        let requireCurrent: @MainActor @Sendable () throws -> Void = { [admission] in
+            try admission.requireCurrent()
+        }
+        let backend = HanlinApplicationLocalTextBackend(modelURL: configuration.endpoint,
+            supportsReasoning: configuration.supportsReasoning, requireCurrent: requireCurrent,
+            driverFactory: localLLMDriverOverride)
+        return (configuration, try HanlinLocalTextProvider.makeCandidate(configuration: configuration,
+            backend: backend, requireCurrent: requireCurrent))
+    }
 
     /// Shared original model/provider preparation for child agents and application test runs.
     /// Local providers never enter the credential/HTTP branch.
@@ -4631,27 +4814,57 @@ class APIManager: HanlinCredentialResolver, HanlinMemoryStore {
                                         access: HanlinAppAgentSessionOwner.DataAccess,
                                         supportsTools: Bool) async throws
         -> (configuration: HanlinChatModelConfiguration, engine: HanlinAISDKAgentEngine) {
+        let prepared = try await makeProfileAgentCandidate(profile: profile, model: model,
+            access: access, supportsTools: supportsTools)
+        return (prepared.configuration, HanlinAISDKAgentEngine(candidate: prepared.candidate))
+    }
+
+    private func makeProfileAgentCandidate(profile: HanlinAgentProfile, model: AllModels,
+                                           access: HanlinAppAgentSessionOwner.DataAccess,
+                                           supportsTools: Bool,
+                                           admissionValidator: (@MainActor @Sendable () throws -> Void)? = nil) async throws
+        -> (configuration: HanlinChatModelConfiguration, candidate: HanlinAISDKModelCandidate) {
+        try admissionValidator?()
+        if model.company?.uppercased() == "LOCAL" {
+            guard !supportsTools else { throw HanlinComposerCapabilityError.toolsUnsupported }
+            return try makeLocalTextCandidate(model: model, access: access,
+                temperature: profile.runtime.temperature ?? HanlinChatGenerationDefaults.temperature,
+                admissionValidator: admissionValidator)
+        }
         if HanlinAppleModelCatalogAdapter.isNative(model) {
             let configuration = try HanlinAppleModelCatalogAdapter.configuration(for: model,
                 temperature: profile.runtime.temperature ?? HanlinChatGenerationDefaults.temperature)
-            return (configuration, try HanlinAppleOnDeviceProvider.makeEngine(configuration: configuration))
+            return (configuration, try HanlinAppleOnDeviceProvider.makeCandidate(configuration: configuration))
         }
         if HanlinCoreAIModelCatalogAdapter.isNative(model) {
             let configuration = try HanlinCoreAIModelCatalogAdapter.configuration(for: model,
                 temperature: profile.runtime.temperature ?? HanlinChatGenerationDefaults.temperature,
                 reasoningEffort: profile.runtime.reasoningEffort, supportsToolUse: supportsTools)
-            let engine = try await HanlinCoreAIModelCatalogAdapter.makeEngine(configuration: configuration)
+            let candidate = try await HanlinCoreAIModelCatalogAdapter.makeCandidate(configuration: configuration)
             try Task.checkCancellation()
             _ = try requireDataAccess(expected: access)
-            return (configuration, engine)
+            try admissionValidator?()
+            return (configuration, candidate)
         }
         let credential = try self.credential(for: profile.model, namespace: access.namespace)
         guard let provider = getAPIConfiguration(for: profile.model.provider),
               let address = provider.requestURL, let endpoint = URL(string: address) else {
             throw HanlinHostError.denied
         }
-        let admission = try makeProviderRequestAdmission(model: profile.model,
+        let originalAdmission = try makeProviderRequestAdmission(model: profile.model,
             configuration: provider, credential: credential)
+        let admission: HanlinChatRequestAdmission
+        if let admissionValidator {
+            // Retain this candidate's credential owner under the existing request lease.
+            // Check its original Session after diagnostics and credential admission.
+            admission = { [self] request in
+                defer { withExtendedLifetime(self) {} }
+                try await originalAdmission(request)
+                try await MainActor.run { try admissionValidator() }
+            }
+        } else {
+            admission = originalAdmission
+        }
         let configuration = HanlinChatModelConfiguration(modelID: profile.model.modelID, baseModelID: profile.model.modelID,
             displayName: profile.name, company: profile.model.provider, apiType: provider.apiType.rawValue,
             endpoint: endpoint, apiKey: credential,
@@ -4661,37 +4874,156 @@ class APIManager: HanlinCredentialResolver, HanlinMemoryStore {
         let transport = chatEngineFactory()
         let fetch = await transport.makeAISDKFetch(requestAdmission: admission)
         _ = try requireDataAccess(expected: access)
-        return (configuration, try HanlinAISDKAgentEngine(configuration: configuration, fetch: fetch))
+        try admissionValidator?()
+        return (configuration, try HanlinAISDKModelCandidate(configuration: configuration, fetch: fetch))
     }
 
-    /// The application owns conversation allocation; this reuses the existing provider,
-    /// capability preparation and original owner without creating another executor/store.
-    func prepareAgentTestingSession(request: HanlinAppAgentSessionOwner.Request, model: AllModels,
-                                    profile: HanlinAgentProfile, configurationID: String,
-                                    evidence: HanlinAgentTestExecutionEvidence,
-                                    localeIdentifier: String) async throws -> HanlinAgentTestPreparedSession {
-        try Task.checkCancellation()
-        try profile.validate()
-        guard model.modelContext === context, !model.isDeleted, model.identity == "model",
-              model.company == profile.model.provider,
-              restoreBaseModelName(from: model.name ?? "") == profile.model.modelID,
-              expectedAgentProfile == nil || expectedAgentProfile == profile else { throw HanlinHostError.staleContext }
-        let admission = try agentSessionOwner.beginRequestAdmission(replacing: nil,
-            request: request, modelContext: context)
-        try await agentSessionOwner.drainRequestAdmission(admission)
-        let access = try bindDataAccess(request: request, model: profile.model)
-        let native = HanlinAppleModelCatalogAdapter.isNative(model)
-        let supportsTools = model.agentCapabilities.supportsNativeToolCalling && !native
-        guard supportsTools || (profile.defaultToolExposure != .direct &&
-            !profile.tools.contains(where: { $0.exposure != .disabled })) else {
-            throw HanlinComposerCapabilityError.toolsUnsupported
+    /// Resolve only the saved fallback for this exact original Session run. The primary
+    /// manager's credential/model binding remains unchanged throughout the transition.
+    private func makeAgentFallbackResolver(profile: HanlinAgentProfile?,
+                                            request: HanlinAppAgentSessionOwner.Request,
+                                            access: HanlinAppAgentSessionOwner.DataAccess) -> HanlinAgentFallbackResolver? {
+        makeAgentFallbackResolver(profile: profile, request: HanlinAppAgentSessionOwner.RequestScope(request), access: access)
+    }
+
+    private func makeAgentFallbackResolver(profile: HanlinAgentProfile?,
+                                            request: HanlinAppAgentSessionOwner.RequestScope,
+                                            access: HanlinAppAgentSessionOwner.DataAccess) -> HanlinAgentFallbackResolver? {
+        guard let profile, let fallback = profile.runtime.fallbackModel else { return nil }
+        let originalChatRequest = agentSDKRequest
+        let originalHome = originalChatRequest == nil ? inheritedHomeOperation ?? Self.originalHomeOperation : nil
+        let originalHomeBinding = preparedHomeBinding
+        return { [weak self] resolution in
+            guard let self else { throw HanlinHostError.staleContext }
+            let resolveCurrentModel: @MainActor @Sendable () throws -> AllModels = { [weak self] in
+                try Task.checkCancellation()
+                guard let self else { throw HanlinHostError.staleContext }
+                _ = try self.requireDataAccess(expected: access)
+                try self.agentSessionOwner.requireModelResolution(resolution, request: request,
+                    access: access, modelContext: self.context)
+                guard resolution.profile == profile, resolution.model == fallback else {
+                    throw HanlinHostError.denied
+                }
+                let matches = try self.context.fetch(FetchDescriptor<AllModels>()).filter {
+                    $0.identity == "model" && $0.company == fallback.provider
+                        && restoreBaseModelName(from: $0.name ?? "") == fallback.modelID
+                }
+                guard matches.count == 1, let model = matches.first, !model.isDeleted,
+                      model.modelContext === self.context else {
+                    throw HanlinAgentProfileError.invalid("The configured fallback model is unavailable or ambiguous.")
+                }
+                try HanlinApplicationModelAccess(context: self.context).requireSelectable(model)
+                // Another window/import must not leave this context authorizing a stale
+                // target. Keep the existing object for construction only after its consumed
+                // routing/capability/cache inputs match the original durable record.
+                let reader = ModelContext(self.context.container)
+                reader.autosaveEnabled = false
+                let durableMatches = try reader.fetch(FetchDescriptor<AllModels>()).filter {
+                    $0.identity == "model" && $0.company == fallback.provider
+                        && restoreBaseModelName(from: $0.name ?? "") == fallback.modelID
+                }
+                guard durableMatches.count == 1, let durable = durableMatches.first,
+                      durable.persistentModelID == model.persistentModelID,
+                      durable.name == model.name, durable.company == model.company,
+                      durable.supportsTextGen == model.supportsTextGen,
+                      durable.supportsMultimodal == model.supportsMultimodal,
+                      durable.supportsToolUse == model.supportsToolUse,
+                      durable.supportsReasoning == model.supportsReasoning,
+                      durable.supportReasoningChange == model.supportReasoningChange,
+                      durable.catalogMetadataJSON == model.catalogMetadataJSON,
+                      durable.promptCachePolicyJSON == model.promptCachePolicyJSON else {
+                    throw HanlinHostError.staleContext
+                }
+                try HanlinApplicationModelAccess(context: reader).requireSelectable(durable)
+                let requirements = resolution.acquisition.requirements
+                guard model.supportsTextGen,
+                      !requirements.hasImageInput || model.supportsMultimodal else {
+                    throw HanlinAgentProfileError.invalid("The configured fallback model does not support this input.")
+                }
+                let supportsTools = model.agentCapabilities.supportsNativeToolCalling
+                    && !HanlinAppleModelCatalogAdapter.isNative(model) && model.company?.uppercased() != "LOCAL"
+                guard requirements.toolAliases.isEmpty || supportsTools else {
+                    throw HanlinComposerCapabilityError.toolsUnsupported
+                }
+                return model
+            }
+            let model = try resolveCurrentModel()
+            let modelID = model.persistentModelID
+            let validateAdmission: @MainActor @Sendable () throws -> Void = {
+                guard try resolveCurrentModel().persistentModelID == modelID else {
+                    throw HanlinHostError.staleContext
+                }
+            }
+            let manager = APIManager(context: self.context, chatEngineFactory: self.chatEngineFactory,
+                agentSessionOwner: self.agentSessionOwner, providerCredentials: self.providerCredentials,
+                runLifecycle: self.runLifecycle, userInitiated: self.userInitiated,
+                expectedAgentProfile: profile)
+            manager.retainedAgentAuthority = self.retainedAgentAuthority
+            // Reuse the original authority; prepareDataAccess would revoke its active run.
+            manager.agentSDKRequest = originalChatRequest
+            manager.preparedHomeBinding = originalHomeBinding
+            manager.inheritedHomeOperation = originalHome
+            manager.dataAccess = access
+            manager.dataModel = fallback
+            manager.localLLMDriverOverride = self.localLLMDriverOverride
+            var targetProfile = profile
+            targetProfile.model = fallback
+            let supportsTools = model.agentCapabilities.supportsNativeToolCalling
+                && !HanlinAppleModelCatalogAdapter.isNative(model) && model.company?.uppercased() != "LOCAL"
+            let prepared = try await manager.makeProfileAgentCandidate(profile: targetProfile, model: model,
+                access: access, supportsTools: supportsTools, admissionValidator: validateAdmission)
+            try validateAdmission()
+            let validateTargetAdmission: @MainActor @Sendable () throws -> Void = { [manager] in
+                defer { withExtendedLifetime(manager) {} }
+                _ = try manager.requireDataAccess(expected: access)
+                try validateAdmission()
+            }
+            return HanlinAgentResolvedFallback(model: fallback, candidate: prepared.candidate,
+                validateAdmission: validateTargetAdmission)
         }
-        let progressSummaryRequired = model.agentCapabilities.supportsProgressSummaryField
-        let supportsReportProgress = model.agentCapabilities.supportsReportProgressTool
-        let runtime = try await makeProfileAgentEngine(profile: profile, model: model,
-            access: access, supportsTools: supportsTools)
-        try Task.checkCancellation()
-        _ = try requireDataAccess(expected: access)
+    }
+}
+
+// MARK: - Agent capability preparation
+
+extension APIManager {
+    /// Run the existing API callbacks under their original chat request, or capture
+    /// one real Home Host call. A callback never borrows the mount's data grant.
+    private func withOriginalCapabilityOperation<Value>(
+        request: HanlinAppAgentSessionOwner.RequestScope,
+        expectedAccess: HanlinAppAgentSessionOwner.DataAccess?,
+        capabilities: AssistantCapabilitySession, callID: String?,
+        operation: @MainActor (HanlinAppAgentSessionOwner.RequestScope) async throws -> Value
+    ) async throws -> Value {
+        if request.rowID != nil {
+            guard let expectedAccess else { throw HanlinHostError.staleContext }
+            _ = try requireDataAccess(expected: expectedAccess)
+            return try await operation(request)
+        }
+        guard expectedAccess == nil, let binding = preparedHomeBinding, let callID else {
+            throw HanlinHostError.staleContext
+        }
+        let captured = try agentSessionOwner.captureAgentHomeOperation(binding,
+            capabilitySession: capabilities, callID: callID, modelContext: context)
+        return try await Self.$originalHomeOperation.withValue(captured) {
+            _ = try requireDataAccess(expected: captured.access)
+            // The original Host owns post-execution admission and the effect receipt.
+            // Do not turn a real acknowledgment into a no-dispatch availability error.
+            return try await operation(captured.request)
+        }
+    }
+
+    /// The same original capability construction is shared by Testing and Home.
+    /// Only the captured admission and later call scope differ; the executor does not.
+    private func prepareOriginalAgentCapabilities(
+        request: HanlinAppAgentSessionOwner.RequestScope, profile: HanlinAgentProfile,
+        supportsTools: Bool, localeIdentifier: String,
+        progressSummaryRequired: Bool, supportsReportProgress: Bool,
+        expectedAccess: HanlinAppAgentSessionOwner.DataAccess?,
+        requirePreparation: @escaping @MainActor () throws -> Void
+    ) async throws -> (session: AssistantCapabilitySession, adapter: HanlinAISDKToolAdapter?) {
+        try requirePreparation()
+        guard (request.rowID == nil) == (expectedAccess == nil) else { throw HanlinHostError.staleContext }
         let profiles = try HanlinAgentAssistantToolExports.profiles(in: context)
         let capabilities = AssistantCapabilitySession(id: request.uiRunID,
             chatID: request.conversationID.uuidString, isTemporaryChat: request.temporary,
@@ -4711,15 +5043,24 @@ class APIManager: HanlinCredentialResolver, HanlinMemoryStore {
                 codeEnabled: isCodeEnabled(), healthEnabled: isHealthEnabled(),
                 weatherEnabled: isWeatherEnabled(), canvasEnabled: isCanvasEnabled())
             let prepared = try await AssistantToolBridge.prepare(scope: scope, legacySources: legacy,
-                legacyExecutor: { [weak self] name, json, call in
-                    guard let self else { return .init(modelText: "The original owner is unavailable.", outcome: .rejectedByAvailability) }
-                    do { _ = try self.requireDataAccess(expected: access) }
-                    catch { return .init(modelText: "The original request is no longer current.", outcome: .rejectedByAvailability) }
-                    return await self.executeLegacyTool(name: name, argumentsJSON: json, context: call, continuation: nil)
+                legacyExecutor: { [weak self, weak capabilities] name, json, call in
+                    guard let self, let capabilities else {
+                        return .init(modelText: "The original owner is unavailable.", outcome: .rejectedByAvailability)
+                    }
+                    do {
+                        return try await self.withOriginalCapabilityOperation(request: request,
+                            expectedAccess: expectedAccess, capabilities: capabilities, callID: call.toolCallID) { _ in
+                                await self.executeLegacyTool(name: name, argumentsJSON: json, context: call, continuation: nil)
+                            }
+                    } catch {
+                        return .init(modelText: "The original request is no longer current.", outcome: .rejectedByAvailability)
+                    }
                 }, agentProfiles: profiles)
+            try requirePreparation()
             try await capabilities.prepareExplicitSelections(using: prepared)
             let skills = await HanlinSkillCatalog.shared.modelVisibleSkills().filter { capabilities.permitsSkill($0.id) }
             await capabilities.retainCurrentlyEligibleSkills(modelSkills: skills)
+            try requirePreparation()
             adapter = HanlinAISDKToolAdapter(session: capabilities, preparedTools: prepared, modelContext: context,
                 currentLanguage: localeIdentifier, progressSummaryRequired: progressSummaryRequired,
                 supportsReportProgress: supportsReportProgress, callbacks: .init(),
@@ -4727,48 +5068,60 @@ class APIManager: HanlinCredentialResolver, HanlinMemoryStore {
         } else { adapter = nil }
         capabilities.delegateAgents = { [weak self, weak capabilities] requests in
             guard let self, let capabilities else { throw HanlinHostError.staleContext }
-            let parent = try self.agentSessionOwner.delegationParent(uiRunID: request.uiRunID)
-            return try await self.performAgentDelegations(requests, parent: parent, capabilitySession: capabilities)
+            return try await self.withOriginalCapabilityOperation(request: request, expectedAccess: expectedAccess,
+                capabilities: capabilities, callID: HanlinAISDKToolAdapter.originalHostInvocation?.providerCallID) { current in
+                    let parent = try self.agentSessionOwner.delegationParent(uiRunID: current.uiRunID)
+                    return try await self.performAgentDelegations(requests, parent: parent, capabilitySession: capabilities)
+                }
         }
         capabilities.workflowOperation = { [weak self, weak capabilities] command, exported, toolCallID in
             guard let self, let capabilities else { throw HanlinHostError.staleContext }
-            let parent = try self.agentSessionOwner.delegationParent(uiRunID: request.uiRunID)
-            return try await self.handleWorkflow(command, exportedProfile: exported, parent: parent,
-                capabilitySession: capabilities, parentToolCallID: toolCallID)
-        }
-        let knowledge = try profileKnowledgeMessages(profile)
-        try Task.checkCancellation()
-        _ = try requireDataAccess(expected: access)
-        return try await agentSessionOwner.prepareAgentTestingSession(request: request, modelContext: context,
-            configuration: runtime.configuration, engine: runtime.engine, toolAdapter: adapter, dataAccess: access,
-            profile: profile, configurationID: configurationID, evidence: evidence,
-            localeIdentifier: localeIdentifier, fixtureMessages: knowledge,
-            retainingProvider: { [self] in withExtendedLifetime(self) {} },
-            inspectArtifacts: { runID in
-                guard let identity = capabilities.hostSession else { return [] }
-                return try capabilities.resultStore.artifacts().compactMap { artifact in
-                    // Read only the original registry. Uncorrelated metadata is not proof
-                    // of an artifact produced by this actual Session run.
-                    guard artifact.provenance.call?.session == identity,
-                          artifact.provenance.call?.runID == runID else { return nil }
-                    try artifact.validate()
-                    return .init(runID: runID, source: .hostInspection, reference: artifact.referenceID,
-                        mediaType: artifact.mimeType, byteCount: artifact.byteCount, sha256: artifact.sha256)
+            return try await self.withOriginalCapabilityOperation(request: request, expectedAccess: expectedAccess,
+                capabilities: capabilities, callID: toolCallID) { current in
+                    let parent = try self.agentSessionOwner.delegationParent(uiRunID: current.uiRunID)
+                    return try await self.handleWorkflow(command, exportedProfile: exported, parent: parent,
+                        capabilitySession: capabilities, parentToolCallID: toolCallID)
                 }
-            })
+        }
+        try requirePreparation()
+        return (capabilities, adapter)
     }
+}
 
+// MARK: - Delegated agent sessions
+
+extension APIManager {
     private func makeDelegatedAgentSession(_ delegation: HanlinAgentDelegationRequest,
                                            parent: HanlinAgentSession, parentProfile: HanlinAgentProfile,
                                            parentCapabilities: AssistantCapabilitySession,
                                            resolveHostOperation: ((AssistantCapabilitySession, AssistantToolBridge.PreparedTools) throws -> Void)? = nil) async throws -> HanlinAgentSession {
-        let access = try requireDataAccess()
-        guard let original = agentSDKRequest else { throw HanlinHostError.staleContext }
+        let authority = try originalDataScope()
+        let access = authority.access, original = authority.request
+        let originalChatRequest = agentSDKRequest
+        let originalHomeBinding = preparedHomeBinding
         let profile = delegation.profile
         try profile.validate()
-        if let saved = parentCapabilities.availableAgentProfiles.first(where: { $0.id == profile.id }) {
-            guard saved == profile else { throw HanlinHostError.denied }
-            try HanlinAgentAssistantToolExports.requireCurrent(saved, context: context)
+        var retainedAuthority: HanlinAgentProfile?
+        let savedMatches = parentCapabilities.availableAgentProfiles.filter { $0.id == profile.id }
+        guard savedMatches.count <= 1 else { throw HanlinHostError.staleContext }
+        if let saved = savedMatches.first {
+            if saved == profile {
+                try HanlinAgentAssistantToolExports.requireCurrent(saved, context: context)
+            } else {
+                if resolveHostOperation != nil, profile == parentProfile {
+                    // This private path performs the same owner's original workflow
+                    // tool. Its exact live session binding cannot authorize a child.
+                    try parentCapabilities.requireRetainedHostOperation(profile, current: saved,
+                        parent: parent.identity, context: context)
+                } else {
+                    guard let reference = try delegation.configuredSavedReference(owner: parentProfile),
+                          reference.revision == profile.revision, profile.revision < saved.revision else {
+                        throw HanlinHostError.denied
+                    }
+                    try HanlinAgentAssistantToolExports.requireSelected(profile, current: saved, context: context)
+                }
+                retainedAuthority = saved
+            }
         } else if (parentProfile.children + parentProfile.teams.flatMap(\.savedAgentReferences))
             .contains(where: { $0.agentID == profile.id }) {
             throw HanlinAgentProfileError.invalid("The configured child is no longer available.")
@@ -4782,10 +5135,14 @@ class APIManager: HanlinCredentialResolver, HanlinMemoryStore {
         }
         let manager = APIManager(context: context, chatEngineFactory: chatEngineFactory,
             agentSessionOwner: agentSessionOwner, providerCredentials: providerCredentials, runLifecycle: runLifecycle, userInitiated: userInitiated, expectedAgentProfile: profile)
+        manager.retainedAgentAuthority = retainedAuthority
         // Reuse the immutable, still-current lease; creating another lease would revoke the parent.
         try agentSessionOwner.requireDataAccess(access, request: original, modelContext: context)
-        manager.agentSDKRequest = original; manager.dataAccess = access; manager.dataModel = profile.model
-        let native = HanlinAppleModelCatalogAdapter.isNative(model)
+        manager.agentSDKRequest = originalChatRequest
+        manager.preparedHomeBinding = originalHomeBinding
+        manager.inheritedHomeOperation = authority.home
+        manager.dataAccess = access; manager.dataModel = profile.model
+        let native = HanlinAppleModelCatalogAdapter.isNative(model) || model.company?.uppercased() == "LOCAL"
         let supportsTools = resolveHostOperation != nil || (model.agentCapabilities.supportsNativeToolCalling && !native)
         if !supportsTools, profile.defaultToolExposure == .direct || profile.tools.contains(where: { $0.exposure == .direct }) {
             throw HanlinComposerCapabilityError.toolsUnsupported
@@ -4799,16 +5156,24 @@ class APIManager: HanlinCredentialResolver, HanlinMemoryStore {
         }
 
         let capabilities = AssistantCapabilitySession(id: delegation.id,
-            chatID: delegation.id.uuidString, isTemporaryChat: original.temporary, agentProfile: profile,
+            chatID: delegation.id.uuidString, isTemporaryChat: original.temporary,
+            capabilityAttachments: parentCapabilities.capabilityRestriction == nil ? [] : parentCapabilities.capabilityAttachments,
+            capabilityRestriction: parentCapabilities.capabilityRestriction, agentProfile: profile,
             availableAgentProfiles: parentCapabilities.availableAgentProfiles,
             agentAncestorIDs: parentCapabilities.agentAncestorIDs + [parentProfile.id])
+        try capabilities.inheritCapabilityRestriction(from: parentCapabilities)
+        if let retainedAuthority {
+            try capabilities.bindRetainedAgentAuthority(retainedAuthority, context: context)
+        }
         let adapter: HanlinAISDKToolAdapter?
         if supportsTools {
             let catalog = HanlinComposerCapabilities.catalog()
                 + HanlinAgentAssistantToolExports.descriptors(profiles: capabilities.availableAgentProfiles)
-            let scope = try HanlinComposerCapabilities.scope(.init(chatID: original.conversationID,
+            let parentScope = try parentCapabilities.restrictingChildScope(.init(chatID: original.conversationID,
                 mcpServerIDs: [], mcpGloballyEnabled: MCPRuntimeProvider.shared.configuration.isEnabled,
-                isTemporaryChat: original.temporary), attachments: capabilities.catalogAttachments, catalog: catalog)
+                isTemporaryChat: original.temporary))
+            let scope = try HanlinComposerCapabilities.scope(parentScope,
+                attachments: capabilities.catalogAttachments, catalog: catalog)
             capabilities.boundToolScope = scope
             let legacy = LegacyToolCanonicalAdapter.sources(
                 memoryEnabled: manager.isMemoryEnabled() && profile.memoryScope != .off,
@@ -4844,7 +5209,9 @@ class APIManager: HanlinCredentialResolver, HanlinMemoryStore {
                     }), reportProgressController: ReportProgressController())
         } else { adapter = nil }
         let child = try await agentSessionOwner.makeDelegatedSession(parent: parent, request: original,
-            modelContext: context, access: access, engine: engine, childConversationID: delegation.id, adapter: adapter)
+            modelContext: context, access: access, engine: engine, childConversationID: delegation.id, adapter: adapter,
+            fallbackResolver: resolveHostOperation == nil
+                ? manager.makeAgentFallbackResolver(profile: profile, request: original, access: access) : nil)
         let previousCompletion = child.onRunCompletion
         child.onRunCompletion = { [manager] completion in
             withExtendedLifetime(manager) { previousCompletion?(completion) }
@@ -4860,7 +5227,11 @@ class APIManager: HanlinCredentialResolver, HanlinMemoryStore {
         }
         return child
     }
+}
 
+// MARK: - SDK agent streaming
+
+extension APIManager {
     private func processSDKAgentEngine(
         runID: UUID,
         formattedMessages: [[String: Any]],
@@ -4871,7 +5242,8 @@ class APIManager: HanlinCredentialResolver, HanlinMemoryStore {
         currentLanguage: String,
         currentLanguagePrefix: Bool,
         continuation: AsyncThrowingStream<StreamData, Error>.Continuation,
-        requestAdmission: HanlinChatRequestAdmission? = nil
+        requestAdmission: HanlinChatRequestAdmission? = nil,
+        modelCandidate: HanlinAISDKModelCandidate? = nil
     ) async throws {
         let converted = Self.convertFormattedMessagesToSDKMessages(formattedMessages)
         let baseSystemPrompt = converted.baseSystemPrompt
@@ -4973,7 +5345,7 @@ class APIManager: HanlinCredentialResolver, HanlinMemoryStore {
         }
         let sessionConfiguration = agentSessionOwner.configurationForPresentation(chatConfig)
         let turnTransport: HanlinAISDKTurnTransport?
-        if HanlinAppleModelCatalogAdapter.isNative(modelInfo) || HanlinCoreAIProvider.isCoreAI(chatConfig) {
+        if modelCandidate != nil || HanlinAppleModelCatalogAdapter.isNative(modelInfo) || HanlinCoreAIProvider.isCoreAI(chatConfig) {
             turnTransport = nil
         } else {
             guard let requestAdmission else { throw HanlinHostError.staleContext }
@@ -5005,6 +5377,10 @@ class APIManager: HanlinCredentialResolver, HanlinMemoryStore {
         }
         let sdkStream = try await agentSessionOwner.stream(request: originalRequest, modelContext: context,
             configuration: sessionConfiguration, engineFactory: {
+                if let modelCandidate {
+                    guard toolAdapter == nil else { throw HanlinComposerCapabilityError.toolsUnsupported }
+                    return HanlinAISDKAgentEngine(candidate: modelCandidate)
+                }
                 if HanlinAppleModelCatalogAdapter.isNative(modelInfo) {
                     guard toolAdapter == nil else { throw HanlinAppleProviderError.unsupportedTools }
                     return try HanlinAppleOnDeviceProvider.makeEngine(configuration: sessionConfiguration)
@@ -5017,7 +5393,9 @@ class APIManager: HanlinCredentialResolver, HanlinMemoryStore {
                         ? nil : HanlinOpenTelemetryTracer.local.telemetrySettings())
             }, toolAdapter: toolAdapter, messages: sdkMessages, systemPrompt: baseSystemPrompt,
             dataAccess: try requireDataAccess(), transport: turnTransport,
-            agentProfile: session.agentProfile)
+            agentProfile: session.agentProfile,
+            fallbackResolver: makeAgentFallbackResolver(profile: session.agentProfile, request: originalRequest,
+                access: try requireDataAccess()), recreateEngine: modelCandidate != nil)
 
         var currentStepID: UUID?
         var visibleFinalCharacters = 0
@@ -5040,13 +5418,16 @@ class APIManager: HanlinCredentialResolver, HanlinMemoryStore {
             if Task.isCancelled || !self.runLifecycle.isCurrentRun(runID) {
                 await agentSessionOwner.invalidate(uiRunID: runID)
                 RuntimeUserOperation.finishStream(continuation)
-                await self.agentDiagnosticsRecorder?.complete(status: "cancelled")
+                await self.agentDiagnosticsRecorder?.complete(status: "cancelled", waitForJournal: false)
                 return
             }
 
             switch event {
             case .runStarted:
                 continuation.yield(StreamData(operationalState: currentLanguagePrefix ? "正在处理" : "Processing"))
+
+            case .modelAttempt:
+                break // The original producer observer already persisted this run's typed provenance.
 
             case .structuredResponseStarted:
                 break // Metadata only; canonical parts are delivered through the session projection.
@@ -5303,11 +5684,11 @@ class APIManager: HanlinCredentialResolver, HanlinMemoryStore {
             case .finished(let reason, let usage):
                 guard visibleFinalCharacters > 0 || hasCompletedToolAction || hasStructuredContent else {
                     let error = HanlinAISDKError.incompleteProviderResponse(reason: reason)
-                    await self.agentDiagnosticsRecorder?.complete(status: "failed", error: error.localizedDescription)
+                    await self.agentDiagnosticsRecorder?.complete(status: "failed", error: error.localizedDescription, waitForJournal: false)
                     throw error
                 }
                 if reason == "other" || reason == "error" || reason == "failed" || reason == "unknown" || reason.isEmpty {
-                    await self.agentDiagnosticsRecorder?.complete(status: "failed", error: "Stream ended unexpectedly without terminal event: \(reason)")
+                    await self.agentDiagnosticsRecorder?.complete(status: "failed", error: "Stream ended unexpectedly without terminal event: \(reason)", waitForJournal: false)
                     let error = HanlinChatError.networkFailure("Stream ended unexpectedly without terminal event")
                     throw error
                 }
@@ -5315,7 +5696,7 @@ class APIManager: HanlinCredentialResolver, HanlinMemoryStore {
 
             case .cancelled:
                 await agentSessionOwner.invalidate(uiRunID: runID)
-                await self.agentDiagnosticsRecorder?.complete(status: "cancelled")
+                await self.agentDiagnosticsRecorder?.complete(status: "cancelled", waitForJournal: false)
                 RuntimeUserOperation.finishStream(continuation)
                 return
             }
@@ -5324,12 +5705,13 @@ class APIManager: HanlinCredentialResolver, HanlinMemoryStore {
         if let terminalReason {
             try agentSessionOwner.producerStreamDrained(uiRunID: runID)
             try RuntimeUserOperation.current?.markSucceeded()
-            await self.agentDiagnosticsRecorder?.complete(status: "completed")
+            // A validated terminal response can finish while the ordered diagnostic journal drains.
+            await self.agentDiagnosticsRecorder?.complete(status: "completed", waitForJournal: false)
             if terminalReason == "length" { continuation.yield(StreamData(errorInfo: "length")) }
             RuntimeUserOperation.finishStream(continuation)
             return
         }
-        await self.agentDiagnosticsRecorder?.complete(status: "failed", error: "Stream ended unexpectedly without terminal event")
+        await self.agentDiagnosticsRecorder?.complete(status: "failed", error: "Stream ended unexpectedly without terminal event", waitForJournal: false)
         let error = HanlinChatError.networkFailure("Stream ended unexpectedly without terminal event")
         throw error
         } catch {

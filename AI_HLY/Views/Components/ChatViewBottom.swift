@@ -258,6 +258,11 @@ struct HanlinFollowLatestButton: View {
     }
 }
 
+private struct HanlinComposerFilePreview: Identifiable {
+    let id = UUID()
+    let file: URL
+}
+
 struct ChatViewBottom: View {
     var chatRecord: ChatRecords
     let modelTemp: [AllModels]
@@ -326,6 +331,13 @@ struct ChatViewBottom: View {
     var capabilityDraft: HanlinComposerDraft? = nil
     var composerCapabilities: [HanlinComposerCapabilityDescriptor] = []
 
+    @Environment(\.hanlinHostSurface) private var hostSurface
+    @Environment(\.hanlinChatAppearance) private var composerAppearance
+    @Environment(\.hanlinOriginalThinkingOverlayController) private var thinkingOverlay
+    @Environment(\.hanlinOriginalThinkingControlEnabled) private var quickThinkingEnabled
+    @Environment(\.accessibilityReduceTransparency) private var reduceTransparency
+    @Environment(\.locale) private var thinkingLocale
+    @Environment(\.dynamicTypeSize) private var dynamicTypeSize
     @Environment(\.modelContext) private var context
     @Environment(\.accessibilityReduceMotion) private var reduceMotion
     @Environment(\.hanlinCapabilityCustomPanelProvider) private var capabilityCustomPanels
@@ -341,8 +353,10 @@ struct ChatViewBottom: View {
     @State private var showImagePicker = false
     @State private var showCameraPicker = false
     @State private var showDocumentPicker = false
+    @State private var documentPreview: HanlinComposerFilePreview?
     @State private var showShareInbox = false
     @State private var miniAppsLaunchSession = NativeAppsLaunchSession()
+    @State private var promptEditor = HanlinPromptEditorAnchor()
     @State private var editingCapabilityID: UUID?
     @State private var capabilityQuery: HanlinComposerCapabilityQuery?
     @State private var capabilitySelectionRequest: NativeMultilineTextEditor.SelectionRequest?
@@ -403,7 +417,9 @@ struct ChatViewBottom: View {
     @ScaledMetric(relativeTo: .body) var size_30: CGFloat = 30
     @ScaledMetric(relativeTo: .body) var size_40: CGFloat = 40
     @ScaledMetric(relativeTo: .body) var size_44: CGFloat = 44
-    @ScaledMetric(relativeTo: .body) var size_80: CGFloat = 80
+    // A preview opens at full size. Scaling these non-text tiles with the
+    // body font can leave less than one row for the accessible tool list.
+    private let imagePreviewSide: CGFloat = 80
 
     let buttonHeight: CGFloat = 36
 
@@ -496,6 +512,15 @@ struct ChatViewBottom: View {
             DocumentPicker(selectedDocumentURLs: $selectedDocumentURLs)
                 .ignoresSafeArea()
         }
+        .fullScreenCover(item: $documentPreview) { preview in
+            HanlinFileQuickLook(file: preview.file,
+                closeLabel: String(localized: "Close", bundle: HanlinLocalization.bundle))
+        }
+        .onChange(of: selectedDocumentURLs) { _, documents in
+            if let preview = documentPreview, !documents.contains(preview.file) {
+                documentPreview = nil
+            }
+        }
         .sheet(isPresented: $showShareInbox) {
             NavigationStack {
                 ChavrusaShareInboxView(platform: .shared, useInChat: { batchID in
@@ -568,6 +593,7 @@ struct ChatViewBottom: View {
             }
         }
         .onChange(of: effectiveDockContextKey) { _, newKey in
+            documentPreview = nil
             showShareInbox = false
             shareDraftContext = nil
             toolsManagementDestination = nil
@@ -633,6 +659,7 @@ struct ChatViewBottom: View {
             isSourceOptionsVisible = isGeneral
             // Keep the model button anchored while its popover zooms. Resigning
             // the editor here also animates the keyboard and moves that source.
+            if newPopup == .model { thinkingOverlay?.dismiss(reduceMotion: reduceMotion) }
             if newPopup == .general || newPopup == .tools {
                 isInputActive.wrappedValue = false
             }
@@ -700,60 +727,59 @@ struct ChatViewBottom: View {
     // MARK: - 多选模式工具栏 + 底部控制面板
     private func buildMultiSelectAndInputControls() -> some View {
         ZStack(alignment: .bottom) {
-            HStack {
-                Button(action: {
-                    // 遍历 selectedMessageIDs 删除对应消息
-                    for id in selectedMessageIDs {
-                        if let index = chatTemps.firstIndex(where: { $0.id == id }) {
-                            let msg = chatTemps[index]
-                            context.delete(msg)
-                            chatTemps.remove(at: index)
+            if isMultiSelectMode {
+                HStack {
+                    Button(action: {
+                        // 遍历 selectedMessageIDs 删除对应消息
+                        for id in selectedMessageIDs {
+                            if let index = chatTemps.firstIndex(where: { $0.id == id }) {
+                                let msg = chatTemps[index]
+                                context.delete(msg)
+                                chatTemps.remove(at: index)
+                            }
                         }
+                        do {
+                            try context.save()
+                        } catch {
+                            print("删除多选消息失败: \(error)")
+                        }
+                        // 清空选中记录并退出多选模式
+                        selectedMessageIDs.removeAll()
+                        isMultiSelectMode = false
+                        isViewLoaded = true
+                    }) {
+                        Image(systemName: "trash.circle.fill")
+                            .resizable()
+                            .frame(width: size_40, height: size_40)
+                            .foregroundColor(selectedMessageIDs.isEmpty ? .gray : .hanlinHLRed)
+                            .cornerRadius(20)
                     }
-                    do {
-                        try context.save()
-                    } catch {
-                        print("删除多选消息失败: \(error)")
+                    .disabled(selectedMessageIDs.isEmpty)
+
+                    Spacer()
+
+                    Button(action: {
+                        isMultiSelectMode = false
+                        isViewLoaded = true
+                    }) {
+                        Image(systemName: "checkmark.circle.fill")
+                            .resizable()
+                            .frame(width: size_40, height: size_40)
+                            .foregroundColor(TemporaryRecord ? .primary : .hanlinHLBluefont)
+                            .cornerRadius(20)
                     }
-                    // 清空选中记录并退出多选模式
-                    selectedMessageIDs.removeAll()
-                    isMultiSelectMode = false
-                    isViewLoaded = true
-                }) {
-                    Image(systemName: "trash.circle.fill")
-                        .resizable()
-                        .frame(width: size_40, height: size_40)
-                        .foregroundColor(selectedMessageIDs.isEmpty ? .gray : .hanlinHLRed)
-                        .cornerRadius(20)
                 }
-                .disabled(selectedMessageIDs.isEmpty)
-
-                Spacer()
-
-                Button(action: {
-                    isMultiSelectMode = false
-                    isViewLoaded = true
-                }) {
-                    Image(systemName: "checkmark.circle.fill")
-                        .resizable()
-                        .frame(width: size_40, height: size_40)
-                        .foregroundColor(TemporaryRecord ? .primary : .hanlinHLBluefont)
-                        .cornerRadius(20)
-                }
+                .padding(12)
+                .background(
+                    GlassView(style: .systemUltraThinMaterial) // 毛玻璃背景
+                        .clipShape(RoundedRectangle(cornerRadius: 26))
+                        .shadow(color: TemporaryRecord ? .primary : .hanlinHLBlue, radius: 1)
+                )
+                .padding(.vertical, 3)
+                .padding(.horizontal, 15)
+                .transition(.offset(y: 60).combined(with: .opacity)
+                    .animation(.spring(response: 0.5, dampingFraction: 0.7, blendDuration: 0.4)))
             }
-            .padding(12)
-            .background(
-                GlassView(style: .systemUltraThinMaterial) // 毛玻璃背景
-                    .clipShape(RoundedRectangle(cornerRadius: 26))
-                    .shadow(color: TemporaryRecord ? .primary : .hanlinHLBlue, radius: 1)
-            )
-            .offset(y: isMultiSelectMode ? 0 : 60) // **初次进入时滑入**
-            .opacity(isMultiSelectMode ? 1 : 0)    // **初次进入时淡入**
-            .accessibilityHidden(!isMultiSelectMode)
-            .allowsHitTesting(isMultiSelectMode)
-            .animation(.spring(response: 0.5, dampingFraction: 0.7, blendDuration: 0.4), value: isMultiSelectMode)
-            .padding(.vertical, 3)
-            .padding(.horizontal, 15)
 
             VStack(spacing: 0) {
                 VStack {
@@ -816,8 +842,11 @@ struct ChatViewBottom: View {
 
     // MARK: 输入区域与抽屉视图
     private var morphExpanded: Binding<Bool> {
-        Binding(
-            get: { popupCoordinator.activePopup == .general || popupCoordinator.activePopup == .tools },
+        // Read the observable owner while composing this view, before the
+        // custom Binding moves its getter into the shared Morph child.
+        let expanded = popupCoordinator.activePopup == .general || popupCoordinator.activePopup == .tools
+        return Binding(
+            get: { expanded },
             set: { expanded in
                 if expanded {
                     if popupCoordinator.activePopup != .general && popupCoordinator.activePopup != .tools {
@@ -831,8 +860,9 @@ struct ChatViewBottom: View {
     }
 
     private var morphPage: Binding<ComposerMorphRoute?> {
-        Binding(
-            get: { popupCoordinator.morphRoute },
+        let page = popupCoordinator.morphRoute
+        return Binding(
+            get: { page },
             set: { page in
                 guard page == nil else { return }
                 popupCoordinator.returnFromMorphPage()
@@ -850,7 +880,7 @@ struct ChatViewBottom: View {
 
     private var hasComposerAccessories: Bool {
         !selectedImages.isEmpty || !selectedDocumentURLs.isEmpty || !selectedURLs.isEmpty
-            || !selectedPrompts.isEmpty || !attachedCapabilities.isEmpty
+            || !selectedPrompts.isEmpty || !attachedCapabilities.isEmpty || !(capabilityDraft?.quotes.isEmpty ?? true)
             || !capabilityConfigurationsAreValid || !filteredCapabilitySuggestions.isEmpty
             || (showModelSuggestions && !filteredModels.isEmpty)
     }
@@ -859,16 +889,21 @@ struct ChatViewBottom: View {
         HanlinMorphGeometry.layout(
             availableHeight: morphAvailableHeight,
             accessoryNaturalHeight: hasComposerAccessories
-                ? max(measuredAttachmentPreviewHeight, attachmentOverheadHeightEstimate) : 0,
+                ? (measuredAttachmentPreviewHeight > 1 ? measuredAttachmentPreviewHeight : attachmentOverheadHeightEstimate) : 0,
             capabilitiesHeight: showsDetachedCapabilities ? measuredCapabilitiesHeight : 0,
             naturalEditorHeight: compactEditorHeight,
             toolbarHeight: measuredMorphToolbarHeight,
             isPanelExpanded: morphExpanded.wrappedValue,
-            isEditorExpanded: inputExpanded
+            isEditorExpanded: inputExpanded,
+            minimumLineHeight: NativeMultilineTextEditor.minimumLineHeight(
+                surface: hostSurface, dynamicTypeSize: dynamicTypeSize)
         )
     }
 
     private var morphComposer: some View {
+        let presentation = HanlinMorphPresentation(
+            isExpanded: popupCoordinator.activePopup == .general || popupCoordinator.activePopup == .tools,
+            activePage: popupCoordinator.morphRoute)
         let availableHeight = morphAvailableHeight
         let layout = morphLayout
         let visibleCapabilities = detachedCapabilities
@@ -901,9 +936,11 @@ struct ChatViewBottom: View {
             HanlinMorphComposer(
                 isExpanded: morphExpanded,
                 activePage: morphPage,
+                presentation: presentation,
                 availableHeight: availableHeight,
                 accessoryHeight: layout.hostOverhead,
                 inputHeight: layout.inputHeight,
+                inputSpacingScale: layout.inputSpacingScale,
                 title: { page in
                     switch page {
                     case nil: return String(localized: "Action Center", bundle: HanlinLocalization.bundle)
@@ -921,7 +958,7 @@ struct ChatViewBottom: View {
                     case .tools(.some(.mcpServers)): return String(localized: "MCP Servers", bundle: HanlinLocalization.bundle)
                     }
                 },
-                subtitle: { _ in String(localized: "Choose a capability and continue this conversation", bundle: HanlinLocalization.bundle) },
+                subtitle: { _ in "" },
                 backIdentifier: { page in
                     switch page {
                     case .general: return "hanlin-general-subpage-back"
@@ -939,6 +976,7 @@ struct ChatViewBottom: View {
                     if height.isFinite, height > 1, abs(measuredMorphToolbarHeight - height) > 1 { measuredMorphToolbarHeight = height }
                 },
                 isEnabled: true,
+                capabilityConfirmation: capabilityConfirmation,
                 home: { generalDrawerView(morphHomeOnly: true) },
                 detail: { route in
                     switch route {
@@ -997,7 +1035,7 @@ struct ChatViewBottom: View {
             canObserve: canObserveCurrentChat,
             selectedImages: $selectedImages,
             selectedDocumentURLs: $selectedDocumentURLs,
-            selectedPrompts: $selectedPrompts,
+            onInsertPrompt: insertPrompt,
             availablePrompts: filteredPromptTemps,
             onOpenCamera: { showCameraPicker = true },
             onOpenPhotoLibrary: { showImagePicker = true },
@@ -1069,6 +1107,12 @@ struct ChatViewBottom: View {
     // downstream composer host can position them without copying their state.
     private var composerInputAccessories: some View {
         VStack(spacing: 6) {
+            if let draft = capabilityDraft {
+                ForEach(draft.quotes) { quote in
+                    HanlinMessageQuoteView(quote: quote, onOpen: { draft.requestQuoteNavigation(quote) },
+                        onRemove: { draft.removeQuote(id: quote.id) })
+                }
+            }
             imagePreviewSection
             documentPreviewSection
             linkPreviewSection
@@ -1230,7 +1274,7 @@ struct ChatViewBottom: View {
                                 Image(uiImage: selectedImages[index])
                                     .resizable()
                                     .scaledToFill()
-                                    .frame(width: size_80, height: size_80)
+                                    .frame(width: imagePreviewSide, height: imagePreviewSide)
                                     .clipShape(RoundedRectangle(cornerRadius: 15))
                                     .onTapGesture {
                                         selectedViewImage = selectedImages[index] // 记录当前选中的图片
@@ -1241,9 +1285,14 @@ struct ChatViewBottom: View {
                                     selectedImages.remove(at: index)
                                 }) {
                                     Image(systemName: "xmark.circle.fill")
+                                        .font(.system(size: min(size_20, HanlinControlMetrics.minimumHitTarget)))
                                         .foregroundColor(Color(.hanlinHLRed))
                                         .background(.background)
                                         .clipShape(Circle())
+                                        .frame(width: HanlinControlMetrics.minimumHitTarget,
+                                               height: HanlinControlMetrics.minimumHitTarget)
+                                        // Keep the thumbnail center available for preview.
+                                        .contentShape(Circle())
                                 }
                                 .accessibilityIdentifier("hanlin-remove-image-attachment")
                                 .hanlinFeedback(.impact, trigger: isFeedBack)
@@ -1278,7 +1327,7 @@ struct ChatViewBottom: View {
                                         .symbolEffect(.bounce, value: showImagePicker)
                                 }
                                 .padding(12)
-                                .frame(width: size_80, height: size_80)
+                                .frame(width: imagePreviewSide, height: imagePreviewSide)
                                 .background(TemporaryRecord ? Color.primary.opacity(0.1) : Color.hanlinHLBlue.opacity(0.1))
                                 .cornerRadius(size_20)
                             }
@@ -1309,14 +1358,26 @@ struct ChatViewBottom: View {
                     HStack {
                         ForEach(selectedDocumentURLs, id: \.self) { document in
                             HStack {
-                                Image(systemName: "doc.text")
-                                    .foregroundColor(TemporaryRecord ? .primary : Color(.hanlinHLBluefont))
-                                    .font(HanlinTypography.footnote)
-                                Text(document.lastPathComponent)
-                                    .font(HanlinTypography.footnote)
-                                    .foregroundColor(.secondary)
-                                    .lineLimit(1)
-                                    .truncationMode(.middle)
+                                Button {
+                                    guard selectedDocumentURLs.contains(document) else { return }
+                                    documentPreview = HanlinComposerFilePreview(file: document)
+                                } label: {
+                                    HStack(spacing: 6) {
+                                        Image(systemName: "doc.text")
+                                            .foregroundColor(TemporaryRecord ? .primary : Color(.hanlinHLBluefont))
+                                            .font(HanlinTypography.footnote)
+                                        Text(document.lastPathComponent)
+                                            .font(HanlinTypography.footnote)
+                                            .foregroundColor(.secondary)
+                                            .lineLimit(1)
+                                            .truncationMode(.middle)
+                                    }
+                                    .frame(minHeight: HanlinControlMetrics.minimumHitTarget)
+                                    .contentShape(Rectangle())
+                                }
+                                .buttonStyle(.plain)
+                                .accessibilityLabel(document.lastPathComponent)
+                                .accessibilityIdentifier("hanlin-preview-document-attachment")
                                 Button(action: {
                                     isFeedBack.toggle()
                                     if let index = selectedDocumentURLs.firstIndex(of: document) {
@@ -1455,7 +1516,11 @@ struct ChatViewBottom: View {
                             Button {
                                 attachCapability(capability, actionID: nil, replacing: capabilityQuery)
                             } label: {
-                                Label(capability.title, systemImage: capability.systemImage)
+                                Label {
+                                    Text(capability.composerDisplayName)
+                                } icon: {
+                                    HanlinToolIdentityIcon(capability: capability, size: 18)
+                                }
                                     .font(.footnote)
                             }
                             .buttonStyle(.bordered)
@@ -1489,7 +1554,7 @@ struct ChatViewBottom: View {
         let editorMinimum = inputExpanded ? layout.editorHeight : HanlinMorphStyle.editorMinimumHeight
         let editorMaximum = inputExpanded ? layout.editorHeight : layout.editorMaximumHeight
         let showsExpansionControl = !message.isEmpty
-        return VStack(spacing: HanlinMorphStyle.inputControlsSpacing) {
+        return VStack(spacing: HanlinMorphStyle.inputControlsSpacing * layout.inputSpacingScale) {
             NativeMultilineTextEditor(
                 text: $message,
                 textHeight: $textEditorHeight,
@@ -1505,7 +1570,7 @@ struct ChatViewBottom: View {
                         selectedImagesCount: selectedImages.count,
                         selectedDocumentsCount: selectedDocumentURLs.count,
                         selectedPromptsCount: selectedPrompts.count,
-                        selectedCapabilitiesCount: attachedCapabilities.count,
+                        selectedCapabilitiesCount: attachedCapabilities.count + (capabilityDraft?.quotes.count ?? 0),
                         isResponding: isResponding
                     ) && capabilityConfigurationsAreValid { onSendUser() }
                 },
@@ -1518,7 +1583,10 @@ struct ChatViewBottom: View {
                     #endif
                     popupCoordinator.dockState.handleInputFocusChange(focused, preserveExpandedDrawer: true)
                 },
-                onLifecycleEvent: onNativeEditorLifecycle,
+                onLifecycleEvent: { view, event in
+                    promptEditor.observe(view, event: event)
+                    onNativeEditorLifecycle?(view, event)
+                },
                 readCurrentTextState: readCurrentMessageState,
                 onCapabilityQueryChange: { query in
                     if capabilityQuery != query {
@@ -1537,7 +1605,7 @@ struct ChatViewBottom: View {
             // The corner button never intercepts the native selection/caret area.
             .padding(.trailing, showsExpansionControl ? HanlinMorphStyle.inputControlHitSize : 0)
             .padding(.horizontal, 11)
-            .padding(.top, HanlinMorphStyle.inputTopInset)
+            .padding(.top, HanlinMorphStyle.inputTopInset * layout.inputSpacingScale)
             .overlay(alignment: .topTrailing) {
                 if showsExpansionControl {
                     composerExpandEditorControl
@@ -1565,7 +1633,7 @@ struct ChatViewBottom: View {
                 debounceWorkItem = work
                 DispatchQueue.main.asyncAfter(deadline: .now() + 0.5, execute: work)
             }
-            composerInputControls
+            composerInputControls(spacingScale: layout.inputSpacingScale)
         }
         .frame(minHeight: HanlinMorphStyle.launcherSize)
         .accessibilityElement(children: .contain)
@@ -1577,26 +1645,56 @@ struct ChatViewBottom: View {
     // compresses first; no width, font or keyboard change creates another row.
     private var composerActionSize: CGFloat { HanlinMorphStyle.sendButtonSize }
 
-    private var composerInputControls: some View {
-        HStack(spacing: HanlinMorphStyle.inputControlsSpacing) {
+    private func composerInputControls(spacingScale: CGFloat) -> some View {
+        HanlinComposerControlLayout(adjacentToModel: showsQuickThinking ? 1 : 0) {
             composerModelControl
-                .frame(minWidth: 0, maxWidth: .infinity, alignment: .leading)
                 .frame(height: HanlinMorphStyle.inputControlHitSize)
+            if let thinkingOverlay, showsQuickThinking {
+                HanlinThinkingDepthButton(
+                    fraction: HanlinQuickThinkingSelection.fraction(
+                        .init(enabled: ifThink, length: thinkingLength),
+                        canDisable: currentModelSnapshot.supportReasoningChange),
+                    label: String(localized: "Thinking Depth", bundle: HanlinLocalization.bundle, locale: thinkingLocale),
+                    value: quickThinkingLabel,
+                    controller: thinkingOverlay
+                ) {
+                    guard quickThinkingEnabled, !isResponding, !isWorkspaceObscured else { return }
+                    popupCoordinator.close(.model)
+                    thinkingOverlay.toggle(reduceMotion: reduceMotion, reduceTransparency: reduceTransparency)
+                }
+                .disabled(!quickThinkingEnabled || isResponding || isWorkspaceObscured)
+                .accessibilityIdentifier("hanlin-composer-thinking-shortcut")
+            }
             composerToolsControl
-                .layoutPriority(1)
             composerMicrophoneControl
-                .layoutPriority(1)
             composerPrimaryControl
                 .frame(width: HanlinMorphStyle.inputControlHitSize, height: HanlinMorphStyle.inputControlHitSize)
-                .layoutPriority(1)
         }
         .frame(minWidth: 0, maxWidth: .infinity)
         .frame(height: HanlinMorphStyle.inputControlHitSize)
         .padding(.horizontal, HanlinMorphStyle.inputControlsInset)
-        .padding(.bottom, HanlinMorphStyle.inputControlsInset)
+        .padding(.bottom, HanlinMorphStyle.inputControlsInset * spacingScale)
         .accessibilityElement(children: .contain)
         .accessibilityIdentifier("hanlin-composer-quick-bar")
         .accessibilityHidden(isWorkspaceObscured)
+    }
+
+    private var showsQuickThinking: Bool {
+        thinkingOverlay != nil && currentModelSnapshot.supportsReasoning
+            && currentModelSnapshot.supportsThinkingLengthMenu
+    }
+
+    private var quickThinkingLabel: String {
+        let key: String.LocalizationValue
+        switch HanlinQuickThinkingSelection.display(.init(enabled: ifThink, length: thinkingLength),
+            canDisable: currentModelSnapshot.supportReasoningChange) {
+        case -1: key = "Off"
+        case 1: key = "Brief"
+        case 2: key = "Medium"
+        case 3: key = "Deep"
+        default: key = "Default"
+        }
+        return String(localized: key, bundle: HanlinLocalization.bundle, locale: thinkingLocale)
     }
 
     private var composerExpandEditorControl: some View {
@@ -1617,7 +1715,8 @@ struct ChatViewBottom: View {
     }
 
     private var composerToolsControl: some View {
-        let accent: Color = TemporaryRecord ? .primary : .hanlinHLBluefont
+        let accent = composerAppearance.resolvedComposerControlAccent(hostAccent:hostSurface.accent,
+            fallback:TemporaryRecord ? .primary : .hanlinHLBluefont)
         let isToolsOpen = popupCoordinator.dockState.mode == .tools
         let isToolsActive = ifToolUse && currentModelSnapshot.supportsToolUse
         let toolsActiveBadgeCount = HanlinComposerActionBridge.activeToolsShortcutCount(
@@ -1672,7 +1771,7 @@ struct ChatViewBottom: View {
         let accent: Color = TemporaryRecord ? .primary : .hanlinHLBluefont
         let isModelOpen = popupCoordinator.isModelPresented
         return HanlinModelZoomPopover(
-            isPresented: popupCoordinator.binding(for: .model),
+            presentation: popupCoordinator,
             presentationID: popupCoordinator.modelPresentationGeneration,
             contentSize: popupCoordinator.modelPopoverSize,
             onResizeCompleted: { generation, size in
@@ -1739,13 +1838,14 @@ struct ChatViewBottom: View {
                         || !selectedDocumentURLs.isEmpty
                         || !selectedPrompts.isEmpty
                         || !attachedCapabilities.isEmpty
+                        || !(capabilityDraft?.quotes.isEmpty ?? true)
                         || !message.isEmpty {
                 let sendEnabled = Self.shouldEnableSend(
                     message: message,
                     selectedImagesCount: selectedImages.count,
                     selectedDocumentsCount: selectedDocumentURLs.count,
                     selectedPromptsCount: selectedPrompts.count,
-                    selectedCapabilitiesCount: attachedCapabilities.count,
+                    selectedCapabilitiesCount: attachedCapabilities.count + (capabilityDraft?.quotes.count ?? 0),
                     isResponding: isResponding
                 ) && capabilityConfigurationsAreValid
                 Button(action: onSendUser) {
@@ -1779,60 +1879,10 @@ struct ChatViewBottom: View {
 
     @ViewBuilder
     private func composerModelCapsuleLabel(isOpen: Bool, accent: Color) -> some View {
-        let model = modelTemp.indices.contains(selectedModelIndex) ? modelTemp[selectedModelIndex] : nil
-        HStack(spacing: 5) {
-            if let model {
-                if model.identity == "model" {
-                    if HanlinCoreAIModelCatalogAdapter.isNative(model) {
-                        Image(systemName: "cpu")
-                            .font(HanlinTypography.fixed(size: 13, weight: .semibold))
-                            .foregroundStyle(accent)
-                            .frame(width: 16, height: 16)
-                    } else {
-                        Image(hanlinAsset: getCompanyIcon(for: model.company ?? "Unknown"))
-                            .renderingMode(.original)
-                            .resizable()
-                            .scaledToFit()
-                            .frame(width: 16, height: 16)
-                    }
-                } else {
-                    Image(systemName: model.icon ?? "circle.dotted.circle")
-                        .font(HanlinTypography.fixed(size: 13, weight: .semibold))
-                        .foregroundStyle(accent)
-                        .frame(width: 16, height: 16)
-                }
-                Text(model.presentationName)
-                    .font(HanlinTypography.caption.weight(.medium))
-                    .foregroundStyle(accent)
-                    .lineLimit(1)
-                    .truncationMode(.tail)
-                    .minimumScaleFactor(0.8)
-                    .frame(maxWidth: 132, alignment: .leading)
-            } else {
-                Image(systemName: "cpu")
-                    .font(HanlinTypography.fixed(size: 12, weight: .semibold))
-                    .foregroundStyle(.secondary)
-                Text(modelTemp.isEmpty ? "加载模型..." : "选择模型")
-                    .font(HanlinTypography.caption.weight(.medium))
-                    .foregroundStyle(.secondary)
-                    .lineLimit(1)
-                    .truncationMode(.tail)
-                    .minimumScaleFactor(0.8)
-            }
-            Image(systemName: "chevron.up.chevron.down")
-                .font(HanlinTypography.fixed(size: 9, weight: .bold))
-                .foregroundStyle(accent.opacity(0.75))
-        }
-        .padding(.horizontal, 7)
-        .padding(.vertical, 5)
-        .frame(minHeight: 28)
-        .background(
-            (TemporaryRecord ? Color.primary : Color.hanlinHLBlue).opacity(isOpen ? 0.2 : 0.11),
-            in: Capsule()
-        )
-        .overlay(
-            Capsule()
-                .stroke(accent.opacity(isOpen ? 0.45 : 0.22), lineWidth: 0.7)
+        HanlinModelCapsuleLabel(
+            model: modelTemp.indices.contains(selectedModelIndex) ? modelTemp[selectedModelIndex] : nil,
+            modelsEmpty: modelTemp.isEmpty, temporaryRecord: TemporaryRecord,
+            isOpen: isOpen, accent: accent
         )
     }
 
@@ -1911,11 +1961,15 @@ struct ChatViewBottom: View {
         }
     }
 
-    // 添加到 selectedPrompts，同时移除 promptTemps
-    private func addPrompt(_ prompt: PromptRepo) {
-        if !selectedPrompts.contains(where: { $0.id == prompt.id }) {
-            selectedPrompts.append(prompt)
-        }
+    // Insert into the live draft only. The outgoing message already carries this text.
+    private func insertPrompt(_ content: String) {
+        let state = readCurrentMessageState?()
+        guard let edit = promptEditor.inserting(content, into: state?.text ?? message) else { return }
+        message = edit.text
+        capabilitySelectionRequest = .init(text: edit.text, range: edit.selection, ownerID: state?.ownerID)
+        capabilityQuery = nil
+        popupCoordinator.closeAll()
+        isInputActive.wrappedValue = true
     }
 
     // 从 selectedPrompts 中移除，同时恢复到 promptTemps
@@ -1927,27 +1981,38 @@ struct ChatViewBottom: View {
         capabilityDraft?.capabilityAttachments ?? []
     }
 
+    private var capabilityConfirmation: HanlinCapabilityConfirmation? {
+        guard case .general(.capabilities)? = morphPage.wrappedValue,
+              let attachment = attachedCapabilities.first(where: { $0.id == editingCapabilityID }),
+              let descriptor = composerCapabilities.first(where: { $0.id == attachment.reference.id })
+        else { return nil }
+        return .init(id: attachment.id, isEnabled: isValid(attachment, descriptor: descriptor)) {
+            editingCapabilityID = nil
+        }
+    }
+
+    private func isValid(_ attachment: HanlinCapabilityAttachment,
+                         descriptor: HanlinComposerCapabilityDescriptor) -> Bool {
+        guard descriptor.validationIssues(for: attachment).isEmpty else { return false }
+        return descriptor.configuration?.panels.allSatisfy { panel in
+            guard let panelID = panel.customViewID else { return true }
+            return capabilityCustomPanels?.supports(panelID, for: descriptor.reference) == true
+        } ?? true
+    }
+
     private var capabilityConfigurationsAreValid: Bool {
         attachedCapabilities.allSatisfy { attachment in
-            guard let descriptor = composerCapabilities.first(where: { $0.id == attachment.reference.id }),
-                  descriptor.reference.revision == attachment.reference.revision else { return false }
-            if let actionID = attachment.actionID,
-               !descriptor.actions.contains(where: { $0.id == actionID }) { return false }
-            guard descriptor.validationIssues(for: attachment).isEmpty else { return false }
-            return descriptor.configuration?.panels.allSatisfy { panel in
-                guard let panelID = panel.customViewID else { return true }
-                return capabilityCustomPanels?.supports(panelID, for: descriptor.reference) == true
-            } ?? true
+            guard let descriptor = composerCapabilities.first(where: { $0.id == attachment.reference.id }) else { return false }
+            return isValid(attachment, descriptor: descriptor)
         }
     }
 
     private var filteredCapabilitySuggestions: [HanlinComposerCapabilityDescriptor] {
         guard capabilityDraft != nil, let query = capabilityQuery,
               query.replacingToken(in: message) != nil else { return [] }
-        return Array(composerCapabilities.filter {
-            query.query.isEmpty || $0.title.localizedStandardContains(query.query)
-                || $0.reference.capabilityID.localizedStandardContains(query.query)
-        }.prefix(10))
+        return Array(HanlinCapabilityPicker.matchingCapabilities(
+            composerCapabilities, query: query.query
+        ).prefix(10))
     }
 
     private func attachCapability(_ capability: HanlinComposerCapabilityDescriptor,

@@ -1,3 +1,5 @@
+import HanlinChatUI
+import HanlinPresentationKit
 import HanlinLocalization
 import Foundation
 import Observation
@@ -176,6 +178,7 @@ struct SkillCenterView: View {
     @State private var showImporter: Bool = false
     @State private var showCreator: Bool = false
     @State private var importInitialTab: Int = 0
+    @State private var persistenceError: SkillStore.PersistenceFailure?
 
     var body: some View {
         List {
@@ -262,10 +265,30 @@ struct SkillCenterView: View {
         }
         .onAppear {
             reloadData()
+            persistenceError = SkillStore.shared.persistenceFailure
         }
         .refreshable {
+            reloadSavedSettings()
+        }
+        .alert(SkillL10n.string("Error"), isPresented: Binding(
+            get: { persistenceError != nil },
+            set: { if !$0 { persistenceError = nil } }
+        )) {
+            Button(SkillL10n.string("Reload saved settings")) { reloadSavedSettings() }
+            Button(SkillL10n.string("Close"), role: .cancel) { persistenceError = nil }
+        } message: {
+            Text(SkillL10n.string(persistenceError?.messageKey ?? "Error"))
+        }
+    }
+
+    private func reloadSavedSettings() {
+        do {
+            try SkillStore.shared.retryStateRecovery()
+            persistenceError = nil
             reloadData()
             compatibilityRefreshID = UUID()
+        } catch {
+            persistenceError = SkillStore.shared.persistenceFailure
         }
     }
 
@@ -287,10 +310,14 @@ struct SkillCenterView: View {
             descriptor: descriptor,
             isEnabled: SkillStore.shared.isSkillEnabled(id: skillID),
             isOverride: SkillStore.shared.hasOverride(for: skillID),
-            iconName: iconName(for: skillID.rawValue),
+            iconName: HanlinComposerCapabilities.skillSymbol(skillID.rawValue),
             refreshID: compatibilityRefreshID
         ) { newValue in
-            SkillStore.shared.setSkillEnabled(id: skillID, enabled: newValue)
+            do {
+                try SkillStore.shared.setSkillEnabledPersisting(id: skillID, enabled: newValue)
+            } catch {
+                persistenceError = SkillStore.shared.persistenceFailure
+            }
             reloadData()
         }
     }
@@ -299,7 +326,7 @@ struct SkillCenterView: View {
         customRecords.filter { rec in
             let desc = rec.descriptor
             let matchesQuery = searchQuery.isEmpty
-                || desc.title.preferredValue().localizedCaseInsensitiveContains(searchQuery)
+                || desc.composerDisplayTitle.localizedCaseInsensitiveContains(searchQuery)
                 || desc.id.rawValue.localizedCaseInsensitiveContains(searchQuery)
                 || desc.summary.preferredValue().localizedCaseInsensitiveContains(searchQuery)
 
@@ -323,7 +350,7 @@ struct SkillCenterView: View {
             let isOverride = store.hasOverride(for: skill.id)
 
             let matchesQuery = searchQuery.isEmpty
-                || skill.title.preferredValue().localizedCaseInsensitiveContains(searchQuery)
+                || skill.composerDisplayTitle.localizedCaseInsensitiveContains(searchQuery)
                 || skill.id.rawValue.localizedCaseInsensitiveContains(searchQuery)
                 || skill.summary.preferredValue().localizedCaseInsensitiveContains(searchQuery)
 
@@ -337,21 +364,6 @@ struct SkillCenterView: View {
             case .custom:
                 return false
             }
-        }
-    }
-
-    private func iconName(for id: String) -> String {
-        switch id {
-        case "code": return "apple.terminal"
-        case "memory": return "archivebox"
-        case "calendar": return "calendar"
-        case "maps_location": return "map"
-        case "web_research": return "magnifyingglass"
-        case "knowledge": return "backpack"
-        case "canvas": return "pencil.and.outline"
-        case "weather": return "cloud.sun"
-        case "health": return "heart"
-        default: return "sparkles.rectangle.stack"
         }
     }
 
@@ -386,15 +398,14 @@ private struct SkillCenterSkillRow: View {
 
     var body: some View {
         HStack(spacing: 12) {
-            Image(systemName: iconName)
-                .font(HanlinTypography.title2)
-                .foregroundColor(.accentColor)
+            HanlinToolIdentityIcon(key: HanlinToolIdentityKey.skill(skillID.rawValue),
+                                   symbol: iconName, size: 26)
                 .frame(width: 32)
 
             NavigationLink(destination: SkillDetailView(skillID: skillID)) {
                 VStack(alignment: .leading, spacing: 2) {
                     HStack(spacing: 6) {
-                        Text(descriptor.title.preferredValue())
+                        Text(descriptor.composerDisplayTitle)
                             .font(HanlinTypography.headline)
                         if isOverride {
                             Text(SkillL10n.string("Overrides"))
@@ -407,10 +418,6 @@ private struct SkillCenterSkillRow: View {
                                 .cornerRadius(4)
                         }
                     }
-                    Text(descriptor.summary.preferredValue())
-                        .font(HanlinTypography.caption)
-                        .foregroundColor(.secondary)
-                        .lineLimit(2)
                     Label(SkillL10n.string("Compatibility") + " · " + compatibility.statusSummary,
                           systemImage: compatibility.entries.isEmpty ? "questionmark.circle" : "list.bullet")
                         .font(HanlinTypography.caption2)
@@ -450,7 +457,7 @@ private struct SkillCenterSkillRow: View {
             }
             Toggle(hanlin: "", isOn: Binding(get: { isEnabled }, set: setEnabled))
                 .labelsHidden()
-                .accessibilityLabel(SkillL10n.string("Enabled") + " · " + descriptor.title.preferredValue())
+                .accessibilityLabel(SkillL10n.string("Enabled") + " · " + descriptor.composerDisplayTitle)
                 .accessibilityIdentifier("hanlin-skill-center-toggle-\(skillID.rawValue)")
         }
         .padding(.vertical, 2)
@@ -547,13 +554,17 @@ private struct SkillCenterSkillRow: View {
         .labelStyle(.iconOnly)
         .buttonStyle(.borderless)
         .disabled(!isEnabled || compatibility.entries.isEmpty)
-        .accessibilityLabel(SkillL10n.string("Check compatibility") + " · " + descriptor.title.preferredValue())
+        .accessibilityLabel(SkillL10n.string("Check compatibility") + " · " + descriptor.composerDisplayTitle)
         .accessibilityIdentifier("hanlin-skill-center-compatibility-actions-\(skillID.rawValue)")
     }
 
     private func refreshCompatibility(recheck action: SkillCenterCompatibilityPresentation.Action? = nil) async {
         let identity = loadID
         let selectedSkillID = skillID
+        guard !HanlinSkillCatalog.shared.isInlineSystemInstruction(selectedSkillID) else {
+            compatibility.invalidate()
+            return
+        }
         await compatibility.refresh(
             isEnabled: isEnabled,
             discover: {

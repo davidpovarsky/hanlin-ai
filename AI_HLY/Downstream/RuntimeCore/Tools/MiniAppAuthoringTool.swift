@@ -32,7 +32,7 @@ struct MiniAppAuthoringTool: NativeTool {
               keywords: ["expo", "nativescript", "scriptwidget", "miniapp", "types", "compile", "import"],
               examples: ["Build and import a MiniApp"], isSensitive: false, systemImage: "shippingbox",
               presentationProfile: RuntimeToolSupport.profile(name: name, image: "shippingbox",
-                  running: title, completed: title, arguments: ["engine", "project_path", "archive_path", "transfer_id"]))
+                  running: title, completed: title, arguments: ["engine", "project_path", "archive_path", "transfer_id", "creation_request_id"]))
     }
 
     private var description: String {
@@ -46,7 +46,7 @@ struct MiniAppAuthoringTool: NativeTool {
         case .build:
             "Validate and build a MiniApp package using the original host SDK. Expo uses Metro; NativeScript emits an ESM source graph for its original shared Core runtime; ScriptWidget preserves source for its original widget compiler. Successful output includes archivePath and retained sources for repair. Does not compile new native frameworks."
         case .importPackage:
-            "Send a built local archive directly to Hanlin MiniApps for its actual importer. The initial receipt may be queued; query transfer_id to receive the actual installed or failed result. Never describe queued as installed."
+            "Send a built local archive directly to Hanlin MiniApps for its actual importer. The initial receipt may be queued; query transfer_id to receive the actual installed or failed result. For a Studio creation, pass its creation_request_id with archive_path from the original creation conversation. Never describe queued as installed."
         }
     }
 
@@ -79,7 +79,8 @@ struct MiniAppAuthoringTool: NativeTool {
         case .importPackage:
             properties = [
                 "archive_path": NativeToolSchema.string(description: "Absolute local archive path from build_miniapp. Supply this or transfer_id."),
-                "transfer_id": NativeToolSchema.string(description: "A previous receipt UUID to query the actual import result. Supply this or archive_path.")
+                "transfer_id": NativeToolSchema.string(description: "A previous receipt UUID to query the actual import result. Supply this or archive_path."),
+                "creation_request_id": NativeToolSchema.string(description: "Optional original Studio creation UUID. Supply only with archive_path from that creation's actual Hanlin conversation; the resulting installation is linked to the saved request.")
             ]
             required = []
         }
@@ -95,7 +96,7 @@ struct MiniAppAuthoringTool: NativeTool {
             case .write: keys = ["project_path", "files"]
             case .validate: keys = ["engine", "project_path"]
             case .build: keys = ["engine", "project_path", "archive_path"]
-            case .importPackage: keys = ["archive_path", "transfer_id"]
+            case .importPackage: keys = ["archive_path", "transfer_id", "creation_request_id"]
             }
             let arguments = try NativeToolJSON.validatedDictionary(from: argumentsJSON, allowedKeys: keys)
             if operation == .sdk {
@@ -124,12 +125,29 @@ struct MiniAppAuthoringTool: NativeTool {
                 guard (archive != nil) != (transfer != nil) else {
                     throw RuntimeCoreError.invalidRequest("Supply exactly one of archive_path or transfer_id.")
                 }
+                let creationRequestID: UUID?
+                if let value = try NativeToolJSON.strictOptionalString(arguments, "creation_request_id") {
+                    guard archive != nil else {
+                        throw RuntimeCoreError.invalidRequest("creation_request_id requires archive_path, not a transfer_id query.")
+                    }
+                    guard let id = UUID(uuidString: value) else {
+                        throw RuntimeCoreError.invalidRequest("creation_request_id must be a UUID.")
+                    }
+                    creationRequestID = id
+                } else {
+                    creationRequestID = nil
+                }
                 let text: String
                 if let transfer {
                     guard let id = UUID(uuidString: transfer) else { throw RuntimeCoreError.invalidRequest("transfer_id must be a UUID.") }
                     text = try MiniAppAuthoringDelivery.status(transferID: id)
                 } else if let archive {
-                    text = try await MiniAppAuthoringDelivery.importArchive(at: localURL(archive))
+                    let conversationID = context.effectiveChatID.flatMap { UUID(uuidString: $0) }
+                    guard creationRequestID == nil || conversationID != nil else {
+                        throw RuntimeCoreError.invalidRequest("A Studio creation import must run in its original Hanlin conversation.")
+                    }
+                    text = try await MiniAppAuthoringDelivery.importArchive(at: localURL(archive),
+                        creationRequestID: creationRequestID, conversationID: conversationID)
                 } else {
                     throw RuntimeCoreError.invalidRequest("An import archive is required.")
                 }

@@ -11,8 +11,13 @@ public struct HanlinAppleNaturalLanguageService: Sendable {
     public init() {}
 
     public func execute(_ request: HanlinNaturalLanguageRequest) async throws -> HanlinNaturalLanguageResult {
+        try await execute(request, inputBudget: .standard)
+    }
+
+    public func execute(_ request: HanlinNaturalLanguageRequest,
+                        inputBudget: HanlinAppleNaturalLanguageInputBudget) async throws -> HanlinNaturalLanguageResult {
         try Task.checkCancellation()
-        try request.validate()
+        try request.validate(inputBudget: inputBudget)
         if request.operation == .requestTagAssets || request.operation == .requestContextualAssets {
             return try await Self.requestAssets(request)
         }
@@ -22,7 +27,7 @@ public struct HanlinAppleNaturalLanguageService: Sendable {
                 Self.queue.async {
                     do {
                         let result = try autoreleasepool {
-                            try Self.perform(request, cancellation: cancellation)
+                            try Self.perform(request, inputBudget: inputBudget, cancellation: cancellation)
                         }
                         try cancellation.check()
                         continuation.resume(returning: result)
@@ -37,7 +42,18 @@ public struct HanlinAppleNaturalLanguageService: Sendable {
     /// Legacy synchronous UI callers use the same recognizer implementation.
     /// New callers should use execute so arbitrary text stays off the main actor.
     public static func dominantLanguage(in text: String) -> String? {
-        recognize(text, hints: nil, constraints: nil).dominantLanguage?.rawValue
+        try? dominantLanguage(in: text, inputBudget: .standard)
+    }
+
+    /// The legacy optional surface returns nil when standard admission rejects
+    /// the input. Call this overload to distinguish admission failure from no
+    /// detected language. Accepted text reaches the same recognizer, without JSON.
+    public static func dominantLanguage(in text: String,
+                                        inputBudget: HanlinAppleNaturalLanguageInputBudget) throws -> String? {
+        var request = HanlinNaturalLanguageRequest(operation: .detectLanguage)
+        request.text = text
+        try inputBudget.validateInput(request)
+        return recognize(text, hints: nil, constraints: nil).dominantLanguage?.rawValue
     }
 
     private static func recognize(_ text: String, hints: [String: Double]?,
@@ -53,6 +69,7 @@ public struct HanlinAppleNaturalLanguageService: Sendable {
     }
 
     private static func perform(_ request: HanlinNaturalLanguageRequest,
+                                inputBudget: HanlinAppleNaturalLanguageInputBudget,
                                 cancellation: HanlinNaturalLanguageCancellation) throws -> HanlinNaturalLanguageResult {
         try cancellation.check()
         var result = HanlinNaturalLanguageResult(operation: request.operation)
@@ -147,7 +164,7 @@ public struct HanlinAppleNaturalLanguageService: Sendable {
         case .gazetteerCompile, .gazetteerLookup:
             let gazetteer: NLGazetteer
             if let specification = request.gazetteer { gazetteer = try makeGazetteer(specification) }
-            else { gazetteer = try NLGazetteer(data: Data(base64Encoded: request.gazetteerDataBase64!)!) }
+            else { gazetteer = try NLGazetteer(data: inputBudget.decodedGazetteerData(request.gazetteerDataBase64!)) }
             result.gazetteerLanguage = gazetteer.language?.rawValue
             if request.operation == .gazetteerCompile {
                 result.gazetteerDataBase64 = gazetteer.data.base64EncodedString()
@@ -357,8 +374,23 @@ private final class HanlinNaturalLanguageCancellation: @unchecked Sendable {
 #else
 public struct HanlinAppleNaturalLanguageService: Sendable {
     public init() {}
-    public static func dominantLanguage(in text: String) -> String? { nil }
+    public static func dominantLanguage(in text: String) -> String? {
+        try? dominantLanguage(in: text, inputBudget: .standard)
+    }
+    public static func dominantLanguage(in text: String,
+                                        inputBudget: HanlinAppleNaturalLanguageInputBudget) throws -> String? {
+        var request = HanlinNaturalLanguageRequest(operation: .detectLanguage)
+        request.text = text
+        try inputBudget.validateInput(request)
+        return nil
+    }
     public func execute(_ request: HanlinNaturalLanguageRequest) async throws -> HanlinNaturalLanguageResult {
+        try await execute(request, inputBudget: .standard)
+    }
+    public func execute(_ request: HanlinNaturalLanguageRequest,
+                        inputBudget: HanlinAppleNaturalLanguageInputBudget) async throws -> HanlinNaturalLanguageResult {
+        try Task.checkCancellation()
+        try request.validate(inputBudget: inputBudget)
         throw HanlinAppleDeviceServiceError.invalidRequest("NaturalLanguage_framework_unavailable")
     }
 }

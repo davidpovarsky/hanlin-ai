@@ -33,42 +33,32 @@ final class MiniAppsProviderUITests: XCTestCase {
     func testManagementPresentsExistingPackageImportScreen() {
         let app = launchLibrary()
         app.buttons["hanlin-apps-add"].tap()
-        let importing = app.buttons["hanlin-import-script-package"]
-        XCTAssertTrue(importing.waitForExistence(timeout: 10))
-        importing.tap()
-        XCTAssertTrue(app.buttons["hanlin-file-importer"].waitForExistence(timeout: 10), "Original package importer was not presented")
-        XCTAssertTrue(app.descendants(matching: .any)["hanlin-share-inbox-link"].firstMatch.exists)
+        let cancel = app.buttons["Cancel"].firstMatch
+        XCTAssertTrue(cancel.waitForExistence(timeout: 10), "Plus must open the original system picker.")
+        XCTAssertFalse(app.buttons["hanlin-import-script-package"].exists)
+        XCTAssertFalse(app.buttons["hanlin-file-importer"].exists)
         let attachment = XCTAttachment(screenshot: app.screenshot())
-        attachment.name = "Existing package management and import screen"
+        attachment.name = "Direct system package picker"
         attachment.lifetime = .keepAlways
         add(attachment)
+        cancel.tap()
+        app.buttons["hanlin-apps-more"].tap()
+        XCTAssertTrue(app.buttons["hanlin-share-inbox-link"].waitForExistence(timeout: 10))
+        XCTAssertTrue(app.buttons["hanlin-hidden-apps"].exists)
     }
 
     @MainActor
     func testOrdinaryInstalledScriptUICatalogAndStatefulLaunch() {
         let app = launchLibrary()
         app.buttons["hanlin-apps-add"].tap()
-        app.buttons["hanlin-import-script-package"].tap()
-        let package = app.buttons["MiniApps-Ordinary-ScriptUI"]
-        let packages = app.collectionViews["hanlin-package-import-list"]
-        XCTAssertTrue(packages.waitForExistence(timeout: 15))
-        for _ in 0..<12 {
-            if package.exists && package.isHittable { break }
-            packages.swipeUp()
-        }
-        XCTAssertTrue(package.exists && package.isHittable,
-                      "The actual package must be reachable in this simulator app's Documents list")
-        package.tap()
+        app.hanlinSelectPackageArchive("MiniApps-Ordinary-ScriptUI")
         let install = app.buttons["hanlin-package-install"]
         XCTAssertTrue(install.waitForExistence(timeout: 90), "Canonical package preview/compilation did not succeed")
         XCTAssertTrue(install.isEnabled)
         install.tap()
         let installed = expectation(for: NSPredicate(format: "exists == false"), evaluatedWith: install)
         wait(for: [installed], timeout: 90)
-        app.navigationBars["Script Package"].buttons["Done"].tap()
-        let addDone = app.buttons["hanlin-apps-add-done"].firstMatch
-        XCTAssertTrue(addDone.waitForExistence(timeout: 10))
-        addDone.tap()
+        app.hanlinFinishPackageImport()
         let card = app.buttons["hanlin-package-card-Production ScriptUI TSX"].firstMatch
         for _ in 0..<5 {
             if card.exists && card.isHittable { break }

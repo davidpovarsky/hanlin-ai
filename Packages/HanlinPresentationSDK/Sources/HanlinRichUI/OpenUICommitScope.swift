@@ -45,7 +45,7 @@ package protocol OpenUICommitParticipant: AnyObject {
 /// Transport coordination for the original mounted interpreters. It never
 /// derives field values, creates a snapshot, or performs a host action.
 @MainActor @Observable
-package final class OpenUICommitScope {
+public final class OpenUICommitScope {
     private final class Entry {
         weak var participant: (any OpenUICommitParticipant)?
         init(_ participant: any OpenUICommitParticipant) { self.participant = participant }
@@ -67,10 +67,33 @@ package final class OpenUICommitScope {
         let timeout: Task<Void, Never>
     }
     @ObservationIgnored private var readiness: ReadinessRequest?
-    package private(set) var hasPendingChanges = false
-    package private(set) var isCommitting = false
+    public private(set) var hasPendingChanges = false
+    public private(set) var isCommitting = false
 
-    package init() {}
+    public init() {}
+
+    /// Waits for the original mounted OpenUI parts and their current input ACKs.
+    /// Pass the exact parts displayed with this scope and the same state owner.
+    /// Markdown parts have no input participant. Identity and part IDs are never
+    /// derived from the current page, tool name or a replacement conversation.
+    ///
+    /// An explicit Save/Done action first completes native marked text, then
+    /// calls this method, then persists its existing state only after success.
+    /// As with the original document controller, never call it from `perform`:
+    /// a Host action cannot wait for its own bridge acknowledgement.
+    ///
+    /// `validate` must recheck the actual mount/profile/owner. The original scope
+    /// invokes it before freezing readiness and before/after acknowledgements.
+    /// A failure leaves the original state and pending input available to the host;
+    /// it does not authorize persistence, discard, reload or action replay.
+    public func commitPendingChanges(for parts: [MessageRichPart],
+        validating validate: @escaping @MainActor () throws -> Void) async throws {
+        let expected = Set(parts.compactMap { part -> OpenUICommitPart? in
+            guard case .openUI = part.payload else { return nil }
+            return .init(identity: part.identity, partID: part.id)
+        })
+        try await commitPendingChanges(expectedParts: expected, validating: validate)
+    }
 
     package var registeredParts: Set<OpenUICommitPart> {
         Set(entries.values.compactMap { $0.participant?.commitPart })

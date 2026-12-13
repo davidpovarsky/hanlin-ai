@@ -33,18 +33,7 @@ final class MiniAppsExternalModalLifetimeUITests: XCTestCase {
         let addApp = app.buttons["hanlin-apps-add"].firstMatch
         XCTAssertTrue(addApp.waitForExistence(timeout: 40))
         addApp.tap()
-        let importPackage = app.buttons["hanlin-import-script-package"].firstMatch
-        XCTAssertTrue(importPackage.waitForExistence(timeout: 15))
-        importPackage.tap()
-        let packages = app.collectionViews["hanlin-package-import-list"]
-        XCTAssertTrue(packages.waitForExistence(timeout: 15))
-        let archive = app.buttons["MiniAppsExternalModal"].firstMatch
-        for _ in 0..<8 {
-            if archive.exists && archive.isHittable { break }
-            packages.swipeUp()
-        }
-        XCTAssertTrue(archive.exists && archive.isHittable)
-        archive.tap()
+        app.hanlinSelectPackageArchive("MiniAppsExternalModal")
         let install = app.buttons["hanlin-package-install"].firstMatch
         XCTAssertTrue(install.waitForExistence(timeout: 30))
         XCTAssertTrue(install.isEnabled)
@@ -53,12 +42,7 @@ final class MiniAppsExternalModalLifetimeUITests: XCTestCase {
         // started; the old 60-second wait terminated the app as compilation began.
         // Keep the original 300-second case allowance and every lifecycle check.
         XCTAssertTrue(install.waitForNonExistence(timeout: 180), "The original compiler and installer must finish")
-        let previewDone = app.buttons["hanlin-package-import-done"]
-        XCTAssertTrue(previewDone.waitForExistence(timeout: 15))
-        previewDone.tap()
-        let closeAdd = app.buttons["hanlin-apps-add-done"].firstMatch
-        XCTAssertTrue(closeAdd.waitForExistence(timeout: 15))
-        closeAdd.tap()
+        app.hanlinFinishPackageImport()
         XCTAssertTrue(app.buttons["hanlin-package-card-External Modal Fixture"].firstMatch.waitForExistence(timeout: 20))
 
         // Public XCUIApplication URL launching, iOS 16.4+; no Safari/private hook.

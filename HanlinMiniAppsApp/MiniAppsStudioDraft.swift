@@ -70,15 +70,27 @@ struct MiniAppsStudioRecoveredDrafts: View {
     @State private var drafts: [MiniAppsStudioDraft] = []
     @State private var issues: [MiniAppsStudioDraft.RecoveryIssue] = []
     @State private var error: String?
+    @State private var hasLoaded = false
 
     var body: some View {
         List {
-            if let error {
-                ContentUnavailableView("Recovery unavailable", systemImage: "exclamationmark.triangle",
-                    description: Text(error))
+            if !hasLoaded {
+                ProgressView(studioText("Loading drafts…"))
+            } else if let error {
+                ContentUnavailableView {
+                    Label(studioText("Recovery unavailable"), systemImage: "exclamationmark.triangle")
+                } description: {
+                    Text(studioText("The saved drafts could not be read. Try again."))
+                } actions: {
+                    Button(studioText("Try again"), action: reload)
+                }
+                DisclosureGroup(studioText("Details")) {
+                    Text(error).font(.caption).textSelection(.enabled)
+                }
             } else if drafts.isEmpty && issues.isEmpty {
-                ContentUnavailableView("No recovered drafts", systemImage: "checkmark.circle",
-                    description: Text("Your source changes have been saved."))
+                ContentUnavailableView(studioText("No recovered drafts"), systemImage: "checkmark.circle",
+                    description: Text(studioText("No unsaved source drafts were found on this device.")))
+                    .accessibilityIdentifier("miniapps-studio-drafts-empty")
             }
             ForEach(drafts) { draft in
                 NavigationLink {
@@ -89,32 +101,48 @@ struct MiniAppsStudioRecoveredDrafts: View {
                         Text(draft.savedAt, style: .date).font(.caption).foregroundStyle(.secondary)
                     }
                 }
+                .accessibilityIdentifier("miniapps-studio-draft-" + draft.id.uuidString.lowercased())
                 .contextMenu {
-                    ShareLink(item: draft.text) { Label("Export draft text", systemImage: "square.and.arrow.up") }
-                    Button("Copy draft text", systemImage: "doc.on.doc") { UIPasteboard.general.string = draft.text }
+                    ShareLink(item: draft.text) {
+                        Label(studioText("Export draft text"), systemImage: "square.and.arrow.up")
+                    }
+                    Button(studioText("Copy draft text"), systemImage: "doc.on.doc") {
+                        UIPasteboard.general.string = draft.text
+                    }
                 }
             }
             if !issues.isEmpty {
-                Section("Drafts that could not be read") {
+                Section(studioText("Drafts that could not be read")) {
                     ForEach(issues) { issue in
                         VStack(alignment: .leading, spacing: 5) {
                             Text(issue.file.lastPathComponent).font(.caption)
-                            Text(issue.message).font(.caption).foregroundStyle(.secondary)
+                            Text(studioText("This draft could not be opened. Export its original file to keep a copy."))
+                                .font(.caption).foregroundStyle(.secondary)
+                            DisclosureGroup(studioText("Details")) {
+                                Text(issue.message).font(.caption).textSelection(.enabled)
+                            }
                             ShareLink(item: issue.file) {
-                                Label("Export original draft file", systemImage: "square.and.arrow.up")
+                                Label(studioText("Export original draft file"), systemImage: "square.and.arrow.up")
                             }
                         }
                     }
                 }
             }
         }
-        .navigationTitle("Recovered drafts")
-        .task {
-            do {
-                let listing = try MiniAppsStudioDraft.all()
-                drafts = listing.drafts
-                issues = listing.issues
-            } catch { self.error = error.localizedDescription }
-        }
+        .navigationTitle(studioText("Recovered drafts"))
+        .accessibilityIdentifier(hasLoaded
+            ? "miniapps-studio-recovered-drafts" : "miniapps-studio-recovered-drafts-loading")
+        .task { reload() }
+    }
+
+    private func reload() {
+        hasLoaded = false
+        error = nil
+        defer { hasLoaded = true }
+        do {
+            let listing = try MiniAppsStudioDraft.all()
+            drafts = listing.drafts
+            issues = listing.issues
+        } catch { self.error = error.localizedDescription }
     }
 }

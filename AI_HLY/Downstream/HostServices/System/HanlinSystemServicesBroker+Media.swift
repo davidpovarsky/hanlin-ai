@@ -75,10 +75,6 @@ extension HanlinSystemServicesBroker {
 
     nonisolated private static func mediaDestination(request: HanlinMediaRequest, index: Int,
                                                      context: HanlinHostCallContext) async throws -> MediaHostDestination {
-        try await HanlinHostServicesBroker.shared.requireCapability("files", context: context)
-        if case .agent = context.storageScope, context.agentWorkspace == nil {
-            throw HanlinHostServiceError.invalidRequest("File-mode media output requires the original agent workspace context.")
-        }
         let stem = request.operation == .extractFrames ? "frame-\(index)" : "media-output"
         let suffix: String?
         if request.operation == .extractFrames {
@@ -87,6 +83,17 @@ extension HanlinSystemServicesBroker {
             // The actual default export format is chosen by the native service.
             // Do not duplicate AVFoundation's compatibility/default decisions.
             suffix = request.fileType.flatMap { UTType($0)?.preferredFilenameExtension }
+        }
+        return try await mediaDestination(stem: stem, suffix: suffix, context: context)
+    }
+
+    /// Shared original scoped destination policy for native Media operations.
+    /// Callers choose fixed stems and native container extensions, never wire paths.
+    nonisolated static func mediaDestination(stem: String, suffix: String?,
+                                             context: HanlinHostCallContext) async throws -> MediaHostDestination {
+        try await HanlinHostServicesBroker.shared.requireCapability("files", context: context)
+        if case .agent = context.storageScope, context.agentWorkspace == nil {
+            throw HanlinHostServiceError.invalidRequest("File-mode media output requires the original agent workspace context.")
         }
         let name = suffix.map { stem + "." + $0 } ?? stem
         let path = "AppleOutputs/" + UUID().uuidString.lowercased() + "/" + name
@@ -101,7 +108,7 @@ extension HanlinSystemServicesBroker {
         return .init(url: url, virtualPath: path, stem: stem)
     }
 
-    nonisolated private static func mediaOutput<Receipt: Encodable & Sendable>(
+    nonisolated static func mediaOutput<Receipt: Encodable & Sendable>(
         destination: MediaHostDestination, requestIndex: Int?, receipt: Receipt,
         byteCount: String, sha256: String, fileExtension: String?, contentType: String,
         context: HanlinHostCallContext
@@ -169,19 +176,20 @@ extension HanlinSystemServicesBroker {
             automaticRetryAllowed: false)
     }
 
-    nonisolated private static func mediaJSON<Value: Encodable>(_ value: Value) throws -> String {
+    nonisolated static func mediaJSON<Value: Encodable>(_ value: Value) throws -> String {
         let encoder = JSONEncoder(); encoder.dateEncodingStrategy = .iso8601
         encoder.outputFormatting = [.sortedKeys]
         return String(decoding: try encoder.encode(value), as: UTF8.self)
     }
 
-    nonisolated private static func mediaValue<Value: Encodable>(_ value: Value) throws -> HanlinJSONValue {
+    nonisolated static func mediaValue<Value: Encodable>(_ value: Value) throws -> HanlinJSONValue {
         try HanlinJSONValue.decodeCanonicalJSON(Data(mediaJSON(value).utf8), limits: .unbounded)
     }
 
     /// The installed Host describes its additive output field. The native SDK
     /// descriptor remains valid for direct Swift callers supplying their own URL.
-    nonisolated static func mediaHostDescriptor(_ descriptor: HanlinAppleCapabilityDescriptor) -> HanlinAppleCapabilityDescriptor {
+    nonisolated static func mediaHostDescriptor(_ descriptor: HanlinAppleCapabilityDescriptor,
+        nativeReceiptSchema: [String: Any]? = nil) -> HanlinAppleCapabilityDescriptor {
         var entry = descriptor
         guard var schema = (try? JSONSerialization.jsonObject(with: Data(entry.responseSchemaJSON.utf8))) as? [String: Any],
               var properties = schema["properties"] as? [String: Any] else { return entry }
@@ -196,7 +204,7 @@ extension HanlinSystemServicesBroker {
             "required": ["file"], "properties": ["file": file, "artifact": ["type": "object"],
                 "registrationError": ["type": "string"], "publicationDurable": ["type": "boolean"]]]
         let outputProperties: [String: Any] = ["requestIndex": ["type": "integer", "minimum": 0],
-            "nativeReceipt": ["oneOf": [["$ref": "#/$defs/HanlinMediaFrame"], ["$ref": "#/$defs/HanlinMediaExportReceipt"]]],
+            "nativeReceipt": nativeReceiptSchema ?? ["oneOf": [["$ref": "#/$defs/HanlinMediaFrame"], ["$ref": "#/$defs/HanlinMediaExportReceipt"]]],
             "file": file, "artifactReceipt": artifact,
             "registrationError": ["type": "string"], "namingError": ["type": "string"],
             "automaticRetryAllowed": ["const": false]]
@@ -212,7 +220,7 @@ extension HanlinSystemServicesBroker {
     }
 }
 
-private struct MediaHostDestination: Sendable {
+struct MediaHostDestination: Sendable {
     let url: URL
     let virtualPath: String
     let stem: String

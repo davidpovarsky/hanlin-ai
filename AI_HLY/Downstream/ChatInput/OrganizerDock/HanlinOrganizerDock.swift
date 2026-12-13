@@ -1,4 +1,5 @@
 import HanlinLocalization
+import HanlinChatUI
 //
 //  HanlinOrganizerDock.swift
 //  AI_HLY
@@ -34,7 +35,13 @@ struct HanlinOrganizerDock<GeneralContent: View, ToolsContent: View, ComposerCon
     }
 
     var body: some View {
-        ZStack(alignment: .bottom) {
+        HanlinOrganizerDockLayers(panelHeight: dockState.panelHeight,
+                                  composerHeight: dockState.composerHeight) {
+            drawerLayer
+        } composer: {
+            composerLayer
+        }
+        .background {
             Color.clear
                 .frame(maxWidth: .infinity)
                 .frame(height: dockState.panelHeight)
@@ -42,14 +49,7 @@ struct HanlinOrganizerDock<GeneralContent: View, ToolsContent: View, ComposerCon
                 .accessibilityElement(children: .ignore)
                 .accessibilityLabel(String(localized: "Organizer Dock", bundle: HanlinLocalization.bundle))
                 .accessibilityIdentifier("hanlin-organizer-dock")
-
-            drawerLayer
-                .frame(height: dockState.panelHeight, alignment: .top)
-            composerLayer
-                .frame(height: dockState.composerHeight, alignment: .top)
         }
-        .frame(maxWidth: .infinity)
-        .frame(height: dockState.panelHeight, alignment: .bottom)
         .animation(
             reduceMotion ? nil : .spring(response: 0.48, dampingFraction: 0.87),
             value: dockState.isExpanded
