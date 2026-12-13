@@ -1,0 +1,206 @@
+{
+  "schema": "ROOT_CMS_FINAL0291_MECHANICAL_QUALIFICATION_V1",
+  "status": "MECHANICAL_CLEAR_SOURCE_PUBLICATION_ONLY",
+  "candidate": {
+    "top": {
+      "bytes": 883479,
+      "sha256": "71502d7ed4937d6546e967c54770bb081eca319b02b69b87cf466db3f526074e",
+      "gitBlob": "0291a9963f8bcde2499c587547b788839831eb1e"
+    },
+    "entryCount": 56,
+    "aggregateBytes": 802724
+  },
+  "parent": "9bc58e5134afab94e3a06b09ed7ed1bfbfa487b0",
+  "baseTree": "28d788a9136c7352b0a94afc7957215ad2e611c4",
+  "expectedTree": "57a104e6e061df254ec5e3c426547746d41e5f84",
+  "branch": "hanlin/miniapps-installed-cms-keychain-8c41bf36",
+  "source": [
+    {
+      "path": "Scripts/ProductSplit/resolve_signing_profiles.py",
+      "before": {
+        "bytes": 15066,
+        "sha256": "e1f9b06d9e6824b27526c39f8c87e7df089638d2dcaebc72bbe6e697145f7756",
+        "gitBlob": "69f7a86dd18fd211c1d202fda399d8bfc6d5c9ca"
+      },
+      "after": {
+        "bytes": 15416,
+        "sha256": "176b9d85e29cbbb9250dcaca238dfe0da9b3f31e9f98979b38a70e04072326f3",
+        "gitBlob": "898f37d156ef5e2ab11dd9345203f3b104d7ba37"
+      },
+      "forwardExact": true,
+      "inverseExact": true
+    },
+    {
+      "path": "Scripts/ProductSplit/signing_profile_preflight.py",
+      "before": {
+        "bytes": 37632,
+        "sha256": "121143283f479c5be9627a9e507a2bdfbc786d401f804ee6d0032eca70d3bbc2",
+        "gitBlob": "1f30ce5088495f3c2b8828df00992e0d7505fb78"
+      },
+      "after": {
+        "bytes": 37897,
+        "sha256": "6526e201f42bc9ce9d5c00fac3a86746e28afe384f4a2dace262f898c972f456",
+        "gitBlob": "669a8e6e817df3ae1eb023b47f2654409106d668"
+      },
+      "forwardExact": true,
+      "inverseExact": true
+    },
+    {
+      "path": "Scripts/ProductSplit/prepare_signed_products.py",
+      "before": {
+        "bytes": 24976,
+        "sha256": "ddcf728aa00980c1c1c5231e2b6e74e352665af1014275aa2e2ac6afc9fd1b0c",
+        "gitBlob": "d6aa0fe0ae76c1a58487786b19000ed5bba0a874"
+      },
+      "after": {
+        "bytes": 25260,
+        "sha256": "7fd04aa8b7bf4c31dab8f55279e8e2d23b0e6cfb2f2de332e607f5b7a6cfedc7",
+        "gitBlob": "53c6ad8cf756b994cc989045bbbc4af8f7b3efc6"
+      },
+      "forwardExact": true,
+      "inverseExact": true
+    },
+    {
+      "path": "Scripts/ProductSplit/test_cms_keychain_routing.py",
+      "before": null,
+      "after": {
+        "bytes": 20292,
+        "sha256": "379254caa7d62fb0ff8b8527b4d01140c1a675756e2637157eacd9f68822d6a7",
+        "gitBlob": "9c4db79989b5730f6e0891c665656ef7121d9c05"
+      },
+      "strictNewFileForward": true,
+      "inverseRemovesWhole": true
+    }
+  ],
+  "treeProof": [
+    {
+      "stage": "before",
+      "name": "ROOT",
+      "sha": "28d788a9136c7352b0a94afc7957215ad2e611c4",
+      "rows": 55,
+      "rehash": true
+    },
+    {
+      "stage": "before",
+      "name": "Scripts",
+      "sha": "8e66ac79a6d72e4052346e44175dfe095018c508",
+      "rows": 23,
+      "rehash": true
+    },
+    {
+      "stage": "before",
+      "name": "Scripts_ProductSplit",
+      "sha": "090d20715c86aa84ae4c6bd33b6a456c4d5e603b",
+      "rows": 66,
+      "rehash": true
+    },
+    {
+      "stage": "after",
+      "name": "ROOT",
+      "sha": "57a104e6e061df254ec5e3c426547746d41e5f84",
+      "rows": 55,
+      "rehash": true
+    },
+    {
+      "stage": "after",
+      "name": "Scripts",
+      "sha": "49937ebf23910039b30352db760d01eca02f3ce9",
+      "rows": 23,
+      "rehash": true
+    },
+    {
+      "stage": "after",
+      "name": "Scripts_ProductSplit",
+      "sha": "f135f6bd992dca59a95547b578865b4e14ac6a8c",
+      "rows": 67,
+      "rehash": true
+    }
+  ],
+  "providerJoins": [
+    {
+      "tag": "PARENT-ROOT",
+      "sha": "28d788a9136c7352b0a94afc7957215ad2e611c4",
+      "rows": 55,
+      "untruncated": true,
+      "wholeExact": true
+    },
+    {
+      "tag": "PARENT-SCRIPTS",
+      "sha": "8e66ac79a6d72e4052346e44175dfe095018c508",
+      "rows": 23,
+      "untruncated": true,
+      "wholeExact": true
+    },
+    {
+      "tag": "PARENT-PRODUCTSPLIT",
+      "sha": "090d20715c86aa84ae4c6bd33b6a456c4d5e603b",
+      "rows": 66,
+      "untruncated": true,
+      "wholeExact": true
+    }
+  ],
+  "parentProviderWholeExact": true,
+  "fullAncestorInverseExact": true,
+  "onlyFourLeaves": true,
+  "wholeRequest": {
+    "bytes": 104388,
+    "sha256": "a0f4c152191c24b83c899f5fb82469ed1b9e3195ea4c5b1d7fa81699744b8a1e",
+    "gitBlob": "eae5be485b64c464522a8ef2a78669a1450d65c2"
+  },
+  "requestExact": true,
+  "wholePatch": {
+    "bytes": 29625,
+    "sha256": "507b3f7bcab8e8b4b0dd52c009667cacc2e44a251175587384753b41d21690a4",
+    "gitBlob": "d0272bc38abe7979e1858406048624bfe06a9135"
+  },
+  "plan": {
+    "calls": 12,
+    "writes": 3,
+    "reads": 9,
+    "entry": 0,
+    "createOnly": true
+  },
+  "soleSemanticPeer": "4dd8bee1c11deec96f0a440f63e8e8fe5e55f76e",
+  "authorReceipt": "9a4cf14debae34b7e57236b240fd15682431a908",
+  "ownership": "Original parent assigned M sole ProductSplit source writer; H sole semantic peer. Isolated new branch only; no current Main/SDK adoption.",
+  "limits": [
+    "No duplicate semantic review or tests.",
+    "Actual GCP cryptography41.0.7 missing two required UTC APIs; new fixture NOT_RUN.",
+    "Original source03 caller/package unchanged and requires separate checkout-vs-overlay pin successor.",
+    "Existing branch must be absent and all actual finite readbacks qualify."
+  ],
+  "solePeerCustody": {
+    "pin": {
+      "bytes": 130281,
+      "sha256": "ae49d3a371fe146357a0f3cdadee6e39c79c8d562d97cc76775fda4597b82e4b",
+      "gitBlob": "4dd8bee1c11deec96f0a440f63e8e8fe5e55f76e"
+    },
+    "records": 16,
+    "aggregateBytes": 114739,
+    "allEntriesExact": true
+  },
+  "authorCustody": {
+    "pin": {
+      "bytes": 4141,
+      "sha256": "f658ddfa964fbe758ce9659f8a18a529961ea56ff3665aec753126e6366e1a37",
+      "gitBlob": "9a4cf14debae34b7e57236b240fd15682431a908"
+    },
+    "receivedAtUTC": "2026-12-13T11:21:26.869Z",
+    "decision": {
+      "verdict": "SOURCE_CLEAR",
+      "correctionRequested": false,
+      "productionUnchanged": true,
+      "fixture": "Final genuine-cryptography fixture only. The synthetic-module predecessor remains historical, unexecuted and unaccepted.",
+      "selectedTests": {
+        "methods": 3,
+        "failureSubtests": 5,
+        "prepareCalls": 7,
+        "status": "AUTHORED_NOT_RUN"
+      },
+      "dependency": "Actual genuine cryptography availability and required APIs on the original interpreter are a separate execution prerequisite.",
+      "native": "No native CMS/keychain/identity/profile/signature/API or actual shipping acceptance.",
+      "integration": "Original external caller and Source03 package remain unchanged and reject new utility pins; separate source publication and reviewed integration successor required."
+    }
+  },
+  "mechanicalAtUTC": "2026-12-13T11:30:16.723Z"
+}

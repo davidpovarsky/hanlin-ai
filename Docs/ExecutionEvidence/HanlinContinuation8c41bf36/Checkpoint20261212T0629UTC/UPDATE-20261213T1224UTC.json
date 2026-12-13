@@ -1,0 +1,196 @@
+{
+  "schema": "HANLIN_CONTINUATION_TECHNICAL_APPEND_V1",
+  "atUTC": "2026-12-13 12:24:14 UTC",
+  "branch": "evidence/hanlin-8c41bf36-continuation-20261212-0629",
+  "priorCommit": "57b6d6bc15527c5148c990d5dc479c46442e22c7",
+  "priorRows": 510,
+  "newArtifacts": 24,
+  "rowsAfter": 535,
+  "artifacts": [
+    {
+      "name": "MINI-CMS-GENUINE-FIXTURE-SOURCE-0291A996.json",
+      "bytes": 883479,
+      "sha256": "71502d7ed4937d6546e967c54770bb081eca319b02b69b87cf466db3f526074e",
+      "gitBlob": "0291a9963f8bcde2499c587547b788839831eb1e",
+      "status": "SOURCE_PUBLISHED_SELECTED_TESTS_PENDING"
+    },
+    {
+      "name": "MINI-CMS-LOSSLESS-FIXTURE-SUCCESSOR-7F6A7A4E.json",
+      "bytes": 91924,
+      "sha256": "dce2cd57cbcea588e09b72738742883830a80fce4d5ee1d9e7f8c6e420964a2a",
+      "gitBlob": "7f6a7a4eaedb52e68c65c30d48527422ce0b31f1",
+      "status": "HISTORICAL_DELTA_GENUINE_FIXTURE_ACCEPTED"
+    },
+    {
+      "name": "MINI-CMS-SOLE-SOURCE-PEER-4DD8BEE1.json",
+      "bytes": 130281,
+      "sha256": "ae49d3a371fe146357a0f3cdadee6e39c79c8d562d97cc76775fda4597b82e4b",
+      "gitBlob": "4dd8bee1c11deec96f0a440f63e8e8fe5e55f76e",
+      "status": "SOURCE_CLEAR_NOT_NATIVE"
+    },
+    {
+      "name": "MINI-CMS-SOURCE-AUTHOR-9A4CF14D.json",
+      "bytes": 4141,
+      "sha256": "f658ddfa964fbe758ce9659f8a18a529961ea56ff3665aec753126e6366e1a37",
+      "gitBlob": "9a4cf14debae34b7e57236b240fd15682431a908",
+      "status": "SOURCE_PEER_CONSUMED"
+    },
+    {
+      "name": "MINI-CMS-ROOT-MECHANICAL-10D7498F.json",
+      "bytes": 6815,
+      "sha256": "ada0abcd248d9c94fd8d760a042e169964e09924f6b96dfdf86cc28a184a9ecb",
+      "gitBlob": "10d7498fb400881247bfc5f0548b0e3ff230bad0",
+      "status": "EXACT_FOUR_SOURCE_POSTIMAGES"
+    },
+    {
+      "name": "MINI-CMS-ACTUAL-PUBLICATION-85895943.json",
+      "bytes": 453824,
+      "sha256": "1461979c4c6344a47edf9ad122fac57d45d686df36dc21ba22f52b47582a3470",
+      "gitBlob": "858959433cb329826e3b2c60e90f548c02378e63",
+      "status": "ACTUAL_A41_COMMIT_NOT_NATIVE"
+    },
+    {
+      "name": "MINI-CRYPTO51-ORIGINAL-REUSE-READER-12049376.json",
+      "bytes": 98121,
+      "sha256": "7ec2c883abdcb2fbb2e368c0f0987cd8dce103379cff968c3acb368768ca3230",
+      "gitBlob": "1204937641c5cacdcc2dd3a69eeefedcc3ab2b3f",
+      "status": "HISTORICAL_ROUTE_ACTUAL_RUNTIME_ABSENT"
+    },
+    {
+      "name": "MINI-CRYPTO51-ORIGINAL-REUSE-PEER-F1A20263.json",
+      "bytes": 41140,
+      "sha256": "b4509187a429b367e00ae3e004e81e1a4f3812fabf65af062ceff14cac1804fd",
+      "gitBlob": "f1a20263d8a42b3f76c90300947e2eb808c5d6c4",
+      "status": "SOURCE_CLEAR_ACTUAL_ROUTE_FAILED"
+    },
+    {
+      "name": "MINI-CRYPTO51-ORIGINAL-REUSE-AUTHOR-B0173B92.json",
+      "bytes": 2208,
+      "sha256": "028729c0261b42373602fa6cc955369553c2260072f0de800a662fd8bce2ff4a",
+      "gitBlob": "b0173b929d61c6aa1864f43c3be08ec2b0a32047",
+      "status": "SOURCE_PEER_CONSUMED_NO_RUNTIME_CLAIM"
+    },
+    {
+      "name": "MINI-CMS-SELECTED-MULTIPART-PLAN-3A0B4F22.json",
+      "bytes": 433779,
+      "sha256": "7d4f22d398436ced65bb20221ee8ef252743be43f0c2e1e1ee3f40c26cb4ee78",
+      "gitBlob": "3a0b4f22bbd2c84fc809bfcb81f115f79e297eb4",
+      "status": "UNENTERED_UID_BOUNDARY_REQUIRES_SUCCESSOR"
+    },
+    {
+      "name": "MINI-CMS-SELECTED-MULTIPART-PEER-53136A67.json",
+      "bytes": 70431,
+      "sha256": "3d2be10a40e8a5c3588e2c7359db8555239f65b00d4de01fe24a53eae39eb95d",
+      "gitBlob": "53136a67f3f42bef0fb1faf84fd89ca089f65e00",
+      "status": "SOURCE_CLEAR_CURRENT_UID_TRANSPORT_PENDING"
+    },
+    {
+      "name": "MINI-CMS-SELECTED-MULTIPART-AUTHOR-B7392F37.json",
+      "bytes": 2583,
+      "sha256": "5423f100c0ad60bcbfdac6d3a1c9cb8f28f3b150779a21dd74ff2c3a3ab31ea5",
+      "gitBlob": "b7392f37e5217accb1e746c0a8a16ae9a6017620",
+      "status": "PEER_CONSUMED_NOT_RUN"
+    },
+    {
+      "name": "MINI-CMS-RUNTIME02-FROZEN-SOURCE-8CEE95D9.json",
+      "bytes": 444293,
+      "sha256": "467fd5cef2f090957d990ada74a3a5edf8290bda7c94694b404556b85ef7a0ac",
+      "gitBlob": "8cee95d92ea57e27acf76424ed9c24b022f2481d",
+      "status": "I01_ACTUAL_SUCCESS_A01_AVAILABLE_TESTS_PENDING"
+    },
+    {
+      "name": "MINI-CMS-RUNTIME02-SOLE-CONTROL-PEER-905BC3E3.json",
+      "bytes": 83769,
+      "sha256": "5e46bf5c4db8eac8f00496a0ee6d74f7de8a6396ce426f0fb59e6734c2ed2bef",
+      "gitBlob": "905bc3e3ecb09a2b7d4dd31bfc0d0381661fb7c9",
+      "status": "CONTROL_SOURCE_CLEAR"
+    },
+    {
+      "name": "MINI-CMS-RUNTIME02-AUTHOR-B11EEA52.json",
+      "bytes": 4947,
+      "sha256": "b4d1586c15a0b330d54d1883c786dc00b8e12eb82811b4f99dc3e1d5cb5e8b49",
+      "gitBlob": "b11eea527a2f71739f88659399048662812a427e",
+      "status": "PEER_CONSUMED"
+    },
+    {
+      "name": "MINI-CMS-RUNTIME02-ACTUAL-REQUEST-BINDING-57C97455.json",
+      "bytes": 46910,
+      "sha256": "20cf1a371fdf2df141b4dfa4001053d9aa426608710b07322a257727788ae288",
+      "gitBlob": "57c97455560dc518c495e07d335c38feff9e4357",
+      "status": "A01_EXECUTED_R01_UNENTERED"
+    },
+    {
+      "name": "MINI-SOURCE03-CMS-INTEGRATION-00814D70.json",
+      "bytes": 1112202,
+      "sha256": "6c2e974a7f0b32e6dddf51c7b3fef9603726b55821e0dd9ba232a64062aac12d",
+      "gitBlob": "00814d70334c32a775ea4b264c4cfe28ec0403af",
+      "status": "SOURCE_CLEAR_UNINSTALLED"
+    },
+    {
+      "name": "MINI-SOURCE03-CMS-INTEGRATION-PEER-53329532.json",
+      "bytes": 102672,
+      "sha256": "862268f4d3ff2fb879275b5576f75f710aded92d0579e2897b6ad5406cea9994",
+      "gitBlob": "5332953296588e9f593cbda046229742df6a7d30",
+      "status": "SOURCE_CONTROL_CLEAR"
+    },
+    {
+      "name": "MINI-SOURCE03-CMS-INTEGRATION-AUTHOR-2CEDA250.json",
+      "bytes": 3971,
+      "sha256": "37d0f16ae31e6392c2d06f122ba720944c0aeded5cf2afec93a6ecd90a9c0385",
+      "gitBlob": "2ceda250838728b48076271ffbbbf6dd494adc5b",
+      "status": "PEER_CONSUMED"
+    },
+    {
+      "name": "PLUGIN03-TOOLS-C24-MECHANICAL-PEER-937B8EC5.json",
+      "bytes": 78963,
+      "sha256": "f6acc910622451e5fa39d8a95e59a7f71fe7bf881e74e7daced00de335930d3c",
+      "gitBlob": "937b8ec5ef37a2df046326b7577a8a3eb026ba94",
+      "status": "CURRENT_TREE_DELTA_CLEAR_SOURCE_CALLS_ZERO"
+    },
+    {
+      "name": "PLUGIN03-LOGS-C24-MECHANICAL-PEER-1D1C2EAC.json",
+      "bytes": 82611,
+      "sha256": "220ba1d4664e560ca2f858705e4894a67694e58b9140704b1a1b2b6a5e3cb228",
+      "gitBlob": "1d1c2eac6afef1508809909866b4b148eb40694b",
+      "status": "CURRENT_TREE_DELTA_CLEAR_SOURCE_CALLS_ZERO"
+    },
+    {
+      "name": "PLUGIN03-REDACTOR-C24-COMPOSITION-D7C24633.json",
+      "bytes": 880611,
+      "sha256": "672820cb3e399ccc976dbed1bbbc2dd69a0e9eef40a3a22c3a6065fb7dad9abd",
+      "gitBlob": "d7c246336195a87e7666deef0a36bcb03700da0c",
+      "status": "PENDING_MAIN_WRITERS_UNPUBLISHED"
+    },
+    {
+      "name": "PLUGIN03-REDACTOR-C24-ROOT-MECHANICAL-A5864C8B.json",
+      "bytes": 17352,
+      "sha256": "0c41145fe8cfffd37504981773695151601ac6b6cf906cc0b5c0e6113f89e35d",
+      "gitBlob": "a5864c8bdc68074c29e057a2cc20031bc08f058b",
+      "status": "EXACT_TREE_AND_SOURCE_JOURNAL_JOIN"
+    },
+    {
+      "name": "A2UI-ORIGINAL-RESOLVE-BUILD-DEPENDENCY-COURIER-A0082DA3.json",
+      "bytes": 32830,
+      "sha256": "67172ccaded6b8018e9ddad4c8cc4d7cb8b4be36b04db7cc7aae0076d9168dd6",
+      "gitBlob": "a0082da327ceb60d81b45d3d039afc780cdbfc6e",
+      "status": "ORIGINAL_REQUESTS_UNENTERED_NEW_UI_PROPOSAL_SEPARATE"
+    }
+  ],
+  "sourcePublication": {
+    "commit": "a41a7f1ab75e9a777bc924efc98c82bc551f84a0",
+    "soleParent": "9bc58e5134afab94e3a06b09ed7ed1bfbfa487b0",
+    "tree": "57a104e6e061df254ec5e3c426547746d41e5f84",
+    "sourceFiles": 4,
+    "additions": 354,
+    "deletions": 12,
+    "testsOrNativeInferred": false
+  },
+  "currentAcceptance": {
+    "runtime": "The original private51 reuse route failed because its namespace was absent. Runtime02 I01 subsequently installed the exact3 pinned wheels; A01 observed21 required interfaces. Complete native/host receipts stay private.",
+    "CMS": "Three new methods/five failure subtests remain NOT_RUN. The original root0/0700 selected namespace cannot be written by the actual native UID999 uploader; no stage/upload/test was entered. A separate minimal source/control successor is being authored.",
+    "Source03": "Source/control peer consumed; no installation, archive, signing or TestFlight acceptance.",
+    "Plugin03": "Five current-base isolated proposals wait for original Main writer dispositions; SDK original four lanes reportedNONE. Preserved original semantic evidence is reused.",
+    "A2UI": "Original resolve/build requests remain unchanged/unentered. Separate isolated XCTestUI-target proposal is under development. UI Lab remains separate.",
+    "retention": "All510 prior rows preserved byte-for-byte; no application branch, private operational context, Asana data, mail body or signing secret is added."
+  }
+}

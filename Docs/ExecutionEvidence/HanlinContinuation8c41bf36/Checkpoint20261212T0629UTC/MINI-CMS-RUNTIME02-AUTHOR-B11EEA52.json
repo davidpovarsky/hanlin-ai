@@ -1,0 +1,120 @@
+{
+  "schema": "M_CMS_RUNTIME02_FULL_PEER_AUTHOR_RECEPTION_V1",
+  "status": "CLOSED_CONTROL_SOURCE_CLEAR_ACCEPTED_NO_CORRECTION",
+  "receivedAtUTC": "2026-12-13T12:03:06.979Z",
+  "author": "/root/miniapps_release",
+  "solePeer": "/root/hanlin_release",
+  "operator": "/root",
+  "candidate": {
+    "bytes": 444293,
+    "sha256": "467fd5cef2f090957d990ada74a3a5edf8290bda7c94694b404556b85ef7a0ac",
+    "gitBlob": "8cee95d92ea57e27acf76424ed9c24b022f2481d"
+  },
+  "peer": {
+    "bytes": 83769,
+    "sha256": "5e46bf5c4db8eac8f00496a0ee6d74f7de8a6396ce426f0fb59e6734c2ed2bef",
+    "gitBlob": "905bc3e3ecb09a2b7d4dd31bfc0d0381661fb7c9"
+  },
+  "intake": {
+    "immutableReads": 1,
+    "readEnteredUTC": "2026-12-13T12:01:55.232Z",
+    "readReturnedUTC": "2026-12-13T12:01:56.252Z",
+    "allRecordsAuthenticated": 15,
+    "aggregateBytes": 74101,
+    "allCandidatePinsMatched": 39
+  },
+  "fullReportsRead": [
+    "peer/HANDOFF.json",
+    "peer/FINDINGS.json",
+    "peer/MECHANICAL.json",
+    "peer/DEPENDENCY-REUSE.json",
+    "peer/ORIGINAL-PROVIDER-JOIN.json",
+    "peer/PRIMARY-CONTRACT.json",
+    "peer/INPUT-PINS.json",
+    "peer/INPUT-PROVIDER-COURIER.json",
+    "peer/REPORT-RELEASE.json",
+    "peer/REPORT-LATER-ACK.json"
+  ],
+  "exactReviewedRecords": [
+    {
+      "name": "reviewed/install.patch",
+      "pin": {
+        "bytes": 6216,
+        "sha256": "d5965384f561745c83156c6058ea922110a39af90eb6fb1e8f39d797486214e3",
+        "gitBlob": "530c512388d12b5e17be06989456f3de15768972"
+      },
+      "wholeEqualsFrozenAuthorBody": true
+    },
+    {
+      "name": "reviewed/reader.patch",
+      "pin": {
+        "bytes": 6794,
+        "sha256": "09ddca94fc8f074152deb436c6ca58fbd69e9d4a71643d7247c67e1484e68e3d",
+        "gitBlob": "a4f27e18f2f387c7ad83791bbaf1e503d7db0030"
+      },
+      "wholeEqualsFrozenAuthorBody": true
+    },
+    {
+      "name": "reviewed/runner.patch",
+      "pin": {
+        "bytes": 6389,
+        "sha256": "b3dc94e34cf29ae40f512fe61547d29943873a0c222d89df7bcbe6aaae585c7e",
+        "gitBlob": "916048ecfd4337ee308b640e123387c2afa9038d"
+      },
+      "wholeEqualsFrozenAuthorBody": true
+    },
+    {
+      "name": "reviewed/BIND-FROM-ACTUAL.js",
+      "pin": {
+        "bytes": 4361,
+        "sha256": "0ab2832fcfbf311a689139d8fb05ac3856e74f8d12bbe8275a98e38292a1ed09",
+        "gitBlob": "e3f17656f360c3045cbbbf7acac97acc35de3700"
+      },
+      "wholeEqualsFrozenAuthorBody": true
+    },
+    {
+      "name": "reviewed/PLAN.json",
+      "pin": {
+        "bytes": 7598,
+        "sha256": "83679baa627d89e6c644619646a6721c000805bdfbc658d44ff0a199582c9367",
+        "gitBlob": "d32f7844760372859a408fe0ce197f9d92856901"
+      },
+      "wholeEqualsFrozenAuthorBody": true
+    }
+  ],
+  "restoredInputProvider": {
+    "bytes": 1025191,
+    "sha256": "06d333a8e51f1204aaabd4f056b09751ac0db862bc2d4f4ed361fd172d056ba8",
+    "gitBlob": "12bc29f8328ab25efeb493a495439c57849f7458"
+  },
+  "restoration": "Both exact8cee leaves substituted into the authenticated peer courier; the complete original provider pin reproduced exactly. No invented new GET or second input read.",
+  "acceptedVerdict": "CONTROL_SOURCE_CLEAR_NO_CORRECTION",
+  "namespaceWordingClarification": {
+    "record": "peer/FINDINGS.json I01",
+    "detail": "The phrase separately absent02 is retained as an exclusive-creation precondition, not an observed current stat. Root's actual three-path absence covered01. Actual02 existence is first resolved by the original exclusive mkdir at authorized I01 entry; an existing target refuses."
+  },
+  "preservedLimits": [
+    "No successful runtime02 installation, dependency metadata or selected-test result is asserted by this author reception.",
+    "Only an actual successful I01 receipt can supply the new identity/report binding; no historical inode or authored fake value.",
+    "H's full control review reuses prior product/fixture semantics; three methods/five failure subtests/seven source-contract prepare calls remain NOT_RUN in held evidence.",
+    "Per-process memory, known-pair forecast, sampled own disk, uploader/provider storage and Root current-resource admission remain distinct.",
+    "Original system41/private01 failures and current01 absence remain immutable; no repeat probe or old test.",
+    "The separate00814 Source03 package still requires its full peer reception and actual selected validation before any installation/adoption."
+  ],
+  "localReadHistory": [
+    {
+      "kind": "OUTPUT_BUDGET_CORRECTION",
+      "detail": "The first held-report display exceeded the direct output budget by about870 tokens. The missing mechanical/reuse tail was read from the same already-held complete authenticated capsule; no external read, review repeat or record changed."
+    }
+  ],
+  "actions": {
+    "newOriginalSourceReads": 0,
+    "semanticReviewRepeats": 0,
+    "hostCalls": 0,
+    "dependencyInstalls": 0,
+    "staging": 0,
+    "tests": 0,
+    "native": 0,
+    "productSourceWrites": 0
+  }
+}

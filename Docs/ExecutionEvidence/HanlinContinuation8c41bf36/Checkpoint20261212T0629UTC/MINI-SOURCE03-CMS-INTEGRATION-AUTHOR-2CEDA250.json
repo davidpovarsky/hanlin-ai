@@ -1,0 +1,90 @@
+{
+  "schema": "M_CMS_SOURCE03_INTEGRATION_FULL_PEER_AUTHOR_RECEPTION_V1",
+  "status": "CLOSED_SOURCE_CONTROL_CLEAR_ACCEPTED_NO_CORRECTION",
+  "receivedAtUTC": "2026-12-13T12:04:19.658Z",
+  "author": "/root/miniapps_release",
+  "solePeer": "/root/hanlin_release",
+  "candidate": {
+    "bytes": 1112202,
+    "sha256": "6c2e974a7f0b32e6dddf51c7b3fef9603726b55821e0dd9ba232a64062aac12d",
+    "gitBlob": "00814d70334c32a775ea4b264c4cfe28ec0403af"
+  },
+  "peer": {
+    "bytes": 102672,
+    "sha256": "862268f4d3ff2fb879275b5576f75f710aded92d0579e2897b6ad5406cea9994",
+    "gitBlob": "5332953296588e9f593cbda046229742df6a7d30"
+  },
+  "intake": {
+    "immutableReads": 1,
+    "readEnteredUTC": "2026-12-13T12:03:24.956Z",
+    "readReturnedUTC": "2026-12-13T12:03:25.521Z",
+    "allRecordsAuthenticated": 14,
+    "aggregateBytes": 91560,
+    "allCandidatePinsMatched": 35
+  },
+  "fullReportsRead": [
+    "peer/HANDOFF.json",
+    "peer/FINDINGS.json",
+    "peer/MECHANICAL.json",
+    "peer/BUNDLE-TRANSPORT.json",
+    "peer/MANIFEST-DELTA.json",
+    "peer/PUBLICATION-BINDING.json",
+    "peer/OPERATIVE-CONTEXT.json",
+    "peer/INPUT-PINS.json",
+    "peer/INPUT-PROVIDER-COURIER.json",
+    "peer/LOCAL-HISTORY.json",
+    "peer/REPORT-RELEASE.json",
+    "peer/REPORT-LATER-ACK.json"
+  ],
+  "exactReviewedRecords": [
+    {
+      "name": "reviewed/FULL-LOGICAL.patch",
+      "pin": {
+        "bytes": 17157,
+        "sha256": "2342d73618895a2741d76b70ad50fb75b6351d878727d08ce35c3659bda09b27",
+        "gitBlob": "e5c95c5febe2c3d178bcf39d31dcd540de630ec4"
+      },
+      "wholeEqualsFrozenAuthorBody": true
+    },
+    {
+      "name": "reviewed/PLAN.json",
+      "pin": {
+        "bytes": 3350,
+        "sha256": "00636b08416744e96eae5ca53a032249a675a1beff534b83e121516e5c4ad820",
+        "gitBlob": "9df0642dcef367583867c4b3acf6aaed32208715"
+      },
+      "wholeEqualsFrozenAuthorBody": true
+    }
+  ],
+  "restoredInputProvider": {
+    "bytes": 2441431,
+    "sha256": "c1dbf0c774b13a056461b01b52bfaf4de1d60f6f3b80a6ea736c78886c44c7cc",
+    "gitBlob": "36c0032a570485d6b33aa0802f53957271587184"
+  },
+  "restoration": "Both exact complete00814 input leaves restore the original full provider exactly; no new full input GET or repeated source review.",
+  "verdict": "SOURCE_CONTROL_CLEAR_NO_CORRECTION",
+  "acceptedBoundary": "Original frozen22e checkout resolver/preflight pins remain separate from actuala41 external overlay pins. Caller/manifest/installer accounting is consistent; all11 other caller functions and four installer control blocks remain unchanged. Prior version/auth acceptance remains historical.",
+  "originalPublication": {
+    "commit": "a41a7f1ab75e9a777bc924efc98c82bc551f84a0",
+    "tree": "57a104e6e061df254ec5e3c426547746d41e5f84",
+    "soleParent": "9bc58e5134afab94e3a06b09ed7ed1bfbfa487b0",
+    "terminal": "858959433cb329826e3b2c60e90f548c02378e63"
+  },
+  "preservedLimits": [
+    "No Source03 installation, destination absence, source adoption, fresh grant or Mac resource window is asserted.",
+    "The same designated source03/runtime03 paths and refuse-existing/no-overwrite controls remain mandatory; no alternate target is selected.",
+    "Three CMS methods/five failure subtests/seven source-contract prepare calls remain NOT_RUN in held evidence. Old version/auth tests are not replayed or relabeled.",
+    "The runtime02 control candidate8cee, H peer905bc and authorb11ee are separate preparation. Their future actual install/admission/test outcomes must be retained separately.",
+    "No marketing version/build reservation, installed identity selection, profile/keychain mutation or native signing/archive/export/upload occurred.",
+    "H's local pure-data missing helper selector correction is preserved; no external read or source change followed."
+  ],
+  "actions": {
+    "newOriginalSourceReads": 0,
+    "semanticReviewRepeats": 0,
+    "hostCalls": 0,
+    "tests": 0,
+    "installer": 0,
+    "native": 0,
+    "productSourceWrites": 0
+  }
+}

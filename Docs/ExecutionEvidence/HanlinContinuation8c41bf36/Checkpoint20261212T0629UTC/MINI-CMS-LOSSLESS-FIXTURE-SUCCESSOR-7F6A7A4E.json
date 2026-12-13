@@ -1,0 +1,558 @@
+{
+  "schema": "M_CMS_FIXTURE_SUCCESSOR_LOSSLESS_COURIER_V1",
+  "purpose": "Derive the actual genuine-cryptography fixture successor from H's already-held complete0f640 input, without a second source or large-capsule read.",
+  "input": {
+    "bytes": 863550,
+    "sha256": "0eebf8e08276f659cf06fd4af27c861694762472df687fee6bb92a2ccdf7e7ec",
+    "gitBlob": "0f64014f46067e8774c3f66f3e1e1704b1382948"
+  },
+  "output": {
+    "bytes": 883479,
+    "sha256": "71502d7ed4937d6546e967c54770bb081eca319b02b69b87cf466db3f526074e",
+    "gitBlob": "0291a9963f8bcde2499c587547b788839831eb1e"
+  },
+  "serialization": "JSON.stringify(object,null,2)+one LF; preserve all original property and entry order except exact replacements and the two ordered appends.",
+  "replacements": [
+    {
+      "name": "candidate/HANDOFF.json",
+      "provenance": {
+        "kind": "M_AUTHORED_SOURCE_ONLY",
+        "sourcePublicationCalls": 0,
+        "tests": 0,
+        "native": 0
+      },
+      "pin": {
+        "bytes": 5392,
+        "sha256": "b8774089a0f03e3609bce701cbdd5f04511f354a6724eae8bbcd7b69be661b83",
+        "gitBlob": "9409dd6ff6369720b7b322dccfbbf34f73956d57"
+      },
+      "text": "{\n  \"schema\": \"M_INSTALLED_CMS_KEYCHAIN_FULL_SOURCE_HANDOFF_V2\",\n  \"status\": \"FROZEN_FIXTURE_DEPENDENCY_SUCCESSOR_AWAITING_SAME_SOLE_H_PEER\",\n  \"repository\": \"davidpovarsky/hanlin-ai\",\n  \"parent\": \"9bc58e5134afab94e3a06b09ed7ed1bfbfa487b0\",\n  \"parentTree\": \"28d788a9136c7352b0a94afc7957215ad2e611c4\",\n  \"computedTree\": \"57a104e6e061df254ec5e3c426547746d41e5f84\",\n  \"branch\": \"hanlin/miniapps-installed-cms-keychain-8c41bf36\",\n  \"author\": \"/root/miniapps_release\",\n  \"soleSemanticPeer\": \"/root/hanlin_release\",\n  \"rootRole\": \"Mechanical/integration qualification; no duplicate semantic peer.\",\n  \"summary\": \"Route the already-validated installed keychain to four existing native CMS sites without changing None/P12 argv, injected decoder interfaces or signing/profile checks.\",\n  \"start\": [\n    \"candidate/FINDINGS.json\",\n    \"candidate/CONTRACT.json\",\n    \"candidate/PRIMARY-CONTRACT.json\",\n    \"source/FULL.patch\",\n    \"candidate/FIXTURE-PLAN.json\",\n    \"candidate/PLAN.json\"\n  ],\n  \"files\": [\n    {\n      \"path\": \"Scripts/ProductSplit/resolve_signing_profiles.py\",\n      \"mode\": \"100644\",\n      \"before\": {\n        \"bytes\": 15066,\n        \"sha256\": \"e1f9b06d9e6824b27526c39f8c87e7df089638d2dcaebc72bbe6e697145f7756\",\n        \"gitBlob\": \"69f7a86dd18fd211c1d202fda399d8bfc6d5c9ca\"\n      },\n      \"after\": {\n        \"bytes\": 15416,\n        \"sha256\": \"176b9d85e29cbbb9250dcaca238dfe0da9b3f31e9f98979b38a70e04072326f3\",\n        \"gitBlob\": \"898f37d156ef5e2ab11dd9345203f3b104d7ba37\"\n      }\n    },\n    {\n      \"path\": \"Scripts/ProductSplit/signing_profile_preflight.py\",\n      \"mode\": \"100644\",\n      \"before\": {\n        \"bytes\": 37632,\n        \"sha256\": \"121143283f479c5be9627a9e507a2bdfbc786d401f804ee6d0032eca70d3bbc2\",\n        \"gitBlob\": \"1f30ce5088495f3c2b8828df00992e0d7505fb78\"\n      },\n      \"after\": {\n        \"bytes\": 37897,\n        \"sha256\": \"6526e201f42bc9ce9d5c00fac3a86746e28afe384f4a2dace262f898c972f456\",\n        \"gitBlob\": \"669a8e6e817df3ae1eb023b47f2654409106d668\"\n      }\n    },\n    {\n      \"path\": \"Scripts/ProductSplit/prepare_signed_products.py\",\n      \"mode\": \"100644\",\n      \"before\": {\n        \"bytes\": 24976,\n        \"sha256\": \"ddcf728aa00980c1c1c5231e2b6e74e352665af1014275aa2e2ac6afc9fd1b0c\",\n        \"gitBlob\": \"d6aa0fe0ae76c1a58487786b19000ed5bba0a874\"\n      },\n      \"after\": {\n        \"bytes\": 25260,\n        \"sha256\": \"7fd04aa8b7bf4c31dab8f55279e8e2d23b0e6cfb2f2de332e607f5b7a6cfedc7\",\n        \"gitBlob\": \"53c6ad8cf756b994cc989045bbbc4af8f7b3efc6\"\n      }\n    },\n    {\n      \"path\": \"Scripts/ProductSplit/test_cms_keychain_routing.py\",\n      \"mode\": \"100644\",\n      \"before\": null,\n      \"after\": {\n        \"bytes\": 20292,\n        \"sha256\": \"379254caa7d62fb0ff8b8527b4d01140c1a675756e2637157eacd9f68822d6a7\",\n        \"gitBlob\": \"9c4db79989b5730f6e0891c665656ef7121d9c05\"\n      }\n    }\n  ],\n  \"patch\": {\n    \"bytes\": 29625,\n    \"sha256\": \"507b3f7bcab8e8b4b0dd52c009667cacc2e44a251175587384753b41d21690a4\",\n    \"gitBlob\": \"d0272bc38abe7979e1858406048624bfe06a9135\"\n  },\n  \"productionPatch\": {\n    \"bytes\": 8745,\n    \"sha256\": \"22b34a06732a274d7d5cc9ff69ffcf28cf66b66e475552b0979ed6c86a3f0bae\",\n    \"gitBlob\": \"b59711afd8e8587227be97e78723e720e0cb196d\"\n  },\n  \"changes\": {\n    \"files\": 4,\n    \"productionFiles\": 3,\n    \"productionHunks\": 13,\n    \"productionAdditions\": 23,\n    \"productionDeletions\": 12,\n    \"fixtureLines\": 331,\n    \"fullHunks\": 14,\n    \"fullAdditions\": 354,\n    \"fullDeletions\": 12\n  },\n  \"validation\": {\n    \"status\": \"AUTHORED_NOT_RUN\",\n    \"methods\": 3,\n    \"failureSubtests\": 5,\n    \"plannedPreparationCalls\": 7,\n    \"plannedNominalCMSSpyCalls\": 329,\n    \"oldTestsSelected\": 0,\n    \"testsExecuted\": 0,\n    \"compiler\": 0,\n    \"native\": 0,\n    \"genuineCryptographyRequired\": true,\n    \"dependencyAvailability\": \"GCP_UNQUALIFIED_NO_RUN\"\n  },\n  \"evidence\": {\n    \"heldSourceBodies\": \"All original utility and caller bodies reuse the complete held788b Source03 bundle.\",\n    \"newMetadata\": \"One exact immutable9bc commit plus root/Scripts/ProductSplit nonrecursive providers; all full tables rehash and source rows match.\",\n    \"primary\": \"One complete official Apple SecurityTool cmsutil.c body; selected -k and native certificate-import semantics qualified from source only.\",\n    \"private\": \"No raw Asana, private historical readiness receipt or credential data is included.\"\n  },\n  \"nativeLimit\": \"No decoder/identity/keychain/profile/API/installer/signing/native action is entered. A keychain selector is not a read-only-decoder guarantee.\",\n  \"integrationLimit\": \"Original caller SOURCE pins and Source03 packaging are untouched and reject modified utility bodies. No current release or Main adoption follows from this candidate.\",\n  \"sourcePlanCallsEntered\": 0,\n  \"sourceWrites\": 0,\n  \"requestedPeer\": \"Continue the same sole H review using held unchanged production. Review only the genuine-cryptography fixture successor and its updated whole diff/tree/W01; no second source intake or test/native execution. The final verdict must bind this successor, not the superseded synthetic dependency fixture.\",\n  \"predecessor\": {\n    \"pin\": {\n      \"bytes\": 863550,\n      \"sha256\": \"0eebf8e08276f659cf06fd4af27c861694762472df687fee6bb92a2ccdf7e7ec\",\n      \"gitBlob\": \"0f64014f46067e8774c3f66f3e1e1704b1382948\"\n    },\n    \"status\": \"IMMUTABLE_HISTORICAL_FIXTURE_SUPERSEDED\",\n    \"correctionEntry\": \"history/FIXTURE-DEPENDENCY-CORRECTION.json\"\n  }\n}\n"
+    },
+    {
+      "name": "candidate/FINDINGS.json",
+      "provenance": {
+        "kind": "M_AUTHORED_SOURCE_ONLY",
+        "sourcePublicationCalls": 0,
+        "tests": 0,
+        "native": 0
+      },
+      "pin": {
+        "bytes": 6507,
+        "sha256": "0404d7cfabb5eefc72badec80545f4c5a7e3bf85cc081cf177c09e08d764a4b0",
+        "gitBlob": "bab72b52aafa4b8f1f8857a75c6b3dda84e39c2a"
+      },
+      "text": "{\n  \"schema\": \"M_INSTALLED_CMS_KEYCHAIN_SOURCE_FINDINGS_V2\",\n  \"status\": \"CONCRETE_SOURCE_GAP_CANDIDATE_AUTHORED_NOT_RUN\",\n  \"summary\": \"The explicit installed identity is validated in the existing shared keychain, but four subsequent native CMS call sites do not receive that selection. The candidate propagates only the validated installed keychain through the existing decoder route.\",\n  \"historicalAttribution\": {\n    \"kind\": \"AUTHORED_BOUNDED_CONTEXT_ONLY\",\n    \"privateReceiptPin\": {\n      \"bytes\": 13710,\n      \"sha256\": \"28538b35b5a47279d1dc6e34b2e5baab851e33b705f97c36f1e71f187876cfcd\"\n    },\n    \"fact\": \"A retained historical Main readiness receipt reported an implicit CMS certificate-import permission error and success with an explicit existing keychain. It is not current Mini execution evidence and contains no actual CMS argv.\",\n    \"rawPrivateReceiptIncluded\": false\n  },\n  \"originalSource\": {\n    \"utilityCommit\": \"9bc58e5134afab94e3a06b09ed7ed1bfbfa487b0\",\n    \"root\": \"28d788a9136c7352b0a94afc7957215ad2e611c4\",\n    \"bundle\": \"788b3fd9ad1a1fc87908b26d20ac9b7b6c0f140b\",\n    \"member\": \"after/BUNDLE.json\",\n    \"fullBundlePin\": {\n      \"bytes\": 153519,\n      \"sha256\": \"a80204ad56c28f458855754611566043351ff4fa01019924f4d00ee63666a2cd\",\n      \"gitBlob\": \"d287dfbbc0589d9fd8180bc6aca345bf7e8b77ca\"\n    },\n    \"qualification\": \"All six complete utility bodies match the actual parent ProductSplit rows. The full retained caller is context only and unchanged.\"\n  },\n  \"currentPrecondition\": \"Existing installed mode still requires explicit manual context, an absolute exact keychain, valid identity, READY_RESOURCE result and the unchanged search-listed identity invariant. Propagation is assigned after the READY_RESOURCE check.\",\n  \"routes\": [\n    {\n      \"site\": \"resolver decode_cms\",\n      \"path\": \"Scripts/ProductSplit/resolve_signing_profiles.py\",\n      \"originalLine\": 110,\n      \"route\": \"prepare.main → resolve_original_profiles → resolve_profile → original decode_content → decode_cms\",\n      \"delta\": \"Optional keyword-only cms_keychain; supplied selection is captured only by the existing two-positional-argument decoder interface.\"\n    },\n    {\n      \"site\": \"installed cache CMS readback\",\n      \"path\": \"Scripts/ProductSplit/signing_profile_preflight.py\",\n      \"originalLine\": 66,\n      \"route\": \"prepare.main invokes installed_profile_receipt before discovery for all13, then before export for the selected8\",\n      \"delta\": \"Same optional input reaches this one native site at both original phases.\"\n    },\n    {\n      \"site\": \"discovery embedded profile CMS\",\n      \"path\": \"Scripts/ProductSplit/signing_profile_preflight.py\",\n      \"originalLine\": 629,\n      \"route\": \"prepare.main → run_profile_discovery_preflight → original private_native\",\n      \"delta\": \"Same optional input extends the native argv; original aggregate/native deadlines, signature and certificate checks remain.\"\n    },\n    {\n      \"site\": \"exported IPA CMS\",\n      \"path\": \"Scripts/ProductSplit/prepare_signed_products.py\",\n      \"originalLine\": 331,\n      \"route\": \"Original exported_bundle_targets loop for every selected original bundle\",\n      \"delta\": \"Only installed mode appends the validated keychain; original check=True/20s/evaluate_profile/signature-entitlement checks remain.\"\n    }\n  ],\n  \"unreachableAuditSites\": {\n    \"path\": \"Scripts/ProductSplit/audit_release_resources.py\",\n    \"originalLines\": [\n      183,\n      250\n    ],\n    \"reason\": \"The caller imports the audit module but invokes neither audit.main/profiles nor apple_resources/portal_profile_checks. The __main__ guard is not entered. Both native calls remain byte-exact.\"\n  },\n  \"p12AndInjection\": \"P12 supplies an empty cms_options dictionary and therefore the original helper call argument shapes. Optional None adds no native argv. resolve_profile and local resolver injected get/create/decode_content interfaces remain byte-exact; resolve_original_profiles passes no replacement decoder on the None route.\",\n  \"preserved\": [\n    \"All certificate/team/expiration/profile provenance/entitlements/signature/IPA gates and the original13/8 inventory.\",\n    \"All native subprocess timeout/capture/check settings and failure propagation.\",\n    \"Original P12 setup, search/default restoration, owned temporary cleanup and installed shared-keychain nonownership.\",\n    \"The complete audit file and its search-listed identity policy.\",\n    \"All old test files, the tested20550-byte version caller,788b bundle/installer and original source03 paths.\"\n  ],\n  \"requiredAcceptance\": {\n    \"source\": \"One full H semantic/source peer plus Root mechanical/integration qualification.\",\n    \"selectedPython\": \"Three new methods/five failure subtests/seven prepare.main calls require a genuine cryptography installation with the original X.509/P12 APIs. The fixture creates a test-only certificate/P12 and invokes the original certificate functions. Missing dependency is an execution blocker, never a shim, skip or acceptance. A separately qualified original runner and fresh resource decision remain required; no old tests are selected.\",\n    \"integration\": \"The frozen external caller rejects these changed utility pins. A separately reviewed, explicit caller/member manifest/installation successor is required before use; no existing package is overwritten or relabeled.\",\n    \"native\": \"Selected existing keychain access, actual CMS certificate-import effects and success at all four native sites require a separately authorized original signing/profile acceptance route. There is no current Mini incident, native pass, release version, reservation or signing acceptance claim.\"\n  },\n  \"limits\": [\n    \"Native side effects remain explicit; no read-only decoder promise.\",\n    \"No new keychain search-list/default/unlock/trust policy is introduced.\",\n    \"No current Main or SDK subtree parity is claimed beyond actual9bc58 source.\",\n    \"Source refs, installer, runtime, profile/API queries and signing remain unentered.\",\n    \"Real test-certificate parsing is authored, not run. Synthetic Apple/native/CMS responses do not establish real trust, signatures, keychain access or actual profile acceptance.\"\n  ],\n  \"fixtureCorrection\": \"The immutable 0f640 predecessor had an explicit synthetic cryptography module boundary. It was not executed or accepted. This fixture-only successor removes that substitute and all certificate-function mocks; the three production postimages and production patches remain byte-exact.\"\n}\n"
+    },
+    {
+      "name": "candidate/FIXTURE-PLAN.json",
+      "provenance": {
+        "kind": "M_AUTHORED_SOURCE_ONLY",
+        "sourcePublicationCalls": 0,
+        "tests": 0,
+        "native": 0
+      },
+      "pin": {
+        "bytes": 5943,
+        "sha256": "cb8b2befec983de931e90625229763588a10f7b17bcbef3bbd3c291a346391cd",
+        "gitBlob": "e447c0ef4d48f9fd1faa332e5834b339be90b532"
+      },
+      "text": "{\n  \"schema\": \"M_CMS_KEYCHAIN_GENUINE_CRYPTOGRAPHY_FIXTURE_PLAN_V2\",\n  \"status\": \"AUTHORED_NOT_RUN\",\n  \"path\": \"Scripts/ProductSplit/test_cms_keychain_routing.py\",\n  \"pin\": {\n    \"bytes\": 20292,\n    \"sha256\": \"379254caa7d62fb0ff8b8527b4d01140c1a675756e2637157eacd9f68822d6a7\",\n    \"gitBlob\": \"9c4db79989b5730f6e0891c665656ef7121d9c05\"\n  },\n  \"methods\": 3,\n  \"failureSubtests\": 5,\n  \"plannedPrepareCalls\": 7,\n  \"oldTestMethodsSelected\": 0,\n  \"plannedCMSBoundaryCalls\": {\n    \"installedSuccess\": 76,\n    \"p12Success\": 76,\n    \"failedResolver\": 1,\n    \"failedInitialReadback\": 14,\n    \"failedDiscovery\": 40,\n    \"failedExportReadback\": 53,\n    \"failedExport\": 69,\n    \"total\": 329\n  },\n  \"nativeCalls\": 0,\n  \"networkCalls\": 0,\n  \"compilerCalls\": 0,\n  \"limits\": [\n    \"Synthetic CMS bytes and API/native responses qualify Python propagation and existing failure handling only. Genuine test-certificate/P12 construction and original parsing are required if later run.\",\n    \"The fixture does not establish real native trust, CMS signatures/side effects, Apple profiles, Xcode archives, effective build or a current installed identity.\",\n    \"Seven real prepare.main invocations are planned, not seven tests. There are three unittest methods and five subtests within the failure method.\",\n    \"All old test files and passed suites remain unmodified and unselected.\"\n  ],\n  \"selections\": [\n    \"test_cms_keychain_routing.CMSKeychainRoutingTests.test_installed_selection_reaches_all_four_native_cms_sites\",\n    \"test_cms_keychain_routing.CMSKeychainRoutingTests.test_p12_retains_original_implicit_cms_and_decoder_defaults\",\n    \"test_cms_keychain_routing.CMSKeychainRoutingTests.test_native_cms_failure_stops_each_reachable_phase_without_fallback\"\n  ],\n  \"logicalCommand\": [\n    \"python3\",\n    \"-B\",\n    \"-m\",\n    \"unittest\",\n    \"-v\",\n    \"test_cms_keychain_routing.CMSKeychainRoutingTests.test_installed_selection_reaches_all_four_native_cms_sites\",\n    \"test_cms_keychain_routing.CMSKeychainRoutingTests.test_p12_retains_original_implicit_cms_and_decoder_defaults\",\n    \"test_cms_keychain_routing.CMSKeychainRoutingTests.test_native_cms_failure_stops_each_reachable_phase_without_fallback\"\n  ],\n  \"workingDirectory\": \"A separately qualified owned staging directory containing the seven complete pinned modules below; no live checkout or source03 install.\",\n  \"dependencies\": [\n    {\n      \"file\": \"resolve_signing_profiles.py\",\n      \"pin\": {\n        \"bytes\": 15416,\n        \"sha256\": \"176b9d85e29cbbb9250dcaca238dfe0da9b3f31e9f98979b38a70e04072326f3\",\n        \"gitBlob\": \"898f37d156ef5e2ab11dd9345203f3b104d7ba37\"\n      }\n    },\n    {\n      \"file\": \"signing_profile_preflight.py\",\n      \"pin\": {\n        \"bytes\": 37897,\n        \"sha256\": \"6526e201f42bc9ce9d5c00fac3a86746e28afe384f4a2dace262f898c972f456\",\n        \"gitBlob\": \"669a8e6e817df3ae1eb023b47f2654409106d668\"\n      }\n    },\n    {\n      \"file\": \"prepare_signed_products.py\",\n      \"pin\": {\n        \"bytes\": 25260,\n        \"sha256\": \"7fd04aa8b7bf4c31dab8f55279e8e2d23b0e6cfb2f2de332e607f5b7a6cfedc7\",\n        \"gitBlob\": \"53c6ad8cf756b994cc989045bbbc4af8f7b3efc6\"\n      }\n    },\n    {\n      \"file\": \"audit_release_resources.py\",\n      \"pin\": {\n        \"bytes\": 19808,\n        \"sha256\": \"7e01e54ce19a58d31767b59641db095c48881b10acf5657766593927f7f3d596\",\n        \"gitBlob\": \"26f2db70cc5f9040e92967308bee3f8e85634357\"\n      }\n    },\n    {\n      \"file\": \"extension_inventory.py\",\n      \"pin\": {\n        \"bytes\": 4263,\n        \"sha256\": \"969011d17099fada7c7010528579ec8b3a256b8c7bb25fcfd609789e800068a8\",\n        \"gitBlob\": \"c9d999f03373778da87bf19f28df5ca5428f2426\"\n      }\n    },\n    {\n      \"file\": \"miniapps_extensions.py\",\n      \"pin\": {\n        \"bytes\": 8789,\n        \"sha256\": \"c1221938e89b5a4d3ae944c2678046dcf022d24c5693c11ab5d39f2660004a9b\",\n        \"gitBlob\": \"63c48092ca2792b7a68180466115c59c52e83371\"\n      }\n    },\n    {\n      \"file\": \"test_cms_keychain_routing.py\",\n      \"pin\": {\n        \"bytes\": 20292,\n        \"sha256\": \"379254caa7d62fb0ff8b8527b4d01140c1a675756e2637157eacd9f68822d6a7\",\n        \"gitBlob\": \"9c4db79989b5730f6e0891c665656ef7121d9c05\"\n      }\n    }\n  ],\n  \"dependencyTotalBytes\": 131725,\n  \"runtimeStatus\": \"UNBOUND_NOT_AUTHORIZED_OR_ENTERED; Root owns a later original runner qualification and fresh runtime/resource decision.\",\n  \"cryptography\": {\n    \"requirement\": \"Genuine installed cryptography; ordinary imports, no sys.modules substitution, certificate-function mock or skip.\",\n    \"status\": \"DEPENDENCY_UNQUALIFIED_ON_ORIGINAL_GCP_INTERPRETER\",\n    \"interfaces\": [\n      \"cryptography.x509.CertificateBuilder\",\n      \"cryptography.x509.load_pem_x509_certificates\",\n      \"cryptography.x509.Certificate.not_valid_before_utc\",\n      \"cryptography.x509.Certificate.not_valid_after_utc\",\n      \"cryptography.hazmat.primitives.asymmetric.ec.SECP256R1\",\n      \"cryptography.hazmat.primitives.serialization.pkcs12.serialize_key_and_certificates\",\n      \"cryptography.hazmat.primitives.serialization.pkcs12.load_key_and_certificates\"\n    ],\n    \"fixture\": \"One self-issued test-only EC P-256 certificate and encrypted P12 per preparation case; original audit.certificate/installed_certificate parse these bytes and retain their original policy checks.\",\n    \"missing\": \"A missing or incompatible dependency blocks execution and cannot be counted as PASS or SKIP.\",\n    \"nativeBoundary\": \"Only fixed synthetic external Apple/native/CMS/signature responses are intercepted; no real security, codesign, Xcode, compiler or network command is entered.\"\n  },\n  \"oldSuiteExclusion\": \"The new module imports six production modules only, never an old test module. Exactly the three declared methods are selected.\",\n  \"originalInterpreter\": {\n    \"path\": \"/usr/bin/python3.12\",\n    \"observedVersion\": \"3.12.3\",\n    \"source\": \"Actual original selected stdlib acceptance5bcfb8; existing runner83777. This is not cryptography availability or execution authorization.\"\n  }\n}\n"
+    },
+    {
+      "name": "candidate/PLAN.json",
+      "provenance": {
+        "kind": "M_AUTHORED_SOURCE_ONLY",
+        "sourcePublicationCalls": 0,
+        "tests": 0,
+        "native": 0
+      },
+      "pin": {
+        "bytes": 9656,
+        "sha256": "604464a9984a8693389c73c0ab2e6af4bd910bb5c6f25062ab320234017d75de",
+        "gitBlob": "ca42acfa879ec1d4109987094eec604a424707c0"
+      },
+      "text": "{\n  \"schema\": \"M_INSTALLED_CMS_KEYCHAIN_ISOLATED_SOURCE_PLAN_V2\",\n  \"status\": \"FROZEN_FIXTURE_SUCCESSOR_UNENTERED_PENDING_SAME_H_PEER_AND_ROOT\",\n  \"repository\": \"davidpovarsky/hanlin-ai\",\n  \"branch\": \"hanlin/miniapps-installed-cms-keychain-8c41bf36\",\n  \"parent\": \"9bc58e5134afab94e3a06b09ed7ed1bfbfa487b0\",\n  \"baseTree\": \"28d788a9136c7352b0a94afc7957215ad2e611c4\",\n  \"expectedTree\": \"57a104e6e061df254ec5e3c426547746d41e5f84\",\n  \"message\": \"Use the validated installed keychain for native CMS decoding\",\n  \"files\": [\n    {\n      \"path\": \"Scripts/ProductSplit/resolve_signing_profiles.py\",\n      \"mode\": \"100644\",\n      \"before\": {\n        \"bytes\": 15066,\n        \"sha256\": \"e1f9b06d9e6824b27526c39f8c87e7df089638d2dcaebc72bbe6e697145f7756\",\n        \"gitBlob\": \"69f7a86dd18fd211c1d202fda399d8bfc6d5c9ca\"\n      },\n      \"after\": {\n        \"bytes\": 15416,\n        \"sha256\": \"176b9d85e29cbbb9250dcaca238dfe0da9b3f31e9f98979b38a70e04072326f3\",\n        \"gitBlob\": \"898f37d156ef5e2ab11dd9345203f3b104d7ba37\"\n      }\n    },\n    {\n      \"path\": \"Scripts/ProductSplit/signing_profile_preflight.py\",\n      \"mode\": \"100644\",\n      \"before\": {\n        \"bytes\": 37632,\n        \"sha256\": \"121143283f479c5be9627a9e507a2bdfbc786d401f804ee6d0032eca70d3bbc2\",\n        \"gitBlob\": \"1f30ce5088495f3c2b8828df00992e0d7505fb78\"\n      },\n      \"after\": {\n        \"bytes\": 37897,\n        \"sha256\": \"6526e201f42bc9ce9d5c00fac3a86746e28afe384f4a2dace262f898c972f456\",\n        \"gitBlob\": \"669a8e6e817df3ae1eb023b47f2654409106d668\"\n      }\n    },\n    {\n      \"path\": \"Scripts/ProductSplit/prepare_signed_products.py\",\n      \"mode\": \"100644\",\n      \"before\": {\n        \"bytes\": 24976,\n        \"sha256\": \"ddcf728aa00980c1c1c5231e2b6e74e352665af1014275aa2e2ac6afc9fd1b0c\",\n        \"gitBlob\": \"d6aa0fe0ae76c1a58487786b19000ed5bba0a874\"\n      },\n      \"after\": {\n        \"bytes\": 25260,\n        \"sha256\": \"7fd04aa8b7bf4c31dab8f55279e8e2d23b0e6cfb2f2de332e607f5b7a6cfedc7\",\n        \"gitBlob\": \"53c6ad8cf756b994cc989045bbbc4af8f7b3efc6\"\n      }\n    },\n    {\n      \"path\": \"Scripts/ProductSplit/test_cms_keychain_routing.py\",\n      \"mode\": \"100644\",\n      \"before\": null,\n      \"after\": {\n        \"bytes\": 20292,\n        \"sha256\": \"379254caa7d62fb0ff8b8527b4d01140c1a675756e2637157eacd9f68822d6a7\",\n        \"gitBlob\": \"9c4db79989b5730f6e0891c665656ef7121d9c05\"\n      }\n    }\n  ],\n  \"patch\": {\n    \"bytes\": 29625,\n    \"sha256\": \"507b3f7bcab8e8b4b0dd52c009667cacc2e44a251175587384753b41d21690a4\",\n    \"gitBlob\": \"d0272bc38abe7979e1858406048624bfe06a9135\"\n  },\n  \"preparedTreeRequest\": {\n    \"bytes\": 104388,\n    \"sha256\": \"a0f4c152191c24b83c899f5fb82469ed1b9e3195ea4c5b1d7fa81699744b8a1e\",\n    \"gitBlob\": \"eae5be485b64c464522a8ef2a78669a1450d65c2\"\n  },\n  \"conditions\": [\n    \"H continues the same independent semantic/source peer using the held unchanged production; only this successor fixture/metadata replaces the original unaccepted synthetic dependency fixture. Root handles mechanical/integration qualification.\",\n    \"Root must authorize any actual isolated publication after the source peer and exact applicable writer disposition. This plan is not entry authorization.\",\n    \"Actual equivalent writer conflict or an existing branch stops; current owner silence is not clearance.\",\n    \"Only the four declared ProductSplit paths change. The audit-wide CMS sites, all old test files, caller and package remain exact.\",\n    \"This is a new isolated proposal at actual9bc58, not current Main/SDK adoption. No existing ref, local workspace or source03 installation is changed.\",\n    \"The frozen caller pins reject modified utilities until a separately reviewed caller/member-pin/package successor is prepared; this plan does not modify those pins.\",\n    \"No native decoder, keychain query/management, profile/API operation, installer, test/compiler, signing, CI or release action follows from this plan.\",\n    \"The genuine cryptography prerequisite and any selected-run resource authorization are separate from source publication. Missing dependency is a concrete blocker; no module substitute or skip can establish acceptance.\"\n  ],\n  \"calls\": [\n    {\n      \"id\": \"R01\",\n      \"tool\": \"github_fetch\",\n      \"request\": {\n        \"url\": \"https://api.github.com/repos/davidpovarsky/hanlin-ai/git/ref/heads/hanlin/miniapps-installed-cms-keychain-8c41bf36\"\n      },\n      \"require\": \"Actual404 only for this new isolated branch; any existing branch or uncertain response stops.\"\n    },\n    {\n      \"id\": \"W01\",\n      \"tool\": \"github_create_tree\",\n      \"requestEntry\": \"publication/PREPARED-TREE-REQUEST.json\",\n      \"require\": \"57a104e6e061df254ec5e3c426547746d41e5f84\"\n    },\n    {\n      \"id\": \"W02\",\n      \"tool\": \"github_create_commit\",\n      \"requestTemplate\": {\n        \"repository_full_name\": \"davidpovarsky/hanlin-ai\",\n        \"message\": \"Use the validated installed keychain for native CMS decoding\",\n        \"parent_sha\": \"9bc58e5134afab94e3a06b09ed7ed1bfbfa487b0\",\n        \"tree_sha\": \"57a104e6e061df254ec5e3c426547746d41e5f84\"\n      },\n      \"require\": \"Actual child with the exact sole parent/root/message; no guessed commit identity.\"\n    },\n    {\n      \"id\": \"R02\",\n      \"tool\": \"github_fetch\",\n      \"requestTemplate\": {\n        \"url\": \"https://api.github.com/repos/davidpovarsky/hanlin-ai/git/commits/{ACTUAL_W02_COMMIT}\"\n      },\n      \"require\": \"Complete actual commit agrees with actual creator.\"\n    },\n    {\n      \"id\": \"R03\",\n      \"tool\": \"github_fetch\",\n      \"request\": {\n        \"url\": \"https://api.github.com/repos/davidpovarsky/hanlin-ai/git/trees/57a104e6e061df254ec5e3c426547746d41e5f84\"\n      },\n      \"require\": \"Full root table rehashes exactly, all unrelated root entries unchanged.\"\n    },\n    {\n      \"id\": \"R04\",\n      \"tool\": \"github_fetch_file\",\n      \"requestTemplate\": {\n        \"repository_full_name\": \"davidpovarsky/hanlin-ai\",\n        \"path\": \"Scripts/ProductSplit/resolve_signing_profiles.py\",\n        \"ref\": \"{ACTUAL_W02_COMMIT}\",\n        \"encoding\": \"utf-8\"\n      },\n      \"require\": \"Complete immutable afterimage and exact bytes/SHA256/Git identity: {\\\"bytes\\\":15416,\\\"sha256\\\":\\\"176b9d85e29cbbb9250dcaca238dfe0da9b3f31e9f98979b38a70e04072326f3\\\",\\\"gitBlob\\\":\\\"898f37d156ef5e2ab11dd9345203f3b104d7ba37\\\"}\"\n    },\n    {\n      \"id\": \"R05\",\n      \"tool\": \"github_fetch_file\",\n      \"requestTemplate\": {\n        \"repository_full_name\": \"davidpovarsky/hanlin-ai\",\n        \"path\": \"Scripts/ProductSplit/signing_profile_preflight.py\",\n        \"ref\": \"{ACTUAL_W02_COMMIT}\",\n        \"encoding\": \"utf-8\"\n      },\n      \"require\": \"Complete immutable afterimage and exact bytes/SHA256/Git identity: {\\\"bytes\\\":37897,\\\"sha256\\\":\\\"6526e201f42bc9ce9d5c00fac3a86746e28afe384f4a2dace262f898c972f456\\\",\\\"gitBlob\\\":\\\"669a8e6e817df3ae1eb023b47f2654409106d668\\\"}\"\n    },\n    {\n      \"id\": \"R06\",\n      \"tool\": \"github_fetch_file\",\n      \"requestTemplate\": {\n        \"repository_full_name\": \"davidpovarsky/hanlin-ai\",\n        \"path\": \"Scripts/ProductSplit/prepare_signed_products.py\",\n        \"ref\": \"{ACTUAL_W02_COMMIT}\",\n        \"encoding\": \"utf-8\"\n      },\n      \"require\": \"Complete immutable afterimage and exact bytes/SHA256/Git identity: {\\\"bytes\\\":25260,\\\"sha256\\\":\\\"7fd04aa8b7bf4c31dab8f55279e8e2d23b0e6cfb2f2de332e607f5b7a6cfedc7\\\",\\\"gitBlob\\\":\\\"53c6ad8cf756b994cc989045bbbc4af8f7b3efc6\\\"}\"\n    },\n    {\n      \"id\": \"R07\",\n      \"tool\": \"github_fetch_file\",\n      \"requestTemplate\": {\n        \"repository_full_name\": \"davidpovarsky/hanlin-ai\",\n        \"path\": \"Scripts/ProductSplit/test_cms_keychain_routing.py\",\n        \"ref\": \"{ACTUAL_W02_COMMIT}\",\n        \"encoding\": \"utf-8\"\n      },\n      \"require\": \"Complete immutable afterimage and exact bytes/SHA256/Git identity: {\\\"bytes\\\":20292,\\\"sha256\\\":\\\"379254caa7d62fb0ff8b8527b4d01140c1a675756e2637157eacd9f68822d6a7\\\",\\\"gitBlob\\\":\\\"9c4db79989b5730f6e0891c665656ef7121d9c05\\\"}\"\n    },\n    {\n      \"id\": \"R08\",\n      \"tool\": \"github_fetch\",\n      \"requestTemplate\": {\n        \"url\": \"https://api.github.com/repos/davidpovarsky/hanlin-ai/compare/9bc58e5134afab94e3a06b09ed7ed1bfbfa487b0...{ACTUAL_W02_COMMIT}\"\n      },\n      \"require\": \"One ahead; exactly three modified utilities and one added fixture,354+/12−, full patch/whole-file inverse exact. No source-root or installer adoption.\"\n    },\n    {\n      \"id\": \"W03\",\n      \"tool\": \"github_create_branch\",\n      \"requestTemplate\": {\n        \"repository_full_name\": \"davidpovarsky/hanlin-ai\",\n        \"branch_name\": \"hanlin/miniapps-installed-cms-keychain-8c41bf36\",\n        \"sha\": \"{ACTUAL_W02_COMMIT}\"\n      },\n      \"require\": \"Create only absent new isolated ref after exact immutable readbacks; no existing ref update or merge.\"\n    },\n    {\n      \"id\": \"R09\",\n      \"tool\": \"github_fetch\",\n      \"request\": {\n        \"url\": \"https://api.github.com/repos/davidpovarsky/hanlin-ai/git/ref/heads/hanlin/miniapps-installed-cms-keychain-8c41bf36\"\n      },\n      \"require\": \"Actual final ref equals qualified actual child.\"\n    }\n  ],\n  \"counts\": {\n    \"plannedCalls\": 12,\n    \"writes\": 3,\n    \"reads\": 9,\n    \"entered\": 0,\n    \"tests\": 0,\n    \"compiler\": 0,\n    \"native\": 0\n  },\n  \"onUnexpected\": \"Retain the full request/provider, stop dependent actions and reconcile. Never retry an uncertain write or overwrite an existing ref.\",\n  \"closure\": \"Exact actual requests/providers; whole commit/tree/four files/compare/finalref; source RELEASE and later ACK separately.\",\n  \"predecessor\": {\n    \"pin\": {\n      \"bytes\": 863550,\n      \"sha256\": \"0eebf8e08276f659cf06fd4af27c861694762472df687fee6bb92a2ccdf7e7ec\",\n      \"gitBlob\": \"0f64014f46067e8774c3f66f3e1e1704b1382948\"\n    },\n    \"sourcePublicationCallsEntered\": 0,\n    \"productionUnchanged\": true\n  }\n}\n"
+    },
+    {
+      "name": "candidate/MECHANICAL.json",
+      "provenance": {
+        "kind": "M_AUTHORED_SOURCE_ONLY",
+        "sourcePublicationCalls": 0,
+        "tests": 0,
+        "native": 0
+      },
+      "pin": {
+        "bytes": 10156,
+        "sha256": "17c4ef96920db14e2189c4d754eb713ab5c63fc01bf08f6f861f4f2fc6682dfb",
+        "gitBlob": "560e5c12acfbc23cab452aec31b1cd59e95ab3bf"
+      },
+      "text": "{\n  \"schema\": \"M_CMS_KEYCHAIN_SOURCE_MECHANICAL_V2\",\n  \"status\": \"PURE_DATA_QUALIFIED_NOT_EXECUTED\",\n  \"files\": [\n    {\n      \"file\": \"resolve_signing_profiles.py\",\n      \"path\": \"Scripts/ProductSplit/resolve_signing_profiles.py\",\n      \"before\": {\n        \"bytes\": 15066,\n        \"sha256\": \"e1f9b06d9e6824b27526c39f8c87e7df089638d2dcaebc72bbe6e697145f7756\",\n        \"gitBlob\": \"69f7a86dd18fd211c1d202fda399d8bfc6d5c9ca\"\n      },\n      \"after\": {\n        \"bytes\": 15416,\n        \"sha256\": \"176b9d85e29cbbb9250dcaca238dfe0da9b3f31e9f98979b38a70e04072326f3\",\n        \"gitBlob\": \"898f37d156ef5e2ab11dd9345203f3b104d7ba37\"\n      },\n      \"patch\": {\n        \"bytes\": 2128,\n        \"sha256\": \"64b71e0cb3ca79be23048c34b53f7ff49b953511f7b25378ef299e32f226e25b\",\n        \"gitBlob\": \"d923df047c95ddd5fab21ee689e7b02f65ae4c07\"\n      },\n      \"hunks\": 3,\n      \"additions\": 9,\n      \"deletions\": 3,\n      \"fullForwardExact\": true,\n      \"fullInverseExact\": true\n    },\n    {\n      \"file\": \"signing_profile_preflight.py\",\n      \"path\": \"Scripts/ProductSplit/signing_profile_preflight.py\",\n      \"before\": {\n        \"bytes\": 37632,\n        \"sha256\": \"121143283f479c5be9627a9e507a2bdfbc786d401f804ee6d0032eca70d3bbc2\",\n        \"gitBlob\": \"1f30ce5088495f3c2b8828df00992e0d7505fb78\"\n      },\n      \"after\": {\n        \"bytes\": 37897,\n        \"sha256\": \"6526e201f42bc9ce9d5c00fac3a86746e28afe384f4a2dace262f898c972f456\",\n        \"gitBlob\": \"669a8e6e817df3ae1eb023b47f2654409106d668\"\n      },\n      \"patch\": {\n        \"bytes\": 2530,\n        \"sha256\": \"1a6d58edda2e12f7d4940195dbd617f71533e7911c06395c9b5347867905f6d5\",\n        \"gitBlob\": \"d6a691005d20310ba269e0f0cceca0a78d9b217e\"\n      },\n      \"hunks\": 4,\n      \"additions\": 7,\n      \"deletions\": 4,\n      \"fullForwardExact\": true,\n      \"fullInverseExact\": true\n    },\n    {\n      \"file\": \"prepare_signed_products.py\",\n      \"path\": \"Scripts/ProductSplit/prepare_signed_products.py\",\n      \"before\": {\n        \"bytes\": 24976,\n        \"sha256\": \"ddcf728aa00980c1c1c5231e2b6e74e352665af1014275aa2e2ac6afc9fd1b0c\",\n        \"gitBlob\": \"d6aa0fe0ae76c1a58487786b19000ed5bba0a874\"\n      },\n      \"after\": {\n        \"bytes\": 25260,\n        \"sha256\": \"7fd04aa8b7bf4c31dab8f55279e8e2d23b0e6cfb2f2de332e607f5b7a6cfedc7\",\n        \"gitBlob\": \"53c6ad8cf756b994cc989045bbbc4af8f7b3efc6\"\n      },\n      \"patch\": {\n        \"bytes\": 4087,\n        \"sha256\": \"b3bc377e69f9db48c6a7c8cb4df49c65b2bde84a773a5ab04ae9ea5c11980339\",\n        \"gitBlob\": \"5c7bef5af5e6daedb2451d48f53c66552eddf604\"\n      },\n      \"hunks\": 6,\n      \"additions\": 7,\n      \"deletions\": 5,\n      \"fullForwardExact\": true,\n      \"fullInverseExact\": true\n    }\n  ],\n  \"newFixture\": {\n    \"path\": \"Scripts/ProductSplit/test_cms_keychain_routing.py\",\n    \"originalAbsent\": true,\n    \"beforeBytes\": 0,\n    \"after\": {\n      \"bytes\": 20292,\n      \"sha256\": \"379254caa7d62fb0ff8b8527b4d01140c1a675756e2637157eacd9f68822d6a7\",\n      \"gitBlob\": \"9c4db79989b5730f6e0891c665656ef7121d9c05\"\n    },\n    \"patch\": {\n      \"bytes\": 20880,\n      \"sha256\": \"d0582cd1d97490cc4efa659e5b6634f4998003a9ae29ad2be0e8ff2a177f2c21\",\n      \"gitBlob\": \"f23fb14044a6de3952ce6c8a30ba47ffbfde8f7a\"\n    },\n    \"strictAddedLineCount\": 331,\n    \"forwardWholeExact\": true,\n    \"inverseRemovesWholeFile\": true,\n    \"headerExact\": true\n  },\n  \"fullPatch\": {\n    \"bytes\": 29625,\n    \"sha256\": \"507b3f7bcab8e8b4b0dd52c009667cacc2e44a251175587384753b41d21690a4\",\n    \"gitBlob\": \"d0272bc38abe7979e1858406048624bfe06a9135\"\n  },\n  \"counts\": {\n    \"productionFiles\": 3,\n    \"newFixtureFiles\": 1,\n    \"productionHunks\": 13,\n    \"fixtureHunks\": 1,\n    \"additions\": 354,\n    \"deletions\": 12\n  },\n  \"preservationSpansEntry\": \"proof/PRESERVED-SPANS.json\",\n  \"actualParent\": {\n    \"commit\": \"9bc58e5134afab94e3a06b09ed7ed1bfbfa487b0\",\n    \"tree\": \"28d788a9136c7352b0a94afc7957215ad2e611c4\",\n    \"soleParent\": \"0f957a989b4b35f7bc6e3a6be2834dc50ed0f64e\"\n  },\n  \"originalTables\": [\n    {\n      \"path\": \"\",\n      \"sha\": \"28d788a9136c7352b0a94afc7957215ad2e611c4\",\n      \"rows\": 55\n    },\n    {\n      \"path\": \"Scripts\",\n      \"sha\": \"8e66ac79a6d72e4052346e44175dfe095018c508\",\n      \"rows\": 23\n    },\n    {\n      \"path\": \"Scripts/ProductSplit\",\n      \"sha\": \"090d20715c86aa84ae4c6bd33b6a456c4d5e603b\",\n      \"rows\": 66\n    }\n  ],\n  \"computedTables\": [\n    {\n      \"path\": \"\",\n      \"sha\": \"57a104e6e061df254ec5e3c426547746d41e5f84\",\n      \"rows\": 55\n    },\n    {\n      \"path\": \"Scripts\",\n      \"sha\": \"49937ebf23910039b30352db760d01eca02f3ce9\",\n      \"rows\": 23\n    },\n    {\n      \"path\": \"Scripts/ProductSplit\",\n      \"sha\": \"f135f6bd992dca59a95547b578865b4e14ac6a8c\",\n      \"rows\": 67\n    }\n  ],\n  \"allSixTablesIndependentlyRehashed\": true,\n  \"fullAncestorInverseExact\": true,\n  \"oldTestFiles\": \"Every existing ProductSplit test row remains exact; none is selected.\",\n  \"sourcePublicationCalls\": 0,\n  \"tests\": 0,\n  \"compiler\": 0,\n  \"native\": 0,\n  \"fixturePredecessorInverse\": {\n    \"replacements\": 10,\n    \"fullLiteralForwardExact\": true,\n    \"fullLiteralInverseExact\": true,\n    \"old\": {\n      \"bytes\": 19451,\n      \"sha256\": \"f0bf80d2440d0e89be8ae6067ecfa3f7b69da676a7786cc3a9d27284e679e03e\",\n      \"gitBlob\": \"4339322ef3732bb3146fb5005dd6bd09606ef765\"\n    },\n    \"after\": {\n      \"bytes\": 20292,\n      \"sha256\": \"379254caa7d62fb0ff8b8527b4d01140c1a675756e2637157eacd9f68822d6a7\",\n      \"gitBlob\": \"9c4db79989b5730f6e0891c665656ef7121d9c05\"\n    },\n    \"productionUnchanged\": true,\n    \"operations\": [\n      {\n        \"offset\": 74,\n        \"before\": {\n          \"bytes\": 220,\n          \"sha256\": \"1ae558637a5d6188cee583b48fc5a67d84976fef6d05ee425d13ded4b1634de8\",\n          \"gitBlob\": \"e2e6898712043c80601a23b8d6c9464e2a2673cc\"\n        },\n        \"after\": {\n          \"bytes\": 365,\n          \"sha256\": \"079bd25cc086a2e4d3863baf41c49e45e2506fa317ee907f5c2d50d3c7cbc0cc\",\n          \"gitBlob\": \"7eff23163c0bc44c051f1eae90f6cf15bf2868fa\"\n        }\n      },\n      {\n        \"offset\": 526,\n        \"before\": {\n          \"bytes\": 30,\n          \"sha256\": \"2ed0247cc05b861fea3391ee7651aec4bb57304b71be6e96d2b74d171c551f55\",\n          \"gitBlob\": \"427ba2705caa92425bb8fc0869b4e1dbd257cbaa\"\n        },\n        \"after\": {\n          \"bytes\": 51,\n          \"sha256\": \"a573797ab71c2e157bd03ea306c1283be05df256e7c47ea8f4ab0b303777b9a5\",\n          \"gitBlob\": \"2619dec640753ecb9779527ad4dde2354682f7d6\"\n        }\n      },\n      {\n        \"offset\": 830,\n        \"before\": {\n          \"bytes\": 46,\n          \"sha256\": \"75b0b5500d97e216cd6a1ad49235a8eb5d907e5c3605fb495e8fc68cea2193e4\",\n          \"gitBlob\": \"5ce7004ccd0aa1db80b7bf8fd7edf1dfdb3c6774\"\n        },\n        \"after\": {\n          \"bytes\": 336,\n          \"sha256\": \"b40729f935c44ab3430d35b1b6ff87b060934132260aa51f476b0e0eedd82c06\",\n          \"gitBlob\": \"2359446ab26f8cf306a97bfdff0d7193121f5f1e\"\n        }\n      },\n      {\n        \"offset\": 1849,\n        \"before\": {\n          \"bytes\": 197,\n          \"sha256\": \"d6e339358a7e31d3788de9b43546a4be85d661a75e043fb37a9028f351b7659f\",\n          \"gitBlob\": \"a81c3183a2dfc51592772b3cbf655e3ff6ad0463\"\n        },\n        \"after\": {\n          \"bytes\": 1198,\n          \"sha256\": \"bb1e328ff8fb0b6abb74bed43ac29c770e84065e76f73bcaa6b400b7a1c1251b\",\n          \"gitBlob\": \"cb65de7064a660d3f6aa9b1e1e42506a63282c6f\"\n        }\n      },\n      {\n        \"offset\": 9222,\n        \"before\": {\n          \"bytes\": 62,\n          \"sha256\": \"397fb78a39d00b5d88815ef1a7bf0ff7e858df9c9120eab739861c5df1df4ffe\",\n          \"gitBlob\": \"7b4c3fafc0f085af3491a05b9d979be8cefced57\"\n        },\n        \"after\": {\n          \"bytes\": 895,\n          \"sha256\": \"c01c8a2887e1ce839df3dd51e63d71af95c0fbab0067909c24bd90847931c8ea\",\n          \"gitBlob\": \"cb06a551f167cea177f74996f4dce2aa4716f358\"\n        }\n      },\n      {\n        \"offset\": 13776,\n        \"before\": {\n          \"bytes\": 1030,\n          \"sha256\": \"3812a16b3923024d1a348752e9f4f70f23e7dc761671326ce488ea0d7c66b67e\",\n          \"gitBlob\": \"25677dd6f0a9804809cf5689b427c7aac2b6f759\"\n        },\n        \"after\": {\n          \"bytes\": 0,\n          \"sha256\": \"e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855\",\n          \"gitBlob\": \"e69de29bb2d1d6434b8b29ae775ad8c2e48c5391\"\n        }\n      },\n      {\n        \"offset\": 14280,\n        \"before\": {\n          \"bytes\": 80,\n          \"sha256\": \"2e024c4ade748e1e81338e22a477a5da7a4b83604a8f2ccd8abfb3809f8b17dc\",\n          \"gitBlob\": \"c6bf66ea567721f355f395eeb4c268c0449dd87a\"\n        },\n        \"after\": {\n          \"bytes\": 60,\n          \"sha256\": \"cf9eaad903c02742259398dc23238c90074b855314d562d74fdc8a953b00a2c0\",\n          \"gitBlob\": \"5d936f7a1f1677a8e28d4ed3f9ac1861460ecd6b\"\n        }\n      },\n      {\n        \"offset\": 14479,\n        \"before\": {\n          \"bytes\": 70,\n          \"sha256\": \"9bf098f9802220f5732d8b3b7ccd00dcbf852222c50da962cc84990b9caae33d\",\n          \"gitBlob\": \"38278311ad2cd9f6adc79b57f3846b0acaf32977\"\n        },\n        \"after\": {\n          \"bytes\": 0,\n          \"sha256\": \"e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855\",\n          \"gitBlob\": \"e69de29bb2d1d6434b8b29ae775ad8c2e48c5391\"\n        }\n      },\n      {\n        \"offset\": 15333,\n        \"before\": {\n          \"bytes\": 386,\n          \"sha256\": \"a77d79064f3d1495b4c77904ac3b33be3213f5d0231acd1dcb6dcbd7720f9f2b\",\n          \"gitBlob\": \"0570a71ef88dcae10037e5c7b981fd575f616683\"\n        },\n        \"after\": {\n          \"bytes\": 0,\n          \"sha256\": \"e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855\",\n          \"gitBlob\": \"e69de29bb2d1d6434b8b29ae775ad8c2e48c5391\"\n        }\n      },\n      {\n        \"offset\": 18738,\n        \"before\": {\n          \"bytes\": 131,\n          \"sha256\": \"96b7042a0c7a37136397254d4f94f223507c3bbd5153496a80a2134e906f5e80\",\n          \"gitBlob\": \"0abd8dea26971122ba63f1d98311a3a3ad86aca7\"\n        },\n        \"after\": {\n          \"bytes\": 188,\n          \"sha256\": \"c5edfed52d59efe8ee54552bc63da1c298214476c6db0aae4c6c059d9089b404\",\n          \"gitBlob\": \"435b4a53f978b93ea1caa4a0a156b49c926e8075\"\n        }\n      }\n    ]\n  },\n  \"preparedTreeRequest\": {\n    \"bytes\": 104388,\n    \"sha256\": \"a0f4c152191c24b83c899f5fb82469ed1b9e3195ea4c5b1d7fa81699744b8a1e\",\n    \"gitBlob\": \"eae5be485b64c464522a8ef2a78669a1450d65c2\"\n  }\n}\n"
+    },
+    {
+      "name": "candidate/FILE-VECTOR.json",
+      "provenance": {
+        "kind": "M_AUTHORED_SOURCE_ONLY",
+        "sourcePublicationCalls": 0,
+        "tests": 0,
+        "native": 0
+      },
+      "pin": {
+        "bytes": 1719,
+        "sha256": "d9babc85963f7a917c52df18d206b328f6926a7dbc7a5abd5edebf6ad41dfe4e",
+        "gitBlob": "634253eaf82719b7a745c4e7558a3ea8726b46e4"
+      },
+      "text": "[\n  {\n    \"path\": \"Scripts/ProductSplit/resolve_signing_profiles.py\",\n    \"mode\": \"100644\",\n    \"before\": {\n      \"bytes\": 15066,\n      \"sha256\": \"e1f9b06d9e6824b27526c39f8c87e7df089638d2dcaebc72bbe6e697145f7756\",\n      \"gitBlob\": \"69f7a86dd18fd211c1d202fda399d8bfc6d5c9ca\"\n    },\n    \"after\": {\n      \"bytes\": 15416,\n      \"sha256\": \"176b9d85e29cbbb9250dcaca238dfe0da9b3f31e9f98979b38a70e04072326f3\",\n      \"gitBlob\": \"898f37d156ef5e2ab11dd9345203f3b104d7ba37\"\n    }\n  },\n  {\n    \"path\": \"Scripts/ProductSplit/signing_profile_preflight.py\",\n    \"mode\": \"100644\",\n    \"before\": {\n      \"bytes\": 37632,\n      \"sha256\": \"121143283f479c5be9627a9e507a2bdfbc786d401f804ee6d0032eca70d3bbc2\",\n      \"gitBlob\": \"1f30ce5088495f3c2b8828df00992e0d7505fb78\"\n    },\n    \"after\": {\n      \"bytes\": 37897,\n      \"sha256\": \"6526e201f42bc9ce9d5c00fac3a86746e28afe384f4a2dace262f898c972f456\",\n      \"gitBlob\": \"669a8e6e817df3ae1eb023b47f2654409106d668\"\n    }\n  },\n  {\n    \"path\": \"Scripts/ProductSplit/prepare_signed_products.py\",\n    \"mode\": \"100644\",\n    \"before\": {\n      \"bytes\": 24976,\n      \"sha256\": \"ddcf728aa00980c1c1c5231e2b6e74e352665af1014275aa2e2ac6afc9fd1b0c\",\n      \"gitBlob\": \"d6aa0fe0ae76c1a58487786b19000ed5bba0a874\"\n    },\n    \"after\": {\n      \"bytes\": 25260,\n      \"sha256\": \"7fd04aa8b7bf4c31dab8f55279e8e2d23b0e6cfb2f2de332e607f5b7a6cfedc7\",\n      \"gitBlob\": \"53c6ad8cf756b994cc989045bbbc4af8f7b3efc6\"\n    }\n  },\n  {\n    \"path\": \"Scripts/ProductSplit/test_cms_keychain_routing.py\",\n    \"mode\": \"100644\",\n    \"before\": null,\n    \"after\": {\n      \"bytes\": 20292,\n      \"sha256\": \"379254caa7d62fb0ff8b8527b4d01140c1a675756e2637157eacd9f68822d6a7\",\n      \"gitBlob\": \"9c4db79989b5730f6e0891c665656ef7121d9c05\"\n    }\n  }\n]\n"
+    },
+    {
+      "name": "fixture/test_cms_keychain_routing.py",
+      "provenance": {
+        "kind": "M_NEW_AUTHORED_NOT_RUN_FIXTURE",
+        "actualParentPathAbsent": true
+      },
+      "pin": {
+        "bytes": 20292,
+        "sha256": "379254caa7d62fb0ff8b8527b4d01140c1a675756e2637157eacd9f68822d6a7",
+        "gitBlob": "9c4db79989b5730f6e0891c665656ef7121d9c05"
+      },
+      "text": "\"\"\"CMS keychain routing through the real original preparation functions.\n\nOnly Apple/native boundaries are fixtures. Genuine cryptography creates a\ntest-only certificate/P12, and the original certificate functions parse them.\nA missing dependency fails import; there is no module substitute or skip.\nNo security, Xcode, compiler, network, or old test method is executed.\nSynthetic CMS bytes are not native signature or keychain acceptance.\n\"\"\"\nfrom collections import Counter\nfrom contextlib import ExitStack, redirect_stdout\nfrom datetime import datetime, timedelta, timezone\nimport base64\nimport hashlib\nimport io\nimport json\nimport os\nfrom pathlib import Path\nimport plistlib\nimport pwd\nimport subprocess\nimport sys\nimport tempfile\nimport types\nimport unittest\nfrom unittest.mock import patch\nimport urllib.request\nimport uuid\nimport zipfile\n\nfrom cryptography import x509\nfrom cryptography.hazmat.primitives import hashes, serialization\nfrom cryptography.hazmat.primitives.asymmetric import ec\nfrom cryptography.hazmat.primitives.serialization.pkcs12 import serialize_key_and_certificates\nfrom cryptography.x509.oid import NameOID\n\nimport audit_release_resources as audit\nimport prepare_signed_products as prepare\nimport resolve_signing_profiles as resolver\nimport signing_profile_preflight as preflight\n\n\nclass CMSKeychainRoutingTests(unittest.TestCase):\n    def prepare_case(self, mode, fail_stage=None):\n        with tempfile.TemporaryDirectory(prefix=\"cms-routing-fixture-\") as directory:\n            root = Path(directory)\n            home, temporary = root / \"home\", root / \"temporary\"\n            home.mkdir()\n            temporary.mkdir()\n            (root / \"build\").mkdir()\n            selected_keychain = home / \"selected signing keychain.keychain-db\"\n            selected_keychain.write_bytes(b\"unchanged-existing-keychain-fixture\")\n            team = \"TESTTEAM01\"\n            private_key = ec.generate_private_key(ec.SECP256R1())\n            subject = x509.Name([\n                x509.NameAttribute(NameOID.COMMON_NAME, \"Apple Distribution: CMS routing fixture\"),\n                x509.NameAttribute(NameOID.ORGANIZATIONAL_UNIT_NAME, team),\n            ])\n            now = datetime.now(timezone.utc)\n            certificate_object = (x509.CertificateBuilder().subject_name(subject)\n                .issuer_name(subject).public_key(private_key.public_key())\n                .serial_number(x509.random_serial_number())\n                .not_valid_before(now - timedelta(days=1))\n                .not_valid_after(now + timedelta(days=2))\n                .sign(private_key, hashes.SHA256()))\n            certificate = certificate_object.public_bytes(serialization.Encoding.DER)\n            certificate_sha = hashlib.sha256(certificate).hexdigest()\n            identity = certificate_object.fingerprint(hashes.SHA1()).hex().upper()\n            p12 = serialize_key_and_certificates(\n                b\"cms-routing-fixture\", private_key, certificate_object, None,\n                serialization.BestAvailableEncryption(b\"fixture-password\"))\n            rows = list(audit.ROLES)\n            profiles, by_raw, by_id = {}, {}, {}\n            for index, (role, bundle, _, source) in enumerate(rows):\n                entitlements = root / source\n                entitlements.parent.mkdir(parents=True, exist_ok=True)\n                entitlements.write_bytes(plistlib.dumps({}))\n                profile_id = \"profile-\" + str(index)\n                raw = (\"synthetic-cms:\" + bundle).encode()\n                payload = {\n                    \"UUID\": str(uuid.UUID(int=index + 1)).upper(),\n                    \"TeamIdentifier\": [team], \"ApplicationIdentifierPrefix\": [team],\n                    \"ExpirationDate\": datetime(2099, 1, 1), \"Platform\": [\"iOS\"],\n                    \"DeveloperCertificates\": [certificate],\n                    \"Entitlements\": {\"application-identifier\": team + \".\" + bundle,\n                                     \"get-task-allow\": False},\n                }\n                profiles[bundle] = {\"uuid\": payload[\"UUID\"], \"content\": raw,\n                                    \"decoded\": payload, \"profile_id\": profile_id}\n                by_raw[raw] = payload\n                by_id[profile_id] = bundle\n            native_calls, cms_calls, decoder_keywords, api_calls = [], [], [], []\n            unexpected, failed, product_archive = [], [], [False]\n\n            def reject(message):\n                unexpected.append(message)\n                raise AssertionError(message)\n\n            def api(path, params=None):\n                api_calls.append((path, params))\n                if path == \"/v1/certificates\":\n                    return {\"data\": [{\"id\": \"certificate-fixture\", \"attributes\": {\n                        \"certificateType\": \"DISTRIBUTION\",\n                        \"certificateContent\": base64.b64encode(certificate).decode()}}]}\n                if path == \"/v1/bundleIds\":\n                    bundle = params[\"filter[identifier]\"]\n                    self.assertIn(bundle, profiles)\n                    return {\"data\": [{\"id\": profiles[bundle][\"profile_id\"], \"attributes\": {\n                        \"identifier\": bundle, \"platform\": \"IOS\"}}]}\n                if path.startswith(\"/v1/bundleIds/\") and path.endswith(\"/profiles\"):\n                    identifier = path.split(\"/\")[3]\n                    self.assertIn(identifier, by_id)\n                    return {\"data\": [{\"id\": identifier, \"attributes\": {\n                        \"profileType\": \"IOS_APP_STORE\", \"profileState\": \"ACTIVE\"}}]}\n                if path.startswith(\"/v1/profiles/\"):\n                    item = profiles[by_id[path.rsplit(\"/\", 1)[1]]]\n                    return {\"data\": {\"attributes\": {\n                        \"profileType\": \"IOS_APP_STORE\", \"profileState\": \"ACTIVE\",\n                        \"profileContent\": base64.b64encode(item[\"content\"]).decode()}}}\n                return reject(\"Unexpected Apple boundary: \" + path)\n\n            original_resolve = resolver.resolve_profile\n\n            def injected_api(*args, **kwargs):\n                # Retain the original decode_content default on the None/P12 path.\n                decoder_keywords.append(dict(kwargs))\n                return original_resolve(*args, get=api,\n                                        create=lambda *a: reject(\"Unexpected profile creation\"),\n                                        **kwargs)\n\n            def native(argv, **kwargs):\n                argv = [str(value) for value in argv]\n                native_calls.append((argv, dict(kwargs)))\n                if argv[:4] == [\"security\", \"cms\", \"-D\", \"-i\"]:\n                    path = Path(argv[4])\n                    if path.name == \"input.mobileprovision\":\n                        stage, timeout, checked = \"resolver\", 20, False\n                    elif \"profile-discovery\" in path.parts:\n                        stage, timeout, checked = \"discovery\", None, True\n                    elif home in path.parents:\n                        stage = \"readback-export\" if product_archive[0] else \"readback-initial\"\n                        timeout, checked = 15, False\n                    else:\n                        stage, timeout, checked = \"export\", 20, True\n                    expected = [\"security\", \"cms\", \"-D\", \"-i\", str(path)]\n                    if mode == \"installed\":\n                        expected += [\"-k\", str(selected_keychain)]\n                    if argv != expected:\n                        return reject(\"Wrong CMS keychain route at \" + stage)\n                    if kwargs.get(\"capture_output\") is not True or kwargs.get(\"check\", False) != checked:\n                        return reject(\"Changed original CMS subprocess options at \" + stage)\n                    observed_timeout = kwargs.get(\"timeout\")\n                    if (timeout is not None and observed_timeout != timeout\n                            or timeout is None and not 0 < observed_timeout <= 15):\n                        return reject(\"Changed original CMS deadline at \" + stage)\n                    cms_calls.append((stage, argv, dict(kwargs)))\n                    if stage == fail_stage:\n                        failed.append(stage)\n                        if checked:\n                            raise subprocess.CalledProcessError(23, argv, b\"\", b\"fixture CMS failure\")\n                        return subprocess.CompletedProcess(argv, 23, b\"\", b\"fixture CMS failure\")\n                    return subprocess.CompletedProcess(argv, 0, plistlib.dumps(by_raw[path.read_bytes()]), b\"\")\n                if argv[:3] == [\"/usr/bin/osascript\", \"-l\", \"JavaScript\"]:\n                    return subprocess.CompletedProcess(argv, 0, str(home) + \"\\n\", \"\")\n                if argv[:5] == [\"codesign\", \"--display\", \"--entitlements\", \"-\", \"--xml\"]:\n                    payload = by_raw[(Path(argv[5]) / \"embedded.mobileprovision\").read_bytes()]\n                    return subprocess.CompletedProcess(argv, 0, plistlib.dumps(payload[\"Entitlements\"]), b\"\")\n                if argv[:2] == [\"codesign\", \"--display\"] and argv[2].startswith(\"--extract-certificates=\"):\n                    Path(argv[2].split(\"=\", 1)[1] + \"0\").write_bytes(certificate)\n                    return subprocess.CompletedProcess(argv, 0, b\"\", b\"\")\n                if mode == \"installed\" and argv[:1] == [\"security\"]:\n                    if argv == [\"security\", \"list-keychains\", \"-d\", \"user\"]:\n                        output = ('\"' + str(selected_keychain) + '\"').encode()\n                    elif argv == [\"security\", \"find-identity\", \"-v\", \"-p\", \"codesigning\",\n                                  str(selected_keychain)]:\n                        output = ('  1) ' + identity + ' \"fixture\"\\n').encode()\n                    elif argv == [\"security\", \"find-certificate\", \"-a\", \"-p\", str(selected_keychain)]:\n                        output = certificate_object.public_bytes(serialization.Encoding.PEM)\n                    else:\n                        return reject(\"Unexpected installed identity boundary\")\n                    return subprocess.CompletedProcess(argv, 0, output, b\"\")\n                if mode == \"p12\" and argv[:1] == [\"security\"]:\n                    if argv[1:] == [\"default-keychain\", \"-d\", \"user\"]:\n                        output = b'\"/fixture/original.keychain-db\"'\n                    elif argv[1:] == [\"list-keychains\", \"-d\", \"user\"]:\n                        output = b'\"/fixture/original.keychain-db\"'\n                    elif argv[1:5] == [\"find-identity\", \"-v\", \"-p\", \"codesigning\"]:\n                        output = ('  1) ' + identity + ' \"fixture\"\\n').encode()\n                    elif argv[1] in {\"create-keychain\", \"set-keychain-settings\", \"unlock-keychain\",\n                                     \"import\", \"set-key-partition-list\", \"list-keychains\",\n                                     \"default-keychain\", \"delete-keychain\"}:\n                        output = b\"\"\n                    else:\n                        return reject(\"Unexpected P12 native boundary\")\n                    return subprocess.CompletedProcess(argv, 0, output, b\"\")\n                return reject(\"Unexpected native boundary: \" + repr(argv))\n\n            def run(argv, label, timeout=60, required=True):\n                argv = [str(value) for value in argv]\n                if argv[0] == \"xcodebuild\" and \"-exportArchive\" in argv:\n                    exported = Path(argv[argv.index(\"-exportPath\") + 1])\n                    exported.mkdir(parents=True)\n                    options = plistlib.loads(Path(argv[argv.index(\"-exportOptionsPlist\") + 1]).read_bytes())\n                    bundles = list(options[\"provisioningProfiles\"])\n                    if \"com.itorah.hanlinminiapps\" in bundles:\n                        bundles.remove(\"com.itorah.hanlinminiapps\")\n                        bundles.insert(0, \"com.itorah.hanlinminiapps\")\n                    with zipfile.ZipFile(exported / \"fixture.ipa\", \"w\") as package:\n                        for index, bundle in enumerate(bundles):\n                            base = \"Payload/Fixture.app\"\n                            if index:\n                                base += \"/PlugIns/Fixture\" + str(index) + \".appex\"\n                            package.writestr(base + \"/Info.plist\",\n                                             plistlib.dumps({\"CFBundleIdentifier\": bundle}))\n                            package.writestr(base + \"/embedded.mobileprovision\",\n                                             profiles[bundle][\"content\"])\n                elif argv[0] == \"xcodebuild\" and \"archive\" in argv:\n                    archive = Path(argv[argv.index(\"-archivePath\") + 1])\n                    archive.mkdir(parents=True)\n                    if argv[argv.index(\"-scheme\") + 1] == \"HanlinMiniApps\":\n                        product_archive[0] = True\n                        (archive / \"Info.plist\").write_bytes(plistlib.dumps({\n                            \"ApplicationProperties\": {\"CFBundleIdentifier\": \"com.itorah.hanlinminiapps\",\n                                \"CFBundleShortVersionString\": \"1.2.3\", \"CFBundleVersion\": \"4\"}}))\n                elif (argv[:2] == [\"codesign\", \"--verify\"]\n                      or argv[:1] == [\"xcodebuild\"]\n                      or argv[:1] == [\"xcrun\"]\n                      or argv[:2] == [sys.executable, \"Scripts/CI/stage_a2ui_schemas.py\"]):\n                    pass\n                else:\n                    return reject(\"Unexpected owned-process boundary: \" + repr(argv))\n                return 0, \"27.0\\n\" if argv[:4] == [\"xcrun\", \"--sdk\", \"iphoneos\", \"--show-sdk-version\"] else \"\"\n\n            def owned(argv, cwd, stream, timeout):\n                self.assertEqual(cwd, root)\n                code, output = run(argv, \"fixture\", timeout)\n                stream.write(output.encode())\n                return code, 12345\n\n            environment = {\n                \"RUNNER_TEMP\": str(temporary), \"SPLIT_EVIDENCE\": str(root / \"evidence\"),\n                \"GITHUB_SHA\": \"0\" * 40, \"GITHUB_RUN_ID\": \"\" if mode == \"installed\" else \"1\",\n                \"GITHUB_REPOSITORY\": \"davidpovarsky/hanlin-ai\", \"APPLE_TEAM_ID\": team,\n                \"ASC_KEY_P8\": \"fixture-api-key-not-used\", \"ASC_KEY_ID\": \"fixture-key-id\",\n                \"ASC_ISSUER_ID\": \"fixture-issuer\", \"APPLE_CERTIFICATE_PASSWORD\": \"fixture-password\",\n                \"APPLE_CERTIFICATE_P12_B64\": base64.b64encode(p12).decode(),\n            }\n            with ExitStack() as stack:\n                stack.enter_context(patch.dict(os.environ, environment, clear=True))\n                for module in (audit, prepare, resolver, preflight):\n                    stack.enter_context(patch.object(module, \"ROOT\", root))\n                stack.enter_context(patch.object(Path, \"home\", return_value=home))\n                stack.enter_context(patch.object(pwd, \"getpwuid\",\n                                                return_value=types.SimpleNamespace(pw_dir=str(home))))\n                stack.enter_context(patch.object(subprocess, \"run\", side_effect=native))\n                stack.enter_context(patch.object(subprocess, \"Popen\",\n                                                side_effect=lambda *a, **k: reject(\"Unexpected real child\")))\n                stack.enter_context(patch.object(urllib.request, \"urlopen\",\n                                                side_effect=lambda *a, **k: reject(\"Unexpected real network\")))\n                stack.enter_context(patch.object(resolver, \"apple_get\", side_effect=api))\n                stack.enter_context(patch.object(resolver, \"resolve_profile\", side_effect=injected_api))\n                stack.enter_context(patch.object(preflight, \"profile_cms_diagnostics\",\n                    return_value={\"status\": \"SYNTHETIC_NATIVE_SIGNATURE_BOUNDARY\"}))\n                stack.enter_context(patch.object(prepare, \"run_owned_process\", side_effect=owned))\n                stack.enter_context(patch.object(prepare, \"retain_distribution_logs\", return_value=[]))\n                resolve_spy = stack.enter_context(patch.object(\n                    prepare, \"resolve_original_profiles\", wraps=resolver.resolve_original_profiles))\n                receipt_spy = stack.enter_context(patch.object(\n                    prepare, \"installed_profile_receipt\", wraps=preflight.installed_profile_receipt))\n                discovery_spy = stack.enter_context(patch.object(\n                    prepare, \"run_profile_discovery_preflight\", wraps=preflight.run_profile_discovery_preflight))\n                with redirect_stdout(io.StringIO()):\n                    result = (prepare.main(\"miniapps\", identity_mode=\"installed\",\n                                          installed_keychain=str(selected_keychain), installed_identity=identity)\n                              if mode == \"installed\" else prepare.main(\"miniapps\"))\n                state = json.loads((root / \"evidence/signed-products/acceptance.json\").read_text())\n                helper_keywords = [call.kwargs for call in\n                                   [*resolve_spy.call_args_list, *receipt_spy.call_args_list,\n                                    *discovery_spy.call_args_list]]\n            self.assertEqual(unexpected, [])\n            self.assertEqual(state[\"cleanup\"], \"PASS\")\n            self.assertEqual(selected_keychain.read_bytes(), b\"unchanged-existing-keychain-fixture\")\n            self.assertEqual(list(temporary.iterdir()), [])\n            self.assertEqual(list(home.rglob(\"*.mobileprovision\")), [])\n            return {\"result\": result, \"state\": state, \"cms\": cms_calls, \"native\": native_calls,\n                    \"decoder_keywords\": decoder_keywords, \"helper_keywords\": helper_keywords,\n                    \"failed\": failed, \"selected_keychain\": str(selected_keychain), \"api\": api_calls}\n\n    def assert_successful_routes(self, result, explicit):\n        self.assertEqual(result[\"result\"], 0)\n        self.assertEqual(result[\"state\"][\"status\"], \"EXECUTED_PASS\")\n        self.assertEqual(len(result[\"state\"][\"products\"][0][\"profile_checks\"]), 8)\n        self.assertEqual(Counter(stage for stage, _, _ in result[\"cms\"]), {\n            \"resolver\": 13, \"readback-initial\": 26, \"discovery\": 13,\n            \"readback-export\": 16, \"export\": 8})\n        expected_keywords = {\"cms_keychain\": result[\"selected_keychain\"]} if explicit else {}\n        self.assertEqual(result[\"helper_keywords\"], [expected_keywords] * 4)\n        self.assertEqual(len(result[\"decoder_keywords\"]), 13)\n        self.assertTrue(all((\"decode_content\" in kwargs) == explicit\n                            for kwargs in result[\"decoder_keywords\"]))\n        self.assertEqual(result[\"failed\"], [])\n\n    def test_installed_selection_reaches_all_four_native_cms_sites(self):\n        result = self.prepare_case(\"installed\")\n        self.assert_successful_routes(result, True)\n        self.assertTrue(all(argv[1] in {\"cms\", \"list-keychains\", \"find-identity\", \"find-certificate\"}\n                            for argv, _ in result[\"native\"] if argv[0] == \"security\"))\n\n    def test_p12_retains_original_implicit_cms_and_decoder_defaults(self):\n        result = self.prepare_case(\"p12\")\n        self.assert_successful_routes(result, False)\n        self.assertTrue(all(len(argv) == 5 for _, argv, _ in result[\"cms\"]))\n\n    def test_native_cms_failure_stops_each_reachable_phase_without_fallback(self):\n        phases = [\"resolver\", \"readback-initial\", \"discovery\", \"readback-export\", \"export\"]\n        for phase in phases:\n            with self.subTest(phase=phase):\n                result = self.prepare_case(\"installed\", fail_stage=phase)\n                self.assertEqual(result[\"result\"], 1)\n                self.assertEqual(result[\"state\"][\"status\"], \"PREPARATION_FAILED\")\n                self.assertEqual(result[\"failed\"], [phase])\n                self.assertEqual(result[\"cms\"][-1][0], phase)\n                self.assertTrue(all(phases.index(stage) <= phases.index(phase)\n                                    for stage, _, _ in result[\"cms\"]))\n                self.assertNotEqual(result[\"state\"][\"products\"][0].get(\"entitlements\")\n                                    if result[\"state\"][\"products\"] else None, \"EXECUTED_PASS\")\n                self.assertTrue(all(argv[-2:] == [\"-k\", result[\"selected_keychain\"]]\n                                    for _, argv, _ in result[\"cms\"]))\n\n\nif __name__ == \"__main__\":\n    unittest.main()\n"
+    },
+    {
+      "name": "proof/NEW-FILE.json",
+      "provenance": {
+        "kind": "M_AUTHORED_SOURCE_ONLY",
+        "sourcePublicationCalls": 0,
+        "tests": 0,
+        "native": 0
+      },
+      "pin": {
+        "bytes": 586,
+        "sha256": "d14a7a4c505e6f1cfbd2520ba083722811ef9e8600e9e6d01d3f95456911ece3",
+        "gitBlob": "c85e3b6bbca81c3022ed0ca36bf79de4b45b8ab5"
+      },
+      "text": "{\n  \"path\": \"Scripts/ProductSplit/test_cms_keychain_routing.py\",\n  \"originalAbsent\": true,\n  \"beforeBytes\": 0,\n  \"after\": {\n    \"bytes\": 20292,\n    \"sha256\": \"379254caa7d62fb0ff8b8527b4d01140c1a675756e2637157eacd9f68822d6a7\",\n    \"gitBlob\": \"9c4db79989b5730f6e0891c665656ef7121d9c05\"\n  },\n  \"patch\": {\n    \"bytes\": 20880,\n    \"sha256\": \"d0582cd1d97490cc4efa659e5b6634f4998003a9ae29ad2be0e8ff2a177f2c21\",\n    \"gitBlob\": \"f23fb14044a6de3952ce6c8a30ba47ffbfde8f7a\"\n  },\n  \"strictAddedLineCount\": 331,\n  \"forwardWholeExact\": true,\n  \"inverseRemovesWholeFile\": true,\n  \"headerExact\": true\n}\n"
+    },
+    {
+      "name": "candidate/REPORT-RELEASE.json",
+      "provenance": {
+        "kind": "M_AUTHORED_SOURCE_ONLY",
+        "sourcePublicationCalls": 0,
+        "tests": 0,
+        "native": 0
+      },
+      "pin": {
+        "bytes": 356,
+        "sha256": "6f4cfb77634c4d102faa368efe4551aa6c613661726187d93536deb1abcec63d",
+        "gitBlob": "c4947d16e69f80308e47c57ad4c02d08237b552d"
+      },
+      "text": "{\n  \"schema\": \"M_CMS_KEYCHAIN_FIXTURE_SUCCESSOR_REPORTS_RELEASE_V2\",\n  \"releasedAtUTC\": \"2026-12-13T11:06:35.628Z\",\n  \"status\": \"FIXTURE_ONLY_SUCCESSOR_FROZEN_FOR_SAME_SOLE_H_PEER\",\n  \"sourcePublicationCalls\": 0,\n  \"tests\": 0,\n  \"compiler\": 0,\n  \"native\": 0,\n  \"privateTaskOrHistoricalReceiptBodiesIncluded\": false,\n  \"genuineCryptographyRequired\": true\n}\n"
+    }
+  ],
+  "derivedMembers": [
+    "source/FULL.patch",
+    "fixture/FIXTURE.patch",
+    "trees/after/ROOT.json",
+    "trees/after/Scripts.json",
+    "trees/after/Scripts_ProductSplit.json",
+    "publication/PREPARED-TREE-REQUEST.json"
+  ],
+  "append": [
+    {
+      "name": "history/FIXTURE-DEPENDENCY-CORRECTION.json",
+      "provenance": {
+        "kind": "M_AUTHORED_FIXTURE_DEPENDENCY_CORRECTION",
+        "sourcePublicationCalls": 0,
+        "tests": 0,
+        "native": 0
+      },
+      "pin": {
+        "bytes": 4847,
+        "sha256": "822d8fdd925bb3d4b8eb2746ede48291ee9ab13c44943febcd1a26f0483621c6",
+        "gitBlob": "2cd6f30e4864f4848c67798d1eb92bda12dee670"
+      },
+      "text": "{\n  \"schema\": \"M_CMS_FIXTURE_GENUINE_DEPENDENCY_CORRECTION_V1\",\n  \"status\": \"FIXTURE_ONLY_SUCCESSOR_PRODUCTION_UNCHANGED_NOT_RUN\",\n  \"predecessor\": {\n    \"repository\": \"davidpovarsky/hanlin-ai\",\n    \"pin\": {\n      \"bytes\": 863550,\n      \"sha256\": \"0eebf8e08276f659cf06fd4af27c861694762472df687fee6bb92a2ccdf7e7ec\",\n      \"gitBlob\": \"0f64014f46067e8774c3f66f3e1e1704b1382948\"\n    },\n    \"status\": \"IMMUTABLE_HISTORICAL_DO_NOT_REPLACE\"\n  },\n  \"reason\": \"The original fixture substituted cryptography modules and certificate parser boundaries, so it could not establish real dependency availability or exercise the original certificate functions. No run or final H source acceptance was claimed for it.\",\n  \"sameSolePeer\": {\n    \"agent\": \"/root/hanlin_release\",\n    \"actualOriginalReadEntered\": \"2026-12-13T10:55:08.986Z\",\n    \"actualOriginalReadReturned\": \"2026-12-13T10:55:09.722Z\",\n    \"fullOriginalProvider\": {\n      \"bytes\": 1934493,\n      \"sha256\": \"b011ed6123367608b038bc21e6746507d7795d8dc5d66cb1fba035c4addc092e\",\n      \"gitBlob\": \"43fc6cadc75cbffe5dc8950fb1ab1572ad1722ee\"\n    },\n    \"continuity\": \"The unchanged production review remains reusable. Final fixture verdict binds this successor; no second large input/source read is required.\"\n  },\n  \"changes\": [\n    \"Remove the explicit sys.modules cryptography substitute and both certificate-function mocks.\",\n    \"Import genuine cryptography; generate a test-only EC certificate and encrypted P12.\",\n    \"Invoke the original audit.certificate and installed_certificate with exact controlled native identity metadata responses.\",\n    \"Update only fixture-derived patch/tree/plan/report metadata; preserve all production before/after/patch, original current metadata, primary Apple source and source03 context bytes.\"\n  ],\n  \"unchangedProduction\": [\n    {\n      \"path\": \"Scripts/ProductSplit/resolve_signing_profiles.py\",\n      \"mode\": \"100644\",\n      \"before\": {\n        \"bytes\": 15066,\n        \"sha256\": \"e1f9b06d9e6824b27526c39f8c87e7df089638d2dcaebc72bbe6e697145f7756\",\n        \"gitBlob\": \"69f7a86dd18fd211c1d202fda399d8bfc6d5c9ca\"\n      },\n      \"after\": {\n        \"bytes\": 15416,\n        \"sha256\": \"176b9d85e29cbbb9250dcaca238dfe0da9b3f31e9f98979b38a70e04072326f3\",\n        \"gitBlob\": \"898f37d156ef5e2ab11dd9345203f3b104d7ba37\"\n      }\n    },\n    {\n      \"path\": \"Scripts/ProductSplit/signing_profile_preflight.py\",\n      \"mode\": \"100644\",\n      \"before\": {\n        \"bytes\": 37632,\n        \"sha256\": \"121143283f479c5be9627a9e507a2bdfbc786d401f804ee6d0032eca70d3bbc2\",\n        \"gitBlob\": \"1f30ce5088495f3c2b8828df00992e0d7505fb78\"\n      },\n      \"after\": {\n        \"bytes\": 37897,\n        \"sha256\": \"6526e201f42bc9ce9d5c00fac3a86746e28afe384f4a2dace262f898c972f456\",\n        \"gitBlob\": \"669a8e6e817df3ae1eb023b47f2654409106d668\"\n      }\n    },\n    {\n      \"path\": \"Scripts/ProductSplit/prepare_signed_products.py\",\n      \"mode\": \"100644\",\n      \"before\": {\n        \"bytes\": 24976,\n        \"sha256\": \"ddcf728aa00980c1c1c5231e2b6e74e352665af1014275aa2e2ac6afc9fd1b0c\",\n        \"gitBlob\": \"d6aa0fe0ae76c1a58487786b19000ed5bba0a874\"\n      },\n      \"after\": {\n        \"bytes\": 25260,\n        \"sha256\": \"7fd04aa8b7bf4c31dab8f55279e8e2d23b0e6cfb2f2de332e607f5b7a6cfedc7\",\n        \"gitBlob\": \"53c6ad8cf756b994cc989045bbbc4af8f7b3efc6\"\n      }\n    }\n  ],\n  \"productionPatch\": {\n    \"bytes\": 8745,\n    \"sha256\": \"22b34a06732a274d7d5cc9ff69ffcf28cf66b66e475552b0979ed6c86a3f0bae\",\n    \"gitBlob\": \"b59711afd8e8587227be97e78723e720e0cb196d\"\n  },\n  \"fixtureBefore\": {\n    \"bytes\": 19451,\n    \"sha256\": \"f0bf80d2440d0e89be8ae6067ecfa3f7b69da676a7786cc3a9d27284e679e03e\",\n    \"gitBlob\": \"4339322ef3732bb3146fb5005dd6bd09606ef765\"\n  },\n  \"fixtureAfter\": {\n    \"bytes\": 20292,\n    \"sha256\": \"379254caa7d62fb0ff8b8527b4d01140c1a675756e2637157eacd9f68822d6a7\",\n    \"gitBlob\": \"9c4db79989b5730f6e0891c665656ef7121d9c05\"\n  },\n  \"literalProofEntry\": \"candidate/MECHANICAL.json\",\n  \"requiredAvailability\": \"Genuine cryptography plus original API compatibility on the actual qualified interpreter. Missing dependency blocks the run; no dependency shim, skip or install is authorized.\",\n  \"selected\": {\n    \"methods\": 3,\n    \"failureSubtests\": 5,\n    \"prepareCalls\": 7,\n    \"nominalCMSSpyCalls\": 329,\n    \"status\": \"AUTHORED_NOT_RUN\"\n  },\n  \"publicationAndRuntime\": {\n    \"sourceCalls\": 0,\n    \"tests\": 0,\n    \"compiler\": 0,\n    \"native\": 0\n  },\n  \"localProofHistory\": [\n    {\n      \"event\": \"The first local proof attempted unique-text inverse replacement for all ten fixture edits; a repeated replacement text made that selector nonunique. It stopped before computed-tree/capsule mutation. The next proof uses the exact recorded positional offsets in reverse order. No source byte, fixture byte, host action or test execution changed.\",\n      \"sourceCalls\": 0,\n      \"tests\": 0,\n      \"native\": 0\n    }\n  ]\n}\n"
+    },
+    {
+      "name": "primary/CRYPTOGRAPHY-FIXTURE-CONTRACT.json",
+      "provenance": {
+        "kind": "M_AUTHORED_FIXTURE_DEPENDENCY_CORRECTION",
+        "sourcePublicationCalls": 0,
+        "tests": 0,
+        "native": 0
+      },
+      "pin": {
+        "bytes": 1164,
+        "sha256": "b38c8dd22884e0b9081bee9ba138a53b47a002de55a700961a428419fd4ae339",
+        "gitBlob": "99991ba2bd2b5e64077c660fb223c8748f93753f"
+      },
+      "text": "{\n  \"schema\": \"M_GENUINE_CRYPTOGRAPHY_FIXTURE_CONTRACT_V1\",\n  \"status\": \"PRIMARY_DOCUMENTATION_ONLY_NO_RUNTIME_ACCEPTANCE\",\n  \"sources\": [\n    {\n      \"url\": \"https://cryptography.io/en/stable/x509/tutorial/\",\n      \"supports\": \"X.509 certificate builder, subject/issuer/public-key/validity and signing using a genuine key.\"\n    },\n    {\n      \"url\": \"https://cryptography.io/en/stable/hazmat/primitives/asymmetric/serialization/#pkcs12\",\n      \"supports\": \"PKCS12 serialization and loading of a private key and related certificate.\"\n    },\n    {\n      \"url\": \"https://cryptography.io/en/stable/x509/reference/\",\n      \"supports\": \"PEM certificate loading, fingerprints and timezone-aware validity properties.\"\n    }\n  ],\n  \"application\": \"The fixture uses a generated test-only identity and genuine library parsing. This is not an Apple-issued certificate, native trust, keychain import or signing acceptance.\",\n  \"availability\": \"No cryptography availability or compatibility on the original GCP interpreter is inferred from documentation. A separate read-only dependency check must qualify it before selected execution.\",\n  \"rawPrivateRecordsIncluded\": false\n}\n"
+    }
+  ],
+  "header": {
+    "schema": "M_INSTALLED_CMS_KEYCHAIN_FULL_SOURCE_CANDIDATE_V2",
+    "status": "FROZEN_GENUINE_CRYPTOGRAPHY_FIXTURE_SUCCESSOR_SOURCE_ONLY",
+    "repository": "davidpovarsky/hanlin-ai",
+    "createdAtUTC": "2026-12-13T11:06:35.628Z",
+    "entryCount": 56,
+    "aggregateBytes": 802724
+  },
+  "rebuildFunction": "function rebuildFixtureSuccessor(original, courier, pin, treeHash) {\n  const enc=value=>JSON.stringify(value,null,2)+\"\\n\";\n  const same=(a,b)=>JSON.stringify(a)===JSON.stringify(b);\n  if(!same(pin(enc(original)),courier.input))throw Error(\"Input pin mismatch\");\n  const result=JSON.parse(enc(original)),find=name=>{const e=result.entries.find(x=>x.name===name);if(!e)throw Error(\"Missing member \"+name);return e;},set=(name,text)=>{const e=find(name);e.text=text;e.pin=pin(text);};\n  for(const replacement of courier.replacements){if(!same(pin(replacement.text),replacement.pin))throw Error(\"Replacement pin\");const index=result.entries.findIndex(e=>e.name===replacement.name);if(index<0)throw Error(\"Replacement absent\");result.entries[index]=JSON.parse(enc(replacement));}\n  const path=\"Scripts/ProductSplit/test_cms_keychain_routing.py\",fx=find(\"fixture/test_cms_keychain_routing.py\").text,fp=pin(fx);\n  if(!fx.endsWith(\"\\n\"))throw Error(\"Fixture terminal LF\");const lines=fx.slice(0,-1).split(\"\\n\");\n  const fixturePatch=`diff --git a/${path} b/${path}\\nnew file mode 100644\\nindex 000000000000..${fp.gitBlob.slice(0,12)}\\n--- /dev/null\\n+++ b/${path}\\n@@ -0,0 +1,${lines.length} @@\\n`+lines.map(x=>\"+\"+x+\"\\n\").join(\"\");\n  set(\"fixture/FIXTURE.patch\",fixturePatch);set(\"source/FULL.patch\",find(\"source/PRODUCTION.patch\").text+fixturePatch);\n  const tableNames=[\"trees/after/ROOT.json\",\"trees/after/Scripts.json\",\"trees/after/Scripts_ProductSplit.json\"],tables=tableNames.map(n=>JSON.parse(find(n).text));\n  const row=tables[2].tree.find(x=>x.path===\"test_cms_keychain_routing.py\");if(!row)throw Error(\"Fixture row absent\");row.sha=fp.gitBlob;row.size=fp.bytes;row.url=\"https://api.github.com/repos/davidpovarsky/hanlin-ai/git/blobs/\"+fp.gitBlob;tables[2].sha=treeHash(tables[2].tree);\n  for(const [index,child] of [[1,\"ProductSplit\"],[0,\"Scripts\"]]){const row=tables[index].tree.find(x=>x.path===child);row.sha=tables[index+1].sha;row.url=\"https://api.github.com/repos/davidpovarsky/hanlin-ai/git/trees/\"+row.sha;tables[index].sha=treeHash(tables[index].tree);}\n  tables.forEach((value,index)=>set(tableNames[index],enc(value)));\n  const w=JSON.parse(find(\"publication/PREPARED-TREE-REQUEST.json\").text),entry=w.tree_elements.find(e=>e.path===path);if(!entry)throw Error(\"Fixture W01 absent\");entry.content=fx;set(\"publication/PREPARED-TREE-REQUEST.json\",enc(w));\n  for(const item of courier.append){if(result.entries.some(e=>e.name===item.name))throw Error(\"Append collision\");if(!same(pin(item.text),item.pin))throw Error(\"Append pin\");result.entries.push(JSON.parse(enc(item)));}\n  for(const [key,value] of Object.entries(courier.header))result[key]=value;\n  if(result.entries.length!==result.entryCount||result.entries.reduce((s,e)=>s+e.pin.bytes,0)!==result.aggregateBytes)throw Error(\"Entry totals\");\n  for(const e of result.entries)if(!same(pin(e.text),e.pin))throw Error(\"Member pin \"+e.name);\n  const body=enc(result);if(!same(pin(body),courier.output))throw Error(\"Output pin mismatch\");return body;\n}",
+  "unchangedEntries": [
+    {
+      "name": "candidate/CONTRACT.json",
+      "pin": {
+        "bytes": 4803,
+        "sha256": "7edcdf4adeb2eebad2ff7529eb10a0b0bbbb33acc86ee81b58a52e664c2f7806",
+        "gitBlob": "23f1ec0716a8d5afc3207050c2e62a8c5a8f9491"
+      }
+    },
+    {
+      "name": "candidate/PRIMARY-CONTRACT.json",
+      "pin": {
+        "bytes": 2500,
+        "sha256": "c46bb3262d10be9e238433426375c7efa4e1c472272dff5594c302970b5b2964",
+        "gitBlob": "8063fe4cb69ad283497fa01a87bea2c2d619c3a2"
+      }
+    },
+    {
+      "name": "source/before/resolve_signing_profiles.py",
+      "pin": {
+        "bytes": 15066,
+        "sha256": "e1f9b06d9e6824b27526c39f8c87e7df089638d2dcaebc72bbe6e697145f7756",
+        "gitBlob": "69f7a86dd18fd211c1d202fda399d8bfc6d5c9ca"
+      }
+    },
+    {
+      "name": "source/after/resolve_signing_profiles.py",
+      "pin": {
+        "bytes": 15416,
+        "sha256": "176b9d85e29cbbb9250dcaca238dfe0da9b3f31e9f98979b38a70e04072326f3",
+        "gitBlob": "898f37d156ef5e2ab11dd9345203f3b104d7ba37"
+      }
+    },
+    {
+      "name": "source/patches/resolve_signing_profiles.py.patch",
+      "pin": {
+        "bytes": 2128,
+        "sha256": "64b71e0cb3ca79be23048c34b53f7ff49b953511f7b25378ef299e32f226e25b",
+        "gitBlob": "d923df047c95ddd5fab21ee689e7b02f65ae4c07"
+      }
+    },
+    {
+      "name": "source/before/signing_profile_preflight.py",
+      "pin": {
+        "bytes": 37632,
+        "sha256": "121143283f479c5be9627a9e507a2bdfbc786d401f804ee6d0032eca70d3bbc2",
+        "gitBlob": "1f30ce5088495f3c2b8828df00992e0d7505fb78"
+      }
+    },
+    {
+      "name": "source/after/signing_profile_preflight.py",
+      "pin": {
+        "bytes": 37897,
+        "sha256": "6526e201f42bc9ce9d5c00fac3a86746e28afe384f4a2dace262f898c972f456",
+        "gitBlob": "669a8e6e817df3ae1eb023b47f2654409106d668"
+      }
+    },
+    {
+      "name": "source/patches/signing_profile_preflight.py.patch",
+      "pin": {
+        "bytes": 2530,
+        "sha256": "1a6d58edda2e12f7d4940195dbd617f71533e7911c06395c9b5347867905f6d5",
+        "gitBlob": "d6a691005d20310ba269e0f0cceca0a78d9b217e"
+      }
+    },
+    {
+      "name": "source/before/prepare_signed_products.py",
+      "pin": {
+        "bytes": 24976,
+        "sha256": "ddcf728aa00980c1c1c5231e2b6e74e352665af1014275aa2e2ac6afc9fd1b0c",
+        "gitBlob": "d6aa0fe0ae76c1a58487786b19000ed5bba0a874"
+      }
+    },
+    {
+      "name": "source/after/prepare_signed_products.py",
+      "pin": {
+        "bytes": 25260,
+        "sha256": "7fd04aa8b7bf4c31dab8f55279e8e2d23b0e6cfb2f2de332e607f5b7a6cfedc7",
+        "gitBlob": "53c6ad8cf756b994cc989045bbbc4af8f7b3efc6"
+      }
+    },
+    {
+      "name": "source/patches/prepare_signed_products.py.patch",
+      "pin": {
+        "bytes": 4087,
+        "sha256": "b3bc377e69f9db48c6a7c8cb4df49c65b2bde84a773a5ab04ae9ea5c11980339",
+        "gitBlob": "5c7bef5af5e6daedb2451d48f53c66552eddf604"
+      }
+    },
+    {
+      "name": "source/PRODUCTION.patch",
+      "pin": {
+        "bytes": 8745,
+        "sha256": "22b34a06732a274d7d5cc9ff69ffcf28cf66b66e475552b0979ed6c86a3f0bae",
+        "gitBlob": "b59711afd8e8587227be97e78723e720e0cb196d"
+      }
+    },
+    {
+      "name": "proof/PRESERVED-SPANS.json",
+      "pin": {
+        "bytes": 5747,
+        "sha256": "991dcad60629324fe0084714444aacfa9e8f521a750a928fa4687267e2525012",
+        "gitBlob": "9c0de4a7fffe33fd00ba7cac4521d6a257b79a51"
+      }
+    },
+    {
+      "name": "proof/SOURCE-LEAF-JOINS.json",
+      "pin": {
+        "bytes": 2156,
+        "sha256": "0cc3ef03ed69527b57e1b3b0ae32d3700f699127e5ed20b553873b0b26d9b83e",
+        "gitBlob": "3522ab21e53ca59004e7e59d01d4ede4f8febde6"
+      }
+    },
+    {
+      "name": "trees/before/ROOT.json",
+      "pin": {
+        "bytes": 15252,
+        "sha256": "6e0b700e5a2b5ca9651b893a798cf05b181a62f33977734643506fec2336e09d",
+        "gitBlob": "3eb19ec2a2a54ded94ffa8d4f7873f6883f5be62"
+      }
+    },
+    {
+      "name": "trees/before/Scripts.json",
+      "pin": {
+        "bytes": 6173,
+        "sha256": "dcaef2902ff70d95783609c4a1304b5ef065675eb93d62093a6a925a214bc991",
+        "gitBlob": "0f4d47e171b98ab890cdd930d5cb23642fc04c3c"
+      }
+    },
+    {
+      "name": "trees/before/Scripts_ProductSplit.json",
+      "pin": {
+        "bytes": 19883,
+        "sha256": "934901ff812327c6d73c6bf2258af8e0f42baf52f37993b4408f2e7d0eaff772",
+        "gitBlob": "93a7a389cdb7582766281790a0a13799d74ff884"
+      }
+    },
+    {
+      "name": "context/audit_release_resources.py",
+      "pin": {
+        "bytes": 19808,
+        "sha256": "7e01e54ce19a58d31767b59641db095c48881b10acf5657766593927f7f3d596",
+        "gitBlob": "26f2db70cc5f9040e92967308bee3f8e85634357"
+      }
+    },
+    {
+      "name": "context/extension_inventory.py",
+      "pin": {
+        "bytes": 4263,
+        "sha256": "969011d17099fada7c7010528579ec8b3a256b8c7bb25fcfd609789e800068a8",
+        "gitBlob": "c9d999f03373778da87bf19f28df5ca5428f2426"
+      }
+    },
+    {
+      "name": "context/miniapps_extensions.py",
+      "pin": {
+        "bytes": 8789,
+        "sha256": "c1221938e89b5a4d3ae944c2678046dcf022d24c5693c11ab5d39f2660004a9b",
+        "gitBlob": "63c48092ca2792b7a68180466115c59c52e83371"
+      }
+    },
+    {
+      "name": "context/call-mini-only-release.py",
+      "pin": {
+        "bytes": 20550,
+        "sha256": "42f324ef6046ff888e7089f8f5d47347b5dab8b3c2d97ed7620f1f8547b135f2",
+        "gitBlob": "96b48d8e91e52927023c7586662a6cd2e9d0e232"
+      }
+    },
+    {
+      "name": "context/SOURCE03-CUSTODY.json",
+      "pin": {
+        "bytes": 2694,
+        "sha256": "9e41ffd1ed2e948de6950d159850d14e67da67cb9ca3bef699c61a078bf5ce9e",
+        "gitBlob": "bffe87c63179a134e4ace969e324e6202df6b0f7"
+      }
+    },
+    {
+      "name": "providers/PARENT-COMMIT/REQUEST.json",
+      "pin": {
+        "bytes": 121,
+        "sha256": "cc10ac98148f37cd2820373945f8ed7ed90a756730f073902b9e7bc16c8a6cc9",
+        "gitBlob": "ada6609d481db3096d83d194e52c54ab21bfebdb"
+      }
+    },
+    {
+      "name": "providers/PARENT-COMMIT/PROVIDER.json",
+      "pin": {
+        "bytes": 3975,
+        "sha256": "ba7948f658ed8e98922e2d256f498017f62ce3f9442fec8eff2827422443d7b7",
+        "gitBlob": "e44c7728c11abdcd18229a81291acdf340bd5bf2"
+      }
+    },
+    {
+      "name": "providers/PARENT-COMMIT/TIMES.json",
+      "pin": {
+        "bytes": 96,
+        "sha256": "4d3c4559eadf835dd0e5de78571cac262e6ac5a385dc4554a0c1f268baf0d0f9",
+        "gitBlob": "9a46f4554ed13e0d518d7cf031d9519bbc0a98cc"
+      }
+    },
+    {
+      "name": "providers/PARENT-ROOT/REQUEST.json",
+      "pin": {
+        "bytes": 119,
+        "sha256": "28098ed1f3e5316484d2065727c92debe58a13e7315cd8b1e8adc4f2828fc6ef",
+        "gitBlob": "c6a08e4e49c8424003797c9625bfc340f4d3ea2d"
+      }
+    },
+    {
+      "name": "providers/PARENT-ROOT/PROVIDER.json",
+      "pin": {
+        "bytes": 27939,
+        "sha256": "e82f15e6f84635e83419afdbeaf44e6da0610e1287382929ed0788de5c65e090",
+        "gitBlob": "54638b720cce1b6acff2212161218ad9d316b8a1"
+      }
+    },
+    {
+      "name": "providers/PARENT-ROOT/TIMES.json",
+      "pin": {
+        "bytes": 96,
+        "sha256": "b2e6a8ebb8107e2822986a57d0d379d3c00a3ed15cd854a7a1f98753ddd9e7da",
+        "gitBlob": "12e1fe934e8b8abb0fd59969cf95a836781bf999"
+      }
+    },
+    {
+      "name": "providers/PARENT-SCRIPTS/REQUEST.json",
+      "pin": {
+        "bytes": 119,
+        "sha256": "53e8346d26bf603c3a90983b3f068d89a60222f4ee1ad851d3ceb832266a104b",
+        "gitBlob": "3065079f75fb617b6f20225bf8ac8bab1d6808d1"
+      }
+    },
+    {
+      "name": "providers/PARENT-SCRIPTS/PROVIDER.json",
+      "pin": {
+        "bytes": 11963,
+        "sha256": "a62d1a1712dc7ab66618be6b091744de483566a9213b80ed972f51d09b62166e",
+        "gitBlob": "5a2958687067d845553c510836f0b6516ee7cc92"
+      }
+    },
+    {
+      "name": "providers/PARENT-SCRIPTS/TIMES.json",
+      "pin": {
+        "bytes": 96,
+        "sha256": "f4e99387d0a12af8fd264506cbb2c0eb94234ae3ab339b0e19432d0b10fc3bb5",
+        "gitBlob": "5ff014e68ab9d023d2bebbd372c3b4a2252ef58c"
+      }
+    },
+    {
+      "name": "providers/PARENT-PRODUCTSPLIT/REQUEST.json",
+      "pin": {
+        "bytes": 119,
+        "sha256": "1af06f8b52d1838a5d17207434e7920ca1e6e80dc8d051688744b65732f6d030",
+        "gitBlob": "0e5f24e91396b555ae30eadcc9ee78943c7a2d36"
+      }
+    },
+    {
+      "name": "providers/PARENT-PRODUCTSPLIT/PROVIDER.json",
+      "pin": {
+        "bytes": 36033,
+        "sha256": "44584d1936d6653421329dd48827699d15bcf1972dbfe7676bf0a328027f9997",
+        "gitBlob": "12eee8199824a396c6cf24fa9d4c9506dc5615cb"
+      }
+    },
+    {
+      "name": "providers/PARENT-PRODUCTSPLIT/TIMES.json",
+      "pin": {
+        "bytes": 96,
+        "sha256": "a156da763525fed5b2c608465f203387f34155141e09ecb367fa08f2575933ed",
+        "gitBlob": "72f43d5ec5695a27276f5812eb4035a6917ca723"
+      }
+    },
+    {
+      "name": "primary/Apple-cmsutil.c",
+      "pin": {
+        "bytes": 55263,
+        "sha256": "e94b60a8b6778c2ad7de06230aed86b845fc52828ab74beab3da5d13ab42da58",
+        "gitBlob": "c74677dc4f55d2a725a4a8a559fcf3c513e6628b"
+      }
+    },
+    {
+      "name": "primary/REQUEST.json",
+      "pin": {
+        "bytes": 124,
+        "sha256": "3521d5458db23cff5b1c67a117bc230b08658ecedf3bceacbb6ebfbd07de0ed2",
+        "gitBlob": "3a76d0121fe25702a290d5ce9819036a2d1127ff"
+      }
+    },
+    {
+      "name": "primary/PROVIDER.json",
+      "pin": {
+        "bytes": 115663,
+        "sha256": "48e6ae44aeb0c0a01bfc743b209c4e06f11712715fd92e81c104586c4b853b56",
+        "gitBlob": "5277883b30cfbe1a91e389ddca247a57c2a8013c"
+      }
+    },
+    {
+      "name": "primary/TIMES.json",
+      "pin": {
+        "bytes": 96,
+        "sha256": "1fe34d5e8702fe22f3b8cd43a2c24921a74ddd3f35cf5072cd0ab2600dbd10c7",
+        "gitBlob": "6720049fa936843a5bb0fdb0328ca643adc51165"
+      }
+    },
+    {
+      "name": "history/LOCAL-PROOF-HISTORY.json",
+      "pin": {
+        "bytes": 1330,
+        "sha256": "1aa78fe298ebddb072de7766a925853719302ac71e6ba3199fae6675faafd5f0",
+        "gitBlob": "e1f0ca4f15909dee6f347c52061312fe3f58ded4"
+      }
+    }
+  ],
+  "publication": {
+    "provider": {
+      "content": [
+        {
+          "type": "text",
+          "text": "Action completed."
+        }
+      ],
+      "structuredContent": {
+        "sha": "0291a9963f8bcde2499c587547b788839831eb1e"
+      },
+      "isError": false
+    },
+    "release": {
+      "schema": "M_CMS_FIXTURE_SUCCESSOR_EVIDENCE_RELEASE_V2",
+      "repository": "davidpovarsky/hanlin-ai",
+      "status": "ACTUAL_CREATE_RETURNED_EXACT_PIN",
+      "pin": {
+        "bytes": 883479,
+        "sha256": "71502d7ed4937d6546e967c54770bb081eca319b02b69b87cf466db3f526074e",
+        "gitBlob": "0291a9963f8bcde2499c587547b788839831eb1e"
+      },
+      "entryCount": 56,
+      "aggregateBytes": 802724,
+      "enteredAt": "2026-12-13T11:06:45.593Z",
+      "returnedAt": "2026-12-13T11:06:47.089Z",
+      "releasedAt": "2026-12-13T11:07:12.959Z",
+      "sourcePublicationCalls": 0,
+      "tests": 0,
+      "compiler": 0,
+      "native": 0
+    },
+    "laterACK": {
+      "schema": "M_CMS_FIXTURE_SUCCESSOR_LATER_ACK_V2",
+      "blob": "0291a9963f8bcde2499c587547b788839831eb1e",
+      "releasedAt": "2026-12-13T11:07:12.959Z",
+      "acknowledgedAt": "2026-12-13T11:07:41.393Z",
+      "actualCreateSHAQualified": true,
+      "sourcePublicationCalls": 0,
+      "tests": 0,
+      "native": 0
+    }
+  },
+  "reviewContinuity": "H's original full input read and unchanged production review remain valid. Only the final new fixture is eligible for source verdict; all selected methods remain NOT_RUN.",
+  "hostActions": 0
+}

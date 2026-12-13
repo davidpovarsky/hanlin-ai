@@ -1,0 +1,40 @@
+{
+  "schema": "M_CMS_CRYPTO51_CONTROL_PEER_AUTHOR_RECEPTION_V1",
+  "status": "FULL_AUTHOR_RECEPTION_CLOSED_NO_CORRECTION",
+  "author": "/root/miniapps_release",
+  "receivedAtUTC": "2026-12-13T11:41:18.268Z",
+  "candidate": {
+    "bytes": 98121,
+    "sha256": "7ec2c883abdcb2fbb2e368c0f0987cd8dce103379cff968c3acb368768ca3230",
+    "gitBlob": "1204937641c5cacdcc2dd3a69eeefedcc3ab2b3f"
+  },
+  "peer": {
+    "bytes": 41140,
+    "sha256": "b4509187a429b367e00ae3e004e81e1a4f3812fabf65af062ceff14cac1804fd",
+    "gitBlob": "f1a20263d8a42b3f76c90300947e2eb808c5d6c4"
+  },
+  "entries": 10,
+  "aggregateBytes": 35846,
+  "allPinsExact": true,
+  "fullHandoffFindingsMechanicalRead": true,
+  "reviewedReaderAndDeltaExact": true,
+  "restoredProvider": {
+    "bytes": 219719,
+    "sha256": "af5397c21191bdb2fab4fbe72b48304af69b4968e023620521a66277c7bc7cee",
+    "gitBlob": "9f879016b0d38affe8c04b0198bef4881641f660"
+  },
+  "verdict": "EXECUTION_SOURCE_CLEAR_NOT_ENTERED",
+  "limits": [
+    "The parent 5dfa archive is author-recovered context, not a repeated H archive read. H authenticates every complete selected body delivered in 120493.",
+    "This is identity/report and origin admission, not an exhaustive fresh hash inventory of all installed package/native-library files, or a concurrent mutation lock.",
+    "Presence of interfaces does not exercise cryptographic work or prove every API behavior; the subsequent selected tests remain separate.",
+    "These are source guards. Root must supply current finite allocation/admission. This is not a global idle claim or borrowed Mac capacity; -I/-S are not used or claimed.",
+    "This Python audit hook is not a native-code sandbox. Sentinel's uploaded transport file is outside the reader's intentionalFileWrites counter; cleanup=false retains that tool-owned transport for Root accounting.",
+    "The record has PID/group but no process birth-time field, so Root's later actual terminal and independent exact-own-process closure remain a separate observation. No shared process group may be returned or signaled based on this review."
+  ],
+  "actualPrivateAvailability": "UNOBSERVED_CURRENT",
+  "hostCalls": 0,
+  "tests": 0,
+  "native": 0,
+  "sourceChange": 0
+}

@@ -1,0 +1,47 @@
+{
+  "schema": "M_CMS_RUNNER_STAGER_CONTROL_PEER_AUTHOR_RECEPTION_V1",
+  "status": "CLOSED_SOURCE_CLEAR_RUNTIME_BLOCKED",
+  "author": "/root/miniapps_release",
+  "receivedAtUTC": "2026-12-13T11:46:51.993Z",
+  "candidate": {
+    "bytes": 433779,
+    "sha256": "7d4f22d398436ced65bb20221ee8ef252743be43f0c2e1e1ee3f40c26cb4ee78",
+    "gitBlob": "3a0b4f22bbd2c84fc809bfcb81f115f79e297eb4"
+  },
+  "peer": {
+    "bytes": 70431,
+    "sha256": "3d2be10a40e8a5c3588e2c7359db8555239f65b00d4de01fe24a53eae39eb95d",
+    "gitBlob": "53136a67f3f42bef0fb1faf84fd89ca089f65e00"
+  },
+  "all12PinsExact": true,
+  "aggregateBytes": 62869,
+  "fullReportsRead": true,
+  "reviewedRunnerStagerPlanExact": true,
+  "fullOriginalProviderRestored": {
+    "bytes": 933807,
+    "sha256": "71c90670f1f90567ffe82b94b8af2f2ea08d6d1b400e1eda9fcf838305071426",
+    "gitBlob": "6eb84fe97e5762cf5c08febfadf43d21edc57f6f"
+  },
+  "correctionRequested": false,
+  "sourceAndFixtureUnchanged": true,
+  "currentRuntime": {
+    "historicalPath": "/tmp/hanlin-miniapps-signing-crypto51-8c41bf36-01",
+    "actualAdmission": "FileNotFoundError",
+    "actualRootStat": "Root reports all three exact historical root/site/report paths absent11:45",
+    "execution": "No runner/stager entered; reviewed controls retained for a separate explicit runtime binding successor."
+  },
+  "methods": 3,
+  "failureSubtests": 5,
+  "prepareCalls": "7, fixture source contract only",
+  "runtimeCallsByM": 0,
+  "tests": 0,
+  "native": 0,
+  "limits": [
+    "Execution not entered by H; this is a source/control verdict. Current tool capabilities, policy, capacity, finite Root allocation and actual runtime prerequisite PASS/closure remain required.",
+    "Native uploader timing/temporary disk and service identity are not measured. The180-second age guard gates R01 only; it is not a hard deadline for prior upload calls.",
+    "Existing trusted Sentinel Python runtime is used without -I/-S. Python audit hooks are not native-code isolation. Genuine cryptography is intentionally executed only in the later selected fixture operation.",
+    "Only passed selected results may establish this unit boundary. No CMS signature, native keychain, Apple API, signing, archive/export, current app or Main acceptance follows.",
+    "Own controller terminal/physical closure is separate. Shared groups and foreign allocations cannot be returned based on PID/group metadata here.",
+    "No current installed-tree exhaustive integrity claim; dependency checks are the exact bounded identity/report/version/origin/interfaces admission already reviewed."
+  ]
+}

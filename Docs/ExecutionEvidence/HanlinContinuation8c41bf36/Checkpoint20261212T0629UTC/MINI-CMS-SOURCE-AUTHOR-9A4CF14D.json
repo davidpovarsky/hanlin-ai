@@ -1,0 +1,112 @@
+{
+  "schema": "M_CMS_FINAL_SOURCE_PEER_AUTHOR_RECEPTION_V1",
+  "status": "FULL_SOLE_PEER_CONSUMED_SOURCE_CLEAR_NO_CORRECTION",
+  "receivedAtUTC": "2026-12-13T11:21:26.869Z",
+  "candidate": {
+    "bytes": 883479,
+    "sha256": "71502d7ed4937d6546e967c54770bb081eca319b02b69b87cf466db3f526074e",
+    "gitBlob": "0291a9963f8bcde2499c587547b788839831eb1e"
+  },
+  "historicalCandidate": {
+    "bytes": 863550,
+    "sha256": "0eebf8e08276f659cf06fd4af27c861694762472df687fee6bb92a2ccdf7e7ec",
+    "gitBlob": "0f64014f46067e8774c3f66f3e1e1704b1382948"
+  },
+  "losslessSuccessorCourier": {
+    "bytes": 91924,
+    "sha256": "dce2cd57cbcea588e09b72738742883830a80fce4d5ee1d9e7f8c6e420964a2a",
+    "gitBlob": "7f6a7a4eaedb52e68c65c30d48527422ce0b31f1"
+  },
+  "peer": {
+    "bytes": 130281,
+    "sha256": "ae49d3a371fe146357a0f3cdadee6e39c79c8d562d97cc76775fda4597b82e4b",
+    "gitBlob": "4dd8bee1c11deec96f0a440f63e8e8fe5e55f76e"
+  },
+  "read": {
+    "request": {
+      "url": "https://api.github.com/repos/davidpovarsky/hanlin-ai/git/blobs/4dd8bee1c11deec96f0a440f63e8e8fe5e55f76e"
+    },
+    "enteredAtUTC": "2026-12-13T11:20:08.255Z",
+    "returnedAtUTC": "2026-12-13T11:20:08.770Z",
+    "fullProviderPin": {
+      "bytes": 290553,
+      "sha256": "9e2be1e5ed25fbdd15f47bb172f7cb4539f554327ebff729ba0a9b6f7f0b8aa4",
+      "gitBlob": "4e8c250f1cf715ba961fe178e0ef797f7e6a1f68"
+    },
+    "newReads": 1
+  },
+  "qualification": {
+    "fullPeerRecords": 16,
+    "aggregateBytes": 114739,
+    "allPeerPinsExact": true,
+    "fullReportsConsumed": [
+      "HANDOFF",
+      "FINDINGS",
+      "MECHANICAL",
+      "PARENT-SOURCE",
+      "FIXTURE-CONTRACT",
+      "PRIMARY-CONTRACT",
+      "INPUT-AUTHENTICATION",
+      "SUCCESSOR-RECONSTRUCTION",
+      "OPERATIVE-CMS-SITES",
+      "CHRONOLOGY-AND-LOCAL-HISTORY",
+      "REPORT-RELEASE",
+      "REPORT-LATER-ACK"
+    ],
+    "all56FinalCandidatePinsExact": true,
+    "reviewedPatchExact": {
+      "bytes": 29625,
+      "sha256": "507b3f7bcab8e8b4b0dd52c009667cacc2e44a251175587384753b41d21690a4",
+      "gitBlob": "d0272bc38abe7979e1858406048624bfe06a9135"
+    },
+    "reviewedPlanExact": {
+      "bytes": 9656,
+      "sha256": "604464a9984a8693389c73c0ab2e6af4bd910bb5c6f25062ab320234017d75de",
+      "gitBlob": "ca42acfa879ec1d4109987094eec604a424707c0"
+    },
+    "restoredActualInputProviders": [
+      {
+        "name": "peer/ORIGINAL-READ-PROVIDER-COURIER.json",
+        "pin": {
+          "bytes": 1934493,
+          "sha256": "b011ed6123367608b038bc21e6746507d7795d8dc5d66cb1fba035c4addc092e",
+          "gitBlob": "43fc6cadc75cbffe5dc8950fb1ab1572ad1722ee"
+        },
+        "exactDeclaredTwoLeaves": true
+      },
+      {
+        "name": "peer/SUCCESSOR-READ-PROVIDER-COURIER.json",
+        "pin": {
+          "bytes": 203839,
+          "sha256": "7ca94f031d5964d5ec4a2a5e5becccb3cf73a419238701e3e665e55fe7040710",
+          "gitBlob": "76eef6052a211babfb6a23c847c73b2773ba9067"
+        },
+        "exactDeclaredTwoLeaves": true
+      }
+    ]
+  },
+  "decision": {
+    "verdict": "SOURCE_CLEAR",
+    "correctionRequested": false,
+    "productionUnchanged": true,
+    "fixture": "Final genuine-cryptography fixture only. The synthetic-module predecessor remains historical, unexecuted and unaccepted.",
+    "selectedTests": {
+      "methods": 3,
+      "failureSubtests": 5,
+      "prepareCalls": 7,
+      "status": "AUTHORED_NOT_RUN"
+    },
+    "dependency": "Actual genuine cryptography availability and required APIs on the original interpreter are a separate execution prerequisite.",
+    "native": "No native CMS/keychain/identity/profile/signature/API or actual shipping acceptance.",
+    "integration": "Original external caller and Source03 package remain unchanged and reject new utility pins; separate source publication and reviewed integration successor required."
+  },
+  "counts": {
+    "newSourceGETs": 0,
+    "secondSemanticReviews": 0,
+    "sourcePublicationCalls": 0,
+    "tests": 0,
+    "compiler": 0,
+    "native": 0
+  },
+  "remaining": "Root’s mechanical/current-owner source decision and separate availability/selected-run admission. No action is inferred from this receipt."
+}
