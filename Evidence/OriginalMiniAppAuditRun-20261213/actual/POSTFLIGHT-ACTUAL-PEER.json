@@ -1,0 +1,2155 @@
+{
+  "schema": 1,
+  "kind": "sole-independent-actual-original-Audit-six-command-fixture-and-return-peer",
+  "repository": "davidpovarsky/hanlin-ai",
+  "reviewer": "/root/shortcuts_source",
+  "verdict": "CLEAR_ACTUAL_ORIGINAL_FOUR_PRODUCERS_17_NODE_3_PYTHON_EXACT_CUSTODY_AND_OWNED_RETURN",
+  "correctionRequired": false,
+  "reviewMethod": "Artifact-only full-body Git/SHA256/UTF-8 byte verification, whole record joins, exact command/checkpoint reconstruction, complete original product-log parsing, generated-output data joins, and independent Root return/provider reconciliation. No host call, process/producer/test replay, source edit or ref mutation by this reviewer.",
+  "authorshipDisclosure": "Source previously authored selected source fixes and the earlier acquisition observers, and independently reviewed Share's Audit activation and postflight controls. Share authored the current Audit execution and postflight controls; Root executed, published and supplied the independent return. This peer reviews the closed actual evidence and does not claim a separate physical observation by Source.",
+  "source": {
+    "commit": "be0944851401f384e55a40c723e222f8d82dd298",
+    "tree": "8a053bd9007e3c18772fcf39a42633f0e0d8b1e1",
+    "branchPublication": "Frozen own PR71 be094 composition; no Main/SQC adoption is inferred",
+    "indexCount": 23272,
+    "selectedFiles": 3103,
+    "selectedUniqueBlobs": 3035,
+    "selectedTrackedSwift": 2971,
+    "sourceBeforeLogicalBytes": 42234097,
+    "sourceAfterLogicalBytes": 42272258,
+    "logicalDeltaBytes": 38161,
+    "immutableFiles": 3099,
+    "authorizedOutputPaths": 4,
+    "nonrootNamespaceEntries": 3824,
+    "namespaceDirectories": 721
+  },
+  "actualEvidence": [
+    {
+      "role": "postflight receipt",
+      "git": "a02ea5ceff3b02a1f192fd3888f24904daecdf90",
+      "bytes": 3071895,
+      "sha256": "dd3f471e1cc25f22803ba490f3eb780e17d57be95be2c177e3a200120e391ac2",
+      "fullBodyRead": true
+    },
+    {
+      "role": "postflight terminal provider",
+      "git": "2b2855190069fb2b113891eacc56dc9b329c0a25",
+      "bytes": 14228,
+      "sha256": "5b5cb0ff798befd01f5d676c7d9962036e77d13439a584a6f604c235cc8c562f",
+      "fullBodyRead": true
+    },
+    {
+      "role": "Root independent return and publication",
+      "git": "92b44ae64d15f8b0a2b3cfe5d7a101cda354b458",
+      "bytes": 7259,
+      "sha256": "0ac32338370a096d5e302b2ef0bc492f30e44239855464700f86433f3ca9f09e",
+      "fullBodyRead": true
+    },
+    {
+      "role": "fresh named entry",
+      "git": "4f9eb63d5b0d9537b349ea867285a73c7f168e2d",
+      "bytes": 4619,
+      "sha256": "26f80006ae57e2b712f9adf020246575ef8f831c67a988dc191ff0991fc3e668",
+      "fullBodyRead": true
+    },
+    {
+      "role": "original Audit raw",
+      "git": "73c615e65ab77dae17224a5df69cd2dca31a5673",
+      "bytes": 4611384,
+      "sha256": "fe8628d2ae28f8a52d72dd482f500a4a14ecc384abdd0692e928205b541474dc",
+      "fullReadback": true,
+      "fullBodyRead": true
+    },
+    {
+      "role": "original Audit provider",
+      "git": "fb050dd72c4cbb9ee2125f8ecdeeed15148f3d7c",
+      "bytes": 26159,
+      "sha256": "b4f7ca20f0f5a6fd9e875e3161020eefb1c0f2cb30af2666b063bab16f86a1da",
+      "fullReadback": true,
+      "fullBodyRead": true
+    },
+    {
+      "role": "original raw/log/output publication provider",
+      "git": "7a80371625bc0fd0e541661ac4dbbb1ce9a5083d",
+      "bytes": 12928,
+      "sha256": "cf1f06d7bd24ca96aa25e0492cd997c979478ad26da8f828cded308aa0742c3f",
+      "fullReadback": true,
+      "fullBodyRead": true
+    },
+    {
+      "role": "original request attribution",
+      "git": "a0c98812974c2a3564e98caee3c9503e183e2050",
+      "bytes": 4448,
+      "sha256": "f40d4692160756adc3e10b9ce463a982ed968cd25e58534a4e692e3053d01821",
+      "fullReadback": true,
+      "fullBodyRead": true
+    },
+    {
+      "role": "Node whole log",
+      "git": "60940443974b6f831107d1f8697a6cd1be135874",
+      "bytes": 6934,
+      "sha256": "b683173110cb374a53a0b942b0614e9a7451ce6d550652a0a0c4b7b1f225c93b",
+      "fullReadback": true,
+      "fullBodyRead": true
+    },
+    {
+      "role": "Python whole log",
+      "git": "f9f8ffa80eff9b046dfa26429db70136c682b3de",
+      "bytes": 697,
+      "sha256": "611e13c0a329a680693a69fe06410df1dda66b0d59ab70eabf4ccb45576194f4",
+      "fullReadback": true,
+      "fullBodyRead": true
+    }
+  ],
+  "frozenSourceAuthorities": {
+    "auditController": {
+      "git": "7287087a2e2af30e4fee78cf109f3468ab646b58",
+      "bytes": 84991,
+      "sha256": "9d1bfeb4f8e150fbc09e7c35575db1d85ceaf13873738ffed81d974cc71f2e86"
+    },
+    "auditInputs": {
+      "git": "363dc912bb98e35d4dc2a4ae3bf308fdb593f298",
+      "bytes": 14908,
+      "sha256": "7362186cf75dd545fc643d6c171465d56b8ac9b064d4b207e295b92c121063fe"
+    },
+    "auditSource": "9628a2687bb831e87982fad0636df03c7c6c6a61",
+    "auditSourcePeer": "51a10d30c9530c80b51232462afe0456ebece6ad",
+    "inertPostflight": "a0c0ad33750584403c77615734c04d8dae069231",
+    "inertPostflightPeer": "d6f0c347254cfb8968ad62aba4f4f2ce81d931c8",
+    "boundPostflight": {
+      "git": "e6c907ddaf4b640daef265f2f2c5016702c33800",
+      "bytes": 68830,
+      "sha256": "f3fc4b9a2823a55d4c70d9cdc668d9b4dd4e2a4280bc4d59e17d3a30fcf10e96"
+    },
+    "boundInputs": {
+      "git": "268ac117b731a46861ba33b9eec96409440ec1d4",
+      "bytes": 12630,
+      "sha256": "c9586bdde57bccaabe365e5c02b12eccdc0f3dc3ec263f48313739562e75837e"
+    },
+    "boundSource": "21dbad4e73206e3849e7152e50fd91b9090dd870",
+    "boundAuthor": "95602924a323a92917ee5eda1d1d2845a77b34ae",
+    "boundPeer": "d1423a421a05815ca0a3c3190d62b0e8a71f1de5"
+  },
+  "phaseResults": {
+    "original": {
+      "job": "job_37b0b1930347",
+      "started": "2026-12-13T15:03:41.567528+00:00",
+      "finished": "2026-12-13T15:06:03.756818+00:00",
+      "providerExit": 0,
+      "providerSeconds": 142.19,
+      "internalElapsed": 141.64985299699765,
+      "originalRawStatus": "ORIGINAL_FOUR_PRODUCERS_AND_TWO_FIXTURE_COMMANDS_COMPLETE_CUSTODY_LOG_REVIEW_PENDING",
+      "originalRawTestOutcome": "COMPLETE_ORIGINAL_RAW_LOGS_REQUIRE_INDEPENDENT_17_NODE_3_PYTHON_REVIEW",
+      "originalRawRemainsUnchanged": true
+    },
+    "independentObserver": {
+      "started": "2026-12-13T15:30:54.122848+00:00",
+      "finished": "2026-12-13T15:31:18.811796+00:00",
+      "providerExit": 0,
+      "providerElapsed": 25.64,
+      "internalElapsed": 24.908989834999375,
+      "status": "QUALIFIED_EXACT_CUSTODY_OWNED_RETURN_ORIGINAL_SIX_COMMANDS_AND_ACTUAL17_PLUS3_FIXTURE_LOGS",
+      "uid": 999,
+      "observer": {
+        "pgid": 829744,
+        "pid": 829744,
+        "pythonOptimize": 0,
+        "pythonVersion": "3.12.3 (main, Nov 25 2026, 18:13:16) [GCC 13.3.0]",
+        "sid": 829744,
+        "startTicks": 6519941
+      },
+      "providerCommandPath": "/var/lib/sentinelx/uploads/.sentinelx_uploads/script_job_e6faa35a8ba74c21bf67302a423240be/shortcuts-audit-independent-postflight-e6c907-3be487f3.py",
+      "physicalReceipt": {
+        "dev": 2049,
+        "inode": 5302839,
+        "uid": 999,
+        "gid": 1003,
+        "mode": "0o600",
+        "mtime_ns": "1797175879252081253",
+        "ctime_ns": "1797175879252081253",
+        "allocatedBytes": 3076096,
+        "bytes": 3071895,
+        "git": "a02ea5ceff3b02a1f192fd3888f24904daecdf90",
+        "sha256": "dd3f471e1cc25f22803ba490f3eb780e17d57be95be2c177e3a200120e391ac2"
+      }
+    },
+    "originalCommandCompletion": [
+      {
+        "label": "inventory-write",
+        "role": "original-producer",
+        "argv": [
+          "/usr/local/bin/node",
+          "/mnt/development/projects/worktrees/hanlin-audit-real-git-uid999-3be487f3-01/source/Scripts/Audit/audit-miniapp-sdk.mjs",
+          "--typescript-module",
+          "/mnt/development/projects/worktrees/hanlin-share-reachability-pr68-uid999-3be487f3-01/toolchain-typescript6-20261213-01/node_modules/typescript/lib/typescript.js",
+          "--write"
+        ],
+        "cwd": "/mnt/development/projects/worktrees/hanlin-audit-real-git-uid999-3be487f3-01/source",
+        "returncode": 0,
+        "status": "RETURNED_ZERO_COMPLETE_LOGS_OWNED_FAMILY_ABSENT",
+        "elapsedSeconds": 1.6408501930054626,
+        "originalOuterSecondsLimit": 60,
+        "networkAllowed": false
+      },
+      {
+        "label": "inventory-check",
+        "role": "original-producer",
+        "argv": [
+          "/usr/local/bin/node",
+          "/mnt/development/projects/worktrees/hanlin-audit-real-git-uid999-3be487f3-01/source/Scripts/Audit/audit-miniapp-sdk.mjs",
+          "--typescript-module",
+          "/mnt/development/projects/worktrees/hanlin-share-reachability-pr68-uid999-3be487f3-01/toolchain-typescript6-20261213-01/node_modules/typescript/lib/typescript.js",
+          "--check"
+        ],
+        "cwd": "/mnt/development/projects/worktrees/hanlin-audit-real-git-uid999-3be487f3-01/source",
+        "returncode": 0,
+        "status": "RETURNED_ZERO_COMPLETE_LOGS_OWNED_FAMILY_ABSENT",
+        "elapsedSeconds": 1.65955073099758,
+        "originalOuterSecondsLimit": 60,
+        "networkAllowed": false
+      },
+      {
+        "label": "reachability-generate",
+        "role": "original-producer",
+        "argv": [
+          "/usr/bin/python3",
+          "-B",
+          "/mnt/development/projects/worktrees/hanlin-audit-real-git-uid999-3be487f3-01/source/Scripts/Audit/audit_miniapp_reachability.py"
+        ],
+        "cwd": "/mnt/development/projects/worktrees/hanlin-audit-real-git-uid999-3be487f3-01/source",
+        "returncode": 0,
+        "status": "RETURNED_ZERO_COMPLETE_LOGS_OWNED_FAMILY_ABSENT",
+        "elapsedSeconds": 13.883646657995996,
+        "originalOuterSecondsLimit": 60,
+        "networkAllowed": false
+      },
+      {
+        "label": "reachability-check",
+        "role": "original-producer",
+        "argv": [
+          "/usr/bin/python3",
+          "-B",
+          "/mnt/development/projects/worktrees/hanlin-audit-real-git-uid999-3be487f3-01/source/Scripts/Audit/audit_miniapp_reachability.py",
+          "--check"
+        ],
+        "cwd": "/mnt/development/projects/worktrees/hanlin-audit-real-git-uid999-3be487f3-01/source",
+        "returncode": 0,
+        "status": "RETURNED_ZERO_COMPLETE_LOGS_OWNED_FAMILY_ABSENT",
+        "elapsedSeconds": 12.863997264998034,
+        "originalOuterSecondsLimit": 60,
+        "networkAllowed": false
+      },
+      {
+        "label": "node-fixtures",
+        "role": "original-fixture",
+        "argv": [
+          "/usr/local/bin/node",
+          "--test",
+          "Scripts/Audit/Tests/expo-operation-contract.test.mjs",
+          "Scripts/Audit/Tests/manifest-contracts.test.mjs",
+          "Scripts/Audit/Tests/runtime-version-contract.test.mjs"
+        ],
+        "cwd": "/mnt/development/projects/worktrees/hanlin-audit-real-git-uid999-3be487f3-01/source",
+        "returncode": 0,
+        "status": "RETURNED_ZERO_COMPLETE_LOGS_OWNED_FAMILY_ABSENT",
+        "elapsedSeconds": 1.371298302001378,
+        "originalOuterSecondsLimit": 120,
+        "networkAllowed": false
+      },
+      {
+        "label": "python-fixtures",
+        "role": "original-fixture",
+        "argv": [
+          "/usr/bin/python3",
+          "-B",
+          "Scripts/Audit/Tests/test_native_presentation_reachability.py",
+          "-v"
+        ],
+        "cwd": "/mnt/development/projects/worktrees/hanlin-audit-real-git-uid999-3be487f3-01/source",
+        "returncode": 0,
+        "status": "RETURNED_ZERO_COMPLETE_LOGS_OWNED_FAMILY_ABSENT",
+        "elapsedSeconds": 13.689850601003855,
+        "originalOuterSecondsLimit": 120,
+        "networkAllowed": false
+      }
+    ],
+    "all18PhaseCommands": true,
+    "qualificationCommandCount": 12,
+    "originalProducerCount": 4,
+    "originalFixtureCommandCount": 2,
+    "originalsDoNotEqual18NewTests": true
+  },
+  "exactWholeJoins": {
+    "sourceAfterFull3103": true,
+    "sourceNamespaceBefore": true,
+    "sourceNamespaceAfter": true,
+    "allNamespaceUnchanged": true,
+    "gitMetadataBeforeJoin": true,
+    "gitMetadataFreshAfterExact": true,
+    "controls12Exact": true,
+    "toolsBeforeExact": true,
+    "toolsFreshAfterExact": true,
+    "compilerBeforeExact": true,
+    "compilerFreshAfterExact": true,
+    "actualOutputExact": true,
+    "observedBirthsExact": true
+  },
+  "fullSourceAndNamespace": {
+    "sourceCanonicalSourceBeforeJoinsQualified130da": true,
+    "sourcePathSetsAll3103": true,
+    "sourceSums": {
+      "before": 42234097,
+      "after": 42272258,
+      "delta": 38161
+    },
+    "sourceChangesExactly4": true,
+    "sourceChangedPaths": [
+      "docs/miniapp-sdk/MANIFEST_REFERENCE.md",
+      "docs/miniapp-sdk/extension-reachability.json",
+      "docs/miniapp-sdk/extension-reachability.md",
+      "docs/miniapp-sdk/source-inventory.json"
+    ],
+    "unchangedFullIdentity3099": true,
+    "trackedSwiftSelected": 2971,
+    "namespaceEntries": 3824,
+    "old3102InputRowsStillJoined": true,
+    "exactOriginalBirthUnion31": true,
+    "processGroups19": true,
+    "sessions19": true,
+    "all18CommandProjectionExact": true,
+    "commandCount": 18,
+    "originalCommandCount": 6,
+    "commandsComplete": true,
+    "all36StreamsJoined": true,
+    "streamAllocationChanges": [
+      {
+        "label": "final-full-index",
+        "kind": "stdout",
+        "bytes": 3662791,
+        "initialFull": true,
+        "finalFull": true,
+        "actualStable": true,
+        "allocationBefore": 3665920,
+        "allocationFresh": 3670016,
+        "withinCap": true
+      }
+    ],
+    "compiler": {
+      "files": 159,
+      "directories": 38,
+      "symlinks": 3,
+      "nonrootMembers": 199,
+      "uniqueNonrootMembers": 199,
+      "allActualComparedLexically": true
+    },
+    "rootBinding": true,
+    "evidenceBinding": true,
+    "phaseBinding": true,
+    "logsBinding": true,
+    "noProducerAndTestWritesByObserver": true
+  },
+  "sourceCheckpoints": [
+    {
+      "label": "after-offline-entry-qualification",
+      "count": 3103,
+      "hashExact": true,
+      "expected": {
+        "bytes": 1157999,
+        "git": "1015fee4767b7b17f1c2dfd1e6c6042b33ec5d6b",
+        "sha256": "14cdba2e75d216970983e2cacea2d5262ac41a4224056b25a85739311ede1cbe"
+      },
+      "permittedWritesExact": true,
+      "unpermittedUnchanged": true
+    },
+    {
+      "label": "inventory-write",
+      "count": 3103,
+      "hashExact": true,
+      "expected": {
+        "bytes": 1157999,
+        "git": "56201829857e4daddb279f9e65f565087d0f8209",
+        "sha256": "1f8b017a0a392bf39a944dcd8c4375834f2f165c403f591e052c39bd35844d28"
+      },
+      "permittedWritesExact": true,
+      "unpermittedUnchanged": true
+    },
+    {
+      "label": "inventory-check",
+      "count": 3103,
+      "hashExact": true,
+      "expected": {
+        "bytes": 1157999,
+        "git": "56201829857e4daddb279f9e65f565087d0f8209",
+        "sha256": "1f8b017a0a392bf39a944dcd8c4375834f2f165c403f591e052c39bd35844d28"
+      },
+      "permittedWritesExact": true,
+      "unpermittedUnchanged": true
+    },
+    {
+      "label": "reachability-generate",
+      "count": 3103,
+      "hashExact": true,
+      "expected": {
+        "bytes": 1157999,
+        "git": "83ec9065368a521d99d3a8e93f9575f7e38c76eb",
+        "sha256": "cf4dcc6a0edb430d0c184d1d6e562c7b5d3d18924eb23c175ee44e6295a86762"
+      },
+      "permittedWritesExact": true,
+      "unpermittedUnchanged": true
+    },
+    {
+      "label": "reachability-check",
+      "count": 3103,
+      "hashExact": true,
+      "expected": {
+        "bytes": 1157999,
+        "git": "83ec9065368a521d99d3a8e93f9575f7e38c76eb",
+        "sha256": "cf4dcc6a0edb430d0c184d1d6e562c7b5d3d18924eb23c175ee44e6295a86762"
+      },
+      "permittedWritesExact": true,
+      "unpermittedUnchanged": true
+    },
+    {
+      "label": "node-fixtures",
+      "count": 3103,
+      "hashExact": true,
+      "expected": {
+        "bytes": 1157999,
+        "git": "83ec9065368a521d99d3a8e93f9575f7e38c76eb",
+        "sha256": "cf4dcc6a0edb430d0c184d1d6e562c7b5d3d18924eb23c175ee44e6295a86762"
+      },
+      "permittedWritesExact": true,
+      "unpermittedUnchanged": true
+    },
+    {
+      "label": "python-fixtures",
+      "count": 3103,
+      "hashExact": true,
+      "expected": {
+        "bytes": 1157999,
+        "git": "83ec9065368a521d99d3a8e93f9575f7e38c76eb",
+        "sha256": "cf4dcc6a0edb430d0c184d1d6e562c7b5d3d18924eb23c175ee44e6295a86762"
+      },
+      "permittedWritesExact": true,
+      "unpermittedUnchanged": true
+    },
+    {
+      "label": "after-final-offline-Git",
+      "count": 3103,
+      "hashExact": true,
+      "expected": {
+        "bytes": 1157999,
+        "git": "83ec9065368a521d99d3a8e93f9575f7e38c76eb",
+        "sha256": "cf4dcc6a0edb430d0c184d1d6e562c7b5d3d18924eb23c175ee44e6295a86762"
+      },
+      "permittedWritesExact": true,
+      "unpermittedUnchanged": true
+    }
+  ],
+  "originalArgvJoin": [
+    {
+      "label": "inventory-write",
+      "argvExact": true,
+      "secondsExact": true,
+      "roleExact": true,
+      "cwdExact": true
+    },
+    {
+      "label": "inventory-check",
+      "argvExact": true,
+      "secondsExact": true,
+      "roleExact": true,
+      "cwdExact": true
+    },
+    {
+      "label": "reachability-generate",
+      "argvExact": true,
+      "secondsExact": true,
+      "roleExact": true,
+      "cwdExact": true
+    },
+    {
+      "label": "reachability-check",
+      "argvExact": true,
+      "secondsExact": true,
+      "roleExact": true,
+      "cwdExact": true
+    },
+    {
+      "label": "node-fixtures",
+      "argvExact": true,
+      "secondsExact": true,
+      "roleExact": true,
+      "cwdExact": true
+    },
+    {
+      "label": "python-fixtures",
+      "argvExact": true,
+      "secondsExact": true,
+      "roleExact": true,
+      "cwdExact": true
+    }
+  ],
+  "toolsAndCompiler": {
+    "tools": [
+      {
+        "bytes": 126816376,
+        "ctime_ns": "1796065834803858695",
+        "dev": 2049,
+        "gid": 1001,
+        "inode": 1572867,
+        "mode": "0o755",
+        "mtime_ns": "1791963171000000000",
+        "path": "/usr/local/bin/node",
+        "resolved": "/opt/nodejs/bin/node",
+        "sha256": "67ca5783febb8bf85736c79fcdd92c8d6d465a0eb2a082672bcdfa76a506751c",
+        "uid": 1001
+      },
+      {
+        "bytes": 8025024,
+        "ctime_ns": "1796191442105927517",
+        "dev": 2049,
+        "gid": 0,
+        "inode": 4291,
+        "mode": "0o755",
+        "mtime_ns": "1795630396000000000",
+        "path": "/usr/bin/python3",
+        "resolved": "/usr/bin/python3.12",
+        "sha256": "6aadb2fdb67d93edade833a074619e6be6b060d25ef47b0cebb6f0aa952bd410",
+        "uid": 0
+      },
+      {
+        "bytes": 4066232,
+        "ctime_ns": "1796191431160134337",
+        "dev": 2049,
+        "gid": 0,
+        "inode": 64661,
+        "mode": "0o755",
+        "mtime_ns": "1796047321000000000",
+        "path": "/usr/bin/git",
+        "resolved": "/usr/bin/git",
+        "sha256": "2aec6b5c6b431d8d8dee3ef02158dc01547392f57c6255a27c6d77ecacd2308a",
+        "uid": 0
+      }
+    ],
+    "selectedToolsWholeBeforeAndAfterExact": true,
+    "compilerOriginal": "8ec4f8f2ba9cdf9e9cca4fbff9f2b945c84350da",
+    "compilerSupplement": "341abd2377ba24db04c6417a3677441cc7083595",
+    "originalFiles": 151,
+    "originalDirectoriesIncludingRoot": 20,
+    "originalSymlinks": 3,
+    "supplementFiles": 8,
+    "supplementDirectories": 18,
+    "wholeNamespace": {
+      "regularFiles": 159,
+      "directoriesIncludingRoot": 38,
+      "symlinks": 3,
+      "nonrootMembers": 199
+    },
+    "originalAuditBeforeAfterAndFreshObserverBeforeAfterWholeExact": true,
+    "unsafeIntegerComparison": "All 800 integer tokens above JavaScript's safe range in each original Audit/postflight JSON were converted lexically to lossless analysis strings before structural comparison. Raw published JSON bodies remain unchanged; no parse/stringify rounding is used as tuple evidence.",
+    "moduleOrCompilerExecutedByObserver": false,
+    "oldCompilerRootWrites": false
+  },
+  "controlsAndGit": {
+    "twelveControlRoles": [
+      "acquisitionControl:ACQUISITION-INPUTS.json",
+      "acquisitionControl:selected-paths.stdin",
+      "acquisitionControl:sparse-patterns.stdin",
+      "acquisitionFullIndexStream",
+      "acquisitionInputs",
+      "acquisitionLock",
+      "acquisitionResult",
+      "activationBindings",
+      "compilerOriginal",
+      "compilerSupplement",
+      "phaseInputs",
+      "qualificationResult"
+    ],
+    "allTwelveWholeExact": true,
+    "gitMetadataBeforeAfter": {
+      "HEAD": {
+        "allocatedBytes": 4096,
+        "bytes": 41,
+        "ctime_ns": "1797170072217100329",
+        "dev": 2049,
+        "gid": 1003,
+        "git": "2924977af96374e2658a51b2e41960c4db6c9599",
+        "inode": 5363920,
+        "mode": "0o664",
+        "mtime_ns": "1797170072217100329",
+        "sha256": "851cd40045868d73f1c477eaba486a4c07f56789d4644357cb5cf7f57de1d986",
+        "uid": 999
+      },
+      "config": {
+        "allocatedBytes": 4096,
+        "bytes": 574,
+        "ctime_ns": "1797170064154418610",
+        "dev": 2049,
+        "gid": 1003,
+        "git": "1b1e06c0f5a0fde7c342182f5a475b2b8a126d0e",
+        "inode": 5337190,
+        "mode": "0o664",
+        "mtime_ns": "1797170064154418610",
+        "sha256": "6fdd5ba0a9766384795d9bb063f454fe8541a7076f8b3a32a20620fffc093e79",
+        "uid": 999
+      },
+      "config.worktree": {
+        "allocatedBytes": 4096,
+        "bytes": 82,
+        "ctime_ns": "1797170064155746334",
+        "dev": 2049,
+        "gid": 1003,
+        "git": "0e02b1f9619e1c6fa5103f4b5c3fc9242771efe6",
+        "inode": 5336717,
+        "mode": "0o664",
+        "mtime_ns": "1797170064155746334",
+        "sha256": "3d99a66c75b1dc4cc16501fcc80895a021ecda8892b3bf2925d783c503d42a1b",
+        "uid": 999
+      },
+      "index": {
+        "allocatedBytes": 4374528,
+        "bytes": 4369471,
+        "ctime_ns": "1797170072215869907",
+        "dev": 2049,
+        "gid": 1003,
+        "git": "ad0725a4aef9b9e8eb03ad119d6d1769320cd039",
+        "inode": 5337307,
+        "mode": "0o664",
+        "mtime_ns": "1797170072214100075",
+        "sha256": "fefb696dc150792d229350b0d4bab752ae92ebb0ca12092eea740d6c5eb8683f",
+        "uid": 999
+      },
+      "info/sparse-checkout": {
+        "allocatedBytes": 249856,
+        "bytes": 249609,
+        "ctime_ns": "1797170064157893940",
+        "dev": 2049,
+        "gid": 1003,
+        "git": "340ba61e58a5d2ff55993ddfa253e53421e07994",
+        "inode": 5337199,
+        "mode": "0o664",
+        "mtime_ns": "1797170064157893940",
+        "sha256": "8c5010d16b8708ba2ac387b9e30425f9c0227fa69a0846551cc93fff8db41fc8",
+        "uid": 999
+      },
+      "shallow": {
+        "allocatedBytes": 4096,
+        "bytes": 41,
+        "ctime_ns": "1797170061058150076",
+        "dev": 2049,
+        "gid": 1003,
+        "git": "2924977af96374e2658a51b2e41960c4db6c9599",
+        "inode": 5336409,
+        "mode": "0o664",
+        "mtime_ns": "1797170060921145229",
+        "sha256": "851cd40045868d73f1c477eaba486a4c07f56789d4644357cb5cf7f57de1d986",
+        "uid": 999
+      }
+    },
+    "allSixFreshFullIdentitiesExact": true,
+    "metadataCrossTimeAllocation": [
+      {
+        "freshAllocatedBytes": 4096,
+        "immutableIdentityPreserved": true,
+        "path": "HEAD",
+        "recordedAllocatedBytes": 4096
+      },
+      {
+        "freshAllocatedBytes": 4096,
+        "immutableIdentityPreserved": true,
+        "path": "config",
+        "recordedAllocatedBytes": 4096
+      },
+      {
+        "freshAllocatedBytes": 4096,
+        "immutableIdentityPreserved": true,
+        "path": "config.worktree",
+        "recordedAllocatedBytes": 4096
+      },
+      {
+        "freshAllocatedBytes": 4374528,
+        "immutableIdentityPreserved": true,
+        "path": "index",
+        "recordedAllocatedBytes": 4374528
+      },
+      {
+        "freshAllocatedBytes": 249856,
+        "immutableIdentityPreserved": true,
+        "path": "info/sparse-checkout",
+        "recordedAllocatedBytes": 249856
+      },
+      {
+        "freshAllocatedBytes": 4096,
+        "immutableIdentityPreserved": true,
+        "path": "shallow",
+        "recordedAllocatedBytes": 4096
+      }
+    ],
+    "indexRecordAuthority": "The original real committed full index remains at be094 preimages. Final dirty status contains only four authorized generated documentation outputs; no fake commit/index or new source head is inferred.",
+    "fullRealIndexCount": 23272,
+    "localObjectsClosedEvidence": {
+      "actual": 6944,
+      "authority": "Rehashed complete original entry-local-objects stdout; no Git or object-pack parser is executed by observer.",
+      "required": 3037
+    },
+    "finalSourceStatus": [
+      " M docs/miniapp-sdk/MANIFEST_REFERENCE.md",
+      " M docs/miniapp-sdk/extension-reachability.json",
+      " M docs/miniapp-sdk/extension-reachability.md",
+      " M docs/miniapp-sdk/source-inventory.json"
+    ],
+    "note": "This reviewer joined all recorded hashes and prior full-index acceptance. The physically executing observer re-read the complete index streams without invoking Git; Source did not perform a host read."
+  },
+  "completeStreams": {
+    "originalPhaseStreams": 36,
+    "allInitialFinalAndFreshStableFieldsJoined": true,
+    "indexedStreamRows": [
+      {
+        "label": "tool-version-node",
+        "kind": "stdout",
+        "bytes": 9,
+        "initialFull": true,
+        "finalFull": true,
+        "actualStable": true,
+        "allocationBefore": 4096,
+        "allocationFresh": 4096,
+        "withinCap": true
+      },
+      {
+        "label": "tool-version-node",
+        "kind": "stderr",
+        "bytes": 0,
+        "initialFull": true,
+        "finalFull": true,
+        "actualStable": true,
+        "allocationBefore": 0,
+        "allocationFresh": 0,
+        "withinCap": true
+      },
+      {
+        "label": "tool-version-python",
+        "kind": "stdout",
+        "bytes": 14,
+        "initialFull": true,
+        "finalFull": true,
+        "actualStable": true,
+        "allocationBefore": 4096,
+        "allocationFresh": 4096,
+        "withinCap": true
+      },
+      {
+        "label": "tool-version-python",
+        "kind": "stderr",
+        "bytes": 0,
+        "initialFull": true,
+        "finalFull": true,
+        "actualStable": true,
+        "allocationBefore": 0,
+        "allocationFresh": 0,
+        "withinCap": true
+      },
+      {
+        "label": "tool-version-git",
+        "kind": "stdout",
+        "bytes": 19,
+        "initialFull": true,
+        "finalFull": true,
+        "actualStable": true,
+        "allocationBefore": 4096,
+        "allocationFresh": 4096,
+        "withinCap": true
+      },
+      {
+        "label": "tool-version-git",
+        "kind": "stderr",
+        "bytes": 0,
+        "initialFull": true,
+        "finalFull": true,
+        "actualStable": true,
+        "allocationBefore": 0,
+        "allocationFresh": 0,
+        "withinCap": true
+      },
+      {
+        "label": "entry-head",
+        "kind": "stdout",
+        "bytes": 41,
+        "initialFull": true,
+        "finalFull": true,
+        "actualStable": true,
+        "allocationBefore": 4096,
+        "allocationFresh": 4096,
+        "withinCap": true
+      },
+      {
+        "label": "entry-head",
+        "kind": "stderr",
+        "bytes": 0,
+        "initialFull": true,
+        "finalFull": true,
+        "actualStable": true,
+        "allocationBefore": 0,
+        "allocationFresh": 0,
+        "withinCap": true
+      },
+      {
+        "label": "entry-tree",
+        "kind": "stdout",
+        "bytes": 41,
+        "initialFull": true,
+        "finalFull": true,
+        "actualStable": true,
+        "allocationBefore": 4096,
+        "allocationFresh": 4096,
+        "withinCap": true
+      },
+      {
+        "label": "entry-tree",
+        "kind": "stderr",
+        "bytes": 0,
+        "initialFull": true,
+        "finalFull": true,
+        "actualStable": true,
+        "allocationBefore": 0,
+        "allocationFresh": 0,
+        "withinCap": true
+      },
+      {
+        "label": "entry-full-index",
+        "kind": "stdout",
+        "bytes": 3662791,
+        "initialFull": true,
+        "finalFull": true,
+        "actualStable": true,
+        "allocationBefore": 3670016,
+        "allocationFresh": 3670016,
+        "withinCap": true
+      },
+      {
+        "label": "entry-full-index",
+        "kind": "stderr",
+        "bytes": 0,
+        "initialFull": true,
+        "finalFull": true,
+        "actualStable": true,
+        "allocationBefore": 0,
+        "allocationFresh": 0,
+        "withinCap": true
+      },
+      {
+        "label": "entry-local-objects",
+        "kind": "stdout",
+        "bytes": 284704,
+        "initialFull": true,
+        "finalFull": true,
+        "actualStable": true,
+        "allocationBefore": 286720,
+        "allocationFresh": 286720,
+        "withinCap": true
+      },
+      {
+        "label": "entry-local-objects",
+        "kind": "stderr",
+        "bytes": 80,
+        "initialFull": true,
+        "finalFull": true,
+        "actualStable": true,
+        "allocationBefore": 4096,
+        "allocationFresh": 4096,
+        "withinCap": true
+      },
+      {
+        "label": "entry-clean-status",
+        "kind": "stdout",
+        "bytes": 0,
+        "initialFull": true,
+        "finalFull": true,
+        "actualStable": true,
+        "allocationBefore": 0,
+        "allocationFresh": 0,
+        "withinCap": true
+      },
+      {
+        "label": "entry-clean-status",
+        "kind": "stderr",
+        "bytes": 0,
+        "initialFull": true,
+        "finalFull": true,
+        "actualStable": true,
+        "allocationBefore": 0,
+        "allocationFresh": 0,
+        "withinCap": true
+      },
+      {
+        "label": "inventory-write",
+        "kind": "stdout",
+        "bytes": 81,
+        "initialFull": true,
+        "finalFull": true,
+        "actualStable": true,
+        "allocationBefore": 4096,
+        "allocationFresh": 4096,
+        "withinCap": true
+      },
+      {
+        "label": "inventory-write",
+        "kind": "stderr",
+        "bytes": 0,
+        "initialFull": true,
+        "finalFull": true,
+        "actualStable": true,
+        "allocationBefore": 0,
+        "allocationFresh": 0,
+        "withinCap": true
+      },
+      {
+        "label": "inventory-check",
+        "kind": "stdout",
+        "bytes": 77,
+        "initialFull": true,
+        "finalFull": true,
+        "actualStable": true,
+        "allocationBefore": 4096,
+        "allocationFresh": 4096,
+        "withinCap": true
+      },
+      {
+        "label": "inventory-check",
+        "kind": "stderr",
+        "bytes": 0,
+        "initialFull": true,
+        "finalFull": true,
+        "actualStable": true,
+        "allocationBefore": 0,
+        "allocationFresh": 0,
+        "withinCap": true
+      },
+      {
+        "label": "reachability-generate",
+        "kind": "stdout",
+        "bytes": 146,
+        "initialFull": true,
+        "finalFull": true,
+        "actualStable": true,
+        "allocationBefore": 4096,
+        "allocationFresh": 4096,
+        "withinCap": true
+      },
+      {
+        "label": "reachability-generate",
+        "kind": "stderr",
+        "bytes": 0,
+        "initialFull": true,
+        "finalFull": true,
+        "actualStable": true,
+        "allocationBefore": 0,
+        "allocationFresh": 0,
+        "withinCap": true
+      },
+      {
+        "label": "reachability-check",
+        "kind": "stdout",
+        "bytes": 73,
+        "initialFull": true,
+        "finalFull": true,
+        "actualStable": true,
+        "allocationBefore": 4096,
+        "allocationFresh": 4096,
+        "withinCap": true
+      },
+      {
+        "label": "reachability-check",
+        "kind": "stderr",
+        "bytes": 0,
+        "initialFull": true,
+        "finalFull": true,
+        "actualStable": true,
+        "allocationBefore": 0,
+        "allocationFresh": 0,
+        "withinCap": true
+      },
+      {
+        "label": "node-fixtures",
+        "kind": "stdout",
+        "bytes": 6934,
+        "initialFull": true,
+        "finalFull": true,
+        "actualStable": true,
+        "allocationBefore": 8192,
+        "allocationFresh": 8192,
+        "withinCap": true
+      },
+      {
+        "label": "node-fixtures",
+        "kind": "stderr",
+        "bytes": 0,
+        "initialFull": true,
+        "finalFull": true,
+        "actualStable": true,
+        "allocationBefore": 0,
+        "allocationFresh": 0,
+        "withinCap": true
+      },
+      {
+        "label": "python-fixtures",
+        "kind": "stdout",
+        "bytes": 0,
+        "initialFull": true,
+        "finalFull": true,
+        "actualStable": true,
+        "allocationBefore": 0,
+        "allocationFresh": 0,
+        "withinCap": true
+      },
+      {
+        "label": "python-fixtures",
+        "kind": "stderr",
+        "bytes": 697,
+        "initialFull": true,
+        "finalFull": true,
+        "actualStable": true,
+        "allocationBefore": 4096,
+        "allocationFresh": 4096,
+        "withinCap": true
+      },
+      {
+        "label": "final-head",
+        "kind": "stdout",
+        "bytes": 41,
+        "initialFull": true,
+        "finalFull": true,
+        "actualStable": true,
+        "allocationBefore": 4096,
+        "allocationFresh": 4096,
+        "withinCap": true
+      },
+      {
+        "label": "final-head",
+        "kind": "stderr",
+        "bytes": 0,
+        "initialFull": true,
+        "finalFull": true,
+        "actualStable": true,
+        "allocationBefore": 0,
+        "allocationFresh": 0,
+        "withinCap": true
+      },
+      {
+        "label": "final-tree",
+        "kind": "stdout",
+        "bytes": 41,
+        "initialFull": true,
+        "finalFull": true,
+        "actualStable": true,
+        "allocationBefore": 4096,
+        "allocationFresh": 4096,
+        "withinCap": true
+      },
+      {
+        "label": "final-tree",
+        "kind": "stderr",
+        "bytes": 0,
+        "initialFull": true,
+        "finalFull": true,
+        "actualStable": true,
+        "allocationBefore": 0,
+        "allocationFresh": 0,
+        "withinCap": true
+      },
+      {
+        "label": "final-full-index",
+        "kind": "stdout",
+        "bytes": 3662791,
+        "initialFull": true,
+        "finalFull": true,
+        "actualStable": true,
+        "allocationBefore": 3665920,
+        "allocationFresh": 3670016,
+        "withinCap": true
+      },
+      {
+        "label": "final-full-index",
+        "kind": "stderr",
+        "bytes": 0,
+        "initialFull": true,
+        "finalFull": true,
+        "actualStable": true,
+        "allocationBefore": 0,
+        "allocationFresh": 0,
+        "withinCap": true
+      },
+      {
+        "label": "final-source-status",
+        "kind": "stdout",
+        "bytes": 178,
+        "initialFull": true,
+        "finalFull": true,
+        "actualStable": true,
+        "allocationBefore": 4096,
+        "allocationFresh": 4096,
+        "withinCap": true
+      },
+      {
+        "label": "final-source-status",
+        "kind": "stderr",
+        "bytes": 0,
+        "initialFull": true,
+        "finalFull": true,
+        "actualStable": true,
+        "allocationBefore": 0,
+        "allocationFresh": 0,
+        "withinCap": true
+      }
+    ],
+    "allocationObservations": [
+      {
+        "freshAllocatedBytes": 3670016,
+        "immutableIdentityPreserved": true,
+        "path": "/mnt/development/projects/worktrees/hanlin-audit-real-git-uid999-3be487f3-01/evidence/git-commands/full-stage-zero-index.stdout",
+        "recordedAllocatedBytes": 3670016,
+        "role": "acquisitionFullIndexStream"
+      },
+      {
+        "freshAllocatedBytes": 4096,
+        "immutableIdentityPreserved": true,
+        "path": "/mnt/development/projects/worktrees/hanlin-audit-real-git-uid999-3be487f3-01/evidence/original-audit-producer-fixtures-01/commands/tool-version-node.stdout",
+        "recordedAllocatedBytes": 4096,
+        "role": "closed-audit-command"
+      },
+      {
+        "freshAllocatedBytes": 0,
+        "immutableIdentityPreserved": true,
+        "path": "/mnt/development/projects/worktrees/hanlin-audit-real-git-uid999-3be487f3-01/evidence/original-audit-producer-fixtures-01/commands/tool-version-node.stderr",
+        "recordedAllocatedBytes": 0,
+        "role": "closed-audit-command"
+      },
+      {
+        "freshAllocatedBytes": 4096,
+        "immutableIdentityPreserved": true,
+        "path": "/mnt/development/projects/worktrees/hanlin-audit-real-git-uid999-3be487f3-01/evidence/original-audit-producer-fixtures-01/commands/tool-version-python.stdout",
+        "recordedAllocatedBytes": 4096,
+        "role": "closed-audit-command"
+      },
+      {
+        "freshAllocatedBytes": 0,
+        "immutableIdentityPreserved": true,
+        "path": "/mnt/development/projects/worktrees/hanlin-audit-real-git-uid999-3be487f3-01/evidence/original-audit-producer-fixtures-01/commands/tool-version-python.stderr",
+        "recordedAllocatedBytes": 0,
+        "role": "closed-audit-command"
+      },
+      {
+        "freshAllocatedBytes": 4096,
+        "immutableIdentityPreserved": true,
+        "path": "/mnt/development/projects/worktrees/hanlin-audit-real-git-uid999-3be487f3-01/evidence/original-audit-producer-fixtures-01/commands/tool-version-git.stdout",
+        "recordedAllocatedBytes": 4096,
+        "role": "closed-audit-command"
+      },
+      {
+        "freshAllocatedBytes": 0,
+        "immutableIdentityPreserved": true,
+        "path": "/mnt/development/projects/worktrees/hanlin-audit-real-git-uid999-3be487f3-01/evidence/original-audit-producer-fixtures-01/commands/tool-version-git.stderr",
+        "recordedAllocatedBytes": 0,
+        "role": "closed-audit-command"
+      },
+      {
+        "freshAllocatedBytes": 4096,
+        "immutableIdentityPreserved": true,
+        "path": "/mnt/development/projects/worktrees/hanlin-audit-real-git-uid999-3be487f3-01/evidence/original-audit-producer-fixtures-01/commands/entry-head.stdout",
+        "recordedAllocatedBytes": 4096,
+        "role": "closed-audit-command"
+      },
+      {
+        "freshAllocatedBytes": 0,
+        "immutableIdentityPreserved": true,
+        "path": "/mnt/development/projects/worktrees/hanlin-audit-real-git-uid999-3be487f3-01/evidence/original-audit-producer-fixtures-01/commands/entry-head.stderr",
+        "recordedAllocatedBytes": 0,
+        "role": "closed-audit-command"
+      },
+      {
+        "freshAllocatedBytes": 4096,
+        "immutableIdentityPreserved": true,
+        "path": "/mnt/development/projects/worktrees/hanlin-audit-real-git-uid999-3be487f3-01/evidence/original-audit-producer-fixtures-01/commands/entry-tree.stdout",
+        "recordedAllocatedBytes": 4096,
+        "role": "closed-audit-command"
+      },
+      {
+        "freshAllocatedBytes": 0,
+        "immutableIdentityPreserved": true,
+        "path": "/mnt/development/projects/worktrees/hanlin-audit-real-git-uid999-3be487f3-01/evidence/original-audit-producer-fixtures-01/commands/entry-tree.stderr",
+        "recordedAllocatedBytes": 0,
+        "role": "closed-audit-command"
+      },
+      {
+        "freshAllocatedBytes": 3670016,
+        "immutableIdentityPreserved": true,
+        "path": "/mnt/development/projects/worktrees/hanlin-audit-real-git-uid999-3be487f3-01/evidence/original-audit-producer-fixtures-01/commands/entry-full-index.stdout",
+        "recordedAllocatedBytes": 3670016,
+        "role": "closed-audit-command"
+      },
+      {
+        "freshAllocatedBytes": 0,
+        "immutableIdentityPreserved": true,
+        "path": "/mnt/development/projects/worktrees/hanlin-audit-real-git-uid999-3be487f3-01/evidence/original-audit-producer-fixtures-01/commands/entry-full-index.stderr",
+        "recordedAllocatedBytes": 0,
+        "role": "closed-audit-command"
+      },
+      {
+        "freshAllocatedBytes": 286720,
+        "immutableIdentityPreserved": true,
+        "path": "/mnt/development/projects/worktrees/hanlin-audit-real-git-uid999-3be487f3-01/evidence/original-audit-producer-fixtures-01/commands/entry-local-objects.stdout",
+        "recordedAllocatedBytes": 286720,
+        "role": "closed-audit-command"
+      },
+      {
+        "freshAllocatedBytes": 4096,
+        "immutableIdentityPreserved": true,
+        "path": "/mnt/development/projects/worktrees/hanlin-audit-real-git-uid999-3be487f3-01/evidence/original-audit-producer-fixtures-01/commands/entry-local-objects.stderr",
+        "recordedAllocatedBytes": 4096,
+        "role": "closed-audit-command"
+      },
+      {
+        "freshAllocatedBytes": 0,
+        "immutableIdentityPreserved": true,
+        "path": "/mnt/development/projects/worktrees/hanlin-audit-real-git-uid999-3be487f3-01/evidence/original-audit-producer-fixtures-01/commands/entry-clean-status.stdout",
+        "recordedAllocatedBytes": 0,
+        "role": "closed-audit-command"
+      },
+      {
+        "freshAllocatedBytes": 0,
+        "immutableIdentityPreserved": true,
+        "path": "/mnt/development/projects/worktrees/hanlin-audit-real-git-uid999-3be487f3-01/evidence/original-audit-producer-fixtures-01/commands/entry-clean-status.stderr",
+        "recordedAllocatedBytes": 0,
+        "role": "closed-audit-command"
+      },
+      {
+        "freshAllocatedBytes": 4096,
+        "immutableIdentityPreserved": true,
+        "path": "/mnt/development/projects/worktrees/hanlin-audit-real-git-uid999-3be487f3-01/evidence/original-audit-producer-fixtures-01/commands/inventory-write.stdout",
+        "recordedAllocatedBytes": 4096,
+        "role": "closed-audit-command"
+      },
+      {
+        "freshAllocatedBytes": 0,
+        "immutableIdentityPreserved": true,
+        "path": "/mnt/development/projects/worktrees/hanlin-audit-real-git-uid999-3be487f3-01/evidence/original-audit-producer-fixtures-01/commands/inventory-write.stderr",
+        "recordedAllocatedBytes": 0,
+        "role": "closed-audit-command"
+      },
+      {
+        "freshAllocatedBytes": 4096,
+        "immutableIdentityPreserved": true,
+        "path": "/mnt/development/projects/worktrees/hanlin-audit-real-git-uid999-3be487f3-01/evidence/original-audit-producer-fixtures-01/commands/inventory-check.stdout",
+        "recordedAllocatedBytes": 4096,
+        "role": "closed-audit-command"
+      },
+      {
+        "freshAllocatedBytes": 0,
+        "immutableIdentityPreserved": true,
+        "path": "/mnt/development/projects/worktrees/hanlin-audit-real-git-uid999-3be487f3-01/evidence/original-audit-producer-fixtures-01/commands/inventory-check.stderr",
+        "recordedAllocatedBytes": 0,
+        "role": "closed-audit-command"
+      },
+      {
+        "freshAllocatedBytes": 4096,
+        "immutableIdentityPreserved": true,
+        "path": "/mnt/development/projects/worktrees/hanlin-audit-real-git-uid999-3be487f3-01/evidence/original-audit-producer-fixtures-01/commands/reachability-generate.stdout",
+        "recordedAllocatedBytes": 4096,
+        "role": "closed-audit-command"
+      },
+      {
+        "freshAllocatedBytes": 0,
+        "immutableIdentityPreserved": true,
+        "path": "/mnt/development/projects/worktrees/hanlin-audit-real-git-uid999-3be487f3-01/evidence/original-audit-producer-fixtures-01/commands/reachability-generate.stderr",
+        "recordedAllocatedBytes": 0,
+        "role": "closed-audit-command"
+      },
+      {
+        "freshAllocatedBytes": 4096,
+        "immutableIdentityPreserved": true,
+        "path": "/mnt/development/projects/worktrees/hanlin-audit-real-git-uid999-3be487f3-01/evidence/original-audit-producer-fixtures-01/commands/reachability-check.stdout",
+        "recordedAllocatedBytes": 4096,
+        "role": "closed-audit-command"
+      },
+      {
+        "freshAllocatedBytes": 0,
+        "immutableIdentityPreserved": true,
+        "path": "/mnt/development/projects/worktrees/hanlin-audit-real-git-uid999-3be487f3-01/evidence/original-audit-producer-fixtures-01/commands/reachability-check.stderr",
+        "recordedAllocatedBytes": 0,
+        "role": "closed-audit-command"
+      },
+      {
+        "freshAllocatedBytes": 8192,
+        "immutableIdentityPreserved": true,
+        "path": "/mnt/development/projects/worktrees/hanlin-audit-real-git-uid999-3be487f3-01/evidence/original-audit-producer-fixtures-01/commands/node-fixtures.stdout",
+        "recordedAllocatedBytes": 8192,
+        "role": "closed-audit-command"
+      },
+      {
+        "freshAllocatedBytes": 0,
+        "immutableIdentityPreserved": true,
+        "path": "/mnt/development/projects/worktrees/hanlin-audit-real-git-uid999-3be487f3-01/evidence/original-audit-producer-fixtures-01/commands/node-fixtures.stderr",
+        "recordedAllocatedBytes": 0,
+        "role": "closed-audit-command"
+      },
+      {
+        "freshAllocatedBytes": 0,
+        "immutableIdentityPreserved": true,
+        "path": "/mnt/development/projects/worktrees/hanlin-audit-real-git-uid999-3be487f3-01/evidence/original-audit-producer-fixtures-01/commands/python-fixtures.stdout",
+        "recordedAllocatedBytes": 0,
+        "role": "closed-audit-command"
+      },
+      {
+        "freshAllocatedBytes": 4096,
+        "immutableIdentityPreserved": true,
+        "path": "/mnt/development/projects/worktrees/hanlin-audit-real-git-uid999-3be487f3-01/evidence/original-audit-producer-fixtures-01/commands/python-fixtures.stderr",
+        "recordedAllocatedBytes": 4096,
+        "role": "closed-audit-command"
+      },
+      {
+        "freshAllocatedBytes": 4096,
+        "immutableIdentityPreserved": true,
+        "path": "/mnt/development/projects/worktrees/hanlin-audit-real-git-uid999-3be487f3-01/evidence/original-audit-producer-fixtures-01/commands/final-head.stdout",
+        "recordedAllocatedBytes": 4096,
+        "role": "closed-audit-command"
+      },
+      {
+        "freshAllocatedBytes": 0,
+        "immutableIdentityPreserved": true,
+        "path": "/mnt/development/projects/worktrees/hanlin-audit-real-git-uid999-3be487f3-01/evidence/original-audit-producer-fixtures-01/commands/final-head.stderr",
+        "recordedAllocatedBytes": 0,
+        "role": "closed-audit-command"
+      },
+      {
+        "freshAllocatedBytes": 4096,
+        "immutableIdentityPreserved": true,
+        "path": "/mnt/development/projects/worktrees/hanlin-audit-real-git-uid999-3be487f3-01/evidence/original-audit-producer-fixtures-01/commands/final-tree.stdout",
+        "recordedAllocatedBytes": 4096,
+        "role": "closed-audit-command"
+      },
+      {
+        "freshAllocatedBytes": 0,
+        "immutableIdentityPreserved": true,
+        "path": "/mnt/development/projects/worktrees/hanlin-audit-real-git-uid999-3be487f3-01/evidence/original-audit-producer-fixtures-01/commands/final-tree.stderr",
+        "recordedAllocatedBytes": 0,
+        "role": "closed-audit-command"
+      },
+      {
+        "freshAllocatedBytes": 3670016,
+        "immutableIdentityPreserved": true,
+        "path": "/mnt/development/projects/worktrees/hanlin-audit-real-git-uid999-3be487f3-01/evidence/original-audit-producer-fixtures-01/commands/final-full-index.stdout",
+        "recordedAllocatedBytes": 3665920,
+        "role": "closed-audit-command"
+      },
+      {
+        "freshAllocatedBytes": 0,
+        "immutableIdentityPreserved": true,
+        "path": "/mnt/development/projects/worktrees/hanlin-audit-real-git-uid999-3be487f3-01/evidence/original-audit-producer-fixtures-01/commands/final-full-index.stderr",
+        "recordedAllocatedBytes": 0,
+        "role": "closed-audit-command"
+      },
+      {
+        "freshAllocatedBytes": 4096,
+        "immutableIdentityPreserved": true,
+        "path": "/mnt/development/projects/worktrees/hanlin-audit-real-git-uid999-3be487f3-01/evidence/original-audit-producer-fixtures-01/commands/final-source-status.stdout",
+        "recordedAllocatedBytes": 4096,
+        "role": "closed-audit-command"
+      },
+      {
+        "freshAllocatedBytes": 0,
+        "immutableIdentityPreserved": true,
+        "path": "/mnt/development/projects/worktrees/hanlin-audit-real-git-uid999-3be487f3-01/evidence/original-audit-producer-fixtures-01/commands/final-source-status.stderr",
+        "recordedAllocatedBytes": 0,
+        "role": "closed-audit-command"
+      }
+    ],
+    "qualifiedAllocationDifference": {
+      "path": "commands/final-full-index.stdout",
+      "recordedAllocatedBytes": 3665920,
+      "freshAllocatedBytes": 3670016,
+      "deltaBytes": 4096,
+      "allOtherIdentityAndBodyFieldsExact": true,
+      "interpretation": "Separately observed disk accounting under the already-reviewed cross-time rule, not an inferred filesystem cause or a retroactive relaxation of a failed result."
+    },
+    "originalProductLogBodies": [
+      {
+        "label": "inventory-write",
+        "git": "7f42d6daf5baa7a8cb25db01bee3f9b018aa437b",
+        "bytes": 81,
+        "sha256": "2fae8c204955ce85db113419e23bbf74c32d51b3da97a00b7ea14620c3888a7d",
+        "body": "Wrote source inventory: 105 sources, 223 local public exports; E2E not inferred.\n"
+      },
+      {
+        "label": "inventory-check",
+        "git": "b550c5931b5907bbbd52bc69a7576fba0f1f24a6",
+        "bytes": 77,
+        "sha256": "cb91d9825b001ccf8ccd2525983483cdb2c92e5384c552a1a38d0add39b2e6c2",
+        "body": "PASS: SDK source inventory matches 105 sources and 223 local public exports.\n"
+      },
+      {
+        "label": "reachability-generate",
+        "git": "1dfaded8b010b2a0370a57ac036c577e8b0afa31",
+        "bytes": 146,
+        "sha256": "350a2abae49d9ad37ae1d680257ddfdf271665e8a370fdc5372b5f189ad80b79",
+        "body": "Wrote 100 canonical Host-runtime reachability cells plus separate original-library and local-presentation records; no physical/E2E pass inferred.\n"
+      },
+      {
+        "label": "reachability-check",
+        "git": "007a838e3b114e6dd7f9a5a6f43e2b062ea9d29a",
+        "bytes": 73,
+        "sha256": "231e3ea5da8cd01dfdc112d6cb7466ce2b2e6f38070dd193d6bbea0e17f7f39b",
+        "body": "PASS: 100 unique source-backed reachability cells; no E2E pass inferred.\n"
+      }
+    ],
+    "emptyProductStreams": 6,
+    "emptyGit": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+    "emptySha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "bodyReadBoundary": "All six nonempty original product/test log bodies were fully fetched and hashed; six empty bodies are the exact zero-byte identity. The 36 physical stream identities are independently reported by the source-reviewed observer and all join the original complete captures."
+  },
+  "fixtureAcceptance": {
+    "node": {
+      "identity": {
+        "git": "60940443974b6f831107d1f8697a6cd1be135874",
+        "bytes": 6934,
+        "sha256": "b683173110cb374a53a0b942b0614e9a7451ce6d550652a0a0c4b7b1f225c93b",
+        "fullReadback": true
+      },
+      "actualNames": [
+        "actual Expo grouped cases and explicitly connected external cases cover the typed facade",
+        "a delegated prefix cannot hide a missing operation or a disconnected callback",
+        "the connected assistant factory is explicit without relaxing other constructor arguments",
+        "Shortcuts progress requires its actual validated callback and owned claimed dispatch",
+        "unconnected or dead helper validation cannot qualify the Shortcuts operation",
+        "external operations retain the actual load, request and callback connection",
+        "dead external callback helpers do not replace the connected scoped declarations",
+        "all current manifest fields have source authorities and future reader/schema drift is visible",
+        "declared action schemas remain mapped to the original canonical reader and fail on field drift",
+        "actual importer and sessions reconcile independent original versions and the bridge baseline",
+        "future independent Core iOS and SwiftUI updates reach both generated consumers",
+        "stale direct-session runtime and using iOS as the Core ceiling both fail the audit",
+        "original dependency drift and public runtime metadata drift remain rejected separately",
+        "Native API facade versions follow the resolved graph and reject an actual exported mismatch",
+        "Expo UI public runtime metadata follows the installed original runtime across every mirror",
+        "Worklets native compiler flags belong to the dynamic core and match the resolved original JS graph",
+        "Worklets native compiler definition follows future exact resolver selection without changing other settings"
+      ],
+      "summary": {
+        "tests": 17,
+        "suites": 0,
+        "pass": 17,
+        "fail": 0,
+        "cancelled": 0,
+        "skipped": 0,
+        "todo": 0
+      },
+      "format": "spec",
+      "completeActualLogHashJoinsRawResult": true
+    },
+    "python": {
+      "identity": {
+        "git": "f9f8ffa80eff9b046dfa26429db70136c682b3de",
+        "bytes": 697,
+        "sha256": "611e13c0a329a680693a69fe06410df1dda66b0d59ab70eabf4ccb45576194f4",
+        "fullReadback": true
+      },
+      "actualRows": [
+        {
+          "name": "test_local_results_do_not_inflate_canonical_runtime_or_os_acceptance",
+          "qualifiedName": "__main__.NativePresentationReachabilityTests.test_local_results_do_not_inflate_canonical_runtime_or_os_acceptance",
+          "result": "ok"
+        },
+        {
+          "name": "test_openui_draft_ack_output_and_schema_records_follow_original_source_boundaries",
+          "qualifiedName": "__main__.NativePresentationReachabilityTests.test_openui_draft_ack_output_and_schema_records_follow_original_source_boundaries",
+          "result": "ok"
+        },
+        {
+          "name": "test_removed_native_intent_or_share_adapter_fails_source_admission",
+          "qualifiedName": "__main__.NativePresentationReachabilityTests.test_removed_native_intent_or_share_adapter_fails_source_admission",
+          "result": "ok"
+        }
+      ],
+      "summary": [
+        {
+          "tests": 3,
+          "seconds": "12.933"
+        }
+      ],
+      "terminals": [
+        "OK"
+      ],
+      "completeActualLogHashJoinsRawResult": true,
+      "negativeCasesSourceDeclared": 13,
+      "negativeCasesPrintedSeparately": null
+    },
+    "observerParserMatchesIndependentArtifactParsing": {
+      "nodeNamesExact": true,
+      "nodeSummaryExact": true,
+      "pythonRowsExact": true,
+      "pythonSummaryExact": true,
+      "pythonTerminalExact": true,
+      "sourceOracleExact": true,
+      "reportedNegativeSubtests": {
+        "notInventedAsIndependentResults": true,
+        "separatelyPrintedCount": null,
+        "sourceDeclared": 13
+      }
+    },
+    "nodeActualPass": 17,
+    "pythonActualPass": 3,
+    "pythonSourceDeclaredNegativeSubtests": 13,
+    "separatePrintedNegativeCount": null,
+    "noSkipCancelTodoAllowance": true,
+    "countsAreObservedNotSubstitutedExpectedCounts": true,
+    "originalFixtureBodiesUnchanged": true,
+    "noAppleOrPublicHostAcceptance": true
+  },
+  "actualGeneratedOutputs": [
+    {
+      "name": "manifestReference",
+      "path": "docs/miniapp-sdk/MANIFEST_REFERENCE.md",
+      "git": "82dacebffeb38f56f46260c02315785a6246cc3c",
+      "bytes": 151512,
+      "sha256": "4f587bcb654f920fa9fece60763a8135106b08a0adf31e3b50f248200b91838c",
+      "rawTuple": {
+        "allocatedBytes": 151552,
+        "bytes": 151512,
+        "ctime_ns": "1797174257623994519",
+        "dev": 2049,
+        "gid": 1003,
+        "git": "82dacebffeb38f56f46260c02315785a6246cc3c",
+        "inode": 7715743,
+        "mode": "0o664",
+        "mtime_ns": "1797174257623994519",
+        "sha256": "4f587bcb654f920fa9fece60763a8135106b08a0adf31e3b50f248200b91838c",
+        "uid": 999
+      }
+    },
+    {
+      "name": "reachabilityJson",
+      "path": "docs/miniapp-sdk/extension-reachability.json",
+      "git": "b3cc1006b0b9ccd433840a449261e363c2487add",
+      "bytes": 241177,
+      "sha256": "70ccc34f8b4057ca123cd1ff0cd014db68615232380ed695503f09a167629787",
+      "rawTuple": {
+        "allocatedBytes": 241664,
+        "bytes": 241177,
+        "ctime_ns": "1797174290297831441",
+        "dev": 2049,
+        "gid": 1003,
+        "git": "b3cc1006b0b9ccd433840a449261e363c2487add",
+        "inode": 7718499,
+        "mode": "0o664",
+        "mtime_ns": "1797174290297831441",
+        "sha256": "70ccc34f8b4057ca123cd1ff0cd014db68615232380ed695503f09a167629787",
+        "uid": 999
+      }
+    },
+    {
+      "name": "reachabilityMarkdown",
+      "path": "docs/miniapp-sdk/extension-reachability.md",
+      "git": "06839fb9193e120f6a61a0224e4f546a2bb87cd4",
+      "bytes": 54474,
+      "sha256": "e23e3c317ac8614f23a1a3c129b6adc11564dd36a7a7f647077dbc4885a54121",
+      "rawTuple": {
+        "allocatedBytes": 57344,
+        "bytes": 54474,
+        "ctime_ns": "1797174290299202807",
+        "dev": 2049,
+        "gid": 1003,
+        "git": "06839fb9193e120f6a61a0224e4f546a2bb87cd4",
+        "inode": 7718550,
+        "mode": "0o664",
+        "mtime_ns": "1797174290299202807",
+        "sha256": "e23e3c317ac8614f23a1a3c129b6adc11564dd36a7a7f647077dbc4885a54121",
+        "uid": 999
+      }
+    },
+    {
+      "name": "sourceInventory",
+      "path": "docs/miniapp-sdk/source-inventory.json",
+      "git": "d4e73adb0e9be0d75d928aab40bda1094d0c84ab",
+      "bytes": 604817,
+      "sha256": "56eabfefae9bfaede52c96d71a51fecac593fb5c8b3d304ee33eeabf078aecc9",
+      "rawTuple": {
+        "allocatedBytes": 606208,
+        "bytes": 604817,
+        "ctime_ns": "1797174257622994435",
+        "dev": 2049,
+        "gid": 1003,
+        "git": "d4e73adb0e9be0d75d928aab40bda1094d0c84ab",
+        "inode": 7718555,
+        "mode": "0o664",
+        "mtime_ns": "1797174257622994435",
+        "sha256": "56eabfefae9bfaede52c96d71a51fecac593fb5c8b3d304ee33eeabf078aecc9",
+        "uid": 999
+      }
+    }
+  ],
+  "generatedOutputAcceptance": {
+    "allFourWholeBodyHashesIndependentlyJoined": true,
+    "all105Sources": true,
+    "sourceRefs": {
+      "refs": 177,
+      "allHashesJoin": true,
+      "allAnchorsWellFormed": true,
+      "missing": [],
+      "nativeExportsType": "object",
+      "nativeExportsCount": 20,
+      "expoExportsType": "object",
+      "expoExportsCount": 203,
+      "manifestFields": 422
+    },
+    "localPublicExports": 223,
+    "canonicalHostRuntimeCells": 100,
+    "actualOriginalWriteAndCheckLogs": [
+      {
+        "label": "inventory-write",
+        "git": "7f42d6daf5baa7a8cb25db01bee3f9b018aa437b",
+        "body": "Wrote source inventory: 105 sources, 223 local public exports; E2E not inferred.\n"
+      },
+      {
+        "label": "inventory-check",
+        "git": "b550c5931b5907bbbd52bc69a7576fba0f1f24a6",
+        "body": "PASS: SDK source inventory matches 105 sources and 223 local public exports.\n"
+      },
+      {
+        "label": "reachability-generate",
+        "git": "1dfaded8b010b2a0370a57ac036c577e8b0afa31",
+        "body": "Wrote 100 canonical Host-runtime reachability cells plus separate original-library and local-presentation records; no physical/E2E pass inferred.\n"
+      },
+      {
+        "label": "reachability-check",
+        "git": "007a838e3b114e6dd7f9a5a6f43e2b062ea9d29a",
+        "body": "PASS: 100 unique source-backed reachability cells; no E2E pass inferred.\n"
+      }
+    ],
+    "sourceCommitExact": "be0944851401f384e55a40c723e222f8d82dd298",
+    "uncommittedSourcePaths": [],
+    "matrixAllRealSurfaceE2EFalse": true,
+    "sourceAuditStatus": "IN_PROGRESS_SOURCE_AUDIT",
+    "signedPhysicalAcceptance": "NOT_RUN",
+    "anchorBoundary": "The 177 recorded reference hashes individually join current source identities; exact line-anchor enforcement is the existing producer's and source-reviewed observer's behavior. No additional host scan or generated-file hand edit was performed."
+  },
+  "independentReturn": {
+    "originalObservedBirths": [
+      {
+        "pid": 798539,
+        "startTicks": 6356719,
+        "pgid": 798539,
+        "sid": 798539
+      },
+      {
+        "pid": 798594,
+        "startTicks": 6358231,
+        "pgid": 798594,
+        "sid": 798594
+      },
+      {
+        "pid": 798595,
+        "startTicks": 6358381,
+        "pgid": 798595,
+        "sid": 798595
+      },
+      {
+        "pid": 798598,
+        "startTicks": 6358523,
+        "pgid": 798598,
+        "sid": 798598
+      },
+      {
+        "pid": 798599,
+        "startTicks": 6358718,
+        "pgid": 798599,
+        "sid": 798599
+      },
+      {
+        "pid": 798600,
+        "startTicks": 6358861,
+        "pgid": 798600,
+        "sid": 798600
+      },
+      {
+        "pid": 798602,
+        "startTicks": 6359009,
+        "pgid": 798602,
+        "sid": 798602
+      },
+      {
+        "pid": 798607,
+        "startTicks": 6359220,
+        "pgid": 798607,
+        "sid": 798607
+      },
+      {
+        "pid": 798608,
+        "startTicks": 6359373,
+        "pgid": 798608,
+        "sid": 798608
+      },
+      {
+        "pid": 798639,
+        "startTicks": 6360217,
+        "pgid": 798639,
+        "sid": 798639
+      },
+      {
+        "pid": 798651,
+        "startTicks": 6360309,
+        "pgid": 798639,
+        "sid": 798639
+      },
+      {
+        "pid": 798757,
+        "startTicks": 6361257,
+        "pgid": 798757,
+        "sid": 798757
+      },
+      {
+        "pid": 799326,
+        "startTicks": 6362262,
+        "pgid": 799326,
+        "sid": 799326
+      },
+      {
+        "pid": 799327,
+        "startTicks": 6362277,
+        "pgid": 799326,
+        "sid": 799326
+      },
+      {
+        "pid": 799610,
+        "startTicks": 6363577,
+        "pgid": 799326,
+        "sid": 799326
+      },
+      {
+        "pid": 799634,
+        "startTicks": 6364292,
+        "pgid": 799634,
+        "sid": 799634
+      },
+      {
+        "pid": 799635,
+        "startTicks": 6364302,
+        "pgid": 799634,
+        "sid": 799634
+      },
+      {
+        "pid": 799846,
+        "startTicks": 6366294,
+        "pgid": 799846,
+        "sid": 799846
+      },
+      {
+        "pid": 799852,
+        "startTicks": 6366306,
+        "pgid": 799846,
+        "sid": 799846
+      },
+      {
+        "pid": 799853,
+        "startTicks": 6366308,
+        "pgid": 799846,
+        "sid": 799846
+      },
+      {
+        "pid": 799855,
+        "startTicks": 6366309,
+        "pgid": 799846,
+        "sid": 799846
+      },
+      {
+        "pid": 799895,
+        "startTicks": 6367093,
+        "pgid": 799895,
+        "sid": 799895
+      },
+      {
+        "pid": 800064,
+        "startTicks": 6368239,
+        "pgid": 799895,
+        "sid": 799895
+      },
+      {
+        "pid": 800066,
+        "startTicks": 6368259,
+        "pgid": 799895,
+        "sid": 799895
+      },
+      {
+        "pid": 800069,
+        "startTicks": 6368283,
+        "pgid": 799895,
+        "sid": 799895
+      },
+      {
+        "pid": 800073,
+        "startTicks": 6368319,
+        "pgid": 799895,
+        "sid": 799895
+      },
+      {
+        "pid": 800075,
+        "startTicks": 6368344,
+        "pgid": 799895,
+        "sid": 799895
+      },
+      {
+        "pid": 800082,
+        "startTicks": 6369126,
+        "pgid": 800082,
+        "sid": 800082
+      },
+      {
+        "pid": 800096,
+        "startTicks": 6369258,
+        "pgid": 800096,
+        "sid": 800096
+      },
+      {
+        "pid": 800099,
+        "startTicks": 6369393,
+        "pgid": 800099,
+        "sid": 800099
+      },
+      {
+        "pid": 800103,
+        "startTicks": 6369570,
+        "pgid": 800103,
+        "sid": 800103
+      }
+    ],
+    "originalGroups": [
+      798539,
+      798594,
+      798595,
+      798598,
+      798599,
+      798600,
+      798602,
+      798607,
+      798608,
+      798639,
+      798757,
+      799326,
+      799634,
+      799846,
+      799895,
+      800082,
+      800096,
+      800099,
+      800103
+    ],
+    "originalSessions": [
+      798539,
+      798594,
+      798595,
+      798598,
+      798599,
+      798600,
+      798602,
+      798607,
+      798608,
+      798639,
+      798757,
+      799326,
+      799634,
+      799846,
+      799895,
+      800082,
+      800096,
+      800099,
+      800103
+    ],
+    "originalObserverSamples": [
+      {
+        "UTC": "2026-12-13T15:31:15.295020+00:00",
+        "exactBirthMatches": [],
+        "namespaceMatches": [],
+        "processGroupMatches": [],
+        "sessionMatches": [],
+        "unresolved": []
+      },
+      {
+        "UTC": "2026-12-13T15:31:15.550065+00:00",
+        "exactBirthMatches": [],
+        "namespaceMatches": [],
+        "processGroupMatches": [],
+        "sessionMatches": [],
+        "unresolved": []
+      }
+    ],
+    "originalPrivateTmpEmpty": true,
+    "lockIdentities": {
+      "acquisition": {
+        "availableWithoutCreation": true,
+        "bytes": 0,
+        "dev": 2049,
+        "gid": 1003,
+        "inode": 5333437,
+        "mode": "0o600",
+        "path": "/mnt/development/projects/worktrees/hanlin-audit-real-git-uid999-3be487f3-01/evidence/materialization.lock",
+        "uid": 999
+      },
+      "phase": {
+        "availableWithoutCreation": true,
+        "bytes": 0,
+        "dev": 2049,
+        "gid": 1003,
+        "inode": 5244614,
+        "mode": "0o600",
+        "path": "/mnt/development/projects/worktrees/hanlin-audit-real-git-uid999-3be487f3-01/evidence/original-audit-producer-fixtures-01/run.lock",
+        "uid": 999
+      }
+    },
+    "RootReturnReceipt": "92b44ae64d15f8b0a2b3cfe5d7a101cda354b458",
+    "observer": {
+      "pgid": 829744,
+      "pid": 829744,
+      "pythonOptimize": 0,
+      "pythonVersion": "3.12.3 (main, Nov 25 2026, 18:13:16) [GCC 13.3.0]",
+      "sid": 829744,
+      "startTicks": 6519941
+    },
+    "transportChildren": [
+      {
+        "pid": 831780,
+        "startTicks": 6536775,
+        "pgid": 831780,
+        "sid": 831780
+      }
+    ],
+    "knownBirthsWithObserverAndTransport": 33,
+    "derivedUniquePGIDs": 21,
+    "derivedUniqueSIDs": 21,
+    "rootCombinedReturnSamples": [
+      {
+        "UTC": "2026-12-13T15:33:43.580857+00:00",
+        "matches": [],
+        "unresolved": [],
+        "locks": [
+          {
+            "path": "/mnt/development/projects/worktrees/hanlin-audit-real-git-uid999-3be487f3-01/evidence/materialization.lock",
+            "identity": {
+              "dev": 2049,
+              "inode": 5333437,
+              "uid": 999,
+              "gid": 1003,
+              "mode": "0o600"
+            },
+            "existingLockAcquiredAndReleased": true
+          },
+          {
+            "path": "/mnt/development/projects/worktrees/hanlin-audit-real-git-uid999-3be487f3-01/evidence/original-audit-producer-fixtures-01/run.lock",
+            "identity": {
+              "dev": 2049,
+              "inode": 5244614,
+              "uid": 999,
+              "gid": 1003,
+              "mode": "0o600"
+            },
+            "existingLockAcquiredAndReleased": true
+          }
+        ],
+        "receiptStable": true,
+        "observerUploadAbsent": true
+      },
+      {
+        "UTC": "2026-12-13T15:33:43.862110+00:00",
+        "matches": [],
+        "unresolved": [],
+        "locks": [
+          {
+            "path": "/mnt/development/projects/worktrees/hanlin-audit-real-git-uid999-3be487f3-01/evidence/materialization.lock",
+            "identity": {
+              "dev": 2049,
+              "inode": 5333437,
+              "uid": 999,
+              "gid": 1003,
+              "mode": "0o600"
+            },
+            "existingLockAcquiredAndReleased": true
+          },
+          {
+            "path": "/mnt/development/projects/worktrees/hanlin-audit-real-git-uid999-3be487f3-01/evidence/original-audit-producer-fixtures-01/run.lock",
+            "identity": {
+              "dev": 2049,
+              "inode": 5244614,
+              "uid": 999,
+              "gid": 1003,
+              "mode": "0o600"
+            },
+            "existingLockAcquiredAndReleased": true
+          }
+        ],
+        "receiptStable": true,
+        "observerUploadAbsent": true
+      }
+    ],
+    "RootPublisherPID": 831779,
+    "RootPublisherProviderExit": 0,
+    "exactExistingLocksJoin": true,
+    "providerCommandPathMatchesReturnedAbsentPath": true,
+    "allKnownReturnChecks": {
+      "providerNatural0": true,
+      "providerReceiptMatchesWholePublished": true,
+      "providerSummaryMatchesRaw": true,
+      "observerPathsMatch": true,
+      "returnNatural0": true,
+      "returnReceiptFullStable": true,
+      "returnedCountExact": true,
+      "counts": {
+        "originalBirths": 31,
+        "originalPG": 19,
+        "originalSID": 19,
+        "withObserverTransportBirths": 33,
+        "uniquePG": 21,
+        "uniqueSID": 21,
+        "returnPublisherPID": 831779
+      },
+      "originalTwiceAbsent": true,
+      "rootReturnTwoCleanSamples": true,
+      "rootReturnTimes": [
+        "2026-12-13T15:33:43.580857+00:00",
+        "2026-12-13T15:33:43.862110+00:00"
+      ],
+      "rootReceiptTimesOrdered": true,
+      "rootOutputWritesLimited": true,
+      "rawResources": {
+        "maxRSS": 333168640,
+        "ramLimit": 536870912,
+        "maxRootAllocated": 95227904,
+        "startAllocated": 87470080,
+        "incrementalBeforeReceipt": 7757824,
+        "receiptReserve": 8388608,
+        "incrementalLimit": 134217728,
+        "elapsed": 141.64985299699765,
+        "checkedWhole": 600,
+        "providerSeconds": 142.19,
+        "providerLimit": 660
+      },
+      "observerResources": {
+        "maxRSS": 128262144,
+        "rssLimit": 268435456,
+        "incrementalBeforeReceipt": 0,
+        "actualReceiptAllocated": 3076096,
+        "newLimit": 16777216,
+        "receiptBytes": 3071895,
+        "receiptCap": 8388608,
+        "rootBeforeReceipt": 99844096,
+        "rootCap": 536870912,
+        "elapsed": 24.908989834999375,
+        "checkedWhole": 100,
+        "providerElapsed": 25.64,
+        "providerLimit": 120,
+        "minFreeBytes": 14873837568,
+        "remainingDiskMargin": 1073741824
+      },
+      "rawWithinBounds": true,
+      "observerWithinBounds": true,
+      "entryLedger": {
+        "ramComputed": 7784628224,
+        "ramStated": 7784628224,
+        "diskComputed": 7834959872,
+        "diskStated": 7834959872
+      },
+      "entryAvailable": {
+        "ram": 11369705472,
+        "disk": 14963961856
+      },
+      "entryPassed": true,
+      "returnLedger": {
+        "ramComputed": 5905580032,
+        "ramStated": 5905580032,
+        "diskComputed": 4496293888,
+        "diskStated": 4496293888
+      },
+      "returnEntryPassed": true,
+      "ownershipBoundary": "Foreign owner-reported closure entries in named ledgers are coordination inputs, not this peer's independent foreign-process or product acceptance."
+    },
+    "boundary": "Two source-reviewed observer samples establish original 31-birth/19-PG/19-SID and namespace closure. Root's later combined read-only return reports the original identities plus observer and upload child absent twice, both existing locks available and upload absent. The Root publisher itself is closed by its natural provider terminal result. No whole-host idle or foreign-process absence is claimed."
+  },
+  "preservedFailures": {
+    "originalAcquisition": {
+      "git": "7bd9ab86ca03cba5388217a1c50807240c6be925",
+      "status": "FAILED_OR_INCOMPLETE_REAL_GIT_MATERIALIZATION",
+      "unchangedControlJoin": true
+    },
+    "originalObserver": {
+      "git": "6077b823cd98ee301f45a7eb7350d48625f7986b",
+      "provider": "b198841a7a97836167bd258d1395e9c1d3683dea",
+      "returncode": 1,
+      "qualificationProduced": false
+    },
+    "independentAcquisitionQualification": {
+      "git": "130da12d02f96705207a490b13caf001994bca59",
+      "peer": "0b558125df00be6d1ff957c3bbb1f27b8d4f93ed",
+      "doesNotRelabelOriginalFailure": true
+    },
+    "actualPostflightPreserves": {
+      "acquisitionErrors": [
+        "final custody: AssertionError: closed Git log physical identity changed"
+      ],
+      "acquisitionStatus": "FAILED_OR_INCOMPLETE_REAL_GIT_MATERIALIZATION",
+      "firstObserverFailure": {
+        "commandPath": "/var/lib/sentinelx/uploads/.sentinelx_uploads/script_job_a2814ec4d0374495990c3805c01f563c/shortcuts-git-failure-postflight-6077-3be487f3.py",
+        "controller": {
+          "bytes": 36827,
+          "git": "6077b823cd98ee301f45a7eb7350d48625f7986b",
+          "sha256": "318a19a17c6b2bfe3181a9b7438dec5aa2970cb1535943b421f51c988ab90e8b"
+        },
+        "durationSeconds": 0.93,
+        "originalStatusPreserved": true,
+        "provider": {
+          "bytes": 794,
+          "git": "b198841a7a97836167bd258d1395e9c1d3683dea",
+          "sha256": "52c94f74a017bbb739cc8feb654c7613bf7431a69f893aede38051e741def8a9"
+        },
+        "qualificationProduced": false,
+        "reportedFailureLine": 211,
+        "returncode": 1,
+        "sourcePeer": "737f20c49d3a072520d90263b4d39a5c78fbb139",
+        "sourceReceipt": "21ec0d5573cfe565ffa2d3ec2672b33326a97103"
+      },
+      "noRetroactiveAcquisitionSuccess": true
+    }
+  },
+  "sourceAttribution": {
+    "originalExecution": {
+      "basis": "Root's immutable exact original request/body attribution plus actual terminal provider; no kernel/server-side source attestation is inferred.",
+      "controller": {
+        "bytes": 84991,
+        "git": "7287087a2e2af30e4fee78cf109f3468ab646b58",
+        "sha256": "9d1bfeb4f8e150fbc09e7c35575db1d85ceaf13873738ffed81d974cc71f2e86"
+      },
+      "conversation": "conv-3be487f363704f81bcec61339386b15f",
+      "dispatchEvidence": {
+        "bytes": 4448,
+        "git": "a0c98812974c2a3564e98caee3c9503e183e2050",
+        "sha256": "f40d4692160756adc3e10b9ce463a982ed968cd25e58534a4e692e3053d01821"
+      },
+      "ephemeralSourceDigestAttested": false,
+      "originalCommandPath": null,
+      "providerEvidence": {
+        "bytes": 26159,
+        "git": "fb050dd72c4cbb9ee2125f8ecdeeed15148f3d7c",
+        "sha256": "b4f7ca20f0f5a6fd9e875e3161020eefb1c0f2cb30af2666b063bab16f86a1da"
+      },
+      "requestedFilename": "shortcuts-original-audit-728708-3be487f3.py",
+      "rootAgent": "agent-d14b8a6f85cc47e1a22c53d1d47477a3"
+    },
+    "postflight": "Root reports exact e6c907 content supplied to the original provider. The returned exact command path, full raw receipt and provider terminal result are joined. No independently hashed ephemeral upload or kernel-side executed-source attestation is claimed.",
+    "originalCommandPathRemainsNull": true
+  },
+  "limits": [
+    "All RAM figures are sampled; checked clocks and provider ceilings are distinct. No hard kernel memory/disk quota is inferred.",
+    "Original execution NEW is incremental from its retained root allocation, plus its 8 MiB receipt reserve. Observer NEW and full-root accounting are separately evaluated.",
+    "Physical source rehash is point-in-time. Final namespace, Git metadata, tools/compiler, controls and logs were separately rechecked; continuous immutability is not claimed.",
+    "No source or generated output adoption by Main/SQC, package/native compatibility, Apple app-host compilation, Shortcuts UI, physical device, signature or release acceptance follows.",
+    "Files, locks, outputs and evidence remain retained. Future process/allocation closure does not imply disk reclamation.",
+    "The corrected publisher fixture and Run/Snippet successor were not part of frozen be094 and receive no acceptance from this Audit result.",
+    "No host action, new test, source edit, workflow dispatch, tree/commit/ref mutation or independent foreign-owner acceptance was performed by this reviewer."
+  ],
+  "noHostActionsByReviewer": true
+}

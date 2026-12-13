@@ -1,0 +1,640 @@
+{
+  "schema": "HANLIN_ORIGINAL_AUDIT_POSTFLIGHT_ACTUAL_BINDING_SOLE_SOURCE_PEER_V1",
+  "repository": "davidpovarsky/hanlin-ai",
+  "author": "/root/miniapps_share",
+  "reviewer": "/root/shortcuts_source",
+  "verdict": "CLEAR_SOURCE_BOUND_TO_ACTUAL_RECORDS_INDEPENDENT_POSTFLIGHT_AND_OBSERVER_RETURN_NOT_RUN",
+  "correctionRequired": false,
+  "scope": "Exact data-only successor from inert a0c0/7e3 to e6c907/268ac. This joins genuine published original Audit evidence but does not perform a fresh physical observation or activate the observer.",
+  "independentBoundary": "Reviewer did not author this binding. Reviewer authored prior32d observation helpers and independently reviewed inert a0c0 and original728708; shared source lineage is disclosed. All bound fields and whole deltas were independently reconstructed.",
+  "parent": {
+    "controller": {
+      "git": "a0c0ad33750584403c77615734c04d8dae069231",
+      "bytes": 61478,
+      "sha256": "205aff78b375e570583fe924cbd5b808950949cbe92d023c5c60dc533cf58c5a"
+    },
+    "inputs": {
+      "git": "7e3abaa9b777028ceb5c0c8e645ac2dc0576ec56",
+      "bytes": 5278,
+      "sha256": "ce7e97a2509355584759a3e17344374d212a4748c626198a775b22c30c988456"
+    },
+    "source": {
+      "git": "be618c658466c7c0ddce483bd6fdd099748cbeac",
+      "bytes": 24347,
+      "sha256": "6a69f38a34706542057c307f3f19c5b8adc9e1e69d23e6d3c6c6944fdaba797a"
+    },
+    "author": {
+      "git": "2aa59890f0d1f132cbf0c317f10fe99786ac18df",
+      "bytes": 5316,
+      "sha256": "59a7037c588b5dc5285dce6629fe81d2d4c2a406d337aea6a31e9a5b79164219"
+    },
+    "solePeer": {
+      "git": "d6f0c347254cfb8968ad62aba4f4f2ce81d931c8",
+      "bytes": 33183,
+      "sha256": "e857cf60c3d461fda9da01fb771ce1e16452ee86b6d1b57890356bf6519399d5"
+    }
+  },
+  "members": [
+    {
+      "role": "CONTROLLER",
+      "git": "e6c907ddaf4b640daef265f2f2c5016702c33800",
+      "bytes": 68830,
+      "sha256": "f3fc4b9a2823a55d4c70d9cdc668d9b4dd4e2a4280bc4d59e17d3a30fcf10e96",
+      "fullReadback": true
+    },
+    {
+      "role": "INPUTS",
+      "git": "268ac117b731a46861ba33b9eec96409440ec1d4",
+      "bytes": 12630,
+      "sha256": "c9586bdde57bccaabe365e5c02b12eccdc0f3dc3ec263f48313739562e75837e",
+      "fullReadback": true
+    },
+    {
+      "role": "INVERSE",
+      "git": "7a088fcc125c692c09ce1e1ad4045e847fc42b6d",
+      "bytes": 31574,
+      "sha256": "641c4acf72cee494f5c1074a8adf2fc62f1a44546db77af9278103303d89cdf2",
+      "fullReadback": true
+    },
+    {
+      "role": "PATCH",
+      "git": "f375a804171702434d2cd6d6b8e14a08a55f16f4",
+      "bytes": 64166,
+      "sha256": "d794a61fb1e853a303f738446218e2c20909053b8c416e4963c9418b8afae54d",
+      "fullReadback": true
+    },
+    {
+      "role": "README",
+      "git": "0340ac6335d3dd917596b203c4d4c6f03908bfed",
+      "bytes": 4615,
+      "sha256": "0149d4a6151df3f438ae41256e88f80a2284f60d8f73bf5c0d58c0bc34d8b308",
+      "fullReadback": true
+    },
+    {
+      "role": "SOURCE",
+      "git": "21dbad4e73206e3849e7152e50fd91b9090dd870",
+      "bytes": 15992,
+      "sha256": "d20627838d7e0a7e21dfcef23bdfd63a31071a03fa56b2d6239ee6b417c2ad4e",
+      "fullReadback": true
+    },
+    {
+      "role": "AUTHOR",
+      "git": "95602924a323a92917ee5eda1d1d2845a77b34ae",
+      "bytes": 6570,
+      "sha256": "95172473797baaf8a8ca9398dee05e8d1ea982c4dae74f6b11090afb05086110",
+      "fullReadback": true
+    }
+  ],
+  "membership": {
+    "objects": 7,
+    "bytes": 204377,
+    "payloadsBeforeAuthor": 6,
+    "payloadBytesBeforeAuthor": 197807,
+    "allFullGitSHA256SizeReadbacksExact": true
+  },
+  "operative": {
+    "controller": {
+      "git": "e6c907ddaf4b640daef265f2f2c5016702c33800",
+      "bytes": 68830,
+      "sha256": "f3fc4b9a2823a55d4c70d9cdc668d9b4dd4e2a4280bc4d59e17d3a30fcf10e96",
+      "fullReadback": true
+    },
+    "inputs": {
+      "git": "268ac117b731a46861ba33b9eec96409440ec1d4",
+      "bytes": 12630,
+      "sha256": "c9586bdde57bccaabe365e5c02b12eccdc0f3dc3ec263f48313739562e75837e",
+      "fullReadback": true
+    }
+  },
+  "mechanics": {
+    "typedGroups": 13,
+    "typedWholeForwardReverse": true,
+    "controllerEmbeddedGroup": 1,
+    "wholeControllerForwardReverse": true,
+    "strictPatch": [
+      {
+        "path": "controls/independent-original-audit-postflight-01.py",
+        "hunks": 2,
+        "additions": 316,
+        "deletions": 14,
+        "wholeForwardReverse": true
+      },
+      {
+        "path": "controls/POSTFLIGHT-BINDINGS.json",
+        "hunks": 2,
+        "additions": 315,
+        "deletions": 13,
+        "wholeForwardReverse": true
+      }
+    ],
+    "allFunctionsExact": 21,
+    "functionBytes": 20871,
+    "allNonactualInputFieldsUnchanged": true,
+    "actualBindingsJoinedFromImmutableAuthorities": true,
+    "rawPhysicalNsPreservedAsStrings": true,
+    "processUnion": {
+      "births": 31,
+      "groups": 19,
+      "sessions": 19,
+      "controller": {
+        "pgid": 798539,
+        "pid": 798539,
+        "ppid": 512,
+        "pythonOptimize": 0,
+        "pythonVersion": "3.12.3 (main, Nov 25 2026, 18:13:16) [GCC 13.3.0]",
+        "rssBytes": 22138880,
+        "sid": 798539,
+        "startTicks": 6356719,
+        "state": "R",
+        "subreaper": true
+      }
+    },
+    "noFreshProcessAbsenceInferred": true,
+    "providerOriginalPath": null,
+    "authenticRequestedFilename": "shortcuts-original-audit-728708-3be487f3.py",
+    "rootAttributedSourceOnly": true
+  },
+  "exactChangedPaths": [
+    [
+      "status"
+    ],
+    [
+      "actual",
+      "root"
+    ],
+    [
+      "actual",
+      "evidence"
+    ],
+    [
+      "actual",
+      "phaseDirectory"
+    ],
+    [
+      "actual",
+      "logDirectory"
+    ],
+    [
+      "actual",
+      "result"
+    ],
+    [
+      "actual",
+      "provider"
+    ],
+    [
+      "actual",
+      "controller"
+    ],
+    [
+      "actual",
+      "ownedProcessIdentities"
+    ],
+    [
+      "actual",
+      "phaseLock"
+    ],
+    [
+      "actual",
+      "acquisitionLock"
+    ],
+    [
+      "actual",
+      "resultOutcome"
+    ],
+    [
+      "actual",
+      "sourceAttribution"
+    ]
+  ],
+  "preservation": {
+    "otherInputFieldsWholeExact": true,
+    "allOtherControllerBytesWholeExact": true,
+    "all21CallableBodiesWholeExact": true,
+    "noLogicCommandOracleReporterTimeoutResourceWritePathOrComparisonChanges": true,
+    "sourceCommit": "be0944851401f384e55a40c723e222f8d82dd298",
+    "sourceTree": "8a053bd9007e3c18772fcf39a42633f0e0d8b1e1",
+    "originalAuditInput": {
+      "git": "363dc912bb98e35d4dc2a4ae3bf308fdb593f298",
+      "bytes": 14908,
+      "sha256": "7362186cf75dd545fc643d6c171465d56b8ac9b064d4b207e295b92c121063fe"
+    },
+    "originalActivationBindings": {
+      "git": "07431e9fd475e4297a160941e6f555f298adaa0d",
+      "bytes": 9255,
+      "sha256": "20d84536f95883e5eec76a52466a32d0358b0b972f23d98e2157e37516342209"
+    },
+    "originalAcquisitionFailureAnd6077FailurePreserved": true,
+    "inertParentAndInertPeerRemainHistoricalUnchanged": true
+  },
+  "actualAuthoritiesReadWhole": [
+    {
+      "role": "rawAudit",
+      "git": "73c615e65ab77dae17224a5df69cd2dca31a5673",
+      "bytes": 4611384,
+      "sha256": "fe8628d2ae28f8a52d72dd482f500a4a14ecc384abdd0692e928205b541474dc",
+      "fullReadback": true
+    },
+    {
+      "role": "terminalProvider",
+      "git": "fb050dd72c4cbb9ee2125f8ecdeeed15148f3d7c",
+      "bytes": 26159,
+      "sha256": "b4f7ca20f0f5a6fd9e875e3161020eefb1c0f2cb30af2666b063bab16f86a1da",
+      "fullReadback": true
+    },
+    {
+      "role": "physicalPublication",
+      "git": "7a80371625bc0fd0e541661ac4dbbb1ce9a5083d",
+      "bytes": 12928,
+      "sha256": "cf1f06d7bd24ca96aa25e0492cd997c979478ad26da8f828cded308aa0742c3f",
+      "fullReadback": true
+    },
+    {
+      "role": "requestSourceAttribution",
+      "git": "a0c98812974c2a3564e98caee3c9503e183e2050",
+      "bytes": 4448,
+      "sha256": "f40d4692160756adc3e10b9ce463a982ed968cd25e58534a4e692e3053d01821",
+      "fullReadback": true
+    },
+    {
+      "role": "actualNodeLog",
+      "git": "60940443974b6f831107d1f8697a6cd1be135874",
+      "bytes": 6934,
+      "sha256": "b683173110cb374a53a0b942b0614e9a7451ce6d550652a0a0c4b7b1f225c93b",
+      "fullReadback": true
+    },
+    {
+      "role": "actualPythonLog",
+      "git": "f9f8ffa80eff9b046dfa26429db70136c682b3de",
+      "bytes": 697,
+      "sha256": "611e13c0a329a680693a69fe06410df1dda66b0d59ab70eabf4ccb45576194f4",
+      "fullReadback": true
+    }
+  ],
+  "actualBindingJoin": {
+    "root": {
+      "dev": 2049,
+      "gid": 1003,
+      "inode": 5333146,
+      "mode": "0o2700",
+      "uid": 999
+    },
+    "evidence": {
+      "dev": 2049,
+      "gid": 1003,
+      "inode": 5333160,
+      "mode": "0o2700",
+      "uid": 999
+    },
+    "phaseDirectory": {
+      "dev": 2049,
+      "gid": 1003,
+      "inode": 5244612,
+      "mode": "0o2700",
+      "uid": 999
+    },
+    "logDirectory": {
+      "dev": 2049,
+      "gid": 1003,
+      "inode": 5244613,
+      "mode": "0o2700",
+      "uid": 999
+    },
+    "allFourDirectoryBindingsEqualRawControllerRecord": true,
+    "result": {
+      "dev": 2049,
+      "inode": 5302838,
+      "uid": 999,
+      "gid": 1003,
+      "mode": "0o600",
+      "mtime_ns": "1797174363629184151",
+      "ctime_ns": "1797174363629184151",
+      "allocatedBytes": 4612096,
+      "bytes": 4611384,
+      "git": "73c615e65ab77dae17224a5df69cd2dca31a5673",
+      "sha256": "fe8628d2ae28f8a52d72dd482f500a4a14ecc384abdd0692e928205b541474dc"
+    },
+    "rawResultHashAndCompletePhysicalPublicationMatch": true,
+    "physicalNsValuesAreExactDecimalStrings": true,
+    "physicalAuthorityUTC": "2026-12-13T15:09:43.730343+00:00",
+    "controller": {
+      "pgid": 798539,
+      "pid": 798539,
+      "ppid": 512,
+      "pythonOptimize": 0,
+      "pythonVersion": "3.12.3 (main, Nov 25 2026, 18:13:16) [GCC 13.3.0]",
+      "rssBytes": 22138880,
+      "sid": 798539,
+      "startTicks": 6356719,
+      "state": "R",
+      "subreaper": true
+    },
+    "controllerWholeRecordEqualsActualRaw": true,
+    "processUnion": {
+      "derivation": "Exact controller plus each recorded descendant's last row plus each direct command birth row, keyed by PID/startTicks and sorted. No invented process identity.",
+      "identities": 31,
+      "groups": 19,
+      "sessions": 19,
+      "all31RowsEqualBoundInputs": true,
+      "contemporaneousAbsenceClaim": false,
+      "observerWillCheckFreshTwoSamples": true
+    },
+    "phaseLock": {
+      "dev": 2049,
+      "gid": 1003,
+      "inode": 5244614,
+      "mode": "0o600",
+      "uid": 999
+    },
+    "acquisitionLock": {
+      "dev": 2049,
+      "inode": 5333437,
+      "uid": 999,
+      "gid": 1003,
+      "mode": "0o600"
+    },
+    "phaseLockEqualsActualOwnLockIdentity": true,
+    "acquisitionLockEqualsFullActualControlRecord": true,
+    "noLockCreationOrRepair": true,
+    "originalOutcome": {
+      "status": "ORIGINAL_FOUR_PRODUCERS_AND_TWO_FIXTURE_COMMANDS_COMPLETE_CUSTODY_LOG_REVIEW_PENDING",
+      "errors": [],
+      "testOutcome": "COMPLETE_ORIGINAL_RAW_LOGS_REQUIRE_INDEPENDENT_17_NODE_3_PYTHON_REVIEW",
+      "originalSixCommandCount": 6
+    },
+    "originalRawOutcomeRetainedByteForByte": true,
+    "provider": {
+      "job": "job_37b0b1930347",
+      "terminal": true,
+      "status": "succeeded",
+      "started": "2026-12-13T15:03:41.567528+00:00",
+      "finished": "2026-12-13T15:06:03.756818+00:00",
+      "durationSeconds": 142.19,
+      "exitCode": 0,
+      "error": null,
+      "outputTruncated": false,
+      "timeoutSeconds": 660,
+      "commandPath": null,
+      "requestedFilename": "shortcuts-original-audit-728708-3be487f3.py",
+      "evidence": {
+        "git": "fb050dd72c4cbb9ee2125f8ecdeeed15148f3d7c",
+        "bytes": 26159,
+        "sha256": "b4f7ca20f0f5a6fd9e875e3161020eefb1c0f2cb30af2666b063bab16f86a1da"
+      },
+      "requestAttribution": {
+        "git": "a0c98812974c2a3564e98caee3c9503e183e2050",
+        "bytes": 4448,
+        "sha256": "f40d4692160756adc3e10b9ce463a982ed968cd25e58534a4e692e3053d01821"
+      },
+      "physicalPublication": {
+        "git": "7a80371625bc0fd0e541661ac4dbbb1ce9a5083d",
+        "bytes": 12928,
+        "sha256": "cf1f06d7bd24ca96aa25e0492cd997c979478ad26da8f828cded308aa0742c3f"
+      },
+      "ephemeralSourceIndependentlyHashed": false
+    },
+    "sourceAttribution": {
+      "controller": {
+        "git": "7287087a2e2af30e4fee78cf109f3468ab646b58",
+        "bytes": 84991,
+        "sha256": "9d1bfeb4f8e150fbc09e7c35575db1d85ceaf13873738ffed81d974cc71f2e86"
+      },
+      "dispatchEvidence": {
+        "git": "a0c98812974c2a3564e98caee3c9503e183e2050",
+        "bytes": 4448,
+        "sha256": "f40d4692160756adc3e10b9ce463a982ed968cd25e58534a4e692e3053d01821"
+      },
+      "providerEvidence": {
+        "git": "fb050dd72c4cbb9ee2125f8ecdeeed15148f3d7c",
+        "bytes": 26159,
+        "sha256": "b4f7ca20f0f5a6fd9e875e3161020eefb1c0f2cb30af2666b063bab16f86a1da"
+      },
+      "rootAgent": "agent-d14b8a6f85cc47e1a22c53d1d47477a3",
+      "conversation": "conv-3be487f363704f81bcec61339386b15f",
+      "requestedFilename": "shortcuts-original-audit-728708-3be487f3.py",
+      "originalCommandPath": null,
+      "ephemeralSourceDigestAttested": false,
+      "basis": "Root's immutable exact original request/body attribution plus actual terminal provider; no kernel/server-side source attestation is inferred."
+    },
+    "requestToTerminalJoin": {
+      "exactJobAndHost": true,
+      "actualJob": "job_37b0b1930347",
+      "host": "host_d9371d7904a92eba",
+      "directRequestInterpreter": "python3",
+      "sudo": false,
+      "background": true,
+      "cleanup": true,
+      "timeoutSeconds": 660,
+      "authenticRequestedFilename": "shortcuts-original-audit-728708-3be487f3.py",
+      "originalProviderCommandPath": null,
+      "ephemeralSourceIndependentlyHashed": false,
+      "attributionMeaning": "Root's immutable exact request/body attribution and actual terminal provider. No kernel/server-side executing-source digest is inferred."
+    }
+  },
+  "recordedActualLogs": {
+    "node": {
+      "identity": {
+        "git": "60940443974b6f831107d1f8697a6cd1be135874",
+        "bytes": 6934,
+        "sha256": "b683173110cb374a53a0b942b0614e9a7451ce6d550652a0a0c4b7b1f225c93b",
+        "fullReadback": true
+      },
+      "actualNames": [
+        "actual Expo grouped cases and explicitly connected external cases cover the typed facade",
+        "a delegated prefix cannot hide a missing operation or a disconnected callback",
+        "the connected assistant factory is explicit without relaxing other constructor arguments",
+        "Shortcuts progress requires its actual validated callback and owned claimed dispatch",
+        "unconnected or dead helper validation cannot qualify the Shortcuts operation",
+        "external operations retain the actual load, request and callback connection",
+        "dead external callback helpers do not replace the connected scoped declarations",
+        "all current manifest fields have source authorities and future reader/schema drift is visible",
+        "declared action schemas remain mapped to the original canonical reader and fail on field drift",
+        "actual importer and sessions reconcile independent original versions and the bridge baseline",
+        "future independent Core iOS and SwiftUI updates reach both generated consumers",
+        "stale direct-session runtime and using iOS as the Core ceiling both fail the audit",
+        "original dependency drift and public runtime metadata drift remain rejected separately",
+        "Native API facade versions follow the resolved graph and reject an actual exported mismatch",
+        "Expo UI public runtime metadata follows the installed original runtime across every mirror",
+        "Worklets native compiler flags belong to the dynamic core and match the resolved original JS graph",
+        "Worklets native compiler definition follows future exact resolver selection without changing other settings"
+      ],
+      "summary": {
+        "tests": 17,
+        "suites": 0,
+        "pass": 17,
+        "fail": 0,
+        "cancelled": 0,
+        "skipped": 0,
+        "todo": 0
+      },
+      "format": "spec",
+      "completeActualLogHashJoinsRawResult": true
+    },
+    "python": {
+      "identity": {
+        "git": "f9f8ffa80eff9b046dfa26429db70136c682b3de",
+        "bytes": 697,
+        "sha256": "611e13c0a329a680693a69fe06410df1dda66b0d59ab70eabf4ccb45576194f4",
+        "fullReadback": true
+      },
+      "actualRows": [
+        {
+          "name": "test_local_results_do_not_inflate_canonical_runtime_or_os_acceptance",
+          "qualifiedName": "__main__.NativePresentationReachabilityTests.test_local_results_do_not_inflate_canonical_runtime_or_os_acceptance",
+          "result": "ok"
+        },
+        {
+          "name": "test_openui_draft_ack_output_and_schema_records_follow_original_source_boundaries",
+          "qualifiedName": "__main__.NativePresentationReachabilityTests.test_openui_draft_ack_output_and_schema_records_follow_original_source_boundaries",
+          "result": "ok"
+        },
+        {
+          "name": "test_removed_native_intent_or_share_adapter_fails_source_admission",
+          "qualifiedName": "__main__.NativePresentationReachabilityTests.test_removed_native_intent_or_share_adapter_fails_source_admission",
+          "result": "ok"
+        }
+      ],
+      "summary": [
+        {
+          "tests": 3,
+          "seconds": "12.933"
+        }
+      ],
+      "terminals": [
+        "OK"
+      ],
+      "completeActualLogHashJoinsRawResult": true,
+      "negativeCasesSourceDeclared": 13,
+      "negativeCasesPrintedSeparately": null
+    },
+    "freshPhysicalReturn": "NOT_ESTABLISHED_BY_LOG_REVIEW"
+  },
+  "recordedOriginalCommandSummary": {
+    "totalPhaseCommands": 18,
+    "originalProducerFixtureCommands": [
+      {
+        "name": "inventory-write",
+        "role": "original-producer",
+        "returncode": 0,
+        "status": "RETURNED_ZERO_COMPLETE_LOGS_OWNED_FAMILY_ABSENT",
+        "secondsLimit": 60,
+        "elapsedSeconds": 1.6408501930054626
+      },
+      {
+        "name": "inventory-check",
+        "role": "original-producer",
+        "returncode": 0,
+        "status": "RETURNED_ZERO_COMPLETE_LOGS_OWNED_FAMILY_ABSENT",
+        "secondsLimit": 60,
+        "elapsedSeconds": 1.65955073099758
+      },
+      {
+        "name": "reachability-generate",
+        "role": "original-producer",
+        "returncode": 0,
+        "status": "RETURNED_ZERO_COMPLETE_LOGS_OWNED_FAMILY_ABSENT",
+        "secondsLimit": 60,
+        "elapsedSeconds": 13.883646657995996
+      },
+      {
+        "name": "reachability-check",
+        "role": "original-producer",
+        "returncode": 0,
+        "status": "RETURNED_ZERO_COMPLETE_LOGS_OWNED_FAMILY_ABSENT",
+        "secondsLimit": 60,
+        "elapsedSeconds": 12.863997264998034
+      },
+      {
+        "name": "node-fixtures",
+        "role": "original-fixture",
+        "returncode": 0,
+        "status": "RETURNED_ZERO_COMPLETE_LOGS_OWNED_FAMILY_ABSENT",
+        "secondsLimit": 120,
+        "elapsedSeconds": 1.371298302001378
+      },
+      {
+        "name": "python-fixtures",
+        "role": "original-fixture",
+        "returncode": 0,
+        "status": "RETURNED_ZERO_COMPLETE_LOGS_OWNED_FAMILY_ABSENT",
+        "secondsLimit": 120,
+        "elapsedSeconds": 13.689850601003855
+      }
+    ],
+    "completeRawCommandStatusesAllZero": true,
+    "controllerRawStatus": "ORIGINAL_FOUR_PRODUCERS_AND_TWO_FIXTURE_COMMANDS_COMPLETE_CUSTODY_LOG_REVIEW_PENDING",
+    "controllerRawErrors": [],
+    "controllerElapsedSeconds": 141.64985299699765,
+    "providerDurationSeconds": 142.19,
+    "rawTestOutcome": "COMPLETE_ORIGINAL_RAW_LOGS_REQUIRE_INDEPENDENT_17_NODE_3_PYTHON_REVIEW",
+    "meaning": "Recorded complete output/status evidence, not a substitute for the pending fresh source/index/compiler/control/log and process/lock postflight."
+  },
+  "inheritedObservationContract": {
+    "inertSourcePeer": "d6f0c347254cfb8968ad62aba4f4f2ce81d931c8",
+    "completeSourceFiles": 3103,
+    "immutableSourceFiles": 3099,
+    "allowedOutputs": 4,
+    "sourceNamespaceEntries": 3824,
+    "fullIndexEntries": 23272,
+    "trackedSwiftFiles": 2971,
+    "controls": 12,
+    "compilerNamespaceEntries": 199,
+    "completePhaseStreams": 36,
+    "allOrdinarySourceControlToolTuplesExact": true,
+    "historicalAllocationOnlyException": "Only completed historical Git-metadata and closed-log observations exclude allocatedBytes cross-time. Stable identity/content and fresh within-observer comparisons remain full.",
+    "recordedExpectedBirthsNotCurrentAbsence": true,
+    "exactPhaseAndAcquisitionNoncreatingLocks": true,
+    "exclusiveReceipt": "evidence/original-audit-producer-fixtures-01/independent-return-01.json",
+    "proposedResources": {
+      "sampledOwnRAMBytes": 268435456,
+      "ownedEvidenceNEWBytes": 16777216,
+      "checkedWholeSeconds": 100,
+      "providerSeconds": 120,
+      "receiptCapBytes": 8388608,
+      "resourceEntryAvailableRAMFloorBytes": 268435456,
+      "remainingDiskMarginBytes": 1073741824,
+      "rootAggregateBoundFromOriginalObserverBytes": 536870912,
+      "sourceFileCapBytes": 16777216,
+      "ordinaryStreamCapBytes": 4194304,
+      "indexStreamCapBytes": 8388608,
+      "forecastOnlyUntilFreshRootAdmission": true,
+      "sampledNotHardKernelQuota": true
+    },
+    "freshNamedRootAdmissionRequired": true,
+    "observerOwnTerminalAndIndependentReturnRequired": true
+  },
+  "receiptAndProvenancePrecision": {
+    "completeRawAuditReserialized": false,
+    "rawOriginalCompilerIntegerNsNotRoundTripped": true,
+    "sourcePeerDoesNotProveHostContinuousQuiescence": true,
+    "providerPublicationTransportClosureDoesNotReplaceAuditReturn": true,
+    "noPhysicalNativeAppleApplicationOrMainSQCAdoptionCredit": true,
+    "priorFailuresNotReclassified": true,
+    "noAutomaticRetryOrRepair": true
+  },
+  "findings": [],
+  "sourceReadback": {
+    "allFinalSevenObjectsExact": true,
+    "wholeTypedInverse": true,
+    "wholeControllerInverse": true,
+    "fourStrictHunksBothDirections": true,
+    "all21FunctionsExact": true,
+    "originalOpaqueActualRawPreserved": true
+  },
+  "actualThisReviewer": {
+    "immutableGitBodyReads": true,
+    "pureJSDataAndStringVerification": true,
+    "hostCalls": 0,
+    "syntaxOrBytecode": 0,
+    "subprocesses": 0,
+    "GitCommands": 0,
+    "producerRuns": 0,
+    "fixtureRuns": 0,
+    "compilerRuns": 0,
+    "postflightRuns": 0,
+    "nativeActions": 0,
+    "treeCommitRefChanges": 0,
+    "productSourceWrites": 0
+  },
+  "nextGate": "Root reviews this exact binding, performs any required original syntax qualification and fresh physical/resource admission, invokes only the reviewed observer once, preserves its full actual result and independently qualifies that observer's own return. No current phase acceptance is manufactured from this source-only review."
+}

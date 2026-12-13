@@ -1,0 +1,33 @@
+{
+  "schema": "root.exact-audit-acquisition-request-attribution.v1",
+  "repository": "davidpovarsky/hanlin-ai",
+  "source": {
+    "git": "397472d543015ef790a397087e8533b47c6c6d7d",
+    "bytes": 774237,
+    "sha256": "97645d7537d51d0317d2f6ad18823551683c60f6df3aee10f5c4ba869a64c98f"
+  },
+  "request": {
+    "link_id": "link_6b037fa8537081919acb0c7a2cb11e3e",
+    "host_id": "host_d9371d7904a92eba",
+    "interpreter": "python3",
+    "sudo": false,
+    "timeout": 540,
+    "cleanup": true,
+    "filename": "shortcuts-audit-real-git-397472-3be487f3.py",
+    "background": true,
+    "notify_resend": false,
+    "notify_telegram": false
+  },
+  "actualJob": "job_ef4403161508",
+  "actualResult": "FAILED_OR_INCOMPLETE_REAL_GIT_MATERIALIZATION",
+  "actualClosedRaw": "7bd9ab86ca03cba5388217a1c50807240c6be925",
+  "attribution": "Root supplied exact full source body to Sentinel request; background provider did not expose actual ephemeral commandPath. No independent hash of uploaded temporary script is claimed.",
+  "commandPath": null,
+  "observedOriginalProcess": {
+    "pid": 733898,
+    "startTicks": 5940384,
+    "pgid": 733898,
+    "sid": 733898
+  },
+  "productTestsExecuted": false
+}
