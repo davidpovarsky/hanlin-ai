@@ -1,0 +1,124 @@
+{
+  "archiveGitRevisionAsserted": false,
+  "archiveMembersExtracted": 0,
+  "controllerCommit": "cd77d76632486db6da6a53f5e1809f29abcf9efa",
+  "controllerSHA256": "6f03967fcabccaa345e93fade8637d3ddc83e1e856af717e342299472b4dd228",
+  "distributionAllowed": false,
+  "elapsedSeconds": 0.20317215499999008,
+  "errorBodyIsBoundedPrefix": false,
+  "failure": {
+    "message": "HTTP status refused without retry: 302",
+    "type": "Refusal"
+  },
+  "finalStorageObservation": {
+    "allocatedBytes": 24576,
+    "logicalBytes": 18292
+  },
+  "finishedUTC": "2026-12-13T13:18:00.536727+00:00",
+  "freeDiskBytesBefore": 94432731136,
+  "http": {
+    "entityBytesOnlyNotHTTPFraming": true,
+    "omittedHeaderNames": [
+      "Content-Security-Policy",
+      "Location",
+      "Referrer-Policy",
+      "Server",
+      "Strict-Transport-Security",
+      "Vary",
+      "X-Content-Type-Options",
+      "X-Frame-Options",
+      "X-GitHub-Request-Id",
+      "X-XSS-Protection",
+      "connection",
+      "x-github-edge-region"
+    ],
+    "reason": "Found",
+    "redirectsFollowed": 0,
+    "safeHeaders": [
+      [
+        "Date",
+        "Sun, 13 Dec 2026 13:18:00 GMT"
+      ],
+      [
+        "Content-Type",
+        "text/html; charset=utf-8"
+      ],
+      [
+        "Cache-Control",
+        "no-cache"
+      ],
+      [
+        "Content-Length",
+        "0"
+      ]
+    ],
+    "status": 302
+  },
+  "maximumRequests": 1,
+  "nativeExecutions": 0,
+  "opensslVersion": "OpenSSL 3.0.13 30 Jan 2024",
+  "outputCreatedByThisInvocation": true,
+  "packageInstallations": 0,
+  "planSHA256": "4bb1722ef786165fee4f50004da71f7053ad373ce418edd593c12194439cb357",
+  "productAcceptance": false,
+  "pythonVersion": "3.12.3 (main, Aug 31 2026, 10:18:26) [GCC 13.3.0]",
+  "referenceAuthentication": {
+    "aportsRevision": "17a850105cb64f89503b8f0735b3330a65830387",
+    "archiveRootObserved": false,
+    "buildInputCompletenessEstablished": false,
+    "conditionalRecipeScopeEvaluated": false,
+    "exactRecipeSHA256": "639f1221c09ac2f3598cd8b4497c78be21a9e20ce671b298becf8531473ddf57",
+    "expectedArchiveRoot": "expat-2.11.0",
+    "expectedRootPolicyBasis": "UNOBSERVED_FIXED_FILENAME_DERIVED_POLICY",
+    "fixedBuilddirDeclaration": null,
+    "installedPackagesInClosedLedger": [
+      {
+        "architecture": "aarch64",
+        "declaredLicenseExpression": "MIT",
+        "name": "libexpat",
+        "version": "2.11.0-r0"
+      }
+    ],
+    "literalSubstitution": {
+      "archiveVersion": "2.11.0",
+      "operation": "Exactly one fixed _tagver substitution and one fixed pkgver substitution in the complete original Expat source URL token; exact original tag assignment retained, no generic resolver or shell evaluation.",
+      "pkgver": "2.11.0",
+      "resultURL": "https://github.com/libexpat/libexpat/releases/download/R_2_11_0/expat-2.11.0.tar.xz",
+      "shellEvaluated": false,
+      "sourceURLTemplate": "https://github.com/libexpat/libexpat/releases/download/$_tagver/expat-$pkgver.tar.xz"
+    },
+    "officialRecipeResponseSHA256": "6868197ae9571bee2f59cb17e297df30898d1724cd39f037c19e2ee406ae504b",
+    "otherDeclaredInputCount": 0,
+    "otherDeclaredInputsNotCollected": [],
+    "recipeBuilddirDeclared": false,
+    "recipeGitBlobID": "26e072120af3cc5bade88ce27ff73d9d07bd0511",
+    "referenceDocuments": 7,
+    "shellEvaluated": false,
+    "signatureVerificationPerformed": false,
+    "sourceGitRevisionAsserted": false,
+    "sourceVersion": "2.11.0",
+    "staticLocalInputCount": 0,
+    "vendorPatchesApplied": false
+  },
+  "requestCount": 1,
+  "requestCountSemantics": "One connection/request attempt; server receipt is known only if a response arrives",
+  "requestStartedUTC": "2026-12-13T13:18:00.383334+00:00",
+  "retainedResponseBody": {
+    "bytes": 0,
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "sha512": "cf83e1357eefb8bdf1542850d66d8007d620e4050b5715dc83f4a921d36ce9ce47d0d13c5d85f2b0ff8318d2877eec2f63b931bd47417a81a538327af927da3e"
+  },
+  "retries": 0,
+  "schema": 1,
+  "signatureVerified": false,
+  "sourceCustodyQualified": false,
+  "sourceGitRevision": null,
+  "sourceVersion": "2.11.0",
+  "startedUTC": "2026-12-13T13:18:00.333565+00:00",
+  "status": "FAILED",
+  "substitutions": 0,
+  "unit": "UNIT7_EXPAT_ORIGINAL_SOURCE_ARCHIVE_HOSTED_R1",
+  "url": "https://github.com/libexpat/libexpat/releases/download/R_2_11_0/expat-2.11.0.tar.xz",
+  "workElapsedSeconds": 0.2028897409999928,
+  "workFinishedUTC": "2026-12-13T13:18:00.536434+00:00"
+}

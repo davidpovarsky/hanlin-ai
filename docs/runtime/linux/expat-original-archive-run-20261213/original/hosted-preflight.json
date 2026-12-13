@@ -1,0 +1,24 @@
+{
+  "diskFreeBytes": 94432784384,
+  "hardQuota": false,
+  "lzma": {
+    "CRC32": true,
+    "CRC64": true,
+    "FORMAT_XZ": 1,
+    "SHA256": true,
+    "module": "/usr/lib/python3.12/lzma.py"
+  },
+  "memAvailableBytes": 15490510848,
+  "pythonExecutable": "/usr/bin/python3",
+  "pythonVersion": "3.12.3 (main, Aug 31 2026, 10:18:26) [GCC 13.3.0]",
+  "recordedAtUTC": "2026-12-13T13:17:59.781838+00:00",
+  "requiredDiskFreeBytes": 167772160,
+  "requiredMemAvailableBytes": 1073741824,
+  "runtimeSourceCommitS": "cd77d76632486db6da6a53f5e1809f29abcf9efa",
+  "schema": 1,
+  "scope": "Point-in-time hosted prerequisite and original forecast observation",
+  "sharedHostAdmissionInferred": false,
+  "status": "PASS",
+  "timeoutVersionFirstLine": "timeout (GNU coreutils) 9.4",
+  "workflowCommitW": "e1ba556c8fe081b0da021951397d215cf09c358c"
+}

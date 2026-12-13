@@ -1,0 +1,38 @@
+{
+  "actions": [],
+  "argv": [
+    "/usr/bin/nice",
+    "-n",
+    "19",
+    "/usr/bin/python3",
+    "/home/runner/work/hanlin-ai/hanlin-ai/docs/runtime/linux/expat-source-ci-20261210/collect_expat_source.py",
+    "--execute-authorized-once",
+    "--expected-commit",
+    "cd77d76632486db6da6a53f5e1809f29abcf9efa",
+    "--expected-plan-sha256",
+    "4bb1722ef786165fee4f50004da71f7053ad373ce418edd593c12194439cb357"
+  ],
+  "collectorSHA256": "6f03967fcabccaa345e93fade8637d3ddc83e1e856af717e342299472b4dd228",
+  "cwd": "/home/runner/work/hanlin-ai/hanlin-ai",
+  "environment": {
+    "GIT_CONFIG_GLOBAL": "/dev/null",
+    "GIT_CONFIG_NOSYSTEM": "1",
+    "GIT_TERMINAL_PROMPT": "0",
+    "LANG": "C",
+    "LC_ALL": "C",
+    "PATH": "/usr/bin:/bin:/usr/sbin:/sbin",
+    "PYTHONDONTWRITEBYTECODE": "1",
+    "PYTHONNOUSERSITE": "1",
+    "TMPDIR": "/home/runner/work/hanlin-ai/hanlin-linux-expat-ci-dispatch-ff770f81-r1/tmp"
+  },
+  "expectedCommit": "cd77d76632486db6da6a53f5e1809f29abcf9efa",
+  "killGraceSeconds": 5,
+  "outerProcessDeadlineSeconds": 600,
+  "planSHA256": "4bb1722ef786165fee4f50004da71f7053ad373ce418edd593c12194439cb357",
+  "retryCount": 0,
+  "rootReviewSHA256": "f6a269c63eed06f16b2f19da436d3d9d82e290f59eaf434875da5e106816497e",
+  "schema": 1,
+  "startedUTC": "2026-12-13T13:18:00.288341+00:00",
+  "terminationGraceSeconds": 10,
+  "unit": "UNIT7_EXPAT_ORIGINAL_SOURCE_ARCHIVE_HOSTED_R1"
+}

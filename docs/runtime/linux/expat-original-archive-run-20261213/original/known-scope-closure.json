@@ -1,0 +1,42 @@
+{
+  "dispatchResult": {
+    "bytes": 1890,
+    "sha256": "0ac852b7f1ff651e49bb4b555593c0a4ae87750eefba4254e447a8156a8ebccc"
+  },
+  "distributionAllowed": false,
+  "externalExitCode": 1,
+  "knownScopeAbsentTwice": true,
+  "limitation": "No full-descendant or continuous-absence claim; GNU timeout does not prove detached descendants absent",
+  "newCustodyRows": 0,
+  "outerPlanUnchanged": true,
+  "outerSourceUnchanged": true,
+  "pgid": 2566,
+  "pid": 2566,
+  "recordedAtUTC": "2026-12-13T13:18:01.587913+00:00",
+  "runtimeSourceCommitS": "cd77d76632486db6da6a53f5e1809f29abcf9efa",
+  "samples": [
+    {
+      "group": {
+        "state": "ABSENT"
+      },
+      "leader": {
+        "state": "ABSENT"
+      },
+      "recordedAtUTC": "2026-12-13T13:18:00.587692+00:00"
+    },
+    {
+      "group": {
+        "state": "ABSENT"
+      },
+      "leader": {
+        "state": "ABSENT"
+      },
+      "recordedAtUTC": "2026-12-13T13:18:01.587832+00:00"
+    }
+  ],
+  "schema": 1,
+  "scope": "Two snapshots of only the saved direct leader and equal process group",
+  "signalsDeliveredByClosure": 0,
+  "status": "FAILED",
+  "workflowCommitW": "e1ba556c8fe081b0da021951397d215cf09c358c"
+}

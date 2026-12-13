@@ -1,0 +1,223 @@
+{
+  "schema": 1,
+  "decision": "REVIEW_PASS",
+  "scope": "Independent late-binding source review only; original accepted Expat source and controls not replayed",
+  "reviewer": {
+    "name": "רון",
+    "task": "/root/chromium_compatibility",
+    "agent_id": "agent-2aacc20b30e145d398395e7b34fddb6e",
+    "run_id": "chat-59c25549bb2d4b9e9dbe8e8da8281472",
+    "conversation_id": "conv-8ea7ce8560ae4d4da947192494a98a8a"
+  },
+  "differentFromCandidateAuthor": true,
+  "candidateAuthor": "אלעד",
+  "baseCommit": "086614d4f9872b2bf072db88a623531a2010bc53",
+  "runtimeSourceCommitS": "cd77d76632486db6da6a53f5e1809f29abcf9efa",
+  "workflowCommitW": null,
+  "candidateManifest": {
+    "bytes": 1650,
+    "sha256": "013325bab53377d4502056dfbf2211a856af17b1c0fffe42e45dc98b3e648a5d",
+    "gitBlobSHA1": "e1e7b311d3625fe5bb9d8051b342962f87bdd889"
+  },
+  "candidateBodies": [
+    {
+      "path": ".github/workflows/check-runtime-dependency-updates.yml",
+      "status": "modified",
+      "bytes": 93095,
+      "sha256": "dedc10e6a3a0ef1906c32b8bfc533db56c65e5f5c05ff8b4dc2a5360e8769898",
+      "gitBlobSHA1": "1ff5827a8b3a3883984deedec4d2f5e946ec81ac"
+    },
+    {
+      "path": "docs/runtime/linux/expat-source-ci-20261210/dispatch.bound.py",
+      "status": "added",
+      "bytes": 4406,
+      "sha256": "99bebd0c2fcd78f539fe13cf944f8cd5fcc2243c08566154c49f01a217c21822",
+      "gitBlobSHA1": "e22d970763e4d895d3314bb20bb2c6cfb93bc7c8"
+    },
+    {
+      "path": "docs/runtime/linux/expat-source-ci-20261210/expat-source-objects.pack",
+      "status": "added",
+      "bytes": 93687,
+      "sha256": "79e6811d3f887bea4355dd8b3a8a11314afa603f320d5cd8d728bc40bbcb045a",
+      "gitBlobSHA1": "bc2e50c0c76a2b21ca6a18381f4b5769f04ec535"
+    },
+    {
+      "path": "docs/runtime/linux/expat-source-ci-20261210/late-binding-20261213.json",
+      "status": "added",
+      "bytes": 7361,
+      "sha256": "52463238c77ec637e163743ff226256a8903e528662486f6071120b8115d0d07",
+      "gitBlobSHA1": "d39396c8080b2c92e2156f91070681d7c0044523"
+    }
+  ],
+  "reviewScript": {
+    "bytes": 15601,
+    "sha256": "a489c98bff91b064b63aa60b46aebe32016d03b7641a4ab13c6e0864cfd70ea3",
+    "gitBlobSHA1": "2749e9c3ca3547216530374647d6d014df0c02e4"
+  },
+  "instructionCopies": {
+    "AGENTS.md": {
+      "bytes": 14137,
+      "sha256": "5892d65cd0aeee631dd6d7d4f4b99f2603b53eb3f73f756c92ab839eef225cf2",
+      "gitBlobSHA1": "a81eeb06ad7962202a23a5f9cac622889f8bff1d"
+    },
+    "OWNER_AUTHORIZATION_20261118.md": {
+      "bytes": 3733,
+      "sha256": "c873d4df5fc1fe446372341fa087f631afe30560751beb6c17a42f645f03eb4e",
+      "gitBlobSHA1": "662ede17d6b814c55518fb4f6568de3df014ce50"
+    },
+    "PROJECT_AGENT_GUIDANCE.md": {
+      "bytes": 21182,
+      "sha256": "889db8a9609aa0f0a39ce8f5cc4912f575bf821b2416a58379f16b77fc079356",
+      "gitBlobSHA1": "e2406c53941f15c10ba23662bf968a096498fa88"
+    }
+  },
+  "startedAtUTC": "2026-12-13T13:15:07.354598+00:00",
+  "finishedAtUTC": "2026-12-13T13:15:07.824115+00:00",
+  "checks": [
+    {
+      "name": "Four publication bodies and no removed baseline file",
+      "status": "EXECUTED_PASS",
+      "evidence": {
+        "paths": [
+          ".github/workflows/check-runtime-dependency-updates.yml",
+          "docs/runtime/linux/expat-source-ci-20261210/dispatch.bound.py",
+          "docs/runtime/linux/expat-source-ci-20261210/expat-source-objects.pack",
+          "docs/runtime/linux/expat-source-ci-20261210/late-binding-20261213.json"
+        ],
+        "manifest": {
+          "bytes": 1650,
+          "sha256": "013325bab53377d4502056dfbf2211a856af17b1c0fffe42e45dc98b3e648a5d",
+          "gitBlobSHA1": "e1e7b311d3625fe5bb9d8051b342962f87bdd889"
+        }
+      }
+    },
+    {
+      "name": "Exact two-edit workflow projection",
+      "status": "EXECUTED_PASS",
+      "evidence": {
+        "entireWorkflowAfterRemovingOnlyExpatChoiceAndMapEqualsBaseline": true,
+        "workflowSHA256": "dedc10e6a3a0ef1906c32b8bfc533db56c65e5f5c05ff8b4dc2a5360e8769898"
+      }
+    },
+    {
+      "name": "Original supervisor exact data specialization",
+      "status": "EXECUTED_PASS",
+      "evidence": {
+        "replacements": 7,
+        "occurrences": [
+          6,
+          1,
+          1,
+          1,
+          1,
+          2,
+          1
+        ],
+        "donor": {
+          "bytes": 4455,
+          "sha256": "7db358c364a9b146a790c6884242a1609d1520d6b198c9f63d80ffc7cac5828e",
+          "gitBlobSHA1": "1d74a2fcd70a4c4648608f61ebe460f58dd8e919"
+        },
+        "outer": {
+          "bytes": 4406,
+          "sha256": "99bebd0c2fcd78f539fe13cf944f8cd5fcc2243c08566154c49f01a217c21822",
+          "gitBlobSHA1": "e22d970763e4d895d3314bb20bb2c6cfb93bc7c8"
+        }
+      }
+    },
+    {
+      "name": "Resolved W-stage and fixed-S source paths",
+      "status": "EXECUTED_PASS",
+      "evidence": {
+        "sourceCommitS": "cd77d76632486db6da6a53f5e1809f29abcf9efa",
+        "workflowCommitW": "PENDING_PUBLICATION; never substituted for S",
+        "bound": "/home/runner/work/hanlin-ai/hanlin-linux-expat-ci-bound-ff770f81-r1",
+        "outer": "/home/runner/work/hanlin-ai/hanlin-linux-expat-ci-dispatch-ff770f81-r1",
+        "output": "/home/runner/work/hanlin-ai/hanlin-linux-expat-ci-execution-ff770f81-r1",
+        "absoluteDeltaExpressionResolvesCorrectly": true
+      }
+    },
+    {
+      "name": "No new shortcut around original execution gates",
+      "status": "EXECUTED_PASS",
+      "evidence": {
+        "originalStepOrderAndConditionsPreserved": true,
+        "separateCheckoutRefsWThenS": true,
+        "originalFreshPrerequisiteAndClosureStepsPreserved": true,
+        "jobTimeoutMinutes": "15"
+      }
+    },
+    {
+      "name": "Seven immutable original inputs and unique staged targets",
+      "status": "EXECUTED_PASS",
+      "evidence": {
+        "inputCount": 7,
+        "sourceControlsReexecuted": false,
+        "stagedNames": [
+          "dispatch.py",
+          "hosted-source-peer.json",
+          "collector-delta.patch",
+          "expat-source-objects.pack"
+        ]
+      }
+    },
+    {
+      "name": "Exact supplied metadata pack framing and native checksum",
+      "status": "EXECUTED_PASS",
+      "evidence": {
+        "packVersion": 2,
+        "packObjects": 25,
+        "packBytes": 93687,
+        "sha256": "79e6811d3f887bea4355dd8b3a8a11314afa603f320d5cd8d728bc40bbcb045a",
+        "nativeID": "02e43c01dcbff626116a20fef17a8a187db1e193",
+        "referenceDocuments": 7,
+        "referenceBytes": 629198,
+        "objectSemanticsReverified": false
+      }
+    },
+    {
+      "name": "Patch projection and truthful pending runtime evidence",
+      "status": "EXECUTED_PASS",
+      "evidence": {
+        "textPatchSHA256": "1f8c57329ded024f342d4f3119985a726db2c2208cf418c78d00eade0d741435",
+        "binaryIncludedInTextPatch": false,
+        "binaryBoundByManifest": true,
+        "sourceCustodyNewRows": 0,
+        "runtimeTests": "NOT_RUN",
+        "G0": "OPEN",
+        "G1": "OPEN",
+        "G6": "OPEN"
+      }
+    }
+  ],
+  "blockingFindings": [],
+  "publicationAllowedByReview": "These exact four bodies pass the missing binding review; root remains sole publisher and runner",
+  "remainingRootGates": [
+    "Verify exact new isolated branch and workflow commit W before dispatch",
+    "Verify no previous or concurrent original Expat hosted profile actual has consumed the one authorized invocation",
+    "Fresh hosted fixed-S checkout, exact original pack import and original prerequisites",
+    "Actual original collector HTTP result and original closure/intake remain unobserved"
+  ],
+  "limitations": [
+    "Saved baseline provenance was supplied by root; this review made no network or GitHub request",
+    "Pack checks cover supplied bytes, header and checksum; original object-export semantics were not replayed",
+    "No live capacity, interpreter, HTTP result, source custody, distribution or product acceptance is claimed"
+  ],
+  "reviewActions": {
+    "archiveRequests": 0,
+    "collectorImports": 0,
+    "collectorExecutions": 0,
+    "gitImportsOrExports": 0,
+    "nativeGitCommands": 0,
+    "sourceControlReplays": 0,
+    "authorTestsReexecuted": 0,
+    "serverMutations": 0,
+    "githubMutations": 0,
+    "ciDispatches": 0
+  },
+  "runtimeTests": "NOT_RUN",
+  "newCustodyRows": 0,
+  "G0": "OPEN",
+  "G1": "OPEN",
+  "G6": "OPEN"
+}

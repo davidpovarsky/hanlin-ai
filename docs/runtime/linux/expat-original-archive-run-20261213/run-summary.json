@@ -1,0 +1,126 @@
+{
+  "schema": 1,
+  "classification": "OBSERVED_ORIGINAL_SOURCE_ACQUISITION_FAILURE",
+  "run": {
+    "id": 49114401570,
+    "display_title": "Upstream linux-source-archive PRnone expat-original-20261213-r1-8ea7ce8560ae4d4da947192494a98a8a",
+    "head_branch": "hanlin/linux-expat-original-probe-20261213-8ea7ce85",
+    "head_sha": "e1ba556c8fe081b0da021951397d215cf09c358c",
+    "status": "completed",
+    "conclusion": "failure",
+    "run_attempt": 1,
+    "created_at": "2026-12-13T13:17:47Z",
+    "updated_at": "2026-12-13T13:18:06Z",
+    "html_url": "https://github.com/davidpovarsky/hanlin-ai/actions/runs/49114401570"
+  },
+  "workflowId": 423297153,
+  "jobId": 151081279335,
+  "artifact": {
+    "id": 16675648821,
+    "name": "linux-source-archive-49114401570-1",
+    "size_in_bytes": 185666,
+    "url": "https://api.github.com/repos/davidpovarsky/hanlin-ai/actions/artifacts/16675648821",
+    "archive_download_url": "https://api.github.com/repos/davidpovarsky/hanlin-ai/actions/artifacts/16675648821/zip",
+    "expired": false,
+    "created_at": "2026-12-13T13:18:03Z",
+    "expires_at": "2026-12-27T13:18:01Z",
+    "updated_at": "2026-12-13T13:18:03Z",
+    "digest": "sha256:7067bf7af4f0a855f1943b730df38e2524014be1fa80afb1059375d43b1673ca",
+    "workflow_run": {
+      "id": 49114401570,
+      "repository_id": 1295277723,
+      "head_repository_id": 1295277723,
+      "head_branch": "hanlin/linux-expat-original-probe-20261213-8ea7ce85",
+      "head_sha": "e1ba556c8fe081b0da021951397d215cf09c358c"
+    }
+  },
+  "workflowCommitW": "e1ba556c8fe081b0da021951397d215cf09c358c",
+  "runtimeSourceCommitS": "cd77d76632486db6da6a53f5e1809f29abcf9efa",
+  "parentBeforeBinding": "086614d4f9872b2bf072db88a623531a2010bc53",
+  "operator": {
+    "project": "Hanlin AI",
+    "project_id": "ab08f0b45c8143ea95e4494f746bcbcf",
+    "run": "chat-7276a4df1f864d8fa8907f317b221922",
+    "state": "working",
+    "stage": "מתן | שחזור Linux וקליטת Browser compatibility מול בעלי Runtime",
+    "evidence": "PR48 unchanged086614d4; prior recovery BLOCKED; GCP matching Linux processes0. Browser owner handoff1221445453523502 read; existing Main/Core active. No new Linux writer observed; no native/install/dispatch.",
+    "at": 1797166848,
+    "conversation_id": "conv-8ea7ce8560ae4d4da947192494a98a8a",
+    "agent_id": "agent-f4bcc40c29a04d2999c95cd08307291b",
+    "agent_kind": "chatgpt",
+    "conversation_title": "מתן · Hanlin Linux ו־Browser compatibility · Recovery V3",
+    "first_at": 1797166848
+  },
+  "dispatch": {
+    "ref": "hanlin/linux-expat-original-probe-20261213-8ea7ce85",
+    "inputs": {
+      "operation": "linux-source-archive",
+      "archive_profile": "expat",
+      "dispatch_token": "expat-original-20261213-r1-8ea7ce8560ae4d4da947192494a98a8a"
+    }
+  },
+  "publicationReadback": [
+    {
+      "status": "fulfilled",
+      "value": {
+        "path": ".github/workflows/check-runtime-dependency-updates.yml",
+        "sha": "1ff5827a8b3a3883984deedec4d2f5e946ec81ac",
+        "match": true
+      }
+    },
+    {
+      "status": "fulfilled",
+      "value": {
+        "path": "docs/runtime/linux/expat-source-ci-20261210/dispatch.bound.py",
+        "sha": "e22d970763e4d895d3314bb20bb2c6cfb93bc7c8",
+        "match": true
+      }
+    },
+    {
+      "status": "fulfilled",
+      "value": {
+        "path": "docs/runtime/linux/expat-source-ci-20261210/expat-source-objects.pack",
+        "sha": "bc2e50c0c76a2b21ca6a18381f4b5769f04ec535",
+        "match": true
+      }
+    },
+    {
+      "status": "fulfilled",
+      "value": {
+        "path": "docs/runtime/linux/expat-source-ci-20261210/late-binding-20261213.json",
+        "sha": "d39396c8080b2c92e2156f91070681d7c0044523",
+        "match": true
+      }
+    }
+  ],
+  "result": {
+    "binding": "PASS",
+    "referenceImport": "PASS",
+    "hostedPreflight": "PASS",
+    "requestCount": 1,
+    "httpStatus": 302,
+    "redirectsFollowed": 0,
+    "retries": 0,
+    "collectorExit": 1,
+    "sourceUnchanged": true,
+    "planUnchanged": true,
+    "knownLeaderAndGroupAbsentTwice": true,
+    "closureOverallStatus": "FAILED",
+    "closureLimitation": "Only saved direct PID and equal PGID; no full-descendant or continuous-absence claim",
+    "newCustodyRows": 0,
+    "sourceCustodyQualified": false,
+    "productAcceptance": false,
+    "distributionAllowed": false
+  },
+  "remaining": {
+    "custody": "243/266 unchanged",
+    "G0": "OPEN",
+    "G1": "OPEN",
+    "G6": "OPEN",
+    "redirectR2": "Not authorized or implemented; existing owner question1221443743329753 remains",
+    "native": "NOT_RUN",
+    "physical": "NOT_RUN",
+    "TestFlight": "NOT_RUN"
+  },
+  "rawArtifactRetention": "Original ZIP saved privately and independently of the selected public byte-identical receipts; no Location value published"
+}

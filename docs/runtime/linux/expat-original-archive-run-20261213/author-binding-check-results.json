@@ -1,0 +1,55 @@
+{
+  "schema": 1,
+  "startedAtUTC": "2026-12-13T13:11:31.486918+00:00",
+  "finishedAtUTC": "2026-12-13T13:11:31.722749+00:00",
+  "status": "PASS",
+  "methods": 6,
+  "failures": [],
+  "errors": [],
+  "skipped": [],
+  "scenarios": [
+    "All four staged bodies, original seven source inputs, pack and reference quantities match",
+    "Exactly four allowed publication files and all candidate manifest hashes match",
+    "Only Expat choice and fixed map changed; every other job/step/profile is identical",
+    "Original single GET, no follow/retry, source checksum, resource and deadline policies unchanged",
+    "Original UNIT7 control structure and numeric limits retained; every Expat outer binding matches",
+    "Exact Expat fixed mapping selected by unchanged selector",
+    "Expat selector refuses unbound",
+    "Expat selector refuses invalid source identity",
+    "Expat selector refuses invalid native pack identity",
+    "Expat selector refuses file outside fixed prefix",
+    "Expat selector refuses outer digest mismatch",
+    "Expat selector refuses pack filename mismatch",
+    "Unknown Expat variant refused; no implicit alternate profile"
+  ],
+  "methodTimings": [
+    {
+      "method": "__main__.ExpatBindingChecks.test_all_staged_bytes_and_original_source_bindings_match",
+      "seconds": 0.004952369999955408
+    },
+    {
+      "method": "__main__.ExpatBindingChecks.test_candidate_paths_are_scoped_and_reproduce_manifest",
+      "seconds": 0.003992046000348637
+    },
+    {
+      "method": "__main__.ExpatBindingChecks.test_only_new_profile_changes_workflow",
+      "seconds": 0.023825380998459877
+    },
+    {
+      "method": "__main__.ExpatBindingChecks.test_original_no_redirect_and_resource_policy_preserved",
+      "seconds": 0.001242992002516985
+    },
+    {
+      "method": "__main__.ExpatBindingChecks.test_original_supervisor_structure_and_expat_cross_bindings",
+      "seconds": 0.018018143997323932
+    },
+    {
+      "method": "__main__.ExpatBindingChecks.test_selector_accepts_exact_expat_and_rejects_new_binding_corruption",
+      "seconds": 0.0007420900001307018
+    }
+  ],
+  "scope": "New offline fixed Expat binding only; no collector import, archive request, Git import/export, source controls, native runtime, CI or server action",
+  "independentPeer": false,
+  "testSourceSHA256": "eafe7c27a08622430e339e7df5b0223cec18577c8ba265e03f05fdc5b668f426",
+  "candidateManifestSHA256": "013325bab53377d4502056dfbf2211a856af17b1c0fffe42e45dc98b3e648a5d"
+}

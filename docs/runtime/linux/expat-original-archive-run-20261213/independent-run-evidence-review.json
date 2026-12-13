@@ -1,0 +1,229 @@
+{
+  "schema": 1,
+  "reviewDate": "2026-12-13",
+  "reviewer": {
+    "name": "רון",
+    "role": "Independent bounded evidence interpretation",
+    "agentID": "agent-2aacc20b30e145d398395e7b34fddb6e",
+    "parentConversation": "conv-8ea7ce8560ae4d4da947192494a98a8a"
+  },
+  "decision": "REVIEW_PASS",
+  "decisionScope": "Selected evidence publication and faithful failure interpretation only; no source acquisition, custody, product, distribution or descendant-closure acceptance is granted.",
+  "blockingFindings": [],
+  "reviewMethod": "Local JSON/content inspection, exact-byte comparisons and cryptographic hashes of already-produced artifacts; no replay, HTTP, Git invocation/import/export, collector import/execution, CI action, author-test or binding-test rerun.",
+  "artifact": {
+    "runID": "49114401570",
+    "bytes": 185666,
+    "sha256": "7067bf7af4f0a855f1943b730df38e2524014be1fa80afb1059375d43b1673ca",
+    "entryCount": 33,
+    "allArtifactIndexEntriesVerified": true
+  },
+  "binding": {
+    "runtimeSourceCommitS": "cd77d76632486db6da6a53f5e1809f29abcf9efa",
+    "workflowCommitW": "e1ba556c8fe081b0da021951397d215cf09c358c",
+    "rawHeadReadbacksAgree": true,
+    "stagingAndOuterDispatchersMatchReviewedCandidateBytes": true,
+    "stagingAndOuterPeerAndPatchMatchReviewedCandidateBytes": true,
+    "frozenPlanAndReferenceBindingsMatchReviewedCandidateBytes": true,
+    "collectorSHA256Recorded": "6f03967fcabccaa345e93fade8637d3ddc83e1e856af717e342299472b4dd228",
+    "planSHA256": "4bb1722ef786165fee4f50004da71f7053ad373ce418edd593c12194439cb357",
+    "collectorHashEvidenceLimitation": "The collector itself is not an artifact entry. Its recorded hash agrees across original receipts and the reviewed baseline; this review did not re-execute or reacquire it.",
+    "sourceAndPlanUnchangedAfterRecorded": true,
+    "pack": {
+      "bytes": 93687,
+      "sha256": "79e6811d3f887bea4355dd8b3a8a11314afa603f320d5cd8d728bc40bbcb045a",
+      "nativeChecksum": "02e43c01dcbff626116a20fef17a8a187db1e193",
+      "nativeChecksumRecomputedWithoutGit": true,
+      "nativeStdoutAgrees": true,
+      "version": 2,
+      "objects": 25,
+      "byteIdenticalToReviewedCandidate": true
+    },
+    "referenceImportReceipt": {
+      "status": "PASS",
+      "exitCode": 0,
+      "retryCount": 0,
+      "documents": 7,
+      "referenceBytes": 629198,
+      "fullHistoricalAncestryClaimed": false
+    },
+    "hostedPreflightReceipt": {
+      "status": "PASS",
+      "diskFreeBytes": 94432784384,
+      "memAvailableBytes": 15490510848,
+      "hardQuota": false,
+      "sharedHostAdmissionInferred": false
+    }
+  },
+  "observedResult": {
+    "unit": "UNIT7_EXPAT_ORIGINAL_SOURCE_ARCHIVE_HOSTED_R1",
+    "collectorStatus": "FAILED",
+    "failure": "HTTP status refused without retry: 302",
+    "requestCount": 1,
+    "httpStatus": 302,
+    "redirectsFollowed": 0,
+    "retries": 0,
+    "substitutions": 0,
+    "responseBodyBytes": 0,
+    "archiveMembersExtracted": 0,
+    "collectorExitCode": 1,
+    "externalExitCode": 1,
+    "sourceUnchangedAfter": true,
+    "planUnchangedAfter": true,
+    "ownedLeaderExited": true,
+    "pid": 2566,
+    "pgid": 2566,
+    "knownScopeAbsentTwice": true,
+    "closureAggregateStatus": "FAILED",
+    "closureSamplesUTC": [
+      "2026-12-13T13:18:00.587692+00:00",
+      "2026-12-13T13:18:01.587832+00:00"
+    ],
+    "closureInterpretation": "Only the saved direct leader and equal process group were absent in two snapshots. Aggregate failure correctly remains because acquisition and exit status failed. No full-descendant or continuous-absence conclusion follows.",
+    "newCustodyRows": 0,
+    "sourceCustodyQualified": false,
+    "productAcceptance": false,
+    "distributionAllowed": false
+  },
+  "publicationInterpretation": {
+    "readmeAndRunSummaryResult": "PASS",
+    "reviewedDerivedFiles": [
+      {
+        "path": "README.md",
+        "bytes": 2986,
+        "sha256": "8946e94e9ea18caadd7521d36a05403e4dee810be0268bdcc85289bc64215a95"
+      },
+      {
+        "path": "run-summary.json",
+        "bytes": 4795,
+        "sha256": "82f0b8ecc0b707db27d540f711ae479b22b3e87c9373f72dc82c68b379f33698"
+      },
+      {
+        "path": "artifact-index.json",
+        "bytes": 7857,
+        "sha256": "c7c94bcd905ed62e49f161e20661390c1c53da8eb492d3080d5ae2074a437650"
+      }
+    ],
+    "accurateClaims": [
+      "Observed Expat HTTP 302 failure, not inference from another package",
+      "Immutable source/plan, exact pack identity and successful prerequisite staging/import",
+      "One request with zero follows/retries in this invocation",
+      "No extraction, qualified custody increment or product/distribution acceptance",
+      "Known-scope absence distinguished from aggregate FAILED",
+      "Historic preparation and independent review receipts remain separate from actual evidence"
+    ],
+    "rootSuppliedContextNotIndependentlyReacquired": [
+      "GitHub run/job lifecycle metadata and skipped-job listing",
+      "Publication ancestry/readback provenance outside retained artifact",
+      "PR48 current state",
+      "Whole-session absence of another dispatch/rerun",
+      "Wider custody ledger 243/266, G0/G1/G6 and owner decision status"
+    ],
+    "interpretationNotes": [
+      "The run-summary operator object is a historical ownership/reporting snapshot, not the state of the completed execution.",
+      "Native product/build acceptance is not established; a native Git reference import is explicitly recorded as executed."
+    ],
+    "priorIndependentAndAuthorReviewCopiesByteIdentical": true
+  },
+  "privacy": {
+    "selectedOriginalCount": 10,
+    "selectedOriginalJSONCount": 8,
+    "selectedOriginalsSuitableForPublicGitEvidence": true,
+    "basis": "Every selected original JSON was inspected. Only fixed unsigned vendor URLs, public/source hashes, execution observations and ordinary hosted paths/environment values are present. The two selected text entries contain exit code and pack checksum only.",
+    "locationValueRetainedOrPublished": false,
+    "locationNamePresentOnlyAsOmittedHeader": true,
+    "selectedHTTPHeaders": [
+      "Date",
+      "Content-Type",
+      "Cache-Control",
+      "Content-Length"
+    ],
+    "signedURLOrCredentialObservedInSelectedOriginals": false,
+    "responseBodyVerifiedEmpty": true,
+    "rawResponseBodyAndGeneralLogsNotCopied": true,
+    "scopeLimitation": "This is a content review of the exact selected entries and derived interpretation, not a general publication approval for every raw artifact or future response."
+  },
+  "safeUnchangedOriginalEvidence": [
+    {
+      "publishedPath": "original/binding-stage.json",
+      "artifactPath": "hanlin-linux-expat-ci-bound-ff770f81-r1/binding-stage.json",
+      "bytes": 1426,
+      "sha256": "6e91c4793f00468e369f1e43e1007b16d1fc99315a60b5786604ba0c88674587",
+      "byteIdenticalToOriginalArtifact": true,
+      "publicEvidenceReview": "PASS"
+    },
+    {
+      "publishedPath": "original/dispatch-result.json",
+      "artifactPath": "hanlin-linux-expat-ci-dispatch-ff770f81-r1/dispatch-result.json",
+      "bytes": 1890,
+      "sha256": "0ac852b7f1ff651e49bb4b555593c0a4ae87750eefba4254e447a8156a8ebccc",
+      "byteIdenticalToOriginalArtifact": true,
+      "publicEvidenceReview": "PASS"
+    },
+    {
+      "publishedPath": "original/dispatch-start.json",
+      "artifactPath": "hanlin-linux-expat-ci-dispatch-ff770f81-r1/dispatch-start.json",
+      "bytes": 1403,
+      "sha256": "fee28f2c11502eea3eba25524e379525a571d71ddcc4046ba45d995a848c2d44",
+      "byteIdenticalToOriginalArtifact": true,
+      "publicEvidenceReview": "PASS"
+    },
+    {
+      "publishedPath": "original/external-exit-code.txt",
+      "artifactPath": "hanlin-linux-expat-ci-bound-ff770f81-r1/external-exit-code.txt",
+      "bytes": 2,
+      "sha256": "4355a46b19d348dc2f57c046f8ef63d4538ebb936000f3c9ee954a27460dd865",
+      "byteIdenticalToOriginalArtifact": true,
+      "publicEvidenceReview": "PASS"
+    },
+    {
+      "publishedPath": "original/hosted-preflight.json",
+      "artifactPath": "hanlin-linux-expat-ci-bound-ff770f81-r1/hosted-preflight.json",
+      "bytes": 834,
+      "sha256": "6d6adca97b68b139c4197f3068986a49cef625a4005c9cc4d1e9ef7c8b4b9b30",
+      "byteIdenticalToOriginalArtifact": true,
+      "publicEvidenceReview": "PASS"
+    },
+    {
+      "publishedPath": "original/index-pack.stdout",
+      "artifactPath": "hanlin-linux-expat-ci-bound-ff770f81-r1/index-pack.stdout",
+      "bytes": 46,
+      "sha256": "fa9b64aa377a1bd996ae1d12fd4cc7ea3450a41483084fd970f832083d982c43",
+      "byteIdenticalToOriginalArtifact": true,
+      "publicEvidenceReview": "PASS"
+    },
+    {
+      "publishedPath": "original/known-scope-closure.json",
+      "artifactPath": "hanlin-linux-expat-ci-bound-ff770f81-r1/known-scope-closure.json",
+      "bytes": 1174,
+      "sha256": "9f00e2149fd7ef0028e9251fd046d15874d58b73aaee9520f51cc0ab2fd7d1c3",
+      "byteIdenticalToOriginalArtifact": true,
+      "publicEvidenceReview": "PASS"
+    },
+    {
+      "publishedPath": "original/one-request-marker.json",
+      "artifactPath": "hanlin-linux-expat-ci-execution-ff770f81-r1/one-request-marker.json",
+      "bytes": 241,
+      "sha256": "54c03b6d2472f045a6c0acf13039248bacdd19cef824baf676788fb8cd457eef",
+      "byteIdenticalToOriginalArtifact": true,
+      "publicEvidenceReview": "PASS"
+    },
+    {
+      "publishedPath": "original/receipt.json",
+      "artifactPath": "hanlin-linux-expat-ci-execution-ff770f81-r1/receipt.json",
+      "bytes": 4487,
+      "sha256": "581c00c6063b0138ec3f99abb8b4eea5ce91363377e0ee3eaf441b39fc63bb51",
+      "byteIdenticalToOriginalArtifact": true,
+      "publicEvidenceReview": "PASS"
+    },
+    {
+      "publishedPath": "original/reference-import.json",
+      "artifactPath": "hanlin-linux-expat-ci-bound-ff770f81-r1/reference-import.json",
+      "bytes": 468,
+      "sha256": "60985444b01679c3edf675aabbaa2a870419be1c437c9b2a32fc877d0a9cb296",
+      "byteIdenticalToOriginalArtifact": true,
+      "publicEvidenceReview": "PASS"
+    }
+  ],
+  "publicationOwner": "Matan; no repository or remote mutation performed by reviewer"
+}

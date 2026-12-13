@@ -1,0 +1,38 @@
+{
+  "ancestryAuthority": "Root reviewed S/W publication receipts; hosted full ancestry is not claimed",
+  "copiedFiles": [
+    {
+      "bytes": 4406,
+      "name": "dispatch.py",
+      "sha256": "99bebd0c2fcd78f539fe13cf944f8cd5fcc2243c08566154c49f01a217c21822",
+      "source": "docs/runtime/linux/expat-source-ci-20261210/dispatch.bound.py"
+    },
+    {
+      "bytes": 17666,
+      "name": "hosted-source-peer.json",
+      "sha256": "f6a269c63eed06f16b2f19da436d3d9d82e290f59eaf434875da5e106816497e",
+      "source": "docs/runtime/linux/expat-source-ci-20261210/hosted-source-peer.json"
+    },
+    {
+      "bytes": 1436,
+      "name": "collector-delta.patch",
+      "sha256": "cefbb12ca930117902a8f2824a1cb2dfe11bfacd8b5fc2436088601253cfc02d",
+      "source": "docs/runtime/linux/expat-source-ci-20261210/collector-delta.patch"
+    },
+    {
+      "bytes": 93687,
+      "name": "expat-source-objects.pack",
+      "sha256": "79e6811d3f887bea4355dd8b3a8a11314afa603f320d5cd8d728bc40bbcb045a",
+      "source": "docs/runtime/linux/expat-source-ci-20261210/expat-source-objects.pack"
+    }
+  ],
+  "newCustodyRows": 0,
+  "operation": "linux-source-archive",
+  "recordedAtUTC": "2026-12-13T13:17:58.603778+00:00",
+  "runAttempt": "1",
+  "runID": "49114401570",
+  "runtimeSourceCommitS": "cd77d76632486db6da6a53f5e1809f29abcf9efa",
+  "schema": 1,
+  "status": "PASS",
+  "workflowCommitW": "e1ba556c8fe081b0da021951397d215cf09c358c"
+}
