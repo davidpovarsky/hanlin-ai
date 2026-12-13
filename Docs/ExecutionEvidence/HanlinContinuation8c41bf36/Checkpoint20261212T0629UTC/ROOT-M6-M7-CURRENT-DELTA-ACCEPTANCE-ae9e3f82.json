@@ -1,0 +1,122 @@
+{
+  "schema": "ROOT_M6_M7_CURRENT59F_DELTA_ACCEPTANCE_V1",
+  "atUTC": "2026-12-13 02:06:19 UTC",
+  "author": "/root",
+  "status": "BOTH_CURRENT_PARENT_DELTAS_CLEAR_NO_SOURCE_ENTRY",
+  "parent": "59f98710355a5c1cb395f5f1c7cdb0c2be6e97bd",
+  "results": [
+    {
+      "item": "M6",
+      "candidate": {
+        "bytes": 228071,
+        "sha256": "a949ad69418b509026aec0a68d1c04e84622689af9405f72dfd3ed5c591e1098",
+        "gitBlob": "1e3e32ce1379dd15531e6b37fb8a4a50afcbe832"
+      },
+      "status": "CURRENT_PARENT_DELTA_SOURCE_CLEAR",
+      "originalPeerReused": "02c0e404e735920ce5803179739446706271ca36",
+      "scope": "Cheap new-parent and exact-delta acceptance only; no repeated semantic diagnosis or test.",
+      "counts": {
+        "hunks": 1,
+        "adds": 6,
+        "dels": 0
+      },
+      "rows": [
+        {
+          "path": "AI_HLY/NativeAppPlatform/AppsHub/NativeAppsCatalogView.swift",
+          "before": {
+            "bytes": 20010,
+            "sha256": "e8325e670e4cdf88344cb3b4924c943b1e458afbdc544c8b236990822f8e1f50",
+            "gitBlob": "b39b1933ece257ccfa5531b4e0831d34488a408c"
+          },
+          "after": {
+            "bytes": 20347,
+            "sha256": "b294ff675317ac0ffd3374169b56b1b8856f3382ad957c61e771159472af6694",
+            "gitBlob": "58f8dd710ffd2670943d382e861f27cbc2a33510"
+          },
+          "forwardInverse": true
+        }
+      ],
+      "completeTreeTables": 4,
+      "expectedRoot": "b7a975815e00ad4171d6354b820c38ae4021c8dd",
+      "exactProposedWriteRequest": {
+        "bytes": 21233,
+        "sha256": "6b5bfb92748dc59bc96f52fd265885ba66a0b644361b2fb68055de6e388cb585",
+        "gitBlob": "0e7d3039221d043b5e296b7a61bdc84238b1bf94"
+      },
+      "preservation": {
+        "exactReviewedInsertion": true,
+        "bytes": 337,
+        "currentChangesRetained": 2,
+        "onlyAddedStatusReads": true
+      },
+      "native": "NOT_RUN",
+      "sourceCallsEntered": 0
+    },
+    {
+      "item": "M7",
+      "candidate": {
+        "bytes": 2170646,
+        "sha256": "75453bed5733f64294f45b377361d446329c9ade8f67828712162cc17cdef153",
+        "gitBlob": "a804cb3944d36e03eda1c6d07e1180be66bbe949"
+      },
+      "status": "CURRENT_PARENT_DELTA_SOURCE_CLEAR",
+      "originalPeerReused": "a64985dbc5ec9532548d4d6002c5b1da9ee106f9",
+      "scope": "Cheap new-parent and exact-delta acceptance only; no repeated semantic diagnosis or test.",
+      "counts": {
+        "hunks": 2,
+        "adds": 24,
+        "dels": 1
+      },
+      "rows": [
+        {
+          "path": "AI_HLY/Downstream/ScriptingPlatform/MiniAppImportDiagnosticsView.swift",
+          "before": {
+            "bytes": 8309,
+            "sha256": "c2bd26c928be0b7db199c7cc1a7d700479e4ce672ec33500b4295b7648a55744",
+            "gitBlob": "9dab301d33a82d3dba2ea9de3a0eb573d979feb2"
+          },
+          "after": {
+            "bytes": 8244,
+            "sha256": "3fcf84b3c1c6ba460561429b82b05719091a9e10e96111b251f605d58b720f2f",
+            "gitBlob": "74575331da667627bfac1eda53c122d8ee07b0a4"
+          },
+          "forwardInverse": true
+        },
+        {
+          "path": "Packages/HanlinPresentationSDK/Sources/HanlinLocalization/Resources/Localizable.xcstrings",
+          "before": {
+            "bytes": 774032,
+            "sha256": "3af89c97a2858ed6060e55c0db3d460775744a83c07e999e29304c6af1fe0931",
+            "gitBlob": "78a51c5810fa1acb83b89ba27c3f8fbdff9f683c"
+          },
+          "after": {
+            "bytes": 774962,
+            "sha256": "a909538763bbb8bb8625c0767c3e9431d20f095f1d7302b70404e916eba162f1",
+            "gitBlob": "b72a6f8e716318df8794eaf8903a3cba0f34eca6"
+          },
+          "forwardInverse": true
+        }
+      ],
+      "completeTreeTables": 9,
+      "expectedRoot": "64e98f4193486e709a93f1b11a799e92a0c9c1c6",
+      "exactProposedWriteRequest": {
+        "bytes": 870361,
+        "sha256": "16428d4bd770b00c2e051e986a6c0423dccde1a446312500a9c3cc9c0e9eab7c",
+        "gitBlob": "b2bc8c05c65a28ee5bbe33aecf35111c8a061669"
+      },
+      "preservation": {
+        "all1498CurrentValuesExact": true,
+        "previous68AdditionsAnd41RemovalsPreserved": true,
+        "onlyOneReviewedKeyAdded": true,
+        "originalDiagnosticsPostimageExact": true
+      },
+      "native": "NOT_RUN",
+      "sourceCallsEntered": 0
+    }
+  ],
+  "limits": [
+    "Original semantic source peers remain attributed to original candidates and are not rerun.",
+    "All candidate entry pins verified from complete held capsules; exact full forward/inverse and all13 before/after ancestor tables verified.",
+    "Current source-owner coordination, branch publication and Main adoption remain separate; no host, compiler or native test."
+  ]
+}

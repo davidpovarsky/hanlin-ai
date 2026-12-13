@@ -1,0 +1,92 @@
+{
+  "schema": "HANLIN_CONTINUATION_APPEND_ONLY_CHECKPOINT_V1",
+  "recordedAt": "2026-12-13T02:17:00Z",
+  "repository": "davidpovarsky/hanlin-ai",
+  "branch": "evidence/hanlin-8c41bf36-continuation-20261212-0629",
+  "soleParent": "7c855eebb6c70f0c02172f1291866f0343e01074",
+  "baseTree": "ae09f9334a65a9e15dfb8a5a7f430d04aeb75aec",
+  "directory": "Docs/ExecutionEvidence/HanlinContinuation8c41bf36/Checkpoint20261212T0629UTC",
+  "existingEntries": 331,
+  "addedCapsules": 10,
+  "addedIndexes": 1,
+  "expectedEntries": 342,
+  "additions": [
+    {
+      "name": "MINI-CURRENT-59F-COMPATIBILITY-5738a59b.json",
+      "gitBlob": "627eb2d57c13ba46c5e21fb3777ad63a928d5a47",
+      "bytes": 1318030,
+      "sha256": "5738a59bc2de4f2fa409ed8c5fdedd79f8bbfd1cac45237e19fbf9814a25262a"
+    },
+    {
+      "name": "A2UI-NATIVE-PREPARATION-245d8a7a.json",
+      "gitBlob": "a3630dd1d2b5265fdc7687a9b848f8496eee450e",
+      "bytes": 662221,
+      "sha256": "245d8a7a6826e12efdc314d9ff0cd6342704c197f7a5a51e24e2d369a0720e48"
+    },
+    {
+      "name": "MINI-THREE-REQUIREMENT-DISPOSITION-21728686.json",
+      "gitBlob": "e6d08fcbf33a37a37bddcd8c1c365b7b134bba76",
+      "bytes": 8662,
+      "sha256": "217286863eebe95e702b8be72c282034e1d8839dc7d9474340fc6e91e3bdddd3"
+    },
+    {
+      "name": "DIRECT-SHARE-CURRENT-COMMITTED-ROW-aec1526c.json",
+      "gitBlob": "26286e6694b2d38444d4167a542151a02437201a",
+      "bytes": 1369462,
+      "sha256": "aec1526c1612dfae415d93b094535c3294130441ed3cb1bb3b77fc0608c81357"
+    },
+    {
+      "name": "A2UI-LOCALE-NATIVE-PREPARATION-28673d22.json",
+      "gitBlob": "555638ec7497f2229bde620acf5048733da63fcd",
+      "bytes": 104578,
+      "sha256": "28673d2254c457d4bcd9b008ed41547a03ca277ee969420e6a966451e8899812"
+    },
+    {
+      "name": "ROOT-A2UI-MOUNTED-FIXTURE-SUCCESSOR-aebfb2d4.json",
+      "gitBlob": "100144799f5ad442de5457728b8b4a57b6aec907",
+      "bytes": 228348,
+      "sha256": "aebfb2d472295d61fd4e4c656317d3a96f4676e75587ca4561268c1c41ee8abe"
+    },
+    {
+      "name": "M6-CATALOG-STATUS-CURRENT-59F-a949ad69.json",
+      "gitBlob": "1e3e32ce1379dd15531e6b37fb8a4a50afcbe832",
+      "bytes": 228071,
+      "sha256": "a949ad69418b509026aec0a68d1c04e84622689af9405f72dfd3ed5c591e1098"
+    },
+    {
+      "name": "M7-REPAIR-FOOTER-CURRENT-59F-75453bed.json",
+      "gitBlob": "a804cb3944d36e03eda1c6d07e1180be66bbe949",
+      "bytes": 2170646,
+      "sha256": "75453bed5733f64294f45b377361d446329c9ade8f67828712162cc17cdef153"
+    },
+    {
+      "name": "ROOT-M6-M7-CURRENT-DELTA-ACCEPTANCE-ae9e3f82.json",
+      "gitBlob": "13df674ecff9e46cfdfa82b6fabf695827259e73",
+      "bytes": 4704,
+      "sha256": "ae9e3f825efc600f6449ef78f44fa5e759dce9e30b24e070ba13c087c76914d3"
+    },
+    {
+      "name": "M8-ORIGINAL-SHARE-PACKAGE-FEATURE-LINEAGE-f7f6f985.json",
+      "gitBlob": "7cb40ba5e4a45c0ab15290debc1892ea10c83de8",
+      "bytes": 159574,
+      "sha256": "f7f6f9857f035d84b9ab9fb521b4848d655a852d51de17fca5c98a63ab660633"
+    }
+  ],
+  "status": {
+    "source": "Prepared product successors and exact original-source evidence. Source publication and native execution remain separately dispositioned.",
+    "mini": "M6 preserves current catalog toolbar/artwork changes; M7 preserves all1498 existing current localizations and adds the original three-locale footer. Original peer semantics reused; no duplicate product tests.",
+    "a2ui": "One original app-host fixture; corrected process language and explicit bundled localizations; complete original graph/preparation inputs.27 historical contracts reused;12 native manual cases NOT_RUN.",
+    "share": "Actual current durable user-commit acknowledgement is not established. Original M8 package-import feature lineage retained; do not apply the busy/cancel-only delta onto a base missing the original feature.",
+    "release": "No new TestFlight delivery or complete native acceptance claimed by this checkpoint.",
+    "dependencies": "A distinct private setup source is reviewed; a real finite execution window was delivered to the original sole operator. Actual installation and later ASC metadata are not established by this index.",
+    "sdk": "Latest original owner report says SDK07 terminal8PASS16FAIL and allocation returned; this is an owner-reported scope, not a new test executed by this lane."
+  },
+  "preservation": {
+    "allExisting331Entries": "MUST_REMAIN_BYTE_IDENTICAL",
+    "originalTestEvidence": "Reused without replay",
+    "privateOperationalMaterial": "Excluded",
+    "experimentalUIBranches": "Separate from main application",
+    "noForcedRefMove": true
+  },
+  "verification": "Original complete capsules were byte-qualified. Publication must be closed by actual commit parent/tree, full342-entry directory comparison and expected-old-SHA ref update/readback."
+}
