@@ -271,6 +271,30 @@ class OwnershipControls(unittest.TestCase):
             self.assertEqual(result["native_row_count"], 0)
             self.assertEqual(json.loads((work / "receipts/soak.json").read_text()), result)
 
+    def test_start_hook_error_survives_child_exit_before_owned_signal(self):
+        child = mock.Mock(pid=123456)
+        child.poll.return_value = None
+        child.wait.return_value = 0
+        original_error = OSError("synthetic start-hook failure before child exit")
+        with tempfile.TemporaryDirectory() as directory:
+            work = Path(directory)
+            (work / "receipts").mkdir()
+            on_start = mock.Mock(side_effect=original_error)
+            with mock.patch.object(run_poc.subprocess, "Popen", return_value=child), \
+                 mock.patch.object(run_poc.os, "killpg",
+                                   side_effect=ProcessLookupError("controlled exit between poll and signal")) as killed:
+                with self.assertRaises(OSError) as raised:
+                    run_poc.invoke(["NOT_EXECUTED_UNIT_FIXTURE"], work, {}, 1, "fixture", on_start=on_start)
+            on_start.assert_called_once_with(child)
+            child.poll.assert_called_once_with()
+            killed.assert_called_once_with(child.pid, signal.SIGKILL)
+            self.assertEqual(
+                (raised.exception is original_error, child.wait.call_args_list),
+                (True, [mock.call(timeout=5)]),
+                "A child exit during owned signaling must preserve the start error and still reap that child",
+            )
+
+
 
 class CleanupControls(unittest.TestCase):
     def test_disappearing_leader_does_not_skip_cross_session_child(self):

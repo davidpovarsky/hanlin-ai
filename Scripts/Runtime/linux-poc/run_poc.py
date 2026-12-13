@@ -59,7 +59,10 @@ def invoke(command, workspace, environment, timeout, stem, *, on_start=None):
             process.wait(timeout=5)
         except BaseException:
             if process.poll() is None:
-                os.killpg(process.pid, signal.SIGKILL)
+                try:
+                    os.killpg(process.pid, signal.SIGKILL)
+                except ProcessLookupError:
+                    pass
                 process.wait(timeout=5)
             raise
     result = {

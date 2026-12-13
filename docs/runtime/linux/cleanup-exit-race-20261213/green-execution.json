@@ -1,0 +1,36 @@
+{
+  "stage": "GREEN_CHILD_EXIT_BEFORE_OWNED_SIGNAL",
+  "started_at": "2026-12-13T04:00:32.057487+00:00",
+  "finished_at": "2026-12-13T04:00:32.223180+00:00",
+  "elapsed_seconds": 0.16424568600632483,
+  "supervisor_child_pid": 6,
+  "returncode": 0,
+  "timed_out": false,
+  "signals": [],
+  "supervisor_child_reaped": true,
+  "max_child_rss_bytes": 23719936,
+  "owned_allocated_bytes": 356352,
+  "source_unchanged": true,
+  "source_manifest_sha256": "05c2eec9932b1cdfe3bf6bfb5709c0b3808f1933a86f5343e1d16b0da4c3629e",
+  "entry_binding_sha256": "cd87496508f4a9e4c1965a0001d0b636d0ba75993af55a46f4823382e0680dde",
+  "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "stderr_sha256": "c98b45e92f355e148e5018f97f9f37a6b184241382c63b9028d9061c918f3973",
+  "result_sha256": "11d67dfc5723706ccf74bfab3f1873bca22983c4e375fc903668e6ccd15603f5",
+  "capacity_before": {
+    "at": "2026-12-13T04:00:32.055933+00:00",
+    "host": "e171f1c4ff07",
+    "platform": "Linux-6.18.64-x86_64-with-glibc2.41",
+    "disk_free_bytes": 1725394944,
+    "memory": {
+      "MemTotal": 10451398656,
+      "MemAvailable": 4352839680
+    },
+    "owned_allocated_bytes": 344064,
+    "maximum_owned_disk_bytes": 33554432,
+    "maximum_runner_address_space_bytes": 536870912,
+    "entry_minimum_free_disk_bytes": 1107296256,
+    "entry_minimum_available_memory_bytes": 1610612736,
+    "scope": "independent local source check; no GCP allocation or native acceptance; inherited fleet GCP gate remains held",
+    "cgroup_v2_memory_limit": "not exposed at /sys/fs/cgroup/memory.max"
+  }
+}
