@@ -1,0 +1,300 @@
+{
+  "schema": 1,
+  "status": "NOT_ADMITTED",
+  "executable": false,
+  "recordedAtUTC": "2026-12-13T13:25:32.608070+00:00",
+  "requestPurpose": "Current-owner identity binding for the single original Darwin/APFS seven-control continuation. Request metadata only; no Mac allocation or execution grant.",
+  "operation": "DARWIN7_ORIGINAL_OBSERVER_CONTROLS",
+  "requestingOperator": {
+    "name": "Matan / מתן",
+    "agent_id": "agent-f4bcc40c29a04d2999c95cd08307291b",
+    "conversation_id": "conv-8ea7ce8560ae4d4da947192494a98a8a",
+    "run_id": "chat-7276a4df1f864d8fa8907f317b221922"
+  },
+  "coordinationReference": {
+    "message_id": "msg-48dd0acf89eb445bb5869fff6f0317d7",
+    "meaning": "MainA asked for exact original packet; no admission granted",
+    "observed_at": null
+  },
+  "baseCommit": "086614d4f9872b2bf072db88a623531a2010bc53",
+  "immutableOriginalArchive": {
+    "repositoryPath": "docs/runtime/linux/prepared-continuations-recovery-20261213/prepared-continuations.zip",
+    "url": "https://github.com/davidpovarsky/hanlin-ai/blob/086614d4f9872b2bf072db88a623531a2010bc53/docs/runtime/linux/prepared-continuations-recovery-20261213/prepared-continuations.zip",
+    "bytes": 451579,
+    "sha256": "9e6d545a49ce6f330e6a3f47b8e056fbfafa305bf96e500e11eeb03bbd85045c",
+    "gitBlobSHA1": "f02c5ce6fa36b183afa21d7377c34397f272106b",
+    "entries": 66
+  },
+  "originalPublishedSourceCommit": "d17de02eb04eca31a0170629ddc1d964f1317d31",
+  "originalObserverCommit": "da79fd090ddc5a953e1e7c75d55318635ead6a58",
+  "outer": {
+    "candidatePath": "matan_darwin_supervisor.py",
+    "bytes": 27242,
+    "sha256": "93a95514242237914c659de7c3803c495b807ea3d46cb265b84e5171506d0723",
+    "gitBlobSHA1": "bd0c140d99c7c38ab03451decb2561c36b870fb6",
+    "originalArchiveEntry": "matan_darwin_supervisor.py",
+    "originalIdentity": {
+      "bytes": 27242,
+      "sha256": "b90c6e12c50c7b4abbe2f8f1e0fbfa1e16a03a9918002d2af70aaf500702da32",
+      "gitBlobSHA1": "96f9fdecb27bf76da1b0afb5d2eeb9202d121d3b"
+    },
+    "change": "Exactly one owner_agent string literal replacement; unchanged marker, budgets, paths, control selection, source pins and lifecycle.",
+    "originalOwner": "agent-3aae29ac29ab446899788596fb4a0629",
+    "currentOwner": "agent-f4bcc40c29a04d2999c95cd08307291b"
+  },
+  "payload": {
+    "archiveEntry": "guy_darwin_supervisor_fix/payload.json",
+    "localExactDependency": "/workspace/scratch/36d88897241b/darwin7-v3-identity/dependencies/guy_darwin_supervisor_fix/payload.json",
+    "bytes": 221035,
+    "sha256": "453ac20ed2d5da925d4006907a8a76f342ca01d1dce6cb153058fb4770f834e2",
+    "gitBlobSHA1": "5b8009feeca697eafe2fc2b0e9846130af638c67",
+    "canonicalBytes": 221034,
+    "canonicalSHA256": "90924bfe9d9021d723930db8a324ac7a8c31bc29cb8fb2e81d60d440df3bc88e",
+    "containedBodyBytes": 210820,
+    "fileCount": 9
+  },
+  "sourceFiles": [
+    {
+      "archiveEntry": "guy_poc_receipt_fix/darwin-execution-plan.json",
+      "immutableArchiveURL": "https://github.com/davidpovarsky/hanlin-ai/blob/086614d4f9872b2bf072db88a623531a2010bc53/docs/runtime/linux/prepared-continuations-recovery-20261213/prepared-continuations.zip",
+      "localExactDependency": "/workspace/scratch/36d88897241b/darwin7-v3-identity/dependencies/guy_poc_receipt_fix/darwin-execution-plan.json",
+      "prospectiveMacPath": "/Users/m1/builds/hanlin-matan-source-controls-37f1ec24/darwin-execution-plan.json",
+      "bytes": 1720,
+      "sha256": "104d0c118c30f1edeccbd97266550878a8784f392d062deebdb1def952e641c5",
+      "gitBlobSHA1": "a70a3c1d7098f5e29142d07db6b2e46de7a1bde0"
+    },
+    {
+      "archiveEntry": "guy_poc_receipt_fix/darwin-observer-controls.py",
+      "immutableArchiveURL": "https://github.com/davidpovarsky/hanlin-ai/blob/086614d4f9872b2bf072db88a623531a2010bc53/docs/runtime/linux/prepared-continuations-recovery-20261213/prepared-continuations.zip",
+      "localExactDependency": "/workspace/scratch/36d88897241b/darwin7-v3-identity/dependencies/guy_poc_receipt_fix/darwin-observer-controls.py",
+      "prospectiveMacPath": "/Users/m1/builds/hanlin-matan-source-controls-37f1ec24/darwin-observer-controls.py",
+      "bytes": 3818,
+      "sha256": "58056198eba4bb81dc8c0561c45b57ab96d5320f2bfcfd8cad1145acca7331ae",
+      "gitBlobSHA1": "c97b0fceeded878230ba4dad660806ad5efeda35"
+    },
+    {
+      "archiveEntry": "guy_poc_receipt_fix/darwin-source-manifest.json",
+      "immutableArchiveURL": "https://github.com/davidpovarsky/hanlin-ai/blob/086614d4f9872b2bf072db88a623531a2010bc53/docs/runtime/linux/prepared-continuations-recovery-20261213/prepared-continuations.zip",
+      "localExactDependency": "/workspace/scratch/36d88897241b/darwin7-v3-identity/dependencies/guy_poc_receipt_fix/darwin-source-manifest.json",
+      "prospectiveMacPath": "/Users/m1/builds/hanlin-matan-source-controls-37f1ec24/darwin-source-manifest.json",
+      "bytes": 3794,
+      "sha256": "17d1b74ce6cb771635c08173a4627c3226a0e5e6539a89ab3e0116afd1231be9",
+      "gitBlobSHA1": "573fd0a4f96a5c858265ac20678106f15cb85998"
+    },
+    {
+      "archiveEntry": "guy_poc_receipt_fix/darwin-source/Scripts/Runtime/linux-poc/candidate_identity.py",
+      "immutableArchiveURL": "https://github.com/davidpovarsky/hanlin-ai/blob/086614d4f9872b2bf072db88a623531a2010bc53/docs/runtime/linux/prepared-continuations-recovery-20261213/prepared-continuations.zip",
+      "localExactDependency": "/workspace/scratch/36d88897241b/darwin7-v3-identity/dependencies/guy_poc_receipt_fix/darwin-source/Scripts/Runtime/linux-poc/candidate_identity.py",
+      "prospectiveMacPath": "/Users/m1/builds/hanlin-matan-source-controls-37f1ec24/source/Scripts/Runtime/linux-poc/candidate_identity.py",
+      "bytes": 11363,
+      "sha256": "5927ca0d8a0efb3d3b7d63960d2f1a4388aa45fff95463c5ec4fd6421959d3d6",
+      "gitBlobSHA1": "9370601ea228d348f9747b0885f2dacf42c81753"
+    },
+    {
+      "archiveEntry": "guy_poc_receipt_fix/darwin-source/Scripts/Runtime/linux-poc/rehearsal_driver.py",
+      "immutableArchiveURL": "https://github.com/davidpovarsky/hanlin-ai/blob/086614d4f9872b2bf072db88a623531a2010bc53/docs/runtime/linux/prepared-continuations-recovery-20261213/prepared-continuations.zip",
+      "localExactDependency": "/workspace/scratch/36d88897241b/darwin7-v3-identity/dependencies/guy_poc_receipt_fix/darwin-source/Scripts/Runtime/linux-poc/rehearsal_driver.py",
+      "prospectiveMacPath": "/Users/m1/builds/hanlin-matan-source-controls-37f1ec24/source/Scripts/Runtime/linux-poc/rehearsal_driver.py",
+      "bytes": 18624,
+      "sha256": "c0d0231b3354164bfb489184c6661a96a8096e492dfc0c360dcf75471ac15cea",
+      "gitBlobSHA1": "51654ca6be91b49cef0c08d6fc41ddcd87bfbbb4"
+    },
+    {
+      "archiveEntry": "guy_poc_receipt_fix/darwin-source/Scripts/Runtime/linux-poc/run_poc.py",
+      "immutableArchiveURL": "https://github.com/davidpovarsky/hanlin-ai/blob/086614d4f9872b2bf072db88a623531a2010bc53/docs/runtime/linux/prepared-continuations-recovery-20261213/prepared-continuations.zip",
+      "localExactDependency": "/workspace/scratch/36d88897241b/darwin7-v3-identity/dependencies/guy_poc_receipt_fix/darwin-source/Scripts/Runtime/linux-poc/run_poc.py",
+      "prospectiveMacPath": "/Users/m1/builds/hanlin-matan-source-controls-37f1ec24/source/Scripts/Runtime/linux-poc/run_poc.py",
+      "bytes": 25117,
+      "sha256": "f31902c6a899044a44b84ca577600c4d165985c1ca5756f29ff74ead34bb1935",
+      "gitBlobSHA1": "f23af03f01a0923557ecae23f211121e4fdf6804"
+    },
+    {
+      "archiveEntry": "guy_poc_receipt_fix/darwin-source/Scripts/Runtime/linux-poc/simulator/candidate-0804/dispatch.py",
+      "immutableArchiveURL": "https://github.com/davidpovarsky/hanlin-ai/blob/086614d4f9872b2bf072db88a623531a2010bc53/docs/runtime/linux/prepared-continuations-recovery-20261213/prepared-continuations.zip",
+      "localExactDependency": "/workspace/scratch/36d88897241b/darwin7-v3-identity/dependencies/guy_poc_receipt_fix/darwin-source/Scripts/Runtime/linux-poc/simulator/candidate-0804/dispatch.py",
+      "prospectiveMacPath": "/Users/m1/builds/hanlin-matan-source-controls-37f1ec24/source/Scripts/Runtime/linux-poc/simulator/candidate-0804/dispatch.py",
+      "bytes": 48873,
+      "sha256": "595b6595a51e4d26a0a17be64be2f2addfd99b90ad7051f60f6a19125ed5955f",
+      "gitBlobSHA1": "1f698fbe906624995629ddf6b627e0e37f34cbfd"
+    },
+    {
+      "archiveEntry": "guy_poc_receipt_fix/darwin-source/Scripts/Runtime/linux-poc/test_vmm.py",
+      "immutableArchiveURL": "https://github.com/davidpovarsky/hanlin-ai/blob/086614d4f9872b2bf072db88a623531a2010bc53/docs/runtime/linux/prepared-continuations-recovery-20261213/prepared-continuations.zip",
+      "localExactDependency": "/workspace/scratch/36d88897241b/darwin7-v3-identity/dependencies/guy_poc_receipt_fix/darwin-source/Scripts/Runtime/linux-poc/test_vmm.py",
+      "prospectiveMacPath": "/Users/m1/builds/hanlin-matan-source-controls-37f1ec24/source/Scripts/Runtime/linux-poc/test_vmm.py",
+      "bytes": 48846,
+      "sha256": "2c9564cc4179c5f9c25859b69c58db5d463bf898b1f61eacb8b9b04367fd6e66",
+      "gitBlobSHA1": "919343ec03a39bae4e8044c251b75962b4521983"
+    },
+    {
+      "archiveEntry": "guy_poc_receipt_fix/darwin-source/Scripts/Runtime/linux-poc/vmm_driver.py",
+      "immutableArchiveURL": "https://github.com/davidpovarsky/hanlin-ai/blob/086614d4f9872b2bf072db88a623531a2010bc53/docs/runtime/linux/prepared-continuations-recovery-20261213/prepared-continuations.zip",
+      "localExactDependency": "/workspace/scratch/36d88897241b/darwin7-v3-identity/dependencies/guy_poc_receipt_fix/darwin-source/Scripts/Runtime/linux-poc/vmm_driver.py",
+      "prospectiveMacPath": "/Users/m1/builds/hanlin-matan-source-controls-37f1ec24/source/Scripts/Runtime/linux-poc/vmm_driver.py",
+      "bytes": 48665,
+      "sha256": "91e331310e850cfc8be3a8859f37af8fb52aa135962c25b3b7480937bc697a03",
+      "gitBlobSHA1": "7ac2e3d7c7d63e0b11e1bdd33c1539428c628a4e"
+    }
+  ],
+  "originalRequestMetadata": [
+    {
+      "archiveEntry": "guy_poc_receipt_fix/darwin-execution-plan.json",
+      "localExactDependency": "/workspace/scratch/36d88897241b/darwin7-v3-identity/dependencies/guy_poc_receipt_fix/darwin-execution-plan.json",
+      "bytes": 1720,
+      "sha256": "104d0c118c30f1edeccbd97266550878a8784f392d062deebdb1def952e641c5",
+      "gitBlobSHA1": "a70a3c1d7098f5e29142d07db6b2e46de7a1bde0"
+    },
+    {
+      "archiveEntry": "guy_poc_receipt_fix/darwin-source-manifest.json",
+      "localExactDependency": "/workspace/scratch/36d88897241b/darwin7-v3-identity/dependencies/guy_poc_receipt_fix/darwin-source-manifest.json",
+      "bytes": 3794,
+      "sha256": "17d1b74ce6cb771635c08173a4627c3226a0e5e6539a89ab3e0116afd1231be9",
+      "gitBlobSHA1": "573fd0a4f96a5c858265ac20678106f15cb85998"
+    },
+    {
+      "archiveEntry": "guy_darwin_supervisor_fix/admission-template-NOT-EXECUTABLE.json",
+      "localExactDependency": "/workspace/scratch/36d88897241b/darwin7-v3-identity/dependencies/guy_darwin_supervisor_fix/admission-template-NOT-EXECUTABLE.json",
+      "bytes": 2678,
+      "sha256": "25c74264b114a9f21adea60694ca439c505e98c7d1c4d2cc07f56315dba26a30",
+      "gitBlobSHA1": "63b2ede713e51f7bb78db5903a6d71cdea59a578"
+    },
+    {
+      "archiveEntry": "guy_darwin_supervisor_fix/ENTRY_INTERFACE.md",
+      "localExactDependency": "/workspace/scratch/36d88897241b/darwin7-v3-identity/dependencies/guy_darwin_supervisor_fix/ENTRY_INTERFACE.md",
+      "bytes": 6094,
+      "sha256": "3b6bd909b44979880ebeb8385dc9aab8044c5506e0022e2cdfae73ec1fe12f83",
+      "gitBlobSHA1": "fc4ac99b5ad54f4ad2afa29583491bc06961d2b4"
+    },
+    {
+      "archiveEntry": "guy_darwin_supervisor_fix/component-binding.json",
+      "localExactDependency": "/workspace/scratch/36d88897241b/darwin7-v3-identity/dependencies/guy_darwin_supervisor_fix/component-binding.json",
+      "bytes": 2133,
+      "sha256": "b8ccd53f4174e7996ea129f561b62ce3861e7936e6f8edc2e8968ab38f858a17",
+      "gitBlobSHA1": "c9640c6525e9a5f0a6ffe093cdbc0277bf897331"
+    }
+  ],
+  "freshAdmissionTemplate": {
+    "path": "admission-template-NOT-EXECUTABLE.json",
+    "bytes": 608,
+    "sha256": "c245b473b2cd9377b2e5ad9aeb1aaa6504c6f0f0b30d096325a1d18a9aeb96d9",
+    "gitBlobSHA1": "8f7a4acd4c2567d8715f6fdd21f02273b9141e92",
+    "canonicalSHA256": "1d4b6e978f82e6034cac2c3c5b2e841638e057ddbb16d985eee46993176b675b",
+    "unknownFieldsRemainNull": [
+      "issued_at",
+      "valid_until",
+      "ownership_no_overlap",
+      "all_positive_peers_joined",
+      "unaccounted_positive_scopes",
+      "current_owner_snapshots",
+      "positive_peers"
+    ]
+  },
+  "requiredHost": {
+    "alias": "Mac2",
+    "host_id": "host_a7a5c99a2800101b",
+    "hostname": "b9c3396a-d75c-4700-870e-9cb7387c97ae",
+    "os": "Darwin",
+    "filesystem": "APFS",
+    "normalUser": "m1",
+    "sudo": false,
+    "soleOperator": "agent-f4bcc40c29a04d2999c95cd08307291b",
+    "actualUserAndHostObservedByThisTask": false,
+    "normalUserGuardNote": "Normal m1/no-sudo is a requested transport/admission requirement. The original component joins child UID to its effective UID; it contains no explicit username or non-root UID prohibition, and this successor does not add one."
+  },
+  "fixedPaths": {
+    "newOwnedRoot": "/Users/m1/builds/hanlin-matan-source-controls-37f1ec24",
+    "tmp": "/Users/m1/builds/hanlin-matan-source-controls-37f1ec24/tmp",
+    "evidence": "/Users/m1/builds/hanlin-matan-source-controls-37f1ec24/evidence",
+    "runner": "/Users/m1/builds/hanlin-matan-source-controls-37f1ec24/darwin-observer-controls.py",
+    "sourceDirectory": "/Users/m1/builds/hanlin-matan-source-controls-37f1ec24/source/Scripts/Runtime/linux-poc",
+    "sourceManifest": "/Users/m1/builds/hanlin-matan-source-controls-37f1ec24/darwin-source-manifest.json",
+    "executionPlan": "/Users/m1/builds/hanlin-matan-source-controls-37f1ec24/darwin-execution-plan.json",
+    "result": "/Users/m1/builds/hanlin-matan-source-controls-37f1ec24/evidence/result.json",
+    "retainedComposedScript": "/Users/m1/builds/hanlin-matan-source-controls-37f1ec24/supervisor.executed.py",
+    "externalComposedScript": null,
+    "externalComposedScriptSHA256": null,
+    "rootAbsenceObservedByThisTask": false
+  },
+  "fixedBounds": {
+    "wholeSeconds": 20.0,
+    "workSeconds": 15.0,
+    "runnerCPUSeconds": 15,
+    "maximumSampledOwnedRSSBytes": 536870912,
+    "maximumAllNewOwnedDiskBytes": 33554432,
+    "baseRAMReserveBytes": 3221225472,
+    "baseDiskReserveBytes": 4294967296,
+    "requiredRAMFormula": "3221225472 + 536870912 + sum(all retained positive peer ram_bytes)",
+    "requiredDiskFormula": "4294967296 + 33554432 + sum(all retained positive peer new_disk_bytes)",
+    "minimumRAMBeforePeerSumBytes": 3758096384,
+    "minimumDiskBeforePeerSumBytes": 4328521728,
+    "normalMemoryPressureLevel": 1,
+    "termGraceMaximumSeconds": 2,
+    "killGraceMaximumSeconds": 1,
+    "closureObservationReserveSeconds": 1.25,
+    "perOutputFileBytes": 8388608,
+    "transferArtifactsAndExternalComposedScriptCountWithinSameNEWLimit": true
+  },
+  "selectedControlMethods": [
+    "AllocationObservationControls.test_success_preserves_blocks_links_and_disappearing_file",
+    "AllocationObservationControls.test_unavailable_unicode_root_and_traversal_error_are_not_zero",
+    "AllocationObservationControls.test_protocol_or_busy_observer_cannot_report_success",
+    "AllocationObservationControls.test_blocked_observer_timeout_reaps_only_its_owned_pid",
+    "AllocationObservationControls.test_stopped_event_cancels_before_spawn_and_during_observation",
+    "AllocationObservationControls.test_nonterminal_or_unreaped_observer_never_claims_closure",
+    "AllocationObservationControls.test_final_storage_preserves_failure_and_exact_finalizers_return_truthfully"
+  ],
+  "runnerEnvironment": {
+    "PATH": "/usr/bin:/bin",
+    "LC_ALL": "C",
+    "TMPDIR": "/Users/m1/builds/hanlin-matan-source-controls-37f1ec24/tmp"
+  },
+  "entryComposition": {
+    "status": "NOT_COMPOSED",
+    "requiredExternalHashArguments": [
+      "executed-script SHA256",
+      "supervisor-component SHA256",
+      "canonical-payload SHA256",
+      "canonical-admission SHA256"
+    ],
+    "interpreterPath": null,
+    "invocationShape": "<verified Mac Python> -I -S -B <composed.py> <executed-script SHA256> <supervisor-component SHA256> <canonical-payload SHA256> <canonical-admission SHA256>",
+    "canonicalization": "UTF-8 json.dumps(ensure_ascii=False,sort_keys=True,separators=(',',':')) with no newline"
+  },
+  "currentAdmissionState": {
+    "MainAAdmissionGranted": false,
+    "MacReservationCreated": false,
+    "joinedCurrentPositivePeerForecasts": null,
+    "knownUnresolvedScope": {
+      "scope": "Otzaria Run44",
+      "futureRAMBytes": null,
+      "futureNEWBytes": null,
+      "state": "UNKNOWN; not treated as zero or released"
+    },
+    "allCurrentOwnersJoined": false,
+    "noPriorAdmissionReused": true
+  },
+  "freshAdmissionFieldSemantics": {
+    "owner_agent": "Must equal current sole operator agent-f4bcc40c29a04d2999c95cd08307291b in the successor guard.",
+    "conversation_id_run_id": "Current reporting identity recorded as explicit metadata; bound by canonical admission hash, not individually checked by original guard.",
+    "issued_at_valid_until": "Actual fresh timestamps with timezone; require issued <= now <= valid_until and issue age <=3600 seconds. Null until real grant.",
+    "current_owner_snapshots": "Complete current exact reference, scope, observed_at rows from original owners; this packet request is not a grant.",
+    "positive_peers": "Complete explicit scope_id/owner/host_id/ram_bytes/new_disk_bytes/source_reference/observed_at rows. Unknown bytes cannot be zero, skipped or inferred returned.",
+    "ownership_no_overlap_all_positive_peers_joined": "May become true only on actual current evidence.",
+    "unaccounted_positive_scopes": "Must be actual empty list before entry; remains null while complete join is not established."
+  },
+  "preservedAcceptanceLimits": {
+    "newCustodyRows": 0,
+    "productNativeAcceptance": false,
+    "physicalAcceptance": false,
+    "TestFlightAcceptance": false,
+    "G0_G1_G6": "OPEN",
+    "originalDarwinControlsExecutedByThisTask": 0
+  },
+  "remaining": [
+    "Distinct independent source review of this one-literal identity successor and fresh non-executable request/template.",
+    "Current MainA/peer admission including unresolved positive forecasts.",
+    "Fresh exact host/normal user/interpreter/APFS/root absence/capacity observations by sole root executor.",
+    "Root composition with actual admission, exact external script path/accounting and all four external hashes.",
+    "Any publication only on a new isolated branch from base; PR48 and Expat branch unchanged."
+  ]
+}

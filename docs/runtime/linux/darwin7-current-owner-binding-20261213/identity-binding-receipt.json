@@ -1,0 +1,161 @@
+{
+  "schema": 1,
+  "status": "PREPARED_NOT_ADMITTED_IDENTITY_PEER_PENDING",
+  "recordedAtUTC": "2026-12-13T13:25:32.608070+00:00",
+  "author": {
+    "name": "Elad / אלעד",
+    "agent_id": "agent-d153cba4a6894405b78f8c54bb6efa36",
+    "run_id": "chat-709f473b76634dd59392b20cc50921a6",
+    "parent_conversation_id": "conv-8ea7ce8560ae4d4da947192494a98a8a"
+  },
+  "baseCommit": "086614d4f9872b2bf072db88a623531a2010bc53",
+  "immutableOriginalArchive": {
+    "repositoryPath": "docs/runtime/linux/prepared-continuations-recovery-20261213/prepared-continuations.zip",
+    "url": "https://github.com/davidpovarsky/hanlin-ai/blob/086614d4f9872b2bf072db88a623531a2010bc53/docs/runtime/linux/prepared-continuations-recovery-20261213/prepared-continuations.zip",
+    "bytes": 451579,
+    "sha256": "9e6d545a49ce6f330e6a3f47b8e056fbfafa305bf96e500e11eeb03bbd85045c",
+    "gitBlobSHA1": "f02c5ce6fa36b183afa21d7377c34397f272106b",
+    "entries": 66
+  },
+  "originalOuter": {
+    "bytes": 27242,
+    "sha256": "b90c6e12c50c7b4abbe2f8f1e0fbfa1e16a03a9918002d2af70aaf500702da32",
+    "gitBlobSHA1": "96f9fdecb27bf76da1b0afb5d2eeb9202d121d3b"
+  },
+  "newOuter": {
+    "bytes": 27242,
+    "sha256": "93a95514242237914c659de7c3803c495b807ea3d46cb265b84e5171506d0723",
+    "gitBlobSHA1": "bd0c140d99c7c38ab03451decb2561c36b870fb6"
+  },
+  "exactChange": {
+    "from": "agent-3aae29ac29ab446899788596fb4a0629",
+    "to": "agent-f4bcc40c29a04d2999c95cd08307291b",
+    "occurrences": 1
+  },
+  "inverseEquality": true,
+  "sourceControlOrBudgetOrPathOrLifecycleChange": false,
+  "payloadIdentity": {
+    "archiveEntry": "guy_darwin_supervisor_fix/payload.json",
+    "localExactDependency": "/workspace/scratch/36d88897241b/darwin7-v3-identity/dependencies/guy_darwin_supervisor_fix/payload.json",
+    "bytes": 221035,
+    "sha256": "453ac20ed2d5da925d4006907a8a76f342ca01d1dce6cb153058fb4770f834e2",
+    "gitBlobSHA1": "5b8009feeca697eafe2fc2b0e9846130af638c67",
+    "canonicalBytes": 221034,
+    "canonicalSHA256": "90924bfe9d9021d723930db8a324ac7a8c31bc29cb8fb2e81d60d440df3bc88e",
+    "containedBodyBytes": 210820,
+    "fileCount": 9
+  },
+  "freshTemplateIdentity": {
+    "bytes": 608,
+    "sha256": "c245b473b2cd9377b2e5ad9aeb1aaa6504c6f0f0b30d096325a1d18a9aeb96d9",
+    "gitBlobSHA1": "8f7a4acd4c2567d8715f6fdd21f02273b9141e92"
+  },
+  "operatorRequestIdentity": {
+    "bytes": 18692,
+    "sha256": "7085542bdc40e59ca534dae53c47330f1451d69f2e5830e3496f9b6198f567c0",
+    "gitBlobSHA1": "45f76ec79c2b5fbc5388f1efb576942ee887e86f"
+  },
+  "dependencyEntries": [
+    {
+      "archiveEntry": "avner_reviews/darwin-observer7-bundle-peer-20261213.json",
+      "bytes": 6885,
+      "sha256": "b06c82bd30f39e96f2af0e996f464d7b29dc59755f722c2b7906e6753c29f37e",
+      "gitBlobSHA1": "9adf4f9792e90f2a16ba7b4f593855191548a0a9"
+    },
+    {
+      "archiveEntry": "avner_reviews/darwin-supervisor-peer-review-20261213.json",
+      "bytes": 9467,
+      "sha256": "09acbe3a596bfaec3db5dc107d1eb9739c986059879b9bcae0ca2b997009ed6c",
+      "gitBlobSHA1": "38f114b5a26f40e1edbd8db8b2db60fd49d1c7d8"
+    },
+    {
+      "archiveEntry": "guy_darwin_supervisor_fix/ENTRY_INTERFACE.md",
+      "bytes": 6094,
+      "sha256": "3b6bd909b44979880ebeb8385dc9aab8044c5506e0022e2cdfae73ec1fe12f83",
+      "gitBlobSHA1": "fc4ac99b5ad54f4ad2afa29583491bc06961d2b4"
+    },
+    {
+      "archiveEntry": "guy_darwin_supervisor_fix/admission-template-NOT-EXECUTABLE.json",
+      "bytes": 2678,
+      "sha256": "25c74264b114a9f21adea60694ca439c505e98c7d1c4d2cc07f56315dba26a30",
+      "gitBlobSHA1": "63b2ede713e51f7bb78db5903a6d71cdea59a578"
+    },
+    {
+      "archiveEntry": "guy_darwin_supervisor_fix/component-binding.json",
+      "bytes": 2133,
+      "sha256": "b8ccd53f4174e7996ea129f561b62ce3861e7936e6f8edc2e8968ab38f858a17",
+      "gitBlobSHA1": "c9640c6525e9a5f0a6ffe093cdbc0277bf897331"
+    },
+    {
+      "archiveEntry": "guy_darwin_supervisor_fix/payload.json",
+      "bytes": 221035,
+      "sha256": "453ac20ed2d5da925d4006907a8a76f342ca01d1dce6cb153058fb4770f834e2",
+      "gitBlobSHA1": "5b8009feeca697eafe2fc2b0e9846130af638c67"
+    },
+    {
+      "archiveEntry": "guy_poc_receipt_fix/darwin-execution-plan.json",
+      "bytes": 1720,
+      "sha256": "104d0c118c30f1edeccbd97266550878a8784f392d062deebdb1def952e641c5",
+      "gitBlobSHA1": "a70a3c1d7098f5e29142d07db6b2e46de7a1bde0"
+    },
+    {
+      "archiveEntry": "guy_poc_receipt_fix/darwin-observer-controls.py",
+      "bytes": 3818,
+      "sha256": "58056198eba4bb81dc8c0561c45b57ab96d5320f2bfcfd8cad1145acca7331ae",
+      "gitBlobSHA1": "c97b0fceeded878230ba4dad660806ad5efeda35"
+    },
+    {
+      "archiveEntry": "guy_poc_receipt_fix/darwin-source-manifest.json",
+      "bytes": 3794,
+      "sha256": "17d1b74ce6cb771635c08173a4627c3226a0e5e6539a89ab3e0116afd1231be9",
+      "gitBlobSHA1": "573fd0a4f96a5c858265ac20678106f15cb85998"
+    },
+    {
+      "archiveEntry": "guy_poc_receipt_fix/darwin-source/Scripts/Runtime/linux-poc/candidate_identity.py",
+      "bytes": 11363,
+      "sha256": "5927ca0d8a0efb3d3b7d63960d2f1a4388aa45fff95463c5ec4fd6421959d3d6",
+      "gitBlobSHA1": "9370601ea228d348f9747b0885f2dacf42c81753"
+    },
+    {
+      "archiveEntry": "guy_poc_receipt_fix/darwin-source/Scripts/Runtime/linux-poc/rehearsal_driver.py",
+      "bytes": 18624,
+      "sha256": "c0d0231b3354164bfb489184c6661a96a8096e492dfc0c360dcf75471ac15cea",
+      "gitBlobSHA1": "51654ca6be91b49cef0c08d6fc41ddcd87bfbbb4"
+    },
+    {
+      "archiveEntry": "guy_poc_receipt_fix/darwin-source/Scripts/Runtime/linux-poc/run_poc.py",
+      "bytes": 25117,
+      "sha256": "f31902c6a899044a44b84ca577600c4d165985c1ca5756f29ff74ead34bb1935",
+      "gitBlobSHA1": "f23af03f01a0923557ecae23f211121e4fdf6804"
+    },
+    {
+      "archiveEntry": "guy_poc_receipt_fix/darwin-source/Scripts/Runtime/linux-poc/simulator/candidate-0804/dispatch.py",
+      "bytes": 48873,
+      "sha256": "595b6595a51e4d26a0a17be64be2f2addfd99b90ad7051f60f6a19125ed5955f",
+      "gitBlobSHA1": "1f698fbe906624995629ddf6b627e0e37f34cbfd"
+    },
+    {
+      "archiveEntry": "guy_poc_receipt_fix/darwin-source/Scripts/Runtime/linux-poc/test_vmm.py",
+      "bytes": 48846,
+      "sha256": "2c9564cc4179c5f9c25859b69c58db5d463bf898b1f61eacb8b9b04367fd6e66",
+      "gitBlobSHA1": "919343ec03a39bae4e8044c251b75962b4521983"
+    },
+    {
+      "archiveEntry": "guy_poc_receipt_fix/darwin-source/Scripts/Runtime/linux-poc/vmm_driver.py",
+      "bytes": 48665,
+      "sha256": "91e331310e850cfc8be3a8859f37af8fb52aa135962c25b3b7480937bc697a03",
+      "gitBlobSHA1": "7ac2e3d7c7d63e0b11e1bdd33c1539428c628a4e"
+    },
+    {
+      "archiveEntry": "matan_darwin_supervisor.py",
+      "bytes": 27242,
+      "sha256": "b90c6e12c50c7b4abbe2f8f1e0fbfa1e16a03a9918002d2af70aaf500702da32",
+      "gitBlobSHA1": "96f9fdecb27bf76da1b0afb5d2eeb9202d121d3b"
+    }
+  ],
+  "originalMetadataPreserved": true,
+  "compositionExists": false,
+  "actualAdmissionExists": false,
+  "runtimeExecuted": false,
+  "independentReview": "PENDING; historical peers only cover preserved original source/payload, not this new owner literal or fresh metadata"
+}
