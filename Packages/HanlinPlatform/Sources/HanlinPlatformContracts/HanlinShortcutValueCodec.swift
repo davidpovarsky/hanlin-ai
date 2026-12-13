@@ -44,9 +44,25 @@ public enum HanlinShortcutValueCodec {
         }
     }
 
+    /// Preserves the original engine-owned resource policy for existing callers.
     public static func decode(_ input: String, as format: Input) throws -> HanlinValue {
+        try decode(input, as: format, limits: .unbounded)
+    }
+
+    /// JSON formats use the original canonical parser and the caller's limits.
+    /// Literal text remains text and is not subject to JSON admission limits.
+    public static func decode(
+        _ input: String, as format: Input, limits: HanlinValueLimits
+    ) throws -> HanlinValue {
         if format == .text { return .string(input) }
-        let value = try HanlinJSONValue.decodeCanonicalJSON(Data(input.utf8), limits: .unbounded)
+        // Reject oversized UTF-8 before allocating Data and the parser's byte array.
+        let payloadBytes = input.utf8.count
+        guard payloadBytes <= limits.maximumPayloadBytes else {
+            throw HanlinContractError.sizeLimitExceeded(
+                kind: "JSON payload bytes", measured: payloadBytes,
+                maximum: limits.maximumPayloadBytes, path: "")
+        }
+        let value = try HanlinJSONValue.decodeCanonicalJSON(Data(input.utf8), limits: limits)
         if format == .dictionaryOrList {
             switch value {
             case .object, .array: break

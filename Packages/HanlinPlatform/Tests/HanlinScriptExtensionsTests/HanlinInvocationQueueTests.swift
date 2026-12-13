@@ -1,4 +1,6 @@
+import AppIntents
 import Foundation
+import HanlinExtensionContracts
 import HanlinPlatformContracts
 @testable import HanlinScriptExtensions
 import Testing
@@ -388,6 +390,102 @@ struct HanlinInvocationQueueTests {
         let result = try await execution.value
         #expect(result?.status == .cancelled && result?.value == nil && result?.cancellationRequested == true)
     }
+
+    @Test(arguments: ["", "latest", "../ResumeQueue"])
+    func cancellationIntentRejectsMalformedIDsBeforeOpeningTheStore(value: String) async throws {
+        var intent = HanlinCancelInvocationIntent()
+        intent.invocationID = value
+        do {
+            _ = try await intent.perform()
+            Issue.record("An invalid exact invocation identifier was accepted.")
+        } catch {
+            #expect(error as? HanlinGetInvocationResultError == .invalidInvocation)
+        }
+    }
+
+    @Test func cancellationIntentReportsAnExactMissingInvocationWithoutSelectingAnother() throws {
+        let root = temporaryRoot(); defer { try? FileManager.default.removeItem(at: root) }
+        let store = HanlinScriptExtensionStore(root: root), other = try command()
+        try store.enqueue(other)
+        let missing = UUID()
+        #expect(missing != other.id)
+        let otherFile = root.appending(path: "ResumeQueue/\(other.id.uuidString.lowercased()).json")
+        let original = try Data(contentsOf: otherFile)
+        #expect(throws: HanlinGetInvocationResultError.missing) {
+            try HanlinCancelInvocationIntent.requestCancellation(missing, from: store)
+        }
+        #expect(try store.receipt(for: missing) == nil)
+        #expect(try Data(contentsOf: otherFile) == original)
+    }
+
+    @Test(arguments: [false, true])
+    func cancellationIntentReturnsTheRecordedStatusForOnlyTheSelectedStoreAndID(running: Bool) throws {
+        let root = temporaryRoot(), separateRoot = temporaryRoot()
+        defer {
+            try? FileManager.default.removeItem(at: root)
+            try? FileManager.default.removeItem(at: separateRoot)
+        }
+        let store = HanlinScriptExtensionStore(root: root)
+        let separate = HanlinScriptExtensionStore(root: separateRoot)
+        let selected = try command(), other = try command(app: "demo.two")
+        try store.enqueue(selected); try store.enqueue(other)
+        try separate.enqueue(selected)
+        if running { _ = try #require(try store.claim(selected.id)) }
+        let before = try #require(try store.receipt(for: selected.id))
+        let otherFile = root.appending(path: "ResumeQueue/\(other.id.uuidString.lowercased()).json")
+        let separateFile = separateRoot.appending(path: "ResumeQueue/\(selected.id.uuidString.lowercased()).json")
+        let otherBytes = try Data(contentsOf: otherFile), separateBytes = try Data(contentsOf: separateFile)
+        let intent = HanlinCancelInvocationIntent(invocationID: selected.id)
+        #expect(intent.invocationID == selected.id.uuidString)
+        #expect(HanlinCancelInvocationIntent.supportedModes == [.background])
+        #expect(try HanlinCancelInvocationIntent.requestCancellation(selected.id, from: store)
+                == (running ? "running" : "cancelled"))
+        let recorded = try #require(try HanlinScriptExtensionStore(root: root).receipt(for: selected.id))
+        #expect(recorded.invocationID == selected.id && recorded.cancellationRequested)
+        #expect(recorded.status == (running ? .running : .cancelled))
+        #expect(recorded.leaseID == before.leaseID && recorded.leaseExpiresAt == before.leaseExpiresAt)
+        #expect(recorded.attempt == before.attempt && recorded.value == before.value && recorded.failure == before.failure)
+        #expect(try Data(contentsOf: otherFile) == otherBytes)
+        #expect(try Data(contentsOf: separateFile) == separateBytes)
+    }
+
+    @Test func cancellationIntentPreservesACompletedResultDespiteAnEarlierCancellationRequest() throws {
+        let root = temporaryRoot(); defer { try? FileManager.default.removeItem(at: root) }
+        let store = HanlinScriptExtensionStore(root: root), selected = try command()
+        let claim = try #require(try store.enqueueAndClaim(selected))
+        _ = try store.requestCancellation(selected.id)
+        let value = HanlinValue.string("Original owner result after a cancellation request")
+        try store.complete(claim, status: .succeeded, value: value)
+        let receipt = try #require(try store.receipt(for: selected.id))
+        #expect(receipt.status == .succeeded && receipt.cancellationRequested && receipt.value == value)
+        let record = root.appending(path: "ResumeQueue/Receipts/\(selected.id.uuidString.lowercased()).json")
+        let bytes = try Data(contentsOf: record)
+        #expect(try HanlinCancelInvocationIntent.requestCancellation(selected.id, from: store) == "succeeded")
+        #expect(try store.receipt(for: selected.id) == receipt)
+        #expect(try Data(contentsOf: record) == bytes)
+    }
+
+    @Test func cancellationIntentDoesNotWriteFromAnAlreadyCancelledTask() async throws {
+        let root = temporaryRoot(); defer { try? FileManager.default.removeItem(at: root) }
+        let store = HanlinScriptExtensionStore(root: root), selected = try command()
+        try store.enqueue(selected)
+        let record = root.appending(path: "ResumeQueue/\(selected.id.uuidString.lowercased()).json")
+        let bytes = try Data(contentsOf: record)
+        let receipt = try #require(try store.receipt(for: selected.id))
+        let request = Task<Void, Error> {
+            // The existing reader test uses the same deterministic self-cancellation.
+            withUnsafeCurrentTask { $0?.cancel() }
+            #expect(Task.isCancelled)
+            _ = try HanlinCancelInvocationIntent.requestCancellation(selected.id, from: store)
+        }
+        do {
+            try await request.value
+            Issue.record("A pre-cancelled task requested invocation cancellation.")
+        } catch is CancellationError {}
+        #expect(!Task.isCancelled)
+        #expect(try store.receipt(for: selected.id) == receipt)
+        #expect(try Data(contentsOf: record) == bytes)
+    }
 }
 
 private actor InvocationStartSignal {
@@ -397,5 +495,109 @@ private actor InvocationStartSignal {
     func wait() async {
         if started { return }
         await withCheckedContinuation { continuation = $0 }
+    }
+}
+
+extension HanlinInvocationQueueTests {
+    @Test(arguments: [false, true])
+    func preCancelledExecutorAdmissionDoesNotMutateAndCanRetry(queued: Bool) async throws {
+        let root = temporaryRoot(); defer { try? FileManager.default.removeItem(at: root) }
+        let store = HanlinScriptExtensionStore(root: root), executor = HanlinInvocationExecutor(store: store)
+        let selected = try command(), other = try command(app: "demo.two")
+        try store.enqueue(other)
+        if queued { try store.enqueue(selected) }
+        let selectedFile = root.appending(path: "ResumeQueue/\(selected.id.uuidString.lowercased()).json")
+        let terminalFile = root.appending(path: "ResumeQueue/Receipts/\(selected.id.uuidString.lowercased()).json")
+        let otherFile = root.appending(path: "ResumeQueue/\(other.id.uuidString.lowercased()).json")
+        let otherBytes = try Data(contentsOf: otherFile)
+        let originalCommand = try store.command(for: selected.id)
+        let originalReceipt = try store.receipt(for: selected.id)
+        let selectedBytes: Data?
+        if queued { selectedBytes = try Data(contentsOf: selectedFile) } else { selectedBytes = nil }
+        let request = Task<Void, Error> {
+            withUnsafeCurrentTask { $0?.cancel() }
+            #expect(Task.isCancelled)
+            let handler: HanlinInvocationExecutor.Handler = { _ in
+                Issue.record("A pre-cancelled caller started an invocation handler.")
+                return .null
+            }
+            if queued {
+                _ = try await executor.execute(selected.id, handler: handler)
+            } else {
+                _ = try await executor.execute(selected, handler: handler)
+            }
+        }
+        do {
+            try await request.value
+            Issue.record("A pre-cancelled caller was admitted by the executor.")
+        } catch is CancellationError {}
+        #expect(!Task.isCancelled)
+        #expect(try store.command(for: selected.id) == originalCommand)
+        #expect(try store.receipt(for: selected.id) == originalReceipt)
+        #expect(!FileManager.default.fileExists(atPath: terminalFile.path))
+        if let selectedBytes {
+            #expect(try Data(contentsOf: selectedFile) == selectedBytes)
+        } else {
+            #expect(!FileManager.default.fileExists(atPath: selectedFile.path))
+        }
+        #expect(try Data(contentsOf: otherFile) == otherBytes)
+
+        let completed = try await executor.execute(selected) { command in
+            #expect(command.id == selected.id && command.invocation.parameters == selected.invocation.parameters)
+            return .string("EXECUTED_AFTER_PRE_CANCELLED_CALLER")
+        }
+        #expect(completed?.invocationID == selected.id && completed?.status == .succeeded && completed?.attempt == 1)
+        #expect(completed?.value == .string("EXECUTED_AFTER_PRE_CANCELLED_CALLER"))
+        let terminalBytes = try Data(contentsOf: terminalFile)
+        let repeated = try await executor.execute(selected.id) { _ in
+            Issue.record("The completed invocation executed again after its valid retry.")
+            return .null
+        }
+        #expect(repeated == completed)
+        #expect(try Data(contentsOf: terminalFile) == terminalBytes)
+        #expect(try Data(contentsOf: otherFile) == otherBytes)
+    }
+}
+
+extension HanlinInvocationQueueTests {
+    @Test func preCancelledPublicCancellationPreservesUUIDValidationBeforeHostResolution() async throws {
+        try #require(!Task.isCancelled)
+        // The original package test process has no app-owned host configuration.
+        try #require(Bundle.main.object(
+            forInfoDictionaryKey: HanlinExtensionHostConfiguration.infoDictionaryKey) == nil)
+        let validID = UUID()
+        do {
+            _ = try await HanlinCancelInvocationIntent(invocationID: validID).perform()
+            Issue.record("An unconfigured package test host unexpectedly returned a cancellation status.")
+            return
+        } catch HanlinExtensionConfigurationError.notConfigured {}
+
+        for invalid in ["", "latest", "../ResumeQueue", validID.uuidString + "/result"] {
+            let invalidRequest = Task<Void, Error> {
+                var intent = HanlinCancelInvocationIntent()
+                intent.invocationID = invalid
+                withUnsafeCurrentTask { $0?.cancel() }
+                try #require(Task.isCancelled)
+                _ = try await intent.perform()
+            }
+            do {
+                try await invalidRequest.value
+                Issue.record("A pre-cancelled public cancellation accepted an invalid invocation identifier.")
+            } catch HanlinGetInvocationResultError.invalidInvocation {}
+            try #require(!Task.isCancelled)
+        }
+
+        let request = Task<Void, Error> {
+            let intent = HanlinCancelInvocationIntent(invocationID: validID)
+            // Cancel this task before its first public perform await; no scheduling race.
+            withUnsafeCurrentTask { $0?.cancel() }
+            try #require(Task.isCancelled)
+            _ = try await intent.perform()
+        }
+        do {
+            try await request.value
+            Issue.record("A pre-cancelled public cancellation returned a status.")
+        } catch is CancellationError {}
+        #expect(!Task.isCancelled)
     }
 }

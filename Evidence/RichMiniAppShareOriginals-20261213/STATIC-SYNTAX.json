@@ -1,0 +1,57 @@
+{
+  "schema": 1,
+  "at": "2026-12-13T06:00:04.610526+00:00",
+  "ownerUID": 999,
+  "rootAgent": "agent-d14b8a6f85cc47e1a22c53d1d47477a3",
+  "kind": "rich-share-original-source-parse-only",
+  "base": "e46f792c95dd76c03a966c54d1fa1b260ccc0b1f",
+  "sourceOnlyTree": "1aaf6a7ec208d7ab982cf4d1326b04ca7462a145",
+  "pythonVersion": "3.12.3 (main, Nov 25 2026, 18:13:16) [GCC 13.3.0]",
+  "nodeVersion": "v24.22.0",
+  "rows": [
+    {
+      "path": "Scripts/ProductSplit/extension_inventory.py",
+      "git": "f13116eae553fe5bca6ed98bd12dbf8b6c0588d0",
+      "sha256": "020031dea84ec3e5b5f09e399807b9fc1ea594c5bc0b7053b1fcade17cf4e3b0",
+      "operation": "ast.parse",
+      "result": "PASS"
+    },
+    {
+      "path": "Scripts/ProductSplit/miniapps_extensions.py",
+      "git": "09e05621651e6d3fd74e8c3fa83fa0a80836f39f",
+      "sha256": "f36059adddbfed78c83153a4aec9f87bc526995591ff65883e66d48e0b341ec3",
+      "operation": "ast.parse",
+      "result": "PASS"
+    },
+    {
+      "path": "Scripts/SDK/update_project.py",
+      "git": "47db0d76467d53c62b8ba96d6d4decc3f5aeaf03",
+      "sha256": "c526b8a168a34d6ee0ee730ff64f373f97e0659f97952d3d9be0f5502dc2d56c",
+      "operation": "ast.parse",
+      "result": "PASS"
+    },
+    {
+      "path": "Scripts/SDK/generate_app_intents_resources.py",
+      "git": "1782c5ab16191537e5692bf27b64ffcffee1a6a8",
+      "sha256": "17cf42a29e46d506e9f40ddbf9ec33eb8ebd1681f6810fd9b623f750989fef7b",
+      "operation": "ast.parse",
+      "result": "PASS"
+    },
+    {
+      "path": "Scripts/OpenUI/native-runtime.mjs",
+      "git": "66916518e37b95adb62c3cd920f42a2f8195eee8",
+      "sha256": "0115f9edb658067975630b5fa7b973807cbd395a1f0ad03a93b74f5983ee88d2",
+      "operation": "original node parse only --check --input-type=module",
+      "result": "PASS",
+      "stdout": "",
+      "stderr": ""
+    }
+  ],
+  "limits": {
+    "originalGenerators": "NOT_RUN",
+    "jsxBuild": "NOT_RUN",
+    "SwiftCompile": "NOT_RUN",
+    "tests": "NOT_RUN",
+    "hostSourceOrIndexModified": false
+  }
+}

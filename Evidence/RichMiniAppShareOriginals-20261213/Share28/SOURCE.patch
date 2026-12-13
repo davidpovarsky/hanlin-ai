@@ -1,0 +1,3017 @@
+diff --git a/Packages/HanlinAppExtensionsSDK/Sources/HanlinMiniAppShareUI/HanlinMiniAppOpenUIPresentation.swift b/Packages/HanlinAppExtensionsSDK/Sources/HanlinMiniAppShareUI/HanlinMiniAppOpenUIPresentation.swift
+new file mode 100644
+index 0000000000000000000000000000000000000000..f5819ba25a41637f1427b00ba723179ef7ef0834
+--- /dev/null
++++ b/Packages/HanlinAppExtensionsSDK/Sources/HanlinMiniAppShareUI/HanlinMiniAppOpenUIPresentation.swift
+@@ -0,0 +1,242 @@
++#if canImport(UIKit) && canImport(WebKit)
++import Combine
++import Foundation
++import HanlinPlatformContracts
++import HanlinPresentationKit
++import HanlinRichUI
++import HanlinScriptExtensions
++import SwiftUI
++
++/// The original OpenUI state and input acknowledgement, mounted in a Share host.
++/// Durable revisions, output, cancellation and completion remain in the original
++/// NativePresentation executor and HanlinMiniAppShareSession.
++@MainActor
++final class HanlinMiniAppOpenUIPresentation: ObservableObject {
++    private(set) var prepared: HanlinPreparedRichPresentation
++    let store: HanlinScriptExtensionStore
++    let state: MessageOpenUIStateStore
++    let part: MessageRichPart
++    let inputScope = OpenUICommitScope()
++    @Published private(set) var renderer: PresentationRendererGeneration?
++    @Published private(set) var isAcknowledging = false
++    private var mountLease: UUID?
++    private var isRetired = false
++    private var latestRenderer: PresentationRendererGeneration?
++
++    init(prepared: HanlinPreparedRichPresentation,
++         store: HanlinScriptExtensionStore, appID: String) throws {
++        guard prepared.request.kind == .share,
++              prepared.descriptor.allowedKinds.contains(.share),
++              !appID.isEmpty else { throw HanlinNativePresentationError.unavailable }
++        try HanlinNativePresentationExecutor.validateRich(prepared, store: store)
++        let identity = PresentationMessageIdentity(
++            appID: appID, conversationID: prepared.request.sessionID,
++            messageID: prepared.request.sessionID
++        )
++        let profile = try Self.resolveProfile(
++            .init(prepared.descriptor.profileID, version: prepared.descriptor.profileVersion),
++            appID: appID, sessionID: prepared.request.sessionID
++        )
++        self.prepared = prepared
++        self.store = store
++        self.state = MessageOpenUIStateStore(snapshot: .init(
++            identity: identity, profile: profile,
++            values: try HanlinMiniAppOpenUIValues.presentationState(prepared.values)
++        ))
++        self.part = MessageRichPart(
++            id: "miniapp-share-" + prepared.request.sessionID.uuidString
++                + "-" + prepared.descriptor.programSHA256,
++            identity: identity, streamOrder: 0,
++            catalogVersions: profile.catalogs.map(\.reference),
++            payload: .openUI(program: prepared.program, target: .swiftui),
++            isComplete: true
++        )
++    }
++
++    /// Selection consumes the original host registry without registering a
++    /// second catalog or changing its defaults. Capabilities do not grant actions.
++    static func resolveProfile(_ reference: PresentationReference, appID: String,
++                               sessionID: UUID) throws -> ResolvedPresentationProfile {
++        let original = try OpenUICatalogs.host(appID: appID)
++        let host = HostPresentationDescriptor(
++            appID: original.appID, defaultProfile: original.defaultProfile,
++            availableProfiles: original.availableProfiles,
++            catalogProviders: original.catalogProviders, shells: original.shells,
++            hostCapabilities: [], renderTargets: [.swiftui],
++            surface: original.surface, contentProfiles: original.contentProfiles
++        )
++        let resolved = try ProfileResolver.resolve(
++            host: host, conversationID: sessionID,
++            assignment: .init(conversationID: sessionID, profile: reference)
++        )
++        guard resolved.renderTargets.contains(.swiftui) else {
++            throw PresentationResolutionError.unsupportedRenderTarget
++        }
++        return resolved
++    }
++
++    var canAcknowledge: Bool { mountLease != nil && renderer != nil && !isAcknowledging }
++
++    /// A new interval never reauthorizes callbacks retained by a previous mount,
++    /// even when the same presentation object and invocation are displayed again.
++    func beginMount() -> UUID {
++        let lease = UUID()
++        // A discarded host cannot acquire a fresh lease through a late onAppear.
++        guard !isRetired else { return lease }
++        mountLease = lease
++        renderer = nil
++        latestRenderer = nil
++        return lease
++    }
++
++    func endMount(_ lease: UUID) {
++        guard mountLease == lease else { return }
++        invalidateMount()
++    }
++
++    /// The original Share session retires this owner synchronously before a
++    /// refresh, cancellation or terminal finish. No durable outcome is written.
++    /// Unlike ordinary disappearance, a discarded owner can never mount again.
++    func retireMount() {
++        isRetired = true
++        invalidateMount()
++    }
++
++    private func invalidateMount() {
++        mountLease = nil
++        renderer = nil
++        latestRenderer = nil
++    }
++
++    func receiveLifecycle(_ event: PresentationRendererLifecycleEvent, lease: UUID) {
++        guard mountLease == lease else { return }
++        switch event {
++        case .mounted(let next):
++            guard next.identity == state.identity, next.partID == part.id else { return }
++            if let latestRenderer {
++                // One original OpenUIBlock owns this mount interval. Its reload
++                // advances generation without reviving a retired generation.
++                guard next.rendererID == latestRenderer.rendererID,
++                      next.generation > latestRenderer.generation
++                        || (next == latestRenderer && renderer == next) else { return }
++            }
++            latestRenderer = next
++            renderer = next
++        case .invalidated(let previous):
++            guard previous.identity == state.identity, previous.partID == part.id else { return }
++            if let latestRenderer {
++                guard previous.rendererID == latestRenderer.rendererID,
++                      previous.generation >= latestRenderer.generation else { return }
++            }
++            // An invalidation can arrive before its skipped/delayed mount.
++            // Retain that generation as retired rather than reviving it later.
++            latestRenderer = previous
++            renderer = nil
++        }
++    }
++
++    func validateRendererState(_ snapshot: MessagePresentationSnapshot, lease: UUID) throws {
++        try requireCurrent(lease)
++        guard snapshot.identity == state.identity, snapshot.profile == state.profile else {
++            throw HanlinNativePresentationError.staleAction
++        }
++        let values = try HanlinMiniAppOpenUIValues.platformState(snapshot.values)
++        // The original state store calls this synchronously before replacing its
++        // values or acknowledging renderer input. A failed CAS/write leaves both
++        // its accepted state and our current prepared revision unchanged.
++        prepared = try HanlinNativePresentationExecutor.stageRich(prepared, values: values, store: store)
++    }
++
++    func rejectHostAction(_ action: PresentationAction, lease: UUID) throws -> PresentationValue {
++        try requireCurrent(lease)
++        guard action.identity == state.identity, action.partID == part.id else {
++            throw HanlinNativePresentationError.staleAction
++        }
++        // In v1, ToAssistant (including default buttons), URLs and tools have no
++        // host route. Original local Set/Reset never enters this callback.
++        throw HanlinNativePresentationError.invalidAction
++    }
++
++    /// Called by the existing Share session's explicit Done path. The host ends
++    /// marked/native input on its own mounted view before the original transport
++    /// freezes its frontier. This returns values only; it cannot mark success.
++    ///
++    /// Accepted input has already been durably staged by validateRendererState.
++    /// The caller still stages these final values with the latest prepared CAS,
++    /// then confirms its returned revision. It owns the terminal winner.
++    func acknowledgedValues(
++        endingInput: @MainActor () throws -> Void
++    ) async throws -> [String: HanlinValue] {
++        guard !isAcknowledging else { throw HanlinNativePresentationError.staleAction }
++        guard let lease = mountLease, let expectedRenderer = renderer else {
++            throw HanlinNativePresentationError.staleAction
++        }
++        isAcknowledging = true
++        defer { isAcknowledging = false }
++        try Task.checkCancellation()
++        try requireCurrent(lease, renderer: expectedRenderer)
++        try endingInput()
++        try await inputScope.commitPendingChanges(for: [part], validatingFormRules: true) { [weak self] in
++            guard let self else { throw HanlinNativePresentationError.staleAction }
++            try self.requireCurrent(lease, renderer: expectedRenderer)
++        }
++        try Task.checkCancellation()
++        try requireCurrent(lease, renderer: expectedRenderer)
++        let snapshot = state.snapshot
++        _ = try HanlinMiniAppOpenUIValues.output(
++            from: snapshot.values, resultStateKey: prepared.descriptor.resultStateKey
++        )
++        return try HanlinMiniAppOpenUIValues.platformState(snapshot.values)
++    }
++
++    private func requireCurrent(_ lease: UUID,
++                                renderer expected: PresentationRendererGeneration? = nil) throws {
++        guard mountLease == lease else { throw HanlinNativePresentationError.staleAction }
++        if let expected, renderer != expected { throw HanlinNativePresentationError.staleAction }
++        try HanlinNativePresentationExecutor.validateRich(prepared, store: store)
++    }
++}
++
++@MainActor
++struct HanlinMiniAppOpenUIContent: View {
++    let presentation: HanlinMiniAppOpenUIPresentation
++
++    var body: some View {
++        MountedContent(presentation: presentation)
++            .id(ObjectIdentifier(presentation))
++    }
++
++    @MainActor
++    private struct MountedContent: View {
++        @ObservedObject var presentation: HanlinMiniAppOpenUIPresentation
++        @State private var lease: UUID?
++
++        var body: some View {
++            VStack(alignment: .leading, spacing: 0) {
++                if let lease {
++                    OpenUIBlock(
++                        part: presentation.part, state: presentation.state,
++                        configuration: .bundled, commitScope: presentation.inputScope,
++                        onRendererLifecycle: { presentation.receiveLifecycle($0, lease: lease) },
++                        validateState: { try presentation.validateRendererState($0, lease: lease) },
++                        perform: { try presentation.rejectHostAction($0, lease: lease) }
++                    )
++                } else {
++                    ProgressView()
++                }
++            }
++            .environment(\.openURL, OpenURLAction { _ in .discarded })
++            .allowsHitTesting(!presentation.isAcknowledging)
++            .accessibilityElement(children: .contain)
++            .accessibilityIdentifier("hanlin.miniapp.share.openui")
++            .onAppear {
++                if lease == nil { lease = presentation.beginMount() }
++            }
++            .onDisappear {
++                if let lease { presentation.endMount(lease) }
++                lease = nil
++            }
++        }
++    }
++}
++#endif
+diff --git a/Packages/HanlinAppExtensionsSDK/Sources/HanlinMiniAppShareUI/HanlinMiniAppOpenUIValues.swift b/Packages/HanlinAppExtensionsSDK/Sources/HanlinMiniAppShareUI/HanlinMiniAppOpenUIValues.swift
+new file mode 100644
+index 0000000000000000000000000000000000000000..e4cd4eb0e9366f52363233d2a6fe705673e37c6f
+--- /dev/null
++++ b/Packages/HanlinAppExtensionsSDK/Sources/HanlinMiniAppShareUI/HanlinMiniAppOpenUIValues.swift
+@@ -0,0 +1,62 @@
++import Foundation
++import HanlinPlatformContracts
++import HanlinPresentationKit
++import HanlinScriptExtensions
++
++/// Only adapts the existing plain JSON and original OpenUI state contracts.
++/// The original NativePresentation store owns durable session state and output.
++enum HanlinMiniAppOpenUIValues {
++    /// The lower executor supplies either its first initialized state or the
++    /// already persisted state. Never re-seed input while mounting a resumed UI.
++    static func presentationState(
++        _ values: [String: HanlinValue],
++        limits: HanlinValueLimits = .canonical
++    ) throws -> [String: PresentationValue] {
++        let members = try HanlinObject<HanlinValue>(
++            uniqueMembers: values.map { (key: $0.key, value: $0.value) }
++        )
++        let json = try HanlinValue.object(members).jsonValue()
++        let converted = try PresentationValue(platformJSONValue: json, limits: limits)
++        guard let object = converted.object else {
++            throw HanlinNativePresentationError.invalidState
++        }
++        return object
++    }
++
++    /// Uses the existing Codable projection and the original bounded parser.
++    /// This is plain JSON; no tagged-value envelope is counted as form state.
++    static func platformValue(
++        _ value: PresentationValue,
++        limits: HanlinValueLimits = .canonical
++    ) throws -> HanlinValue {
++        let encoded = try JSONEncoder().encode(value)
++        let json = try HanlinJSONValue.decodeCanonicalJSON(encoded, limits: limits)
++        return try HanlinValue(jsonValue: json)
++    }
++
++    static func platformState(
++        _ values: [String: PresentationValue],
++        limits: HanlinValueLimits = .canonical
++    ) throws -> [String: HanlinValue] {
++        guard case .object(let members) = try platformValue(.object(values), limits: limits) else {
++            throw HanlinNativePresentationError.invalidState
++        }
++        return Dictionary(uniqueKeysWithValues: members.map { ($0.key, $0.value) })
++    }
++
++    /// A declared variable retains its original raw key, including its '$'.
++    /// Swift String equality normalizes canonical-equivalent spellings; the
++    /// installed declaration instead selects only the exact UTF-8 key.
++    static func output(
++        from values: [String: PresentationValue],
++        resultStateKey: String,
++        limits: HanlinValueLimits = .canonical
++    ) throws -> HanlinValue {
++        guard let value = values.first(where: {
++            $0.key.utf8.elementsEqual(resultStateKey.utf8)
++        })?.value else {
++            throw HanlinNativePresentationError.outputUnavailable
++        }
++        return try platformValue(value, limits: limits)
++    }
++}
+diff --git a/Packages/HanlinAppExtensionsSDK/Sources/HanlinMiniAppShareUI/HanlinMiniAppOutputSchemaValidation.swift b/Packages/HanlinAppExtensionsSDK/Sources/HanlinMiniAppShareUI/HanlinMiniAppOutputSchemaValidation.swift
+new file mode 100644
+index 0000000000000000000000000000000000000000..cd496841ad04f8c25a79e23b9815ed09c7e29750
+--- /dev/null
++++ b/Packages/HanlinAppExtensionsSDK/Sources/HanlinMiniAppShareUI/HanlinMiniAppOutputSchemaValidation.swift
+@@ -0,0 +1,4 @@
++import HanlinTranslationUI
++
++// Keep the existing Share-local API while both surfaces use the one original adapter.
++typealias HanlinMiniAppOutputSchemaValidation = HanlinNativePresentationOutputSchemaValidation
+diff --git a/Packages/HanlinAppExtensionsSDK/Sources/HanlinMiniAppShareUI/HanlinMiniAppShareSession.swift b/Packages/HanlinAppExtensionsSDK/Sources/HanlinMiniAppShareUI/HanlinMiniAppShareSession.swift
+new file mode 100644
+index 0000000000000000000000000000000000000000..4e76d5603d33c8de7dddc57797b9233af3bec857
+--- /dev/null
++++ b/Packages/HanlinAppExtensionsSDK/Sources/HanlinMiniAppShareUI/HanlinMiniAppShareSession.swift
+@@ -0,0 +1,222 @@
++#if canImport(UIKit)
++import Combine
++import Foundation
++import HanlinPlatformContracts
++import HanlinScriptExtensions
++import HanlinTranslationUI
++import SwiftUI
++
++/// Transient UI coordination only. The original presentation and invocation
++/// stores own all durable state, leases, revisions and terminal receipts.
++@MainActor
++final class HanlinMiniAppShareSession: ObservableObject {
++    let request: HanlinNativePresentationRequest
++    let store: HanlinScriptExtensionStore
++    private let richAppID: String?
++    @Published private(set) var richPresentation: HanlinMiniAppOpenUIPresentation?
++    private var preparation: Task<HanlinPreparedRichPresentation, any Error>?
++    @Published private(set) var revision: UInt64?
++    @Published private(set) var isLoading = true
++    @Published private(set) var isConfirming = false
++    @Published private(set) var isClosing = false
++    @Published private(set) var errorMessage: String?
++    @Published private(set) var generation = UUID()
++    private var continuation: CheckedContinuation<HanlinValue, any Error>?
++    private var outcome: Result<HanlinValue, any Error>?
++    private var confirmation: Task<HanlinValue, any Error>?
++    private var cancellationStarted = false
++    private var cancellation: Task<Void, Never>?
++
++    init(request: HanlinNativePresentationRequest, store: HanlinScriptExtensionStore, richAppID: String? = nil) {
++        self.request = request
++        self.store = store
++        self.richAppID = richAppID
++    }
++
++    var canConfirm: Bool {
++        (usesRichPresentation ? richPresentation?.canAcknowledge == true : revision != nil)
++            && !isLoading && !isConfirming && !isClosing && outcome == nil
++    }
++
++
++    var usesRichPresentation: Bool { richAppID != nil }
++
++    func prepareRich(generation: UUID) async {
++        guard generation == self.generation, let appID = richAppID,
++              outcome == nil, !cancellationStarted, richPresentation == nil, preparation == nil else { return }
++        let request = self.request
++        let store = self.store
++        let worker = Task.detached(priority: .userInitiated) {
++            try HanlinNativePresentationExecutor.prepareRich(request, store: store)
++        }
++        preparation = worker
++        defer {
++            if generation == self.generation {
++                preparation = nil
++                isLoading = false
++            }
++        }
++        do {
++            let prepared = try await withTaskCancellationHandler {
++                try await worker.value
++            } onCancel: { worker.cancel() }
++            try Task.checkCancellation()
++            guard generation == self.generation, outcome == nil, !cancellationStarted else { return }
++            richPresentation = try HanlinMiniAppOpenUIPresentation(prepared: prepared, store: store, appID: appID)
++            revision = prepared.revision
++        } catch is CancellationError {
++            return
++        } catch {
++            guard generation == self.generation, outcome == nil, !cancellationStarted else { return }
++            errorMessage = error.localizedDescription
++        }
++    }
++
++    func wait(present: () throws -> Void) async throws -> HanlinValue {
++        try await withCheckedThrowingContinuation { continuation in
++            if let outcome {
++                continuation.resume(with: outcome)
++                return
++            }
++            precondition(self.continuation == nil, "A Share session has one consumer")
++            self.continuation = continuation
++            do { try present() }
++            catch {
++                // Even cancellation during presentation must seal the original
++                // session before the handler and extension are allowed to drain.
++                Task { await finishCancellation(reporting: error) }
++            }
++        }
++    }
++
++    func received(_ execution: HanlinNativePresentationExecution, generation: UUID) {
++        guard generation == self.generation, outcome == nil,
++              !isConfirming, !cancellationStarted else { return }
++        revision = execution.hasOutput ? execution.revision : nil
++    }
++
++    func loadingChanged(_ loading: Bool, generation: UUID) {
++        guard generation == self.generation, outcome == nil,
++              !isConfirming, !cancellationStarted else { return }
++        isLoading = loading
++        if loading { revision = nil }
++    }
++
++    func refresh() {
++        guard !isLoading, !isConfirming, !isClosing, outcome == nil else { return }
++        revision = nil
++        errorMessage = nil
++        isLoading = true
++        richPresentation?.retireMount()
++        richPresentation = nil
++        generation = UUID()
++    }
++
++    func confirm(endingInput: @escaping @MainActor () throws -> Void = {}) {
++        guard canConfirm, let revision = richPresentation?.prepared.revision ?? revision else { return }
++        isConfirming = true
++        errorMessage = nil
++        let request = self.request
++        let store = self.store
++        let worker: Task<HanlinValue, any Error>
++        if let richPresentation {
++            worker = Task { @MainActor in
++                let values = try await richPresentation.acknowledgedValues(endingInput: endingInput)
++                try Task.checkCancellation()
++                let prepared = richPresentation.prepared
++                let durable = Task.detached(priority: .userInitiated) {
++                    let staged = try HanlinNativePresentationExecutor.stageRich(prepared, values: values, store: store)
++                    try Task.checkCancellation()
++                    return try HanlinNativePresentationExecutor.confirm(request, revision: staged.revision, store: store,
++                        validateOutput: HanlinMiniAppOutputSchemaValidation.validate)
++                }
++                return try await withTaskCancellationHandler {
++                    try await durable.value
++                } onCancel: { durable.cancel() }
++            }
++        } else {
++            worker = Task.detached(priority: .userInitiated) {
++                try Task.checkCancellation()
++                return try HanlinNativePresentationExecutor.confirm(request, revision: revision, store: store,
++                    validateOutput: HanlinNativePresentationOutputSchemaValidation.validateNative)
++            }
++        }
++        confirmation = worker
++        Task {
++            let result = await worker.result
++            guard !cancellationStarted, outcome == nil else { return }
++            confirmation = nil
++            isConfirming = false
++            switch result {
++            case .success(let value):
++                finish(.success(value))
++            case .failure(let error):
++                // A failed/stale confirmation never substitutes another revision.
++                self.revision = nil
++                errorMessage = error.localizedDescription
++            }
++        }
++    }
++
++    func cancel() async {
++        await finishCancellation(reporting: CancellationError())
++    }
++
++    private func finishCancellation(reporting error: any Error) async {
++        if let pending = cancellation {
++            await pending.value
++            return
++        }
++        guard outcome == nil, !cancellationStarted else { return }
++        cancellationStarted = true
++        richPresentation?.retireMount()
++        isClosing = true
++        let pending = Task { await performCancellation(reporting: error) }
++        cancellation = pending
++        await pending.value
++        cancellation = nil
++    }
++
++    private func performCancellation(reporting requestedError: any Error) async {
++        if let preparing = preparation {
++            preparing.cancel()
++            _ = await preparing.result
++            preparation = nil
++        }
++        if let worker = confirmation {
++            worker.cancel()
++            // A durable confirmation that won the race remains the real result.
++            // The original invocation executor has the same completed-result rule.
++            if case .success(let value) = await worker.result {
++                finish(.success(value))
++                return
++            }
++        }
++        let request = self.request
++        let store = self.store
++        let worker = Task.detached(priority: .userInitiated) {
++            try HanlinNativePresentationExecutor.cancel(request, store: store)
++        }
++        do {
++            try await worker.value
++            finish(.failure(requestedError))
++        } catch {
++            // A persistence failure is an actual failure, never an acknowledged
++            // cancellation. The invocation executor records that failure.
++            finish(.failure(error))
++        }
++    }
++
++    private func finish(_ result: Result<HanlinValue, any Error>) {
++        guard outcome == nil else { return }
++        outcome = result
++        richPresentation?.retireMount()
++        isClosing = true
++        revision = nil
++        confirmation = nil
++        let pending = continuation
++        continuation = nil
++        pending?.resume(with: result)
++    }
++}
++#endif
+diff --git a/Packages/HanlinAppExtensionsSDK/Sources/HanlinMiniAppShareUI/HanlinMiniAppShareViewController.swift b/Packages/HanlinAppExtensionsSDK/Sources/HanlinMiniAppShareUI/HanlinMiniAppShareViewController.swift
+new file mode 100644
+index 0000000000000000000000000000000000000000..de877baa299240b2cb3511f2968ff813af2a7491
+--- /dev/null
++++ b/Packages/HanlinAppExtensionsSDK/Sources/HanlinMiniAppShareUI/HanlinMiniAppShareViewController.swift
+@@ -0,0 +1,225 @@
++#if canImport(UIKit)
++import Foundation
++import HanlinExtensionContracts
++import HanlinLocalization
++import HanlinPlatformContracts
++import HanlinScriptExtensions
++import HanlinScriptStore
++import HanlinShareExtensionUI
++import HanlinTranslationUI
++import SwiftUI
++import UIKit
++import UniformTypeIdentifiers
++
++/// Optional native MiniApp adapter over the original Share Inbox and renderer.
++/// Ordinary shared items continue through HanlinShareViewController unchanged.
++open class HanlinMiniAppShareViewController: HanlinShareViewController {
++    open override func handleCommittedBatch(
++        _ batch: HanlinShareBatch, store inbox: HanlinShareInboxStore
++    ) async throws -> Bool {
++        guard let shared = try HanlinSharedMiniAppRequest.fromCommittedBatch(
++            batch, inbox: inbox,
++            store: HanlinScriptExtensionStore(hostConfiguration: hostConfiguration)
++        ) else { return false }
++        let store = try HanlinScriptExtensionStore(hostConfiguration: hostConfiguration)
++        let request = try shared.validatedPresentation(in: store)
++        let executor = HanlinInvocationExecutor(store: store)
++        let receipt = try await executor.execute(shared.command) { [weak self] command in
++            guard command.id == shared.invocationID else {
++                throw HanlinSharedMiniAppRequestError.invalidRequest
++            }
++            // UI only begins inside the handler after the original fenced claim.
++            // An existing running/terminal receipt must never open a second UI.
++            guard let self else { throw CancellationError() }
++            _ = try shared.validatedPresentation(in: store)
++            return try await self.present(request: request, store: store)
++        }
++        // Inspect the actual terminal receipt even when the outer task was
++        // cancelled. A failed tombstone/commit must not become a false cancel ACK.
++        guard let receipt, receipt.invocationID == shared.invocationID else {
++            throw HanlinMiniAppShareError.resultUnavailable
++        }
++        switch receipt.status {
++        case .succeeded:
++            let file = try HanlinShortcutResultFile.make(receipt.value ?? .null)
++            let data = file.data
++            let provider = NSItemProvider()
++            provider.suggestedName = file.filename
++            provider.registerDataRepresentation(
++                forTypeIdentifier: (file.type ?? .data).identifier, visibility: .all
++            ) { completion in
++                completion(data, nil)
++                return nil
++            }
++            let item = NSExtensionItem()
++            item.attachments = [provider]
++            // Returning items is the supported extension-host handoff. Shortcuts'
++            // forwarding behavior is separately qualified; exact-ID Get Result
++            // reads this same already-committed receipt when needed.
++            completeSharing(returningItems: [item])
++        case .cancelled:
++            throw CancellationError()
++        default:
++            throw HanlinMiniAppShareError.resultUnavailable
++        }
++        return true
++    }
++
++    private func present(
++        request: HanlinNativePresentationRequest, store: HanlinScriptExtensionStore
++    ) async throws -> HanlinValue {
++        guard let snapshot = try store.loadReadOnly() else { throw HanlinNativePresentationError.unavailable }
++        let richAppID: String?
++        switch try HanlinNativePresentationExecutor.contentDescriptor(for: request, in: snapshot) {
++        case .widget: richAppID = nil
++        case .openUI:
++            guard let record = snapshot.intentEntities.first(where: {
++                $0.identity == request.identity && $0.id == request.actionName
++            }), let appID = record.appID else { throw HanlinNativePresentationError.unavailable }
++            richAppID = appID.rawValue
++        }
++        let session = HanlinMiniAppShareSession(request: request, store: store, richAppID: richAppID)
++        return try await withTaskCancellationHandler {
++            // Always enter the awaited session. A pre-wait cancellation must
++            // not let an unstructured onCancel task outlive the receipt commit.
++            return try await session.wait {
++                let view = HanlinMiniAppShareView(session: session, cancel: { [weak self] in
++                    self?.cancelSharing()
++                }, endingInput: { [weak self] in
++                    guard let self else { throw CancellationError() }
++                    try self.endInteractiveInput()
++                })
++                try presentInteractiveContent(UIHostingController(rootView: view))
++            }
++        } onCancel: {
++            Task { @MainActor in await session.cancel() }
++        }
++    }
++
++    /// Scope keyboard/marked-text completion to this extension's own view tree.
++    private func endInteractiveInput() throws {
++        guard isViewLoaded, view.window != nil else { throw CancellationError() }
++        func unmark(in candidate: UIView) -> Bool {
++            if candidate.isFirstResponder {
++                (candidate as? any UITextInput)?.unmarkText()
++                return true
++            }
++            for child in candidate.subviews where unmark(in: child) { return true }
++            return false
++        }
++        _ = unmark(in: view)
++        view.endEditing(false)
++    }
++}
++
++private enum HanlinMiniAppShareError: Error, LocalizedError {
++    case resultUnavailable
++    var errorDescription: String? {
++        String(localized: "The shared action could not finish. Cancel and try again.", bundle: HanlinLocalization.bundle)
++    }
++}
++
++private struct HanlinMiniAppShareView: View {
++    @ObservedObject var session: HanlinMiniAppShareSession
++    let cancel: () -> Void
++    let endingInput: @MainActor () throws -> Void
++
++    var body: some View {
++        let generation = session.generation
++        NavigationStack {
++            ScrollView {
++                VStack(alignment: .leading, spacing: 16) {
++                    if session.usesRichPresentation {
++                        Group {
++                            if let presentation = session.richPresentation {
++                                HanlinMiniAppOpenUIContent(presentation: presentation)
++                            } else if session.isLoading {
++                                ProgressView()
++                            }
++                        }
++                        .id(generation)
++                        .disabled(session.isConfirming || session.isClosing)
++                        .task(id: generation) { await session.prepareRich(generation: generation) }
++                    } else {
++                        HanlinNativePresentationContentView(
++                            request: session.request, store: session.store,
++                            onExecution: { session.received($0, generation: generation) },
++                            onLoadingChanged: { session.loadingChanged($0, generation: generation) }
++                        )
++                        .id(generation)
++                        .disabled(session.isConfirming || session.isClosing)
++                    }
++                    if let error = session.errorMessage {
++                        Text(error).foregroundStyle(.red)
++                            .accessibilityIdentifier("hanlin.share.confirmationError")
++                        Button {
++                            session.refresh()
++                        } label: {
++                            Text(String(localized: "Try again", bundle: HanlinLocalization.bundle))
++                        }
++                        .disabled(session.isLoading || session.isConfirming || session.isClosing)
++                    }
++                    if !session.usesRichPresentation, !session.isLoading, session.revision == nil, !session.isClosing {
++                        Text(String(localized: "Waiting for a MiniApp result…", bundle: HanlinLocalization.bundle))
++                            .foregroundStyle(.secondary)
++                            .accessibilityIdentifier("hanlin.share.waitingForResult")
++                    }
++                }
++                .padding()
++            }
++            .navigationTitle(String(localized: "MiniApp", bundle: HanlinLocalization.bundle))
++            .toolbar {
++                ToolbarItem(placement: .cancellationAction) {
++                    Button {
++                        cancel()
++                    } label: {
++                        Text(String(localized: "Cancel", bundle: HanlinLocalization.bundle))
++                    }
++                    .disabled(session.isClosing)
++                    .accessibilityIdentifier("hanlin.share.cancel")
++                }
++                ToolbarItem(placement: .confirmationAction) {
++                    if let presentation = session.richPresentation {
++                        HanlinMiniAppRichConfirmationButton(session: session,
++                            presentation: presentation, endingInput: endingInput)
++                    } else {
++                        Button {
++                            session.confirm()
++                        } label: {
++                            if session.isConfirming {
++                                ProgressView()
++                            } else {
++                                Text(String(localized: "Done", bundle: HanlinLocalization.bundle))
++                            }
++                        }
++                        .disabled(!session.canConfirm)
++                        .accessibilityIdentifier("hanlin.share.confirm")
++                    }
++                }
++            }
++        }
++        .interactiveDismissDisabled(session.isConfirming || session.isClosing)
++    }
++}
++
++@MainActor
++private struct HanlinMiniAppRichConfirmationButton: View {
++    @ObservedObject var session: HanlinMiniAppShareSession
++    @ObservedObject var presentation: HanlinMiniAppOpenUIPresentation
++    let endingInput: @MainActor () throws -> Void
++
++    var body: some View {
++        Button {
++            session.confirm(endingInput: endingInput)
++        } label: {
++            if session.isConfirming {
++                ProgressView()
++            } else {
++                Text(String(localized: "Done", bundle: HanlinLocalization.bundle))
++            }
++        }
++        .disabled(!session.canConfirm || !presentation.canAcknowledge)
++        .accessibilityIdentifier("hanlin.share.confirm")
++    }
++}
++#endif
+diff --git a/Packages/HanlinAppExtensionsSDK/Sources/HanlinTranslationUI/HanlinPrepareMiniAppShareIntent.swift b/Packages/HanlinAppExtensionsSDK/Sources/HanlinTranslationUI/HanlinPrepareMiniAppShareIntent.swift
+new file mode 100644
+index 0000000000000000000000000000000000000000..c50c7e53644f25f6d60d15004b495e98516a928a
+--- /dev/null
++++ b/Packages/HanlinAppExtensionsSDK/Sources/HanlinTranslationUI/HanlinPrepareMiniAppShareIntent.swift
+@@ -0,0 +1,73 @@
++import AppIntents
++import Foundation
++import HanlinPlatformContracts
++import HanlinScriptExtensions
++import UniformTypeIdentifiers
++
++/// Prepares a file for the system Share action. Preparation has no queue or UI
++/// side effects. The selected entity is the existing native-presentation catalog.
++public struct HanlinPrepareMiniAppShareIntent: AppIntent {
++    #if compiler(>=6.4)
++    @available(iOS 27.0, macOS 27.0, macCatalyst 27.0, tvOS 27.0, watchOS 27.0, visionOS 27.0, *)
++    public static var allowedExecutionTargets: IntentExecutionTargets {
++        [.main, .appIntentsExtension]
++    }
++    #endif
++
++    public static let title = LocalizedStringResource("Prepare MiniApp Share", table: "HanlinAppIntents")
++    public static let description = IntentDescription(LocalizedStringResource("Prepares an installed MiniApp request for the Share action. Share the file with MiniApps, then use its command.id with Get MiniApp Result.", table: "HanlinAppIntents"))
++    public static let supportedModes: IntentModes = .background
++
++    @Parameter(title: "MiniApp", query: HanlinNativeShareEntityQuery()) public var miniApp: HanlinNativeSnippetEntity
++    @Parameter(title: "Text", default: "") public var text: String
++    @Parameter(title: "Parameters JSON", default: "null") public var parametersJSON: String
++
++    public init() {}
++
++    public func perform() async throws -> some IntentResult & ReturnsValue<IntentFile> {
++        try Task.checkCancellation()
++        let parameters = try HanlinShortcutValueCodec.decode(
++            parametersJSON, as: .json, limits: .canonical)
++        let now = Date.now
++        let store = try HanlinScriptExtensionStore()
++        let request = try HanlinSharedMiniAppRequest.prepare(
++            identity: miniApp.identity, actionID: miniApp.actionName,
++            inputText: text, parameters: parameters,
++            store: store, now: now,
++            expiresAt: now.addingTimeInterval(1_800))
++        return .result(value: try HanlinSharedMiniAppRequestFile.make(request, store: store))
++    }
++}
++
++/// A filtered view over the same installed records and the same entity IDs.
++/// The existing default Snippet query continues to expose only native snippets.
++public struct HanlinNativeShareEntityQuery: EnumerableEntityQuery, EntityStringQuery {
++    #if compiler(>=6.4)
++    @available(iOS 27.0, macOS 27.0, macCatalyst 27.0, tvOS 27.0, watchOS 27.0, visionOS 27.0, *)
++    public static var allowedExecutionTargets: IntentExecutionTargets {
++        [.main, .appIntentsExtension]
++    }
++    #endif
++
++    public init() {}
++
++    public func allEntities() async throws -> [HanlinNativeSnippetEntity] {
++        guard let snapshot = try HanlinScriptExtensionStore().load() else { return [] }
++        return snapshot.intentEntities.filter { record in
++            guard !snapshot.inactiveWidgetInstallations.contains(record.identity.installedPackageID.rawValue) else {
++                return false
++            }
++            let request = HanlinNativePresentationRequest(identity: record.identity,
++                kind: .share, actionName: record.id, requiresConfirmation: true)
++            return (try? HanlinNativePresentationExecutor.contentDescriptor(for: request, in: snapshot)) != nil
++        }.map(HanlinNativeSnippetEntity.init)
++    }
++
++    public func suggestedEntities() async throws -> [HanlinNativeSnippetEntity] { try await allEntities() }
++    public func entities(for identifiers: [String]) async throws -> [HanlinNativeSnippetEntity] {
++        try await allEntities().filter { identifiers.contains($0.id) }
++    }
++    public func entities(matching string: String) async throws -> [HanlinNativeSnippetEntity] {
++        try await allEntities().filter { string.isEmpty || $0.displayName.localizedCaseInsensitiveContains(string) }
++    }
++}
+diff --git a/Packages/HanlinAppExtensionsSDK/Sources/HanlinTranslationUI/HanlinNativePresentationOutputSchemaValidation.swift b/Packages/HanlinAppExtensionsSDK/Sources/HanlinTranslationUI/HanlinNativePresentationOutputSchemaValidation.swift
+new file mode 100644
+index 0000000000000000000000000000000000000000..36948ce0ff3658a60f494125b7d1a7869174e56a
+--- /dev/null
++++ b/Packages/HanlinAppExtensionsSDK/Sources/HanlinTranslationUI/HanlinNativePresentationOutputSchemaValidation.swift
+@@ -0,0 +1,41 @@
++import Foundation
++import HanlinPlatformContracts
++import HanlinSchemaValidation
++import HanlinScriptExtensions
++
++/// Shared surface adapter over the original bounded, offline schema plan.
++/// It owns no schemas, catalog, runtime, persistence or terminal state.
++public enum HanlinNativePresentationOutputSchemaValidation {
++    /// Retains the existing rich/JavaScript numeric boundary.
++    public static func validate(_ schema: HanlinJSONSchemaDocument, _ output: HanlinValue) throws {
++        try validate(schema) {
++            try output.jsonValue(destination: .javaScriptBinary64).canonicalJSONData(limits: .canonical)
++        }
++    }
++
++    /// Native JSON preserves the original exact Int64 representation.
++    public static func validateNative(_ schema: HanlinJSONSchemaDocument, _ output: HanlinValue) throws {
++        try validate(schema) {
++            try output.jsonValue().canonicalJSONData(limits: .canonical)
++        }
++    }
++
++    private static func validate(_ schema: HanlinJSONSchemaDocument,
++                                 arguments: () throws -> Data) throws {
++        let plan: HanlinSchemaValidation
++        do {
++            plan = try HanlinSchemaValidation(schemaJSON: schema.canonicalJSONData())
++        } catch is CancellationError {
++            throw CancellationError()
++        } catch {
++            throw HanlinNativePresentationError.outputSchemaUnavailable
++        }
++        do {
++            try plan.validate(argumentsJSON: arguments())
++        } catch is CancellationError {
++            throw CancellationError()
++        } catch {
++            throw HanlinNativePresentationError.outputSchemaRejected
++        }
++    }
++}
+diff --git a/Packages/HanlinAgentSDK/Sources/HanlinSchemaValidation/HanlinSchemaValidation.swift b/Packages/HanlinAgentSDK/Sources/HanlinSchemaValidation/HanlinSchemaValidation.swift
+new file mode 100644
+index 0000000000000000000000000000000000000000..584bb4d763449afdfccbadb2d089fa7a56edbf19
+--- /dev/null
++++ b/Packages/HanlinAgentSDK/Sources/HanlinSchemaValidation/HanlinSchemaValidation.swift
+@@ -0,0 +1,43 @@
++import Foundation
++import JSON
++import HanlinExactJSONSchema
++
++/// The original bounded, offline JSON Schema plan, available without the agent runtime.
++/// Canonical application values remain owned by their existing platform contracts.
++public struct HanlinSchemaValidation: Sendable {
++    public enum Failure: Error, Equatable, Sendable {
++        case inputTooLarge, invalidArguments
++    }
++
++    private let plan: CompiledJSONSchema
++    package static let maximumBytes = 1_048_576
++    package static var limits: JSONLimits {
++        var limits = JSONLimits.conservative
++        limits[.inputBytes] = UInt64(maximumBytes)
++        limits[.schemaBytes] = UInt64(maximumBytes)
++        return limits
++    }
++    private static var options: JSONSchemaOptions { .init(limits: limits, formatAssertion: false,
++        output: .basic, diagnosticPolicy: .complete, collectAnnotations: false) }
++
++    public init(schemaJSON: Data) throws {
++        try Task.checkCancellation()
++        let schema = try Self.parse(schemaJSON)
++        // Reuse the original offline registry. Unresolved external references fail.
++        plan = try JSONSchemaCompiler(options: Self.options).compileWithReport(schema, registry: .empty).result
++        try Task.checkCancellation()
++    }
++
++    public func validate(argumentsJSON: Data) throws {
++        try Task.checkCancellation()
++        let value = try Self.parse(argumentsJSON)
++        let verdict = try plan.validate(value, options: Self.options)
++        guard verdict.isValid, verdict.diagnosticsComplete else { throw Failure.invalidArguments }
++        try Task.checkCancellation()
++    }
++
++    package static func parse(_ data: Data) throws -> JSON {
++        guard data.count <= maximumBytes else { throw Failure.inputTooLarge }
++        return try JSONParser(options: .init(limits: limits)).parse(data)
++    }
++}
+diff --git a/Packages/HanlinPlatform/Sources/HanlinScriptContracts/HanlinOpenUIPresentationMetadata.swift b/Packages/HanlinPlatform/Sources/HanlinScriptContracts/HanlinOpenUIPresentationMetadata.swift
+new file mode 100644
+index 0000000000000000000000000000000000000000..e3ed79b8794c1de9e2e9b299f04d9a1181327bd5
+--- /dev/null
++++ b/Packages/HanlinPlatform/Sources/HanlinScriptContracts/HanlinOpenUIPresentationMetadata.swift
+@@ -0,0 +1,105 @@
++import Foundation
++import HanlinPlatformContracts
++
++/// OpenUI remains an original presentation engine. This declaration lives beside
++/// widget presentations in the same installed entrypoint namespace.
++public struct HanlinOpenUIPresentationMetadata: Codable, Hashable, Sendable {
++    public let contentType: String
++    public let sourcePath: String
++    public let profileID: String
++    public let profileVersion: Int
++    public let resultStateKey: String
++
++    public init(sourcePath: String, profileID: String, profileVersion: Int,
++                resultStateKey: String) {
++        contentType = "openUI"
++        self.sourcePath = sourcePath
++        self.profileID = profileID
++        self.profileVersion = profileVersion
++        self.resultStateKey = resultStateKey
++    }
++
++    public func validate() throws {
++        guard contentType == "openUI", !sourcePath.isEmpty,
++              !profileID.isEmpty, profileID.utf8.count <= 256, profileVersion > 0,
++              !resultStateKey.isEmpty,
++              resultStateKey.utf8.count <= 256,
++              !profileID.unicodeScalars.contains(where: { CharacterSet.controlCharacters.contains($0) }),
++              !resultStateKey.unicodeScalars.contains(where: { CharacterSet.controlCharacters.contains($0) }) else {
++            throw HanlinOpenUIPresentationMetadataError.invalidDeclaration
++        }
++        _ = try HanlinJSONValue.string(sourcePath).canonicalJSONData(limits: .canonical)
++    }
++
++    /// The source is interpreted by the original OpenUI renderer, never by a
++    /// replacement parser or a widget compiler. Compilation verifies its envelope.
++    public static func validatedProgram(_ data: Data) throws -> String {
++        guard let program = String(data: data, encoding: .utf8),
++              !program.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty else {
++            throw HanlinOpenUIPresentationMetadataError.invalidProgram
++        }
++        _ = try HanlinJSONValue.string(program).canonicalJSONData(limits: .canonical)
++        return program
++    }
++
++    private enum CodingKeys: String, CodingKey {
++        case contentType, sourcePath, profileID, profileVersion, resultStateKey
++    }
++
++    public init(from decoder: Decoder) throws {
++        let values = try decoder.container(keyedBy: CodingKeys.self)
++        contentType = try values.decode(String.self, forKey: .contentType)
++        sourcePath = try values.decode(String.self, forKey: .sourcePath)
++        profileID = try values.decode(String.self, forKey: .profileID)
++        profileVersion = try values.decode(Int.self, forKey: .profileVersion)
++        resultStateKey = try values.decode(String.self, forKey: .resultStateKey)
++        try validate()
++    }
++}
++
++public enum HanlinOpenUIPresentationMetadataError: Error, Equatable, Sendable {
++    case invalidDeclaration, invalidProgram
++}
++
++/// Legacy widget JSON is byte-compatible and requires no new discriminator.
++public enum HanlinNativePresentationDeclaration: Codable, Hashable, Sendable {
++    case widget(HanlinNativePresentationMetadata)
++    case openUI(HanlinOpenUIPresentationMetadata)
++
++    private enum CodingKeys: String, CodingKey { case contentType }
++
++    public init(from decoder: Decoder) throws {
++        let values = try decoder.container(keyedBy: CodingKeys.self)
++        let contentType = values.contains(.contentType)
++            ? try values.decode(String.self, forKey: .contentType) : nil
++        switch contentType {
++        case nil, "widget":
++            self = .widget(try HanlinNativePresentationMetadata(from: decoder))
++        case "openUI":
++            self = .openUI(try HanlinOpenUIPresentationMetadata(from: decoder))
++        default:
++            throw DecodingError.dataCorruptedError(forKey: .contentType, in: values,
++                debugDescription: "Unsupported native presentation content type.")
++        }
++    }
++
++    public func encode(to encoder: Encoder) throws {
++        switch self {
++        case .widget(let metadata): try metadata.encode(to: encoder)
++        case .openUI(let metadata): try metadata.encode(to: encoder)
++        }
++    }
++
++    public var sourcePath: String {
++        switch self {
++        case .widget(let metadata): metadata.sourcePath
++        case .openUI(let metadata): metadata.sourcePath
++        }
++    }
++
++    public static func declarations(in manifest: HanlinScriptingManifest) throws -> [String: Self] {
++        guard let field = manifest.unknownFields["nativePresentations"] else { return [:] }
++        return try JSONDecoder().decode([String: Self].self,
++            from: field.canonicalJSONData(limits: .unbounded))
++    }
++}
+diff --git a/Packages/HanlinPlatform/Sources/HanlinScriptExtensions/HanlinPreparedRequestStorageBudget.swift b/Packages/HanlinPlatform/Sources/HanlinScriptExtensions/HanlinPreparedRequestStorageBudget.swift
+new file mode 100644
+index 0000000000000000000000000000000000000000..2863ec07469cb73410dcc35424df8123d3a66ad8
+--- /dev/null
++++ b/Packages/HanlinPlatform/Sources/HanlinScriptExtensions/HanlinPreparedRequestStorageBudget.swift
+@@ -0,0 +1,26 @@
++import Foundation
++import HanlinPlatformContracts
++import HanlinScriptContracts
++
++/// Admission limits for new prepared-request artifacts belonging to one
++/// installed package, across its generations. Existing verified artifacts and
++/// generic storeArtifact publishers are outside this growth accounting.
++public struct HanlinPreparedRequestStorageBudget: Hashable, Sendable {
++    public let maximumStorageBytes: Int64
++    public let maximumArtifacts: Int
++
++    public init(maximumStorageBytes: Int64, maximumArtifacts: Int = HanlinValueLimits.canonical.maximumObjectMembers) throws {
++        guard maximumStorageBytes >= 0, maximumArtifacts >= 0,
++              maximumArtifacts <= HanlinValueLimits.canonical.maximumObjectMembers else {
++            throw HanlinScriptExtensionStoreError.invalidPreparedRequestBudget
++        }
++        self.maximumStorageBytes = maximumStorageBytes
++        self.maximumArtifacts = maximumArtifacts
++    }
++
++    /// The original App Intent policy supplies the byte budget. The reservation
++    /// map uses the original canonical JSON object-member bound.
++    public static func appIntent() throws -> Self {
++        try Self(maximumStorageBytes: HanlinScriptExecutionPolicy.standard(for: .appIntent).maximumStorageBytes)
++    }
++}
+diff --git a/Packages/HanlinPlatform/Sources/HanlinScriptExtensions/HanlinSharedMiniAppRequest.swift b/Packages/HanlinPlatform/Sources/HanlinScriptExtensions/HanlinSharedMiniAppRequest.swift
+new file mode 100644
+index 0000000000000000000000000000000000000000..dea86bedee01f811356a73cc16855089f135e9e0
+--- /dev/null
++++ b/Packages/HanlinPlatform/Sources/HanlinScriptExtensions/HanlinSharedMiniAppRequest.swift
+@@ -0,0 +1,194 @@
++import Foundation
++import HanlinPlatformContracts
++
++/// An immutable, explicit Share request carried by the existing Share Inbox.
++/// Preparing or decoding it never places work in the foreground resume queue.
++public struct HanlinSharedMiniAppRequest: Encodable, Hashable, Sendable {
++    public static let formatMarker = "hanlin-miniapp-share"
++    public static let filename = "MiniApp Request.hanlin-share.json"
++
++    public let format: String
++    public let schemaVersion: UInt32
++    public let command: HanlinScriptResumeCommand
++
++    /// The JSON file exposes this identifier at command.id.
++    public var invocationID: UUID { command.id }
++
++    private init(command: HanlinScriptResumeCommand) {
++        format = Self.formatMarker
++        schemaVersion = 1
++        self.command = command
++    }
++
++    /// Reads the original installed action publication and verifies its immutable
++    /// native program. It does not render the program or create a receipt.
++    public static func prepare(
++        identity: HanlinScriptExtensionIdentity,
++        actionID: String,
++        inputText: String = "",
++        parameters: HanlinValue = .null,
++        store: HanlinScriptExtensionStore,
++        invocationID: UUID = UUID(),
++        now: Date = .now,
++        expiresAt: Date,
++        limits: HanlinValueLimits = .canonical
++    ) throws -> Self {
++        try Task.checkCancellation()
++        guard let snapshot = try store.loadReadOnly(),
++              let record = snapshot.intentEntities.first(where: {
++                  $0.identity == identity && $0.id == actionID
++              }), let appID = record.appID else {
++            throw HanlinSharedMiniAppRequestError.unavailable
++        }
++        let input = HanlinValue.object([
++            "inputText": .string(inputText),
++            "parameters": parameters,
++        ])
++        let command = HanlinScriptResumeCommand(id: invocationID, createdAt: now,
++            invocation: .init(identity: identity, entityID: actionID, parameters: input,
++                continueInForeground: false,
++                delivery: .init(appID: appID, source: .share, expiresAt: expiresAt,
++                    expectedResult: .value, userGesturePresent: true, canPresentUI: true,
++                    idempotent: false, maximumAttempts: 1)))
++        let request = Self(command: command)
++        _ = try request.encoded(limits: limits)
++        _ = try request.resolve(in: store, now: now)
++        return request
++    }
++
++    /// Uses the same millisecond dates, sorted keys and tagged HanlinValue wire
++    /// representation as the canonical invocation store.
++    public func encoded(limits: HanlinValueLimits = .canonical) throws -> Data {
++        // Validate the original typed payload before allocating its encoded wire data.
++        _ = try command.invocation.parameters.canonicalJSONData(limits: limits)
++        let data = try HanlinScriptExtensionStore.encoded(self)
++        _ = try HanlinJSONValue.decodeCanonicalJSON(data, limits: limits)
++        return data
++    }
++
++    /// Explicit marked-request ingress. A well-formed ordinary JSON document
++    /// throws notARequest so the original ordinary sharing route can retain it.
++    /// A marked request must pass the original strict parser and all admission
++    /// checks; a malformed marked request cannot become ordinary executable work.
++    public static func decode(
++        _ data: Data,
++        store: HanlinScriptExtensionStore,
++        now: Date = .now,
++        limits: HanlinValueLimits = .canonical
++    ) throws -> Self {
++        try Task.checkCancellation()
++        try validateHeader(data, limits: limits)
++        let wire = try HanlinScriptExtensionStore.decoded(Wire.self, from: data)
++        guard wire.schemaVersion == 1 else {
++            throw HanlinSharedMiniAppRequestError.unsupportedSchema(wire.schemaVersion)
++        }
++        let request = Self(command: wire.command)
++        _ = try request.resolve(in: store, now: now)
++        return request
++    }
++
++    /// Revalidate immediately before the original executor admits and claims the
++    /// command. Actual rendering revalidates the original publication again.
++    public func validatedPresentation(
++        in store: HanlinScriptExtensionStore,
++        now: Date = .now,
++        limits: HanlinValueLimits = .canonical
++    ) throws -> HanlinNativePresentationRequest {
++        _ = try encoded(limits: limits)
++        return try resolve(in: store, now: now)
++    }
++
++    private struct Wire: Decodable {
++        let format: String
++        let schemaVersion: UInt32
++        let command: HanlinScriptResumeCommand
++    }
++
++    private static func validateHeader(_ data: Data, limits: HanlinValueLimits) throws {
++        // The original parser rejects duplicate keys, malformed UTF-8, excess
++        // depth/nodes and the caller's existing payload budget before decoding.
++        let json = try HanlinJSONValue.decodeCanonicalJSON(data, limits: limits)
++        guard case .object(let object) = json,
++              object["format"] == .string(formatMarker) else {
++            throw HanlinSharedMiniAppRequestError.notARequest
++        }
++        guard let rawSchema = object["schemaVersion"],
++              case .integer(let integerSchema) = rawSchema,
++              let schema = UInt32(exactly: integerSchema) else {
++            throw HanlinSharedMiniAppRequestError.invalidRequest
++        }
++        guard schema == 1 else {
++            throw HanlinSharedMiniAppRequestError.unsupportedSchema(schema)
++        }
++        guard Set(object.map(\.key)) == ["format", "schemaVersion", "command"] else {
++            throw HanlinSharedMiniAppRequestError.invalidRequest
++        }
++    }
++
++    private func resolve(
++        in store: HanlinScriptExtensionStore,
++        now: Date
++    ) throws -> HanlinNativePresentationRequest {
++        try Task.checkCancellation()
++        let invocation = command.invocation
++        guard now.timeIntervalSince1970.isFinite,
++              command.createdAt.timeIntervalSince1970.isFinite,
++              command.createdAt <= now,
++              let delivery = invocation.delivery,
++              delivery.schemaVersion == 1,
++              delivery.source == .share,
++              delivery.expectedResult == .value,
++              delivery.userGesturePresent,
++              delivery.canPresentUI,
++              !delivery.idempotent, delivery.maximumAttempts == 1,
++              delivery.widgetOrigin == nil,
++              !invocation.continueInForeground,
++              delivery.expiresAt.timeIntervalSince1970.isFinite,
++              delivery.expiresAt > command.createdAt,
++              delivery.expiresAt.timeIntervalSince(command.createdAt) <= HanlinInvocationDelivery.maximumLifetime,
++              invocation.identity.generation > 0,
++              !invocation.identity.entrypointID.isEmpty,
++              !invocation.identity.variantID.isEmpty,
++              let actionID = invocation.entityID,
++              case .object(let input) = invocation.parameters,
++              Set(input.map(\.key)) == ["inputText", "parameters"],
++              let rawText = input["inputText"],
++              case .string(let text) = rawText,
++              let parameters = input["parameters"] else {
++            throw HanlinSharedMiniAppRequestError.invalidRequest
++        }
++        guard delivery.expiresAt > now else {
++            throw HanlinSharedMiniAppRequestError.expired
++        }
++        _ = try HanlinInstalledPackageID(validating: invocation.identity.installedPackageID.rawValue)
++        _ = try HanlinPackageID(validating: invocation.identity.packageID.rawValue)
++        _ = try HanlinAppID(validating: delivery.appID.rawValue)
++        _ = try HanlinActionID(validating: actionID)
++
++        guard let snapshot = try store.loadReadOnly(),
++              let record = snapshot.intentEntities.first(where: {
++                  $0.identity == invocation.identity && $0.id == actionID
++              }), record.appID == delivery.appID else {
++            throw HanlinSharedMiniAppRequestError.unavailable
++        }
++        let presentation = HanlinNativePresentationRequest(
++            identity: invocation.identity, kind: .share, sessionID: command.id,
++            actionName: actionID, inputText: text, parameters: parameters,
++            requiresConfirmation: true)
++        let descriptor = try HanlinNativePresentationExecutor.contentDescriptor(for: presentation, in: snapshot)
++        _ = try store.loadVerifiedArtifact(ref: descriptor.programRef, sha256: descriptor.programSHA256,
++            installedPackageID: invocation.identity.installedPackageID,
++            generation: invocation.identity.generation)
++        try Task.checkCancellation()
++        return presentation
++    }
++}
++
++public enum HanlinSharedMiniAppRequestError: Error, Equatable, Sendable {
++    case notARequest
++    case multipleRequests
++    case unsupportedSchema(UInt32)
++    case invalidRequest
++    case expired
++    case unavailable
++}
+diff --git a/Packages/HanlinPlatform/Sources/HanlinScriptExtensions/HanlinSharedMiniAppIngress.swift b/Packages/HanlinPlatform/Sources/HanlinScriptExtensions/HanlinSharedMiniAppIngress.swift
+new file mode 100644
+index 0000000000000000000000000000000000000000..38b03ba11e66e93fbac7b9d6f1b6312fb3c3d399
+--- /dev/null
++++ b/Packages/HanlinPlatform/Sources/HanlinScriptExtensions/HanlinSharedMiniAppIngress.swift
+@@ -0,0 +1,136 @@
++import CryptoKit
++import Darwin
++import Foundation
++import HanlinPlatformContracts
++import HanlinScriptStore
++
++extension HanlinSharedMiniAppRequest {
++    /// Classifies only the supplied immutable inbox batch. Ordinary sharing does
++    /// not initialize the execution store, and admission never queues an action.
++    public static func fromCommittedBatch(
++        _ batch: HanlinShareBatch,
++        inbox: HanlinShareInboxStore,
++        store: @autoclosure () throws -> HanlinScriptExtensionStore,
++        now: Date = .now,
++        limits: HanlinValueLimits = .canonical
++    ) throws -> Self? {
++        try Task.checkCancellation()
++        let retained = try inbox.batch(batch.id)
++        guard retained == batch else { throw HanlinShareInboxError.invalidBatch }
++
++        var selected: Data?
++        for item in retained.items {
++            try Task.checkCancellation()
++            let declaredRequest = item.name?.lowercased().hasSuffix(".hanlin-share.json") == true
++            let bytes: Data
++            switch item.content {
++            case .text:
++                guard let text = item.text else { throw HanlinShareInboxError.invalidBatch }
++                guard text.utf8.count <= limits.maximumPayloadBytes else {
++                    if hasLiteralMarker(in: text) {
++                        throw oversizedRequest(measured: text.utf8.count, limits: limits)
++                    }
++                    continue
++                }
++                bytes = Data(text.utf8)
++            case .file:
++                guard let count = item.bytes, count >= 0 else { throw HanlinShareInboxError.invalidBatch }
++                guard count <= Int64(limits.maximumPayloadBytes) else {
++                    // The produced request filename identifies an oversized
++                    // request without loading it. Large ordinary files remain
++                    // in the original sharing route and are not parsed here.
++                    if declaredRequest {
++                        throw oversizedRequest(measured: Int(clamping: count), limits: limits)
++                    }
++                    continue
++                }
++                bytes = try readOwnedFile(item, batchID: retained.id, inbox: inbox,
++                                          maximumBytes: limits.maximumPayloadBytes)
++            case .url, .rejected:
++                continue
++            }
++
++            let marked: Bool
++            do {
++                let json = try HanlinJSONValue.decodeCanonicalJSON(bytes, limits: limits)
++                if case .object(let object) = json {
++                    marked = object["format"] == .string(formatMarker)
++                } else {
++                    marked = false
++                }
++            } catch {
++                // A malformed explicitly named request or literal format marker
++                // must not fall through into the ordinary success UI.
++                if declaredRequest || String(data: bytes, encoding: .utf8).map({ hasLiteralMarker(in: $0) }) == true {
++                    throw error
++                }
++                continue
++            }
++            guard marked else {
++                // The SDK filename explicitly declares a request. A file using
++                // that name cannot silently downgrade to ordinary sharing.
++                if declaredRequest { throw HanlinSharedMiniAppRequestError.invalidRequest }
++                continue
++            }
++            guard selected == nil else { throw HanlinSharedMiniAppRequestError.multipleRequests }
++            selected = bytes
++        }
++        guard let selected else { return nil }
++        // Evaluate the execution-store factory only after classification found
++        // exactly one candidate. A missing MiniApp setup cannot break sharing.
++        return try decode(selected, store: store(), now: now, limits: limits)
++    }
++
++    private static func hasLiteralMarker(in text: String) -> Bool {
++        let expression = "\"format\"\\s*:\\s*\"" + NSRegularExpression.escapedPattern(for: formatMarker) + "\""
++        return text.range(of: expression, options: .regularExpression) != nil
++    }
++
++    private static func oversizedRequest(measured: Int, limits: HanlinValueLimits) -> HanlinContractError {
++        .sizeLimitExceeded(kind: "Share request bytes", measured: measured,
++                           maximum: limits.maximumPayloadBytes, path: "")
++    }
++
++    private static func readOwnedFile(
++        _ item: HanlinShareItem,
++        batchID: UUID,
++        inbox: HanlinShareInboxStore,
++        maximumBytes: Int
++    ) throws -> Data {
++        let url = try inbox.ownedFile(batchID: batchID, itemID: item.id)
++        // Recheck the bytes actually read after ownedFile verification, so a
++        // replaced file cannot enter through a second unverified URL read.
++        let descriptor = Darwin.open(url.path, O_RDONLY | O_NOFOLLOW | O_CLOEXEC | O_NONBLOCK)
++        guard descriptor >= 0 else { throw HanlinShareInboxError.invalidFile }
++        let handle = FileHandle(fileDescriptor: descriptor, closeOnDealloc: true)
++        defer { try? handle.close() }
++        var info = stat()
++        guard fstat(descriptor, &info) == 0,
++              info.st_mode & mode_t(S_IFMT) == mode_t(S_IFREG), info.st_nlink == 1,
++              info.st_size >= 0, info.st_size == item.bytes else {
++            throw HanlinShareInboxError.invalidFile
++        }
++        guard info.st_size <= Int64(maximumBytes) else {
++            throw oversizedRequest(measured: Int(clamping: info.st_size),
++                                   limits: HanlinValueLimits(maximumPayloadBytes: maximumBytes))
++        }
++        var data = Data()
++        data.reserveCapacity(Int(info.st_size))
++        while true {
++            try Task.checkCancellation()
++            let remaining = maximumBytes - data.count
++            let readCount = remaining == Int.max ? 65_536 : min(65_536, remaining + 1)
++            guard let chunk = try handle.read(upToCount: readCount), !chunk.isEmpty else { break }
++            guard chunk.count <= remaining else {
++                throw oversizedRequest(measured: data.count + chunk.count,
++                                       limits: HanlinValueLimits(maximumPayloadBytes: maximumBytes))
++            }
++            data.append(chunk)
++        }
++        let hash = SHA256.hash(data: data).map { String(format: "%02x", $0) }.joined()
++        guard Int64(data.count) == item.bytes, hash == item.sha256 else {
++            throw HanlinShareInboxError.integrityMismatch
++        }
++        return data
++    }
++}
+diff --git a/Packages/HanlinPlatform/Sources/HanlinScriptExtensions/HanlinSharedMiniAppRequestFile.swift b/Packages/HanlinPlatform/Sources/HanlinScriptExtensions/HanlinSharedMiniAppRequestFile.swift
+new file mode 100644
+index 0000000000000000000000000000000000000000..950a58155bf5b27716a54f1ba8d540f21a8f229e
+--- /dev/null
++++ b/Packages/HanlinPlatform/Sources/HanlinScriptExtensions/HanlinSharedMiniAppRequestFile.swift
+@@ -0,0 +1,40 @@
++import AppIntents
++import Foundation
++import HanlinPlatformContracts
++import UniformTypeIdentifiers
++
++/// Uses the original verified artifact store so the returned file remains
++/// available after App Intents has released its in-memory result.
++public enum HanlinSharedMiniAppRequestFile {
++    public nonisolated static func make(
++        _ request: HanlinSharedMiniAppRequest,
++        store: HanlinScriptExtensionStore,
++        now: Date = .now,
++        limits: HanlinValueLimits = .canonical
++    ) throws -> IntentFile {
++        try Task.checkCancellation()
++        return try make(request, store: store, now: now, limits: limits,
++                        storageBudget: .appIntent())
++    }
++
++    /// A host may explicitly choose a prepared-request admission budget.
++    /// The budget covers this installed package across generations; it is not
++    /// a quota for all generic artifacts or a promise of eventual input erasure.
++    public nonisolated static func make(
++        _ request: HanlinSharedMiniAppRequest,
++        store: HanlinScriptExtensionStore,
++        now: Date = .now,
++        limits: HanlinValueLimits = .canonical,
++        storageBudget: HanlinPreparedRequestStorageBudget
++    ) throws -> IntentFile {
++        try Task.checkCancellation()
++        _ = try request.validatedPresentation(in: store, now: now, limits: limits)
++        let bytes = try request.encoded(limits: limits)
++        let url = try store.materializePreparedRequestArtifact(
++            data: bytes, identity: request.command.invocation.identity, budget: storageBudget)
++        try Task.checkCancellation()
++        var file = IntentFile(fileURL: url, filename: HanlinSharedMiniAppRequest.filename, type: .json)
++        file.removedOnCompletion = false
++        return file
++    }
++}
+diff --git a/Packages/HanlinPlatform/Sources/HanlinScriptExtensions/HanlinInvocationResultFile.swift b/Packages/HanlinPlatform/Sources/HanlinScriptExtensions/HanlinInvocationResultFile.swift
+new file mode 100644
+index 0000000000000000000000000000000000000000..96ff0d2f6f71c7d251f8a94ccf2a6f9ee765793e
+--- /dev/null
++++ b/Packages/HanlinPlatform/Sources/HanlinScriptExtensions/HanlinInvocationResultFile.swift
+@@ -0,0 +1,84 @@
++import AppIntents
++import Foundation
++import HanlinPlatformContracts
++import UniformTypeIdentifiers
++
++/// The shared Shortcuts wire contract for direct actions, snippets and durable
++/// receipt lookup. Native bytes stay files; structured values use the original
++/// lossless JSON codec and the established Run MiniApp Action filenames.
++public enum HanlinShortcutResultFile {
++    public nonisolated static func make(_ value: HanlinValue) throws -> IntentFile {
++        let result: IntentFile
++        switch value {
++        case .data(let bytes):
++            result = IntentFile(data: bytes, filename: "MiniApp Result", type: .data)
++        case .string(let text):
++            result = IntentFile(data: Data(text.utf8), filename: "MiniApp Result.txt", type: .plainText)
++        default:
++            // Keep the existing Run MiniApp Action wire contract: ordinary JSON
++            // preserves Int64/booleans/null; unsupported nested binary fails.
++            result = IntentFile(data: try HanlinShortcutValueCodec.encodeJSON(value),
++                                filename: "MiniApp Result.json", type: .json)
++        }
++        return result
++    }
++}
++
++/// A read-only projection of the canonical invocation receipt. The store owns
++/// validation, namespace isolation and the atomic record; there is no "latest"
++/// lookup, second receipt store, acknowledgement or action execution here.
++enum HanlinInvocationResultFile {
++    static func invocationID(from value: String) throws -> UUID {
++        guard let id = UUID(uuidString: value) else {
++            throw HanlinGetInvocationResultError.invalidInvocation
++        }
++        return id
++    }
++
++    static func read(_ invocationID: UUID, from store: HanlinScriptExtensionStore) throws -> IntentFile {
++        try Task.checkCancellation()
++        guard let receipt = try store.receipt(for: invocationID) else {
++            throw HanlinGetInvocationResultError.missing
++        }
++        guard receipt.invocationID == invocationID else {
++            throw HanlinInvocationQueueError.invalidEnvelope
++        }
++        let value: HanlinValue
++        switch receipt.status {
++        case .succeeded:
++            // cancellationRequested is not a terminal outcome. The original
++            // executor may have completed its actual work despite the request.
++            value = receipt.value ?? .null
++        case .queued, .running:
++            throw HanlinGetInvocationResultError.notFinished
++        case .cancelled:
++            throw CancellationError()
++        default:
++            throw HanlinGetInvocationResultError.unsuccessful(receipt.status)
++        }
++
++        let result = try HanlinShortcutResultFile.make(value)
++        try Task.checkCancellation()
++        return result
++    }
++}
++
++enum HanlinGetInvocationResultError: LocalizedError, Equatable {
++    case invalidInvocation
++    case missing
++    case notFinished
++    case unsuccessful(HanlinInvocationReceipt.Status)
++
++    var errorDescription: String? {
++        switch self {
++        case .invalidInvocation:
++            String(localized: "Enter the invocation identifier returned by the MiniApp action.", table: "HanlinAppIntents")
++        case .missing:
++            String(localized: "This MiniApp invocation could not be found in this app.", table: "HanlinAppIntents")
++        case .notFinished:
++            String(localized: "This MiniApp action has not finished yet. Get its result after it finishes.", table: "HanlinAppIntents")
++        case .unsuccessful(let status):
++            String(localized: "The MiniApp action did not complete successfully (\(status.rawValue)).", table: "HanlinAppIntents")
++        }
++    }
++}
+diff --git a/Packages/HanlinPlatform/Sources/HanlinScriptExtensions/HanlinGetInvocationResultIntent.swift b/Packages/HanlinPlatform/Sources/HanlinScriptExtensions/HanlinGetInvocationResultIntent.swift
+new file mode 100644
+index 0000000000000000000000000000000000000000..f40e47bd73f7f87cb0085b8f5efabe9ff91dc9f8
+--- /dev/null
++++ b/Packages/HanlinPlatform/Sources/HanlinScriptExtensions/HanlinGetInvocationResultIntent.swift
+@@ -0,0 +1,30 @@
++import AppIntents
++import Foundation
++
++/// Reads one already-recorded action result in the current host's App Group.
++/// This action never admits, resumes or replays an invocation.
++public struct HanlinGetInvocationResultIntent: AppIntent {
++    #if compiler(>=6.4)
++    @available(iOS 27.0, macOS 27.0, macCatalyst 27.0, tvOS 27.0, watchOS 27.0, visionOS 27.0, *)
++    public static var allowedExecutionTargets: IntentExecutionTargets {
++        [.main, .appIntentsExtension]
++    }
++    #endif
++
++    public static let title = LocalizedStringResource("Get MiniApp Result", table: "HanlinAppIntents")
++    public static let description = IntentDescription(LocalizedStringResource("Gets the recorded text, JSON or file result for an exact MiniApp invocation without opening the app or running the action again.", table: "HanlinAppIntents"))
++    public static let supportedModes: IntentModes = [.background]
++
++    @Parameter(title: LocalizedStringResource("Invocation", table: "HanlinAppIntents"))
++    public var invocationID: String
++
++    public init() { invocationID = "" }
++    public init(invocationID: UUID) { self.invocationID = invocationID.uuidString }
++
++    public func perform() async throws -> some IntentResult & ReturnsValue<IntentFile> {
++        let id = try HanlinInvocationResultFile.invocationID(from: invocationID)
++        try Task.checkCancellation()
++        let store = try HanlinScriptExtensionStore()
++        return .result(value: try HanlinInvocationResultFile.read(id, from: store))
++    }
++}
+diff --git a/Packages/HanlinPlatform/Sources/HanlinScriptExtensions/HanlinRichPresentation.swift b/Packages/HanlinPlatform/Sources/HanlinScriptExtensions/HanlinRichPresentation.swift
+new file mode 100644
+index 0000000000000000000000000000000000000000..895f80c02a8bb24abce5f4cdfe12c9baceb8e0c8
+--- /dev/null
++++ b/Packages/HanlinPlatform/Sources/HanlinScriptExtensions/HanlinRichPresentation.swift
+@@ -0,0 +1,140 @@
++import Foundation
++import HanlinPlatformContracts
++import HanlinScriptContracts
++
++/// A reference to the original OpenUI program and its exact installed profile.
++/// Version one is admitted only by the existing interactive Share surface.
++public struct HanlinRichPresentationDescriptor: Codable, Hashable, Sendable {
++    public let programRef: String
++    public let programSHA256: String
++    public let profileID: String
++    public let profileVersion: Int
++    public let resultStateKey: String
++    public let allowedKinds: Set<HanlinNativePresentationKind>
++    public let outputSchema: HanlinJSONSchemaDocument?
++
++    public init(programRef: String, programSHA256: String, profileID: String,
++                profileVersion: Int, resultStateKey: String,
++                allowedKinds: Set<HanlinNativePresentationKind> = [.share],
++                outputSchema: HanlinJSONSchemaDocument? = nil) {
++        self.programRef = programRef
++        self.programSHA256 = programSHA256
++        self.profileID = profileID
++        self.profileVersion = profileVersion
++        self.resultStateKey = resultStateKey
++        self.allowedKinds = allowedKinds
++        self.outputSchema = outputSchema
++    }
++
++    /// Bind the schema of the exact original registered action, without a second catalog.
++    public func bindingOutputSchema(_ schema: HanlinJSONSchemaDocument?) throws -> Self {
++        let bound = Self(programRef: programRef, programSHA256: programSHA256,
++            profileID: profileID, profileVersion: profileVersion,
++            resultStateKey: resultStateKey, allowedKinds: allowedKinds, outputSchema: schema)
++        try bound.validate()
++        return bound
++    }
++
++    /// A declared action must satisfy its original entrypoint authority before its schema can bind.
++    /// Only a genuinely undeclared presentation-only action may keep the legacy nil schema.
++    public func bindingActionOutputSchema(actionID: String, exportedSymbol: String?,
++                                         requiredHandler: String?,
++                                         declaredActions: [HanlinActionDescriptor]) throws -> Self {
++        try bindingOutputSchema(HanlinNativePresentationSchemaBinding.outputSchema(
++            actionID: actionID, exportedSymbol: exportedSymbol,
++            requiredHandler: requiredHandler, declaredActions: declaredActions))
++    }
++
++    // Reapply the original structural contract after synthesized Codable decoding.
++    // A caller-provided contentHash is metadata, never the content-binding authority.
++    func validatedOutputSchema() throws -> HanlinJSONSchemaDocument? {
++        try HanlinNativePresentationSchemaBinding.validated(outputSchema)
++    }
++
++    public func validate() throws {
++        try HanlinOpenUIPresentationMetadata(sourcePath: programRef,
++            profileID: profileID, profileVersion: profileVersion,
++            resultStateKey: resultStateKey).validate()
++        guard allowedKinds == [.share] else { throw HanlinNativePresentationError.unavailable }
++        _ = try validatedOutputSchema()
++    }
++}
++
++/// A host's bounded local validator. It must not reenter the presentation store.
++/// Required for a newly confirmed native or rich output that declares a schema.
++public typealias HanlinNativePresentationOutputValidation =
++    @Sendable (HanlinJSONSchemaDocument, HanlinValue) throws -> Void
++
++public enum HanlinNativePresentationContentDescriptor: Hashable, Sendable {
++    case widget(HanlinNativePresentationDescriptor)
++    case openUI(HanlinRichPresentationDescriptor)
++
++    public var programRef: String {
++        switch self {
++        case .widget(let descriptor): descriptor.programRef
++        case .openUI(let descriptor): descriptor.programRef
++        }
++    }
++    public var programSHA256: String {
++        switch self {
++        case .widget(let descriptor): descriptor.programSHA256
++        case .openUI(let descriptor): descriptor.programSHA256
++        }
++    }
++
++    func validatedOutputSchema() throws -> HanlinJSONSchemaDocument? {
++        switch self {
++        case .widget(let descriptor): try descriptor.validatedOutputSchema()
++        case .openUI(let descriptor): try descriptor.validatedOutputSchema()
++        }
++    }
++}
++
++/// Resolves the optional output contract for one exact registered action.
++/// Shared by the original presentation surfaces and direct host intent adapters;
++/// this owns neither a catalog nor a schema engine.
++public enum HanlinNativePresentationSchemaBinding {
++    /// Undeclared legacy actions have no output contract. A declaration must be
++    /// unique and match any supplied exported symbol and required handler.
++    public static func outputSchema(actionID: String, exportedSymbol: String?,
++                             requiredHandler: String?,
++                             declaredActions: [HanlinActionDescriptor]) throws -> HanlinJSONSchemaDocument? {
++        let declared = declaredActions.filter { $0.id.rawValue == actionID }
++        guard !declared.isEmpty else { return nil }
++        guard declared.count == 1,
++              exportedSymbol == nil || exportedSymbol == actionID,
++              requiredHandler == nil || declared[0].handler == requiredHandler else {
++            throw HanlinNativePresentationError.invalidAction
++        }
++        return declared[0].outputSchema
++    }
++
++    static func validated(_ outputSchema: HanlinJSONSchemaDocument?) throws -> HanlinJSONSchemaDocument? {
++        guard let outputSchema else { return nil }
++        let schema = try HanlinJSONSchemaDocument(
++            dialect: .init(validating: outputSchema.dialect.rawValue), root: outputSchema.root,
++            contentHash: outputSchema.contentHash,
++            sourceProviderInstanceID: outputSchema.sourceProviderInstanceID,
++            findings: outputSchema.findings)
++        _ = try schema.canonicalJSONData()
++        return schema
++    }
++}
++
++public struct HanlinPreparedRichPresentation: Sendable {
++    public let request: HanlinNativePresentationRequest
++    public let descriptor: HanlinRichPresentationDescriptor
++    public let program: String
++    public let revision: UInt64
++    public let values: [String: HanlinValue]
++
++    public init(request: HanlinNativePresentationRequest,
++                descriptor: HanlinRichPresentationDescriptor, program: String,
++                revision: UInt64, values: [String: HanlinValue]) {
++        self.request = request
++        self.descriptor = descriptor
++        self.program = program
++        self.revision = revision
++        self.values = values
++    }
++}
+diff --git a/HanlinMiniAppsExtensions/Share/ShareViewController.swift b/HanlinMiniAppsExtensions/Share/ShareViewController.swift
+index cb96ee06eee7dbb97ab3b65c371358e7cc29f34f..19fb23d5478b976e4164f947225dfb07943ca324 100644
+--- a/HanlinMiniAppsExtensions/Share/ShareViewController.swift
++++ b/HanlinMiniAppsExtensions/Share/ShareViewController.swift
+@@ -1,6 +1,6 @@
+ import HanlinExtensionContracts
+-import HanlinShareExtensionUI
++import HanlinMiniAppShareUI
+ 
+-final class ShareViewController: HanlinShareViewController {
++final class ShareViewController: HanlinMiniAppShareViewController {
+     override var hostConfiguration: HanlinExtensionHostConfiguration { .miniapps }
+ }
+diff --git a/Packages/HanlinPlatform/Sources/HanlinScriptExtensions/HanlinNativePresentation.swift b/Packages/HanlinPlatform/Sources/HanlinScriptExtensions/HanlinNativePresentation.swift
+index f1205b94b6d4fd4058ce5f5b56f11500bb32b002..b0ad267814890d693e43e531c5f2859bf1e34b5e 100644
+--- a/Packages/HanlinPlatform/Sources/HanlinScriptExtensions/HanlinNativePresentation.swift
++++ b/Packages/HanlinPlatform/Sources/HanlinScriptExtensions/HanlinNativePresentation.swift
+@@ -4,7 +4,7 @@
+ import HanlinScriptContracts
+ 
+ public enum HanlinNativePresentationKind: String, Codable, Hashable, Sendable {
+-    case snippet, translationUI, keyboard, notificationUI
++    case snippet, share, translationUI, keyboard, notificationUI
+ }
+ 
+ public struct HanlinNativePresentationDescriptor: Codable, Hashable, Sendable {
+@@ -12,14 +12,36 @@
+     public let programRef: String
+     public let programSHA256: String
+     public let input: HanlinNativePresentationInput?
++    public let outputSchema: HanlinJSONSchemaDocument?
+ 
+     public init(engine: HanlinWidgetEngine, programRef: String, programSHA256: String,
+-                input: HanlinNativePresentationInput? = nil) {
++                input: HanlinNativePresentationInput? = nil,
++                outputSchema: HanlinJSONSchemaDocument? = nil) {
+         self.engine = engine
+         self.programRef = programRef
+         self.programSHA256 = programSHA256
+         self.input = input
++        self.outputSchema = outputSchema
+     }
++
++    public func bindingOutputSchema(_ schema: HanlinJSONSchemaDocument?) throws -> Self {
++        let bound = Self(engine: engine, programRef: programRef, programSHA256: programSHA256,
++            input: input, outputSchema: schema)
++        _ = try bound.validatedOutputSchema()
++        return bound
++    }
++
++    public func bindingActionOutputSchema(actionID: String, exportedSymbol: String?,
++                                         requiredHandler: String?,
++                                         declaredActions: [HanlinActionDescriptor]) throws -> Self {
++        try bindingOutputSchema(HanlinNativePresentationSchemaBinding.outputSchema(
++            actionID: actionID, exportedSymbol: exportedSymbol,
++            requiredHandler: requiredHandler, declaredActions: declaredActions))
++    }
++
++    func validatedOutputSchema() throws -> HanlinJSONSchemaDocument? {
++        try HanlinNativePresentationSchemaBinding.validated(outputSchema)
++    }
+ }
+ 
+ /// UIKit supplies this context. Full Access reflects the operating system's
+@@ -82,11 +104,14 @@
+     public let parameters: HanlinValue
+     public let allowsReplacement: Bool
+     public let keyboard: HanlinKeyboardContext?
++    /// Nil preserves the original Show action and its persisted request hash.
++    /// Confirmed native presentations fence actions by the revision actually displayed.
++    public let requiresConfirmation: Bool?
+ 
+     public init(identity: HanlinScriptExtensionIdentity, kind: HanlinNativePresentationKind,
+                 sessionID: UUID = UUID(), actionName: String? = nil, inputText: String = "",
+                 parameters: HanlinValue = .null, allowsReplacement: Bool = false,
+-                keyboard: HanlinKeyboardContext? = nil) {
++                keyboard: HanlinKeyboardContext? = nil, requiresConfirmation: Bool? = nil) {
+         self.identity = identity
+         self.kind = kind
+         self.sessionID = sessionID
+@@ -95,6 +120,7 @@
+         self.parameters = parameters
+         self.allowsReplacement = allowsReplacement
+         self.keyboard = keyboard
++        self.requiresConfirmation = requiresConfirmation
+     }
+ }
+ 
+@@ -104,10 +130,12 @@
+     public var replacementText: String?
+     public var keyboardEdits: [HanlinKeyboardEdit] = []
+     public var notificationAction: HanlinNotificationPresentationAction?
++    /// Explicit JSON result; internal widget storage is never returned implicitly.
++    public var output: HanlinValue?
+     public init() {}
+ 
+     private enum CodingKeys: String, CodingKey {
+-        case expandsSheet, finishRequested, replacementText, keyboardEdits, notificationAction
++        case expandsSheet, finishRequested, replacementText, keyboardEdits, notificationAction, output
+     }
+ 
+     public init(from decoder: Decoder) throws {
+@@ -117,11 +145,31 @@
+         replacementText = try values.decodeIfPresent(String.self, forKey: .replacementText)
+         keyboardEdits = try values.decodeIfPresent([HanlinKeyboardEdit].self, forKey: .keyboardEdits) ?? []
+         notificationAction = try values.decodeIfPresent(HanlinNotificationPresentationAction.self, forKey: .notificationAction)
++        // The original Expo props bridge uses ordinary JSON. Explicit null is
++        // a result, whereas an absent output means no result has been supplied.
++        if values.contains(.output) {
++            output = try HanlinValue(jsonValue: HanlinJSONValue(fromPlainJSON: values.superDecoder(forKey: .output)))
++        } else {
++            output = nil
++        }
+     }
+ 
++    public func encode(to encoder: Encoder) throws {
++        var values = encoder.container(keyedBy: CodingKeys.self)
++        try values.encode(expandsSheet, forKey: .expandsSheet)
++        try values.encode(finishRequested, forKey: .finishRequested)
++        try values.encodeIfPresent(replacementText, forKey: .replacementText)
++        try values.encode(keyboardEdits, forKey: .keyboardEdits)
++        try values.encodeIfPresent(notificationAction, forKey: .notificationAction)
++        if let output {
++            try output.jsonValue().encodePlainJSON(to: values.superEncoder(forKey: .output))
++        }
++    }
++
+     public func validate(for request: HanlinNativePresentationRequest) throws {
+         guard keyboardEdits.isEmpty || request.kind == .keyboard,
+-              notificationAction == nil || request.kind == .notificationUI else {
++              notificationAction == nil || request.kind == .notificationUI,
++              output == nil || request.kind == .snippet || request.kind == .share else {
+             throw HanlinNativePresentationError.invalidRequest
+         }
+         for edit in keyboardEdits { try edit.validate() }
+@@ -140,10 +188,13 @@
+     public let prepared: HanlinPreparedWidget
+     public let effect: HanlinNativePresentationEffect
+     public let revision: UInt64
++    public let hasOutput: Bool
+ }
+ 
+ public enum HanlinNativePresentationError: Error, LocalizedError, Sendable {
+     case unavailable, invalidRequest, invalidAction, staleProgram, invalidState
++    case staleAction, outputUnavailable, sessionEnded
++    case outputSchemaUnavailable, outputSchemaRejected
+ 
+     public var errorDescription: String? {
+         switch self {
+@@ -152,6 +203,11 @@
+         case .invalidAction: "The native presentation does not declare this action."
+         case .staleProgram: "The native presentation changed. Open it again to use the current version."
+         case .invalidState: "The native presentation returned invalid state."
++        case .staleAction: String(localized: "The MiniApp changed after this control was displayed. Try the current control again.", table: "HanlinAppIntents")
++        case .outputUnavailable: String(localized: "This MiniApp has not supplied a result to confirm.", table: "HanlinAppIntents")
++        case .outputSchemaUnavailable: String(localized: "This MiniApp's result requirements could not be checked.", table: "HanlinAppIntents")
++        case .outputSchemaRejected: String(localized: "Some values do not meet this MiniApp's requirements. Update them and try again.", table: "HanlinAppIntents")
++        case .sessionEnded: String(localized: "This MiniApp presentation has already ended.", table: "HanlinAppIntents")
+         }
+     }
+ }
+@@ -159,12 +215,19 @@
+ /// Native execution uses immutable installed programs and the original engines.
+ /// Snippet/translation callers retain the existing shared transaction behavior.
+ public enum HanlinNativePresentationExecutor {
++    private enum Terminal: String, Codable { case completed, cancelled }
++
+     private struct State: Codable {
+         let inputSHA256: String
+         let artifactSHA256: String
+         var revision: UInt64
+         var values: [String: HanlinValue]
+         var committedNonces: [String]
++        // Optional fields keep previously persisted sessions decodable.
++        var output: HanlinValue?
++        var terminal: Terminal?
++        var requiresConfirmation: Bool?
++        var contentBindingSHA256: String? = nil
+     }
+ 
+     public static func descriptor(for request: HanlinNativePresentationRequest,
+@@ -174,7 +237,7 @@
+         }
+         let descriptor: HanlinNativePresentationDescriptor?
+         switch request.kind {
+-        case .snippet:
++        case .snippet, .share:
+             descriptor = snapshot.intentEntities.first {
+                 $0.identity == request.identity && $0.id == request.actionName
+             }?.nativePresentation
+@@ -186,19 +249,183 @@
+             }?.nativePresentation
+         }
+         guard let descriptor, descriptor.engine != .legacy else { throw HanlinNativePresentationError.unavailable }
++        _ = try descriptor.validatedOutputSchema()
+         return descriptor
+     }
+ 
++    /// Resolves both presentation forms from the original installed action record.
++    /// Widget-only callers retain descriptor(for:in:) and its original return type.
++    public static func contentDescriptor(for request: HanlinNativePresentationRequest,
++                                         in snapshot: HanlinScriptExtensionSnapshot) throws -> HanlinNativePresentationContentDescriptor {
++        guard !snapshot.inactiveWidgetInstallations.contains(request.identity.installedPackageID.rawValue) else {
++            throw HanlinNativePresentationError.unavailable
++        }
++        if request.kind == .share || request.kind == .snippet,
++           let record = snapshot.intentEntities.first(where: {
++               $0.identity == request.identity && $0.id == request.actionName
++           }), let rich = record.richPresentation {
++            guard record.nativePresentation == nil, request.kind == .share else {
++                throw HanlinNativePresentationError.unavailable
++            }
++            try rich.validate()
++            return .openUI(rich)
++        }
++        return .widget(try descriptor(for: request, in: snapshot))
++    }
++
++    /// The digest also fences profile, result selection and surface changes when
++    /// a publisher has not changed the installed generation or program bytes.
++    private static func contentBinding(for descriptor: HanlinNativePresentationContentDescriptor) throws -> String? {
++        if case .widget(let native) = descriptor {
++            // Nil retains the exact legacy binding and persisted-session contract.
++            guard let schema = try native.validatedOutputSchema() else { return nil }
++            struct NativeBinding: Encodable {
++                let contentType = "native"
++                let engine: String
++                let programRef: String
++                let programSHA256: String
++                let outputSchemaSHA256: String
++            }
++            return digest(try encoder().encode(NativeBinding(engine: native.engine.rawValue,
++                programRef: native.programRef, programSHA256: native.programSHA256,
++                outputSchemaSHA256: digest(try schema.canonicalJSONData()))))
++        }
++        guard case .openUI(let rich) = descriptor else { return nil }
++        struct Binding: Encodable {
++            let contentType = "openUI"
++            let programRef: String
++            let programSHA256: String
++            let profileID: String
++            let profileVersion: Int
++            let resultStateKey: String
++            let allowedKinds: [String]
++            let outputSchemaSHA256: String?
++        }
++        return digest(try encoder().encode(Binding(programRef: rich.programRef,
++            programSHA256: rich.programSHA256, profileID: rich.profileID,
++            profileVersion: rich.profileVersion, resultStateKey: rich.resultStateKey,
++            allowedKinds: rich.allowedKinds.map(\.rawValue).sorted(),
++            outputSchemaSHA256: try rich.validatedOutputSchema().map {
++                digest(try $0.canonicalJSONData())
++            })))
++    }
++
++    public static func prepareRich(_ request: HanlinNativePresentationRequest,
++                                   store: HanlinScriptExtensionStore) throws -> HanlinPreparedRichPresentation {
++        try validateConfirmed(request)
++        _ = try request.parameters.jsonValue(destination: .javaScriptBinary64).canonicalJSONData(limits: .canonical)
++        return try store.withLock {
++            try Task.checkCancellation()
++            guard let catalog = try store.loadUnlocked().snapshot,
++                  case .openUI(let descriptor) = try contentDescriptor(for: request, in: catalog) else {
++                throw HanlinNativePresentationError.unavailable
++            }
++            let program = try HanlinOpenUIPresentationMetadata.validatedProgram(
++                store.loadVerifiedArtifact(ref: descriptor.programRef, sha256: descriptor.programSHA256,
++                    installedPackageID: request.identity.installedPackageID, generation: request.identity.generation))
++            let binding = try contentBinding(for: .openUI(descriptor))
++            let (url, inputSHA) = try location(for: request, store: store)
++            var state: State
++            if FileManager.default.fileExists(atPath: url.path) {
++                state = try JSONDecoder().decode(State.self, from: Data(contentsOf: url))
++                guard state.terminal == nil else { throw HanlinNativePresentationError.sessionEnded }
++                guard state.inputSHA256 == inputSHA,
++                      state.artifactSHA256 == descriptor.programSHA256,
++                      state.contentBindingSHA256 == binding,
++                      state.requiresConfirmation == true else { throw HanlinNativePresentationError.staleProgram }
++            } else {
++                let values: [String: HanlinValue] = [
++                    "$input": request.parameters, "$inputText": .string(request.inputText)
++                ]
++                try validateRichValues(values)
++                state = State(inputSHA256: inputSHA, artifactSHA256: descriptor.programSHA256,
++                    revision: 1, values: values, committedNonces: [], requiresConfirmation: true,
++                    contentBindingSHA256: binding)
++                try Task.checkCancellation()
++                try persist(state, at: url, synchronize: true)
++            }
++            try validateRichValues(state.values)
++            return .init(request: request, descriptor: descriptor, program: program,
++                revision: state.revision, values: state.values)
++        }
++    }
++
++    /// Drafts may omit the declared result. Only explicit confirmation returns it.
++    public static func stageRich(_ prepared: HanlinPreparedRichPresentation,
++                                 values: [String: HanlinValue],
++                                 store: HanlinScriptExtensionStore) throws -> HanlinPreparedRichPresentation {
++        try validateRichValues(values)
++        return try store.withLock {
++            let (current, url) = try currentRichState(prepared, store: store)
++            var state = current
++            // Swift String equality normalizes Unicode. Selection of an authored
++            // output key must retain the exact UTF-8 identity of the declaration.
++            let output = values.first {
++                $0.key.utf8.elementsEqual(prepared.descriptor.resultStateKey.utf8)
++            }?.value
++            let changed = try encoder().encode(state.values) != encoder().encode(values)
++                || encoder().encode(state.output) != encoder().encode(output)
++            if changed {
++                guard state.revision < UInt64.max else { throw HanlinNativePresentationError.invalidState }
++                state.revision += 1
++            }
++            state.values = values
++            state.output = output
++            try Task.checkCancellation()
++            // An unchanged draft already has the prior durable write. Keep its
++            // revision without forcing another filesystem sync on every ACK.
++            if changed { try persist(state, at: url, synchronize: true) }
++            return .init(request: prepared.request, descriptor: prepared.descriptor,
++                program: prepared.program, revision: state.revision, values: state.values)
++        }
++    }
++
++    /// Used on both sides of the original renderer's asynchronous commit ACK.
++    /// It creates no state, effects, terminal receipt or replacement revision.
++    public static func validateRich(_ prepared: HanlinPreparedRichPresentation,
++                                    store: HanlinScriptExtensionStore) throws {
++        try store.withLock { _ = try currentRichState(prepared, store: store) }
++    }
++
++    private static func validateRichValues(_ values: [String: HanlinValue]) throws {
++        let members = try HanlinObject<HanlinValue>(uniqueMembers: values.map { (key: $0.key, value: $0.value) })
++        _ = try HanlinValue.object(members).jsonValue(destination: .javaScriptBinary64).canonicalJSONData(limits: .canonical)
++    }
++
++    private static func currentRichState(_ prepared: HanlinPreparedRichPresentation,
++                                         store: HanlinScriptExtensionStore) throws -> (State, URL) {
++        try validateConfirmed(prepared.request)
++        try Task.checkCancellation()
++        guard let catalog = try store.loadUnlocked().snapshot,
++              case .openUI(let descriptor) = try contentDescriptor(for: prepared.request, in: catalog),
++              try contentBinding(for: .openUI(descriptor)) == contentBinding(for: .openUI(prepared.descriptor)) else {
++            throw HanlinNativePresentationError.staleProgram
++        }
++        let data = try store.loadVerifiedArtifact(ref: descriptor.programRef, sha256: descriptor.programSHA256,
++            installedPackageID: prepared.request.identity.installedPackageID,
++            generation: prepared.request.identity.generation)
++        guard Data(prepared.program.utf8) == data else { throw HanlinNativePresentationError.staleProgram }
++        _ = try HanlinOpenUIPresentationMetadata.validatedProgram(data)
++        let (url, inputSHA) = try location(for: prepared.request, store: store)
++        guard FileManager.default.fileExists(atPath: url.path) else { throw HanlinNativePresentationError.staleAction }
++        let state = try JSONDecoder().decode(State.self, from: Data(contentsOf: url))
++        guard state.terminal == nil else { throw HanlinNativePresentationError.sessionEnded }
++        guard state.inputSHA256 == inputSHA, state.artifactSHA256 == descriptor.programSHA256,
++              state.contentBindingSHA256 == (try contentBinding(for: .openUI(descriptor))),
++              state.requiresConfirmation == true else { throw HanlinNativePresentationError.staleProgram }
++        guard state.revision > 0, state.revision == prepared.revision else {
++            throw HanlinNativePresentationError.staleAction
++        }
++        try validateRichValues(state.values)
++        return (state, url)
++    }
++
+     public static func prepare(_ request: HanlinNativePresentationRequest,
+                                store: HanlinScriptExtensionStore,
+                                action: HanlinWidgetActionCommand? = nil,
+                                storage: HanlinNativePresentationStorage = .shared) throws -> HanlinNativePresentationExecution {
+-        _ = try HanlinInstalledPackageID(validating: request.identity.installedPackageID.rawValue)
+-        _ = try HanlinPackageID(validating: request.identity.packageID.rawValue)
+-        guard request.identity.generation > 0,
+-              request.kind != .keyboard || request.keyboard != nil else {
+-            throw HanlinNativePresentationError.invalidRequest
+-        }
++        try validate(request)
++        try Task.checkCancellation()
+         switch storage {
+         case .shared:
+             return try store.withLock {
+@@ -233,39 +460,159 @@
+         }
+     }
+ 
+-    private static func execute(_ request: HanlinNativePresentationRequest,
+-                                catalog: HanlinScriptExtensionSnapshot,
+-                                catalogStore: HanlinScriptExtensionStore,
+-                                stateStore: HanlinScriptExtensionStore,
+-                                action: HanlinWidgetActionCommand?) throws -> HanlinNativePresentationExecution {
++    /// Called only after the system confirms the exact revision returned by
++    /// SnippetIntent. The original App Group lock serializes confirmation,
++    /// actions and cancellation; a successful return acknowledges the write.
++    public static func confirm(_ request: HanlinNativePresentationRequest,
++                               revision: UInt64, store: HanlinScriptExtensionStore,
++                               validateOutput: HanlinNativePresentationOutputValidation? = nil) throws -> HanlinValue {
++        try validateConfirmed(request)
++        return try store.withLock {
++            try Task.checkCancellation()
++            guard let catalog = try store.loadUnlocked().snapshot else {
++                throw HanlinNativePresentationError.unavailable
++            }
++            let descriptor = try contentDescriptor(for: request, in: catalog)
++            _ = try store.loadVerifiedArtifact(ref: descriptor.programRef, sha256: descriptor.programSHA256,
++                installedPackageID: request.identity.installedPackageID, generation: request.identity.generation)
++            let (url, inputSHA) = try location(for: request, store: store)
++            guard FileManager.default.fileExists(atPath: url.path) else {
++                throw HanlinNativePresentationError.outputUnavailable
++            }
++            var state = try JSONDecoder().decode(State.self, from: Data(contentsOf: url))
++            guard state.inputSHA256 == inputSHA, state.artifactSHA256 == descriptor.programSHA256,
++                  state.contentBindingSHA256 == (try contentBinding(for: descriptor)) else {
++                throw HanlinNativePresentationError.staleProgram
++            }
++            guard state.terminal != .cancelled else { throw HanlinNativePresentationError.sessionEnded }
++            guard revision > 0, state.revision == revision else { throw HanlinNativePresentationError.staleAction }
++            guard let output = state.output else { throw HanlinNativePresentationError.outputUnavailable }
++            if case .openUI = descriptor { _ = try output.jsonValue(destination: .javaScriptBinary64).canonicalJSONData(limits: .canonical) }
++            if state.terminal != .completed {
++                if let schema = try descriptor.validatedOutputSchema() {
++                    guard let validateOutput else { throw HanlinNativePresentationError.outputSchemaUnavailable }
++                    // Validate the exact selected output before any terminal write. Draft
++                    // staging remains permissive, so a rejected result stays correctable.
++                    try validateOutput(schema, output)
++                }
++                try Task.checkCancellation()
++                state.terminal = .completed
++                try persist(state, at: url, synchronize: true)
++            }
++            return output
++        }
++    }
++
++    /// A cancellation before the first render writes a tombstone as well, so a
++    /// delayed system render cannot create an active session after cancellation.
++    public static func cancel(_ request: HanlinNativePresentationRequest,
++                              store: HanlinScriptExtensionStore) throws {
++        try validateConfirmed(request)
++        try store.withLock {
++            let (url, inputSHA) = try location(for: request, store: store)
++            var state: State
++            if FileManager.default.fileExists(atPath: url.path) {
++                state = try JSONDecoder().decode(State.self, from: Data(contentsOf: url))
++                guard state.inputSHA256 == inputSHA else { throw HanlinNativePresentationError.invalidRequest }
++                guard state.terminal == nil else { return }
++            } else {
++                guard let catalog = try store.loadUnlocked().snapshot else {
++                    throw HanlinNativePresentationError.unavailable
++                }
++                let descriptor = try contentDescriptor(for: request, in: catalog)
++                state = State(inputSHA256: inputSHA, artifactSHA256: descriptor.programSHA256,
++                    revision: 0, values: [:], committedNonces: [], requiresConfirmation: request.requiresConfirmation,
++                    contentBindingSHA256: try contentBinding(for: descriptor))
++            }
++            state.terminal = .cancelled
++            try persist(state, at: url, synchronize: true)
++        }
++    }
++
++    private static func validate(_ request: HanlinNativePresentationRequest) throws {
++        _ = try HanlinInstalledPackageID(validating: request.identity.installedPackageID.rawValue)
++        _ = try HanlinPackageID(validating: request.identity.packageID.rawValue)
++        guard request.identity.generation > 0,
++              request.kind != .keyboard || request.keyboard != nil,
++              request.requiresConfirmation != true || request.kind == .snippet || request.kind == .share else {
++            throw HanlinNativePresentationError.invalidRequest
++        }
++    }
++
++    private static func validateConfirmed(_ request: HanlinNativePresentationRequest) throws {
++        try validate(request)
++        guard request.kind == .snippet || request.kind == .share, request.requiresConfirmation == true else {
++            throw HanlinNativePresentationError.invalidRequest
++        }
++    }
++
++    private static func encoder() -> JSONEncoder {
+         let encoder = JSONEncoder()
+         encoder.outputFormatting = [.sortedKeys, .withoutEscapingSlashes]
++        return encoder
++    }
++
++    private static func location(for request: HanlinNativePresentationRequest,
++                                 store: HanlinScriptExtensionStore) throws -> (URL, String) {
++        let encoder = encoder()
+         // Changing keyboard text context updates the render/action input, not
+-        // the installation's session. Snippet and translation hashing is unchanged.
++        // the installation's session. Other original request hashes are unchanged.
+         let stateRequest = request.kind == .keyboard
+             ? HanlinNativePresentationRequest(identity: request.identity, kind: request.kind,
+                 sessionID: request.sessionID, actionName: request.actionName, parameters: request.parameters)
+             : request
+         let inputSHA = digest(try encoder.encode(stateRequest))
+         let identitySHA = digest(try encoder.encode(request.identity))
+-        let stateURL = stateStore.root.appendingPathComponent("Packages", isDirectory: true)
++        let url = store.root.appendingPathComponent("Packages", isDirectory: true)
+             .appendingPathComponent(request.identity.installedPackageID.rawValue, isDirectory: true)
+             .appendingPathComponent("generations", isDirectory: true)
+             .appendingPathComponent(String(request.identity.generation), isDirectory: true)
+             .appendingPathComponent("presentations", isDirectory: true)
+             .appendingPathComponent(identitySHA, isDirectory: true)
+             .appendingPathComponent(request.sessionID.uuidString + ".json")
++        return (url, inputSHA)
++    }
++
++    private static func persist(_ state: State, at url: URL, synchronize: Bool) throws {
++        let data = try encoder().encode(state)
++        try FileManager.default.createDirectory(at: url.deletingLastPathComponent(), withIntermediateDirectories: true)
++        try data.write(to: url, options: .atomic)
++        if synchronize {
++            let file = try FileHandle(forWritingTo: url)
++            defer { try? file.close() }
++            try file.synchronize()
++        }
++    }
++
++    private static func execute(_ request: HanlinNativePresentationRequest,
++                                catalog: HanlinScriptExtensionSnapshot,
++                                catalogStore: HanlinScriptExtensionStore,
++                                stateStore: HanlinScriptExtensionStore,
++                                action: HanlinWidgetActionCommand?) throws -> HanlinNativePresentationExecution {
++        try Task.checkCancellation()
++        let encoder = encoder()
++        let (stateURL, inputSHA) = try location(for: request, store: stateStore)
+         let descriptor = try descriptor(for: request, in: catalog)
++        let contentBindingSHA256 = try contentBinding(for: .widget(descriptor))
+         let bytes = try catalogStore.loadVerifiedArtifact(ref: descriptor.programRef, sha256: descriptor.programSHA256,
+             installedPackageID: request.identity.installedPackageID, generation: request.identity.generation)
+         let program = try JSONDecoder().decode(HanlinWidgetProgram.self, from: bytes)
+         try program.validate(engine: descriptor.engine)
+         var state = State(inputSHA256: inputSHA, artifactSHA256: descriptor.programSHA256,
+-            revision: 0, values: [:], committedNonces: [])
+-        if FileManager.default.fileExists(atPath: stateURL.path) {
++            revision: 0, values: [:], committedNonces: [], requiresConfirmation: request.requiresConfirmation,
++            contentBindingSHA256: contentBindingSHA256)
++        let existed = FileManager.default.fileExists(atPath: stateURL.path)
++        if existed {
+             let saved = try JSONDecoder().decode(State.self, from: Data(contentsOf: stateURL))
+-            if saved.inputSHA256 == inputSHA && saved.artifactSHA256 == descriptor.programSHA256 { state = saved }
++            guard saved.terminal == nil else { throw HanlinNativePresentationError.sessionEnded }
++            if saved.inputSHA256 == inputSHA && saved.artifactSHA256 == descriptor.programSHA256
++                && saved.contentBindingSHA256 == contentBindingSHA256 {
++                state = saved
++            } else if request.requiresConfirmation == true || saved.requiresConfirmation == true {
++                throw HanlinNativePresentationError.staleProgram
++            }
+         }
++        let previous = state
+ 
+         var environment: [String: HanlinValue] = [
+             "widgetFamily": .string("systemLarge"), "family": .string("systemLarge"),
+@@ -281,9 +628,6 @@
+         }
+         environment["presentation"] = try HanlinWidgetJSON.value(presentation)
+         let resources = try stateStore.materializeResources(program.resources, identity: request.identity)
+-        let context = HanlinWidgetActionContext(identity: request.identity, engine: descriptor.engine,
+-            artifactSHA256: descriptor.programSHA256, family: "systemLarge", environment: environment,
+-            actions: program.actions, resources: resources, presentation: request)
+         var declaration: HanlinWidgetActionDeclaration?
+         var replay = false
+         if let action {
+@@ -297,9 +641,14 @@
+             }
+             declaration = declared
+             replay = !action.nonce.isEmpty && state.committedNonces.contains(action.nonce)
++            if request.requiresConfirmation == true, !replay {
++                guard !action.nonce.isEmpty, action.context.presentationRevision == state.revision else {
++                    throw HanlinNativePresentationError.staleAction
++                }
++            }
+         }
+ 
+-        let prepared: HanlinPreparedWidget
++        let prepareView: (HanlinWidgetActionContext) -> HanlinPreparedWidget
+         var effect = HanlinNativePresentationEffect()
+         switch descriptor.engine {
+         case .expo:
+@@ -322,7 +671,8 @@
+             let node = try HanlinExpoWidgetsRuntime.shared.render(layout: program.javaScript,
+                 props: state.values.mapValues { $0.toAny() },
+                 environment: environment.mapValues { $0.toAny() }).get()
+-            prepared = .expo(node: try HanlinWidgetJSON.value(node), context: context)
++            let value = try HanlinWidgetJSON.value(node)
++            prepareView = { .expo(node: value, context: $0) }
+         case .scriptwidget:
+             if let declaration, declaration.kind == .setValue, !replay {
+                 guard let key = declaration.stateKey, let desired = action?.desiredValue else {
+@@ -339,22 +689,37 @@
+                     artifactSHA256: descriptor.programSHA256) + ":" + request.sessionID.uuidString)
+             state.values = result.values
+             effect = result.presentationEffect
+-            prepared = .scriptwidget(node: result.node, context: context)
++            prepareView = { .scriptwidget(node: result.node, context: $0) }
+         case .legacy: throw HanlinNativePresentationError.unavailable
+         }
+         // Re-rendering a replay may reconstruct controls, but must not repeat
+         // a committed document mutation or notification handoff.
+-        if replay { effect = .init() }
++        if replay {
++            effect = .init()
++            if request.requiresConfirmation == true { state.values = previous.values }
++        }
+         try effect.validate(for: request)
+-        guard state.revision < UInt64.max else { throw HanlinNativePresentationError.invalidState }
+-        state.revision += 1
++        if let output = effect.output { state.output = output }
++        // A system re-render must not invalidate its own controls or confirmation
++        // value. Confirmed sessions advance only when committed content changes
++        // or a new action is acknowledged. Legacy revision behavior is retained.
++        let valuesChanged = try encoder.encode(state.values) != encoder.encode(previous.values)
++        let outputChanged = try encoder.encode(state.output) != encoder.encode(previous.output)
++        let changed = !existed || (action != nil && !replay) || valuesChanged || outputChanged
++        if request.requiresConfirmation != true || changed {
++            guard state.revision < UInt64.max else { throw HanlinNativePresentationError.invalidState }
++            state.revision += 1
++        }
+         if let action, !action.nonce.isEmpty, !replay {
+             state.committedNonces = Array((state.committedNonces + [action.nonce]).suffix(128))
+         }
+-        let encodedState = try encoder.encode(state)
+-        try FileManager.default.createDirectory(at: stateURL.deletingLastPathComponent(), withIntermediateDirectories: true)
+-        try encodedState.write(to: stateURL, options: .atomic)
+-        return .init(prepared: prepared, effect: effect, revision: state.revision)
++        try Task.checkCancellation()
++        try persist(state, at: stateURL, synchronize: request.requiresConfirmation == true)
++        let context = HanlinWidgetActionContext(identity: request.identity, engine: descriptor.engine,
++            artifactSHA256: descriptor.programSHA256, family: "systemLarge", environment: environment,
++            actions: program.actions, resources: resources, presentation: request,
++            presentationRevision: request.requiresConfirmation == true ? state.revision : nil)
++        return .init(prepared: prepareView(context), effect: effect, revision: state.revision, hasOutput: state.output != nil)
+     }
+ 
+     private static func digest(_ data: Data) -> String {
+diff --git a/Packages/HanlinPlatform/Sources/HanlinScriptExtensions/HanlinPreparedWidget.swift b/Packages/HanlinPlatform/Sources/HanlinScriptExtensions/HanlinPreparedWidget.swift
+index 8382557eb1eeaaa4bc6f628bb6de7898313ad478..1f425879b377f498d87b0a003beb76a20df2176c 100644
+--- a/Packages/HanlinPlatform/Sources/HanlinScriptExtensions/HanlinPreparedWidget.swift
++++ b/Packages/HanlinPlatform/Sources/HanlinScriptExtensions/HanlinPreparedWidget.swift
+@@ -15,11 +15,13 @@
+     public let actions: [HanlinWidgetActionDeclaration]
+     public let resources: [String: URL]
+     public let presentation: HanlinNativePresentationRequest?
++    /// Optional for old persisted commands and ordinary widgets.
++    public let presentationRevision: UInt64?
+ 
+     public init(identity: HanlinScriptExtensionIdentity, engine: HanlinWidgetEngine,
+                 artifactSHA256: String, family: String, environment: [String: HanlinValue] = [:],
+                 actions: [HanlinWidgetActionDeclaration] = [], resources: [String: URL] = [:],
+-                presentation: HanlinNativePresentationRequest? = nil) {
++                presentation: HanlinNativePresentationRequest? = nil, presentationRevision: UInt64? = nil) {
+         self.identity = identity
+         self.engine = engine
+         self.artifactSHA256 = artifactSHA256
+@@ -28,6 +30,7 @@
+         self.actions = actions
+         self.resources = resources
+         self.presentation = presentation
++        self.presentationRevision = presentationRevision
+     }
+ }
+ 
+diff --git a/Packages/HanlinPlatform/Sources/HanlinScriptExtensions/HanlinScriptExtensionContracts.swift b/Packages/HanlinPlatform/Sources/HanlinScriptExtensions/HanlinScriptExtensionContracts.swift
+index 56a1e10a0fcad9a6f35b16736946e1f0db36dc76..2b2de911a9885fa425a789a51a4f224c0c44eb9c 100644
+--- a/Packages/HanlinPlatform/Sources/HanlinScriptExtensions/HanlinScriptExtensionContracts.swift
++++ b/Packages/HanlinPlatform/Sources/HanlinScriptExtensions/HanlinScriptExtensionContracts.swift
+@@ -245,6 +245,7 @@
+     /// Present only for an actual declared native action matched during publication.
+     public let hostActionHandler: String?
+     public let nativePresentation: HanlinNativePresentationDescriptor?
++    public let richPresentation: HanlinRichPresentationDescriptor?
+ 
+     public init(
+         identity: HanlinScriptExtensionIdentity,
+@@ -253,7 +254,8 @@
+         subtitle: String? = nil,
+         appID: HanlinAppID? = nil,
+         hostActionHandler: String? = nil,
+-        nativePresentation: HanlinNativePresentationDescriptor? = nil
++        nativePresentation: HanlinNativePresentationDescriptor? = nil,
++        richPresentation: HanlinRichPresentationDescriptor? = nil
+     ) {
+         self.identity = identity
+         self.id = id
+@@ -262,6 +264,7 @@
+         self.appID = appID
+         self.hostActionHandler = hostActionHandler
+         self.nativePresentation = nativePresentation
++        self.richPresentation = richPresentation
+     }
+ }
+ 
+diff --git a/Packages/HanlinPlatform/Sources/HanlinScriptExtensions/HanlinScriptExtensionStore.swift b/Packages/HanlinPlatform/Sources/HanlinScriptExtensions/HanlinScriptExtensionStore.swift
+index 476381c9157e83d704e9ec9410e3098542451905..49de70dad6ea7f76c096a690abfedca1fc48aca2 100644
+--- a/Packages/HanlinPlatform/Sources/HanlinScriptExtensions/HanlinScriptExtensionStore.swift
++++ b/Packages/HanlinPlatform/Sources/HanlinScriptExtensions/HanlinScriptExtensionStore.swift
+@@ -18,6 +18,9 @@
+     case artifactTooLarge
+     case storageBusy
+     case invalidCommit
++    case invalidPreparedRequestBudget
++    case invalidPreparedRequestAccounting
++    case preparedRequestBudgetExceeded
+ }
+ 
+ private final class HanlinWidgetDiagnosticBuffer: @unchecked Sendable {
+@@ -713,6 +716,16 @@
+         installedPackageID: HanlinInstalledPackageID,
+         generation: UInt64
+     ) throws -> (ref: String, sha256: String) {
++        try storeArtifact(data: data, installedPackageID: installedPackageID,
++                          generation: generation, maximumBytes: nil)
++    }
++
++    private func storeArtifact(
++        data: Data,
++        installedPackageID: HanlinInstalledPackageID,
++        generation: UInt64,
++        maximumBytes: Int?
++    ) throws -> (ref: String, sha256: String) {
+         guard generation > 0 else {
+             Self.recordDiagnostic(.init(
+                 phase: .storeArtifact,
+@@ -732,7 +745,15 @@
+         try FileManager.default.createDirectory(at: dir, withIntermediateDirectories: true)
+         try rejectSymlinks(to: fileURL, phase: .storeArtifact)
+         if FileManager.default.fileExists(atPath: fileURL.path(percentEncoded: false)) {
+-            guard Self.digest(try Data(contentsOf: fileURL)) == hash else {
++            let existing: Data
++            if let maximumBytes {
++                // A file may appear after prepared admission's missing check.
++                // Bound that writer-side verification with the same nofollow reader.
++                existing = try readArtifactWithoutSymlinks(ref: relativePath, maximumBytes: maximumBytes)
++            } else {
++                existing = try Data(contentsOf: fileURL)
++            }
++            guard Self.digest(existing) == hash else {
+                 Self.recordDiagnostic(.init(
+                     phase: .storeArtifact,
+                     decisionPoint: .digestMismatch,
+@@ -769,6 +790,14 @@
+     public func loadVerifiedArtifact(
+         ref: String, sha256: String, installedPackageID: HanlinInstalledPackageID, generation: UInt64
+     ) throws -> Data {
++        try loadVerifiedArtifact(ref: ref, sha256: sha256,
++            installedPackageID: installedPackageID, generation: generation, maximumBytes: nil)
++    }
++
++    private func loadVerifiedArtifact(
++        ref: String, sha256: String, installedPackageID: HanlinInstalledPackageID,
++        generation: UInt64, maximumBytes: Int?
++    ) throws -> Data {
+         guard generation > 0, Self.isDigest(sha256),
+               ref == "Packages/\(installedPackageID.rawValue)/generations/\(generation)/artifacts/\(sha256)" else {
+             Self.recordDiagnostic(.init(
+@@ -799,7 +828,7 @@
+             ))
+             throw HanlinScriptExtensionStoreError.invalidArtifactReference
+         }
+-        let data = try readArtifactWithoutSymlinks(ref: ref)
++        let data = try readArtifactWithoutSymlinks(ref: ref, maximumBytes: maximumBytes)
+         guard Self.digest(data) == sha256 else {
+             Self.recordDiagnostic(.init(
+                 phase: .storeArtifact,
+@@ -814,7 +843,7 @@
+         return data
+     }
+ 
+-    private func readArtifactWithoutSymlinks(ref: String) throws -> Data {
++    private func readArtifactWithoutSymlinks(ref: String, maximumBytes: Int? = nil) throws -> Data {
+ #if canImport(Darwin)
+         var descriptors: [Int32] = []
+         defer { descriptors.reversed().forEach { _ = Darwin.close($0) } }
+@@ -842,7 +871,7 @@
+         let parts = ref.split(separator: "/")
+         for (index, part) in parts.enumerated() {
+             let componentName = String(part)
+-            descriptor = openat(descriptor, componentName, O_RDONLY | O_NOFOLLOW | (index == parts.count - 1 ? 0 : O_DIRECTORY))
++            descriptor = openat(descriptor, componentName, O_RDONLY | O_NOFOLLOW | (index == parts.count - 1 ? O_NONBLOCK : O_DIRECTORY))
+             guard descriptor >= 0 else {
+                 let err = errno
+                 Self.recordDiagnostic(.init(
+@@ -864,6 +893,23 @@
+         guard fstat(descriptor, &info) == 0, info.st_mode & S_IFMT == S_IFREG,
+               info.st_size >= 0 else { throw HanlinScriptExtensionStoreError.invalidArtifactReference }
+         let handle = FileHandle(fileDescriptor: descriptor, closeOnDealloc: false)
++        if let maximumBytes {
++            guard maximumBytes >= 0, maximumBytes < Int.max,
++                  info.st_size <= Int64(maximumBytes) else {
++                throw HanlinScriptExtensionStoreError.artifactTooLarge
++            }
++            var data = Data()
++            while data.count <= maximumBytes {
++                let remaining = maximumBytes + 1 - data.count
++                guard let chunk = try handle.read(upToCount: min(65_536, remaining)),
++                      !chunk.isEmpty else { return data }
++                data.append(chunk)
++                guard data.count <= maximumBytes else {
++                    throw HanlinScriptExtensionStoreError.artifactTooLarge
++                }
++            }
++            throw HanlinScriptExtensionStoreError.artifactTooLarge
++        }
+         return try handle.readToEnd() ?? Data()
+ #else
+         throw HanlinScriptExtensionStoreError.appGroupUnavailable
+@@ -879,6 +925,213 @@
+         return try loadArtifact(ref: relativePath)
+     }
+ 
++    /// Materializes one prepared-request artifact using this store's original
++    /// content-addressed writer and cross-process transaction lock.
++    ///
++    /// Reservations cover only new unique artifacts admitted by this API, per
++    /// installed package across generations. Generic artifact publishers and
++    /// verified artifacts predating admission are not charged. A successful
++    /// reservation is never refunded after a write failure or cancellation.
++    /// This bounds admitted growth; it neither deletes nor erases stored input.
++    func materializePreparedRequestArtifact(
++        data: Data,
++        identity: HanlinScriptExtensionIdentity,
++        budget: HanlinPreparedRequestStorageBudget
++    ) throws -> URL {
++        try Task.checkCancellation()
++        guard !data.isEmpty, identity.generation > 0 else {
++            throw HanlinScriptExtensionStoreError.invalidArtifactReference
++        }
++        let byteCount = Int64(data.count)
++        let hash = Self.digest(data)
++        let ref = "Packages/\(identity.installedPackageID.rawValue)/generations/\(identity.generation)/artifacts/\(hash)"
++        let url = root.appending(path: ref, directoryHint: .notDirectory)
++
++        return try withLock {
++            try Task.checkCancellation()
++            var reservations = try preparedRequestReservations(for: identity.installedPackageID)
++            let total = try checkedPreparedRequestBytes(reservations, installedPackageID: identity.installedPackageID)
++            if let reserved = reservations.artifacts[ref], reserved != byteCount {
++                throw HanlinScriptExtensionStoreError.invalidPreparedRequestAccounting
++            }
++
++            do {
++                let existing = try loadVerifiedArtifact(
++                    ref: ref, sha256: hash,
++                    installedPackageID: identity.installedPackageID, generation: identity.generation,
++                    maximumBytes: data.count)
++                guard existing == data else { throw HanlinScriptExtensionStoreError.integrityMismatch }
++                // Validate accounting first, even when identical bytes already exist.
++                // Reuse performs no write and is permitted under a reduced budget.
++                return url
++            } catch HanlinScriptExtensionStoreError.artifactMissing {
++                // Only an actually missing artifact can request new materialization.
++            }
++
++            if reservations.artifacts[ref] == nil {
++                let next = total.addingReportingOverflow(byteCount)
++                guard !next.overflow, next.partialValue <= budget.maximumStorageBytes,
++                      reservations.artifacts.count < budget.maximumArtifacts else {
++                    throw HanlinScriptExtensionStoreError.preparedRequestBudgetExceeded
++                }
++                reservations.artifacts[ref] = byteCount
++                try writePreparedRequestReservations(reservations, installedPackageID: identity.installedPackageID)
++            } else {
++                // A previous process may have stopped after reserving these exact
++                // bytes. The persisted charge remains; retry never double-charges.
++                guard total <= budget.maximumStorageBytes,
++                      reservations.artifacts.count <= budget.maximumArtifacts else {
++                    throw HanlinScriptExtensionStoreError.preparedRequestBudgetExceeded
++                }
++            }
++
++            try Task.checkCancellation()
++            let artifact = try storeArtifact(data: data,
++                installedPackageID: identity.installedPackageID, generation: identity.generation,
++                maximumBytes: data.count)
++            guard artifact.ref.utf8.elementsEqual(ref.utf8), artifact.sha256 == hash else {
++                throw HanlinScriptExtensionStoreError.integrityMismatch
++            }
++            let stored = try loadVerifiedArtifact(ref: artifact.ref, sha256: artifact.sha256,
++                installedPackageID: identity.installedPackageID, generation: identity.generation,
++                maximumBytes: data.count)
++            guard stored == data else { throw HanlinScriptExtensionStoreError.integrityMismatch }
++            return url
++        }
++    }
++
++    private struct PreparedRequestReservations: Codable {
++        let schemaVersion: UInt32
++        var artifacts: [String: Int64]
++    }
++
++    private struct PreparedRequestAdmissionMarker: Codable {
++        let schemaVersion: UInt32
++    }
++
++    private func preparedRequestAdmissionMarkerReference(for installedPackageID: HanlinInstalledPackageID) -> String {
++        "Packages/\(installedPackageID.rawValue)/prepared-share-admission-v1.json"
++    }
++
++    private func preparedRequestAdmissionDirectory(for installedPackageID: HanlinInstalledPackageID) -> URL {
++        root.appending(path: "Packages/\(installedPackageID.rawValue)/PreparedShareAdmission",
++                       directoryHint: .isDirectory)
++    }
++
++    private func preparedRequestReservations(for installedPackageID: HanlinInstalledPackageID) throws -> PreparedRequestReservations {
++        let directory = preparedRequestAdmissionDirectory(for: installedPackageID)
++        try rejectSymlinks(to: directory, phase: .storeLoad)
++        let markerRef = preparedRequestAdmissionMarkerReference(for: installedPackageID)
++        let markerURL = root.appending(path: markerRef, directoryHint: .notDirectory)
++        try rejectSymlinks(to: markerURL, phase: .storeLoad)
++        var isDirectory: ObjCBool = false
++        let hasDirectory = FileManager.default.fileExists(
++            atPath: directory.path(percentEncoded: false), isDirectory: &isDirectory)
++        let hasMarker = FileManager.default.fileExists(atPath: markerURL.path(percentEncoded: false))
++        if !hasDirectory && !hasMarker {
++            // Requires preservation of the original package's accounting metadata.
++            // Deleting BOTH witnesses externally is indistinguishable from first use.
++            return .init(schemaVersion: 1, artifacts: [:])
++        }
++        guard hasDirectory, hasMarker, isDirectory.boolValue else {
++            throw HanlinScriptExtensionStoreError.invalidPreparedRequestAccounting
++        }
++        let expectedMarker = try Self.encoded(PreparedRequestAdmissionMarker(schemaVersion: 1))
++        do {
++            let actualMarker = try readArtifactWithoutSymlinks(ref: markerRef, maximumBytes: expectedMarker.count)
++            guard actualMarker == expectedMarker else {
++                throw HanlinScriptExtensionStoreError.invalidPreparedRequestAccounting
++            }
++        } catch HanlinScriptExtensionStoreError.artifactTooLarge {
++            throw HanlinScriptExtensionStoreError.invalidPreparedRequestAccounting
++        }
++        let relative = "Packages/\(installedPackageID.rawValue)/PreparedShareAdmission/reservations-v1.json"
++        let url = root.appending(path: relative, directoryHint: .notDirectory)
++        try rejectSymlinks(to: url, phase: .storeLoad)
++        guard FileManager.default.fileExists(atPath: url.path(percentEncoded: false)) else {
++            // A directory without its ledger may be an interrupted initialization
++            // or a removed ledger. Never silently reset previously reserved bytes.
++            throw HanlinScriptExtensionStoreError.invalidPreparedRequestAccounting
++        }
++
++        let data: Data
++        do {
++            data = try readArtifactWithoutSymlinks(
++                ref: relative, maximumBytes: HanlinValueLimits.canonical.maximumPayloadBytes)
++        } catch HanlinScriptExtensionStoreError.artifactTooLarge {
++            throw HanlinScriptExtensionStoreError.invalidPreparedRequestAccounting
++        }
++        do {
++            let value = try Self.decoded(PreparedRequestReservations.self, from: data)
++            // The original sorted-key encoder is the only ledger writer.
++            // Reject duplicate keys, unknown fields, or noncanonical rewrites.
++            guard try Self.encoded(value) == data else {
++                throw HanlinScriptExtensionStoreError.invalidPreparedRequestAccounting
++            }
++            _ = try checkedPreparedRequestBytes(value, installedPackageID: installedPackageID)
++            return value
++        } catch {
++            throw HanlinScriptExtensionStoreError.invalidPreparedRequestAccounting
++        }
++    }
++
++    private func checkedPreparedRequestBytes(
++        _ value: PreparedRequestReservations,
++        installedPackageID: HanlinInstalledPackageID
++    ) throws -> Int64 {
++        guard value.schemaVersion == 1,
++              value.artifacts.count <= HanlinValueLimits.canonical.maximumObjectMembers else {
++            throw HanlinScriptExtensionStoreError.invalidPreparedRequestAccounting
++        }
++        var total: Int64 = 0
++        for (ref, bytes) in value.artifacts {
++            let parts = ref.split(separator: "/", omittingEmptySubsequences: false)
++            guard parts.count == 6, let generation = UInt64(parts[3]), generation > 0,
++                  Self.isDigest(String(parts[5])), bytes > 0 else {
++                throw HanlinScriptExtensionStoreError.invalidPreparedRequestAccounting
++            }
++            let expected = "Packages/\(installedPackageID.rawValue)/generations/\(generation)/artifacts/\(parts[5])"
++            guard ref.utf8.elementsEqual(expected.utf8) else {
++                throw HanlinScriptExtensionStoreError.invalidPreparedRequestAccounting
++            }
++            let next = total.addingReportingOverflow(bytes)
++            guard !next.overflow else {
++                throw HanlinScriptExtensionStoreError.invalidPreparedRequestAccounting
++            }
++            total = next.partialValue
++        }
++        return total
++    }
++
++    private func writePreparedRequestReservations(
++        _ value: PreparedRequestReservations,
++        installedPackageID: HanlinInstalledPackageID
++    ) throws {
++        _ = try checkedPreparedRequestBytes(value, installedPackageID: installedPackageID)
++        let data = try Self.encoded(value)
++        guard data.count <= HanlinValueLimits.canonical.maximumPayloadBytes else {
++            throw HanlinScriptExtensionStoreError.preparedRequestBudgetExceeded
++        }
++        let directory = preparedRequestAdmissionDirectory(for: installedPackageID)
++        let url = directory.appending(path: "reservations-v1.json", directoryHint: .notDirectory)
++        let markerURL = root.appending(path: preparedRequestAdmissionMarkerReference(for: installedPackageID),
++                                       directoryHint: .notDirectory)
++        try rejectSymlinks(to: markerURL, phase: .storeSave)
++        try rejectSymlinks(to: url, phase: .storeSave)
++        if !FileManager.default.fileExists(atPath: markerURL.path(percentEncoded: false)) {
++            try FileManager.default.createDirectory(at: directory.deletingLastPathComponent(),
++                                                   withIntermediateDirectories: true)
++            try rejectSymlinks(to: markerURL, phase: .storeSave)
++            let marker = try Self.encoded(PreparedRequestAdmissionMarker(schemaVersion: 1))
++            try marker.write(to: markerURL, options: Self.writeOptions)
++        }
++        // A crash after the marker commits leaves a deliberate fail-closed state
++        // until a future explicit host reconciliation; no automatic reset or purge.
++        try FileManager.default.createDirectory(at: directory, withIntermediateDirectories: true)
++        try rejectSymlinks(to: url, phase: .storeSave)
++        try data.write(to: url, options: Self.writeOptions)
++    }
++
+     public func materializeResources(_ files: [String: Data], identity: HanlinScriptExtensionIdentity) throws -> [String: URL] {
+         var result: [String: URL] = [:]
+         for (name, data) in files {
+diff --git a/Packages/HanlinPlatform/Sources/HanlinScriptExtensions/HanlinInvocationExecutor.swift b/Packages/HanlinPlatform/Sources/HanlinScriptExtensions/HanlinInvocationExecutor.swift
+index 7d7c2c8c7d3a0f5d3d7f3d1a90f606b2c4a5d755..979bc9fde3703a9813044b83195caf1ddfc08496 100644
+--- a/Packages/HanlinPlatform/Sources/HanlinScriptExtensions/HanlinInvocationExecutor.swift
++++ b/Packages/HanlinPlatform/Sources/HanlinScriptExtensions/HanlinInvocationExecutor.swift
+@@ -25,6 +25,7 @@
+     public init(store: HanlinScriptExtensionStore) { self.store = store }
+ 
+     public func execute(_ invocationID: UUID, handler: @escaping Handler) async throws -> HanlinInvocationReceipt? {
++        try Task.checkCancellation()
+         if let task = active[invocationID] { return try await task.value }
+         // No automatic replay is enabled here. A future registered action may
+         // opt in only after its installed idempotency declaration is verified.
+@@ -36,6 +37,7 @@
+     /// fenced lease. Exact retries retain their original command and receipt.
+     public func execute(_ command: HanlinScriptResumeCommand,
+                         handler: @escaping Handler) async throws -> HanlinInvocationReceipt? {
++        try Task.checkCancellation()
+         guard let claim = try store.enqueueAndClaim(command) else {
+             if let task = active[command.id] { return try await task.value }
+             return try store.receipt(for: command.id)
+@@ -54,10 +56,15 @@
+                 do {
+                     value = try await withThrowingTaskGroup(of: HanlinValue.self) { group in
+                         group.addTask {
+-                            try Task.checkCancellation()
+-                            let result = try await handler(claim.command)
+-                            await handlerResult.record(result)
+-                            return result
++                            do {
++                                try Task.checkCancellation()
++                                let result = try await handler(claim.command)
++                                await handlerResult.record(.success(result))
++                                return result
++                            } catch {
++                                await handlerResult.record(.failure(error))
++                                throw error
++                            }
+                         }
+                         group.addTask {
+                             while true {
+@@ -78,9 +85,10 @@
+                     }
+                 } catch is CancellationError {
+                     // The group has drained the actual handler before this catch.
+-                    // A cancellation request must not erase its successful result.
+-                    guard let result = await handlerResult.value else { throw CancellationError() }
+-                    value = result
++                    // Preserve its actual outcome: cancellation must not erase
++                    // a committed success or hide a failed cancellation/cleanup.
++                    guard let result = await handlerResult.result else { throw CancellationError() }
++                    value = try result.get()
+                 }
+                 try store.complete(claim, status: .succeeded, value: value)
+             } catch is CancellationError {
+@@ -109,7 +117,7 @@
+ }
+ 
+ private actor HanlinInvocationHandlerResult {
+-    var value: HanlinValue?
++    var result: Result<HanlinValue, any Error>?
+ 
+-    func record(_ value: HanlinValue) { self.value = value }
++    func record(_ result: Result<HanlinValue, any Error>) { self.result = result }
+ }
+diff --git a/Packages/HanlinPlatform/Sources/HanlinScriptExtensions/HanlinWidgetHostAction.swift b/Packages/HanlinPlatform/Sources/HanlinScriptExtensions/HanlinWidgetHostAction.swift
+index 41a89b031766e6f24734a771a597db301b183d0e..19ee4c67491ff3be061f85b551306473b06a786f 100644
+--- a/Packages/HanlinPlatform/Sources/HanlinScriptExtensions/HanlinWidgetHostAction.swift
++++ b/Packages/HanlinPlatform/Sources/HanlinScriptExtensions/HanlinWidgetHostAction.swift
+@@ -85,7 +85,7 @@
+                     userGesturePresent: true, canPresentUI: true)
+             } else {
+                 // A presentation-only placeholder is not a registered handler.
+-                guard entity.nativePresentation == nil else { throw HanlinWidgetActionError.undeclaredAction }
++                guard entity.nativePresentation == nil, entity.richPresentation == nil else { throw HanlinWidgetActionError.undeclaredAction }
+                 // Known published legacy/compiled intents retain their original
+                 // envelope. This is compatibility, not a new native Host claim.
+                 delivery = nil
+diff --git a/Packages/HanlinPlatform/Sources/HanlinScriptExtensions/HanlinWidgetInstance.swift b/Packages/HanlinPlatform/Sources/HanlinScriptExtensions/HanlinWidgetInstance.swift
+index 61b29dd8b94edbb4377d1837b5ab212e2c56dbf8..45f40300d9094190b76943fd28ca763f8b5ff96e 100644
+--- a/Packages/HanlinPlatform/Sources/HanlinScriptExtensions/HanlinWidgetInstance.swift
++++ b/Packages/HanlinPlatform/Sources/HanlinScriptExtensions/HanlinWidgetInstance.swift
+@@ -230,7 +230,7 @@
+             var migrations = current.widgetEntityMigrations
+             var seen: Set<String> = []
+             let activeIDs = Set(templates.map { $0.identity.installedPackageID })
+-            let activePresentationIDs = Set(intentEntities.filter { $0.nativePresentation != nil }.map { $0.identity.installedPackageID })
++            let activePresentationIDs = Set(intentEntities.filter { $0.nativePresentation != nil || $0.richPresentation != nil }.map { $0.identity.installedPackageID })
+                 .union(translationApps.filter { $0.nativePresentation != nil }.map { $0.identity.installedPackageID })
+                 .union(nativePresentations.map { $0.identity.installedPackageID })
+             for template in templates {
+diff --git a/Packages/HanlinPlatform/Sources/HanlinScriptCompiler/HanlinScriptAnalyzer.swift b/Packages/HanlinPlatform/Sources/HanlinScriptCompiler/HanlinScriptAnalyzer.swift
+index eabb73fff70ad99f2b880e8145c5d67fc82a4d31..9b2eaae3b1379e8235f4d008f9574e544bbd6e46 100644
+--- a/Packages/HanlinPlatform/Sources/HanlinScriptCompiler/HanlinScriptAnalyzer.swift
++++ b/Packages/HanlinPlatform/Sources/HanlinScriptCompiler/HanlinScriptAnalyzer.swift
+@@ -201,12 +201,13 @@
+         }
+ 
+         do {
+-            for (entrypointID, declaration) in try HanlinNativePresentationMetadata.declarations(in: package.manifest) {
+-                guard entrypoints.contains(where: {
+-                    $0.id == entrypointID && [.appIntent, .translationUI, .keyboard, .notificationUI].contains($0.kind)
+-                }) else { throw HanlinWidgetProgramError.invalidProgram }
++            for (entrypointID, declaration) in try HanlinNativePresentationDeclaration.declarations(in: package.manifest) {
++                guard let entrypoint = entrypoints.first(where: { $0.id == entrypointID }) else {
++                    throw HanlinWidgetProgramError.invalidProgram
++                }
+                 do {
+-                    _ = try HanlinWidgetCompiler.preparePresentation(declaration, files: files)
++                    _ = try HanlinWidgetPackagePreparation.prepareNativePresentation(
++                        declaration, entrypoint: entrypoint, files: files)
+                 } catch {
+                     findings.append(.init(state: .unsupported, severity: .error,
+                         sourcePath: declaration.sourcePath, message: "Native presentation preparation failed: \(error)",
+@@ -219,7 +220,7 @@
+                 code: "MINIAPP_NATIVE_PRESENTATION_INVALID"))
+         }
+ 
+-        let presentations = try? HanlinNativePresentationMetadata.declarations(in: package.manifest)
++        let presentations = try? HanlinNativePresentationDeclaration.declarations(in: package.manifest)
+         for entrypoint in entrypoints where [.keyboard, .notificationUI].contains(entrypoint.kind) {
+             guard presentations?[entrypoint.id] != nil else {
+                 findings.append(.init(state: .unsupported, severity: .error, sourcePath: "script.json",
+diff --git a/Packages/HanlinPlatform/Sources/HanlinScriptCompiler/HanlinWidgetPackagePreparation.swift b/Packages/HanlinPlatform/Sources/HanlinScriptCompiler/HanlinWidgetPackagePreparation.swift
+index 028d4e39f12a3580de6457c968127a29ace11f41..21d376339d7b6ba6f142147a6804e5276b71ee08 100644
+--- a/Packages/HanlinPlatform/Sources/HanlinScriptCompiler/HanlinWidgetPackagePreparation.swift
++++ b/Packages/HanlinPlatform/Sources/HanlinScriptCompiler/HanlinWidgetPackagePreparation.swift
+@@ -43,15 +43,38 @@
+             encoder.outputFormatting = [.sortedKeys, .withoutEscapingSlashes]
+             programs["widgets/\(entrypoint.id).json"] = try encoder.encode(program)
+         }
+-        for (entrypointID, declaration) in try HanlinNativePresentationMetadata.declarations(in: manifest) {
+-            guard preview.entrypoints.contains(where: {
++        for (entrypointID, declaration) in try HanlinNativePresentationDeclaration.declarations(in: manifest) {
++            guard let entrypoint = preview.entrypoints.first(where: {
+                 $0.id == entrypointID && [.appIntent, .translationUI].contains($0.kind)
+             }) else { throw HanlinWidgetProgramError.invalidProgram }
+-            let program = try HanlinWidgetCompiler.preparePresentation(declaration, files: files)
++            programs[HanlinNativePresentationMetadata.artifactPath(for: entrypointID)] =
++                try prepareNativePresentation(declaration, entrypoint: entrypoint, files: files)
++        }
++        return programs
++    }
++
++    /// Validates the immutable presentation payload using its original engine.
++    /// OpenUI source is retained verbatim for the original profile-aware renderer.
++    public static func prepareNativePresentation(
++        _ declaration: HanlinNativePresentationDeclaration,
++        entrypoint: HanlinPackageEntrypointDescriptor, files: [String: Data]
++    ) throws -> Data {
++        switch declaration {
++        case .widget(let metadata):
++            guard [.appIntent, .translationUI, .keyboard, .notificationUI].contains(entrypoint.kind) else {
++                throw HanlinWidgetProgramError.invalidProgram
++            }
++            let program = try HanlinWidgetCompiler.preparePresentation(metadata, files: files)
+             let encoder = JSONEncoder()
+             encoder.outputFormatting = [.sortedKeys, .withoutEscapingSlashes]
+-            programs[HanlinNativePresentationMetadata.artifactPath(for: entrypointID)] = try encoder.encode(program)
++            return try encoder.encode(program)
++        case .openUI(let metadata):
++            try metadata.validate()
++            guard entrypoint.kind == .appIntent,
++                  HanlinArchivePolicy.normalizedRelativePath(metadata.sourcePath) == metadata.sourcePath,
++                  let data = files[metadata.sourcePath] else { throw HanlinWidgetProgramError.invalidSource }
++            _ = try HanlinOpenUIPresentationMetadata.validatedProgram(data)
++            return data
+         }
+-        return programs
+     }
+ }
+diff --git a/Packages/HanlinPlatform/Sources/HanlinScriptStore/HanlinStoredPackageSnapshot+MiniAppRegistration.swift b/Packages/HanlinPlatform/Sources/HanlinScriptStore/HanlinStoredPackageSnapshot+MiniAppRegistration.swift
+index c1f5f3d1769b83fa681713445143b94605aec961..e5a10f8ba31219c85ecc29bfda779e665cb86884 100644
+--- a/Packages/HanlinPlatform/Sources/HanlinScriptStore/HanlinStoredPackageSnapshot+MiniAppRegistration.swift
++++ b/Packages/HanlinPlatform/Sources/HanlinScriptStore/HanlinStoredPackageSnapshot+MiniAppRegistration.swift
+@@ -274,17 +274,21 @@
+                     }()
+                     let titleVal = (try? LocalizedValue(["en": titleStr]))
+                         ?? (try! LocalizedValue(["en": actionIDStr]))
+-                    if let schema = try? HanlinJSONSchemaDocument(dialect: .draft2020_12, root: .object([:])) {
+-                        packageActions.append(HanlinActionDescriptor(
+-                            id: actionID,
+-                            title: titleVal,
+-                            inputSchema: schema,
+-                            outputSchema: nil,
+-                            capabilities: [capID],
+-                            handler: handler,
+-                            risk: .read
+-                        ))
+-                    }
++                    // Preserve declared action contracts through the original canonical
++                    // codec. Missing schemas retain the legacy defaults; malformed
++                    // declared schemas must not silently become permissive contracts.
++                    let inputSchema = try Self.actionSchema(actionObj["inputSchema"])
++                        ?? HanlinJSONSchemaDocument(dialect: .draft2020_12, root: .object([:]))
++                    let outputSchema = try Self.actionSchema(actionObj["outputSchema"])
++                    packageActions.append(HanlinActionDescriptor(
++                        id: actionID,
++                        title: titleVal,
++                        inputSchema: inputSchema,
++                        outputSchema: outputSchema,
++                        capabilities: [capID],
++                        handler: handler,
++                        risk: .read
++                    ))
+                 }
+             }
+         }
+@@ -392,4 +396,10 @@
+         try descriptor.validate()
+         return descriptor
+     }
++
++    private static func actionSchema(_ value: HanlinJSONValue?) throws -> HanlinJSONSchemaDocument? {
++        guard let value else { return nil }
++        return try HanlinJSONSchemaDocument.decodeCanonicalJSON(
++            value.canonicalJSONData(), defaultDialect: .draft2020_12)
++    }
+ }
+diff --git a/Packages/HanlinPlatform/Sources/HanlinScriptStore/HanlinShareItemLoader.swift b/Packages/HanlinPlatform/Sources/HanlinScriptStore/HanlinShareItemLoader.swift
+index 12d96b13e0be2876e8175c588eb6523ac070df51..4e9bdea136254215526f9a95fa42cb370b259d53 100644
+--- a/Packages/HanlinPlatform/Sources/HanlinScriptStore/HanlinShareItemLoader.swift
++++ b/Packages/HanlinPlatform/Sources/HanlinScriptStore/HanlinShareItemLoader.swift
+@@ -94,12 +94,13 @@
+             }
+         }
+         if provider.hasItemConformingToTypeIdentifier(UTType.url.identifier) {
++            let name = provider.suggestedName
+             return provider.loadObject(ofClass: URL.self) { url, error in
+                 guard error == nil, let url else {
+                     completion(.rejected(ordinal: ordinal, typeIdentifier: UTType.url.identifier, failure: .providerFailed)); return
+                 }
+                 if url.isFileURL {
+-                    copy(url, store: store, batchID: batchID, ordinal: ordinal, type: UTType.fileURL.identifier, name: nil,
++                    copy(url, store: store, batchID: batchID, ordinal: ordinal, type: UTType.fileURL.identifier, name: name,
+                          checkingCancellation: checkingCancellation, completion: completion)
+                 } else {
+                     completion(.text(url.absoluteString, ordinal: ordinal, typeIdentifier: UTType.url.identifier, isURL: true))

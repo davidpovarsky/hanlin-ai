@@ -1,0 +1,449 @@
+{
+  "schema": "hanlin.share.original-graph-inputs.complete-inverse.v1",
+  "repository": "davidpovarsky/hanlin-ai",
+  "baseCommit": "e46f792c95dd76c03a966c54d1fa1b260ccc0b1f",
+  "baseTree": "7a2dffaefc515be1a75c62b66ddc1f271cdc754c",
+  "donorCommit": "48f747530cf03290b1a72fce9a4b0ecbbb940050",
+  "files": [
+    {
+      "path": "Packages/HanlinAppExtensionsSDK/Package.swift",
+      "mode": "100644",
+      "before": {
+        "bytes": 3395,
+        "sha256": "f4dab0e973b57ead0d7092aa392cbda81904ffd0eed4c3a3f847bb6e30ce83c9",
+        "gitBlob": "f21ec18f4d995dff7320395fadc3fa619d71c765"
+      },
+      "after": {
+        "bytes": 4990,
+        "sha256": "d2ce9ce9ca4c7c824d4e77fa5dc21a2ec78d691f25b0133a8561f15643f348bd",
+        "gitBlob": "5d6981e20ffb710ef2610d767dc599dd75552a07"
+      },
+      "donor": {
+        "bytes": 4990,
+        "sha256": "d2ce9ce9ca4c7c824d4e77fa5dc21a2ec78d691f25b0133a8561f15643f348bd",
+        "gitBlob": "5d6981e20ffb710ef2610d767dc599dd75552a07"
+      },
+      "donorExact": true,
+      "groups": [
+        {
+          "label": "original optional Share product",
+          "authority": "5d6981e20ffb710ef2610d767dc599dd75552a07",
+          "offsetUTF8": 175,
+          "oldText": "        .library(name: \"HanlinShareExtensionUI\", targets: [\"HanlinShareExtensionUI\"]),\n",
+          "newText": "        .library(name: \"HanlinShareExtensionUI\", targets: [\"HanlinShareExtensionUI\"]),\n        .library(name: \"HanlinMiniAppShareUI\", targets: [\"HanlinMiniAppShareUI\"]),\n",
+          "oldBytes": 87,
+          "newBytes": 170,
+          "before": {
+            "bytes": 3395,
+            "sha256": "f4dab0e973b57ead0d7092aa392cbda81904ffd0eed4c3a3f847bb6e30ce83c9",
+            "gitBlob": "f21ec18f4d995dff7320395fadc3fa619d71c765"
+          },
+          "after": {
+            "bytes": 3478,
+            "sha256": "8b9ed419295983dca1fd656499f6d87130b1d4f2276257ac8684eced888a5c51",
+            "gitBlob": "79c34de7307a969947d6298de78cbf3150065502"
+          }
+        },
+        {
+          "label": "original AgentSDK package dependency",
+          "authority": "5d6981e20ffb710ef2610d767dc599dd75552a07",
+          "offsetUTF8": 786,
+          "oldText": "    dependencies: [\n",
+          "newText": "    dependencies: [\n        .package(path: \"../HanlinAgentSDK\"),\n",
+          "oldBytes": 20,
+          "newBytes": 65,
+          "before": {
+            "bytes": 3478,
+            "sha256": "8b9ed419295983dca1fd656499f6d87130b1d4f2276257ac8684eced888a5c51",
+            "gitBlob": "79c34de7307a969947d6298de78cbf3150065502"
+          },
+          "after": {
+            "bytes": 3523,
+            "sha256": "1fe997c0c35e97749d636ec5aa14ad05d7b5872189e5ec5144e8213240c305dc",
+            "gitBlob": "631fc676ac0d0f298f85424ed45d2ba4c6084520"
+          }
+        },
+        {
+          "label": "original optional Share test target and SystemFixtures exclusion",
+          "authority": "5d6981e20ffb710ef2610d767dc599dd75552a07",
+          "offsetUTF8": 1017,
+          "oldText": "        .testTarget(name: \"HanlinNotificationExtensionTests\", dependencies: [\"HanlinNotificationExtension\"]),\n",
+          "newText": "        .testTarget(name: \"HanlinNotificationExtensionTests\", dependencies: [\"HanlinNotificationExtension\"]),\n        .testTarget(name: \"HanlinMiniAppShareUITests\", dependencies: [\n            \"HanlinMiniAppShareUI\",\n            \"HanlinShareExtensionUI\",\n            .product(name: \"HanlinScriptStore\", package: \"HanlinPlatform\"),\n            .product(name: \"HanlinScriptExtensions\", package: \"HanlinPlatform\"),\n            .product(name: \"HanlinScriptContracts\", package: \"HanlinPlatform\"),\n            .product(name: \"HanlinPlatformContracts\", package: \"HanlinPlatform\"),\n            .product(name: \"HanlinRichUI\", package: \"HanlinPresentationSDK\"),\n            .product(name: \"HanlinPresentationKit\", package: \"HanlinPresentationSDK\")\n        ], exclude: [\"SystemFixtures\"]),\n",
+          "oldBytes": 110,
+          "newBytes": 779,
+          "before": {
+            "bytes": 3523,
+            "sha256": "1fe997c0c35e97749d636ec5aa14ad05d7b5872189e5ec5144e8213240c305dc",
+            "gitBlob": "631fc676ac0d0f298f85424ed45d2ba4c6084520"
+          },
+          "after": {
+            "bytes": 4192,
+            "sha256": "080812b36c5e2bbe3e7305932fa12dbc42801f17d7265a871f9900c38c081d27",
+            "gitBlob": "3491255b4113666e5857b50c2b73c51e61d90395"
+          }
+        },
+        {
+          "label": "original optional Share target",
+          "authority": "5d6981e20ffb710ef2610d767dc599dd75552a07",
+          "offsetUTF8": 2162,
+          "oldText": "        .target(name: \"HanlinNotificationExtension\", dependencies: [\n",
+          "newText": "        .target(name: \"HanlinMiniAppShareUI\", dependencies: [\n            \"HanlinShareExtensionUI\",\n            \"HanlinTranslationUI\",\n            .product(name: \"HanlinExtensionContracts\", package: \"HanlinPlatform\"),\n            .product(name: \"HanlinScriptStore\", package: \"HanlinPlatform\"),\n            .product(name: \"HanlinScriptExtensions\", package: \"HanlinPlatform\"),\n            .product(name: \"HanlinPlatformContracts\", package: \"HanlinPlatform\"),\n            .product(name: \"HanlinLocalization\", package: \"HanlinPresentationSDK\"),\n            .product(name: \"HanlinRichUI\", package: \"HanlinPresentationSDK\"),\n            .product(name: \"HanlinPresentationKit\", package: \"HanlinPresentationSDK\")\n        ]),\n        .target(name: \"HanlinNotificationExtension\", dependencies: [\n",
+          "oldBytes": 69,
+          "newBytes": 786,
+          "before": {
+            "bytes": 4192,
+            "sha256": "080812b36c5e2bbe3e7305932fa12dbc42801f17d7265a871f9900c38c081d27",
+            "gitBlob": "3491255b4113666e5857b50c2b73c51e61d90395"
+          },
+          "after": {
+            "bytes": 4909,
+            "sha256": "5164d5b7cf67b5699a66483a0b24efb9538cfa14a6f9b91c97524b25a317bf90",
+            "gitBlob": "060bc5e6062ec118da05a8b6f5b3ad07001d9d13"
+          }
+        },
+        {
+          "label": "original Translation schema facade dependency",
+          "authority": "5d6981e20ffb710ef2610d767dc599dd75552a07",
+          "offsetUTF8": 3994,
+          "oldText": "        .target(name: \"HanlinTranslationUI\", dependencies: [\n",
+          "newText": "        .target(name: \"HanlinTranslationUI\", dependencies: [\n            .product(name: \"HanlinSchemaValidation\", package: \"HanlinAgentSDK\"),\n",
+          "oldBytes": 61,
+          "newBytes": 142,
+          "before": {
+            "bytes": 4909,
+            "sha256": "5164d5b7cf67b5699a66483a0b24efb9538cfa14a6f9b91c97524b25a317bf90",
+            "gitBlob": "060bc5e6062ec118da05a8b6f5b3ad07001d9d13"
+          },
+          "after": {
+            "bytes": 4990,
+            "sha256": "d2ce9ce9ca4c7c824d4e77fa5dc21a2ec78d691f25b0133a8561f15643f348bd",
+            "gitBlob": "5d6981e20ffb710ef2610d767dc599dd75552a07"
+          }
+        }
+      ],
+      "wholeForwardReverseExact": true
+    },
+    {
+      "path": "Packages/HanlinAgentSDK/Package.swift",
+      "mode": "100644",
+      "before": {
+        "bytes": 3581,
+        "sha256": "e3fd67bdf7296b35d72340557fb433aec5cb977c0f49c95048f8b2198f962b6c",
+        "gitBlob": "6d2262bd483772180516f033e8f461ab7ec690cc"
+      },
+      "after": {
+        "bytes": 3866,
+        "sha256": "cbe316fc6ebb5a8bbafdbc9933c75bf7edb30d86147214f9b72812b23dc29ca6",
+        "gitBlob": "c4d326dea298a087184c2c636ecbdc7312546171"
+      },
+      "donor": {
+        "bytes": 3867,
+        "sha256": "ac6f005d63b884d38699b1d24ad2fa3c9265e51b639aaacef2b5fcc2d547af71",
+        "gitBlob": "d3f37de44ec166d13d8cd687b92177c47f2a18d1"
+      },
+      "donorExact": false,
+      "groups": [
+        {
+          "label": "original schema facade product",
+          "authority": "d3f37de44ec166d13d8cd687b92177c47f2a18d1",
+          "offsetUTF8": 151,
+          "oldText": "    products: [\n",
+          "newText": "    products: [\n        .library(name: \"HanlinSchemaValidation\", targets: [\"HanlinSchemaValidation\"]),\n",
+          "oldBytes": 16,
+          "newBytes": 103,
+          "before": {
+            "bytes": 3581,
+            "sha256": "e3fd67bdf7296b35d72340557fb433aec5cb977c0f49c95048f8b2198f962b6c",
+            "gitBlob": "6d2262bd483772180516f033e8f461ab7ec690cc"
+          },
+          "after": {
+            "bytes": 3668,
+            "sha256": "32eed34fee61edaeffa287f2d947c37070398f45c9c46435882881e28f0cc711",
+            "gitBlob": "d71b68de5d34f5960010f010d221f8aaf98a5f75"
+          }
+        },
+        {
+          "label": "original facade target over existing vendor modules",
+          "authority": "d3f37de44ec166d13d8cd687b92177c47f2a18d1",
+          "offsetUTF8": 1496,
+          "oldText": "        .target(name: \"HanlinHostContracts\", dependencies: [.product(name: \"HanlinPlatformContracts\", package: \"HanlinPlatform\")]),\n",
+          "newText": "        .target(name: \"HanlinSchemaValidation\", dependencies: [\"JSON\", \"HanlinExactJSONSchema\"]),\n        .target(name: \"HanlinHostContracts\", dependencies: [.product(name: \"HanlinPlatformContracts\", package: \"HanlinPlatform\")]),\n",
+          "oldBytes": 132,
+          "newBytes": 230,
+          "before": {
+            "bytes": 3668,
+            "sha256": "32eed34fee61edaeffa287f2d947c37070398f45c9c46435882881e28f0cc711",
+            "gitBlob": "d71b68de5d34f5960010f010d221f8aaf98a5f75"
+          },
+          "after": {
+            "bytes": 3766,
+            "sha256": "5b77e530effd00d0c96f1b27d0c3d6abdfc63872cb197ca3561c43465fcd0f1d",
+            "gitBlob": "2999c3461e957747b73bd1b0eb97351faff1cfa9"
+          }
+        },
+        {
+          "label": "original schema facade test target",
+          "authority": "d3f37de44ec166d13d8cd687b92177c47f2a18d1",
+          "offsetUTF8": 2965,
+          "oldText": "        .testTarget(name: \"HanlinHostContractsTests\", dependencies: [\"HanlinHostContracts\"]),\n",
+          "newText": "        .testTarget(name: \"HanlinSchemaValidationTests\", dependencies: [\"HanlinSchemaValidation\"]),\n        .testTarget(name: \"HanlinHostContractsTests\", dependencies: [\"HanlinHostContracts\"]),\n",
+          "oldBytes": 94,
+          "newBytes": 194,
+          "before": {
+            "bytes": 3766,
+            "sha256": "5b77e530effd00d0c96f1b27d0c3d6abdfc63872cb197ca3561c43465fcd0f1d",
+            "gitBlob": "2999c3461e957747b73bd1b0eb97351faff1cfa9"
+          },
+          "after": {
+            "bytes": 3866,
+            "sha256": "cbe316fc6ebb5a8bbafdbc9933c75bf7edb30d86147214f9b72812b23dc29ca6",
+            "gitBlob": "c4d326dea298a087184c2c636ecbdc7312546171"
+          }
+        }
+      ],
+      "wholeForwardReverseExact": true
+    },
+    {
+      "path": "Scripts/ProductSplit/extension_inventory.py",
+      "mode": "100644",
+      "before": {
+        "bytes": 4263,
+        "sha256": "969011d17099fada7c7010528579ec8b3a256b8c7bb25fcfd609789e800068a8",
+        "gitBlob": "c9d999f03373778da87bf19f28df5ca5428f2426"
+      },
+      "after": {
+        "bytes": 4427,
+        "sha256": "020031dea84ec3e5b5f09e399807b9fc1ea594c5bc0b7053b1fcade17cf4e3b0",
+        "gitBlob": "f13116eae553fe5bca6ed98bd12dbf8b6c0588d0"
+      },
+      "donor": {
+        "bytes": 4427,
+        "sha256": "020031dea84ec3e5b5f09e399807b9fc1ea594c5bc0b7053b1fcade17cf4e3b0",
+        "gitBlob": "f13116eae553fe5bca6ed98bd12dbf8b6c0588d0"
+      },
+      "donorExact": true,
+      "groups": [
+        {
+          "label": "original optional MiniApps-only product field",
+          "authority": "f13116eae553fe5bca6ed98bd12dbf8b6c0588d0",
+          "offsetUTF8": 390,
+          "oldText": "    sdk_product: str\n",
+          "newText": "    sdk_product: str\n    mini_sdk_product: str | None = None\n",
+          "oldBytes": 21,
+          "newBytes": 61,
+          "before": {
+            "bytes": 4263,
+            "sha256": "969011d17099fada7c7010528579ec8b3a256b8c7bb25fcfd609789e800068a8",
+            "gitBlob": "c9d999f03373778da87bf19f28df5ca5428f2426"
+          },
+          "after": {
+            "bytes": 4303,
+            "sha256": "e2611fd81d80e73d6051b366cbee17be05d6c597b0dabf159b48916805d47d70",
+            "gitBlob": "b3585406162dedc126b4b51fdb2b430b25f46d2e"
+          }
+        },
+        {
+          "label": "original MiniApps product fallback",
+          "authority": "f13116eae553fe5bca6ed98bd12dbf8b6c0588d0",
+          "offsetUTF8": 452,
+          "oldText": "    @property\n    def template_target(self):\n",
+          "newText": "    @property\n    def mini_product(self):\n        return self.mini_sdk_product or self.sdk_product\n\n    @property\n    def template_target(self):\n",
+          "oldBytes": 45,
+          "newBytes": 145,
+          "before": {
+            "bytes": 4303,
+            "sha256": "e2611fd81d80e73d6051b366cbee17be05d6c597b0dabf159b48916805d47d70",
+            "gitBlob": "b3585406162dedc126b4b51fdb2b430b25f46d2e"
+          },
+          "after": {
+            "bytes": 4403,
+            "sha256": "47f98e49456db75099b17b9c492814543f7ba73f338586f2a598825437285a7e",
+            "gitBlob": "b4a0274a742928f2a19260ce488f26726cd136fa"
+          }
+        },
+        {
+          "label": "original Share-only MiniApps product override",
+          "authority": "f13116eae553fe5bca6ed98bd12dbf8b6c0588d0",
+          "offsetUTF8": 946,
+          "oldText": "    ExtensionSpec(\"share\", \"ChavrusaChatShare\", \"HanlinMiniAppsShare\", \"Share\", \"share\", \"HanlinShareExtensionUI\"),\n",
+          "newText": "    ExtensionSpec(\"share\", \"ChavrusaChatShare\", \"HanlinMiniAppsShare\", \"Share\", \"share\", \"HanlinShareExtensionUI\", \"HanlinMiniAppShareUI\"),\n",
+          "oldBytes": 116,
+          "newBytes": 140,
+          "before": {
+            "bytes": 4403,
+            "sha256": "47f98e49456db75099b17b9c492814543f7ba73f338586f2a598825437285a7e",
+            "gitBlob": "b4a0274a742928f2a19260ce488f26726cd136fa"
+          },
+          "after": {
+            "bytes": 4427,
+            "sha256": "020031dea84ec3e5b5f09e399807b9fc1ea594c5bc0b7053b1fcade17cf4e3b0",
+            "gitBlob": "f13116eae553fe5bca6ed98bd12dbf8b6c0588d0"
+          }
+        }
+      ],
+      "wholeForwardReverseExact": true
+    },
+    {
+      "path": "Scripts/ProductSplit/miniapps_extensions.py",
+      "mode": "100644",
+      "before": {
+        "bytes": 8789,
+        "sha256": "c1221938e89b5a4d3ae944c2678046dcf022d24c5693c11ab5d39f2660004a9b",
+        "gitBlob": "63c48092ca2792b7a68180466115c59c52e83371"
+      },
+      "after": {
+        "bytes": 9346,
+        "sha256": "f36059adddbfed78c83153a4aec9f87bc526995591ff65883e66d48e0b341ec3",
+        "gitBlob": "09e05621651e6d3fd74e8c3fa83fa0a80836f39f"
+      },
+      "donor": {
+        "bytes": 9346,
+        "sha256": "f36059adddbfed78c83153a4aec9f87bc526995591ff65883e66d48e0b341ec3",
+        "gitBlob": "09e05621651e6d3fd74e8c3fa83fa0a80836f39f"
+      },
+      "donorExact": true,
+      "groups": [
+        {
+          "label": "original MiniApps package-product remap",
+          "authority": "09e05621651e6d3fd74e8c3fa83fa0a80836f39f",
+          "offsetUTF8": 2163,
+          "oldText": "        products = list(original.get(\"packageProductDependencies\", []))\n",
+          "newText": "        products = list(original.get(\"packageProductDependencies\", []))\n        replacements = {}\n        if spec.mini_product != spec.sdk_product:\n            old = sdk_products[spec.sdk_product]\n            new = sdk_products[spec.mini_product]\n            assert old in products, \"Missing original SDK product for MiniApps adapter\"\n            replacements[old] = new\n            products = [replacements.get(key, key) for key in products]\n",
+          "oldBytes": 72,
+          "newBytes": 443,
+          "before": {
+            "bytes": 8789,
+            "sha256": "c1221938e89b5a4d3ae944c2678046dcf022d24c5693c11ab5d39f2660004a9b",
+            "gitBlob": "63c48092ca2792b7a68180466115c59c52e83371"
+          },
+          "after": {
+            "bytes": 9160,
+            "sha256": "86f453cf2af485071e08b4d91cb115cc258ea6a7c76282ea7128c8d3fcef2229",
+            "gitBlob": "01d6d102a99c3c7d9bf25438d9b52053d56ef146"
+          }
+        },
+        {
+          "label": "original optional-surface product fallback",
+          "authority": "09e05621651e6d3fd74e8c3fa83fa0a80836f39f",
+          "offsetUTF8": 2653,
+          "oldText": "            required = [spec.sdk_product] + ([] if spec.key == \"camera-capture\"\n",
+          "newText": "            required = [spec.mini_product] + ([] if spec.key == \"camera-capture\"\n",
+          "oldBytes": 80,
+          "newBytes": 81,
+          "before": {
+            "bytes": 9160,
+            "sha256": "86f453cf2af485071e08b4d91cb115cc258ea6a7c76282ea7128c8d3fcef2229",
+            "gitBlob": "01d6d102a99c3c7d9bf25438d9b52053d56ef146"
+          },
+          "after": {
+            "bytes": 9161,
+            "sha256": "349e226aa1adb8c736a9286c10ff3e83a189d7b2dadd20aa9d3091ee24fca467",
+            "gitBlob": "3c3949c518a55c3ed7d5ca18ca125d5822f33bef"
+          }
+        },
+        {
+          "label": "original cloned-framework productRef remap",
+          "authority": "09e05621651e6d3fd74e8c3fa83fa0a80836f39f",
+          "offsetUTF8": 4627,
+          "oldText": "                    upsert(file_id, copy.deepcopy(objects[source_file_id]))\n",
+          "newText": "                    build = copy.deepcopy(objects[source_file_id])\n                    if \"productRef\" in build:\n                        build[\"productRef\"] = replacements.get(build[\"productRef\"], build[\"productRef\"])\n                    upsert(file_id, build)\n",
+          "oldBytes": 76,
+          "newBytes": 261,
+          "before": {
+            "bytes": 9161,
+            "sha256": "349e226aa1adb8c736a9286c10ff3e83a189d7b2dadd20aa9d3091ee24fca467",
+            "gitBlob": "3c3949c518a55c3ed7d5ca18ca125d5822f33bef"
+          },
+          "after": {
+            "bytes": 9346,
+            "sha256": "f36059adddbfed78c83153a4aec9f87bc526995591ff65883e66d48e0b341ec3",
+            "gitBlob": "09e05621651e6d3fd74e8c3fa83fa0a80836f39f"
+          }
+        }
+      ],
+      "wholeForwardReverseExact": true
+    },
+    {
+      "path": "Scripts/SDK/update_project.py",
+      "mode": "100644",
+      "before": {
+        "bytes": 43551,
+        "sha256": "dbb4d931f3e9609e1c35e333efe7bc765316c6f5db4a5b7b075a62b48e964d10",
+        "gitBlob": "ec469e9526d34749a0e86fd57aca8288220099f2"
+      },
+      "after": {
+        "bytes": 43612,
+        "sha256": "c526b8a168a34d6ee0ee730ff64f373f97e0659f97952d3d9be0f5502dc2d56c",
+        "gitBlob": "47db0d76467d53c62b8ba96d6d4decc3f5aeaf03"
+      },
+      "donor": {
+        "bytes": 57398,
+        "sha256": "7bdf045f2f998d7e2b4912d777c3680a556fb9bf01ad84c491e9a0d05690236b",
+        "gitBlob": "0a920bd9d3a11027db7566a9d2456c450f970cc7"
+      },
+      "donorExact": false,
+      "groups": [
+        {
+          "label": "original sole PRODUCTS mapping AC1FFA1F42462B3BE19E1A6A",
+          "authority": "0a920bd9d3a11027db7566a9d2456c450f970cc7",
+          "offsetUTF8": 799,
+          "oldText": "          \"HanlinShareExtensionUI\":\"AC1900000000000000000041\",\n",
+          "newText": "          \"HanlinShareExtensionUI\":\"AC1900000000000000000041\",\n          \"HanlinMiniAppShareUI\":\"AC1FFA1F42462B3BE19E1A6A\",\n",
+          "oldBytes": 63,
+          "newBytes": 124,
+          "before": {
+            "bytes": 43551,
+            "sha256": "dbb4d931f3e9609e1c35e333efe7bc765316c6f5db4a5b7b075a62b48e964d10",
+            "gitBlob": "ec469e9526d34749a0e86fd57aca8288220099f2"
+          },
+          "after": {
+            "bytes": 43612,
+            "sha256": "c526b8a168a34d6ee0ee730ff64f373f97e0659f97952d3d9be0f5502dc2d56c",
+            "gitBlob": "47db0d76467d53c62b8ba96d6d4decc3f5aeaf03"
+          }
+        }
+      ],
+      "wholeForwardReverseExact": true
+    }
+  ],
+  "totalSequentialGroups": 15,
+  "strictPatch": {
+    "bytes": 11943,
+    "sha256": "c0121e4f1d6e020291bb9c6e313c89657bc2392a2ee7d1e0d93af101a1d03789",
+    "gitBlob": "3a86e8a28424a8b834bc9998ddbd04405a0c3610",
+    "checks": [
+      {
+        "path": "Packages/HanlinAppExtensionsSDK/Package.swift",
+        "hunks": 2,
+        "forwardExact": true,
+        "reverseExact": true
+      },
+      {
+        "path": "Packages/HanlinAgentSDK/Package.swift",
+        "hunks": 3,
+        "forwardExact": true,
+        "reverseExact": true
+      },
+      {
+        "path": "Scripts/ProductSplit/extension_inventory.py",
+        "hunks": 2,
+        "forwardExact": true,
+        "reverseExact": true
+      },
+      {
+        "path": "Scripts/ProductSplit/miniapps_extensions.py",
+        "hunks": 2,
+        "forwardExact": true,
+        "reverseExact": true
+      },
+      {
+        "path": "Scripts/SDK/update_project.py",
+        "hunks": 1,
+        "forwardExact": true,
+        "reverseExact": true
+      }
+    ]
+  },
+  "allWholeForwardReverseExact": true,
+  "treeOrProgramExecution": "NONE"
+}

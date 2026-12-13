@@ -1,0 +1,529 @@
+{
+  "schema": "hanlin.original-share-form-composition.v1",
+  "repository": "davidpovarsky/hanlin-ai",
+  "receiverCommit": "e46f792c95dd76c03a966c54d1fa1b260ccc0b1f",
+  "donorCommit": "48f747530cf03290b1a72fce9a4b0ecbbb940050",
+  "lifecycleCommit": "b41f183bd4661d24b9618bc5d18d6bc4fc229e83",
+  "files": [
+    {
+      "path": "Packages/HanlinAppExtensionsSDK/Sources/HanlinTranslationUI/HanlinNativePresentationView.swift",
+      "mode": "100644",
+      "before": {
+        "bytes": 14602,
+        "sha256": "2fc21502dad49b6eb888c9c53bec8b504e4990e51deea4515c5975153a276f4e",
+        "gitBlob": "f227999eebc3f0df3c407e9135e5c5bb0d412f86"
+      },
+      "after": {
+        "bytes": 17605,
+        "sha256": "6fbc8ed2ea5374efbaf4d79d3665ee9dba6fe6052dee70072f78a339d5fd8925",
+        "gitBlob": "5268b11aafe0a886cf05a8254dbe2d32505f8cac"
+      },
+      "groups": [
+        {
+          "label": "reuse reviewed lifecycle hunk 1",
+          "authority": "775da25789355d7b3c35a862180e928da534aa83",
+          "offsetUTF8": 2713,
+          "oldBytes": 411,
+          "newBytes": 506,
+          "oldText": "    @State private var prepared: HanlinPreparedWidget?\n    @State private var isLoading = false\n    @State private var executingRequest: HanlinNativePresentationRequest?\n    @State private var executionID: UUID?\n    @State private var error: String?\n\n    public init(request: HanlinNativePresentationRequest, store: HanlinScriptExtensionStore,\n                storage: HanlinNativePresentationStorage = .shared,",
+          "newText": "    @State private var prepared: HanlinPreparedWidget?\n    @State private var isLoading = false\n    @State private var executingRequest: HanlinNativePresentationRequest?\n    @State private var executionID: UUID?\n    @State private var lifetimeID: UUID?\n    @State private var actionTask: Task<Void, Never>?\n    @State private var error: String?\n\n    public init(request: HanlinNativePresentationRequest, store: HanlinScriptExtensionStore,\n                storage: HanlinNativePresentationStorage = .shared,",
+          "before": {
+            "bytes": 14602,
+            "sha256": "2fc21502dad49b6eb888c9c53bec8b504e4990e51deea4515c5975153a276f4e",
+            "gitBlob": "f227999eebc3f0df3c407e9135e5c5bb0d412f86"
+          },
+          "after": {
+            "bytes": 14697,
+            "sha256": "764d1af37d95405c3d515e37df4944bf1fa48e96966304272e084a9b89c79c5c",
+            "gitBlob": "9917d739f49a5b5e72bd5bf3b16bdaa871bb8803"
+          }
+        },
+        {
+          "label": "reuse reviewed lifecycle hunk 2",
+          "authority": "775da25789355d7b3c35a862180e928da534aa83",
+          "offsetUTF8": 3643,
+          "oldBytes": 1769,
+          "newBytes": 2933,
+          "oldText": "            }\n            if let error {\n                Text(error).foregroundStyle(.red)\n                    .accessibilityIdentifier(\"hanlin.nativePresentation.error\")\n                Button(\"Try again\") { Task { await execute() } }\n                    .disabled(isLoading)\n            }\n            if let prepared {\n                HanlinNativePresentationView(prepared: prepared) { command, role, label in\n                    if let desired = command.desiredValue {\n                        return AnyView(Toggle(isOn: Binding(get: { !desired }, set: { value in\n                            var update = command\n                            update.desiredValue = value\n                            Task { await execute(update) }\n                        })) { label }\n                        .disabled(isLoading)\n                        .accessibilityIdentifier(\"hanlin.nativePresentation.action.\" + command.actionID))\n                    }\n                    return AnyView(Button(role: role) {\n                        Task { await execute(command) }\n                    } label: { label }\n                    .disabled(isLoading)\n                    .accessibilityIdentifier(\"hanlin.nativePresentation.action.\" + command.actionID))\n                }\n                .accessibilityIdentifier(\"hanlin.nativePresentation.content\")\n            }\n        }\n        .task(id: request) { await execute() }\n    }\n\n    @MainActor private func execute(_ command: HanlinWidgetActionCommand? = nil) async {\n        let currentRequest = request\n        // A new .task(id:) must replace an in-flight older request. Blocking it\n        // on a shared loading flag otherwise drops the user's new input.\n        guard !isLoading || executingRequest != currentRequest else { return }",
+          "newText": "            }\n            if let error {\n                Text(error).foregroundStyle(.red)\n                    .accessibilityIdentifier(\"hanlin.nativePresentation.error\")\n                Button(\"Try again\") { startAction() }\n                    .disabled(isLoading)\n            }\n            if let prepared {\n                HanlinNativePresentationView(prepared: prepared) { command, role, label in\n                    if let desired = command.desiredValue {\n                        return AnyView(Toggle(isOn: Binding(get: { !desired }, set: { value in\n                            var update = command\n                            update.desiredValue = value\n                            startAction(update)\n                        })) { label }\n                        .disabled(isLoading)\n                        .accessibilityIdentifier(\"hanlin.nativePresentation.action.\" + command.actionID))\n                    }\n                    return AnyView(Button(role: role) {\n                        startAction(command)\n                    } label: { label }\n                    .disabled(isLoading)\n                    .accessibilityIdentifier(\"hanlin.nativePresentation.action.\" + command.actionID))\n                }\n                .accessibilityIdentifier(\"hanlin.nativePresentation.content\")\n            }\n        }\n        .task(id: request) {\n            guard !Task.isCancelled else { return }\n            retireExecution()\n            let currentLifetime = UUID()\n            lifetimeID = currentLifetime\n            defer {\n                if Task.isCancelled, lifetimeID == currentLifetime {\n                    retireExecution()\n                }\n            }\n            await execute(in: currentLifetime)\n        }\n        .onDisappear { retireExecution() }\n    }\n\n    @MainActor private func startAction(_ command: HanlinWidgetActionCommand? = nil) {\n        guard let currentLifetime = lifetimeID, !isLoading else { return }\n        actionTask?.cancel()\n        actionTask = Task { await execute(command, in: currentLifetime) }\n    }\n\n    @MainActor private func retireExecution() {\n        // Invalidate publication before requesting cancellation: original work\n        // may finish after the view has disappeared or its request was replaced.\n        lifetimeID = nil\n        executionID = nil\n        executingRequest = nil\n        isLoading = false\n        actionTask?.cancel()\n        actionTask = nil\n    }\n\n    @MainActor private func execute(_ command: HanlinWidgetActionCommand? = nil,\n                                    in currentLifetime: UUID) async {\n        guard !Task.isCancelled, lifetimeID == currentLifetime else { return }\n        let currentRequest = request\n        // A new .task(id:) must replace an in-flight older request. Blocking it\n        // on a shared loading flag otherwise drops the user's new input.\n        guard !isLoading || executingRequest != currentRequest else { return }",
+          "before": {
+            "bytes": 14697,
+            "sha256": "764d1af37d95405c3d515e37df4944bf1fa48e96966304272e084a9b89c79c5c",
+            "gitBlob": "9917d739f49a5b5e72bd5bf3b16bdaa871bb8803"
+          },
+          "after": {
+            "bytes": 15861,
+            "sha256": "ab1391a99667306d5ee1bc37b7075741073798639e7f32af5fba04d665cbd9c7",
+            "gitBlob": "e675358d7924291992b86e2190969bb2127a6416"
+          }
+        },
+        {
+          "label": "reuse reviewed lifecycle hunk 3",
+          "authority": "775da25789355d7b3c35a862180e928da534aa83",
+          "offsetUTF8": 6696,
+          "oldBytes": 355,
+          "newBytes": 419,
+          "oldText": "        isLoading = true\n        error = nil\n        if command == nil { prepared = nil }\n        defer {\n            if executionID == currentExecution {\n                executionID = nil\n                executingRequest = nil\n                isLoading = false\n            }\n        }\n        let currentStore = store\n        let currentStorage = storage",
+          "newText": "        isLoading = true\n        error = nil\n        if command == nil { prepared = nil }\n        defer {\n            if lifetimeID == currentLifetime, executionID == currentExecution {\n                executionID = nil\n                executingRequest = nil\n                isLoading = false\n                actionTask = nil\n            }\n        }\n        let currentStore = store\n        let currentStorage = storage",
+          "before": {
+            "bytes": 15861,
+            "sha256": "ab1391a99667306d5ee1bc37b7075741073798639e7f32af5fba04d665cbd9c7",
+            "gitBlob": "e675358d7924291992b86e2190969bb2127a6416"
+          },
+          "after": {
+            "bytes": 15925,
+            "sha256": "abef56ff5e5f4a02af2493ad5063d51d80c2eccaa22625bed509661c64a529b3",
+            "gitBlob": "cb01b72cfe879c88c308c91a462954bdcad77c8a"
+          }
+        },
+        {
+          "label": "reuse reviewed lifecycle hunk 4",
+          "authority": "775da25789355d7b3c35a862180e928da534aa83",
+          "offsetUTF8": 7490,
+          "oldBytes": 484,
+          "newBytes": 564,
+          "oldText": "            } onCancel: {\n                worker.cancel()\n            }\n            try Task.checkCancellation()\n            guard executionID == currentExecution else { return }\n            prepared = result.prepared\n            onEffect(result.effect)\n        } catch is CancellationError {\n            return\n        } catch {\n            guard !Task.isCancelled, executionID == currentExecution else { return }\n            self.error = error.localizedDescription\n        }\n    }\n}",
+          "newText": "            } onCancel: {\n                worker.cancel()\n            }\n            try Task.checkCancellation()\n            guard lifetimeID == currentLifetime, executionID == currentExecution else { return }\n            prepared = result.prepared\n            onEffect(result.effect)\n        } catch is CancellationError {\n            return\n        } catch {\n            guard !Task.isCancelled, lifetimeID == currentLifetime,\n                  executionID == currentExecution else { return }\n            self.error = error.localizedDescription\n        }\n    }\n}",
+          "before": {
+            "bytes": 15925,
+            "sha256": "abef56ff5e5f4a02af2493ad5063d51d80c2eccaa22625bed509661c64a529b3",
+            "gitBlob": "cb01b72cfe879c88c308c91a462954bdcad77c8a"
+          },
+          "after": {
+            "bytes": 16005,
+            "sha256": "1defbf5a5b87f5dc7709f187a7f687d9f0c3309d5afec837328f09fa69694a84",
+            "gitBlob": "775da25789355d7b3c35a862180e928da534aa83"
+          }
+        },
+        {
+          "label": "original acknowledgement/loading public callbacks",
+          "authority": "3406983a80355d60211b79cf6085ef3449e9e333",
+          "offsetUTF8": 2647,
+          "oldBytes": 66,
+          "newBytes": 417,
+          "oldText": "    public let onEffect: (HanlinNativePresentationEffect) -> Void\n",
+          "newText": "    public let onEffect: (HanlinNativePresentationEffect) -> Void\n    /// Called after the original executor acknowledges the persisted revision.\n    public let onExecution: (HanlinNativePresentationExecution) -> Void\n    /// Clear any prior confirmation candidate when true; only onExecution\n    /// supplies a new acknowledged candidate. Failures do not publish one.\n    public let onLoadingChanged: (Bool) -> Void\n",
+          "before": {
+            "bytes": 16005,
+            "sha256": "1defbf5a5b87f5dc7709f187a7f687d9f0c3309d5afec837328f09fa69694a84",
+            "gitBlob": "775da25789355d7b3c35a862180e928da534aa83"
+          },
+          "after": {
+            "bytes": 16356,
+            "sha256": "c642b53937a0cfb6c4449c65bfe1ec3ebb93b4b9c6890c3257b169eff1b6cb60",
+            "gitBlob": "2762fb5acc1a692796f1aa4a8a12a3a5db341bce"
+          }
+        },
+        {
+          "label": "original legacy-preserving explicit callback initializer",
+          "authority": "3406983a80355d60211b79cf6085ef3449e9e333",
+          "offsetUTF8": 3410,
+          "oldBytes": 381,
+          "newBytes": 1267,
+          "oldText": "    public init(request: HanlinNativePresentationRequest, store: HanlinScriptExtensionStore,\n                storage: HanlinNativePresentationStorage = .shared,\n                onEffect: @escaping (HanlinNativePresentationEffect) -> Void = { _ in }) {\n        self.request = request\n        self.store = store\n        self.storage = storage\n        self.onEffect = onEffect\n    }\n\n",
+          "newText": "    /// Preserves the original trailing-closure API for all existing surfaces.\n    public init(request: HanlinNativePresentationRequest, store: HanlinScriptExtensionStore,\n                storage: HanlinNativePresentationStorage = .shared,\n                onEffect: @escaping (HanlinNativePresentationEffect) -> Void = { _ in }) {\n        self.init(request: request, store: store, storage: storage,\n                  onExecution: { _ in }, onLoadingChanged: { _ in }, onEffect: onEffect)\n    }\n\n    /// Hosts that commit results must explicitly observe both acknowledgement\n    /// and loading transitions; optional closures would change legacy binding.\n    public init(request: HanlinNativePresentationRequest, store: HanlinScriptExtensionStore,\n                storage: HanlinNativePresentationStorage = .shared,\n                onExecution: @escaping (HanlinNativePresentationExecution) -> Void,\n                onLoadingChanged: @escaping (Bool) -> Void,\n                onEffect: @escaping (HanlinNativePresentationEffect) -> Void = { _ in }) {\n        self.request = request\n        self.store = store\n        self.storage = storage\n        self.onEffect = onEffect\n        self.onExecution = onExecution\n        self.onLoadingChanged = onLoadingChanged\n    }\n\n",
+          "before": {
+            "bytes": 16356,
+            "sha256": "c642b53937a0cfb6c4449c65bfe1ec3ebb93b4b9c6890c3257b169eff1b6cb60",
+            "gitBlob": "2762fb5acc1a692796f1aa4a8a12a3a5db341bce"
+          },
+          "after": {
+            "bytes": 17242,
+            "sha256": "cbdf51d8ca9659913c5f0c3434e9a883ac2417524be02a89b791c1dee2d1127e",
+            "gitBlob": "665a617389c15409d5e3cbcee784e9bcf9b74bcb"
+          }
+        },
+        {
+          "label": "loading completion after lifecycle cleanup",
+          "authority": "original callback placed last within unchanged b41 guard",
+          "offsetUTF8": 8226,
+          "oldBytes": 90,
+          "newBytes": 130,
+          "oldText": "                actionTask = nil\n            }\n        }\n        let currentStore = store\n",
+          "newText": "                actionTask = nil\n                onLoadingChanged(false)\n            }\n        }\n        let currentStore = store\n",
+          "before": {
+            "bytes": 17242,
+            "sha256": "cbdf51d8ca9659913c5f0c3434e9a883ac2417524be02a89b791c1dee2d1127e",
+            "gitBlob": "665a617389c15409d5e3cbcee784e9bcf9b74bcb"
+          },
+          "after": {
+            "bytes": 17282,
+            "sha256": "8d81cef907fd1cdc98a9bc1a5a3c8861a3f92eed86cad07e723c3abdf2361462",
+            "gitBlob": "c14bf53816a432bcdc3f1acc404bbc303ef60e98"
+          }
+        },
+        {
+          "label": "loading callback with lifetime/current-execution recheck",
+          "authority": "original callback plus necessary composition guard",
+          "offsetUTF8": 8323,
+          "oldBytes": 33,
+          "newBytes": 190,
+          "oldText": "        let currentStore = store\n",
+          "newText": "        onLoadingChanged(true)\n        guard !Task.isCancelled, lifetimeID == currentLifetime,\n              executionID == currentExecution else { return }\n        let currentStore = store\n",
+          "before": {
+            "bytes": 17282,
+            "sha256": "8d81cef907fd1cdc98a9bc1a5a3c8861a3f92eed86cad07e723c3abdf2361462",
+            "gitBlob": "c14bf53816a432bcdc3f1acc404bbc303ef60e98"
+          },
+          "after": {
+            "bytes": 17439,
+            "sha256": "84e518ddfd894439930b26c3530bbeef1ec418bedb7a02ebb7fc10da15b052a2",
+            "gitBlob": "843d9d74aa9bb0dcc6949c4e5f17e8e6b909da5e"
+          }
+        },
+        {
+          "label": "acknowledgement callback with lifetime/current-execution recheck",
+          "authority": "original callback plus necessary composition guard",
+          "offsetUTF8": 9134,
+          "oldBytes": 75,
+          "newBytes": 241,
+          "oldText": "            prepared = result.prepared\n            onEffect(result.effect)\n",
+          "newText": "            prepared = result.prepared\n            onExecution(result)\n            guard !Task.isCancelled, lifetimeID == currentLifetime,\n                  executionID == currentExecution else { return }\n            onEffect(result.effect)\n",
+          "before": {
+            "bytes": 17439,
+            "sha256": "84e518ddfd894439930b26c3530bbeef1ec418bedb7a02ebb7fc10da15b052a2",
+            "gitBlob": "843d9d74aa9bb0dcc6949c4e5f17e8e6b909da5e"
+          },
+          "after": {
+            "bytes": 17605,
+            "sha256": "6fbc8ed2ea5374efbaf4d79d3665ee9dba6fe6052dee70072f78a339d5fd8925",
+            "gitBlob": "5268b11aafe0a886cf05a8254dbe2d32505f8cac"
+          }
+        }
+      ],
+      "wholeForwardReverseExact": true
+    },
+    {
+      "path": "Packages/HanlinPresentationSDK/Sources/HanlinRichUI/OpenUICommitScope.swift",
+      "mode": "100644",
+      "before": {
+        "bytes": 12515,
+        "sha256": "5ad5a7427f5180efe646948733af8438350943d09f91b1775aeed2ea51ca3d8c",
+        "gitBlob": "ba19272562fb3dae04da22b1c27b40eabe28ce22"
+      },
+      "after": {
+        "bytes": 13824,
+        "sha256": "53c3be52f5de0e1d26fa37e720968a9347f348780fad02b4c52b4831543fc3a7",
+        "gitBlob": "17754de0fb00194f7a9bb0aa9c8f3d81184dc64c"
+      },
+      "groups": [
+        {
+          "label": "original form commit hunk 1",
+          "authority": "17754de0fb00194f7a9bb0aa9c8f3d81184dc64c",
+          "offsetUTF8": 179,
+          "oldBytes": 601,
+          "newBytes": 658,
+          "oldText": "\npackage enum OpenUICommitError: Error, LocalizedError {\n    case notReady, closed, replaced, changedDuringCommit, actionInProgress, alreadyCommitting, timedOut\n    case invalidState(String)\n    package var errorDescription: String? {\n        switch self {\n        case .notReady: String(localized: HanlinLocalization.resource(\"The content is still loading. Your edits have been kept. Try saving again.\", table: \"RichDocumentLocalizable\"))\n        case .closed: String(localized: HanlinLocalization.resource(\"The content was closed before its edits could be saved.\", table: \"RichDocumentLocalizable\"))",
+          "newText": "\npackage enum OpenUICommitError: Error, LocalizedError {\n    case notReady, closed, replaced, changedDuringCommit, actionInProgress, alreadyCommitting, timedOut\n    case invalidState(String)\n    case formValidationFailed, formValidationUnavailable\n    package var errorDescription: String? {\n        switch self {\n        case .notReady: String(localized: HanlinLocalization.resource(\"The content is still loading. Your edits have been kept. Try saving again.\", table: \"RichDocumentLocalizable\"))\n        case .closed: String(localized: HanlinLocalization.resource(\"The content was closed before its edits could be saved.\", table: \"RichDocumentLocalizable\"))",
+          "before": {
+            "bytes": 12515,
+            "sha256": "5ad5a7427f5180efe646948733af8438350943d09f91b1775aeed2ea51ca3d8c",
+            "gitBlob": "ba19272562fb3dae04da22b1c27b40eabe28ce22"
+          },
+          "after": {
+            "bytes": 12572,
+            "sha256": "79c2cf270ba9d1aae69c02260afeac4054e75e9150b8226c9fe31d8b23cc6144",
+            "gitBlob": "0b1ae245533dbf25925a78a7957bee68d6ff5de1"
+          }
+        },
+        {
+          "label": "original form commit hunk 2",
+          "authority": "17754de0fb00194f7a9bb0aa9c8f3d81184dc64c",
+          "offsetUTF8": 1214,
+          "oldBytes": 590,
+          "newBytes": 960,
+          "oldText": "        case .actionInProgress: String(localized: HanlinLocalization.resource(\"An action is still running. Wait for it to finish before saving.\", table: \"RichDocumentLocalizable\"))\n        case .alreadyCommitting: String(localized: HanlinLocalization.resource(\"The content is already being saved.\", table: \"RichDocumentLocalizable\"))\n        case .timedOut: String(localized: HanlinLocalization.resource(\"The content did not confirm its edits. Your draft is still open. Try saving again.\", table: \"RichDocumentLocalizable\"))\n        case .invalidState(let reason): reason\n        }\n    }\n}\n",
+          "newText": "        case .actionInProgress: String(localized: HanlinLocalization.resource(\"An action is still running. Wait for it to finish before saving.\", table: \"RichDocumentLocalizable\"))\n        case .alreadyCommitting: String(localized: HanlinLocalization.resource(\"The content is already being saved.\", table: \"RichDocumentLocalizable\"))\n        case .timedOut: String(localized: HanlinLocalization.resource(\"The content did not confirm its edits. Your draft is still open. Try saving again.\", table: \"RichDocumentLocalizable\"))\n        case .invalidState(let reason): reason\n        case .formValidationFailed: String(localized: HanlinLocalization.resource(\"Check the highlighted form fields and try again.\", table: \"RichDocumentLocalizable\"))\n        case .formValidationUnavailable: String(localized: HanlinLocalization.resource(\"Form validation is unavailable for this content. Your edits have been kept.\", table: \"RichDocumentLocalizable\"))\n        }\n    }\n}\n",
+          "before": {
+            "bytes": 12572,
+            "sha256": "79c2cf270ba9d1aae69c02260afeac4054e75e9150b8226c9fe31d8b23cc6144",
+            "gitBlob": "0b1ae245533dbf25925a78a7957bee68d6ff5de1"
+          },
+          "after": {
+            "bytes": 12942,
+            "sha256": "c8d3b05d43e07c5f1e06b32928357f0c131226450b56d6fac62aeb2637f5c3f7",
+            "gitBlob": "62f23c0ec99f706bc87aeca74a3550251cde2ff5"
+          }
+        },
+        {
+          "label": "original form commit hunk 3",
+          "authority": "17754de0fb00194f7a9bb0aa9c8f3d81184dc64c",
+          "offsetUTF8": 2622,
+          "oldBytes": 350,
+          "newBytes": 377,
+          "oldText": "    var hasPendingInput: Bool { get }\n    var hostActionCount: Int { get }\n    var isReadyForCommit: Bool { get }\n    var commitReadinessError: String? { get }\n    func commitPendingInput(until deadline: ContinuousClock.Instant) async throws\n    func discardPendingInput()\n}\n\n/// Transport coordination for the original mounted interpreters. It never",
+          "newText": "    var hasPendingInput: Bool { get }\n    var hostActionCount: Int { get }\n    var isReadyForCommit: Bool { get }\n    var commitReadinessError: String? { get }\n    func commitPendingInput(until deadline: ContinuousClock.Instant, validatingFormRules: Bool) async throws\n    func discardPendingInput()\n}\n\n/// Transport coordination for the original mounted interpreters. It never",
+          "before": {
+            "bytes": 12942,
+            "sha256": "c8d3b05d43e07c5f1e06b32928357f0c131226450b56d6fac62aeb2637f5c3f7",
+            "gitBlob": "62f23c0ec99f706bc87aeca74a3550251cde2ff5"
+          },
+          "after": {
+            "bytes": 12969,
+            "sha256": "0151f20fd045ea8b1940da73bff6b6a04df88476d0a4971bec494f59feaf21c5",
+            "gitBlob": "ce200e7603f2f2d49518ad00e264e34c0671ddae"
+          }
+        },
+        {
+          "label": "original form commit hunk 4",
+          "authority": "17754de0fb00194f7a9bb0aa9c8f3d81184dc64c",
+          "offsetUTF8": 5067,
+          "oldBytes": 751,
+          "newBytes": 1521,
+          "oldText": "    /// A failure leaves the original state and pending input available to the host;\n    /// it does not authorize persistence, discard, reload or action replay.\n    public func commitPendingChanges(for parts: [MessageRichPart],\n        validating validate: @escaping @MainActor () throws -> Void) async throws {\n        let expected = Set(parts.compactMap { part -> OpenUICommitPart? in\n            guard case .openUI = part.payload else { return nil }\n            return .init(identity: part.identity, partID: part.id)\n        })\n        try await commitPendingChanges(expectedParts: expected, validating: validate)\n    }\n\n    package var registeredParts: Set<OpenUICommitPart> {\n        Set(entries.values.compactMap { $0.participant?.commitPart })",
+          "newText": "    /// A failure leaves the original state and pending input available to the host;\n    /// it does not authorize persistence, discard, reload or action replay.\n    public func commitPendingChanges(for parts: [MessageRichPart],\n        validating validate: @escaping @MainActor () throws -> Void) async throws {\n        try await commitPendingChanges(for: parts, validatingFormRules: false, validating: validate)\n    }\n\n    /// Optionally validates every named Form in the original native interpreter\n    /// after its input ACK and before the host confirms a result. The ACK may\n    /// already have persisted the host's editable draft.\n    /// This does not submit a Form action. Invalid fields remain editable; an\n    /// unsupported renderer or missing validation reply cannot authorize Done.\n    /// Existing ACK-only callers keep using the overload above.\n    public func commitPendingChanges(for parts: [MessageRichPart], validatingFormRules: Bool,\n        validating validate: @escaping @MainActor () throws -> Void) async throws {\n        let expected = Set(parts.compactMap { part -> OpenUICommitPart? in\n            guard case .openUI = part.payload else { return nil }\n            return .init(identity: part.identity, partID: part.id)\n        })\n        try await commitPendingChanges(expectedParts: expected, validatingFormRules: validatingFormRules, validating: validate)\n    }\n\n    package var registeredParts: Set<OpenUICommitPart> {\n        Set(entries.values.compactMap { $0.participant?.commitPart })",
+          "before": {
+            "bytes": 12969,
+            "sha256": "0151f20fd045ea8b1940da73bff6b6a04df88476d0a4971bec494f59feaf21c5",
+            "gitBlob": "ce200e7603f2f2d49518ad00e264e34c0671ddae"
+          },
+          "after": {
+            "bytes": 13739,
+            "sha256": "282b9f6e66009fccb424d8855446c1e3e14b6d00beb0a31a5a940574bf2b73db",
+            "gitBlob": "d7e9d8e33aaee44dea9356f24cfb0907efb27ab3"
+          }
+        },
+        {
+          "label": "original form commit hunk 5",
+          "authority": "17754de0fb00194f7a9bb0aa9c8f3d81184dc64c",
+          "offsetUTF8": 8189,
+          "oldBytes": 697,
+          "newBytes": 740,
+          "oldText": "    /// for their readiness events, then freeze membership and generations. The\n    /// same deadline bounds registration, loading and every acknowledgement.\n    package func commitPendingChanges(expectedParts: Set<OpenUICommitPart> = [],\n        until deadline: ContinuousClock.Instant = ContinuousClock().now.advanced(by: .seconds(15)),\n        validating validate: @escaping @MainActor () throws -> Void = {}) async throws {\n        guard !isCommitting else { throw OpenUICommitError.alreadyCommitting }\n        guard detachedPendingParts.isEmpty, !hasUnscopedDetachedInput else { throw OpenUICommitError.closed }\n        // In particular, do not wait on the JS action whose perform callback is",
+          "newText": "    /// for their readiness events, then freeze membership and generations. The\n    /// same deadline bounds registration, loading and every acknowledgement.\n    package func commitPendingChanges(expectedParts: Set<OpenUICommitPart> = [],\n        until deadline: ContinuousClock.Instant = ContinuousClock().now.advanced(by: .seconds(15)),\n        validatingFormRules: Bool = false,\n        validating validate: @escaping @MainActor () throws -> Void = {}) async throws {\n        guard !isCommitting else { throw OpenUICommitError.alreadyCommitting }\n        guard detachedPendingParts.isEmpty, !hasUnscopedDetachedInput else { throw OpenUICommitError.closed }\n        // In particular, do not wait on the JS action whose perform callback is",
+          "before": {
+            "bytes": 13739,
+            "sha256": "282b9f6e66009fccb424d8855446c1e3e14b6d00beb0a31a5a940574bf2b73db",
+            "gitBlob": "d7e9d8e33aaee44dea9356f24cfb0907efb27ab3"
+          },
+          "after": {
+            "bytes": 13782,
+            "sha256": "9f4b4f5e0fc2a32cfc76397d8dad4274235612dfe0e722475574ccd14cad7085",
+            "gitBlob": "d5b148624c86b903159495c82c2929a79a699000"
+          }
+        },
+        {
+          "label": "original form commit hunk 6",
+          "authority": "17754de0fb00194f7a9bb0aa9c8f3d81184dc64c",
+          "offsetUTF8": 9435,
+          "oldBytes": 436,
+          "newBytes": 478,
+          "oldText": "            try Task.checkCancellation()\n            guard ContinuousClock().now < deadline else { throw OpenUICommitError.timedOut }\n            try validate()\n            try validateSnapshot(snapshot)\n            try await participant.commitPendingInput(until: deadline)\n            guard ContinuousClock().now < deadline else { throw OpenUICommitError.timedOut }\n        }\n        try Task.checkCancellation()\n        try validate()",
+          "newText": "            try Task.checkCancellation()\n            guard ContinuousClock().now < deadline else { throw OpenUICommitError.timedOut }\n            try validate()\n            try validateSnapshot(snapshot)\n            try await participant.commitPendingInput(until: deadline, validatingFormRules: validatingFormRules)\n            guard ContinuousClock().now < deadline else { throw OpenUICommitError.timedOut }\n        }\n        try Task.checkCancellation()\n        try validate()",
+          "before": {
+            "bytes": 13782,
+            "sha256": "9f4b4f5e0fc2a32cfc76397d8dad4274235612dfe0e722475574ccd14cad7085",
+            "gitBlob": "d5b148624c86b903159495c82c2929a79a699000"
+          },
+          "after": {
+            "bytes": 13824,
+            "sha256": "53c3be52f5de0e1d26fa37e720968a9347f348780fad02b4c52b4831543fc3a7",
+            "gitBlob": "17754de0fb00194f7a9bb0aa9c8f3d81184dc64c"
+          }
+        }
+      ],
+      "wholeForwardReverseExact": true
+    },
+    {
+      "path": "Packages/HanlinPresentationSDK/Sources/HanlinRichUI/OpenUIBlock.swift",
+      "mode": "100644",
+      "before": {
+        "bytes": 55068,
+        "sha256": "6be369a1d531189b9719c424ba9c3dfea5cae1d000ab708dd4dca29338bbf87f",
+        "gitBlob": "d4c551c964cb3b9e39148e8e7dcd8079eb3186c3"
+      },
+      "after": {
+        "bytes": 55680,
+        "sha256": "e58531f33949412f298197168516d5097e5ec31924c4e02fa8991cbc757d1430",
+        "gitBlob": "dd89a6cbcd13d39db949aafa7238ac68173ae1af"
+      },
+      "groups": [
+        {
+          "label": "original form bridge hunk 8",
+          "authority": "340037cbbcbacfa9ccde50a06ca07bfe95f9b9a0",
+          "offsetUTF8": 21053,
+          "oldBytes": 409,
+          "newBytes": 444,
+          "oldText": "            }\n        }\n    }\n\n    func commitPendingInput(until deadline: ContinuousClock.Instant) async throws {\n        guard isReadyForCommit else { throw OpenUICommitError.notReady }\n        guard ContinuousClock().now < deadline else { throw OpenUICommitError.timedOut }\n        guard hostActionCount == 0 else { throw OpenUICommitError.actionInProgress }\n        let generation = nativeInput.generation",
+          "newText": "            }\n        }\n    }\n\n    func commitPendingInput(until deadline: ContinuousClock.Instant, validatingFormRules: Bool = false) async throws {\n        guard isReadyForCommit else { throw OpenUICommitError.notReady }\n        guard ContinuousClock().now < deadline else { throw OpenUICommitError.timedOut }\n        guard hostActionCount == 0 else { throw OpenUICommitError.actionInProgress }\n        let generation = nativeInput.generation",
+          "before": {
+            "bytes": 55068,
+            "sha256": "6be369a1d531189b9719c424ba9c3dfea5cae1d000ab708dd4dca29338bbf87f",
+            "gitBlob": "d4c551c964cb3b9e39148e8e7dcd8079eb3186c3"
+          },
+          "after": {
+            "bytes": 55103,
+            "sha256": "a1857ad65b542e5672de364c2c521896a4b8aac61c1cb8b7dedebb04e59388a2",
+            "gitBlob": "f53d472325343304122767cf756a035de0096ab8"
+          }
+        },
+        {
+          "label": "original form bridge hunk 9",
+          "authority": "340037cbbcbacfa9ccde50a06ca07bfe95f9b9a0",
+          "offsetUTF8": 21918,
+          "oldBytes": 1225,
+          "newBytes": 1802,
+          "oldText": "                    catch { return }\n                    self?.finishCommit(id, .failure(OpenUICommitError.timedOut))\n                }\n                commits[id] = .init(continuation: continuation, timeout: timeout)\n                invoke(\"return await window.hanlinOpenUI.commit(generation, editSequence)\",\n                    arguments: [\"generation\": generation, \"editSequence\": sequence]) { [weak self] result in\n                        guard let self else { return }\n                        do {\n                            let value = try result.get() as? [String: Any]\n                            guard nativeInput.generation == generation,\n                                  value?[\"generation\"] as? Int == generation else { throw OpenUICommitError.replaced }\n                            guard value?[\"editSequence\"] as? Int == sequence,\n                                  nativeInput.latestEditSequence == sequence,\n                                  nativeInput.acknowledgedEditSequence >= sequence else { throw OpenUICommitError.changedDuringCommit }\n                            finishCommit(id, .success(()))\n                        } catch { finishCommit(id, .failure(error)) }\n                    }\n            }",
+          "newText": "                    catch { return }\n                    self?.finishCommit(id, .failure(OpenUICommitError.timedOut))\n                }\n                commits[id] = .init(continuation: continuation, timeout: timeout)\n                invoke(\"return await window.hanlinOpenUI.commit(generation, editSequence, validatingFormRules)\",\n                    arguments: [\"generation\": generation, \"editSequence\": sequence,\n                                \"validatingFormRules\": validatingFormRules]) { [weak self] result in\n                        guard let self else { return }\n                        do {\n                            let value = try result.get() as? [String: Any]\n                            guard nativeInput.generation == generation,\n                                  value?[\"generation\"] as? Int == generation else { throw OpenUICommitError.replaced }\n                            guard value?[\"editSequence\"] as? Int == sequence,\n                                  nativeInput.latestEditSequence == sequence,\n                                  nativeInput.acknowledgedEditSequence >= sequence else { throw OpenUICommitError.changedDuringCommit }\n                            if validatingFormRules {\n                                guard let valid = value?[\"formsValid\"] as? Bool else { throw OpenUICommitError.formValidationUnavailable }\n                                guard valid else { throw OpenUICommitError.formValidationFailed }\n                            }\n                            // A rule rejection belongs to this commit completion,\n                            // not invoke's transport error/readiness state.\n                            finishCommit(id, .success(()))\n                        } catch { finishCommit(id, .failure(error)) }\n                    }\n            }",
+          "before": {
+            "bytes": 55103,
+            "sha256": "a1857ad65b542e5672de364c2c521896a4b8aac61c1cb8b7dedebb04e59388a2",
+            "gitBlob": "f53d472325343304122767cf756a035de0096ab8"
+          },
+          "after": {
+            "bytes": 55680,
+            "sha256": "e58531f33949412f298197168516d5097e5ec31924c4e02fa8991cbc757d1430",
+            "gitBlob": "dd89a6cbcd13d39db949aafa7238ac68173ae1af"
+          }
+        }
+      ],
+      "wholeForwardReverseExact": true
+    },
+    {
+      "path": "Scripts/OpenUI/bridge.jsx",
+      "mode": "100644",
+      "before": {
+        "bytes": 11532,
+        "sha256": "dfac9636f8ea0044c5f8e769ca64dfa8ecdf7b7c356289a17664c482957a646f",
+        "gitBlob": "ec63e8bd231c29917d634bcea7e1bdab7dceedf8"
+      },
+      "after": {
+        "bytes": 12409,
+        "sha256": "9639d76222ab11a6b0884cc35ded39029cb9ff581b6f02cdb37e67792b04c1b8",
+        "gitBlob": "f490e691c3aaecb99766ef8957b1bb367206290f"
+      },
+      "groups": [
+        {
+          "label": "original commit method only",
+          "authority": "0f1ce351b3396e72175947fa140ea9f8ef822ed4",
+          "offsetUTF8": 9230,
+          "oldBytes": 1318,
+          "newBytes": 2195,
+          "oldText": "  async commit(generation, editSequence) {\n    if (!current || current.generation !== generation) throw new Error('Presentation replaced');\n    if (current.target === 'swiftui') {\n      const channel = nativeChannel;\n      if (!native || !channel || channel.generation !== generation) throw new Error('Presentation replaced');\n      if (channel.editSequence !== editSequence) throw new Error('Native input changed during commit');\n      // The reply resolves only after the native state store and the document's\n      // synchronous onChange have accepted the full original-interpreter value.\n      await channel.state(native.lastState, true);\n      if (nativeChannel !== channel) throw new Error('Presentation replaced');\n      if (channel.editSequence !== editSequence) throw new Error('Native input changed during commit');\n    } else {\n      // An explicit external save boundary is a supported React integration\n      // point. Blur uses the original component's editing behavior; no action\n      // button, canonical mutation or second table implementation is invoked.\n      flushSync(() => document.activeElement?.blur());\n      await reactStateAcknowledgement;\n    }\n    if (!current || current.generation !== generation) throw new Error('Presentation replaced');\n    return { generation, editSequence };\n  },\n",
+          "newText": "  async commit(generation, editSequence, validateForms = false) {\n    if (!current || current.generation !== generation) throw new Error('Presentation replaced');\n    // null explicitly means this renderer cannot validate native Form rules.\n    // Ordinary ACK-only callers retain their original reply and behavior.\n    let formsValid = null;\n    if (current.target === 'swiftui') {\n      const channel = nativeChannel;\n      if (!native || !channel || channel.generation !== generation) throw new Error('Presentation replaced');\n      if (channel.editSequence !== editSequence) throw new Error('Native input changed during commit');\n      // The reply resolves only after the native state store and the document's\n      // synchronous onChange have accepted the full original-interpreter value.\n      const acknowledgedState = validateForms ? JSON.stringify(encodeState(native.lastState)) : null;\n      await channel.state(native.lastState, true);\n      if (nativeChannel !== channel) throw new Error('Presentation replaced');\n      if (channel.editSequence !== editSequence) throw new Error('Native input changed during commit');\n      if (validateForms) {\n        // Local Set/Reset or host updates can change state without a native edit\n        // sequence. Rules must describe the same state that crossed this ACK.\n        if (JSON.stringify(encodeState(native.lastState)) !== acknowledgedState) throw new Error('Form state changed during commit');\n        formsValid = native.validateFormRules();\n        if (JSON.stringify(encodeState(native.lastState)) !== acknowledgedState) throw new Error('Form state changed during commit');\n      }\n    } else {\n      // An explicit external save boundary is a supported React integration\n      // point. Blur uses the original component's editing behavior; no action\n      // button, canonical mutation or second table implementation is invoked.\n      flushSync(() => document.activeElement?.blur());\n      await reactStateAcknowledgement;\n    }\n    if (!current || current.generation !== generation) throw new Error('Presentation replaced');\n    return validateForms ? { generation, editSequence, formsValid } : { generation, editSequence };\n  },\n",
+          "before": {
+            "bytes": 11532,
+            "sha256": "dfac9636f8ea0044c5f8e769ca64dfa8ecdf7b7c356289a17664c482957a646f",
+            "gitBlob": "ec63e8bd231c29917d634bcea7e1bdab7dceedf8"
+          },
+          "after": {
+            "bytes": 12409,
+            "sha256": "9639d76222ab11a6b0884cc35ded39029cb9ff581b6f02cdb37e67792b04c1b8",
+            "gitBlob": "f490e691c3aaecb99766ef8957b1bb367206290f"
+          }
+        }
+      ],
+      "wholeForwardReverseExact": true
+    },
+    {
+      "path": "Scripts/OpenUI/native-runtime.mjs",
+      "mode": "100644",
+      "before": {
+        "bytes": 15261,
+        "sha256": "fba2dbdbd073b034d82a0c8e6e70596b5c4b800e3616fbacf943bbfe1e78283a",
+        "gitBlob": "497ff42b64697df81dfe033f6e3aa5048963d39a"
+      },
+      "after": {
+        "bytes": 15796,
+        "sha256": "0115f9edb658067975630b5fa7b973807cbd395a1f0ad03a93b74f5983ee88d2",
+        "gitBlob": "66916518e37b95adb62c3cd920f42a2f8195eee8"
+      },
+      "groups": [
+        {
+          "label": "original form rules hunk 3",
+          "authority": "2175cb4d5162bcc3770e08d7e580fd24556173a2",
+          "offsetUTF8": 11034,
+          "oldBytes": 261,
+          "newBytes": 1152,
+          "oldText": "      this.schedule();\n    }\n  }\n\n  // Classify the complete plan produced by the original evaluator before its\n  // first step. A mixed Set/OpenUrl or Set/Run plan must not partly mutate state.\n  permitsAction(action) {\n    if (!this.localPreview) return true;",
+          "newText": "      this.schedule();\n    }\n  }\n\n  // The explicit host Done boundary and the original primary Form button use\n  // the same field frontier and lang-core validators. This only updates the\n  // existing field errors and schedules their normal projection. It does not\n  // render to refresh fields, change values or invoke actions.\n  // Without a form name, validate every named Form in this mounted part.\n  validateFormRules(formName) {\n    if (this.disposed || this.stream) return null;\n    let valid = true;\n    for (const [fieldID, field] of this.fields) {\n      if (!field.formName || (formName !== undefined && field.formName !== formName) || !field.rules?.length) continue;\n      const error = validate(validationValue(field, field.value, true), field.rules);\n      if (error) { this.errors.set(fieldID, error); valid = false; }\n      else this.errors.delete(fieldID);\n    }\n    this.schedule();\n    return valid;\n  }\n\n  // Classify the complete plan produced by the original evaluator before its\n  // first step. A mixed Set/OpenUrl or Set/Run plan must not partly mutate state.\n  permitsAction(action) {\n    if (!this.localPreview) return true;",
+          "before": {
+            "bytes": 15261,
+            "sha256": "fba2dbdbd073b034d82a0c8e6e70596b5c4b800e3616fbacf943bbfe1e78283a",
+            "gitBlob": "497ff42b64697df81dfe033f6e3aa5048963d39a"
+          },
+          "after": {
+            "bytes": 16152,
+            "sha256": "adb9ab9d55a117d24aeb2bea40d11c8ab9a6e0942f9fcf0293db1c35ff9066b6",
+            "gitBlob": "0cd54238d3d54c86cf528085b47c054ae17cd3cb"
+          }
+        },
+        {
+          "label": "original form rules hunk 4",
+          "authority": "2175cb4d5162bcc3770e08d7e580fd24556173a2",
+          "offsetUTF8": 13333,
+          "oldBytes": 859,
+          "newBytes": 503,
+          "oldText": "    const needsValidation = !action?.steps || action.steps.some(step =>\n      step.type === 'continue_conversation' || step.type === 'custom_action' ||\n      (step.type === 'run' && step.refType === 'mutation'));\n    if (formName && entry.primaryButton && needsValidation) {\n      let valid = true;\n      for (const [fieldID, field] of this.fields) {\n        if (field.formName !== formName || !field.rules?.length) continue;\n        const error = validate(validationValue(field, field.value, true), field.rules);\n        if (error) { this.errors.set(fieldID, error); valid = false; }\n        else this.errors.delete(fieldID);\n      }\n      this.schedule();\n      if (!valid) return;\n    }\n    const formPayload = () => {\n      const form = formName ? this.store.get(formName) : undefined;\n      return form && typeof form === 'object' && !Array.isArray(form)",
+          "newText": "    const needsValidation = !action?.steps || action.steps.some(step =>\n      step.type === 'continue_conversation' || step.type === 'custom_action' ||\n      (step.type === 'run' && step.refType === 'mutation'));\n    if (formName && entry.primaryButton && needsValidation) {\n      if (!this.validateFormRules(formName)) return;\n    }\n    const formPayload = () => {\n      const form = formName ? this.store.get(formName) : undefined;\n      return form && typeof form === 'object' && !Array.isArray(form)",
+          "before": {
+            "bytes": 16152,
+            "sha256": "adb9ab9d55a117d24aeb2bea40d11c8ab9a6e0942f9fcf0293db1c35ff9066b6",
+            "gitBlob": "0cd54238d3d54c86cf528085b47c054ae17cd3cb"
+          },
+          "after": {
+            "bytes": 15796,
+            "sha256": "0115f9edb658067975630b5fa7b973807cbd395a1f0ad03a93b74f5983ee88d2",
+            "gitBlob": "66916518e37b95adb62c3cd920f42a2f8195eee8"
+          }
+        }
+      ],
+      "wholeForwardReverseExact": true
+    }
+  ],
+  "limits": {
+    "sourceOnly": true,
+    "noSourceExecution": true,
+    "noTests": true,
+    "noHost": true,
+    "noTreeCommitRefMutation": true
+  },
+  "strictPatch": {
+    "bytes": 21857,
+    "sha256": "cd874cc4a6add5f0a8f9268070f86655d3b1ceaea14e031afcc74852732e59f2",
+    "gitBlob": "9e6f3575b728d975bc47633a3e31373f3dd39a8d",
+    "hunks": 15,
+    "wholeForwardReverse": [
+      {
+        "path": "Packages/HanlinAppExtensionsSDK/Sources/HanlinTranslationUI/HanlinNativePresentationView.swift",
+        "hunks": 4,
+        "forward": true,
+        "reverse": true,
+        "oldBytes": 14602,
+        "newBytes": 17605
+      },
+      {
+        "path": "Packages/HanlinPresentationSDK/Sources/HanlinRichUI/OpenUICommitScope.swift",
+        "hunks": 6,
+        "forward": true,
+        "reverse": true,
+        "oldBytes": 12515,
+        "newBytes": 13824
+      },
+      {
+        "path": "Packages/HanlinPresentationSDK/Sources/HanlinRichUI/OpenUIBlock.swift",
+        "hunks": 2,
+        "forward": true,
+        "reverse": true,
+        "oldBytes": 55068,
+        "newBytes": 55680
+      },
+      {
+        "path": "Scripts/OpenUI/bridge.jsx",
+        "hunks": 1,
+        "forward": true,
+        "reverse": true,
+        "oldBytes": 11532,
+        "newBytes": 12409
+      },
+      {
+        "path": "Scripts/OpenUI/native-runtime.mjs",
+        "hunks": 2,
+        "forward": true,
+        "reverse": true,
+        "oldBytes": 15261,
+        "newBytes": 15796
+      }
+    ]
+  }
+}

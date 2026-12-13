@@ -1,0 +1,851 @@
+{
+  "schema": "hanlin-native-presentation-lifetime-independent-source-peer-v1",
+  "repository": "davidpovarsky/hanlin-ai",
+  "reviewer": "/root/shortcuts_source",
+  "author": "/root/presentation_sdk",
+  "verdict": "CLEAR_SOURCE_ONLY_SWIFT_COMPILATION_BASELINE_AND_CANDIDATE_MOUNTED_EXECUTION_NOT_RUN",
+  "correctionsRequired": [],
+  "independence": {
+    "authoredOperativeSource": false,
+    "authoredMountedFixture": false,
+    "reviewScope": "Only the frozen two-path lifecycle proposal and source/test/dependency/mechanical joins. No current host-route acceptance or repository-wide review.",
+    "sourceOwnerAuthorization": "Root assigned this independent peer after the original Main owner's exact source grant; no extra ownership grant is inferred."
+  },
+  "base": {
+    "commit": "1b039c61c08ce315985d5d12a64dd9dc6aad13d9",
+    "tree": "bb8bbdda7e31aff2a0bc2e4c2e85b86d837f941b",
+    "actualCommitMetadataRead": true,
+    "parent": [
+      "0f2cd3984258b20abd5f9aa1861a47e3ad4c8f42"
+    ],
+    "completeScopedTreeHashes": [
+      {
+        "path": "",
+        "git": "bb8bbdda7e31aff2a0bc2e4c2e85b86d837f941b",
+        "entries": 55,
+        "completeTreeRehashed": true
+      },
+      {
+        "path": "Packages",
+        "git": "835590956b76629e4a07f44531c40a4239d053a0",
+        "entries": 25,
+        "completeTreeRehashed": true
+      },
+      {
+        "path": "AI_HLYTests",
+        "git": "5e1286300b116c1f08b570e6dad6627825a8c3ce",
+        "entries": 301,
+        "completeTreeRehashed": true
+      },
+      {
+        "path": "Packages/HanlinAppExtensionsSDK",
+        "git": "deb802818961970dc8cd72afadc0c0e163d6a58a",
+        "entries": 3,
+        "completeTreeRehashed": true
+      },
+      {
+        "path": "Packages/HanlinPlatform",
+        "git": "ca9a2acca13e6b4b52adb345e2c95a1b2f217eed",
+        "entries": 7,
+        "completeTreeRehashed": true
+      },
+      {
+        "path": "Packages/HanlinAppExtensionsSDK/Sources",
+        "git": "6d6bf4e6fa6c50efd248dbd36c0d460abaf4f3fb",
+        "entries": 6,
+        "completeTreeRehashed": true
+      },
+      {
+        "path": "Packages/HanlinPlatform/Sources",
+        "git": "414bb2f9df743ce19c42a4c95b4c8f698123bd92",
+        "entries": 17,
+        "completeTreeRehashed": true
+      },
+      {
+        "path": "Packages/HanlinAppExtensionsSDK/Sources/HanlinTranslationUI",
+        "git": "1c89c9e01b7e45ede70e6fd2b10db7ce711d25ad",
+        "entries": 12,
+        "completeTreeRehashed": true
+      },
+      {
+        "path": "Packages/HanlinPlatform/Sources/HanlinScriptExtensions",
+        "git": "01e900f3d804f46daf03ae82ce5aae62d48fb1b9",
+        "entries": 35,
+        "completeTreeRehashed": true
+      },
+      {
+        "path": "Packages/HanlinPlatform/Sources/HanlinScriptExtensions/ScriptWidget",
+        "git": "b32263a061360b492a6b2747e57a641d6d8a1dd6",
+        "entries": 6,
+        "completeTreeRehashed": true
+      },
+      {
+        "path": "Packages/HanlinPlatform/Sources/HanlinScriptExtensions/ScriptWidget/Original",
+        "git": "3f7df91b02e8532788d12853c477361ca4a30000",
+        "entries": 5,
+        "completeTreeRehashed": true
+      },
+      {
+        "path": "Packages/HanlinPlatform/Sources/HanlinScriptExtensions/ScriptWidget/Original/Component",
+        "git": "9409658a335c3cb475776806dad9fcfef225355d",
+        "entries": 4,
+        "completeTreeRehashed": true
+      },
+      {
+        "path": "Packages/HanlinPlatform/Sources/HanlinScriptExtensions/ScriptWidget/Original/Component/Elements",
+        "git": "74fdc8f8c244be1e755e8162d9958c57c3401861",
+        "entries": 15,
+        "completeTreeRehashed": true
+      }
+    ],
+    "pathModeAndBodyJoins": [
+      {
+        "path": "Packages/HanlinAppExtensionsSDK/Sources/HanlinTranslationUI/HanlinNativePresentationView.swift",
+        "tree": "1c89c9e01b7e45ede70e6fd2b10db7ce711d25ad",
+        "mode": "100644",
+        "type": "blob",
+        "git": "f227999eebc3f0df3c407e9135e5c5bb0d412f86",
+        "bytes": 14602,
+        "role": "preimage",
+        "exact": true
+      },
+      {
+        "path": "AI_HLYTests/HanlinNativePresentationTests.swift",
+        "tree": "5e1286300b116c1f08b570e6dad6627825a8c3ce",
+        "mode": "100644",
+        "type": "blob",
+        "git": "4e353a9b24fb442795aa8848b72b45cc8de45e76",
+        "bytes": 15032,
+        "role": "preimage",
+        "exact": true
+      },
+      {
+        "path": "Packages/HanlinAppExtensionsSDK/Sources/HanlinTranslationUI/TranslationProviderNativePresentationView.swift",
+        "tree": "1c89c9e01b7e45ede70e6fd2b10db7ce711d25ad",
+        "mode": "100644",
+        "type": "blob",
+        "git": "a6c3b826a70acb937b46fe11644a5d2e2b60ffd3",
+        "bytes": 3174,
+        "role": "current translation caller",
+        "exact": true
+      },
+      {
+        "path": "AI_HLYTests/HanlinAgentHomeLiveMountTests.swift",
+        "tree": "5e1286300b116c1f08b570e6dad6627825a8c3ce",
+        "mode": "100644",
+        "type": "blob",
+        "git": "d1a8ee7902d05844e7aac3f056a4c1e1c13a6706",
+        "bytes": 36610,
+        "role": "original UIKit mount/accessibility donor",
+        "exact": true
+      },
+      {
+        "path": "Packages/HanlinPlatform/Sources/HanlinScriptExtensions/HanlinNativePresentation.swift",
+        "tree": "01e900f3d804f46daf03ae82ce5aae62d48fb1b9",
+        "mode": "100644",
+        "type": "blob",
+        "git": "f1205b94b6d4fd4058ce5f5b56f11500bb32b002",
+        "bytes": 19185,
+        "role": "original executor and storage enum",
+        "exact": true
+      },
+      {
+        "path": "Packages/HanlinPlatform/Sources/HanlinScriptExtensions/HanlinScriptExtensionStore.swift",
+        "tree": "01e900f3d804f46daf03ae82ce5aae62d48fb1b9",
+        "mode": "100644",
+        "type": "blob",
+        "git": "476381c9157e83d704e9ec9410e3098542451905",
+        "bytes": 57913,
+        "role": "original private file-lock implementation",
+        "exact": true
+      },
+      {
+        "path": "Packages/HanlinPlatform/Sources/HanlinScriptExtensions/ScriptWidget/HanlinScriptWidgetRuntime.swift",
+        "tree": "b32263a061360b492a6b2747e57a641d6d8a1dd6",
+        "mode": "100644",
+        "type": "blob",
+        "git": "7154d6a462e3b5b12a0434355b169afaff5edb48",
+        "bytes": 28653,
+        "role": "original runtime cancellation/drain path",
+        "exact": true
+      },
+      {
+        "path": "Packages/HanlinPlatform/Sources/HanlinScriptExtensions/ScriptWidget/HanlinScriptWidgetElementView.swift",
+        "tree": "b32263a061360b492a6b2747e57a641d6d8a1dd6",
+        "mode": "100644",
+        "type": "blob",
+        "git": "c4d85040c8160179a36116bb474996bd486e2b63",
+        "bytes": 2635,
+        "role": "original prepared renderer",
+        "exact": true
+      },
+      {
+        "path": "Packages/HanlinPlatform/Sources/HanlinScriptExtensions/ScriptWidget/Original/Component/ScriptWidgetElementView.swift",
+        "tree": "9409658a335c3cb475776806dad9fcfef225355d",
+        "mode": "100644",
+        "type": "blob",
+        "git": "b8a7db9444e2ff3a05b229359e69b33699ed592e",
+        "bytes": 6916,
+        "role": "original action-ID and button dispatch",
+        "exact": true
+      },
+      {
+        "path": "Packages/HanlinAppExtensionsSDK/Package.swift",
+        "tree": "deb802818961970dc8cd72afadc0c0e163d6a58a",
+        "mode": "100644",
+        "type": "blob",
+        "git": "f21ec18f4d995dff7320395fadc3fa619d71c765",
+        "bytes": 3395,
+        "role": "original module dependency locator",
+        "exact": true
+      },
+      {
+        "path": "Packages/HanlinPlatform/Sources/HanlinScriptExtensions/ScriptWidget/Original/Component/Elements/ScriptWidgetElementTagButton.swift",
+        "tree": "74fdc8f8c244be1e755e8162d9958c57c3401861",
+        "mode": "100644",
+        "type": "blob",
+        "git": "030f8f198653e986a4dfb4ab5f913cea7cc8d0bf",
+        "bytes": 4099,
+        "role": "Additional original button dispatch chain",
+        "exact": true
+      }
+    ]
+  },
+  "packet": {
+    "sourceReceipt": {
+      "bytes": 15484,
+      "gitBlob": "e763ad5936338b93681aa8ce36505ae11a756e05",
+      "sha256": "3c3f84ba7c87980e878de2d404a485f988fcf3a6d2484f9f069ec9a291fc9fa6"
+    },
+    "authorReadback": {
+      "bytes": 2503,
+      "gitBlob": "4c6346b503f6a75cf83949edd5f0e1240e2f747c",
+      "sha256": "f397b2239dfb84b51b02c8a505ba229b4f2d282025b68e1f8f33b4d25afc6181"
+    },
+    "members": [
+      {
+        "name": "HanlinNativePresentationView.swift",
+        "bytes": 16005,
+        "sha256": "1defbf5a5b87f5dc7709f187a7f687d9f0c3309d5afec837328f09fa69694a84",
+        "gitBlob": "775da25789355d7b3c35a862180e928da534aa83",
+        "wholeFetchHashExact": true
+      },
+      {
+        "name": "HanlinNativePresentationTests.swift",
+        "bytes": 23869,
+        "sha256": "01f8f649b3785a25967d5a1779d07eaf44d1633190142a119477287b443e177e",
+        "gitBlob": "d50869a409c9c8d1ec7f40b4c9d404b84d4718ff",
+        "wholeFetchHashExact": true
+      },
+      {
+        "name": "source.patch",
+        "bytes": 14995,
+        "sha256": "b81e9c0ecebb46635a706f7c8a5f5817ca855218b0c453740ea4ffe7b7661d6c",
+        "gitBlob": "6d28034be144238bd0633d4f2313a82c9691d090",
+        "wholeFetchHashExact": true
+      },
+      {
+        "name": "complete-inverse.json",
+        "bytes": 20500,
+        "sha256": "61d4057662aa359593a71a52892425eded6d92b6744a9c08a87a7cbe451d7ae5",
+        "gitBlob": "4d6101114a90dbc556e55fc41f5a57db35848b23",
+        "wholeFetchHashExact": true
+      },
+      {
+        "name": "README.md",
+        "bytes": 3660,
+        "sha256": "04ace869c543660d22610f1bb9eb14ff1976dafdc1094e3295a8589be206db2c",
+        "gitBlob": "bf56c37e9fd063354496f47919f9adb6fc38258c",
+        "wholeFetchHashExact": true
+      },
+      {
+        "name": "SOURCE-RECEIPT.json",
+        "bytes": 15484,
+        "gitBlob": "e763ad5936338b93681aa8ce36505ae11a756e05",
+        "sha256": "3c3f84ba7c87980e878de2d404a485f988fcf3a6d2484f9f069ec9a291fc9fa6",
+        "wholeFetchHashExact": true
+      },
+      {
+        "name": "AUTHOR-READBACK.json",
+        "bytes": 2503,
+        "gitBlob": "4c6346b503f6a75cf83949edd5f0e1240e2f747c",
+        "sha256": "f397b2239dfb84b51b02c8a505ba229b4f2d282025b68e1f8f33b4d25afc6181",
+        "wholeFetchHashExact": true
+      }
+    ],
+    "objects": 7,
+    "bytes": 97016,
+    "allCompleteFetchedHashExact": true
+  },
+  "mechanical": {
+    "offsetUnit": "UTF-8 bytes; peer separately resolved UTF-16 string coordinates before replacing data. Mounted insertion13,091 UTF-8 bytes equals13,042 UTF-16 units after imports.",
+    "files": [
+      {
+        "path": "Packages/HanlinAppExtensionsSDK/Sources/HanlinTranslationUI/HanlinNativePresentationView.swift",
+        "before": {
+          "bytes": 14602,
+          "sha256": "2fc21502dad49b6eb888c9c53bec8b504e4990e51deea4515c5975153a276f4e",
+          "gitBlob": "f227999eebc3f0df3c407e9135e5c5bb0d412f86"
+        },
+        "after": {
+          "bytes": 16005,
+          "sha256": "1defbf5a5b87f5dc7709f187a7f687d9f0c3309d5afec837328f09fa69694a84",
+          "gitBlob": "775da25789355d7b3c35a862180e928da534aa83"
+        },
+        "groups": [
+          {
+            "label": "Retain action task and mount lifetime",
+            "offsetUTF16": 2883,
+            "offsetUTF8": 2883,
+            "oldBytes": 80,
+            "newBytes": 175,
+            "before": {
+              "bytes": 14602,
+              "sha256": "2fc21502dad49b6eb888c9c53bec8b504e4990e51deea4515c5975153a276f4e",
+              "gitBlob": "f227999eebc3f0df3c407e9135e5c5bb0d412f86"
+            },
+            "after": {
+              "bytes": 14697,
+              "sha256": "764d1af37d95405c3d515e37df4944bf1fa48e96966304272e084a9b89c79c5c",
+              "gitBlob": "9917d739f49a5b5e72bd5bf3b16bdaa871bb8803"
+            }
+          },
+          {
+            "label": "Retry uses owned action task",
+            "offsetUTF16": 3830,
+            "offsetUTF8": 3830,
+            "oldBytes": 48,
+            "newBytes": 37,
+            "before": {
+              "bytes": 14697,
+              "sha256": "764d1af37d95405c3d515e37df4944bf1fa48e96966304272e084a9b89c79c5c",
+              "gitBlob": "9917d739f49a5b5e72bd5bf3b16bdaa871bb8803"
+            },
+            "after": {
+              "bytes": 14686,
+              "sha256": "29d564f3d7b4f8b2b60f2afa2292f71b42f8cb9ef5f412ece8a17d1ba064057e",
+              "gitBlob": "221711c3d26d3c0e197b174008f5b7f79eca67a8"
+            }
+          },
+          {
+            "label": "Toggle uses owned action task",
+            "offsetUTF16": 4304,
+            "offsetUTF8": 4304,
+            "oldBytes": 58,
+            "newBytes": 47,
+            "before": {
+              "bytes": 14686,
+              "sha256": "29d564f3d7b4f8b2b60f2afa2292f71b42f8cb9ef5f412ece8a17d1ba064057e",
+              "gitBlob": "221711c3d26d3c0e197b174008f5b7f79eca67a8"
+            },
+            "after": {
+              "bytes": 14675,
+              "sha256": "f9b42ac26a327ed885c8f749d899eca29b56c759c4117cce42199c759fbdf9ea",
+              "gitBlob": "835cde64d7b17e6d079dcd0a3b0d51dc05352fb4"
+            }
+          },
+          {
+            "label": "Button uses owned action task",
+            "offsetUTF16": 4619,
+            "offsetUTF8": 4619,
+            "oldBytes": 55,
+            "newBytes": 44,
+            "before": {
+              "bytes": 14675,
+              "sha256": "f9b42ac26a327ed885c8f749d899eca29b56c759c4117cce42199c759fbdf9ea",
+              "gitBlob": "835cde64d7b17e6d079dcd0a3b0d51dc05352fb4"
+            },
+            "after": {
+              "bytes": 14664,
+              "sha256": "2642e954c3af0dd98904887610b0f80c2d5cff07436072f255a4b135c7c690ab",
+              "gitBlob": "631848390f7b05223cbf8e469f143c443ab070ab"
+            }
+          },
+          {
+            "label": "Managed task and disappearance retire the owned lifetime",
+            "offsetUTF16": 4966,
+            "offsetUTF8": 4966,
+            "oldBytes": 180,
+            "newBytes": 1377,
+            "before": {
+              "bytes": 14664,
+              "sha256": "2642e954c3af0dd98904887610b0f80c2d5cff07436072f255a4b135c7c690ab",
+              "gitBlob": "631848390f7b05223cbf8e469f143c443ab070ab"
+            },
+            "after": {
+              "bytes": 15861,
+              "sha256": "ab1391a99667306d5ee1bc37b7075741073798639e7f32af5fba04d665cbd9c7",
+              "gitBlob": "e675358d7924291992b86e2190969bb2127a6416"
+            }
+          },
+          {
+            "label": "Only the current lifetime may clear execution state",
+            "offsetUTF16": 6802,
+            "offsetUTF8": 6802,
+            "oldBytes": 156,
+            "newBytes": 220,
+            "before": {
+              "bytes": 15861,
+              "sha256": "ab1391a99667306d5ee1bc37b7075741073798639e7f32af5fba04d665cbd9c7",
+              "gitBlob": "e675358d7924291992b86e2190969bb2127a6416"
+            },
+            "after": {
+              "bytes": 15925,
+              "sha256": "abef56ff5e5f4a02af2493ad5063d51d80c2eccaa22625bed509661c64a529b3",
+              "gitBlob": "cb01b72cfe879c88c308c91a462954bdcad77c8a"
+            }
+          },
+          {
+            "label": "Only the current lifetime may publish a result",
+            "offsetUTF16": 7603,
+            "offsetUTF8": 7603,
+            "oldBytes": 104,
+            "newBytes": 135,
+            "before": {
+              "bytes": 15925,
+              "sha256": "abef56ff5e5f4a02af2493ad5063d51d80c2eccaa22625bed509661c64a529b3",
+              "gitBlob": "cb01b72cfe879c88c308c91a462954bdcad77c8a"
+            },
+            "after": {
+              "bytes": 15956,
+              "sha256": "5b87de970a92bc35f75ee9be3effea2a6500062db768c36de0179fc97f8c5a28",
+              "gitBlob": "4a8597afdea38c0f3717964271e2947e6c7c9784"
+            }
+          },
+          {
+            "label": "Only the current lifetime may publish an error",
+            "offsetUTF16": 7851,
+            "offsetUTF8": 7851,
+            "oldBytes": 136,
+            "newBytes": 185,
+            "before": {
+              "bytes": 15956,
+              "sha256": "5b87de970a92bc35f75ee9be3effea2a6500062db768c36de0179fc97f8c5a28",
+              "gitBlob": "4a8597afdea38c0f3717964271e2947e6c7c9784"
+            },
+            "after": {
+              "bytes": 16005,
+              "sha256": "1defbf5a5b87f5dc7709f187a7f687d9f0c3309d5afec837328f09fa69694a84",
+              "gitBlob": "775da25789355d7b3c35a862180e928da534aa83"
+            }
+          }
+        ],
+        "wholeForwardExact": true,
+        "wholeReverseExact": true
+      },
+      {
+        "path": "AI_HLYTests/HanlinNativePresentationTests.swift",
+        "before": {
+          "bytes": 15032,
+          "sha256": "9f6ed98b57d2f7a5f213354ac82f45301e22e7304bedbb206ad4325c1ebd7436",
+          "gitBlob": "4e353a9b24fb442795aa8848b72b45cc8de45e76"
+        },
+        "after": {
+          "bytes": 23869,
+          "sha256": "01f8f649b3785a25967d5a1779d07eaf44d1633190142a119477287b443e177e",
+          "gitBlob": "d50869a409c9c8d1ec7f40b4c9d404b84d4718ff"
+        },
+        "groups": [
+          {
+            "label": "UIKit-only original host imports",
+            "offsetUTF16": 219,
+            "offsetUTF8": 219,
+            "oldBytes": 14,
+            "newBytes": 84,
+            "before": {
+              "bytes": 15032,
+              "sha256": "9f6ed98b57d2f7a5f213354ac82f45301e22e7304bedbb206ad4325c1ebd7436",
+              "gitBlob": "4e353a9b24fb442795aa8848b72b45cc8de45e76"
+            },
+            "after": {
+              "bytes": 15102,
+              "sha256": "03c6202008a1e03848d465f97b8458afcc473253e24eced544faa3288945bbfc",
+              "gitBlob": "75fd0968081ec05a39eaca6f823fe442438b4509"
+            }
+          },
+          {
+            "label": "Mounted private-storage lifecycle regression and reused UIKit driver",
+            "offsetUTF16": 13042,
+            "offsetUTF8": 13091,
+            "oldBytes": 97,
+            "newBytes": 8864,
+            "before": {
+              "bytes": 15102,
+              "sha256": "03c6202008a1e03848d465f97b8458afcc473253e24eced544faa3288945bbfc",
+              "gitBlob": "75fd0968081ec05a39eaca6f823fe442438b4509"
+            },
+            "after": {
+              "bytes": 23869,
+              "sha256": "01f8f649b3785a25967d5a1779d07eaf44d1633190142a119477287b443e177e",
+              "gitBlob": "d50869a409c9c8d1ec7f40b4c9d404b84d4718ff"
+            }
+          }
+        ],
+        "wholeForwardExact": true,
+        "wholeReverseExact": true
+      }
+    ],
+    "strictPatch": [
+      {
+        "path": "Packages/HanlinAppExtensionsSDK/Sources/HanlinTranslationUI/HanlinNativePresentationView.swift",
+        "hunks": 6,
+        "fullForward": true,
+        "fullReverse": true
+      },
+      {
+        "path": "AI_HLYTests/HanlinNativePresentationTests.swift",
+        "hunks": 2,
+        "fullForward": true,
+        "fullReverse": true
+      }
+    ],
+    "groups": 10,
+    "hunks": 8,
+    "allIntermediateIdentitiesExact": true,
+    "allWholeForwardAndReverseExact": true,
+    "originalTestFileRecoveredBytes": 15032,
+    "originalTestMethodNames": [
+      "testNativeSnippetHasIndependentDurableSessionsWithoutWidgetInstances",
+      "testTranslationUsesOriginalAsyncAPIAndReturnsNativeFinishEffect",
+      "testOriginalDynamicIslandCapturesAllSevenNativeRegionsAndFunctionComponents",
+      "testNativePresentationRejectsRemovedGenerationAndDifferentProductStore",
+      "testExpoLayoutEntryUsesItsDeclaredFormatRegardlessOfFileExtension"
+    ],
+    "finalTestMethodNames": [
+      "testNativeSnippetHasIndependentDurableSessionsWithoutWidgetInstances",
+      "testTranslationUsesOriginalAsyncAPIAndReturnsNativeFinishEffect",
+      "testOriginalDynamicIslandCapturesAllSevenNativeRegionsAndFunctionComponents",
+      "testNativePresentationRejectsRemovedGenerationAndDifferentProductStore",
+      "testExpoLayoutEntryUsesItsDeclaredFormatRegardlessOfFileExtension",
+      "testMountedActionRetiresOnUnmountAndFreshMountRemainsUsable"
+    ],
+    "originalFiveMethodsAndExistingHelpersPreservedByTwoInsertionInverse": true
+  },
+  "sourcePreservation": {
+    "protectedSpans": [
+      {
+        "name": "unrelatedPrefix",
+        "bytes": 2428,
+        "gitBlob": "01fb49212ec9f83a2a96f1ad510636b1b7583d47",
+        "sha256": "2e42aefbdcb09b8c4ea2e6f47166781417b07e3a08821215402bcea97f2f1c7b",
+        "expected": {
+          "bytes": 2428,
+          "sha256": "2e42aefbdcb09b8c4ea2e6f47166781417b07e3a08821215402bcea97f2f1c7b",
+          "gitBlob": "01fb49212ec9f83a2a96f1ad510636b1b7583d47"
+        },
+        "wholePresentExactlyInCandidate": true,
+        "exactAuthorHash": true
+      },
+      {
+        "name": "unrelatedSuffix",
+        "bytes": 7950,
+        "gitBlob": "26c9e72f909ae141cf74c9638bccc8297b141794",
+        "sha256": "55cd7bd68253684c5e0d9942c921cd4cc5ec9576c456b91dc2fcc6e2d15e5d67",
+        "expected": {
+          "bytes": 7950,
+          "sha256": "55cd7bd68253684c5e0d9942c921cd4cc5ec9576c456b91dc2fcc6e2d15e5d67",
+          "gitBlob": "26c9e72f909ae141cf74c9638bccc8297b141794"
+        },
+        "wholePresentExactlyInCandidate": true,
+        "exactAuthorHash": true
+      },
+      {
+        "name": "publicInit",
+        "bytes": 380,
+        "gitBlob": "1af61b55a5a24ea6f96c8d79b725a6c7cbbfe4af",
+        "sha256": "110d476c1669f3b4368e0ed2c900e9018be2f193c2aed72699ca2ac1cc57c87f",
+        "expected": {
+          "bytes": 380,
+          "sha256": "110d476c1669f3b4368e0ed2c900e9018be2f193c2aed72699ca2ac1cc57c87f",
+          "gitBlob": "1af61b55a5a24ea6f96c8d79b725a6c7cbbfe4af"
+        },
+        "wholePresentExactlyInCandidate": true,
+        "exactAuthorHash": true
+      },
+      {
+        "name": "originalDetachedWorkerAndCancellationHandler",
+        "bytes": 516,
+        "gitBlob": "b0cb8d6172903a7af0415c0c08dca7f66c4dbb28",
+        "sha256": "e3794bf6536dd32c545d32d4956c36c1e5b88a996f265e9234e38394c5061015",
+        "expected": {
+          "bytes": 516,
+          "sha256": "e3794bf6536dd32c545d32d4956c36c1e5b88a996f265e9234e38394c5061015",
+          "gitBlob": "b0cb8d6172903a7af0415c0c08dca7f66c4dbb28"
+        },
+        "wholePresentExactlyInCandidate": true,
+        "exactAuthorHash": true
+      },
+      {
+        "name": "originalRequestReplacementGuard",
+        "bytes": 271,
+        "gitBlob": "29f864213a7401f6bc5de00507a5a1438e797cf0",
+        "sha256": "beeed06de74a007bf2aca7977d656473a00fd13d479a3c8457bb52802f83b884",
+        "expected": {
+          "bytes": 271,
+          "sha256": "beeed06de74a007bf2aca7977d656473a00fd13d479a3c8457bb52802f83b884",
+          "gitBlob": "29f864213a7401f6bc5de00507a5a1438e797cf0"
+        },
+        "wholePresentExactlyInCandidate": true,
+        "exactAuthorHash": true
+      }
+    ],
+    "oldContentView": {
+      "bytes": 4224,
+      "gitBlob": "56b8000700b961e0de6c80665b7719b5f842f53e",
+      "sha256": "34bebd6e36dc2442b323e2f3029b5d41dab4644fd2a65b2c8d99af79cdbb9c1d"
+    },
+    "newContentView": {
+      "bytes": 5627,
+      "gitBlob": "6672afe755488799c50f1da1766790e302410ee6",
+      "sha256": "0206827e4046d53ec37596c0d3031ea69d860e4bb8d588c6388aa4c8290cdcde"
+    },
+    "allUnrelatedPrefixAndSuffixExact": true,
+    "publicInitializerAndTypesExact": true,
+    "callerExecutorStoreAndRuntimeUnchanged": true
+  },
+  "findings": [
+    {
+      "subject": "Owned action entry",
+      "finding": "Retry, the desired-value toggle setter, and the action button all use startAction. It accepts only an active lifetime while not loading, cancels the prior retained task and stores the new task. A queued task cancelled before entry cannot start execute because execute checks both cancellation and its captured lifetime before changing state."
+    },
+    {
+      "subject": "Managed request lifetime",
+      "finding": "The managed task rejects already-cancelled entry, retires prior state, installs a fresh UUID lifetime and runs the original initial execution. Its defer retires only if that task was cancelled and still owns the lifetime. Successful normal completion retains the lifetime so mounted action controls remain usable. An old cancelled task cannot retire a newer lifetime."
+    },
+    {
+      "subject": "Disappearance and publication",
+      "finding": "onDisappear retires lifetime and execution IDs before cancelling/releasing the retained action task. Success, error and state-clearing defer require matching lifetime and execution IDs. The original post-await Task.checkCancellation remains. These are callback/state-currentness fences, not rollback or a promise that synchronous original work has already stopped."
+    },
+    {
+      "subject": "Existing runtime boundaries",
+      "finding": "The original detached worker, withTaskCancellationHandler and worker.cancel body are byte-exact. Original request replacement guard and public initializer are byte-exact. The executor's catalog validation, original storage transaction, render/action engine and translation effect forwarding are not modified."
+    },
+    {
+      "subject": "Real public path in the new fixture",
+      "finding": "The fixture compiles and publishes a real ScriptWidget function in a UUID-private catalog, explicitly uses sibling Session extensionLocal storage, mounts HanlinNativePresentationContentView, and activates the genuine native action by accessibility. The prepared renderer/context/button chain selects nativeActionBuilder for the declared non-hostAction choose function."
+    },
+    {
+      "subject": "Real private lock barrier",
+      "finding": "The original executor selects HanlinScriptExtensionStore(root:Session).withLock and original withLock opens Session/.transaction.lock. The fixture opens that already-created path O_RDWR|O_NOFOLLOW and obtains LOCK_EX|LOCK_NB without a new internal/public test seam. It observes the real loading element and initial callback count before replacing the mounted view with EmptyView, waits for actual onDisappear observation, then releases the lock."
+    },
+    {
+      "subject": "Positive and retired-result oracles",
+      "finding": "A fresh request in the same original UIKit host must prepare and complete its real button action, reaching two callbacks. The old request must still have exactly one initial callback after that control and a two-second settling observation. The same final test is intended for old source f227 and candidate775da; baseline failure and candidate success remain predictions until admitted compilation and execution."
+    },
+    {
+      "subject": "Fixture host and isolation",
+      "finding": "Existing connected UIWindowScene/UIHostingController and accessibility traversal are adapted from the pinned original donor. Missing scene, unavailable action, failed lock or missing state fail rather than skip. No ModelContainer/application Context, shared App Group test write, mock executor/clock or replacement runtime is added. The old five test methods and helper bodies remain exact."
+    },
+    {
+      "subject": "Bounds and limits",
+      "finding": "The unchanged store lock is a ten-second ContinuousClock polling wait; three in-lock UI waits request two seconds each. Fixture polling uses real ContinuousClock and Task.sleep, with ten-second defaults after release. Scheduling and the original engine remain outside a new hard total-wall bound. Deferred unlock/close/window cleanup and best-effort temporary removal exist, but the fixture does not prove worker/process quiescence or durable rollback."
+    }
+  ],
+  "dependencies": [
+    {
+      "role": "current translation caller",
+      "path": "Packages/HanlinAppExtensionsSDK/Sources/HanlinTranslationUI/TranslationProviderNativePresentationView.swift",
+      "bytes": 3174,
+      "sha256": "14896029d136da1deaae9a959a2163cc372a5d0b5ef52b2efcae91c54fbdf6e5",
+      "gitBlob": "a6c3b826a70acb937b46fe11644a5d2e2b60ffd3",
+      "scope": "current Main path, read-only",
+      "changed": false,
+      "fullBodyFetchedAndHashExact": true,
+      "pathAtFixedBaseExact": true
+    },
+    {
+      "role": "original UIKit mount/accessibility donor",
+      "path": "AI_HLYTests/HanlinAgentHomeLiveMountTests.swift",
+      "bytes": 36610,
+      "sha256": "5c267a021ddc28d7cc405cccb6995bbd99b2aa17ce260675e9eb887ef10b8287",
+      "gitBlob": "d1a8ee7902d05844e7aac3f056a4c1e1c13a6706",
+      "scope": "Root-supplied retained donor; source route only, no current execution receipt",
+      "changed": false,
+      "fullBodyFetchedAndHashExact": true,
+      "pathAtFixedBaseExact": true
+    },
+    {
+      "role": "original executor and storage enum",
+      "path": "Packages/HanlinPlatform/Sources/HanlinScriptExtensions/HanlinNativePresentation.swift",
+      "bytes": 19185,
+      "sha256": "c11e45a4bdf42679f1ed3608bcf11752752ee0d591f2eca2699e12c00ec89f60",
+      "gitBlob": "f1205b94b6d4fd4058ce5f5b56f11500bb32b002",
+      "scope": "current Main directory/blob joined",
+      "changed": false,
+      "fullBodyFetchedAndHashExact": true,
+      "pathAtFixedBaseExact": true
+    },
+    {
+      "role": "original private file-lock implementation",
+      "path": "Packages/HanlinPlatform/Sources/HanlinScriptExtensions/HanlinScriptExtensionStore.swift",
+      "bytes": 57913,
+      "sha256": "0085600e6e48bb8e40565a85e081403854639279e82f2bc72664cf7f56e69248",
+      "gitBlob": "476381c9157e83d704e9ec9410e3098542451905",
+      "scope": "current Main directory/blob joined",
+      "changed": false,
+      "fullBodyFetchedAndHashExact": true,
+      "pathAtFixedBaseExact": true
+    },
+    {
+      "role": "original runtime cancellation/drain path",
+      "path": "Packages/HanlinPlatform/Sources/HanlinScriptExtensions/ScriptWidget/HanlinScriptWidgetRuntime.swift",
+      "bytes": 28653,
+      "sha256": "3120840d4ff05eb3fd9e4e47f10d9e5b104dc67fec2934df02601278a5b69360",
+      "gitBlob": "7154d6a462e3b5b12a0434355b169afaff5edb48",
+      "scope": "current Main directory/blob joined",
+      "changed": false,
+      "fullBodyFetchedAndHashExact": true,
+      "pathAtFixedBaseExact": true
+    },
+    {
+      "role": "original prepared renderer",
+      "path": "Packages/HanlinPlatform/Sources/HanlinScriptExtensions/ScriptWidget/HanlinScriptWidgetElementView.swift",
+      "bytes": 2635,
+      "sha256": "7372481af84e7e8991bbd77dbcf598b7ca09bd204f63ffdcb2c73d6b93dc43e0",
+      "gitBlob": "c4d85040c8160179a36116bb474996bd486e2b63",
+      "scope": "current Main directory/blob joined",
+      "changed": false,
+      "fullBodyFetchedAndHashExact": true,
+      "pathAtFixedBaseExact": true
+    },
+    {
+      "role": "original action-ID and button dispatch",
+      "path": "Packages/HanlinPlatform/Sources/HanlinScriptExtensions/ScriptWidget/Original/Component/ScriptWidgetElementView.swift",
+      "bytes": 6916,
+      "sha256": "55ef079020840873491c983687a2839b7da84ee80f4270fb7d4ad3b91d1fc1b3",
+      "gitBlob": "b8a7db9444e2ff3a05b229359e69b33699ed592e",
+      "scope": "current Main directory/blob joined",
+      "changed": false,
+      "fullBodyFetchedAndHashExact": true,
+      "pathAtFixedBaseExact": true
+    },
+    {
+      "role": "original module dependency locator",
+      "path": "Packages/HanlinAppExtensionsSDK/Package.swift",
+      "bytes": 3395,
+      "sha256": "f4dab0e973b57ead0d7092aa392cbda81904ffd0eed4c3a3f847bb6e30ce83c9",
+      "gitBlob": "f21ec18f4d995dff7320395fadc3fa619d71c765",
+      "scope": "current Main path, read-only",
+      "changed": false,
+      "fullBodyFetchedAndHashExact": true,
+      "pathAtFixedBaseExact": true
+    },
+    {
+      "role": "original declared button native-builder dispatch",
+      "path": "Packages/HanlinPlatform/Sources/HanlinScriptExtensions/ScriptWidget/Original/Component/Elements/ScriptWidgetElementTagButton.swift",
+      "bytes": 4099,
+      "gitBlob": "030f8f198653e986a4dfb4ab5f913cea7cc8d0bf",
+      "sha256": "10232dbffaca843c9ea2c4c013aa888c9b1d58044c1e167e7daf906b77486c8c",
+      "changed": false,
+      "fullBodyFetchedAndHashExact": true,
+      "pathAtFixedBaseExact": true
+    }
+  ],
+  "focusedSourceSpans": [
+    {
+      "role": "private extensionLocal storage/lock selection",
+      "git": "f1205b94b6d4fd4058ce5f5b56f11500bb32b002",
+      "start": "        case let .extensionLocal(root):",
+      "end": "\n    private static func execute",
+      "bytes": 1451,
+      "gitBlob": "cc15dbe8078ac7ce4685a580253952ff2988e283",
+      "sha256": "d76ffc26b5c13ae3d577f0b9e27bfb42cb6dde993f324497319fde58a1113d66",
+      "wholeSourceLocator": "f1205b94b6d4fd4058ce5f5b56f11500bb32b002"
+    },
+    {
+      "role": "original private transaction lock",
+      "git": "476381c9157e83d704e9ec9410e3098542451905",
+      "start": "    func withLock<T>",
+      "end": "\n    static func encoded",
+      "bytes": 2362,
+      "gitBlob": "668ac125db404e6e909bf148349be87cdba1c12d",
+      "sha256": "b4331eb1f529e8519d939034c9951f4f0cd7b5c761c87b9ede425b1108e238b7",
+      "wholeSourceLocator": "476381c9157e83d704e9ec9410e3098542451905"
+    },
+    {
+      "role": "original runtime cancellation/drain",
+      "git": "7154d6a462e3b5b12a0434355b169afaff5edb48",
+      "start": "        let result = completion.wait",
+      "end": "\n    private struct FreezeBudget",
+      "bytes": 795,
+      "gitBlob": "4aab65c85e0d8097773351fc199cd15e02ec4a96",
+      "sha256": "8d62ac02f91b6526bbe18d0224c87d22a62620082a04973bdc31f041969f3353",
+      "wholeSourceLocator": "7154d6a462e3b5b12a0434355b169afaff5edb48"
+    },
+    {
+      "role": "original runtime cooperative wait",
+      "git": "7154d6a462e3b5b12a0434355b169afaff5edb48",
+      "start": "    func wait(until deadline:",
+      "end": null,
+      "bytes": 1137,
+      "gitBlob": "1663e88ffdac92da56b8123518b10a9f9288a290",
+      "sha256": "622e3ff71a8ba7537f9b9adefc1de9fb697af044527de8f24516bc7f3a1ab011",
+      "wholeSourceLocator": "7154d6a462e3b5b12a0434355b169afaff5edb48"
+    },
+    {
+      "role": "original mounted host source donor",
+      "git": "d1a8ee7902d05844e7aac3f056a4c1e1c13a6706",
+      "start": "    private func withHost<Content: View>",
+      "end": "\n    private func findBackController",
+      "bytes": 772,
+      "gitBlob": "a76fe0282ae98d2078510978222c405600ec08ac",
+      "sha256": "3d4b568848fdf039852a81362a8ec2d698f3aaeb8bd06ae29a93724606308313",
+      "wholeSourceLocator": "d1a8ee7902d05844e7aac3f056a4c1e1c13a6706"
+    },
+    {
+      "role": "original native action dispatch",
+      "git": "030f8f198653e986a4dfb4ab5f913cea7cc8d0bf",
+      "start": "            } else if let builder = context.nativeActionBuilder {",
+      "end": "            } else if let intent = try? HanlinGenericWidgetActionIntent",
+      "bytes": 243,
+      "gitBlob": "7f9819664a02bc96f8f09849504bb0ef1654fb53",
+      "sha256": "30752578d8b36a4a3521a42536651ea152167b6eb052d04f577cd94a29f8abaf",
+      "wholeSourceLocator": "030f8f198653e986a4dfb4ab5f913cea7cc8d0bf"
+    }
+  ],
+  "testScope": {
+    "originalMethods": 5,
+    "newUIKitMethod": 1,
+    "finalUIKitMethods": 6,
+    "nonUIKitMethods": 5,
+    "newMethod": "HanlinNativePresentationTests.testMountedActionRetiresOnUnmountAndFreshMountRemainsUsable",
+    "directAuthoredCoverage": [
+      "real button path",
+      "view removal",
+      "late success callback suppression",
+      "fresh mounted lifetime"
+    ],
+    "sharedImplementationOnly": [
+      "retry",
+      "toggle"
+    ],
+    "notClaimed": [
+      "separate mounted retry",
+      "separate mounted toggle",
+      "stale-error mounted case",
+      "overlapping request replacement case",
+      "provider or translation extension system behavior",
+      "effect rollback",
+      "worker/process/descendant closure"
+    ]
+  },
+  "execution": {
+    "swiftSyntax": "NOT_RUN",
+    "swiftCompilation": "NOT_RUN",
+    "oldSourceSameFixtureBaseline": "NOT_RUN",
+    "candidateMountedCase": "NOT_RUN",
+    "allSixUIKitMethods": "NOT_RUN",
+    "hostCalls": 0,
+    "nativeCalls": 0,
+    "artifactGets": 0,
+    "refsChanged": 0,
+    "treesOrCommitsCreated": 0,
+    "operativeEdits": 0
+  },
+  "pendingIntegration": [
+    "Main owner accepts the exact current workspace/scheme and test selector.",
+    "Original app/package resources and UIKit scene/control activation must be qualified at the chosen current source.",
+    "Separate compiler/mounted-run admission and actual same-final-fixture baseline/candidate evidence are still required."
+  ],
+  "qualification": "This is independent source and mechanical clearance only. It neither promotes the historical donor to a current host grant nor claims a SwiftUI baseline reproduction. Seven complete packet bodies and nine complete dependency bodies were authenticated; thirteen scoped tree nodes were reconstructed. No host/source module was executed."
+}

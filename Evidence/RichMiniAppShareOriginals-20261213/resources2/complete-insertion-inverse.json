@@ -1,0 +1,256 @@
+{
+  "schema": "hanlin.share.resource-additions.complete-inverse.v1",
+  "repository": "davidpovarsky/hanlin-ai",
+  "baseCommit": "e46f792c95dd76c03a966c54d1fa1b260ccc0b1f",
+  "baseTree": "7a2dffaefc515be1a75c62b66ddc1f271cdc754c",
+  "donorCommit": "48f747530cf03290b1a72fce9a4b0ecbbb940050",
+  "files": [
+    {
+      "path": "Packages/HanlinPresentationSDK/Sources/HanlinLocalization/Resources/RichDocumentLocalizable.xcstrings",
+      "mode": "100644",
+      "before": {
+        "bytes": 3948,
+        "sha256": "ee960e8f1045bb7c03e0155f12fe59916416c4935725244dadda77b01e3dd898",
+        "gitBlob": "b66dbc399519781ba7d2a11e1fa255fe5caab9c9"
+      },
+      "after": {
+        "bytes": 5035,
+        "sha256": "059a523216b6275b173cf0d350905bed14d04ec7a2a05b6e85025ab2efb9af5a",
+        "gitBlob": "b33612fd6ef59ec3abbdb03325273907d5492009"
+      },
+      "donor": {
+        "bytes": 5035,
+        "sha256": "059a523216b6275b173cf0d350905bed14d04ec7a2a05b6e85025ab2efb9af5a",
+        "gitBlob": "b33612fd6ef59ec3abbdb03325273907d5492009"
+      },
+      "entryCounts": {
+        "before": 7,
+        "after": 9,
+        "added": 2
+      },
+      "preservedRawEntries": 7,
+      "preservedTopLevelMetadata": [
+        {
+          "key": "sourceLanguage",
+          "value": "en",
+          "raw": "  \"sourceLanguage\": \"en\""
+        },
+        {
+          "key": "version",
+          "value": "1.0",
+          "raw": "  \"version\": \"1.0\""
+        }
+      ],
+      "addedEntries": [
+        {
+          "key": "Check the highlighted form fields and try again.",
+          "donorOffsetUTF8": 3923,
+          "raw": "    \"Check the highlighted form fields and try again.\": {\n      \"extractionState\": \"manual\",\n      \"localizations\": {\n        \"en\": {\n          \"stringUnit\": {\n            \"state\": \"translated\",\n            \"value\": \"Check the highlighted form fields and try again.\"\n          }\n        },\n        \"he\": {\n          \"stringUnit\": {\n            \"state\": \"translated\",\n            \"value\": \"יש לתקן את השדות המסומנים בטופס ולנסות שוב.\"\n          }\n        }\n      }\n    }",
+          "value": {
+            "extractionState": "manual",
+            "localizations": {
+              "en": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "Check the highlighted form fields and try again."
+                }
+              },
+              "he": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "יש לתקן את השדות המסומנים בטופס ולנסות שוב."
+                }
+              }
+            }
+          },
+          "rawIdentity": {
+            "bytes": 504,
+            "sha256": "82ce784482d5617a9a885524280f1c463c4f1705eb1a93038320874a80c81f4c",
+            "gitBlob": "09390bfa0a28c41653e94d31b6d288e776d99711"
+          }
+        },
+        {
+          "key": "Form validation is unavailable for this content. Your edits have been kept.",
+          "donorOffsetUTF8": 4429,
+          "raw": "    \"Form validation is unavailable for this content. Your edits have been kept.\": {\n      \"extractionState\": \"manual\",\n      \"localizations\": {\n        \"en\": {\n          \"stringUnit\": {\n            \"state\": \"translated\",\n            \"value\": \"Form validation is unavailable for this content. Your edits have been kept.\"\n          }\n        },\n        \"he\": {\n          \"stringUnit\": {\n            \"state\": \"translated\",\n            \"value\": \"לא ניתן לבדוק את הטופס בתוכן הזה. העריכות נשמרו בטיוטה.\"\n          }\n        }\n      }\n    }",
+          "value": {
+            "extractionState": "manual",
+            "localizations": {
+              "en": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "Form validation is unavailable for this content. Your edits have been kept."
+                }
+              },
+              "he": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "לא ניתן לבדוק את הטופס בתוכן הזה. העריכות נשמרו בטיוטה."
+                }
+              }
+            }
+          },
+          "rawIdentity": {
+            "bytes": 579,
+            "sha256": "4899b8d8372fc1f4b2bd1078d9f5eee3a98f760f4a0bd542f7ddec70392de130",
+            "gitBlob": "0efc61c18fda93d30287b9f453dca1f9eeedbf42"
+          }
+        }
+      ],
+      "group": {
+        "label": "Insert two exact original catalog entries",
+        "offsetUTF8": 3921,
+        "oldText": "",
+        "newText": ",\n    \"Check the highlighted form fields and try again.\": {\n      \"extractionState\": \"manual\",\n      \"localizations\": {\n        \"en\": {\n          \"stringUnit\": {\n            \"state\": \"translated\",\n            \"value\": \"Check the highlighted form fields and try again.\"\n          }\n        },\n        \"he\": {\n          \"stringUnit\": {\n            \"state\": \"translated\",\n            \"value\": \"יש לתקן את השדות המסומנים בטופס ולנסות שוב.\"\n          }\n        }\n      }\n    },\n    \"Form validation is unavailable for this content. Your edits have been kept.\": {\n      \"extractionState\": \"manual\",\n      \"localizations\": {\n        \"en\": {\n          \"stringUnit\": {\n            \"state\": \"translated\",\n            \"value\": \"Form validation is unavailable for this content. Your edits have been kept.\"\n          }\n        },\n        \"he\": {\n          \"stringUnit\": {\n            \"state\": \"translated\",\n            \"value\": \"לא ניתן לבדוק את הטופס בתוכן הזה. העריכות נשמרו בטיוטה.\"\n          }\n        }\n      }\n    }",
+        "oldBytes": 0,
+        "newBytes": 1087
+      },
+      "wholeForwardReverseExact": true
+    },
+    {
+      "path": "Packages/HanlinPresentationSDK/Sources/HanlinLocalization/Resources/Localizable.xcstrings",
+      "mode": "100644",
+      "before": {
+        "bytes": 776870,
+        "sha256": "0f9301988cf56ee905c7cbe26829dcaf0f396b9cc69241b067ed4c65cd8aa271",
+        "gitBlob": "a52f7987f39fb43c47378d1ec7d20c00a71179ce"
+      },
+      "after": {
+        "bytes": 777945,
+        "sha256": "c657a028a793e6d29553e680cffe564b9ac8e08aac0f5901687b40f0fd4c49dd",
+        "gitBlob": "93790f77fec58b55dc38edd2f2cd3624004f95c1"
+      },
+      "donor": {
+        "bytes": 763468,
+        "sha256": "6db891d811b5ae11d43d8db4cdaf6905380d1995cc6ddc75807003bec6fd0aaf",
+        "gitBlob": "56d0735a5dfbb78de140a9e729b88f7a633663cd"
+      },
+      "entryCounts": {
+        "before": 1502,
+        "after": 1504,
+        "added": 2
+      },
+      "preservedRawEntries": 1502,
+      "preservedTopLevelMetadata": [
+        {
+          "key": "sourceLanguage",
+          "value": "zh-Hans",
+          "raw": "  \"sourceLanguage\": \"zh-Hans\""
+        },
+        {
+          "key": "version",
+          "value": "1.0",
+          "raw": "  \"version\": \"1.0\""
+        }
+      ],
+      "addedEntries": [
+        {
+          "key": "Waiting for a MiniApp result…",
+          "donorOffsetUTF8": 743904,
+          "raw": "    \"Waiting for a MiniApp result…\": {\n      \"localizations\": {\n        \"en\": {\n          \"stringUnit\": {\n            \"state\": \"translated\",\n            \"value\": \"Waiting for a MiniApp result…\"\n          }\n        },\n        \"he\": {\n          \"stringUnit\": {\n            \"state\": \"translated\",\n            \"value\": \"ממתינים לתוצאה מה־MiniApp…\"\n          }\n        },\n        \"zh-Hans\": {\n          \"stringUnit\": {\n            \"state\": \"translated\",\n            \"value\": \"正在等待 MiniApp 结果…\"\n          }\n        }\n      }\n    }",
+          "value": {
+            "localizations": {
+              "en": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "Waiting for a MiniApp result…"
+                }
+              },
+              "he": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "ממתינים לתוצאה מה־MiniApp…"
+                }
+              },
+              "zh-Hans": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "正在等待 MiniApp 结果…"
+                }
+              }
+            }
+          },
+          "rawIdentity": {
+            "bytes": 560,
+            "sha256": "ad84a29aa16004ad4635da6aeaee7dc7402b3912c6c965354633a6a2bd143e56",
+            "gitBlob": "bca4f2e105ddbf99a5eafa18e812374bc6deeafc"
+          }
+        },
+        {
+          "key": "MiniApp",
+          "donorOffsetUTF8": 752661,
+          "raw": "    \"MiniApp\": {\n      \"extractionState\": \"manual\",\n      \"localizations\": {\n        \"en\": {\n          \"stringUnit\": {\n            \"state\": \"translated\",\n            \"value\": \"MiniApp\"\n          }\n        },\n        \"he\": {\n          \"stringUnit\": {\n            \"state\": \"translated\",\n            \"value\": \"מיני־אפליקציה\"\n          }\n        },\n        \"zh-Hans\": {\n          \"stringUnit\": {\n            \"state\": \"translated\",\n            \"value\": \"迷你应用\"\n          }\n        }\n      }\n    }",
+          "value": {
+            "extractionState": "manual",
+            "localizations": {
+              "en": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "MiniApp"
+                }
+              },
+              "he": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "מיני־אפליקציה"
+                }
+              },
+              "zh-Hans": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "迷你应用"
+                }
+              }
+            }
+          },
+          "rawIdentity": {
+            "bytes": 511,
+            "sha256": "3ca0f0f3b1842c890147fe10f6ea55fa9b95648312bb76e3010fd9d6e870c355",
+            "gitBlob": "af23598472e6e2e1ed03109f5059ab2ab38b23c2"
+          }
+        }
+      ],
+      "group": {
+        "label": "Insert two exact original catalog entries",
+        "offsetUTF8": 48,
+        "oldText": "",
+        "newText": "    \"Waiting for a MiniApp result…\": {\n      \"localizations\": {\n        \"en\": {\n          \"stringUnit\": {\n            \"state\": \"translated\",\n            \"value\": \"Waiting for a MiniApp result…\"\n          }\n        },\n        \"he\": {\n          \"stringUnit\": {\n            \"state\": \"translated\",\n            \"value\": \"ממתינים לתוצאה מה־MiniApp…\"\n          }\n        },\n        \"zh-Hans\": {\n          \"stringUnit\": {\n            \"state\": \"translated\",\n            \"value\": \"正在等待 MiniApp 结果…\"\n          }\n        }\n      }\n    },\n    \"MiniApp\": {\n      \"extractionState\": \"manual\",\n      \"localizations\": {\n        \"en\": {\n          \"stringUnit\": {\n            \"state\": \"translated\",\n            \"value\": \"MiniApp\"\n          }\n        },\n        \"he\": {\n          \"stringUnit\": {\n            \"state\": \"translated\",\n            \"value\": \"מיני־אפליקציה\"\n          }\n        },\n        \"zh-Hans\": {\n          \"stringUnit\": {\n            \"state\": \"translated\",\n            \"value\": \"迷你应用\"\n          }\n        }\n      }\n    },\n",
+        "oldBytes": 0,
+        "newBytes": 1075
+      },
+      "wholeForwardReverseExact": true
+    }
+  ],
+  "groups": 2,
+  "exactNewKeys": 4,
+  "allOldEntriesRawExact": 1509,
+  "allMetadataRawExact": true,
+  "strictPatch": {
+    "bytes": 3521,
+    "sha256": "15a421c8abf37073e954906a8b5b525b915b5383d19d22ffc4f73163489f1fbb",
+    "gitBlob": "b97a6a561aaf04dbb224bef0c4d38e9ec44b2bfe",
+    "checks": [
+      {
+        "path": "Packages/HanlinPresentationSDK/Sources/HanlinLocalization/Resources/RichDocumentLocalizable.xcstrings",
+        "oldStart": 119,
+        "newStart": 119,
+        "oldCount": 6,
+        "newCount": 40,
+        "hunks": 1,
+        "forwardExact": true,
+        "reverseExact": true
+      },
+      {
+        "path": "Packages/HanlinPresentationSDK/Sources/HanlinLocalization/Resources/Localizable.xcstrings",
+        "oldStart": 1,
+        "newStart": 1,
+        "oldCount": 6,
+        "newCount": 51,
+        "hunks": 1,
+        "forwardExact": true,
+        "reverseExact": true
+      }
+    ]
+  },
+  "scope": "Only text/data composition; no resource compiler, source generator, tests, host, tree or ref action."
+}

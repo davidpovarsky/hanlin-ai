@@ -1,0 +1,417 @@
+{
+  "schema": "hanlin.share.rich-document-commit-tests.source-receipt.v1",
+  "repository": "davidpovarsky/hanlin-ai",
+  "status": "SOURCE_READY_FOR_INDEPENDENT_REVIEW_COMPILATION_AND_TESTS_NOT_RUN",
+  "author": "/root/presentation_sdk",
+  "authorization": {
+    "root": "Exact sixth test-only composition after the five graph-input packet.",
+    "mainOwnerReply": "msg0c0f8df34e214679ad918ae942d56ad6",
+    "ownershipOnly": true,
+    "clearedScope": "Existing private Participant signature plus validatingFormRules flag and three original form/ACK/cancellation tests; preserve SwiftUI import and all six newer current authoring tests.",
+    "noHostOrRefGrant": true
+  },
+  "base": {
+    "commit": "e46f792c95dd76c03a966c54d1fa1b260ccc0b1f",
+    "tree": "7a2dffaefc515be1a75c62b66ddc1f271cdc754c",
+    "soleParent": "59f98710355a5c1cb395f5f1c7cdb0c2be6e97bd"
+  },
+  "path": "Packages/HanlinPresentationSDK/Tests/HanlinChatUITests/HanlinRichDocumentCommitTests.swift",
+  "mode": "100644",
+  "preimage": {
+    "bytes": 25323,
+    "sha256": "66b9c07c2ebcce34b3bc707193cf2be623fb20bd702b062bf73f460b2c6659f4",
+    "gitBlob": "9f27312c83ce98f5e214523ee48c7c7910ad5b40"
+  },
+  "postimage": {
+    "bytes": 28003,
+    "sha256": "9a03124c461c8a06cd3e8c8ebf31f7f0f0d7c1ecd895290f9d5644580692418b",
+    "gitBlob": "77c04ff29d6ba47c6f2bb41662b82b7181d877f8"
+  },
+  "donor": {
+    "bytes": 19719,
+    "sha256": "35ec914b48e2f49091d19967f8f118f675cb41846c03efa82da2c85144276a45",
+    "gitBlob": "7d0bc43085268c39d583b4afd2be0ce00dc2f12e",
+    "mode": "100644",
+    "commit": "48f747530cf03290b1a72fce9a4b0ecbbb940050"
+  },
+  "donorPathJoin": {
+    "commit": "48f747530cf03290b1a72fce9a4b0ecbbb940050",
+    "path": "Packages/HanlinPresentationSDK/Tests/HanlinChatUITests/HanlinRichDocumentCommitTests.swift",
+    "bytes": 19719,
+    "sha256": "35ec914b48e2f49091d19967f8f118f675cb41846c03efa82da2c85144276a45",
+    "gitBlob": "7d0bc43085268c39d583b4afd2be0ce00dc2f12e",
+    "wholePathFetchExact": true
+  },
+  "composition": {
+    "selection": "Only original current-to-donor hunk 2",
+    "offsetUTF8": 1068,
+    "oldSpan": {
+      "bytes": 987,
+      "sha256": "de735e965180fac67b5582c6898cd4822d49ada583dcc457c8c28311ac9ce7fd",
+      "gitBlob": "b76bf28258fdf40fa9aec2612035a5d04fd2b0fe"
+    },
+    "newSpan": {
+      "bytes": 3667,
+      "sha256": "ead60ed71bca16445f4d1acbcbaead108dfcefb43c1b1ba7766333f78252d515",
+      "gitBlob": "b271e9add3d8938ac3e629870c799ac8dda28e51"
+    },
+    "deltaBytes": 2680,
+    "sequentialGroups": 1,
+    "strictHunks": 1,
+    "addedLines": 64,
+    "removedLines": 1,
+    "excludedDonorHunks": [
+      {
+        "ordinal": 1,
+        "reason": "Deletes the newer current SwiftUI import."
+      },
+      {
+        "ordinal": 3,
+        "reason": "Deletes the six newer current authoring tests."
+      }
+    ],
+    "wholeForwardReverseExact": true
+  },
+  "preservation": {
+    "swiftUIImport": true,
+    "allOldTestTail": {
+      "bytes": 23266,
+      "sha256": "bc121c9d8f81b5dcf1d1987991670fa1a914e36b9248181a82a1dba9cec5b16d",
+      "gitBlob": "3a048af5881b4e5f740ade538e1e44124d6dd9f0"
+    },
+    "all20OldMethodsExact": true,
+    "oldMethods": [
+      "commitReturnsOnlyAfterLatestDocumentCallbackAndAuthoringKeepsThatInput",
+      "onePresentationCommitsTaskAndIndependentReminderSessions",
+      "explicitReplacementWhileWaitingPreventsTheOldSave",
+      "reentrantHostActionsFailBeforeWaitingOnTheirOwnAcknowledgement",
+      "cancellationOrUnmountCannotReportASuccessfulCommit",
+      "detachingPendingContentBeforeSaveStillBlocksFalseSuccess",
+      "firstMountWaitsForExpectedPartRegistrationBeforeSaving",
+      "firstMountWaitsForOriginalBridgeReadinessBeforeSaving",
+      "cancellationClosureReplacementAndLoadErrorsRejectAnUnreadySave",
+      "sourceReplacementBeforeInitialReadinessCannotSaveTheOldDocument",
+      "readinessAndEveryInterpreterAcknowledgementShareOneDeadline",
+      "expiredReadinessNeverEntersTheInterpreter",
+      "readinessSuccessCannotHideDetachmentBeforeTheSaveResumes",
+      "readinessDeadlineRejectsLateMountAndAllowsANewExplicitSave",
+      "authoredBindingIsAcceptedBeforeTheOriginalControllerChanges",
+      "rejectedAuthoredBindingNeverReplacesTheOriginalController",
+      "synchronousUndoAndSameValueReplacementRetireTheAuthoredWrite",
+      "synchronousHostRetirementRejectsEvenAnIdenticalAcceptedValue",
+      "authoringRechecksItsHostAfterTheOriginalInputFrontier",
+      "authoredSameValueNativeFailureDoesNotAcknowledgeOrBlockRetry"
+    ],
+    "newMethodNames": [
+      "formValidationIsExplicitAndTheOriginalPublicCommitRemainsACKOnly",
+      "formRuleRejectionKeepsTheCommitRetryable",
+      "formCommitRetainsCancellationAndGenerationChecks"
+    ],
+    "newMethodCount": 3,
+    "allNewTestsBeforeOldMethods": true,
+    "finalMethodCount": 23,
+    "newParameterizedMethod": {
+      "name": "formCommitRetainsCancellationAndGenerationChecks",
+      "arguments": [
+        false,
+        true
+      ],
+      "executed": false
+    },
+    "sixNewerAuthoringMethods": [
+      {
+        "name": "authoredBindingIsAcceptedBeforeTheOriginalControllerChanges",
+        "offsetUTF8": 17052,
+        "bytes": 1552,
+        "sha256": "c6ec49025615dca45e1908c185a7e51c632cb4770cc3eadd71d94851bc96e0b3",
+        "gitBlob": "2e8978b034359d627a6379c5ddce18d1bb8ebd7b"
+      },
+      {
+        "name": "rejectedAuthoredBindingNeverReplacesTheOriginalController",
+        "offsetUTF8": 18605,
+        "bytes": 1740,
+        "sha256": "575399418c07ba55edae58e1aa36233259324bd6d8d7bc17e7b5095975dce38f",
+        "gitBlob": "3ebcc2e182fe2b0ba49ae0187a9a581819130e9d"
+      },
+      {
+        "name": "synchronousUndoAndSameValueReplacementRetireTheAuthoredWrite",
+        "offsetUTF8": 20346,
+        "bytes": 1371,
+        "sha256": "ef515de46bf4f41e62e91e8b34d14dae229a8670514ec6d698c9fcd23454e9e3",
+        "gitBlob": "8804ad74f8f08d735e3b04a7660f51b8096a571f"
+      },
+      {
+        "name": "synchronousHostRetirementRejectsEvenAnIdenticalAcceptedValue",
+        "offsetUTF8": 21718,
+        "bytes": 996,
+        "sha256": "dfe6c6c3b84a64e421c38e145e1a54b31a6cd2db1ea5b224a475edbaefecbf9e",
+        "gitBlob": "f71dba6176537167e86f3e6d267cb0f58005680a"
+      },
+      {
+        "name": "authoringRechecksItsHostAfterTheOriginalInputFrontier",
+        "offsetUTF8": 22715,
+        "bytes": 1099,
+        "sha256": "5ae7d83256ee43452c04735168ecda757c147a0e97991a9b62af4c7333a77960",
+        "gitBlob": "8b24c71314bf4588d1a8f3bfc84ba0fbe419097a"
+      },
+      {
+        "name": "authoredSameValueNativeFailureDoesNotAcknowledgeOrBlockRetry",
+        "offsetUTF8": 23815,
+        "bytes": 1505,
+        "sha256": "681262f1dd7a907cc9de1fc0946c8590f93ecc6b3fa60caac677808da4103b53",
+        "gitBlob": "ba1edfc054b0ad15763633f021b6686e3ab14312"
+      }
+    ],
+    "newerAuthoringWholeTailExact": true,
+    "donorImportDeletionRejected": true,
+    "donorSixTestsDeletionRejected": true
+  },
+  "protectedSpanReadback": {
+    "allSixExact": true,
+    "deltaUTF8": 2680,
+    "usedOriginalOffsets": true
+  },
+  "receivingTreeChecks": [
+    {
+      "path": "",
+      "sha": "7a2dffaefc515be1a75c62b66ddc1f271cdc754c",
+      "computed": "7a2dffaefc515be1a75c62b66ddc1f271cdc754c",
+      "entries": 53
+    },
+    {
+      "path": "Packages",
+      "sha": "2d10ea8cd8cd0877b24bdb986e7cc5c56b1d5f27",
+      "computed": "2d10ea8cd8cd0877b24bdb986e7cc5c56b1d5f27",
+      "entries": 25
+    },
+    {
+      "path": "Packages/HanlinPresentationSDK",
+      "sha": "74af8361e031439b47987baa522193665ee50766",
+      "computed": "74af8361e031439b47987baa522193665ee50766",
+      "entries": 4
+    },
+    {
+      "path": "Packages/HanlinPresentationSDK/Tests",
+      "sha": "5d91b34b5608e15f795c973827de2e1393026d44",
+      "computed": "5d91b34b5608e15f795c973827de2e1393026d44",
+      "entries": 7
+    },
+    {
+      "path": "Packages/HanlinPresentationSDK/Tests/HanlinChatUITests",
+      "sha": "1594e0e6175a9ec4ee3e6257bda76b789fdcd71c",
+      "computed": "1594e0e6175a9ec4ee3e6257bda76b789fdcd71c",
+      "entries": 41
+    }
+  ],
+  "receivingLeaves": [
+    {
+      "path": "Packages/HanlinPresentationSDK/Tests/HanlinChatUITests/HanlinRichDocumentCommitTests.swift",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "9f27312c83ce98f5e214523ee48c7c7910ad5b40",
+      "size": 25323,
+      "url": "https://api.github.com/repos/davidpovarsky/hanlin-ai/git/blobs/9f27312c83ce98f5e214523ee48c7c7910ad5b40"
+    },
+    {
+      "path": "Packages/HanlinPresentationSDK/Tests/HanlinChatUITests/OpenUIInputCommitPublicTests.swift",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "0c8e299c305f73f7bdc36f4c0ddf8df7940def0a",
+      "size": 12172,
+      "url": "https://api.github.com/repos/davidpovarsky/hanlin-ai/git/blobs/0c8e299c305f73f7bdc36f4c0ddf8df7940def0a"
+    }
+  ],
+  "currentPackage": {
+    "path": "Packages/HanlinPresentationSDK/Package.swift",
+    "bytes": 6639,
+    "sha256": "0642766cf6135ed0a6f5026709bac414b085f91fd7a9a319ba5401c999956f8c",
+    "gitBlob": "c0e7dd3ccb68102040d047e736f75819bb253407",
+    "leaf": {
+      "path": "Package.swift",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "c0e7dd3ccb68102040d047e736f75819bb253407",
+      "size": 6639,
+      "url": "https://api.github.com/repos/davidpovarsky/hanlin-ai/git/blobs/c0e7dd3ccb68102040d047e736f75819bb253407"
+    },
+    "target": "HanlinChatUITests",
+    "declaredDependencies": [
+      "HanlinChatUI"
+    ],
+    "swiftTools": "6.2",
+    "swiftLanguageMode": "6",
+    "platforms": {
+      "iOS": "27.0",
+      "macOS": "26"
+    },
+    "changed": false
+  },
+  "dependencies": [
+    {
+      "path": "Packages/HanlinPresentationSDK/Sources/HanlinRichUI/OpenUICommitScope.swift",
+      "bytes": 13824,
+      "sha256": "53c3be52f5de0e1d26fa37e720968a9347f348780fad02b4c52b4831543fc3a7",
+      "gitBlob": "17754de0fb00194f7a9bb0aa9c8f3d81184dc64c",
+      "completeBodyRead": true,
+      "status": "Separately proposed exact donor body; included in source packet 313da and peer 622978, not silently present in the unmodified receiving tree.",
+      "usedContract": "Existing public ACK-only overload delegates with false; additive validating overload passes the flag; original snapshot/deadline/cancellation/currentness checks and defer remain."
+    },
+    {
+      "path": "Packages/HanlinPresentationSDK/Tests/HanlinChatUITests/OpenUIInputCommitPublicTests.swift",
+      "bytes": 12172,
+      "sha256": "2a629896a1cb67086c0c413339916ac2415f7a79ee4392b3c770d62cbd998c88",
+      "gitBlob": "0c8e299c305f73f7bdc36f4c0ddf8df7940def0a",
+      "completeBodyRead": true,
+      "currentTreeJoined": true,
+      "changed": false,
+      "executed": false
+    },
+    {
+      "path": "Packages/HanlinPresentationSDK/Tests/HanlinChatUITests/HanlinRichDocumentCommitTests.swift",
+      "gitBlob": "7d0bc43085268c39d583b4afd2be0ce00dc2f12e",
+      "completeBodyRead": true,
+      "immutableDonorPathJoined": true,
+      "usedContract": "The full 3,667-byte new group equals original donor hunk 2; no test method was newly designed or rewritten."
+    }
+  ],
+  "meaningfulAssertions": [
+    {
+      "method": "formValidationIsExplicitAndTheOriginalPublicCommitRemainsACKOnly",
+      "sourceOnlyExpected": "The existing public overload is assignable as the original method reference, delivers false, and an explicit validating call delivers true with the exact supplied deadline; isCommitting clears.",
+      "execution": "NOT_RUN"
+    },
+    {
+      "method": "formRuleRejectionKeepsTheCommitRetryable",
+      "sourceOnlyExpected": "Validation is called with no pending input; the exact formValidationFailed error propagates, no readiness error is invented, and a later explicit retry can commit once the same participant stops rejecting.",
+      "execution": "NOT_RUN"
+    },
+    {
+      "method": "formCommitRetainsCancellationAndGenerationChecks",
+      "parameters": [
+        false,
+        true
+      ],
+      "sourceOnlyExpected": "The existing gate suspends acknowledgement; generation replacement or task cancellation prevents a successful return, checks the expected typed error, and clears isCommitting.",
+      "execution": "NOT_RUN"
+    }
+  ],
+  "testingBoundary": {
+    "originalMechanism": "Existing Swift Testing suite, its @MainActor Participant test double and continuation Gate, calling the original OpenUICommitScope.",
+    "sameCurrentHelpers": true,
+    "noNewHarnessOrRenderer": true,
+    "actualJSFormValidation": false,
+    "actualMountedHost": false,
+    "compilerResult": "NOT_RUN",
+    "discoveryResult": "NOT_RUN",
+    "testResult": "NOT_RUN",
+    "baselinePair": "No baseline/candidate execution was performed. The proposed fixture depends on the separately proposed protocol and validating overload, so an unchanged-PR68 compilation is not claimed as a meaningful baseline result.",
+    "futureSelection": {
+      "package": "Packages/HanlinPresentationSDK",
+      "testTarget": "HanlinChatUITests",
+      "suite": "HanlinRichDocumentCommitTests",
+      "requires": "Coherent source integration, original package/toolchain qualification and owner execution admission; this source packet is not that admission."
+    }
+  },
+  "separatePackets": {
+    "fiveUIFormLifecycle": {
+      "sourceReceipt": "313da61615982ef8ef221a8104a3276a44e18c3d",
+      "peer": "6229780290609200a9c9c10381232ee3ffcc110d",
+      "unchanged": true,
+      "historicalHeldTestStatementPreserved": true
+    },
+    "graphFive": {
+      "sourceReceipt": "701a85e75e66200de1ad4a1b828cd403976fabd8",
+      "author": "99dd13ebde939bb8f5f933cda6088a84ae827ea1",
+      "unchanged": true
+    },
+    "resourceTwo": {
+      "sourceReceipt": "da2b1b0e96cdbd605b617967ee62434389e08939",
+      "peer": "1e39f3b06ef5d23bb9bbff6755337b29249fcb80",
+      "unchanged": true
+    },
+    "fiveOriginalShareSchemaFixtures": {
+      "map": "cb224444e47313495839b121b0a30e78c6a6acee",
+      "provenance": "Subsequent full-readback pointer supplied by Share; separate absent-only map owned by Share and intake by Root, not re-reviewed here."
+    },
+    "b41OtherThree": "Separate Root integration prerequisite, not edited or implicitly present.",
+    "MainSQCPublisher": "Held; no clearance or adoption inferred."
+  },
+  "mechanical": {
+    "completeInverse": {
+      "bytes": 11625,
+      "sha256": "488725a953dccec010f07c74599ce01ddc143d01e04d845a09dd7ea5a2af3a08",
+      "gitBlob": "5c1092205f6df95b94eeb0b33cb08cea3083cf55",
+      "fullReadback": true
+    },
+    "strictPatch": {
+      "bytes": 4345,
+      "sha256": "718cfd27a3dbe64fa48428fb8649d68a2cc7c7f1bb234357baadb33f79115d64",
+      "gitBlob": "02f905eb899c82721a9542749afc5e7a916b2e06",
+      "fullReadback": true
+    },
+    "strictChecks": {
+      "hunks": 1,
+      "forwardExact": true,
+      "reverseExact": true,
+      "oldStart": 32,
+      "newStart": 32,
+      "oldCount": 18,
+      "newCount": 81,
+      "addedLines": 64,
+      "removedLines": 1
+    },
+    "scopedDirectoryCount": 5,
+    "allCurrentTestMethodsRetained": 20,
+    "newMethodDeclarations": 3,
+    "finalMethodDeclarations": 23,
+    "wholeOldTestSuffixBytes": 23266,
+    "allBodiesFullReadBack": true
+  },
+  "execution": {
+    "candidateProgramExecution": false,
+    "host": false,
+    "generation": "NOT_RUN",
+    "syntax": "NOT_RUN",
+    "compile": "NOT_RUN",
+    "tests": "NOT_RUN",
+    "native": "NOT_RUN",
+    "treeCreated": false,
+    "commitCreated": false,
+    "refMutation": false
+  },
+  "membersExcludingThisReceipt": [
+    {
+      "role": "operative-test-source",
+      "path": "Packages/HanlinPresentationSDK/Tests/HanlinChatUITests/HanlinRichDocumentCommitTests.swift",
+      "mode": "100644",
+      "bytes": 28003,
+      "sha256": "9a03124c461c8a06cd3e8c8ebf31f7f0f0d7c1ecd895290f9d5644580692418b",
+      "gitBlob": "77c04ff29d6ba47c6f2bb41662b82b7181d877f8",
+      "fullReadback": true
+    },
+    {
+      "role": "complete-inverse",
+      "bytes": 11625,
+      "sha256": "488725a953dccec010f07c74599ce01ddc143d01e04d845a09dd7ea5a2af3a08",
+      "gitBlob": "5c1092205f6df95b94eeb0b33cb08cea3083cf55",
+      "fullReadback": true
+    },
+    {
+      "role": "strict-patch",
+      "bytes": 4345,
+      "sha256": "718cfd27a3dbe64fa48428fb8649d68a2cc7c7f1bb234357baadb33f79115d64",
+      "gitBlob": "02f905eb899c82721a9542749afc5e7a916b2e06",
+      "fullReadback": true
+    },
+    {
+      "role": "README",
+      "bytes": 5900,
+      "sha256": "9808fa130353bcd73b9ff8aad8e2a5bb49633b4edf2f7820ec0a6931873a9f80",
+      "gitBlob": "57fb82df33ae95bbd5d287255f807f1a262ff6b6",
+      "fullReadback": true
+    }
+  ],
+  "memberCountExcludingThisReceipt": 4,
+  "memberBytesExcludingThisReceipt": 49873,
+  "publicationBoundary": "Author-only source/proof checks; no independent peer verdict is inferred. A later author-readback record will join this receipt and all four listed payloads."
+}

@@ -1,0 +1,240 @@
+{
+  "schemaVersion": 1,
+  "status": "AUTHOR_COMPLETE_READBACK_SOURCE_ONLY_ALL_TESTS_NOT_RUN",
+  "repository": "davidpovarsky/hanlin-ai",
+  "authorAgent": "/root/miniapps_share",
+  "sourceReceipt": {
+    "git": "13898d094b890a5452d740c47c11cf62031b0c96",
+    "bytes": 32901,
+    "sha256": "31abacd354edeba8737be89b9bad037ca8261363323ce0bffd6000f151b6dadf"
+  },
+  "receiver": {
+    "commit": "e46f792c95dd76c03a966c54d1fa1b260ccc0b1f",
+    "tree": "7a2dffaefc515be1a75c62b66ddc1f271cdc754c"
+  },
+  "donor": {
+    "commit": "48f747530cf03290b1a72fce9a4b0ecbbb940050",
+    "tree": "d5fef7333fbcc36da577350da37462635247cd85"
+  },
+  "payloadCount": 19,
+  "payloadBytes": 903936,
+  "finalObjectCountIncludingThisAuthor": 20,
+  "members": [
+    {
+      "role": "production",
+      "path": "Packages/HanlinPlatform/Sources/HanlinScriptExtensions/HanlinCancelInvocationIntent.swift",
+      "git": "45d525c33b6c5c6fbf4ef60ee3016d122d331981",
+      "bytes": 2040,
+      "sha256": "11bc7d5d57bfa0ac8d6b7b234e7b6e38494f1b3afc0a03b144c65c8dd62634f3",
+      "fullBodyReadback": true,
+      "computedGitAndSHAExact": true
+    },
+    {
+      "role": "production",
+      "path": "Packages/HanlinPlatform/Sources/HanlinScriptExtensions/HanlinInvocationSnippet.swift",
+      "git": "7d52f9b129327304369a2ecc20f31664e7602b68",
+      "bytes": 8988,
+      "sha256": "a78229dc9ecf332396cb7449d688fe09eddb99f57069760670d88eee1d503c2e",
+      "fullBodyReadback": true,
+      "computedGitAndSHAExact": true
+    },
+    {
+      "role": "test",
+      "path": "Packages/HanlinPlatform/Tests/HanlinScriptContractsTests/HanlinOpenUIPresentationMetadataTests.swift",
+      "git": "4435df1e691856a04a228eb26098a90e324221c6",
+      "bytes": 3231,
+      "sha256": "539f747f3821d3a9ca8e7e0dbd70c90cbeb2964218e8f94050c88863f5b04552",
+      "fullBodyReadback": true,
+      "computedGitAndSHAExact": true
+    },
+    {
+      "role": "test",
+      "path": "Packages/HanlinPlatform/Tests/HanlinScriptExtensionsTests/HanlinGetInvocationResultTests.swift",
+      "git": "9e95aaa5cd6034b0b6f561acbdca29da2fe5d576",
+      "bytes": 21127,
+      "sha256": "93324938a179a602b4cc568ff71c1a938611afc1304da66db9f7ca85e576de0e",
+      "fullBodyReadback": true,
+      "computedGitAndSHAExact": true
+    },
+    {
+      "role": "test",
+      "path": "Packages/HanlinPlatform/Tests/HanlinScriptExtensionsTests/HanlinInvocationOutcomeTests.swift",
+      "git": "814ec0f05cfe59eb46a1dd9dc35be7b8bf77f5a1",
+      "bytes": 14103,
+      "sha256": "e4acf2a9cd912da798de1c4c8b884fe67c23c07c23bde973f0a090416a54f730",
+      "fullBodyReadback": true,
+      "computedGitAndSHAExact": true
+    },
+    {
+      "role": "test",
+      "path": "Packages/HanlinPlatform/Tests/HanlinScriptExtensionsTests/HanlinInvocationQueueTests.swift",
+      "git": "e0a25d58fce3be8e11dd915a4998b1e2f7b52116",
+      "bytes": 36601,
+      "sha256": "2850b75210e443f3cd7bf490a7fcb5edfe290596f8f591201f4644a58e282fc6",
+      "fullBodyReadback": true,
+      "computedGitAndSHAExact": true
+    },
+    {
+      "role": "test",
+      "path": "Packages/HanlinPlatform/Tests/HanlinScriptExtensionsTests/HanlinNativeSnippetConfirmationTests.swift",
+      "git": "9a710f36a59a0e5d76384b2794ddf37c2a5f1362",
+      "bytes": 30563,
+      "sha256": "f2d2a9be9ebd739d189ca24f7dfcf1966bd31fd3d199c2fc7e9675c3600d407a",
+      "fullBodyReadback": true,
+      "computedGitAndSHAExact": true
+    },
+    {
+      "role": "test",
+      "path": "Packages/HanlinPlatform/Tests/HanlinScriptExtensionsTests/HanlinPreparedRequestStorageBudgetTests.swift",
+      "git": "168d347807031ef2df24bf7e008c16828c7052eb",
+      "bytes": 28317,
+      "sha256": "2aed590d62aec586c88f8e5e26f0b014c5d6369a183b9d1d2ea35b466fb08297",
+      "fullBodyReadback": true,
+      "computedGitAndSHAExact": true
+    },
+    {
+      "role": "test",
+      "path": "Packages/HanlinPlatform/Tests/HanlinScriptExtensionsTests/HanlinRichPresentationStateTests.swift",
+      "git": "5b522638197a53faaced93454439cdfd89db3db5",
+      "bytes": 20287,
+      "sha256": "dcdf4ed6e2bac722e691d53e6f41c29661c461b92223c600693f975fb35932c6",
+      "fullBodyReadback": true,
+      "computedGitAndSHAExact": true
+    },
+    {
+      "role": "test",
+      "path": "Packages/HanlinPlatform/Tests/HanlinScriptExtensionsTests/HanlinSharedMiniAppIngressTests.swift",
+      "git": "c12916ebb40c9d93dd5a2784f3166afb874498a2",
+      "bytes": 22941,
+      "sha256": "145dfa3dfd1e23d6656a2f58623978de6d2dbdde678c91f71093a69897a59778",
+      "fullBodyReadback": true,
+      "computedGitAndSHAExact": true
+    },
+    {
+      "role": "test",
+      "path": "Packages/HanlinPlatform/Tests/HanlinScriptExtensionsTests/HanlinSharedMiniAppRequestFileTests.swift",
+      "git": "fd8d41edd1b6ef67090182ec9715ef8d51e9e6ff",
+      "bytes": 13616,
+      "sha256": "197401442ae3198702429b40a4c906889300c1f9af354ddfe63a66db41c92e5f",
+      "fullBodyReadback": true,
+      "computedGitAndSHAExact": true
+    },
+    {
+      "role": "test",
+      "path": "Packages/HanlinPlatform/Tests/HanlinScriptExtensionsTests/HanlinSharedMiniAppRequestTests.swift",
+      "git": "1ba92afcb61a54582e4e8da3596f3abd1c137a7a",
+      "bytes": 17370,
+      "sha256": "2dfbe168fa6e8d08af6618d396ba29d524d288359ed86f0c63fda11c4598ae9a",
+      "fullBodyReadback": true,
+      "computedGitAndSHAExact": true
+    },
+    {
+      "role": "test",
+      "path": "Packages/HanlinPlatform/Tests/HanlinScriptStoreTests/HanlinScriptMiniAppRegistrationTests.swift",
+      "git": "8dd3b61094dfe4af51daa6c737330105a30c2291",
+      "bytes": 47208,
+      "sha256": "e84f6a9eee367d3d17d3853ed7959504c1c08514c79ee27abfdc99b691f8e536",
+      "fullBodyReadback": true,
+      "computedGitAndSHAExact": true
+    },
+    {
+      "role": "map",
+      "path": "MAP.json",
+      "git": "96aebdc9d9e98437d928c72a13228b7f28f55ea1",
+      "bytes": 104943,
+      "sha256": "100355ed9b356b36fe18b369018701a81184dd2390604dd6381f11f3e242ff1a",
+      "fullBodyReadback": true,
+      "computedGitAndSHAExact": true
+    },
+    {
+      "role": "inverse",
+      "path": "INVERSE.json",
+      "git": "2840cf072cfbe868577da4a0b3282a69b9387eeb",
+      "bytes": 226537,
+      "sha256": "636965097facfca133b8208bdd583441b3ba27608ea989dc74c14040648e9ca0",
+      "fullBodyReadback": true,
+      "computedGitAndSHAExact": true
+    },
+    {
+      "role": "patch",
+      "path": "PATCH.diff",
+      "git": "dc17e385f9934a636370c6dc2a0d79b1194f443f",
+      "bytes": 194189,
+      "sha256": "d71d3638714a7987d2efc9b4c8e8e117e26343de78c2e944af72a15b5d23d391",
+      "fullBodyReadback": true,
+      "computedGitAndSHAExact": true
+    },
+    {
+      "role": "dependencies",
+      "path": "DEPENDENCIES.json",
+      "git": "3c6f6abd49051f5ce23254fa36b3cc6fb66df1e8",
+      "bytes": 67674,
+      "sha256": "4fcff30c35502e8e4685fbff4632d6378d6873a490f7efd72127a8c8b9806e95",
+      "fullBodyReadback": true,
+      "computedGitAndSHAExact": true
+    },
+    {
+      "role": "readme",
+      "path": "README.md",
+      "git": "96704c2c2adaac018281d6170f38b5daf4b5d772",
+      "bytes": 11300,
+      "sha256": "978cec8fbe05f70d6e289b6a3475f4b3365d655b29695e46ba6c684744380e34",
+      "fullBodyReadback": true,
+      "computedGitAndSHAExact": true
+    },
+    {
+      "role": "source",
+      "path": "SOURCE-RECEIPT.json",
+      "git": "13898d094b890a5452d740c47c11cf62031b0c96",
+      "bytes": 32901,
+      "sha256": "31abacd354edeba8737be89b9bad037ca8261363323ce0bffd6000f151b6dadf",
+      "fullBodyReadback": true,
+      "computedGitAndSHAExact": true
+    }
+  ],
+  "mechanical": {
+    "files": 13,
+    "additions": 9,
+    "modifications": 4,
+    "deletions": 0,
+    "exactDonorBodies": 12,
+    "targetedComposition": 1,
+    "groups": 21,
+    "strictHunks": 16,
+    "plusLines": 3296,
+    "minusLines": 3,
+    "fullForwardAndReverse": true,
+    "declaredTestMethods": 156,
+    "currentMethodsPreserved": 39,
+    "executedCases": 0
+  },
+  "tree": {
+    "computedOnly": "5cfc0911f0be601ced7998fa5d688849b818ec40",
+    "changedScopedTrees": 9,
+    "preservedFrontierEntries": 173,
+    "inverseRestoresAllNine": true,
+    "created": false
+  },
+  "method": "Nineteen payloads were fetched as complete Git UTF-8 bodies, compared byte-for-byte with the retained final contents, and independently checked for Git blob hash, SHA256 and byte length. This author receipt is published and fully fetched separately. Existing donor postimages are reused; no duplicate reconstruction or execution is claimed.",
+  "peer": {
+    "owner": "/root/shortcuts_source",
+    "status": "pending at author seal",
+    "selfReviewIsNotIndependent": true
+  },
+  "limitations": [
+    "Only the pinned 13-path overlay is represented, not a full compiling rich Share composition or receiving-ref adoption.",
+    "All original tests and production source remain unexecuted in this lane.",
+    "Public entry fixtures require an unconfigured Apple package host; storage permissions require ordinary non-root execution.",
+    "Original resource/graph generation and configured-host/native/Shortcuts/physical gates remain external."
+  ],
+  "operations": {
+    "host": 0,
+    "compiler": 0,
+    "tests": 0,
+    "generator": 0,
+    "treeCreated": 0,
+    "commitCreated": 0,
+    "refs": 0,
+    "ciDispatch": 0
+  }
+}
