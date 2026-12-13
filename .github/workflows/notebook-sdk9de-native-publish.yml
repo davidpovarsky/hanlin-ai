@@ -1,0 +1,93 @@
+name: Notebook SDK9de original native publication
+
+on:
+  push:
+    branches: [publish/notebook-sdk9de-native-gilad-20261213-3ebed39c]
+    paths: [.github/workflows/notebook-sdk9de-native-publish.yml]
+
+permissions:
+  actions: read
+  contents: read
+
+concurrency:
+  group: notebook-sdk9de-publish-control-49145254989
+  cancel-in-progress: false
+
+jobs:
+  admit:
+    if: ${{ github.repository == 'davidpovarsky/hanlin-ai' && github.run_attempt == 1 && github.event.before == '9de976190130be3d22a8d67efd769cb74b657737' }}
+    runs-on: ubuntu-24.04
+    timeout-minutes: 3
+    steps:
+      - name: Verify exact completed original producer and prepared artifact
+        timeout-minutes: 2
+        env:
+          GH_TOKEN: ${{ github.token }}
+          PYTHONDONTWRITEBYTECODE: '1'
+          PYTHONUNBUFFERED: '1'
+        run: |
+          python3 -I -B - <<'PY'
+          import json, os, subprocess
+          REPO = "davidpovarsky/hanlin-ai"
+          SOURCE = "9de976190130be3d22a8d67efd769cb74b657737"
+          SOURCE_BRANCH = "fix/sdk-graph-inputs-8b23-daniel-20261213"
+          CONTROL_BRANCH = "publish/notebook-sdk9de-native-gilad-20261213-3ebed39c"
+          RUN = 49145254989
+          ARTIFACT = 16691135789
+          WORKFLOW = ".github/workflows/build-ios26-unsigned-ipa.yml"
+          def api(path):
+              return json.loads(subprocess.check_output(
+                  ["gh", "api", "repos/" + REPO + "/" + path],
+                  text=True, timeout=20))
+          def require(condition, message):
+              if not condition:
+                  raise SystemExit(message)
+          require(os.environ["GITHUB_REPOSITORY"] == REPO, "Repository differs")
+          require(os.environ["GITHUB_REF"] == "refs/heads/" + CONTROL_BRANCH, "Control ref differs")
+          require(os.environ["GITHUB_RUN_ATTEMPT"] == "1", "No automatic publication rerun")
+          require(os.environ["GITHUB_EVENT_NAME"] == "push", "Control event differs")
+          source = api("git/ref/heads/" + SOURCE_BRANCH)
+          require(source["object"]["sha"] == SOURCE, "Original producer ref changed")
+          control = api("git/commits/" + os.environ["GITHUB_SHA"])
+          require([p["sha"] for p in control["parents"]] == [SOURCE], "Control parent differs")
+          producer = api("actions/runs/" + str(RUN))
+          require(producer["id"] == RUN and producer["workflow_id"] == 310046367,
+                  "Original producer identity differs")
+          require(producer["head_sha"] == SOURCE and producer["head_branch"] == SOURCE_BRANCH,
+                  "Original source differs")
+          require(producer["path"].split("@", 1)[0] == WORKFLOW
+                  and producer["event"] == "workflow_dispatch" and producer["run_attempt"] == 1,
+                  "Original workflow or attempt differs")
+          require(producer["status"] == "completed" and producer["conclusion"] == "success",
+                  "Full original producer must complete successfully")
+          require(producer["repository"]["full_name"] == REPO
+                  and producer["head_repository"]["full_name"] == REPO,
+                  "Producer repository differs")
+          artifact = api("actions/artifacts/" + str(ARTIFACT))
+          require(artifact["id"] == ARTIFACT and artifact["name"] == "hanlin-sdk-native-prepared"
+                  and not artifact["expired"], "Prepared artifact identity differs")
+          require(artifact["workflow_run"]["id"] == RUN
+                  and artifact["workflow_run"]["head_sha"] == SOURCE,
+                  "Prepared artifact source differs")
+          require(artifact["size_in_bytes"] == 291527391
+                  and artifact.get("digest") == "sha256:3399e0c578d1c8376d2234fabb077d098fda21e02b9fb5947efaece15d3aecc7",
+                  "Prepared artifact bytes differ")
+          print(json.dumps({
+              "status": "EXACT_ORIGINAL_PUBLISHER_CALL_ADMITTED",
+              "sourceSHA": SOURCE, "producerRun": RUN, "producerAttempt": 1,
+              "artifactID": ARTIFACT, "controlSHA": os.environ["GITHUB_SHA"],
+              "catalogAcceptance": "PENDING_UNCHANGED_ORIGINAL_PUBLISHER",
+              "rebuild": False, "TestFlight": False
+          }, sort_keys=True))
+          PY
+
+  publish-original:
+    needs: admit
+    if: ${{ github.run_attempt == 1 && needs.admit.result == 'success' }}
+    permissions:
+      actions: read
+      contents: write
+    uses: davidpovarsky/hanlin-ai/.github/workflows/publish-sdk-native-artifacts.yml@9de976190130be3d22a8d67efd769cb74b657737
+    with:
+      prepared_run_id: '49145254989'
+      artifact_name: hanlin-sdk-native-prepared
