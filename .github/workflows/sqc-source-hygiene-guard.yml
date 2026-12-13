@@ -1,0 +1,38 @@
+name: SQC Source Hygiene Guard
+
+on:
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: sqc-source-hygiene-guard-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  source-hygiene:
+    name: Case-sensitivity & private-dep guard
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Checkout repository (lightweight sparse)
+        uses: actions/checkout@v4
+        with:
+          sparse-checkout: |
+            /Scripts/CI/
+            /Scripts/ProductSplit/
+            /Package.swift
+            /Packages/*/Package.swift
+            /Packages/**/Package.swift
+            /AI_HLY.xcodeproj/project.pbxproj
+            /.gitmodules
+          sparse-checkout-cone-mode: false
+
+      - name: Run source hygiene guard
+        run: python3 Scripts/CI/check_source_hygiene.py
+
+      - name: Run source hygiene & fixture unit tests
+        run: |
+          python3 -m unittest             Scripts/CI/Tests/test_check_source_hygiene.py             Scripts/CI/Tests/test_mcp_wire_reconciliation.py             Scripts/CI/Tests/test_shortcut_migration.py             Scripts/CI/Tests/test_shortcut_native_lists.py

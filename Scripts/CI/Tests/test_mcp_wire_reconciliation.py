@@ -7,7 +7,7 @@ import re
 import unittest
 
 SOURCE = pathlib.Path(__file__).resolve().parents[1] / "IntegrationValidation/run_host_mcp_wire_comparison.py"
-TRANSCRIPT = pathlib.Path(__file__).parent / "fixtures/mcp-wire-swift-testing-6.4.2.txt"
+TRANSCRIPT = pathlib.Path(__file__).parent / "Fixtures/mcp-wire-swift-testing-6.4.2.txt"
 # Exact terminal bytes from native run 46042428539, full log SHA256 b96460920bd1acc4cc8c0d6572af89a7f382ce091e7163c73660905599ec09df.
 TRANSCRIPT_SHA256 = "90d8588a16606e1f5af988edad6154c90f4b0410706d5d51dcc93c47bef5b3fd"
 
