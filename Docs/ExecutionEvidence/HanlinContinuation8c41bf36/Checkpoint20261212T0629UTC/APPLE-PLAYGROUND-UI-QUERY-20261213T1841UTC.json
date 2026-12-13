@@ -1,0 +1,35 @@
+{
+  "schema": "B_APPLE_PLAYGROUND_UI_EXACT_SCOPE_QUERY_V1",
+  "atUTC": "2026-12-13T18:20:06.774Z",
+  "sourceBase": "c24df5c267ed3a6df66066dea500d53fd86b029f",
+  "currentShared": "54e6908d845cc76d7802020319c5b4cfb4608ff1",
+  "proposedNewPath": "AI_HLYUITests/HanlinApplePlaygroundUITests.swift",
+  "currentTree": "b6a7c183320c9c2e5ad233b1352d59aaf747394f",
+  "fullTreePathAbsent": true,
+  "target": "AI_HLYUITests",
+  "projectChange": false,
+  "requestedScope": "B3/B13-specific UI assertions through original app/navigation only; shared helper/project and M TextStudio tests unchanged.",
+  "preserved": [
+    "All39 current test directory entries",
+    "HanlinSidebarAcceptanceNavigation.swift",
+    "HanlinPrimaryNavigationSmokeUITests.swift",
+    "HanlinAgentHomePreviewUITests.swift",
+    "Current project/scheme",
+    "M TextStudio UI fixture scope",
+    "B1/B2 and all standalone source proposals"
+  ],
+  "questions": [
+    "Any active/pending/unpublished/equivalent Apple Playground UI fixture in this exact scope?",
+    "An existing original heterogeneous catalog fixture or trusted row-status oracle?",
+    "An existing original inspection completion hold/release or observation-only retirement witness usable from the real UI route?"
+  ],
+  "candidateProductionTestabilityChanges": [],
+  "sourcePreparationOnly": true,
+  "sourceDraftCreated": false,
+  "nativeAndProviderCalls": 0,
+  "findingsPin": {
+    "bytes": 12708,
+    "sha256": "e47f6b30238c3f62ef67ac4964cf87f5f6f3992c64554f6392586184e1d427cd",
+    "gitBlob": "4514170fd3d9a810d4b2261b683195c3e1789dd6"
+  }
+}

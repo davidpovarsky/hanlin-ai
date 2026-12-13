@@ -1,0 +1,83 @@
+{
+  "schema": "H_H15_H18_COMPOSITION_FULL_PEER_AUTHOR_RECEPTION_V1",
+  "status": "CLOSED_SOURCE_CLEAR_COMPOSITION_ONLY_NO_CORRECTION_NOT_RUN",
+  "author": "/root/hanlin_release",
+  "reviewer": "/root/backlog_product",
+  "repository": "davidpovarsky/hanlin-ai",
+  "atUTC": "2026-12-13T18:03:49.514Z",
+  "candidate": {
+    "bytes": 1301253,
+    "sha256": "d0f0d852a054fb28e624ed4beb70209c15c142f740ad3e5d2d6d3e17d26eac15",
+    "gitBlob": "59d79bf8b3cada61c5857db4fa6cdab527814204"
+  },
+  "peer": {
+    "bytes": 146763,
+    "sha256": "e29ada7d560b2f41e716285da461ab8f37cf208678eca3019e8f769d9d871e7c",
+    "gitBlob": "ce7d91ff117dc0ecfc4f10264b6d45f86a1213e2"
+  },
+  "authenticated": {
+    "records": 16,
+    "aggregateBytes": 132102,
+    "allPinsExact": true,
+    "atUTC": "2026-12-13T18:03:22.048Z",
+    "inputPins": 82,
+    "allInputPinsExact": true,
+    "fullHandoffFindingsMechanicalTreeParentProvidersComponentReuseInteractionsConsumed": true,
+    "nestedComponentRecords": 61,
+    "componentReviewsRepeated": 0
+  },
+  "originalProviderRestoration": {
+    "leaves": 2,
+    "pin": {
+      "bytes": 3008573,
+      "sha256": "136240df885bcb7720b00ac0199251bb66953e4d08bf6b520a266acb633568eb",
+      "gitBlob": "e25a163a73a6f7e88f267dfa3403fa80126d6140"
+    },
+    "exact": true
+  },
+  "reviewedEquality": {
+    "inputPins": 82,
+    "allExact": true,
+    "fullPatch": true,
+    "plan": true
+  },
+  "acceptedVerdict": "SOURCE_CLEAR_COMPOSITION_ONLY_NO_CORRECTION",
+  "sourceCorrectionRequested": false,
+  "scope": {
+    "parent": "c24df5c267ed3a6df66066dea500d53fd86b029f",
+    "computedTree": "ac311d84b692236cd276cbbd939b2eec960e9dea",
+    "componentIds": [
+      "H15",
+      "H16",
+      "H17",
+      "H18"
+    ],
+    "productionChangedSpans": 6,
+    "preservedSourceSpans": 7,
+    "verbatimFixtureAppends": 4,
+    "originalMethods": 9,
+    "newMethods": 10,
+    "declaredInvocations": 21,
+    "sourceInferredBuilderCalls": 38
+  },
+  "limits": [
+    "No joint malformed/non-String Gemini content with a query/fragment-only operation marker is newly tested.",
+    "No joint enabled manual Anthropic thinking with encoded/query/fragment endpoint variants is newly tested.",
+    "H10/H14/H12 and all standalone source packets remain separate; no whole-file substitution or implicit composition.",
+    "Current source-owner responses, branch/commit/publication plan and native/executable route remain separate and unissued.",
+    "All component model, URL, Base64-versus-JPEG, original caller and current Main adoption limits are retained.",
+    "All21 invocations/38 source-inferred calls remain NOT_RUN; original methods are not replayed."
+  ],
+  "counts": {
+    "immutablePeerReads": 1,
+    "originalSourceGETs": 0,
+    "currentMetadataGETs": 0,
+    "repeatedComponentSemanticReviews": 0,
+    "additionalCompositionReviews": 0,
+    "sourcePlanCalls": 0,
+    "host": 0,
+    "compiler": 0,
+    "tests": 0,
+    "native": 0
+  }
+}

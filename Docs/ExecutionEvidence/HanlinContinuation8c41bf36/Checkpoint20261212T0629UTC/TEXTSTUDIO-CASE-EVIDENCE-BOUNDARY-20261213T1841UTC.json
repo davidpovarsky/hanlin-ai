@@ -1,0 +1,153 @@
+{
+  "schema": "TEXTSTUDIO_EXACT_TWO_CASE_RESULT_ATTACHMENT_BOUNDARY_FULL_V1",
+  "repository": "davidpovarsky/hanlin-ai",
+  "status": "FROZEN_READ_ONLY_RESULT_CONTRACT",
+  "createdAtUTC": "2026-12-13T18:31:15.980Z",
+  "entryCount": 9,
+  "aggregateBytes": 20944,
+  "entries": [
+    {
+      "name": "acceptance/CONTRACT.json",
+      "pin": {
+        "bytes": 9269,
+        "sha256": "c41b7db95dc41cb7ef86c9c7f91fedb20da44ed7a7ff9c0003d1f9eaa8ef45ee",
+        "gitBlob": "c1c1cf7835ee5ac8a854346c0c6fc73c115f7599"
+      },
+      "provenance": {
+        "kind": "M_AUTHORED_ACTUAL_EVIDENCE_BOUNDARY"
+      },
+      "text": "{\n  \"schema\": \"TEXTSTUDIO_TWO_CASE_SOURCE_IMAGE_AND_ATTACHMENT_ACCEPTANCE_V1\",\n  \"status\": \"SOURCE_MAPPING_QUALIFIED_ACTUAL_IMAGES_RESULTS_AND_ATTACHMENTS_NOT_PRODUCED\",\n  \"createdAtUTC\": \"2026-12-13T18:31:15.908Z\",\n  \"scope\": [\n    \"AI_HLYUITests/HanlinTextStudioUITests/testStandaloneCopyLabelAndClipboardRoundTrip\",\n    \"AI_HLYUITests/HanlinTextStudioUITests/testCompletedEmptyTransformExposesResultActions\"\n  ],\n  \"fixtureSourceAuthored\": 0,\n  \"currentTargetMapping\": {\n    \"base\": \"54e6908d845cc76d7802020319c5b4cfb4608ff1\",\n    \"miniImage\": {\n      \"scheme\": \"HanlinMiniApps\",\n      \"schemePin\": {\n        \"bytes\": 3843,\n        \"sha256\": \"45badd3c80274ccba347b3a511b3a1f889b6a0e9e2adfa53198870cc79eaaad7\",\n        \"gitBlob\": \"e4941679bbebe2411aed0e716b2d71f923a28d7b\"\n      },\n      \"target\": \"F80000000000000000000001\",\n      \"product\": \"HanlinMiniApps.app\",\n      \"frameworksPhase\": \"F8000000000000000000000B\",\n      \"frameworkBuildFile\": \"F9858E7B262BF62A8990F179\",\n      \"productReference\": \"F70000000000000000000041\",\n      \"packageReference\": \"AC1900000000000000000001\",\n      \"packageKind\": \"XCLocalSwiftPackageReference\",\n      \"relativePath\": \".\",\n      \"library\": \"HanlinTextStudioMiniApp\",\n      \"targetPath\": \"Packages/HanlinTextStudioMiniApp/Sources/HanlinTextStudioMiniApp\",\n      \"requiredView\": {\n        \"bytes\": 36992,\n        \"sha256\": \"8f19a7b3ccbb620162c1ca95ef8bde72b479ecc3757a57c04147404f1cd7e01f\",\n        \"gitBlob\": \"f4ae022cc4e571e8fc1fa8c7cbdd2cc08e038944\"\n      }\n    },\n    \"testImage\": {\n      \"scheme\": \"AI_HLY\",\n      \"schemePin\": {\n        \"bytes\": 5513,\n        \"sha256\": \"1a37dc5e015ee2e29e873f3e6d6035d6e933ec4eb27848c1263e51c9958af480\",\n        \"gitBlob\": \"955191a3ac9879d198999af6cd4810518a10ec89\"\n      },\n      \"target\": \"E30000000000000000000003\",\n      \"product\": \"AI_HLYUITests.xctest\",\n      \"sourceGroup\": \"E30000000000000000000002\",\n      \"path\": \"AI_HLYUITests\",\n      \"membership\": \"File-system-synchronized root with no exceptions; new file absent at current54 and no project edit required.\",\n      \"targetApp\": \"HanlinApp (AI_Hanlin.app)\",\n      \"drivenCompanion\": \"The test's explicit XCUIApplication(bundleIdentifier: com.itorah.hanlinminiapps) drives the separately installed shipping companion; the UI target is not renamed or retargeted.\"\n    },\n    \"runtimeLimit\": \"This is source/target membership only. No Mach-O, .xctestrun, test enumeration, installed app, native link result or binary hash exists for the proposed two cases yet.\"\n  },\n  \"actualImageAssociationRequired\": [\n    \"Bind the adopted source commit/tree and full f4ae022c TextStudio postimage, future new fixture bytes, current project/scheme/root-manifest and unchanged supporting source before compilation. Recheck source after the build; do not infer this from marketing8402 or git HEAD text alone.\",\n    \"Use the original paired product outputs from the same owned checkout/DerivedData build. Record actual app Info.plist bundle identities and original product/resource/entitlement checks; retain actual executable and UI test-bundle identities through the selected run.\",\n    \"Bind actual .xctestrun/TestBundlePath and target application identity to that build and exact two test paths. Do not treat the project test-target row or method-name proposal as runtime discovery.\",\n    \"Install only those newly produced apps on the newly created owned Simulator. A user-installed companion or previous distribution image cannot substitute.\"\n  ],\n  \"existingResultPath\": {\n    \"runner\": {\n      \"bytes\": 123586,\n      \"sha256\": \"faf4d5a406fd14301229a6084ee6005df66179c4ba253bee89befd6f805249bb\",\n      \"gitBlob\": \"8b9164ecf344d817ec1745d92be766ce9754e460\"\n    },\n    \"path\": \"Scripts/ProductSplit/run_paired_acceptance.py\",\n    \"scopeAdmission\": \"Named TEST_PLANS tuple required; unknown scope rejected. No two-case TextStudio entry currently exists.\",\n    \"nativeCommand\": \"Original AI_HLY test-without-building plus -only-testing for each admitted selector.\",\n    \"actualSummary\": \"The paired path requires process code0, passedTests==expectedCount, failedTests0 and skippedTests0.\",\n    \"nodeVerifier\": {\n      \"path\": \"Scripts/CI/verify_selected_tests.py\",\n      \"pin\": {\n        \"bytes\": 2000,\n        \"sha256\": \"4ae4a28934341461b364a9b83fb891ca214da64cf3046635278fb4e6837caad5\",\n        \"gitBlob\": \"b19ac545b8ef1310456318c3b47076e01fa01779\"\n      },\n      \"ref\": \"54e6908d845cc76d7802020319c5b4cfb4608ff1\",\n      \"call\": \"--results <evidence>/test-nodes.json --selectors <comma-joined exact names>\",\n      \"completeDefinition\": \"ACTUAL_CURRENT54_FULL_IMMUTABLE_READ\",\n      \"behavior\": [\n        \"Traverses original testNodes/children and considers only Test Case nodes whose result is Passed, Failed or Expected Failure.\",\n        \"Uses nodeIdentifierURL first, otherwise nodeIdentifier; decodes test:// URL paths and removes a terminal ().\",\n        \"Matches the requested path or original suffix/contained-prefix form, then accepts the original older-format bundle-omitted suffix.\"\n      ],\n      \"exactLimit\": \"Presence-only: it neither proves each requested case Passed nor rejects extra executed nodes nor binds screenshots/AX files. No change or new acceptance proof is implied by this intake.\"\n    },\n    \"countLimit\": \"A count of2 is necessary but cannot by itself establish the two requested identities or absence of unrelated result nodes.\",\n    \"actualTwoCaseCondition\": \"Retain the original presence verifier and aggregate gate; additionally inspect the actual result records for the two stable selectors individually Passed, exact target/source association and no unrelated execution claim. Actual receipt still required; no simulated nodes or result parser execution here.\"\n  },\n  \"existingAttachmentPath\": {\n    \"uiFixtureConvention\": {\n      \"path\": \"AI_HLYUITests/MiniAppAuthoringUITests.swift\",\n      \"pin\": {\n        \"bytes\": 8294,\n        \"sha256\": \"5429e9bede4d5c43dd90d8153701328587943e9ffb31d16450f3c015a525f69c\",\n        \"gitBlob\": \"464208a4e7c0b077d65d73fed093efabb883c37c\"\n      },\n      \"behavior\": \"Adds XCTAttachment(screenshot: app.screenshot()) with keepAlways on foreground app in tearDown; on failure also attaches actual app.debugDescription. Attachments belong to the executing XCTest case. No current TextStudio fixture code is inferred.\"\n    },\n    \"pairedExport\": {\n      \"operation\": \"xcrun xcresulttool export attachments --path <Paired.xcresult> --output-path <paired-attachments>\",\n      \"admission\": \"Only the explicit existing scope set enters this finally block; a newly added TEST_PLANS row alone would not export.\",\n      \"behavior\": \"Exports each existing result bundle, records path/exit code or error; allow_failure=True. Export failure does not replace an already assigned EXECUTED_PASS status.\",\n      \"limit\": \"Thus UI result success does not prove export success, image presence or visual approval.\"\n    },\n    \"plannedEvidenceOnly\": [\n      {\n        \"selector\": \"AI_HLYUITests/HanlinTextStudioUITests/testStandaloneCopyLabelAndClipboardRoundTrip\",\n        \"criticalState\": \"Nonempty original editor with the uniquely identified, exact-label Copy control enabled, then actual Copy/Clear/Paste restored payload.\",\n        \"witness\": \"Keep the source assertions decisive; retain a screenshot and accessibility evidence associated with this actual test record. A screenshot of the icon does not prove spoken VoiceOver.\"\n      },\n      {\n        \"selector\": \"AI_HLYUITests/HanlinTextStudioUITests/testCompletedEmptyTransformExposesResultActions\",\n        \"criticalState\": \"Completed-empty After state with original Replace Draft with Result and Copy Result controls present/enabled, before Replace returns to empty Editor.\",\n        \"witness\": \"Capture the critical completed state in this test record before navigation destroys it; retain final empty-editor assertion. A final blank editor screenshot alone is insufficient evidence of completed versus pending.\"\n      }\n    ],\n    \"actualAcceptance\": \"For each exact passed case, require its actual result record plus the intended screenshot/AX attachment references, successful original export if requested, actual output filenames and nonempty file hashes. Bind using the actual tool's result/attachment manifest rather than an invented manifest schema. Treat unavailable attachments as evidence incomplete, not accepted visual coverage.\",\n    \"separateJudgment\": \"Human visual, typography/color, VoiceOver speech and device-family claims remain outside the two automated assertions.\"\n  },\n  \"counts\": {\n    \"newScenarios\": 0,\n    \"additionalRuntimeInputs\": 0,\n    \"newController\": 0,\n    \"fixtureCode\": 0,\n    \"host\": 0,\n    \"tests\": 0,\n    \"native\": 0,\n    \"newImmutableDefinitionRead\": 1\n  },\n  \"ownerStatus\": {\n    \"SDK\": \"Root reports current all4 NONE, message68f2c7bd at18:15\",\n    \"PRO\": \"Root reports current root+all3 fresh NONE18:28 for exact standalone Copy/Clear/Paste and completed-empty/Replace; instance/access/mounted/draft/embedded scopes excluded\",\n    \"Main\": \"PENDING\",\n    \"localB\": \"NONE\",\n    \"localH\": \"NONE\",\n    \"newPermission\": \"Root permits a minimal unissued fixture draft in memory while Main is pending; no source branch/product edit/adoption. This report itself contains no fixture source.\"\n  }\n}\n"
+    },
+    {
+      "name": "actual/verify_selected_tests.py",
+      "pin": {
+        "bytes": 2000,
+        "sha256": "4ae4a28934341461b364a9b83fb891ca214da64cf3046635278fb4e6837caad5",
+        "gitBlob": "b19ac545b8ef1310456318c3b47076e01fa01779"
+      },
+      "provenance": {
+        "kind": "ACTUAL_CURRENT54_DEFINING_SOURCE",
+        "path": "Scripts/CI/verify_selected_tests.py",
+        "sha": "b19ac545b8ef1310456318c3b47076e01fa01779"
+      },
+      "text": "\"\"\"Reject an empty/omitted requested XCTest or Swift Testing execution.\n\nUses actual xcresulttool test nodes, never the xcodebuild exit code or a suite\nheading. A failed case counts as executed; xcodebuild still owns its failure.\n\"\"\"\nimport argparse\nimport json\nfrom pathlib import Path\nfrom urllib.parse import unquote, urlparse\n\n\ndef missing_selectors(results, selectors):\n    executed = []\n    pending = list(results.get(\"testNodes\", []))\n    while pending:\n        node = pending.pop()\n        pending.extend(node.get(\"children\", []))\n        if node.get(\"nodeType\") != \"Test Case\" or node.get(\"result\") not in {\"Passed\", \"Failed\", \"Expected Failure\"}:\n            continue\n        identifier = node.get(\"nodeIdentifierURL\") or node.get(\"nodeIdentifier\", \"\")\n        if identifier.startswith(\"test://\"):\n            identifier = unquote(urlparse(identifier).path).strip(\"/\")\n        executed.append(identifier.removesuffix(\"()\"))\n    missing = []\n    for selector in selectors:\n        requested = selector.strip().removesuffix(\"()\")\n        if not any(value == requested or value.endswith(\"/\" + requested)\n                   or (\"/\" + requested + \"/\") in (\"/\" + value + \"/\") for value in executed):\n            # Older xcresult versions omit the bundle in nodeIdentifier.\n            suffix = requested.split(\"/\", 1)[-1]\n            if not any(value == suffix or value.startswith(suffix + \"/\") for value in executed):\n                missing.append(selector)\n    return missing\n\n\nif __name__ == \"__main__\":\n    parser = argparse.ArgumentParser(description=__doc__)\n    parser.add_argument(\"--results\", type=Path, required=True)\n    parser.add_argument(\"--selectors\", required=True)\n    args = parser.parse_args()\n    missing = missing_selectors(json.loads(args.results.read_text(encoding=\"utf-8\")), args.selectors.split(\",\"))\n    if missing:\n        raise SystemExit(\"Requested tests did not execute: \" + \", \".join(missing))\n    print(\"Requested test execution found in actual xcresult nodes.\")\n"
+    },
+    {
+      "name": "actual/VERIFIER-REQUEST.json",
+      "pin": {
+        "bytes": 181,
+        "sha256": "a76ae4fdc50cb9fdec53238a6284dd5b4b5645dd3e2a52ae7a1dba7d423b691e",
+        "gitBlob": "320e4a610c0b894de70db35d114d9070a9c09aae"
+      },
+      "provenance": {
+        "kind": "ACTUAL_REQUEST"
+      },
+      "text": "{\n  \"repository_full_name\": \"davidpovarsky/hanlin-ai\",\n  \"path\": \"Scripts/CI/verify_selected_tests.py\",\n  \"ref\": \"54e6908d845cc76d7802020319c5b4cfb4608ff1\",\n  \"encoding\": \"utf-8\"\n}\n"
+    },
+    {
+      "name": "actual/VERIFIER-PROVIDER.json",
+      "pin": {
+        "bytes": 2545,
+        "sha256": "b00e2eff067486faec9a38282552883dc77d4396fa1479d1b5f0d950df1d6607",
+        "gitBlob": "7c00cdd09a141f50b3fb8279aa34aa1ec3379bd1"
+      },
+      "provenance": {
+        "kind": "COMPLETE_ACTUAL_PROVIDER"
+      },
+      "text": "{\n  \"content\": [\n    {\n      \"type\": \"text\",\n      \"text\": \"Action completed.\"\n    }\n  ],\n  \"structuredContent\": {\n    \"content\": \"\\\"\\\"\\\"Reject an empty/omitted requested XCTest or Swift Testing execution.\\n\\nUses actual xcresulttool test nodes, never the xcodebuild exit code or a suite\\nheading. A failed case counts as executed; xcodebuild still owns its failure.\\n\\\"\\\"\\\"\\nimport argparse\\nimport json\\nfrom pathlib import Path\\nfrom urllib.parse import unquote, urlparse\\n\\n\\ndef missing_selectors(results, selectors):\\n    executed = []\\n    pending = list(results.get(\\\"testNodes\\\", []))\\n    while pending:\\n        node = pending.pop()\\n        pending.extend(node.get(\\\"children\\\", []))\\n        if node.get(\\\"nodeType\\\") != \\\"Test Case\\\" or node.get(\\\"result\\\") not in {\\\"Passed\\\", \\\"Failed\\\", \\\"Expected Failure\\\"}:\\n            continue\\n        identifier = node.get(\\\"nodeIdentifierURL\\\") or node.get(\\\"nodeIdentifier\\\", \\\"\\\")\\n        if identifier.startswith(\\\"test://\\\"):\\n            identifier = unquote(urlparse(identifier).path).strip(\\\"/\\\")\\n        executed.append(identifier.removesuffix(\\\"()\\\"))\\n    missing = []\\n    for selector in selectors:\\n        requested = selector.strip().removesuffix(\\\"()\\\")\\n        if not any(value == requested or value.endswith(\\\"/\\\" + requested)\\n                   or (\\\"/\\\" + requested + \\\"/\\\") in (\\\"/\\\" + value + \\\"/\\\") for value in executed):\\n            # Older xcresult versions omit the bundle in nodeIdentifier.\\n            suffix = requested.split(\\\"/\\\", 1)[-1]\\n            if not any(value == suffix or value.startswith(suffix + \\\"/\\\") for value in executed):\\n                missing.append(selector)\\n    return missing\\n\\n\\nif __name__ == \\\"__main__\\\":\\n    parser = argparse.ArgumentParser(description=__doc__)\\n    parser.add_argument(\\\"--results\\\", type=Path, required=True)\\n    parser.add_argument(\\\"--selectors\\\", required=True)\\n    args = parser.parse_args()\\n    missing = missing_selectors(json.loads(args.results.read_text(encoding=\\\"utf-8\\\")), args.selectors.split(\\\",\\\"))\\n    if missing:\\n        raise SystemExit(\\\"Requested tests did not execute: \\\" + \\\", \\\".join(missing))\\n    print(\\\"Requested test execution found in actual xcresult nodes.\\\")\\n\",\n    \"encoding\": \"utf-8\",\n    \"sha\": \"b19ac545b8ef1310456318c3b47076e01fa01779\",\n    \"display_url\": \"https://github.com/davidpovarsky/hanlin-ai/blob/54e6908d845cc76d7802020319c5b4cfb4608ff1/Scripts/CI/verify_selected_tests.py\",\n    \"display_title\": \"verify_selected_tests.py\"\n  },\n  \"isError\": false\n}\n"
+    },
+    {
+      "name": "actual/VERIFIER-READ.json",
+      "pin": {
+        "bytes": 533,
+        "sha256": "99500361b25bb97a68155d5204446704da61d7a92d23215d3d0f00cef9dd0e50",
+        "gitBlob": "7ba456dfa8a25a723bd63f4eaf186cf2ad583502"
+      },
+      "provenance": {
+        "kind": "M_MECHANICAL_ACTUAL_READ_JOIN"
+      },
+      "text": "{\n  \"enteredAtUTC\": \"2026-12-13T18:29:41.500Z\",\n  \"returnedAtUTC\": \"2026-12-13T18:29:41.860Z\",\n  \"bodyPin\": {\n    \"bytes\": 2000,\n    \"sha256\": \"4ae4a28934341461b364a9b83fb891ca214da64cf3046635278fb4e6837caad5\",\n    \"gitBlob\": \"b19ac545b8ef1310456318c3b47076e01fa01779\"\n  },\n  \"providerPin\": {\n    \"bytes\": 2545,\n    \"sha256\": \"b00e2eff067486faec9a38282552883dc77d4396fa1479d1b5f0d950df1d6607\",\n    \"gitBlob\": \"7c00cdd09a141f50b3fb8279aa34aa1ec3379bd1\"\n  },\n  \"providerSHAEqualsComputedGitBlob\": true,\n  \"sourceCodeExecuted\": false\n}\n"
+    },
+    {
+      "name": "reused/ORIGINAL-UI-ATTACHMENTS.swift",
+      "pin": {
+        "bytes": 683,
+        "sha256": "c9ffa2baa6dbbea4b9e7692cb1e9ce3fbb72423b3c136bf044fb5ad35b3328f9",
+        "gitBlob": "57b06825090fbf89c3b4a16047f0d1916f7bba70"
+      },
+      "provenance": {
+        "kind": "EXACT_ORIGINAL_FIXTURE_FRAGMENT",
+        "parent": {
+          "bytes": 8294,
+          "sha256": "5429e9bede4d5c43dd90d8153701328587943e9ffb31d16450f3c015a525f69c",
+          "gitBlob": "464208a4e7c0b077d65d73fed093efabb883c37c"
+        },
+        "path": "AI_HLYUITests/MiniAppAuthoringUITests.swift",
+        "lines": {
+          "from": 19,
+          "to": 30
+        },
+        "sourcePacket": "1ab1700ae9c08986a625f24295ad201649709531"
+      },
+      "text": "    override func tearDownWithError() throws {\n        for (name, app) in [(\"Hanlin AI\", ai), (\"MiniApps\", mini)] {\n            if app.state == .runningForeground {\n                let screenshot = XCTAttachment(screenshot: app.screenshot())\n                screenshot.name = name + \" authoring\"; screenshot.lifetime = .keepAlways; add(screenshot)\n                if testRun?.hasSucceeded == false {\n                    let tree = XCTAttachment(string: app.debugDescription)\n                    tree.name = name + \" authoring accessibility\"; tree.lifetime = .keepAlways; add(tree)\n                }\n            }\n            if app.state != .notRunning { app.terminate() }\n        }\n"
+    },
+    {
+      "name": "reused/ORIGINAL-SELECTED-RESULT.py",
+      "pin": {
+        "bytes": 2958,
+        "sha256": "544daec491df881ea210c5cdbb6c2ec03a9755c676db2eff2113b453374d8667",
+        "gitBlob": "02c98d82fb9e4bf04501fe69afb86415ba77ddf4"
+      },
+      "provenance": {
+        "kind": "EXACT_ORIGINAL_RUNNER_FRAGMENT",
+        "parent": {
+          "bytes": 123586,
+          "sha256": "faf4d5a406fd14301229a6084ee6005df66179c4ba253bee89befd6f805249bb",
+          "gitBlob": "8b9164ecf344d817ec1745d92be766ce9754e460"
+        },
+        "path": "Scripts/ProductSplit/run_paired_acceptance.py",
+        "lines": {
+          "from": 1695,
+          "to": 1742
+        },
+        "sourcePacket": "35062596e9f49d2639e336fe9257f5cb8b57a3a6"
+      },
+      "text": "        result = EVIDENCE / \"Paired.xcresult\"\n        argv = test_base + [\"-scheme\", \"AI_HLY\", \"test-without-building\",\n            \"-resultBundlePath\", str(result),\n            \"-test-timeouts-enabled\", \"YES\", \"-maximum-test-execution-time-allowance\",\n            \"1200\" if TEST_SCOPE in {\"miniapp_studio_gallery_os\", \"miniapp_studio_editor_os\"} else \"600\"]\n        argv += [\"-only-testing:\" + selector for selector in selectors]\n        if TEST_SCOPE in MIGRATION_SCOPES:\n            from upgrade_shortcut_migration import test_command\n            argv = test_command(argv, state[\"migration_inputs\"])\n        code, _ = command(argv, \"paired-tests.log\",\n                          timeout=7200 if TEST_SCOPE in {\"miniapp_studio_gallery_os\", \"miniapp_studio_editor_os\"} else\n                          5400 if TEST_SCOPE == \"miniapp_system_surfaces_os\" else 2100,\n                          allow_failure=True)\n        if migration_upgrade_setup:\n            from upgrade_shortcut_migration import finish\n            state[\"migration_upgrade_exit\"] = finish(migration_upgrade_setup, state)\n            migration_upgrade_setup = None\n        if system_input_producer:\n            finish_system_surface_input_producer(system_input_producer, state)\n            system_input_producer = None\n        if studio_input_producer:\n            from studio_source_input import finish\n            finish(studio_input_producer, state)\n            studio_input_producer = None\n        if shortcut_observer:\n            observer_code = finish_shortcut_observer(shortcut_observer, state)\n            shortcut_observer = None\n            report = state[\"shortcut_observer\"].get(\"report\", {})\n            runs = report.get(\"runs\", {})\n            state[\"shortcut_observer\"][\"allSelectedCasesObserved\"] = (\n                observer_code == 0 and len(runs) == expected_tests and all(\n                    row.get(\"completionWritten\") is True for row in runs.values()))\n        state[\"status\"] = \"INFRA_ERROR\"\n        if result.exists():\n            _, raw = command([\"xcrun\", \"xcresulttool\", \"get\", \"test-results\", \"summary\",\n                \"--path\", str(result)], \"test-summary.json\")\n            summary = json.loads(raw)\n            state[\"summary\"] = summary\n            command([\"xcrun\", \"xcresulttool\", \"get\", \"test-results\", \"tests\",\n                \"--path\", str(result)], \"test-nodes.json\")\n            command([sys.executable, \"Scripts/CI/verify_selected_tests.py\",\n                \"--results\", str(EVIDENCE / \"test-nodes.json\"), \"--selectors\", \",\".join(selectors)],\n                \"requested-tests.log\")\n            if code == 0 and summary.get(\"passedTests\") == expected_tests and summary.get(\"failedTests\", 0) == 0 \\\n                    and summary.get(\"skippedTests\", 0) == 0:\n                state.update(status=\"EXECUTED_PASS\", ui=\"EXECUTED_PASS\")\n            elif summary.get(\"failedTests\", 0):\n                state.update(status=\"TEST_FAILED\", ui=\"TEST_FAILED\")\n"
+    },
+    {
+      "name": "reused/ORIGINAL-ATTACHMENT-EXPORT.py",
+      "pin": {
+        "bytes": 1776,
+        "sha256": "541e1bafdb564644a8fdfdc0cbde14dc69bb59a25ef0d46fed2660f675986bb1",
+        "gitBlob": "2c78706464e2ea8688b8f293daa5ce4bf04b16a2"
+      },
+      "provenance": {
+        "kind": "EXACT_ORIGINAL_RUNNER_FRAGMENT",
+        "parent": {
+          "bytes": 123586,
+          "sha256": "faf4d5a406fd14301229a6084ee6005df66179c4ba253bee89befd6f805249bb",
+          "gitBlob": "8b9164ecf344d817ec1745d92be766ce9754e460"
+        },
+        "path": "Scripts/ProductSplit/run_paired_acceptance.py",
+        "lines": {
+          "from": 1807,
+          "to": 1823
+        },
+        "sourcePacket": "35062596e9f49d2639e336fe9257f5cb8b57a3a6"
+      },
+      "text": "        # Retain the actual test attachments for visual inspection of the sheet\n        # and repaired app; a final simulator screenshot is not a substitute.\n        if TEST_SCOPE in {\"miniapp_shortcut_migration_nativescript_os\", \"miniapp_shortcut_migration_expo_os\", \"miniapp_authoring\", \"miniapp_sdk04\", \"miniapp_complete\", \"miniapp_native_lists_nativescript_os\", \"miniapp_native_lists_expo_os\", \"miniapp_shortcuts_os\", \"miniapp_shortcut_concurrency_os\", \"miniapp_shortcut_long_running_os\", \"miniapp_widget_recovery_os\", \"miniapp_widget_state_os\", \"miniapp_widget_voiceover_os\", \"miniapp_widget_families_os\", \"miniapp_widget_layout_os\", \"miniapp_widget_components_os\", \"miniapp_widget_appearance_controls_os\", \"miniapp_system_surfaces_os\", \"miniapp_studio_gallery_os\", \"miniapp_studio_editor_os\", \"miniapp_liveactivity_lifecycle_expo_os\", \"miniapp_liveactivity_lifecycle_nativescript_os\"}:\n            state[\"attachment_exports\"] = []\n            for name in [\"OriginalRuntimes\", \"Paired\"]:\n                bundle = EVIDENCE / (name + \".xcresult\")\n                if not bundle.exists():\n                    continue\n                destination = EVIDENCE / (name.lower() + \"-attachments\")\n                try:\n                    code, _ = command([\"xcrun\", \"xcresulttool\", \"export\", \"attachments\",\n                        \"--path\", str(bundle), \"--output-path\", str(destination)],\n                        name.lower() + \"-attachments-export.log\", timeout=60, allow_failure=True)\n                    state[\"attachment_exports\"].append({\"result\": bundle.name,\n                        \"path\": destination.name, \"exit_code\": code})\n                except Exception as error:\n                    state[\"attachment_exports\"].append({\"result\": bundle.name, \"error\": str(error)})\n"
+    },
+    {
+      "name": "acceptance/HANDOFF.json",
+      "pin": {
+        "bytes": 999,
+        "sha256": "1787ac430c04f604efaa0e0a8fbe3015fa5d84b7c4bcb8ebadc5cd2f083396b2",
+        "gitBlob": "e068ed8f10b1717ba82952a61512d2fe99dc55fd"
+      },
+      "provenance": {
+        "kind": "M_AUTHORED_SCOPE_HANDOFF"
+      },
+      "text": "{\n  \"schema\": \"TEXTSTUDIO_TWO_CASE_RESULT_ATTACHMENT_HANDOFF_V1\",\n  \"status\": \"SOURCE_BOUNDARY_CLOSED_ACTUAL_EVIDENCE_UNPRODUCED\",\n  \"start\": \"acceptance/CONTRACT.json\",\n  \"conclusion\": \"The existing source-to-target graph is positive and real selector-presence/summary/export paths are preserved. No actual compiled image, per-case passed result or attachment is claimed. Add only the two-case named plan through the original SDK owner; future fixture draft stays isolated/unissued until exact Main join.\",\n  \"currentSource\": \"54e6908d845cc76d7802020319c5b4cfb4608ff1\",\n  \"sourcePackets\": {\n    \"sharedProject\": \"35e1e1a01d8504335c39021fff4fead045ea8a16\",\n    \"UIRoute\": \"1ab1700ae9c08986a625f24295ad201649709531\",\n    \"pairedRoute\": \"35062596e9f49d2639e336fe9257f5cb8b57a3a6\"\n  },\n  \"counts\": {\n    \"fixtureCodeIncluded\": 0,\n    \"newScenarios\": 0,\n    \"controller\": 0,\n    \"sourceRef\": 0,\n    \"host\": 0,\n    \"compiler\": 0,\n    \"tests\": 0,\n    \"native\": 0\n  },\n  \"privateTaskNotesExcluded\": true\n}\n"
+    }
+  ]
+}

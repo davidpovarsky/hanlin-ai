@@ -1,0 +1,171 @@
+{
+  "schema": "HANLIN_CONTINUATION_APPEND_ONLY_INDEX_V1",
+  "asOfUTC": "2026-12-13T18:41:00Z",
+  "repository": "davidpovarsky/hanlin-ai",
+  "branch": "evidence/hanlin-8c41bf36-continuation-20261212-0629",
+  "parent": "e0683a6484a977b0f870d536f133adcb1ebc7ad3",
+  "preserveAllPrior": {
+    "count": 700,
+    "tree": "e243e7007a09e60348861f834e0870b36fd1555c",
+    "index": {
+      "bytes": 9017,
+      "sha256": "df1e201ccb0f22d1126b47841e7457bad272da97bd03b64c1d1f82f24aa27c45",
+      "gitBlob": "64d76c9909ec92f8c4384d7bbc9f094e60aa9721"
+    }
+  },
+  "artifacts": [
+    {
+      "tag": "H1518-SOLE-PEER",
+      "file": "H1518-SOLE-PEER-20261213T1841UTC.json",
+      "pin": {
+        "bytes": 146763,
+        "sha256": "e29ada7d560b2f41e716285da461ab8f37cf208678eca3019e8f769d9d871e7c",
+        "gitBlob": "ce7d91ff117dc0ecfc4f10264b6d45f86a1213e2"
+      }
+    },
+    {
+      "tag": "H1518-AUTHOR-CLOSEOUT",
+      "file": "H1518-AUTHOR-CLOSEOUT-20261213T1841UTC.json",
+      "pin": {
+        "bytes": 2927,
+        "sha256": "e971ca03cdadce76403d6a046736af46fe5735fa46b41d44f2f98ddf0ac7e254",
+        "gitBlob": "7aca8f10abe4a6e71063b5c85e7aa5ead8e31bc7"
+      }
+    },
+    {
+      "tag": "APPLE-B3B13-AUTHOR-CLOSEOUT",
+      "file": "APPLE-B3B13-AUTHOR-CLOSEOUT-20261213T1841UTC.json",
+      "pin": {
+        "bytes": 61606,
+        "sha256": "9f9dd864a53a4a7987b3a1a60aea83d72c77687f41f29f151e53b7259f2460be",
+        "gitBlob": "5fda346017d11432f3f440f1a984e1241c680522"
+      }
+    },
+    {
+      "tag": "SHARED-ORIGINAL-UI-HARNESS",
+      "file": "SHARED-ORIGINAL-UI-HARNESS-20261213T1841UTC.json",
+      "pin": {
+        "bytes": 455885,
+        "sha256": "2425487681f0b84ab4f853081c60409af2e353e1499ba3726f6da4c20b64424b",
+        "gitBlob": "35e1e1a01d8504335c39021fff4fead045ea8a16"
+      }
+    },
+    {
+      "tag": "TEXTSTUDIO-UI-SOURCE-ASSERTIONS",
+      "file": "TEXTSTUDIO-UI-SOURCE-ASSERTIONS-20261213T1841UTC.json",
+      "pin": {
+        "bytes": 295358,
+        "sha256": "48e477c9e5746ecb82bf79ad1efc84a66b8c8ac1195b4558aeb26a4af5bb6e76",
+        "gitBlob": "1ab1700ae9c08986a625f24295ad201649709531"
+      }
+    },
+    {
+      "tag": "APPLE-PLAYGROUND-UI-FRONTIER",
+      "file": "APPLE-PLAYGROUND-UI-FRONTIER-20261213T1841UTC.json",
+      "pin": {
+        "bytes": 925734,
+        "sha256": "a34ee56471eaaacf0d52ccd6b6689045b1fb1e709d5005acf59fe879679998c6",
+        "gitBlob": "85e1287c0b498eb1ebc3ea29b751b7dcba3772b7"
+      }
+    },
+    {
+      "tag": "APPLE-PLAYGROUND-UI-QUERY",
+      "file": "APPLE-PLAYGROUND-UI-QUERY-20261213T1841UTC.json",
+      "pin": {
+        "bytes": 1575,
+        "sha256": "cb2e6434015da2783b2cc8591eb6812b2a5ab9249b580ffbff77a5eda356c463",
+        "gitBlob": "3e1ce2b8d6b2e0fcff162e658cf4f258e6119de6"
+      }
+    },
+    {
+      "tag": "H2-H5-ORIGINAL-PACKAGE-ROUTE",
+      "file": "H2-H5-ORIGINAL-PACKAGE-ROUTE-20261213T1841UTC.json",
+      "pin": {
+        "bytes": 557018,
+        "sha256": "1388151c34c2c58c7c1a74cb6abab696cdc03b5982392e3dbdcf266f56f7470f",
+        "gitBlob": "e5ebc9fc14053c1bd98b57b62cdc26ebe5cac776"
+      }
+    },
+    {
+      "tag": "ORIGINAL-PACKAGE-CAPTURE-FIT",
+      "file": "ORIGINAL-PACKAGE-CAPTURE-FIT-20261213T1841UTC.json",
+      "pin": {
+        "bytes": 33652,
+        "sha256": "2ccfba93470dabd43332eed9e1e36c072a6259eab64d05c8168e5e0a7d950d50",
+        "gitBlob": "3f0046f3a7d34bb83d438e3f057b9a85e32ed2ff"
+      }
+    },
+    {
+      "tag": "ORIGINAL-CAPTURE-TWO-MODULE-COURIER",
+      "file": "ORIGINAL-CAPTURE-TWO-MODULE-COURIER-20261213T1841UTC.json",
+      "pin": {
+        "bytes": 82695,
+        "sha256": "57dcd6e33932b90f905be13e785ca7099dac753275118e56845c6f456e82d74d",
+        "gitBlob": "90eb22f02fa3345cd0daa70d86c7e981e67c5ab5"
+      }
+    },
+    {
+      "tag": "TEXTSTUDIO-ORIGINAL-COMPANION-ROUTE",
+      "file": "TEXTSTUDIO-ORIGINAL-COMPANION-ROUTE-20261213T1841UTC.json",
+      "pin": {
+        "bytes": 347292,
+        "sha256": "08de8b04f6e3f5a660b80e5af60a6649c32d7da3ebf35bd92ba11b65b287762c",
+        "gitBlob": "35062596e9f49d2639e336fe9257f5cb8b57a3a6"
+      }
+    },
+    {
+      "tag": "TEXTSTUDIO-CASE-EVIDENCE-BOUNDARY",
+      "file": "TEXTSTUDIO-CASE-EVIDENCE-BOUNDARY-20261213T1841UTC.json",
+      "pin": {
+        "bytes": 26993,
+        "sha256": "043ea7db25c19f170879c2d182624596677de4fd887288f1ae5b998c3f8d2c10",
+        "gitBlob": "55202852443769ceed05853b0b682df2e351d77e"
+      }
+    },
+    {
+      "tag": "SWIFTPM-PRIMARY-RESULT-FORMAT-INTAKE",
+      "file": "SWIFTPM-PRIMARY-RESULT-FORMAT-INTAKE-20261213T1841UTC.json",
+      "pin": {
+        "bytes": 238087,
+        "sha256": "dd901b164b4176985aca0be5d58f8ce18cf8bafad40dee2414aa44d46714b1bb",
+        "gitBlob": "3dfb458a615857b22de1d6b8694e406c8d1fcbeb"
+      }
+    },
+    {
+      "tag": "SKILL-AST04-CURRENT-CALLER-NO-EDIT",
+      "file": "SKILL-AST04-CURRENT-CALLER-NO-EDIT-20261213T1841UTC.json",
+      "pin": {
+        "bytes": 180835,
+        "sha256": "83357c8811957b5e44586612e80859be4661cb8ccb341b85cf218c232e6054ff",
+        "gitBlob": "39c6aaf9abe3d7813e9f0f0e41d26e04ab22dc64"
+      }
+    },
+    {
+      "tag": "ORIGINAL-CAPTURE-FOUR-IMPORT-COURIER",
+      "file": "ORIGINAL-CAPTURE-FOUR-IMPORT-COURIER-20261213T1841UTC.json",
+      "pin": {
+        "bytes": 84150,
+        "sha256": "a1fc93fd2363376cd31512987e7bff74608a574a88c81577fab2c3b6f73550d6",
+        "gitBlob": "790405fcd3bdb0f7830a8de87daea441e038c5bb"
+      }
+    }
+  ],
+  "expectedRows": 716,
+  "meaning": "Retained source composition closeouts and original focused UI/package route contracts, not native test or release acceptance.",
+  "states": {
+    "h1518": "Source composition clear, original sole peer/author accepted; native NOT_RUN.",
+    "appleB3B13": "Source composition clear, original sole peer/author accepted; native NOT_RUN.",
+    "textStudio": "Two exact proposed UI cases; original companion build/install and current presence verifier/attachment limits qualified. Fixture and runner source joins still pending.",
+    "appleUI": "Actual original entry route; positive heterogeneous-status/retirement oracles unknown; source0.",
+    "h2H5": "Four source cohorts remain separate. Original complete capture helper reuse qualified; new thin caller under construction; no PASS parser/native run.",
+    "ast04": "Current original error handling qualified, NO_EDIT; native acceptance stays open.",
+    "upstream": "Public official Swift Testing6.4.0 schema and observed main SwiftPM source; not installed-toolchain qualification."
+  },
+  "privateExcluded": [
+    "All mailbox/direct-message bodies",
+    "Asana private task/provider bodies",
+    "Gmail bodies",
+    "Native identity/keychain credentials"
+  ],
+  "productSourceCalls": 0
+}
