@@ -404,11 +404,11 @@ export async function refreshOriginalSources({root,cache,publications,archives})
     files.set(local,bytes);manifest.files.push({repository:'everettjf/scriptwidget',commit,upstream:item.path,upstreamBlob:blob(bytes),local,localSHA256:sha(bytes),byteIdentical:true,adaptation:'New original component; native compilation required.'});
     changes.push({path:local,originalAfterSHA256:sha(bytes),added:true});
   }
-  // These are the upstream app's record browser/migration/export screens and
-  // its UI store. No native JSExport provider/runtime references them; they
-  // require the original app's separate action catalog, not the runtime API.
+  // Keep the original app's record browser/migration/export screens separate.
+  // RecordStore is non-UI core shared by Settings migration: retain its original
+  // record kinds, validators and atomic storage operations in this module.
   const originalApplicationUI=new Set([
-    'Common/ScriptWidgetDiagnosticExportView.swift','Common/ScriptWidgetRecordStore.swift',
+    'Common/ScriptWidgetDiagnosticExportView.swift',
     'Common/ScriptWidgetRecordsView.swift','Common/ScriptWidgetStorageUpgradeView.swift'
   ]);
   const serviceRoot='Packages/HanlinPlatform/Sources/HanlinScriptWidgetOriginal/Original/';
