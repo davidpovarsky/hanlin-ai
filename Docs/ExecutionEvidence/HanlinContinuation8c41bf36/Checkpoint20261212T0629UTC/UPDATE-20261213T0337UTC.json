@@ -1,0 +1,210 @@
+{
+  "schema": "HANLIN_CONTINUATION_EVIDENCE_UPDATE_V1",
+  "atUTC": "2026-12-13T03:37:36Z",
+  "repository": "davidpovarsky/hanlin-ai",
+  "branch": "evidence/hanlin-8c41bf36-continuation-20261212-0629",
+  "directory": "Docs/ExecutionEvidence/HanlinContinuation8c41bf36/Checkpoint20261212T0629UTC",
+  "prior": {
+    "commit": "06bf8783c12a57c5b6b09ecd4c09326767c7d6cc",
+    "tree": "4b18f890d7cfb84a2aa2f70c2e38b83c65651c08",
+    "records": 342
+  },
+  "addedCapsules": [
+    {
+      "name": "A2UI-THREE-PHASE-EXECUTION-PROPOSAL.json",
+      "pin": {
+        "bytes": 1048196,
+        "sha256": "f64f48033919a89da4b5275177b228cff2a58717d64271e2d2cc868640eb9349",
+        "gitBlob": "49f9cd0dd11c015888e301742271bed952c7ef52"
+      },
+      "entries": 23,
+      "aggregateBytes": 915044,
+      "meaning": "Source-only original three-phase packet; Root sole source peer closed."
+    },
+    {
+      "name": "A2UI-EXECUTION-ENVELOPE-SUCCESSOR.json",
+      "pin": {
+        "bytes": 745973,
+        "sha256": "816e09c79ce39d2c7897f28453ae1015d41ce54c87c694269ee7c2fe058adb7c",
+        "gitBlob": "94ff67b0d4f42b153dca99fc6262f798c57b75dc"
+      },
+      "entries": 16,
+      "aggregateBytes": 635591,
+      "meaning": "Atomic fresh-root and explicit original interpreter successor; no Mac entry."
+    },
+    {
+      "name": "A2UI-EXECUTION-ROOT-SOURCE-PEER.json",
+      "pin": {
+        "bytes": 11017,
+        "sha256": "8eb740bba122ee003c5da718638c69068f10ea5942f7943926ba44a0747ff4d0",
+        "gitBlob": "db2218b1bb26c48de33dcd59c0b6cc63c8be8ee8"
+      },
+      "entries": 0,
+      "aggregateBytes": 0,
+      "meaning": "Root source/grammar/guard proof; actual stage allocation unbound."
+    },
+    {
+      "name": "STUDIO-INSPECTION-CURRENT-CONTRACT.json",
+      "pin": {
+        "bytes": 483664,
+        "sha256": "ccf2a17d9825e3c4a599ae182ae106e72a6249a15ef4bffafba662f70aac956d",
+        "gitBlob": "466bfcfeb17902e14fcbe17e5bda0c2f4d9511e1"
+      },
+      "entries": 28,
+      "aggregateBytes": 451958,
+      "meaning": "Complete original mounted Studio contract."
+    },
+    {
+      "name": "STUDIO-CARET-INSPECTION-PROPOSAL.json",
+      "pin": {
+        "bytes": 635690,
+        "sha256": "f7004dd3e1557701ae8aef5ef0842981a1f704feba49589954c673551e24e7b7",
+        "gitBlob": "07490b5da36512791844f2fe0d49561d21042e79"
+      },
+      "entries": 50,
+      "aggregateBytes": 586723,
+      "meaning": "Exact current59f two-hunk proposal; no product publication."
+    },
+    {
+      "name": "STUDIO-CARET-INSPECTION-B-SOLE-PEER.json",
+      "pin": {
+        "bytes": 51239,
+        "sha256": "f80fa123e0ed28ee099e1fe8351ec82b2beffae30f2ea919afcbdc45220f6575",
+        "gitBlob": "73ceccc1d5942b0a9f8b1e9bba90b6380903e02a"
+      },
+      "entries": 12,
+      "aggregateBytes": 44134,
+      "meaning": "B sole peer SOURCE_CLEAR; author and Root received without second semantic review."
+    },
+    {
+      "name": "ANTHROPIC-TERMINAL-USAGE-ORIGINAL-NO-EDIT.json",
+      "pin": {
+        "bytes": 52744,
+        "sha256": "4045480615d6530c920c10984e1d319c1d110e5984a7f258c4f2758addcc845b",
+        "gitBlob": "c0f564947b2689585a2b5f6941162c48ab98b154"
+      },
+      "entries": 6,
+      "aggregateBytes": 48038,
+      "meaning": "Original terminal/omitted-usage/error-tail contract; separate explicit-null successor below."
+    },
+    {
+      "name": "MINIAPPS-SLOTS-SEARCH-ORIGINAL-BOUNDARIES.json",
+      "pin": {
+        "bytes": 55256,
+        "sha256": "2b1fe49bb5c218d8d206c791ad2c935a480812c32aa81cb47146a14704948845",
+        "gitBlob": "6b54dc5c134521afe50941fa57f5224e33f9ac0c"
+      },
+      "entries": 7,
+      "aggregateBytes": 46967,
+      "meaning": "Original implementation and acceptance boundaries; cancelled job is not a new UI failure."
+    },
+    {
+      "name": "WIDGET-PARAMETERS-CURRENT-SOURCE-REUSE.json",
+      "pin": {
+        "bytes": 108112,
+        "sha256": "0210294e23b7e42e80657a9305f3198ddda11b4907ef84d4377d05c23bc32bea",
+        "gitBlob": "2a194d6b14072db1a246ac5a4915dad7c440e978"
+      },
+      "entries": 8,
+      "aggregateBytes": 96153,
+      "meaning": "Current59f exactly equals original accepted parameter-forwarding fix; no replay."
+    },
+    {
+      "name": "STUDIO-EXPORT-AND-OWNER-BOUNDARIES.json",
+      "pin": {
+        "bytes": 26426,
+        "sha256": "c00c03b1b6b612f9f75b36ede99b7e27650406605e9fbd1df31dac5d6130f06b",
+        "gitBlob": "4067d198b1c2d036dab46627a00e5d2cf0e10b61"
+      },
+      "entries": 7,
+      "aggregateBytes": 22762,
+      "meaning": "Original export lifetime source present; precise Anytype/Appearance owner boundaries."
+    },
+    {
+      "name": "ANTHROPIC-NULL-USAGE-PROPOSAL.json",
+      "pin": {
+        "bytes": 590441,
+        "sha256": "8abb8e3ee01b960d8c619417f5fd541b5c958d0ddd03ed38d4f7c836145b2fc0",
+        "gitBlob": "20713ee26f74f5f65db00e121a195a8d3347afd5"
+      },
+      "entries": 40,
+      "aggregateBytes": 539324,
+      "meaning": "H11 optional-null counter preservation; four authored real-parser invocations NOT_RUN."
+    },
+    {
+      "name": "ANTHROPIC-NULL-USAGE-M-SOLE-PEER.json",
+      "pin": {
+        "bytes": 76950,
+        "sha256": "7abcf413b35e47580f5f3c69788e9ef9f65feeff93cb77724f6063ca1876c067",
+        "gitBlob": "44579a1fb6bfea57f2aa9b1d4caec4e75575ba73"
+      },
+      "entries": 14,
+      "aggregateBytes": 66157,
+      "meaning": "M sole H11 source peer CLEAR, author received; no runtime claim."
+    },
+    {
+      "name": "GEMINI-EXPLICIT-PORT-PROPOSAL.json",
+      "pin": {
+        "bytes": 608239,
+        "sha256": "94fed597d6747acd4b33999c050dfada8f8b8951d021ad20bc6d081886f3c7f6",
+        "gitBlob": "0a5905f98e20dd98b388fe10cd90c5e98fea85b5"
+      },
+      "entries": 39,
+      "aggregateBytes": 556885,
+      "meaning": "H12 original endpoint port only; two authored invocations/four internal rows NOT_RUN."
+    },
+    {
+      "name": "GEMINI-EXPLICIT-PORT-M-SOLE-PEER.json",
+      "pin": {
+        "bytes": 84052,
+        "sha256": "104729cb5a7e7b55a3baf47857c338e563b77dfab8cde6ee71b19d88175ae122",
+        "gitBlob": "803693469ef250b7ae0a55e98762de0172ee6edb"
+      },
+      "entries": 13,
+      "aggregateBytes": 72535,
+      "meaning": "M sole H12 source peer CLEAR, author received; original URL policy preserved."
+    },
+    {
+      "name": "DYNAMIC-TOOL-CATALOG-ORIGINAL-NO-EDIT.json",
+      "pin": {
+        "bytes": 725196,
+        "sha256": "7b5720d6642d5d2354fbc1194090bc9e7e1730b7aa316f011ede1b5a868d659b",
+        "gitBlob": "e794a0130f06ccdbec7cbe9df7524c572c4945ea"
+      },
+      "entries": 27,
+      "aggregateBytes": 693533,
+      "meaning": "Actual mounted Session revision refusal and schema-bound catalog protect same-name replacement."
+    },
+    {
+      "name": "PLUGIN07-ORIGINAL-CANCELLATION-CURRENT-HANDOFF.json",
+      "pin": {
+        "bytes": 48653,
+        "sha256": "8749a377d16bf16fc19937602ed57c24f4eab346dcd706df19381e8c7e0acb81",
+        "gitBlob": "0fc985c783afc3e0e746f18af08df435cef8b5f6"
+      },
+      "entries": 12,
+      "aggregateBytes": 40969,
+      "meaning": "Existing d195 cancellation correction absent at59f; preserve original fix and exact owner gap."
+    }
+  ],
+  "expectedDirectoryRecords": 359,
+  "limits": [
+    "Evidence publication only. No product source/ref, test, compiler, host, archive, signing, Apple or TestFlight action occurs through this update.",
+    "All342 existing evidence paths must retain their exact blob identities. Current34 original source plans plus H11/H12/Studio remain unentered.",
+    "Private Asana census, mailbox, setup, metadata diagnosis and ASC operation records remain private and are excluded.",
+    "Native fixture stages remain unentered and require actual resource admission; original27 contract results are reused and12 visual scenarios remain NOT_RUN.",
+    "Peer verdicts are consumed once; this index qualifies artifact pins and custody, not another semantic review."
+  ],
+  "sourceOwnership": {
+    "Studio": "Current Main Root/A/B/C plus SDK four lanes clear exact two hunks; PRO pending.",
+    "H11H12": "Current SDK four lanes clear exact hunks and separate test appends; Main/PRO pending.",
+    "other": "Original proposals, author ownership and frozen product/source holds retained."
+  },
+  "counts": {
+    "capsules": 16,
+    "completeEntries": 302,
+    "capsuleBytes": 5351848,
+    "sourceBranchEntries": 0,
+    "newNativeTests": 0
+  }
+}

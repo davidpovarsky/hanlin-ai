@@ -1,0 +1,221 @@
+{
+  "schema": "ROOT_A2UI_EXECUTION_SOURCE_PEER_V1",
+  "status": "SOURCE_CLEAR_ACTUAL_ALLOCATION_UNBOUND_NOT_DISPATCHED",
+  "reviewer": "/root",
+  "author": "/root/hanlin_release",
+  "repository": "davidpovarsky/hanlin-ai",
+  "originalCapsule": {
+    "gitBlob": "49f9cd0dd11c015888e301742271bed952c7ef52",
+    "bytes": 1048196,
+    "sha256": "f64f48033919a89da4b5275177b228cff2a58717d64271e2d2cc868640eb9349",
+    "entries": 23,
+    "aggregate": 915044
+  },
+  "successorCapsule": {
+    "gitBlob": "94ff67b0d4f42b153dca99fc6262f798c57b75dc",
+    "bytes": 745973,
+    "sha256": "816e09c79ce39d2c7897f28453ae1015d41ce54c87c694269ee7c2fe058adb7c",
+    "entries": 16,
+    "aggregate": 635591
+  },
+  "verdict": {
+    "originalReview": "Complete original controller families and phase bodies reviewed once. Common seventeen functions equal across three controllers; five additional resolver/build helpers equal. No further semantic re-review of those equal bodies.",
+    "delta": "Seven hunks, four files, 87 added/3 removed lines. Exclusive fresh ROOT.mkdir claim precedes any attempt creation. Original Mac1 uid/euid/hostname/Darwin/arm64 checks and exact installed Python3.12.16 -B required. File-based bootstrap re-execs at most once; original script_run file transport retained; no giant -c argv, install, PATH/HOME or global mutation.",
+    "preservation": "Original manifests, seven embedded files, 549 product rows plus31 Kit rows, fourteen required pins, original comparison locks, actual resolution/plugin admission and original phase bodies preserved. Real resolved lock and full checkout/plugin admission required before app-only build.",
+    "phaseMeaning": "stage only creates and generates the isolated original fixture; resolve only resolves and emits actual dependency receipt; build requires the later Root resolution admission and code signing remains disabled. No old27 test replay, no UI/RTL/AX/native acceptance from this source peer.",
+    "closure": "Owned child groups only. Finite controller deadlines and recorded TERM/KILL/reap closure, observed owned disk cap. Transport timeout is not a returned-process claim. No global or historical-owner cleanup. Failure/uncertainty must be reconciled through the original operation before any successor.",
+    "limits": "RAM estimate is a coordination forecast, not a hard memory cap. Native state and capacity require actual allocation and one current ordinary guard. No Mac entry occurred."
+  },
+  "narrowProof": {
+    "qualifiedAt": "2026-12-13T03:00Z",
+    "entries": {
+      "entries": 16,
+      "aggregate": 635591
+    },
+    "forward": {
+      "files": 4,
+      "hunks": 7,
+      "added": 87,
+      "removed": 3
+    },
+    "inverse": {
+      "files": 4,
+      "hunks": 7,
+      "added": 3,
+      "removed": 87
+    },
+    "wholeForward": true,
+    "wholeInverse": true,
+    "phases": [
+      {
+        "phase": "stage01",
+        "entry": {
+          "bytes": 355793,
+          "sha256": "91b71d7a4d99982cdb3eafa1c00cec6da8264b52adc5c864125a63592cc6df62",
+          "gitBlob": "846d17335b5616147dbc4e7335b24e4e5ec77870"
+        },
+        "controller": {
+          "bytes": 19548,
+          "sha256": "d4533af873859e0299e2278aaaf2345976e1a958c73ec2a10887558d952a4aea",
+          "gitBlob": "4ddff7e256e91ff5daead2ed8ecca8712a3738ed"
+        },
+        "outsideControllerExact": true,
+        "originalArgvAndFiniteBoundsExact": true,
+        "onlyTransportBindingsAdded": true
+      },
+      {
+        "phase": "resolve01",
+        "entry": {
+          "bytes": 22206,
+          "sha256": "852abec2a96c08eb7998b23b94c674b0144e0d332943b9ef6a32442b8f8271a7",
+          "gitBlob": "0d737b4937d2740bf26cd53b1d74f5d8ee6d86f3"
+        },
+        "controller": {
+          "bytes": 19032,
+          "sha256": "95ce61d17ac25b62e4b634aa3618ca689c9e67ce4a9a4693b45778b50eaa34a4",
+          "gitBlob": "083cbc4941a1396e6228bb67866a5032ab2f88a1"
+        },
+        "outsideControllerExact": true,
+        "originalArgvAndFiniteBoundsExact": true,
+        "onlyTransportBindingsAdded": true
+      },
+      {
+        "phase": "build01",
+        "entry": {
+          "bytes": 26138,
+          "sha256": "70ac9d4787bc46d823d569091ec09e01ff62b2f29805d88ad95f8c845016f5d5",
+          "gitBlob": "755c6162c7cc7ea706dae9400429b27c182c3fae"
+        },
+        "controller": {
+          "bytes": 22720,
+          "sha256": "df47be17eaaef023d3d172567661ad75e89b2280bd9fbeae051377a9c882d898",
+          "gitBlob": "82029e2dc07b7ffae32b4c291191015d58e1644a"
+        },
+        "outsideControllerExact": true,
+        "originalArgvAndFiniteBoundsExact": true,
+        "onlyTransportBindingsAdded": true
+      }
+    ]
+  },
+  "actualDataGrammar": {
+    "at": "2026-12-13T03:00:52.316834+00:00",
+    "status": "DATA_GRAMMAR_AND_LITERAL_QUALIFIED",
+    "python": "3.12.3 (main, Nov 25 2026, 18:13:16) [GCC 13.3.0]",
+    "rows": [
+      {
+        "name": "BOOTSTRAP.py",
+        "pin": {
+          "bytes": 2006,
+          "sha256": "e4cc8f822c1f9d02407d0ecafe0f66399bbeb4e7afbef06af0900a8b1108173f",
+          "gitBlob": "a2ebc7181a1288ff69ed6325bc61eda0fec7501b"
+        },
+        "grammar": "PARSED_AS_DATA_ONLY"
+      },
+      {
+        "name": "Controllers/stage01.py",
+        "pin": {
+          "bytes": 19548,
+          "sha256": "d4533af873859e0299e2278aaaf2345976e1a958c73ec2a10887558d952a4aea",
+          "gitBlob": "4ddff7e256e91ff5daead2ed8ecca8712a3738ed"
+        },
+        "grammar": "PARSED_AS_DATA_ONLY"
+      },
+      {
+        "name": "Entries/stage01.py",
+        "pin": {
+          "bytes": 355793,
+          "sha256": "91b71d7a4d99982cdb3eafa1c00cec6da8264b52adc5c864125a63592cc6df62",
+          "gitBlob": "846d17335b5616147dbc4e7335b24e4e5ec77870"
+        },
+        "grammar": "PARSED_AS_DATA_ONLY",
+        "controllerLiteralExact": true,
+        "bindingsLiteralExact": true
+      },
+      {
+        "name": "Controllers/resolve01.py",
+        "pin": {
+          "bytes": 19032,
+          "sha256": "95ce61d17ac25b62e4b634aa3618ca689c9e67ce4a9a4693b45778b50eaa34a4",
+          "gitBlob": "083cbc4941a1396e6228bb67866a5032ab2f88a1"
+        },
+        "grammar": "PARSED_AS_DATA_ONLY"
+      },
+      {
+        "name": "Entries/resolve01.py",
+        "pin": {
+          "bytes": 22206,
+          "sha256": "852abec2a96c08eb7998b23b94c674b0144e0d332943b9ef6a32442b8f8271a7",
+          "gitBlob": "0d737b4937d2740bf26cd53b1d74f5d8ee6d86f3"
+        },
+        "grammar": "PARSED_AS_DATA_ONLY",
+        "controllerLiteralExact": true
+      },
+      {
+        "name": "Controllers/build01.py",
+        "pin": {
+          "bytes": 22720,
+          "sha256": "df47be17eaaef023d3d172567661ad75e89b2280bd9fbeae051377a9c882d898",
+          "gitBlob": "82029e2dc07b7ffae32b4c291191015d58e1644a"
+        },
+        "grammar": "PARSED_AS_DATA_ONLY"
+      },
+      {
+        "name": "Entries/build01.py",
+        "pin": {
+          "bytes": 26138,
+          "sha256": "70ac9d4787bc46d823d569091ec09e01ff62b2f29805d88ad95f8c845016f5d5",
+          "gitBlob": "755c6162c7cc7ea706dae9400429b27c182c3fae"
+        },
+        "grammar": "PARSED_AS_DATA_ONLY",
+        "controllerLiteralExact": true
+      }
+    ],
+    "payloadExecutions": 0,
+    "MacEntries": 0,
+    "sourceRefWrites": 0
+  },
+  "stageAdmission": {
+    "originalMechanism": "Exact original ordinary guard from setup receipt; only constant resource equation, output labels and peer/operation budget literals changed. Same original uid/hostname, vm_stat, pressure and statvfs observations, three-second reads, fifteen-second bound.",
+    "commandPin": {
+      "bytes": 1628,
+      "sha256": "f2c61c2cf48d4b82ed6cd5b654296432d55da28ab33f761e5e29593302ef50d1",
+      "gitBlob": "a0675f8e433807ef4905b0ef5124a048fd0006f3"
+    },
+    "request": {
+      "link_id": "link_6b05f2866b80819186b74f8c85154eac",
+      "host_id": "host_4b47bdb65d00e49d",
+      "command": "/usr/bin/python3 -B - <<'PY'\nimport datetime,json,os,pwd,re,socket,subprocess,sys\nif sys.platform!='darwin' or os.getuid()!=501 or os.geteuid()!=501 or pwd.getpwuid(501).pw_name!='m1' or socket.gethostname()!='109bcd84-6a7a-475f-9c53-0cf427912d04':\n print(json.dumps({'status':'WRONG_ORIGINAL_MAC1_OWNER'}));sys.exit(64)\ndef read(args):\n return subprocess.run(args,check=True,capture_output=True,text=True,timeout=3).stdout\nv=read(['/usr/bin/vm_stat']); page=int(re.search(r'page size of (\\d+) bytes',v).group(1)); counts={m.group(1):int(m.group(2)) for m in re.finditer(r'^([^:]+):\\s+(\\d+)\\.',v,re.M)}\navailable=(counts['Pages free']+counts['Pages inactive']+counts['Pages speculative'])*page\npressure=int(read(['/usr/sbin/sysctl','-n','kern.memorystatus_vm_pressure_level']).strip())\nst=os.statvfs('/Users/m1'); free=st.f_bavail*st.f_frsize\nram_need=256*1024**2+128*1024**2+512*1024**2+1024*1024**2; disk_need=max(8000000000,128*1024**2+4*1024**2+512*1024**2+4000000000)\nok=pressure==1 and available>=ram_need and free>=disk_need\nprint(json.dumps({'kind':'ROOT_A2UI_STAGE_CURRENT_ORDINARY_ADMISSION','timeUTC':datetime.datetime.now(datetime.timezone.utc).isoformat(),'pid':os.getpid(),'pgid':os.getpgrp(),'hostname':socket.gethostname(),'uid':os.getuid(),'freeBytes':free,'coarseAvailableRAMBytes':available,'pressure':pressure,'retainedPeerRAMBytes':384*1024**2,'retainedPeerNewBytes':132*1024**2,'ordinaryMarginBytes':512*1024**2,'operationRAMBytes':1024*1024**2,'operationNewBytes':4000000000,'requiredRAMBytes':ram_need,'requiredDiskBytes':disk_need,'status':'ADMITTED' if ok else 'REFUSED'}))\nsys.exit(0 if ok else 3)\nPY\n",
+      "timeout": 15,
+      "background": false,
+      "notify_resend": false,
+      "notify_telegram": false
+    },
+    "retainedCharges": {
+      "setupSharedGroupUnknownRAM": 268435456,
+      "setupSharedGroupUnknownDisk": 134217728,
+      "diagnosticPendingUntilActualReturnRAM": 134217728,
+      "diagnosticPendingUntilActualReturnDisk": 4194304,
+      "ordinaryRAM": 536870912,
+      "ordinaryDisk": 536870912,
+      "stageEstimateRAM": 1073741824,
+      "stageOwnedDiskCap": 4000000000,
+      "minimumRAM": 2013265920,
+      "minimumDisk": 8000000000
+    },
+    "bindingRule": "These are conservative minimum known charges, not a complete current-host inventory. Actual coordinator must bind all overlapping peers before entry. Any required augmentation is an explicit numeric resource binding to this same ordinary mechanism; do not reduce retained UNKNOWN charges or infer global idle. If grant overlaps other chargeable work, update and preserve the concrete guard before entry.",
+    "window": "Request one finite135s opportunity: at most15s original ordinary guard followed by originalstage90/outer120. Actual start interval and allocation id are unbound. Distinct resolve/build grants must follow actual stage return and qualification."
+  },
+  "counts": {
+    "sourceOrProductRefWrites": 0,
+    "MacObservations": 0,
+    "MacEntries": 0,
+    "controllerExecutions": 0,
+    "compiler": 0,
+    "resolve": 0,
+    "build": 0,
+    "tests": 0,
+    "UI": 0,
+    "signing": 0,
+    "Apple": 0
+  }
+}
