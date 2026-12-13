@@ -1,0 +1,1393 @@
+{
+  "schema": "hanlin-original-ten-validator-readonly-range-transfer.v1",
+  "author": "/root/miniapps_share",
+  "status": "COMPLETE_EXACT_TWO_RAW_BODIES_PUBLISHED_FULL_READBACK_ORIGINAL_SUITE_FAILED",
+  "sourceReader": {
+    "git": "7e235595f88584090726fa5c30754a73dc5d98b8",
+    "bytes": 2299,
+    "sha256": "37891141679511c8b834cc8f8d71e066c7c6a8415064114e5795360d83adc6fe"
+  },
+  "authority": "Root explicitly authorized this exact read-only transfer on the existing authenticated GCP link/host, ordinary UID999, only the two fixed closed files, at most four parallel synchronous reads. The reader's only per-call changes are KEY and OFFSET; complete reverses recover7e235595.",
+  "transport": {
+    "link_id": "link_6b037fa8537081919acb0c7a2cb11e3e",
+    "host_id": "host_d9371d7904a92eba",
+    "interpreter": "python3",
+    "sudo": false,
+    "background": false,
+    "timeoutSeconds": 30,
+    "cleanup": true,
+    "notifyTelegram": false,
+    "notifyResend": false,
+    "maximumParallelRequests": 4,
+    "actualCalls": 39,
+    "failedCalls": 0,
+    "retries": 0,
+    "artifactGET": 0,
+    "originalTestExecutions": 0,
+    "sourceOrLockMutations": 0
+  },
+  "authorizedForecast": {
+    "combinedRAMBytes": 268435456,
+    "providerNEWBytes": 16777216,
+    "meaning": "Prospective Root-authorized courier allowance, separate from the already-returned test allocation. No new RSS/allocated-space measurement or hard quota is claimed."
+  },
+  "exactRecords": {
+    "receipt": {
+      "path": "/mnt/development/projects/worktrees/hanlin-share-validator-ten-uid999-3be487f3-01/evidence/original-ten-tests-01.json",
+      "identity": {
+        "dev": 2049,
+        "inode": 5330487,
+        "uid": 999,
+        "gid": 1003,
+        "mode": "0o600",
+        "mtime_ns": "1797160368269623988",
+        "ctime_ns": "1797160368269623988",
+        "allocatedBytes": 811008,
+        "bytes": 809018,
+        "git": "4209b05fbcda79499ec6f15f76a997c0799d398e",
+        "sha256": "3f1396a64702f4b06e1399895e96fd24b7cf4ada5f5967643f8990fd39b54d0f"
+      }
+    },
+    "return": {
+      "path": "/mnt/development/projects/worktrees/hanlin-share-validator-ten-uid999-3be487f3-01/evidence/independent-original-ten-return-01.json",
+      "identity": {
+        "dev": 2049,
+        "inode": 5330492,
+        "uid": 999,
+        "gid": 1003,
+        "mode": "0o600",
+        "mtime_ns": "1797160818372453267",
+        "ctime_ns": "1797160818372453267",
+        "allocatedBytes": 434176,
+        "bytes": 430289,
+        "git": "98f483f299ce3166985adffb646a1eb076786d8d",
+        "sha256": "ce8f92a9c299dca3d57efafc1376ada9a343120804bad5d4f20b8f9347d17f82"
+      }
+    }
+  },
+  "chunkBytes": 32768,
+  "rangeCounts": {
+    "receipt": 25,
+    "return": 14,
+    "total": 39
+  },
+  "coverage": {
+    "decodedBytes": 1239307,
+    "receivedStdoutBytes": 1658045,
+    "receivedPrimaryProviderTextBytes": 1669261,
+    "wholeFileBytesReadByFixedReaders": 26249496,
+    "holes": 0,
+    "overlaps": 0,
+    "truncatedResponses": 0,
+    "allPerRangeHashesExact": true,
+    "allWholeGitSHA256AndUTF8LengthsExact": true
+  },
+  "guards": "Every invocation requires UID999, exact pinned regular non-symlink file dev/inode/UID/GID/mode/size/mtime_ns/ctime_ns/allocated bytes, O_NOFOLLOW, fstat stability before/after full read, path tuple stability, whole-file SHA256 and Git identity. Then the fixed32768-byte slice is returned. No alternate path, fallback read, host process survey, test, lock operation or cleanup operation was added.",
+  "rawJSONPreservation": {
+    "receiptRawGit": {
+      "bytes": 809018,
+      "git": "4209b05fbcda79499ec6f15f76a997c0799d398e",
+      "sha256": "3f1396a64702f4b06e1399895e96fd24b7cf4ada5f5967643f8990fd39b54d0f"
+    },
+    "returnRawGit": {
+      "bytes": 430289,
+      "git": "98f483f299ce3166985adffb646a1eb076786d8d",
+      "sha256": "ce8f92a9c299dca3d57efafc1376ada9a343120804bad5d4f20b8f9347d17f82"
+    },
+    "completeOriginalTextStoredInGit": true,
+    "readbackBothWholeExact": true,
+    "metadataNanoseconds": "Original raw JSON is unchanged. Existing nanosecond strings were never converted through JavaScript Number.",
+    "parsedViewsAreAnalysisOnly": true
+  },
+  "rangeRecords": [
+    {
+      "key": "receipt",
+      "offset": 0,
+      "bytes": 32768,
+      "sha256": "9609cb14d3ef71ca83472b402fa2053628a6a105bc71404e6a6dc6710e17eefb",
+      "stdout": {
+        "bytes": 43831,
+        "sha256": "2ce6b5d4e3a0cf499d134f1115487e990455b7c9a07c800897fef4e32ac99b7c"
+      },
+      "providerDuration": 0.08,
+      "returncode": 0,
+      "truncated": false,
+      "script": {
+        "git": "d76b7a56644f62e7b31dd7d7712ce43cf59ea623",
+        "bytes": 2301,
+        "sha256": "93d296a99da5144d0cc20c0713544889f3ffe6ec5cbd9fc380da064ea61e67be"
+      },
+      "physicalGuard": "exact pinned whole-file identity and SHA/Git checked by unchanged reader before returning this range",
+      "startedAtUTC": "2026-12-13T11:24:39.567Z",
+      "finishedAtUTC": "2026-12-13T11:24:42.473Z",
+      "providerTextIdentity": {
+        "bytes": 44119,
+        "git": "05e3f74b467c62a5a0df1a83768b2e85cad69d4d",
+        "sha256": "ee0c25ccbd1276d5155b2bb5ab814f523d5d89c866d2304c0f5da707b86a8146"
+      },
+      "temporaryCommand": [
+        "python3",
+        "/var/lib/sentinelx/uploads/.sentinelx_uploads/script_job_d128f5f62e3a41da9eaccb87b64cc2f0/validator-ten-custody-receipt-0000000.py"
+      ],
+      "cleanupRequestedAndAcknowledged": true,
+      "UID999GuardCompleted": true,
+      "sourceCodeInverseExact": true
+    },
+    {
+      "key": "receipt",
+      "offset": 32768,
+      "bytes": 32768,
+      "sha256": "5688ec01d7a5d4a5144433ee834c34ff1fcc4b3683216f10a27d9e7d32a74274",
+      "stdout": {
+        "bytes": 43835,
+        "sha256": "22e411870b95d293a63309e35c473174453375e959d3f0128204dcf9c89db1d5"
+      },
+      "providerDuration": 0.07,
+      "returncode": 0,
+      "truncated": false,
+      "script": {
+        "git": "d26cb97561c1463a382de04537d0ab9b7bcbf513",
+        "bytes": 2305,
+        "sha256": "8f74a441cf7e85ba3ccd41eac84bdc0226e9ab0676a22b7b1b13b2d3194f2438"
+      },
+      "physicalGuard": "exact pinned whole-file identity and SHA/Git checked by unchanged reader before returning this range",
+      "startedAtUTC": "2026-12-13T11:25:30.624Z",
+      "finishedAtUTC": "2026-12-13T11:25:33.550Z",
+      "providerTextIdentity": {
+        "bytes": 44123,
+        "git": "a5b59a41d8be5fea2ef6227356c67eda01b07370",
+        "sha256": "808c4ff63f1fd68a65407fa010f627f159f6dcd51cead27836c6700dadb2c0b3"
+      },
+      "temporaryCommand": [
+        "python3",
+        "/var/lib/sentinelx/uploads/.sentinelx_uploads/script_job_0f0ed56eb9af4676b75d1d749860fce2/validator-ten-custody-receipt-0032768.py"
+      ],
+      "cleanupRequestedAndAcknowledged": true,
+      "UID999GuardCompleted": true,
+      "sourceCodeInverseExact": true
+    },
+    {
+      "key": "receipt",
+      "offset": 65536,
+      "bytes": 32768,
+      "sha256": "8b2a635425fe863bb08851c34155f20958a81c1cacb03ff9a19f0689bc35f177",
+      "stdout": {
+        "bytes": 43835,
+        "sha256": "08bb61b53a15b7974774d9c9e535e4f89394812e8a4db4b43f704bdef4b1d66e"
+      },
+      "providerDuration": 0.07,
+      "returncode": 0,
+      "truncated": false,
+      "script": {
+        "git": "cde84d02db605c4a013867854f17e4d1157d6fbb",
+        "bytes": 2305,
+        "sha256": "92011d7c89581bbf0988fc302857b35570bee5da89a94670cda3f0f879367a47"
+      },
+      "physicalGuard": "exact pinned whole-file identity and SHA/Git checked by unchanged reader before returning this range",
+      "startedAtUTC": "2026-12-13T11:25:30.631Z",
+      "finishedAtUTC": "2026-12-13T11:25:35.929Z",
+      "providerTextIdentity": {
+        "bytes": 44123,
+        "git": "a52bab5b90f2db689e284f424a32e68cac2e1009",
+        "sha256": "a10aa58f903b5891c39a43db6c3d1513bdc71d8fea240c9712f041a0ebc3afa0"
+      },
+      "temporaryCommand": [
+        "python3",
+        "/var/lib/sentinelx/uploads/.sentinelx_uploads/script_job_01773136a08e4283a3384ad48f9c3b96/validator-ten-custody-receipt-0065536.py"
+      ],
+      "cleanupRequestedAndAcknowledged": true,
+      "UID999GuardCompleted": true,
+      "sourceCodeInverseExact": true
+    },
+    {
+      "key": "receipt",
+      "offset": 98304,
+      "bytes": 32768,
+      "sha256": "3e2aba8c4a1bd1ccdc1534ae46d064311c2204f111c75145cc48834df1f38744",
+      "stdout": {
+        "bytes": 43835,
+        "sha256": "777dcab2884136360930a905f6dde1ff62888aeef38c5a50187e750927944352"
+      },
+      "providerDuration": 0.06,
+      "returncode": 0,
+      "truncated": false,
+      "script": {
+        "git": "c9b234ee6ead8a00e2f31cbd908337b2677a0018",
+        "bytes": 2305,
+        "sha256": "8ff255dd75a856dcf641faebd5289aab579981822e038650644d60dc654a0e38"
+      },
+      "physicalGuard": "exact pinned whole-file identity and SHA/Git checked by unchanged reader before returning this range",
+      "startedAtUTC": "2026-12-13T11:25:30.636Z",
+      "finishedAtUTC": "2026-12-13T11:25:38.336Z",
+      "providerTextIdentity": {
+        "bytes": 44123,
+        "git": "a51d44250cf2c89c09b4ffd002deea0f406a0323",
+        "sha256": "118531760a1822b1ab2ab1a5029236c99dd018e703154129a20499e5c2ccbf78"
+      },
+      "temporaryCommand": [
+        "python3",
+        "/var/lib/sentinelx/uploads/.sentinelx_uploads/script_job_a9bda5fed9da4ea5834d6ff2eec681f9/validator-ten-custody-receipt-0098304.py"
+      ],
+      "cleanupRequestedAndAcknowledged": true,
+      "UID999GuardCompleted": true,
+      "sourceCodeInverseExact": true
+    },
+    {
+      "key": "receipt",
+      "offset": 131072,
+      "bytes": 32768,
+      "sha256": "c4774b8c4585fc1389108c348a666bf562c82ed3e26a81ea4fef7d734df21fd1",
+      "stdout": {
+        "bytes": 43836,
+        "sha256": "b94de3c44e4506a1eed113c726b609f67cd6088f59a7d7fad2aedfac62d1452a"
+      },
+      "providerDuration": 0.06,
+      "returncode": 0,
+      "truncated": false,
+      "script": {
+        "git": "76b80576aa44449b442703c57335ec53bcd73097",
+        "bytes": 2306,
+        "sha256": "9cfc1453c5757eb9a650a5cdcee2c0c58147f1a6ed6bc0e739970668ae82e917"
+      },
+      "physicalGuard": "exact pinned whole-file identity and SHA/Git checked by unchanged reader before returning this range",
+      "startedAtUTC": "2026-12-13T11:25:30.641Z",
+      "finishedAtUTC": "2026-12-13T11:25:40.867Z",
+      "providerTextIdentity": {
+        "bytes": 44124,
+        "git": "64bf58169b4622170146bf5bf1eaf134cbf38918",
+        "sha256": "c1903c77ac1bfbb119247a5591757419209ee6b5d0efa1fbc01ff10a32758b49"
+      },
+      "temporaryCommand": [
+        "python3",
+        "/var/lib/sentinelx/uploads/.sentinelx_uploads/script_job_c23c26ce8b2b488ca0c91ef7c662542d/validator-ten-custody-receipt-0131072.py"
+      ],
+      "cleanupRequestedAndAcknowledged": true,
+      "UID999GuardCompleted": true,
+      "sourceCodeInverseExact": true
+    },
+    {
+      "key": "receipt",
+      "offset": 163840,
+      "bytes": 32768,
+      "sha256": "8a137c465829c15320dedc64c554466116cec7b01ca083847a66f7eac6fc29cd",
+      "stdout": {
+        "bytes": 43836,
+        "sha256": "2340cec3f18a5f413afe4496de16d637e11d32f08e16a944e7e3da73ed5d5626"
+      },
+      "providerDuration": 0.06,
+      "returncode": 0,
+      "truncated": false,
+      "script": {
+        "git": "b3f7a7366c3da6890948d6a4b3e70d24f5d2bab4",
+        "bytes": 2306,
+        "sha256": "735dbb0049cae6e4653c6019b0cc55f42d40b588d6292ffd8e76ac0998dae9f9"
+      },
+      "physicalGuard": "exact pinned whole-file identity and SHA/Git checked by unchanged reader before returning this range",
+      "startedAtUTC": "2026-12-13T11:25:40.969Z",
+      "finishedAtUTC": "2026-12-13T11:25:43.420Z",
+      "providerTextIdentity": {
+        "bytes": 44124,
+        "git": "0e6b30fb36777feff621587aac4295889281dc38",
+        "sha256": "9372dc6ce863098b752d825dd4ca10e720080492cdf290bc49f455382f5f0e68"
+      },
+      "temporaryCommand": [
+        "python3",
+        "/var/lib/sentinelx/uploads/.sentinelx_uploads/script_job_260dbbe745ea468b8e7bdf8eb864cf51/validator-ten-custody-receipt-0163840.py"
+      ],
+      "cleanupRequestedAndAcknowledged": true,
+      "UID999GuardCompleted": true,
+      "sourceCodeInverseExact": true
+    },
+    {
+      "key": "receipt",
+      "offset": 196608,
+      "bytes": 32768,
+      "sha256": "d6276ee474159cedd47d2b754608ea24b154d15ac0bd745ccb43c6e267740eb8",
+      "stdout": {
+        "bytes": 43836,
+        "sha256": "b33ffba58a68a48846e03a8a3647cffb95dab7409f1b556c338c33f023c49ed1"
+      },
+      "providerDuration": 0.08,
+      "returncode": 0,
+      "truncated": false,
+      "script": {
+        "git": "1af6cbf1f41e991fe7e7004755b80258fd307a5e",
+        "bytes": 2306,
+        "sha256": "f61a3861ee5e42e1a8c1e84df7eed4b58695c57c736ba698bd67e6dddf6f010c"
+      },
+      "physicalGuard": "exact pinned whole-file identity and SHA/Git checked by unchanged reader before returning this range",
+      "startedAtUTC": "2026-12-13T11:25:40.973Z",
+      "finishedAtUTC": "2026-12-13T11:25:46.151Z",
+      "providerTextIdentity": {
+        "bytes": 44124,
+        "git": "4a3c05ca12b9fa04992fadaba245889197f4e6f2",
+        "sha256": "e009389f6abd47e2c790c94a17ddfc06b071265d77f6e94efdbac5530bfd63d6"
+      },
+      "temporaryCommand": [
+        "python3",
+        "/var/lib/sentinelx/uploads/.sentinelx_uploads/script_job_a82b293ae85c4b8ea46a0367133d3828/validator-ten-custody-receipt-0196608.py"
+      ],
+      "cleanupRequestedAndAcknowledged": true,
+      "UID999GuardCompleted": true,
+      "sourceCodeInverseExact": true
+    },
+    {
+      "key": "receipt",
+      "offset": 229376,
+      "bytes": 32768,
+      "sha256": "46a81ebf248bd5345944a8421ba1ab0a770fd87b0526f536f3e77eba6e22057b",
+      "stdout": {
+        "bytes": 43836,
+        "sha256": "e6dc206da2903dbe9dfbb2b18d4167290d08b0d767b563e4614ca2d74e638390"
+      },
+      "providerDuration": 0.06,
+      "returncode": 0,
+      "truncated": false,
+      "script": {
+        "git": "1f05fdeeac37cca2ea37808026ddb3e6a8c6fcb2",
+        "bytes": 2306,
+        "sha256": "217b88c0fb23ba45fe0b49f1a0b5608908cdb1d78c1b079bea5fd4c78dc72c12"
+      },
+      "physicalGuard": "exact pinned whole-file identity and SHA/Git checked by unchanged reader before returning this range",
+      "startedAtUTC": "2026-12-13T11:25:40.978Z",
+      "finishedAtUTC": "2026-12-13T11:25:48.467Z",
+      "providerTextIdentity": {
+        "bytes": 44124,
+        "git": "910308569a7c9e1c7e7181ec155c5101550552af",
+        "sha256": "932116a70c5710fbf46ea89a33dfb537cb30808c904a0f91a0977b43e2d8a89d"
+      },
+      "temporaryCommand": [
+        "python3",
+        "/var/lib/sentinelx/uploads/.sentinelx_uploads/script_job_3cc4b924a5ab4e11829d65dc274c3357/validator-ten-custody-receipt-0229376.py"
+      ],
+      "cleanupRequestedAndAcknowledged": true,
+      "UID999GuardCompleted": true,
+      "sourceCodeInverseExact": true
+    },
+    {
+      "key": "receipt",
+      "offset": 262144,
+      "bytes": 32768,
+      "sha256": "db97269057e3862accb2e2cf76453387c084e7a152c4d08d746d711e942bb4e1",
+      "stdout": {
+        "bytes": 43836,
+        "sha256": "c0466a2665e42a5bcd87189f153810f84952160e372a7121a45a6df9fb499206"
+      },
+      "providerDuration": 0.07,
+      "returncode": 0,
+      "truncated": false,
+      "script": {
+        "git": "a34f4641a996687bb292ca6c4e17452f054e7211",
+        "bytes": 2306,
+        "sha256": "7cc073c622c1f33f0ce8e31a3eb788a14fecdcfdb5513e1d6a86c25c4b167ac0"
+      },
+      "physicalGuard": "exact pinned whole-file identity and SHA/Git checked by unchanged reader before returning this range",
+      "startedAtUTC": "2026-12-13T11:25:40.983Z",
+      "finishedAtUTC": "2026-12-13T11:25:50.647Z",
+      "providerTextIdentity": {
+        "bytes": 44124,
+        "git": "a01ecd6b74c04c82d416ca261f117feb7c7e4f7a",
+        "sha256": "6294e81a6d459e3ae4f4947a27e5a4518ab49f67ad7d7d32f68602dad5f3098c"
+      },
+      "temporaryCommand": [
+        "python3",
+        "/var/lib/sentinelx/uploads/.sentinelx_uploads/script_job_f6cda5cd80b14154a5dd2b77145b8eb5/validator-ten-custody-receipt-0262144.py"
+      ],
+      "cleanupRequestedAndAcknowledged": true,
+      "UID999GuardCompleted": true,
+      "sourceCodeInverseExact": true
+    },
+    {
+      "key": "receipt",
+      "offset": 294912,
+      "bytes": 32768,
+      "sha256": "643a843b0c4d8b0589797eb7265dcb2b6bcec3d855fcd6cb9e405a66f7cce090",
+      "stdout": {
+        "bytes": 43836,
+        "sha256": "83bf290f8ab7bd3471faf0f1743a1c012d89cfd676da597770cbe62899dc575b"
+      },
+      "providerDuration": 0.09,
+      "returncode": 0,
+      "truncated": false,
+      "script": {
+        "git": "59ce6ff013b40016e90b8795f969e52eb0cb1fca",
+        "bytes": 2306,
+        "sha256": "cdda697b9474c0dab728b747a28c4a5731df926a81726191e4a634b769b1e5a7"
+      },
+      "physicalGuard": "exact pinned whole-file identity and SHA/Git checked by unchanged reader before returning this range",
+      "startedAtUTC": "2026-12-13T11:25:50.751Z",
+      "finishedAtUTC": "2026-12-13T11:25:53.041Z",
+      "providerTextIdentity": {
+        "bytes": 44124,
+        "git": "2d4361fadff29e2c017ddbf706d0d33a5fb360ce",
+        "sha256": "d08bf85ccc056979d42ee1d145fc69ab379583f407b5e5f2c3a22d1b2d978772"
+      },
+      "temporaryCommand": [
+        "python3",
+        "/var/lib/sentinelx/uploads/.sentinelx_uploads/script_job_bbe18bf9019445899f1c4cebabad5f79/validator-ten-custody-receipt-0294912.py"
+      ],
+      "cleanupRequestedAndAcknowledged": true,
+      "UID999GuardCompleted": true,
+      "sourceCodeInverseExact": true
+    },
+    {
+      "key": "receipt",
+      "offset": 327680,
+      "bytes": 32768,
+      "sha256": "e72abf6155fa39c14c6f7922b03f0344c5db842e0063e815e403053a10d2d363",
+      "stdout": {
+        "bytes": 43836,
+        "sha256": "f37437c4071152588924b514046c765f374a05ef32f24e7d263ffebb2aef8754"
+      },
+      "providerDuration": 0.06,
+      "returncode": 0,
+      "truncated": false,
+      "script": {
+        "git": "f5ec056d72716cec9bef9093df1b5a8f446c1d28",
+        "bytes": 2306,
+        "sha256": "973ef4e5df239b7fe32f42488e9c51dd51e1978833f2cdf99920ba6d35abae89"
+      },
+      "physicalGuard": "exact pinned whole-file identity and SHA/Git checked by unchanged reader before returning this range",
+      "startedAtUTC": "2026-12-13T11:25:50.755Z",
+      "finishedAtUTC": "2026-12-13T11:25:55.496Z",
+      "providerTextIdentity": {
+        "bytes": 44124,
+        "git": "c99c3d97ead01af46f3383ae46bc566e7d882ead",
+        "sha256": "e6472b94288dbf972619addca954cb4f1e2f6be3bc21429394e000d2dbc4404e"
+      },
+      "temporaryCommand": [
+        "python3",
+        "/var/lib/sentinelx/uploads/.sentinelx_uploads/script_job_07f0fbaded6a4dbfa0757e23d4996cbe/validator-ten-custody-receipt-0327680.py"
+      ],
+      "cleanupRequestedAndAcknowledged": true,
+      "UID999GuardCompleted": true,
+      "sourceCodeInverseExact": true
+    },
+    {
+      "key": "receipt",
+      "offset": 360448,
+      "bytes": 32768,
+      "sha256": "2fe94d952b29d37db4b8a4ae4dbbb9cf35ff1696ca1e79bbdfee52c7cd0e4743",
+      "stdout": {
+        "bytes": 43836,
+        "sha256": "95eb1a858c63f8124b1ca7f433a5a854f9b3e568b622ede1a0151df2b07a8ac3"
+      },
+      "providerDuration": 0.06,
+      "returncode": 0,
+      "truncated": false,
+      "script": {
+        "git": "cbdeae3340d2f0a57dd19b10dff887005f0dfd70",
+        "bytes": 2306,
+        "sha256": "4d19b9d9a8e341d7e3bce3e956d5df6628a3a5219ec7c17bae94a76884c1cbc4"
+      },
+      "physicalGuard": "exact pinned whole-file identity and SHA/Git checked by unchanged reader before returning this range",
+      "startedAtUTC": "2026-12-13T11:25:50.759Z",
+      "finishedAtUTC": "2026-12-13T11:25:57.760Z",
+      "providerTextIdentity": {
+        "bytes": 44124,
+        "git": "d239c4dabd3d517bbe240adb4d0b60d3194d809d",
+        "sha256": "d774a6ac76706c1a6fb51591ffe53dfe72965a373e0b147965916603b55c398c"
+      },
+      "temporaryCommand": [
+        "python3",
+        "/var/lib/sentinelx/uploads/.sentinelx_uploads/script_job_bac35ee501a24093aa5ab5da01328d8c/validator-ten-custody-receipt-0360448.py"
+      ],
+      "cleanupRequestedAndAcknowledged": true,
+      "UID999GuardCompleted": true,
+      "sourceCodeInverseExact": true
+    },
+    {
+      "key": "receipt",
+      "offset": 393216,
+      "bytes": 32768,
+      "sha256": "25b7d4d6f3dc5e0ccb7f8a3ec1da4478dfb6cf0056a3800678e55c3182a8a1f2",
+      "stdout": {
+        "bytes": 43836,
+        "sha256": "bef4a216d860906f99ef1827a51065825f466c77d37e585f6c830f7b8694ad67"
+      },
+      "providerDuration": 0.06,
+      "returncode": 0,
+      "truncated": false,
+      "script": {
+        "git": "f3866219ea22131bbab60558c74fb3b00caea59f",
+        "bytes": 2306,
+        "sha256": "c8c1bcc9fd06932980c7d0b19ff5fad0b6c06e59a2a8d28c7e766dc98c3cfafe"
+      },
+      "physicalGuard": "exact pinned whole-file identity and SHA/Git checked by unchanged reader before returning this range",
+      "startedAtUTC": "2026-12-13T11:25:50.765Z",
+      "finishedAtUTC": "2026-12-13T11:26:00.065Z",
+      "providerTextIdentity": {
+        "bytes": 44124,
+        "git": "d2639def8951c0deb4fc195df4db57325a5b14d0",
+        "sha256": "4057d06c06b0f773c32385156a1827b57a3477698a74c192f9288a201ac84043"
+      },
+      "temporaryCommand": [
+        "python3",
+        "/var/lib/sentinelx/uploads/.sentinelx_uploads/script_job_ec962e2cbe924e4ca4f484cd5d8b07f0/validator-ten-custody-receipt-0393216.py"
+      ],
+      "cleanupRequestedAndAcknowledged": true,
+      "UID999GuardCompleted": true,
+      "sourceCodeInverseExact": true
+    },
+    {
+      "key": "receipt",
+      "offset": 425984,
+      "bytes": 32768,
+      "sha256": "7f317d1cd674a9c1c6fcd9af607adcdbbf391851e4809d043be9d078c1fe174d",
+      "stdout": {
+        "bytes": 43836,
+        "sha256": "a8e72e9f367706e8d1e4cdeb035a11639602261555ce88e56c806ba2949b61dd"
+      },
+      "providerDuration": 0.07,
+      "returncode": 0,
+      "truncated": false,
+      "script": {
+        "git": "1d0948ddc6f7d77dc72f4ef6b438918d3c707a42",
+        "bytes": 2306,
+        "sha256": "15b735cfdf2ede302250afd3e8ccd8dab9be8917391ce78008d0de63170ed0bd"
+      },
+      "physicalGuard": "exact pinned whole-file identity and SHA/Git checked by unchanged reader before returning this range",
+      "startedAtUTC": "2026-12-13T11:26:00.177Z",
+      "finishedAtUTC": "2026-12-13T11:26:03.230Z",
+      "providerTextIdentity": {
+        "bytes": 44124,
+        "git": "9cfe1ae5374da07af1f2c47e5ec18a3e36005948",
+        "sha256": "e90f1f401fdc8a28aaa1267276937cac2ad91a35ce86548bbc02cddde35119f6"
+      },
+      "temporaryCommand": [
+        "python3",
+        "/var/lib/sentinelx/uploads/.sentinelx_uploads/script_job_2d73f51e7a5f4d36bd2cca0f565deda1/validator-ten-custody-receipt-0425984.py"
+      ],
+      "cleanupRequestedAndAcknowledged": true,
+      "UID999GuardCompleted": true,
+      "sourceCodeInverseExact": true
+    },
+    {
+      "key": "receipt",
+      "offset": 458752,
+      "bytes": 32768,
+      "sha256": "570ebcc1d77affd3f167eb219c5ae641248bf48d44bc627767b5d1f8b7a64f9e",
+      "stdout": {
+        "bytes": 43836,
+        "sha256": "34b38f216756663fd81a92a18f327e218bd1bffdd8b88c2c105f2c0b88d2726f"
+      },
+      "providerDuration": 0.08,
+      "returncode": 0,
+      "truncated": false,
+      "script": {
+        "git": "536a0f15cd1a22d638cb84179233dc4886253602",
+        "bytes": 2306,
+        "sha256": "fe4b618046206beac02bf9107a9fd2edd788cbb3229a410127244c7531867ae1"
+      },
+      "physicalGuard": "exact pinned whole-file identity and SHA/Git checked by unchanged reader before returning this range",
+      "startedAtUTC": "2026-12-13T11:26:00.183Z",
+      "finishedAtUTC": "2026-12-13T11:26:06.623Z",
+      "providerTextIdentity": {
+        "bytes": 44124,
+        "git": "9fc9725650f45f934ebf6a715cb3e55c09971c11",
+        "sha256": "68b6703a30216134756bb44de9d8bed8f5b113fe272556b29c2ba967a594e926"
+      },
+      "temporaryCommand": [
+        "python3",
+        "/var/lib/sentinelx/uploads/.sentinelx_uploads/script_job_ca385242b6e3440aa209c8b38c719a5f/validator-ten-custody-receipt-0458752.py"
+      ],
+      "cleanupRequestedAndAcknowledged": true,
+      "UID999GuardCompleted": true,
+      "sourceCodeInverseExact": true
+    },
+    {
+      "key": "receipt",
+      "offset": 491520,
+      "bytes": 32768,
+      "sha256": "aeba4fe4166c03a3df9af445df8507acd77666059d980e607fe44bdae294adae",
+      "stdout": {
+        "bytes": 43836,
+        "sha256": "bb2ec622a140c854ec615e712a3cb27e847513a72d27870016db0127e9c3691a"
+      },
+      "providerDuration": 0.06,
+      "returncode": 0,
+      "truncated": false,
+      "script": {
+        "git": "ae222b23bc2cded0b67f04a01cead923bb770860",
+        "bytes": 2306,
+        "sha256": "6ec106083f8f378d0aece8215c814e9005e6c672700487936eb3fa9c032b3ebd"
+      },
+      "physicalGuard": "exact pinned whole-file identity and SHA/Git checked by unchanged reader before returning this range",
+      "startedAtUTC": "2026-12-13T11:26:00.189Z",
+      "finishedAtUTC": "2026-12-13T11:26:09.317Z",
+      "providerTextIdentity": {
+        "bytes": 44124,
+        "git": "1a816ea4d99845513f291f377aeb5575c2f64caf",
+        "sha256": "d74bcd269732a7eb01f73c94efbb8f3d67016782cddc0bd42813f0678c03626f"
+      },
+      "temporaryCommand": [
+        "python3",
+        "/var/lib/sentinelx/uploads/.sentinelx_uploads/script_job_fad0b76ef6fc44f2bb6f4e5e6797cbb4/validator-ten-custody-receipt-0491520.py"
+      ],
+      "cleanupRequestedAndAcknowledged": true,
+      "UID999GuardCompleted": true,
+      "sourceCodeInverseExact": true
+    },
+    {
+      "key": "receipt",
+      "offset": 524288,
+      "bytes": 32768,
+      "sha256": "d434d57902da4e882faa5069bbc253146c31e8c0ed9522eb41052f3a77fe48eb",
+      "stdout": {
+        "bytes": 43836,
+        "sha256": "1ec9485585ad064badfde87605417b4c13215f0ccede79120a240dfdd5398156"
+      },
+      "providerDuration": 0.06,
+      "returncode": 0,
+      "truncated": false,
+      "script": {
+        "git": "febfc0493052e47934d36a5e7c201bc30f559d7a",
+        "bytes": 2306,
+        "sha256": "87bd324b2e40db9f689c6e24b96c23be2fd015109f84bb7fdb08c29e994eb473"
+      },
+      "physicalGuard": "exact pinned whole-file identity and SHA/Git checked by unchanged reader before returning this range",
+      "startedAtUTC": "2026-12-13T11:26:00.195Z",
+      "finishedAtUTC": "2026-12-13T11:26:11.652Z",
+      "providerTextIdentity": {
+        "bytes": 44124,
+        "git": "41ab6c70cf4a704e61cfa00f2446876ed6c78273",
+        "sha256": "b1fe817a44911b22cb982447a35d1c31151526f58e7d28d5df5d30e2a508de7f"
+      },
+      "temporaryCommand": [
+        "python3",
+        "/var/lib/sentinelx/uploads/.sentinelx_uploads/script_job_9e848c9a9a82438bba372627fa9883aa/validator-ten-custody-receipt-0524288.py"
+      ],
+      "cleanupRequestedAndAcknowledged": true,
+      "UID999GuardCompleted": true,
+      "sourceCodeInverseExact": true
+    },
+    {
+      "key": "receipt",
+      "offset": 557056,
+      "bytes": 32768,
+      "sha256": "5858fda5985d678195b84616d49a14d6fd67f150809e7ca9d81cdce31409eb87",
+      "stdout": {
+        "bytes": 43836,
+        "sha256": "fa74bfc6e64a0cba70b820c8d16136813bef6f7b976b833eb66b0cd4ba716f90"
+      },
+      "providerDuration": 0.06,
+      "returncode": 0,
+      "truncated": false,
+      "script": {
+        "git": "45d0a090ce5b8cad41b58bfdb38f314cedf632e9",
+        "bytes": 2306,
+        "sha256": "a74f49a65714dde2e66a0fd9e5cbb19bbfb3c15221e10c029d0b0882a6900426"
+      },
+      "physicalGuard": "exact pinned whole-file identity and SHA/Git checked by unchanged reader before returning this range",
+      "startedAtUTC": "2026-12-13T11:26:11.760Z",
+      "finishedAtUTC": "2026-12-13T11:26:14.317Z",
+      "providerTextIdentity": {
+        "bytes": 44124,
+        "git": "fcdfca8b08d26f621515ec9f9c43ae2209604566",
+        "sha256": "dcfec8e8d37840c48bebe039525e75260b5325bb48ecfa8e0a0e21d431f53873"
+      },
+      "temporaryCommand": [
+        "python3",
+        "/var/lib/sentinelx/uploads/.sentinelx_uploads/script_job_2d6da6cb832e45268862064d83cb847c/validator-ten-custody-receipt-0557056.py"
+      ],
+      "cleanupRequestedAndAcknowledged": true,
+      "UID999GuardCompleted": true,
+      "sourceCodeInverseExact": true
+    },
+    {
+      "key": "receipt",
+      "offset": 589824,
+      "bytes": 32768,
+      "sha256": "c085bf0c57f51d3bc7a83d07cc603d869c3fdbf90b465a2e11324d9a6a462b9a",
+      "stdout": {
+        "bytes": 43836,
+        "sha256": "1fb8109f7396d2948b05df09fef2dffacc69e6a7e903342f62aa335840ec344e"
+      },
+      "providerDuration": 0.06,
+      "returncode": 0,
+      "truncated": false,
+      "script": {
+        "git": "c96d6da141c94e937bb54ce75b691a484f7c0074",
+        "bytes": 2306,
+        "sha256": "07be7efd9500b7478b5ccc8aa5ace4d8ce67e92f05f0422e8bb9ca50a9a9bf55"
+      },
+      "physicalGuard": "exact pinned whole-file identity and SHA/Git checked by unchanged reader before returning this range",
+      "startedAtUTC": "2026-12-13T11:26:11.765Z",
+      "finishedAtUTC": "2026-12-13T11:26:16.629Z",
+      "providerTextIdentity": {
+        "bytes": 44124,
+        "git": "1b11daef80ba8346694c14f7f55997aa0bf66b01",
+        "sha256": "e738e33facf74611fdd2b4a08eeb1282ae895c305ce21c7a6870bc55df4d24fb"
+      },
+      "temporaryCommand": [
+        "python3",
+        "/var/lib/sentinelx/uploads/.sentinelx_uploads/script_job_6d9bdc867c564ead9e2b75ea193a20dd/validator-ten-custody-receipt-0589824.py"
+      ],
+      "cleanupRequestedAndAcknowledged": true,
+      "UID999GuardCompleted": true,
+      "sourceCodeInverseExact": true
+    },
+    {
+      "key": "receipt",
+      "offset": 622592,
+      "bytes": 32768,
+      "sha256": "7cb7d648ac1ce17e951e3c4f788e25033ee87dbc3041306b5958734767ee5d15",
+      "stdout": {
+        "bytes": 43836,
+        "sha256": "cf86719c8f20b686c0ae0bd1e60793a6c7225fa5480932ec8fe217b9a1bf26e4"
+      },
+      "providerDuration": 0.1,
+      "returncode": 0,
+      "truncated": false,
+      "script": {
+        "git": "f304a21dbba7fcca1f4aade5c270e85394d2fc01",
+        "bytes": 2306,
+        "sha256": "981dddbcf89d231db977d9f60e4fc712a1429b6a10d47ffe4c324fec548b941b"
+      },
+      "physicalGuard": "exact pinned whole-file identity and SHA/Git checked by unchanged reader before returning this range",
+      "startedAtUTC": "2026-12-13T11:26:11.771Z",
+      "finishedAtUTC": "2026-12-13T11:26:19.001Z",
+      "providerTextIdentity": {
+        "bytes": 44123,
+        "git": "f85abd67381d4462379cac8d37d3293f94abb51c",
+        "sha256": "5e3c4b81075737043253274cfd16e8726dd9de95601d96122f33d0308813b92c"
+      },
+      "temporaryCommand": [
+        "python3",
+        "/var/lib/sentinelx/uploads/.sentinelx_uploads/script_job_cc05202916ca480686684fe014a3add0/validator-ten-custody-receipt-0622592.py"
+      ],
+      "cleanupRequestedAndAcknowledged": true,
+      "UID999GuardCompleted": true,
+      "sourceCodeInverseExact": true
+    },
+    {
+      "key": "receipt",
+      "offset": 655360,
+      "bytes": 32768,
+      "sha256": "1db27f4d8af81f5895a0312207bf864edd62f2976e0ee22c942aab820bae5761",
+      "stdout": {
+        "bytes": 43836,
+        "sha256": "2663d3f3ef5b033c9722ee98e0ae412a8c6c71fc9b022c1ff8fd594a1d169507"
+      },
+      "providerDuration": 0.08,
+      "returncode": 0,
+      "truncated": false,
+      "script": {
+        "git": "f8c3ccb4400cc149a9e41bd33481de3dbe74d393",
+        "bytes": 2306,
+        "sha256": "0e1c5f7ff976dcb99e1b894099a41c7fd4810dce7cbca833d5309bf175c6c68d"
+      },
+      "physicalGuard": "exact pinned whole-file identity and SHA/Git checked by unchanged reader before returning this range",
+      "startedAtUTC": "2026-12-13T11:26:11.775Z",
+      "finishedAtUTC": "2026-12-13T11:26:21.319Z",
+      "providerTextIdentity": {
+        "bytes": 44124,
+        "git": "d5c85446e37ca8af754d1f259e1dfcc75e5f32ae",
+        "sha256": "426525b4238ecfe9846c1a34b2181b47720257881668b01bccd37421c793aa82"
+      },
+      "temporaryCommand": [
+        "python3",
+        "/var/lib/sentinelx/uploads/.sentinelx_uploads/script_job_7c05a7a5497343efaaf3ca411780b59b/validator-ten-custody-receipt-0655360.py"
+      ],
+      "cleanupRequestedAndAcknowledged": true,
+      "UID999GuardCompleted": true,
+      "sourceCodeInverseExact": true
+    },
+    {
+      "key": "receipt",
+      "offset": 688128,
+      "bytes": 32768,
+      "sha256": "416d5f4a346ef4f6188d9223bb467a5082f9d0bd05d3695b7c98fa088e946779",
+      "stdout": {
+        "bytes": 43836,
+        "sha256": "99b46074d696d0721baaa6db462f212aa58b2a4659575959bb7e29f4baffdfec"
+      },
+      "providerDuration": 0.06,
+      "returncode": 0,
+      "truncated": false,
+      "script": {
+        "git": "a1ca9cf946b394021bc839c323e63fa10525493d",
+        "bytes": 2306,
+        "sha256": "5971628b9b2ee7ba8a8247e521617e2ed2c83fe21013176d1477bf4b923cdfc1"
+      },
+      "physicalGuard": "exact pinned whole-file identity and SHA/Git checked by unchanged reader before returning this range",
+      "startedAtUTC": "2026-12-13T11:26:21.439Z",
+      "finishedAtUTC": "2026-12-13T11:26:23.644Z",
+      "providerTextIdentity": {
+        "bytes": 44124,
+        "git": "e45e4d8348bbe7779cc0557ade3e25c77d6d32c0",
+        "sha256": "d50caa7b3bcd2aeaf58fd7577b7d515580f16df291b9acd78f4525281e42059e"
+      },
+      "temporaryCommand": [
+        "python3",
+        "/var/lib/sentinelx/uploads/.sentinelx_uploads/script_job_7d1e9959b6bd4bebb4877fe94fe7eecd/validator-ten-custody-receipt-0688128.py"
+      ],
+      "cleanupRequestedAndAcknowledged": true,
+      "UID999GuardCompleted": true,
+      "sourceCodeInverseExact": true
+    },
+    {
+      "key": "receipt",
+      "offset": 720896,
+      "bytes": 32768,
+      "sha256": "4689d368f8488bc5f1e56273a9744b894b14b9cb50287bcb7b4b2b1b8993d1f4",
+      "stdout": {
+        "bytes": 43836,
+        "sha256": "bf21f1c77467cf80b7b9e04cc33497584bb046a102b4ceb73512f40502524c30"
+      },
+      "providerDuration": 0.06,
+      "returncode": 0,
+      "truncated": false,
+      "script": {
+        "git": "cb2303eb17261d5c4c1c1a5e13978564f231ff6e",
+        "bytes": 2306,
+        "sha256": "b9f5dc5bb94c28b8315dc748312fbb6e23e682a6e56ec271f8263a3288d01899"
+      },
+      "physicalGuard": "exact pinned whole-file identity and SHA/Git checked by unchanged reader before returning this range",
+      "startedAtUTC": "2026-12-13T11:26:21.444Z",
+      "finishedAtUTC": "2026-12-13T11:26:25.892Z",
+      "providerTextIdentity": {
+        "bytes": 44124,
+        "git": "86cb9e32068e4216f3e091ab33d55082b19d90fb",
+        "sha256": "4318b0be107011c88f766a268a8307da6bd7dca4a8fa6c399dce12ffe8d7ac27"
+      },
+      "temporaryCommand": [
+        "python3",
+        "/var/lib/sentinelx/uploads/.sentinelx_uploads/script_job_16896c890cef45e2b290f466186e20cb/validator-ten-custody-receipt-0720896.py"
+      ],
+      "cleanupRequestedAndAcknowledged": true,
+      "UID999GuardCompleted": true,
+      "sourceCodeInverseExact": true
+    },
+    {
+      "key": "receipt",
+      "offset": 753664,
+      "bytes": 32768,
+      "sha256": "14ce6377c26ddfd1930334dd89ae42388e609dbd15f7532ba6019f82e415a365",
+      "stdout": {
+        "bytes": 43836,
+        "sha256": "231d069df5ab5570a7c644546710043037f3d02d800dd3ab4be2424d5716e586"
+      },
+      "providerDuration": 0.06,
+      "returncode": 0,
+      "truncated": false,
+      "script": {
+        "git": "2c8bbf171edb5f53361f4626a6c2c07441b94717",
+        "bytes": 2306,
+        "sha256": "87db534ec7e389a16d2035bf52da898f564c63a350b3361331827426856352c9"
+      },
+      "physicalGuard": "exact pinned whole-file identity and SHA/Git checked by unchanged reader before returning this range",
+      "startedAtUTC": "2026-12-13T11:26:21.448Z",
+      "finishedAtUTC": "2026-12-13T11:26:28.465Z",
+      "providerTextIdentity": {
+        "bytes": 44124,
+        "git": "0df9fd21333f0ba97e962794b3917943ddde461d",
+        "sha256": "c3718b9976138544901d2a741b171071d77b50c5d27c188f389687496a2f2a03"
+      },
+      "temporaryCommand": [
+        "python3",
+        "/var/lib/sentinelx/uploads/.sentinelx_uploads/script_job_2053e37edf4d48c2a7ad018826500ba8/validator-ten-custody-receipt-0753664.py"
+      ],
+      "cleanupRequestedAndAcknowledged": true,
+      "UID999GuardCompleted": true,
+      "sourceCodeInverseExact": true
+    },
+    {
+      "key": "receipt",
+      "offset": 786432,
+      "bytes": 22586,
+      "sha256": "377a9f61491d8279c35ebf92971d3ac701845631f7c8bb69a0df5a13f0e77287",
+      "stdout": {
+        "bytes": 30260,
+        "sha256": "70e8d2d526abead0982e3c3ae7996e3108700aeb6811e2e18fd3522b13bb84de"
+      },
+      "providerDuration": 0.07,
+      "returncode": 0,
+      "truncated": false,
+      "script": {
+        "git": "b8ef188b6a79f864687c3d5398c00e3668516d12",
+        "bytes": 2306,
+        "sha256": "551922b4180ce22e5d11a98e040896977a983395788e9a1577ecb2c44a49803a"
+      },
+      "physicalGuard": "exact pinned whole-file identity and SHA/Git checked by unchanged reader before returning this range",
+      "startedAtUTC": "2026-12-13T11:26:21.455Z",
+      "finishedAtUTC": "2026-12-13T11:26:30.646Z",
+      "providerTextIdentity": {
+        "bytes": 30548,
+        "git": "7846ad0179cbb995790fc9a31a2eb542d78fa0ec",
+        "sha256": "059891c5cc25b385a166917cd99c40b4c8ea9bfc7784bf43c2c86af361d34006"
+      },
+      "temporaryCommand": [
+        "python3",
+        "/var/lib/sentinelx/uploads/.sentinelx_uploads/script_job_4f9f8313169a4ba2a8fdfc276f04f829/validator-ten-custody-receipt-0786432.py"
+      ],
+      "cleanupRequestedAndAcknowledged": true,
+      "UID999GuardCompleted": true,
+      "sourceCodeInverseExact": true
+    },
+    {
+      "key": "return",
+      "offset": 0,
+      "bytes": 32768,
+      "sha256": "7f8868348d0d63b7a99afcd8fa23760c032c0937040dd5e183dd2c7b9cee7a50",
+      "stdout": {
+        "bytes": 43830,
+        "sha256": "9f5b66d3111f978539d7ab94780fc152f8bf474e3ccf278469ca441090c5e86c"
+      },
+      "providerDuration": 0.06,
+      "returncode": 0,
+      "truncated": false,
+      "script": {
+        "git": "87798c2ad6ee505dd9f5a5dfe69f9dee29129954",
+        "bytes": 2300,
+        "sha256": "68842c48e0d5baf1b34c383d07a94605bf6e5bcbc6c72fecd6ca96cbdf504dde"
+      },
+      "physicalGuard": "exact pinned whole-file identity and SHA/Git checked by unchanged reader before returning this range",
+      "startedAtUTC": "2026-12-13T11:26:30.731Z",
+      "finishedAtUTC": "2026-12-13T11:26:34.003Z",
+      "providerTextIdentity": {
+        "bytes": 44117,
+        "git": "f2fbb9abd17f7def10db391f5388e897e8d410e1",
+        "sha256": "08022907e3d61a9995017e913805979c2d52f0eeaf71c205a221ca0a6017a159"
+      },
+      "temporaryCommand": [
+        "python3",
+        "/var/lib/sentinelx/uploads/.sentinelx_uploads/script_job_70228cc52be049cb87af973d25bc5ac5/validator-ten-custody-return-0000000.py"
+      ],
+      "cleanupRequestedAndAcknowledged": true,
+      "UID999GuardCompleted": true,
+      "sourceCodeInverseExact": true
+    },
+    {
+      "key": "return",
+      "offset": 32768,
+      "bytes": 32768,
+      "sha256": "e071e4ed28f0e168c6304eea6c57ccac190810cbd5f3e7a60e4a49beb2665c89",
+      "stdout": {
+        "bytes": 43834,
+        "sha256": "222506cdfe739e1eec4b335f68862b749ea96ec3cbe30e11f58b994a01238956"
+      },
+      "providerDuration": 0.06,
+      "returncode": 0,
+      "truncated": false,
+      "script": {
+        "git": "94f6a6bcb647996fd9560fc43c9cddff65585620",
+        "bytes": 2304,
+        "sha256": "abf09b931be1120a25352b51850233b65f29d8060aafe6a4c55a1f933d197afd"
+      },
+      "physicalGuard": "exact pinned whole-file identity and SHA/Git checked by unchanged reader before returning this range",
+      "startedAtUTC": "2026-12-13T11:26:30.735Z",
+      "finishedAtUTC": "2026-12-13T11:26:36.158Z",
+      "providerTextIdentity": {
+        "bytes": 44121,
+        "git": "ca90cf2d05d205276d192841f350f965f8856b30",
+        "sha256": "61f9b81bc955687e0ae383c548e17288fcd6892686faaee7fc410a1d362a39cb"
+      },
+      "temporaryCommand": [
+        "python3",
+        "/var/lib/sentinelx/uploads/.sentinelx_uploads/script_job_43ecace5176140a28b9daacb5b8db8e1/validator-ten-custody-return-0032768.py"
+      ],
+      "cleanupRequestedAndAcknowledged": true,
+      "UID999GuardCompleted": true,
+      "sourceCodeInverseExact": true
+    },
+    {
+      "key": "return",
+      "offset": 65536,
+      "bytes": 32768,
+      "sha256": "3f26618495b9008a92bbefff0cb18f16169bb4a1654e10b42f6cab62de158ad2",
+      "stdout": {
+        "bytes": 43834,
+        "sha256": "5939b70664eb3821e1bdb5933f8598a66e3b462fe0aa36c88cd8e49af7814967"
+      },
+      "providerDuration": 0.07,
+      "returncode": 0,
+      "truncated": false,
+      "script": {
+        "git": "ecd7093bcdea1ea93fee9f6ead7a5f0412358305",
+        "bytes": 2304,
+        "sha256": "2f98f6d2b86d8b6f579439d987af8f3d2ec1e17adc53141ddb187710b521c972"
+      },
+      "physicalGuard": "exact pinned whole-file identity and SHA/Git checked by unchanged reader before returning this range",
+      "startedAtUTC": "2026-12-13T11:26:30.739Z",
+      "finishedAtUTC": "2026-12-13T11:26:38.750Z",
+      "providerTextIdentity": {
+        "bytes": 44121,
+        "git": "629b92e33aef9b71e75eec8e41bf34d6d6a1896e",
+        "sha256": "fd1134ec067e3c30d2760ffff14ee875f008b24a929a4a57c965f357a8cf615b"
+      },
+      "temporaryCommand": [
+        "python3",
+        "/var/lib/sentinelx/uploads/.sentinelx_uploads/script_job_bdcfcd0dbb8d4eea9ae289343dffd8e9/validator-ten-custody-return-0065536.py"
+      ],
+      "cleanupRequestedAndAcknowledged": true,
+      "UID999GuardCompleted": true,
+      "sourceCodeInverseExact": true
+    },
+    {
+      "key": "return",
+      "offset": 98304,
+      "bytes": 32768,
+      "sha256": "8677dec07b17be74d4f75628b689087041a6c024be31aa5922990dea94db9262",
+      "stdout": {
+        "bytes": 43834,
+        "sha256": "5674e8bf8b1f73f7c346e5d423b30d467ec3bddf153cb1888b62d8387902471f"
+      },
+      "providerDuration": 0.07,
+      "returncode": 0,
+      "truncated": false,
+      "script": {
+        "git": "9e083ec3586b61af516eac91de785768a9f14eae",
+        "bytes": 2304,
+        "sha256": "e3934eaa61faa57f3951e57e3abda5faba6ca32592d3a41970d04241720a0723"
+      },
+      "physicalGuard": "exact pinned whole-file identity and SHA/Git checked by unchanged reader before returning this range",
+      "startedAtUTC": "2026-12-13T11:26:30.744Z",
+      "finishedAtUTC": "2026-12-13T11:26:41.004Z",
+      "providerTextIdentity": {
+        "bytes": 44121,
+        "git": "d9d0e0eb8963a59b5a3b794d97f9bb06dfcc58c0",
+        "sha256": "ed3c5b60fa934a515ea7dc1626f5c87833d03658c60afa7a936d0dc273cbc890"
+      },
+      "temporaryCommand": [
+        "python3",
+        "/var/lib/sentinelx/uploads/.sentinelx_uploads/script_job_ccf3ca29fa784a6cba892e9bd99bb0b0/validator-ten-custody-return-0098304.py"
+      ],
+      "cleanupRequestedAndAcknowledged": true,
+      "UID999GuardCompleted": true,
+      "sourceCodeInverseExact": true
+    },
+    {
+      "key": "return",
+      "offset": 131072,
+      "bytes": 32768,
+      "sha256": "b78aaf70d7d48f5ce45ea2952c5f33a9935482bae1b5d38e89937a3b79d613ad",
+      "stdout": {
+        "bytes": 43835,
+        "sha256": "7c9a410960f19ecc7e5a3eff8b1ceb18ff3c2ce789432327657fb557fdefbbb8"
+      },
+      "providerDuration": 0.08,
+      "returncode": 0,
+      "truncated": false,
+      "script": {
+        "git": "23c711550b9652a9c025de3bd6b8d6cf96da5c88",
+        "bytes": 2305,
+        "sha256": "b0ced1d1134283981f75fe19dbdb8f8009400277f6744d94dde1a651c88a0447"
+      },
+      "physicalGuard": "exact pinned whole-file identity and SHA/Git checked by unchanged reader before returning this range",
+      "startedAtUTC": "2026-12-13T11:26:41.134Z",
+      "finishedAtUTC": "2026-12-13T11:26:43.637Z",
+      "providerTextIdentity": {
+        "bytes": 44122,
+        "git": "85336f6f679f9a0e02a0b130f77cce3867aef187",
+        "sha256": "1da5299016bdbc3a52789fda4894b3c4e04aa4de2a23655f874493bf2142b2a6"
+      },
+      "temporaryCommand": [
+        "python3",
+        "/var/lib/sentinelx/uploads/.sentinelx_uploads/script_job_a29d43f125b04985b5ca38f7a3080da4/validator-ten-custody-return-0131072.py"
+      ],
+      "cleanupRequestedAndAcknowledged": true,
+      "UID999GuardCompleted": true,
+      "sourceCodeInverseExact": true
+    },
+    {
+      "key": "return",
+      "offset": 163840,
+      "bytes": 32768,
+      "sha256": "71e00d328c074b786dfa5543ea239947e45383faf556e68a60581055309de7f0",
+      "stdout": {
+        "bytes": 43835,
+        "sha256": "7bfd9670867f0cf899b37ec0859cc31610907dd13776235cdfa25e619399dc9f"
+      },
+      "providerDuration": 0.1,
+      "returncode": 0,
+      "truncated": false,
+      "script": {
+        "git": "af8f98810fd8004023fe8e5376f954648c1a919f",
+        "bytes": 2305,
+        "sha256": "66873b8ef38523bf64600280fe4b8363136053e013762cff2c1d24573fb34248"
+      },
+      "physicalGuard": "exact pinned whole-file identity and SHA/Git checked by unchanged reader before returning this range",
+      "startedAtUTC": "2026-12-13T11:26:41.139Z",
+      "finishedAtUTC": "2026-12-13T11:26:46.194Z",
+      "providerTextIdentity": {
+        "bytes": 44121,
+        "git": "7aa303b754de0cf23427134b723d7cef4aec08ca",
+        "sha256": "0b15c778334ea6542e94ed5146da92be3be6ccb00f7531e3705f9f4a6a4ff0d6"
+      },
+      "temporaryCommand": [
+        "python3",
+        "/var/lib/sentinelx/uploads/.sentinelx_uploads/script_job_98563af044ee464e8857d8f329b890ba/validator-ten-custody-return-0163840.py"
+      ],
+      "cleanupRequestedAndAcknowledged": true,
+      "UID999GuardCompleted": true,
+      "sourceCodeInverseExact": true
+    },
+    {
+      "key": "return",
+      "offset": 196608,
+      "bytes": 32768,
+      "sha256": "97a07c9ca715916d0838eacd18d342ba9d7aed57b909a79f2e0b38980500f015",
+      "stdout": {
+        "bytes": 43835,
+        "sha256": "5a1cb3cae64b589da1aee86f69199391f5d5190d13f2cd543cd4356611b98d15"
+      },
+      "providerDuration": 0.09,
+      "returncode": 0,
+      "truncated": false,
+      "script": {
+        "git": "26bd997baed4565b32b70606ab20926a0c556243",
+        "bytes": 2305,
+        "sha256": "123c5e1a6e1d3ce12cd56d143792c78ea5465c398a69be44bc4971e00ed4ed48"
+      },
+      "physicalGuard": "exact pinned whole-file identity and SHA/Git checked by unchanged reader before returning this range",
+      "startedAtUTC": "2026-12-13T11:26:41.145Z",
+      "finishedAtUTC": "2026-12-13T11:26:48.372Z",
+      "providerTextIdentity": {
+        "bytes": 44122,
+        "git": "5710e707cdbfb517d3ca2c3ac89f1b320c1cfd00",
+        "sha256": "b0ecbc698be37d7fed63e14c62b139c1fce4eca4ab79d3938fff69e4db935942"
+      },
+      "temporaryCommand": [
+        "python3",
+        "/var/lib/sentinelx/uploads/.sentinelx_uploads/script_job_6de4658c4aad48cfafb8f1543edaee7e/validator-ten-custody-return-0196608.py"
+      ],
+      "cleanupRequestedAndAcknowledged": true,
+      "UID999GuardCompleted": true,
+      "sourceCodeInverseExact": true
+    },
+    {
+      "key": "return",
+      "offset": 229376,
+      "bytes": 32768,
+      "sha256": "f4faaa717c88c7291f97553061ec98436cc27af1e39d02028fded24a1a4422d0",
+      "stdout": {
+        "bytes": 43835,
+        "sha256": "24a181f36e362ed9cce7875c6b7d96ab162188cb1334566ed9a3da7d993f2d70"
+      },
+      "providerDuration": 0.13,
+      "returncode": 0,
+      "truncated": false,
+      "script": {
+        "git": "f0a9c6facfaaa9efdbf6a25ee645581c64b18035",
+        "bytes": 2305,
+        "sha256": "e57421602fd0bb42a4bf407912746a2224765d5d557f47685d16fbdd24ae1169"
+      },
+      "physicalGuard": "exact pinned whole-file identity and SHA/Git checked by unchanged reader before returning this range",
+      "startedAtUTC": "2026-12-13T11:26:41.149Z",
+      "finishedAtUTC": "2026-12-13T11:26:51.111Z",
+      "providerTextIdentity": {
+        "bytes": 44122,
+        "git": "5ffd672964cca54c35342ad5f4d03d31dddeda5a",
+        "sha256": "1e5720348a9ccc8e821bbd41537395698722ca971c5fcbd1e350b36ba8c8c03f"
+      },
+      "temporaryCommand": [
+        "python3",
+        "/var/lib/sentinelx/uploads/.sentinelx_uploads/script_job_32ad6f3a1e924bce87baf98086560f43/validator-ten-custody-return-0229376.py"
+      ],
+      "cleanupRequestedAndAcknowledged": true,
+      "UID999GuardCompleted": true,
+      "sourceCodeInverseExact": true
+    },
+    {
+      "key": "return",
+      "offset": 262144,
+      "bytes": 32768,
+      "sha256": "1295a1134ab83ca4ac3189ee7002b5507f88934f631d7664e0232bca1ce3a8f8",
+      "stdout": {
+        "bytes": 43835,
+        "sha256": "3c39de1bb09843688f91666a120d75ecbe26122c797ee500317158097a372bee"
+      },
+      "providerDuration": 0.08,
+      "returncode": 0,
+      "truncated": false,
+      "script": {
+        "git": "6934a978170e7663d0a6cdee49ec46de56f0b121",
+        "bytes": 2305,
+        "sha256": "91a8a5a6d8d9f32c7fabaa1766d0f5190f6637d372c18e0034812132e5f31796"
+      },
+      "physicalGuard": "exact pinned whole-file identity and SHA/Git checked by unchanged reader before returning this range",
+      "startedAtUTC": "2026-12-13T11:26:51.220Z",
+      "finishedAtUTC": "2026-12-13T11:26:53.460Z",
+      "providerTextIdentity": {
+        "bytes": 44122,
+        "git": "c82090255511fee91241b9a08ce8d466a64fc653",
+        "sha256": "5829dbf61c77cb294bef9da973e204326af7a790d025a0ab645415a07b0005cb"
+      },
+      "temporaryCommand": [
+        "python3",
+        "/var/lib/sentinelx/uploads/.sentinelx_uploads/script_job_6813c809210f47bbb282974e16976cf4/validator-ten-custody-return-0262144.py"
+      ],
+      "cleanupRequestedAndAcknowledged": true,
+      "UID999GuardCompleted": true,
+      "sourceCodeInverseExact": true
+    },
+    {
+      "key": "return",
+      "offset": 294912,
+      "bytes": 32768,
+      "sha256": "6b10180d3710cfd01e51cfcab054c0535b8bc08586902eb08c09db95f0b4dc24",
+      "stdout": {
+        "bytes": 43835,
+        "sha256": "6a4cf9ac4d031b1c86c2f9ce6d1ddabc3f08212982944a6e14ee3ddfdab368d0"
+      },
+      "providerDuration": 0.08,
+      "returncode": 0,
+      "truncated": false,
+      "script": {
+        "git": "4aa04cfa45148ba17030c79735f6cb735648d7a3",
+        "bytes": 2305,
+        "sha256": "a6c6f0da926e9443660b38a05f479e691df4bcd626f743643cc15e4705299888"
+      },
+      "physicalGuard": "exact pinned whole-file identity and SHA/Git checked by unchanged reader before returning this range",
+      "startedAtUTC": "2026-12-13T11:26:51.224Z",
+      "finishedAtUTC": "2026-12-13T11:26:55.645Z",
+      "providerTextIdentity": {
+        "bytes": 44122,
+        "git": "26d38efa88e42490ac341a396cc3b2f3a48b01cb",
+        "sha256": "a9ed42599ec2d63b370c977bebe113860a412b1edbdf8f54291bc9e252781646"
+      },
+      "temporaryCommand": [
+        "python3",
+        "/var/lib/sentinelx/uploads/.sentinelx_uploads/script_job_dcd04f30f2f3430692b44164ee3cba16/validator-ten-custody-return-0294912.py"
+      ],
+      "cleanupRequestedAndAcknowledged": true,
+      "UID999GuardCompleted": true,
+      "sourceCodeInverseExact": true
+    },
+    {
+      "key": "return",
+      "offset": 327680,
+      "bytes": 32768,
+      "sha256": "50436e022d43e0bada4537012c72ea2a2ea44135b6a4c5703cfa986807139888",
+      "stdout": {
+        "bytes": 43835,
+        "sha256": "0aeaccb5b643ce6fe5bb51921252980df42c3e7c61c7d3b19aa8f49404b71323"
+      },
+      "providerDuration": 0.07,
+      "returncode": 0,
+      "truncated": false,
+      "script": {
+        "git": "f8fffe03c254c2f279292784739478b2473af3f7",
+        "bytes": 2305,
+        "sha256": "e4a291449c1e19a6f52e77ff06a84ab268e6a3779d91d1f6ab7c939105d2b027"
+      },
+      "physicalGuard": "exact pinned whole-file identity and SHA/Git checked by unchanged reader before returning this range",
+      "startedAtUTC": "2026-12-13T11:26:51.228Z",
+      "finishedAtUTC": "2026-12-13T11:26:58.768Z",
+      "providerTextIdentity": {
+        "bytes": 44122,
+        "git": "3b04dcb826ba1cb79be831053df63a053fcfd4f8",
+        "sha256": "ac373b17cc16b5b592d6a2e89b00f7ee58beb4b4dfc9902b6ea0c996dd4cd579"
+      },
+      "temporaryCommand": [
+        "python3",
+        "/var/lib/sentinelx/uploads/.sentinelx_uploads/script_job_149a456f93704ac8921cba109c48b776/validator-ten-custody-return-0327680.py"
+      ],
+      "cleanupRequestedAndAcknowledged": true,
+      "UID999GuardCompleted": true,
+      "sourceCodeInverseExact": true
+    },
+    {
+      "key": "return",
+      "offset": 360448,
+      "bytes": 32768,
+      "sha256": "6a6f5bcc5555ce7746a55bc8230a893a556c8d3e5d40eae2e81f55b008315dfb",
+      "stdout": {
+        "bytes": 43835,
+        "sha256": "03745cba7b704a6a2e9e9ed77ad374b4873994445f6e51aba76173c7bcc87a3d"
+      },
+      "providerDuration": 0.07,
+      "returncode": 0,
+      "truncated": false,
+      "script": {
+        "git": "c427ffb204ac0a383f821cbb7c7d863ebe149a44",
+        "bytes": 2305,
+        "sha256": "e33c64630e9c70bae3c16ee763a4eeef23ed5400565ecdbb51f95558b027aee2"
+      },
+      "physicalGuard": "exact pinned whole-file identity and SHA/Git checked by unchanged reader before returning this range",
+      "startedAtUTC": "2026-12-13T11:26:51.233Z",
+      "finishedAtUTC": "2026-12-13T11:27:00.909Z",
+      "providerTextIdentity": {
+        "bytes": 44122,
+        "git": "d9f95202632b6d5995d22f54574b0a0f93e2bf1d",
+        "sha256": "6fce3d7d076bacb6ff8af19dbf6cba8e5d3f4d6f8b74526c666b7ec12dbcf0f0"
+      },
+      "temporaryCommand": [
+        "python3",
+        "/var/lib/sentinelx/uploads/.sentinelx_uploads/script_job_f78f3e56a5564eca8f7969c1be986236/validator-ten-custody-return-0360448.py"
+      ],
+      "cleanupRequestedAndAcknowledged": true,
+      "UID999GuardCompleted": true,
+      "sourceCodeInverseExact": true
+    },
+    {
+      "key": "return",
+      "offset": 393216,
+      "bytes": 32768,
+      "sha256": "cea1c4ba354323b4a3c14c5c28ac31ab5abce25c3cc52ff6cd9e013aad1a8c28",
+      "stdout": {
+        "bytes": 43835,
+        "sha256": "8a18ca7e1926d60a88ca0721a3d84811f06cac34c3c90bafd7d4d22affa0ae6b"
+      },
+      "providerDuration": 0.08,
+      "returncode": 0,
+      "truncated": false,
+      "script": {
+        "git": "d29b71693319482c87df22e01969ff9260aabca2",
+        "bytes": 2305,
+        "sha256": "73113ab499b8f764a33584e82e897a8761993b29be42718ad774aff6b9967be5"
+      },
+      "physicalGuard": "exact pinned whole-file identity and SHA/Git checked by unchanged reader before returning this range",
+      "startedAtUTC": "2026-12-13T11:27:01.015Z",
+      "finishedAtUTC": "2026-12-13T11:27:03.335Z",
+      "providerTextIdentity": {
+        "bytes": 44122,
+        "git": "2f94ae038a118aa007edaae658a0c95511aa5017",
+        "sha256": "b53b3f3cf6d2c519abd04e1eafb1a2ab0b6b3a2346b24482750b0a85f7289d14"
+      },
+      "temporaryCommand": [
+        "python3",
+        "/var/lib/sentinelx/uploads/.sentinelx_uploads/script_job_18a1f6b4f5034ba58e4e14c15665afe4/validator-ten-custody-return-0393216.py"
+      ],
+      "cleanupRequestedAndAcknowledged": true,
+      "UID999GuardCompleted": true,
+      "sourceCodeInverseExact": true
+    },
+    {
+      "key": "return",
+      "offset": 425984,
+      "bytes": 4305,
+      "sha256": "7dc1c0fcce0ff624f51f7d972de3883dcd983488be751d56135f12e29111afc7",
+      "stdout": {
+        "bytes": 5882,
+        "sha256": "edcc5ba626bdb0ea9b13d0bb0d0b13282474ac552ae08e1fd1f917dd85b09d2d"
+      },
+      "providerDuration": 0.08,
+      "returncode": 0,
+      "truncated": false,
+      "script": {
+        "git": "1ccd063c0315c682cf449c041fc0fb930e7838d2",
+        "bytes": 2305,
+        "sha256": "9bc7d6d790928f1831c30407a4aa552bda317fe3c93e9fd4b12b5ad3e7fbd115"
+      },
+      "physicalGuard": "exact pinned whole-file identity and SHA/Git checked by unchanged reader before returning this range",
+      "startedAtUTC": "2026-12-13T11:27:01.019Z",
+      "finishedAtUTC": "2026-12-13T11:27:05.805Z",
+      "providerTextIdentity": {
+        "bytes": 6169,
+        "git": "a66b935c33601c5c0c27b0a57a2ca02c21058e0b",
+        "sha256": "5899223d1a74e5d52f0700fb726a5b5d4a718ffab6b9dbe57ae64eb34a197649"
+      },
+      "temporaryCommand": [
+        "python3",
+        "/var/lib/sentinelx/uploads/.sentinelx_uploads/script_job_adbd1314778f42879028808b6b6beecb/validator-ten-custody-return-0425984.py"
+      ],
+      "cleanupRequestedAndAcknowledged": true,
+      "UID999GuardCompleted": true,
+      "sourceCodeInverseExact": true
+    }
+  ],
+  "providerRetention": "Complete tool provider objects and their stdout remain in this lane's analysis store. This durable compact receipt records every range, exact script/output/provider-text identity and returncode; it does not embed the repeated base64 payloads. The two complete verified original JSON bodies are separately published unchanged.",
+  "testOutcome": "FAILED:9ok,1ERROR. Transfer success supplies custody only and never turns the original suite into a pass."
+}

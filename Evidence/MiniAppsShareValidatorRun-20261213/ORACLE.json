@@ -1,0 +1,173 @@
+{
+  "schema": "hanlin-original-system-extension-ten-test-outcome-oracle.v1",
+  "repository": "davidpovarsky/hanlin-ai",
+  "status": "ORIGINAL_SOURCE_ORACLE_SEALED_ACTUAL_RUN_LOG_AND_RETURN_PENDING",
+  "author": "miniapps_share",
+  "source": {
+    "fixture": {
+      "path": "Scripts/SDK/tests/test_system_extension_targets.py",
+      "git": "a1b9359d07bc299bd1100ae6eff1eb7f7aa99bc2",
+      "bytes": 14930,
+      "sha256": "959f0d685856fb2a52987f1ab2efeb03541a4dfb5d9ed5475a4e4f6fee9cf0f8"
+    },
+    "inputs": {
+      "git": "f99e7354dc767a3104a0a93e7399fab856cf912d",
+      "bytes": 287151,
+      "sha256": "7e4ac576822dac0fa1f9fbad4ef016e6802ac89677ce909e20de7d0a2739cc89"
+    },
+    "inertController": {
+      "git": "04da717bef82cb8463f5706b877b5ddaca3b4673",
+      "bytes": 24486,
+      "sha256": "13ddf7bcb0802c7e848ae11b477e3f03c51650ad404b29879222cecb50bdd46f"
+    },
+    "fullBodyGitSHA256BytesVerified": true,
+    "sourceModified": false
+  },
+  "command": {
+    "argv": [
+      "/usr/bin/python3",
+      "-B",
+      "-m",
+      "unittest",
+      "discover",
+      "-s",
+      "Scripts/SDK/tests",
+      "-p",
+      "test_system_extension_targets.py",
+      "-v"
+    ],
+    "cwd": "/mnt/development/projects/worktrees/hanlin-share-validator-ten-uid999-3be487f3-01/source",
+    "selection": "Original unittest discovery restricted to this one existing filename. One original command, candidate only; no baseline or automatic retry.",
+    "class": "SystemExtensionTargetsTests",
+    "module": "test_system_extension_targets"
+  },
+  "cases": {
+    "count": 10,
+    "declarationOrder": [
+      "test_complete_actual_shipping_graph_and_source_metadata",
+      "test_original_ten_signing_roles_and_profile_names_are_unchanged",
+      "test_new_system_surfaces_do_not_acquire_hanlin_shipping_or_registration",
+      "test_shared_publication_and_camera_ui_are_gated_to_standalone_miniapps",
+      "test_generation_is_idempotent_and_preserves_native_shell_phases",
+      "test_wrong_owner_or_duplicate_embedding_is_rejected",
+      "test_capture_cannot_be_embedded_in_plugins",
+      "test_missing_target_or_capture_intent_link_is_rejected",
+      "test_each_export_selects_exactly_its_five_or_eight_owned_bundles",
+      "test_registration_scope_and_capture_entitlements_are_exact"
+    ],
+    "expectedDefaultUnittestOrder": [
+      "test_capture_cannot_be_embedded_in_plugins",
+      "test_complete_actual_shipping_graph_and_source_metadata",
+      "test_each_export_selects_exactly_its_five_or_eight_owned_bundles",
+      "test_generation_is_idempotent_and_preserves_native_shell_phases",
+      "test_missing_target_or_capture_intent_link_is_rejected",
+      "test_new_system_surfaces_do_not_acquire_hanlin_shipping_or_registration",
+      "test_original_ten_signing_roles_and_profile_names_are_unchanged",
+      "test_registration_scope_and_capture_entitlements_are_exact",
+      "test_shared_publication_and_camera_ui_are_gated_to_standalone_miniapps",
+      "test_wrong_owner_or_duplicate_embedding_is_rejected"
+    ],
+    "qualifiedTestIDs": [
+      "test_system_extension_targets.SystemExtensionTargetsTests.test_capture_cannot_be_embedded_in_plugins",
+      "test_system_extension_targets.SystemExtensionTargetsTests.test_complete_actual_shipping_graph_and_source_metadata",
+      "test_system_extension_targets.SystemExtensionTargetsTests.test_each_export_selects_exactly_its_five_or_eight_owned_bundles",
+      "test_system_extension_targets.SystemExtensionTargetsTests.test_generation_is_idempotent_and_preserves_native_shell_phases",
+      "test_system_extension_targets.SystemExtensionTargetsTests.test_missing_target_or_capture_intent_link_is_rejected",
+      "test_system_extension_targets.SystemExtensionTargetsTests.test_new_system_surfaces_do_not_acquire_hanlin_shipping_or_registration",
+      "test_system_extension_targets.SystemExtensionTargetsTests.test_original_ten_signing_roles_and_profile_names_are_unchanged",
+      "test_system_extension_targets.SystemExtensionTargetsTests.test_registration_scope_and_capture_entitlements_are_exact",
+      "test_system_extension_targets.SystemExtensionTargetsTests.test_shared_publication_and_camera_ui_are_gated_to_standalone_miniapps",
+      "test_system_extension_targets.SystemExtensionTargetsTests.test_wrong_owner_or_duplicate_embedding_is_rejected"
+    ],
+    "selfAssertionSites": 50,
+    "skipDecorators": 0,
+    "expectedFailureDecorators": 0,
+    "customLoadTestsOverride": false,
+    "ordering": "The untouched fixture has one unittest.TestCase class and no load_tests override or custom loader. The original default loader sorts these ASCII method names lexicographically; the frozen input's independent ordered vector matches.",
+    "reporter": "Original Python unittest -v output. Preserve actual complete log formatting; do not substitute TAP, change reporter, or mistake class/method-description formatting for a product assertion failure."
+  },
+  "requiredSuccessfulLog": {
+    "perMethod": "All ten exact method names must each have an unambiguous completed ok outcome in the original class. No missing, repeated or extra test outcome is credited.",
+    "summaryTests": 10,
+    "summaryShape": "Ran 10 tests in <actual elapsed seconds>s",
+    "terminalSummary": "OK",
+    "counts": {
+      "passed": 10,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "expectedFailures": 0,
+      "unexpectedSuccesses": 0
+    },
+    "noSkippedAllowances": true,
+    "completeness": "Require complete bounded stable raw merged log, natural command completion and returncode0. A truncated log, zero/partial discovery, setUpClass/import error, missing summary or command-only zero return cannot satisfy acceptance.",
+    "timing": "Use actual emitted duration only; no expected latency or performance claim."
+  },
+  "originalSwift": {
+    "owningMethod": "test_generation_is_idempotent_and_preserves_native_shell_phases",
+    "argv": [
+      "swift",
+      "package",
+      "--package-path",
+      "<actual source ROOT>",
+      "dump-package"
+    ],
+    "subprocess": "subprocess.check_output",
+    "text": true,
+    "originalChildTimeoutSeconds": 120,
+    "timeoutPreserved": true,
+    "meaning": "This exact fixture already supplies timeout=120. It is independent of the outer180s command/400s prospective whole phase and is not borrowed from or applied to the separate installer two-test class.",
+    "sourceObservation": "Exactly one timeout=120 occurrence in the unchanged14930-byte fixture.",
+    "nativeCredit": false
+  },
+  "semanticCoverage": {
+    "shippingInventory": "Original expected2 applications,11 extensions,13 shipping targets;13 distinct bundle/profile names and3 new extension entrypoint metadata.",
+    "originalRoles": "First10 signing roles/profile/entitlement literals unchanged; export ownership remains five ai/eight miniapps bundles.",
+    "separation": "New system surfaces/camera remain in standalone MiniApps; actual source text and project membership are inspected.",
+    "generation": "Genuine Swift dump-package feeds the original update_project.update twice inside an owned TemporaryDirectory; equality and existing native shell-phase preservation are asserted.",
+    "negativeCases": "Original wrong owner, duplicate embedding, capture placement, missing target, missing intent link and unsupported registration-role assertions remain.",
+    "sourceAndGraphOnly": "No Apple target compile, signing, device, mounted app, notification/camera call, registration publication or native-runtime acceptance follows from these portable fixture checks."
+  },
+  "executionCustodyStillRequired": {
+    "all811DeclaredSourceIdentities": true,
+    "exact775AIDiscoveryNames": true,
+    "unchangedPinnedSourceProjectAndValidator": true,
+    "genuineSwiftToolIdentityBeforeAfter": true,
+    "wholeInputAndReceivingMaterializationBindings": true,
+    "completeRawLogIdentity": true,
+    "independentControllerAndKnownDescendantReturn": true,
+    "lockReleaseAndNamespaceCustody": true,
+    "mutableScratch": "Original .build/.swiftpm/cache/tmp effects are accounted separately; they do not alter the811 declared input identities."
+  },
+  "failureHandling": {
+    "noAssertionWeakening": true,
+    "noAutomaticRetry": true,
+    "actualOutcome": "Record every original failed assertion/error/timeout and actual discovered/completed counts. An incomplete or failed original suite remains failed; no intended result or earlier source/static acceptance substitutes.",
+    "controllerOwnReturn": "Pending Root's actual independent postflight; no global-host-idle claim.",
+    "preflight": "If the run refuses before the original command, credit0 executed test outcomes and retain the refusal."
+  },
+  "originalControlLimits": {
+    "RAMBytes": 2147483648,
+    "NEWBytes": 2147483648,
+    "entryRAMFloorBytes": 10737418240,
+    "diskMarginBytes": 4294967296,
+    "perCommandSeconds": 180,
+    "checkedWholeSeconds": 400,
+    "providerSeconds": 450,
+    "mergedLogBytes": 16777216,
+    "receiptReserveBytes": 8388608
+  },
+  "actual": {
+    "job": null,
+    "provider": null,
+    "log": null,
+    "receipt": null,
+    "return": null,
+    "passed": null,
+    "failed": null,
+    "skipped": null,
+    "sourceCustody": null,
+    "hostActionsByReviewer": 0
+  },
+  "scope": "Pure source/inputs outcome oracle only. Root owns actual invocation, admission and record capture; this lane independently interprets the resulting full records."
+}

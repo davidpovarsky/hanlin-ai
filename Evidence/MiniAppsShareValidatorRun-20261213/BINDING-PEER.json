@@ -1,0 +1,190 @@
+{
+  "schema": "HANLIN_ORIGINAL_TEN_RUNNER_ACTUAL_MATERIALIZATION_THREE_LITERAL_BINDING_V1",
+  "repository": "davidpovarsky/hanlin-ai",
+  "author": "presentation_sdk",
+  "requestedBy": "Root",
+  "status": "BOUND_SOURCE_ONLY_ORIGINAL_TEN_NOT_RUN",
+  "before": {
+    "bytes": 24486,
+    "sha256": "13ddf7bcb0802c7e848ae11b477e3f03c51650ad404b29879222cecb50bdd46f",
+    "gitBlob": "04da717bef82cb8463f5706b877b5ddaca3b4673"
+  },
+  "after": {
+    "bytes": 24527,
+    "sha256": "08ffb7f45225c56f4954fc83e61fad881d355a37b4e4fe1c0a95b156c70fca86",
+    "gitBlob": "0a0845e97a2330f230c0d4d78b08f949d93d5b36"
+  },
+  "proposedFilename": "run_original_ten_bound01.py",
+  "proposedExclusivePath": "/mnt/development/projects/worktrees/hanlin-share-validator-ten-uid999-3be487f3-01/controllers/run_original_ten_bound01.py",
+  "originalInertPhysicalPath": "/mnt/development/projects/worktrees/hanlin-share-validator-ten-uid999-3be487f3-01/controllers/run_original_ten.py",
+  "originalInertFilePreserved": true,
+  "physicalControlWritten": false,
+  "bindings": {
+    "ROOT_DEVICE": 2049,
+    "ROOT_INODE": 5330216,
+    "MATERIALIZATION_GIT": "2e389574ebf1f46745ae580398227ef6745ad49b"
+  },
+  "authority": {
+    "actualMaterialization": {
+      "bytes": 2432073,
+      "sha256": "9e906306f8ea203debe8b8a1711cba37b5b91fcbbe0ed1d44c2d6ddcccd9c1df",
+      "gitBlob": "2e389574ebf1f46745ae580398227ef6745ad49b"
+    },
+    "independentRootReturn": {
+      "bytes": 839664,
+      "sha256": "94ce1bb93b1f94c42b18508facbea9ac8493fad824f51e781972e79e1bb8e93c",
+      "gitBlob": "895b9860f6e026a6cee95b790cbdfdbda42209c5"
+    },
+    "actualStagePeer": {
+      "bytes": 44080,
+      "sha256": "899837d0ee7aa28a0063c3820ba679628379001d06c063ced46bea923673dc70",
+      "gitBlob": "2bd74d15d347022b98350dcc899c13c93ec66202"
+    },
+    "rootIdentity": {
+      "dev": 2049,
+      "gid": 1003,
+      "inode": 5330216,
+      "mode": "0o2700",
+      "uid": 999
+    },
+    "sourcePeer": "72de1ac149cbdd2ec84a5fcc9f145ab67214f363"
+  },
+  "completeSequentialGroups": [
+    {
+      "label": "actualRootDevice",
+      "before": "ROOT_DEVICE=None",
+      "after": "ROOT_DEVICE=2049",
+      "offsetUTF8": 304,
+      "beforeSpan": {
+        "bytes": 16,
+        "sha256": "cb090b062232537062a22b9320d42c90c58ce008ba678fa2f03f407e7d3cd8e1",
+        "gitBlob": "0c776238c5f96dd753b4cdc2b99f66f875047e4b"
+      },
+      "afterSpan": {
+        "bytes": 16,
+        "sha256": "6354d4371198f9980a41045571779afc3ac81fdca4c0c5c3c4e687b8f8534258",
+        "gitBlob": "6a39ba85a830136bd7b9f6d45b1f97d53cb54bc0"
+      },
+      "beforeWhole": {
+        "bytes": 24486,
+        "sha256": "13ddf7bcb0802c7e848ae11b477e3f03c51650ad404b29879222cecb50bdd46f",
+        "gitBlob": "04da717bef82cb8463f5706b877b5ddaca3b4673"
+      },
+      "afterWhole": {
+        "bytes": 24486,
+        "sha256": "b4c8522670676de153b86f00c4ddd60384129152be4e57c4b49dc8a546aa9a0a",
+        "gitBlob": "f09b720620881182420ec343892b70426b57c9fc"
+      }
+    },
+    {
+      "label": "actualRootInode",
+      "before": "ROOT_INODE=None",
+      "after": "ROOT_INODE=5330216",
+      "offsetUTF8": 321,
+      "beforeSpan": {
+        "bytes": 15,
+        "sha256": "5beaca75fdc8d2642f71acc3a8f89ac59e4b0e14495355e6dfbceb21c6788a2b",
+        "gitBlob": "4e015cf518b16307935ab0514b2d69e9cc011070"
+      },
+      "afterSpan": {
+        "bytes": 18,
+        "sha256": "b37e8159353aae502b94754526991f4415c88f93c898332718ba813720052685",
+        "gitBlob": "3a25f5ff2d2635957180c9f5b65e94bae1911dad"
+      },
+      "beforeWhole": {
+        "bytes": 24486,
+        "sha256": "b4c8522670676de153b86f00c4ddd60384129152be4e57c4b49dc8a546aa9a0a",
+        "gitBlob": "f09b720620881182420ec343892b70426b57c9fc"
+      },
+      "afterWhole": {
+        "bytes": 24489,
+        "sha256": "10d9cc1cbcbc535b0f350a3af6adc50d349d594b982f3f5c4e7148f5d0f1b45e",
+        "gitBlob": "1355a79f2ac5ecd76e938875451c72c7847c99ff"
+      }
+    },
+    {
+      "label": "exactMaterializationRawGit",
+      "before": "MATERIALIZATION_GIT=None",
+      "after": "MATERIALIZATION_GIT='2e389574ebf1f46745ae580398227ef6745ad49b'",
+      "offsetUTF8": 340,
+      "beforeSpan": {
+        "bytes": 24,
+        "sha256": "5482c60b542a68f4f1b1aba22c43190e9e05789b53e0ae81e1a6b8d49fedd1a3",
+        "gitBlob": "153539452b9f3a7444aa6fb47cff6954048b42fa"
+      },
+      "afterSpan": {
+        "bytes": 62,
+        "sha256": "aa93f82013abd32b87614d96410b7972244b701d744f9d0bc002bf09e9da9e44",
+        "gitBlob": "cad80e2b5301c2b8e071ee8b95198b2330dccfc3"
+      },
+      "beforeWhole": {
+        "bytes": 24489,
+        "sha256": "10d9cc1cbcbc535b0f350a3af6adc50d349d594b982f3f5c4e7148f5d0f1b45e",
+        "gitBlob": "1355a79f2ac5ecd76e938875451c72c7847c99ff"
+      },
+      "afterWhole": {
+        "bytes": 24527,
+        "sha256": "08ffb7f45225c56f4954fc83e61fad881d355a37b4e4fe1c0a95b156c70fca86",
+        "gitBlob": "0a0845e97a2330f230c0d4d78b08f949d93d5b36"
+      }
+    }
+  ],
+  "strictPatch": {
+    "labelMeaning": "Task-local original template versus separate proposed bound filename, not a tracked-path patch or instruction to overwrite the inert file.",
+    "body": "--- template/run_original_ten.py\n+++ proposed/run_original_ten_bound01.py\n@@ -1,7 +1,7 @@\n import os,sys,json,pathlib,hashlib,stat,subprocess,time,datetime,signal,ctypes,fcntl,shutil,resource,re\n ROOT=pathlib.Path(\"/mnt/development/projects/worktrees/hanlin-share-validator-ten-uid999-3be487f3-01\")\n SRC=ROOT/\"source\";EVID=ROOT/\"evidence\";PHASE=\"original-ten-tests-01\";RESULT=EVID/(PHASE+\".json\")\n-ROOT_DEVICE=None;ROOT_INODE=None;MATERIALIZATION_GIT=None\n+ROOT_DEVICE=2049;ROOT_INODE=5330216;MATERIALIZATION_GIT='2e389574ebf1f46745ae580398227ef6745ad49b'\n if not isinstance(ROOT_DEVICE,int) or not isinstance(ROOT_INODE,int) or not isinstance(MATERIALIZATION_GIT,str) or re.fullmatch(r\"[0-9a-f]{40}\",MATERIALIZATION_GIT) is None:raise SystemExit(\"UNBOUND_ORIGINAL_TEN_MATERIALIZATION_NOT_READY\")\n INPUTS_GIT=\"f99e7354dc767a3104a0a93e7399fab856cf912d\";RECEIVING_JOIN_GIT=\"4734fba8384d3084142c876fc75fc4755245c477\"\n ACTUAL_SOURCE_COMMIT=\"860264fc9331cd5cad4a6b785cb6c3d53f3d1dbc\";ACTUAL_SOURCE_TREE=\"4cbd8683b8e8731693ca6e50e2a6e3f60f4f6ad0\"\n",
+    "identity": {
+      "bytes": 1041,
+      "sha256": "9e13862c6fd4ebcbac33dd1329df721160c256efbc72f185b711524bb36050d9",
+      "gitBlob": "9455c53a872524f86cc8292b091814a2f5ffc349"
+    },
+    "hunks": 1,
+    "addedLines": 1,
+    "removedLines": 1
+  },
+  "wholeForward": true,
+  "wholeReverse": true,
+  "allOtherBytesExact": true,
+  "netBytes": 41,
+  "readback": {
+    "boundWholeRawTextGitAndSHAExact": true,
+    "boundCreated": true,
+    "sourceTemplateUnchanged": true
+  },
+  "preserved": {
+    "originalCommand": [
+      "/usr/bin/python3",
+      "-B",
+      "-m",
+      "unittest",
+      "discover",
+      "-s",
+      "Scripts/SDK/tests",
+      "-p",
+      "test_system_extension_targets.py",
+      "-v"
+    ],
+    "originalTenMethodsUnchanged": true,
+    "all811InputRowsAnd775DiscoveryNames": true,
+    "allOriginalHelpersAndBranches": true,
+    "SwiftChildTimeoutSeconds": 120,
+    "outerCommandTimeoutSeconds": 180,
+    "prospectiveWholeSeconds": 400,
+    "providerSeconds": 450,
+    "incrementalNEWBytes": 2147483648,
+    "terminalReceiptReserveBytes": 8388608,
+    "descendantSampledRAMBytes": 2147483648,
+    "externalControllerForecastBytes": 268435456,
+    "allSourceToolProcessAndLockGuardsUnchanged": true,
+    "ownFinalizerAndFailureCustodyUnchanged": true
+  },
+  "execution": {
+    "syntax": "NOT_RUN_BY_AUTHOR",
+    "hostControlWrite": false,
+    "tests": "NOT_RUN",
+    "Swift": "NOT_RUN",
+    "freshAdmission": false,
+    "dispatch": false,
+    "refMutation": false
+  },
+  "nextGate": "Root independently reviews/parses this complete bound source, makes fresh source/tool/ownership/aggregate resource admission, materializes a separate exclusive bound control and owns any one original-ten invocation. This author proof is not an independent source peer of itself or a test result."
+}
