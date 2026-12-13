@@ -1,0 +1,218 @@
+{
+  "schema": "ROOT_HANLIN_EVIDENCE_INDEX_UPDATE_V1",
+  "status": "SOURCE_PROPOSALS_AND_ORIGINAL_WORK_QUALIFICATION_ONLY",
+  "recordedAtUTC": "2026-12-13T06:26:00Z",
+  "repository": "davidpovarsky/hanlin-ai",
+  "branch": "evidence/hanlin-8c41bf36-continuation-20261212-0629",
+  "expectedOldHead": "64370231e063ff0bfeb60960635d94b92d110f88",
+  "baseTree": "aa54341c645691e9845af1487962e0933c2b2096",
+  "existingRows": 397,
+  "expectedRows": 415,
+  "priorEvidencePreserved": "All 397 previous records remain byte-identical.",
+  "objects": [
+    {
+      "name": "LOCAL-LLM-OUTPUT-CONTEXT-BOUNDARY.json",
+      "pin": {
+        "bytes": 14208,
+        "sha256": "3f6c32a7cc04e758a6f6856ab0e0066f3c8c744bba8fbcc655033722ffb9b4ab",
+        "gitBlob": "638150fd87aa6a90886d370365d2399f278f5bcf"
+      },
+      "entries": 0,
+      "aggregateBytes": 0,
+      "meaning": "Pinned local LLM output/context contract; independent output API remains unqualified, no new cap or tokenizer."
+    },
+    {
+      "name": "GEMINI-NATIVE-TOOL-ROUNDTRIP-BOUNDARY.json",
+      "pin": {
+        "bytes": 14884,
+        "sha256": "784219df0728c40788b5165623fff3265e1fca9c8e8fb371f7f9d273d5823683",
+        "gitBlob": "0ab0eae3f49c12385b8b1940a8bdcff82de4ff24"
+      },
+      "entries": 0,
+      "aggregateBytes": 0,
+      "meaning": "Native tool path uses original SDK route; no proven corruption or duplicate tool implementation."
+    },
+    {
+      "name": "EXPO-SEARCHABLE-ORIGINAL-FIX-REUSE.json",
+      "pin": {
+        "bytes": 191561,
+        "sha256": "25950a4944b31d0529f0d50abd3ef8e94f60a796705b8581d9092b5e8a7e5793",
+        "gitBlob": "a8f5817e0f525e7bd7a892ff71d12f5824a95ac8"
+      },
+      "entries": 23,
+      "aggregateBytes": 170451,
+      "meaning": "Original searchable and slot fixes present in current source; device acceptance remains separate."
+    },
+    {
+      "name": "MEMORY-P0-03-ORIGINAL-STORAGE-BOUNDARY.json",
+      "pin": {
+        "bytes": 80799,
+        "sha256": "9ebf1c0f4274d3da6ef442ccc390d7fbb14b93140ff537a185fdb279f554af55",
+        "gitBlob": "6641faa271fbf4ba728b6f93bdd0248e73dfd7d9"
+      },
+      "entries": 18,
+      "aggregateBytes": 72185,
+      "meaning": "Original storage and namespace contracts retained; no new typed store, migration or claimed lost-save defect."
+    },
+    {
+      "name": "MEMORY-P0-07-ORIGINAL-ACCEPTANCE-MAP.json",
+      "pin": {
+        "bytes": 17746,
+        "sha256": "2e91d4b0cfbb380a60f4bba42ebbf379f716b4239e3142bf62d0d709b241720b",
+        "gitBlob": "146563b22f9f0d3480687d45ff17d927a458fe7d"
+      },
+      "entries": 5,
+      "aggregateBytes": 15281,
+      "meaning": "Original acceptance families mapped to exact source boundaries; runtime and benchmark remain not run."
+    },
+    {
+      "name": "BRIDGE03-CURRENT-RESULT-LIFETIME-FIX-REUSE.json",
+      "pin": {
+        "bytes": 164417,
+        "sha256": "8b8e4b3d09c32708a6e3ae42784b6a1b1696ab02b28d91e1653368d84aa66c5a",
+        "gitBlob": "82db40a87193482cef4288b80b98fe9d33231f51"
+      },
+      "entries": 23,
+      "aggregateBytes": 145310,
+      "meaning": "Existing completion/cancellation and conflict protection retained; no duplicate bridge change."
+    },
+    {
+      "name": "EXPO-INTENT-CURRENT-DISPATCH-BOUNDARY.json",
+      "pin": {
+        "bytes": 23654,
+        "sha256": "d1b42888c027a5fd76b6112039b90d294f8cfb4928f1d582324438049ecffbe8",
+        "gitBlob": "ab91f4d55bc5f0a1681235e7647778bafc44412d"
+      },
+      "entries": 3,
+      "aggregateBytes": 21157,
+      "meaning": "Current Expo broker dispatch exists; lower executor and device qualification remain separate."
+    },
+    {
+      "name": "APPLE-SCREENCAPTURE-ORIGINAL-LIFECYCLE-BOUNDARY.json",
+      "pin": {
+        "bytes": 237226,
+        "sha256": "311f1582d60e6b2e343decddfcece18508ca9dfe666cb6938da39fe316376ae3",
+        "gitBlob": "4dc8ed1f63dd5bba483f33fb2738afc69a54bda6"
+      },
+      "entries": 10,
+      "aggregateBytes": 226374,
+      "meaning": "Original stop/cancel/status/output guards qualified in source; no device operation."
+    },
+    {
+      "name": "APPLE-PHOTOS-ORIGINAL-SESSION-BOUNDARY.json",
+      "pin": {
+        "bytes": 47129,
+        "sha256": "6e8359655cf837ce6c39d63522fe0532497a8be0cf9e726f092320547b7b4626",
+        "gitBlob": "587149743f5d6adb8d2290154cce70222685e5b3"
+      },
+      "entries": 7,
+      "aggregateBytes": 42898,
+      "meaning": "Original session identity and UI reservations retained; no PhotoKit operation."
+    },
+    {
+      "name": "APPLE-TRANSLATION-ORIGINAL-TYPED-BOUNDARY.json",
+      "pin": {
+        "bytes": 106833,
+        "sha256": "b372040eb38f53892e696fb867a4eb245695fd64c29e6b7c98c7ea51b64f64aa",
+        "gitBlob": "8bf21a7c1dce9605fcc14b68bea575f994371f67"
+      },
+      "entries": 11,
+      "aggregateBytes": 99544,
+      "meaning": "Interactive preparation and typed route qualified; no invented decoder/cancellation incident."
+    },
+    {
+      "name": "GEMINI-OPERATION-PATH-ADMISSION-PROPOSAL.json",
+      "pin": {
+        "bytes": 545752,
+        "sha256": "20ef60d535fbc31937bdfb882b7617124ae1daa0e16ae7eb94c0ca2e06c2eb78",
+        "gitBlob": "dcf31c6429e82f60fdbf7d91c9662e9de9dccb6a"
+      },
+      "entries": 50,
+      "aggregateBytes": 494074,
+      "meaning": "Original operation-path predicate correction; two methods and five Builder calls authored, not run."
+    },
+    {
+      "name": "GEMINI-OPERATION-PATH-M-SOLE-PEER.json",
+      "pin": {
+        "bytes": 101844,
+        "sha256": "e50c9e795bbbe3f2e3bed3fd11ab17677386fa1b3147dc2549321e2454f26951",
+        "gitBlob": "a783738b45d191bf35c83875e8bdf1f1e8591e4a"
+      },
+      "entries": 17,
+      "aggregateBytes": 87743,
+      "meaning": "Sole independent source peer accepted and original author consumed; not runtime or Main adoption."
+    },
+    {
+      "name": "APPLE-MESSAGECOMPOSE-ORIGINAL-RECEIPT-BOUNDARY.json",
+      "pin": {
+        "bytes": 74836,
+        "sha256": "84cccea158402663c81bad5901e8c40418bcdd2d5c8c5c1d0f2d789cfd1de353",
+        "gitBlob": "543d92dcbcd0306afea5fd52f9d6a74d1085398f"
+      },
+      "entries": 10,
+      "aggregateBytes": 68619,
+      "meaning": "Prepared, native delegate and interruption receipts remain distinct; no message send or native test."
+    },
+    {
+      "name": "APPLE-HEALTH-ORIGINAL-AUTHORIZATION-BOUNDARY.json",
+      "pin": {
+        "bytes": 87608,
+        "sha256": "6a6d474779dff3ca8c1caf88d2279af7fc80be3781eaedc8de5acf8a0582c489",
+        "gitBlob": "f41d500264b68209f24a269d5dd2fe2acf61d0a1"
+      },
+      "entries": 8,
+      "aggregateBytes": 81663,
+      "meaning": "Empty results and undisclosed read authorization remain distinct from zero data or access granted."
+    },
+    {
+      "name": "WX-COMPONENTS-CURRENT-SOURCE-MATRIX.json",
+      "pin": {
+        "bytes": 412576,
+        "sha256": "91999881f4c54b3cf327d8ac6ac845ca3da87744f672e088e5bae6b12dcb0895",
+        "gitBlob": "1235812f18859df76aa05b794e38ff4b6c5cc39e"
+      },
+      "entries": 89,
+      "aggregateBytes": 343116,
+      "meaning": "Current source-dispatch matrix with original Expo upstream; no universal props, animation or device parity claim."
+    },
+    {
+      "name": "WX-ENGINE-ROUTER-ORIGINAL-OWNER-BOUNDARY.json",
+      "pin": {
+        "bytes": 39192,
+        "sha256": "c9c282aef270f848ad38835541e0231991a6b4180348136792f50a02a8305bd8",
+        "gitBlob": "863923c6aa4962629ad2d51d851811cee6323c71"
+      },
+      "entries": 7,
+      "aggregateBytes": 34266,
+      "meaning": "Original prepared widget engine selection and owned repair history retained; no new renderer."
+    },
+    {
+      "name": "SKILL-AST04-TYPE-ONLY-IMPORT-EQUALS-PROPOSAL.json",
+      "pin": {
+        "bytes": 1362442,
+        "sha256": "2d8ae40301a19f6e334d9e0beb5358bc7befe176b15fd97e03433535007de697",
+        "gitBlob": "e61ecdad00e27f0703bea4938f3a294f7e51642c"
+      },
+      "entries": 68,
+      "aggregateBytes": 1266662,
+      "meaning": "Original TypeScript AST type-only reason correction plus one real node:test callback; source peer pending, tests not run."
+    }
+  ],
+  "counts": {
+    "newObjects": 17,
+    "newObjectBytes": 3522707,
+    "completeMembers": 349,
+    "aggregateMemberBytes": 3169343,
+    "productAdoption": 0,
+    "testsRun": 0,
+    "nativeEntries": 0,
+    "TestFlightReleases": 0
+  },
+  "privacy": "Original repository source and authored technical findings only. Raw private task records, coordination, resource grants, credentials, signing and Apple data are excluded.",
+  "limits": [
+    "Gemini source and sole peer are complete; original five-call fixture remains not run. AST04 source is complete and its sole peer is pending; original five tests and thirteen fixtures are preserved.",
+    "Memory, local LLM and tool findings introduce no new framework, storage policy, tokenizer or output limit.",
+    "Apple native and widget source qualification does not substitute for device, permission, performance or complete application acceptance.",
+    "Current original ownership, isolated source publication, Main adoption, resource admission and release execution remain separate."
+  ]
+}

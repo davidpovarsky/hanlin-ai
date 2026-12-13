@@ -1,0 +1,162 @@
+{
+  "schema": "H_RETAINED_LOCAL_LLM_BUDGET_API_BOUNDARY_V1",
+  "status": "NO_EDIT_WITH_EXISTING_PUBLIC_API_BOUNDED_CONTRACT_UNRESOLVED",
+  "closedAtUTC": "2026-12-13T05:33:22.554Z",
+  "source": {
+    "application": {
+      "repository": "davidpovarsky/hanlin-ai",
+      "ref": "1033948d7e151eead08d807657c86b70602e3cee",
+      "path": "AI_HLY/Downstream/Compatibility/LocalLLMStreamingAdapter.swift",
+      "pin": {
+        "bytes": 8986,
+        "sha256": "66e7821fd1553ea6ad5449e038ab6b86dad94a832270e054a78eb7420a05af5c",
+        "gitBlob": "5b7fc9d559759afe2d437e061e5345da7fadb628"
+      }
+    },
+    "upstream": {
+      "repository_full_name": "eastriverlee/LLM.swift",
+      "path": "Sources/LLM/LLM.swift",
+      "ref": "4b2517839f24498bea0695bae8967b359b9a35c4",
+      "encoding": "utf-8",
+      "pin": {
+        "bytes": 28360,
+        "sha256": "d602c069335a4ba48e7b9ced27dec57eaf596fdea2e217b99ed3626d877dc44d",
+        "gitBlob": "e916069e5633d84f88919ea5473060fc803e11c1"
+      },
+      "originalProvider": {
+        "bytes": 29764,
+        "sha256": "9a63f14fb63cb59150508ea900db257c73aa2769185e3d553b879caa29f5b358",
+        "gitBlob": "9b1aa2c979e52d4797fac746b617f1334e194e33"
+      },
+      "wholeOriginalProviderExact": true
+    }
+  },
+  "findings": [
+    {
+      "subject": "Current forwarding",
+      "finding": "The existing application backend forwards request.maxOutputTokens (or1024) as LLM(maxTokenCount:). This is the previously identified total-context/output-boundary lead, not a newly observed runtime incident."
+    },
+    {
+      "subject": "Actual upstream capacity",
+      "finding": "The original model initializer clamps maxTokenCount to llama_model_n_ctx_train(model), then uses that value for LLMCore context n_ctx/n_batch and batch allocation. The original model pointer is not public; LLMCore maxTokenCount and currentTokenCount are private."
+    },
+    {
+      "subject": "Prompt and generation share the bound",
+      "finding": "prepareContext tokenizes the already-preprocessed prompt with the real encoder, removes its terminal null token when present, and requires maxTokenCount > initialCount. Generation starts at that prompt count and stops at the same total limit. Failed preparation ends the internal stream without a typed capacity error."
+    },
+    {
+      "subject": "Genuine public seam",
+      "finding": "LLM exposes preprocess/history, public async encode, and public core with encode/decode. These permit original tokenization but do not expose the effective clamped context capacity or an independent output-token stopping parameter."
+    },
+    {
+      "subject": "Why no local correction is authored",
+      "finding": "Re-encoding text is not evidence of exact sampled-token accounting; callback strings are not a new public generation-budget contract. Enlarging the constructor context, guessing training capacity, reloading a model through a separate C-level adapter, or duplicating internal preparation/null-token rules would change the original integration rather than qualify this missing API. No such change is made."
+    },
+    {
+      "subject": "Preserved behavior",
+      "finding": "Original driver respond/stop/await cleanup, projection, currentness/cancellation, injection seam, H1 stop markers and Main inline implementation remain untouched."
+    }
+  ],
+  "resolutionBoundary": "A correction needs an original owner-supported contract that distinguishes actual context capacity/prompt admission from an independent output budget. This record does not introduce or request an invented replacement API, context size, tokenizer, driver or test host.",
+  "limits": [
+    "No new request-definition read, requirement expansion or broad repository scan.",
+    "No product source proposal, Foundation/LLM call, model load, tokenization execution, compiler, tests or native action.",
+    "The earlier full contract intake remains historical. This is a bounded retained-interface closure, not a new overall LocalLLM acceptance."
+  ],
+  "operativeApplication": {
+    "startLine": 167,
+    "endLine": 208,
+    "pin": {
+      "bytes": 2267,
+      "sha256": "50bc181052f0bff2f199dc8891892e088fd52c17f7caaffc1bdf70450ea08983",
+      "gitBlob": "015867cabac0d74036b150e7ae5578aef37a2525"
+    },
+    "text": "        let nativeTemperature = Float(temperature), nativeTopP = Float(topP)\n        guard temperature.isFinite, temperature >= 0,\n              topP.isFinite, (0...1).contains(topP),\n              nativeTemperature.isFinite, nativeTopP.isFinite,\n              let tokenCount = Int32(exactly: maxTokens), tokenCount > 0 else {\n            throw HanlinHostError.invalidArguments\n        }\n        let history: [Chat] = request.history.map { message in\n            (message.role == .user ? .user : .bot, message.text)\n        }\n        let current: LocalLLMStreamDriver\n        if let driverFactory,\n           let originalDriver = driverFactory(modelURL.path, request.systemPrompt, history,\n                                               nativeTopP, nativeTemperature, tokenCount) {\n            current = originalDriver\n        } else {\n            guard let llm = LLM(from: modelURL, template: .chatML(request.systemPrompt), history: history,\n                                topP: nativeTopP, temp: nativeTemperature, maxTokenCount: tokenCount) else {\n                throw HanlinHostError.unsupportedProviderCapability\n            }\n            current = LocalLLMStreamDriver(llm)\n        }\n        try Task.checkCancellation()\n        try requireCurrent()\n        driver = current\n        defer { driver = nil }\n        var projection = HanlinLocalOutputProjection(supportsReasoning: supportsReasoning)\n        var failure: (any Error)?\n        await withTaskCancellationHandler {\n            await LocalLLMStreamingAdapter.consume(driver: current, prompt: request.input) { delta in\n                do {\n                    try Task.checkCancellation()\n                    try requireCurrent()\n                    var deliveryFailure: (any Error)?\n                    let keepGoing = projection.consume(delta,\n                        onText: { text in\n                            guard deliveryFailure == nil else { return }\n                            do { try onDelta(.text(text)) } catch { deliveryFailure = error }\n                        },\n                        onReasoning: { text in\n                            guard deliveryFailure == nil else { return }\n                            do { try onDelta(.reasoning(text)) } catch { deliveryFailure = error }\n"
+  },
+  "operativeUpstream": [
+    {
+      "name": "private-effective-capacity",
+      "startLine": 10,
+      "endLine": 33,
+      "pin": {
+        "bytes": 879,
+        "sha256": "bd7db805a74cb727157106f4203d10899931223e6934bf155e38c71f3340ca17",
+        "gitBlob": "49d51977bb056fec7f8ef212c8cd2d543ef8775b"
+      },
+      "text": "public actor LLMCore {\n    private let model: Model\n    private let vocab: Vocab\n    private var context: OpaquePointer\n    private var batch: llama_batch\n    private let params: llama_context_params\n    \n    private(set) var seed: UInt32\n    private(set) var topK: Int32\n    private(set) var topP: Float\n    private(set) var temp: Float\n    \n    private let maxTokenCount: Int\n    private let totalTokenCount: Int\n    private lazy var newlineToken: Token = llama_vocab_nl(vocab)\n    private lazy var endToken: Token = llama_vocab_eos(vocab)\n    private lazy var nullToken: Token = encode(\"\\0\", shouldAddBOS: false).first!\n    \n    private var stopSequenceTokens: [Token]?\n    private var tokenBuffer: [Token] = []\n    private let tokenDecodeCache = NSCache<NSNumber, NSString>()\n    \n    private var shouldContinuePredicting = false\n    private var currentTokenCount: Int32 = 0\n"
+    },
+    {
+      "name": "original-context-allocation",
+      "startLine": 50,
+      "endLine": 74,
+      "pin": {
+        "bytes": 1040,
+        "sha256": "abe3a20c0a609bcbf412dbb67f9187b8806ee0344633e3a2b6fb0f8071380dd9",
+        "gitBlob": "526271c74fcb463c650d4240cc6c0cb93a1e32e0"
+      },
+      "text": "    public init(model: Model, path: [CChar], seed: UInt32, topK: Int32, topP: Float, temp: Float, maxTokenCount: Int) throws {\n        self.model = model\n        self.vocab = llama_model_get_vocab(model)\n        self.seed = seed\n        self.topK = topK\n        self.topP = topP\n        self.temp = temp\n        self.maxTokenCount = maxTokenCount\n        self.totalTokenCount = Int(llama_vocab_n_tokens(vocab))\n        \n        var contextParams = llama_context_default_params()\n        let processorCount = Int32(ProcessInfo().processorCount)\n        contextParams.n_ctx = UInt32(maxTokenCount)\n        contextParams.n_batch = contextParams.n_ctx\n        contextParams.n_threads = processorCount\n        contextParams.n_threads_batch = processorCount\n        self.params = contextParams\n        \n        guard let context = llama_init_from_model(model, params) else {\n            throw LLMError.contextCreationFailed\n        }\n        self.context = context\n        \n        self.batch = llama_batch_init(Int32(maxTokenCount), 0, 1)\n    }\n"
+    },
+    {
+      "name": "original-prompt-admission",
+      "startLine": 121,
+      "endLine": 140,
+      "pin": {
+        "bytes": 722,
+        "sha256": "46a9dbf22b5f77c6eced68bfb2c3ce68d2043e3a73c215f8a1c53882f6f3c790",
+        "gitBlob": "5b479737cb0f88f7602cb46b8d2a289fe68537cc"
+      },
+      "text": "    func prepareContext(for input: String) -> Bool {\n        guard !input.isEmpty else { return false }\n        \n        tokenBuffer.removeAll()\n        \n        var tokens = encode(input)\n        if tokens.last == nullToken { tokens.removeLast() }\n        \n        let initialCount = tokens.count\n        guard maxTokenCount > initialCount else { return false }\n        \n        clearBatch()\n        for (i, token) in tokens.enumerated() {\n            addToBatch(token: token, pos: Int32(i), isLogit: i == initialCount - 1)\n        }\n        guard llama_decode(context, batch) == 0 else { return false }\n        \n        currentTokenCount = Int32(initialCount)\n        shouldContinuePredicting = true\n        return true\n"
+    },
+    {
+      "name": "original-sampled-token-limit",
+      "startLine": 159,
+      "endLine": 163,
+      "pin": {
+        "bytes": 176,
+        "sha256": "4ead8f63a69b1df0b363f6e5f9b777e8ec1a9a12ca141a3c3d57e95d4210df61",
+        "gitBlob": "b52bc969a6fa1500d4b22e1f7ea589f761c9f5fd"
+      },
+      "text": "    func predictNextToken() -> Token {\n        guard shouldContinuePredicting, currentTokenCount < Int32(maxTokenCount) else { \n            return endToken \n        }\n        \n"
+    },
+    {
+      "name": "public-model-initializer-cap",
+      "startLine": 371,
+      "endLine": 418,
+      "pin": {
+        "bytes": 1437,
+        "sha256": "1110bd5cce13a13686efb58e080dad2c7361e1a610001cd6c650c730b363228b",
+        "gitBlob": "d51159c610d9d95b108c32949b2f2b0cc4df650b"
+      },
+      "text": "    public init?(\n        from path: String,\n        stopSequence: String? = nil,\n        history: [Chat] = [],\n        seed: UInt32 = .random(in: .min ... .max),\n        topK: Int32 = 40,\n        topP: Float = 0.95,\n        temp: Float = 0.8,\n        historyLimit: Int = 8,\n        maxTokenCount: Int32 = 2048\n    ) {\n        self.path = path.cString(using: .utf8)!\n        self.seed = seed\n        self.topK = topK\n        self.topP = topP\n        self.temp = temp\n        self.historyLimit = historyLimit\n        self.history = history\n        \n        var modelParams = llama_model_default_params()\n#if targetEnvironment(simulator)\n        modelParams.n_gpu_layers = 0\n#endif\n        guard let model = llama_model_load_from_file(self.path, modelParams) else {\n            return nil\n        }\n        self.model = model\n        \n        let finalMaxTokenCount = Int(min(maxTokenCount, llama_model_n_ctx_train(model)))\n        \n        do {\n            self.core = try LLMCore(\n                model: model,\n                path: self.path,\n                seed: seed,\n                topK: topK,\n                topP: topP,\n                temp: temp,\n                maxTokenCount: finalMaxTokenCount\n            )\n            \n            if let stopSequence {\n                Task {\n                    await core.setStopSequence(stopSequence)\n                }\n            }\n        } catch {\n            llama_model_free(model)\n"
+    },
+    {
+      "name": "original-respond-preprocessing",
+      "startLine": 536,
+      "endLine": 553,
+      "pin": {
+        "bytes": 703,
+        "sha256": "1112cc669ac9cf54a21ce21f20a366d106c301c6e47278f1becf3f517dfa90d2",
+        "gitBlob": "4c39a495b7ea3dc74aacab82be4894c0477f24f1"
+      },
+      "text": "    public func respond(to input: String, with makeOutputFrom: @escaping (AsyncStream<String>) async -> String) async {\n        guard isAvailable else { return }\n        \n        isAvailable = false\n        defer { isAvailable = true }\n        \n        self.input = input\n        let processedInput = preprocess(input, history)\n        let response = await core.generateResponseStream(from: processedInput)\n        let output = await makeOutputFrom(response)\n        \n        history += [(.user, input), (.bot, output)]\n        let historyCount = history.count\n        if historyLimit < historyCount {\n            history.removeFirst(min(2, historyCount))\n        }\n        \n        postprocess(output)\n"
+    },
+    {
+      "name": "public-tokenizer",
+      "startLine": 573,
+      "endLine": 575,
+      "pin": {
+        "bytes": 168,
+        "sha256": "16b31826c29caebe03fa33b09bbfcdb65b85d70befe5f63a225120dc5c032de7",
+        "gitBlob": "18ebc0e722d414694b082fe2cfc0c786a5f4b604"
+      },
+      "text": "    public func encode(_ text: borrowing String, shouldAddBOS: Bool = true) async -> [Token] {\n        return await core.encode(text, shouldAddBOS: shouldAddBOS)\n    }\n"
+    }
+  ],
+  "counts": {
+    "externalSourceGET": 0,
+    "productWrites": 0,
+    "tests": 0,
+    "native": 0,
+    "modelCalls": 0
+  }
+}

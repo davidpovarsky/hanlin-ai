@@ -1,0 +1,205 @@
+{
+  "schema": "H_RETAINED_TOOL_ROUNDTRIP_BUILDER_BOUNDARY_V1",
+  "status": "NO_EDIT_FOR_RETAINED_ORIGINAL_APPLICATION_ROUTE_UNQUALIFIED_EXTERNAL_COMPACT_ROUNDTRIP",
+  "closedAtUTC": "2026-12-13T05:40:34.355Z",
+  "scope": "Read-only Gemini function-call/result association intake, followed by the disjoint original Anthropic message-content projection. No new H candidate.",
+  "source": {
+    "repository": "davidpovarsky/hanlin-ai",
+    "ref": "1033948d7e151eead08d807657c86b70602e3cee",
+    "heldApplicationInput": "9986ab00a871206d11d819be42fbbe19b3862ac8",
+    "heldEngineInput": "39e379dbd36d180b6064da2c596bdf9766643e30",
+    "upstream": {
+      "repository": "davidpovarsky/swift-ai-sdk",
+      "ref": "abf0921c6e89e6521cc2b510ff11016b45a0ef08"
+    },
+    "fullBodiesRehashed": [
+      {
+        "member": "source/BEFORE.swift",
+        "pin": {
+          "bytes": 22024,
+          "sha256": "3fdb79a52045c9b47f58fcd9989add41a8523aa33f1cbacfba0e9fc7d4e7ec7d",
+          "gitBlob": "e328083ec4100b93d2b74c333bc7402cc598110f"
+        }
+      },
+      {
+        "member": "context/HanlinChatModelConfiguration.swift",
+        "pin": {
+          "bytes": 7593,
+          "sha256": "41eabd65699bd1a457e10d541295a8fd26964b9480eeefbc6f0083f82be9a824",
+          "gitBlob": "0cfdc40f1a2e962a84cf6acd74f2f652c8602a56"
+        }
+      },
+      {
+        "member": "context/HanlinChatEngine.swift",
+        "pin": {
+          "bytes": 12562,
+          "sha256": "39caae9c29bdd666f3af01296bcfe67df4c3d8bd70240221bf55d8df9bfbc512",
+          "gitBlob": "620716f6441a38eadc9de55cd015c3fbc43b25f3"
+        }
+      },
+      {
+        "member": "context/APIManager.swift",
+        "pin": {
+          "bytes": 328619,
+          "sha256": "97951aad3525543b22bf284f8d91379e3544709ea6515f6cf76bee766d2518c3",
+          "gitBlob": "bbdeb20088c23a4281896cd4f297bdb9f47faa95"
+        }
+      },
+      {
+        "member": "context/HanlinAISDKModels.swift",
+        "pin": {
+          "bytes": 10469,
+          "sha256": "d96def32b5ea7dc6ddc2f247372ccd3d45feeedeb6f302d0d96614db6412148b",
+          "gitBlob": "75ff463c9a3fbdc6f2b1d3bf5428f8d358ef60ef"
+        }
+      },
+      {
+        "member": "context/HanlinAISDKAgentEngine.swift",
+        "pin": {
+          "bytes": 71563,
+          "sha256": "df580e19d4bcda2d907ab4a0fdfe91b2e071e9f3dbba799776697daea5b08700",
+          "gitBlob": "dca1b1191ea7fc1b8055e9359c11a6c07496638e"
+        }
+      },
+      {
+        "member": "upstream/ConvertToGoogleGenerativeAIMessages.swift",
+        "pin": {
+          "bytes": 13687,
+          "sha256": "5fb70af1d47dc97d3ea6af283d8db8873dfc6237ef90e67b3b13f7ee449a1fb4",
+          "gitBlob": "d7bdf4f8f8f03d9741dbf11ea3ada80d0217c255"
+        }
+      },
+      {
+        "member": "upstream/GoogleGenerativeAILanguageModel.swift",
+        "pin": {
+          "bytes": 55180,
+          "sha256": "ddca867a6dc974996328d982a85a374775d8d612ecdb60e1b5d1a3946cc97827",
+          "gitBlob": "30c14715daf6d197e6baf92dd78bee32403c8685"
+        }
+      }
+    ]
+  },
+  "findings": [
+    {
+      "subject": "Actual tool-capable application route",
+      "finding": "The original APIManager creates tools only inside supportsNativeToolCalling && ifToolUse, then independently routes every supportsNativeToolCalling model through processSDKAgentEngine and returns before the plain Builder. Consequently the held application Builder call cannot receive the prepared local tool list through this route. The existing control flow disproves a proposed application tool-result round-trip repair in that Builder."
+    },
+    {
+      "subject": "Gemini Builder boundary",
+      "finding": "The original Builder accepts tools declarations and maps ordinary formatted String content to text parts. It contains no functionCall/functionResponse construction or call-ID/name association input. H15 already owns the exact formatted text/image projection loop. An arbitrary dictionary containing assumed tool fields would be a fabricated input contract here, not a demonstrated admitted application result."
+    },
+    {
+      "subject": "Compact public API limit",
+      "finding": "The complete HanlinChatEngine explicitly describes its compact message contract as text only; its ordinary public entry forwards messages and optional tool declarations to the Builder and returns a stream. It does not implement a host tool executor or follow-up round loop. The complete defining HanlinChatMessage body is not positively present in this selected retained packet, and no external compact consumer supplying tool results was joined. A full compact round-trip guarantee or universal prohibition is therefore not asserted."
+    },
+    {
+      "subject": "Original typed Engine association",
+      "finding": "The existing Engine emits result.toolCallId and result.toolName unchanged in its toolResult event. Approval and tool-reload continuation append the original SDK step.response.messages unchanged, including typed tool messages. This is preservation at the held Engine boundary, not a new review of SDK internal admission/correlation or execution authority."
+    },
+    {
+      "subject": "Pinned native Google conversion",
+      "finding": "The held actual Google converter maps typed tool calls to functionCall using toolName and optionally toolCallId; typed tool results map to functionResponse using the same supplied toolName and the same includeFunctionCallIds policy. It passes text/JSON/error/denied/content outputs through the original response constructors. No local renaming, index lookup or replacement correlation is present in this boundary. Runtime round-trip and every model's ID policy remain untested and unclaimed."
+    },
+    {
+      "subject": "Adjacent Anthropic association",
+      "finding": "The disjoint original Anthropic loop at Builder lines243–257 passes each non-system message.content value unchanged after normalizing its role to assistant or user. Thus an already-native content block retains its original tool_use_id field; the loop does not rewrite or pair it. The actual tool-capable application dispatch still bypasses this Builder. No concrete name/call-ID corruption or reachable local mismatch is established."
+    },
+    {
+      "subject": "Decision",
+      "finding": "NO_EDIT. No defensive role conversion, new result schema, fallback association, tool executor, rejection policy, SDK change or fixture is authored."
+    }
+  ],
+  "operative": [
+    {
+      "member": "context/APIManager.swift",
+      "start": 2920,
+      "end": 2924,
+      "pin": {
+        "bytes": 354,
+        "sha256": "76dbe44e68626347f9475db5d6fb84912a145c6de89d57aab9690d563160961e",
+        "gitBlob": "199d672bc32d1d52a080f70aa0a366d1320aa906"
+      },
+      "text": "                    // 构造工具与配置\n                    var preparedAssistantTools: AssistantToolBridge.PreparedTools?\n                    var tools: [[String: Any]]? = nil\n                    if modelInfo.agentCapabilities.supportsNativeToolCalling && ifToolUse {\n                        let legacySources = LegacyToolCanonicalAdapter.sources(\n"
+    },
+    {
+      "member": "context/APIManager.swift",
+      "start": 3009,
+      "end": 3038,
+      "pin": {
+        "bytes": 1837,
+        "sha256": "a7b2ee206e2323ff5a3975ccc4c2e226bc0e07d6e26b43a84c6f243d56f59c54",
+        "gitBlob": "4eac13b53474c8c7b67a8a34373f228f79ab772c"
+      },
+      "text": "                    if HanlinCoreAIProvider.isCoreAI(chatConfig)\n                        || modelInfo.agentCapabilities.supportsNativeToolCalling\n                        || HanlinAISDKProviderFactory.descriptor(for: chatConfig).kind == .openAIResponses\n                        || self.agentSessionOwner.canRequestNativeStructured(chatConfig) {\n                        await self.agentDiagnosticsRecorder?.setAgentEngineKind(\n                            HanlinCoreAIProvider.isCoreAI(chatConfig) ? \"coreai_local\" : \"swift_ai_sdk\")\n                        try await self.processSDKAgentEngine(\n                            runID: currentRunID,\n                            formattedMessages: finalFormattedMessages,\n                            modelInfo: modelInfo,\n                            chatConfig: chatConfig,\n                            preparedAssistantTools: ifToolUse ? preparedAssistantTools : nil,\n                            session: session,\n                            currentLanguage: currentLanguage,\n                            currentLanguagePrefix: currentLanguagePrefix,\n                            continuation: continuation,\n                            requestAdmission: requestAdmission\n                        )\n                        return\n                    }\n\n                    await self.agentDiagnosticsRecorder?.setAgentEngineKind(\"plain_text\")\n\n                    var request = try HanlinChatRequestBuilder.buildRequest(\n                        formattedMessages: finalFormattedMessages,\n                        configuration: chatConfig,\n                        tools: tools,\n                        cacheScope: .init(\n                            namespace: [access.namespace.app, access.namespace.account,\n                                        access.namespace.workspace, access.namespace.space],\n"
+    },
+    {
+      "member": "source/BEFORE.swift",
+      "start": 26,
+      "end": 36,
+      "pin": {
+        "bytes": 486,
+        "sha256": "b1d164ff9c8bbbae645033e5f9f18dd1d054ee8ec36db9fbfc83b088dcfe14df",
+        "gitBlob": "a3e7ff7551df1df9d18544bca8c0d4600d968b81"
+      },
+      "text": "        if let systemPrompt = configuration.systemPrompt, !systemPrompt.isEmpty {\n            messagePayloads.append([\"role\": \"system\", \"content\": systemPrompt])\n        }\n        if let context = systemContext, !context.isEmpty {\n            messagePayloads.append([\"role\": \"system\", \"content\": \"Context:\\n\\(context)\"])\n        }\n        for msg in messages {\n            messagePayloads.append([\n                \"role\": msg.role,\n                \"content\": msg.content\n            ])\n"
+    },
+    {
+      "member": "source/BEFORE.swift",
+      "start": 243,
+      "end": 257,
+      "pin": {
+        "bytes": 699,
+        "sha256": "6a98c58f01fded60f393eadb0e7c8e06491680c1630a86ade90c522235b19dd3",
+        "gitBlob": "7a78602d35d42d47e8c08143f984700c84f848a2"
+      },
+      "text": "        for message in formattedMessages {\n            let role = message[\"role\"] as? String ?? \"user\"\n            if role == \"system\" || role == \"developer\" {\n                if let content = message[\"content\"] as? String, !content.isEmpty {\n                    systemParts.append(content)\n                }\n                continue\n            }\n            let normalizedRole = role == \"assistant\" ? \"assistant\" : \"user\"\n            if let content = message[\"content\"] {\n                anthropicMessages.append([\"role\": normalizedRole, \"content\": content])\n            }\n        }\n        if anthropicMessages.isEmpty {\n            anthropicMessages.append([\"role\": \"user\", \"content\": \"Hello\"])\n"
+    },
+    {
+      "member": "context/HanlinAISDKAgentEngine.swift",
+      "start": 650,
+      "end": 661,
+      "pin": {
+        "bytes": 805,
+        "sha256": "a8daea2de6cd36d00b989a065f1f974ad4f7845e3b2b5b67527eb6f4cb3a9e00",
+        "gitBlob": "d740a89785fdacbcbddbf8e9d3b542bd0155ffc4"
+      },
+      "text": "                            case .toolResult(let result):\n                                meaningfulEventCount += 1\n                                let projected = Self.toolResult(from: result)\n                                if !projected.isError { hasSuccessfulToolAction = true }\n                                continuation.yield(.toolResult(\n                                    callID: result.toolCallId,\n                                    name: result.toolName,\n                                    modelText: projected.modelText,\n                                    resultReference: projected.resultReference,\n                                    isError: projected.isError\n                                ))\n                            case .finishStep(_, let usage, let reason, let rawReason, _):\n"
+    },
+    {
+      "member": "upstream/ConvertToGoogleGenerativeAIMessages.swift",
+      "start": 126,
+      "end": 137,
+      "pin": {
+        "bytes": 604,
+        "sha256": "25a4d267e394a883167c1479dd869036fc09d9dc0ac2fa9c1221547f8af024b9",
+        "gitBlob": "ab2356879e56705b70a8c942f652b35a9b79758a"
+      },
+      "text": "                case .toolCall(let toolCall):\n                    return .functionCall(\n                        .init(\n                            id: options.includeFunctionCallIds ? toolCall.toolCallId : nil,\n                            name: toolCall.toolName,\n                            arguments: toolCall.input,\n                            thoughtSignature: googleThoughtSignature(\n                                from: toolCall.providerOptions,\n                                providerOptionsName: providerOptionsName\n                            )\n                        )\n                    )\n"
+    },
+    {
+      "member": "upstream/ConvertToGoogleGenerativeAIMessages.swift",
+      "start": 187,
+      "end": 199,
+      "pin": {
+        "bytes": 548,
+        "sha256": "201b04e75b3024f8e2fba9df1215de444ffcf85b5230e6b7d2b85760e8a30523",
+        "gitBlob": "77e4e1afbadd75574f7807ae1022141a739e837b"
+      },
+      "text": "\n                case .json(let value, _):\n                    let response = JSONValue.object([\n                        \"name\": .string(toolResult.toolName),\n                        \"content\": value\n                    ])\n                    converted.append(.functionResponse(.init(\n                        id: options.includeFunctionCallIds ? toolResult.toolCallId : nil,\n                        name: toolResult.toolName,\n                        response: response\n                    )))\n\n                case .executionDenied(let reason, _):\n"
+    }
+  ],
+  "limits": [
+    "Static retained-source intake only; no provider request, SDK invocation, compiler, test, native, current source lookup or source branch operation.",
+    "No new HanlinChatMessage declaration or external compact round-trip consumer was fetched or inferred.",
+    "No renewed full SDK StreamText admission peer; the earlier local-executor NO_EDIT and broader producer-reachability qualification stay separate.",
+    "Original Main/APIManager and Factory ownership, H15 formatted-content proposal, H16 budget guard, H17 endpoint proposal and all H1–H17 publication plans remain unchanged."
+  ],
+  "counts": {
+    "newSourceGET": 0,
+    "providerCalls": 0,
+    "compiler": 0,
+    "tests": 0,
+    "native": 0,
+    "productWrites": 0
+  }
+}
