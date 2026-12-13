@@ -141,6 +141,8 @@ public struct HanlinRichDocumentEditor: View {
     private let suppliedController: HanlinRichDocumentController?
     @State private var ownedController = HanlinRichDocumentController()
     @State private var insertion: HanlinRichDocumentTemplate?
+    @State private var choosingTemplate = false
+    @State private var pendingInsertion: HanlinRichDocumentTemplate?
     @State private var editingText = false
     @State private var textDrafts: [String: String] = [:]
     @State private var arrangingContent = false
@@ -159,13 +161,9 @@ public struct HanlinRichDocumentEditor: View {
     public var body: some View {
         VStack(alignment: .leading, spacing: 16) {
             HStack {
-                Menu {
-                    ForEach(HanlinRichDocumentTemplate.allCases.filter { $0 != .action || !actions.isEmpty }) { template in
-                        Button { afterPendingInput { insertion = template } } label: {
-                            Label { templateLabel(template) } icon: { Image(systemName: template.systemImage) }
-                        }
-                        .accessibilityIdentifier("hanlin-rich-template-\(template.rawValue)")
-                    }
+                Button {
+                    pendingInsertion = nil
+                    choosingTemplate = true
                 } label: { Label { localized("Add content") } icon: { Image(systemName: "plus.circle") } }
                 .accessibilityIdentifier("hanlin-rich-document-add")
                 .disabled(controller.isCommitting)
@@ -202,6 +200,9 @@ public struct HanlinRichDocumentEditor: View {
             if let error { localized(error).font(.callout).foregroundStyle(.red).accessibilityIdentifier("hanlin-rich-editor-error") }
         }
         .hanlinRichDocumentInputHost(controller)
+        .sheet(isPresented: $choosingTemplate, onDismiss: finishTemplateSelection) {
+            templatePickerSheet
+        }
         .sheet(item: $insertion) { template in
             HanlinRichDocumentInsertion(template: template, actions: actions) { input in
                 try await controller.commitPendingChanges()
@@ -213,6 +214,37 @@ public struct HanlinRichDocumentEditor: View {
         }
         .sheet(isPresented: $editingText) { textEditorSheet.hanlinRichDocumentInputHost(controller) }
         .sheet(isPresented: $arrangingContent) { arrangementSheet.hanlinRichDocumentInputHost(controller) }
+    }
+
+    private var templatePickerSheet: some View {
+        NavigationStack {
+            List {
+                ForEach(HanlinRichDocumentTemplate.allCases.filter { $0 != .action || !actions.isEmpty }) { template in
+                    Button {
+                        pendingInsertion = template
+                        choosingTemplate = false
+                    } label: {
+                        Label { templateLabel(template) } icon: { Image(systemName: template.systemImage) }
+                    }
+                    .accessibilityIdentifier("hanlin-rich-template-\(template.rawValue)")
+                }
+            }
+            .navigationTitle(Text("Add content", bundle: HanlinLocalization.bundle))
+            .toolbar {
+                ToolbarItem(placement: .cancellationAction) {
+                    Button {
+                        pendingInsertion = nil
+                        choosingTemplate = false
+                    } label: { localized("Cancel") }
+                }
+            }
+        }
+    }
+
+    private func finishTemplateSelection() {
+        guard let template = pendingInsertion else { return }
+        pendingInsertion = nil
+        afterPendingInput { insertion = template }
     }
 
     private func afterPendingInput(_ action: @escaping @MainActor () throws -> Void) {
@@ -492,8 +524,8 @@ private struct HanlinRichDocumentInsertion: View {
                 ToolbarItem(placement: .confirmationAction) {
                     Button {
                         Task { @MainActor in
+                          guard !isSaving else { return }
                           isSaving = true
-                          defer { isSaving = false }
                           do {
                             let body: String
                             if [.checklist, .form].contains(template) {
@@ -507,7 +539,10 @@ private struct HanlinRichDocumentInsertion: View {
                                 action: actions.first { $0.id == actionID },
                                 editLabel: String(localized: "Edit content", bundle: HanlinLocalization.bundle)))
                             dismiss()
-                          } catch { self.error = error.localizedDescription }
+                          } catch {
+                            self.error = error.localizedDescription
+                            isSaving = false
+                          }
                         }
                     } label: { localized("Add") }
                     .disabled(isSaving)

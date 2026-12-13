@@ -411,7 +411,7 @@ def generate_profile(root: Path, products: list[str]) -> dict:
     if not generator.is_file():
         raise ValueError("Pinned source does not contain the shared SDK manifest generator")
     try:
-        run([sys.executable, str(generator), "--products", *products], cwd=root)
+        run([sys.executable, "-B", str(generator), "--products", *products], cwd=root)
         description = json.loads(run(["swift", "package", "--package-path", str(root), "dump-package"]))
         declared = {item["name"] for item in description["products"]}
         if declared != set(products):

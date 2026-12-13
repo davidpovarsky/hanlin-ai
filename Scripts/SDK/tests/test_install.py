@@ -31,7 +31,7 @@ class SDKInstallTests(unittest.TestCase):
         self.temporary = tempfile.TemporaryDirectory(
             prefix="hanlin-sdk-install-test-", dir=os.environ.get("HANLIN_SDK_TEST_ROOT"))
         self.addCleanup(self.temporary.cleanup)
-        self.root = Path(self.temporary.name)
+        self.root = Path(self.temporary.name).resolve()
         self.repository = self.root / "canonical"
         self.host = self.root / "host"
         self.host.mkdir()
