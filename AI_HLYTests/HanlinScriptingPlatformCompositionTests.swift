@@ -671,7 +671,7 @@ struct HanlinScriptingPlatformCompositionTests {
         // Match the original HostServices acceptance's 60-second reply bound.
         // Structured cancellation joins the original channel request on failure.
         try await withThrowingTaskGroup(of: HanlinValue.self) { group in
-            group.addTask { @MainActor in
+            group.addTask {
                 try await platform.executeHeadlessAction(
                     caller: .init(validating: "hanlin.host"), targetAppID: targetAppID,
                     action: .init(validating: "hostServicesEcho"),
