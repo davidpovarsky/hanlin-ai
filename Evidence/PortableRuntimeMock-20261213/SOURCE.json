@@ -1,0 +1,649 @@
+{
+  "schema": 1,
+  "kind": "APPROVED_ORIGINAL_PORTABLE32_RUNTIME_MOCK_LITERAL_CORRECTION_SOURCE",
+  "repository": "davidpovarsky/hanlin-ai",
+  "status": "SOURCE_ONLY_ONE_LITERAL_CORRECTION_PENDING_INDEPENDENT_PEER_ALL32_NOT_RUN",
+  "author": "/root/presentation_sdk",
+  "reviewerAssigned": "/root/shortcuts_source",
+  "authorization": {
+    "RootTask": "Apply only the original stale runtime mock literal after PR76 View intake; preserve all original methods/assertions and real selector.",
+    "MainMessage": "msg-89b181044b2b42b7b19938d7525d11a2",
+    "disposition": "Root attributes actual Main Root/A/B/C NO_OVERLAP for this exact runtime-mock literal only. This is ownership evidence, not semantic/native/Main adoption."
+  },
+  "receiving": {
+    "PR": 76,
+    "commit": "632e3d079014489c51518fee56d28adb51ced342",
+    "tree": "62098d355b9cdd97d43db05d1f2490f2ffa00a39",
+    "parent": "3ecdd57934aafe98a93ac86dd7c5701dda0bc07a",
+    "state": "open",
+    "draft": true,
+    "path": "Scripts/ProductSplit/test_run_paired_acceptance.py",
+    "mode": "100644",
+    "before": {
+      "git": "834ef26a45f9de18c9a275c6114f9769937b0bae",
+      "bytes": 21142,
+      "sha256": "48ae766a40eff2e58987c12e9d3372c020e2bb15f7dd5c7110e4d7b5bf529d72"
+    },
+    "after": {
+      "git": "be3115876ab2278d7cbeba60b50c4e1a6ae59b12",
+      "bytes": 21177,
+      "sha256": "2877ef94f31f987d2d9ec4e867bf24571f61fa24e6a07ab3155a4557f6dc3f3f"
+    },
+    "currentWholeFileFetched": true,
+    "parentPathJoins": [
+      {
+        "path": "/",
+        "before": "62098d355b9cdd97d43db05d1f2490f2ffa00a39",
+        "after": "18ee21c026d9cf16cf4d5a723a3bcf72a8e484a8",
+        "changedChild": "Scripts",
+        "beforeRow": {
+          "path": "Scripts",
+          "mode": "040000",
+          "type": "tree",
+          "sha": "4e16cabb9f1e670f334ab67ee35795c5cd127fbe"
+        },
+        "afterRow": {
+          "path": "Scripts",
+          "mode": "040000",
+          "type": "tree",
+          "sha": "7a2c3abaf1d5c0f818d230823504ee465c29827b"
+        },
+        "wholeBeforeAndInverseExact": true,
+        "otherRowsExact": true,
+        "entryCount": 53,
+        "unchangedSiblingRows": 52
+      },
+      {
+        "path": "Scripts",
+        "before": "4e16cabb9f1e670f334ab67ee35795c5cd127fbe",
+        "after": "7a2c3abaf1d5c0f818d230823504ee465c29827b",
+        "changedChild": "ProductSplit",
+        "beforeRow": {
+          "path": "ProductSplit",
+          "mode": "040000",
+          "type": "tree",
+          "sha": "15c061ac40059e5b6679819058e29c1b430d001e"
+        },
+        "afterRow": {
+          "path": "ProductSplit",
+          "mode": "040000",
+          "type": "tree",
+          "sha": "2310810c66b57642600b1f14e78f40e8243fe5e3"
+        },
+        "wholeBeforeAndInverseExact": true,
+        "otherRowsExact": true,
+        "entryCount": 24,
+        "unchangedSiblingRows": 23
+      },
+      {
+        "path": "Scripts/ProductSplit",
+        "before": "15c061ac40059e5b6679819058e29c1b430d001e",
+        "after": "2310810c66b57642600b1f14e78f40e8243fe5e3",
+        "changedChild": "test_run_paired_acceptance.py",
+        "beforeRow": {
+          "path": "test_run_paired_acceptance.py",
+          "mode": "100644",
+          "type": "blob",
+          "sha": "834ef26a45f9de18c9a275c6114f9769937b0bae",
+          "size": 21142
+        },
+        "afterRow": {
+          "path": "test_run_paired_acceptance.py",
+          "mode": "100644",
+          "type": "blob",
+          "sha": "be3115876ab2278d7cbeba60b50c4e1a6ae59b12",
+          "size": 21177
+        },
+        "wholeBeforeAndInverseExact": true,
+        "otherRowsExact": true,
+        "entryCount": 66,
+        "unchangedSiblingRows": 65
+      }
+    ],
+    "computedOnlyProductTree": "18ee21c026d9cf16cf4d5a723a3bcf72a8e484a8",
+    "unrelatedSiblingRowsExact": 140,
+    "receivingRule": "Only the test leaf changes. Root may compose its separate AI_HLY M8 and Packages TextStudio substitutions while retaining this independent Scripts child substitution. The computed18ee tree is for exact632 base plus this one file only; do not replace a later root with it."
+  },
+  "members": [
+    {
+      "role": "postimage",
+      "path": "Scripts/ProductSplit/test_run_paired_acceptance.py",
+      "git": "be3115876ab2278d7cbeba60b50c4e1a6ae59b12",
+      "bytes": 21177,
+      "sha256": "2877ef94f31f987d2d9ec4e867bf24571f61fa24e6a07ab3155a4557f6dc3f3f"
+    },
+    {
+      "role": "complete-one-insertion-inverse",
+      "git": "3c325fe239d0ab5f7fa9d8cac28fb372cd1a5101",
+      "bytes": 3915,
+      "sha256": "0d0fc757228f51af68de1717c858d18f8af28bcdc4686ea52eeccf404e29c9ab"
+    },
+    {
+      "role": "strict-original-one-hunk-patch",
+      "git": "43a09dc3000d818dc33f10c0cecd8e49553e85a6",
+      "bytes": 991,
+      "sha256": "c4f0d6707c4f11125f5584589c6dd190f0a982a68c2993e0a08ce08f6bf9dcb9"
+    }
+  ],
+  "change": {
+    "physicalLiteralLine": 60,
+    "coordinatedRuntimesEntryLine": 59,
+    "oldLiteral": "\"iOS-27-2\"",
+    "newLiteral": "\"com.apple.CoreSimulator.SimRuntime.iOS-27-2\"",
+    "insertedPrefix": "com.apple.CoreSimulator.SimRuntime.",
+    "insertedUTF8Bytes": 35,
+    "unchangedOriginalBytes": 21142,
+    "strictHunks": 1,
+    "strictAddedLines": 1,
+    "strictDeletedLines": 1,
+    "newTestMethods": 0,
+    "newAssertions": 0,
+    "newRunnerOrRuntime": 0
+  },
+  "mechanics": {
+    "wholeLiteralForward": true,
+    "wholeLiteralInverse": true,
+    "strictPatchForward": true,
+    "strictPatchReverse": true,
+    "allOriginalBytesRetainedInOrder": true,
+    "originalMethodNamesOrderUnchanged": true,
+    "originalMethodNames": [
+      "test_failed_minibuild_records_execution_without_starting_ai_or_ui",
+      "test_success_keeps_streamed_output_environment_and_completed_contract",
+      "test_build_phase_aggregation_requires_both_builds_and_ignores_cleanup",
+      "test_launch_failure_is_not_reported_as_an_executed_build",
+      "test_nonzero_and_signal_exit_keep_failure_policy_without_inventing_timeout",
+      "test_timeout_retains_partial_output_kills_child_and_preserves_minus_one",
+      "test_keyboard_interrupt_keeps_child_cleanup_and_unfinished_receipt",
+      "test_external_termination_preserves_precompletion_checkpoint_and_partial_output_through_cleanup",
+      "test_method_filters_match_the_original_swift_testing_signatures",
+      "test_current_runtime_selection_preserves_order_and_frozen_extra26"
+    ],
+    "standardUnittestAssertionCallSites": 103,
+    "assertionTokenAndLineVectorExact": true,
+    "assertionVectorSHA256": "7dbe96ec7c9b8839fe98214637d199d5c4ea0a9586ede78572f20874aa32282d",
+    "memberDefs": 13,
+    "wholeExactMemberDefs": 12,
+    "changedMemberOnly": "PairedCommandEvidenceTests.test_failed_minibuild_records_execution_without_starting_ai_or_ui",
+    "memberMap": [
+      {
+        "class": "PairedCommandEvidenceTests",
+        "name": "setUp",
+        "line": 25,
+        "before": {
+          "git": "40604f0147e2d4f48aaeb9c3c6a95e701293b393",
+          "bytes": 579,
+          "sha256": "a190b8409085bfefd65027c45c204ac287c9611ad1795697c7857d130ae86a18"
+        },
+        "after": {
+          "git": "40604f0147e2d4f48aaeb9c3c6a95e701293b393",
+          "bytes": 579,
+          "sha256": "a190b8409085bfefd65027c45c204ac287c9611ad1795697c7857d130ae86a18"
+        },
+        "wholeExact": true
+      },
+      {
+        "class": "PairedCommandEvidenceTests",
+        "name": "records",
+        "line": 38,
+        "before": {
+          "git": "ce983e3838d2e173c8ba3a0d4277886c19208709",
+          "bytes": 167,
+          "sha256": "1b74540f5ebe2d77ab68ef3f085ffddecfa1e22feb4c90117d7512fa0ec8b2af"
+        },
+        "after": {
+          "git": "ce983e3838d2e173c8ba3a0d4277886c19208709",
+          "bytes": 167,
+          "sha256": "1b74540f5ebe2d77ab68ef3f085ffddecfa1e22feb4c90117d7512fa0ec8b2af"
+        },
+        "wholeExact": true
+      },
+      {
+        "class": "PairedCommandEvidenceTests",
+        "name": "assert_completed_contract",
+        "line": 42,
+        "before": {
+          "git": "e720e2d70dfe06a17685ff66a35f599a32cc7220",
+          "bytes": 413,
+          "sha256": "92dafb9cf36cd0089a459567f4bbd382d06ef554f003ccbe05718776f0b1940d"
+        },
+        "after": {
+          "git": "e720e2d70dfe06a17685ff66a35f599a32cc7220",
+          "bytes": 413,
+          "sha256": "92dafb9cf36cd0089a459567f4bbd382d06ef554f003ccbe05718776f0b1940d"
+        },
+        "wholeExact": true
+      },
+      {
+        "class": "PairedCommandEvidenceTests",
+        "name": "test_failed_minibuild_records_execution_without_starting_ai_or_ui",
+        "line": 50,
+        "before": {
+          "git": "13c0e5bb57c30de281181155ae2a98dd8ce4d186",
+          "bytes": 2391,
+          "sha256": "c23fe73ec5ab2794bacb81d9452bf4dd8e4a41ae5cf660465652097e3f650f64"
+        },
+        "after": {
+          "git": "45bfc7effe8c9760ba817725fb3b593163a3b850",
+          "bytes": 2426,
+          "sha256": "3780e6aca0c607235fcbd1a8cbd4ea734e552356d7deb62bc4d465f2aff62346"
+        },
+        "wholeExact": false
+      },
+      {
+        "class": "PairedCommandEvidenceTests",
+        "name": "test_success_keeps_streamed_output_environment_and_completed_contract",
+        "line": 91,
+        "before": {
+          "git": "9db0a0b32b035bfb17a2ba0e38f52d78818d5233",
+          "bytes": 1571,
+          "sha256": "66b16e14c17bcacfb334ccb6542534d3006e6eabd6196d092f47466ed9d91a97"
+        },
+        "after": {
+          "git": "9db0a0b32b035bfb17a2ba0e38f52d78818d5233",
+          "bytes": 1571,
+          "sha256": "66b16e14c17bcacfb334ccb6542534d3006e6eabd6196d092f47466ed9d91a97"
+        },
+        "wholeExact": true
+      },
+      {
+        "class": "PairedCommandEvidenceTests",
+        "name": "test_build_phase_aggregation_requires_both_builds_and_ignores_cleanup",
+        "line": 118,
+        "before": {
+          "git": "1bb8c408100b32ccaf1aa78105e1af3f3cd4a397",
+          "bytes": 1006,
+          "sha256": "5a5dbaefc4a6c5f4c4dd4c34355002ddec89416999091d66d9caf20ded86635c"
+        },
+        "after": {
+          "git": "1bb8c408100b32ccaf1aa78105e1af3f3cd4a397",
+          "bytes": 1006,
+          "sha256": "5a5dbaefc4a6c5f4c4dd4c34355002ddec89416999091d66d9caf20ded86635c"
+        },
+        "wholeExact": true
+      },
+      {
+        "class": "PairedCommandEvidenceTests",
+        "name": "test_launch_failure_is_not_reported_as_an_executed_build",
+        "line": 133,
+        "before": {
+          "git": "36cd85083e80e0eea0fdefb56314f1e66cba5054",
+          "bytes": 585,
+          "sha256": "99df1fdc95f1db23c6b792a2ea4cef9edd4e5908e0ec6c074e492ac0c2e2f3e5"
+        },
+        "after": {
+          "git": "36cd85083e80e0eea0fdefb56314f1e66cba5054",
+          "bytes": 585,
+          "sha256": "99df1fdc95f1db23c6b792a2ea4cef9edd4e5908e0ec6c074e492ac0c2e2f3e5"
+        },
+        "wholeExact": true
+      },
+      {
+        "class": "PairedCommandEvidenceTests",
+        "name": "test_nonzero_and_signal_exit_keep_failure_policy_without_inventing_timeout",
+        "line": 144,
+        "before": {
+          "git": "9c3ab03fba882c04900b294787cc5e96412eac6d",
+          "bytes": 1053,
+          "sha256": "bc964ad7aaa104fc4d3b88f84978ffe38db40fa4b137776258a7f325bfd371b0"
+        },
+        "after": {
+          "git": "9c3ab03fba882c04900b294787cc5e96412eac6d",
+          "bytes": 1053,
+          "sha256": "bc964ad7aaa104fc4d3b88f84978ffe38db40fa4b137776258a7f325bfd371b0"
+        },
+        "wholeExact": true
+      },
+      {
+        "class": "PairedCommandEvidenceTests",
+        "name": "test_timeout_retains_partial_output_kills_child_and_preserves_minus_one",
+        "line": 160,
+        "before": {
+          "git": "5e61a7f6f1d79ea52188854b6d18df1042cc9341",
+          "bytes": 1108,
+          "sha256": "847d74751ca94b3c5273c82f32b86bd44cefec882057e4430deda642af7a2a94"
+        },
+        "after": {
+          "git": "5e61a7f6f1d79ea52188854b6d18df1042cc9341",
+          "bytes": 1108,
+          "sha256": "847d74751ca94b3c5273c82f32b86bd44cefec882057e4430deda642af7a2a94"
+        },
+        "wholeExact": true
+      },
+      {
+        "class": "PairedCommandEvidenceTests",
+        "name": "test_keyboard_interrupt_keeps_child_cleanup_and_unfinished_receipt",
+        "line": 177,
+        "before": {
+          "git": "a30f8e935f5bb364c1506bfc6a06c74f7336c28c",
+          "bytes": 3198,
+          "sha256": "72edc4ce6d764f1011a189739bb8c4ec1530576e80dd5d364b04855b5ed39168"
+        },
+        "after": {
+          "git": "a30f8e935f5bb364c1506bfc6a06c74f7336c28c",
+          "bytes": 3198,
+          "sha256": "72edc4ce6d764f1011a189739bb8c4ec1530576e80dd5d364b04855b5ed39168"
+        },
+        "wholeExact": true
+      },
+      {
+        "class": "PairedCommandEvidenceTests",
+        "name": "test_external_termination_preserves_precompletion_checkpoint_and_partial_output_through_cleanup",
+        "line": 236,
+        "before": {
+          "git": "773c766e9410ec8459ad48139709617dd2bf67f8",
+          "bytes": 4931,
+          "sha256": "7ef3759374dd22fbbea14149cf78938a75831f76c810148d1441deffc691d287"
+        },
+        "after": {
+          "git": "773c766e9410ec8459ad48139709617dd2bf67f8",
+          "bytes": 4931,
+          "sha256": "7ef3759374dd22fbbea14149cf78938a75831f76c810148d1441deffc691d287"
+        },
+        "wholeExact": true
+      },
+      {
+        "class": "PairedSwiftTestingSelectorTests",
+        "name": "test_method_filters_match_the_original_swift_testing_signatures",
+        "line": 315,
+        "before": {
+          "git": "400837cb7c744f264fd0388a29c2ddd466409799",
+          "bytes": 1372,
+          "sha256": "d46f166a2e2848841db8ad4bf2feade9f3ca8920d78cded9f4cea3d02c14c3a5"
+        },
+        "after": {
+          "git": "400837cb7c744f264fd0388a29c2ddd466409799",
+          "bytes": 1372,
+          "sha256": "d46f166a2e2848841db8ad4bf2feade9f3ca8920d78cded9f4cea3d02c14c3a5"
+        },
+        "wholeExact": true
+      },
+      {
+        "class": "PairedSwiftTestingSelectorTests",
+        "name": "test_current_runtime_selection_preserves_order_and_frozen_extra26",
+        "line": 338,
+        "before": {
+          "git": "43843d831053cf8b657fcb377a06248aab0a455f",
+          "bytes": 1971,
+          "sha256": "3d8180dc8abae9312089336a227861d178cc43aa4750adab8f2bcb561e98e1a6"
+        },
+        "after": {
+          "git": "43843d831053cf8b657fcb377a06248aab0a455f",
+          "bytes": 1971,
+          "sha256": "3d8180dc8abae9312089336a227861d178cc43aa4750adab8f2bcb561e98e1a6"
+        },
+        "wholeExact": true
+      }
+    ],
+    "scopeCounts": {
+      "commandEvidenceMethods": 8,
+      "SwiftSourceSelectorMethods": 2,
+      "observerMethodsUnchanged": 22,
+      "combinedOriginalPortableMethods": 32
+    },
+    "noAssertionTimeoutOrMockPolicyRelaxed": true
+  },
+  "diagnosis": {
+    "originalReadiness": {
+      "git": "1ebacd5296e108160537f9548d731b39e6c5a34f",
+      "bytes": 44110,
+      "sha256": "467d1cda8c870a189d71dfc344da15c73fad10fbe8c22112fc762a0e3139c0e9"
+    },
+    "sourceOnlyFinding": "The unchanged selector requires a full CoreSimulator iOS identifier, while the original mock supplied a shortened identifier. That prevented the original test from reaching its intended genuine Python exit65 child.",
+    "unchangedRunner": {
+      "git": "c146fdebe3a372b263ba1a92ee897435769c4f9f",
+      "function": "select_paired_runtime",
+      "functionBytes": 662,
+      "functionGit": "d81b33807bfab8ee6c129ca60720ada8534e8017",
+      "functionSHA256": "1a054293cf6f97d4ec0d6a006daf9f743110677728193e8a426b8c2ffe8edcd6"
+    },
+    "correctedMeaning": "The mocked sdk27.2 now supplies exactly the existing selector's derived identifier. The runtime prefix/available/unique/non-internal checks remain wholly unchanged.",
+    "remainingPathCheck": "The existing original miniapp_authoring branch requests iPad; its mock's test-iPad remains a matching supported available device. All native discovery/commands remain the original mocks. The intended Python print+exit65 and main/finally evidence are genuine original test behavior, not a native build.",
+    "outcome": "No import, syntax, subprocess, test or native outcome is claimed."
+  },
+  "currentInputs": {
+    "count": 12,
+    "logicalBytes": 652696,
+    "rows": [
+      {
+        "path": "Scripts/ProductSplit/run_paired_acceptance.py",
+        "git": "c146fdebe3a372b263ba1a92ee897435769c4f9f",
+        "bytes": 135799,
+        "sha256": "e4444e542b34c7773148a0072b8bb7fc71e4d07c40eb847f64143e8100253406"
+      },
+      {
+        "path": "Scripts/ProductSplit/observe_shortcut_surfaces.py",
+        "git": "2d88d78d6470285f25431ea578ec6de8786a5597",
+        "bytes": 102376,
+        "sha256": "b130a1da8312bb4ed3fa54727a616ea7f175008f3db7b1a6b3ccb11b44e44bee"
+      },
+      {
+        "path": "Scripts/ProductSplit/test_run_paired_acceptance.py",
+        "git": "be3115876ab2278d7cbeba60b50c4e1a6ae59b12",
+        "bytes": 21177,
+        "sha256": "2877ef94f31f987d2d9ec4e867bf24571f61fa24e6a07ab3155a4557f6dc3f3f"
+      },
+      {
+        "path": "Scripts/ProductSplit/Tests/test_shortcut_surface_observer.py",
+        "git": "445843f47f26cb5b6fc2b088dbdb75edf3b1e5c7",
+        "bytes": 28326,
+        "sha256": "1f815e35156e64bb63ee7a13fc06b1e790ff079f76d7db09607bfd4aed79f2a1"
+      },
+      {
+        "path": "Scripts/ProductSplit/simulator_entitlements.py",
+        "git": "252ad38403dbd7fe5bcf9c3d30c5e8ab63a3b9d0",
+        "bytes": 3658,
+        "sha256": "aa1cfcd4f371dd25a637bc56ab281ef94f8bcdcc2bb415b9125dd0b0aa0b27a8"
+      },
+      {
+        "path": "Scripts/ProductSplit/capture_swift_module_provenance.py",
+        "git": "3cead9e6c65edb44ceeb3a574f6fb029aaa85e08",
+        "bytes": 14031,
+        "sha256": "dd2c3ba670a5b74f139b4a57e29d9c6dce72ae9ef529d3fbfc68fcbe88ee7b06"
+      },
+      {
+        "path": "AI_HLYTests/HanlinOrganizerDockParityTests.swift",
+        "git": "8df5b7b81a95752ac6b28d074d47e38b508a1461",
+        "bytes": 156953,
+        "sha256": "24bc101d9591e71e6d4500536f5f7f0a05b63fa031f97580de2a4e134a790fe7"
+      },
+      {
+        "path": "AI_HLYTests/HanlinScriptingPlatformCompositionTests.swift",
+        "git": "e1df85c55848565d896a3ecb55639cf73a6f172f",
+        "bytes": 62380,
+        "sha256": "8423fe28351c2e1f804972646263a9593a74a901280e87443c3d1c9f76e67e36"
+      },
+      {
+        "path": "AI_HLYTests/MiniAppAuthoringToolTests.swift",
+        "git": "6caba4e4c79d8bf35575d3052e00b0f410f2844a",
+        "bytes": 13330,
+        "sha256": "296e98dea0bee39e7c802a685a136a26f1f7e9262ef078860ad1e66ea3a7f8f9"
+      },
+      {
+        "path": "HanlinMiniAppsTests/CrossAppInvocationTests.swift",
+        "git": "fe4b69244e7fa39658804d24c358a270c421ecd3",
+        "bytes": 40566,
+        "sha256": "11e10021a0361fceec66d9190139ef828ccd242a84733cd00175d0e4c41f04af"
+      },
+      {
+        "path": "docs/two-wave-integration/20261127/native-union-16b4af44.json",
+        "git": "e51005071347c574ecf487d91fac6a479a9eb02e",
+        "bytes": 60562,
+        "sha256": "f6ab65b8a897238f52cecefa2cdfe43f38bf359bbd82bbf0251fc7a7f34d3f5e"
+      },
+      {
+        "path": "Packages/HanlinPlatform/Tests/HanlinScriptStoreTests/HanlinCanonicalEntrypointProjectionTests.swift",
+        "git": "fe26d4a5d8f3ff31adacefbaa564d0d055a3aa51",
+        "bytes": 13538,
+        "sha256": "5babc16bfe0a33eaa723f8915f4b64eb4292fefd075da0a047201fca09722d70"
+      }
+    ],
+    "priorFullClosure": {
+      "git": "1ebacd5296e108160537f9548d731b39e6c5a34f",
+      "bytes": 44110,
+      "sha256": "467d1cda8c870a189d71dfc344da15c73fad10fbe8c22112fc762a0e3139c0e9"
+    },
+    "priorLogicalBytes": 652661,
+    "deltaBytes": 35,
+    "joinStrategy": "Fresh currentPR76 whole834 file, actualScripts/ProductSplit parent rows bind c146/2d88/local helpers. ActualPR76 root AI_HLYTests/HanlinMiniAppsTests/Packages trees equal the previously fully read04b8 subtrees; the Tests subtree also equals the full original observer-input parent. The original inventory was freshly full-fetched at exactPR76 and remains exact.",
+    "unchangedBoundaryJoins": [
+      {
+        "path": "AI_HLYTests",
+        "before": {
+          "path": "AI_HLYTests",
+          "mode": "040000",
+          "type": "tree",
+          "sha": "27027d0b01258a45cf60c7c58fb5960909919e11"
+        },
+        "after": {
+          "path": "AI_HLYTests",
+          "mode": "040000",
+          "type": "tree",
+          "sha": "27027d0b01258a45cf60c7c58fb5960909919e11"
+        },
+        "wholeSubtreeIdentityExact": true
+      },
+      {
+        "path": "HanlinMiniAppsTests",
+        "before": {
+          "path": "HanlinMiniAppsTests",
+          "mode": "040000",
+          "type": "tree",
+          "sha": "4beeb4757c9a2f2f7316ce56ed9f953b9062e36d"
+        },
+        "after": {
+          "path": "HanlinMiniAppsTests",
+          "mode": "040000",
+          "type": "tree",
+          "sha": "4beeb4757c9a2f2f7316ce56ed9f953b9062e36d"
+        },
+        "wholeSubtreeIdentityExact": true
+      },
+      {
+        "path": "Packages",
+        "before": {
+          "path": "Packages",
+          "mode": "040000",
+          "type": "tree",
+          "sha": "873fe2edfa2eeba2f1cb6377ce1c5e81f54165a5"
+        },
+        "after": {
+          "path": "Packages",
+          "mode": "040000",
+          "type": "tree",
+          "sha": "873fe2edfa2eeba2f1cb6377ce1c5e81f54165a5"
+        },
+        "wholeSubtreeIdentityExact": true
+      },
+      {
+        "path": "Scripts/ProductSplit/simulator_entitlements.py",
+        "before": {
+          "path": "simulator_entitlements.py",
+          "mode": "100644",
+          "type": "blob",
+          "sha": "252ad38403dbd7fe5bcf9c3d30c5e8ab63a3b9d0",
+          "size": 3658
+        },
+        "after": {
+          "path": "simulator_entitlements.py",
+          "mode": "100644",
+          "type": "blob",
+          "sha": "252ad38403dbd7fe5bcf9c3d30c5e8ab63a3b9d0",
+          "size": 3658
+        },
+        "wholeSubtreeOrLeafIdentityExact": true
+      },
+      {
+        "path": "Scripts/ProductSplit/capture_swift_module_provenance.py",
+        "before": {
+          "path": "capture_swift_module_provenance.py",
+          "mode": "100644",
+          "type": "blob",
+          "sha": "3cead9e6c65edb44ceeb3a574f6fb029aaa85e08",
+          "size": 14031
+        },
+        "after": {
+          "path": "capture_swift_module_provenance.py",
+          "mode": "100644",
+          "type": "blob",
+          "sha": "3cead9e6c65edb44ceeb3a574f6fb029aaa85e08",
+          "size": 14031
+        },
+        "wholeSubtreeOrLeafIdentityExact": true
+      },
+      {
+        "path": "Scripts/ProductSplit/Tests",
+        "before": {
+          "path": "Tests",
+          "mode": "040000",
+          "type": "tree",
+          "sha": "67dfb39f04a9c39565a5cc9649af49f36e75fe91"
+        },
+        "after": {
+          "path": "Tests",
+          "mode": "040000",
+          "type": "tree",
+          "sha": "67dfb39f04a9c39565a5cc9649af49f36e75fe91"
+        },
+        "wholeSubtreeOrLeafIdentityExact": true
+      }
+    ],
+    "freshInventory": {
+      "git": "e51005071347c574ecf487d91fac6a479a9eb02e",
+      "bytes": 60562,
+      "sha256": "f6ab65b8a897238f52cecefa2cdfe43f38bf359bbd82bbf0251fc7a7f34d3f5e"
+    },
+    "allElevenOtherInputBodiesUnchanged": true,
+    "externalTextStudioAndM8Disjoint": "Their production files are not among these12 portable inputs; no native/Main evidence is inherited."
+  },
+  "originalCommands": [
+    {
+      "argv": [
+        "<QUALIFIED_PYTHON>",
+        "-B",
+        "Scripts/ProductSplit/test_run_paired_acceptance.py",
+        "-v"
+      ],
+      "count": 10
+    },
+    {
+      "argv": [
+        "<QUALIFIED_PYTHON>",
+        "-B",
+        "Scripts/ProductSplit/Tests/test_shortcut_surface_observer.py",
+        "-v"
+      ],
+      "count": 22
+    }
+  ],
+  "executionBoundary": {
+    "status": "NOT_RUN",
+    "noAutomaticBaselineReplay": true,
+    "RootOwnsAdmissionAndExecution": true,
+    "existingReadinessReused": "Retain the original1eb twelve-file closure/process/filesystem/mocking/return qualifications, substituting only this test blob and +35 logical bytes. No new controller/harness.",
+    "forecastOnly": {
+      "combinedRAMBytes": 268435456,
+      "ownedNewBytes": 16777216
+    },
+    "originalTimeoutsUnchanged": true,
+    "originalExternalTerminationOrphanRisk": "Root's accepted own-family/subreaper/known PID-birth return remains required. A test process exit alone does not prove child return.",
+    "sourcePreservation": "All twelve input source bytes/physical tuples should remain unchanged during future ordinary original tests. Own temp fixtures/logs remain outside source.",
+    "passOracle": "Full exact10+22 original names and actual outcomes, no missing/skipped/extra/failure masking. No count-only inference or native/UI/capture acceptance.",
+    "futureNativeScope": "These portable methods do not execute the new saved-Snippet confirmation flow, TextStudio UI or its attachment gate."
+  },
+  "independentPeer": "Pending Source's sole source/membership review. Creation-time pending status will remain factual; later peer is additive.",
+  "operations": {
+    "sourcePostimageAuthored": 1,
+    "sourcePathProposal": 1,
+    "immutableProofBlobs": 2,
+    "newTests": 0,
+    "runnerChanges": 0,
+    "sourceImport": 0,
+    "syntaxCalls": 0,
+    "host": 0,
+    "subprocess": 0,
+    "testExecutions": 0,
+    "native": 0,
+    "treeCommitRefMutation": 0
+  }
+}

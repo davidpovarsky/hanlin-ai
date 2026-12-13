@@ -1,0 +1,375 @@
+{
+  "schema": "ROOT_PORTABLE_RUNTIME_MOCK_ONE_LITERAL_PR78_INTEGRATION_V1",
+  "repository": "davidpovarsky/hanlin-ai",
+  "receiver": "abaee87b932d93a1c6c248b358956096f88291c0",
+  "receiverTree": "96103f06570a0560cfcf60950295fc03c337d379",
+  "source": "181d02dad1b2b5171816ddae7209b4e330a7ab99",
+  "author": "5844499734797d789a5ace70c51aab4f3cebd0d4",
+  "independentPeer": "65781a3e18b4078b519ae1491cd6e98110e4126d",
+  "sourcePath": "Scripts/ProductSplit/test_run_paired_acceptance.py",
+  "before": {
+    "git": "834ef26a45f9de18c9a275c6114f9769937b0bae",
+    "bytes": 21142,
+    "sha256": "48ae766a40eff2e58987c12e9d3372c020e2bb15f7dd5c7110e4d7b5bf529d72"
+  },
+  "after": {
+    "git": "be3115876ab2278d7cbeba60b50c4e1a6ae59b12",
+    "bytes": 21177,
+    "sha256": "2877ef94f31f987d2d9ec4e867bf24571f61fa24e6a07ab3155a4557f6dc3f3f"
+  },
+  "mechanics": {
+    "allOriginalBytesRetained": 21142,
+    "insertedBytes": 35,
+    "offset": 2420,
+    "strict": {
+      "wholeForward": true,
+      "wholeReverse": true,
+      "hunks": 1,
+      "adds": 1,
+      "dels": 1,
+      "byteDelta": 35
+    },
+    "methods": [
+      "test_failed_minibuild_records_execution_without_starting_ai_or_ui",
+      "test_success_keeps_streamed_output_environment_and_completed_contract",
+      "test_build_phase_aggregation_requires_both_builds_and_ignores_cleanup",
+      "test_launch_failure_is_not_reported_as_an_executed_build",
+      "test_nonzero_and_signal_exit_keep_failure_policy_without_inventing_timeout",
+      "test_timeout_retains_partial_output_kills_child_and_preserves_minus_one",
+      "test_keyboard_interrupt_keeps_child_cleanup_and_unfinished_receipt",
+      "test_external_termination_preserves_precompletion_checkpoint_and_partial_output_through_cleanup",
+      "test_method_filters_match_the_original_swift_testing_signatures",
+      "test_current_runtime_selection_preserves_order_and_frozen_extra26"
+    ],
+    "wholeOriginalAssertionLinesExact": true,
+    "assertionCallSites": 103
+  },
+  "sourceTreeJoins": {
+    "currentScripts": "4e16cabb9f1e670f334ab67ee35795c5cd127fbe",
+    "afterScripts": "7a2c3abaf1d5c0f818d230823504ee465c29827b",
+    "currentProductSplit": "15c061ac40059e5b6679819058e29c1b430d001e",
+    "afterProductSplit": "2310810c66b57642600b1f14e78f40e8243fe5e3",
+    "productOnlyRoot": "b47807b1bc9e517852f114cdaa9b60022b9a46e4"
+  },
+  "scope": "Correct only the existing mock to the unchanged real runtime selector's complete CoreSimulator identifier. No assertion, method, timeout, real runner, simulator or runtime selection gate changes.",
+  "acceptance": {
+    "portable32": "NOT_RUN",
+    "native": "NOT_RUN",
+    "plan": "Original two portable commands require the existing bounded subreaper/custody mechanism because the original fixture intentionally creates an orphan. No duplicate test harness is introduced."
+  },
+  "preservedCurrentRootRows": [
+    {
+      "path": ".agents",
+      "mode": "040000",
+      "type": "tree",
+      "sha": "c6f38c80b3ce339aa8604ac7d35432b718514d37"
+    },
+    {
+      "path": ".codex",
+      "mode": "040000",
+      "type": "tree",
+      "sha": "656c1b2bf45bc4740f0b19ccdace63dc5f6a7ae4"
+    },
+    {
+      "path": ".gitattributes",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "e9bba26d0d1ac7513117d4ec7abb09372eb13c4c"
+    },
+    {
+      "path": ".github",
+      "mode": "040000",
+      "type": "tree",
+      "sha": "71d22d16d4e80e50236ab918f85edd6fbecc53da"
+    },
+    {
+      "path": ".gitignore",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "f576931a47e61c30c22a7b9bb9cf11add87b7028"
+    },
+    {
+      "path": ".renovaterc.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "1497486fa45e2684ad3287d94be17fffcd1ca76d"
+    },
+    {
+      "path": "AGENTS.md",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "9b44996af167f35c6e660695f651e4cfb20bd82b"
+    },
+    {
+      "path": "AI-HLY-Info.plist",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "7a9465099427f52fd1bffc98aa734f852ccef07f"
+    },
+    {
+      "path": "AI_HLY.xcodeproj",
+      "mode": "040000",
+      "type": "tree",
+      "sha": "2051e15063e899d4a55e0ebbd6e61d3982d7a1e5"
+    },
+    {
+      "path": "AI_HLY",
+      "mode": "040000",
+      "type": "tree",
+      "sha": "5695376af6eb7714e6fcfe64af7e32a51ed97b90"
+    },
+    {
+      "path": "AI_HLYTests",
+      "mode": "040000",
+      "type": "tree",
+      "sha": "27027d0b01258a45cf60c7c58fb5960909919e11"
+    },
+    {
+      "path": "AI_HLYUITests",
+      "mode": "040000",
+      "type": "tree",
+      "sha": "e476ea02c8939092fba92f02df9bbced4e2511bb"
+    },
+    {
+      "path": "CLAUDE (2).md",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "2c941b51825e2a0a8f894cd01fc6d0102ad90360"
+    },
+    {
+      "path": "CLAUDE.md",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "437a4bd7d2d3f355e6870df3846e94b6e62050ba"
+    },
+    {
+      "path": "ChavrusaChatNotificationService",
+      "mode": "040000",
+      "type": "tree",
+      "sha": "78e17ad05e75e2f4c035fa685be8bfa50f9b9e7a"
+    },
+    {
+      "path": "ChavrusaChatShare",
+      "mode": "040000",
+      "type": "tree",
+      "sha": "faa84354b6b56c36c324e67369e8b1067a2244f3"
+    },
+    {
+      "path": "ChavrusaChatTranslationProvider",
+      "mode": "040000",
+      "type": "tree",
+      "sha": "d1754c172a5ffe2d986cdbb4d4855103a8d7e4ec"
+    },
+    {
+      "path": "Config.xcconfig.template",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "c89a3f1be72f9bdab882ff671039b4c77d418d44"
+    },
+    {
+      "path": "DemoMiniApps",
+      "mode": "040000",
+      "type": "tree",
+      "sha": "7ee19c2560398e525b680e9b77431ffad3107f4d"
+    },
+    {
+      "path": "Evidence",
+      "mode": "040000",
+      "type": "tree",
+      "sha": "605e995e3cf9b8c315fd1c7ad02b4c78959f595a"
+    },
+    {
+      "path": "Examples",
+      "mode": "040000",
+      "type": "tree",
+      "sha": "f0cfd1c9c00a46659a8be3afd81bc16b700c2f7a"
+    },
+    {
+      "path": "Fixtures",
+      "mode": "040000",
+      "type": "tree",
+      "sha": "04cc6e01bfbeeefb4b72e37ea5e28de2bd505061"
+    },
+    {
+      "path": "GEMINI.md",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "0361798d1e0bff6cb853202b38b9339e3268b9db"
+    },
+    {
+      "path": "Generated",
+      "mode": "040000",
+      "type": "tree",
+      "sha": "de7fb8a6ecc6fa6a225fe3b21802fa4fb893eb45"
+    },
+    {
+      "path": "HanlinMiniAppsApp",
+      "mode": "040000",
+      "type": "tree",
+      "sha": "90b265301e86e43060dd15ae35d8d5df16e46859"
+    },
+    {
+      "path": "HanlinMiniAppsExtensions",
+      "mode": "040000",
+      "type": "tree",
+      "sha": "e6b4d2c39ca8196db30e78d311a53ea69c2d1691"
+    },
+    {
+      "path": "HanlinMiniAppsTests",
+      "mode": "040000",
+      "type": "tree",
+      "sha": "4beeb4757c9a2f2f7316ce56ed9f953b9062e36d"
+    },
+    {
+      "path": "HanlinMiniAppsUITests",
+      "mode": "040000",
+      "type": "tree",
+      "sha": "1422c98263c3d128a3509af11b8b6d5facebe6c9"
+    },
+    {
+      "path": "HanlinScriptingWidgets",
+      "mode": "040000",
+      "type": "tree",
+      "sha": "731bf710a66b1c80a519ba89c7d20d03566581fb"
+    },
+    {
+      "path": "LICENSE",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "086a5d9b1c58dff46fd273bf5c8248dc3da07a69"
+    },
+    {
+      "path": "PROJECT_AGENT_GUIDANCE.md",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "5e8d8b3c195ddb5167dc68afac8c4590d0db76b4"
+    },
+    {
+      "path": "PROJECT_BOARD.md",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "5cc830fddee2ca2e001e8ee29084a45e93922492"
+    },
+    {
+      "path": "Package.swift",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "6db48c23d6799f833f97e76697d43a293d283052"
+    },
+    {
+      "path": "Packages",
+      "mode": "040000",
+      "type": "tree",
+      "sha": "5e5e8574133846b9d56a2f47991dd46d9cec37cf"
+    },
+    {
+      "path": "README.md",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "047ec1020f3b476a7b5ee18e01dc0b3fbe5bc716"
+    },
+    {
+      "path": "README_CN.md",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "8d8367a8aba2b101d1065781458cc9d11f1d9cd3"
+    },
+    {
+      "path": "Reference",
+      "mode": "040000",
+      "type": "tree",
+      "sha": "8563d9faef00691a3248f7029cbab69e3c46fed6"
+    },
+    {
+      "path": "RuntimeDependencies.lock.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "088982b2f1566d4825b2dffedd4cd141d25b8eea"
+    },
+    {
+      "path": "Services",
+      "mode": "040000",
+      "type": "tree",
+      "sha": "159952af71a66f004af4c425bd28bfa8a1b88d82"
+    },
+    {
+      "path": "Skills",
+      "mode": "040000",
+      "type": "tree",
+      "sha": "d916567dbee703f455e4f3718637a1817dc0b4e7"
+    },
+    {
+      "path": "Tests",
+      "mode": "040000",
+      "type": "tree",
+      "sha": "2fb945c88706c1ebd1eb2bfb6a359b447f433894"
+    },
+    {
+      "path": "Tools",
+      "mode": "040000",
+      "type": "tree",
+      "sha": "65a99baa78f5a793e655a59c006890433f58404f"
+    },
+    {
+      "path": "Vendor",
+      "mode": "040000",
+      "type": "tree",
+      "sha": "49cdee4fd929bcd7306bb8a99a83bc9c75fd3248"
+    },
+    {
+      "path": "capability-invariants.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "d985ba0fe1d0c8e9b230d2b813fc0fd04cdb5a83"
+    },
+    {
+      "path": "capability-invariants.md",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "44dc76ce3c1c2ee187e1e3dd05433c83c7ef9dac"
+    },
+    {
+      "path": "cherry_icon.png",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "f0c37c6053ca14b4c79caf0f0b45d73100b9de05"
+    },
+    {
+      "path": "docs",
+      "mode": "040000",
+      "type": "tree",
+      "sha": "89fbdc4ebd77418c923a0b2a6beba8c5bbc00369"
+    },
+    {
+      "path": "logo_3_0.png",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "25c87a2cf6d4e5b806cdf1ebeba4710a1927ba64"
+    },
+    {
+      "path": "package-lock.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "1dd6769a862e7d436df76cbbe00e261df8a2c6c5"
+    },
+    {
+      "path": "provider-conformance-summary.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "860cea85b1c2646f889ac1e6bb7c51b872bb2c44"
+    },
+    {
+      "path": "recovery-state-before.txt",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "dd3bb7c7416fca9c6911a41387278a2e6be97f2d"
+    },
+    {
+      "path": "test-results.jsonl",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "ee9794fa4d2155386ff520e74633f587f06c263b"
+    }
+  ],
+  "ownership": "Mainall4NO_OVERLAPmsg89b181 for onlythisliteral; noMainadoption/nativegrant."
+}

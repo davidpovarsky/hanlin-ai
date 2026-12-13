@@ -1,0 +1,53 @@
+{
+  "schema": 1,
+  "kind": "COMPLETE_ONE_LITERAL_INSERTION_AND_WHOLE_SOURCE_INVERSE",
+  "repository": "davidpovarsky/hanlin-ai",
+  "path": "Scripts/ProductSplit/test_run_paired_acceptance.py",
+  "mode": "100644",
+  "basis": "632e3d079014489c51518fee56d28adb51ced342",
+  "before": {
+    "git": "834ef26a45f9de18c9a275c6114f9769937b0bae",
+    "bytes": 21142,
+    "sha256": "48ae766a40eff2e58987c12e9d3372c020e2bb15f7dd5c7110e4d7b5bf529d72"
+  },
+  "after": {
+    "git": "be3115876ab2278d7cbeba60b50c4e1a6ae59b12",
+    "bytes": 21177,
+    "sha256": "2877ef94f31f987d2d9ec4e867bf24571f61fa24e6a07ab3155a4557f6dc3f3f"
+  },
+  "operation": {
+    "kind": "INSERT_UTF8",
+    "offset": 2420,
+    "utf16Offset": 2420,
+    "inserted": "com.apple.CoreSimulator.SimRuntime.",
+    "insertedBytes": 35,
+    "beforeFragment": "\"iOS-27-2\"",
+    "afterFragment": "\"com.apple.CoreSimulator.SimRuntime.iOS-27-2\"",
+    "physicalLine": 60,
+    "coordinatedRuntimesEntryLine": 59
+  },
+  "allOriginalBytesRetained": 21142,
+  "protectedPrefix": {
+    "git": "e107667496ae6a0a925f507ea5805c72ab41991f",
+    "bytes": 2420,
+    "sha256": "e71d391526c5db91035d2d33609753f974263fe838afb5f35f4333d7713c9a4c"
+  },
+  "protectedSuffix": {
+    "git": "c0e169a4fbeedbead15f25e29823479e766a9eda",
+    "bytes": 18722,
+    "sha256": "feb19419e5a18a2edc9064c4c9534e40b651a982b05bdffc59fd967ffb8f2166"
+  },
+  "wholeForward": true,
+  "wholeReverse": true,
+  "strictHunks": 1,
+  "strictAddedLines": 1,
+  "strictDeletedLines": 1,
+  "strictForward": true,
+  "strictReverse": true,
+  "completeForwardPatch": "diff --git a/Scripts/ProductSplit/test_run_paired_acceptance.py b/Scripts/ProductSplit/test_run_paired_acceptance.py\nindex 834ef26a45f9de18c9a275c6114f9769937b0bae..be3115876ab2278d7cbeba60b50c4e1a6ae59b12\n--- a/Scripts/ProductSplit/test_run_paired_acceptance.py\n+++ b/Scripts/ProductSplit/test_run_paired_acceptance.py\n@@ -57,7 +57,7 @@\n             \"source-sha.txt\": \"portable-reporting-harness\\n\",\n             \"sdk.txt\": \"27.2\\n\",\n             \"runtimes.json\": json.dumps({\"runtimes\": [{\"isAvailable\": True,\n-                \"identifier\": \"iOS-27-2\", \"supportedDeviceTypes\": [{\"identifier\": \"test-iPad\"}]}]}),\n+                \"identifier\": \"com.apple.CoreSimulator.SimRuntime.iOS-27-2\", \"supportedDeviceTypes\": [{\"identifier\": \"test-iPad\"}]}]}),\n             \"device-types.json\": json.dumps({\"devicetypes\": [{\"productFamily\": \"iPad\",\n                 \"identifier\": \"test-iPad\", \"name\": \"Portable receipt harness\"}]}),\n             \"created-simulator.txt\": \"portable-receipt-harness\\n\",\n",
+  "completeReversePatch": "diff --git a/Scripts/ProductSplit/test_run_paired_acceptance.py b/Scripts/ProductSplit/test_run_paired_acceptance.py\nindex be3115876ab2278d7cbeba60b50c4e1a6ae59b12..834ef26a45f9de18c9a275c6114f9769937b0bae\n--- a/Scripts/ProductSplit/test_run_paired_acceptance.py\n+++ b/Scripts/ProductSplit/test_run_paired_acceptance.py\n@@ -57,7 +57,7 @@\n             \"source-sha.txt\": \"portable-reporting-harness\\n\",\n             \"sdk.txt\": \"27.2\\n\",\n             \"runtimes.json\": json.dumps({\"runtimes\": [{\"isAvailable\": True,\n+                \"identifier\": \"iOS-27-2\", \"supportedDeviceTypes\": [{\"identifier\": \"test-iPad\"}]}]}),\n-                \"identifier\": \"com.apple.CoreSimulator.SimRuntime.iOS-27-2\", \"supportedDeviceTypes\": [{\"identifier\": \"test-iPad\"}]}]}),\n             \"device-types.json\": json.dumps({\"devicetypes\": [{\"productFamily\": \"iPad\",\n                 \"identifier\": \"test-iPad\", \"name\": \"Portable receipt harness\"}]}),\n             \"created-simulator.txt\": \"portable-receipt-harness\\n\",\n",
+  "scope": "Only the original mock identifier. No test method, assertion, runner, real runtime gate, case selector or timeout change.",
+  "tests": "NOT_RUN",
+  "syntax": "NOT_RUN",
+  "host": 0
+}
