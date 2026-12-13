@@ -1,0 +1,27 @@
+{
+  "inventoryCheck": {
+    "duration": 0.77,
+    "ok": true,
+    "output": "PASS: SDK source inventory matches 105 sources and 223 local public exports.",
+    "returncode": 0
+  },
+  "inventoryWrite": {
+    "duration": 0.83,
+    "ok": true,
+    "output": "Wrote source inventory: 105 sources, 223 local public exports; E2E not inferred.",
+    "returncode": 0
+  },
+  "reachabilityCheck": {
+    "duration": 32.49,
+    "ok": true,
+    "output": "PASS: 100 unique source-backed reachability cells; no E2E pass inferred.",
+    "returncode": 0
+  },
+  "reachabilityGenerate": {
+    "_notice": "You have 9 unread SentinelX notification(s) (job results and/or announcements). Call notifications_check to read them.",
+    "duration": 11.56,
+    "ok": true,
+    "output": "Wrote 100 canonical Host-runtime reachability cells plus separate original-library and local-presentation records; no physical/E2E pass inferred.",
+    "returncode": 0
+  }
+}

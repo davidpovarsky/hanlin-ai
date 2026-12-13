@@ -1,0 +1,12 @@
+{
+  "all105InputsUnchanged": true,
+  "bothOutputsUnchanged": true,
+  "indexUnchanged": true,
+  "provider": {
+    "duration": 1.26,
+    "ok": true,
+    "output": "fatal: transport 'https' not allowed\nfatal: could not fetch f576931a47e61c30c22a7b9bb9cf11add87b7028 from promisor remote\nnode:internal/errors:986\n  const err = new Error(message);\n              ^\n\nError: Command failed: git status --porcelain --untracked-files=all\nfatal: transport 'https' not allowed\nfatal: could not fetch f576931a47e61c30c22a7b9bb9cf11add87b7028 from promisor remote\n\n    at genericNodeError (node:internal/errors:986:15)\n    at wrappedFn (node:internal/errors:540:14)\n    at checkExecSyncError (node:child_process:943:11)\n    at execFileSync (node:child_process:979:15)\n    at file:///mnt/development/projects/worktrees/hanlin-share-reachability-pr68-uid999-3be487f3-01/source/Scripts/Audit/audit-miniapp-sdk.mjs:249:19 {\n  status: 128,\n  signal: null,\n  output: [\n    null,\n    '',\n    \"fatal: transport 'https' not allowed\\n\" +\n      'fatal: could not fetch f576931a47e61c30c22a7b9bb9cf11add87b7028 from promisor remote\\n'\n  ],\n  pid: 476088,\n  stdout: '',\n  stderr: \"fatal: transport 'https' not allowed\\n\" +\n    'fatal: could not fetch f576931a47e61c30c22a7b9bb9cf11add87b7028 from promisor remote\\n'\n}\n\nNode.js v24.22.0",
+    "returncode": 1
+  },
+  "stage": "git status before either output write"
+}
