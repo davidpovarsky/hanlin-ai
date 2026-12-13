@@ -555,6 +555,18 @@ struct OpenUILocalPreviewTests {
         try await eventually { host.presentedViewController == nil }
     }
 
+    private func accessibilityIdentifier(of object: NSObject) -> String? {
+        if let identifier = (object as? any UIAccessibilityIdentification)?.accessibilityIdentifier {
+            return identifier
+        }
+        let getter = #selector(getter: UIAccessibilityIdentification.accessibilityIdentifier)
+        if object.responds(to: getter),
+           let identifier = object.perform(getter)?.takeUnretainedValue() as? String {
+            return identifier
+        }
+        return object.accessibilityIdentifierBlock?()
+    }
+
     /// Original App native-fixture public AX traversal, with cycle protection.
     /// This activates the shipping SwiftUI control rather than a test callback.
     private func findGalleryElement(identifier: String? = nil, label: String? = nil,
@@ -563,13 +575,17 @@ struct OpenUILocalPreviewTests {
         func find(_ object: NSObject) -> NSObject? {
             guard visited.insert(ObjectIdentifier(object)).inserted else { return nil }
             let matchesID = identifier != nil &&
-                (object as? any UIAccessibilityIdentification)?.accessibilityIdentifier == identifier
+                accessibilityIdentifier(of: object) == identifier
             let matchesLabel = label != nil && object.accessibilityLabel == label
             if (matchesID || matchesLabel), !button || object.accessibilityTraits.contains(.button) { return object }
             if let view = object as? UIView {
                 for child in view.subviews { if let found = find(child) { return found } }
             }
-            for child in (object.accessibilityElements ?? []) + (object.automationElements ?? []) {
+            let accessibilityChildren = object.accessibilityElements
+                ?? object.accessibilityElementsBlock?() ?? []
+            let automationChildren = object.automationElements
+                ?? object.automationElementsBlock?() ?? []
+            for child in accessibilityChildren + automationChildren {
                 if let child = child as? NSObject, let found = find(child) { return found }
             }
             let count = object.accessibilityElementCount()
@@ -1261,9 +1277,13 @@ struct OpenUILocalPreviewTests {
                 "accessibilityFrame": NSCoder.string(for: object.accessibilityFrame),
                 "label": String((object.accessibilityLabel ?? "").prefix(1024))
             ]
-            if let identified = object as? any UIAccessibilityIdentification {
-                node["identifier"] = identified.accessibilityIdentifier ?? ""
-            }
+            let identifierGetter = #selector(getter: UIAccessibilityIdentification.accessibilityIdentifier)
+            node["identifier"] = accessibilityIdentifier(of: object) ?? ""
+            node["identifierProtocolConformance"] = object is any UIAccessibilityIdentification
+            node["identifierGetterAvailable"] = object.responds(to: identifierGetter)
+            node["identifierBlockAvailable"] = object.accessibilityIdentifierBlock != nil
+            node["accessibilityElementsBlockAvailable"] = object.accessibilityElementsBlock != nil
+            node["automationElementsBlockAvailable"] = object.automationElementsBlock != nil
             if let view = object as? UIView {
                 node["frame"] = NSCoder.string(for: view.frame)
                 node["bounds"] = NSCoder.string(for: view.bounds)
@@ -1276,6 +1296,7 @@ struct OpenUILocalPreviewTests {
                 node["webIsLoading"] = web.isLoading
                 node["webEstimatedProgress"] = web.estimatedProgress
             }
+            let nodeIndex = nodes.count
             nodes.append(node)
             if let view = object as? UIView {
                 let children = view.subviews
@@ -1284,8 +1305,17 @@ struct OpenUILocalPreviewTests {
                     visit(child, depth: depth + 1, relation: "subview")
                 }
             }
-            let accessibilityChildren = (object.accessibilityElements ?? []) +
-                                        (object.automationElements ?? [])
+            let accessibilityGetterChildren = object.accessibilityElements
+            let automationGetterChildren = object.automationElements
+            let accessibilityElements = accessibilityGetterChildren
+                ?? object.accessibilityElementsBlock?() ?? []
+            let automationElements = automationGetterChildren
+                ?? object.automationElementsBlock?() ?? []
+            nodes[nodeIndex]["publicAccessibilityGetterReturnedNil"] = accessibilityGetterChildren == nil
+            nodes[nodeIndex]["publicAutomationGetterReturnedNil"] = automationGetterChildren == nil
+            nodes[nodeIndex]["publicAccessibilityArrayCount"] = accessibilityElements.count
+            nodes[nodeIndex]["publicAutomationArrayCount"] = automationElements.count
+            let accessibilityChildren = accessibilityElements + automationElements
             if accessibilityChildren.count > 256 { limited = true }
             for child in accessibilityChildren.prefix(256) {
                 if let child = child as? NSObject {
@@ -1293,6 +1323,7 @@ struct OpenUILocalPreviewTests {
                 }
             }
             let count = object.accessibilityElementCount()
+            nodes[nodeIndex]["publicContainerCount"] = count == NSNotFound ? "NSNotFound" : String(count)
             if count != NSNotFound, count > 0 {
                 if count > 256 { limited = true }
                 for index in 0..<min(count, 256) {
