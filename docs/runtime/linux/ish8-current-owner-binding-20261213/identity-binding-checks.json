@@ -1,0 +1,39 @@
+{
+  "schema": 1,
+  "status": "PASS_IDENTITY_BINDING_ONLY",
+  "checkedAtUTC": "2026-12-13T13:33:38.238061+00:00",
+  "originalOuter": {
+    "bytes": 49017,
+    "sha256": "c0d26e021b74c7a7be95c76fe76e78cebd6f41551dde64bc92a149e44e9c2686",
+    "gitBlobSHA1": "f725f0d66eff319110e1f865240dc4f936a5d9c4"
+  },
+  "successorOuter": {
+    "bytes": 49017,
+    "sha256": "1c53f86dcbd7abb656a84b5e5cd35e1aedbdcbd2453c6df03c823ee1185b2e1b",
+    "gitBlobSHA1": "c0ebed3e9c5a97bf3c9176129f2b1e344b92b5ab"
+  },
+  "exactOnePARENTLiteralReplacement": true,
+  "sameByteLength": true,
+  "inverseEqualsOriginalBytes": true,
+  "ASTAfterInverseIdentical": true,
+  "originalSourceCodeImportedOrExecuted": false,
+  "recoveredOriginalDependencyEntries": 28,
+  "payloadFilesUnchanged": 8,
+  "payloadBodyBytesUnchanged": 255749,
+  "payloadCanonicalSHA256Unchanged": "13727308dd910b237dbdda6749f697804a79521188e870268c71756a9c08fb30",
+  "originalNativeRequestUnchanged": {
+    "bytes": 13818,
+    "sha256": "8a6aa7318d163a4e5ebd3a10ef3569211740575002de8b4583a1e75191556f56",
+    "gitBlobSHA1": "327f8ac84a8b1a16edc9510025d1cbdfd50fdb05"
+  },
+  "historicalMarkerMetadataPreserved": true,
+  "historicalPrerequisiteIdentitiesRetained": 17,
+  "currentMacPrerequisitesChecked": false,
+  "allUnknownTemplateFieldsNull": true,
+  "originalCapacityContractValuesRemainNull": true,
+  "historicalPeersUnchanged": true,
+  "successorOuterPeerNull": true,
+  "nativeWindowRequested": false,
+  "existingControlsOrSuitesRepeated": false,
+  "newIndependentPeer": false
+}

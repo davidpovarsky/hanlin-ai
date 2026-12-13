@@ -1,0 +1,162 @@
+{
+  "schema": 1,
+  "decision": "REVIEW_PASS",
+  "reviewedAtUTC": "2026-12-13T13:36:46.999110+00:00",
+  "reviewer": {
+    "name": "רון",
+    "agent_id": "agent-2aacc20b30e145d398395e7b34fddb6e",
+    "run_id": "chat-59c25549bb2d4b9e9dbe8e8da8281472",
+    "parent_conversation_id": "conv-8ea7ce8560ae4d4da947192494a98a8a"
+  },
+  "scope": "Distinct narrow review of the iSH8 PARENT literal successor and source/request/template bindings. Future preparation/source publication only; no native window or runtime grant.",
+  "blockingFindings": [],
+  "reviewedCandidateFiles": [
+    {
+      "path": "admission-template-NOT-EXECUTABLE.json",
+      "bytes": 2254,
+      "sha256": "0f7ac32f8d4f1b5213d82fbeffcd7a4927507bdd78af6853be88e52dd91b6347"
+    },
+    {
+      "path": "identity-binding-receipt.json",
+      "bytes": 12308,
+      "sha256": "5c77fede485cf610e52fd4d37b0efbf753de3113503f0cecbb44153d65d0d005"
+    },
+    {
+      "path": "operator-request.NOT_ADMITTED.json",
+      "bytes": 29337,
+      "sha256": "4c4dc3c7364d897245604c98054110efdb0a8a63770dd5ab008fd1cf2e9b3fc8"
+    },
+    {
+      "path": "supervisor.py",
+      "bytes": 49017,
+      "sha256": "1c53f86dcbd7abb656a84b5e5cd35e1aedbdcbd2453c6df03c823ee1185b2e1b"
+    }
+  ],
+  "identityChange": {
+    "assignment": "PARENT",
+    "changedLine": 11,
+    "oldOwner": "agent-3aae29ac29ab446899788596fb4a0629",
+    "currentOwner": "agent-f4bcc40c29a04d2999c95cd08307291b",
+    "oldLiteralOccurrencesBefore": 1,
+    "oldLiteralOccurrencesAfter": 0,
+    "newLiteralOccurrencesBefore": 0,
+    "newLiteralOccurrencesAfter": 1,
+    "exactOneReplacement": true,
+    "inverseRestoresAllOriginalBytes": true,
+    "originalAndNewBytes": 49017,
+    "originalSHA256": "c0d26e021b74c7a7be95c76fe76e78cebd6f41551dde64bc92a149e44e9c2686",
+    "successorSHA256": "1c53f86dcbd7abb656a84b5e5cd35e1aedbdcbd2453c6df03c823ee1185b2e1b",
+    "allOtherCodeControlsPathsBudgetsCasesAndLifecycleUnchanged": true
+  },
+  "bindingClosure": {
+    "fourCandidatePublicationMapIdentitiesMatch": true,
+    "immutableDependencyEntriesVerified": 28,
+    "allDependencyIdentitiesAlsoMatchRecoveredOriginalManifest": true,
+    "originalManifestSHA256": "5332593391f47db7c7ac3de907947b23031a0e776e795d9f74501287ba72df8a",
+    "payloadFiles": 8,
+    "payloadBodyBytes": 255749,
+    "payloadFileSHA256": "2cfc9a91e6cf0c2677556531866ade194b1a8ff197392bcbfc9fb9f5599bad1b",
+    "payloadCanonicalSHA256": "13727308dd910b237dbdda6749f697804a79521188e870268c71756a9c08fb30",
+    "allPayloadBodiesAndProspectivePathsMatchUnchangedOriginalGuardClosure": true,
+    "originalNativeRequestBytes": 13818,
+    "originalNativeRequestSHA256": "8a6aa7318d163a4e5ebd3a10ef3569211740575002de8b4583a1e75191556f56",
+    "innerRequestCopiesByteIdentical": true,
+    "originalResourceRequestAndEightCaseMapUnchanged": true,
+    "historicalPrerequisiteIdentityRows": 17,
+    "identityRowsMatchOriginalSavedObservationAndNativeRequest": true,
+    "historicalObservationUTC": "2026-12-13T04:31:09.989366+00:00",
+    "currentPrerequisitesRevalidated": false,
+    "historicalConversationStatusesMarkerMetadataSourceAndOriginalPeersPreserved": true,
+    "protectedBaselineAndExpectedPatchedHashBindingsUnchanged": true,
+    "freshTemplateCanonicalSHA256": "605e8b06376a4445f1851a26f2591655c2673475090656aa4d006085fab0c22b",
+    "operatorRequestSHA256": "4c4dc3c7364d897245604c98054110efdb0a8a63770dd5ab008fd1cf2e9b3fc8"
+  },
+  "originalRequestedBounds": {
+    "wholeSeconds": 600,
+    "workSeconds": 540,
+    "closureReserveSeconds": 60,
+    "maximumAggregateSampledRSSBytes": 536870912,
+    "maximumAllNewOwnedAllocatedDiskBytes": 1073741824,
+    "accountedRoots": [
+      "controlRoot",
+      "nativeRoot",
+      "exclusiveExternalUploadRoot"
+    ],
+    "capacityFormulaRAM": "max(original minimum_available_ram_bytes, original base_ram_reserve_bytes + 536870912 + all retained positive peer RAM)",
+    "capacityFormulaDisk": "max(original minimum_free_disk_bytes, original base_disk_reserve_bytes + 1073741824 + all retained positive peer NEW)",
+    "originalCapacityContract": {
+      "source_reference": null,
+      "base_ram_reserve_bytes": null,
+      "base_disk_reserve_bytes": null,
+      "minimum_available_ram_bytes": null,
+      "minimum_free_disk_bytes": null
+    },
+    "capacityAuthorityFloorsAndReservesUnknown": true,
+    "DarwinThreeFourGiBReservesIntroduced": false,
+    "newGeneralNumericDiskFloorIntroduced": false
+  },
+  "admissionInterpretation": {
+    "requestStatus": "NOT_ADMITTED_FUTURE_PREPARATION_ONLY",
+    "executable": false,
+    "nativeWindowRequested": false,
+    "nativeGrantIssued": false,
+    "reservationCreated": false,
+    "ownerMatchesCurrentRoot": true,
+    "soleRequestedOperator": "agent-f4bcc40c29a04d2999c95cd08307291b",
+    "requiredHostID": "host_a7a5c99a2800101b",
+    "requiredHostname": "b9c3396a-d75c-4700-870e-9cb7387c97ae",
+    "requestedUser": "m1",
+    "sudoRequested": false,
+    "unknownTemplateFieldsRemainNull": [
+      "interpreter",
+      "external_upload_root",
+      "external_upload_exclusively_owned",
+      "external_upload_ownership_reference",
+      "unaccounted_external_paths",
+      "issued_at",
+      "valid_until",
+      "ownership_no_overlap",
+      "all_positive_peers_joined",
+      "unaccounted_positive_scopes",
+      "current_owner_snapshots",
+      "positive_peers"
+    ],
+    "successorOuterPeerSHA256": null,
+    "originalBinderAndPeerBindingPreserved": true,
+    "knownUnresolvedPeerForecast": {
+      "scope": "Otzaria Run44",
+      "futureRAMBytes": null,
+      "futureNEWBytes": null,
+      "treatedAsZeroOrReturned": false
+    },
+    "templateCannotSatisfyUnchangedGuards": "Null successor outer peer alone fails the exact review guard; missing interpreter/upload/admission/current peers/original capacity contract also prevent entry. Static interpretation only, no execution.",
+    "priorOrDarwinAdmissionReused": false,
+    "actualAdmissionOrCompositionCreated": false,
+    "fourExternalHashBindingsRemainRequired": true,
+    "hostUserInterpreterAPFSRootAbsenceCurrentCapacityAndPeerStateObservedByReviewer": false,
+    "preparationReceiptPeerPendingStatePreserved": "This new review is separate evidence; it does not rewrite the historical preparation receipt or create an admission."
+  },
+  "performed": "Local exact-byte inverse and hash/JSON/path closure inspection; static reading of admission metadata and unchanged guards. Original module code was not imported or executed. Historical prerequisites were compared as metadata only.",
+  "notPerformed": [
+    "Original control or source suite rerun",
+    "Current native prerequisites revalidation",
+    "Mac operation",
+    "Upload",
+    "Source-pack or module import",
+    "Native/build/guest execution",
+    "Network acquisition",
+    "Repository/publication mutation"
+  ],
+  "acceptance": {
+    "SOURCE": "NARROW_IDENTITY_AND_REQUEST_REVIEW_PASS",
+    "runtimeAdmission": false,
+    "BUILD": "NOT_RUN",
+    "NATIVE": "NOT_RUN",
+    "PHYSICAL": "NOT_RUN",
+    "TestFlight": "NOT_RUN",
+    "HanlinIntegration": "NOT_RUN",
+    "newCustodyRows": 0,
+    "G0_G1_G6": "OPEN"
+  },
+  "publicationOwner": "Matan/root; future preparation source only."
+}
