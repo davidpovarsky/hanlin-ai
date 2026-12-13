@@ -1,0 +1,426 @@
+{
+  "schema": "hanlin-hosted-original-audit-workflow-independent-peer.v1",
+  "repository": "davidpovarsky/hanlin-ai",
+  "status": "CLEAR_SOURCE_ONLY_HOSTED_ORIGINAL_AUDIT4_AND_PYTHON5_NOT_RUN",
+  "sourceOnly": true,
+  "reviewer": "/root/miniapps_share",
+  "author": "/root/presentation_sdk",
+  "authorshipBoundary": "The reviewer authored the prior GCP Audit5 controller and output-acceptance helper. This review independently checks the author's new hosted-workflow composition and its venue-specific custody, admission and preservation delta; it does not claim independent authorship of the inherited interface.",
+  "source": {
+    "commit": "9308600a2b55ea5a11a40263f65e6ae44e751155",
+    "tree": "d3afcfebb27a7b8e8e25762f290f9af6c6116c40",
+    "path": ".github/workflows/build-ios26-unsigned-ipa.yml",
+    "mode": "100644",
+    "preimage": {
+      "git": "f5eda56fac4e34508889bb11cf889fffef5d1c65",
+      "bytes": 230967,
+      "sha256": "5d2b7d26c6ba75bc3c126752ed61e1cf43d2a7aa26a4c340f71a7696e05a82c1"
+    },
+    "unexecutedDraft": {
+      "git": "59ac3860f99c43a42b3919665d2bc0844cad004c",
+      "bytes": 282689,
+      "sha256": "958b62aae963551318e6c4b9b73b2c83bbb23d366be51c83cf7e3d02ac178f2b"
+    },
+    "operative": {
+      "git": "d55aa7db392ffeae3a37c39239b34ce33450d7b0",
+      "bytes": 284104,
+      "sha256": "a176221c8792554ce43a906b8634d6bbb01567a7e7933a1ca0bbb0ba558f8881"
+    },
+    "boundaryTrees": {
+      "root": "d3afcfebb27a7b8e8e25762f290f9af6c6116c40",
+      "github": "71d22d16d4e80e50236ab918f85edd6fbecc53da",
+      "workflows": "72673479dcbee0552da4b084db835ade6b4ca395",
+      "fullRetainedVector": "4f140cd19c5db48239074d772beb6236dada9a84"
+    }
+  },
+  "workflowPreservation": {
+    "unchangedTopLevelHeaderIncludingAll25DispatchInputs": true,
+    "existingJobs": [
+      "verify-scaleway-release",
+      "chat-regression-native",
+      "simulator-environment-probe",
+      "chat-motion-product",
+      "a2ui-media-replay-ui",
+      "inspect-existing-native-result",
+      "skill-format-app-resolution",
+      "composer-native-host-diagnostic",
+      "composer-sdk-eligibility-diagnostic",
+      "composer-metadata-only",
+      "scriptwidget-gauge-native",
+      "original-platform-native",
+      "agent-sdk-proof",
+      "presentation-sdk-proof",
+      "agent-sdk-lock-resolution",
+      "simulator-parity-ui",
+      "focused-integration-tests",
+      "focused-composer-tests",
+      "focused-nativescript-metadata-tests",
+      "plan-affected-validation",
+      "validate-hanlin-platform-phase1",
+      "validate-runtime-bundle",
+      "build-ios26-unsigned-ipa",
+      "full-app-simulator-smoke",
+      "verify-provider-conformance",
+      "focused-markdown-renderer-tests",
+      "focused-code-fence-webkit-tests",
+      "focused-diagnostics-capture-tests",
+      "focused-scripting-package-tests",
+      "upload-chavrusachat-to-testflight"
+    ],
+    "existingJobCount": 30,
+    "eachExistingJobBodyExactAfterOnlyApprovedIfWrapper": true,
+    "exactlyTwoExistingConcurrencyLinesChanged": true,
+    "oldNonAuditConcurrencyExpressionRetainedExact": true,
+    "auditPredicate": "github.event_name == 'workflow_dispatch' && inputs.target_validation_group == 'original_miniapp_audit'",
+    "auditConcurrency": "unique workflow/ref/run-ID/run-attempt branch; cancel-in-progress false",
+    "defaultEmptySelectorUnchanged": true,
+    "addedJob": "original-miniapp-audit",
+    "nativeSigningUploadingJobsExcludedForAudit": true,
+    "newJobHasNoNeedsDependencyOnSkippedJobs": true,
+    "addedJobPermissions": {
+      "contents": "read"
+    },
+    "noArbitraryCommandOrRefInput": true,
+    "exactActionVersionTags": [
+      {
+        "repository": "actions/checkout",
+        "ref": "v7.0.1",
+        "git": "5b0524f730db83f9513c18ab31a6c086c7239076",
+        "bytes": 5144,
+        "sha256": "d59219cb79590abdb877deaa14e3b65a00c05318bf5a6f3b989b9162b5d08c35"
+      },
+      {
+        "repository": "actions/setup-node",
+        "ref": "v7.1.0",
+        "git": "31057efa69b67281683c7b601a1d202329eaa3c1",
+        "bytes": 3002,
+        "sha256": "84cd55863dbadfb83ed786c0bb4336553c2f4ceb52e102fccec01848f1977387"
+      },
+      {
+        "repository": "actions/setup-python",
+        "ref": "v7.1.0",
+        "git": "645de4f5108b28bcc7ed043ee171770b0754cc35",
+        "bytes": 3141,
+        "sha256": "0829b3f54d769f8b25cefd4d856c735bc8e097d6597835b838ebb4da497c838d"
+      },
+      {
+        "repository": "actions/upload-artifact",
+        "ref": "v7.0.2",
+        "git": "7cb4d1e81db55320b41217e1a78a1a46e3d2baef",
+        "bytes": 3603,
+        "sha256": "c5979822866a72362e609844b6ebe77d4b7e759af68cc1c2c425dcf51481fab4"
+      }
+    ],
+    "actionTagsAreNotClaimedImmutableCommitPins": true
+  },
+  "hostedSourceCustody": {
+    "fixedCheckoutCommit": "9308600a2b55ea5a11a40263f65e6ae44e751155",
+    "fixedCheckoutTree": "d3afcfebb27a7b8e8e25762f290f9af6c6116c40",
+    "workflowSourceIdentity": "well-formed github.workflow_sha and nonempty github.workflow_ref explicitly carried by fixed env entries and recorded separately; no code claim of SHA inequality",
+    "fullStageZeroIndexEntries": 23342,
+    "fullIndexComparedWithGenuineLsTreeOutput": true,
+    "selectedVector": {
+      "git": "a6f2c6687985c1ce32f96d556b8c1b5c7e212f7a",
+      "bytes": 942938,
+      "sha256": "e7159d900688f32733957fcb8a3c0386c2ffb8980dd039b3e28f97df0d317ac3"
+    },
+    "selectedFiles": 3103,
+    "selectedBytes": 42299849,
+    "trackedSwiftFiles": 2971,
+    "includesTrackedPublisherEvidenceSwift": true,
+    "everySelectedPathModeGitBytesSHAQualifiedBeforeCommands": true,
+    "immutableSelectedFiles": 3099,
+    "onlyMutableProductPaths": [
+      "docs/miniapp-sdk/MANIFEST_REFERENCE.md",
+      "docs/miniapp-sdk/extension-reachability.json",
+      "docs/miniapp-sdk/extension-reachability.md",
+      "docs/miniapp-sdk/source-inventory.json"
+    ],
+    "cleanEntryAndOnlyExpectedDirtyOutputStatus": true,
+    "sourceMembershipAndGitMetadataCheckedAcrossBoundaries": true,
+    "noFakeIndexOrReplacementProducer": true,
+    "physicalIdentities": "fresh hosted observations, never transplanted GCP tuples"
+  },
+  "compiler": {
+    "package": {
+      "git": "f85262330b7e8c428f7699112c9f139f25e8192f",
+      "bytes": 223,
+      "sha256": "019f995fcd40a5204188cded362813fc9219d683272858bd48e27586244bcb0a"
+    },
+    "lock": {
+      "git": "34a47059db79e11d003098d1a06faa7e7c51485f",
+      "bytes": 1387,
+      "sha256": "b91c1e90285f4919fff5e15079f4c191d4a71f11046bcabca79dc50fd55fa737"
+    },
+    "installedContentManifest": {
+      "git": "e131940125fda192906334dc43bf54a060b65e19",
+      "bytes": 43346,
+      "sha256": "dd4865919cd14e3a8eab3486578bdf912a41aebc80383758642fe3b9bfce3757"
+    },
+    "originalPackageFiles": 149,
+    "originalPackageFileBytes": 24357375,
+    "all149ContentRowsIndependentlyJoinedToPriorActual73c": true,
+    "wrapper": {
+      "package": "@typescript/typescript6",
+      "version": "6.0.2"
+    },
+    "originalAlias": {
+      "path": "node_modules/@typescript/old",
+      "package": "typescript",
+      "version": "6.0.3"
+    },
+    "exactInstall": "npm ci in fresh owned toolchain directory, original package/lock bodies; 180-second outer command bound",
+    "freshNodeVersion": "24.22.0",
+    "freshPythonVersion": "3.12.3",
+    "minimumObservedGitVersion": "2.43.0",
+    "exactPackageFilesAndThreeSymlinksPlusFreshNpmHiddenLockRequired": true,
+    "originalPackageAndLockPreserved": true,
+    "packageToolAndSourceCustodyRechecked": true
+  },
+  "commands": [
+    {
+      "name": "inventory-write",
+      "role": "original-producer",
+      "originalArgv": [
+        "/usr/local/bin/node",
+        "/mnt/development/projects/worktrees/hanlin-audit-real-git-uid999-3be487f3-01/source/Scripts/Audit/audit-miniapp-sdk.mjs",
+        "--typescript-module",
+        "/mnt/development/projects/worktrees/hanlin-share-reachability-pr68-uid999-3be487f3-01/toolchain-typescript6-20261213-01/node_modules/typescript/lib/typescript.js",
+        "--write"
+      ],
+      "seconds": 60,
+      "allowedWrites": [
+        "docs/miniapp-sdk/source-inventory.json",
+        "docs/miniapp-sdk/MANIFEST_REFERENCE.md"
+      ]
+    },
+    {
+      "name": "inventory-check",
+      "role": "original-producer",
+      "originalArgv": [
+        "/usr/local/bin/node",
+        "/mnt/development/projects/worktrees/hanlin-audit-real-git-uid999-3be487f3-01/source/Scripts/Audit/audit-miniapp-sdk.mjs",
+        "--typescript-module",
+        "/mnt/development/projects/worktrees/hanlin-share-reachability-pr68-uid999-3be487f3-01/toolchain-typescript6-20261213-01/node_modules/typescript/lib/typescript.js",
+        "--check"
+      ],
+      "seconds": 60,
+      "allowedWrites": []
+    },
+    {
+      "name": "reachability-generate",
+      "role": "original-producer",
+      "originalArgv": [
+        "/usr/bin/python3",
+        "-B",
+        "/mnt/development/projects/worktrees/hanlin-audit-real-git-uid999-3be487f3-01/source/Scripts/Audit/audit_miniapp_reachability.py"
+      ],
+      "seconds": 60,
+      "allowedWrites": [
+        "docs/miniapp-sdk/extension-reachability.json",
+        "docs/miniapp-sdk/extension-reachability.md"
+      ]
+    },
+    {
+      "name": "reachability-check",
+      "role": "original-producer",
+      "originalArgv": [
+        "/usr/bin/python3",
+        "-B",
+        "/mnt/development/projects/worktrees/hanlin-audit-real-git-uid999-3be487f3-01/source/Scripts/Audit/audit_miniapp_reachability.py",
+        "--check"
+      ],
+      "seconds": 60,
+      "allowedWrites": []
+    },
+    {
+      "name": "python-fixtures",
+      "role": "original-fixture",
+      "originalArgv": [
+        "/usr/bin/python3",
+        "-B",
+        "Scripts/Audit/Tests/test_native_presentation_reachability.py",
+        "-v"
+      ],
+      "seconds": 120,
+      "allowedWrites": []
+    }
+  ],
+  "commandAdaptation": "Only the real hosted executable, checkout-root and compiler-entry path substitutions; exact original arguments, flags, order and per-command limits remain.",
+  "acceptance": {
+    "inventory": "exact current105 hashes; sourceCommit930; no uncommitted source paths; original compiler package6.0.2/report6.0.3/entry hash",
+    "reachability": "same sourceCommit and inventory105;100 unique cells; every sourceRef hash joined to actual selected bytes; realSurfaceE2E false and onDeviceProof null",
+    "pythonClass": "NativePresentationReachabilityTests",
+    "pythonMethods": [
+      "test_local_results_do_not_inflate_canonical_runtime_or_os_acceptance",
+      "test_openui_draft_ack_output_and_schema_records_follow_original_source_boundaries",
+      "test_openui_is_a_share_only_variant_of_the_existing_four_routes",
+      "test_removed_native_intent_or_share_adapter_fails_source_admission",
+      "test_result_routes_use_actual_intents_and_one_original_result_conversion"
+    ],
+    "reportedPythonMethods": 5,
+    "sourceAssertSites": 64,
+    "sourceDefinedNegativeSubtests": 13,
+    "negativeSubtestsNotAdditionalReportedMethods": true,
+    "fullUnittestLogExactNamesOkAndRan5OKRequired": true,
+    "newNode17Execution": false,
+    "sourceHygiene67Execution": false,
+    "nativeAcceptance": "NOT_RUN",
+    "retainedNode17": "historical source-equivalence authority only; no new hosted fixture result"
+  },
+  "processAndResources": {
+    "runtimeIdentity": "non-root equal real/effective UID, Linux, github-hosted, GITHUB_ACTIONS true",
+    "originalProcessMechanics": "subreaper verification, PID+startTicks descendants, bounded complete logs, TERM5/KILL5/wait1 cleanup, double family-absence samples, lock release and failure retention",
+    "wholeCheckedSeconds": 600,
+    "workflowJobMinutes": 30,
+    "executionStepMinutes": 11,
+    "originalCommandSeconds": [
+      60,
+      60,
+      60,
+      60,
+      120
+    ],
+    "sampledControllerAndFamilyRSSBoundBytes": 536870912,
+    "executionOwnedGrowthBoundBytes": 134217728,
+    "receiptReserveBytes": 8388608,
+    "managedCheckoutAndSetupExplicitlyOutsideExecutionPhaseBudget": true,
+    "retainedSourceOutputAccounting": "positive allocated growth above the four qualified pre-generation output baselines is added to all owned ROOT allocations at every checkpoint and terminal guard; decreases cannot offset owned ROOT usage",
+    "noGCPOrMacLeaseBorrowed": true,
+    "expectedCountsDoNotProduceSuccess": true,
+    "successRequires": "all five actual commands returned zero, exact Python5 log acceptance, full custody, absent owned descendants, released/closed lock and terminal reserve gate",
+    "completeArtifactUploadAlways": true,
+    "artifactUploadAloneNotAcceptance": true,
+    "independentActualAcceptance": "pending Root's original raw/log/output/job review"
+  },
+  "resolvedFinding": {
+    "predecessor": "59ac3860f99c43a42b3919665d2bc0844cad004c",
+    "finding": "The initial draft's storage guard omitted later generated-output growth because SRC is outside ROOT.",
+    "successor": "d55aa7db392ffeae3a37c39239b34ce33450d7b0",
+    "resolution": "Combined allocation helper and qualified output baselines added; same128MiB/8MiB guard, original commands and oracles unchanged.",
+    "rootNewlineReport": "Retracted by Root after exact raw LF was confirmed; no source correction for it.",
+    "noRemainingOperativeFinding": true
+  },
+  "independentVerification": {
+    "completeOriginalAndOperativeBodiesReadAndHashJoined": true,
+    "prior16HelperBodiesWholeExact": true,
+    "exactHelperBytesExcludingSeparatorLFs": 7419,
+    "runtimeCallsByReviewer": 0,
+    "syntaxOrASTCallsByReviewer": 0,
+    "hostCallsByReviewer": 0,
+    "treeCommitRefWritesByReviewer": 0,
+    "executionOrNativeAcceptanceClaim": false,
+    "finalMechanicalAndMembershipReview": "PASS_ALL_SIX_MEMBERS_AND_COMPLETE_FORWARD_REVERSE_PROOFS",
+    "all30FunctionSpans": {
+      "count": 30,
+      "exactOriginal16": true,
+      "allWholeSpansHashJoined": true
+    },
+    "all30JobMetadataPairsMatch": true,
+    "rootSyntaxAttribution": "Root separately reported inert YAML/Python AST+compile success for d55aa, 30 functions and extracted Python7e1af8. This reviewer did not execute syntax or product code; no separate Root syntax receipt was required for this source verdict."
+  },
+  "packet": {
+    "source": {
+      "git": "bb36715c4389df6af7af56edc76d74cb6310f205",
+      "bytes": 90500,
+      "sha256": "d5fb7a0692c3304c453143c5a21285b8202ea626a0a9d8125449685bbf2b256e"
+    },
+    "author": {
+      "git": "99f8d9193751c622966a9992c409cde26108bcc0",
+      "bytes": 3248,
+      "sha256": "3a79ad285c7ebc8dd2a0496e966587327d77e726e00377b4ffbcc949cae5207b"
+    },
+    "members": [
+      {
+        "role": "workflow",
+        "git": "d55aa7db392ffeae3a37c39239b34ce33450d7b0",
+        "bytes": 284104,
+        "sha256": "a176221c8792554ce43a906b8634d6bbb01567a7e7933a1ca0bbb0ba558f8881"
+      },
+      {
+        "role": "inverse",
+        "git": "f8f5770df69a85947b98f9a5cc6711dcc13779cc",
+        "bytes": 204295,
+        "sha256": "a827f673d8932985e7d34760f317d998c4b46ec490e3deba8b80275faa849d99"
+      },
+      {
+        "role": "patch",
+        "git": "efc4c66a3fc6adc7750fcdcb782d6e5c6db3a66d",
+        "bytes": 96786,
+        "sha256": "8dc5434b0e2a46d206c67b768981a96e916eb394d4ae0760ce02e943915f0be7"
+      },
+      {
+        "role": "README",
+        "git": "227f4e81bc846d1c5639d87a5e04474dc72088b3",
+        "bytes": 6339,
+        "sha256": "d05f502e5500572d518e8b9a68ba2c7e12bd32774d7fc5c25ad85e1395e43312"
+      },
+      {
+        "role": "SOURCE",
+        "git": "bb36715c4389df6af7af56edc76d74cb6310f205",
+        "bytes": 90500,
+        "sha256": "d5fb7a0692c3304c453143c5a21285b8202ea626a0a9d8125449685bbf2b256e"
+      },
+      {
+        "role": "AUTHOR",
+        "git": "99f8d9193751c622966a9992c409cde26108bcc0",
+        "bytes": 3248,
+        "sha256": "3a79ad285c7ebc8dd2a0496e966587327d77e726e00377b4ffbcc949cae5207b"
+      }
+    ],
+    "totalObjects": 6,
+    "totalBytes": 685272,
+    "wholeIndependentReadbackExact": true
+  },
+  "mechanical": {
+    "authorGroups": 33,
+    "lineGroups": 32,
+    "refinementLineGroups": 9,
+    "strictHunks": 28,
+    "allForwardAndReverseWholeBodiesExact": true,
+    "beforeGit": "f5eda56fac4e34508889bb11cf889fffef5d1c65",
+    "afterGit": "d55aa7db392ffeae3a37c39239b34ce33450d7b0",
+    "draftGit": "59ac3860f99c43a42b3919665d2bc0844cad004c"
+  },
+  "rootPublicationAttribution": {
+    "reportedDriverBranch": "proposal/original-miniapp-audit-20261213-3be487f3",
+    "reportedCommit": "5a4a4e786b00136ca74b114cf36302732b067f9c",
+    "reportedTree": "767f47364d70ef49babfd12ea689fe2246fc925b",
+    "scope": "Root message only; not independently refreshed by this source peer and not a workflow run",
+    "fixedProductCheckoutStill930": true
+  },
+  "officialSourceQualification": {
+    "workflowInputLimit": {
+      "url": "https://docs.github.com/en/actions/how-tos/write-workflows/choose-when-workflows-run/trigger-a-workflow",
+      "topLevelInputs": 25
+    },
+    "workflowFileLimit": {
+      "url": "https://docs.github.com/en/actions/reference/limits#workflow-file-size",
+      "documentedLimit": "500 KB",
+      "operativeBytes": 284104
+    },
+    "nodeManifest": {
+      "repository": "actions/node-versions",
+      "refAtRead": "main",
+      "identity": {
+        "git": "3df0f914d3011b240a8d014e70af24da10225169",
+        "bytes": 473435,
+        "sha256": "6f67f013c4182c597bca181758418a6a53d35d16514fa441dc47983c8f984076"
+      },
+      "version": "24.22.0",
+      "linuxX64EntryPresent": true
+    },
+    "pythonManifest": {
+      "repository": "actions/python-versions",
+      "refAtRead": "main",
+      "identity": {
+        "git": "a2d9f3f10a0fbc3b37ff74a9b91f725e2bf5a45e",
+        "bytes": 857910,
+        "sha256": "7a7c5085366bb75f044cce6a490eb11ed56502f3f9e186ada89f3ca830366cc9"
+      },
+      "version": "3.12.3",
+      "ubuntu2404X64EntryPresent": true
+    },
+    "scope": "Source availability only. Future action resolution, download, installation and observed hosted tool identity remain runtime facts."
+  }
+}

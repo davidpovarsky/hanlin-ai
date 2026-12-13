@@ -1,0 +1,1403 @@
+{
+  "schema": "hanlin-original-audit-hosted-workflow-source.v1",
+  "authorLane": "/root/presentation_sdk",
+  "repository": "davidpovarsky/hanlin-ai",
+  "status": "FROZEN_SOURCE_ONLY_PENDING_SOLE_PEER_AND_ROOT_PUBLICATION",
+  "basis": {
+    "commit": "9308600a2b55ea5a11a40263f65e6ae44e751155",
+    "tree": "d3afcfebb27a7b8e8e25762f290f9af6c6116c40",
+    "pathAuthority": {
+      "repository": "davidpovarsky/hanlin-ai",
+      "ref": "9308600a2b55ea5a11a40263f65e6ae44e751155",
+      "path": ".github/workflows/build-ios26-unsigned-ipa.yml",
+      "sha": "f5eda56fac4e34508889bb11cf889fffef5d1c65",
+      "display_url": "https://github.com/davidpovarsky/hanlin-ai/blob/9308600a2b55ea5a11a40263f65e6ae44e751155/.github/workflows/build-ios26-unsigned-ipa.yml",
+      "completeBody": {
+        "path": ".github/workflows/build-ios26-unsigned-ipa.yml",
+        "git": "f5eda56fac4e34508889bb11cf889fffef5d1c65",
+        "bytes": 230967,
+        "sha256": "5d2b7d26c6ba75bc3c126752ed61e1cf43d2a7aa26a4c340f71a7696e05a82c1"
+      }
+    },
+    "mode": "100644",
+    "modeAndBoundaryAuthority": {
+      "kind": "retained-full930-map-and-boundaries-reported-by-sole-peer",
+      "leafVector": "4f140cd19c5db48239074d772beb6236dada9a84",
+      "githubTree": "71d22d16d4e80e50236ab918f85edd6fbecc53da",
+      "workflowsTree": "72673479dcbee0552da4b084db835ade6b4ca395",
+      "rootEntries": 53,
+      "githubEntries": 2,
+      "workflowEntries": 28
+    },
+    "preimage": {
+      "path": ".github/workflows/build-ios26-unsigned-ipa.yml",
+      "git": "f5eda56fac4e34508889bb11cf889fffef5d1c65",
+      "bytes": 230967,
+      "sha256": "5d2b7d26c6ba75bc3c126752ed61e1cf43d2a7aa26a4c340f71a7696e05a82c1"
+    }
+  },
+  "operative": {
+    "role": "operative-workflow",
+    "path": ".github/workflows/build-ios26-unsigned-ipa.yml",
+    "git": "d55aa7db392ffeae3a37c39239b34ce33450d7b0",
+    "bytes": 284104,
+    "sha256": "a176221c8792554ce43a906b8634d6bbb01567a7e7933a1ca0bbb0ba558f8881"
+  },
+  "payloads": [
+    {
+      "role": "operative-workflow",
+      "path": ".github/workflows/build-ios26-unsigned-ipa.yml",
+      "git": "d55aa7db392ffeae3a37c39239b34ce33450d7b0",
+      "bytes": 284104,
+      "sha256": "a176221c8792554ce43a906b8634d6bbb01567a7e7933a1ca0bbb0ba558f8881"
+    },
+    {
+      "role": "complete-inverse",
+      "name": "INVERSE.json",
+      "git": "f8f5770df69a85947b98f9a5cc6711dcc13779cc",
+      "bytes": 204295,
+      "sha256": "a827f673d8932985e7d34760f317d998c4b46ec490e3deba8b80275faa849d99"
+    },
+    {
+      "role": "strict-patch",
+      "name": "workflow.patch",
+      "git": "efc4c66a3fc6adc7750fcdcb782d6e5c6db3a66d",
+      "bytes": 96786,
+      "sha256": "8dc5434b0e2a46d206c67b768981a96e916eb394d4ae0760ce02e943915f0be7"
+    },
+    {
+      "role": "human-readable-boundary",
+      "name": "README.md",
+      "git": "227f4e81bc846d1c5639d87a5e04474dc72088b3",
+      "bytes": 6339,
+      "sha256": "d05f502e5500572d518e8b9a68ba2c7e12bd32774d7fc5c25ad85e1395e43312"
+    }
+  ],
+  "payloadCount": 4,
+  "payloadBytes": 591524,
+  "authorCreatedKinds": [
+    "one workflow source blob",
+    "inverse proof blob",
+    "strict patch blob",
+    "README and source/author receipt blobs"
+  ],
+  "unperformed": [
+    "workflow/tree/commit/ref mutation",
+    "workflow dispatch",
+    "checkout",
+    "host action",
+    "npm install",
+    "original producer/test execution",
+    "native build/UI",
+    "artifact upload by this workflow"
+  ],
+  "mechanical": {
+    "authorSequentialGroups": 33,
+    "cumulativeLineGroups": 32,
+    "refinementLineGroups": 9,
+    "strictHunks": 28,
+    "addedLines": 660,
+    "deletedLines": 32,
+    "wholeCumulativeForward": true,
+    "wholeCumulativeReverse": true,
+    "wholeRefinementForward": true,
+    "wholeRefinementReverse": true,
+    "strictForward": true,
+    "strictReverse": true
+  },
+  "historicalPredecessor": {
+    "git": "59ac3860f99c43a42b3919665d2bc0844cad004c",
+    "bytes": 282689,
+    "sha256": "958b62aae963551318e6c4b9b73b2c83bbb23d366be51c83cf7e3d02ac178f2b",
+    "execution": "NOT_RUN",
+    "rootReportedSyntax": "Root reported inert YAML/Python AST+compile PASS for this predecessor separately; not source/body execution",
+    "newlineReport": "retracted rendered-excerpt issue; actual LF preserved without any source edit"
+  },
+  "refinement": {
+    "allocation": "Count owned ROOT plus sum of nonnegative current allocated-block growth above the four qualified pre-generation source output baselines. Reused 128MiB bound/8MiB reserve at every checkpoint and terminal. Components separately recorded; source decrease never offsets another output increase.",
+    "workflowContext": "Require fixed github.workflow_sha/ref environment fields, validate SHA format and nonempty ref, record separately from product930. No SHA inequality assertion is present."
+  },
+  "preservation": {
+    "header": {
+      "bytes": 5535,
+      "sha256": "c683440ac72fc9f3aeabe6971bb807b1fd1711a6861f7708ca0da3cf3d92c06d",
+      "wholeExact": true,
+      "inputCount": 25
+    },
+    "inputDefinitionCount": 25,
+    "existingJobs": [
+      {
+        "id": "verify-scaleway-release",
+        "preimage": {
+          "git": "f0195f312a82a04758f4b0addd4e54694608b914",
+          "bytes": 3829,
+          "sha256": "dc5aa6605d0454c9c1001a4f79b7f02806a38448cc3da3c8a67772af1909de96"
+        },
+        "postimage": {
+          "git": "f0d1930286773f438febfcf20e0421a5ad46eae4",
+          "bytes": 3940,
+          "sha256": "8aabb14cc6b5d47fba139d24742a1c9ff86d4a58e885c1b040b0dc626eeaa408"
+        },
+        "originalIf": "    if: ${{ github.event_name == 'workflow_dispatch' && inputs.target_validation_group == 'scaleway_release_ingest' && inputs.testflight_upload }}",
+        "newIf": "    if: ${{ !(github.event_name == 'workflow_dispatch' && inputs.target_validation_group == 'original_miniapp_audit') && (github.event_name == 'workflow_dispatch' && inputs.target_validation_group == 'scaleway_release_ingest' && inputs.testflight_upload) }}",
+        "wholeOtherBytesExact": true
+      },
+      {
+        "id": "chat-regression-native",
+        "preimage": {
+          "git": "faab2f211f9f29b28ab3f4ed2bd9cffe8c3c19a0",
+          "bytes": 942,
+          "sha256": "40c4a1bff8bd0e32fa8b28717ca97a42840b8ae7193877168acde12c694f5914"
+        },
+        "postimage": {
+          "git": "fe040813ec699f01d8e26c7e8dfd4a3a59600704",
+          "bytes": 1053,
+          "sha256": "b6a0fba98311035ad8c2f9d47a8b207a735fe0a06a4c4ca8d57d3b6bfb48b931"
+        },
+        "originalIf": "    if: ${{ github.event_name == 'workflow_dispatch' && inputs.target_validation_group == 'chat_regression_native' && !inputs.testflight_upload }}",
+        "newIf": "    if: ${{ !(github.event_name == 'workflow_dispatch' && inputs.target_validation_group == 'original_miniapp_audit') && (github.event_name == 'workflow_dispatch' && inputs.target_validation_group == 'chat_regression_native' && !inputs.testflight_upload) }}",
+        "wholeOtherBytesExact": true
+      },
+      {
+        "id": "simulator-environment-probe",
+        "preimage": {
+          "git": "bc12dae0ee1f211c3bb34fe79a6cc506bc88d004",
+          "bytes": 867,
+          "sha256": "0f631be6ae0ffe2429b5f89472afd470dbd4fea50b94f368ea824bdf02e7e3d1"
+        },
+        "postimage": {
+          "git": "d03ebd2beffe9da977faad3f9b095f8c96ff5d87",
+          "bytes": 978,
+          "sha256": "cc7a94ddf00e43a7e55955f4b3a8bf2b9094fb3bdd909571a5e86c93492dbc64"
+        },
+        "originalIf": "    if: ${{ github.event_name == 'workflow_dispatch' && inputs.target_validation_group == 'simulator_environment_probe' && !inputs.testflight_upload }}",
+        "newIf": "    if: ${{ !(github.event_name == 'workflow_dispatch' && inputs.target_validation_group == 'original_miniapp_audit') && (github.event_name == 'workflow_dispatch' && inputs.target_validation_group == 'simulator_environment_probe' && !inputs.testflight_upload) }}",
+        "wholeOtherBytesExact": true
+      },
+      {
+        "id": "chat-motion-product",
+        "preimage": {
+          "git": "b0d83ba5d900577a42a0030204a19cee09df916a",
+          "bytes": 1766,
+          "sha256": "f22455a8e6fefcae6e5898d49dacae986e1cebb0fb4c33cc03ed1f4dd7012eae"
+        },
+        "postimage": {
+          "git": "5d665ea24805f3efaaef6d7eb0803a580ff5f0de",
+          "bytes": 1877,
+          "sha256": "235949147369c5466fce60ae8adced9cd94fa64bbb825d9faf721c2e92389c57"
+        },
+        "originalIf": "    if: ${{ github.event_name == 'workflow_dispatch' && inputs.target_validation_group == 'chat_motion_product' && !inputs.testflight_upload }}",
+        "newIf": "    if: ${{ !(github.event_name == 'workflow_dispatch' && inputs.target_validation_group == 'original_miniapp_audit') && (github.event_name == 'workflow_dispatch' && inputs.target_validation_group == 'chat_motion_product' && !inputs.testflight_upload) }}",
+        "wholeOtherBytesExact": true
+      },
+      {
+        "id": "a2ui-media-replay-ui",
+        "preimage": {
+          "git": "1a50c77c1ca7b6d9ce2716fbba7e632930ec2d05",
+          "bytes": 786,
+          "sha256": "612390ad09cc3dfa7db145c42afbd9f6fa1fcbf45b39a55caf82f31b4c3af33e"
+        },
+        "postimage": {
+          "git": "74469695768b9921869444e62c6d9164497ae796",
+          "bytes": 897,
+          "sha256": "266ed54dac9d1442949c02af5fcb74645f9764c1e287a931075d21bbc90dc3fc"
+        },
+        "originalIf": "    if: ${{ github.event_name == 'workflow_dispatch' && inputs.target_validation_group == 'a2ui_media_replay_ui' && !inputs.testflight_upload }}",
+        "newIf": "    if: ${{ !(github.event_name == 'workflow_dispatch' && inputs.target_validation_group == 'original_miniapp_audit') && (github.event_name == 'workflow_dispatch' && inputs.target_validation_group == 'a2ui_media_replay_ui' && !inputs.testflight_upload) }}",
+        "wholeOtherBytesExact": true
+      },
+      {
+        "id": "inspect-existing-native-result",
+        "preimage": {
+          "git": "70e57be0b60b77ca026644fddadbb355ca51992b",
+          "bytes": 871,
+          "sha256": "2b9b80c30f70e72fcf92c77570b19bb49d63872c98b90c984121e57c14fda6cf"
+        },
+        "postimage": {
+          "git": "97b38c3b58d71ba2339037728b9a036eb86e0ae2",
+          "bytes": 982,
+          "sha256": "af0585624cf2f466eecd98c98937d796cbf606643e70f89ff5dd39f4fd0b2fae"
+        },
+        "originalIf": "    if: ${{ inputs.target_validation_group == 'native_result_inspection' }}",
+        "newIf": "    if: ${{ !(github.event_name == 'workflow_dispatch' && inputs.target_validation_group == 'original_miniapp_audit') && (inputs.target_validation_group == 'native_result_inspection') }}",
+        "wholeOtherBytesExact": true
+      },
+      {
+        "id": "skill-format-app-resolution",
+        "preimage": {
+          "git": "5546385e90e4a21b53f8524e16ce5cb9cb9fcb71",
+          "bytes": 2722,
+          "sha256": "b73bb38b21df42d1e12b0e99acc815e161152cb85065b8ca507a9a001067c4be"
+        },
+        "postimage": {
+          "git": "163ce81dd203da2949f2f2429b7706554d63038f",
+          "bytes": 2833,
+          "sha256": "a525014a30941988912e6f5216dfe9529de9e894d470a340c4ab11d321bb5ecb"
+        },
+        "originalIf": "    if: ${{ inputs.target_validation_group == 'skill_format_app_resolve' && !inputs.testflight_upload }}",
+        "newIf": "    if: ${{ !(github.event_name == 'workflow_dispatch' && inputs.target_validation_group == 'original_miniapp_audit') && (inputs.target_validation_group == 'skill_format_app_resolve' && !inputs.testflight_upload) }}",
+        "wholeOtherBytesExact": true
+      },
+      {
+        "id": "composer-native-host-diagnostic",
+        "preimage": {
+          "git": "5e5954e6dae306e07f9de71d9d99b126da31c051",
+          "bytes": 1090,
+          "sha256": "68de6b6d7638a67f0f4b1a0c5fa0b1edf30d0491afa6a906afb47d5cb6bf971c"
+        },
+        "postimage": {
+          "git": "2e5d325d10bdbbb9bdf9d6de3c8e77e797741b43",
+          "bytes": 1201,
+          "sha256": "0fa07fe66dc967489c070f89bc2cef339075995e9eaa1e0e439e6d3759e67cfb"
+        },
+        "originalIf": "    if: ${{ inputs.target_validation_group != 'skill_format_app_resolve' && (github.event_name == 'workflow_dispatch' && inputs.target_validation_group == 'composer_native_host_diagnostic' && !inputs.testflight_upload ) }}",
+        "newIf": "    if: ${{ !(github.event_name == 'workflow_dispatch' && inputs.target_validation_group == 'original_miniapp_audit') && (inputs.target_validation_group != 'skill_format_app_resolve' && (github.event_name == 'workflow_dispatch' && inputs.target_validation_group == 'composer_native_host_diagnostic' && !inputs.testflight_upload )) }}",
+        "wholeOtherBytesExact": true
+      },
+      {
+        "id": "composer-sdk-eligibility-diagnostic",
+        "preimage": {
+          "git": "4933e5e6ec78210b0370bc7b495fc259ad8ab330",
+          "bytes": 1067,
+          "sha256": "41f5466ba2d51384e7f9384bdcba7bc2663414dc1d050cb9be4ff417a0bca3a8"
+        },
+        "postimage": {
+          "git": "7734e1f0d877b8752d6512e8bccf0e470d69ca0b",
+          "bytes": 1178,
+          "sha256": "df0d1ddb0465f58ad9a00ae45843ddef043da4f0ac8e9adbc5cc8d5d84bc4ba0"
+        },
+        "originalIf": "    if: ${{ inputs.target_validation_group != 'skill_format_app_resolve' && (inputs.target_validation_group != 'composer_native_host_diagnostic' && (inputs.target_validation_group == 'composer_sdk_eligibility_diagnostic' && !inputs.testflight_upload) ) }}",
+        "newIf": "    if: ${{ !(github.event_name == 'workflow_dispatch' && inputs.target_validation_group == 'original_miniapp_audit') && (inputs.target_validation_group != 'skill_format_app_resolve' && (inputs.target_validation_group != 'composer_native_host_diagnostic' && (inputs.target_validation_group == 'composer_sdk_eligibility_diagnostic' && !inputs.testflight_upload) )) }}",
+        "wholeOtherBytesExact": true
+      },
+      {
+        "id": "composer-metadata-only",
+        "preimage": {
+          "git": "edc1627369b1e41611683ba5e966f6d583550817",
+          "bytes": 1007,
+          "sha256": "5faa51e79894349692567e0f37d95f422014ae8dec40ce2ab6afc16b40e3954e"
+        },
+        "postimage": {
+          "git": "e5ec974dcc623fcd7ef1d4622e8457dcd79fa2c3",
+          "bytes": 1118,
+          "sha256": "f087657fd641b5399ac2d89e585a0feb1999b690afe21dba0650f41915934a2c"
+        },
+        "originalIf": "    if: ${{ inputs.target_validation_group != 'skill_format_app_resolve' && (inputs.target_validation_group != 'composer_native_host_diagnostic' && (inputs.target_validation_group != 'composer_sdk_eligibility_diagnostic' && (inputs.target_validation_group == 'composer_metadata_only' && !inputs.testflight_upload)) ) }}",
+        "newIf": "    if: ${{ !(github.event_name == 'workflow_dispatch' && inputs.target_validation_group == 'original_miniapp_audit') && (inputs.target_validation_group != 'skill_format_app_resolve' && (inputs.target_validation_group != 'composer_native_host_diagnostic' && (inputs.target_validation_group != 'composer_sdk_eligibility_diagnostic' && (inputs.target_validation_group == 'composer_metadata_only' && !inputs.testflight_upload)) )) }}",
+        "wholeOtherBytesExact": true
+      },
+      {
+        "id": "scriptwidget-gauge-native",
+        "preimage": {
+          "git": "37564873f6000f0bff922f0176c2c931b61f236e",
+          "bytes": 2307,
+          "sha256": "97a2ff158d849656f5e310839b7280d25e9488fd4f44bc1d5dcdb17cf4beede6"
+        },
+        "postimage": {
+          "git": "52cd0960c20c399a7794ec07488aea89c4835da7",
+          "bytes": 2418,
+          "sha256": "9e2b1da92b85b06845a44702da9d75727f3addddbb23bc46ef2d5e848e4fe997"
+        },
+        "originalIf": "    if: ${{ github.event_name == 'workflow_dispatch' && inputs.target_validation_group == 'agent_sdk_exact_source_proof' && inputs.exact_test_selector == 'HanlinScriptWidgetGaugeNative' && !inputs.testflight_upload }}",
+        "newIf": "    if: ${{ !(github.event_name == 'workflow_dispatch' && inputs.target_validation_group == 'original_miniapp_audit') && (github.event_name == 'workflow_dispatch' && inputs.target_validation_group == 'agent_sdk_exact_source_proof' && inputs.exact_test_selector == 'HanlinScriptWidgetGaugeNative' && !inputs.testflight_upload) }}",
+        "wholeOtherBytesExact": true
+      },
+      {
+        "id": "original-platform-native",
+        "preimage": {
+          "git": "c0dd37a13d7f8191515d63c59593f6dadf9cb77c",
+          "bytes": 2421,
+          "sha256": "f521802bd3fbfdf3b199cbda08929b417c669327856a7788ecddd66cb7a6bea3"
+        },
+        "postimage": {
+          "git": "851ac2adc0121edce29b56d541c42190421d1abf",
+          "bytes": 2532,
+          "sha256": "57cd01778c05778b75613c4de36bb1316e36294615fab91a2ff0657df6a0ded9"
+        },
+        "originalIf": "    if: ${{ github.event_name == 'workflow_dispatch' && inputs.target_validation_group == 'agent_sdk_exact_source_proof' && inputs.exact_test_selector == 'HanlinPlatformOriginal79Generic5' }}",
+        "newIf": "    if: ${{ !(github.event_name == 'workflow_dispatch' && inputs.target_validation_group == 'original_miniapp_audit') && (github.event_name == 'workflow_dispatch' && inputs.target_validation_group == 'agent_sdk_exact_source_proof' && inputs.exact_test_selector == 'HanlinPlatformOriginal79Generic5') }}",
+        "wholeOtherBytesExact": true
+      },
+      {
+        "id": "agent-sdk-proof",
+        "preimage": {
+          "git": "04d246d5b06a606f7769c8c0bfb124a9ea574887",
+          "bytes": 2314,
+          "sha256": "05f3ffa11ab913c0696cf38b367a6afca09c11c16dd4326b643023ef150e6ca1"
+        },
+        "postimage": {
+          "git": "8936897e29becacc0979cebcf8f1d35bd715f9d4",
+          "bytes": 2425,
+          "sha256": "2470f8e4534eb32af203db5c6a3f70c02f353d49de33ea28486f15907e82426f"
+        },
+        "originalIf": "    if: ${{ inputs.exact_test_selector != 'HanlinPlatformOriginal79Generic5' && inputs.exact_test_selector != 'HanlinScriptWidgetGaugeNative' && inputs.exact_test_selector != 'HanlinPresentationSDK' && inputs.target_validation_group != 'skill_format_app_resolve' && (inputs.target_validation_group != 'composer_native_host_diagnostic' && (inputs.target_validation_group != 'composer_sdk_eligibility_diagnostic' && (inputs.target_validation_group != 'composer_metadata_only' && ((inputs.target_validation_group == 'agent_sdk_exact_source_proof' || inputs.target_validation_group == 'agent_sdk_session_only_proof') && !inputs.testflight_upload))) ) }}",
+        "newIf": "    if: ${{ !(github.event_name == 'workflow_dispatch' && inputs.target_validation_group == 'original_miniapp_audit') && (inputs.exact_test_selector != 'HanlinPlatformOriginal79Generic5' && inputs.exact_test_selector != 'HanlinScriptWidgetGaugeNative' && inputs.exact_test_selector != 'HanlinPresentationSDK' && inputs.target_validation_group != 'skill_format_app_resolve' && (inputs.target_validation_group != 'composer_native_host_diagnostic' && (inputs.target_validation_group != 'composer_sdk_eligibility_diagnostic' && (inputs.target_validation_group != 'composer_metadata_only' && ((inputs.target_validation_group == 'agent_sdk_exact_source_proof' || inputs.target_validation_group == 'agent_sdk_session_only_proof') && !inputs.testflight_upload))) )) }}",
+        "wholeOtherBytesExact": true
+      },
+      {
+        "id": "presentation-sdk-proof",
+        "preimage": {
+          "git": "cd2e373505fd3b83c1d4ee93148a4adb0c31df80",
+          "bytes": 950,
+          "sha256": "cb3b632f50003bf95e11469e267af428a71c64ea27db2beb2a392491a9f9bfe3"
+        },
+        "postimage": {
+          "git": "1b5a9ea81574912c877411cf8827a113be7d0696",
+          "bytes": 1061,
+          "sha256": "362495822cba2ba72f95f163017ab02b87451b46a044a8d5388a4b85cc54b656"
+        },
+        "originalIf": "    if: ${{ inputs.target_validation_group == 'agent_sdk_session_only_proof' && inputs.exact_test_selector != 'HanlinAgentCoreTests,HanlinChatCoreTests' && !inputs.testflight_upload }}",
+        "newIf": "    if: ${{ !(github.event_name == 'workflow_dispatch' && inputs.target_validation_group == 'original_miniapp_audit') && (inputs.target_validation_group == 'agent_sdk_session_only_proof' && inputs.exact_test_selector != 'HanlinAgentCoreTests,HanlinChatCoreTests' && !inputs.testflight_upload) }}",
+        "wholeOtherBytesExact": true
+      },
+      {
+        "id": "agent-sdk-lock-resolution",
+        "preimage": {
+          "git": "5085660fa8ade87800921bca1b01d77a959dc875",
+          "bytes": 1038,
+          "sha256": "f7cf48bf8b189fee3a4ccc4b3abeea373be87eb7b0d4373528ee32e482d022a9"
+        },
+        "postimage": {
+          "git": "c3f3300432e9eafdeace0c68f0394a18b95cea78",
+          "bytes": 1149,
+          "sha256": "e34903168a65dc713bec64f35b7b79b2a974851f346a9484f8c2d57482b67c99"
+        },
+        "originalIf": "    if: ${{ inputs.target_validation_group != 'skill_format_app_resolve' && (inputs.target_validation_group != 'composer_native_host_diagnostic' && (inputs.target_validation_group != 'composer_sdk_eligibility_diagnostic' && (inputs.target_validation_group != 'composer_metadata_only' && (inputs.target_validation_group == 'agent_sdk_resolve_locks' && !inputs.testflight_upload))) ) }}",
+        "newIf": "    if: ${{ !(github.event_name == 'workflow_dispatch' && inputs.target_validation_group == 'original_miniapp_audit') && (inputs.target_validation_group != 'skill_format_app_resolve' && (inputs.target_validation_group != 'composer_native_host_diagnostic' && (inputs.target_validation_group != 'composer_sdk_eligibility_diagnostic' && (inputs.target_validation_group != 'composer_metadata_only' && (inputs.target_validation_group == 'agent_sdk_resolve_locks' && !inputs.testflight_upload))) )) }}",
+        "wholeOtherBytesExact": true
+      },
+      {
+        "id": "simulator-parity-ui",
+        "preimage": {
+          "git": "c13a170ebd7e808de18e2bb4496be055d7fc059e",
+          "bytes": 1383,
+          "sha256": "7768ed4026996ed7b91b6d96c366e86a143394105b8abb76ba5f0d66bcd1af63"
+        },
+        "postimage": {
+          "git": "5930ce978645e1c0f1bd2713e8874f250f21cab4",
+          "bytes": 1494,
+          "sha256": "26b1d123738f8d1e878c390b0dd3dc84d1370e92173a401cdd86516950ce301c"
+        },
+        "originalIf": "    if: ${{ inputs.target_validation_group != 'skill_format_app_resolve' && (inputs.target_validation_group != 'composer_native_host_diagnostic' && (inputs.target_validation_group != 'composer_sdk_eligibility_diagnostic' && (inputs.target_validation_group != 'composer_metadata_only' && ((inputs.target_validation_group == 'simulator_acceptance_parity' || inputs.target_validation_group == 'simulator_acceptance_parity_ipad_he') && !inputs.testflight_upload))) ) }}",
+        "newIf": "    if: ${{ !(github.event_name == 'workflow_dispatch' && inputs.target_validation_group == 'original_miniapp_audit') && (inputs.target_validation_group != 'skill_format_app_resolve' && (inputs.target_validation_group != 'composer_native_host_diagnostic' && (inputs.target_validation_group != 'composer_sdk_eligibility_diagnostic' && (inputs.target_validation_group != 'composer_metadata_only' && ((inputs.target_validation_group == 'simulator_acceptance_parity' || inputs.target_validation_group == 'simulator_acceptance_parity_ipad_he') && !inputs.testflight_upload))) )) }}",
+        "wholeOtherBytesExact": true
+      },
+      {
+        "id": "focused-integration-tests",
+        "preimage": {
+          "git": "f06692148055d2ba029e370ee2e7ddcc9660011d",
+          "bytes": 3256,
+          "sha256": "f15042f858ee0f61b3a957c0fb467f7660562e28f060c2b66b3fff57ef7627aa"
+        },
+        "postimage": {
+          "git": "4538e8bf9d7358bafc221d139158ebf4b0256305",
+          "bytes": 3367,
+          "sha256": "0cbd0ec6f4ebd2f28509dac934bcf5de669a26383ffbbda3600a8707c4d6a78e"
+        },
+        "originalIf": "    if: ${{ inputs.exact_test_selector != 'HanlinPlatformOriginal79Generic5' && inputs.target_validation_group != 'skill_format_app_resolve' && (inputs.target_validation_group != 'composer_native_host_diagnostic' && (inputs.target_validation_group != 'composer_sdk_eligibility_diagnostic' && (inputs.target_validation_group != 'composer_metadata_only' && ((((inputs.target_validation_group == 'product_split_integration' || inputs.target_validation_group == 'a2ui_exact_pin_proof') && !inputs.composer_validation_only) || (inputs.target_validation_group == 'agent_sdk_exact_source_proof' && inputs.composer_validation_only)) && !inputs.testflight_upload && !inputs.runtime_bundle_only && !inputs.nativescript_metadata_validation_only && !inputs.runtime_job_foundation_only && !inputs.markdown_renderer_validation_only && !inputs.code_fence_webkit_validation_only && !inputs.diagnostics_capture_validation_only && inputs.scripting_package_test_filter == ''))) ) }}",
+        "newIf": "    if: ${{ !(github.event_name == 'workflow_dispatch' && inputs.target_validation_group == 'original_miniapp_audit') && (inputs.exact_test_selector != 'HanlinPlatformOriginal79Generic5' && inputs.target_validation_group != 'skill_format_app_resolve' && (inputs.target_validation_group != 'composer_native_host_diagnostic' && (inputs.target_validation_group != 'composer_sdk_eligibility_diagnostic' && (inputs.target_validation_group != 'composer_metadata_only' && ((((inputs.target_validation_group == 'product_split_integration' || inputs.target_validation_group == 'a2ui_exact_pin_proof') && !inputs.composer_validation_only) || (inputs.target_validation_group == 'agent_sdk_exact_source_proof' && inputs.composer_validation_only)) && !inputs.testflight_upload && !inputs.runtime_bundle_only && !inputs.nativescript_metadata_validation_only && !inputs.runtime_job_foundation_only && !inputs.markdown_renderer_validation_only && !inputs.code_fence_webkit_validation_only && !inputs.diagnostics_capture_validation_only && inputs.scripting_package_test_filter == ''))) )) }}",
+        "wholeOtherBytesExact": true
+      },
+      {
+        "id": "focused-composer-tests",
+        "preimage": {
+          "git": "0aee1722f75cee2c9d4b473effea0c3326ee3c6a",
+          "bytes": 1931,
+          "sha256": "c2181dfe0ff265846a637cc07a3e4eefe655a2b8bfd79d48905ef5af793b264f"
+        },
+        "postimage": {
+          "git": "bfbb8ab773a027ccd82874ec5ff9cffe9d3e9704",
+          "bytes": 2042,
+          "sha256": "59369014e1272885a45a087c4464fdf52290031e7af94fcdd5c041070f64668a"
+        },
+        "originalIf": "    if: ${{ inputs.exact_test_selector != 'HanlinPlatformOriginal79Generic5' && inputs.target_validation_group != 'skill_format_app_resolve' && (inputs.target_validation_group != 'composer_native_host_diagnostic' && (inputs.target_validation_group != 'composer_sdk_eligibility_diagnostic' && (inputs.target_validation_group != 'composer_metadata_only' && ((inputs.target_validation_group == 'agent_sdk_exact_source_proof' || !(inputs.target_validation_group == 'product_split_integration' || inputs.target_validation_group == 'a2ui_exact_pin_proof' || inputs.target_validation_group == 'simulator_acceptance_parity' || inputs.target_validation_group == 'agent_sdk_exact_source_proof' || inputs.target_validation_group == 'agent_sdk_resolve_locks' || inputs.target_validation_group == 'agent_sdk_session_only_proof' || inputs.target_validation_group == 'simulator_acceptance_parity_ipad_he') ) && inputs.composer_validation_only && !inputs.testflight_upload && !inputs.nativescript_metadata_validation_only && !inputs.runtime_job_foundation_only && !inputs.markdown_renderer_validation_only && !inputs.code_fence_webkit_validation_only && !inputs.diagnostics_capture_validation_only && inputs.scripting_package_test_filter == ''))) ) }}",
+        "newIf": "    if: ${{ !(github.event_name == 'workflow_dispatch' && inputs.target_validation_group == 'original_miniapp_audit') && (inputs.exact_test_selector != 'HanlinPlatformOriginal79Generic5' && inputs.target_validation_group != 'skill_format_app_resolve' && (inputs.target_validation_group != 'composer_native_host_diagnostic' && (inputs.target_validation_group != 'composer_sdk_eligibility_diagnostic' && (inputs.target_validation_group != 'composer_metadata_only' && ((inputs.target_validation_group == 'agent_sdk_exact_source_proof' || !(inputs.target_validation_group == 'product_split_integration' || inputs.target_validation_group == 'a2ui_exact_pin_proof' || inputs.target_validation_group == 'simulator_acceptance_parity' || inputs.target_validation_group == 'agent_sdk_exact_source_proof' || inputs.target_validation_group == 'agent_sdk_resolve_locks' || inputs.target_validation_group == 'agent_sdk_session_only_proof' || inputs.target_validation_group == 'simulator_acceptance_parity_ipad_he') ) && inputs.composer_validation_only && !inputs.testflight_upload && !inputs.nativescript_metadata_validation_only && !inputs.runtime_job_foundation_only && !inputs.markdown_renderer_validation_only && !inputs.code_fence_webkit_validation_only && !inputs.diagnostics_capture_validation_only && inputs.scripting_package_test_filter == ''))) )) }}",
+        "wholeOtherBytesExact": true
+      },
+      {
+        "id": "focused-nativescript-metadata-tests",
+        "preimage": {
+          "git": "36c4bae24d06ae469085fc017ddd7b5e046d9645",
+          "bytes": 2556,
+          "sha256": "6b3e27ef61dda67d9954e65e2e65cbcdd6adbab7e0882905eb06f97e3271e3f4"
+        },
+        "postimage": {
+          "git": "e93d591ec8fb0e768eda4aa992235049f830fa10",
+          "bytes": 2667,
+          "sha256": "7c4364f57ecd9aaaa13308b6b17c5f72022f912a34199b6a9b0fc857e0da10d7"
+        },
+        "originalIf": "    if: ${{ inputs.target_validation_group != 'skill_format_app_resolve' && (inputs.target_validation_group != 'composer_native_host_diagnostic' && (inputs.target_validation_group != 'composer_sdk_eligibility_diagnostic' && (inputs.target_validation_group != 'composer_metadata_only' && (!(inputs.target_validation_group == 'product_split_integration' || inputs.target_validation_group == 'a2ui_exact_pin_proof' || inputs.target_validation_group == 'simulator_acceptance_parity' || inputs.target_validation_group == 'agent_sdk_exact_source_proof' || inputs.target_validation_group == 'agent_sdk_resolve_locks' || inputs.target_validation_group == 'agent_sdk_session_only_proof' || inputs.target_validation_group == 'simulator_acceptance_parity_ipad_he') && inputs.nativescript_metadata_validation_only && !inputs.testflight_upload))) ) }}",
+        "newIf": "    if: ${{ !(github.event_name == 'workflow_dispatch' && inputs.target_validation_group == 'original_miniapp_audit') && (inputs.target_validation_group != 'skill_format_app_resolve' && (inputs.target_validation_group != 'composer_native_host_diagnostic' && (inputs.target_validation_group != 'composer_sdk_eligibility_diagnostic' && (inputs.target_validation_group != 'composer_metadata_only' && (!(inputs.target_validation_group == 'product_split_integration' || inputs.target_validation_group == 'a2ui_exact_pin_proof' || inputs.target_validation_group == 'simulator_acceptance_parity' || inputs.target_validation_group == 'agent_sdk_exact_source_proof' || inputs.target_validation_group == 'agent_sdk_resolve_locks' || inputs.target_validation_group == 'agent_sdk_session_only_proof' || inputs.target_validation_group == 'simulator_acceptance_parity_ipad_he') && inputs.nativescript_metadata_validation_only && !inputs.testflight_upload))) )) }}",
+        "wholeOtherBytesExact": true
+      },
+      {
+        "id": "plan-affected-validation",
+        "preimage": {
+          "git": "723f932862b995f25d43bb217d687de1abfbee1a",
+          "bytes": 7969,
+          "sha256": "8f2e13b053dc3b8d7dcfc5c78b1b49872720ae96abaeef7e2a7ddf3ce736e6e2"
+        },
+        "postimage": {
+          "git": "c6e0bee57f4cb995f89d9a7c1ca89b52f2652c6c",
+          "bytes": 8080,
+          "sha256": "63e57c014b82a70851698400ac14e8165fd8692397e470a37adead3c71adb001"
+        },
+        "originalIf": "    if: ${{ inputs.target_validation_group != 'chat_regression_native' && inputs.target_validation_group != 'simulator_environment_probe' && inputs.target_validation_group != 'chat_motion_product' && inputs.target_validation_group != 'a2ui_media_replay_ui' && inputs.target_validation_group != 'native_result_inspection' && inputs.target_validation_group != 'skill_format_app_resolve' && (inputs.target_validation_group != 'composer_native_host_diagnostic' && (inputs.target_validation_group != 'composer_sdk_eligibility_diagnostic' && (inputs.target_validation_group != 'composer_metadata_only' && (!(inputs.target_validation_group == 'product_split_integration' || inputs.target_validation_group == 'a2ui_exact_pin_proof' || inputs.target_validation_group == 'simulator_acceptance_parity' || inputs.target_validation_group == 'agent_sdk_exact_source_proof' || inputs.target_validation_group == 'agent_sdk_resolve_locks' || inputs.target_validation_group == 'agent_sdk_session_only_proof' || inputs.target_validation_group == 'simulator_acceptance_parity_ipad_he') && !inputs.composer_validation_only && !inputs.nativescript_metadata_validation_only && !inputs.diagnostics_capture_validation_only && !inputs.code_fence_webkit_validation_only && !inputs.markdown_renderer_validation_only && !inputs.runtime_job_foundation_only && !inputs.testflight_upload && inputs.target_validation_group != 'testflight_candidate' && (inputs.scripting_package_test_filter == '' || inputs.exact_test_selector != '')))) ) }}",
+        "newIf": "    if: ${{ !(github.event_name == 'workflow_dispatch' && inputs.target_validation_group == 'original_miniapp_audit') && (inputs.target_validation_group != 'chat_regression_native' && inputs.target_validation_group != 'simulator_environment_probe' && inputs.target_validation_group != 'chat_motion_product' && inputs.target_validation_group != 'a2ui_media_replay_ui' && inputs.target_validation_group != 'native_result_inspection' && inputs.target_validation_group != 'skill_format_app_resolve' && (inputs.target_validation_group != 'composer_native_host_diagnostic' && (inputs.target_validation_group != 'composer_sdk_eligibility_diagnostic' && (inputs.target_validation_group != 'composer_metadata_only' && (!(inputs.target_validation_group == 'product_split_integration' || inputs.target_validation_group == 'a2ui_exact_pin_proof' || inputs.target_validation_group == 'simulator_acceptance_parity' || inputs.target_validation_group == 'agent_sdk_exact_source_proof' || inputs.target_validation_group == 'agent_sdk_resolve_locks' || inputs.target_validation_group == 'agent_sdk_session_only_proof' || inputs.target_validation_group == 'simulator_acceptance_parity_ipad_he') && !inputs.composer_validation_only && !inputs.nativescript_metadata_validation_only && !inputs.diagnostics_capture_validation_only && !inputs.code_fence_webkit_validation_only && !inputs.markdown_renderer_validation_only && !inputs.runtime_job_foundation_only && !inputs.testflight_upload && inputs.target_validation_group != 'testflight_candidate' && (inputs.scripting_package_test_filter == '' || inputs.exact_test_selector != '')))) )) }}",
+        "wholeOtherBytesExact": true
+      },
+      {
+        "id": "validate-hanlin-platform-phase1",
+        "preimage": {
+          "git": "ca3c0a15af9c77f672af9c0f095011d234d87860",
+          "bytes": 24334,
+          "sha256": "ea31f1430b8f94048fb94a89dda788ee98cb9f034f8f81e7d81528f8169be4d2"
+        },
+        "postimage": {
+          "git": "a371c7e122dfd5582dd2049a77b4d015a50e4038",
+          "bytes": 24445,
+          "sha256": "b375b0cc6eb0186781f261df650965634f88b307bc8c0fbd54bd034a26d98a89"
+        },
+        "originalIf": "    if: ${{ inputs.target_validation_group != 'skill_format_app_resolve' && (inputs.target_validation_group != 'composer_native_host_diagnostic' && (inputs.target_validation_group != 'composer_sdk_eligibility_diagnostic' && (inputs.target_validation_group != 'composer_metadata_only' && (needs.plan-affected-validation.outputs.run_phase1 == 'true'))) ) }}",
+        "newIf": "    if: ${{ !(github.event_name == 'workflow_dispatch' && inputs.target_validation_group == 'original_miniapp_audit') && (inputs.target_validation_group != 'skill_format_app_resolve' && (inputs.target_validation_group != 'composer_native_host_diagnostic' && (inputs.target_validation_group != 'composer_sdk_eligibility_diagnostic' && (inputs.target_validation_group != 'composer_metadata_only' && (needs.plan-affected-validation.outputs.run_phase1 == 'true'))) )) }}",
+        "wholeOtherBytesExact": true
+      },
+      {
+        "id": "validate-runtime-bundle",
+        "preimage": {
+          "git": "f5e48822e8d0074ce4e87927d3d8b92d8827a66b",
+          "bytes": 767,
+          "sha256": "a2f438ecef1ec371d5a8df9ce0d9ed77adbaa80e84b1ae1717f52418141511f7"
+        },
+        "postimage": {
+          "git": "cff8bade3b7b91fcd46440f3ed530245ea8450e9",
+          "bytes": 878,
+          "sha256": "da6203b9b74353f75dd35d2a4da7b762bc6415d42eaae5d928467f39362dfcd9"
+        },
+        "originalIf": "    if: ${{ inputs.target_validation_group != 'skill_format_app_resolve' && (inputs.target_validation_group != 'composer_native_host_diagnostic' && (inputs.target_validation_group != 'composer_sdk_eligibility_diagnostic' && (inputs.target_validation_group != 'composer_metadata_only' && (needs.plan-affected-validation.outputs.run_runtimecore_bundle == 'true'))) ) }}",
+        "newIf": "    if: ${{ !(github.event_name == 'workflow_dispatch' && inputs.target_validation_group == 'original_miniapp_audit') && (inputs.target_validation_group != 'skill_format_app_resolve' && (inputs.target_validation_group != 'composer_native_host_diagnostic' && (inputs.target_validation_group != 'composer_sdk_eligibility_diagnostic' && (inputs.target_validation_group != 'composer_metadata_only' && (needs.plan-affected-validation.outputs.run_runtimecore_bundle == 'true'))) )) }}",
+        "wholeOtherBytesExact": true
+      },
+      {
+        "id": "build-ios26-unsigned-ipa",
+        "preimage": {
+          "git": "df8783cc40e210ce52010a865e459a2174fc4ce4",
+          "bytes": 47430,
+          "sha256": "7ea8a4fd5492841dc1ebea77a0f44de11819c0b906f74b8f0d41c90ad1c4b3de"
+        },
+        "postimage": {
+          "git": "530b37a0bdd36f65e9c8e0259d516a3936c813ca",
+          "bytes": 47541,
+          "sha256": "8828dc34ccef2dcaebd9552e89e04bd494e2ef04da61d07abd1915c03cbada15"
+        },
+        "originalIf": "    if: ${{ inputs.target_validation_group != 'skill_format_app_resolve' && (inputs.target_validation_group != 'composer_native_host_diagnostic' && (inputs.target_validation_group != 'composer_sdk_eligibility_diagnostic' && (inputs.target_validation_group != 'composer_metadata_only' && (needs.plan-affected-validation.outputs.run_device_build == 'true'))) ) }}",
+        "newIf": "    if: ${{ !(github.event_name == 'workflow_dispatch' && inputs.target_validation_group == 'original_miniapp_audit') && (inputs.target_validation_group != 'skill_format_app_resolve' && (inputs.target_validation_group != 'composer_native_host_diagnostic' && (inputs.target_validation_group != 'composer_sdk_eligibility_diagnostic' && (inputs.target_validation_group != 'composer_metadata_only' && (needs.plan-affected-validation.outputs.run_device_build == 'true'))) )) }}",
+        "wholeOtherBytesExact": true
+      },
+      {
+        "id": "full-app-simulator-smoke",
+        "preimage": {
+          "git": "1cfc646c5805a5c21f227fb951c97cc3e796dbda",
+          "bytes": 97661,
+          "sha256": "8b430b2aef57dc2d44a76ed07a989ece5a59df7ddb8ffce75d5b79000dc5e4e5"
+        },
+        "postimage": {
+          "git": "9ee43363e66c9648f3ed7241258d272a240a7a29",
+          "bytes": 97772,
+          "sha256": "d237470de07dc2f19e81005c747e1cf8cb58c5ad33fb06cc746d8d06bf05fa07"
+        },
+        "originalIf": "    if: ${{ inputs.target_validation_group != 'skill_format_app_resolve' && (inputs.target_validation_group != 'composer_native_host_diagnostic' && (inputs.target_validation_group != 'composer_sdk_eligibility_diagnostic' && (inputs.target_validation_group != 'composer_metadata_only' && (needs.plan-affected-validation.outputs.run_simulator_job == 'true'))) ) }}",
+        "newIf": "    if: ${{ !(github.event_name == 'workflow_dispatch' && inputs.target_validation_group == 'original_miniapp_audit') && (inputs.target_validation_group != 'skill_format_app_resolve' && (inputs.target_validation_group != 'composer_native_host_diagnostic' && (inputs.target_validation_group != 'composer_sdk_eligibility_diagnostic' && (inputs.target_validation_group != 'composer_metadata_only' && (needs.plan-affected-validation.outputs.run_simulator_job == 'true'))) )) }}",
+        "wholeOtherBytesExact": true
+      },
+      {
+        "id": "verify-provider-conformance",
+        "preimage": {
+          "git": "d83c26e32dfdda458e044a591d95efd886f4546d",
+          "bytes": 5217,
+          "sha256": "da82c5bf838c433f89ccc73257635deded4768f82304d67aedf96c56745334a4"
+        },
+        "postimage": {
+          "git": "0ba5dae2548175b2cf3f26d2a05455fe523ea976",
+          "bytes": 5328,
+          "sha256": "b0ae5ce7d49dd0b6c1f53a4ab1532e169c2768e8c3ccc8c27e72291d1a7b00a4"
+        },
+        "originalIf": "    if: ${{ inputs.target_validation_group != 'skill_format_app_resolve' && (inputs.target_validation_group != 'composer_native_host_diagnostic' && (inputs.target_validation_group != 'composer_sdk_eligibility_diagnostic' && (inputs.target_validation_group != 'composer_metadata_only' && (always() && !cancelled() && !inputs.testflight_upload && (needs.plan-affected-validation.outputs.run_phase1 == 'true' || needs.plan-affected-validation.outputs.run_simulator_job == 'true')))) ) }}",
+        "newIf": "    if: ${{ !(github.event_name == 'workflow_dispatch' && inputs.target_validation_group == 'original_miniapp_audit') && (inputs.target_validation_group != 'skill_format_app_resolve' && (inputs.target_validation_group != 'composer_native_host_diagnostic' && (inputs.target_validation_group != 'composer_sdk_eligibility_diagnostic' && (inputs.target_validation_group != 'composer_metadata_only' && (always() && !cancelled() && !inputs.testflight_upload && (needs.plan-affected-validation.outputs.run_phase1 == 'true' || needs.plan-affected-validation.outputs.run_simulator_job == 'true')))) )) }}",
+        "wholeOtherBytesExact": true
+      },
+      {
+        "id": "focused-markdown-renderer-tests",
+        "preimage": {
+          "git": "9629d3f39a711c9bd1f1e413f1da81a12fdf6f95",
+          "bytes": 928,
+          "sha256": "24b05b3f53f54545eed7d09101d801813a6c44dab100d4300995dd8dd5045eee"
+        },
+        "postimage": {
+          "git": "99d86d173e5e1bf6a1761dcfeca8f0d9332b0a1f",
+          "bytes": 1039,
+          "sha256": "5a7c342bada495d4581372009325b430881fdf7f752411814b9349ff46d1ba39"
+        },
+        "originalIf": "    if: ${{ inputs.target_validation_group != 'skill_format_app_resolve' && (inputs.target_validation_group != 'composer_native_host_diagnostic' && (inputs.target_validation_group != 'composer_sdk_eligibility_diagnostic' && (inputs.target_validation_group != 'composer_metadata_only' && (!(inputs.target_validation_group == 'product_split_integration' || inputs.target_validation_group == 'a2ui_exact_pin_proof' || inputs.target_validation_group == 'simulator_acceptance_parity' || inputs.target_validation_group == 'agent_sdk_exact_source_proof' || inputs.target_validation_group == 'agent_sdk_resolve_locks' || inputs.target_validation_group == 'agent_sdk_session_only_proof' || inputs.target_validation_group == 'simulator_acceptance_parity_ipad_he') && !inputs.testflight_upload && inputs.markdown_renderer_validation_only))) ) }}",
+        "newIf": "    if: ${{ !(github.event_name == 'workflow_dispatch' && inputs.target_validation_group == 'original_miniapp_audit') && (inputs.target_validation_group != 'skill_format_app_resolve' && (inputs.target_validation_group != 'composer_native_host_diagnostic' && (inputs.target_validation_group != 'composer_sdk_eligibility_diagnostic' && (inputs.target_validation_group != 'composer_metadata_only' && (!(inputs.target_validation_group == 'product_split_integration' || inputs.target_validation_group == 'a2ui_exact_pin_proof' || inputs.target_validation_group == 'simulator_acceptance_parity' || inputs.target_validation_group == 'agent_sdk_exact_source_proof' || inputs.target_validation_group == 'agent_sdk_resolve_locks' || inputs.target_validation_group == 'agent_sdk_session_only_proof' || inputs.target_validation_group == 'simulator_acceptance_parity_ipad_he') && !inputs.testflight_upload && inputs.markdown_renderer_validation_only))) )) }}",
+        "wholeOtherBytesExact": true
+      },
+      {
+        "id": "focused-code-fence-webkit-tests",
+        "preimage": {
+          "git": "6f81475463f4f055435f105962adba092dd3b31f",
+          "bytes": 931,
+          "sha256": "891bffdbba2c8ed0ae34c67d8b8e36249f77e9700aee0cbd749c09d301c92883"
+        },
+        "postimage": {
+          "git": "d27ed56796f7800794e56c5cb60cde4e167a46c6",
+          "bytes": 1042,
+          "sha256": "51d799dad40238c97d1557418a084e6cb075b5f0cb722831470a7a884f467764"
+        },
+        "originalIf": "    if: ${{ inputs.target_validation_group != 'skill_format_app_resolve' && (inputs.target_validation_group != 'composer_native_host_diagnostic' && (inputs.target_validation_group != 'composer_sdk_eligibility_diagnostic' && (inputs.target_validation_group != 'composer_metadata_only' && (!(inputs.target_validation_group == 'product_split_integration' || inputs.target_validation_group == 'a2ui_exact_pin_proof' || inputs.target_validation_group == 'simulator_acceptance_parity' || inputs.target_validation_group == 'agent_sdk_exact_source_proof' || inputs.target_validation_group == 'agent_sdk_resolve_locks' || inputs.target_validation_group == 'agent_sdk_session_only_proof' || inputs.target_validation_group == 'simulator_acceptance_parity_ipad_he') && !inputs.testflight_upload && inputs.code_fence_webkit_validation_only))) ) }}",
+        "newIf": "    if: ${{ !(github.event_name == 'workflow_dispatch' && inputs.target_validation_group == 'original_miniapp_audit') && (inputs.target_validation_group != 'skill_format_app_resolve' && (inputs.target_validation_group != 'composer_native_host_diagnostic' && (inputs.target_validation_group != 'composer_sdk_eligibility_diagnostic' && (inputs.target_validation_group != 'composer_metadata_only' && (!(inputs.target_validation_group == 'product_split_integration' || inputs.target_validation_group == 'a2ui_exact_pin_proof' || inputs.target_validation_group == 'simulator_acceptance_parity' || inputs.target_validation_group == 'agent_sdk_exact_source_proof' || inputs.target_validation_group == 'agent_sdk_resolve_locks' || inputs.target_validation_group == 'agent_sdk_session_only_proof' || inputs.target_validation_group == 'simulator_acceptance_parity_ipad_he') && !inputs.testflight_upload && inputs.code_fence_webkit_validation_only))) )) }}",
+        "wholeOtherBytesExact": true
+      },
+      {
+        "id": "focused-diagnostics-capture-tests",
+        "preimage": {
+          "git": "3fc3dcbe9b3dbb10689a999b27e8fcd74a02afaf",
+          "bytes": 997,
+          "sha256": "b0d1b3f0674c1d04fe7ee205dfba89d1eb5ade2234b7ca3f23e34dc605f08f7f"
+        },
+        "postimage": {
+          "git": "5862c5fc18a2026e822e1d2aaf55a9fc991310c1",
+          "bytes": 1108,
+          "sha256": "2c4f64a09e04c9cda334618bdf9c28f09d323403af754d1aa6f1246ca1d18208"
+        },
+        "originalIf": "    if: ${{ inputs.target_validation_group != 'skill_format_app_resolve' && (inputs.target_validation_group != 'composer_native_host_diagnostic' && (inputs.target_validation_group != 'composer_sdk_eligibility_diagnostic' && (inputs.target_validation_group != 'composer_metadata_only' && (!(inputs.target_validation_group == 'product_split_integration' || inputs.target_validation_group == 'a2ui_exact_pin_proof' || inputs.target_validation_group == 'simulator_acceptance_parity' || inputs.target_validation_group == 'agent_sdk_exact_source_proof' || inputs.target_validation_group == 'agent_sdk_resolve_locks' || inputs.target_validation_group == 'agent_sdk_session_only_proof' || inputs.target_validation_group == 'simulator_acceptance_parity_ipad_he') && !inputs.testflight_upload && inputs.diagnostics_capture_validation_only))) ) }}",
+        "newIf": "    if: ${{ !(github.event_name == 'workflow_dispatch' && inputs.target_validation_group == 'original_miniapp_audit') && (inputs.target_validation_group != 'skill_format_app_resolve' && (inputs.target_validation_group != 'composer_native_host_diagnostic' && (inputs.target_validation_group != 'composer_sdk_eligibility_diagnostic' && (inputs.target_validation_group != 'composer_metadata_only' && (!(inputs.target_validation_group == 'product_split_integration' || inputs.target_validation_group == 'a2ui_exact_pin_proof' || inputs.target_validation_group == 'simulator_acceptance_parity' || inputs.target_validation_group == 'agent_sdk_exact_source_proof' || inputs.target_validation_group == 'agent_sdk_resolve_locks' || inputs.target_validation_group == 'agent_sdk_session_only_proof' || inputs.target_validation_group == 'simulator_acceptance_parity_ipad_he') && !inputs.testflight_upload && inputs.diagnostics_capture_validation_only))) )) }}",
+        "wholeOtherBytesExact": true
+      },
+      {
+        "id": "focused-scripting-package-tests",
+        "preimage": {
+          "git": "bbd04b8850ac4e9e10f04087c5f9a4fb050345fb",
+          "bytes": 1202,
+          "sha256": "078eef5c686956f157e03ef62719c85656c28b329565218efdc0e20be50099e4"
+        },
+        "postimage": {
+          "git": "ddc752ca63225733f2baa7dff60f10fd24c4ea98",
+          "bytes": 1313,
+          "sha256": "c2601eaa86ad731b9006795eff43450d514248273e5a2f614817c328dae164a8"
+        },
+        "originalIf": "    if: ${{ inputs.target_validation_group != 'skill_format_app_resolve' && (inputs.target_validation_group != 'composer_native_host_diagnostic' && (inputs.target_validation_group != 'composer_sdk_eligibility_diagnostic' && (inputs.target_validation_group != 'composer_metadata_only' && (!(inputs.target_validation_group == 'product_split_integration' || inputs.target_validation_group == 'a2ui_exact_pin_proof' || inputs.target_validation_group == 'simulator_acceptance_parity' || inputs.target_validation_group == 'agent_sdk_exact_source_proof' || inputs.target_validation_group == 'agent_sdk_resolve_locks' || inputs.target_validation_group == 'agent_sdk_session_only_proof' || inputs.target_validation_group == 'simulator_acceptance_parity_ipad_he') && !inputs.testflight_upload && (inputs.runtime_job_foundation_only || inputs.scripting_package_test_filter != '')))) ) }}",
+        "newIf": "    if: ${{ !(github.event_name == 'workflow_dispatch' && inputs.target_validation_group == 'original_miniapp_audit') && (inputs.target_validation_group != 'skill_format_app_resolve' && (inputs.target_validation_group != 'composer_native_host_diagnostic' && (inputs.target_validation_group != 'composer_sdk_eligibility_diagnostic' && (inputs.target_validation_group != 'composer_metadata_only' && (!(inputs.target_validation_group == 'product_split_integration' || inputs.target_validation_group == 'a2ui_exact_pin_proof' || inputs.target_validation_group == 'simulator_acceptance_parity' || inputs.target_validation_group == 'agent_sdk_exact_source_proof' || inputs.target_validation_group == 'agent_sdk_resolve_locks' || inputs.target_validation_group == 'agent_sdk_session_only_proof' || inputs.target_validation_group == 'simulator_acceptance_parity_ipad_he') && !inputs.testflight_upload && (inputs.runtime_job_foundation_only || inputs.scripting_package_test_filter != '')))) )) }}",
+        "wholeOtherBytesExact": true
+      },
+      {
+        "id": "upload-chavrusachat-to-testflight",
+        "preimage": {
+          "git": "9555aa3543dd5cb376d0bbae80c3fd623f6fa061",
+          "bytes": 1509,
+          "sha256": "c70524d018740063609e24f3303af58ea9537c2cc4055908ac9f753178a94353"
+        },
+        "postimage": {
+          "git": "608c359d9022fe3e3d924d4deba8038864b940d6",
+          "bytes": 1620,
+          "sha256": "1322c03061ad2f93581bdbe8ef0fa4cf3c7c32afb310b31b6b69984f6db6be9e"
+        },
+        "originalIf": "    if: ${{ inputs.target_validation_group != 'scaleway_release_ingest' && inputs.target_validation_group != 'skill_format_app_resolve' && (inputs.target_validation_group != 'composer_native_host_diagnostic' && (inputs.target_validation_group != 'composer_sdk_eligibility_diagnostic' && (inputs.target_validation_group != 'composer_metadata_only' && (!(inputs.target_validation_group == 'product_split_integration' || inputs.target_validation_group == 'a2ui_exact_pin_proof' || inputs.target_validation_group == 'simulator_acceptance_parity' || inputs.target_validation_group == 'agent_sdk_exact_source_proof' || inputs.target_validation_group == 'agent_sdk_resolve_locks' || inputs.target_validation_group == 'agent_sdk_session_only_proof' || inputs.target_validation_group == 'simulator_acceptance_parity_ipad_he') && (inputs.testflight_upload || inputs.target_validation_group == 'testflight_candidate')))) ) }}",
+        "newIf": "    if: ${{ !(github.event_name == 'workflow_dispatch' && inputs.target_validation_group == 'original_miniapp_audit') && (inputs.target_validation_group != 'scaleway_release_ingest' && inputs.target_validation_group != 'skill_format_app_resolve' && (inputs.target_validation_group != 'composer_native_host_diagnostic' && (inputs.target_validation_group != 'composer_sdk_eligibility_diagnostic' && (inputs.target_validation_group != 'composer_metadata_only' && (!(inputs.target_validation_group == 'product_split_integration' || inputs.target_validation_group == 'a2ui_exact_pin_proof' || inputs.target_validation_group == 'simulator_acceptance_parity' || inputs.target_validation_group == 'agent_sdk_exact_source_proof' || inputs.target_validation_group == 'agent_sdk_resolve_locks' || inputs.target_validation_group == 'agent_sdk_session_only_proof' || inputs.target_validation_group == 'simulator_acceptance_parity_ipad_he') && (inputs.testflight_upload || inputs.target_validation_group == 'testflight_candidate')))) )) }}",
+        "wholeOtherBytesExact": true
+      }
+    ],
+    "oldJobCount": 30,
+    "allExistingJobsExcludedForAudit": true,
+    "otherJobBodiesWholeExact": true,
+    "noNewWorkflowInput": true,
+    "exactDiscriminator": "github.event_name == 'workflow_dispatch' && inputs.target_validation_group == 'original_miniapp_audit'",
+    "concurrencyGroups": [
+      {
+        "label": "audit-only concurrency identity",
+        "before": "  group: ${{ github.workflow }}-${{ github.ref }}-${{ inputs.target_validation_group == 'scaleway_release_ingest' && 'scaleway-release' || inputs.target_validation_group == 'sdk_native_locked_inputs' && 'device_build' || (github.event_name == 'workflow_dispatch' && inputs.target_validation_group == 'agent_sdk_exact_source_proof' && inputs.exact_test_selector == 'HanlinScriptWidgetGaugeNative') && format('scriptwidget-gauge-run-{0}', github.run_id) || (github.event_name == 'workflow_dispatch' && inputs.target_validation_group == 'agent_sdk_exact_source_proof' && inputs.exact_test_selector == 'HanlinPlatformOriginal79Generic5') && format('original-platform-run-{0}', github.run_id) || (github.event_name == 'workflow_dispatch' && inputs.target_validation_group == 'exact_test_selector') && format('exact-test-run-{0}', github.run_id) || (inputs.target_validation_group == 'phase2_app_with_motion') && 'phase2-combined-native' || (inputs.target_validation_group == 'exact_test_selector' && contains(inputs.exact_test_selector, 'AgentSkillsEmbeddedResultsUITests')) && 'embedded-result-acceptance' || (inputs.target_validation_group == 'exact_test_selector' && contains(inputs.exact_test_selector, 'HanlinMorphComposerUITests/testCompact')) && 'explicit-compact-composer' || (inputs.target_validation_group == 'exact_test_selector' && contains(inputs.exact_test_selector, 'testLiveGeminiPythonConsentAndColdReopen')) && 'live-provider-original-app' || (inputs.target_validation_group == 'chat_regression_native' || inputs.target_validation_group == 'simulator_environment_probe' || inputs.target_validation_group == 'device_build' || inputs.target_validation_group == 'project_packaging' || inputs.target_validation_group == 'chat_motion_product' || inputs.target_validation_group == 'a2ui_media_replay_ui' || inputs.target_validation_group == 'native_result_inspection' || inputs.target_validation_group == 'skill_format_app_resolve' || inputs.target_validation_group == 'product_split_integration' || inputs.target_validation_group == 'a2ui_exact_pin_proof' || inputs.target_validation_group == 'simulator_acceptance_parity' || inputs.target_validation_group == 'agent_sdk_exact_source_proof' || inputs.target_validation_group == 'agent_sdk_resolve_locks' || inputs.target_validation_group == 'agent_sdk_session_only_proof' || inputs.target_validation_group == 'simulator_acceptance_parity_ipad_he' || inputs.target_validation_group == 'composer_metadata_only' || inputs.target_validation_group == 'composer_sdk_eligibility_diagnostic' || inputs.target_validation_group == 'composer_native_host_diagnostic') && inputs.target_validation_group || inputs.composer_validation_only && 'composer-isolated' || inputs.nativescript_metadata_validation_only && 'nativescript-metadata' || inputs.diagnostics_capture_validation_only && 'diagnostics-capture' || (inputs.code_fence_webkit_validation_only && 'code-fence-webkit' || (inputs.markdown_renderer_validation_only && 'markdown-renderer' || inputs.runtime_bundle_only && 'runtime-bundle' || (inputs.testflight_upload && 'testflight' || 'validation'))) }}",
+        "after": "  group: ${{ github.workflow }}-${{ github.ref }}-${{ (github.event_name == 'workflow_dispatch' && inputs.target_validation_group == 'original_miniapp_audit') && format('original-miniapp-audit-{0}-{1}', github.run_id, github.run_attempt) || (inputs.target_validation_group == 'scaleway_release_ingest' && 'scaleway-release' || inputs.target_validation_group == 'sdk_native_locked_inputs' && 'device_build' || (github.event_name == 'workflow_dispatch' && inputs.target_validation_group == 'agent_sdk_exact_source_proof' && inputs.exact_test_selector == 'HanlinScriptWidgetGaugeNative') && format('scriptwidget-gauge-run-{0}', github.run_id) || (github.event_name == 'workflow_dispatch' && inputs.target_validation_group == 'agent_sdk_exact_source_proof' && inputs.exact_test_selector == 'HanlinPlatformOriginal79Generic5') && format('original-platform-run-{0}', github.run_id) || (github.event_name == 'workflow_dispatch' && inputs.target_validation_group == 'exact_test_selector') && format('exact-test-run-{0}', github.run_id) || (inputs.target_validation_group == 'phase2_app_with_motion') && 'phase2-combined-native' || (inputs.target_validation_group == 'exact_test_selector' && contains(inputs.exact_test_selector, 'AgentSkillsEmbeddedResultsUITests')) && 'embedded-result-acceptance' || (inputs.target_validation_group == 'exact_test_selector' && contains(inputs.exact_test_selector, 'HanlinMorphComposerUITests/testCompact')) && 'explicit-compact-composer' || (inputs.target_validation_group == 'exact_test_selector' && contains(inputs.exact_test_selector, 'testLiveGeminiPythonConsentAndColdReopen')) && 'live-provider-original-app' || (inputs.target_validation_group == 'chat_regression_native' || inputs.target_validation_group == 'simulator_environment_probe' || inputs.target_validation_group == 'device_build' || inputs.target_validation_group == 'project_packaging' || inputs.target_validation_group == 'chat_motion_product' || inputs.target_validation_group == 'a2ui_media_replay_ui' || inputs.target_validation_group == 'native_result_inspection' || inputs.target_validation_group == 'skill_format_app_resolve' || inputs.target_validation_group == 'product_split_integration' || inputs.target_validation_group == 'a2ui_exact_pin_proof' || inputs.target_validation_group == 'simulator_acceptance_parity' || inputs.target_validation_group == 'agent_sdk_exact_source_proof' || inputs.target_validation_group == 'agent_sdk_resolve_locks' || inputs.target_validation_group == 'agent_sdk_session_only_proof' || inputs.target_validation_group == 'simulator_acceptance_parity_ipad_he' || inputs.target_validation_group == 'composer_metadata_only' || inputs.target_validation_group == 'composer_sdk_eligibility_diagnostic' || inputs.target_validation_group == 'composer_native_host_diagnostic') && inputs.target_validation_group || inputs.composer_validation_only && 'composer-isolated' || inputs.nativescript_metadata_validation_only && 'nativescript-metadata' || inputs.diagnostics_capture_validation_only && 'diagnostics-capture' || (inputs.code_fence_webkit_validation_only && 'code-fence-webkit' || (inputs.markdown_renderer_validation_only && 'markdown-renderer' || inputs.runtime_bundle_only && 'runtime-bundle' || (inputs.testflight_upload && 'testflight' || 'validation')))) }}"
+      },
+      {
+        "label": "audit-only no cancellation",
+        "before": "  cancel-in-progress: ${{ inputs.target_validation_group != 'scaleway_release_ingest' && inputs.target_validation_group != 'sdk_native_locked_inputs' }}",
+        "after": "  cancel-in-progress: ${{ !(github.event_name == 'workflow_dispatch' && inputs.target_validation_group == 'original_miniapp_audit') && (inputs.target_validation_group != 'scaleway_release_ingest' && inputs.target_validation_group != 'sdk_native_locked_inputs') }}"
+      }
+    ],
+    "nonAuditConcurrencyOriginalExpressionAndPrefixesExact": true,
+    "auditConcurrencyUniqueRunAndAttempt": true,
+    "auditCancellation": false,
+    "unrelatedTopLevelBytesWholeExact": true
+  },
+  "inlineController": {
+    "git": "7e1af8d0b08c3dc9be345919cc53e288e6108c7b",
+    "bytes": 41829,
+    "sha256": "b101c1adedb49c1a4a0d8b2826e5d52aa7985465e3ee0c4bd123bc9f9d8ad87b",
+    "identityKind": "computed complete extracted Python body; not a separately published payload",
+    "extraction": "Remove exactly ten YAML indentation spaces from the body between python3 -B - <<'PY' and its literal PY delimiter, retaining all line feeds.",
+    "functionCount": 30,
+    "originalHelperSource": {
+      "git": "02502c1a29f629d155c3cd609b61db2d3a932042",
+      "bytes": 130284,
+      "sha256": "e3f2ba8b30651c5f0dcacdef132f94937cfd8ec1bc798f298ad3408aa29aaf9e"
+    },
+    "wholeExactHelperCount": 16,
+    "wholeExactHelperBytes": 7419,
+    "hostedDerivativeCount": 3,
+    "newOuterObservationFunctionCount": 11,
+    "functions": [
+      {
+        "name": "now",
+        "firstLine": 32,
+        "lastLine": 32,
+        "bytes": 74,
+        "sha256": "2970bfe9e0cd8a324d96e47dc9bf3d6f3c58e89aab4e04bb7588c9011f45afa9",
+        "git": "9eb4453c692521af96bf50702228a16597b5015c",
+        "kind": "WHOLE_ORIGINAL_EXACT",
+        "original": {
+          "bytes": 74,
+          "sha256": "2970bfe9e0cd8a324d96e47dc9bf3d6f3c58e89aab4e04bb7588c9011f45afa9",
+          "git": "9eb4453c692521af96bf50702228a16597b5015c",
+          "wholeExact": true
+        }
+      },
+      {
+        "name": "digest",
+        "firstLine": 34,
+        "lastLine": 34,
+        "bytes": 152,
+        "sha256": "922aaea6b734fa45d7a9d4794cf2e0546b30ce19fed2ef608fb016fb814d9d71",
+        "git": "ab1b20e261737d5f7d9e9daac44d2f5e7bdb762c",
+        "kind": "WHOLE_ORIGINAL_EXACT",
+        "original": {
+          "bytes": 152,
+          "sha256": "922aaea6b734fa45d7a9d4794cf2e0546b30ce19fed2ef608fb016fb814d9d71",
+          "git": "ab1b20e261737d5f7d9e9daac44d2f5e7bdb762c",
+          "wholeExact": true
+        }
+      },
+      {
+        "name": "filehash",
+        "firstLine": 36,
+        "lastLine": 40,
+        "bytes": 148,
+        "sha256": "f7f67c470ee46acd43832ea90b7371fbca4cddc594ce67b8f600d595b4671e4d",
+        "git": "df84e1f89a2d433de01db9929d8cfd97cee5fa12",
+        "kind": "WHOLE_ORIGINAL_EXACT",
+        "original": {
+          "bytes": 148,
+          "sha256": "f7f67c470ee46acd43832ea90b7371fbca4cddc594ce67b8f600d595b4671e4d",
+          "git": "df84e1f89a2d433de01db9929d8cfd97cee5fa12",
+          "wholeExact": true
+        }
+      },
+      {
+        "name": "bounded_identity",
+        "firstLine": 42,
+        "lastLine": 57,
+        "bytes": 1357,
+        "sha256": "061b37b582f29ff88a4e129e3ff09ef383b5dcb0adc714806931e6c1355d3f5c",
+        "git": "58abd8b8a4c533a2b19f96ac6a9b93915132b5f6",
+        "kind": "WHOLE_ORIGINAL_EXACT",
+        "original": {
+          "bytes": 1357,
+          "sha256": "061b37b582f29ff88a4e129e3ff09ef383b5dcb0adc714806931e6c1355d3f5c",
+          "git": "58abd8b8a4c533a2b19f96ac6a9b93915132b5f6",
+          "wholeExact": true
+        }
+      },
+      {
+        "name": "create",
+        "firstLine": 59,
+        "lastLine": 61,
+        "bytes": 157,
+        "sha256": "79532ec73a4e696baab87ab5b7c53178fb39753f66b4a40890726f820ce12522",
+        "git": "d99cd6a44b932bc82a98fd381f0d388ea2aefd0f",
+        "kind": "WHOLE_ORIGINAL_EXACT",
+        "original": {
+          "bytes": 157,
+          "sha256": "79532ec73a4e696baab87ab5b7c53178fb39753f66b4a40890726f820ce12522",
+          "git": "d99cd6a44b932bc82a98fd381f0d388ea2aefd0f",
+          "wholeExact": true
+        }
+      },
+      {
+        "name": "allocated",
+        "firstLine": 63,
+        "lastLine": 72,
+        "bytes": 360,
+        "sha256": "874338ae1c6eb35d52e3e886ff98f504cb917ca4724d7a18e7bcd7cff0e9a2c1",
+        "git": "2897024117a9ca1bdac18d9321290c1aa61f9bd5",
+        "kind": "WHOLE_ORIGINAL_EXACT",
+        "original": {
+          "bytes": 360,
+          "sha256": "874338ae1c6eb35d52e3e886ff98f504cb917ca4724d7a18e7bcd7cff0e9a2c1",
+          "git": "2897024117a9ca1bdac18d9321290c1aa61f9bd5",
+          "wholeExact": true
+        }
+      },
+      {
+        "name": "family",
+        "firstLine": 74,
+        "lastLine": 85,
+        "bytes": 402,
+        "sha256": "18eee56878342404a0029376af83aff561a5b6e27df402b8703695a956afad9a",
+        "git": "6f61a4be3e8b5d5d2e17aecaa856094727365ac0",
+        "kind": "WHOLE_ORIGINAL_EXACT",
+        "original": {
+          "bytes": 402,
+          "sha256": "18eee56878342404a0029376af83aff561a5b6e27df402b8703695a956afad9a",
+          "git": "6f61a4be3e8b5d5d2e17aecaa856094727365ac0",
+          "wholeExact": true
+        }
+      },
+      {
+        "name": "reap_adopted",
+        "firstLine": 87,
+        "lastLine": 91,
+        "bytes": 205,
+        "sha256": "f058867d5b3dc3013043f8e5f0a8cd7f0cc38e0eb74b0bcfbd63dd15bdbe65eb",
+        "git": "41291bf24773afc5814d10fab7bb862660a6aa7d",
+        "kind": "WHOLE_ORIGINAL_EXACT",
+        "original": {
+          "bytes": 205,
+          "sha256": "f058867d5b3dc3013043f8e5f0a8cd7f0cc38e0eb74b0bcfbd63dd15bdbe65eb",
+          "git": "41291bf24773afc5814d10fab7bb862660a6aa7d",
+          "wholeExact": true
+        }
+      },
+      {
+        "name": "signal_owned",
+        "firstLine": 93,
+        "lastLine": 99,
+        "bytes": 239,
+        "sha256": "7c0c14d434c614cb2a2d178a2d698b757f0599b54793447fb77d1017ba959800",
+        "git": "ea060cac42cfc693429dae9228493e72ad13fa69",
+        "kind": "WHOLE_ORIGINAL_EXACT",
+        "original": {
+          "bytes": 239,
+          "sha256": "7c0c14d434c614cb2a2d178a2d698b757f0599b54793447fb77d1017ba959800",
+          "git": "ea060cac42cfc693429dae9228493e72ad13fa69",
+          "wholeExact": true
+        }
+      },
+      {
+        "name": "process_memory",
+        "firstLine": 101,
+        "lastLine": 102,
+        "bytes": 153,
+        "sha256": "f491d53824a9b2b7850b3b11e7ddcd1863f1c7808a4f555ad88cd7c7638a2642",
+        "git": "4e25725a780b8821c558d2eaf68b8e2e79f14437",
+        "kind": "WHOLE_ORIGINAL_EXACT",
+        "original": {
+          "bytes": 153,
+          "sha256": "f491d53824a9b2b7850b3b11e7ddcd1863f1c7808a4f555ad88cd7c7638a2642",
+          "git": "4e25725a780b8821c558d2eaf68b8e2e79f14437",
+          "wholeExact": true
+        }
+      },
+      {
+        "name": "closed_log",
+        "firstLine": 104,
+        "lastLine": 108,
+        "bytes": 362,
+        "sha256": "c7e2e4afeaf4d76d9a74eb15c46d6703d4a354b04e89166d1928a85e195aa179",
+        "git": "4391971bec7697be36d0b0109cbb8106615b0b16",
+        "kind": "WHOLE_ORIGINAL_EXACT",
+        "original": {
+          "bytes": 362,
+          "sha256": "c7e2e4afeaf4d76d9a74eb15c46d6703d4a354b04e89166d1928a85e195aa179",
+          "git": "4391971bec7697be36d0b0109cbb8106615b0b16",
+          "wholeExact": true
+        }
+      },
+      {
+        "name": "safe_relative",
+        "firstLine": 110,
+        "lastLine": 117,
+        "bytes": 420,
+        "sha256": "a28c603d85b8228223c3447f34e28097f9c9ac0fd2d0f07438ef6b09898e99e9",
+        "git": "d7582cc76db67da0259abc6c01dd7d008f68cac5",
+        "kind": "WHOLE_ORIGINAL_EXACT",
+        "original": {
+          "bytes": 420,
+          "sha256": "a28c603d85b8228223c3447f34e28097f9c9ac0fd2d0f07438ef6b09898e99e9",
+          "git": "d7582cc76db67da0259abc6c01dd7d008f68cac5",
+          "wholeExact": true
+        }
+      },
+      {
+        "name": "parse_index",
+        "firstLine": 119,
+        "lastLine": 128,
+        "bytes": 523,
+        "sha256": "7b0a0e7266c179fab4e4723c2cdabf7e003aea2e49e087b0ae767385e57ecf74",
+        "git": "d78606c1f1b20f8a2c22e534a01541efeb8d9a54",
+        "kind": "WHOLE_ORIGINAL_EXACT",
+        "original": {
+          "bytes": 523,
+          "sha256": "7b0a0e7266c179fab4e4723c2cdabf7e003aea2e49e087b0ae767385e57ecf74",
+          "git": "d78606c1f1b20f8a2c22e534a01541efeb8d9a54",
+          "wholeExact": true
+        }
+      },
+      {
+        "name": "tool_observation",
+        "firstLine": 130,
+        "lastLine": 141,
+        "bytes": 742,
+        "sha256": "b8b503781d731b416927abbe3c87f251063e44c9c74017abc380a4be4b33e95a",
+        "git": "e190fa8b1dc10c395f209091508d272445a4240e",
+        "kind": "WHOLE_ORIGINAL_EXACT",
+        "original": {
+          "bytes": 742,
+          "sha256": "b8b503781d731b416927abbe3c87f251063e44c9c74017abc380a4be4b33e95a",
+          "git": "e190fa8b1dc10c395f209091508d272445a4240e",
+          "wholeExact": true
+        }
+      },
+      {
+        "name": "generated_output_join",
+        "firstLine": 143,
+        "lastLine": 160,
+        "bytes": 2037,
+        "sha256": "179b81a224bc3bde50d31545d09ceae01560aafd060604808b85b7bdf54ed49f",
+        "git": "09722c0f0b5dec149c30385375b110718ef4ccc2",
+        "kind": "WHOLE_ORIGINAL_EXACT",
+        "original": {
+          "bytes": 2037,
+          "sha256": "179b81a224bc3bde50d31545d09ceae01560aafd060604808b85b7bdf54ed49f",
+          "git": "09722c0f0b5dec149c30385375b110718ef4ccc2",
+          "wholeExact": true
+        }
+      },
+      {
+        "name": "stable_fields",
+        "firstLine": 162,
+        "lastLine": 163,
+        "bytes": 88,
+        "sha256": "460603fe3863787185ae7a48033377c17f2d7220b23fe895aa5c60168d4be5d4",
+        "git": "6bfb134bb2727b5009c5f4eeca4d9477f1ca492d",
+        "kind": "WHOLE_ORIGINAL_EXACT",
+        "original": {
+          "bytes": 88,
+          "sha256": "460603fe3863787185ae7a48033377c17f2d7220b23fe895aa5c60168d4be5d4",
+          "git": "6bfb134bb2727b5009c5f4eeca4d9477f1ca492d",
+          "wholeExact": true
+        }
+      },
+      {
+        "name": "procrows",
+        "firstLine": 165,
+        "lastLine": 174,
+        "bytes": 506,
+        "sha256": "cada6b779198f793d82aaf2d627e8f1f00835aef3896653fb8505528613587d2",
+        "git": "1c1d7140d0c050c743abb3000f5e28a7c13e65fc",
+        "kind": "MINIMAL_HOSTED_DERIVATIVE",
+        "original": {
+          "bytes": 506,
+          "sha256": "d92c1517e0b990ff013ed08c9a40c60df13dffab0bbaa9a5977e7e1b102e8cd2",
+          "git": "b0d4d0485eeec8af9e74d334c5bf7ed189707631",
+          "wholeExact": false
+        }
+      },
+      {
+        "name": "read_owned_payload",
+        "firstLine": 176,
+        "lastLine": 188,
+        "bytes": 1217,
+        "sha256": "6c234735c8a44f32be688c035f367dc83345c33e5512d18ec42bda5583138b7d",
+        "git": "bf541d9c5f629da979309dbd2c284ea8ebb0062f",
+        "kind": "MINIMAL_HOSTED_DERIVATIVE",
+        "original": {
+          "bytes": 1217,
+          "sha256": "9a242b5c1a6859fb17d602766baac2404ca5f43a9c8e141eedeac0fba10c7b41",
+          "git": "d24f5ba8e867eb5d08cde53e2296cfbc06a5cb7b",
+          "wholeExact": false
+        }
+      },
+      {
+        "name": "run_command",
+        "firstLine": 190,
+        "lastLine": 243,
+        "bytes": 3853,
+        "sha256": "649ef27bfeda9cfb6145c4882e96e09a0e9adae87a5b552c88dbdc93bd41f631",
+        "git": "132c15996a3838444b5ccba2cec562e15331a2d0",
+        "kind": "MINIMAL_HOSTED_DERIVATIVE",
+        "original": {
+          "bytes": 3799,
+          "sha256": "8e213df124b32b28ae125e20bd557bd5576d6b6873496fc6616df68ddcd884d5",
+          "git": "9d99b27cbbd6d97da1d4bcb78e40aa8bd239de63",
+          "wholeExact": false
+        }
+      },
+      {
+        "name": "directory_identity",
+        "firstLine": 246,
+        "lastLine": 249,
+        "bytes": 240,
+        "sha256": "ae7304ee8adecb7d1ee8859e9b2079c4dd227edcf1f4670f4eef93d787d53a82",
+        "git": "9cf2ee9780d17ab6401d5cb705f841adaed52c2e",
+        "kind": "HOSTED_OUTER_CUSTODY",
+        "original": {
+          "bytes": 254,
+          "sha256": "52462fa29944003907a9fd023cef40d658326b991598f87ea02e70bd73153fc4",
+          "git": "302995e86c953e8fc66e66d4231c7deb9139ba23",
+          "wholeExact": false
+        }
+      },
+      {
+        "name": "receipt_parent_is_owned",
+        "firstLine": 251,
+        "lastLine": 253,
+        "bytes": 234,
+        "sha256": "2e0be7d46d904e4b8a34344de9e0f7d8a3b7f5feb64a6dc25f00de4f763e6f8c",
+        "git": "d845a1e3a97f214b6fce6502463fa9967ca72dfc",
+        "kind": "HOSTED_OUTER_CUSTODY",
+        "original": {
+          "bytes": 372,
+          "sha256": "1e3227eb0455709bf4d2fc71bf0bcd4e2ffa36583d3ecd8bd630733c108ed0c5",
+          "git": "f7c8997990ed6daad42853933bbf541bd4403290",
+          "wholeExact": false
+        }
+      },
+      {
+        "name": "execution_allocation",
+        "firstLine": 255,
+        "lastLine": 265,
+        "bytes": 570,
+        "sha256": "8b66d192b212620525b5c79e9058e45828865a428f931246748cdc2da58e6804",
+        "git": "4ec683392e536bb9be89aa101d198ac2f8dbb7cf",
+        "kind": "HOSTED_OUTER_CUSTODY",
+        "original": null
+      },
+      {
+        "name": "checkpoint",
+        "firstLine": 267,
+        "lastLine": 278,
+        "bytes": 1256,
+        "sha256": "fc398c125fc0aa8371b5e79e3d0972a1469aaa58ffccd1862c61c5002fc40c6c",
+        "git": "3851b2b48c0653c650503283ce391675bbfaadb4",
+        "kind": "HOSTED_OUTER_CUSTODY",
+        "original": {
+          "bytes": 1184,
+          "sha256": "a8fea847d13ada1455e9facca867cc571fa6fce3016313f464a9bc475770a449",
+          "git": "17e4c6e1338568d575c74004d6581c23c85a4a28",
+          "wholeExact": false
+        }
+      },
+      {
+        "name": "original_blob",
+        "firstLine": 280,
+        "lastLine": 291,
+        "bytes": 874,
+        "sha256": "2419bfe08429ddd93576f0b8d59ad71fa3bc3cd392d7b5872b80ecf7e7689e25",
+        "git": "f026fb44c09d6ee6e1b734e8947fa9e2386a96a7",
+        "kind": "HOSTED_OUTER_CUSTODY",
+        "original": null
+      },
+      {
+        "name": "git_metadata_observation",
+        "firstLine": 293,
+        "lastLine": 305,
+        "bytes": 685,
+        "sha256": "3d16e08ab6d29a4fe08aaaede5f754de4d7677ecaadfb2750f8891ff60862010",
+        "git": "9674d1faad05852f95b01e995893456a7efbecfc",
+        "kind": "HOSTED_OUTER_CUSTODY",
+        "original": {
+          "bytes": 751,
+          "sha256": "7614dd4705c2dec643610a2e40b806d30986c78d861f5ea1345c059283e1e2e0",
+          "git": "8009d1b7072829a97b30ca6838389d80a6e950bb",
+          "wholeExact": false
+        }
+      },
+      {
+        "name": "source_inventory",
+        "firstLine": 307,
+        "lastLine": 318,
+        "bytes": 782,
+        "sha256": "5c5553d0b451b12f047efab87c20cbd8c8006b532030d3ef7a5a4abed98820d9",
+        "git": "f623cdf3334f3d828da9a14925817fe908f87357",
+        "kind": "HOSTED_OUTER_CUSTODY",
+        "original": {
+          "bytes": 720,
+          "sha256": "55e2972aefe540315b1544c1165d5e2515aebe8e719a94af5af6ca452263c53d",
+          "git": "04514a7b6b394af2bdcfa1afa4caeecb52e84db1",
+          "wholeExact": false
+        }
+      },
+      {
+        "name": "capture_source",
+        "firstLine": 320,
+        "lastLine": 337,
+        "bytes": 1043,
+        "sha256": "4d44bc566a1046ec5555ea01d71e4bcd835cefbf931c46a4e49954c7e4c5318f",
+        "git": "5ccab648616b92be2a0c734a961f032456311063",
+        "kind": "HOSTED_OUTER_CUSTODY",
+        "original": {
+          "bytes": 1041,
+          "sha256": "e198efedfd3d433b5938680053d839edea5d01724e888107013464a7b12e39d2",
+          "git": "865a686530eafe8c0eb8ab4226cb568d6777e292",
+          "wholeExact": false
+        }
+      },
+      {
+        "name": "verify_boundary",
+        "firstLine": 339,
+        "lastLine": 348,
+        "bytes": 835,
+        "sha256": "aaefdb3b0cde2cfcf43cce1032847775973e0ee2d9cfa57c7844ab79d4affa33",
+        "git": "0b0ec7c0e92c81762bbc0bdd65ee9a7cea9c7a58",
+        "kind": "HOSTED_OUTER_CUSTODY",
+        "original": {
+          "bytes": 969,
+          "sha256": "6b74f14a106549dfdd50d4133e6d94e539364cea569b74133a979196d29c93b2",
+          "git": "f7e2e92be782196e72a84fe306f2dc262c9b74f0",
+          "wholeExact": false
+        }
+      },
+      {
+        "name": "compiler_observation",
+        "firstLine": 350,
+        "lastLine": 372,
+        "bytes": 1669,
+        "sha256": "cc5e9e932615df85e3dd37e2506bd81fb994bde715dea82e9f8197b6293cb57a",
+        "git": "1d22189679045d809be947594c5f364c327f1ab2",
+        "kind": "HOSTED_OUTER_CUSTODY",
+        "original": {
+          "bytes": 3471,
+          "sha256": "6331cb7d00380431a72ca3c68be4e663f2bb411dc0d98f1b860f4d3f690d96bd",
+          "git": "8a59dc860f94b48aa4e5c4807c4b3e7a4b463aad",
+          "wholeExact": false
+        }
+      },
+      {
+        "name": "python_oracle",
+        "firstLine": 374,
+        "lastLine": 386,
+        "bytes": 936,
+        "sha256": "0c2e4a896b3192ed1da6ae2d6e8c3027bc22417ee0b90254205ef6282091902b",
+        "git": "38d4e67d6dd6f7ef4e3cbb85a660eab4f818e1ac",
+        "kind": "HOSTED_OUTER_CUSTODY",
+        "original": null
+      }
+    ],
+    "derivativeLimits": {
+      "procrows": "UID999 becomes actual qualified ordinary hosted UID only",
+      "read_owned_payload": "UID999 becomes actual qualified ordinary hosted UID only",
+      "run_command": "Optional cwd defaults to original SRC; recorded cwd and Popen use it; only dependency-install metadata marks networkAllowed true. Original command/family/deadline/log behavior retained."
+    }
+  },
+  "dependencies": {
+    "selected": {
+      "git": "a6f2c6687985c1ce32f96d556b8c1b5c7e212f7a",
+      "bytes": 942938,
+      "sha256": "e7159d900688f32733957fcb8a3c0386c2ffb8980dd039b3e28f97df0d317ac3"
+    },
+    "selectedRows": 3103,
+    "selectedBytes": 42299849,
+    "allTrackedSwiftRows": 2971,
+    "wholeActualIndexLeaves": 23342,
+    "originalFiveInputData": {
+      "git": "dd283c4f1a07ab13f5c5c998553c029cf628f6c1",
+      "bytes": 61771,
+      "sha256": "2b7f04a86c14491a093240ba84080cf2cc7e6886d6cf2108889ea5c9d0da1e0c"
+    },
+    "compilerPackage": {
+      "git": "f85262330b7e8c428f7699112c9f139f25e8192f",
+      "bytes": 223,
+      "sha256": "019f995fcd40a5204188cded362813fc9219d683272858bd48e27586244bcb0a"
+    },
+    "compilerLock": {
+      "git": "34a47059db79e11d003098d1a06faa7e7c51485f",
+      "bytes": 1387,
+      "sha256": "b91c1e90285f4919fff5e15079f4c191d4a71f11046bcabca79dc50fd55fa737"
+    },
+    "installedDistributionMap": {
+      "git": "e131940125fda192906334dc43bf54a060b65e19",
+      "bytes": 43346,
+      "sha256": "dd4865919cd14e3a8eab3486578bdf912a41aebc80383758642fe3b9bfce3757"
+    },
+    "distributionFileCount": 149,
+    "distributionLogicalBytes": 24357375,
+    "wrapperEntry": {
+      "git": "5128c03b4d33cd8005b7e10f5a1d2fc6787553be",
+      "bytes": 45,
+      "sha256": "d3f3cd2b04b7f466f4484df921b744223f7bd1f3e353ec9110bdf52695b983d5"
+    },
+    "wrapperPackage": {
+      "git": "b8db1e4190bf6a54bef4ec6b7d5589180bfd9ebd",
+      "bytes": 841,
+      "sha256": "d9b8fb53c67c947fece83bcb73fa8512227ea6a12b110e096fdab8ecdc02b655"
+    },
+    "realPackage": {
+      "git": "202f5f7353c0ba60756102dc03ca58cdcf4333c5",
+      "bytes": 3527,
+      "sha256": "9332e97c30d3e53ed54910b89207ed657fb444066484df6e5b6965bf130865e9"
+    },
+    "packageLabels": {
+      "wrapperNpmPackage": "@typescript/typescript6",
+      "wrapperPackageVersion": "6.0.2",
+      "underlyingAliasDirectory": "@typescript/old",
+      "underlyingActualNpmPackage": "typescript",
+      "reportedCompilerVersion": "6.0.3"
+    },
+    "originalNpmResult": {
+      "git": "321c2756b0bd571ade231df512950890139c5b32",
+      "fullArgvPresent": false,
+      "scope": "historical only; hosted npm ci is a new installation and must produce new evidence"
+    }
+  },
+  "workflowActions": [
+    {
+      "git": "5b0524f730db83f9513c18ab31a6c086c7239076",
+      "bytes": 5144,
+      "sha256": "d59219cb79590abdb877deaa14e3b65a00c05318bf5a6f3b989b9162b5d08c35",
+      "repository": "actions/checkout",
+      "path": "action.yml",
+      "ref": "v7.0.1",
+      "pinKind": "exact version tag; not an immutable Git commit pin"
+    },
+    {
+      "git": "31057efa69b67281683c7b601a1d202329eaa3c1",
+      "bytes": 3002,
+      "sha256": "84cd55863dbadfb83ed786c0bb4336553c2f4ceb52e102fccec01848f1977387",
+      "repository": "actions/setup-node",
+      "path": "action.yml",
+      "ref": "v7.1.0",
+      "pinKind": "exact version tag; not an immutable Git commit pin"
+    },
+    {
+      "git": "645de4f5108b28bcc7ed043ee171770b0754cc35",
+      "bytes": 3141,
+      "sha256": "0829b3f54d769f8b25cefd4d856c735bc8e097d6597835b838ebb4da497c838d",
+      "repository": "actions/setup-python",
+      "path": "action.yml",
+      "ref": "v7.1.0",
+      "pinKind": "exact version tag; not an immutable Git commit pin"
+    },
+    {
+      "git": "7cb4d1e81db55320b41217e1a78a1a46e3d2baef",
+      "bytes": 3603,
+      "sha256": "c5979822866a72362e609844b6ebe77d4b7e759af68cc1c2c425dcf51481fab4",
+      "repository": "actions/upload-artifact",
+      "path": "action.yml",
+      "ref": "v7.0.2",
+      "pinKind": "exact version tag; not an immutable Git commit pin"
+    }
+  ],
+  "originalFiveCommands": [
+    {
+      "name": "inventory-write",
+      "role": "original-producer",
+      "argv": [
+        "/usr/local/bin/node",
+        "/mnt/development/projects/worktrees/hanlin-audit-real-git-uid999-3be487f3-01/source/Scripts/Audit/audit-miniapp-sdk.mjs",
+        "--typescript-module",
+        "/mnt/development/projects/worktrees/hanlin-share-reachability-pr68-uid999-3be487f3-01/toolchain-typescript6-20261213-01/node_modules/typescript/lib/typescript.js",
+        "--write"
+      ],
+      "seconds": 60,
+      "allowedWrites": [
+        "docs/miniapp-sdk/source-inventory.json",
+        "docs/miniapp-sdk/MANIFEST_REFERENCE.md"
+      ]
+    },
+    {
+      "name": "inventory-check",
+      "role": "original-producer",
+      "argv": [
+        "/usr/local/bin/node",
+        "/mnt/development/projects/worktrees/hanlin-audit-real-git-uid999-3be487f3-01/source/Scripts/Audit/audit-miniapp-sdk.mjs",
+        "--typescript-module",
+        "/mnt/development/projects/worktrees/hanlin-share-reachability-pr68-uid999-3be487f3-01/toolchain-typescript6-20261213-01/node_modules/typescript/lib/typescript.js",
+        "--check"
+      ],
+      "seconds": 60,
+      "allowedWrites": []
+    },
+    {
+      "name": "reachability-generate",
+      "role": "original-producer",
+      "argv": [
+        "/usr/bin/python3",
+        "-B",
+        "/mnt/development/projects/worktrees/hanlin-audit-real-git-uid999-3be487f3-01/source/Scripts/Audit/audit_miniapp_reachability.py"
+      ],
+      "seconds": 60,
+      "allowedWrites": [
+        "docs/miniapp-sdk/extension-reachability.json",
+        "docs/miniapp-sdk/extension-reachability.md"
+      ]
+    },
+    {
+      "name": "reachability-check",
+      "role": "original-producer",
+      "argv": [
+        "/usr/bin/python3",
+        "-B",
+        "/mnt/development/projects/worktrees/hanlin-audit-real-git-uid999-3be487f3-01/source/Scripts/Audit/audit_miniapp_reachability.py",
+        "--check"
+      ],
+      "seconds": 60,
+      "allowedWrites": []
+    },
+    {
+      "name": "python-fixtures",
+      "role": "original-fixture",
+      "argv": [
+        "/usr/bin/python3",
+        "-B",
+        "Scripts/Audit/Tests/test_native_presentation_reachability.py",
+        "-v"
+      ],
+      "seconds": 120,
+      "allowedWrites": []
+    }
+  ],
+  "commandTransformation": "Only original venue root/compiler/executable paths are mapped to qualified hosted paths. Source logic, arguments, order, role and 60/60/60/60/120-second limits remain exact.",
+  "outputPreimages": [
+    {
+      "path": "docs/miniapp-sdk/MANIFEST_REFERENCE.md",
+      "mode": "100644",
+      "git": "82dacebffeb38f56f46260c02315785a6246cc3c",
+      "bytes": 151512,
+      "sha256": "4f587bcb654f920fa9fece60763a8135106b08a0adf31e3b50f248200b91838c",
+      "roles": [
+        "original-output-preimage"
+      ]
+    },
+    {
+      "path": "docs/miniapp-sdk/extension-reachability.json",
+      "mode": "100644",
+      "git": "b3cc1006b0b9ccd433840a449261e363c2487add",
+      "bytes": 241177,
+      "sha256": "70ccc34f8b4057ca123cd1ff0cd014db68615232380ed695503f09a167629787",
+      "roles": [
+        "original-output-preimage"
+      ]
+    },
+    {
+      "path": "docs/miniapp-sdk/extension-reachability.md",
+      "mode": "100644",
+      "git": "06839fb9193e120f6a61a0224e4f546a2bb87cd4",
+      "bytes": 54474,
+      "sha256": "e23e3c317ac8614f23a1a3c129b6adc11564dd36a7a7f647077dbc4885a54121",
+      "roles": [
+        "original-output-preimage"
+      ]
+    },
+    {
+      "path": "docs/miniapp-sdk/source-inventory.json",
+      "mode": "100644",
+      "git": "d4e73adb0e9be0d75d928aab40bda1094d0c84ab",
+      "bytes": 604817,
+      "sha256": "56eabfefae9bfaede52c96d71a51fecac593fb5c8b3d304ee33eeabf078aecc9",
+      "roles": [
+        "explicit-data",
+        "original-output-preimage"
+      ]
+    }
+  ],
+  "selectedPython": {
+    "class": "NativePresentationReachabilityTests",
+    "names": [
+      "test_local_results_do_not_inflate_canonical_runtime_or_os_acceptance",
+      "test_openui_draft_ack_output_and_schema_records_follow_original_source_boundaries",
+      "test_openui_is_a_share_only_variant_of_the_existing_four_routes",
+      "test_removed_native_intent_or_share_adapter_fails_source_admission",
+      "test_result_routes_use_actual_intents_and_one_original_result_conversion"
+    ],
+    "reportedMethodCount": 5,
+    "staticAssertionSites": 64,
+    "sourceDefinedNegativeCases": 13,
+    "oracle": "Exact original verbose names/order, all ok, Ran5tests, finalOK; no errors/failures/skips. Negative cases are not extra reported methods."
+  },
+  "validationBoundary": {
+    "newNode17Execution": false,
+    "newSourceHygiene67Execution": false,
+    "native": "NOT_RUN",
+    "codeLogicOrFixtureCopiedIntoOuterRunner": false,
+    "originalGeneratedObservation": {
+      "function": "generated_output_join",
+      "bytes": 2037,
+      "sha256": "179b81a224bc3bde50d31545d09ceae01560aafd060604808b85b7bdf54ed49f",
+      "wholeExact": true,
+      "checks": [
+        "105 actual source SHA256 values",
+        "sourceCommit930 and clean selected source provenance",
+        "compiler entry SHA and wrapper6.0.2/reported6.0.3",
+        "100 unique canonical cells",
+        "all realSurfaceE2E false and onDeviceProof null",
+        "every actual sourceRef hash"
+      ]
+    }
+  },
+  "hostedVenue": {
+    "label": "ubuntu-24.04",
+    "node": "24.22.0",
+    "python": "3.12.3",
+    "gitMinimum": "2.43.0",
+    "npmVersion": "observed, not invented",
+    "uid": "actual ordinary UID==EUID and nonzero",
+    "runnerEnvironment": "github-hosted",
+    "jobTimeoutMinutes": 30,
+    "executionStepTimeoutMinutes": 11,
+    "managedCheckoutAndSetupOutsideExecutionPhaseBudget": true
+  },
+  "executionBounds": {
+    "sampledControllerAndDescendantsBytes": 536870912,
+    "incrementalOwnedAllocationBytes": 134217728,
+    "receiptReserveBytes": 8388608,
+    "allocationScope": "owned ROOT plus positive allocation growth of original four source outputs; managed original checkout baseline excluded",
+    "wholeCheckedSeconds": 600,
+    "closureReserveSeconds": 15,
+    "npmCiSeconds": 180,
+    "originalCommandSeconds": [
+      60,
+      60,
+      60,
+      60,
+      120
+    ],
+    "diagnosticStreamBytes": 4194304,
+    "fullTreeOrIndexStreamBytes": 8388608,
+    "individualOutputBytes": 16777216,
+    "entryMemoryBytes": 3221225472,
+    "runningMemoryResidualBytes": 2684354560,
+    "entryDiskBytes": 2415919104,
+    "runningDiskResidualBytes": 2281701376,
+    "notKernelQuotas": true
+  },
+  "custody": {
+    "sourceImmutableSelected": 3099,
+    "sourceAllowedOutputs": 4,
+    "actualGitHeadAndFullIndexRequired": true,
+    "unchangedGitMetadataAndNamespaceRequired": true,
+    "toolAndInstalledCompilerPhysicalBeforeAfterRequired": true,
+    "subreaper": "Linux process-local PR_SET_CHILD_SUBREAPER and verification",
+    "cleanup": "observed own birth-qualified descendants only",
+    "twoEmptyOwnFamilySamples": true,
+    "noProcessCountAdmissionCaps": true,
+    "parentControllerReturn": "independent Root/job review remains required",
+    "sourceAndCompilerFailureObservations": "attempted with complete captured failure and partial outputs; incomplete custody remains failure",
+    "alwaysArtifactUpload": true,
+    "artifactRetentionDays": 14,
+    "failedGatesPreserved": true
+  },
+  "actualStatus": {
+    "authorSyntax": "NOT_RUN",
+    "rootReportedFinalInertCheck": "Root reported actual d55 YAML/Python verification returned0; receipt not supplied to this author at sealing, remains separate Root authority",
+    "workflowExecution": "NOT_RUN",
+    "originalFive": "NOT_RUN",
+    "actualToolsCompilerSourceOutputs": "UNOBSERVED",
+    "independentPeer": "PENDING_SEALED_SHARE_RECEIPT",
+    "treeCommitRef": "NOT_CREATED_BY_THIS_LANE"
+  },
+  "nextOwnerActions": [
+    "Share seals independent source peer",
+    "Root independently verifies final source and constructs isolated driver branch using normal ownership",
+    "Root dispatches exact existing target_validation_group value when ready",
+    "Root independently reviews full actual logs, outputs, tools, source/index and job/process return before acceptance"
+  ]
+}
