@@ -802,8 +802,9 @@ struct HanlinConversationTerminalSnapshotTests {
         }
 
         func state() throws -> MessageOpenUIStateStore {
-            try #require(presentation.state(for: message, conversation: record,
-                conversationID: #require(record.id), context: context, temporary: false))
+            let conversationID = try #require(record.id)
+            return try #require(presentation.state(for: message, conversation: record,
+                conversationID: conversationID, context: context, temporary: false))
         }
 
         func durableBytes() throws -> Data? {
@@ -855,7 +856,9 @@ struct HanlinConversationTerminalSnapshotTests {
                 conversationID: try #require(f.record.id), context: f.context, temporary: false) == nil)
             state.set(.string("later"), for: "field")
             oldCallback?(state.snapshot)
-            #expect(!f.presentation.hasPendingSnapshotWrites && (try f.durableBytes()) == bytes)
+            let hasNoPendingWritesAndRetainsBytes = try !f.presentation.hasPendingSnapshotWrites
+                && f.durableBytes() == bytes
+            #expect(hasNoPendingWritesAndRetainsBytes)
         }
     }
 
@@ -973,8 +976,9 @@ struct HanlinConversationTerminalSnapshotTests {
             f.context.insert(successor)
             f.record.messages = [f.message, successor]
             try f.context.save()
+            let conversationID = try #require(f.record.id)
             let state = try #require(f.presentation.state(for: successor, conversation: f.record,
-                conversationID: #require(f.record.id), context: f.context, temporary: false))
+                conversationID: conversationID, context: f.context, temporary: false))
             state.set(.string("new admitted"), for: "field")
             let successorJoin = f.presentation.captureSnapshotWritesForDrain(for: successor, conversation: f.record)
             try await successorJoin()

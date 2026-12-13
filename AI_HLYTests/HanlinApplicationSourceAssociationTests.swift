@@ -199,7 +199,9 @@ struct HanlinApplicationSourceAssociationTests {
             try HanlinConversationSourceAssociation.replace(record, with: oversized, expected: Data([1]), in: context)
         }
         #expect(record.hostSourceAssociationData == Data([1]) && record.input == "Pending original draft")
-        #expect(context.hasChanges && (try durableBytes(#require(record.id), in: container)) == Data([1]))
+        let retainsPendingChangesAndOriginalBytes = try context.hasChanges
+            && durableBytes(#require(record.id), in: container) == Data([1])
+        #expect(retainsPendingChangesAndOriginalBytes)
     }
 
     @Test
