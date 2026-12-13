@@ -27,7 +27,17 @@ private final class NodePackagesModel {
     }
     func update(_ item: NodePackageDetails) { packageName = item.name; version = ""; install() }
     func uninstall(_ item: NodePackageDetails) { run { try await AppRuntimeCore.shared.nodePackages.uninstall(name: item.name); await self.reload() } }
-    func probe(_ item: NodePackageDetails) { run { let result = try await AppRuntimeCore.shared.nodePackages.probe(item); self.probeOutput = result.stdout + result.stderr } }
+    func probe(_ item: NodePackageDetails) {
+        run {
+            let result = try await AppRuntimeCore.shared.nodePackages.probe(item)
+            self.probeOutput = result.stdout + result.stderr
+            if result.wasCancelled { throw CancellationError() }
+            if result.didTimeOut { throw RuntimeCoreError.executionTimedOut }
+            guard result.exitCode == 0 else {
+                throw RuntimeCoreError.runtimeFailure(RuntimeL10n.string("Failed"))
+            }
+        }
+    }
     func cancel() { operation?.cancel(); operation = nil; isBusy = false; message = RuntimeL10n.string("Cancelled") }
 
     private func run(markCompleted: Bool = true, _ body: @escaping @MainActor () async throws -> Void) {
