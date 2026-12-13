@@ -1,0 +1,39 @@
+{
+  "schema": "M_UNIFIED_SDK_NO_NEW_EDIT_INTAKE_CAPSULE_V1",
+  "repository": "davidpovarsky/hanlin-ai",
+  "status": "EXISTING_ORIGINAL_SOURCE_AND_ACCEPTANCE_LANES_NO_NEW_EDIT",
+  "entries": [
+    {
+      "name": "intake/HANDOFF.json",
+      "provenance": "M authored bounded metadata attribution only",
+      "pin": {
+        "bytes": 734,
+        "sha256": "9a229a64ad870937f0ca13387dcea85d947bc38e9b108ea46a16b39783ad5e3a",
+        "gitBlob": "5627f2d5317e00c82cd4f461f8f0fecf21cea808"
+      },
+      "text": "{\n  \"schema\": \"M_UNIFIED_SDK_REQUIREMENT_HANDOFF_V1\",\n  \"status\": \"EXISTING_ORIGINAL_SOURCE_AND_ACCEPTANCE_LANES_NO_NEW_EDIT\",\n  \"taskID\": \"1220917943204408\",\n  \"originalExpoCommit\": \"1e2de2517a90358a6138a40455d734bbd308cc54\",\n  \"decision\": \"Preserve the published implementations and their independent acceptance histories. No distinct unowned compiler/source defect is established by this intake; do not recreate the fixes, rerun old cases or manufacture tooling.\",\n  \"findings\": {\n    \"bytes\": 4054,\n    \"sha256\": \"d42b3cbb75123c9243bd51458b354d79153e551007e662d52937c0a0ef968ef4\",\n    \"gitBlob\": \"f4a7955c08bfa93e20ce012bd34bb39c28cf47ee\"\n  },\n  \"rawPrivateExcluded\": true,\n  \"newSourceReads\": 0,\n  \"testsRun\": 0,\n  \"native\": 0\n}\n"
+    },
+    {
+      "name": "intake/FINDINGS.json",
+      "provenance": "M authored bounded metadata attribution only",
+      "pin": {
+        "bytes": 4054,
+        "sha256": "d42b3cbb75123c9243bd51458b354d79153e551007e662d52937c0a0ef968ef4",
+        "gitBlob": "f4a7955c08bfa93e20ce012bd34bb39c28cf47ee"
+      },
+      "text": "{\n  \"schema\": \"M_UNIFIED_SDK_AUTHORING_REQUIREMENT_INTAKE_V1\",\n  \"status\": \"EXISTING_ORIGINAL_SOURCE_AND_ACCEPTANCE_LANES_NO_NEW_EDIT\",\n  \"taskID\": \"1220917943204408\",\n  \"parentTaskID\": \"1220917834401761\",\n  \"qualification\": \"Authored bounded attribution from one current private task read. This does not substitute for original source providers or repeat an accepted peer.\",\n  \"scope\": \"Resolve whether the selected SDK/compiler consistency requirement exposes an unowned implementation gap before creating new code.\",\n  \"originalSourceReferences\": [\n    {\n      \"label\": \"loader.resolve\",\n      \"repository\": \"davidpovarsky/hanlin-ai\",\n      \"commit\": \"058a8fdcb098b0aad0c88104e62ef49a2a40f135\",\n      \"tree\": \"0e3f0d5c1b8d3f545dbf10f2c16cfdd240bf83fa\",\n      \"soleParent\": \"dc55fddc1e3904077cc6b1ca919fa1ef4b081156\",\n      \"branch\": \"hanlin/miniapps-authoring-loader-resolve-8c41bf36\",\n      \"history\": \"Original publication and independent acceptance are recorded; one new callback had passed with39 prior callbacks excluded. Preserve the original partial-publication STOP and separately accepted retained response.\"\n    },\n    {\n      \"label\": \"SDK declaration roots\",\n      \"repository\": \"davidpovarsky/hanlin-ai\",\n      \"commit\": \"86cd9465b8d63c1d70134ae672290d0cc5f5d106\",\n      \"tree\": \"cc5749d98d9e34a22495669d4df592cb7add92fa\",\n      \"soleParent\": \"dc55fddc1e3904077cc6b1ca919fa1ef4b081156\",\n      \"branch\": \"hanlin/miniapps-authoring-sdk-roots-8c41bf36\",\n      \"history\": \"Separate accepted source sibling, with its own single new callback acceptance. It is not implicitly composed into the Expo child.\"\n    },\n    {\n      \"label\": \"Expo generated-output ownership\",\n      \"repository\": \"davidpovarsky/hanlin-ai\",\n      \"commit\": \"1e2de2517a90358a6138a40455d734bbd308cc54\",\n      \"tree\": \"66d9b21953deb249b17596a4943e648193e2bdbb\",\n      \"soleParent\": \"058a8fdcb098b0aad0c88104e62ef49a2a40f135\",\n      \"branch\": \"hanlin/miniapps-authoring-expo-resource-outputs-8c41bf36\",\n      \"paths\": [\n        \"AI_HLY/Downstream/RuntimeCore/Node/Host/miniapp-authoring.mjs\",\n        \"AI_HLY/Downstream/RuntimeCore/Node/Host/Tests/miniapp-authoring.test.mjs\"\n      ],\n      \"history\": \"Original source publication, full peer and Root adoption are recorded. The two-file52+/1 change preserves generated bundle/map destinations during declared resource copying through the existing output-ownership guard.\"\n    }\n  ],\n  \"remainingBoundary\": {\n    \"recordTimeUTC\": \"2026-12-11T19:20:16.365Z\",\n    \"statusInLatestTaskRecord\": \"AUTHORED_NOT_RUN_FOR_ORIGINAL_EXPO_CALLBACK\",\n    \"meaning\": \"The original fixture has one callback with two generated-output collision cases and requires genuine explicitly supplied Expo/Metro tooling. Missing tooling is not a PASS. Its40 earlier callbacks remain separately preserved.\",\n    \"owner\": \"Original integrator retains source composition and qualification of the genuine Expo tooling. This pass issues no host/runtime or source permission.\",\n    \"currentLimit\": \"The task's latest record is evidence of its recorded boundary, not a new assertion that no later run exists elsewhere.\"\n  },\n  \"decision\": \"Preserve the published implementations and their independent acceptance histories. No distinct unowned compiler/source defect is established by this intake; do not recreate the fixes, rerun old cases or manufacture tooling.\",\n  \"privacy\": \"No raw task notes, comments, returned task provider or code copied from a private comment is embedded.\",\n  \"limits\": [\n    \"No current59f or liveMain source equivalence is inferred.\",\n    \"No fresh source/branch/ref/CI/native acceptance is claimed from metadata.\",\n    \"The historical one-pass publication counts and test outcomes remain original-owner attributions, not new M tool calls.\",\n    \"The broad task remains open for its original integration, SDK/system and physical acceptance requirements.\"\n  ],\n  \"counts\": {\n    \"privateTaskReads\": 1,\n    \"newSourceReads\": 0,\n    \"newTreeReads\": 0,\n    \"sourceWrites\": 0,\n    \"compiler\": 0,\n    \"tests\": 0,\n    \"native\": 0\n  }\n}\n"
+    },
+    {
+      "name": "intake/PRIVATE-CUSTODY-ATTRIBUTION.json",
+      "provenance": "M authored bounded metadata attribution only",
+      "pin": {
+        "bytes": 751,
+        "sha256": "867439627eb1335f269aca54edac93c72c84c88a073c5f4d0c0799895e1a7ca8",
+        "gitBlob": "6a0f83ba7dd906ab8ce5bd5a9da90acbca00d7a6"
+      },
+      "text": "{\n  \"schema\": \"M_UNIFIED_SDK_PRIVATE_CUSTODY_ATTRIBUTION_V1\",\n  \"taskID\": \"1220917943204408\",\n  \"returnedAtUTC\": \"2026-12-13T04:25:11.016Z\",\n  \"privateProviderPin\": {\n    \"bytes\": 629009,\n    \"sha256\": \"a4a8c56902040600b3b9c47cdcd436f886f04495bf19852fb9f92e00b81e446f\",\n    \"gitBlob\": \"a003a90b1e4d818e989d8492e05d0ca6ef6d2857\"\n  },\n  \"commentCount\": 44,\n  \"usedBoundary\": \"Latest four original Node authoring publication/acceptance records only; no semantic audit of the entire task history.\",\n  \"rawProviderHeldPrivately\": true,\n  \"rawProviderEmbedded\": false,\n  \"localDisplayHistory\": \"Initial output exceeded the display budget. The complete provider was already retained; bounded local selection used the same bytes without another task call.\"\n}\n"
+    }
+  ],
+  "entryCount": 3,
+  "aggregateBytes": 5539
+}

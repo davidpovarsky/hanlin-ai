@@ -1,0 +1,130 @@
+{
+  "schema": "ROOT_HANLIN_EVIDENCE_INDEX_UPDATE_V1",
+  "status": "SOURCE_EVIDENCE_AND_REUSED_WORK_ONLY",
+  "recordedAtUTC": "2026-12-13T04:50:06Z",
+  "repository": "davidpovarsky/hanlin-ai",
+  "branch": "evidence/hanlin-8c41bf36-continuation-20261212-0629",
+  "expectedOldHead": "aad94f7a17aaa94df699d09b71ec0c75177d05c6",
+  "baseTree": "52f2c04c99b3392790aed7ceb23c8c3cfc50a58a",
+  "existingRows": 372,
+  "expectedRows": 382,
+  "priorEvidencePreserved": "All372 previous records remain byte-identical.",
+  "objects": [
+    {
+      "name": "INT06-CURRENT-EXPO-ADAPTER-NO-EDIT.json",
+      "pin": {
+        "bytes": 167046,
+        "sha256": "9f498235168918737b32009d2feb88982f71a19d7494663cd2b31c630fbe8c43",
+        "gitBlob": "09b1784b57b7d4b997dec8170ce67d40e8eb78ad"
+      },
+      "entries": 31,
+      "aggregateBytes": 140587,
+      "meaning": "Original59f unknown runtime-kind rejection is already present; broader OS/device acceptance remains open."
+    },
+    {
+      "name": "MINIAPPS-PRODUCT-DEVELOPMENT-EXISTING-WORK.json",
+      "pin": {
+        "bytes": 194040,
+        "sha256": "7bc46cddc0a563691a0b58f41c74e8301d2ffa4c1d42f2f413c48a35b40a6978",
+        "gitBlob": "2d8b1d41b0e055abc933106d1378e7aea4129957"
+      },
+      "entries": 28,
+      "aggregateBytes": 169672,
+      "meaning": "Original0b6/PR44 product/development separation retained; default Library entry current qualification remains open."
+    },
+    {
+      "name": "MINIAPPS-UNIFIED-SDK-EXISTING-WORK.json",
+      "pin": {
+        "bytes": 7136,
+        "sha256": "2832eed37097d9ea82da146f73f26be62e2a8c15169a7c8e8d21542d1001be82",
+        "gitBlob": "1ea856794851da6369e14c1527b7c9aca8aebea1"
+      },
+      "entries": 3,
+      "aggregateBytes": 5539,
+      "meaning": "Original unified SDK and Expo authoring implementations retained; no new compiler source or repeated test."
+    },
+    {
+      "name": "LINUX05-ORIGINAL-OWNER-DEPENDENCY-NO-EDIT.json",
+      "pin": {
+        "bytes": 5380,
+        "sha256": "6e407a1c54949945f167116f04aa0875c6de2812f1fe4f53a186e83ce36f7eb8",
+        "gitBlob": "b301cc2c800ce69965720d657367f092947136f1"
+      },
+      "entries": 3,
+      "aggregateBytes": 3866,
+      "meaning": "Original Linux owner and G0/G1/provider02/03 dependency retained; no alternate implementation."
+    },
+    {
+      "name": "NATIVESCRIPT-RESUME-CURRENT-SOURCE-NO-EDIT.json",
+      "pin": {
+        "bytes": 331066,
+        "sha256": "48e797c339bbaa7ce205d0b9f54a51fadb4dc97bc0fbef31607d4687f7e18da8",
+        "gitBlob": "c9152d42161728c8e9fdc13c91ace0f7fe2829b9"
+      },
+      "entries": 39,
+      "aggregateBytes": 300148,
+      "meaning": "Original59f action/generation/exported-symbol and headless generation guards qualified; broader queue/replay/native acceptance remains separate."
+    },
+    {
+      "name": "GEMINI-FORMATTED-JPEG-PARTS-PROPOSAL.json",
+      "pin": {
+        "bytes": 1291959,
+        "sha256": "c84d6d573e4728bafc6a98c7ce5d83b2da5ae2ec2558f939f93c2689940d5ad5",
+        "gitBlob": "9986ab00a871206d11d819be42fbbe19b3862ac8"
+      },
+      "entries": 84,
+      "aggregateBytes": 1196344,
+      "meaning": "H15 original ordered text/JPEG request conversion; three methods/13 invocations authored not run."
+    },
+    {
+      "name": "GEMINI-FORMATTED-JPEG-PARTS-M-SOLE-PEER.json",
+      "pin": {
+        "bytes": 114326,
+        "sha256": "dee56839f132bb74a67588667cc37ce192fb29651ec2a62ae9e16948af584121",
+        "gitBlob": "bba770afffef1ad1df07ea496bb9e1a18431274f"
+      },
+      "entries": 16,
+      "aggregateBytes": 99966,
+      "meaning": "Sole M peer source-clear. M01 corrects only API-type metadata attribution to providerConfiguration; production/fixture/plan unchanged."
+    },
+    {
+      "name": "MEMORY-PUBLISHED-IMPORT-EE-BOUNDARY.json",
+      "pin": {
+        "bytes": 14154,
+        "sha256": "c4c0dff24aa0204984da1542e9bf5c356d3e1c2b6fc49063f05ff8d2e5303373",
+        "gitBlob": "a629a903a108454139e92e8d9a2fb98370cb8b5f"
+      },
+      "entries": 0,
+      "aggregateBytes": 0,
+      "meaning": "Metadata-only qualification: published public import route reaches separately licensed EE. Full compiled source and operational custody remain private. No install or production adoption."
+    },
+    {
+      "name": "COREAI-CHATML-ORIGINAL-PUBLICATION-READINESS.json",
+      "pin": {
+        "bytes": 64467,
+        "sha256": "85638b1a41de610981780f1aa0a95d7ce72f21f50b97e72c7d74e31e26a4a3e9",
+        "gitBlob": "a14ea3894f8703e2c93e7f8228a08760681792d2"
+      },
+      "entries": 7,
+      "aggregateBytes": 59293,
+      "meaning": "Original H1 source/peer/plan retained with current PRO disposition still missing; completed prior stream publication explicitly excluded from replay."
+    }
+  ],
+  "counts": {
+    "newObjects": 9,
+    "newObjectBytes": 2189574,
+    "completeMembers": 211,
+    "aggregateMemberBytes": 1975415,
+    "productSourceWrites": 0,
+    "testsRun": 0,
+    "nativeEntries": 0,
+    "TestFlightReleases": 0
+  },
+  "privacy": "Original public source and authored technical findings only. Raw task/provider coordination, signing/ASC data, private EE-containing receipts and full compiled EE source are excluded.",
+  "limits": [
+    "H15 source-clear is not compiler, provider, test, UI or native acceptance.",
+    "Current production import licensing and model/storage integration are unresolved for the conditional Memory choice.",
+    "Existing-work findings do not mark broad tasks complete or repeat previously accepted tests.",
+    "Original isolated publication plans retain their actual remaining current owner conditions."
+  ]
+}

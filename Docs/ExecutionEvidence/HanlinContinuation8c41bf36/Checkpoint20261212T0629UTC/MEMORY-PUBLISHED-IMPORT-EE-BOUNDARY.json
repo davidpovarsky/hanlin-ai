@@ -1,0 +1,291 @@
+{
+  "schema": "B_MEMORY_PINNED_PACKAGE_LICENSE_AND_IMPORT_ASSESSMENT_V1",
+  "status": "SOURCE_QUALIFIED_WITH_MATERIAL_EE_DISTRIBUTION_BOUNDARY_NO_PACKAGE_EXECUTION",
+  "author": "/root/backlog_product",
+  "requirement": {
+    "parent": "1221038457230171",
+    "p0": "1221442861455235",
+    "privacy": "Task notes and owner history remain private; this report contains only requirement identifiers and authored technical findings."
+  },
+  "predecessor": {
+    "adr": "f6744c0ee05e79208b0358f336efe158e16b7dbe",
+    "sourceCorpus": "6aaca090497cce590ad3e94ed9f5e42202e970b6",
+    "meaning": "This is an additive qualification of the conditional Mastra candidate, not production adoption."
+  },
+  "source": {
+    "repository": "mastra-ai/mastra",
+    "commit": "35e3576b07b2584452d7997ee148cef8a6d3b5b4",
+    "pnpmLock": {
+      "bytes": 2141893,
+      "sha256": "50a3d1f9dce76a1838399985432bbc5aa2eb53c7f00173034c7d7302cd1aed70",
+      "gitBlob": "f384050f8109b54eda485d0c3feaa347c332ba43"
+    },
+    "publishedPackages": [
+      {
+        "name": "@mastra/core",
+        "version": "1.89.0",
+        "tarball": {
+          "bytes": 10173989,
+          "sha256": "53b921555c1fae248c1d72688c7bd6c8f14a21d34d8d80d2e919443260e3d13f",
+          "sha1": "269ff9f5398c276705eeaa28cc9e94287f861df3",
+          "integrity": "sha512-3bXVXrKgzxcu0dNeQp54uPsVByXRM80OE6D6+j4l3EKhHuHTIhWpMdoPNGWlkIyyjZprva2JahMAc1+2LTsB8A==",
+          "fullIntegrityExact": true
+        },
+        "unpackedBytes": 45956400,
+        "fileCount": 2557,
+        "packageJSON": {
+          "bytes": 31694,
+          "sha256": "d10d5f1708ccf09e72256595fa81c4afefb86b28d191b5d3e9a762f3eb0c04ea",
+          "gitBlob": "683ef5a7dbc3e4819186e288feede043b78d01e8"
+        },
+        "license": {
+          "bytes": 1258,
+          "sha256": "f0351b469d1548e547882f01d2486a90f6bd0ff3c89defec841bbf5641265776",
+          "gitBlob": "e1b6e4b6455a882dbbf66ee0b13101ec584d5e63"
+        }
+      },
+      {
+        "name": "@mastra/memory",
+        "version": "1.44.0",
+        "tarball": {
+          "bytes": 1185229,
+          "sha256": "940685b8e2c8f21042aa97d9c2d7cfc2401fddcfb14210271e8e8106f5a52118",
+          "sha1": "4a722b8a51099c43d575397eb94fe81ef4555801",
+          "integrity": "sha512-wM9AAr3KR37BCisFKAhPHvE883OkTAkGK+EhO0jGQaF9regH9QSHC9vxRj0kWzoBnmVuHeqnGpBtvKBp+n5wgg==",
+          "fullIntegrityExact": true
+        },
+        "unpackedBytes": 4917242,
+        "fileCount": 145,
+        "packageJSON": {
+          "bytes": 3044,
+          "sha256": "451314c73a4c7b5c633763d0db1004c9bce918844cc590102d342b26a1568781",
+          "gitBlob": "21b4e702a922ad7434632164ac8039d028151524"
+        },
+        "license": {
+          "bytes": 1258,
+          "sha256": "f0351b469d1548e547882f01d2486a90f6bd0ff3c89defec841bbf5641265776",
+          "gitBlob": "e1b6e4b6455a882dbbf66ee0b13101ec584d5e63"
+        }
+      },
+      {
+        "name": "@mastra/schema-compat",
+        "version": "1.4.3",
+        "tarball": {
+          "bytes": 532611,
+          "sha256": "4091d38ed8b17f2f34d2c2cb4e86489b5c25443329873973643652eedaf7aeff",
+          "sha1": "88642f04cb787e5e08ba61aeae384ff5b32d97fc",
+          "integrity": "sha512-W7Xq/oSsg2F6YlorbcsJk7iOkyGztTSmOOD1apKyoZHmYuEfngv24h7Dc8OkoMTioVc4DmoZT0JZw0mn/c14pA==",
+          "fullIntegrityExact": true
+        },
+        "unpackedBytes": 2689655,
+        "fileCount": 115,
+        "packageJSON": {
+          "bytes": 5372,
+          "sha256": "ea775b8cd38525b963da523d3fd28d16135bcaa30cfd812f68e2ea1065d1c907",
+          "gitBlob": "ded3038fddaeaaff7e0bf6dd621d9a5dd73506a5"
+        },
+        "license": {
+          "bytes": 1258,
+          "sha256": "f0351b469d1548e547882f01d2486a90f6bd0ff3c89defec841bbf5641265776",
+          "gitBlob": "e1b6e4b6455a882dbbf66ee0b13101ec584d5e63"
+        }
+      }
+    ],
+    "gitHead": "Absent from all three actual registry version records; compiled content is not asserted byte-equivalent to a Git source revision.",
+    "engine": "All three published packages declare Node >=22.13.0. The original source monorepo declares ^22.19.0 || >=24.11.0 with pnpm11.21.0; Hanlin's previously held Node24.5 does not satisfy that monorepo build declaration. Published-package execution and NodeMobile compatibility remain unrun."
+  },
+  "archiveQualification": {
+    "firstRead": "Successful read, but its inline provider was truncated 1209143 to127117 with no continuation; not treated as full custody.",
+    "explicitRecovery": {
+      "json": {
+        "bytes": 1120578,
+        "sha256": "5d266df4bb108abf43647e8682ad3d99fd81da35423ba68dd7710f8ba82a82a2",
+        "gitBlob": "41bb8ace11685c3140094737a9c352a530e386ec"
+      },
+      "selectedMembers": 24,
+      "selectedSourceBytes": 472757,
+      "allPinsExact": true,
+      "privateOnly": true
+    },
+    "newMissingCompiledSourceRead": {
+      "startedAtUTC": "2026-12-13T04:26:18.406010+00:00",
+      "endedAtUTC": "2026-12-13T04:26:22.292770+00:00",
+      "httpAttempts": 3,
+      "sourceMembers": 197,
+      "javascriptMembers": 191,
+      "selectedBytes": 16412282,
+      "fullReceipt": {
+        "bytes": 18838528,
+        "sha256": "3230202c6c454539cf187fde822896b31120a24226bad394192ac960c031cfbe",
+        "gitBlob": "cfd97dcacb5e8b62a0745725e7e280b4dce9e37b"
+      },
+      "privateOnly": true,
+      "allNamedMembersPresent": true,
+      "allFullTarballAndArchiveTotalsExact": true
+    },
+    "noPackageEvaluation": true,
+    "noArchiveExtraction": true,
+    "noInstallation": true
+  },
+  "lockClosure": {
+    "rootEdges": 40,
+    "snapshots": 253,
+    "packageVersions": 253,
+    "onlyOptionalSnapshots": 102,
+    "missingIntegrity": 0,
+    "unresolved": 0,
+    "requiredSnapshots": 151,
+    "optionalOnlySnapshots": 102,
+    "qualification": "Exact production dependencies of the three pinned monorepo importers, retaining that monorepo's resolved peer selections and optional paths. This is not a minimal runtime import closure or independent license audit of all transitive packages. Zero missing-integrity rows does not establish every package's license."
+  },
+  "supportedPublicAPI": {
+    "import": "@mastra/memory/processors exports the original ObservationalMemory class.",
+    "model": "The actual declaration permits an explicit model object through AgentConfig.model. Its auto/default provider path must not be used by Hanlin. Public model types distinguish raw V2/V3/V4 contracts from Mastra's wrapped model type.",
+    "storage": "The actual constructor requires MemoryStorage. Public methods include observe, reflect, record/history access and clear. Existing abstract/default storage methods do not themselves establish Hanlin's atomic conditional commit/tombstone guarantees.",
+    "cancellation": "observe exposes abortSignal; the public manual reflect signature does not. Existing ADR limits remain.",
+    "originalPolicy": "Provider-first SDK ownership, no new accounts/keys/model fallback, no mandatory embeddings/vector store, canonical memory ownership, deletion/privacy/migration and original fixes remain unchanged."
+  },
+  "confirmedEEDependency": {
+    "classification": "Positive exact static-import chain; not inferred solely from a package name or regex inventory.",
+    "chain": [
+      {
+        "package": "@mastra/memory",
+        "file": "package/dist/processors/index.js",
+        "pin": {
+          "bytes": 1072,
+          "sha256": "dd80b28e26201726ae8e5a11ba7d0f6e5a99b609a9ee14bf2ae93c028b70e1a4",
+          "gitBlob": "54b5cb7aabe83f70a9a85184c3c56512ea3ed004"
+        },
+        "next": "package/dist/src-BqN9H5i5.js",
+        "relation": "Published ESM re-export"
+      },
+      {
+        "package": "@mastra/memory",
+        "file": "package/dist/src-BqN9H5i5.js",
+        "pin": {
+          "bytes": 1809232,
+          "sha256": "dd76d1e2f8eee007258f7a6820d72e9b2afbcc59c42b850e1df690603d86beef",
+          "gitBlob": "1da9b6ba87f354b16379abd9e6345655e99ebf88"
+        },
+        "next": "@mastra/core/storage",
+        "relation": "Actual top-level import of InMemoryStore, line25; core/agent and core/memory imports independently present."
+      },
+      {
+        "package": "@mastra/core",
+        "file": "package/dist/storage/index.js",
+        "pin": {
+          "bytes": 46673,
+          "sha256": "498c0fe3d217289139557ff7c5355e044f3745fcdce8942daf886f09c2e242f6",
+          "gitBlob": "3c0552a0961c75873c575514879517eba656545e"
+        },
+        "next": "package/dist/execution-fence-TT5-1DyK.js",
+        "relation": "Actual public ESM import/re-export shared chunk"
+      },
+      {
+        "package": "@mastra/core",
+        "file": "package/dist/execution-fence-TT5-1DyK.js",
+        "pin": {
+          "bytes": 4967206,
+          "sha256": "5e2f128d61f4c64d6ad0da1cb1b2004ec2c9ec34029ffa77dbea1ce9a9f145d9",
+          "gitBlob": "455fcc4b3ef2cfed5a2f01f3c97a53b08065bded"
+        },
+        "next": "package/dist/ee-iTj2bRDt-By_B9ngH.js",
+        "relation": "Actual top-level import, line18, of FGA helpers and permissions"
+      },
+      {
+        "package": "@mastra/core",
+        "file": "package/dist/ee-iTj2bRDt-By_B9ngH.js",
+        "pin": {
+          "bytes": 54683,
+          "sha256": "369123235b4cae6d6588452332f1805a71fb5b737ca468b31f25a443702520a6",
+          "gitBlob": "ada9c61b92fcd5caa4122a9cc55448c18c548374"
+        },
+        "relation": "Compiled module explicitly identifies Mastra Enterprise License / ee/LICENSE in its own documentation."
+      }
+    ],
+    "meaning": "The published public-import route includes separately licensed code. The package.json Apache-2.0 field and sideEffects:false declaration do not establish an EE-free distributed artifact.",
+    "noAlteration": "No license/entitlement checks, source algorithms, module contents or bundler outputs were changed. No EE activation or license-server call occurred."
+  },
+  "license": {
+    "bundledNotice": "The identical top-level LICENSE.md excludes ee code from the otherwise Apache-2.0 source and preserves third-party component licenses.",
+    "enterpriseSource": {
+      "path": "ee/LICENSE",
+      "gitBlob": "689ca0ad0738b43358c8c6c61f1b05667dba4fac",
+      "pin": {
+        "bytes": 14363,
+        "sha256": "96bc23758db3694296e7b91774b0c7109a3bb8394cceac58a058080ecf8d32cc",
+        "gitBlob": "689ca0ad0738b43358c8c6c61f1b05667dba4fac"
+      },
+      "version": "2.0",
+      "effectiveDate": "2026-09-22"
+    },
+    "development": "The retained EE terms distinguish own Development and Testing without end-user/business data from Production Use. Any future synthetic development proof must remain within that stated scope; it is not production permission.",
+    "production": "The retained EE terms require a written agreement and an enabling license key for Production Use and restrict redistribution. No such entitlement or clean non-EE bundle has been established in this task.",
+    "thirdParty": "The 253-package lock closure and bundled internal modules require their own notice/license mapping before a distribution assessment. No blanket Apache label is applied."
+  },
+  "importInventory": {
+    "method": "Bounded source-only regex candidate inventory followed by exact source excerpts for material edges and computed-call contexts; no JavaScript evaluation.",
+    "candidates": 122,
+    "candidateSourceBytes": 14819160,
+    "limits": "Candidate count is an over-approximation and contains documentation/template text. It is not an AST completeness proof or evidence that all candidates execute.",
+    "classified": [
+      {
+        "kind": "literal dynamic imports with interleaved comments",
+        "targets": [
+          "chat",
+          "chat/ai/tanstack",
+          "@json-render/chat"
+        ],
+        "context": "Original lazy channel/generative-UI helpers; runtime invocation not observed."
+      },
+      {
+        "kind": "computed built-in import helper",
+        "targets": [
+          "node:module",
+          "node:dns"
+        ],
+        "context": "Actual shown callers feed fixed Node module names; its createRequire path separately names undici. Not a proof that every possible runtime id is closed."
+      },
+      {
+        "kind": "computed lazy optional loader",
+        "targets": [
+          "execa",
+          "@ast-grep/napi"
+        ],
+        "context": "Original local process / AST workspace helpers. Not a new dependency request or proof they run in an OM-only case."
+      },
+      {
+        "kind": "generated runner template",
+        "targets": [
+          "programModule"
+        ],
+        "context": "A source string for a separate code-mode runner, not an import executed by this data inspection."
+      },
+      {
+        "kind": "non-import matches",
+        "targets": [
+          "KnowledgeRun.require method",
+          "comment examples",
+          "AJV generated-code strings"
+        ],
+        "context": "These are retained false-positive classifications, not actual dependency calls."
+      }
+    ],
+    "sideEffects": "Published ESM static dependencies and bundled top-level code require actual admission analysis. The excerpts show declarations and lazy helpers; they do not prove that importing the whole package is free of network, environment or filesystem effects."
+  },
+  "next": {
+    "production": "Do not place the current compiled route into a distributable Hanlin bundle until the EE and third-party boundary is resolved with an actually supported, licensed artifact.",
+    "development": "A future small synthetic proof may be prepared only with a concrete pinned dependency/runtime plan, explicit inert model, isolated in-memory storage and a hard no-network/no-key boundary. It would qualify only that development case, not native integration, production licensing or canonical persistence.",
+    "remaining": "Exact minimal import closure, transitive notices, any non-EE distributable artifact, runtime/model bridge compatibility and real app storage privacy/cancellation remain open."
+  },
+  "counts": {
+    "sourceWrites": 0,
+    "installs": 0,
+    "packageImports": 0,
+    "modelCalls": 0,
+    "AppleCalls": 0,
+    "native": 0,
+    "tests": 0
+  },
+  "createdAtUTC": "2026-12-13T04:35:32.350Z"
+}

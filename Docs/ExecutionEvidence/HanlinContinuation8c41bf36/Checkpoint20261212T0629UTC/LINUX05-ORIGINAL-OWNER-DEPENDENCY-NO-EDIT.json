@@ -1,0 +1,39 @@
+{
+  "schema": "M_LINUX05_ORIGINAL_OWNER_NO_EDIT_CAPSULE_V1",
+  "repository": "davidpovarsky/hanlin-ai",
+  "status": "ORIGINAL_OWNER_DEPENDENCY_BLOCKED_NO_PRODUCT_EDIT",
+  "entries": [
+    {
+      "name": "intake/HANDOFF.json",
+      "provenance": "M authored bounded metadata attribution only",
+      "pin": {
+        "bytes": 1162,
+        "sha256": "9c1193eb267be4fedc49ca4a86dc132c2e0eb190d7d18a849a6a2396a14cb1dc",
+        "gitBlob": "b36d024f51d7a754e289f1e32716ad47bea84f10"
+      },
+      "text": "{\n  \"schema\": \"M_LINUX05_INTAKE_HANDOFF_V1\",\n  \"status\": \"ORIGINAL_OWNER_DEPENDENCY_BLOCKED_NO_PRODUCT_EDIT\",\n  \"taskID\": \"1221274829706106\",\n  \"originalOwner\": {\n    \"conversation\": \"conv-ff770f81be75451e8b0afb40f1d7e7da\",\n    \"rootAgent\": \"agent-a4b425662a294f3ca79451d7597b6ff7\",\n    \"qualification\": \"The task's original owner record, not a fresh claim about a running agent.\"\n  },\n  \"dependencyBoundary\": {\n    \"statusInCurrentTask\": \"BLOCKED_DEPENDENCY\",\n    \"gates\": [\n      \"Original G0/G1 decisions\",\n      \"Original provider tasks02/03\"\n    ],\n    \"meaning\": \"Product implementation follows those original gates. Existing original integration points are mapped, but this task does not authorize an alternate VM, broker, SDK or distribution path.\"\n  },\n  \"decision\": \"Preserve the original owner and dependency gates. No independent product-source candidate or host action is justified from this task; continue a different requirement.\",\n  \"findings\": {\n    \"bytes\": 2290,\n    \"sha256\": \"c45e1b7e1f6e900dfe0b255deffc3768114542b6273a0c59ce72a7a1a05a480d\",\n    \"gitBlob\": \"54daf211099b2a1e5953b538e6ded443ce2e8b7e\"\n  },\n  \"noNewProductPermission\": true\n}\n"
+    },
+    {
+      "name": "intake/FINDINGS.json",
+      "provenance": "M authored bounded metadata attribution only",
+      "pin": {
+        "bytes": 2290,
+        "sha256": "c45e1b7e1f6e900dfe0b255deffc3768114542b6273a0c59ce72a7a1a05a480d",
+        "gitBlob": "54daf211099b2a1e5953b538e6ded443ce2e8b7e"
+      },
+      "text": "{\n  \"schema\": \"M_LINUX05_ORIGINAL_DEPENDENCY_INTAKE_V1\",\n  \"status\": \"ORIGINAL_OWNER_DEPENDENCY_BLOCKED_NO_PRODUCT_EDIT\",\n  \"taskID\": \"1221274829706106\",\n  \"parentTaskID\": \"1221274717260888\",\n  \"qualification\": \"Authored bounded attribution from the current private task. No original implementation, simulator or native test is re-reviewed or repeated.\",\n  \"originalOwner\": {\n    \"conversation\": \"conv-ff770f81be75451e8b0afb40f1d7e7da\",\n    \"rootAgent\": \"agent-a4b425662a294f3ca79451d7597b6ff7\",\n    \"qualification\": \"The task's original owner record, not a fresh claim about a running agent.\"\n  },\n  \"requirement\": \"Integrate the original Linux provider with existing MiniApps SDK, Studio, runtime actions and system surfaces while preserving original platform contracts, native renderers, package formats and per-process runtime ownership.\",\n  \"dependencyBoundary\": {\n    \"statusInCurrentTask\": \"BLOCKED_DEPENDENCY\",\n    \"gates\": [\n      \"Original G0/G1 decisions\",\n      \"Original provider tasks02/03\"\n    ],\n    \"meaning\": \"Product implementation follows those original gates. Existing original integration points are mapped, but this task does not authorize an alternate VM, broker, SDK or distribution path.\"\n  },\n  \"latestOriginalCheckpoint\": {\n    \"commit\": \"da79fd090ddc5a953e1e7c75d55318635ead6a58\",\n    \"soleParent\": \"97173cf51d35d1e5f417b59659f0cb4e812590db\",\n    \"pullRequest\": 48,\n    \"recordedState\": \"Draft/open/unmerged in the task's checkpoint\",\n    \"scope\": \"Original simulator allocation-observer and finalizer correction, with narrow accepted controlled tests. It is not MiniApps application integration or a new physical/device result.\",\n    \"acceptanceLimit\": \"The task explicitly keeps MiniApps SDK/Studio/runtime actions/system surfaces unaccepted. Historical execution counts and capacity observations are not current runtime admissions.\"\n  },\n  \"decision\": \"Preserve the original owner and dependency gates. No independent product-source candidate or host action is justified from this task; continue a different requirement.\",\n  \"privacy\": \"Raw private task notes and provider are excluded.\",\n  \"counts\": {\n    \"privateTaskReads\": 1,\n    \"newSourceReads\": 0,\n    \"newTreeReads\": 0,\n    \"sourceWrites\": 0,\n    \"compiler\": 0,\n    \"tests\": 0,\n    \"native\": 0\n  }\n}\n"
+    },
+    {
+      "name": "intake/PRIVATE-CUSTODY-ATTRIBUTION.json",
+      "provenance": "M authored bounded metadata attribution only",
+      "pin": {
+        "bytes": 414,
+        "sha256": "d075dd29e04d5e5ac8d33c91833fa26725ef49b83e8aaf5993c9ac525149c3de",
+        "gitBlob": "452eaacdfd0e37f32b7a5411021e00f204cf2d53"
+      },
+      "text": "{\n  \"schema\": \"M_LINUX05_PRIVATE_CUSTODY_ATTRIBUTION_V1\",\n  \"taskID\": \"1221274829706106\",\n  \"returnedAtUTC\": \"2026-12-13T04:28:26.486Z\",\n  \"privateProviderPin\": {\n    \"bytes\": 13338,\n    \"sha256\": \"0d0e73f573a1ae283d3aa3c8482ccd1e8dc1811b0be8cec247136d2064ac1189\",\n    \"gitBlob\": \"7815b4429440cea2dfc2497c41cff6aa5049d14b\"\n  },\n  \"commentsReturned\": 0,\n  \"rawTaskHeldPrivately\": true,\n  \"rawTaskEmbedded\": false\n}\n"
+    }
+  ],
+  "entryCount": 3,
+  "aggregateBytes": 3866
+}
