@@ -1,0 +1,189 @@
+{
+  "schema": "ROOT_PLUGIN06_IMPORT_FLOW_CURRENT_C24_MECHANICAL_V1",
+  "status": "MECHANICAL_CLEAR_ORIGINAL_SOLE_SEMANTIC_PEER_REUSED",
+  "candidate": {
+    "pin": {
+      "bytes": 1068587,
+      "sha256": "5e9f65e0d6688ebdde542c16ca4f3bf2c456dc77a3130994dbbf7ad33c7d09a4",
+      "gitBlob": "c971e6c0a50b4d39037b88994481cbf8431289df"
+    },
+    "entries": 81,
+    "aggregate": 960486,
+    "fullEntriesVerified": true
+  },
+  "parent": "c24df5c267ed3a6df66066dea500d53fd86b029f",
+  "originalProposal": {
+    "bytes": 128464,
+    "sha256": "edbff6789186c4a77f02128736e8fe1f881f4d2987c00401bc87a1b90dce7cd1",
+    "gitBlob": "401c3daa72148ed2fe2d13a9b1711dc42a7b0254"
+  },
+  "originalPeer": {
+    "bytes": 4137,
+    "sha256": "99cf96eaff405a3d3189e1788a6222a257e5457efa564510d2a5a4da8f75c7df",
+    "gitBlob": "263af9a1d4e1fb33efac3f5ee6f18e23bac95eb0"
+  },
+  "sourcePins": {
+    "before": {
+      "bytes": 23740,
+      "sha256": "5d6a47d057887e34fdab40d61e863652e6710333e58edbe04eb77e4bb4a14f2a",
+      "gitBlob": "16616b1506d83a2ef2f01235b0161da98b902429"
+    },
+    "after": {
+      "bytes": 24068,
+      "sha256": "6daa576cd4e8c34e5444f16d5855a2395d878c836c7f0e72537d93d48da7f6f4",
+      "gitBlob": "dbdeb958bafec1c03960121f94901306a9789ccb"
+    },
+    "resource": {
+      "bytes": 3235,
+      "sha256": "e034c3b55f8ec64d1549aa8d6bfd8246e395baa331d2a1f5696b3095a9be07ac",
+      "gitBlob": "f5d4b5d3d7b269f4b25ed1cf141acef440ada23a"
+    },
+    "fullPatch": {
+      "bytes": 6464,
+      "sha256": "feeb482c21fac250f384e54c7b8edfd9d74ef1e31e3277de15a37ff84f8dea86",
+      "gitBlob": "f2fa1efb1ebec4e0ce180c3ae2ba36d23bc932fd"
+    }
+  },
+  "originalAll13EntryPinsExact": true,
+  "originalWholeDeltaUnchanged": true,
+  "viewPatch": {
+    "hunks": 5,
+    "additions": 5,
+    "deletions": 5,
+    "wholeForward": true,
+    "wholeInverse": true
+  },
+  "resourcePatch": {
+    "newLines": 126,
+    "wholeReconstructed": true,
+    "originalTableAbsent": true,
+    "old70RowsPreserved": true
+  },
+  "trees": [
+    {
+      "name": "UI",
+      "before": "188fe390b790e02cfe7a1bee49fa0d2fdb50a54a",
+      "after": "8ce784eb8b2be56ddd8813ef955cf3a2c6ca0538",
+      "changes": [
+        "SkillImportView.swift"
+      ],
+      "oldRows": 17,
+      "newRows": 17,
+      "inverseExact": true
+    },
+    {
+      "name": "AgentSkills",
+      "before": "90dd4786cc535061c1ad2f547fdcd5169617097b",
+      "after": "a722e3c25b9bfad783fb61592c7a7daacdda267d",
+      "changes": [
+        "UI"
+      ],
+      "oldRows": 23,
+      "newRows": 23,
+      "inverseExact": true
+    },
+    {
+      "name": "Downstream",
+      "before": "3707623f8360d68146b6e6466f174f688cc3ab26",
+      "after": "5249662159aabe207815c3a9d4fdd76bd8e48260",
+      "changes": [
+        "AgentSkills"
+      ],
+      "oldRows": 25,
+      "newRows": 25,
+      "inverseExact": true
+    },
+    {
+      "name": "AI_HLY",
+      "before": "8bf2380abf621b7ea43703bea245f58376a80065",
+      "after": "941925e55dab6c8fe1a6584689f61fe4eebbf62e",
+      "changes": [
+        "Downstream"
+      ],
+      "oldRows": 23,
+      "newRows": 23,
+      "inverseExact": true
+    },
+    {
+      "name": "Root",
+      "before": "16a6add472d3a2ab022cfb9112d41adad2ffb51a",
+      "after": "d49080e3fc554d6c7bd5931ba865b64f177a29ee",
+      "changes": [
+        "AI_HLY",
+        "Packages"
+      ],
+      "oldRows": 55,
+      "newRows": 55,
+      "inverseExact": true
+    },
+    {
+      "name": "Packages",
+      "before": "e4d4649c904f4110e89c565e136144796798c279",
+      "after": "4472adaf535393abd78ab0a50f3bce8d6e68d651",
+      "changes": [
+        "HanlinPresentationSDK"
+      ],
+      "oldRows": 25,
+      "newRows": 25,
+      "inverseExact": true
+    },
+    {
+      "name": "Presentation",
+      "before": "db9b932d7f495756ac62c16c5db2e57bedf613b0",
+      "after": "d5011984a544dc454a34dbc759706cf3cb5a0e16",
+      "changes": [
+        "Sources"
+      ],
+      "oldRows": 4,
+      "newRows": 4,
+      "inverseExact": true
+    },
+    {
+      "name": "Sources",
+      "before": "c450e11010c00ef5a96d406a7eebbb53e9820b4e",
+      "after": "9b9ba03f8600046013828c8f6881901f178362d6",
+      "changes": [
+        "HanlinLocalization"
+      ],
+      "oldRows": 12,
+      "newRows": 12,
+      "inverseExact": true
+    },
+    {
+      "name": "Localization",
+      "before": "87dcc9f5b12f155ce2b572868ee11c01a180af88",
+      "after": "9b882f88ca97324c00f4a189af1b232bb525c4c2",
+      "changes": [
+        "Resources"
+      ],
+      "oldRows": 9,
+      "newRows": 9,
+      "inverseExact": true
+    },
+    {
+      "name": "Resources",
+      "before": "b0d1e3d3cff7c35a4fa61fc07fbdf87a73d9c09c",
+      "after": "ac75f0244429be4d72374113f8fb738f9216b214",
+      "changes": [
+        "SkillImportFlow.xcstrings"
+      ],
+      "oldRows": 70,
+      "newRows": 71,
+      "inverseExact": true
+    }
+  ],
+  "childJoins": true,
+  "resourceDeclarationsExact": true,
+  "wholeRootManifestIdenticalToHeldCurrent54": true,
+  "originalStateWholePinCurrentExact": true,
+  "expectedRoot": "d49080e3fc554d6c7bd5931ba865b64f177a29ee",
+  "scope": "Only five original view string substitutions and one original localization table; siblings unchanged. Complete current manifests differ from f91 historically but their actual original localization resource declarations are identical.",
+  "limits": {
+    "semanticReplay": 0,
+    "tests": 0,
+    "compiler": 0,
+    "native": 0,
+    "sourcePublication": 0,
+    "publicationGate": "Current Main/SDK two-path writer queries d7351299/4f74b514 pending, no entry on this qualification alone."
+  }
+}

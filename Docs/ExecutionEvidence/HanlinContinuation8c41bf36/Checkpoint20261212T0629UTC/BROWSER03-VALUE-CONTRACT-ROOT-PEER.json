@@ -1,0 +1,145 @@
+{
+  "schema": "ROOT_BROWSER03_VALUE_CONTRACT_SOLE_SOURCE_PEER_V1",
+  "status": "SOURCE_CLEAR_VALUE_CONTRACT_ONLY",
+  "reviewer": "/root",
+  "author": "/root/miniapps_release",
+  "repository": "davidpovarsky/hanlin-ai",
+  "base": "54e6908d845cc76d7802020319c5b4cfb4608ff1",
+  "path": "Packages/HanlinAgentSDK/Sources/HanlinHostContracts/HanlinBrowserContracts.swift",
+  "candidate": {
+    "blob": "165cffd781c4f90952afd8e500453d6f77e9db20",
+    "bytes": 112253,
+    "sha256": "5dcc0cd9a6e722dfd5bb0014f10a867b1f61a79ef4f78c2c26279aea00a2734a",
+    "fullRecords": 24,
+    "allEntryPinsVerified": true
+  },
+  "currentPublication": {
+    "blob": "878b3fcaf35e8aa7e4bdd18c0968d985a21bef02",
+    "bytes": 277927,
+    "sha256": "2e25f44f4fce53aa0e210f4b8d06f22adfe853533844ae09e8862946aca9d0b6",
+    "gitBlob": "878b3fcaf35e8aa7e4bdd18c0968d985a21bef02",
+    "fullRecords": 43,
+    "allEntryPinsVerified": true
+  },
+  "patch": {
+    "source": {
+      "bytes": 8169,
+      "sha256": "0278f730d8e2d6dd7454d08257b120ef94eb23a954c3cdb142d064f49e7d0373",
+      "gitBlob": "9c649a557729a6e724ae34321ff1747672f378fc"
+    },
+    "patch": {
+      "bytes": 8696,
+      "sha256": "8f46af447145f5e11fbc8fa79b8dcdb9b06f3e4bcb8b1f1a72a85fe13a89cbf1",
+      "gitBlob": "dcb83f65d5c099b729b78387cafa7d1a95caba04"
+    },
+    "lines": 187,
+    "onlyAddedFile": true,
+    "wholeReconstructed": true
+  },
+  "identityContext": {
+    "bytes": 8843,
+    "sha256": "fd308d1d583a0205fb1305677b87878d6e82396b21eb20082ddd335981be2f6f",
+    "gitBlob": "4066d54a7aa9aa77ffca4db47611623c193ec30a"
+  },
+  "interventionContext": {
+    "bytes": 6022,
+    "sha256": "79c98a335b6885d83a6036e21bab2b49a0807a8615ac23be3fa78c5351a478b2",
+    "gitBlob": "3282efd8e88e28e6e7ceab8ebc04e1888b17e4d3"
+  },
+  "currentTrees": [
+    {
+      "label": "HostContracts",
+      "current": "6b14e6798450836049ad4dea353cff68c81bb914",
+      "proposed": "1c7a8d33267361d9f33fc3c76b28f5557025b2d0",
+      "changed": "HanlinBrowserContracts.swift",
+      "oldRows": 18,
+      "newRows": 19,
+      "inverseWholeRowsExact": true
+    },
+    {
+      "label": "Sources",
+      "current": "8849831c96e47ecc26847f1fbada63951c974ea1",
+      "proposed": "1d5d5e4c2856099ce49380b7e61946a9877ee9aa",
+      "changed": "HanlinHostContracts",
+      "oldRows": 4,
+      "newRows": 4,
+      "inverseWholeRowsExact": true
+    },
+    {
+      "label": "HanlinAgentSDK",
+      "current": "4d86a5d656e7e2fcc41be6ee766ad5aaf3fe6e57",
+      "proposed": "7dfbc9effc4670c1de9149dc31be5a1687cb1ec3",
+      "changed": "Sources",
+      "oldRows": 6,
+      "newRows": 6,
+      "inverseWholeRowsExact": true
+    },
+    {
+      "label": "Packages",
+      "current": "e4d4649c904f4110e89c565e136144796798c279",
+      "proposed": "d9099089f84de431a3f811e62d4cd0c495496b1b",
+      "changed": "HanlinAgentSDK",
+      "oldRows": 25,
+      "newRows": 25,
+      "inverseWholeRowsExact": true
+    },
+    {
+      "label": "ROOT",
+      "current": "6823ff42cc457cc5ea54ddc09f534205d84530e6",
+      "proposed": "8f152d7a42e3157d307b347d6139904e82f50fe9",
+      "changed": "Packages",
+      "oldRows": 55,
+      "newRows": 55,
+      "inverseWholeRowsExact": true
+    }
+  ],
+  "findings": [
+    {
+      "criterion": "Existing Host identity and exact correlation",
+      "result": "CLEAR",
+      "reason": "Scope carries the original complete HanlinHostSession and run UUID; result/cancellation checks compare original scope plus the original action request UUID. Original Host context/namespace equality preserves opaque UTF8 differences and includes scene, generation, object, selection, revision and locale. No independent account/session identity or store is introduced."
+    },
+    {
+      "criterion": "Bounded proposed wire actions",
+      "result": "CLEAR",
+      "reason": "Five value-only enum cases carry ordinary read/navigate/select/scroll/fill parameters; closed Codable enums reject unknown case names. URL syntax checks require HTTP(S), nonempty host, no embedded username/password, and a constructible Foundation URL. Original string bytes remain payload data. This does not implement site or network authorization."
+    },
+    {
+      "criterion": "Version, bytes and replay interpretation",
+      "result": "CLEAR_WITH_STATED_SCOPE",
+      "reason": "Explicit canonical admission accepts schema1, positive request deadline, positive supplied output cap, sorted JSON keys and unescaped slashes. Actual encoded size is compared to the caller-provided maximum. Input before decode and output during collection still require original Host limits. Deterministic Data is the documented duplicate-ID payload comparison; no duplicate-ID cache is claimed."
+    },
+    {
+      "criterion": "Result integrity",
+      "result": "CLEAR",
+      "reason": "Version and original scope/request ID are checked, observation URLs receive the same syntax check and duplicate element UUIDs reject. Output is typed display data or an existing bounded HanlinHostError code. Result validation is correlation only; the original request must have been admitted independently."
+    },
+    {
+      "criterion": "Consent, lifecycle and effects",
+      "result": "CLEAR_AS_NONAUTHORIZING_VALUES",
+      "reason": "Consent UUID explicitly correlates the original Host request and grants nothing. The original Host still owns live scope, site, action, target, expiry and one-action consent validation. Cancellation is intent, and result completion/failure is not a Workflow effect receipt, retry permission or proof of remote stop. This proposal does not add a dispatcher, arbitrary-script path, authority store or broad remember-consent behavior."
+    },
+    {
+      "criterion": "Current complete tree transport and target membership",
+      "result": "CLEAR",
+      "reason": "Root independently reconstructed the single 187-line added-file patch, rehashed seven actual trees, rehashed five proposed ancestor trees and proved every complete inverse Git row table. Provider URL/truncated envelope fields are deliberately excluded when comparing proposed tables; all path/mode/type/SHA/size rows are preserved. Both actual manifests register production/test targets without explicit source lists; the new source requires no manifest change."
+    }
+  ],
+  "currentOwnerJoins": {
+    "Main": "091e3952dc0b4437ab16d8aa7c4dc1c0: actual MainRoot/A/B/C exact NEW production-file NO_OVERLAP",
+    "SDK": "154bf23cf8a443b3b9891a801c29f1fd: actual SDKRoot/Source/Presentation/Share exact NEW production-file NONE"
+  },
+  "limitations": {
+    "runtimeOwner": "Runtime01/02 and original registered Browser adapter/consent resolver not positively identified",
+    "runtimeImplementation": false,
+    "compiler": "NOT_RUN",
+    "tests": "NOT_RUN",
+    "native": "NOT_RUN",
+    "mainIntegration": "NOT_CLAIMED",
+    "requestAdmission": "Structural helper only; custom synthesized decoding and constructors do not by themselves grant or dispatch authority",
+    "allocation": "Encoded cap follows allocation; no collection/memory/queue bound proved",
+    "expiry": "Original Host required to compare positive deadline to current time",
+    "fixtures": "New separate meaningful fixture proposal pending; not included in this production plan"
+  },
+  "disposition": "Root permits M as sole writer to execute the frozen 9-call create-only production publication plan from878b on54e690 only. Recheck actual new-branch absence at R01; stop for any actual competing writer, mismatch, existing ref or uncertain write. No Main ref mutation, adapter/runtime implementation or native operation is authorized by this source verdict."
+}

@@ -1,0 +1,69 @@
+{
+  "schema": "B_IMPORT_FLOW_CURRENT_EXACT_WRITER_QUERY_V1",
+  "author": "/root/backlog_product",
+  "atUTC": "2026-12-13T14:19:26.591Z",
+  "taskID": "1221194203688852",
+  "umbrellaTaskID": "1221194198355812",
+  "parent": "c24df5c267ed3a6df66066dea500d53fd86b029f",
+  "branch": "hanlin/skill-import-flow-localization-c24-8c41bf36",
+  "files": [
+    {
+      "path": "AI_HLY/Downstream/AgentSkills/UI/SkillImportView.swift",
+      "mode": "100644",
+      "before": {
+        "bytes": 23740,
+        "sha256": "5d6a47d057887e34fdab40d61e863652e6710333e58edbe04eb77e4bb4a14f2a",
+        "gitBlob": "16616b1506d83a2ef2f01235b0161da98b902429"
+      },
+      "after": {
+        "bytes": 24068,
+        "sha256": "6daa576cd4e8c34e5444f16d5855a2395d878c836c7f0e72537d93d48da7f6f4",
+        "gitBlob": "dbdeb958bafec1c03960121f94901306a9789ccb"
+      }
+    },
+    {
+      "path": "Packages/HanlinPresentationSDK/Sources/HanlinLocalization/Resources/SkillImportFlow.xcstrings",
+      "mode": "100644",
+      "before": null,
+      "after": {
+        "bytes": 3235,
+        "sha256": "e034c3b55f8ec64d1549aa8d6bfd8246e395baa331d2a1f5696b3095a9be07ac",
+        "gitBlob": "f5d4b5d3d7b269f4b25ed1cf141acef440ada23a"
+      }
+    }
+  ],
+  "originalPatch": {
+    "bytes": 6464,
+    "sha256": "feeb482c21fac250f384e54c7b8edfd9d74ef1e31e3277de15a37ff84f8dea86",
+    "gitBlob": "f2fa1efb1ebec4e0ce180c3ae2ba36d23bc932fd",
+    "files": 2,
+    "hunks": 6,
+    "additions": 131,
+    "deletions": 5
+  },
+  "completeLiteralPatch": "diff --git a/AI_HLY/Downstream/AgentSkills/UI/SkillImportView.swift b/AI_HLY/Downstream/AgentSkills/UI/SkillImportView.swift\nindex 16616b1506d83a2ef2f01235b0161da98b902429..dbdeb958bafec1c03960121f94901306a9789ccb\n--- a/AI_HLY/Downstream/AgentSkills/UI/SkillImportView.swift\n+++ b/AI_HLY/Downstream/AgentSkills/UI/SkillImportView.swift\n@@ -83,7 +83,7 @@\n         case .input:\n             return SkillL10n.string(\"Import Skill\")\n         case .preview:\n-            return SkillL10n.string(\"Skill Preview\")\n+            return String(localized: \"Skill Preview\", table: \"SkillImportFlow\", bundle: HanlinLocalization.bundle)\n         }\n     }\n \n@@ -235,7 +235,7 @@\n                         Button {\n                             installStaged(staged)\n                         } label: {\n-                            Text(SkillL10n.string(\"Install Skill\"))\n+                            Text(String(localized: \"Install Skill\", table: \"SkillImportFlow\", bundle: HanlinLocalization.bundle))\n                                 .frame(maxWidth: .infinity)\n                                 .padding(.vertical, 8)\n                         }\n@@ -336,7 +336,7 @@\n             Button {\n                 downloadAndInspect()\n             } label: {\n-                Label(SkillL10n.string(\"Download & Inspect\"), systemImage: \"arrow.down.circle\")\n+                Label(String(localized: \"Download & Inspect\", table: \"SkillImportFlow\", bundle: HanlinLocalization.bundle), systemImage: \"arrow.down.circle\")\n                     .frame(maxWidth: .infinity)\n                     .padding(.vertical, 8)\n             }\n@@ -346,7 +346,7 @@\n             .padding(.horizontal, 40)\n \n             if isProcessing {\n-                ProgressView(SkillL10n.string(\"Downloading & Inspecting...\"))\n+                ProgressView(String(localized: \"Downloading & Inspecting...\", table: \"SkillImportFlow\", bundle: HanlinLocalization.bundle))\n                 Text(downloadProgressDescription)\n                     .font(HanlinTypography.caption)\n                     .foregroundStyle(.secondary)\n@@ -385,7 +385,7 @@\n         let attempt = beginInspection()\n         let trimmed = urlString.trimmingCharacters(in: .whitespacesAndNewlines)\n         guard let url = URL(string: trimmed), url.scheme?.lowercased() == \"https\" else {\n-            presentation.inspectionFailed(attempt: attempt, message: \"Please enter a valid HTTPS URL.\")\n+            presentation.inspectionFailed(attempt: attempt, message: String(localized: \"Please enter a valid HTTPS URL.\", table: \"SkillImportFlow\", bundle: HanlinLocalization.bundle))\n             return\n         }\n         importTask = Task { @MainActor in\ndiff --git a/Packages/HanlinPresentationSDK/Sources/HanlinLocalization/Resources/SkillImportFlow.xcstrings b/Packages/HanlinPresentationSDK/Sources/HanlinLocalization/Resources/SkillImportFlow.xcstrings\nnew file mode 100644\nindex 0000000000000000000000000000000000000000..f5d4b5d3d7b269f4b25ed1cf141acef440ada23a\n--- /dev/null\n+++ b/Packages/HanlinPresentationSDK/Sources/HanlinLocalization/Resources/SkillImportFlow.xcstrings\n@@ -0,0 +1,126 @@\n+{\n+  \"sourceLanguage\": \"en\",\n+  \"strings\": {\n+    \"Skill Preview\": {\n+      \"comment\": \"Title of the inspected Skill package preview.\",\n+      \"extractionState\": \"manual\",\n+      \"localizations\": {\n+        \"en\": {\n+          \"stringUnit\": {\n+            \"state\": \"translated\",\n+            \"value\": \"Skill Preview\"\n+          }\n+        },\n+        \"he\": {\n+          \"stringUnit\": {\n+            \"state\": \"translated\",\n+            \"value\": \"תצוגה מקדימה של המיומנות\"\n+          }\n+        },\n+        \"zh-Hans\": {\n+          \"stringUnit\": {\n+            \"state\": \"translated\",\n+            \"value\": \"技能预览\"\n+          }\n+        }\n+      }\n+    },\n+    \"Install Skill\": {\n+      \"comment\": \"Explicit installation action after package inspection.\",\n+      \"extractionState\": \"manual\",\n+      \"localizations\": {\n+        \"en\": {\n+          \"stringUnit\": {\n+            \"state\": \"translated\",\n+            \"value\": \"Install Skill\"\n+          }\n+        },\n+        \"he\": {\n+          \"stringUnit\": {\n+            \"state\": \"translated\",\n+            \"value\": \"התקנת מיומנות\"\n+          }\n+        },\n+        \"zh-Hans\": {\n+          \"stringUnit\": {\n+            \"state\": \"translated\",\n+            \"value\": \"安装技能\"\n+          }\n+        }\n+      }\n+    },\n+    \"Download & Inspect\": {\n+      \"comment\": \"Downloads and inspects a Skill package without installing it.\",\n+      \"extractionState\": \"manual\",\n+      \"localizations\": {\n+        \"en\": {\n+          \"stringUnit\": {\n+            \"state\": \"translated\",\n+            \"value\": \"Download & Inspect\"\n+          }\n+        },\n+        \"he\": {\n+          \"stringUnit\": {\n+            \"state\": \"translated\",\n+            \"value\": \"הורדה ובדיקה\"\n+          }\n+        },\n+        \"zh-Hans\": {\n+          \"stringUnit\": {\n+            \"state\": \"translated\",\n+            \"value\": \"下载并检查\"\n+          }\n+        }\n+      }\n+    },\n+    \"Downloading & Inspecting...\": {\n+      \"comment\": \"Progress while downloading and inspecting the selected package.\",\n+      \"extractionState\": \"manual\",\n+      \"localizations\": {\n+        \"en\": {\n+          \"stringUnit\": {\n+            \"state\": \"translated\",\n+            \"value\": \"Downloading & Inspecting...\"\n+          }\n+        },\n+        \"he\": {\n+          \"stringUnit\": {\n+            \"state\": \"translated\",\n+            \"value\": \"מתבצעות הורדה ובדיקה…\"\n+          }\n+        },\n+        \"zh-Hans\": {\n+          \"stringUnit\": {\n+            \"state\": \"translated\",\n+            \"value\": \"正在下载并检查…\"\n+          }\n+        }\n+      }\n+    },\n+    \"Please enter a valid HTTPS URL.\": {\n+      \"comment\": \"Validation message for the Skill package HTTPS address.\",\n+      \"extractionState\": \"manual\",\n+      \"localizations\": {\n+        \"en\": {\n+          \"stringUnit\": {\n+            \"state\": \"translated\",\n+            \"value\": \"Please enter a valid HTTPS URL.\"\n+          }\n+        },\n+        \"he\": {\n+          \"stringUnit\": {\n+            \"state\": \"translated\",\n+            \"value\": \"יש להזין כתובת HTTPS תקינה.\"\n+          }\n+        },\n+        \"zh-Hans\": {\n+          \"stringUnit\": {\n+            \"state\": \"translated\",\n+            \"value\": \"请输入有效的 HTTPS 地址。\"\n+          }\n+        }\n+      }\n+    }\n+  },\n+  \"version\": \"1.0\"\n+}\n",
+  "expectedRoot": "d49080e3fc554d6c7bd5931ba865b64f177a29ee",
+  "originalRootPeer": {
+    "bytes": 4137,
+    "sha256": "99cf96eaff405a3d3189e1788a6222a257e5457efa564510d2a5a4da8f75c7df",
+    "gitBlob": "263af9a1d4e1fb33efac3f5ee6f18e23bac95eb0"
+  },
+  "sourcePlan": {
+    "pin": {
+      "bytes": 39845,
+      "sha256": "a14b63bf472d57407e7687bedfa99a1550fd2ceba1cffee8415897bd9d39583c",
+      "gitBlob": "60de8b1bad47b8372df571d29beb5da974e7d57d"
+    },
+    "calls": 9,
+    "entered": 0
+  },
+  "request": "Return actual active, pending, unpublished or equivalent writer disposition for these exact five View replacements and this exact new table, separately for the original Main Root/A/B/C and SDK Root/Source/Presentation/Share lanes. This is writer coordination only.",
+  "excluded": [
+    "Import behavior/state/Store/permissions",
+    "SkillDetailView resource preview dc83",
+    "Imported badge ecb081 and SkillSourceLabels",
+    "SkillCenter metadata-search proposal",
+    "Main live workspace or native acceptance"
+  ],
+  "publicationStatus": "Original proposal and final peer explicitly record no publication at their original boundaries. No later journal is positively held in the bounded directory/custody. This is not repository-wide absence."
+}

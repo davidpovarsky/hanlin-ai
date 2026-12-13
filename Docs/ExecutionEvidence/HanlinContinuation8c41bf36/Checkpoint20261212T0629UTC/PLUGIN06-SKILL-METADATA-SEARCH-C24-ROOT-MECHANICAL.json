@@ -1,0 +1,92 @@
+{
+  "schema": "ROOT_EXISTING_METADATA_SEARCH_C24_TRANSPORT_QUALIFICATION_V1",
+  "status": "MECHANICAL_CLEAR_ORIGINAL_SEMANTIC_PEER_REUSED",
+  "reviewer": "/root",
+  "sourceBase": "c24df5c267ed3a6df66066dea500d53fd86b029f",
+  "candidate": {
+    "bytes": 644078,
+    "sha256": "0d87337ca6117eff457d5dbfc2deb6d13bff5bf7b86d2d6b4806bc1be3662dee",
+    "gitBlob": "cd9847bbcd6eee8f61ba9331af9dfb8349de7bab",
+    "blob": "cd9847bbcd6eee8f61ba9331af9dfb8349de7bab",
+    "fullEntries": 53
+  },
+  "originalSolePeer": {
+    "bytes": 7441,
+    "sha256": "f5acab2ce3b103d56bc80fdbbfffec979038f121f56c2cb0445b52da36d4014b",
+    "gitBlob": "7f6961ed7bcb6b821b06fcb064796677fc2b1554"
+  },
+  "originalSourceCommit": "c9f1d91ad9de20068a78a2d3145e4ac7ff2c3779",
+  "sourcePins": {
+    "before": {
+      "bytes": 26512,
+      "sha256": "98ddf788ba7f2a0ce84587b77d5a0eea7ccd7ff0c9c152e4d0ef6f0652bd73c8",
+      "gitBlob": "014fa4d9f61ad4a79518530e3d1fc9abe8c1c192"
+    },
+    "after": {
+      "bytes": 27157,
+      "sha256": "33cf6e6d54419730a19f219847b0d8cc7536a236fee62393af992b8c58023c65",
+      "gitBlob": "70fae0ef5756f1380e1bd220f758f48b29eb5898"
+    },
+    "patch": {
+      "bytes": 1701,
+      "sha256": "2b7a1c778143cb56fc3b0e42df62d3ec1a5338cbf9a1336d3c6ff8ac73a3e2f8",
+      "gitBlob": "de3a2a56c2d2d7eb835cddde4d07c3dbe605de7b"
+    }
+  },
+  "patchCounts": {
+    "hunks": 2,
+    "additions": 6,
+    "deletions": 0
+  },
+  "wholeForward": true,
+  "wholeInverse": true,
+  "currentWholeLeafExact": true,
+  "allFiveCompleteTreeHashesAndInverses": [
+    {
+      "label": "UI",
+      "current": "188fe390b790e02cfe7a1bee49fa0d2fdb50a54a",
+      "proposed": "3ef0952b49183fc91efa6770e5ef013aeb478fa0",
+      "inverseExact": true,
+      "rows": 17,
+      "changedPath": "SkillCenterView.swift"
+    },
+    {
+      "label": "AgentSkills",
+      "current": "90dd4786cc535061c1ad2f547fdcd5169617097b",
+      "proposed": "c2af1eab80066eb1c2cd281a771dd888ec1f43f6",
+      "inverseExact": true,
+      "rows": 23,
+      "changedPath": "UI"
+    },
+    {
+      "label": "Downstream",
+      "current": "3707623f8360d68146b6e6466f174f688cc3ab26",
+      "proposed": "690b3f31b24bccaf9f5e636d65e0515d873c3fc4",
+      "inverseExact": true,
+      "rows": 25,
+      "changedPath": "AgentSkills"
+    },
+    {
+      "label": "AI_HLY",
+      "current": "8bf2380abf621b7ea43703bea245f58376a80065",
+      "proposed": "a9b6c89e14ef7216196550f5a52ee2cdc828bbe4",
+      "inverseExact": true,
+      "rows": 23,
+      "changedPath": "Downstream"
+    },
+    {
+      "label": "Root",
+      "current": "16a6add472d3a2ab022cfb9112d41adad2ffb51a",
+      "proposed": "0341d34568496564f08c31d2876238f00f5e56ba",
+      "inverseExact": true,
+      "rows": 55,
+      "changedPath": "AI_HLY"
+    }
+  ],
+  "expectedRoot": "0341d34568496564f08c31d2876238f00f5e56ba",
+  "scope": "Original two predicate additions only; no new semantic review, new helpers, localization or execution.",
+  "sourceCalls": 0,
+  "native": 0,
+  "tests": 0,
+  "ownerDisposition": "Main all4 NO_OVERLAP815206a5 held; SDK current exact writer join pending; this qualification alone does not authorize publication."
+}
