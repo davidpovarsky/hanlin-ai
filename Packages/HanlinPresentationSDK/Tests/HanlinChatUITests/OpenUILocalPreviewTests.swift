@@ -1122,7 +1122,8 @@ struct OpenUILocalPreviewTests {
         return web
     }
 
-    private func waitForGeneration(_ generation: Int, in web: WKWebView) async throws {
+    private func waitForGeneration(_ generation: Int, in web: WKWebView,
+        fileID: String = #fileID, line: Int = #line, function: String = #function) async throws {
         let clock = ContinuousClock(), deadline = ContinuousClock.now.advanced(by: .seconds(10))
         var ready = false
         while !ready, clock.now < deadline {
@@ -1133,23 +1134,25 @@ struct OpenUILocalPreviewTests {
             } catch { ready = false }
             if !ready { try await Task.sleep(for: .milliseconds(20)) }
         }
-        try #require(ready, "The actual original WK runtime did not acknowledge the expected generation")
+        try #require(ready, "The actual original WK runtime did not acknowledge generation \(generation); caller \(fileID):\(line) \(function)")
     }
 
-    private func eventuallyJavaScript(in web: WKWebView, _ body: String) async throws {
+    private func eventuallyJavaScript(in web: WKWebView, _ body: String,
+        fileID: String = #fileID, line: Int = #line, function: String = #function) async throws {
         let clock = ContinuousClock(), deadline = ContinuousClock.now.advanced(by: .seconds(10))
         var observed = false
         while !observed, clock.now < deadline {
             observed = try await web.callAsyncJavaScript(body, arguments: [:], in: nil, contentWorld: .page) as? Bool == true
             if !observed { try await Task.sleep(for: .milliseconds(20)) }
         }
-        try #require(observed, "The actual WK page did not observe the expected source update")
+        try #require(observed, "The actual WK page did not observe the expected source update; caller \(fileID):\(line) \(function)")
     }
 
-    private func eventually(_ condition: @MainActor () -> Bool) async throws {
+    private func eventually(fileID: String = #fileID, line: Int = #line,
+        function: String = #function, _ condition: @MainActor () -> Bool) async throws {
         let clock = ContinuousClock(), deadline = ContinuousClock.now.advanced(by: .seconds(10))
         while !condition(), clock.now < deadline { try await Task.sleep(for: .milliseconds(20)) }
-        try #require(condition(), "The actual mounted original renderer did not reach its expected state")
+        try #require(condition(), "The actual mounted original renderer did not reach its expected state; caller \(fileID):\(line) \(function)")
     }
 
     private func findWebView(in view: UIView) -> WKWebView? {
@@ -1177,7 +1180,111 @@ struct OpenUILocalPreviewTests {
             window.rootViewController = nil
             previousKeyWindow?.makeKey()
         }
-        try await operation(host)
+        do {
+            try await operation(host)
+        } catch {
+            recordOriginalFailure(in: window, host: host, error: error)
+            throw error
+        }
+    }
+
+    /// Failure-only evidence from the same actual native window. It never
+    /// supplies a result, control, pixel or replacement condition to a test.
+    private func recordOriginalFailure<Content: View>(in window: UIWindow,
+        host: UIHostingController<Content>, error: any Error) {
+        var nodes: [[String: Any]] = []
+        var visited: Set<ObjectIdentifier> = []
+        var limited = false
+        func visit(_ object: NSObject, depth: Int, relation: String) {
+            guard depth <= 16, nodes.count < 512 else { limited = true; return }
+            guard visited.insert(ObjectIdentifier(object)).inserted else { return }
+            var node: [String: Any] = [
+                "class": String(reflecting: type(of: object)),
+                "depth": depth, "relation": relation,
+                "isAccessibilityElement": object.isAccessibilityElement,
+                "traits": object.accessibilityTraits.rawValue,
+                "accessibilityFrame": NSCoder.string(for: object.accessibilityFrame),
+                "label": String((object.accessibilityLabel ?? "").prefix(1024))
+            ]
+            if let identified = object as? any UIAccessibilityIdentification {
+                node["identifier"] = identified.accessibilityIdentifier ?? ""
+            }
+            if let view = object as? UIView {
+                node["frame"] = NSCoder.string(for: view.frame)
+                node["bounds"] = NSCoder.string(for: view.bounds)
+                node["hidden"] = view.isHidden
+                node["alpha"] = view.alpha
+                node["inOriginalWindow"] = view.window === window
+            }
+            if let web = object as? WKWebView {
+                node["webPath"] = web.url?.lastPathComponent ?? ""
+                node["webIsLoading"] = web.isLoading
+                node["webEstimatedProgress"] = web.estimatedProgress
+            }
+            nodes.append(node)
+            if let view = object as? UIView {
+                let children = view.subviews
+                if children.count > 256 { limited = true }
+                for child in children.prefix(256) {
+                    visit(child, depth: depth + 1, relation: "subview")
+                }
+            }
+            let accessibilityChildren = (object.accessibilityElements ?? []) +
+                                        (object.automationElements ?? [])
+            if accessibilityChildren.count > 256 { limited = true }
+            for child in accessibilityChildren.prefix(256) {
+                if let child = child as? NSObject {
+                    visit(child, depth: depth + 1, relation: "public-accessibility-array")
+                }
+            }
+            let count = object.accessibilityElementCount()
+            if count != NSNotFound, count > 0 {
+                if count > 256 { limited = true }
+                for index in 0..<min(count, 256) {
+                    if let child = object.accessibilityElement(at: index) as? NSObject {
+                        visit(child, depth: depth + 1, relation: "public-accessibility-container")
+                    }
+                }
+            }
+        }
+        visit(window, depth: 0, relation: "original-native-window")
+        var complete = false
+        let bounds = window.bounds
+        if bounds.width.isFinite, bounds.height.isFinite,
+           bounds.width > 0, bounds.height > 0, bounds.width <= 4096, bounds.height <= 4096 {
+            let format = UIGraphicsImageRendererFormat()
+            format.scale = 1
+            format.opaque = true
+            format.preferredRange = .standard
+            let image = UIGraphicsImageRenderer(bounds: bounds, format: format).image { _ in
+                complete = window.drawHierarchy(in: bounds, afterScreenUpdates: true)
+            }
+            if let png = image.pngData() {
+                Attachment.record(Array(png), named: "openui-original-failed-window.png")
+            }
+        }
+        let report: [String: Any] = [
+            "error": String(reflecting: error),
+            "actualKeyWindow": window.isKeyWindow,
+            "actualWindowHidden": window.isHidden,
+            "actualWindowAlpha": window.alpha,
+            "actualWindowBounds": NSCoder.string(for: window.bounds),
+            "actualHostInWindow": host.view.window === window,
+            "actualForegroundScene": window.windowScene?.activationState == .foregroundActive,
+            "actualOSVoiceOver": UIAccessibility.isVoiceOverRunning,
+            "actualOSReduceMotion": UIAccessibility.isReduceMotionEnabled,
+            "actualDrawHierarchyComplete": complete,
+            "presentedController": host.presentedViewController.map {
+                String(reflecting: type(of: $0))
+            } ?? "",
+            "publicAccessibilityTraversalLimited": limited,
+            "nodes": nodes,
+            "scope": "Failure-only original window evidence; original predicates and deadlines unchanged"
+        ]
+        if let json = try? JSONSerialization.data(withJSONObject: report,
+                                                options: [.prettyPrinted, .sortedKeys]) {
+            Attachment.record(Array(json), named: "openui-original-failed-window.json")
+        }
     }
 }
 

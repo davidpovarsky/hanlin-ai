@@ -165,7 +165,7 @@ jobs:
     steps:
       - uses: actions/checkout@v7.0.1
         with:
-          fetch-depth: 8
+          fetch-depth: 9
           persist-credentials: false
 
       - name: Authenticate original package-native source, lock and actual runner resources
@@ -190,21 +190,22 @@ jobs:
                and os.environ.get("GITHUB_REF")=="refs/heads/qualification/hanlin-original-media-native-20261212-f0c3921f",
                "This optional job belongs only to the reviewed isolated qualification branch")
           source=git("rev-parse","HEAD")
-          need(source==os.environ["GITHUB_SHA"] and git("rev-parse","HEAD^")=="c5d97c0d844df46f67d0a4ef480acc0095d6c81b"
-               and git("rev-parse","HEAD^^")=="29d6b9f79d3943855f7e6de27692c6e8454b30c9"
-               and git("rev-parse","HEAD^^^")=="af228e9744c195ff9f6178d63494396c84ef97d8"
-               and git("rev-parse","HEAD^^^^")=="d46320c816684a488af3c2cce17964e6dbeb19d8"
-               and git("rev-parse","HEAD^^^^^")=="e7da8707f39d252c7912f087cba93c6c65a2da96"
-               and git("rev-parse","HEAD^^^^^^")=="860259d06efaf0493de91260bb5b65bed8e16cac"
-               and git("rev-parse","HEAD^^^^^^^")=="d048acdf816adc716eae1604cd382518b80c5f81",
-               "Actual two-job observation child, retained failed parents and original SDK base differ")
-          expected_changes=[".github/workflows/validate-rich-document-sdk.yml","Scripts/CI/IntegrationValidation/run_presentation_sdk.sh"]
+          need(source==os.environ["GITHUB_SHA"] and git("rev-parse","HEAD^")=="0a47de2f37be59a1a48930415cc71e52663e837f"
+               and git("rev-parse","HEAD^^")=="c5d97c0d844df46f67d0a4ef480acc0095d6c81b"
+               and git("rev-parse","HEAD^^^")=="29d6b9f79d3943855f7e6de27692c6e8454b30c9"
+               and git("rev-parse","HEAD^^^^")=="af228e9744c195ff9f6178d63494396c84ef97d8"
+               and git("rev-parse","HEAD^^^^^")=="d46320c816684a488af3c2cce17964e6dbeb19d8"
+               and git("rev-parse","HEAD^^^^^^")=="e7da8707f39d252c7912f087cba93c6c65a2da96"
+               and git("rev-parse","HEAD^^^^^^^")=="860259d06efaf0493de91260bb5b65bed8e16cac"
+               and git("rev-parse","HEAD^^^^^^^^")=="d048acdf816adc716eae1604cd382518b80c5f81",
+               "Actual fixture-diagnostic child, successful original BFT parent and retained SDK ancestry differ")
+          expected_changes=[".github/workflows/validate-rich-document-sdk.yml","Packages/HanlinPresentationSDK/Tests/HanlinChatUITests/OpenUILocalPreviewTests.swift"]
           changed=sorted(filter(None,subprocess.check_output(["git","diff","--name-only","-z","HEAD^","HEAD"],text=True,timeout=20).split("\0")))
           expected_original_changes=[".github/workflows/validate-rich-document-sdk.yml","Packages/HanlinPresentationSDK/Tests/HanlinChatUITests/OpenUILocalPreviewTests.swift","Scripts/CI/IntegrationValidation/Fixtures/presentation-native.Package.resolved","Scripts/CI/IntegrationValidation/run_presentation_sdk.sh"]
-          original_changes=sorted(filter(None,subprocess.check_output(["git","diff","--name-only","-z","HEAD^^^^^^^","HEAD"],text=True,timeout=20).split("\0")))
+          original_changes=sorted(filter(None,subprocess.check_output(["git","diff","--name-only","-z","HEAD^^^^^^^^","HEAD"],text=True,timeout=20).split("\0")))
           need(changed==expected_changes and original_changes==expected_original_changes
                and not git("status","--porcelain","--untracked-files=no"),
-               "Only the reviewed two-job entry/workflow observation correction may differ from the failed parent")
+               "Only the reviewed failure-diagnostic fixture and its workflow binding may differ from the original successful BFT parent")
           pins={
               "Scripts/CI/IntegrationValidation/run_presentation_sdk.sh": "2bf70fdfba935ceb1acc6cd362728662abaf421699ff627cae2b4f925cc23cf1",
               "Scripts/CI/SimulatorAcceptance/execution.py": "ad83da07639d77cf67f1669d43a05fa6f38c86ce04093481d1b42b415d551bdf",
@@ -212,7 +213,7 @@ jobs:
               "Scripts/CI/SimulatorAcceptance/gate.py": "e26c78c8def3fc27ccf256e8e3f8413649391c89677c3f8703804293f313ae7c",
               "Scripts/CI/select_stable_xcode.py": "cd75030ec922df607480cc3490e41b2630df683adf4032cff2e93046a97e5258",
               "Packages/HanlinPresentationSDK/Package.swift": "0642766cf6135ed0a6f5026709bac414b085f91fd7a9a319ba5401c999956f8c",
-              "Packages/HanlinPresentationSDK/Tests/HanlinChatUITests/OpenUILocalPreviewTests.swift": "9ef862a0aaeed77caca88fac99032ed512ee0594dc1a8d73de10d0cce3dafe3a",
+              "Packages/HanlinPresentationSDK/Tests/HanlinChatUITests/OpenUILocalPreviewTests.swift": "32cc9efad974f624ba98d81c9b403424ae8a1587537f0ff52bb97cff35606250",
               "Scripts/CI/IntegrationValidation/Fixtures/presentation-native.Package.resolved": "322ad4c7429c7e285b08562380f538408f1c0d302b91e0711652e105f7c8b455"
           }
           observed={}
@@ -269,7 +270,7 @@ jobs:
                "The bounded original attempt requires a standard hosted VM with at least 7GiB RAM at normal memory pressure")
           record={"status":"SOURCE_AUTHENTICATED_DIRECT_ORIGINAL_XCODE27_BUILD_JOB",
               "sourceSHA":source,"treeSHA":git("rev-parse","HEAD^{tree}"),
-              "parentSHA":"c5d97c0d844df46f67d0a4ef480acc0095d6c81b",
+              "parentSHA":"0a47de2f37be59a1a48930415cc71e52663e837f",
               "originalSDKBaseSHA":"d048acdf816adc716eae1604cd382518b80c5f81",
               "changedPaths":changed,"originalBaseChangedPaths":original_changes,
               "retainedPriorArm64PackageBFTTimeout":{"run":48987191091,"job":150673291852,
@@ -337,7 +338,7 @@ jobs:
           source_inputs=json.loads((evidence/"workflow-inputs.json").read_text())
           source=source_inputs["sourceSHA"]
           fixture_relative="Packages/HanlinPresentationSDK/Tests/HanlinChatUITests/OpenUILocalPreviewTests.swift"
-          fixture_sha="9ef862a0aaeed77caca88fac99032ed512ee0594dc1a8d73de10d0cce3dafe3a"
+          fixture_sha="32cc9efad974f624ba98d81c9b403424ae8a1587537f0ff52bb97cff35606250"
           selected=[["originalNativeImageMappingsAcquireOnlyInLiveMode",["Image","ImageBlock","ImageGallery","ListBlock"]],["nativeGalleryPreviewReusesTheSelectedLoadedImageAndClosesLocally",[None]],["nativeGalleryPreviewRetiresOnOriginalSourcePolicyOrNavigationChange",["source","policy","navigation"]],["nativeGalleryPreviewRetiresWhenItsRealParentIsRemoved",[None]],["bundledLiveNativeImagesDoNotAcquireUnlistedURLs",["Image","ImageBlock","ImageGallery","ListBlock"]],["bundledReactPageLoadsRealBundledMediaAndRejectsRemoteAndForeignFilesAcrossRefresh",[None]],["bundledNativeAcquisitionSitesUseExactValuesWithoutLegacyResolution",["plain-image","editorial-image","parallax","layered","inspector"]],["existingInspectorRechecksMediaPolicyBeforeItsRetainedLoadedPixels",[None]],["changingOnlyMediaPolicyRetiresTheActualOriginalPhotoSheet",["Image","ImageGallery","parallax","layered"]]]
           selectors=["HanlinChatUITests/OpenUILocalPreviewTests/"+name for name,_ in selected]
           def need(value,message):
