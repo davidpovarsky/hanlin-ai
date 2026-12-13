@@ -1,0 +1,239 @@
+{
+  "acceptance": {
+    "BUILD": "NOT_RUN",
+    "NATIVE_METADATA_EXPORT": "PASS_SCOPED_TO_ORIGINAL_QUALIFIER_AND_EXPORTER",
+    "NATIVE_PRODUCT": "NOT_RUN",
+    "PHYSICAL": "INDEPENDENT_PAIRED_PID_PGID_ABSENCE_NOT_ESTABLISHED_BY_ORIGINAL_ROUTE",
+    "SOURCE": "EXACT_ORIGINAL_TRANSPORT_VERIFIED",
+    "TestFlight": "NOT_RUN"
+  },
+  "alreadyRecordedExecution": {
+    "allCallsReturnZeroAndEmptyStderr": true,
+    "exporterAtUTC": "2026-12-13T05:36:30.682961+00:00",
+    "exporterCalls": 51,
+    "fixedReferenceBytes": 629198,
+    "fixedReferenceCount": 7,
+    "knownClosureObjectsMatched": 24,
+    "managedExporterSeconds": 0.36,
+    "managedQualifierSeconds": 0.12,
+    "newPackageLeaf": {
+      "bytes": 272,
+      "oid": "196e12a1dc8dc4d6bc465373a7aa6955d804da98",
+      "sha256": "96a83f17c8e1cc1c3902e8401f85eb271a778168f982caf78c47340a7ce142e5",
+      "type": "tree"
+    },
+    "objectCount": 25,
+    "objectPayloadBytes": 654297,
+    "packTrailerSHA1": "02e43c01dcbff626116a20fef17a8a187db1e193",
+    "packVersion": 2,
+    "qualificationAtUTC": "2026-12-13T05:36:07.057135+00:00",
+    "qualifierCalls": 9
+  },
+  "continuationOwner": "Root owns publication, any future admission and policy decision; existing offline source/transport and route/privacy gates remain.",
+  "custody": {
+    "G0": "OPEN",
+    "G1": "OPEN",
+    "G6": "OPEN",
+    "accepted": 243,
+    "new": 0,
+    "total": 266
+  },
+  "hostedArchiveHold": {
+    "acceptedHTTPStatus": 200,
+    "alternates": 0,
+    "oneGET": true,
+    "reason": "Unchanged original GitHub release route has same route class as actual PCRE2 HTTP302; root has not authorized an Expat request or redirect-policy change. Expat route outcome itself remains unobserved.",
+    "redirects": 0,
+    "retries": 0,
+    "sharedTransportSeconds": 120,
+    "url": "https://github.com/libexpat/libexpat/releases/download/R_2_11_0/expat-2.11.0.tar.xz"
+  },
+  "manifestFilesReadAndIdentityMatched": 40,
+  "newExecutionDuringMapping": {
+    "GitImportOrUnpack": 0,
+    "archiveRequests": 0,
+    "nativeProductTests": 0,
+    "qualifierExporterOrVerifier": 0,
+    "remotePublication": 0
+  },
+  "originalLimits": "10s per Git call; qualifier100s/9 reads; exporter600s/51 calls;1MiB object,2MiB aggregate,2MiB pack; original10 offline env; no source ref mutation or network.",
+  "owner": "Nevo / agent-f09200fe48ce4d79b0ce37d1c5dd3f86",
+  "preparedAtUTC": "2026-12-13T06:09:17.130027+00:00",
+  "publicationBytes": 188689,
+  "publicationFileCount": 13,
+  "publicationFiles": [
+    {
+      "bytes": 3740,
+      "gitBlobSHA1": "f2eeb833daa121f3ece20433e8a715f42a282468",
+      "repositoryPath": "docs/runtime/linux/expat-original-metadata-export-20261213/actual/qualification.original.json",
+      "role": "actual-original-qualification-receipt",
+      "sha256": "dd838623f3cc0906e9b948844f0e2e3dada50b174fccc8fe710d62222cb910ad",
+      "source": "/workspace/scratch/aacc42e7b21c/nevo_expat_recovery/actual/qualification.original.json"
+    },
+    {
+      "bytes": 18527,
+      "gitBlobSHA1": "75d904cdf625e2bffec663ca83353d033fced11b",
+      "repositoryPath": "docs/runtime/linux/expat-original-metadata-export-20261213/actual/source-transport.original.json",
+      "role": "actual-original-export-receipt",
+      "sha256": "07b6a43724dc0c71baff083cf06008b7c60f28ba39b11be131a9e18a5bcece1a",
+      "source": "/workspace/scratch/aacc42e7b21c/nevo_expat_recovery/actual/source-transport.original.json"
+    },
+    {
+      "bytes": 3832,
+      "gitBlobSHA1": "a392b7745aa4dbc0179bca159357ca209f0e0b6c",
+      "repositoryPath": "docs/runtime/linux/expat-original-metadata-export-20261213/actual/verification.json",
+      "role": "already-executed-exact-transport-verification",
+      "sha256": "7cfbe86d02eb18195a2bf75a16171b270269a76381110277fe40b9ed982766b2",
+      "source": "/workspace/scratch/aacc42e7b21c/nevo_expat_recovery/actual/verification.json"
+    },
+    {
+      "bytes": 93687,
+      "gitBlobSHA1": "bc2e50c0c76a2b21ca6a18381f4b5769f04ec535",
+      "repositoryPath": "docs/runtime/linux/expat-original-metadata-export-20261213/actual/expat-source-objects.pack",
+      "role": "exact-original-opaque-pack",
+      "sha256": "79e6811d3f887bea4355dd8b3a8a11314afa603f320d5cd8d728bc40bbcb045a",
+      "source": "/workspace/scratch/aacc42e7b21c/nevo_expat_recovery/actual/expat-source-objects.pack"
+    },
+    {
+      "bytes": 10524,
+      "gitBlobSHA1": "ff82a959a8c8a04add4beb600bea01dcbe7ae20a",
+      "repositoryPath": "docs/runtime/linux/expat-original-metadata-export-20261213/recovery-receipt.json",
+      "role": "original-retained-source-recovery",
+      "sha256": "487ae296ada8b650e0195b9d91d54981a824f4a0084b939ab1700d968a9d3e83",
+      "source": "/workspace/scratch/aacc42e7b21c/nevo_expat_recovery/recovery-receipt.json"
+    },
+    {
+      "bytes": 7377,
+      "gitBlobSHA1": "9a5d1c02a095d91cb4e84e46dc905d980d297d6b",
+      "repositoryPath": "docs/runtime/linux/expat-original-metadata-export-20261213/handoff-manifest.json",
+      "role": "complete-retained-40-file-manifest",
+      "sha256": "2368f8b8f0cb54303b87a0cddb2274ccd351dd65a9e1a19400b506f589df60b5",
+      "source": "/workspace/scratch/aacc42e7b21c/nevo_expat_recovery/handoff-manifest.json"
+    },
+    {
+      "bytes": 3696,
+      "gitBlobSHA1": "13569991e6184ace00deda7ccaa9d80a4be45cc0",
+      "repositoryPath": "docs/runtime/linux/expat-original-metadata-export-20261213/originals/donor-qualifier.original.py",
+      "role": "unchanged-original-qualifier",
+      "sha256": "6e6749852af69ff3ab72a44e75b42edf32c75ac0965e90e50033c43d0e100258",
+      "source": "/workspace/scratch/aacc42e7b21c/nevo_expat_recovery/originals/donor-qualifier.original.py"
+    },
+    {
+      "bytes": 5423,
+      "gitBlobSHA1": "60708c5b3019f3c2390b5c9f3f691b4aab0be7a2",
+      "repositoryPath": "docs/runtime/linux/expat-original-metadata-export-20261213/originals/donor-exporter.original.py",
+      "role": "unchanged-original-exporter",
+      "sha256": "04ab77ddbb50279f38dba57ff708940d0788a9332f5e78e1be0dc010a43e5c6e",
+      "source": "/workspace/scratch/aacc42e7b21c/nevo_expat_recovery/originals/donor-exporter.original.py"
+    },
+    {
+      "bytes": 4894,
+      "gitBlobSHA1": "62c35304e6c4614e2da73809ff9a7cf30f2eaf16",
+      "repositoryPath": "docs/runtime/linux/expat-original-metadata-export-20261213/originals/donor-qualification-request.original.json",
+      "role": "exact-original-qualification-request",
+      "sha256": "0369fbfe2a7d938455944f5e2a123939b4e5e6036b93601a7f22a555ad52abdd",
+      "source": "/workspace/scratch/aacc42e7b21c/nevo_expat_recovery/originals/donor-qualification-request.original.json"
+    },
+    {
+      "bytes": 6216,
+      "gitBlobSHA1": "aff6e7bd718f3917b6950ffed1ef0713ff473321",
+      "repositoryPath": "docs/runtime/linux/expat-original-metadata-export-20261213/originals/donor-export-request.original.json",
+      "role": "exact-original-export-request",
+      "sha256": "c5dced7c5d303d436e607214d43678605bac3ee395c0da13861c49d4369eb44c",
+      "source": "/workspace/scratch/aacc42e7b21c/nevo_expat_recovery/originals/donor-export-request.original.json"
+    },
+    {
+      "bytes": 2773,
+      "gitBlobSHA1": "7fe81c8136fc3752d82e94caaddb5a378c6827ff",
+      "repositoryPath": "docs/runtime/linux/expat-original-metadata-export-20261213/originals/donor-refs.original.json",
+      "role": "exact-seven-fixed-reference-map",
+      "sha256": "4899d4e6e1df8118d21f809192d38fa55d45ff6ec3b2b08a7230a20cf0e32bf7",
+      "source": "/workspace/scratch/aacc42e7b21c/nevo_expat_recovery/originals/donor-refs.original.json"
+    },
+    {
+      "bytes": 18045,
+      "gitBlobSHA1": "6c32fa27d9df4072b602d993bcecb79fcf50f7c1",
+      "repositoryPath": "docs/runtime/linux/expat-original-metadata-export-20261213/originals/source-peer.original.json",
+      "role": "retained-original-peer-source-closure",
+      "sha256": "69f3d49e62922f4023c776b098ea3a8e9763ea985dbd377b7e44a44f20981156",
+      "source": "/workspace/scratch/aacc42e7b21c/nevo_expat_recovery/originals/source-peer.original.json"
+    },
+    {
+      "bytes": 9955,
+      "gitBlobSHA1": "b50a5ed1f884e8d60301318ea12c73e4575e49dc",
+      "repositoryPath": "docs/runtime/linux/expat-original-metadata-export-20261213/verify_actual_transport.py",
+      "role": "already-executed-local-receipt-and-opaque-pack-verifier",
+      "sha256": "a1b31e71d0b9adc5466c14f9e26ad8676cf7597833ec32de64e07892a5feb6fc",
+      "source": "/workspace/scratch/aacc42e7b21c/nevo_expat_recovery/verify_actual_transport.py"
+    }
+  ],
+  "publicationMode": "Additive original metadata-source and acquisition-proof bundle; no eighth hosted profile, workflow change, collector binding or archive request. No source modified for this handoff.",
+  "publisher": "Matan/root only",
+  "rawProviderEvidenceRetainedSeparately": [
+    {
+      "bytes": 3968,
+      "gitBlobSHA1": "977b5ee997abbb8c6ef457cdf93c56a1cb122039",
+      "sha256": "725434cc7b296f2af4be2e8acfa11892542c6dce6866027e4ffba5787b572c4c",
+      "source": "/workspace/scratch/aacc42e7b21c/nevo_expat_recovery/actual/entry-preflight.provider.json"
+    },
+    {
+      "bytes": 10299,
+      "gitBlobSHA1": "0ec612ef5d24dcd1443fe07224c1bce33239ecd1",
+      "sha256": "c000d87e53c258f1b6ba838b8e06a820e8e8318a00376969ef6e248beb6f95bc",
+      "source": "/workspace/scratch/aacc42e7b21c/nevo_expat_recovery/actual/qualifier-actual.provider.json"
+    },
+    {
+      "bytes": 3316,
+      "gitBlobSHA1": "0bf25463c6fb4c4e4e0ecfe3463277d58e70e0b8",
+      "sha256": "f7d0c29643c2c665dac42b99e1f297492282db02471cc20e1617017cda7a8f79",
+      "source": "/workspace/scratch/aacc42e7b21c/nevo_expat_recovery/actual/exporter-preflight.provider.json"
+    },
+    {
+      "bytes": 3758,
+      "gitBlobSHA1": "bca2cd12ba01cea13e5193710ed267f57b5fb319",
+      "sha256": "7c050ca6f5f63407ab92bd88caf89a68500bfe1534e9535aebb8efd00dc12348",
+      "source": "/workspace/scratch/aacc42e7b21c/nevo_expat_recovery/actual/exporter-actual.provider.json"
+    },
+    {
+      "bytes": 51548,
+      "gitBlobSHA1": "e919e3115dfa6e7084a73b1521b1862bd832df8b",
+      "sha256": "df27c0cfb7eddf4e54cdc0db4c8ac2beaac6e8175808409947cb4413725dfa80",
+      "source": "/workspace/scratch/aacc42e7b21c/nevo_expat_recovery/actual/readback-record.provider.json"
+    },
+    {
+      "bytes": 27200,
+      "gitBlobSHA1": "3ff2b1a9a60a9e9b55d4e805009a5c3ad1f252e1",
+      "sha256": "f275e94eb08c305e986628b54bb9376ed8917770c4c4382adbf35aeed3ca6742",
+      "source": "/workspace/scratch/aacc42e7b21c/nevo_expat_recovery/actual/readback-qualification-source.provider.json"
+    },
+    {
+      "bytes": 65044,
+      "gitBlobSHA1": "fa200a5ef62c577b069b42a3e09ed858f681f64b",
+      "sha256": "427957b87c6dd9736120e04ee03092742756ca0fdb1af19016d5b4cd7b006a18",
+      "source": "/workspace/scratch/aacc42e7b21c/nevo_expat_recovery/actual/readback-pack-part-0.provider.json"
+    },
+    {
+      "bytes": 65052,
+      "gitBlobSHA1": "6fc0f47709bfd3918dfdae5af0d32a8f65000b4e",
+      "sha256": "36b44b791d5859c40e88c85187036c6bab379f94b76a739cd8d1a6506baf637f",
+      "source": "/workspace/scratch/aacc42e7b21c/nevo_expat_recovery/actual/readback-pack-part-1.provider.json"
+    },
+    {
+      "bytes": 65052,
+      "gitBlobSHA1": "82fe66193bd7a3410f1e2092fa4ddb10c401ed35",
+      "sha256": "2e692b42e8c18e03195a710518d5d85e876913b6a4af9fc201cf8ffb394aa5bb",
+      "source": "/workspace/scratch/aacc42e7b21c/nevo_expat_recovery/actual/readback-pack-part-2.provider.json"
+    },
+    {
+      "bytes": 64212,
+      "gitBlobSHA1": "cbd5dda7067158c2981c491b64c2d34c29dd3f62",
+      "sha256": "0beb820d0efd1ae766f2e84ab9db6af3604c51d8a757e462b7a7e4a77d89b889",
+      "source": "/workspace/scratch/aacc42e7b21c/nevo_expat_recovery/actual/readback-pack-part-3.provider.json"
+    }
+  ],
+  "recoveryArchiveSHA256": "0c9d6874aab4d3109d21fbc0a2e6df10b9e544b2ea12c8cdbbbfe71a3b281d89",
+  "runtimeSourceS6": "cd77d76632486db6da6a53f5e1809f29abcf9efa",
+  "s6HistoryRootS7": "0d1dd6b0ca27caa8c62c9b0f393f4a8e733d2fc8",
+  "schema": 1,
+  "state": "EXACT_ORIGINAL_EXPAT_METADATA_PROOFS_READY_FOR_ADDITIVE_PUBLICATION"
+}

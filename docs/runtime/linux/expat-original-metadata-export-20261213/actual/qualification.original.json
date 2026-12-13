@@ -1,0 +1,163 @@
+{
+  "alternateFilesAbsent": {
+    "info/grafts": true,
+    "objects/info/alternates": true,
+    "objects/info/http-alternates": true
+  },
+  "calls": [
+    {
+      "argv": [
+        "config",
+        "--local",
+        "--no-includes",
+        "--name-only",
+        "--list"
+      ],
+      "returncode": 0,
+      "stderr": "",
+      "stderrBytes": 0,
+      "stdout": "core.repositoryformatversion\ncore.filemode\ncore.bare\n",
+      "stdoutBytes": 53
+    },
+    {
+      "argv": [
+        "rev-parse",
+        "--is-bare-repository"
+      ],
+      "returncode": 0,
+      "stderr": "",
+      "stderrBytes": 0,
+      "stdout": "true\n",
+      "stdoutBytes": 5
+    },
+    {
+      "argv": [
+        "rev-parse",
+        "--show-object-format"
+      ],
+      "returncode": 0,
+      "stderr": "",
+      "stderrBytes": 0,
+      "stdout": "sha1\n",
+      "stdoutBytes": 5
+    },
+    {
+      "argv": [
+        "cat-file",
+        "-t",
+        "24aa7058009ff57c1d0363cb8846a91b1dff87ae"
+      ],
+      "returncode": 0,
+      "stderr": "",
+      "stderrBytes": 0,
+      "stdout": "commit\n",
+      "stdoutBytes": 7
+    },
+    {
+      "argv": [
+        "cat-file",
+        "-s",
+        "24aa7058009ff57c1d0363cb8846a91b1dff87ae"
+      ],
+      "returncode": 0,
+      "stderr": "",
+      "stderrBytes": 0,
+      "stdout": "294\n",
+      "stdoutBytes": 4
+    },
+    {
+      "argv": [
+        "cat-file",
+        "-t",
+        "4dbcbe5d5768fdf8b0b5c0458aa2e01fc280e2d5"
+      ],
+      "returncode": 0,
+      "stderr": "",
+      "stderrBytes": 0,
+      "stdout": "commit\n",
+      "stdoutBytes": 7
+    },
+    {
+      "argv": [
+        "cat-file",
+        "-s",
+        "4dbcbe5d5768fdf8b0b5c0458aa2e01fc280e2d5"
+      ],
+      "returncode": 0,
+      "stderr": "",
+      "stderrBytes": 0,
+      "stdout": "294\n",
+      "stdoutBytes": 4
+    },
+    {
+      "argv": [
+        "cat-file",
+        "-t",
+        "965e7628836e00c6701be858451e58509774c03d"
+      ],
+      "returncode": 0,
+      "stderr": "",
+      "stderrBytes": 0,
+      "stdout": "blob\n",
+      "stdoutBytes": 5
+    },
+    {
+      "argv": [
+        "cat-file",
+        "-s",
+        "965e7628836e00c6701be858451e58509774c03d"
+      ],
+      "returncode": 0,
+      "stderr": "",
+      "stderrBytes": 0,
+      "stdout": "613061\n",
+      "stdoutBytes": 7
+    }
+  ],
+  "completedAtUTC": "2026-12-13T05:36:07.082576+00:00",
+  "effectiveSelectedEnvironment": {
+    "GIT_ALLOW_PROTOCOL": "",
+    "GIT_CONFIG_GLOBAL": "/dev/null",
+    "GIT_CONFIG_NOSYSTEM": "1",
+    "GIT_NO_LAZY_FETCH": "1",
+    "GIT_NO_REPLACE_OBJECTS": "1",
+    "GIT_OPTIONAL_LOCKS": "0",
+    "GIT_TERMINAL_PROMPT": "0",
+    "LANG": "C",
+    "LC_ALL": "C",
+    "PATH": "/usr/bin:/bin:/usr/sbin:/sbin"
+  },
+  "exclusiveOutputAbsent": true,
+  "expectedSelectedEnvironment": {
+    "GIT_ALLOW_PROTOCOL": "",
+    "GIT_CONFIG_GLOBAL": "/dev/null",
+    "GIT_CONFIG_NOSYSTEM": "1",
+    "GIT_NO_LAZY_FETCH": "1",
+    "GIT_NO_REPLACE_OBJECTS": "1",
+    "GIT_OPTIONAL_LOCKS": "0",
+    "GIT_TERMINAL_PROMPT": "0",
+    "LANG": "C",
+    "LC_ALL": "C",
+    "PATH": "/usr/bin:/bin:/usr/sbin:/sbin"
+  },
+  "exporterSubmitted": false,
+  "isBareRepository": "true",
+  "localConfigKeys": [
+    "core.repositoryformatversion",
+    "core.filemode",
+    "core.bare"
+  ],
+  "objectFormat": "sha1",
+  "recordedAtUTC": "2026-12-13T05:36:07.057135+00:00",
+  "schema": 1,
+  "scope": "FINITE_EXPAT_R1_ORIGINAL_STORE_ENVIRONMENT_AND_OUTPUT_QUALIFICATION",
+  "sourceStore": {
+    "dev": "2049",
+    "ino": "1137061",
+    "mode": "17856",
+    "path": "/mnt/development/projects/hanlin-linux-source-authority-ff770f81.git"
+  },
+  "state": "QUALIFIED_FOR_ROOT_SELECTED_FINITE_ENTRY_ONLY",
+  "unexpectedGitEnvironmentKeys": [],
+  "unexpectedLocalConfigKeys": []
+}

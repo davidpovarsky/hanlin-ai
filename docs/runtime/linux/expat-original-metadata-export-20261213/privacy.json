@@ -1,0 +1,158 @@
+{
+  "URLClasses": [
+    {
+      "fileCount": 4,
+      "fragment": false,
+      "host": "github.com",
+      "query": false,
+      "scheme": "https",
+      "userinfo": false
+    }
+  ],
+  "UTF8FilesReviewed": 41,
+  "authorizationVocabularyClassified": [
+    {
+      "classification": "Original scope/permission statements, state labels or rootConditionalAuthorization metadata; manually inspected, no authentication credential or HTTP Authorization value.",
+      "occurrences": 2,
+      "path": "nevo_expat_recovery/originals/donor-entry.original.json"
+    },
+    {
+      "classification": "Original scope/permission statements, state labels or rootConditionalAuthorization metadata; manually inspected, no authentication credential or HTTP Authorization value.",
+      "occurrences": 3,
+      "path": "nevo_expat_recovery/originals/donor-readiness.original.json"
+    },
+    {
+      "classification": "Original scope/permission statements, state labels or rootConditionalAuthorization metadata; manually inspected, no authentication credential or HTTP Authorization value.",
+      "occurrences": 3,
+      "path": "nevo_expat_recovery/originals/metadata-author-lineage.original.py"
+    }
+  ],
+  "credentialsOrPrivateURLValuesPrinted": false,
+  "encodedBodies": [
+    {
+      "decodedBytes": 23500,
+      "matchedKnownBody": "exact-original-pack-chunk-0",
+      "path": "nevo_expat_recovery/actual/readback-pack-part-0.provider.json/value/content/0/text[json]/output[json]/bodyBase64",
+      "sha256": "dd59850caaa440cc5045ae920e012e9116ca791c78c87bd53e7a8208aa94cdf1"
+    },
+    {
+      "decodedBytes": 23500,
+      "matchedKnownBody": "exact-original-pack-chunk-0",
+      "path": "nevo_expat_recovery/actual/readback-pack-part-0.provider.json/value/structuredContent/output[json]/bodyBase64",
+      "sha256": "dd59850caaa440cc5045ae920e012e9116ca791c78c87bd53e7a8208aa94cdf1"
+    },
+    {
+      "decodedBytes": 23500,
+      "matchedKnownBody": "exact-original-pack-chunk-1",
+      "path": "nevo_expat_recovery/actual/readback-pack-part-1.provider.json/value/content/0/text[json]/output[json]/bodyBase64",
+      "sha256": "dddce6bd61ec3bdc1d945e45e8145ca0109c773948a25b905044c229fc51662b"
+    },
+    {
+      "decodedBytes": 23500,
+      "matchedKnownBody": "exact-original-pack-chunk-1",
+      "path": "nevo_expat_recovery/actual/readback-pack-part-1.provider.json/value/structuredContent/output[json]/bodyBase64",
+      "sha256": "dddce6bd61ec3bdc1d945e45e8145ca0109c773948a25b905044c229fc51662b"
+    },
+    {
+      "decodedBytes": 23500,
+      "matchedKnownBody": "exact-original-pack-chunk-2",
+      "path": "nevo_expat_recovery/actual/readback-pack-part-2.provider.json/value/content/0/text[json]/output[json]/bodyBase64",
+      "sha256": "d446fea13e398cd08320aacdc724d7d2690e7d56415b09198482dcd51eed1c6d"
+    },
+    {
+      "decodedBytes": 23500,
+      "matchedKnownBody": "exact-original-pack-chunk-2",
+      "path": "nevo_expat_recovery/actual/readback-pack-part-2.provider.json/value/structuredContent/output[json]/bodyBase64",
+      "sha256": "d446fea13e398cd08320aacdc724d7d2690e7d56415b09198482dcd51eed1c6d"
+    },
+    {
+      "decodedBytes": 23187,
+      "matchedKnownBody": "exact-original-pack-chunk-3",
+      "path": "nevo_expat_recovery/actual/readback-pack-part-3.provider.json/value/content/0/text[json]/output[json]/bodyBase64",
+      "sha256": "95d81f84443e7eb3006e6988265bc9ddec3ad1ef2e8728bdd50d3a599cec86dd"
+    },
+    {
+      "decodedBytes": 23187,
+      "matchedKnownBody": "exact-original-pack-chunk-3",
+      "path": "nevo_expat_recovery/actual/readback-pack-part-3.provider.json/value/structuredContent/output[json]/bodyBase64",
+      "sha256": "95d81f84443e7eb3006e6988265bc9ddec3ad1ef2e8728bdd50d3a599cec86dd"
+    },
+    {
+      "decodedBytes": 3740,
+      "matchedKnownBody": "nevo_expat_recovery/actual/qualification.original.json",
+      "path": "nevo_expat_recovery/actual/readback-qualification-source.provider.json/value/content/0/text[json]/output[json]/files/0/bodyBase64",
+      "sha256": "dd838623f3cc0906e9b948844f0e2e3dada50b174fccc8fe710d62222cb910ad"
+    },
+    {
+      "decodedBytes": 5423,
+      "matchedKnownBody": "nevo_expat_recovery/originals/donor-exporter.original.py",
+      "path": "nevo_expat_recovery/actual/readback-qualification-source.provider.json/value/content/0/text[json]/output[json]/files/1/bodyBase64",
+      "sha256": "04ab77ddbb50279f38dba57ff708940d0788a9332f5e78e1be0dc010a43e5c6e"
+    },
+    {
+      "decodedBytes": 3740,
+      "matchedKnownBody": "nevo_expat_recovery/actual/qualification.original.json",
+      "path": "nevo_expat_recovery/actual/readback-qualification-source.provider.json/value/structuredContent/output[json]/files/0/bodyBase64",
+      "sha256": "dd838623f3cc0906e9b948844f0e2e3dada50b174fccc8fe710d62222cb910ad"
+    },
+    {
+      "decodedBytes": 5423,
+      "matchedKnownBody": "nevo_expat_recovery/originals/donor-exporter.original.py",
+      "path": "nevo_expat_recovery/actual/readback-qualification-source.provider.json/value/structuredContent/output[json]/files/1/bodyBase64",
+      "sha256": "04ab77ddbb50279f38dba57ff708940d0788a9332f5e78e1be0dc010a43e5c6e"
+    },
+    {
+      "decodedBytes": 18527,
+      "matchedKnownBody": "nevo_expat_recovery/actual/source-transport.original.json",
+      "path": "nevo_expat_recovery/actual/readback-record.provider.json/value/content/0/text[json]/output[json]/files/0/bodyBase64",
+      "sha256": "07b6a43724dc0c71baff083cf06008b7c60f28ba39b11be131a9e18a5bcece1a"
+    },
+    {
+      "decodedBytes": 18527,
+      "matchedKnownBody": "nevo_expat_recovery/actual/source-transport.original.json",
+      "path": "nevo_expat_recovery/actual/readback-record.provider.json/value/structuredContent/output[json]/files/0/bodyBase64",
+      "sha256": "07b6a43724dc0c71baff083cf06008b7c60f28ba39b11be131a9e18a5bcece1a"
+    },
+    {
+      "decodedBytes": 35173,
+      "matchedKnownBody": "nevo_expat_recovery/s6/collect_expat_source.py",
+      "path": "nevo_expat_recovery/s6-pinned-source.provider.json/collect_expat_source.py/value/structuredContent/content",
+      "sha256": "6f03967fcabccaa345e93fade8637d3ddc83e1e856af717e342299472b4dd228"
+    },
+    {
+      "decodedBytes": 15278,
+      "matchedKnownBody": "nevo_expat_recovery/s6/plan.json",
+      "path": "nevo_expat_recovery/s6-pinned-source.provider.json/plan.json/value/structuredContent/content",
+      "sha256": "4bb1722ef786165fee4f50004da71f7053ad373ce418edd593c12194439cb357"
+    },
+    {
+      "decodedBytes": 2773,
+      "matchedKnownBody": "nevo_expat_recovery/s6/reference-bindings.json",
+      "path": "nevo_expat_recovery/s6-pinned-source.provider.json/reference-bindings.json/value/structuredContent/content",
+      "sha256": "4899d4e6e1df8118d21f809192d38fa55d45ff6ec3b2b08a7230a20cf0e32bf7"
+    },
+    {
+      "decodedBytes": 853,
+      "matchedKnownBody": "nevo_expat_recovery/s6/xz-codec-policy.json",
+      "path": "nevo_expat_recovery/s6-pinned-source.provider.json/xz-codec-policy.json/value/structuredContent/content",
+      "sha256": "08c82d66a48d4303df8451af0f55db4487cbdfa9931c9fb3cc60834eb40c68df"
+    }
+  ],
+  "encodedBodiesAllMatchKnownRetainedSourceOrExactPackChunks": true,
+  "httpAuthorizationValuesObserved": 0,
+  "networkRequests": 0,
+  "opaquePack": {
+    "bytes": 93687,
+    "handling": "Exact existing root-accepted fixed-object transport from publication-map38d93a2d; no Git import, pack unpack/decompression or new privacy assertion about decompressed object contents. Its original seven-reference/25-object transport provenance is preserved.",
+    "path": "nevo_expat_recovery/actual/expat-source-objects.pack",
+    "sha256": "79e6811d3f887bea4355dd8b3a8a11314afa603f320d5cd8d728bc40bbcb045a"
+  },
+  "packDecompressionOrSourceExecution": false,
+  "payloadFilesReviewed": 42,
+  "publicationDecision": "No sensitive-value finding in metadata records. Root retains the publication decision; this is not broader runtime, artifact-policy or licensing clearance.",
+  "recordedAtUTC": "2026-12-13T06:18:03.798253+00:00",
+  "schema": 1,
+  "state": "NO_CREDENTIAL_OR_PRIVATE_HTTP_LOCATION_FOUND_IN_REVIEWED_METADATA_RECORDS",
+  "strongCredentialOrRawPrivateLocationFindings": [],
+  "tenFieldOfflineEnvironmentExact": true
+}
