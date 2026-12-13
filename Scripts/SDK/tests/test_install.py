@@ -208,6 +208,7 @@ class SDKInstallTests(unittest.TestCase):
         graph_inputs = (
             "Scripts/CI/IntegrationValidation/project_graph.py",
             "Scripts/ProductSplit/extension_inventory.py",
+            "Packages/HanlinNativeScriptRuntime/Sources/HanlinNativeScriptCoreSupport/Package.swift",
         )
         for relative in graph_inputs:
             destination = self.repository / relative
@@ -219,6 +220,7 @@ class SDKInstallTests(unittest.TestCase):
             root_statement,
             root_statement + "\nimport sys\n"
             'sys.path.insert(0, str(root/"Scripts/CI/IntegrationValidation"))\n'
+            'assert (root/"Packages/HanlinNativeScriptRuntime/Sources/HanlinNativeScriptCoreSupport/Package.swift").is_file()\n'
             "from project_graph import parse_project\n"
             'assert parse_project("{ name = CanonicalCore; }")["name"] == "CanonicalCore"'))
         self.git("add", ".")

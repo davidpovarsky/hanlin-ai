@@ -26,6 +26,7 @@ BOOTSTRAP_PATTERNS = (
     "/Scripts/ProductSplit/extension_inventory.py",
     "/Packages/*/Package.swift", "/AI_HLY.xcodeproj/project.pbxproj",
     "/Packages/HanlinExpoNativeAPI/Sources/Package.swift",
+    "/Packages/HanlinNativeScriptRuntime/Sources/HanlinNativeScriptCoreSupport/Package.swift",
     "/Packages/HanlinExpoNativeAPI/Artifacts/Package.swift",
     "/AI_HLY/Downstream/RuntimeCore/Node/Package.swift",
     "/Vendor/NodeMobile/Package.swift",
