@@ -377,4 +377,93 @@ struct HanlinLocalTextProviderTests {
         await model.waitUntilFinished()
         #expect(backend.drained && !backend.cleanupFired)
     }
+
+    @Test(.timeLimit(.minutes(1)))
+    func nonStreamingGenerationPreservesOrderedReasoningAndEmptyFallback() async throws {
+        let reasoning = "מחשבה e\u{301}\n"
+        let answer = " שלום\n<visible>"
+        let expected: [LanguageModelV3Content] = [
+            .reasoning(.init(text: reasoning)), .text(.init(text: answer)),
+            .reasoning(.init(text: "later reasoning")), .text(.init(text: "tail"))
+        ]
+        let scalarChunks: [HanlinLocalTextDelta] =
+            reasoning.unicodeScalars.map { .reasoning(String($0)) } +
+            answer.unicodeScalars.map { .text(String($0)) } +
+            "later reasoning".unicodeScalars.map { .reasoning(String($0)) } +
+            "tail".unicodeScalars.map { .text(String($0)) }
+        let cases: [(deltas: [HanlinLocalTextDelta], expected: [LanguageModelV3Content])] = [
+            ([.reasoning(reasoning), .text(answer), .reasoning("later reasoning"), .text("tail")], expected),
+            ([.reasoning("מחשבה "), .reasoning("e"), .reasoning("\u{301}\n"),
+              .text(" שלום"), .text("\n"), .text("<visible>"),
+              .reasoning("later "), .reasoning("reasoning"), .text("tail")], expected),
+            (scalarChunks, expected),
+            ([], [.text(.init(text: ""))]),
+            ([.text(""), .reasoning("")], [.text(.init(text: ""))]),
+            ([.text("plain "), .text("answer")], [.text(.init(text: "plain answer"))]),
+            ([.reasoning("only "), .reasoning("reasoning")], [.reasoning(.init(text: "only reasoning"))])
+        ]
+        for item in cases {
+            let backend = GeneratedContentBackend(deltas: item.deltas)
+            let model = HanlinLocalTextLanguageModel(modelID: "fixture", backend: backend, requireCurrent: {})
+            let result = try await model.doGenerate(options: .init(prompt: [
+                .user(content: [.text(.init(text: "Preserve the original generated content"))], providerOptions: nil)
+            ]))
+            #expect(result.content.count == item.expected.count)
+            for (actual, expected) in zip(result.content, item.expected) {
+                switch (actual, expected) {
+                case let (.text(actual), .text(expected)):
+                    #expect(actual.text.utf8.elementsEqual(expected.text.utf8))
+                case let (.reasoning(actual), .reasoning(expected)):
+                    #expect(actual.text.utf8.elementsEqual(expected.text.utf8))
+                default:
+                    Issue.record("Generated content changed its kind or order")
+                }
+            }
+            #expect(result.finishReason == .init(unified: .stop))
+            #expect(backend.requests.count == 1 && backend.drained)
+        }
+    }
+
+    @Test(.timeLimit(.minutes(1)))
+    func nonStreamingGenerationStillThrowsAfterPartialContentAndDrains() async throws {
+        let backend = GeneratedContentBackend(
+            deltas: [.reasoning("partial reasoning"), .text("partial answer")],
+            failure: .afterContent)
+        let model = HanlinLocalTextLanguageModel(modelID: "fixture", backend: backend, requireCurrent: {})
+        do {
+            _ = try await model.doGenerate(options: .init(prompt: [
+                .user(content: [.text(.init(text: "Do not return partial success"))], providerOptions: nil)
+            ]))
+            Issue.record("The original backend failure became a generated result")
+        } catch {
+            #expect(error as? GeneratedContentBackend.Failure == .afterContent)
+        }
+        #expect(backend.requests.count == 1 && backend.drained)
+        await model.waitUntilFinished()
+    }
+
+    @MainActor
+    private final class GeneratedContentBackend: HanlinLocalTextBackend {
+        enum Failure: Error, Equatable { case afterContent }
+        let deltas: [HanlinLocalTextDelta]
+        let failure: Failure?
+        var requests: [HanlinLocalTextRequest] = []
+        var drained = false
+        var stops = 0
+
+        init(deltas: [HanlinLocalTextDelta], failure: Failure? = nil) {
+            self.deltas = deltas
+            self.failure = failure
+        }
+
+        func generate(_ request: HanlinLocalTextRequest,
+                      onDelta: @escaping @MainActor (HanlinLocalTextDelta) throws -> Void) async throws {
+            requests.append(request)
+            defer { drained = true }
+            for delta in deltas { try onDelta(delta) }
+            if let failure { throw failure }
+        }
+
+        func stop() { stops += 1 }
+    }
 }

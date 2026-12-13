@@ -83,12 +83,25 @@ final class HanlinLocalTextLanguageModel: LanguageModelV3 {
 
     func doGenerate(options: LanguageModelV3CallOptions) async throws -> LanguageModelV3GenerateResult {
         let stream = try await doStream(options: options).stream
+        var content: [LanguageModelV3Content] = []
         var text = ""
+        var reasoning = ""
         var reason = LanguageModelV3FinishReason(unified: .stop)
         do {
             for try await part in stream {
                 switch part {
-                case .textDelta(_, let delta, _): text += delta
+                case .textDelta(_, let delta, _):
+                    if !reasoning.isEmpty {
+                        content.append(.reasoning(.init(text: reasoning)))
+                        reasoning = ""
+                    }
+                    text += delta
+                case .reasoningDelta(_, let delta, _):
+                    if !text.isEmpty {
+                        content.append(.text(.init(text: text)))
+                        text = ""
+                    }
+                    reasoning += delta
                 case .finish(let finishReason, _, _): reason = finishReason
                 default: break
                 }
@@ -98,8 +111,10 @@ final class HanlinLocalTextLanguageModel: LanguageModelV3 {
             throw error
         }
         await waitUntilFinished()
+        if !reasoning.isEmpty { content.append(.reasoning(.init(text: reasoning))) }
+        if !text.isEmpty || content.isEmpty { content.append(.text(.init(text: text))) }
         // The original driver exposes no provider token-usage measurements.
-        return .init(content: [.text(.init(text: text))], finishReason: reason, usage: .init())
+        return .init(content: content, finishReason: reason, usage: .init())
     }
 
     func doStream(options: LanguageModelV3CallOptions) async throws -> LanguageModelV3StreamResult {
