@@ -7,7 +7,7 @@ let package = Package(
     products: [
         .library(name: "HanlinHostContracts", targets: ["HanlinHostContracts"]),
         .library(name: "HanlinAgentCore", targets: ["HanlinAgentCore"]),
-        .library(name: "HanlinPersistenceAdapters", targets: ["HanlinPersistenceAdapters"]),
+        .library(name: "HanlinPersistenceAdapters", type: .static, targets: ["HanlinPersistenceAdapters"]),
         .executable(name: "HanlinFixtureHost", targets: ["HanlinFixtureHost"]),
         .executable(name: "HanlinSharedStoreProcessProof", targets: ["HanlinSharedStoreProcessProof"])
     ],
