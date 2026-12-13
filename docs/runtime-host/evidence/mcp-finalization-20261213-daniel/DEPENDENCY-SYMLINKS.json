@@ -1,0 +1,50 @@
+[
+  {
+    "path": "node_modules/.bin/arborist",
+    "target": "../@npmcli/arborist/bin/index.js"
+  },
+  {
+    "path": "node_modules/.bin/installed-package-contents",
+    "target": "../@npmcli/installed-package-contents/bin/index.js"
+  },
+  {
+    "path": "node_modules/.bin/js-yaml",
+    "target": "../js-yaml/bin/js-yaml.js"
+  },
+  {
+    "path": "node_modules/.bin/node-gyp",
+    "target": "../node-gyp/bin/node-gyp.js"
+  },
+  {
+    "path": "node_modules/.bin/node-which",
+    "target": "../which/bin/which.js"
+  },
+  {
+    "path": "node_modules/.bin/nopt",
+    "target": "../nopt/bin/nopt.js"
+  },
+  {
+    "path": "node_modules/.bin/pacote",
+    "target": "../pacote/bin/index.js"
+  },
+  {
+    "path": "node_modules/.bin/semver",
+    "target": "../semver/bin/semver.js"
+  },
+  {
+    "path": "node_modules/.bin/shell",
+    "target": "../@yarnpkg/shell/lib/cli.js"
+  },
+  {
+    "path": "node_modules/.bin/tsc",
+    "target": "../typescript/bin/tsc"
+  },
+  {
+    "path": "node_modules/.bin/tsserver",
+    "target": "../typescript/bin/tsserver"
+  },
+  {
+    "path": "node_modules/cross-spawn/node_modules/.bin/node-which",
+    "target": "../which/bin/node-which"
+  }
+]

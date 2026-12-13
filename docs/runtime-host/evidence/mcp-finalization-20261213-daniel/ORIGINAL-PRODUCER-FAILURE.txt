@@ -1,0 +1,70 @@
+2026-12-13T20:56:11.3929780Z 
+2026-12-13T20:56:35.5282560Z ✔ pinned CabLate Google Maps MCP is judged by executed capabilities (23521.433792ms)
+2026-12-13T20:56:35.5323200Z ℹ {"packageName":"@cablate/mcp-google-map","packageVersion":"0.0.53","entryPoint":"dist/cli.js","runtimeProbePassed":true,"internalLoaderRetryCount":0,"requiresConfiguration":false,"childProcessImported":true}
+2026-12-13T20:56:35.6666120Z ℹ tests 1
+2026-12-13T20:56:35.6687830Z ℹ suites 0
+2026-12-13T20:56:35.6689340Z ℹ pass 1
+2026-12-13T20:56:35.6690160Z ℹ fail 0
+2026-12-13T20:56:35.6695150Z ℹ cancelled 0
+2026-12-13T20:56:35.6695660Z ℹ skipped 0
+2026-12-13T20:56:35.6696070Z ℹ todo 0
+2026-12-13T20:56:35.6696530Z ℹ duration_ms 24200.486917
+2026-12-13T20:57:04.1294900Z ✖ HTTP host serializes MCP lifecycle and survives stress (28234.766958ms)
+2026-12-13T20:57:04.1358150Z ℹ tests 1
+2026-12-13T20:57:04.1464940Z ℹ suites 0
+2026-12-13T20:57:04.1581660Z ℹ pass 0
+2026-12-13T20:57:04.1703730Z + rm -rf /Users/runner/work/_temp/mcp-host-verification.by2p05
+2026-12-13T20:57:04.1705340Z ℹ fail 1
+2026-12-13T20:57:04.1807710Z ℹ cancelled 0
+2026-12-13T20:57:04.1896290Z ℹ skipped 0
+2026-12-13T20:57:04.1968320Z ℹ todo 0
+2026-12-13T20:57:04.2072760Z ℹ duration_ms 28335.019125
+2026-12-13T20:57:04.2138270Z 
+2026-12-13T20:57:04.2158410Z ✖ failing tests:
+2026-12-13T20:57:04.2159410Z 
+2026-12-13T20:57:04.2159820Z test at Tests/lifecycle.integration.mjs:15:1
+2026-12-13T20:57:04.2160830Z ✖ HTTP host serializes MCP lifecycle and survives stress (28234.766958ms)
+2026-12-13T20:57:04.2162220Z   AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+2026-12-13T20:57:04.2162810Z   
+2026-12-13T20:57:04.2163320Z   2 !== 1
+2026-12-13T20:57:04.2163980Z   
+2026-12-13T20:57:04.2164890Z       at TestContext.<anonymous> (file:///Users/runner/work/_temp/mcp-host-verification.by2p05/Tests/lifecycle.integration.mjs:357:12)
+2026-12-13T20:57:04.2166010Z       at process.processTicksAndRejections (node:internal/process/task_queues:105:5)
+2026-12-13T20:57:04.2166720Z       at async Test.run (node:internal/test_runner/test:1088:7)
+2026-12-13T20:57:04.2167420Z       at async startSubtestAfterBootstrap (node:internal/test_runner/harness:332:3) {
+2026-12-13T20:57:04.2168250Z     generatedMessage: true,
+2026-12-13T20:57:04.2168730Z     code: 'ERR_ASSERTION',
+2026-12-13T20:57:04.2169140Z     actual: 2,
+2026-12-13T20:57:04.2250310Z     expected: 1,
+2026-12-13T20:57:04.2250640Z     operator: 'strictEqual'
+2026-12-13T20:57:04.2251010Z   }
+2026-12-13T20:57:09.2388270Z ##[error]Process completed with exit code 1.
+2026-12-13T20:57:09.2860670Z ##[group]Run set +e
+2026-12-13T20:57:09.2861070Z [36;1mset +e[0m
+2026-12-13T20:57:09.2861230Z [36;1m[0m
+2026-12-13T20:57:09.2861440Z [36;1mSUMMARY_FILE="$LOG_DIR/00-summary.txt"[0m
+2026-12-13T20:57:09.2861730Z [36;1m[0m
+2026-12-13T20:57:09.2861890Z [36;1m{[0m
+2026-12-13T20:57:09.2862130Z [36;1m  echo "===== Build diagnostic summary ====="[0m
+2026-12-13T20:57:09.2862450Z [36;1m  echo "Date: $(date)"[0m
+2026-12-13T20:57:09.2862700Z [36;1m  echo "Repository: $GITHUB_REPOSITORY"[0m
+2026-12-13T20:57:09.2863010Z [36;1m  echo "Commit: $GITHUB_SHA"[0m
+2026-12-13T20:57:09.2863290Z [36;1m  echo "Runner OS: $RUNNER_OS"[0m
+2026-12-13T20:57:09.2863590Z [36;1m  echo "Runner name: $RUNNER_NAME"[0m
+2026-12-13T20:57:09.2863810Z [36;1m[0m
+2026-12-13T20:57:09.2864110Z [36;1m  echo[0m
+2026-12-13T20:57:09.2864340Z [36;1m  echo "===== Selected Xcode ====="[0m
+2026-12-13T20:57:09.2864600Z [36;1m  xcode-select -p[0m
+2026-12-13T20:57:09.2865580Z [36;1m  xcodebuild -version[0m
+2026-12-13T20:57:09.2865830Z [36;1m[0m
+2026-12-13T20:57:09.2865980Z [36;1m  echo[0m
+2026-12-13T20:57:09.2866160Z [36;1m  echo "===== SDKs ====="[0m
+2026-12-13T20:57:09.2866430Z [36;1m  xcodebuild -showsdks[0m
+2026-12-13T20:57:09.2866660Z [36;1m[0m
+2026-12-13T20:57:09.2866830Z [36;1m  echo[0m
+2026-12-13T20:57:09.2867040Z [36;1m  echo "===== Project ====="[0m
+2026-12-13T20:57:09.2867300Z [36;1m  echo "PROJECT_PATH=$PROJECT_PATH"[0m
+2026-12-13T20:57:09.2867590Z [36;1m  echo "SCHEME_NAME=$SCHEME_NAME"[0m
+2026-12-13T20:57:09.2867890Z [36;1m  echo "APP_NAME=$APP_NAME"[0m
+2026-12-13T20:57:09.2868130Z [36;1m  echo "CONFIGURATION=$CONFIGURATION"[0m
+2026-12-13T20:57:09.2868440Z [36;1m  echo "IOS_DEPLOYMENT_TARGET=$IOS_DEPLOYMENT_TARGET"[0m

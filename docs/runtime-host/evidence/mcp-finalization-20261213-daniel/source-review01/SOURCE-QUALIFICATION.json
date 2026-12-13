@@ -1,0 +1,44 @@
+{
+  "source": "245f16939b7eb95d1094e61eafdbcca6f7c01689",
+  "base": "0f1a3dac9211c4998437d4000e29098c4690aac7",
+  "wholeFinalizerBodyUnchangedIgnoringOneIndent": true,
+  "oldFinalizerBodySHA256": "c1ae3a68d964ca4164ded6961a2a2311111d379a7264e6ee2bee5307e7a0013c",
+  "original421LineTestUnchangedAsPrefix": true,
+  "originalTestBytes": 15541,
+  "originalTestSHA256": "250459bbe1026aaea1ff91610c409a783525072ff8ef5c56afb67ee8fd184e77",
+  "candidateTestSHA256": "fccdbd25dd5cbc2dda16f4407b7eb3fd1e23bfcf4766f64a6c675c93c073ddb7",
+  "changes": " .../Node/Host/Tests/lifecycle.integration.mjs      | 120 +++++++++++++++++++++\n AI_HLY/Downstream/RuntimeCore/Node/Host/host.mjs   |  66 ++++++------\n 2 files changed, 155 insertions(+), 31 deletions(-)\n",
+  "originalPreparationAndBaselineControllerObservations": [
+    {
+      "at": 1797197181.9616175,
+      "controllers": [
+        {
+          "phase": "dependency-preparation01",
+          "pid": 1301804,
+          "present": false
+        },
+        {
+          "phase": "baseline-regression01",
+          "pid": 1303885,
+          "present": false
+        }
+      ]
+    },
+    {
+      "at": 1797197182.1126392,
+      "controllers": [
+        {
+          "phase": "dependency-preparation01",
+          "pid": 1301804,
+          "present": false
+        },
+        {
+          "phase": "baseline-regression01",
+          "pid": 1303885,
+          "present": false
+        }
+      ]
+    }
+  ],
+  "candidateStillSeparate": true
+}

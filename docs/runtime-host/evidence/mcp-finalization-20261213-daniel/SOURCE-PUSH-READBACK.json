@@ -1,0 +1,14 @@
+{
+  "at": "2026-12-13T21:28:30.794964+00:00",
+  "sourceBranch": "fix/notebook-hanlin-mcp-lifecycle-daniel-20261213",
+  "sourceCommit": "245f16939b7eb95d1094e61eafdbcca6f7c01689",
+  "sourceRemoteReadback": "245f16939b7eb95d1094e61eafdbcca6f7c01689\trefs/heads/fix/notebook-hanlin-mcp-lifecycle-daniel-20261213",
+  "proofBranch": "evidence/notebook-hanlin-mcp-finalization-daniel-20261213",
+  "proofNotCommittedYet": true,
+  "sourcePushRepeated": false,
+  "previousControlFailure": {
+    "status": "SOURCE_PUSH_SUCCEEDED_PROOF_BRANCH_NOT_YET_CREATED",
+    "cause": "show-ref --verify without --quiet returns128 for missing ref; controller incorrectly required1",
+    "repair": "Use original --verify --quiet absence semantics; no source/test rerun or reset"
+  }
+}

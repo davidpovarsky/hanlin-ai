@@ -1,0 +1,170 @@
+[
+  {
+    "name": "grammar-npm-ci",
+    "command": [
+      "/mnt/development/projects/notebook-hanlin-mcp-lifecycle-daniel-3ebed39c/node24.5.0/node-v24.5.0-linux-x64/bin/node",
+      "/mnt/development/projects/notebook-hanlin-mcp-lifecycle-daniel-3ebed39c/node24.5.0/node-v24.5.0-linux-x64/lib/node_modules/npm/bin/npm-cli.js",
+      "ci",
+      "--ignore-scripts",
+      "--workspaces=false",
+      "--no-audit",
+      "--no-fund"
+    ],
+    "cwd": "/mnt/development/projects/notebook-hanlin-mcp-lifecycle-daniel-3ebed39c/original-grammar",
+    "pid": 1301980,
+    "pgid": 1301980,
+    "returncode": 0,
+    "reason": null,
+    "seconds": 1.6499051489954581,
+    "peakRSSBytes": 97083392,
+    "logSHA256": "4793a9c58b82e1750d033a8c25f8468c541e34a0e0648e8a777150f6379950ed",
+    "closure": [
+      {
+        "at": "2026-12-13T21:22:10.761212+00:00",
+        "members": []
+      },
+      {
+        "at": "2026-12-13T21:22:10.869792+00:00",
+        "members": []
+      }
+    ]
+  },
+  {
+    "name": "host-npm-ci",
+    "command": [
+      "/mnt/development/projects/notebook-hanlin-mcp-lifecycle-daniel-3ebed39c/node24.5.0/node-v24.5.0-linux-x64/bin/node",
+      "/mnt/development/projects/notebook-hanlin-mcp-lifecycle-daniel-3ebed39c/node24.5.0/node-v24.5.0-linux-x64/lib/node_modules/npm/bin/npm-cli.js",
+      "ci",
+      "--omit=dev",
+      "--ignore-scripts",
+      "--workspaces=false",
+      "--no-audit",
+      "--no-fund"
+    ],
+    "cwd": "/mnt/development/projects/notebook-hanlin-mcp-lifecycle-daniel-3ebed39c/baseline-host",
+    "pid": 1302005,
+    "pgid": 1302005,
+    "returncode": 0,
+    "reason": null,
+    "seconds": 4.216483381998842,
+    "peakRSSBytes": 252088320,
+    "logSHA256": "fd8f2814e3113780606b2b9c671d720f3d9167f7a77619fc140054af135a854e",
+    "closure": [
+      {
+        "at": "2026-12-13T21:22:14.978444+00:00",
+        "members": []
+      },
+      {
+        "at": "2026-12-13T21:22:15.086677+00:00",
+        "members": []
+      }
+    ]
+  },
+  {
+    "name": "audited-dependency-patches",
+    "command": [
+      "/mnt/development/projects/notebook-hanlin-mcp-lifecycle-daniel-3ebed39c/node24.5.0/node-v24.5.0-linux-x64/bin/node",
+      "apply-host-dependency-patches.mjs"
+    ],
+    "cwd": "/mnt/development/projects/notebook-hanlin-mcp-lifecycle-daniel-3ebed39c/baseline-host",
+    "pid": 1302018,
+    "pgid": 1302018,
+    "returncode": 0,
+    "reason": null,
+    "seconds": 0.626159142004326,
+    "peakRSSBytes": 25219072,
+    "logSHA256": "2583773128138aab0705918e4a42caa15e2f4d46e4d61c1537cbfe682c350452",
+    "closure": [
+      {
+        "at": "2026-12-13T21:22:15.604871+00:00",
+        "members": []
+      },
+      {
+        "at": "2026-12-13T21:22:15.713457+00:00",
+        "members": []
+      }
+    ]
+  },
+  {
+    "name": "original-unicode-check",
+    "command": [
+      "/mnt/development/projects/notebook-hanlin-mcp-lifecycle-daniel-3ebed39c/node24.5.0/node-v24.5.0-linux-x64/bin/node",
+      "/mnt/development/projects/notebook-hanlin-mcp-lifecycle-daniel-3ebed39c/original-recipe/generate-yarn-unicode-patch.mjs",
+      "--root",
+      "/mnt/development/projects/notebook-hanlin-mcp-lifecycle-daniel-3ebed39c/baseline-host"
+    ],
+    "cwd": "/mnt/development/projects/notebook-hanlin-mcp-lifecycle-daniel-3ebed39c/baseline-host",
+    "pid": 1302029,
+    "pgid": 1302029,
+    "returncode": 0,
+    "reason": null,
+    "seconds": 1.137436359989806,
+    "peakRSSBytes": 66736128,
+    "logSHA256": "cf78528c6bd62ed89b1bf07549eaf08550a5214e4a2e5ca8331900044d160e73",
+    "closure": [
+      {
+        "at": "2026-12-13T21:22:16.742040+00:00",
+        "members": []
+      },
+      {
+        "at": "2026-12-13T21:22:16.850530+00:00",
+        "members": []
+      }
+    ]
+  },
+  {
+    "name": "original-multiline-check",
+    "command": [
+      "/mnt/development/projects/notebook-hanlin-mcp-lifecycle-daniel-3ebed39c/node24.5.0/node-v24.5.0-linux-x64/bin/node",
+      "/mnt/development/projects/notebook-hanlin-mcp-lifecycle-daniel-3ebed39c/original-recipe/generate-yarn-multiline-patch.mjs",
+      "--root",
+      "/mnt/development/projects/notebook-hanlin-mcp-lifecycle-daniel-3ebed39c/baseline-host",
+      "--compiler-root",
+      "/mnt/development/projects/notebook-hanlin-mcp-lifecycle-daniel-3ebed39c/original-grammar"
+    ],
+    "cwd": "/mnt/development/projects/notebook-hanlin-mcp-lifecycle-daniel-3ebed39c/baseline-host",
+    "pid": 1302067,
+    "pgid": 1302067,
+    "returncode": 0,
+    "reason": null,
+    "seconds": 0.6300800159951905,
+    "peakRSSBytes": 29827072,
+    "logSHA256": "423878865ee4e20242d373c586a2986caee0932c13671febd8aaa890924ab8e5",
+    "closure": [
+      {
+        "at": "2026-12-13T21:22:17.372351+00:00",
+        "members": []
+      },
+      {
+        "at": "2026-12-13T21:22:17.481388+00:00",
+        "members": []
+      }
+    ]
+  },
+  {
+    "name": "original-patched-inventory-check",
+    "command": [
+      "/mnt/development/projects/notebook-hanlin-mcp-lifecycle-daniel-3ebed39c/node24.5.0/node-v24.5.0-linux-x64/bin/node",
+      "apply-host-dependency-patches.mjs",
+      "--check"
+    ],
+    "cwd": "/mnt/development/projects/notebook-hanlin-mcp-lifecycle-daniel-3ebed39c/baseline-host",
+    "pid": 1302078,
+    "pgid": 1302078,
+    "returncode": 0,
+    "reason": null,
+    "seconds": 0.6280031539936317,
+    "peakRSSBytes": 24207360,
+    "logSHA256": "2583773128138aab0705918e4a42caa15e2f4d46e4d61c1537cbfe682c350452",
+    "closure": [
+      {
+        "at": "2026-12-13T21:22:18.001112+00:00",
+        "members": []
+      },
+      {
+        "at": "2026-12-13T21:22:18.109688+00:00",
+        "members": []
+      }
+    ]
+  }
+]

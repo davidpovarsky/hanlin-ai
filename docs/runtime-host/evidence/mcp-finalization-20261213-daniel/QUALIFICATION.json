@@ -1,0 +1,228 @@
+{
+  "at": "2026-12-13T21:27:57.920747+00:00",
+  "sourceCommit": "245f16939b7eb95d1094e61eafdbcca6f7c01689",
+  "baseCommit": "0f1a3dac9211c4998437d4000e29098c4690aac7",
+  "originalProducer": {
+    "run": 49160294470,
+    "job": 151227529794,
+    "path": "/mnt/development/projects/notebook-sdk621-producer-gilad-3ebed39c/graph-successor9de01/APP-MEMBERSHIP-FIX/FINAL-RUN-49160294470/job-151227529794.log",
+    "bytes": 5049097,
+    "sha256": "ee52fc4d3f0850e1f5400af48d45e44e2919ea71d02dd38feac2b0d6bae4d070",
+    "status": "FAILED"
+  },
+  "baseline": {
+    "status": "FAILED_EXPECTED_REGRESSION",
+    "seconds": 1.7310590970009798,
+    "rawSHA256": "bffe5dcb151d59821c0310c675ee240e88649ef61d7979c63247cf8b992055a9",
+    "actual": [
+      {
+        "successorAction": "start",
+        "stopFinished": true,
+        "repeatedStopFinished": true,
+        "successorFinished": true,
+        "lifecycleDuringCleanup": {
+          "workerCreationCount": 2,
+          "activeWorkerCount": 2,
+          "maximumSimultaneousWorkers": 2,
+          "gracefulStopCount": 1,
+          "forcedTerminationCount": 0,
+          "finalizeCount": 0,
+          "activeByServer": {
+            "22222222-2222-4222-8222-222222222222": {
+              "generation": 2,
+              "state": "running",
+              "activeWorkerCount": 1
+            }
+          },
+          "byServer": {
+            "22222222-2222-4222-8222-222222222222": {
+              "workerCreationCount": 2,
+              "activeWorkerCount": 2,
+              "maximumSimultaneousWorkers": 2,
+              "gracefulStopCount": 1,
+              "forcedTerminationCount": 0,
+              "finalizeCount": 0
+            }
+          }
+        }
+      },
+      {
+        "successorAction": "restart",
+        "stopFinished": true,
+        "repeatedStopFinished": true,
+        "successorFinished": true,
+        "lifecycleDuringCleanup": {
+          "workerCreationCount": 2,
+          "activeWorkerCount": 2,
+          "maximumSimultaneousWorkers": 2,
+          "gracefulStopCount": 1,
+          "forcedTerminationCount": 0,
+          "finalizeCount": 0,
+          "activeByServer": {
+            "22222222-2222-4222-8222-222222222222": {
+              "generation": 2,
+              "state": "running",
+              "activeWorkerCount": 1
+            }
+          },
+          "byServer": {
+            "22222222-2222-4222-8222-222222222222": {
+              "workerCreationCount": 2,
+              "activeWorkerCount": 2,
+              "maximumSimultaneousWorkers": 2,
+              "gracefulStopCount": 1,
+              "forcedTerminationCount": 0,
+              "finalizeCount": 0
+            }
+          }
+        }
+      }
+    ]
+  },
+  "candidate": {
+    "status": "EXECUTED_PASS_LINUX_NODE_HOST",
+    "seconds": 30.991919414998847,
+    "rawSHA256": "db67a02a8bbd0662b4e6bde1820f4f4197075742294afac054f7d5288abd6942",
+    "nodeReportedTests": 4,
+    "semanticScenarios": [
+      "unchanged original lifecycle stress",
+      "start during cleanup",
+      "restart during cleanup"
+    ],
+    "pass": 4,
+    "fail": 0,
+    "skip": 0,
+    "actual": [
+      {
+        "successorAction": "start",
+        "stopFinished": false,
+        "repeatedStopFinished": false,
+        "successorFinished": false,
+        "lifecycleDuringCleanup": {
+          "workerCreationCount": 1,
+          "activeWorkerCount": 1,
+          "maximumSimultaneousWorkers": 1,
+          "gracefulStopCount": 1,
+          "forcedTerminationCount": 0,
+          "finalizeCount": 0,
+          "activeByServer": {
+            "22222222-2222-4222-8222-222222222222": {
+              "generation": 1,
+              "state": "stopped",
+              "activeWorkerCount": 0
+            }
+          },
+          "byServer": {
+            "22222222-2222-4222-8222-222222222222": {
+              "workerCreationCount": 1,
+              "activeWorkerCount": 1,
+              "maximumSimultaneousWorkers": 1,
+              "gracefulStopCount": 1,
+              "forcedTerminationCount": 0,
+              "finalizeCount": 0
+            }
+          }
+        }
+      },
+      {
+        "successorAction": "restart",
+        "stopFinished": false,
+        "repeatedStopFinished": false,
+        "successorFinished": false,
+        "lifecycleDuringCleanup": {
+          "workerCreationCount": 1,
+          "activeWorkerCount": 1,
+          "maximumSimultaneousWorkers": 1,
+          "gracefulStopCount": 1,
+          "forcedTerminationCount": 0,
+          "finalizeCount": 0,
+          "activeByServer": {
+            "22222222-2222-4222-8222-222222222222": {
+              "generation": 1,
+              "state": "stopped",
+              "activeWorkerCount": 0
+            }
+          },
+          "byServer": {
+            "22222222-2222-4222-8222-222222222222": {
+              "workerCreationCount": 1,
+              "activeWorkerCount": 1,
+              "maximumSimultaneousWorkers": 1,
+              "gracefulStopCount": 1,
+              "forcedTerminationCount": 0,
+              "finalizeCount": 0
+            }
+          }
+        }
+      }
+    ]
+  },
+  "dependencyReadback": [
+    {
+      "scope": "original",
+      "files": 3064,
+      "symlinks": 12,
+      "bytesAndModesMatchOriginalPrepared": true,
+      "symlinksMatch": true
+    },
+    {
+      "scope": "baseline",
+      "files": 3064,
+      "symlinks": 12,
+      "bytesAndModesMatchOriginalPrepared": true,
+      "symlinksMatch": true
+    },
+    {
+      "scope": "candidate",
+      "files": 3064,
+      "symlinks": 12,
+      "bytesAndModesMatchOriginalPrepared": true,
+      "symlinksMatch": true
+    }
+  ],
+  "controllerObservations": [
+    {
+      "at": "2026-12-13T21:27:57.426282+00:00",
+      "controllers": [
+        {
+          "phase": "dependency-preparation01",
+          "controllerPID": 1301804,
+          "present": false
+        },
+        {
+          "phase": "baseline-regression01",
+          "controllerPID": 1303885,
+          "present": false
+        },
+        {
+          "phase": "candidate-lifecycle01",
+          "controllerPID": 1304181,
+          "present": false
+        }
+      ]
+    },
+    {
+      "at": "2026-12-13T21:27:57.627544+00:00",
+      "controllers": [
+        {
+          "phase": "dependency-preparation01",
+          "controllerPID": 1301804,
+          "present": false
+        },
+        {
+          "phase": "baseline-regression01",
+          "controllerPID": 1303885,
+          "present": false
+        },
+        {
+          "phase": "candidate-lifecycle01",
+          "controllerPID": 1304181,
+          "present": false
+        }
+      ]
+    }
+  ],
+  "scope": "Original Node24.5.0 Linux x64 Host; no Darwin/Apple/full npm integration/SDK producer/archive acceptance.",
+  "futureOwnedRAMBytes": 0,
+  "futureOwnedNewBytes": 0
+}
