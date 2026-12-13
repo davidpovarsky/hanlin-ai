@@ -47,9 +47,9 @@ def invoke(command, workspace, environment, timeout, stem, *, on_start=None):
     timed_out = False
     with (receipts / (stem + ".stdout.log")).open("wb") as output, (receipts / (stem + ".stderr.log")).open("wb") as errors:
         process = subprocess.Popen(command, cwd=workspace, env=environment, stdout=output, stderr=errors, start_new_session=True)
-        write_json(receipts / (stem + "-running.json"), {"started_at": started, "owned_pid": process.pid,
-                   "owned_process_group": process.pid, "command": command, "timeout_seconds": timeout})
         try:
+            write_json(receipts / (stem + "-running.json"), {"started_at": started, "owned_pid": process.pid,
+                       "owned_process_group": process.pid, "command": command, "timeout_seconds": timeout})
             if on_start is not None:
                 on_start(process)
             process.wait(timeout=timeout)
@@ -103,8 +103,8 @@ def invoke_soak(command, workspace, environment, requested_seconds):
     sample_environment = dict(environment, LC_ALL="C")
     with stdout_path.open("wb") as output, stderr_path.open("wb") as errors, samples_path.open("w") as samples:
         process = subprocess.Popen(command, cwd=workspace, env=environment, stdout=output, stderr=errors, start_new_session=True)
-        write_json(receipts / "soak-process.json", {"at": utc_now(), "pid": process.pid, "process_group": process.pid, "command": command, "owner": "standalone-native-soak-watchdog"})
         try:
+            write_json(receipts / "soak-process.json", {"at": utc_now(), "pid": process.pid, "process_group": process.pid, "command": command, "owner": "standalone-native-soak-watchdog"})
             while process.poll() is None:
                 now = time.monotonic()
                 size = stdout_path.stat().st_size

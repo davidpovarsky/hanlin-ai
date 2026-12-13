@@ -193,6 +193,84 @@ class OwnershipControls(unittest.TestCase):
                 killed.assert_called_once_with(123456, signal.SIGKILL)
                 child.wait.assert_called_once_with(timeout=5)
 
+    def test_failed_running_receipt_kills_only_actual_launched_group(self):
+        child = mock.Mock(pid=123456)
+        child.poll.return_value = None
+        child.wait.return_value = -signal.SIGKILL
+        original_error = OSError("synthetic initial running-receipt failure")
+        events = []
+        with tempfile.TemporaryDirectory() as directory:
+            work = Path(directory)
+            (work / "receipts").mkdir()
+            def save(path, value):
+                self.assertEqual(path, work / "receipts/fixture-running.json")
+                self.assertEqual(value["owned_pid"], child.pid)
+                events.append("initial_receipt")
+                raise original_error
+            def kill(group, number):
+                events.append("kill")
+            def wait(*, timeout):
+                events.append("wait")
+                return -signal.SIGKILL
+            child.wait.side_effect = wait
+            on_start = mock.Mock()
+            with mock.patch.object(run_poc.subprocess, "Popen", return_value=child), \
+                 mock.patch.object(run_poc, "write_json", side_effect=save) as saved, \
+                 mock.patch.object(run_poc.os, "killpg", side_effect=kill) as killed:
+                with self.assertRaises(OSError) as raised:
+                    run_poc.invoke(["NOT_EXECUTED_UNIT_FIXTURE"], work, {}, 1, "fixture", on_start=on_start)
+            self.assertIs(raised.exception, original_error)
+            on_start.assert_not_called()
+            saved.assert_called_once()
+            killed.assert_called_once_with(child.pid, signal.SIGKILL)
+            child.wait.assert_called_once_with(timeout=5)
+            self.assertEqual(events, ["initial_receipt", "kill", "wait"])
+
+    def test_failed_soak_start_receipt_reaps_only_actual_launched_group(self):
+        child = mock.Mock(pid=123456, returncode=None)
+        child.poll.return_value = None
+        original_error = OSError("synthetic initial soak-receipt failure")
+        events = []
+        original_save = run_poc.write_json
+        with tempfile.TemporaryDirectory() as directory:
+            work = Path(directory)
+            (work / "receipts").mkdir()
+            def save(path, value):
+                if path == work / "receipts/soak-process.json":
+                    self.assertEqual(value["pid"], child.pid)
+                    events.append("initial_receipt")
+                    raise original_error
+                self.assertEqual(path, work / "receipts/soak.json")
+                events.append("failed_summary")
+                original_save(path, value)
+            def kill(group, number):
+                events.append("kill")
+            def wait(*, timeout):
+                events.append("wait")
+                child.returncode = -signal.SIGTERM
+                return child.returncode
+            child.wait.side_effect = wait
+            propagated = None
+            result = None
+            with mock.patch.object(run_poc.subprocess, "Popen", return_value=child), \
+                 mock.patch.object(run_poc, "write_json", side_effect=save), \
+                 mock.patch.object(run_poc.os, "killpg", side_effect=kill) as killed:
+                try:
+                    result = run_poc.invoke_soak(["NOT_EXECUTED_UNIT_FIXTURE"], work, {}, 1800)
+                except OSError as error:
+                    propagated = error
+            killed.assert_called_once_with(child.pid, signal.SIGTERM)
+            child.wait.assert_called_once_with(timeout=5)
+            self.assertIsNone(propagated)
+            self.assertEqual(events, ["initial_receipt", "kill", "wait", "failed_summary"])
+            self.assertFalse(result["acceptance_checks_passed"])
+            self.assertEqual(result["exit"], -signal.SIGTERM)
+            self.assertEqual(result["watchdog_reason"],
+                             "watchdog_exception: OSError: synthetic initial soak-receipt failure")
+            self.assertEqual(result["host_sample_count"], 0)
+            self.assertEqual(result["native_row_count"], 0)
+            self.assertEqual(json.loads((work / "receipts/soak.json").read_text()), result)
+
 
 class CleanupControls(unittest.TestCase):
     def test_disappearing_leader_does_not_skip_cross_session_child(self):
