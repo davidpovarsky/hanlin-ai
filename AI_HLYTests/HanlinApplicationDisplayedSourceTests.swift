@@ -160,7 +160,7 @@ struct HanlinApplicationDisplayedSourceTests {
             let response = ChatMessages(id: UUID(), role: "assistant", text: "", record: targetRecord)
             context.insert(response)
             try context.save()
-            return .init(conversation: targetRecord, conversationID: #require(targetRecord.id),
+            return .init(conversation: targetRecord, conversationID: try #require(targetRecord.id),
                 sceneID: targetSceneID, rowID: response.id, uiRunID: UUID(), temporary: false,
                 interaction: nil, displayedSource: displayedSource)
         }
@@ -191,7 +191,7 @@ struct HanlinApplicationDisplayedSourceTests {
 
         func originalHost(for identity: HanlinHostSession) throws -> HanlinAppHostIntegration {
             let store = HanlinAppConversationStore(context: context, conversation: targetRecord,
-                namespace: identity.context.namespace, conversationID: #require(targetRecord.id), temporary: false)
+                namespace: identity.context.namespace, conversationID: try #require(targetRecord.id), temporary: false)
             let owner = owner
             return .init(identity: identity, store: store, isCurrent: { [weak owner] in
                 owner?.session?.identity == identity
