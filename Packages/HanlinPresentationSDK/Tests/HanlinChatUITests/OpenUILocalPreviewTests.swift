@@ -139,7 +139,7 @@ struct OpenUILocalPreviewTests {
             let pending = Task { @MainActor in await rejects(body, in: web) }
             do {
                 try await eventually { gate.entered && recorder.production.count == 1 }
-                host.rootView = OpenUIBlock(part: fixture.part, state: fixture.state,
+                host.rootView.content = OpenUIBlock(part: fixture.part, state: fixture.state,
                     configuration: .init(policy: .localPreview, onPreviewAction: { recorder.preview.append($0) }),
                     perform: perform)
                 host.view.layoutIfNeeded()
@@ -185,7 +185,7 @@ struct OpenUILocalPreviewTests {
             let marker = try await oldWeb.callAsyncJavaScript("return window.__hanlinCustomAssetMarker === true",
                 arguments: [:], in: nil, contentWorld: .page) as? Bool
             #expect(marker == true, "The positive control must load the actual custom page")
-            host.rootView = block(fixture,
+            host.rootView.content = block(fixture,
                 configuration: .init(policy: .localPreview, onPreviewAction: { recorder.preview.append($0) }),
                 recorder: recorder)
             host.view.layoutIfNeeded()
@@ -354,12 +354,12 @@ struct OpenUILocalPreviewTests {
                 // delegate replacement or synthetic renderer lifecycle event.
                 try #require(web.reload() != nil)
             } else if change == "policy" {
-                host.rootView = block(fixture, configuration: .init(policy: .localPreview,
+                host.rootView.content = block(fixture, configuration: .init(policy: .localPreview,
                     onPreviewAction: { recorder.preview.append($0) }), recorder: recorder)
             } else {
                 let replacement = replacingProgram(in: fixture,
                     with: try galleryProgram([(nextURL, nextAlt)]))
-                host.rootView = block(replacement, configuration: .bundled, recorder: recorder)
+                host.rootView.content = block(replacement, configuration: .bundled, recorder: recorder)
             }
             host.view.layoutIfNeeded()
             try await eventually { host.presentedViewController == nil }
@@ -406,7 +406,7 @@ struct OpenUILocalPreviewTests {
             try await expectGalleryPreview(alt, in: host)
             let acquired = images.count(url)
             try #require(acquired > 0)
-            host.rootView = GalleryParent(block: nil)
+            host.rootView.content = GalleryParent(block: nil)
             host.view.layoutIfNeeded()
             try await eventually {
                 host.presentedViewController == nil && findWebView(in: host.view) == nil
@@ -417,7 +417,7 @@ struct OpenUILocalPreviewTests {
             try await Task.sleep(for: .milliseconds(300))
             #expect(host.presentedViewController == nil)
             #expect(images.count(url) == acquired)
-            host.rootView = GalleryParent(block: block(fixture, configuration: .bundled, recorder: recorder))
+            host.rootView.content = GalleryParent(block: block(fixture, configuration: .bundled, recorder: recorder))
             host.view.layoutIfNeeded()
             _ = try await readyWebView(in: host.view)
             let currentButton = try await galleryButton(label: alt, in: host.view)
@@ -843,7 +843,7 @@ struct OpenUILocalPreviewTests {
 
             // Removing the exact dictionary entry must also reject any retained
             // image in the original inspection request and any legacy resolver.
-            host.rootView = content(trusted, listed: false, retained: red)
+            host.rootView.content = content(trusted, listed: false, retained: red)
             host.view.layoutIfNeeded()
             try await eventually { mediaPolicyFallbackIsVisible(site, in: host.view) }
             #expect(legacyRequests.isEmpty)
@@ -852,7 +852,7 @@ struct OpenUILocalPreviewTests {
             // when media is inherited. The existing listener counts accepts
             // before parsing, so forbidden TLS connection attempts are visible.
             let baseline = images.connections
-            host.rootView = content(denied, listed: false, retained: nil)
+            host.rootView.content = content(denied, listed: false, retained: nil)
             host.view.layoutIfNeeded()
             try await eventually { mediaPolicyFallbackIsVisible(site, in: host.view) }
             try await Task.sleep(for: .milliseconds(300))
@@ -886,14 +886,14 @@ struct OpenUILocalPreviewTests {
 
             // Preserve the same actual request and viewer. Only media policy
             // changes; the pre-existing loaded red pixels are no longer authority.
-            host.rootView = HanlinPhotoInspection(request: request,
+            host.rootView.content = HanlinPhotoInspection(request: request,
                 configuration: configuration(.bundledOnly, listed: true), close: {})
             host.view.layoutIfNeeded()
             try await expectGalleryPixels(.blue, in: host,
                 inlineImageIdentifier: "openui-native-gallery-preview-image")
             #expect(legacyRequests.isEmpty)
 
-            host.rootView = HanlinPhotoInspection(request: request,
+            host.rootView.content = HanlinPhotoInspection(request: request,
                 configuration: configuration(.bundledOnly, listed: false), close: {})
             host.view.layoutIfNeeded()
             try await eventually { mediaPolicyFallbackIsVisible("inspector", in: host.view) }
@@ -951,7 +951,7 @@ struct OpenUILocalPreviewTests {
 
             // Renderer policy, source, state owner and native host are unchanged.
             // The media-policy transition must retire the existing sheet itself.
-            host.rootView = content(true)
+            host.rootView.content = content(true)
             host.view.layoutIfNeeded()
             try await eventually { host.presentedViewController == nil }
             if kind == "parallax" || kind == "layered" {
@@ -1134,6 +1134,11 @@ struct OpenUILocalPreviewTests {
             } catch { ready = false }
             if !ready { try await Task.sleep(for: .milliseconds(20)) }
         }
+        if !ready {
+            await recordOriginalJavaScriptFailure(in: web,
+                predicate: "Expected original generation \(generation) acknowledgement",
+                caller: "\(fileID):\(line) \(function)")
+        }
         try #require(ready, "The actual original WK runtime did not acknowledge generation \(generation); caller \(fileID):\(line) \(function)")
     }
 
@@ -1145,7 +1150,48 @@ struct OpenUILocalPreviewTests {
             observed = try await web.callAsyncJavaScript(body, arguments: [:], in: nil, contentWorld: .page) as? Bool == true
             if !observed { try await Task.sleep(for: .milliseconds(20)) }
         }
+        if !observed {
+            await recordOriginalJavaScriptFailure(in: web, predicate: body,
+                caller: "\(fileID):\(line) \(function)")
+        }
         try #require(observed, "The actual WK page did not observe the expected source update; caller \(fileID):\(line) \(function)")
+    }
+
+    /// Read-only failure evidence from the exact WK page under test. It does
+    /// not replay an update, change a predicate or extend a passing deadline.
+    private func recordOriginalJavaScriptFailure(in web: WKWebView,
+        predicate: String, caller: String) async {
+        do {
+            let value = try await web.callAsyncJavaScript("""
+                return JSON.stringify({
+                    caller, predicate,
+                    location: {protocol: location.protocol, pathname: location.pathname},
+                    readyState: document.readyState,
+                    runtimePresent: !!window.hanlinOpenUI,
+                    mediaViolations: Array.isArray(window.__mediaViolations)
+                        ? window.__mediaViolations.slice(0, 64) : null,
+                    images: Array.from(document.images).slice(0, 32).map(image => ({
+                        source: image.getAttribute('src'),
+                        currentSource: image.currentSrc,
+                        complete: image.complete,
+                        naturalWidth: image.naturalWidth,
+                        naturalHeight: image.naturalHeight,
+                        bounds: {x: image.getBoundingClientRect().x,
+                            y: image.getBoundingClientRect().y,
+                            width: image.getBoundingClientRect().width,
+                            height: image.getBoundingClientRect().height}
+                    })),
+                    rootChildCount: document.getElementById('root')?.childElementCount ?? null
+                });
+                """, arguments: ["caller": caller, "predicate": predicate],
+                in: nil, contentWorld: .page)
+            if let json = value as? String {
+                Attachment.record(Array(json.utf8), named: "openui-original-failed-javascript.json")
+            }
+        } catch {
+            let message = "Failure evidence unavailable at \(caller): \(String(reflecting: error))"
+            Attachment.record(Array(message.utf8), named: "openui-original-failed-javascript.txt")
+        }
     }
 
     private func eventually(fileID: String = #fileID, line: Int = #line,
@@ -1163,13 +1209,22 @@ struct OpenUILocalPreviewTests {
         return nil
     }
 
+    /// Keep the public accessibility environment active for the original
+    /// mounted content and each of the original root-view replacements.
+    private struct OriginalAccessibilityHost<Content: View>: View {
+        var content: Content
+        var body: some View {
+            content.environment(\.accessibilityEnabled, true)
+        }
+    }
+
     private func withHost<Content: View>(_ content: Content,
-        operation: @MainActor (UIHostingController<Content>) async throws -> Void) async throws {
+        operation: @MainActor (UIHostingController<OriginalAccessibilityHost<Content>>) async throws -> Void) async throws {
         let scene = try #require(UIApplication.shared.connectedScenes.compactMap { $0 as? UIWindowScene }.first,
             "The original native test host must supply a real scene")
         let previousKeyWindow = scene.windows.first { $0.isKeyWindow }
         let window = UIWindow(windowScene: scene)
-        let host = UIHostingController(rootView: content)
+        let host = UIHostingController(rootView: OriginalAccessibilityHost(content: content))
         window.rootViewController = host
         window.makeKeyAndVisible()
         host.loadViewIfNeeded()
