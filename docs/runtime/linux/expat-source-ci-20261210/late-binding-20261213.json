@@ -1,0 +1,186 @@
+{
+  "schema": 1,
+  "status": "PREPARED_NOT_DISPATCHED_LATE_BINDING_PEER_PENDING",
+  "recordedAtUTC": "2026-12-13T13:10:13.740260+00:00",
+  "author": {
+    "name": "אלעד",
+    "agent_id": "agent-d153cba4a6894405b78f8c54bb6efa36",
+    "run_id": "chat-709f473b76634dd59392b20cc50921a6",
+    "conversation_id": "conv-8ea7ce8560ae4d4da947192494a98a8a"
+  },
+  "baseCommit": "086614d4f9872b2bf072db88a623531a2010bc53",
+  "runtimeSourceCommitS": "cd77d76632486db6da6a53f5e1809f29abcf9efa",
+  "workflowCommitW": null,
+  "workflowCommitPendingPublication": true,
+  "publicationOwner": "Matan/root; new isolated branch only; PR48 unchanged",
+  "executionAuthorizedByThisReceipt": false,
+  "archiveRequests": 0,
+  "sourceControlsOrExporterReexecuted": false,
+  "classification": "IMPLEMENT_GAP now; one original acquisition would be PROBE_UNKNOWN",
+  "originalHTTPOutcome": "UNOBSERVED; PCRE2 HTTP302 is not an Expat outcome",
+  "fixedProfile": {
+    "bindingStatus": "BOUND",
+    "prefix": "docs/runtime/linux/expat-source-ci-20261210",
+    "sourceCommit": "cd77d76632486db6da6a53f5e1809f29abcf9efa",
+    "bound": "/home/runner/work/hanlin-ai/hanlin-linux-expat-ci-bound-ff770f81-r1",
+    "outer": "/home/runner/work/hanlin-ai/hanlin-linux-expat-ci-dispatch-ff770f81-r1",
+    "output": "/home/runner/work/hanlin-ai/hanlin-linux-expat-ci-execution-ff770f81-r1",
+    "unit": "UNIT7_EXPAT_ORIGINAL_SOURCE_ARCHIVE_HOSTED_R1",
+    "files": [
+      [
+        "docs/runtime/linux/expat-source-ci-20261210/dispatch.bound.py",
+        "dispatch.py",
+        4406,
+        "99bebd0c2fcd78f539fe13cf944f8cd5fcc2243c08566154c49f01a217c21822"
+      ],
+      [
+        "docs/runtime/linux/expat-source-ci-20261210/hosted-source-peer.json",
+        "hosted-source-peer.json",
+        17666,
+        "f6a269c63eed06f16b2f19da436d3d9d82e290f59eaf434875da5e106816497e"
+      ],
+      [
+        "docs/runtime/linux/expat-source-ci-20261210/collector-delta.patch",
+        "collector-delta.patch",
+        1436,
+        "cefbb12ca930117902a8f2824a1cb2dfe11bfacd8b5fc2436088601253cfc02d"
+      ],
+      [
+        "docs/runtime/linux/expat-source-ci-20261210/expat-source-objects.pack",
+        "expat-source-objects.pack",
+        93687,
+        "79e6811d3f887bea4355dd8b3a8a11314afa603f320d5cd8d728bc40bbcb045a"
+      ]
+    ],
+    "outerSHA256": "99bebd0c2fcd78f539fe13cf944f8cd5fcc2243c08566154c49f01a217c21822",
+    "packName": "expat-source-objects.pack",
+    "packBytes": 93687,
+    "packSHA256": "79e6811d3f887bea4355dd8b3a8a11314afa603f320d5cd8d728bc40bbcb045a",
+    "packNativeID": "02e43c01dcbff626116a20fef17a8a187db1e193",
+    "fixedObjects": 25,
+    "fixedReferenceDocuments": 7,
+    "fixedReferenceBytes": 629198,
+    "packGitBlobID": "bc2e50c0c76a2b21ca6a18381f4b5769f04ec535"
+  },
+  "originalOuterDonor": {
+    "path": "docs/runtime/linux/libunistring-source-ci-20261210/dispatch.bound.py",
+    "baseCommit": "086614d4f9872b2bf072db88a623531a2010bc53",
+    "bytes": 4455,
+    "sha256": "7db358c364a9b146a790c6884242a1609d1520d6b198c9f63d80ffc7cac5828e",
+    "gitBlobSHA1": "1d74a2fcd70a4c4648608f61ebe460f58dd8e919"
+  },
+  "literalTransform": [
+    {
+      "from": "libunistring",
+      "to": "expat",
+      "occurrences": 6
+    },
+    {
+      "from": "UNIT7_LIBUNISTRING_ORIGINAL_SOURCE_ARCHIVE_HOSTED_R1",
+      "to": "UNIT7_EXPAT_ORIGINAL_SOURCE_ARCHIVE_HOSTED_R1",
+      "occurrences": 1
+    },
+    {
+      "from": "deb24fea009211b1a038a1e2128d40b61bda8ec9",
+      "to": "cd77d76632486db6da6a53f5e1809f29abcf9efa",
+      "occurrences": 1
+    },
+    {
+      "from": "d9a6c66f45e71de34aa2413434768e2dd75637a8af438eca124117527bb06532",
+      "to": "6f03967fcabccaa345e93fade8637d3ddc83e1e856af717e342299472b4dd228",
+      "occurrences": 1
+    },
+    {
+      "from": "d054316f935e3833465dc7ea02f5f3b81d110756e3fb6488a03abd5bb6d63ebf",
+      "to": "4bb1722ef786165fee4f50004da71f7053ad373ce418edd593c12194439cb357",
+      "occurrences": 1
+    },
+    {
+      "from": "9b73974445d2f6fe0ee49ee46161fabcf5f9d314a907d0acc565c6f6ff905a37",
+      "to": "f6a269c63eed06f16b2f19da436d3d9d82e290f59eaf434875da5e106816497e",
+      "occurrences": 2
+    },
+    {
+      "from": "c754fb678767966e449445355ef721f856ab8ce1a0c324e4fa311d2ec2066897",
+      "to": "cefbb12ca930117902a8f2824a1cb2dfe11bfacd8b5fc2436088601253cfc02d",
+      "occurrences": 1
+    }
+  ],
+  "exactInverseToOriginalOuter": true,
+  "historicalStoragePinPreserved": "Original supervisor marker retains conv-ff770f81; current reporter identity is recorded above, not inferred from that marker.",
+  "unchangedInputs": {
+    "collect_expat_source.py": {
+      "bytes": 35173,
+      "sha256": "6f03967fcabccaa345e93fade8637d3ddc83e1e856af717e342299472b4dd228",
+      "gitBlobSHA1": "bba637f95d60f51f1ab4e9c22a2232c1b469b9e3"
+    },
+    "plan.json": {
+      "bytes": 15278,
+      "sha256": "4bb1722ef786165fee4f50004da71f7053ad373ce418edd593c12194439cb357",
+      "gitBlobSHA1": "0f7cb0c08261885b54ff2f37997d12aa5c9ee8c3"
+    },
+    "reference-bindings.json": {
+      "bytes": 2773,
+      "sha256": "4899d4e6e1df8118d21f809192d38fa55d45ff6ec3b2b08a7230a20cf0e32bf7",
+      "gitBlobSHA1": "7fe81c8136fc3752d82e94caaddb5a378c6827ff"
+    },
+    "collector-delta.patch": {
+      "bytes": 1436,
+      "sha256": "cefbb12ca930117902a8f2824a1cb2dfe11bfacd8b5fc2436088601253cfc02d",
+      "gitBlobSHA1": "732206ce4301b75ac3ad9673ca94e312b6399410"
+    },
+    "fixed-source-policy.json": {
+      "bytes": 2423,
+      "sha256": "37cbebdb4c3721a6340b418fbad48b5cd93061021edb093b31cf99c367fa3ba2",
+      "gitBlobSHA1": "330870d58eb6dc1151f21e801f14def9422290c3"
+    },
+    "xz-codec-policy.json": {
+      "bytes": 853,
+      "sha256": "08c82d66a48d4303df8451af0f55db4487cbdfa9931c9fb3cc60834eb40c68df",
+      "gitBlobSHA1": "39bb91c718a6d24dc71bde8586455f0c593aff8a"
+    },
+    "hosted-source-peer.json": {
+      "bytes": 17666,
+      "sha256": "f6a269c63eed06f16b2f19da436d3d9d82e290f59eaf434875da5e106816497e",
+      "gitBlobSHA1": "ff9eda9b98ad11d00a91f2d3cb2861041a4967c4"
+    }
+  },
+  "packOrigin": {
+    "path": "docs/runtime/linux/expat-original-metadata-export-20261213/actual/expat-source-objects.pack",
+    "baseCommit": "086614d4f9872b2bf072db88a623531a2010bc53",
+    "bytes": 93687,
+    "sha256": "79e6811d3f887bea4355dd8b3a8a11314afa603f320d5cd8d728bc40bbcb045a",
+    "gitBlobSHA1": "bc2e50c0c76a2b21ca6a18381f4b5769f04ec535"
+  },
+  "preservedPolicy": {
+    "oneGET": true,
+    "requiredHTTPStatus": 200,
+    "redirects": 0,
+    "retries": 0,
+    "alternateURLs": 0,
+    "compressedBytes": 8388608,
+    "expandedBytes": 67108864,
+    "ownedDiskBytes": 100663296,
+    "diskMarginBytes": 67108864,
+    "RAMForecastBytes": 1073741824,
+    "requestSeconds": 120,
+    "workSeconds": 570,
+    "outerSeconds": 600,
+    "outerTERMSeconds": 10,
+    "outerKILLSeconds": 5,
+    "externalSeconds": 660
+  },
+  "requiredBeforeEntry": [
+    "Distinct late-binding source peer",
+    "Exact new isolated workflow commit and branch verified",
+    "No earlier original Expat hosted profile run active or already consumed",
+    "Existing fixed-S clean checkout and original offline pack import",
+    "Fresh hosted interpreter/GNU timeout/disk/RAM prerequisites",
+    "Original one-run paths absent and root selects the one invocation"
+  ],
+  "runtimeTests": "NOT_RUN",
+  "sourceCustodyNewRows": 0,
+  "G0": "OPEN",
+  "G1": "OPEN",
+  "G6": "OPEN"
+}
