@@ -1,0 +1,160 @@
+{
+  "schema": "B_NATIVE_OPENURL_REFUSAL_EXACT_OWNER_QUERY_V1",
+  "status": "FROZEN_NEW_SOURCE_CANDIDATE_AWAITING_SOLE_H_PEER_AND_CURRENT_WRITER_DISPOSITIONS",
+  "author": "/root/backlog_product",
+  "task": "1221037513908843",
+  "repository": "davidpovarsky/hanlin-ai",
+  "targetCommit": "54e6908d845cc76d7802020319c5b4cfb4608ff1",
+  "createdAtUTC": "2026-12-13T22:01:45.759Z",
+  "handoff": {
+    "gitBlob": "9b8a2696d3d632ccc5fb9caef1a695d78287d9b4",
+    "bytes": 74992,
+    "sha256": "fd9bd795c6e20bc616f5313d95c998f58f077cf530e57bd365e681ff73dee1f2",
+    "sourceReadsRepeated": 0
+  },
+  "paths": [
+    {
+      "path": "AI_HLY/NativeAgentExtensions/UI/NativeUIRenderer.swift",
+      "before": {
+        "bytes": 30737,
+        "sha256": "81e0b161227c1418e793bd873625568dfaf15ae9cfdf45f870c373b31fb3cfc4",
+        "gitBlob": "8460a34ac0def92892986749f9564d9b0900511e"
+      },
+      "after": {
+        "bytes": 31354,
+        "sha256": "5c7458a76d03cd504b975926b3345e09276ca11431141bed501bee81d8d4d0c4",
+        "gitBlob": "be7c67b138b357adc131ea1d495d80248afcafd8"
+      },
+      "scope": "Only NativeActionButton local URL-refusal state, its existing single alert's shared presentation binding/title/message, and the existing .openURL completion. Three diff hunks, 21 additions and 3 removals.",
+      "literalEdits": [
+        {
+          "old": "    @State private var showsFileError = false\n",
+          "new": "    @State private var showsFileError = false\n    @State private var showsURLError = false\n"
+        },
+        {
+          "old": "        .alert(Text(NativeResultText.value(\"nativeResults.fileUnavailable\")), isPresented: $showsFileError) {\n            Button(String(localized: \"OK\", bundle: HanlinLocalization.bundle), role: .cancel) {}\n        } message: { Text(fileError) }\n",
+          "new": "        .alert(Text(NativeResultText.value(showsURLError\n            ? \"nativeResults.openURLFailureTitle\" : \"nativeResults.fileUnavailable\")), isPresented: showsActionError) {\n            Button(String(localized: \"OK\", bundle: HanlinLocalization.bundle), role: .cancel) {}\n        } message: {\n            Text(showsURLError ? NativeResultText.value(\"nativeResults.openURLFailureMessage\") : fileError)\n        }\n"
+        },
+        {
+          "old": "    private var defaultSystemImage: String {\n",
+          "new": "    private var showsActionError: Binding<Bool> {\n        Binding(\n            get: { showsFileError || showsURLError },\n            set: { isPresented in\n                if !isPresented {\n                    showsFileError = false\n                    showsURLError = false\n                }\n            }\n        )\n    }\n\n    private var defaultSystemImage: String {\n"
+        },
+        {
+          "old": "        case .openURL:\n            guard let urlString = action.url, let url = URL(string: urlString) else { return }\n            openURL(url)\n",
+          "new": "        case .openURL:\n            guard let urlString = action.url, let url = URL(string: urlString) else { return }\n            openURL(url) { accepted in\n                if !accepted { showsURLError = true }\n            }\n"
+        }
+      ]
+    },
+    {
+      "path": "Packages/HanlinPresentationSDK/Sources/HanlinLocalization/Resources/NativeResults.xcstrings",
+      "before": {
+        "bytes": 3053,
+        "sha256": "78f86c97b1083ff46a75aa192375c89fcda2bdfbbc9740a15e9856da8b67f868",
+        "gitBlob": "3d702a36bed983a42ed2d1c99ca52d3fcf977610"
+      },
+      "after": {
+        "bytes": 3948,
+        "sha256": "777792cabf284bd27e3f111833f5b9d0b1c255650aa2a04719b70591c2b49cc2",
+        "gitBlob": "728b97c1ea21a5365463830e7909c4ccec0fc83c"
+      },
+      "scope": "Append only the two exact new EN/HE keys below. All six incumbent entries and version/sourceLanguage preserved.",
+      "additions": {
+        "nativeResults.openURLFailureTitle": {
+          "extractionState": "manual",
+          "localizations": {
+            "en": {
+              "stringUnit": {
+                "state": "translated",
+                "value": "Unable to open link"
+              }
+            },
+            "he": {
+              "stringUnit": {
+                "state": "translated",
+                "value": "לא ניתן לפתוח את הקישור"
+              }
+            }
+          }
+        },
+        "nativeResults.openURLFailureMessage": {
+          "extractionState": "manual",
+          "localizations": {
+            "en": {
+              "stringUnit": {
+                "state": "translated",
+                "value": "The request to open this link was not accepted."
+              }
+            },
+            "he": {
+              "stringUnit": {
+                "state": "translated",
+                "value": "הבקשה לפתיחת הקישור לא התקבלה."
+              }
+            }
+          }
+        }
+      }
+    }
+  ],
+  "fullPatch": "--- a/AI_HLY/NativeAgentExtensions/UI/NativeUIRenderer.swift\n+++ b/AI_HLY/NativeAgentExtensions/UI/NativeUIRenderer.swift\n@@ -661,6 +661,7 @@\n     @State private var sharingFile: NativeFileSharePayload?\n     @State private var fileError = \"\"\n     @State private var showsFileError = false\n+    @State private var showsURLError = false\n \n     var body: some View {\n         Button {\n@@ -676,10 +677,25 @@\n         .sheet(item: $sharingFile) { payload in\n             ActivityViewController(activityItems: [payload.url])\n         }\n-        .alert(Text(NativeResultText.value(\"nativeResults.fileUnavailable\")), isPresented: $showsFileError) {\n+        .alert(Text(NativeResultText.value(showsURLError\n+            ? \"nativeResults.openURLFailureTitle\" : \"nativeResults.fileUnavailable\")), isPresented: showsActionError) {\n             Button(String(localized: \"OK\", bundle: HanlinLocalization.bundle), role: .cancel) {}\n-        } message: { Text(fileError) }\n+        } message: {\n+            Text(showsURLError ? NativeResultText.value(\"nativeResults.openURLFailureMessage\") : fileError)\n+        }\n         .onDisappear { fileTask?.cancel() }\n+    }\n+\n+    private var showsActionError: Binding<Bool> {\n+        Binding(\n+            get: { showsFileError || showsURLError },\n+            set: { isPresented in\n+                if !isPresented {\n+                    showsFileError = false\n+                    showsURLError = false\n+                }\n+            }\n+        )\n     }\n \n     private var defaultSystemImage: String {\n@@ -696,7 +712,9 @@\n         switch action.type {\n         case .openURL:\n             guard let urlString = action.url, let url = URL(string: urlString) else { return }\n-            openURL(url)\n+            openURL(url) { accepted in\n+                if !accepted { showsURLError = true }\n+            }\n         case .copyText:\n             UIPasteboard.general.string = action.text ?? action.url ?? \"\"\n         case .openAppRoute:\n--- a/Packages/HanlinPresentationSDK/Sources/HanlinLocalization/Resources/NativeResults.xcstrings\n+++ b/Packages/HanlinPresentationSDK/Sources/HanlinLocalization/Resources/NativeResults.xcstrings\n@@ -102,6 +102,40 @@\n           }\n         }\n       }\n+    },\n+    \"nativeResults.openURLFailureTitle\": {\n+      \"extractionState\": \"manual\",\n+      \"localizations\": {\n+        \"en\": {\n+          \"stringUnit\": {\n+            \"state\": \"translated\",\n+            \"value\": \"Unable to open link\"\n+          }\n+        },\n+        \"he\": {\n+          \"stringUnit\": {\n+            \"state\": \"translated\",\n+            \"value\": \"לא ניתן לפתוח את הקישור\"\n+          }\n+        }\n+      }\n+    },\n+    \"nativeResults.openURLFailureMessage\": {\n+      \"extractionState\": \"manual\",\n+      \"localizations\": {\n+        \"en\": {\n+          \"stringUnit\": {\n+            \"state\": \"translated\",\n+            \"value\": \"The request to open this link was not accepted.\"\n+          }\n+        },\n+        \"he\": {\n+          \"stringUnit\": {\n+            \"state\": \"translated\",\n+            \"value\": \"הבקשה לפתיחת הקישור לא התקבלה.\"\n+          }\n+        }\n+      }\n     }\n   },\n   \"version\": \"1.0\"\n",
+  "patchPin": {
+    "bytes": 3182,
+    "sha256": "01f919e2de603dd4d9fc588b3ce2e5db0e7a795fa1e28703ebe83048f46f56e0",
+    "gitBlob": "78acac4161d5e6da9e3474e8e5c506a6f9f635e7"
+  },
+  "counts": [
+    {
+      "path": "AI_HLY/NativeAgentExtensions/UI/NativeUIRenderer.swift",
+      "hunks": 3,
+      "added": 21,
+      "removed": 3
+    },
+    {
+      "path": "Packages/HanlinPresentationSDK/Sources/HanlinLocalization/Resources/NativeResults.xcstrings",
+      "hunks": 1,
+      "added": 34,
+      "removed": 0
+    }
+  ],
+  "positiveLocalization": {
+    "path": "AI_HLY/NativeAgentExtensions/UI/NativeUIRetainedFileResolver.swift",
+    "pin": {
+      "bytes": 5176,
+      "sha256": "96fb21f3c8cff86cb15b290259aa7dc892688e3986e4d9dbe50d909b11855212",
+      "gitBlob": "f8fa5786c2c257dda8f45b0116d28163e6f253b9"
+    },
+    "definition": "enum NativeResultText {\n    static func value(_ key: String) -> String {\n        String(localized: String.LocalizationValue(key), table: \"NativeResults\", bundle: HanlinLocalization.bundle)\n    }\n}\n",
+    "changed": false
+  },
+  "behavior": {
+    "refused": "Only completion false sets showsURLError. The one original alert selects the URL-specific title and message.",
+    "accepted": "No success feedback or exact-item/navigation completion claim.",
+    "invalidURL": "Original guard and return remain byte-identical.",
+    "fileErrors": "Original fileError / showsFileError state and all producer assignments remain literal. When showsURLError is false, the same file title and fileError content are selected. The one alert's dismissal clears the two presentation flags.",
+    "presentation": "One alert modifier remains; no second modifier can shadow the file alert."
+  },
+  "ownershipQuestion": "For exactly these three renderer hunks and two appended resource keys, disclose any active, pending, unpublished, equivalent or held-adoption writer. This is not whole-file/table, schema, generic Native UI, or routing ownership.",
+  "localDispositions": {
+    "H": "Zero authored hunk/plan and explicit relinquishment; future sole semantic peer.",
+    "M": "Prior exact callback/local failure-feedback NONE; new concrete two-key query remains to be joined."
+  },
+  "externalDispositions": {
+    "Main": null,
+    "SDK": null,
+    "PRO": null
+  },
+  "excluded": [
+    "NativeUIAction/NativeUIBlock or wire/schema fields",
+    "URL parsing/validation policy and existing environment action authority",
+    "Map/route/nativeAppAction/copy dispatch",
+    "preview/share/file resolver/task behavior",
+    "other NativeResults keys",
+    "global Chat UI/UI Lab",
+    "native runtime, tests, compiler and Main adoption"
+  ],
+  "sourcePlanCalls": 0,
+  "tests": 0,
+  "compiler": 0,
+  "host": 0,
+  "native": 0
+}

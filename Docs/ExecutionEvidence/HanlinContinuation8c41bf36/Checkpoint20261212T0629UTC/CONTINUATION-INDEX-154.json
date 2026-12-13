@@ -1,0 +1,224 @@
+{
+  "schema": "HANLIN_CONTINUATION_PUBLIC_EVIDENCE_INDEX_154_V1",
+  "atUTC": "2026-12-13 22:54:41 UTC",
+  "repository": "davidpovarsky/hanlin-ai",
+  "branch": "evidence/hanlin-8c41bf36-continuation-20261212-0629",
+  "evidencePath": "Docs/ExecutionEvidence/HanlinContinuation8c41bf36/Checkpoint20261212T0629UTC",
+  "parentCommit": "aa756f26d66f55edb1d37ed7fce50ad1677db300",
+  "parentRoot": "40344b1eae853a4b63fc168187aa173c6662bbe6",
+  "previousEntries": 799,
+  "newArtifacts": [
+    {
+      "name": "R154-CENTER-ACTUAL.json",
+      "sha": "a66af230d4f0b8970aa045eabe36d9a6b2632a43",
+      "bytes": 220698,
+      "status": "closed source"
+    },
+    {
+      "name": "R154-WIDGET-PRODUCTION-CANDIDATE.json",
+      "sha": "2b9b424a25700dc65ddd964f9c36a9e8aa7ec0f5",
+      "bytes": 289554,
+      "status": "reviewed source"
+    },
+    {
+      "name": "R154-WIDGET-PRODUCTION-OWNER-QUERY.json",
+      "sha": "6899bcdec23efac74130e29431c02c6f7abbea50",
+      "bytes": 6049,
+      "status": "closed exact scope"
+    },
+    {
+      "name": "R154-WIDGET-PRODUCTION-PLAN.json",
+      "sha": "888c3c35d495572cf1e676efefe3e128b65ac699",
+      "bytes": 404387,
+      "status": "executed once"
+    },
+    {
+      "name": "R154-WIDGET-PRODUCTION-SOLE-PEER.json",
+      "sha": "b5f18e3cd7a473cca8304816e5e18737f2f32fce",
+      "bytes": 71092,
+      "status": "source clear"
+    },
+    {
+      "name": "R154-WIDGET-PRODUCTION-AUTHOR.json",
+      "sha": "4939f88e4113d3692cdd74fdc4a903009a20135c",
+      "bytes": 6269,
+      "status": "closed reception"
+    },
+    {
+      "name": "R154-WIDGET-PRODUCTION-PLAN-AUTHOR.json",
+      "sha": "dae4b0d02948df80c793f81d67aa499804d1aa93",
+      "bytes": 6600,
+      "status": "closed reception"
+    },
+    {
+      "name": "R154-WIDGET-PRODUCTION-ACTUAL.json",
+      "sha": "a08f1232a62b0371f1e17aa80039dd80267d7fc3",
+      "bytes": 479979,
+      "status": "closed source"
+    },
+    {
+      "name": "R154-WIDGET-PRODUCTION-ROOT-PROOF.json",
+      "sha": "b8586a4e33c1944a1e23c843f5be89f7d43459ac",
+      "bytes": 4753,
+      "status": "closed source mechanics"
+    },
+    {
+      "name": "R154-WIDGET-JSON-FIXTURE-CANDIDATE.json",
+      "sha": "66de711394799225f1ddfb56a4780b356778aa53",
+      "bytes": 507623,
+      "status": "reviewed source; NOT_RUN"
+    },
+    {
+      "name": "R154-WIDGET-JSON-FIXTURE-SOLE-PEER.json",
+      "sha": "e9c9868386db1362ca01f1c357cfcdf4b3a0951c",
+      "bytes": 76745,
+      "status": "source clear"
+    },
+    {
+      "name": "R154-WIDGET-JSON-FIXTURE-AUTHOR.json",
+      "sha": "d6866a0b9ca5e5a60ab4e664380cc71cf2e4a7ff",
+      "bytes": 16340,
+      "status": "closed reception"
+    },
+    {
+      "name": "R154-WIDGET-JSON-FIXTURE-ACTUAL-PARENT.json",
+      "sha": "73bacaea4bcaad8a3a4ff8f6460c0742eedd515c",
+      "bytes": 563880,
+      "status": "closed actual production parent"
+    },
+    {
+      "name": "R154-WIDGET-JSON-FIXTURE-ROOT-PLAN.json",
+      "sha": "24b59cc1977afb97e80028ae6071e7514a672085",
+      "bytes": 56017,
+      "status": "executed once"
+    },
+    {
+      "name": "R154-WIDGET-JSON-FIXTURE-PLAN-AUTHOR.json",
+      "sha": "ea2edfa8cfdb3fdab78b91a7400bb245e6fdf8d5",
+      "bytes": 9273,
+      "status": "closed reception"
+    },
+    {
+      "name": "R154-WIDGET-JSON-FIXTURE-ACTUAL.json",
+      "sha": "801689e4da721de72fb06bbedcbe96f2614ed357",
+      "bytes": 597446,
+      "status": "closed source; five cases NOT_RUN"
+    },
+    {
+      "name": "R154-WIDGET-JSON-FIXTURE-ROOT-PROOF.json",
+      "sha": "f42b61b4afc391e8adf02c173eebfa80572b83fa",
+      "bytes": 3201,
+      "status": "closed source mechanics"
+    },
+    {
+      "name": "R154-OPENURL-FINDING.json",
+      "sha": "9b8a2696d3d632ccc5fb9caef1a695d78287d9b4",
+      "bytes": 74992,
+      "status": "source finding"
+    },
+    {
+      "name": "R154-OPENURL-EXACT-OWNER-QUERY.json",
+      "sha": "945149cce18249735d547eb52732cff0ae04fca3",
+      "bytes": 11032,
+      "status": "closed exact scope"
+    },
+    {
+      "name": "R154-OPENURL-CANDIDATE.json",
+      "sha": "9c82c6b0d8ba947822bbe70bb46856b7b0a05ba0",
+      "bytes": 800947,
+      "status": "reviewed source"
+    },
+    {
+      "name": "R154-OPENURL-SOLE-PEER.json",
+      "sha": "50928ef515cbe74d4df08acf68cdc3afe6035116",
+      "bytes": 155214,
+      "status": "source clear"
+    },
+    {
+      "name": "R154-OPENURL-AUTHOR.json",
+      "sha": "a0afdb3d1c3589e1dd158851218ae657e0341c25",
+      "bytes": 55035,
+      "status": "closed reception"
+    },
+    {
+      "name": "R154-OPENURL-ROOT-CANDIDATE-PROOF.json",
+      "sha": "113ea202ed8de8886a125809f50bf5820b0f7640",
+      "bytes": 10886,
+      "status": "closed candidate mechanics"
+    },
+    {
+      "name": "R154-OPENURL-ACTUAL.json",
+      "sha": "4a3b1116f95b86db10c54742931f948afbb856df",
+      "bytes": 270849,
+      "status": "closed source"
+    },
+    {
+      "name": "R154-OPENURL-ROOT-ACTUAL-PROOF.json",
+      "sha": "c1ba397267cf3936c4e10e12100cfd6d37e2e7b3",
+      "bytes": 4447,
+      "status": "closed source mechanics"
+    },
+    {
+      "name": "R154-PLUGIN01-OWNER-QUERY.json",
+      "sha": "5b37653d4e2aaf005c45986b747d394e740f8b1a",
+      "bytes": 4131,
+      "status": "original owner pending"
+    },
+    {
+      "name": "R154-PLUGIN01-CURRENT-FRONTIER.json",
+      "sha": "88bf6ee1fcb97e43349fd24379f2d1a2ee702169",
+      "bytes": 855804,
+      "status": "source intake; no parallel producer"
+    },
+    {
+      "name": "R154-NATIVE-ACTION-RESULT-FINDING.json",
+      "sha": "515af642c5c1f9564417288cfd53055ac52b6710",
+      "bytes": 207472,
+      "status": "source finding"
+    },
+    {
+      "name": "R154-STUDIO-COPY-PRODUCTION-OWNER-QUERY.json",
+      "sha": "0847bf35d6c6637aa2d42c48aad5e9a4eafddb43",
+      "bytes": 13661,
+      "status": "current exact ownership pending"
+    },
+    {
+      "name": "R154-NATIVE-ACTION-RESULT-OWNER-QUERY.json",
+      "sha": "9af16620443b62504332bb28a071bcc88048dfd3",
+      "bytes": 8917,
+      "status": "current exact ownership pending"
+    },
+    {
+      "name": "R154-STUDIO-COPY-FIXTURE-OWNER-QUERY.json",
+      "sha": "9e77a6b8a1c0fa236313dfc6cfdc6553be1677c3",
+      "bytes": 8442,
+      "status": "two new methods NOT_RUN; separate exact scope"
+    },
+    {
+      "name": "R154-NATIVE-ACTION-RESULT-CANDIDATE.json",
+      "sha": "ead79a05382d6d3955b6608b95f2e87d78bf6f1b",
+      "bytes": 665544,
+      "status": "frozen proposal; sole B peer in progress"
+    },
+    {
+      "name": "R154-STUDIO-COPY-PRODUCTION-CANDIDATE.json",
+      "sha": "a7bd8490cded6113427301d84d734fafa23f2f6c",
+      "bytes": 1058975,
+      "status": "frozen proposal; sole Root peer in progress"
+    }
+  ],
+  "totalEntriesAfter": 833,
+  "originalEntriesUnchanged": true,
+  "sourcePublications": {
+    "trackedClosedCount": 11,
+    "newWidgetFixture": "fb2e082eedf9bd75d98350b1e7648b3d93c2da9d",
+    "newOpenURL": "25100d3d8d7694786bffa77c31b9afc28ce95631"
+  },
+  "limits": [
+    "This commit only appends public execution/source evidence; application/source integration branches remain separate.",
+    "Source publication and mechanical custody do not establish compiler, runtime, UI, signing or TestFlight acceptance.",
+    "New Widget five-case fixture and new Studio two-method proposal remain NOT_RUN.",
+    "NativeAction and Studio candidates are identified as proposals pending independent review and exact current-owner joins.",
+    "Private Asana metadata, context bodies, mailbox transcripts, Gmail and signing/resource programs are not included."
+  ]
+}

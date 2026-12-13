@@ -1,0 +1,90 @@
+{
+  "schema": "ROOT_WIDGET_JSON_FB2E_ACTUAL_MECHANICAL_V1",
+  "atUTC": "2026-12-13T22:44:54.387883+00:00",
+  "status": "CLOSED_ACTUAL_SOURCE_PUBLICATION",
+  "terminal": {
+    "bytes": 597446,
+    "sha256": "eaa47a23414c8928bb38c3ba0132dddae9e75cb218a5f794ba4193a33c188a92",
+    "gitBlob": "801689e4da721de72fb06bbedcbe96f2614ed357"
+  },
+  "memberCount": 32,
+  "aggregateBytes": 534411,
+  "release": {
+    "schema": "M_WIDGET_JSON_ACTUAL_SOURCE_RELEASE_V1",
+    "releasedAtUTC": "2026-12-13T22:31:33.515Z",
+    "commit": "fb2e082eedf9bd75d98350b1e7648b3d93c2da9d",
+    "parent": "3d4bfd809c849cbf32dd2138d244f89db7d2c16b",
+    "tree": "2eb9bc1d083fc4da5ddc697bb55d2e91d35fd6a7",
+    "branch": "hanlin/widget-json-upper-edge-3d4bfd-8c41bf36",
+    "path": "AI_HLYTests/HanlinUnifiedHostServicesTests.swift",
+    "sourcePin": {
+      "bytes": 36672,
+      "sha256": "ca6fa24fa9630d251568073d0a5293d07c30c83f374ecd9c5db5949b4741908e",
+      "gitBlob": "481ab5ac9e743216a650092315c0ab2d26f9fd06"
+    },
+    "calls": 9,
+    "creates": 3,
+    "reads": 6,
+    "status": "ACTUAL_CLOSED_SOURCE_ONLY",
+    "newMethods": 1,
+    "newParameterRows": 5,
+    "compiler": 0,
+    "tests": 0,
+    "native": 0,
+    "host": 0,
+    "existingRefsModified": 0
+  },
+  "literalPlan": {
+    "bytes": 56017,
+    "sha256": "87b69949bfe00ca7f943cb205de8d7e533d4fc681bbf32f7a0a22f154ebd96fc",
+    "gitBlob": "24b59cc1977afb97e80028ae6071e7514a672085"
+  },
+  "literalCalls": 9,
+  "allRequestAndProviderPinsExact": true,
+  "callOrderAndTimesExact": true,
+  "actualChildSlots": 4,
+  "actual404BeforeCreate": true,
+  "commitSoleParentTreeMessageExact": true,
+  "fullProviderDocumentsJoined": true,
+  "wholePostimageExact": {
+    "bytes": 36672,
+    "sha256": "ca6fa24fa9630d251568073d0a5293d07c30c83f374ecd9c5db5949b4741908e",
+    "gitBlob": "481ab5ac9e743216a650092315c0ab2d26f9fd06"
+  },
+  "authoredPatch": {
+    "wholeForward": true,
+    "wholeInverse": true,
+    "hunks": 1,
+    "additions": 52,
+    "deletions": 0
+  },
+  "serverPatch": {
+    "wholeForward": true,
+    "wholeInverse": true,
+    "hunks": 1,
+    "additions": 52,
+    "deletions": 0
+  },
+  "rawTreesExact": 7,
+  "treeInversePairs": 2,
+  "rootRows": 55,
+  "unchangedRootSiblings": 54,
+  "fixtureRows": 301,
+  "unchangedFixtureSiblings": 300,
+  "fullCompareOnePathOneCommit": true,
+  "finalRefExact": {
+    "ref": "refs/heads/hanlin/widget-json-upper-edge-3d4bfd-8c41bf36",
+    "node_id": "REF_kwDOTTRem9oAOHJlZnMvaGVhZHMvaGFubGluL3dpZGdldC1qc29uLXVwcGVyLWVkZ2UtM2Q0YmZkLThjNDFiZjM2",
+    "url": "https://api.github.com/repos/davidpovarsky/hanlin-ai/git/refs/heads/hanlin/widget-json-upper-edge-3d4bfd-8c41bf36",
+    "object": {
+      "sha": "fb2e082eedf9bd75d98350b1e7648b3d93c2da9d",
+      "type": "commit",
+      "url": "https://api.github.com/repos/davidpovarsky/hanlin-ai/git/commits/fb2e082eedf9bd75d98350b1e7648b3d93c2da9d"
+    }
+  },
+  "limits": [
+    "Mechanical custody verification only; original source calls were not replayed.",
+    "Five new parameter invocations and seven prior runtime cases remain NOT_RUN.",
+    "Original H sole semantic review and Root binding73baca proof are reused; no new compiler/native/build/signing/TestFlight acceptance."
+  ]
+}

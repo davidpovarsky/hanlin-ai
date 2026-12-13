@@ -1,0 +1,340 @@
+{
+  "schema": "ROOT_OPENURL9C82_SOURCE_PLAN_MECHANICAL_V1",
+  "atUTC": "2026-12-13T22:18:54.731799+00:00",
+  "inputCustody": "Full exact inert B returned capsule read locally; no repeated source GET or semantic review",
+  "candidate": {
+    "bytes": 800947,
+    "sha256": "fd5dc24f9bada078cf4f67489897be645a11757fe3b36dbd9bbef9b7923f2529",
+    "gitBlob": "9c82c6b0d8ba947822bbe70bb46856b7b0a05ba0"
+  },
+  "records": 93,
+  "aggregateBytes": 706220,
+  "parent": "54e6908d845cc76d7802020319c5b4cfb4608ff1",
+  "baseTree": "6823ff42cc457cc5ea54ddc09f534205d84530e6",
+  "expectedTree": "29a442b864ed0fc1f2ce7068c619b9a9ea5bbda0",
+  "branch": "hanlin/native-openurl-refusal-54-8c41bf36",
+  "plan": {
+    "bytes": 7937,
+    "sha256": "eced1c255f6f2b8a66d64744e24ef1a22ddb7202d06807d0b12dbce16fe66713",
+    "gitBlob": "6a96a06f3d28c14aa5b5373fd33bb6c545c43c12"
+  },
+  "preparedTreeRequest": {
+    "bytes": 37154,
+    "sha256": "cf939b253563f52a983ef610505efbd45e52b2d73bb34fe4915058a77a92ab07",
+    "gitBlob": "2566d6a6f6cc1360976c8563004558654665e0b2"
+  },
+  "ownerQuery": {
+    "bytes": 11032,
+    "sha256": "30883739a9d8f3ec3633803f074846af14aba6a9f3bb8a206eca283f3f5100da",
+    "gitBlob": "945149cce18249735d547eb52732cff0ae04fca3"
+  },
+  "patch": {
+    "bytes": 3182,
+    "sha256": "01f919e2de603dd4d9fc588b3ce2e5db0e7a795fa1e28703ebe83048f46f56e0",
+    "gitBlob": "78acac4161d5e6da9e3474e8e5c506a6f9f635e7"
+  },
+  "files": [
+    {
+      "path": "AI_HLY/NativeAgentExtensions/UI/NativeUIRenderer.swift",
+      "before": {
+        "bytes": 30737,
+        "sha256": "81e0b161227c1418e793bd873625568dfaf15ae9cfdf45f870c373b31fb3cfc4",
+        "gitBlob": "8460a34ac0def92892986749f9564d9b0900511e"
+      },
+      "after": {
+        "bytes": 31354,
+        "sha256": "5c7458a76d03cd504b975926b3345e09276ca11431141bed501bee81d8d4d0c4",
+        "gitBlob": "be7c67b138b357adc131ea1d495d80248afcafd8"
+      },
+      "wholeForward": true,
+      "wholeInverse": true,
+      "hunks": 3,
+      "additions": 21,
+      "deletions": 3
+    },
+    {
+      "path": "Packages/HanlinPresentationSDK/Sources/HanlinLocalization/Resources/NativeResults.xcstrings",
+      "before": {
+        "bytes": 3053,
+        "sha256": "78f86c97b1083ff46a75aa192375c89fcda2bdfbbc9740a15e9856da8b67f868",
+        "gitBlob": "3d702a36bed983a42ed2d1c99ca52d3fcf977610"
+      },
+      "after": {
+        "bytes": 3948,
+        "sha256": "777792cabf284bd27e3f111833f5b9d0b1c255650aa2a04719b70591c2b49cc2",
+        "gitBlob": "728b97c1ea21a5365463830e7909c4ccec0fc83c"
+      },
+      "wholeForward": true,
+      "wholeInverse": true,
+      "hunks": 1,
+      "additions": 34,
+      "deletions": 0
+    }
+  ],
+  "connectedTrees": [
+    {
+      "path": "ROOT.json",
+      "before": "6823ff42cc457cc5ea54ddc09f534205d84530e6",
+      "after": "29a442b864ed0fc1f2ce7068c619b9a9ea5bbda0",
+      "rows": 55,
+      "changedChildren": [
+        "AI_HLY",
+        "Packages"
+      ]
+    },
+    {
+      "path": "AI_HLY.json",
+      "before": "8bf2380abf621b7ea43703bea245f58376a80065",
+      "after": "dca8b0965592dcba2c36bf19a05197beb628501c",
+      "rows": 23,
+      "changedChildren": [
+        "NativeAgentExtensions"
+      ]
+    },
+    {
+      "path": "AI_HLY/NativeAgentExtensions.json",
+      "before": "f98a22504251d8e357093db3aa7a488dbabf000b",
+      "after": "29fbe70d7f06ffffdc25a4abe24e53cb980f0279",
+      "rows": 8,
+      "changedChildren": [
+        "UI"
+      ]
+    },
+    {
+      "path": "AI_HLY/NativeAgentExtensions/UI.json",
+      "before": "b459f380b10b7499414174fe408ba23a5b923247",
+      "after": "01c3c9d0e6c6fafea48886a7bfb081816e959a6a",
+      "rows": 8,
+      "changedChildren": [
+        "NativeUIRenderer.swift"
+      ]
+    },
+    {
+      "path": "Packages.json",
+      "before": "e4d4649c904f4110e89c565e136144796798c279",
+      "after": "6f26c1b1af43a9b6f92892e1003a340f6f1774fd",
+      "rows": 25,
+      "changedChildren": [
+        "HanlinPresentationSDK"
+      ]
+    },
+    {
+      "path": "Packages/HanlinPresentationSDK.json",
+      "before": "db9b932d7f495756ac62c16c5db2e57bedf613b0",
+      "after": "8fd761cd2f15735ba12f798f0790af9bf43eac04",
+      "rows": 4,
+      "changedChildren": [
+        "Sources"
+      ]
+    },
+    {
+      "path": "Packages/HanlinPresentationSDK/Sources.json",
+      "before": "c450e11010c00ef5a96d406a7eebbb53e9820b4e",
+      "after": "66ce71d0e023d527f052b1094a0b3c4a7de8078e",
+      "rows": 12,
+      "changedChildren": [
+        "HanlinLocalization"
+      ]
+    },
+    {
+      "path": "Packages/HanlinPresentationSDK/Sources/HanlinLocalization.json",
+      "before": "87dcc9f5b12f155ce2b572868ee11c01a180af88",
+      "after": "366da5a03eeaedc58dbd0a49efae78a3f1b50862",
+      "rows": 9,
+      "changedChildren": [
+        "Resources"
+      ]
+    },
+    {
+      "path": "Packages/HanlinPresentationSDK/Sources/HanlinLocalization/Resources.json",
+      "before": "b0d1e3d3cff7c35a4fa61fc07fbdf87a73d9c09c",
+      "after": "84af8304960579ab32937317e50f565f0abacbd6",
+      "rows": 70,
+      "changedChildren": [
+        "NativeResults.xcstrings"
+      ]
+    }
+  ],
+  "rawTreeHashes": 27,
+  "fullInverseTrees": 9,
+  "allUnchangedSiblingsExact": true,
+  "sourcePathsConnected": 2,
+  "baseOriginalProviderJoins": 2,
+  "originalResourceRouteTables": 5,
+  "restoredOriginalProviders": [
+    {
+      "name": "reads/UI_DIR-PROVIDER-RESTORATION.json",
+      "pin": {
+        "bytes": 22242,
+        "sha256": "84f002d441dee989f27e73cc90c178b84d9a713401dac5087c389bc16a83f2ef",
+        "gitBlob": "65b9e46f7123582142e05095ca52a4485bd04d49"
+      },
+      "leaves": 2
+    },
+    {
+      "name": "reads/LOCALIZATION_SEARCH-PROVIDER-RESTORATION.json",
+      "pin": {
+        "bytes": 792,
+        "sha256": "aede2f4915b567b4f8e7146950ff3f01ea7d1ae318e859c6dee5bc56cb784c15",
+        "gitBlob": "6e00df011f5d8616db8456fe81126fc19dcc323b"
+      },
+      "leaves": 2
+    },
+    {
+      "name": "reads/LOCALIZATION_DIR-PROVIDER-RESTORATION.json",
+      "pin": {
+        "bytes": 26112,
+        "sha256": "58e5823470d1f669e8f812350772a4967bf952fe3faf22ecb8b2b3b015414f8f",
+        "gitBlob": "8cdae689edd58d86d964868d4a7e2cf8a9107cb9"
+      },
+      "leaves": 2
+    },
+    {
+      "name": "reads/RESOURCES_TREE-PROVIDER-RESTORATION.json",
+      "pin": {
+        "bytes": 38207,
+        "sha256": "bb6bbaec884c48cc5a16d3b8dd0a72b48f6e59c7fb050e6b45c98928ef243ecc",
+        "gitBlob": "40cd076473b8d9d890aa294cdae95d7a29b41e1d"
+      },
+      "leaves": 2
+    },
+    {
+      "name": "reads/NATIVE_EXT_TREE-PROVIDER-RESTORATION.json",
+      "pin": {
+        "bytes": 4905,
+        "sha256": "3543dcc49bddef9ba054c983bff66b57c0571e4a3147c9a5953c06eba1c3f899",
+        "gitBlob": "20099ea54003345936b2b69055cc242ad4079f24"
+      },
+      "leaves": 2
+    },
+    {
+      "name": "reads/UI_TREE-PROVIDER-RESTORATION.json",
+      "pin": {
+        "bytes": 5479,
+        "sha256": "4aa43906cc29bb4aa7b9d5a4d1e74f3e26fc25c8f9a7759b4c3c7ff5d129d8ca",
+        "gitBlob": "83b0d66631889c5134fe8500679b39ad9b9eb808"
+      },
+      "leaves": 2
+    },
+    {
+      "name": "reads/APP_BLOCK-PROVIDER-RESTORATION.json",
+      "pin": {
+        "bytes": 3764,
+        "sha256": "88788a17498968331012a6a53c227aad67599223f75d1aa131ec19a40f26ab33",
+        "gitBlob": "4a2eb84bd48af0d4318bf2a3fd08876b073ca179"
+      },
+      "leaves": 1
+    },
+    {
+      "name": "reads/FILE_ACCESS-PROVIDER-RESTORATION.json",
+      "pin": {
+        "bytes": 19226,
+        "sha256": "ef7860a1c9f0c84d0bc439a56ca4b45c731b8d3d10b9b7f373e9068b68a678c6",
+        "gitBlob": "54c306d9d0a878dd826faf783eb628702e16fe9f"
+      },
+      "leaves": 1
+    },
+    {
+      "name": "reads/FILE_RESOLVER-PROVIDER-RESTORATION.json",
+      "pin": {
+        "bytes": 5775,
+        "sha256": "9078178b9c16b6f7f4fd7648d4fd8ab8ae7559dd5c0031f8bb58cdbda2e8f226",
+        "gitBlob": "a1319c737365d6e82b3f015a0921ea880f534dfe"
+      },
+      "leaves": 1
+    },
+    {
+      "name": "reads/LOCALIZATION_BODY-PROVIDER-RESTORATION.json",
+      "pin": {
+        "bytes": 1332,
+        "sha256": "638589f193adec267e4294e922fdb7a0febbaaf2efc31baa2caec88fa0570086",
+        "gitBlob": "a883d8afebb040588b816b1ebfda613dd8aa1069"
+      },
+      "leaves": 1
+    },
+    {
+      "name": "reads/STRINGS-PROVIDER-RESTORATION.json",
+      "pin": {
+        "bytes": 3853,
+        "sha256": "9e357cf433da99e294fcfc440b4e5ae96f3ca7c9d110beaeac3738e006b398e7",
+        "gitBlob": "fea41d18c29332068dbe4af19fed7868ddf5742c"
+      },
+      "leaves": 1
+    },
+    {
+      "name": "reused/PACKAGES-PROVIDER-RESTORATION.json",
+      "pin": {
+        "bytes": 13261,
+        "sha256": "bf8159dd52dabb45709738cea6b2b862c89651e64978172b06f08a49a96c9dff",
+        "gitBlob": "acaeca1a36369e47375a712de3b37b5c1c2f95d7"
+      },
+      "leaves": 0
+    },
+    {
+      "name": "reused/PRESENTATION-PROVIDER-RESTORATION.json",
+      "pin": {
+        "bytes": 3105,
+        "sha256": "52401df74f9f754ebbf02884702c4086f7d8da49ea69889957a331da684aa740",
+        "gitBlob": "9a26ed762e255e72b27a0f9ce877eb64683b9cd1"
+      },
+      "leaves": 0
+    },
+    {
+      "name": "reused/SOURCES-PROVIDER-RESTORATION.json",
+      "pin": {
+        "bytes": 6987,
+        "sha256": "3eadc62c4f8bf9ce44bc0d56be6a013c801291c14a8b7eed60b2d7ee42ada43e",
+        "gitBlob": "7d92bab18751158a9b8db27b981d3171ebdc8fdd"
+      },
+      "leaves": 0
+    },
+    {
+      "name": "reused/LOCALIZATION-PROVIDER-RESTORATION.json",
+      "pin": {
+        "bytes": 5773,
+        "sha256": "a2c94687d0fdea81d7b1b88b66944dda295306521002ce3db2ebb848551ac43b",
+        "gitBlob": "185eb55759cebb4c2e16320af92189c3100d26c7"
+      },
+      "leaves": 0
+    },
+    {
+      "name": "reused/RESOURCES-PROVIDER-RESTORATION.json",
+      "pin": {
+        "bytes": 38207,
+        "sha256": "bb6bbaec884c48cc5a16d3b8dd0a72b48f6e59c7fb050e6b45c98928ef243ecc",
+        "gitBlob": "40cd076473b8d9d890aa294cdae95d7a29b41e1d"
+      },
+      "leaves": 2
+    },
+    {
+      "name": "reused/ROOT_MANIFEST-PROVIDER-RESTORATION.json",
+      "pin": {
+        "bytes": 108127,
+        "sha256": "ba7f3473e80072079f3d385a6f5f2885e15c690e1304913899c03c11c4ff8cb8",
+        "gitBlob": "4f79718648016b877bcfc1f1ff031dd16c94c99c"
+      },
+      "leaves": 1
+    },
+    {
+      "name": "reused/PRESENTATION_MANIFEST-PROVIDER-RESTORATION.json",
+      "pin": {
+        "bytes": 7198,
+        "sha256": "c32111eab51a43e1ccc24613dfbf347d6b884342e0356fd67ae6fd890afb42e7",
+        "gitBlob": "bd685f3e204e25302f641fb74acf83a6951444be"
+      },
+      "leaves": 1
+    }
+  ],
+  "oldSixLocaleEntriesExact": true,
+  "newKeys": 2,
+  "exactTenFixedCallsQualified": true,
+  "actualCommitPlaceholderCount": 5,
+  "semanticPeer": "H only, already SOURCE_CLEAR awaiting sealed packet; no second semantic review",
+  "sourceCalls": 0,
+  "host": 0,
+  "compiler": 0,
+  "tests": 0,
+  "native": 0,
+  "status": "MECHANICAL_CLEAR_PENDING_SOLE_PEER_RECEPTION_AND_EXACT_EXTERNAL_OWNERS"
+}
+

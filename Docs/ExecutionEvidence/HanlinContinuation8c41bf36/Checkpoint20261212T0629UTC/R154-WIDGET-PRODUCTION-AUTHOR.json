@@ -1,0 +1,174 @@
+{
+  "schema": "M_WIDGET_UPPER_EDGE_SOLE_H_AUTHOR_RECEPTION_V1",
+  "status": "CLOSED_SOURCE_CLEAR_NO_CORRECTION",
+  "receivedAtUTC": "2026-12-13T21:43:12.133Z",
+  "repository": "davidpovarsky/hanlin-ai",
+  "author": "/root/miniapps_release",
+  "peer": "/root/hanlin_release",
+  "candidate": {
+    "bytes": 289554,
+    "sha256": "7104f61ef30a2a9e822a61d4962ef75a8c53305e9371be05a7d6747683bd44d2",
+    "gitBlob": "2b9b424a25700dc65ddd964f9c36a9e8aa7ec0f5"
+  },
+  "peerPacket": {
+    "bytes": 71092,
+    "sha256": "5c2f9233689de5a328f75176015f47e01a5c435a8477ea76e909554c09cecaf9",
+    "gitBlob": "b5f18e3cd7a473cca8304816e5e18737f2f32fce"
+  },
+  "read": {
+    "request": {
+      "url": "https://api.github.com/repos/davidpovarsky/hanlin-ai/git/blobs/b5f18e3cd7a473cca8304816e5e18737f2f32fce"
+    },
+    "enteredAtUTC": "2026-12-13T21:42:28.473Z",
+    "returnedAtUTC": "2026-12-13T21:42:29.109Z",
+    "fullProviderPin": {
+      "bytes": 159597,
+      "sha256": "0ff49c8491d32e68d13578f97c7dbefc6e7371a5c8af3b43047b12b0eaafb4e6",
+      "gitBlob": "5e8c5e90efa5c5cbd6a5dc55a2833b9529450dd7"
+    }
+  },
+  "consumption": {
+    "records": 16,
+    "aggregateBytes": 56568,
+    "allRecordsAuthenticated": true,
+    "all37OriginalInputPinsMatch": true,
+    "fullReportsRead": [
+      "peer/HANDOFF.json",
+      "peer/FINDINGS.json",
+      "peer/SOURCE-MECHANICAL.json",
+      "peer/TREE-MECHANICAL.json",
+      "peer/PARENT-PROVIDER-JOIN.json",
+      "peer/PRIMARY-CONTRACT-JOIN.json",
+      "peer/PLAN-OWNER-JOIN.json",
+      "peer/INPUT-AUTHENTICATION.json",
+      "peer/INPUT-PROVIDER-RESTORATION.json"
+    ],
+    "reviewedTextEqualities": [
+      {
+        "name": "reviewed/FULL.patch",
+        "pin": {
+          "bytes": 1072,
+          "sha256": "6444fe6c6b4ce77592521c2545d781808f37ab2d380415780ceee12fc7696375",
+          "gitBlob": "9451d557351ee4e519aba6e12f2a7fe8d480f03d"
+        },
+        "exact": true
+      },
+      {
+        "name": "reviewed/PLAN.json",
+        "pin": {
+          "bytes": 999,
+          "sha256": "edaeb8bcc52b243dd0f261259f7321e1db42a12ed1f79647336c64efc78cf821",
+          "gitBlob": "6f22bc5cb3b1470008a664cfbee4a897c05fb09b"
+        },
+        "exact": true
+      },
+      {
+        "name": "reviewed/OWNER-QUERY.json",
+        "pin": {
+          "bytes": 4006,
+          "sha256": "f33ffff8471b082c5aebe38688c9db5bed0d19025bf22c300c7f43cc47aad6b1",
+          "gitBlob": "1964b8fb3f7b5bc6457e4f2451abec4fbf8f1268"
+        },
+        "exact": true
+      },
+      {
+        "name": "reviewed/ORIGINAL-BLOCK.swift",
+        "pin": {
+          "bytes": 151,
+          "sha256": "9dffd73859cba5ea877dc96e8c8e742e0307b1278c0420f425fd13f7bbd8e6a0",
+          "gitBlob": "d398496a5863645bc8ab2e0db8584db46bb8bd2e"
+        },
+        "exact": true
+      },
+      {
+        "name": "reviewed/PROPOSED-BLOCK.swift",
+        "pin": {
+          "bytes": 229,
+          "sha256": "2e4901cf38d731e9339b5a9f7428aacb3801ca1ad101f2ddc863607e089da0dc",
+          "gitBlob": "76695fecd4239279a7775cbc79466c591e98b6b4"
+        },
+        "exact": true
+      },
+      {
+        "name": "reviewed/CONTRACT.json",
+        "pin": {
+          "bytes": 4835,
+          "sha256": "51675a98b1501436d35ed07b208454945656f1d09d43657e373f991878c38e1b",
+          "gitBlob": "19c0a7bff3f528b1171124065b5bba7282268a63"
+        },
+        "exact": true
+      },
+      {
+        "name": "reviewed/SELECTION-HISTORY.json",
+        "pin": {
+          "bytes": 2020,
+          "sha256": "2d3569c3316c2cd1311e247483c9810d615f135c34e98047fb5a7ce22f524567",
+          "gitBlob": "11d7b49c8c718cebec634115bb9628ba9d95cba1"
+        },
+        "exact": true
+      }
+    ],
+    "originalProvider": {
+      "leaves": 1,
+      "pin": {
+        "bytes": 333884,
+        "sha256": "089084f85b3d9a549210da08793036cf425396bca627d097857d260f3e57d3f2",
+        "gitBlob": "50329cbaebb89e99b2d9e049eeb597868609e9bf"
+      },
+      "completeExact": true
+    }
+  },
+  "verdict": "SOURCE_CLEAR_NO_CORRECTION_WITH_EXPLICIT_NATIVE_LIMITS",
+  "sourceCorrectionRequested": false,
+  "acceptedLimits": [
+    "No observed Darwin NSNumber/JSON runtime result, installed bridge equivalence, widget rendering or persistence acceptance.",
+    "No new fixture is part of the reviewed candidate. The author's later proposed fixture is a separate scope.",
+    "No generalized exact-integer conversion or arbitrary precision behavior is promised outside the positive rounded upper neighborhood.",
+    "Actual current writer replies and a fully pinned publication plan remain Root's separate coordination.",
+    "Source/compiler/test/native/host operations remain zero."
+  ],
+  "primaryCustody": {
+    "courier": {
+      "bytes": 115594,
+      "sha256": "38c64b428b3d48e491124ca579fc55b8d2bee0ef3fe09f9a996efa300c7eeaec",
+      "gitBlob": "09d866ad2b31072b095ebe234dbd0b78c740ace8"
+    },
+    "source": "Already-held complete local reference courier consumed once; four providers independently pinned.",
+    "limit": "No installed Darwin implementation, Corelibs parity or native result is claimed."
+  },
+  "publication": {
+    "plan": {
+      "bytes": 404387,
+      "sha256": "8a83ac5ed45bdc47b97f1b28364ea78afe1c29026178c7faef08fe98d54d6d10",
+      "gitBlob": "888c3c35d495572cf1e676efefe3e128b65ac699"
+    },
+    "fullPlanAuthorReception": {
+      "pin": {
+        "bytes": 6600,
+        "sha256": "e2396203928204fe182c020a3dc87c88ad9bf00575be68c9bc4a1d5e8e376e96",
+        "gitBlob": "dae4b0d02948df80c793f81d67aa499804d1aa93"
+      },
+      "blob": "dae4b0d02948df80c793f81d67aa499804d1aa93",
+      "releasedAtUTC": "2026-12-13T21:38:14.088Z",
+      "status": "CLOSED_FULL_PLAN_RECEPTION_NO_SOURCE_ENTRY",
+      "sourceRequestsEntered": 0
+    },
+    "sourceCallsEntered": 0,
+    "currentExactMainAndSDKJoin": "PENDING_ROOT_RELAY",
+    "publicationIsNotAuthorizedByThisReceipt": true
+  },
+  "fixture": {
+    "status": "SEPARATE_DRAFT_IN_PREPARATION",
+    "method": "expoUntaggedJSONPreservesRoundedInt64UpperBoundary(numberJSON:expectedInteger:)",
+    "proposedRows": 5,
+    "sourceReview": "NOT_INCLUDED_IN_H_PRODUCTION_VERDICT",
+    "compiler": "NOT_RUN",
+    "tests": "NOT_RUN"
+  },
+  "noRepeatedSemanticReview": true,
+  "productSourceWrites": 0,
+  "compiler": 0,
+  "tests": 0,
+  "native": 0,
+  "host": 0
+}

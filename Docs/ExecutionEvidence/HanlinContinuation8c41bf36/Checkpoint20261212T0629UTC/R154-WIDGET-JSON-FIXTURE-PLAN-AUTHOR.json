@@ -1,0 +1,270 @@
+{
+  "schema": "M_WIDGET_JSON_FIXTURE_ROOT_PLAN_AUTHOR_RECEPTION_V1",
+  "status": "CLOSED_FULL_PLAN_CONSUMPTION_SOURCE_ENTRY_PENDING_EXACT_SDK_AND_ROOT_RELEASE",
+  "repository": "davidpovarsky/hanlin-ai",
+  "author": "/root/miniapps_release",
+  "planAuthor": "/root",
+  "createdAtUTC": "2026-12-13T22:18:57.089Z",
+  "planPacket": {
+    "bytes": 56017,
+    "sha256": "87b69949bfe00ca7f943cb205de8d7e533d4fc681bbf32f7a0a22f154ebd96fc",
+    "gitBlob": "24b59cc1977afb97e80028ae6071e7514a672085"
+  },
+  "intake": {
+    "kind": "One complete inert local copy read",
+    "request": {
+      "cmd": "cat /workspace/scratch/41b2ab139131/root4452-widget-fixture-plan.json",
+      "workdir": "/workspace/scratch/41b2ab139131",
+      "max_output_tokens": 50000
+    },
+    "enteredAtUTC": "2026-12-13T22:18:13.566Z",
+    "returnedAtUTC": "2026-12-13T22:18:13.880Z",
+    "providerPin": {
+      "bytes": 62704,
+      "sha256": "44b5cadc42d7555dce57d590b6c8d9fde187878e8a0a032885463eb79760593a",
+      "gitBlob": "a2669cb0f99a34093456210eabd60eb7da2f179f"
+    },
+    "remoteGitReads": 0
+  },
+  "authentication": {
+    "atUTC": "2026-12-13T22:18:19.780Z",
+    "records": [
+      {
+        "name": "plan/HANDOFF.json",
+        "pin": {
+          "bytes": 7436,
+          "sha256": "3b74bdb6b5b71de679c8a4c17a4be28ee4a896fc1fcec7f5b590f037b3203918",
+          "gitBlob": "5f5dccfd409f65bd4637a8d89f3a9efbbb9b0000"
+        }
+      },
+      {
+        "name": "publication/PREPARED-TREE-REQUEST.json",
+        "pin": {
+          "bytes": 38512,
+          "sha256": "c0694854086ab371bb0f0b08dabeeb934c9abd59f9bb1286aeb78583506cf65a",
+          "gitBlob": "01d13b3482e622d3ba91c2ad9c3348e3da3825b3"
+        }
+      },
+      {
+        "name": "proof/ROOT-MECHANICAL.json",
+        "pin": {
+          "bytes": 2697,
+          "sha256": "4a5b4d0acacbbd6511461c9217587d10bc102268d9e18cc56d106cebd9e00fa8",
+          "gitBlob": "1e4cb3fe7adde964c1985c971481d72d2e7e6dbf"
+        }
+      },
+      {
+        "name": "source/EXACT.patch",
+        "pin": {
+          "bytes": 2512,
+          "sha256": "2067d47640c6de5dcde9b72d3b8422a851ab1c3a44264081314693cc2fea3c55",
+          "gitBlob": "b0bb65d019e2f86916b1e3b49f3a10bb6f16e38b"
+        }
+      }
+    ],
+    "aggregateBytes": 51157,
+    "allExact": true
+  },
+  "mechanical": {
+    "schema": "M_WIDGET_JSON_FIXTURE_ROOT_PLAN_AUTHOR_MECHANICAL_V1",
+    "atUTC": "2026-12-13T22:18:41.643Z",
+    "allFourEntriesExact": true,
+    "aggregateBytes": 51157,
+    "authorityJoinsExact": true,
+    "actualParent": "3d4bfd809c849cbf32dd2138d244f89db7d2c16b",
+    "baseTree": "3265c515778af521ec446f7fa5e25c19e8a20e57",
+    "expectedTree": "2eb9bc1d083fc4da5ddc697bb55d2e91d35fd6a7",
+    "preparedTreeBodyExact": true,
+    "singleLeafOnly": true,
+    "originalFixturePatchExact": true,
+    "orderedIDs": [
+      "R01",
+      "W01",
+      "W02",
+      "R02",
+      "R03",
+      "R04",
+      "R05",
+      "W03",
+      "R06"
+    ],
+    "requestPins": [
+      {
+        "id": "R01",
+        "tool": "github_fetch",
+        "pin": {
+          "bytes": 128,
+          "sha256": "99b1e4f5bbbbe2730a183695b5318a707d1c0e739764bbd2ec879406511e4543",
+          "gitBlob": "4658c59ecb809ba5cc8971c47a559b63d3b447a2"
+        }
+      },
+      {
+        "id": "W01",
+        "tool": "github_create_tree",
+        "pin": {
+          "bytes": 38512,
+          "sha256": "c0694854086ab371bb0f0b08dabeeb934c9abd59f9bb1286aeb78583506cf65a",
+          "gitBlob": "01d13b3482e622d3ba91c2ad9c3348e3da3825b3"
+        }
+      },
+      {
+        "id": "W02",
+        "tool": "github_create_commit",
+        "pin": {
+          "bytes": 605,
+          "sha256": "5317bd91532244e325b2c8a256ddb1717929428fb07603888121be6b2e61e027",
+          "gitBlob": "ec9f78d6b13d715f448e7924641181eb2a239d87"
+        }
+      },
+      {
+        "id": "R02",
+        "tool": "github_fetch",
+        "pin": {
+          "bytes": 100,
+          "sha256": "60ab332af06794175e166cd94860bf096ff9a17f6518f57ff05455f7cf77e14a",
+          "gitBlob": "8083765c86034b704f72edeb2f56dffe18f92673"
+        }
+      },
+      {
+        "id": "R03",
+        "tool": "github_fetch",
+        "pin": {
+          "bytes": 119,
+          "sha256": "5dc5c6068498fe37d1fcebdab70b847187e9a7657bb71c8fcfb26aad153114da",
+          "gitBlob": "1f19f35234bf05dcea401c11da6f0fd8defca6c7"
+        }
+      },
+      {
+        "id": "R04",
+        "tool": "github_fetch",
+        "pin": {
+          "bytes": 139,
+          "sha256": "31f97858ba3781a4c070fc835a549ca944b0225139cd9f55228d72015ba42e3b",
+          "gitBlob": "1694ea936eceb0297a189f0095f8b28bd58c799e"
+        }
+      },
+      {
+        "id": "R05",
+        "tool": "github_fetch_file",
+        "pin": {
+          "bytes": 173,
+          "sha256": "44be2aa578533fcbfe9010eed18552ca35e98ac67e6df3b645a0bb628221fce8",
+          "gitBlob": "55a29287485e203ef6da1a3a6d9398d531ee925f"
+        }
+      },
+      {
+        "id": "W03",
+        "tool": "github_create_branch",
+        "pin": {
+          "bytes": 154,
+          "sha256": "79a70dde44fc422b082352a74f389c774280c662949e12bcfe9663aed33de66b",
+          "gitBlob": "71aa68258ef75e2bed0444f48756611e4694b45c"
+        }
+      },
+      {
+        "id": "R06",
+        "tool": "github_fetch",
+        "pin": {
+          "bytes": 128,
+          "sha256": "99b1e4f5bbbbe2730a183695b5318a707d1c0e739764bbd2ec879406511e4543",
+          "gitBlob": "4658c59ecb809ba5cc8971c47a559b63d3b447a2"
+        }
+      }
+    ],
+    "placeholderRows": [
+      {
+        "id": "R02",
+        "count": 1
+      },
+      {
+        "id": "R04",
+        "count": 1
+      },
+      {
+        "id": "R05",
+        "count": 1
+      },
+      {
+        "id": "W03",
+        "count": 1
+      }
+    ],
+    "onlyActualW02CommitMayBind": true,
+    "planUnchanged": true,
+    "counts": {
+      "creates": 3,
+      "reads": 6,
+      "sourceEntered": 0,
+      "compiler": 0,
+      "tests": 0,
+      "native": 0,
+      "host": 0
+    },
+    "remaining": "Current exact SDK append reply and explicit Root release; Main allfour current reply retained.",
+    "sourcePeerReused": {
+      "bytes": 76745,
+      "sha256": "49f5db0a9947a75c7b8af21a2ffc16fd16c63cf8bd8298476459833c991776eb",
+      "gitBlob": "e9c9868386db1362ca01f1c357cfcdf4b3a0951c"
+    }
+  },
+  "acceptedPlan": {
+    "parent": "3d4bfd809c849cbf32dd2138d244f89db7d2c16b",
+    "baseTree": "3265c515778af521ec446f7fa5e25c19e8a20e57",
+    "expectedTree": "2eb9bc1d083fc4da5ddc697bb55d2e91d35fd6a7",
+    "branch": "hanlin/widget-json-upper-edge-3d4bfd-8c41bf36",
+    "path": "AI_HLYTests/HanlinUnifiedHostServicesTests.swift",
+    "sourceAfter": {
+      "bytes": 36672,
+      "sha256": "ca6fa24fa9630d251568073d0a5293d07c30c83f374ecd9c5db5949b4741908e",
+      "gitBlob": "481ab5ac9e743216a650092315c0ab2d26f9fd06"
+    },
+    "requiredProduction": {
+      "bytes": 22127,
+      "sha256": "73a2dde37d460ff79e2d9e61adc4097b17744195889eb80fa62d41801cf3bfe1",
+      "gitBlob": "a9b04ec949495b09a022c8528cd42a84666e4822"
+    },
+    "counts": {
+      "calls": 9,
+      "creates": 3,
+      "reads": 6,
+      "entered": 0,
+      "methods": 1,
+      "parameterRows": 5
+    },
+    "entryRule": "Publisher first consumes this full frozen plan and unchangedW01 plus complete binding73baca. Root relays current exact SDK append disposition. Only after full author reception and explicit Root release may these nine fixed calls execute once. Unknown mutation result is reconciled, never retried. Existing Main/protected source refs are outside scope.",
+    "currentOwners": {
+      "Main": "msg-5e27399017b94243be1e8b306cc3bfbc allRoot/A/B/C exactappendNO_OVERLAP active/pending/unpublished/equivalent/noheldadoption",
+      "SDK": "Pending exact52line append reply to msg-d822113f3e2e4d3ea1b9e0c83b721d96; no historical production-only reply substitution",
+      "local": "B/H exactappendNONE; Msolepublisher"
+    },
+    "limits": [
+      "Five new invocations and prior seven remain NOT_RUN; old cases are unselected.",
+      "No new semantic review, controller, target/project edit, host, compiler, native, signing or TestFlight operation.",
+      "Original a3 fixture-only peer remains historical; this exact plan uses actual3d/a9 production.",
+      "This source-only plan does not confer Main adoption or a native admission."
+    ]
+  },
+  "fixturePeerAndAuthor": {
+    "solePeer": {
+      "bytes": 76745,
+      "sha256": "49f5db0a9947a75c7b8af21a2ffc16fd16c63cf8bd8298476459833c991776eb",
+      "gitBlob": "e9c9868386db1362ca01f1c357cfcdf4b3a0951c"
+    },
+    "authorReceipt": {
+      "bytes": 16340,
+      "sha256": "cba34379956cb4aa7e230d9c7c21571c7006a0ce12b16c045aaaf064f7fbd524",
+      "gitBlob": "d6866a0b9ca5e5a60ab4e664380cc71cf2e4a7ff"
+    },
+    "status": "Reused unchanged; no semantic review repeated."
+  },
+  "sourceCalls": 0,
+  "compiler": 0,
+  "tests": 0,
+  "native": 0,
+  "host": 0,
+  "notes": [
+    "Full W01 content exactly equals unchanged36,672-byte481ab fixture; all31 original methods are preserved by the existing whole binding proof.",
+    "Only four actualChildCommit fields may be filled from an actual successful W02; no other request mutation.",
+    "This receipt accepts the unchanged single Root plan and does not issue R01 before exact SDK append coordination and explicit Root release."
+  ]
+}

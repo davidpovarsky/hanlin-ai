@@ -1,0 +1,160 @@
+{
+  "schema": "M_STUDIO_COPY_ASYNC_EXACT_OWNER_QUERY_V1",
+  "atUTC": "2026-12-13T22:37:13.926Z",
+  "task": "1220917894278244",
+  "baseCommit": "54e6908d845cc76d7802020319c5b4cfb4608ff1",
+  "status": "SCOPE_ONLY_NO_PRODUCT_EDIT",
+  "author": "/root/miniapps_release",
+  "request": "For each current owner lane, return active/pending/unpublished/equivalent writer or held accepted successor in exactly the following source regions, with literal conflict if present. This query grants no Main adoption, native execution or other file ownership.",
+  "paths": [
+    {
+      "path": "HanlinMiniAppsApp/MiniAppsDeveloperStudio.swift",
+      "preimage": {
+        "bytes": 88317,
+        "sha256": "6e178c71ce3dc4b8a89d2f840b20c0cf5ad0710885b939a7290e022d9e90417f",
+        "gitBlob": "0a3faa12a340963c5213dbe81bb993620f241eae"
+      },
+      "regions": [
+        "MiniAppsStudioBrowser existing fileImporter completion lines851–865 and directly associated one retained copy task/busy admission, disappearance cancellation and original success/error publication.",
+        "MiniAppsStudioGallery existing copy Button lines924–930 and directly associated one retained copy task/busy admission, disappearance cancellation and original imported/error publication."
+      ],
+      "proposedChange": "Await an actual off-MainActor worker. Keep Browser security-scoped access alive until that awaited worker terminates, preserve current user-cancel filtering, and retain Gallery's original SDK-root and example-path validation inside the worker. Reject duplicate copy admission while the retained task is active; canceled views must not publish stale success or error."
+    },
+    {
+      "path": "AI_HLY/Downstream/RuntimeCore/UI/MiniAppsDeveloperWorkspace.swift",
+      "preimage": {
+        "bytes": 14078,
+        "sha256": "0dd7f82fc9f8bc3e10a1dfcfaf77a4addaed26cb8844a0a7665048c5033ddb2a",
+        "gitBlob": "c8e473a8b9342c77e071c81186e113026f570e44"
+      },
+      "regions": [
+        "A single new nonisolated async copyProject wrapper immediately beside the original synchronous copyProject178–215."
+      ],
+      "proposedChange": "Follow the file's existing resolveWorkspace detached worker/cancellation pattern. A Sendable source-provider closure lets Gallery retain its original root/path resolution off the UI actor. Invoke the exact unchanged synchronous copyProject once; do not move, delete, replace or weaken its source/path/symlink/no-overwrite/coordinated-URL checks."
+    }
+  ],
+  "originalBlocks": {
+    "BrowserState": {
+      "start": 770,
+      "end": 783,
+      "text": "private struct MiniAppsStudioBrowser: View {\n    let workspace: MiniAppsDeveloperWorkspace\n    let directory: String\n    let title: String\n    @Environment(\\.scenePhase) private var scenePhase\n    @State private var entries: [MiniAppsDeveloperWorkspace.Entry] = []\n    @State private var showsGallery = false\n    @State private var showsImport = false\n    @State private var showsPathPrompt = false\n    @State private var pathText = \"\"\n    @State private var moving: MiniAppsDeveloperWorkspace.Entry?\n    @State private var styling: MiniAppsDeveloperWorkspace.Entry?\n    @State private var error: String?\n\n",
+      "pin": {
+        "bytes": 606,
+        "sha256": "04fc843a71dc3977479875e5335a304f2bdcbe7c3331073a389534c11bc40852",
+        "gitBlob": "39eb4bc769fb585f782c7c81d080b7a3d145f5ba"
+      }
+    },
+    "BrowserImport": {
+      "start": 851,
+      "end": 865,
+      "text": "        .fileImporter(isPresented: $showsImport, allowedContentTypes: [.folder]) { result in\n            do {\n                let source = try result.get()\n                let accessed = source.startAccessingSecurityScopedResource()\n                defer { if accessed { source.stopAccessingSecurityScopedResource() } }\n                _ = try workspace.copyProject(from: source,\n                    named: source.lastPathComponent + \"-\" + UUID().uuidString.prefix(8), into: directory)\n                refresh()\n            } catch {\n                let failure = error as NSError\n                guard failure.domain != NSCocoaErrorDomain\n                    || failure.code != CocoaError.userCancelled.rawValue else { return }\n                self.error = error.localizedDescription\n            }\n        }\n",
+      "pin": {
+        "bytes": 809,
+        "sha256": "99d1663b91f76347ff767ab513f7829b7324a0c4a5a335ce8e0ed5f2a19a7492",
+        "gitBlob": "e193c637b949a1ca2231054dd18ab0540aeda929"
+      }
+    },
+    "BrowserLifecycle": {
+      "start": 841,
+      "end": 843,
+      "text": "        .task { refresh() }\n        .onChange(of: scenePhase) { _, value in if value == .active { refresh() } }\n        .refreshable { refresh() }\n",
+      "pin": {
+        "bytes": 147,
+        "sha256": "746e3315168a688447921e1f45166324e1ca9ba712ec4398d777b393fa5cd15f",
+        "gitBlob": "df15d9b28ffe5c8e5d451e14fb8456aea6597677"
+      }
+    },
+    "GalleryState": {
+      "start": 896,
+      "end": 906,
+      "text": "private struct MiniAppsStudioGallery: View {\n    let workspace: MiniAppsDeveloperWorkspace\n    let directory: String\n    @Environment(\\.dismiss) private var dismiss\n    @State private var sdk: MiniAppsStudioSDK?\n    @State private var error: String?\n    @State private var imported: String?\n    @State private var query = \"\"\n    @State private var selectedEngine = \"\"\n    @State private var isLoading = true\n\n",
+      "pin": {
+        "bytes": 409,
+        "sha256": "807986a82941f902bf27f140d33ebdc52bdb741bc18e24c6e1d9a9fc12bf1ea3",
+        "gitBlob": "39b911e74ae8a506d9ff4737fbc34c709d5b7cc1"
+      }
+    },
+    "GalleryCopy": {
+      "start": 924,
+      "end": 938,
+      "text": "                    Button {\n                        do {\n                            let source = try MiniAppsDeveloperWorkspace(root: URL(fileURLWithPath: sdk.sdkRoot))\n                                .url(for: example.path)\n                            imported = try workspace.copyProject(from: source,\n                                named: example.id + \"-\" + UUID().uuidString.prefix(8), into: directory)\n                        } catch { self.error = error.localizedDescription }\n                    } label: {\n                        VStack(alignment: .leading, spacing: 5) {\n                            Text(example.title).font(.headline)\n                            Text(example.engine).font(.caption).foregroundStyle(.secondary)\n                        }\n                    }\n                    .accessibilityIdentifier(\"miniapps-gallery-\" + example.id)\n                }\n",
+      "pin": {
+        "bytes": 884,
+        "sha256": "50594146630fa00213dceb8f00fa264570b285b33bca9aa8b6056333ecc9ce68",
+        "gitBlob": "861faf7dfbfe75fd57b8e83433bab8c2db7480a0"
+      }
+    },
+    "GalleryLifecycle": {
+      "start": 975,
+      "end": 988,
+      "text": "        }\n        .task { await loadSDK() }\n        .alert(studioText(\"Project copied\"),\n               isPresented: Binding(get: { imported != nil }, set: { if !$0 { imported = nil } })) {\n            Button(studioText(\"Open library\")) { dismiss() }\n        } message: {\n            Text(studioText(\"Your independent copy is ready to edit, validate and install.\"))\n        }\n        .alert(studioText(\"Project unavailable\"),\n               isPresented: Binding(get: { error != nil }, set: { if !$0 { error = nil } })) {\n            Button(studioText(\"OK\")) { error = nil }\n        } message: {\n            Text(error ?? \"\")\n        }\n",
+      "pin": {
+        "bytes": 635,
+        "sha256": "834bbbb31c20c2e1db986e4ba80faa3fb73eed148c81a1b046d6afec24211653",
+        "gitBlob": "bfcf4d7b4b1e0af9b4311e0294289fd97b4769fb"
+      }
+    },
+    "WorkspaceCopy": {
+      "start": 177,
+      "end": 216,
+      "text": "    /// Copy, then build, an SDK example. Its original SDK location is never edited.\n    func copyProject(from source: URL, named name: String, into directory: String = \"\") throws -> String {\n        let relative = directory.isEmpty ? name : directory + \"/\" + name\n        let target = try url(for: relative)\n        guard !FileManager.default.fileExists(atPath: target.path) else { throw Failure.alreadyExists }\n        guard try source.resourceValues(forKeys: [.isDirectoryKey]).isDirectory == true else { throw Failure.invalidPath }\n        let original = try MiniAppsDeveloperWorkspace(root: source)\n        func copy(_ from: URL, _ to: URL) throws {\n            guard !FileManager.default.fileExists(atPath: to.path) else { throw Failure.alreadyExists }\n            // Check hidden files too; a copied link must not reintroduce a path\n            // outside the user's independent project.\n            var enumerationError: Error?\n            guard let contents = FileManager.default.enumerator(at: from,\n                includingPropertiesForKeys: [.isSymbolicLinkKey], errorHandler: { _, error in\n                    enumerationError = error\n                    return false\n                }) else { throw Failure.invalidPath }\n            for case let child as URL in contents {\n                if try child.resourceValues(forKeys: [.isSymbolicLinkKey]).isSymbolicLink == true {\n                    throw Failure.symbolicLink\n                }\n            }\n            if let enumerationError { throw enumerationError }\n            try FileManager.default.copyItem(at: from, to: to)\n        }\n        #if canImport(Darwin)\n        var error: NSError?\n        var result: Result<Void, Error>?\n        NSFileCoordinator().coordinate(readingItemAt: original.root, options: [],\n            writingItemAt: target, options: [], error: &error) { from, to in\n            result = Result { try copy(from, to) }\n        }\n        if let error { throw error }\n        guard let result else { throw Failure.invalidPath }\n        try result.get()\n        #else\n        try copy(original.root, target)\n        #endif\n        return relative\n    }\n",
+      "pin": {
+        "bytes": 2143,
+        "sha256": "871f4a527f98c198d1a5ae53d136b6fccb03647809bddff80d19317c90c8d80c",
+        "gitBlob": "7a7f4322daa057ce8532b07ede564438e44d5b92"
+      }
+    },
+    "ExistingWorkerPattern": {
+      "start": 287,
+      "end": 307,
+      "text": "    /// FileManager's ubiquity lookup can block while extending the sandbox.\n    /// Both root resolution and workspace creation must stay off the main actor.\n    /// Cancelling the view cannot interrupt Foundation, but it cancels the worker\n    /// and rejects its result before a stale workspace can be published.\n    nonisolated static func resolveWorkspace(\n        root: @escaping @Sendable () throws -> URL\n    ) async throws -> MiniAppsDeveloperWorkspace {\n        try Task.checkCancellation()\n        let worker = Task.detached(priority: .userInitiated) {\n            let url = try root()\n            try Task.checkCancellation()\n            return try MiniAppsDeveloperWorkspace(root: url)\n        }\n        return try await withTaskCancellationHandler {\n            let workspace = try await worker.value\n            try Task.checkCancellation()\n            return workspace\n        } onCancel: {\n            worker.cancel()\n        }\n    }\n",
+      "pin": {
+        "bytes": 951,
+        "sha256": "ec38b9ffed060678847b4eb0128f10d8d3a793971ea79c4b0624004674f01876",
+        "gitBlob": "85217033cff74cddaada4c1dfd103d5bf775963f"
+      }
+    }
+  },
+  "primaryContracts": [
+    {
+      "url": "https://developer.apple.com/documentation/swiftui/button/init(action:label:).md",
+      "ref": "turn146825946view1",
+      "point": "The current Button action closure is MainActor."
+    },
+    {
+      "url": "https://developer.apple.com/documentation/foundation/nsfilecoordinator/coordinate(readingitemat:options:writingitemat:options:error:byaccessor:).md",
+      "ref": "turn146825946view0",
+      "point": "The exact read/write coordinator is synchronous and waits through the accessor; supplied coordinated URLs must remain operative."
+    },
+    {
+      "url": "https://developer.apple.com/documentation/xcode/improving-app-responsiveness.md",
+      "ref": "turn146825946view2",
+      "point": "Moving a synchronous call into an inherited Task alone does not move its work off MainActor; a nonisolated asynchronous boundary or detached worker is needed."
+    },
+    {
+      "url": "https://developer.apple.com/documentation/swiftui/view/fileimporter(ispresented:allowedcontenttypes:oncompletion:).md",
+      "ref": "turn146825946view3",
+      "point": "Selected security-scoped URL access must remain active through all file use and be balanced when complete."
+    }
+  ],
+  "limits": [
+    "Only a source blocking-path defect is established; no measured hang or performance acceptance.",
+    "Foundation copy/coordination remains non-preemptible by Swift task cancellation; do not claim physical abort or rollback.",
+    "No independent dispatcher/store/new importer/exporter, resource table, test hook or broad file-I/O rewrite.",
+    "B's two published report resets, M caret/inspect and all accepted Gallery/Editor tests stay outside this scope.",
+    "A focused fixture scope, if necessary, requires the real original target and separate exact ownership."
+  ],
+  "localDisposition": {
+    "B": "Exact retained NONE; no accepted successor held",
+    "H": "Exact retained NONE; no accepted successor held",
+    "M": "Sole proposed author; no product edit yet"
+  },
+  "counts": {
+    "productEdits": 0,
+    "sourceRefCalls": 0,
+    "compiler": 0,
+    "tests": 0,
+    "host": 0,
+    "native": 0
+  }
+}

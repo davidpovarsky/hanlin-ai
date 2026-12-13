@@ -1,0 +1,189 @@
+{
+  "schema": "M_WIDGET_UPPER_EDGE_ROOT_PLAN_AUTHOR_RECEPTION_V1",
+  "status": "CLOSED_FULL_PLAN_RECEPTION_NO_SOURCE_ENTRY",
+  "receivedAtUTC": "2026-12-13T21:38:13.447Z",
+  "input": {
+    "repository": "davidpovarsky/hanlin-ai",
+    "pin": {
+      "bytes": 404387,
+      "sha256": "8a83ac5ed45bdc47b97f1b28364ea78afe1c29026178c7faef08fe98d54d6d10",
+      "gitBlob": "888c3c35d495572cf1e676efefe3e128b65ac699"
+    },
+    "readEntered": "2026-12-13T21:37:34.113Z",
+    "readReturned": "2026-12-13T21:37:34.603Z",
+    "fullProviderPin": {
+      "bytes": 999333,
+      "sha256": "99c6f7d3f204aca4554b0d937e176d0872cb8993e70ff75b21fca4c1b1d6dcfb",
+      "gitBlob": "5614f3247ce35b59381e6356178a44b29ec53971"
+    },
+    "records": 5,
+    "aggregateBytes": 354288,
+    "allEntriesAuthenticated": true
+  },
+  "inputMembers": [
+    {
+      "name": "authority/FULL-SOURCE-CANDIDATE.json",
+      "pin": {
+        "bytes": 289554,
+        "sha256": "7104f61ef30a2a9e822a61d4962ef75a8c53305e9371be05a7d6747683bd44d2",
+        "gitBlob": "2b9b424a25700dc65ddd964f9c36a9e8aa7ec0f5"
+      }
+    },
+    {
+      "name": "authority/FINAL-OWNER-QUERY.json",
+      "pin": {
+        "bytes": 6049,
+        "sha256": "9c24a2cf60a8dfebb37bc3708a432efecd8e396495146d2480f524a4577d78f5",
+        "gitBlob": "6899bcdec23efac74130e29431c02c6f7abbea50"
+      }
+    },
+    {
+      "name": "root/MECHANICAL.json",
+      "pin": {
+        "bytes": 6096,
+        "sha256": "2b9fd1d2a72fbe3fb07349b399b5d084a174a50b90e2980d90a4767a8269e80b",
+        "gitBlob": "5b025f5c69802d587020b6edbc5f802c3074f4b5"
+      }
+    },
+    {
+      "name": "publication/PLAN.json",
+      "pin": {
+        "bytes": 29472,
+        "sha256": "3566d06da3e02e6f7d2e68e95dd9520e68b095e0539be2a10af6682abca44a12",
+        "gitBlob": "ae653ee9b53e79e80a493d18e9da9d08c73f05b2"
+      }
+    },
+    {
+      "name": "publication/PREPARED-TREE-REQUEST.json",
+      "pin": {
+        "bytes": 23117,
+        "sha256": "b6de5f0c4937f7290991d02bd78eb8dd7a7d84b9dd396a2031c4b921940bb461",
+        "gitBlob": "429a6a40a17b200cd973e29e72e35d875fd938be"
+      }
+    }
+  ],
+  "fullConsumption": [
+    "All five complete records, including full candidate, final query, Root mechanical report, full nine-call plan and full W01, consumed.",
+    "The full candidate and owner query exactly equal the author's held immutable bytes; no repeated source semantics review.",
+    "Root's 15 tree rows, source before/after/patch and unchanged prefix/suffix agree with the author's existing mechanical proof.",
+    "Prepared W01 equals the plan's W01 request and carries only the complete final 22,127-byte a9b04 source.",
+    "All nine ordered requests inspected; only four actualChildCommit placeholders at R02/R04/R05/W03, bound only from actual W02.",
+    "New branch only; all immutable readbacks must qualify before W03. Existing or ambiguous branch/write result stops the sequence."
+  ],
+  "binding": {
+    "parent": "a3cab73d5badc593e60e20ce1e9421795496111f",
+    "baseTree": "1e7de0005bf38740a7bfffc8ff6c4d026f60cc69",
+    "expectedTree": "3265c515778af521ec446f7fa5e25c19e8a20e57",
+    "branch": "hanlin/widget-numeric-upper-edge-a3cab-8c41bf36",
+    "path": "AI_HLY/Downstream/HostServices/Adapters/ExpoHostServicesAdapter.swift",
+    "after": {
+      "bytes": 22127,
+      "sha256": "73a2dde37d460ff79e2d9e61adc4097b17744195889eb80fa62d41801cf3bfe1",
+      "gitBlob": "a9b04ec949495b09a022c8528cd42a84666e4822"
+    },
+    "requestPins": [
+      {
+        "id": "R01",
+        "tool": "github_fetch",
+        "pin": {
+          "bytes": 130,
+          "sha256": "2318d8b7859f9879b187952dbdaed8c9fad1657cb16c1dc06af66c7f37cf58cc",
+          "gitBlob": "1c7fd97d5a2690211a6c07c2bc74674b672e631c"
+        }
+      },
+      {
+        "id": "W01",
+        "tool": "github_create_tree",
+        "pin": {
+          "bytes": 23117,
+          "sha256": "b6de5f0c4937f7290991d02bd78eb8dd7a7d84b9dd396a2031c4b921940bb461",
+          "gitBlob": "429a6a40a17b200cd973e29e72e35d875fd938be"
+        }
+      },
+      {
+        "id": "W02",
+        "tool": "github_create_commit",
+        "pin": {
+          "bytes": 742,
+          "sha256": "ddd3c8b7d2fc668f5c57c388673c3de9337d78888656466508a3247288d9f4e0",
+          "gitBlob": "fe50c19b8be9808c94f2cdf40d31d2fbcb3feb8f"
+        }
+      },
+      {
+        "id": "R02",
+        "tool": "github_fetch",
+        "pin": {
+          "bytes": 100,
+          "sha256": "60ab332af06794175e166cd94860bf096ff9a17f6518f57ff05455f7cf77e14a",
+          "gitBlob": "8083765c86034b704f72edeb2f56dffe18f92673"
+        }
+      },
+      {
+        "id": "R03",
+        "tool": "github_fetch",
+        "pin": {
+          "bytes": 119,
+          "sha256": "fa414e4e4f59795047b68bcd8a9c7831cba6beeb8c063c36f8607c6b34ff2d09",
+          "gitBlob": "c2e3f40550f0a02ddc91e8f2b25f79d93e64fbbf"
+        }
+      },
+      {
+        "id": "R04",
+        "tool": "github_fetch",
+        "pin": {
+          "bytes": 139,
+          "sha256": "6661eda79b4b63ad1351b988b66b09c30fbaf869ab4c6842e4ff655807e84f61",
+          "gitBlob": "bceadda335f693e4f0fb51162e332dbb8f5c3d0d"
+        }
+      },
+      {
+        "id": "R05",
+        "tool": "github_fetch_file",
+        "pin": {
+          "bytes": 194,
+          "sha256": "20ea0027c184e67321fd29faa81dec90a26de1cbf021cab966cef5457703a357",
+          "gitBlob": "782663a2952c694d47bbf59e4c4329383def118d"
+        }
+      },
+      {
+        "id": "W03",
+        "tool": "github_create_branch",
+        "pin": {
+          "bytes": 156,
+          "sha256": "2de6afc647b2b7f6f059b62a7c60ef673780be19a10e928d42ed784e665426bd",
+          "gitBlob": "9a1c78cceb554a5803b426aff72a9987462c1a17"
+        }
+      },
+      {
+        "id": "R06",
+        "tool": "github_fetch",
+        "pin": {
+          "bytes": 130,
+          "sha256": "2318d8b7859f9879b187952dbdaed8c9fad1657cb16c1dc06af66c7f37cf58cc",
+          "gitBlob": "1c7fd97d5a2690211a6c07c2bc74674b672e631c"
+        }
+      }
+    ],
+    "placeholderPositions": [
+      "R02",
+      "R04",
+      "R05",
+      "W03"
+    ]
+  },
+  "currentGates": {
+    "soleHSourceVerdict": "PENDING",
+    "fullSourcePeerAuthorReception": "PENDING",
+    "exactMainAndSDKSuccessorQuery": "PENDING_ROOT_RELAY",
+    "sourceRequestsEntered": 0
+  },
+  "limits": [
+    "No Main/UI Lab adoption, compiler, test, runtime, host, signing or release operation.",
+    "Prior CF draft031/2121 is historical and unentered; this plan binds only final6899/a9b04.",
+    "Current source and original seven-case fixture remain otherwise byte-exact."
+  ],
+  "compiler": 0,
+  "tests": 0,
+  "native": 0,
+  "host": 0
+}

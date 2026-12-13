@@ -1,0 +1,236 @@
+{
+  "schema": "ROOT_WIDGET_UPPER_EDGE_ACTUAL_PUBLICATION_MECHANICAL_V1",
+  "atUTC": "2026-12-13T22:10:10.388039+00:00",
+  "inputCustody": "Full inert M copy read locally; no repeat Git source/provider calls",
+  "terminal": {
+    "bytes": 479979,
+    "sha256": "0752ba14309a480bffe5c26c144365aaa068e33f49f52d77d07170decb396a2a",
+    "gitBlob": "a08f1232a62b0371f1e17aa80039dd80267d7fc3"
+  },
+  "entries": 36,
+  "aggregateBytes": 430976,
+  "commit": "3d4bfd809c849cbf32dd2138d244f89db7d2c16b",
+  "parent": "a3cab73d5badc593e60e20ce1e9421795496111f",
+  "tree": "3265c515778af521ec446f7fa5e25c19e8a20e57",
+  "branch": "hanlin/widget-numeric-upper-edge-a3cab-8c41bf36",
+  "nineLiteralRequestsExact": true,
+  "providerPins": {
+    "R01": {
+      "request": [
+        [
+          "full",
+          2,
+          "'\\n'"
+        ]
+      ],
+      "provider": [
+        [
+          "full",
+          2,
+          "'\\n'"
+        ]
+      ]
+    },
+    "W01": {
+      "request": [
+        [
+          "full",
+          2,
+          "'\\n'"
+        ]
+      ],
+      "provider": [
+        [
+          "full",
+          2,
+          "'\\n'"
+        ]
+      ]
+    },
+    "W02": {
+      "request": [
+        [
+          "full",
+          2,
+          "'\\n'"
+        ]
+      ],
+      "provider": [
+        [
+          "full",
+          2,
+          "'\\n'"
+        ]
+      ]
+    },
+    "R02": {
+      "request": [
+        [
+          "full",
+          2,
+          "'\\n'"
+        ]
+      ],
+      "provider": [
+        [
+          "full",
+          2,
+          "'\\n'"
+        ]
+      ]
+    },
+    "R03": {
+      "request": [
+        [
+          "full",
+          2,
+          "'\\n'"
+        ]
+      ],
+      "provider": [
+        [
+          "full",
+          2,
+          "'\\n'"
+        ]
+      ]
+    },
+    "R04": {
+      "request": [
+        [
+          "full",
+          2,
+          "'\\n'"
+        ]
+      ],
+      "provider": [
+        [
+          "full",
+          2,
+          "'\\n'"
+        ]
+      ]
+    },
+    "R05": {
+      "request": [
+        [
+          "full",
+          2,
+          "'\\n'"
+        ]
+      ],
+      "provider": [
+        [
+          "full",
+          2,
+          "'\\n'"
+        ]
+      ]
+    },
+    "W03": {
+      "request": [
+        [
+          "full",
+          2,
+          "'\\n'"
+        ]
+      ],
+      "provider": [
+        [
+          "full",
+          2,
+          "'\\n'"
+        ]
+      ]
+    },
+    "R06": {
+      "request": [
+        [
+          "full",
+          2,
+          "'\\n'"
+        ]
+      ],
+      "provider": [
+        [
+          "full",
+          2,
+          "'\\n'"
+        ]
+      ]
+    }
+  },
+  "allLifecycleOrderExact": true,
+  "real404": true,
+  "allActualProviderBodyJoins": true,
+  "oneChangedPath": "AI_HLY/Downstream/HostServices/Adapters/ExpoHostServicesAdapter.swift",
+  "additions": 2,
+  "deletions": 1,
+  "patches": {
+    "source/AUTHORED.patch": {
+      "wholeForward": true,
+      "wholeInverse": true,
+      "hunks": 1
+    },
+    "source/SERVER-COMPARE.patch": {
+      "wholeForward": true,
+      "wholeInverse": true,
+      "hunks": 1
+    }
+  },
+  "connectedTrees": [
+    {
+      "path": "AI_HLY__Downstream__HostServices__Adapters",
+      "before": "dc920fe75be83cb262b6675c7fed3fc0a8a89531",
+      "after": "ebee65172f62f7fe21365e2a0d44c87566eba2bb",
+      "rows": 5,
+      "onlyChild": "ExpoHostServicesAdapter.swift"
+    },
+    {
+      "path": "AI_HLY__Downstream__HostServices",
+      "before": "395db593c319c2a10041165232742757e1c698a7",
+      "after": "88f12b14a05bf762b8c3640a06623764cb2fab3c",
+      "rows": 7,
+      "onlyChild": "Adapters"
+    },
+    {
+      "path": "AI_HLY__Downstream",
+      "before": "3ce380b3206162961472be2bdc80606f4dea1946",
+      "after": "645f17fc77f1c1995d32a5af12779777e82542d3",
+      "rows": 25,
+      "onlyChild": "HostServices"
+    },
+    {
+      "path": "AI_HLY",
+      "before": "003dd9d2366c6c78767c8596aa00497ba8608de9",
+      "after": "1234c4e3c94719aabc22b27433ee2f3614703e95",
+      "rows": 23,
+      "onlyChild": "Downstream"
+    },
+    {
+      "path": "ROOT",
+      "before": "1e7de0005bf38740a7bfffc8ff6c4d026f60cc69",
+      "after": "3265c515778af521ec446f7fa5e25c19e8a20e57",
+      "rows": 55,
+      "onlyChild": "AI_HLY"
+    }
+  ],
+  "rawTreeHashCount": 15,
+  "inverseTreesExact": 5,
+  "allSiblingRowsPreserved": true,
+  "fullRootRows": 55,
+  "source": {
+    "bytes": 22127,
+    "sha256": "73a2dde37d460ff79e2d9e61adc4097b17744195889eb80fa62d41801cf3bfe1",
+    "gitBlob": "a9b04ec949495b09a022c8528cd42a84666e4822"
+  },
+  "sourceRelease": "2026-12-13T22:03:18.903Z",
+  "sourceSemanticPeerRepeated": false,
+  "host": 0,
+  "compiler": 0,
+  "tests": 0,
+  "native": 0,
+  "RootProductCalls": 0,
+  "status": "CLOSED_SOURCE_ONLY"
+}
+

@@ -1,0 +1,422 @@
+{
+  "schema": "M_WIDGET_JSON_UPPER_EDGE_FIXTURE_AUTHOR_RECEPTION_V1",
+  "status": "CLOSED_FULL_AUTHOR_CONSUMPTION_SOURCE_CLEAR_NO_CORRECTION",
+  "repository": "davidpovarsky/hanlin-ai",
+  "author": "/root/miniapps_release",
+  "solePeer": "/root/hanlin_release",
+  "createdAtUTC": "2026-12-13T22:10:23.781Z",
+  "candidate": {
+    "bytes": 507623,
+    "sha256": "b98d17228319a2f76297e20356f82516731444bad49f3739e25aa0b5aed46758",
+    "gitBlob": "66de711394799225f1ddfb56a4780b356778aa53"
+  },
+  "peer": {
+    "bytes": 76745,
+    "sha256": "49f5db0a9947a75c7b8af21a2ffc16fd16c63cf8bd8298476459833c991776eb",
+    "gitBlob": "e9c9868386db1362ca01f1c357cfcdf4b3a0951c"
+  },
+  "peerIntake": {
+    "request": {
+      "url": "https://api.github.com/repos/davidpovarsky/hanlin-ai/git/blobs/e9c9868386db1362ca01f1c357cfcdf4b3a0951c"
+    },
+    "enteredAtUTC": "2026-12-13T22:06:34.794Z",
+    "returnedAtUTC": "2026-12-13T22:06:35.232Z",
+    "providerPin": {
+      "bytes": 171963,
+      "sha256": "5c5faf191c376c59380c0a783b4ec9b4b6d5a7599c22d60193debcb9bc086dab",
+      "gitBlob": "0b310252da917341660e4b25edd2b56433605805"
+    },
+    "immutableReads": 1
+  },
+  "fullPeerAuthentication": {
+    "records": 15,
+    "aggregateBytes": 62610,
+    "allPinsExact": true,
+    "recordsPins": [
+      {
+        "name": "peer/HANDOFF.json",
+        "pin": {
+          "bytes": 6275,
+          "sha256": "aafdee0a64c32c717ef71e79c5733ef0d682706f2d9f528e6e7c654a7e58ce87",
+          "gitBlob": "40a604b27a1929b189581bb88b6b1c1eb165a0c6"
+        }
+      },
+      {
+        "name": "peer/FINDINGS.json",
+        "pin": {
+          "bytes": 7397,
+          "sha256": "0c2558404b7c142234eb02aacf752da4be935bf3899e10e74a7a26b1e9c5a886",
+          "gitBlob": "8f589c107000482bb5af099cbbe4157b3afc077a"
+        }
+      },
+      {
+        "name": "peer/FIXTURE-MECHANICAL.json",
+        "pin": {
+          "bytes": 5259,
+          "sha256": "94f1798fa0f27824ae92f0adec6dde25be0c32564c21ab24592e09f94bbaa47d",
+          "gitBlob": "a8b48392faffdace29b69b1ec29e7b7f67045bfa"
+        }
+      },
+      {
+        "name": "peer/TREE-TARGET-PROOF.json",
+        "pin": {
+          "bytes": 7435,
+          "sha256": "42a8d0b36aa5e509f374da0c3882bbf258a654f2001acd7af66eed3ccde072cc",
+          "gitBlob": "74ecc494a13e110b0a5c43aa8e270b38700fb146"
+        }
+      },
+      {
+        "name": "peer/PARENT-PROVIDER-JOIN.json",
+        "pin": {
+          "bytes": 3443,
+          "sha256": "8d53cf4231d193ef10b7648339d7a265c0cc454225664618c5a20a5264da05f9",
+          "gitBlob": "263f0d8a956c7f05e02bbf9ca7dcd5e23cc6998f"
+        }
+      },
+      {
+        "name": "peer/PRODUCTION-PLAN-JOIN.json",
+        "pin": {
+          "bytes": 2125,
+          "sha256": "15e93396ae082c7303b4a42acd37458cb64cc6d75f07c51da0c616e461cab7f9",
+          "gitBlob": "8c952402f05468973801622fdbfe21c127673640"
+        }
+      },
+      {
+        "name": "peer/INPUT-AUTHENTICATION.json",
+        "pin": {
+          "bytes": 8620,
+          "sha256": "f49f083b861b4a96f9d4c7aaab818664dedabfc331b928410a428142d0ef1688",
+          "gitBlob": "52ab4c9e07939f0a00571e8c64e744f70b3460a5"
+        }
+      },
+      {
+        "name": "peer/RECOVERY-HISTORY.json",
+        "pin": {
+          "bytes": 637,
+          "sha256": "f3a19af922729538c0331c2de820ee058412fe36b07888450e5d05a89d4d2341",
+          "gitBlob": "e810b0faef623e6e4b8b9b90360f74d93919ea89"
+        }
+      },
+      {
+        "name": "peer/RECOVERY-PROVIDER-RESTORATION.json",
+        "pin": {
+          "bytes": 1828,
+          "sha256": "3d123a3dc33708440e778bdf3cb2c8164cd4db9208466910bbd0d9bce284e2a1",
+          "gitBlob": "f47924a12b7cf89f16c2e066e71c59fec5744042"
+        }
+      },
+      {
+        "name": "reviewed/INSERT.swift",
+        "pin": {
+          "bytes": 2109,
+          "sha256": "2bae45e09de8b54671a303fdf79265d913655ac52f3350659842ebcdc73becde",
+          "gitBlob": "eb09f207125c2b3766ce716674e4ae7d5d6eab82"
+        }
+      },
+      {
+        "name": "reviewed/FULL.patch",
+        "pin": {
+          "bytes": 2512,
+          "sha256": "2067d47640c6de5dcde9b72d3b8422a851ab1c3a44264081314693cc2fea3c55",
+          "gitBlob": "b0bb65d019e2f86916b1e3b49f3a10bb6f16e38b"
+        }
+      },
+      {
+        "name": "reviewed/PLAN.json",
+        "pin": {
+          "bytes": 1286,
+          "sha256": "4c0bdc0612fba60329815a7262b0f08665e16475db95b955a2134e75f2bf8c8f",
+          "gitBlob": "2bf415212f147b024bc8b208eb820ea78109f412"
+        }
+      },
+      {
+        "name": "reviewed/OWNER-QUERY.json",
+        "pin": {
+          "bytes": 7426,
+          "sha256": "cc8b39d2dc75edf5e6e8b624ff7f5c44a5161d7fc461ed9fd5656162a10928d7",
+          "gitBlob": "7910b540823763668201d77cf538a97c69db7e90"
+        }
+      },
+      {
+        "name": "reviewed/CONTRACT.json",
+        "pin": {
+          "bytes": 5358,
+          "sha256": "159b3bee3412c923ac4b9a62754b4435e9b7ad82155e661c9a3f60926f1631f6",
+          "gitBlob": "ddaf7b0e7d1edc91388733aee4888ece6345e3e0"
+        }
+      },
+      {
+        "name": "reviewed/TARGET-BOUNDARY.json",
+        "pin": {
+          "bytes": 900,
+          "sha256": "d6afc69a5e38b6e3f7a16c9bed7b9f6ad1a91757d23e8c9f1e6117b07077be6a",
+          "gitBlob": "d53d4afd81a4cadbb9d6d05e701103fee8261978"
+        }
+      }
+    ]
+  },
+  "fullInputAuthentication": {
+    "records": 32,
+    "aggregateBytes": 450850,
+    "allExact": true,
+    "proofMember": "peer/INPUT-AUTHENTICATION.json",
+    "proofPin": {
+      "bytes": 8620,
+      "sha256": "f49f083b861b4a96f9d4c7aaab818664dedabfc331b928410a428142d0ef1688",
+      "gitBlob": "52ab4c9e07939f0a00571e8c64e744f70b3460a5"
+    }
+  },
+  "reportsConsumed": [
+    "peer/HANDOFF.json",
+    "peer/FINDINGS.json",
+    "peer/FIXTURE-MECHANICAL.json",
+    "peer/TREE-TARGET-PROOF.json",
+    "peer/PARENT-PROVIDER-JOIN.json",
+    "peer/PRODUCTION-PLAN-JOIN.json",
+    "peer/INPUT-AUTHENTICATION.json",
+    "peer/RECOVERY-HISTORY.json",
+    "peer/RECOVERY-PROVIDER-RESTORATION.json"
+  ],
+  "reviewedTextsExact": [
+    {
+      "reviewed": "reviewed/PLAN.json",
+      "original": "candidate/PLAN.json",
+      "pin": {
+        "bytes": 1286,
+        "sha256": "4c0bdc0612fba60329815a7262b0f08665e16475db95b955a2134e75f2bf8c8f",
+        "gitBlob": "2bf415212f147b024bc8b208eb820ea78109f412"
+      },
+      "exact": true
+    },
+    {
+      "reviewed": "reviewed/OWNER-QUERY.json",
+      "original": "candidate/OWNER-QUERY.json",
+      "pin": {
+        "bytes": 7426,
+        "sha256": "cc8b39d2dc75edf5e6e8b624ff7f5c44a5161d7fc461ed9fd5656162a10928d7",
+        "gitBlob": "7910b540823763668201d77cf538a97c69db7e90"
+      },
+      "exact": true
+    },
+    {
+      "reviewed": "reviewed/CONTRACT.json",
+      "original": "candidate/CONTRACT.json",
+      "pin": {
+        "bytes": 5358,
+        "sha256": "159b3bee3412c923ac4b9a62754b4435e9b7ad82155e661c9a3f60926f1631f6",
+        "gitBlob": "ddaf7b0e7d1edc91388733aee4888ece6345e3e0"
+      },
+      "exact": true
+    },
+    {
+      "reviewed": "reviewed/TARGET-BOUNDARY.json",
+      "original": "target/BOUNDARY.json",
+      "pin": {
+        "bytes": 900,
+        "sha256": "d6afc69a5e38b6e3f7a16c9bed7b9f6ad1a91757d23e8c9f1e6117b07077be6a",
+        "gitBlob": "d53d4afd81a4cadbb9d6d05e701103fee8261978"
+      },
+      "exact": true
+    },
+    {
+      "reviewed": "reviewed/INSERT.swift",
+      "original": "fixture/INSERT.swift",
+      "pin": {
+        "bytes": 2109,
+        "sha256": "2bae45e09de8b54671a303fdf79265d913655ac52f3350659842ebcdc73becde",
+        "gitBlob": "eb09f207125c2b3766ce716674e4ae7d5d6eab82"
+      },
+      "exact": true
+    },
+    {
+      "reviewed": "reviewed/FULL.patch",
+      "original": "fixture/FULL.patch",
+      "pin": {
+        "bytes": 2512,
+        "sha256": "2067d47640c6de5dcde9b72d3b8422a851ab1c3a44264081314693cc2fea3c55",
+        "gitBlob": "b0bb65d019e2f86916b1e3b49f3a10bb6f16e38b"
+      },
+      "exact": true
+    }
+  ],
+  "acceptedVerdict": "SOURCE_CLEAR_NEW_FIXTURE_ONLY_NO_CORRECTION_AUTHORED_NOT_RUN",
+  "correctionRequested": false,
+  "path": "AI_HLYTests/HanlinUnifiedHostServicesTests.swift",
+  "sourcePins": {
+    "before": {
+      "bytes": 34563,
+      "sha256": "aa6dd385bb5f80c717b483f10f0a6b6cd3d4b68347ee499e997442f6c3d41361",
+      "gitBlob": "76e8b3db5e882c39ee3dab8860bb674f2e96d574"
+    },
+    "after": {
+      "bytes": 36672,
+      "sha256": "ca6fa24fa9630d251568073d0a5293d07c30c83f374ecd9c5db5949b4741908e",
+      "gitBlob": "481ab5ac9e743216a650092315c0ab2d26f9fd06"
+    },
+    "insert": {
+      "bytes": 2109,
+      "sha256": "2bae45e09de8b54671a303fdf79265d913655ac52f3350659842ebcdc73becde",
+      "gitBlob": "eb09f207125c2b3766ce716674e4ae7d5d6eab82"
+    },
+    "patch": {
+      "bytes": 2512,
+      "sha256": "2067d47640c6de5dcde9b72d3b8422a851ab1c3a44264081314693cc2fea3c55",
+      "gitBlob": "b0bb65d019e2f86916b1e3b49f3a10bb6f16e38b"
+    }
+  },
+  "acceptedSourceBoundary": {
+    "method": "expoUntaggedJSONPreservesRoundedInt64UpperBoundary(numberJSON:expectedInteger:)",
+    "newMethods": 1,
+    "newRows": 5,
+    "actualInvocations": 0,
+    "status": "AUTHORED_NOT_RUN",
+    "originalMethodsPreserved": 31,
+    "originalBytesPreserved": 34563,
+    "previousSevenRuntimeInvocations": "NOT_RUN_UNSELECTED",
+    "scope": "Real Foundation JSON decoding to the existing public parseUntaggedNode; no outer widgets.publish dispatch/store/rendering acceptance."
+  },
+  "localRecoveryProvider": {
+    "request": {
+      "cmd": "cat /workspace/scratch/41b2ab139131/m_recovery26_widget_fixture_66de7113.json",
+      "workdir": "/workspace/scratch/41b2ab139131",
+      "max_output_tokens": 200000
+    },
+    "enteredAtUTC": "2026-12-13T21:52:47.925Z",
+    "returnedAtUTC": "2026-12-13T21:52:48.253Z",
+    "pin": {
+      "bytes": 588785,
+      "sha256": "15a8289df5fda0c71e28a4230066de974b5132cb1f52dfafbe386351f9100939",
+      "gitBlob": "3dc2ee9a974cd01b968072c90c9cbe07ef97bbce"
+    },
+    "exact": true,
+    "originalGitProvider": "LOST_UNSEALED_NOT_RECONSTRUCTED"
+  },
+  "recoveryLimits": {
+    "originalHGitIntake": "Authenticated all32 before pure-local-display reset; unsealed provider lost and not reconstructed.",
+    "MRecovery": "One actual immutable recovery read and exact shared-scratch copy.",
+    "HRecovery": "One local read of same complete candidate; zero second Git candidate GET.",
+    "authorLookupCorrection": "Two reviewed member lookups first used source/ paths; actual fixture/ paths were selected from the authenticated index and both texts are exact. No source or receipt was mutated by the failed lookup."
+  },
+  "originalTargetCustody": "Eight full pinned project objects and the unchanged original scheme/three path tables are reused. Full291103-byte project source is not carried or re-extracted here.",
+  "originalSourcePlanPreserved": {
+    "authoringParent": "a3cab73d5badc593e60e20ce1e9421795496111f",
+    "fixtureOnlyTree": "cced89178fa7b4bc1ef0c4486b803fd4d459250e",
+    "historicalRuntimeReady": false,
+    "publicationParent": null,
+    "sourceRequests": []
+  },
+  "laterProductionEvent": {
+    "commit": "3d4bfd809c849cbf32dd2138d244f89db7d2c16b",
+    "soleParent": "a3cab73d5badc593e60e20ce1e9421795496111f",
+    "tree": "3265c515778af521ec446f7fa5e25c19e8a20e57",
+    "source": {
+      "bytes": 22127,
+      "sha256": "73a2dde37d460ff79e2d9e61adc4097b17744195889eb80fa62d41801cf3bfe1",
+      "gitBlob": "a9b04ec949495b09a022c8528cd42a84666e4822"
+    },
+    "terminal": {
+      "bytes": 479979,
+      "sha256": "0752ba14309a480bffe5c26c144365aaa068e33f49f52d77d07170decb396a2a",
+      "gitBlob": "a08f1232a62b0371f1e17aa80039dd80267d7fc3"
+    },
+    "sourceReleaseAtUTC": {
+      "schema": "M_WIDGET_UPPER_EDGE_ACTUAL_SOURCE_RELEASE_V1",
+      "status": "CLOSED_ACTUAL_CREATE_ONLY_SOURCE_PUBLICATION",
+      "repository": "davidpovarsky/hanlin-ai",
+      "commit": "3d4bfd809c849cbf32dd2138d244f89db7d2c16b",
+      "soleParent": "a3cab73d5badc593e60e20ce1e9421795496111f",
+      "tree": "3265c515778af521ec446f7fa5e25c19e8a20e57",
+      "branch": "hanlin/widget-numeric-upper-edge-a3cab-8c41bf36",
+      "path": "AI_HLY/Downstream/HostServices/Adapters/ExpoHostServicesAdapter.swift",
+      "source": {
+        "before": {
+          "bytes": 22049,
+          "sha256": "d93ac92f0153e5393c55469367e2ca4401141e63a7007f40654768c03dce48ee",
+          "gitBlob": "feeb606ed44b3fbda00835b116b02ca10f9f287d"
+        },
+        "after": {
+          "bytes": 22127,
+          "sha256": "73a2dde37d460ff79e2d9e61adc4097b17744195889eb80fa62d41801cf3bfe1",
+          "gitBlob": "a9b04ec949495b09a022c8528cd42a84666e4822"
+        },
+        "patch": {
+          "bytes": 1072,
+          "sha256": "6444fe6c6b4ce77592521c2545d781808f37ab2d380415780ceee12fc7696375",
+          "gitBlob": "9451d557351ee4e519aba6e12f2a7fe8d480f03d"
+        },
+        "old": {
+          "bytes": 151,
+          "sha256": "9dffd73859cba5ea877dc96e8c8e742e0307b1278c0420f425fd13f7bbd8e6a0",
+          "gitBlob": "d398496a5863645bc8ab2e0db8584db46bb8bd2e"
+        },
+        "new": {
+          "bytes": 229,
+          "sha256": "2e4901cf38d731e9339b5a9f7428aacb3801ca1ad101f2ddc863607e089da0dc",
+          "gitBlob": "76695fecd4239279a7775cbc79466c591e98b6b4"
+        }
+      },
+      "calls": 9,
+      "creates": 3,
+      "reads": 6,
+      "allExactRequestsAndReadbacksClosed": true,
+      "actual404BeforeWrites": true,
+      "serverPatchContext": {
+        "schema": "M_WIDGET_UPPER_EDGE_SERVER_PATCH_CONTEXT_V1",
+        "atUTC": "2026-12-13T22:02:46.540Z",
+        "authored": {
+          "bytes": 1072,
+          "sha256": "6444fe6c6b4ce77592521c2545d781808f37ab2d380415780ceee12fc7696375",
+          "gitBlob": "9451d557351ee4e519aba6e12f2a7fe8d480f03d"
+        },
+        "serverAssembled": {
+          "bytes": 928,
+          "sha256": "0cc30c8d5251ec7865204e7e6c3c8571c30c216227410418c96e17843efdde77",
+          "gitBlob": "e3d627f2803e78cd3913f529998e116523d285e0"
+        },
+        "difference": "Server omits the index header and two unchanged trailing context rows, and adds its extension hunk annotation. Every remaining context/change row is exact.",
+        "droppedUnchangedTrailingRows": [
+          "         case let s as String:",
+          "             guard s.utf8.count <= 1_048_576 else {"
+        ],
+        "oldAndNewStartsExact": true,
+        "changedRowsExact": true,
+        "wholeForwardAndInverseAlreadyExact": true,
+        "originalAnnotationOnlyCheck": false,
+        "requiredPlanContract": "One path and complete forward/inverse source equality; satisfied."
+      },
+      "priorTestTreeUnchanged": "976ec0f3eb32ba618a8f010f08b782a189c92151",
+      "priorSevenInvocations": "NOT_RUN",
+      "newFiveRowFixture": "SEPARATE_AUTHORED_NOT_RUN",
+      "releasedAtUTC": "2026-12-13T22:03:18.903Z",
+      "compiler": 0,
+      "tests": 0,
+      "native": 0,
+      "host": 0,
+      "existingRefChanges": 0,
+      "MainAdoption": false
+    },
+    "interpretation": "Later actual production dependency event only. A separate mechanical fixture-parent binding follows; this receipt does not rewrite the original fixture-only peer or issue a source operation."
+  },
+  "currentOwnership": {
+    "Main": "Root relayed actual msg-5e27399017b94243be1e8b306cc3bfbc at22:08:53: allfour exact append NO_OVERLAP, no adoption.",
+    "SDK": "Exact append reply pending as last relayed; no inferred permission.",
+    "local": "B/H exact append NONE retained."
+  },
+  "limits": [
+    "One new method/five parameter invocations remain AUTHORED_NOT_RUN; no Swift grammar, compiler, test, native or widget result is claimed.",
+    "The fixed a3 fixture-only tree lacks a9b04 production. A later actual integrated source parent is required.",
+    "Current external append ownership and any source publication plan remain Root/M coordination.",
+    "Actual app-target selectors, toolchain/products, source association, fresh owned runtime and resource admission remain unbound.",
+    "No original H1 two-method or earlier seven-case controller is adapted or reused as an executable envelope.",
+    "Original full-project extraction and the first H input provider have explicit separate custody limits; no repeated source GET fills them."
+  ],
+  "counts": {
+    "newSemanticReview": 0,
+    "productionSemanticReplay": 0,
+    "fixtureSourcePublication": 0,
+    "compiler": 0,
+    "tests": 0,
+    "native": 0,
+    "remoteHost": 0
+  }
+}

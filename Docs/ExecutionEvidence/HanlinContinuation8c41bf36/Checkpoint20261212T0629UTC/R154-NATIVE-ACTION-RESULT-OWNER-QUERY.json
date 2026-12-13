@@ -1,0 +1,104 @@
+{
+  "schema": "H_NATIVE_ACTION_FEEDBACK_FINAL_EXACT_OWNER_QUERY_V1",
+  "status": "FROZEN_INERT_PROPOSAL_EXTERNAL_OWNER_DISPOSITION_PENDING",
+  "author": "/root/hanlin_release",
+  "repository": "davidpovarsky/hanlin-ai",
+  "createdAtUTC": "2026-12-13T22:45:34.390Z",
+  "task": "1221037513908843",
+  "parent": "25100d3d8d7694786bffa77c31b9afc28ce95631",
+  "baseTree": "29a442b864ed0fc1f2ce7068c619b9a9ea5bbda0",
+  "expectedTree": "d4004ab08720bd2f01d0aa8bbb28fa896aac4007",
+  "newBranch": "hanlin/native-action-result-feedback-25100-8c41bf36",
+  "files": [
+    {
+      "key": "RENDERER",
+      "path": "AI_HLY/NativeAgentExtensions/UI/NativeUIRenderer.swift",
+      "before": {
+        "bytes": 31354,
+        "sha256": "5c7458a76d03cd504b975926b3345e09276ca11431141bed501bee81d8d4d0c4",
+        "gitBlob": "be7c67b138b357adc131ea1d495d80248afcafd8"
+      },
+      "after": {
+        "bytes": 31793,
+        "sha256": "8ecef915c45f712f5007919dbe6b9f57746e51cd5416e4c2915183210a579905",
+        "gitBlob": "d1205257e4a91f19d0717884784cbd0c77ab6c9d"
+      },
+      "patch": {
+        "bytes": 2649,
+        "sha256": "1b95df517fb22da1fca03c7154ccbf0091df243c4a44794bcbd19482dbdac1fe",
+        "gitBlob": "765039f91771b7791e75478ee3bcca84179d015d"
+      },
+      "hunks": 3,
+      "additions": 12,
+      "deletions": 4,
+      "forwardExact": true,
+      "inverseExact": true
+    },
+    {
+      "key": "RESOURCE",
+      "path": "Packages/HanlinPresentationSDK/Sources/HanlinLocalization/Resources/NativeResults.xcstrings",
+      "before": {
+        "bytes": 3948,
+        "sha256": "777792cabf284bd27e3f111833f5b9d0b1c255650aa2a04719b70591c2b49cc2",
+        "gitBlob": "728b97c1ea21a5365463830e7909c4ccec0fc83c"
+      },
+      "after": {
+        "bytes": 4382,
+        "sha256": "80b59b6a47365c0059a84ac4348e304d8d60608e763da110ca48729bf6368bab",
+        "gitBlob": "c5eee97249b9fbd5e40fb5bdfac8f0b64efad744"
+      },
+      "patch": {
+        "bytes": 1029,
+        "sha256": "cb7663bbb5cd2b7e198ec7629fdc0989d006ae6e5c832c6f06269984ab4d6c84",
+        "gitBlob": "7c0203bc4a5c75a54cc3cdaa2b3ca6da1dfd7a16"
+      },
+      "hunks": 1,
+      "additions": 17,
+      "deletions": 0,
+      "forwardExact": true,
+      "inverseExact": true
+    }
+  ],
+  "fullPatch": {
+    "bytes": 3678,
+    "sha256": "67154a4f5e5c2eae61323e71a94d240fec514ce6e7b2f54ab1695fb90f73bed0",
+    "gitBlob": "4265bcd758eca3b180ec0094edb7f80c316551f1"
+  },
+  "literalFullPatch": "diff --git a/AI_HLY/NativeAgentExtensions/UI/NativeUIRenderer.swift b/AI_HLY/NativeAgentExtensions/UI/NativeUIRenderer.swift\nindex be7c67b138b357adc131ea1d495d80248afcafd8..d1205257e4a91f19d0717884784cbd0c77ab6c9d 100644\n--- a/AI_HLY/NativeAgentExtensions/UI/NativeUIRenderer.swift\n+++ b/AI_HLY/NativeAgentExtensions/UI/NativeUIRenderer.swift\n@@ -662,6 +662,7 @@\n     @State private var fileError = \"\"\n     @State private var showsFileError = false\n     @State private var showsURLError = false\n+    @State private var nativeActionError: String?\n \n     var body: some View {\n         Button {\n@@ -678,21 +679,23 @@\n             ActivityViewController(activityItems: [payload.url])\n         }\n         .alert(Text(NativeResultText.value(showsURLError\n-            ? \"nativeResults.openURLFailureTitle\" : \"nativeResults.fileUnavailable\")), isPresented: showsActionError) {\n+            ? \"nativeResults.openURLFailureTitle\"\n+            : nativeActionError != nil ? \"nativeResults.nativeActionFailureTitle\" : \"nativeResults.fileUnavailable\")), isPresented: showsActionError) {\n             Button(String(localized: \"OK\", bundle: HanlinLocalization.bundle), role: .cancel) {}\n         } message: {\n-            Text(showsURLError ? NativeResultText.value(\"nativeResults.openURLFailureMessage\") : fileError)\n+            Text(showsURLError ? NativeResultText.value(\"nativeResults.openURLFailureMessage\") : nativeActionError ?? fileError)\n         }\n         .onDisappear { fileTask?.cancel() }\n     }\n \n     private var showsActionError: Binding<Bool> {\n         Binding(\n-            get: { showsFileError || showsURLError },\n+            get: { showsFileError || showsURLError || nativeActionError != nil },\n             set: { isPresented in\n                 if !isPresented {\n                     showsFileError = false\n                     showsURLError = false\n+                    nativeActionError = nil\n                 }\n             }\n         )\n@@ -734,8 +737,13 @@\n                     openURL: { url in openURL(url) },\n                     capabilityRegistry: .shared\n                 )\n-                if case .launchRequested(let request) = await platform.actionBus.perform(nativeAction) {\n+                switch await platform.actionBus.perform(nativeAction) {\n+                case .completed:\n+                    break\n+                case .launchRequested(let request):\n                     onLaunchRequest?(request)\n+                case .denied(let reason), .unsupported(let reason), .failed(let reason):\n+                    nativeActionError = reason\n                 }\n             }\n         case .previewFile, .shareFile:\ndiff --git a/Packages/HanlinPresentationSDK/Sources/HanlinLocalization/Resources/NativeResults.xcstrings b/Packages/HanlinPresentationSDK/Sources/HanlinLocalization/Resources/NativeResults.xcstrings\nindex 728b97c1ea21a5365463830e7909c4ccec0fc83c..c5eee97249b9fbd5e40fb5bdfac8f0b64efad744 100644\n--- a/Packages/HanlinPresentationSDK/Sources/HanlinLocalization/Resources/NativeResults.xcstrings\n+++ b/Packages/HanlinPresentationSDK/Sources/HanlinLocalization/Resources/NativeResults.xcstrings\n@@ -136,6 +136,23 @@\n           }\n         }\n       }\n+    },\n+    \"nativeResults.nativeActionFailureTitle\": {\n+      \"extractionState\": \"manual\",\n+      \"localizations\": {\n+        \"en\": {\n+          \"stringUnit\": {\n+            \"state\": \"translated\",\n+            \"value\": \"Unable to perform action\"\n+          }\n+        },\n+        \"he\": {\n+          \"stringUnit\": {\n+            \"state\": \"translated\",\n+            \"value\": \"לא ניתן לבצע את הפעולה\"\n+          }\n+        }\n+      }\n     }\n   },\n   \"version\": \"1.0\"\n",
+  "exactScope": [
+    "NativeActionButton: add one optional nativeActionError String; consume existing completed/launchRequested/denied/unsupported/failed return values; only failure reasons set local state.",
+    "Include that optional state in the existing single alert and dismissal; retain URL-first priority and original file fallback.",
+    "Append exactly nativeResults.nativeActionFailureTitle in EN/HE to existing NativeResults.xcstrings. All eight old records stay literal."
+  ],
+  "concreteGap": "The unchanged original NativeAppActionBus returns .failed and .unsupported without presenting UI; this existing consumer handles only launchRequested. Valid original initializer values can reach these data-return paths. Source contract counterexamples only, no observed native incident.",
+  "preserved": [
+    "Completed remains without fabricated success UI; launchRequested forwards the exact original request.",
+    "B25100 OpenURL false-only feedback, true/no success claim and URL-priority presentation remain operative.",
+    "All bus/default platform/route/capability/storage/network/permission producers are untouched.",
+    "All file resolver, preview/share/cancel/task behavior and other action cases remain untouched.",
+    "No new dispatcher, framework, tool, state store or test fixture."
+  ],
+  "localOwnerEvidence": {
+    "B": "Actual NONE for case/direct failure feedback before final title-key freeze; B is designated sole new peer.",
+    "M": "Actual NONE for case/direct failure feedback before final title-key freeze; final exact title-key scope sent separately.",
+    "Main": null,
+    "SDK": null,
+    "PRO": null
+  },
+  "question": "For these literal two-file hunks and new one-key resource append only, does any current root or worker have active, pending, unpublished, equivalent or already adopted work? Return exact conflict/branch/base if any. This is new isolated proposal ownership, not Main/SDK adoption or native/release approval.",
+  "sourcePeer": {
+    "assigned": "/root/backlog_product",
+    "verdict": null
+  },
+  "sourcePublicationCalls": 0,
+  "compiler": 0,
+  "tests": 0,
+  "host": 0,
+  "native": 0,
+  "limits": [
+    "Title alone is localized; the original producer reason is preserved as plain Text, not retranslated or relabeled as a new contract.",
+    "The held bus declares denied but does not currently produce it; no current denial incident is claimed.",
+    "Late-result/same-identity action changes and simultaneous local flags remain native acceptance limitations; URL priority is retained.",
+    "No old source semantics/test is replayed; existing OpenURL verdict is component evidence only."
+  ]
+}

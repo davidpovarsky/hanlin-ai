@@ -1,0 +1,55 @@
+{
+  "schema": "B_PLUGIN01_CURRENT54_CANONICAL_DEPENDENCY_PRODUCER_OWNER_QUERY_V1",
+  "createdAtUTC": "2026-12-13T21:32:12.968Z",
+  "author": "/root/backlog_product",
+  "task": "1221194322815618",
+  "status": "READ_ONLY_PRODUCER_RESOLUTION_NO_SOURCE_PROPOSAL",
+  "currentSource": {
+    "commit": "54e6908d845cc76d7802020319c5b4cfb4608ff1",
+    "root": "6823ff42cc457cc5ea54ddc09f534205d84530e6",
+    "paths": [
+      {
+        "role": "center",
+        "path": "Packages/HanlinPlatform/Sources/HanlinScriptCompiler/HanlinPackageCenter.swift",
+        "bytes": 12371,
+        "sha256": "cd98b6ffb24ec4c0463d021a30204b68bcb96f1bd8dc3e2749ca5862f21dac2b",
+        "gitBlob": "a26cdc64de696ec7b53f90d8929fcbca9e17d35f"
+      },
+      {
+        "role": "analyzer",
+        "path": "Packages/HanlinPlatform/Sources/HanlinScriptCompiler/HanlinScriptAnalyzer.swift",
+        "bytes": 60758,
+        "sha256": "7e3a1ff682abef2b319a4c428c9da6a4069989872cdbab777479e2eced0d1306",
+        "gitBlob": "eabb73fff70ad99f2b880e8145c5d67fc82a4d31"
+      },
+      {
+        "role": "caller",
+        "path": "AI_HLY/Downstream/ScriptingPlatform/HanlinScriptingPlatform.swift",
+        "bytes": 202736,
+        "sha256": "6c4997501a31fb442b1de51303c04beb5ef427b375a97b58d044ddc7b752462b",
+        "gitBlob": "24e405b0a4dce807d14b4e052172b1b7c029222e"
+      }
+    ]
+  },
+  "positiveRoute": [
+    "HanlinScriptingPlatform.importPackage(from:attemptID:) calls existing HanlinPackageCenter.stageAndInspect, then HanlinScriptAnalyzer.analyze.",
+    "HanlinPackageCenter stages and inspects the archive and JSON-decodes script.json into the existing HanlinScriptingManifest.",
+    "The analyzer dependencyGraph is a package-local source-module graph: importer/specifier/resolvedPath over sourcePaths; resolve accepts relative module paths and the virtual scripting module.",
+    "Prepared NativeScript/Expo package dependency-map validation and runtime minimum-version checks are separate existing consumers.",
+    "HanlinScriptingPlatform.installPreview(expectedAttemptID:) constructs HanlinInstallPlan with stagedPackage.manifest and calls the existing HanlinAtomicScriptStore.update/install."
+  ],
+  "requestedFacts": [
+    "Who currently owns the canonical consumer of HanlinPackageDescriptor.dependencies and HanlinDependencyDeclaration for Plugin01 external package identity/version constraints? Please provide an already-held exact defining path/ref, source capsule, or current adapter contract.",
+    "Is the positively joined HanlinScriptingManifest -> HanlinInstallPlan -> HanlinAtomicScriptStore route the intended Plugin01 adapter, or is a different original producer authoritative? No equivalence is inferred from shared package terminology.",
+    "For only dependency/version adaptation at the three positively named entry/analyzer/install seams, disclose any actual active, pending, unpublished, or equivalent writer. This is not a whole-file release or a requested change to existing intake policy.",
+    "If original dependency graph/order/cycle/conflict behavior is already implemented or accepted, provide its original source/acceptance locator so it can be reused rather than replaced."
+  ],
+  "retainedBoundaries": [
+    "No replacement registry, resolver, dependency policy, manifest parser, store, or migration has been proposed.",
+    "No current defining HanlinScriptingManifest, HanlinInstallPlan, HanlinAtomicScriptStore, or HanlinPackageDescriptor body has been independently joined by this intake; their definitions and canonical relationship remain specific custody limits.",
+    "Two empty default-branch code-search results are locator limits only and are not repository-wide absence evidence.",
+    "Original Plugin01 published planning/reuse audit remains prior evidence, not current implementation acceptance.",
+    "Existing MiniApps install/rollback/enable/retry and prepared NativeScript/Expo validation remain unchanged; M's NativeScript queued callback correction is excluded.",
+    "Source-plan calls, tests, compiler/native/host/provider-user-data operations are all zero. The broader Asana task stays open."
+  ]
+}
