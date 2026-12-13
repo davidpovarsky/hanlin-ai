@@ -1,0 +1,33 @@
+{
+  "schema": "M_WIDGET_ONLY_ADD_APPS_HISTORY_NO_EDIT_CAPSULE_V1",
+  "repository": "davidpovarsky/hanlin-ai",
+  "status": "HISTORY_PRESENT_NO_EDIT",
+  "entryCount": 2,
+  "aggregateBytes": 3810,
+  "entries": [
+    {
+      "name": "HANDOFF.json",
+      "provenance": {
+        "kind": "M_AUTHORED_BOUNDED_HISTORY_ATTRIBUTION_NO_RAW_PRIVATE_DATA"
+      },
+      "pin": {
+        "bytes": 1641,
+        "sha256": "53ee0f238392c2170eae5608b308a3b5e859c4335f49574e117a215fdfa3267c",
+        "gitBlob": "c8196965e252a8666d698883b28f475187a46ca6"
+      },
+      "text": "{\n  \"schema\": \"M_WIDGET_ONLY_ADD_APPS_NO_EDIT_HANDOFF_V1\",\n  \"status\": \"HISTORY_PRESENT_NO_EDIT\",\n  \"taskID\": \"1220107373705865\",\n  \"decision\": \"Reuse the already-recorded original correction; no new source writer or duplicate implementation.\",\n  \"sourceHistory\": {\n    \"kind\": \"ACTUAL_TASK_HISTORY_ATTRIBUTION_NOT_NEW_SOURCE_INSPECTION\",\n    \"originalCommits\": [\n      \"494c37c3eefb3414f7a494887538a15f0fe6aac2\",\n      \"f632ef54\",\n      \"19eddb1a\"\n    ],\n    \"integrationReference\": \"https://github.com/davidpovarsky/hanlin-ai/pull/19\",\n    \"namedPaths\": [\n      \"AI_HLY/NativeAppPlatform/AppsHub/NativeAppsAddSheet.swift\",\n      \"AI_HLY/NativeAppPlatform/AppsHub/NativeAppsHubView.swift\"\n    ],\n    \"namedOriginalConsumer\": \"ScriptingInstalledPackageDetailView\",\n    \"behavior\": \"The recorded correction distinguishes app entrypoints from widget-only packages before routing. Widget-only packages use package information/configuration; hybrids retain app launch. The recorded catalog/post-sheet checks remain original work.\"\n  },\n  \"counts\": {\n    \"privateTaskReads\": 1,\n    \"originalSourceReads\": 0,\n    \"sourceWrites\": 0,\n    \"tests\": 0,\n    \"native\": 0\n  },\n  \"limits\": [\n    \"No new current59f/Main/SQC source equivalence or complete current path/body qualification is claimed.\",\n    \"The original task's remaining device/UI acceptance is not replaced by a source history review or a historical build link.\",\n    \"No new native PASS, runtime experiment, source correction, current-owner assignment or task completion.\",\n    \"Short original commit references are retained exactly as history; no full commit identity is invented.\"\n  ]\n}\n"
+    },
+    {
+      "name": "FINDINGS.json",
+      "provenance": {
+        "kind": "M_AUTHORED_BOUNDED_HISTORY_ATTRIBUTION_NO_RAW_PRIVATE_DATA"
+      },
+      "pin": {
+        "bytes": 2169,
+        "sha256": "288c1d6e1c9571bb4037a0bd32640f7073be37d908bbaa1cd44745a1071766a1",
+        "gitBlob": "b69946692db54bd9f2d3ff6daeb57b53db3b5a71"
+      },
+      "text": "{\n  \"schema\": \"M_WIDGET_ONLY_ADD_APPS_EXISTING_FIX_INTAKE_V1\",\n  \"status\": \"HISTORY_PRESENT_NO_EDIT\",\n  \"reviewer\": \"/root/miniapps_release\",\n  \"repository\": \"davidpovarsky/hanlin-ai\",\n  \"task\": {\n    \"id\": \"1220107373705865\",\n    \"attribution\": \"Existing widget-only Add Apps routing requirement. Current private history was consulted once; no raw notes, comments or provider body are included.\",\n    \"privateHistoryReadAtUTC\": \"2026-12-13T09:07:27.626Z\",\n    \"taskStillOpen\": true\n  },\n  \"decision\": \"Reuse the already-recorded original correction; no new source writer or duplicate implementation.\",\n  \"existingHistory\": {\n    \"kind\": \"ACTUAL_TASK_HISTORY_ATTRIBUTION_NOT_NEW_SOURCE_INSPECTION\",\n    \"originalCommits\": [\n      \"494c37c3eefb3414f7a494887538a15f0fe6aac2\",\n      \"f632ef54\",\n      \"19eddb1a\"\n    ],\n    \"integrationReference\": \"https://github.com/davidpovarsky/hanlin-ai/pull/19\",\n    \"namedPaths\": [\n      \"AI_HLY/NativeAppPlatform/AppsHub/NativeAppsAddSheet.swift\",\n      \"AI_HLY/NativeAppPlatform/AppsHub/NativeAppsHubView.swift\"\n    ],\n    \"namedOriginalConsumer\": \"ScriptingInstalledPackageDetailView\",\n    \"behavior\": \"The recorded correction distinguishes app entrypoints from widget-only packages before routing. Widget-only packages use package information/configuration; hybrids retain app launch. The recorded catalog/post-sheet checks remain original work.\"\n  },\n  \"limits\": [\n    \"No new current59f/Main/SQC source equivalence or complete current path/body qualification is claimed.\",\n    \"The original task's remaining device/UI acceptance is not replaced by a source history review or a historical build link.\",\n    \"No new native PASS, runtime experiment, source correction, current-owner assignment or task completion.\",\n    \"Short original commit references are retained exactly as history; no full commit identity is invented.\"\n  ],\n  \"counts\": {\n    \"privateTaskReads\": 1,\n    \"originalSourceReads\": 0,\n    \"sourceWrites\": 0,\n    \"tests\": 0,\n    \"native\": 0\n  },\n  \"next\": \"Select a distinct positive unhandled requirement from the already-held census; do not reopen this source fix.\",\n  \"sealedAtUTC\": \"2026-12-13T09:08:18.926Z\"\n}\n"
+    }
+  ]
+}

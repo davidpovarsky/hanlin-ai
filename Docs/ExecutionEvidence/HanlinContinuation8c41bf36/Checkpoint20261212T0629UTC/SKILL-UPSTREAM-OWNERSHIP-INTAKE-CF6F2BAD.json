@@ -1,0 +1,74 @@
+{
+  "schema": "H_SKILL_UPSTREAM01_BOUNDED_REQUIREMENT_INTAKE_V1",
+  "status": "NO_NEW_SOURCE_CHANGE_OR_DUPLICATE_WRITER_OPENED",
+  "author": "/root/hanlin_release",
+  "task": {
+    "id": "1220546608370437",
+    "title": "SKILL-UPSTREAM-01 — original upstream maintenance and safe integration",
+    "completed": false,
+    "modifiedAtUTC": "2026-12-11T03:45:41.876Z",
+    "commentsReturned": 17,
+    "assigneeFieldIsNotOwnershipProof": true
+  },
+  "actualRead": {
+    "request": {
+      "task_id": "1220546608370437",
+      "include_comments": true,
+      "comment_limit": 50,
+      "include_subtasks": true
+    },
+    "entered": "2026-12-13T09:10:38.391Z",
+    "returned": "2026-12-13T09:10:40.168Z",
+    "providerPin": {
+      "bytes": 135229,
+      "sha256": "b7af7d74b5530a9e8c70458ca437a49be1ae65053ae81b3dbcf7625f58ff7548",
+      "gitBlob": "7e6c925e3e93400d5180926c9c9248f1a3c36630"
+    },
+    "providerHeldPrivately": true,
+    "rawTaskNotesCommentsProviderEmbedded": false
+  },
+  "findings": [
+    {
+      "subject": "Existing implementation",
+      "finding": "The current task history describes maintained upstream updater, Renovate, source-provenance and policy machinery with previously accepted focused source/test results. No missing implementation is inferred from the original title or older OPEN/NOT_STARTED wording."
+    },
+    {
+      "subject": "Named original owner",
+      "finding": "The latest task-specific ownership comment explicitly retains the live upstream acceptance with PRO-03. The empty Asana assignee field does not release that scope. H opens no competing updater, policy, credential or workflow writer.",
+      "evidenceComment": "1221163027776255",
+      "evidenceCreatedAtUTC": "2026-12-04T10:28:23.719Z"
+    },
+    {
+      "subject": "Concrete remaining acceptance",
+      "finding": "The documented next prerequisite is a separately scoped branch-protection read credential through the existing supported setup, followed by the original attempt-bound negative/green/protected-merge/exact-rollback acceptance. This is operational acceptance of the existing route, not evidence requiring a new parser or updater implementation."
+    },
+    {
+      "subject": "Temporal boundary",
+      "finding": "The source history reports repository-level credential absence on December4 and a protection-read refusal retained in the December11 checkpoint. H did not inspect current secret inventory, effective permissions, server protection, or CI state, so no present-day absence or availability claim is made."
+    },
+    {
+      "subject": "Original source history retained",
+      "finding": "The task attributes the permission-read separation to ab581ece28f7ec8120019e4c926d67cd99dfcff6 and the producer/dispatcher integration fix to cebec137037ba4393850652e52eeadfa526e358b. The later task record reports59 portable passes. These remain task-reported historical outcomes, not independently replayed or requalified by this intake.",
+      "evidenceComments": [
+        "1220707680363365",
+        "1221152109105117",
+        "1221163027776255"
+      ]
+    },
+    {
+      "subject": "Scope of this decision",
+      "finding": "This is a finite requirements/ownership intake. It establishes no whole-source correctness, native result, current Main equivalence, protected-merge acceptance or release readiness. The original dependency audit is not duplicated."
+    }
+  ],
+  "disposition": "Preserve the existing PRO-03 route and remaining acceptance; take a distinct positively named source requirement rather than create equivalent work.",
+  "counts": {
+    "currentTaskReads": 1,
+    "originalSourceGETs": 0,
+    "credentialOrProtectionReads": 0,
+    "workflowDispatches": 0,
+    "tests": 0,
+    "hostActions": 0,
+    "sourceOrRefWrites": 0
+  },
+  "recordedAtUTC": "2026-12-13T09:11:55.537Z"
+}

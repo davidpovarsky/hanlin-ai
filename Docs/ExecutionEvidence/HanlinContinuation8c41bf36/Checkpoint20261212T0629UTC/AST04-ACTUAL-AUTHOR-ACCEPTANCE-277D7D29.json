@@ -1,0 +1,131 @@
+{
+  "schema": "H_AST04_ONE_NEW_CALLBACK_ACTUAL_AUTHOR_RECEPTION_V1",
+  "status": "CLOSED_ACTUAL_ONE_CALLBACK_PASS_OWN_CLOSURE_QUALIFIED",
+  "author": "/root/hanlin_release",
+  "operator": "/root",
+  "receivedAtUTC": "2026-12-13T09:06:32.944Z",
+  "qualifiedAtUTC": "2026-12-13T09:07:36.754Z",
+  "acceptance": {
+    "bytes": 37692,
+    "sha256": "1988407ea309122e7317d2e274749416c0d0e1e7794e7e72e3fa22779413d394",
+    "gitBlob": "893cfbfb7accf19826769e6033d5ea3c143b6e39"
+  },
+  "authenticated": {
+    "records": 7,
+    "aggregateBytes": 31113,
+    "allPinsExact": true,
+    "fullOriginalProviderResultTranscriptClosureConsumed": true
+  },
+  "source": {
+    "candidate": "e61ecdad00e27f0703bea4938f3a294f7e51642c",
+    "preparation": "90c660e86293d64dbbf153eaa8d271d0168e332d",
+    "comparatorAdmission": "ffd10bbcb46038dca878fcf6bf032f6a5f1addaf",
+    "actualControllerCapsule": "d4602e8164e2d9d074dd6b17f5e2682fcecd80cd",
+    "sourcePeer": "1314650af1cac7e646771dc7864261e62961cb3e",
+    "controller": {
+      "bytes": 60285,
+      "sha256": "0d208b718122f22890deaa4b08b08df634907f72848f52ed0cf1688d57f89b22",
+      "gitBlob": "2ca4b83e6f08052e489c0fe27d0e6fc325ef4994"
+    },
+    "request": {
+      "bytes": 61920,
+      "sha256": "bf0eaba9e94fc76d356ba03a7e137b9175010ff8c9bc2c3b32913dbae690ac1c",
+      "gitBlob": "27cda664a42f2b339c3590f65543a35d5c22eb23"
+    }
+  },
+  "selection": {
+    "callback": "type-only import-equals retains syntax without becoming a runtime import",
+    "tests": 1,
+    "pass": 1,
+    "fail": 0,
+    "cancelled": 0,
+    "skipped": 0,
+    "todo": 0,
+    "helperCalls": 2,
+    "helperCallsQualification": "Source control-flow inference from the fully passed two-row callback; not a separate instrumented counter.",
+    "oldCallbacksExecuted": 0,
+    "oldFixtureScansExecuted": 0
+  },
+  "runtime": {
+    "node": "24.22.0",
+    "typescript": "6.0.3",
+    "toolReturncode": 0,
+    "toolDurationSeconds": 3.36,
+    "controllerElapsedSeconds": 3.229119,
+    "stdoutPin": {
+      "bytes": 493,
+      "gitBlob": "4e5e8c940cc4c9f94af3424f581779f4e985023e",
+      "sha256": "fac75824ada65169e9c078bca18319da832cfb31d386a92b1b5289f5da8c7859"
+    },
+    "inputsAndToolchainUnchanged": true,
+    "currentDerivedNodeGit": "ccfd1473a93806ab8d06178ff6cfb49c0a45fa28",
+    "nodeHistoricalGitExpected": null
+  },
+  "closure": {
+    "controller": {
+      "euid": 0,
+      "linuxStarttimeTicks": "4183306",
+      "pid": 608098,
+      "processGroup": 608097,
+      "scope": "Controller identity only; shared parent/process group is outside any signal or return claim",
+      "source": "/proc/self/stat",
+      "uid": 0
+    },
+    "privateNodePID": 608103,
+    "privateNodeGroup": 608103,
+    "samples": [
+      {
+        "atUTC": "2026-12-13T09:02:33.933185+00:00",
+        "controller": {
+          "pid": 608098,
+          "state": "ABSENT"
+        },
+        "node": {
+          "pid": 608103,
+          "state": "ABSENT"
+        },
+        "ownedNodeGroup": 608103,
+        "ownedNodeGroupAbsent": true
+      },
+      {
+        "atUTC": "2026-12-13T09:02:34.183499+00:00",
+        "controller": {
+          "pid": 608098,
+          "state": "ABSENT"
+        },
+        "node": {
+          "pid": 608103,
+          "state": "ABSENT"
+        },
+        "ownedNodeGroup": 608103,
+        "ownedNodeGroupAbsent": true
+      }
+    ],
+    "ownFutureReturned": {
+      "ramBytes": 402653184,
+      "newDiskBytes": 8388608
+    },
+    "sharedParentGroup": {
+      "id": 608097,
+      "observed": false,
+      "signalAuthority": false,
+      "returnClaim": false
+    },
+    "freedDiskClaim": null
+  },
+  "chronology": "The original source peer and historical authored-not-run records remain immutable. This receipt accepts the separate later actual execution and independent closure. H ran no tests or host probes.",
+  "limits": [
+    "Only the selected new AST04 callback was executed; five previous callbacks and thirteen prior fixture scans were not replayed.",
+    "Existing Node and TypeScript were reused read-only. Current derived Node Git is not a historical expected pin.",
+    "Original two-file source publication remains unentered, with distinct current PRO ownership disposition pending in held coordination.",
+    "Embedded/iOS/Main application, resource/hash-manifest adoption, native7, signing/archive and provider acceptance remain unqualified by this selected Node result.",
+    "Only the exact owned controller and private Node group were independently closed; no shared parent or foreign resource return is claimed."
+  ],
+  "counts": {
+    "immutableAcceptanceReads": 1,
+    "originalSourceGETs": 0,
+    "hostActionsByH": 0,
+    "repeatedTests": 0,
+    "productSourceWrites": 0
+  }
+}

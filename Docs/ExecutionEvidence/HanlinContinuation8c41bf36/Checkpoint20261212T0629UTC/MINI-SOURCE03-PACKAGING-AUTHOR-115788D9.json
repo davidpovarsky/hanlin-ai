@@ -1,0 +1,85 @@
+{
+  "schema": "H_SOURCE03_PACKAGING_FULL_SOLE_PEER_AUTHOR_RECEPTION_V1",
+  "status": "CLOSED_SOURCE_CLEAR_NO_CORRECTION_INSTALLER_NOT_RUN",
+  "author": "/root/hanlin_release",
+  "reviewer": "/root/miniapps_release",
+  "receivedAtUTC": "2026-12-13T09:08:22.285Z",
+  "qualifiedAtUTC": "2026-12-13T09:08:57.838Z",
+  "candidate": {
+    "bytes": 972580,
+    "sha256": "bc5ab681487c1f4e7baf3e278338d35b39357d4f7120fca7d3ea1056b3da2e26",
+    "gitBlob": "788b3fd9ad1a1fc87908b26d20ac9b7b6c0f140b"
+  },
+  "peer": {
+    "bytes": 108676,
+    "sha256": "c8c875058ab4c84ba09b7b468407960a801b8261002b3a649b15c7c63b410887",
+    "gitBlob": "918927f272465841f66a592de4f49b6642f09381"
+  },
+  "authenticated": {
+    "records": 14,
+    "aggregateBytes": 92367,
+    "allPinsExact": true,
+    "completeHandoffFindingsMechanicalBindingConsumed": true,
+    "allReviewedEntriesMatchFrozenCandidate": true
+  },
+  "originalPeerProviderRestoration": {
+    "leaves": 2,
+    "pin": {
+      "bytes": 2096371,
+      "sha256": "b8d40c56cc4e846b7d5e49266979e72040c584726bf2376f264c4c1b5840b041",
+      "gitBlob": "f6d6fee672d3814581ce363adb6b46bd2efc7fd2"
+    },
+    "exact": true
+  },
+  "verdictAccepted": "SOURCE_CLEAR_NO_CORRECTION",
+  "sourceCorrectionRequested": false,
+  "exactComposition": {
+    "installedFiles": 8,
+    "installedBytes": 143634,
+    "pythonSourceBytes": 131084,
+    "changedMembers": [
+      "call-mini-only-release.py",
+      "MANIFEST.json"
+    ],
+    "unchangedUtilities": 6,
+    "caller": {
+      "bytes": 20550,
+      "sha256": "42f324ef6046ff888e7089f8f5d47347b5dab8b3c2d97ed7620f1f8547b135f2",
+      "gitBlob": "96b48d8e91e52927023c7586662a6cd2e9d0e232"
+    },
+    "manifest": {
+      "bytes": 12550,
+      "sha256": "3ef80ebedf283469f9d496b3fbd8c8360fc94c4de84230543f1f6758aa12efa2",
+      "gitBlob": "67a115a2729b05444295af3e7d36c29be585ff7b"
+    },
+    "installerLiteralSubstitutions": 9,
+    "logicalPatch": {
+      "bytes": 18172,
+      "sha256": "d031c0d9e0ed427b376b26c885e4ad61bbc5308b35c160f913a0e9e2c3704aca",
+      "gitBlob": "64237f434912c48e59ef3ca31941c87bb8fef501"
+    },
+    "plan": {
+      "bytes": 9297,
+      "sha256": "4e18aa4e0b8cd9620df958f43c488f86d91c3a070257599f59bf94b27b936148",
+      "gitBlob": "d78ee8b050c0aab5986c171aed98b8d426b86746"
+    }
+  },
+  "custodyQualification": "M authenticated all full before/after bodies needed for this new packaging delta and restored its actual788 input provider. M explicitly did not independently restore the external original fe252/66c3 providers; H's already-qualified original providers remain separately held. No expanded claim is made.",
+  "limits": [
+    "Original Source03 and prior source-peer history remain immutable; exact later tested20550-byte caller is preserved without a new run.",
+    "Source03/runtime03 target is deliberate because the exact caller binds that location. Current absence is unobserved, and the original installer refuses existing content.",
+    "Installer request and grant remain UNISSUED; actual route, owner, resource admission and entry interval require Root's separate execution decision.",
+    "Installer grammar, host installation, effective versions, archive/export/signing/Apple actions and native acceptance remain unrun.",
+    "No source branch, Main merge, overwrite/retry or version-choice authorization follows from this source review."
+  ],
+  "counts": {
+    "immutablePeerReads": 1,
+    "originalSourceGETs": 0,
+    "repeatedSemanticReviews": 0,
+    "sourceWrites": 0,
+    "installerRuns": 0,
+    "tests": 0,
+    "hostCalls": 0,
+    "native": 0
+  }
+}

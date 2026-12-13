@@ -1,0 +1,54 @@
+{
+  "schema": "H_AST04_ROOT_EXECUTION_SOURCE_PEER_AUTHOR_RECEPTION_V1",
+  "status": "CLOSED_SOURCE_CLEAR_RUNTIME_RESULT_SEPARATE",
+  "author": "/root/hanlin_release",
+  "reviewerAndOperator": "/root",
+  "receivedAtUTC": "2026-12-13T09:02:23.987Z",
+  "candidate": {
+    "bytes": 199553,
+    "sha256": "99f6e43a00da8423dc50846916a71df9b6dbf257d88162a8eaf9a5ec6ff0791f",
+    "gitBlob": "d4602e8164e2d9d074dd6b17f5e2682fcecd80cd"
+  },
+  "controller": {
+    "bytes": 60285,
+    "sha256": "0d208b718122f22890deaa4b08b08df634907f72848f52ed0cf1688d57f89b22",
+    "gitBlob": "2ca4b83e6f08052e489c0fe27d0e6fc325ef4994"
+  },
+  "request": {
+    "bytes": 61920,
+    "sha256": "bf0eaba9e94fc76d356ba03a7e137b9175010ff8c9bc2c3b32913dbae690ac1c",
+    "gitBlob": "27cda664a42f2b339c3590f65543a35d5c22eb23"
+  },
+  "peer": {
+    "bytes": 18383,
+    "sha256": "bb6fbb74e9d68fccd62446feb7eb9cabda968350812646283dc598d4cdaf625b",
+    "gitBlob": "1314650af1cac7e646771dc7864261e62961cb3e"
+  },
+  "authenticated": {
+    "entries": 3,
+    "aggregateBytes": 16383,
+    "allWholePinsExact": true,
+    "fullReportAndProofConsumed": true,
+    "exact5InputPins": true,
+    "completeActualBinding": true,
+    "originalNodeReceipt": "7ce9a07c3ada415ffcae4bce5a973cb738b051a6"
+  },
+  "acceptedVerdict": "SOURCE_CLEAR_FOR_ONE_ALREADY_ALLOCATED_ENTRY",
+  "sourceCorrectionRequested": false,
+  "proofAttributionQualification": "The original author's small per-function pins in ffd10 identify signature spans, not the complete function bodies. Root explicitly corrects this attribution and supplies all seven independently pinned complete bodies. The original complete controller forward/inverse is exact and no runtime/source correction is required. Original artifacts remain immutable.",
+  "runtimeChronology": "This receipt consumes the pre-entry source peer only. Root's one subsequent allocated dispatch and independent closure are separate actual evidence and will be consumed once when delivered; no test result or resource return is inferred here.",
+  "limits": [
+    "Exactly one selected new callback/two helper invocations; no old tests, Main/native/source-adoption credit.",
+    "Node historical authorization is size/SHA/physical identity; computed Git is current-only.",
+    "Memory/disk floors are live admission checks, not process-tree RSS/quota guarantees.",
+    "Own controller identity and child group are distinct; shared parent/process group never gains signal or return authority."
+  ],
+  "counts": {
+    "immutablePeerReads": 1,
+    "repeatSemanticReview": 0,
+    "hostProbe": 0,
+    "Node": 0,
+    "tests": 0,
+    "sourceChanges": 0
+  }
+}

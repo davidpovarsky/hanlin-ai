@@ -1,0 +1,165 @@
+{
+  "schema": "HANLIN_CONTINUATION_EVIDENCE_UPDATE_V1",
+  "createdAtUTC": "2026-12-13 09:23:00 UTC",
+  "prior": {
+    "head": "2c5113acbbaff62356b305fe98339c6e09ceb9fd",
+    "tree": "2892ce0281fdc96ca993dca34ca19c774b7a6120",
+    "rows": 449
+  },
+  "purpose": "Preserve actual AST04 success, complete reviewed source candidates, release packaging, and original acceptance recoveries while product and release work continues.",
+  "newEntries": [
+    {
+      "name": "APPLE-API-EXISTING-DONOR-ASSOCIATION-E28DC714.json",
+      "bytes": 408412,
+      "sha256": "9c252d85bbedb823f128512f15e4f15250e337521c9d21ef4cb04215640f3bf5",
+      "gitBlob": "e28dc71447bf3630debbf4753b14f1bc90d0ddd9",
+      "entryCount": 14,
+      "aggregateBytes": 388862
+    },
+    {
+      "name": "ASK-ORIGINAL-ACCEPTANCE-ASSOCIATION-9A967D2C.json",
+      "bytes": 9725,
+      "sha256": "33fd7049f6a482009ec42251857cdd8f1ddd9cc2595d438ca4f9a889b6afe4a3",
+      "gitBlob": "9a967d2c4c0b271e8cebed86887f4532509e4eb1",
+      "entryCount": 3,
+      "aggregateBytes": 8159
+    },
+    {
+      "name": "AST04-ACTUAL-AUTHOR-ACCEPTANCE-277D7D29.json",
+      "bytes": 4706,
+      "sha256": "8639ea53ee321845750225ac4e7447fde9345734d85a10337849b411951cf268",
+      "gitBlob": "277d7d296ff58751ca8451678ad46c34597d6073",
+      "entryCount": 0,
+      "aggregateBytes": 0
+    },
+    {
+      "name": "AST04-ACTUAL-PASS-OWN-CLOSURE-893CFBFB.json",
+      "bytes": 37692,
+      "sha256": "1988407ea309122e7317d2e274749416c0d0e1e7794e7e72e3fa22779413d394",
+      "gitBlob": "893cfbfb7accf19826769e6033d5ea3c143b6e39",
+      "entryCount": 7,
+      "aggregateBytes": 31113
+    },
+    {
+      "name": "AST04-CONTROLLER-IDENTITY-SOURCE-FFD10BBC.json",
+      "bytes": 316545,
+      "sha256": "11b726e740a315a9a01bc46a0a8d030fac527af6feb85c74c2237cbdb02474d9",
+      "gitBlob": "ffd10bbcb46038dca878fcf6bf032f6a5f1addaf",
+      "entryCount": 18,
+      "aggregateBytes": 297895
+    },
+    {
+      "name": "AST04-CONTROLLER-PROCESS-IDENTITY-D4602E81.json",
+      "bytes": 199553,
+      "sha256": "99f6e43a00da8423dc50846916a71df9b6dbf257d88162a8eaf9a5ec6ff0791f",
+      "gitBlob": "d4602e8164e2d9d074dd6b17f5e2682fcecd80cd",
+      "entryCount": 8,
+      "aggregateBytes": 190907
+    },
+    {
+      "name": "AST04-INDEPENDENT-SOURCE-PEER-1314650A.json",
+      "bytes": 18383,
+      "sha256": "bb6fbb74e9d68fccd62446feb7eb9cabda968350812646283dc598d4cdaf625b",
+      "gitBlob": "1314650af1cac7e646771dc7864261e62961cb3e",
+      "entryCount": 3,
+      "aggregateBytes": 16383
+    },
+    {
+      "name": "AST04-SOURCE-PEER-AUTHOR-53F05E00.json",
+      "bytes": 2627,
+      "sha256": "9ed66edc3a6e30363edc1e5315ad57acdc11a26cf4776439bcac48c037842dbf",
+      "gitBlob": "53f05e007eb7af54861a1822aac3d3740a665095",
+      "entryCount": 0,
+      "aggregateBytes": 0
+    },
+    {
+      "name": "MINI-SOURCE03-PACKAGING-AUTHOR-115788D9.json",
+      "bytes": 3565,
+      "sha256": "e254744459638e97c921f7cad19f24972d4f84cac4214ac27d01e10fa662826c",
+      "gitBlob": "115788d9fd209f9c0b20d83e6a3f42090fac838e",
+      "entryCount": 0,
+      "aggregateBytes": 0
+    },
+    {
+      "name": "MINI-SOURCE03-PACKAGING-SOLE-PEER-918927F2.json",
+      "bytes": 108676,
+      "sha256": "c8c875058ab4c84ba09b7b468407960a801b8261002b3a649b15c7c63b410887",
+      "gitBlob": "918927f272465841f66a592de4f49b6642f09381",
+      "entryCount": 14,
+      "aggregateBytes": 92367
+    },
+    {
+      "name": "MINI-SOURCE03-TESTED-CALLER-PACKAGING-788B3FD9.json",
+      "bytes": 972580,
+      "sha256": "bc5ab681487c1f4e7baf3e278338d35b39357d4f7120fca7d3ea1056b3da2e26",
+      "gitBlob": "788b3fd9ad1a1fc87908b26d20ac9b7b6c0f140b",
+      "entryCount": 34,
+      "aggregateBytes": 919631
+    },
+    {
+      "name": "RUNTIME05-SOURCE-NO-EDIT-C0F44CE9.json",
+      "bytes": 30808,
+      "sha256": "4ad5b7500da045cb2e92ed8ee7f89e60f8a0a74b7ba4779daeeef4556ddb54e3",
+      "gitBlob": "c0f44ce9d12e9d2241ae700db01c5974603c6f28",
+      "entryCount": 7,
+      "aggregateBytes": 26941
+    },
+    {
+      "name": "SKILL-UPSTREAM-OWNERSHIP-INTAKE-CF6F2BAD.json",
+      "bytes": 3826,
+      "sha256": "e98655e968b4ecd7bb9514f97025cf480cd1656322f35a172e289ccccf49714f",
+      "gitBlob": "cf6f2bad41697d749935488432be5143cf40cd18",
+      "entryCount": 0,
+      "aggregateBytes": 0
+    },
+    {
+      "name": "WIDGET-ONLY-ADDAPPS-HISTORY-115AB74F.json",
+      "bytes": 4996,
+      "sha256": "7fcc09b89ddfc66621b624cb42a8e5da9852c3339e11d8a28c117603da2e3aeb",
+      "gitBlob": "115ab74fdaaf35514a9b667c639de128f41472ed",
+      "entryCount": 2,
+      "aggregateBytes": 3810
+    },
+    {
+      "name": "WIDGET-SELECTED-NATIVE-INTAKE-F25EAFE8.json",
+      "bytes": 125459,
+      "sha256": "8d304eaf56f579c75e98a591a8d0bff32a97d58493a4eb58b08ebbf2ca3cd433",
+      "gitBlob": "f25eafe8b5ba58cd9024989bc0ea1b8ef6bd6b56",
+      "entryCount": 18,
+      "aggregateBytes": 110608
+    },
+    {
+      "name": "WIDGET-SETTINGS-SOLE-PEER-9A6A2730.json",
+      "bytes": 19451,
+      "sha256": "2a02292c6b7e3ccf760340fa9bb670d3b229c44d2900ec8ccad3e8381e6a684f",
+      "gitBlob": "9a6a273038dbd11f7250ce567c3d0877e903a6c2",
+      "entryCount": 3,
+      "aggregateBytes": 17496
+    },
+    {
+      "name": "WIDGET-SETTINGS-SOURCE-BB0F2D2C.json",
+      "bytes": 1195159,
+      "sha256": "0f60997aef8dd9ca1f27eb72e2e5c4b76f0402f7b589c6c2bb9c27fe32f253e2",
+      "gitBlob": "bb0f2d2cce94e6c3e9f4bd3dbd7fe51bf0e31e0d",
+      "entryCount": 103,
+      "aggregateBytes": 1076636
+    }
+  ],
+  "scope": {
+    "actualNewAST": "One selected type-only import-equals callback passed with two helper calls inferred from its source. Complete original provider, stdout and independent own closure are included. Five old callbacks and thirteen old helper cases were excluded.",
+    "priorMiniTests": "Three actual version methods passed in previously anchored5bcfb8 acceptance; not rerun.",
+    "widgetSettings": "Two-file successor SOURCE_CLEAR, two new parameterized methods/four invocations AUTHORED_NOT_RUN. Current SDK catalog publication is authoritative; obsolete generated table not adopted.",
+    "miniPackaging": "Eight-file source03 release bundle is reviewed and author-consumed with the exact caller tested previously. Installer/build/signing/upload remain unentered.",
+    "askRecovery": "Existing saved-default invocation was recovered PASS in the original aggregate7PASS/3FAIL run. No current acceptance rerun or whole-task completion.",
+    "appleDonor": "Existing transport donor64031 is associated exactly with original source; no replacement patch or test rerun.",
+    "historyOnly": "Runtime05, AddApps and upstream task records are bounded NO_EDIT or ownership attributions, not new broad product acceptance.",
+    "noProductBranchMutation": true,
+    "noTestFlightClaim": true
+  },
+  "preservation": {
+    "priorRowsUnchanged": 449,
+    "newArtifactRows": 17,
+    "indexRows": 1,
+    "expectedRows": 467
+  }
+}
