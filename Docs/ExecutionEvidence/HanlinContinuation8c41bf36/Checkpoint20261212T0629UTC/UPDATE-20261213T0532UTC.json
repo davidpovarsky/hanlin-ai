@@ -1,0 +1,185 @@
+{
+  "schema": "ROOT_HANLIN_EVIDENCE_INDEX_UPDATE_V1",
+  "status": "SOURCE_PROPOSALS_AND_ORIGINAL_WORK_QUALIFICATION_ONLY",
+  "recordedAtUTC": "2026-12-13T05:32:27Z",
+  "repository": "davidpovarsky/hanlin-ai",
+  "branch": "evidence/hanlin-8c41bf36-continuation-20261212-0629",
+  "expectedOldHead": "674ac90440dc2fd542e90eda43946505c4047d86",
+  "baseTree": "cc369430960e2f1ebd7e7654c61717fa6edfe381",
+  "existingRows": 382,
+  "expectedRows": 397,
+  "priorEvidencePreserved": "All 382 previous records remain byte-identical.",
+  "objects": [
+    {
+      "name": "ANTHROPIC-MANUAL-BUDGET-ADMISSION-PROPOSAL.json",
+      "pin": {
+        "bytes": 550237,
+        "sha256": "f2a1acb8602bebf11c6ceaf59c678403753ba7bc82b543cf024057c4724b020a",
+        "gitBlob": "076ad1d2438c6345479e40803b9e196c8f2164a0"
+      },
+      "entries": 49,
+      "aggregateBytes": 497601,
+      "meaning": "Original manual thinking guard; four planned invocations/seven Builder calls remain not run."
+    },
+    {
+      "name": "ANTHROPIC-MANUAL-BUDGET-ADMISSION-M-SOLE-PEER.json",
+      "pin": {
+        "bytes": 73425,
+        "sha256": "0c3e9e5d85454bdb8ed31a8835248be8fe34cd046fb1ed141bc6b4665e43f5bd",
+        "gitBlob": "3706900a72def80ed9d2733eb1438c765ec0ccd4"
+      },
+      "entries": 14,
+      "aggregateBytes": 62725,
+      "meaning": "Sole source peer accepted unchanged; no compiler, provider or runtime acceptance."
+    },
+    {
+      "name": "ANTHROPIC-ENDPOINT-COMPONENTS-PROPOSAL.json",
+      "pin": {
+        "bytes": 547210,
+        "sha256": "56d419e3e4f6e5a098ed448fa94429150f872a9af5bbd8dc75126947bd26f9e2",
+        "gitBlob": "92fc875fc8965dbcb080816da003312eddec1d94"
+      },
+      "entries": 48,
+      "aggregateBytes": 495582,
+      "meaning": "Original encoded-path normalization while preserving query and component policy; two methods/nine Builder calls not run."
+    },
+    {
+      "name": "ANTHROPIC-ENDPOINT-COMPONENTS-M-SOLE-PEER.json",
+      "pin": {
+        "bytes": 94215,
+        "sha256": "dd4f4f3b6918fe1be1fa3e98ef96a5d5b3593e3ce3f0f264c1774d73cf850d4a",
+        "gitBlob": "2f856e1b3f52e66fd746b3fecf036cd5b4743a03"
+      },
+      "entries": 14,
+      "aggregateBytes": 82844,
+      "meaning": "Sole source peer accepted unchanged and author consumed; isolated publication remains separate."
+    },
+    {
+      "name": "MEMORY-P0-04-CANONICAL-TURN-COMMIT-BOUNDARY.json",
+      "pin": {
+        "bytes": 212836,
+        "sha256": "e5d9db059e4b463a791818374b8515204f0eb8a44d6c5286ca67e7887554f407",
+        "gitBlob": "72d2e8522f1db4602e344659f14d7a103e8aeb5d"
+      },
+      "entries": 18,
+      "aggregateBytes": 200943,
+      "meaning": "Original durable store/session chain qualified; a bare completion callback is not accepted learning admission."
+    },
+    {
+      "name": "MEMORY-P0-05-ORIGINAL-INPUT-CONTEXT-BOUNDARY.json",
+      "pin": {
+        "bytes": 66229,
+        "sha256": "e7701eecc7e5cd7eb3b3f4879ab0502dc00a8cd43808b0fac0ed3463630f24dd",
+        "gitBlob": "0d7316fd0a62239228e56be92d1e1bb05b4a6183"
+      },
+      "entries": 14,
+      "aggregateBytes": 59041,
+      "meaning": "Original memory relevance aggregation and generated-context transport qualified; no arbitrary numeric cap."
+    },
+    {
+      "name": "MEMORY-P0-05-MODEL-INPUT-BUDGET-TYPES.json",
+      "pin": {
+        "bytes": 56946,
+        "sha256": "787d1c8b1410fc019540b52def06582d70689a8cca0825cdec7a847fc9b46776",
+        "gitBlob": "5fb673e96008afb4531765071424915d844bab02"
+      },
+      "entries": 14,
+      "aggregateBytes": 50941,
+      "meaning": "Exact model configuration, selected row and catalog schema; output maxTokens is not an input capacity."
+    },
+    {
+      "name": "MEMORY-P0-06-ORIGINAL-PUBLISHED-UI-FIX-MAP.json",
+      "pin": {
+        "bytes": 49244,
+        "sha256": "49e8e4d4da2dca2ebb61d9f33491dccb9b8056b4c3303f2ea724cbf3b40881b3",
+        "gitBlob": "c7e2e30d859adfb9db0be83f57ca7df442cb7f61"
+      },
+      "entries": 5,
+      "aggregateBytes": 46014,
+      "meaning": "Strict composition map of three already-published editor/delete/preference fixes; no new product patch."
+    },
+    {
+      "name": "MEMORY-P0-02-ORIGINAL-PROVIDER-MODEL-ADMISSION.json",
+      "pin": {
+        "bytes": 120467,
+        "sha256": "0188a557584adfa27663f0364f8ba232580aa0929f474d4f14f72353a80845a5",
+        "gitBlob": "9fbe176649c0d7a04484180a5f60012328a67aa3"
+      },
+      "entries": 15,
+      "aggregateBytes": 112106,
+      "meaning": "Exact original selected-model, durable recheck and caller revocation boundaries; no Memory adapter adoption."
+    },
+    {
+      "name": "PLUGIN01-CURRENT-SCHEMA-RESOURCE-BOUNDARY.json",
+      "pin": {
+        "bytes": 102575,
+        "sha256": "e833e71f1ca5d94275f31aca3004e520423266dcf1c484ccd00603b75d716df2",
+        "gitBlob": "5f86bd09e37743038c0a8ecec21e1a98e8927923"
+      },
+      "entries": 17,
+      "aggregateBytes": 86136,
+      "meaning": "Current schema resource loader qualified; no global validator/dependency-controller absence inference."
+    },
+    {
+      "name": "P3-OPTIONAL-FULL-SDK-OWNER-DEFERRAL.json",
+      "pin": {
+        "bytes": 3589,
+        "sha256": "81785b1520d53fcd9a4e6d25887e16486283e80ced012c9b06c13f352b331e79",
+        "gitBlob": "341ad0990de6e363c2972119e078a6c9d079cbbd"
+      },
+      "entries": 3,
+      "aggregateBytes": 2141,
+      "meaning": "Existing optional SDK continuation remains owner-deferred; no CI/generator replay."
+    },
+    {
+      "name": "RNHOST-ORIGINAL-FIX-OWNER-BOUNDARY.json",
+      "pin": {
+        "bytes": 26571,
+        "sha256": "38f9b72a3599fc71b922fe52a3ff1e376118944bbefd69152e408ba4dd2f6b97",
+        "gitBlob": "905f4d4ae28487d8dfab7f951b266943c0fc80bf"
+      },
+      "entries": 6,
+      "aggregateBytes": 23348,
+      "meaning": "Original workaround and native acceptance provenance retained; current ABI owner remains a separate join."
+    },
+    {
+      "name": "AI-SDK-LOCAL-TOOL-RESULT-PRODUCER-BOUNDARY.json",
+      "pin": {
+        "bytes": 8559,
+        "sha256": "347c0f4137dccf8df3550419d89ee6eb2c038b2916a9cf08df1441799f1563a0",
+        "gitBlob": "f535621f830d5ba46c6bcbd21856dd03e206b8b5"
+      },
+      "entries": 0,
+      "aggregateBytes": 0,
+      "meaning": "Local executor requires no edit; provider-owned result reachability remains unqualified."
+    },
+    {
+      "name": "INT02-CURRENT-CANCELLATION-RESULT-FIX-REUSE.json",
+      "pin": {
+        "bytes": 91900,
+        "sha256": "32898731631a4e20cc2a4855f0684e945875650d9d06f75c1374e362072dfb98",
+        "gitBlob": "a4019112c93e7cdfa0b4aa57a7d2e430a757e5cb"
+      },
+      "entries": 9,
+      "aggregateBytes": 80443,
+      "meaning": "Original successful-result-after-cancellation fix is already present at exact current59f blob; no repeated tests."
+    }
+  ],
+  "counts": {
+    "newObjects": 14,
+    "newObjectBytes": 2004003,
+    "completeMembers": 226,
+    "aggregateMemberBytes": 1799865,
+    "productAdoption": 0,
+    "testsRun": 0,
+    "nativeEntries": 0,
+    "TestFlightReleases": 0
+  },
+  "privacy": "Original repository source and authored technical findings only. Raw private task records, coordination, resource grants, credentials, signing and Apple data are excluded.",
+  "limits": [
+    "Both Anthropic candidates are source-clear only; their fixtures have not run and no source branch is entered by this evidence update.",
+    "Memory contract findings do not introduce a new framework, store, migration, tokenizer or numerical input policy.",
+    "Existing source and historical test acceptance are reused only for their stated exact behavior, not promoted to current device or release acceptance.",
+    "Current writer coordination, Main adoption, resource admission and release execution remain separately owned."
+  ]
+}

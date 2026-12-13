@@ -1,0 +1,45 @@
+{
+  "schema": "M_NATIVESCRIPT_OPTIONAL_METADATA_FINITE_NO_EDIT_V1",
+  "repository": "davidpovarsky/hanlin-ai",
+  "privacy": "Raw private task notes/comments/providers are excluded; retained privately.",
+  "entryCount": 3,
+  "aggregateBytes": 2141,
+  "entries": [
+    {
+      "name": "intake/HANDOFF.json",
+      "provenance": {
+        "kind": "M_AUTHORED_BOUNDED_ATTRIBUTION"
+      },
+      "pin": {
+        "bytes": 480,
+        "sha256": "bc1a3ee5f9435365b5c0a218bfcbc56076606510e649ab03ce93ca6db944a986",
+        "gitBlob": "9c726a7cb36cc4271909011ddd43a0dd2ad8d7cd"
+      },
+      "text": "{\n  \"schema\": \"M_NATIVESCRIPT_OPTIONAL_METADATA_NO_EDIT_HANDOFF_V1\",\n  \"status\": \"OWNER_DEFERRED_OPTIONAL_NO_EDIT\",\n  \"taskID\": \"1220550226632132\",\n  \"findings\": {\n    \"bytes\": 1390,\n    \"sha256\": \"b9743dc864d0d3585cfd468b85381a83a24e2b0031822156d991213bc9117cbe\",\n    \"gitBlob\": \"400282ef1be8dda01c485fe0f69775aa9d1123fe\"\n  },\n  \"meaning\": \"Original owner deferred this optional expansion; no source or runtime work is opened.\",\n  \"sourceCalls\": 0,\n  \"tests\": 0,\n  \"native\": 0\n}\n"
+    },
+    {
+      "name": "intake/FINDINGS.json",
+      "provenance": {
+        "kind": "M_AUTHORED_BOUNDED_ATTRIBUTION"
+      },
+      "pin": {
+        "bytes": 1390,
+        "sha256": "b9743dc864d0d3585cfd468b85381a83a24e2b0031822156d991213bc9117cbe",
+        "gitBlob": "400282ef1be8dda01c485fe0f69775aa9d1123fe"
+      },
+      "text": "{\n  \"schema\": \"M_NATIVESCRIPT_OPTIONAL_METADATA_OWNER_BOUNDARY_V1\",\n  \"status\": \"OWNER_DEFERRED_OPTIONAL_NO_EDIT\",\n  \"taskID\": \"1220550226632132\",\n  \"requirement\": \"Optional expansion of original NativeScript Full-SDK metadata and a BrowserEngineKit declaration-generation discrepancy.\",\n  \"finding\": \"The current original task explicitly retains the owner's deferred/optional decision. Full-SDK regeneration is not a prerequisite for ordinary Skill installation, Studio, Chat or MiniApps acceptance. No current baseline defect is established by an expanded-generation failure.\",\n  \"originalHistory\": \"The task separately attributes a historical NativeScript baseline acceptance to its original owner and old revision; this intake does not promote that result to the current source.\",\n  \"decision\": \"Do not reopen generation, CI, native tests or the existing runtime under this optional task. A current demonstrated baseline failure would require its own bounded original-owner issue; none was observed here.\",\n  \"counts\": {\n    \"privateTaskReads\": 1,\n    \"sourceReads\": 0,\n    \"sourceWrites\": 0,\n    \"compiler\": 0,\n    \"tests\": 0,\n    \"native\": 0\n  },\n  \"limits\": [\n    \"No new header/AST evidence was collected.\",\n    \"No current baseline build/runtime result or fresh owner transfer is claimed.\",\n    \"The original task remains open and unmodified.\"\n  ],\n  \"privateDataExcluded\": true\n}\n"
+    },
+    {
+      "name": "intake/TASK-ATTRIBUTION.json",
+      "provenance": {
+        "kind": "M_AUTHORED_BOUNDED_ATTRIBUTION"
+      },
+      "pin": {
+        "bytes": 271,
+        "sha256": "0d4abc831a1c4fd7b1ca274eff5d33477fcda37040cf4016881b7986c614e6fd",
+        "gitBlob": "fc1aab6354b6b3d8e2c2a8f43e56f2f361bc63c7"
+      },
+      "text": "{\n  \"schema\": \"M_AUTHORED_PRIVATE_TASK_ATTRIBUTION_V1\",\n  \"taskID\": \"1220550226632132\",\n  \"mapping\": \"Read-only qualification of an already named optional NativeScript expansion task.\",\n  \"privateTaskProviderRetainedOnly\": true,\n  \"sourceOrRuntimeAuthorization\": false\n}\n"
+    }
+  ]
+}

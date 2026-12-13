@@ -1,0 +1,95 @@
+{
+  "schema": "H_RETAINED_TOOL_RESULT_BOUNDARY_INTAKE_V1",
+  "status": "CLOSED_LOCAL_EXECUTOR_NO_EDIT_BROADER_PROVIDER_REACHABILITY_UNQUALIFIED",
+  "sourceBindings": {
+    "engine": {
+      "bytes": 71563,
+      "sha256": "df580e19d4bcda2d907ab4a0fdfe91b2e071e9f3dbba799776697daea5b08700",
+      "gitBlob": "dca1b1191ea7fc1b8055e9359c11a6c07496638e"
+    },
+    "models": {
+      "bytes": 10469,
+      "sha256": "d96def32b5ea7dc6ddc2f247372ccd3d45feeedeb6f302d0d96614db6412148b",
+      "gitBlob": "75ff463c9a3fbdc6f2b1d3bf5428f8d358ef60ef"
+    },
+    "google": {
+      "bytes": 55180,
+      "sha256": "ddca867a6dc974996328d982a85a374775d8d612ecdb60e1b5d1a3946cc97827",
+      "gitBlob": "30c14715daf6d197e6baf92dd78bee32403c8685"
+    }
+  },
+  "finding": "Local execute closures always return the original three-field envelope and the local result projector matches it. The original Google producer can emit code_execution result objects with outcome/output, but actual admission of provider-owned results through this Engine's function-only ToolSet has not been qualified.",
+  "missingContract": "Pinned SDK Tool default kind and StreamText providerExecuted result admission/correlation.",
+  "limits": "No source proposal, generic object fallback, product/test execution or external source read. A provider-owned source representation alone does not establish a reachable product bug.",
+  "blocks": [
+    {
+      "name": "local-executor-envelope",
+      "path": "Packages/HanlinPlatform/Sources/HanlinChatCore/HanlinAISDKAgentEngine.swift",
+      "ref": "1033948d7e151eead08d807657c86b70602e3cee",
+      "whole": {
+        "bytes": 71563,
+        "sha256": "df580e19d4bcda2d907ab4a0fdfe91b2e071e9f3dbba799776697daea5b08700",
+        "gitBlob": "dca1b1191ea7fc1b8055e9359c11a6c07496638e"
+      },
+      "startLine": 1105,
+      "endLine": 1124,
+      "text": "                    let output: HanlinAISDKToolExecutionOutput\n                    if let execute = definition.executeWithInputProvenance {\n                        output = try await execute(arguments, options.toolCallId, provenance)\n                    } else {\n                        output = try await definition.execute(arguments, options.toolCallId)\n                    }\n                    return .value(.object([\n                        \"modelText\": .string(output.modelText),\n                        \"resultReference\": output.resultReference.map(JSONValue.string) ?? .null,\n                        \"isError\": .bool(output.isError)\n                    ]))\n                },\n                toModelOutput: { output in\n                    let projected = toolResult(from: output)\n                    if projected.isError {\n                        return .errorText(value: projected.modelText)\n                    }\n                    return .text(value: projected.modelText)\n                }\n            )\n",
+      "pin": {
+        "bytes": 1016,
+        "sha256": "07907714831c7ec2e13a5447309f6c8c2358d925f9c16b09e2487a5f9f601c4d",
+        "gitBlob": "6d353ffcc1b1ce858c43d54702be3e30742c85cc"
+      }
+    },
+    {
+      "name": "result-projector",
+      "path": "Packages/HanlinPlatform/Sources/HanlinChatCore/HanlinAISDKAgentEngine.swift",
+      "ref": "1033948d7e151eead08d807657c86b70602e3cee",
+      "whole": {
+        "bytes": 71563,
+        "sha256": "df580e19d4bcda2d907ab4a0fdfe91b2e071e9f3dbba799776697daea5b08700",
+        "gitBlob": "dca1b1191ea7fc1b8055e9359c11a6c07496638e"
+      },
+      "startLine": 1203,
+      "endLine": 1218,
+      "text": "    private static func toolResult(from result: TypedToolResult) -> HanlinAISDKToolExecutionOutput {\n        toolResult(from: result.output)\n    }\n\n    private static func toolResult(from value: JSONValue) -> HanlinAISDKToolExecutionOutput {\n        guard case .object(let object) = value else {\n            return HanlinAISDKToolExecutionOutput(modelText: (try? jsonString(value)) ?? String(describing: value))\n        }\n        let modelText: String\n        if case .string(let value) = object[\"modelText\"] { modelText = value } else { modelText = \"\" }\n        let reference: String?\n        if case .string(let value) = object[\"resultReference\"] { reference = value } else { reference = nil }\n        let isError: Bool\n        if case .bool(let value) = object[\"isError\"] { isError = value } else { isError = false }\n        return HanlinAISDKToolExecutionOutput(modelText: modelText, resultReference: reference, isError: isError)\n    }\n",
+      "pin": {
+        "bytes": 940,
+        "sha256": "1a93395d3e6bfc28f1cd913e70cbbdb85d4783996cbecad96b1280e5920fda39",
+        "gitBlob": "99b0d594653bc8b97da108045fc0f516a0c00a63"
+      }
+    },
+    {
+      "name": "google-live-provider-result",
+      "path": "Sources/GoogleProvider/GoogleGenerativeAILanguageModel.swift",
+      "ref": "abf0921c6e89e6521cc2b510ff11016b45a0ef08",
+      "whole": {
+        "bytes": 55180,
+        "sha256": "ddca867a6dc974996328d982a85a374775d8d612ecdb60e1b5d1a3946cc97827",
+        "gitBlob": "30c14715daf6d197e6baf92dd78bee32403c8685"
+      },
+      "startLine": 1143,
+      "endLine": 1189,
+      "text": "    for part in parts {\n        if let executableCode = part.executableCode, let code = executableCode.code {\n            let toolCallId = generateId()\n            lastCodeExecutionToolCallId = toolCallId\n\n            // Serialize executableCode as-is without adding defaults\n            var argsDict: [String: JSONValue] = [\"code\": .string(code)]\n            if let language = executableCode.language {\n                argsDict[\"language\"] = .string(language)\n            }\n            let argsObject: JSONValue = .object(argsDict)\n\n            continuation.yield(\n                .toolCall(\n                    LanguageModelV3ToolCall(\n                        toolCallId: toolCallId,\n                        toolName: \"code_execution\",\n                        input: stringifyJSONValue(argsObject),\n                        providerExecuted: true,\n                        providerMetadata: nil\n                    )\n                )\n            )\n        } else if let result = part.codeExecutionResult, let toolCallId = lastCodeExecutionToolCallId {\n            // Match upstream: include empty string when output is missing.\n            var resultDict: [String: JSONValue] = [:]\n            if let outcome = result.outcome {\n                resultDict[\"outcome\"] = .string(outcome)\n            }\n            resultDict[\"output\"] = .string(result.output ?? \"\")\n            let resultObject: JSONValue = .object(resultDict)\n            continuation.yield(\n                .toolResult(\n                    LanguageModelV3ToolResult(\n                        toolCallId: toolCallId,\n                        toolName: \"code_execution\",\n                        result: resultObject,\n                        providerMetadata: nil\n                    )\n                )\n            )\n            lastCodeExecutionToolCallId = nil\n        } else if let text = part.text {\n            let providerMetadata = metadataFromThoughtSignature(\n                part.thoughtSignature,\n                providerOptionsName: providerOptionsName\n            )\n",
+      "pin": {
+        "bytes": 2042,
+        "sha256": "f0482367fca4bacec7c8d6d923d1b58e29f33d0826fe4cf9a8a976b94d1bd33b",
+        "gitBlob": "1406c951ad48c6cb030871cf5d5a681cdecd077d"
+      }
+    }
+  ],
+  "closedAtUTC": "2026-12-13T05:28:51.838Z",
+  "disposition": {
+    "localExecutor": "NO_EDIT: the actual producer constructs all three envelope fields and the projector consumes that exact shape.",
+    "broaderProviderOwnedResult": "UNQUALIFIED: no recovered defining Tool default-kind or StreamText providerExecuted admission/correlation body in the currently retained H3/H6 source corpus; no hypothetical fallback authored.",
+    "newSourceGET": 0,
+    "newPeer": 0,
+    "newTests": 0,
+    "productWrites": 0
+  },
+  "provenance": {
+    "engineCustody": "Complete context/HanlinAISDKAgentEngine.swift in original H6 39e379dbd36d180b6064da2c596bdf9766643e30.",
+    "modelsCustody": "Complete context/HanlinAISDKModels.swift in that same original H6.",
+    "googleCustody": "Complete upstream/GoogleGenerativeAILanguageModel.swift and original request/provider envelope in H15 9986ab00a871206d11d819be42fbbe19b3862ac8.",
+    "unreadReference": "H6 retains original H3 b089f612c9c2f7c4dbf2aad4af31f1d0bd98f09f as a locator; no new read or inferred defining member was made."
+  }
+}
