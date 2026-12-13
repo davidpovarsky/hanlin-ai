@@ -1,0 +1,73 @@
+{
+  "kind": "CI_SDK_READ_ACCESS_LOCAL_NODE_TESTS",
+  "proposalReceipt": "dd323840e6cce7f74d200efed0b0acc933a941fc",
+  "fixedBase": "e862548ab0e918f0d4de1b195255af0ecb51adcc",
+  "uid": 999,
+  "root": "/mnt/development/projects/shortcuts-ci-sdk-read-auth-20261211-1204-3be487f3",
+  "startedAt": "2026-12-11T12:04:34.165833+00:00",
+  "endedAt": "2026-12-11T12:04:35.736450+00:00",
+  "durationSeconds": 1.5705986079992726,
+  "node": "v24.22.0",
+  "argv": [
+    "/usr/local/bin/node",
+    "--test",
+    "Scripts/CI/Tests/itorah-sdk-read-access.test.mjs"
+  ],
+  "returncode": 0,
+  "timedOut": false,
+  "stdout": "\u2714 missing and malformed inputs fail before creating credentials or exporting configuration (10.638615ms)\n\u2714 setup retains a single owned key and pinned host key while exporting no private contents (5.568084ms)\n\u2714 inherited Git entries remain exact and conflicting transports fail before key creation (13.564747ms)\n\u2714 a real setup write failure removes material already written and leaves a usable cleanup record (2.701265ms)\n\u2714 post cleanup is idempotent and refuses foreign directories and symlinks (2.897019ms)\n\u2714 only exact SDK upload-pack operations are admitted, including Git protocol-v2 arguments (1.597084ms)\n\u2714 SDK SSH uses the pinned host and owned key without agent, password, proxy or forwarding fallback (4.537606ms)\n\u2714 host-key tampering and a symlinked identity are rejected before any SSH invocation (3.562349ms)\n\u2714 the checked-in host key is bound to GitHub official Ed25519 fingerprint (0.450733ms)\n\u2139 tests 9\n\u2139 suites 0\n\u2139 pass 9\n\u2139 fail 0\n\u2139 cancelled 0\n\u2139 skipped 0\n\u2139 todo 0\n\u2139 duration_ms 244.207944\n",
+  "stderr": "",
+  "sources": [
+    {
+      "path": ".github/actions/itorah-shortcuts-sdk-read-access/read-access.mjs",
+      "parent": null,
+      "gitBlob": "522f54d3a53881716e2bb2ebaa76572bd5bc35c8",
+      "bytes": 11716,
+      "sha256": "ddb7bdaf13c2ee1a358b67779760e2f5f51703cd0483ba7e3d57a84139f20f54",
+      "mode": "100644",
+      "fullReadbackExact": true
+    },
+    {
+      "path": "Scripts/CI/Tests/itorah-sdk-read-access.test.mjs",
+      "parent": null,
+      "gitBlob": "7fe951715a1ffb9b7ec4fd5a4b2b25500641cc31",
+      "bytes": 13469,
+      "sha256": "dc6847ad3ab551f13223ca07c97b67103de6666398009fdd5bfe60ac8ad931a8",
+      "mode": "100644",
+      "fullReadbackExact": true
+    }
+  ],
+  "sourceBytesUnchanged": true,
+  "expectedNames": [
+    "missing and malformed inputs fail before creating credentials or exporting configuration",
+    "setup retains a single owned key and pinned host key while exporting no private contents",
+    "inherited Git entries remain exact and conflicting transports fail before key creation",
+    "a real setup write failure removes material already written and leaves a usable cleanup record",
+    "post cleanup is idempotent and refuses foreign directories and symlinks",
+    "only exact SDK upload-pack operations are admitted, including Git protocol-v2 arguments",
+    "SDK SSH uses the pinned host and owned key without agent, password, proxy or forwarding fallback",
+    "host-key tampering and a symlinked identity are rejected before any SSH invocation",
+    "the checked-in host key is bound to GitHub official Ed25519 fingerprint"
+  ],
+  "tmpRemaining": [],
+  "physicalObservations": [
+    {
+      "atUTC": "2026-12-11T12:04:34.735700+00:00",
+      "pid": 1237570,
+      "pidAbsent": true,
+      "pgid": 1237570,
+      "groupAbsent": true
+    },
+    {
+      "atUTC": "2026-12-11T12:04:35.735979+00:00",
+      "pid": 1237570,
+      "pidAbsent": true,
+      "pgid": 1237570,
+      "groupAbsent": true
+    }
+  ],
+  "credentialCreated": false,
+  "accessGranted": false,
+  "networkInvokedByTests": false,
+  "nativeAcceptance": false
+}

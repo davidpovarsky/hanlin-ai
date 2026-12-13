@@ -1,0 +1,511 @@
+{
+  "schemaVersion": 1,
+  "kind": "PR61_REFRESH_COMPLETE_SOURCE_AND_TREE_MAP_INVERSES",
+  "repository": "davidpovarsky/hanlin-ai",
+  "targetTree": "1d503e1b140d7d68f58ee7b28f7d572a3be072e6",
+  "map": {
+    "gitBlob": "d0fa7f2b360895844a5a8140efbb812bfd4f94c9",
+    "bytes": 24751,
+    "sha256": "54ba58eb62761a633a3481bbd4547933ab7636d90a51f85aea19ac4ec44e13dc"
+  },
+  "patch": {
+    "gitBlob": "c2c9ef1fdad83449a5c2783ce702b5e58681c833",
+    "bytes": 39572,
+    "sha256": "acc5492dc17acbc3d6d0b1f493d1570a1c4f30a95f5aca0565786c2a5db5dc5c"
+  },
+  "rules": {
+    "sourceForward": "Apply seven groups in listed order, whole-body Git/SHA guards after each. Existing textual bodies are read from the exact parent blob; additions require path absence.",
+    "sourceReverse": "Apply groups in reverse order. Whole parent identities are required; absent paths are restored as absence, not empty files.",
+    "treeReverse": "The 14 object transitions below restore the selected target tree’s exact previous leaves/modes. All unlisted tree entries remain inherited. This is an inert data description, not a deletion operation.",
+    "PR61Ancestry": "The refresh preserves11e895 as first parent. This root-base inverse does not claim that reversing an unrelated target-branch advance reconstructs the whole old PR61 tree."
+  },
+  "sourceGroups": [
+    {
+      "id": "create-0",
+      "path": ".github/actions/itorah-shortcuts-sdk-read-access/action.yml",
+      "beforePathState": "absent",
+      "afterPathState": "regular100644",
+      "before": null,
+      "after": {
+        "gitBlob": "20c78dc55d1fdb73e1cff8f5a9f4ca112a10d1ad",
+        "bytes": 528,
+        "sha256": "181724b135094ffbb172b17420ef44bae72a4f87bfee2da154f3e7d050b35b18"
+      },
+      "offsetCharacters": 0,
+      "offsetUTF8": 0,
+      "beforeText": "",
+      "afterText": "name: Read a pinned Hanlin private dependency\ndescription: Job-local SSH read access to one explicitly allowlisted private repository.\ninputs:\n  read_key:\n    description: Approved read-only deploy key for the selected repository from its dedicated Actions secret.\n    required: true\n  target:\n    description: Explicit allowlisted target, itorah-shortcuts-sdk or task-visualization-kit.\n    required: false\n    default: itorah-shortcuts-sdk\nruns:\n  using: node24\n  main: read-access.mjs\n  post: cleanup.mjs\n  post-if: always()\n",
+      "forwardRule": "Require path absent, then create exactly afterText as Git mode100644.",
+      "inverseRule": "Require whole afterText and identity, then restore path absence; no host deletion is performed.",
+      "forwardWholeExact": true,
+      "inverseWholeExact": true
+    },
+    {
+      "id": "create-1",
+      "path": ".github/actions/itorah-shortcuts-sdk-read-access/read-access.mjs",
+      "beforePathState": "absent",
+      "afterPathState": "regular100644",
+      "before": null,
+      "after": {
+        "gitBlob": "b3ea7560c930f7051fe42e4bbf384fb5790c464f",
+        "bytes": 13847,
+        "sha256": "c59054d9a05ecdae5e372e4ef4aafca377c188112816b5e395277228371ef1c6"
+      },
+      "offsetCharacters": 0,
+      "offsetUTF8": 0,
+      "beforeText": "",
+      "afterText": "import fs from 'node:fs';\nimport path from 'node:path';\nimport crypto from 'node:crypto';\nimport { spawnSync } from 'node:child_process';\nimport { fileURLToPath } from 'node:url';\n\nexport const SDK_HTTPS_URL = 'https://github.com/davidpovarsky/iTorahShortcutsKit';\nexport const SDK_SSH_ALIAS = 'hanlin-itorah-shortcuts-sdk';\nexport const AUTH_DIRECTORY_VARIABLE = 'ITORAH_SHORTCUTS_SDK_AUTH_DIRECTORY';\nexport const STATE_DIRECTORY_VARIABLE = 'itorahSdkReadDirectory';\nexport const DIRECTORY_PREFIX = 'hanlin-itorah-sdk-read-';\n// GitHub's published Ed25519 host key; changes require a reviewed source update.\n// https://docs.github.com/en/authentication/keeping-your-account-and-data-secure/githubs-ssh-key-fingerprints\nexport const GITHUB_KNOWN_HOST = 'github.com ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIOMqqnkVzrm0SdG6UOoqKLsabgH5C9okWi0dh2l9GKJl\\n';\nexport const GITHUB_HOST_FINGERPRINT = 'SHA256:+DiY3wvvV6TuJJhbpZisF/zLDA0zPMSvHdkr4UvCOqU';\nconst MODULE_PATH = fileURLToPath(import.meta.url);\nconst READ_COMMANDS = new Set([\n  \"git-upload-pack 'davidpovarsky/iTorahShortcutsKit'\",\n  \"git-upload-pack 'davidpovarsky/iTorahShortcutsKit.git'\",\n  \"git-upload-pack '/davidpovarsky/iTorahShortcutsKit'\",\n  \"git-upload-pack '/davidpovarsky/iTorahShortcutsKit.git'\",\n]);\n\n// Both targets use this one transport, custody and post-cleanup implementation.\n// The original SDK namespace is retained for compatibility; only one target may\n// be configured in a job, enforced by the original transport-conflict checks.\nconst TARGET_VARIABLE = 'HANLIN_PRIVATE_DEPENDENCY_READ_TARGET';\nconst READ_TARGETS = Object.freeze({\n  'itorah-shortcuts-sdk': Object.freeze({\n    name: 'itorah-shortcuts-sdk',\n    httpsURL: SDK_HTTPS_URL,\n    sshAlias: SDK_SSH_ALIAS,\n    repository: 'davidpovarsky/iTorahShortcutsKit',\n    secretName: 'ITORAH_SHORTCUTS_SDK_READ_KEY',\n    readCommands: READ_COMMANDS,\n    configuredMessage: 'Configured Git read transport for the pinned iTorahShortcutsKit repository.',\n  }),\n  'task-visualization-kit': Object.freeze({\n    name: 'task-visualization-kit',\n    httpsURL: 'https://github.com/davidpovarsky/task-visualization-kit',\n    sshAlias: 'hanlin-task-visualization-kit',\n    repository: 'davidpovarsky/task-visualization-kit',\n    secretName: 'TASK_VISUALIZATION_KIT_READ_KEY',\n    readCommands: new Set([\n      \"git-upload-pack 'davidpovarsky/task-visualization-kit'\",\n      \"git-upload-pack 'davidpovarsky/task-visualization-kit.git'\",\n      \"git-upload-pack '/davidpovarsky/task-visualization-kit'\",\n      \"git-upload-pack '/davidpovarsky/task-visualization-kit.git'\",\n    ]),\n    configuredMessage: 'Configured Git read transport for the pinned TaskVisualizationKit repository.',\n  }),\n});\n\nfunction fail(code) {\n  const error = new Error(code);\n  error.name = 'SDKReadAccessError';\n  throw error;\n}\n\nfunction readTarget(name = 'itorah-shortcuts-sdk') {\n  const selected = name === '' ? 'itorah-shortcuts-sdk' : name;\n  if (typeof selected !== 'string' || !Object.hasOwn(READ_TARGETS, selected)) {\n    fail('SDK_READ_ACCESS_TARGET_REJECTED');\n  }\n  return READ_TARGETS[selected];\n}\n\nfunction singleLine(value) {\n  if (typeof value !== 'string' || /[\\0\\r\\n]/.test(value)) fail('SDK_READ_ACCESS_INVALID_PATH_OR_ENVIRONMENT');\n  return value;\n}\n\nfunction shellQuote(value) {\n  return \"'\" + singleLine(value).replaceAll(\"'\", \"'\\\\''\") + \"'\";\n}\n\nexport function verifyPublishedHostKey() {\n  const fields = GITHUB_KNOWN_HOST.trim().split(' ');\n  const digest = crypto.createHash('sha256').update(Buffer.from(fields[2], 'base64')).digest('base64').replace(/=+$/, '');\n  if (fields[0] !== 'github.com' || fields[1] !== 'ssh-ed25519'\n      || 'SHA256:' + digest !== GITHUB_HOST_FINGERPRINT) fail('SDK_READ_ACCESS_HOST_KEY_MISMATCH');\n}\n\nfunction inheritedConfigCount(env) {\n  const raw = env.GIT_CONFIG_COUNT === undefined ? '0' : env.GIT_CONFIG_COUNT;\n  if (!/^(0|[1-9][0-9]*)$/.test(raw) || Number(raw) > 128) fail('SDK_READ_ACCESS_INVALID_GIT_CONFIG_COUNT');\n  const count = Number(raw);\n  for (let index = 0; index < count; index += 1) {\n    if (env['GIT_CONFIG_KEY_' + index] === undefined || env['GIT_CONFIG_VALUE_' + index] === undefined) {\n      fail('SDK_READ_ACCESS_INCOMPLETE_INHERITED_GIT_CONFIG');\n    }\n  }\n  return count;\n}\n\nexport function assertDefaultSSHConfiguration(env, invoke = spawnSync) {\n  for (const name of ['core.sshCommand', 'ssh.variant']) {\n    const result = invoke('git', ['config', '--get', name], {\n      env, encoding: 'utf8', timeout: 3000, maxBuffer: 65536,\n    });\n    if (result.error || result.signal || (result.status !== 0 && result.status !== 1)) {\n      fail('SDK_READ_ACCESS_GIT_CONFIG_QUERY_FAILED');\n    }\n    if (result.status === 0 && name === 'core.sshCommand' && result.stdout.trim()) {\n      fail('SDK_READ_ACCESS_EXISTING_SSH_COMMAND');\n    }\n    if (result.status === 0 && name === 'ssh.variant' && result.stdout.trim() !== 'ssh') {\n      fail('SDK_READ_ACCESS_EXISTING_SSH_VARIANT');\n    }\n  }\n}\n\nfunction runnerDirectory(env) {\n  if (!env.RUNNER_TEMP || !path.isAbsolute(singleLine(env.RUNNER_TEMP))) fail('SDK_READ_ACCESS_RUNNER_TEMP_REQUIRED');\n  return fs.realpathSync(env.RUNNER_TEMP);\n}\n\nfunction commandFile(env, name) {\n  const filename = env[name];\n  if (!filename || !path.isAbsolute(singleLine(filename))) fail('SDK_READ_ACCESS_ACTION_COMMAND_FILE_REQUIRED');\n  const stat = fs.lstatSync(filename);\n  if (!stat.isFile() || stat.isSymbolicLink() || stat.uid !== process.getuid()) {\n    fail('SDK_READ_ACCESS_ACTION_COMMAND_FILE_INVALID');\n  }\n  return filename;\n}\n\nfunction ownDirectory(directory, env, allowAbsent = false) {\n  if (!directory || !path.isAbsolute(singleLine(directory))) fail('SDK_READ_ACCESS_OWNED_DIRECTORY_REQUIRED');\n  const parent = runnerDirectory(env);\n  if (path.dirname(directory) !== parent || !path.basename(directory).startsWith(DIRECTORY_PREFIX)\n      || !/^[a-zA-Z0-9]+$/.test(path.basename(directory).slice(DIRECTORY_PREFIX.length))) {\n    fail('SDK_READ_ACCESS_DIRECTORY_SCOPE_MISMATCH');\n  }\n  let stat;\n  try {\n    stat = fs.lstatSync(directory);\n  } catch (error) {\n    if (allowAbsent && error.code === 'ENOENT') return false;\n    throw error;\n  }\n  if (!stat.isDirectory() || stat.isSymbolicLink() || stat.uid !== process.getuid()\n      || (stat.mode & 0o777) !== 0o700) fail('SDK_READ_ACCESS_DIRECTORY_IDENTITY_MISMATCH');\n  return true;\n}\n\nfunction ownFile(filename) {\n  const stat = fs.lstatSync(filename);\n  if (!stat.isFile() || stat.isSymbolicLink() || stat.uid !== process.getuid()\n      || stat.nlink !== 1 || (stat.mode & 0o777) !== 0o600) fail('SDK_READ_ACCESS_FILE_IDENTITY_MISMATCH');\n}\n\nexport function setup(env = process.env, inspectSSH = assertDefaultSSHConfiguration) {\n  const target = readTarget(env.INPUT_TARGET);\n  const supplied = env.INPUT_READ_KEY;\n  if (typeof supplied !== 'string' || supplied.length === 0) {\n    fail('SDK_READ_KEY_MISSING: approved ' + target.secretName + ' secret is required');\n  }\n  if (Buffer.byteLength(supplied, 'utf8') > 16384 || supplied.includes('\\0')) fail('SDK_READ_KEY_FORMAT_INVALID');\n  const key = supplied.replace(/\\r\\n/g, '\\n').trim() + '\\n';\n  if (!/^-----BEGIN OPENSSH PRIVATE KEY-----\\n[A-Za-z0-9+/=\\n]+\\n-----END OPENSSH PRIVATE KEY-----\\n$/.test(key)) {\n    fail('SDK_READ_KEY_FORMAT_INVALID');\n  }\n  // Never export or save the private input in GITHUB_ENV, GITHUB_STATE or a log.\n  const cleanEnv = { ...env };\n  delete cleanEnv.INPUT_READ_KEY;\n  for (const name of ['GIT_SSH', 'GIT_SSH_COMMAND', 'GIT_SSH_VARIANT', 'GIT_CONFIG_PARAMETERS', AUTH_DIRECTORY_VARIABLE, TARGET_VARIABLE]) {\n    if (cleanEnv[name]) fail('SDK_READ_ACCESS_EXISTING_TRANSPORT_CONFIGURATION');\n  }\n  const count = inheritedConfigCount(cleanEnv);\n  inspectSSH(cleanEnv);\n  verifyPublishedHostKey();\n  const runner = runnerDirectory(cleanEnv);\n  const environmentFile = commandFile(cleanEnv, 'GITHUB_ENV');\n  const stateFile = commandFile(cleanEnv, 'GITHUB_STATE');\n  const directory = fs.mkdtempSync(path.join(runner, DIRECTORY_PREFIX));\n  try {\n    fs.chmodSync(directory, 0o700);\n    // Register cleanup before writing any key material.\n    fs.appendFileSync(stateFile, STATE_DIRECTORY_VARIABLE + '=' + directory + '\\n');\n    fs.writeFileSync(path.join(directory, 'identity'), key, { mode: 0o600, flag: 'wx' });\n    fs.writeFileSync(path.join(directory, 'known_hosts'), GITHUB_KNOWN_HOST, { mode: 0o600, flag: 'wx' });\n    const entries = [\n      [AUTH_DIRECTORY_VARIABLE, directory],\n      ['GIT_CONFIG_KEY_' + count, 'url.ssh://git@' + target.sshAlias + '/' + target.repository + '.insteadOf'],\n      ['GIT_CONFIG_VALUE_' + count, target.httpsURL],\n      ['GIT_CONFIG_KEY_' + (count + 1), 'core.sshCommand'],\n      ['GIT_CONFIG_VALUE_' + (count + 1), shellQuote(process.execPath) + ' ' + shellQuote(MODULE_PATH) + ' ssh'],\n      ['GIT_CONFIG_KEY_' + (count + 2), 'ssh.variant'],\n      ['GIT_CONFIG_VALUE_' + (count + 2), 'ssh'],\n      ['GIT_CONFIG_COUNT', String(count + 3)],\n    ];\n    if (target.name !== 'itorah-shortcuts-sdk') entries.push([TARGET_VARIABLE, target.name]);\n    // Git insteadOf is prefix-based. classifySSH below is the exact-repository\n    // and read-operation boundary, including lookalike/suffix/path rejection.\n    fs.appendFileSync(environmentFile, entries.map(([name, value]) => name + '=' + singleLine(value) + '\\n').join(''));\n    return { directory, inheritedConfigCount: count, exportedNames: entries.map(([name]) => name) };\n  } catch (error) {\n    fs.rmSync(directory, { recursive: true, force: true });\n    throw error;\n  }\n}\n\nexport function cleanup(env = process.env) {\n  const directory = env['STATE_' + STATE_DIRECTORY_VARIABLE];\n  if (!directory || !ownDirectory(directory, env, true)) return;\n  fs.rmSync(directory, { recursive: true });\n  if (fs.existsSync(directory)) fail('SDK_READ_ACCESS_CLEANUP_INCOMPLETE');\n  // GIT_CONFIG_COUNT/KEY/VALUE are job-local environment only; no Git config,\n  // HOME, SSH agent, repository, package URL or lock file was changed.\n}\n\nexport function classifySSH(args, targetName = 'itorah-shortcuts-sdk') {\n  const target = readTarget(targetName);\n  if (!Array.isArray(args) || args.some(value => typeof value !== 'string' || /[\\0\\r\\n]/.test(value))) {\n    fail('SDK_READ_ACCESS_INVALID_SSH_ARGUMENTS');\n  }\n  if (!args.some(value => value.includes(target.sshAlias))) {\n    if (args.some(value => Object.values(READ_TARGETS).some(other => value.includes(other.sshAlias)))) {\n      fail('SDK_READ_ACCESS_TARGET_MISMATCH');\n    }\n    return { sdk: false };\n  }\n  let index = 0;\n  while (index < args.length && args[index].startsWith('-')) {\n    if (args[index] === '-o' && args[index + 1] === 'SendEnv=GIT_PROTOCOL') index += 2;\n    else if (args[index] === '-oSendEnv=GIT_PROTOCOL') index += 1;\n    else if (args[index] === '-p' && args[index + 1] === '22') index += 2;\n    else fail('SDK_READ_ACCESS_SSH_OPTIONS_REJECTED');\n  }\n  if (args[index] !== 'git@' + target.sshAlias || args.length !== index + 2 || !target.readCommands.has(args[index + 1])) {\n    fail('SDK_READ_ACCESS_REPOSITORY_OR_OPERATION_REJECTED');\n  }\n  return { sdk: true, command: args[index + 1] };\n}\n\nexport function sshCommand(args, env = process.env) {\n  const invocation = classifySSH(args, env[TARGET_VARIABLE]);\n  if (!invocation.sdk) return { sdk: false, executable: '/usr/bin/ssh', args: [...args] };\n  const directory = env[AUTH_DIRECTORY_VARIABLE];\n  ownDirectory(directory, env);\n  const identity = path.join(directory, 'identity');\n  const knownHosts = path.join(directory, 'known_hosts');\n  ownFile(identity);\n  ownFile(knownHosts);\n  if (fs.readFileSync(knownHosts, 'utf8') !== GITHUB_KNOWN_HOST) fail('SDK_READ_ACCESS_HOST_KEY_MISMATCH');\n  return {\n    sdk: true,\n    executable: '/usr/bin/ssh',\n    args: [\n      '-F', '/dev/null',\n      '-o', 'BatchMode=yes',\n      '-o', 'IdentitiesOnly=yes',\n      '-o', 'IdentityAgent=none',\n      '-o', 'IdentityFile=' + identity,\n      '-o', 'AddKeysToAgent=no',\n      '-o', 'PreferredAuthentications=publickey',\n      '-o', 'PasswordAuthentication=no',\n      '-o', 'KbdInteractiveAuthentication=no',\n      '-o', 'ForwardAgent=no',\n      '-o', 'ClearAllForwardings=yes',\n      '-o', 'ControlMaster=no',\n      '-o', 'ControlPath=none',\n      '-o', 'ProxyCommand=none',\n      '-o', 'ProxyJump=none',\n      '-o', 'StrictHostKeyChecking=yes',\n      '-o', 'HostKeyAlias=github.com',\n      '-o', 'HostKeyAlgorithms=ssh-ed25519',\n      '-o', 'UserKnownHostsFile=' + knownHosts,\n      '-o', 'GlobalKnownHostsFile=/dev/null',\n      '-o', 'UpdateHostKeys=no',\n      '-o', 'VerifyHostKeyDNS=no',\n      '-o', 'ConnectTimeout=15',\n      '-o', 'ConnectionAttempts=1',\n      '-o', 'SendEnv=GIT_PROTOCOL',\n      '-o', 'LogLevel=ERROR',\n      'git@github.com', invocation.command,\n    ],\n  };\n}\n\nexport function runSSH(args, env = process.env) {\n  const command = sshCommand(args, env);\n  const childEnv = command.sdk\n    ? Object.fromEntries(['PATH', 'LANG', 'LC_ALL', 'LC_CTYPE', 'TMPDIR', 'GIT_PROTOCOL']\n      .filter(name => env[name] !== undefined).map(name => [name, env[name]]))\n    : { ...env };\n  delete childEnv.INPUT_READ_KEY;\n  const result = spawnSync(command.executable, command.args, { env: childEnv, stdio: 'inherit' });\n  if (result.error || result.signal || result.status === null) return 255;\n  return result.status;\n}\n\nexport function reportFailure(error) {\n  console.error(error?.name === 'SDKReadAccessError' ? error.message : 'SDK_READ_ACCESS_FAILED');\n  process.exitCode = 1;\n}\n\nif (process.argv[1] && path.resolve(process.argv[1]) === MODULE_PATH) {\n  try {\n    if (process.argv[2] === 'ssh') process.exitCode = runSSH(process.argv.slice(3));\n    else if (process.argv.length === 2) {\n      setup();\n      console.log(readTarget(process.env.INPUT_TARGET).configuredMessage);\n    } else fail('SDK_READ_ACCESS_ARGUMENTS_REJECTED');\n  } catch (error) {\n    reportFailure(error);\n  }\n}\n",
+      "forwardRule": "Require path absent, then create exactly afterText as Git mode100644.",
+      "inverseRule": "Require whole afterText and identity, then restore path absence; no host deletion is performed.",
+      "forwardWholeExact": true,
+      "inverseWholeExact": true
+    },
+    {
+      "id": "create-2",
+      "path": ".github/actions/itorah-shortcuts-sdk-read-access/cleanup.mjs",
+      "beforePathState": "absent",
+      "afterPathState": "regular100644",
+      "before": null,
+      "after": {
+        "gitBlob": "35bfb98515f6e33348a1a6c046dee3a1b350e922",
+        "bytes": 124,
+        "sha256": "7242b49089dc7ecc460ee1ca1d5c484ed70b498635f29d46a3ea4abdd26eb4ee"
+      },
+      "offsetCharacters": 0,
+      "offsetUTF8": 0,
+      "beforeText": "",
+      "afterText": "import { cleanup, reportFailure } from './read-access.mjs';\n\ntry {\n  cleanup();\n} catch (error) {\n  reportFailure(error);\n}\n",
+      "forwardRule": "Require path absent, then create exactly afterText as Git mode100644.",
+      "inverseRule": "Require whole afterText and identity, then restore path absence; no host deletion is performed.",
+      "forwardWholeExact": true,
+      "inverseWholeExact": true
+    },
+    {
+      "id": "create-3",
+      "path": "Scripts/CI/Tests/itorah-sdk-read-access.test.mjs",
+      "beforePathState": "absent",
+      "afterPathState": "regular100644",
+      "before": null,
+      "after": {
+        "gitBlob": "9296129902058a36bfd5c731c7fc58187909d3c8",
+        "bytes": 21588,
+        "sha256": "f9e7f54cbfa5317d88dfa961d7599469baaa053b0f098ab680e6b919cc601e80"
+      },
+      "offsetCharacters": 0,
+      "offsetUTF8": 0,
+      "beforeText": "",
+      "afterText": "import test from 'node:test';\nimport assert from 'node:assert/strict';\nimport fs from 'node:fs';\nimport os from 'node:os';\nimport path from 'node:path';\nimport {\n  AUTH_DIRECTORY_VARIABLE, DIRECTORY_PREFIX, GITHUB_KNOWN_HOST,\n  GITHUB_HOST_FINGERPRINT, SDK_HTTPS_URL, SDK_SSH_ALIAS,\n  STATE_DIRECTORY_VARIABLE, setup, cleanup, classifySSH, sshCommand,\n  verifyPublishedHostKey, assertDefaultSSHConfiguration,\n} from '../../../.github/actions/itorah-shortcuts-sdk-read-access/read-access.mjs';\n\n// Deliberately not an SSH key: this is only a format-shaped, non-credential\n// fixture for local file custody. No test calls SSH, GitHub or a native build.\nconst FORMAT_ONLY_KEY = '-----BEGIN OPENSSH PRIVATE KEY-----\\n'\n  + Buffer.from('not-an-ssh-key-or-authorized-credential').toString('base64')\n  + '\\n-----END OPENSSH PRIVATE KEY-----\\n';\n\nfunction fixture(t) {\n  const root = fs.realpathSync(fs.mkdtempSync(path.join(os.tmpdir(), 'itorah-read-test-')));\n  t.after(() => fs.rmSync(root, { recursive: true, force: true }));\n  const environmentFile = path.join(root, 'environment');\n  const stateFile = path.join(root, 'state');\n  fs.writeFileSync(environmentFile, '', { mode: 0o600 });\n  fs.writeFileSync(stateFile, '', { mode: 0o600 });\n  const env = {\n    RUNNER_TEMP: root,\n    GITHUB_ENV: environmentFile,\n    GITHUB_STATE: stateFile,\n    INPUT_READ_KEY: FORMAT_ONLY_KEY,\n  };\n  return { root, env, environmentFile, stateFile };\n}\n\nfunction entries(filename) {\n  return Object.fromEntries(fs.readFileSync(filename, 'utf8').trim().split('\\n').filter(Boolean).map(line => {\n    const index = line.indexOf('=');\n    return [line.slice(0, index), line.slice(index + 1)];\n  }));\n}\n\nfunction prepare(f) {\n  let inspected = false;\n  const result = setup(f.env, env => {\n    inspected = true;\n    assert.equal(env.INPUT_READ_KEY, undefined);\n  });\n  assert.equal(inspected, true);\n  return result;\n}\n\nfunction postEnv(f, directory) {\n  return { RUNNER_TEMP: f.root, ['STATE_' + STATE_DIRECTORY_VARIABLE]: directory };\n}\n\ntest('missing and malformed inputs fail before creating credentials or exporting configuration', t => {\n  const f = fixture(t);\n  for (const value of [undefined, '', 'plain text', 'x'.repeat(16385), FORMAT_ONLY_KEY + '\\0']) {\n    const env = { ...f.env, INPUT_READ_KEY: value };\n    assert.throws(() => setup(env, () => assert.fail('invalid key must not inspect Git')), /SDK_READ_KEY_/);\n    assert.deepEqual(fs.readdirSync(f.root).sort(), ['environment', 'state']);\n    assert.equal(fs.readFileSync(f.environmentFile, 'utf8'), '');\n    assert.equal(fs.readFileSync(f.stateFile, 'utf8'), '');\n  }\n});\n\ntest('setup retains a single owned key and pinned host key while exporting no private contents', t => {\n  const f = fixture(t);\n  const result = prepare(f);\n  assert.equal(path.dirname(result.directory), f.root);\n  assert.ok(path.basename(result.directory).startsWith(DIRECTORY_PREFIX));\n  assert.equal(fs.lstatSync(result.directory).mode & 0o777, 0o700);\n  assert.deepEqual(fs.readdirSync(result.directory).sort(), ['identity', 'known_hosts']);\n  for (const name of ['identity', 'known_hosts']) {\n    const stat = fs.lstatSync(path.join(result.directory, name));\n    assert.equal(stat.mode & 0o777, 0o600);\n    assert.equal(stat.nlink, 1);\n    assert.equal(stat.uid, process.getuid());\n  }\n  assert.equal(fs.readFileSync(path.join(result.directory, 'identity'), 'utf8'), FORMAT_ONLY_KEY);\n  assert.equal(fs.readFileSync(path.join(result.directory, 'known_hosts'), 'utf8'), GITHUB_KNOWN_HOST);\n  const exported = entries(f.environmentFile);\n  assert.equal(exported[AUTH_DIRECTORY_VARIABLE], result.directory);\n  assert.equal(exported.GIT_CONFIG_COUNT, '3');\n  assert.equal(exported.GIT_CONFIG_VALUE_0, SDK_HTTPS_URL);\n  assert.equal(exported.GIT_CONFIG_KEY_1, 'core.sshCommand');\n  assert.equal(exported.GIT_CONFIG_KEY_2, 'ssh.variant');\n  assert.equal(exported.GIT_CONFIG_VALUE_2, 'ssh');\n  assert.equal(entries(f.stateFile)[STATE_DIRECTORY_VARIABLE], result.directory);\n  for (const filename of [f.environmentFile, f.stateFile]) {\n    const content = fs.readFileSync(filename, 'utf8');\n    assert.equal(content.includes(FORMAT_ONLY_KEY.trim()), false);\n    assert.equal(content.includes('OPENSSH PRIVATE KEY'), false);\n    assert.equal(content.includes('INPUT_READ_KEY'), false);\n  }\n});\n\ntest('inherited Git entries remain exact and conflicting transports fail before key creation', t => {\n  const f = fixture(t);\n  f.env.GIT_CONFIG_COUNT = '2';\n  f.env.GIT_CONFIG_KEY_0 = 'example.first';\n  f.env.GIT_CONFIG_VALUE_0 = 'first-value';\n  f.env.GIT_CONFIG_KEY_1 = 'example.second';\n  f.env.GIT_CONFIG_VALUE_1 = 'second=value';\n  const before = { ...f.env };\n  const result = prepare(f);\n  const exported = entries(f.environmentFile);\n  assert.equal(exported.GIT_CONFIG_COUNT, '5');\n  assert.equal(exported.GIT_CONFIG_KEY_2, 'url.ssh://git@' + SDK_SSH_ALIAS + '/davidpovarsky/iTorahShortcutsKit.insteadOf');\n  assert.equal(exported.GIT_CONFIG_VALUE_2, SDK_HTTPS_URL);\n  assert.equal(exported.GIT_CONFIG_KEY_0, undefined);\n  assert.equal(exported.GIT_CONFIG_KEY_1, undefined);\n  assert.deepEqual(f.env, before);\n  cleanup(postEnv(f, result.directory));\n  for (const name of ['GIT_SSH', 'GIT_SSH_COMMAND', 'GIT_SSH_VARIANT', 'GIT_CONFIG_PARAMETERS', AUTH_DIRECTORY_VARIABLE]) {\n    assert.throws(() => setup({ ...f.env, [name]: 'preexisting' }, () => {}), /EXISTING_TRANSPORT_CONFIGURATION/);\n    assert.equal(fs.readdirSync(f.root).some(value => value.startsWith(DIRECTORY_PREFIX)), false);\n  }\n  assert.throws(() => setup({ ...f.env, GIT_CONFIG_COUNT: '2', GIT_CONFIG_VALUE_1: undefined }, () => {}), /INCOMPLETE_INHERITED_GIT_CONFIG/);\n\n  for (const variant of [undefined, 'ssh', 'auto', 'simple', 'plink', 'putty', 'tortoiseplink', '']) {\n    const probe = fixture(t);\n    const queried = [];\n    const inspect = env => assertDefaultSSHConfiguration(env, (command, args, options) => {\n      assert.equal(command, 'git');\n      assert.deepEqual(args.slice(0, 2), ['config', '--get']);\n      assert.equal(options.env, env);\n      assert.equal(env.INPUT_READ_KEY, undefined);\n      assert.equal(options.timeout, 3000);\n      assert.equal(options.maxBuffer, 65536);\n      queried.push(args[2]);\n      return args[2] === 'ssh.variant' && variant !== undefined\n        ? { status: 0, stdout: variant + '\\n' }\n        : { status: 1, stdout: '' };\n    });\n    if (variant === undefined || variant === 'ssh') {\n      const accepted = setup(probe.env, inspect);\n      assert.equal(entries(probe.environmentFile).GIT_CONFIG_VALUE_2, 'ssh');\n      cleanup(postEnv(probe, accepted.directory));\n    } else {\n      assert.throws(() => setup(probe.env, inspect), /EXISTING_SSH_VARIANT/);\n      assert.deepEqual(fs.readdirSync(probe.root).sort(), ['environment', 'state']);\n      assert.equal(fs.readFileSync(probe.environmentFile, 'utf8'), '');\n      assert.equal(fs.readFileSync(probe.stateFile, 'utf8'), '');\n    }\n    assert.deepEqual(queried, ['core.sshCommand', 'ssh.variant']);\n  }\n  const failedQuery = fixture(t);\n  assert.throws(() => setup(failedQuery.env, env => assertDefaultSSHConfiguration(env, (_command, args) => (\n    args[2] === 'core.sshCommand' ? { status: 1, stdout: '' } : { status: 128, stdout: '' }\n  ))), /GIT_CONFIG_QUERY_FAILED/);\n  assert.deepEqual(fs.readdirSync(failedQuery.root).sort(), ['environment', 'state']);\n});\n\ntest('a real setup write failure removes material already written and leaves a usable cleanup record', t => {\n  const f = fixture(t);\n  const originalAppend = fs.appendFileSync;\n  let sawOwnedFiles = false;\n  fs.appendFileSync = function (filename, ...args) {\n    if (filename === f.environmentFile) {\n      const directory = entries(f.stateFile)[STATE_DIRECTORY_VARIABLE];\n      assert.equal(fs.existsSync(path.join(directory, 'identity')), true);\n      assert.equal(fs.existsSync(path.join(directory, 'known_hosts')), true);\n      sawOwnedFiles = true;\n      throw new Error('injected environment-file write failure');\n    }\n    return originalAppend.call(this, filename, ...args);\n  };\n  try {\n    assert.throws(() => prepare(f), /injected environment-file write failure/);\n  } finally {\n    fs.appendFileSync = originalAppend;\n  }\n  assert.equal(sawOwnedFiles, true);\n  const directory = entries(f.stateFile)[STATE_DIRECTORY_VARIABLE];\n  assert.equal(fs.existsSync(directory), false);\n  assert.equal(fs.readFileSync(f.environmentFile, 'utf8'), '');\n  assert.doesNotThrow(() => cleanup(postEnv(f, directory)));\n});\n\ntest('post cleanup is idempotent and refuses foreign directories and symlinks', t => {\n  const f = fixture(t);\n  const { directory } = prepare(f);\n  cleanup(postEnv(f, directory));\n  assert.equal(fs.existsSync(directory), false);\n  assert.doesNotThrow(() => cleanup(postEnv(f, directory)));\n  const foreign = path.join(f.root, 'foreign-owned-data');\n  fs.mkdirSync(foreign, { mode: 0o700 });\n  fs.writeFileSync(path.join(foreign, 'keep'), 'unchanged');\n  assert.throws(() => cleanup(postEnv(f, foreign)), /DIRECTORY_SCOPE_MISMATCH/);\n  const link = path.join(f.root, DIRECTORY_PREFIX + 'linked');\n  fs.symlinkSync(foreign, link, 'dir');\n  assert.throws(() => cleanup(postEnv(f, link)), /DIRECTORY_IDENTITY_MISMATCH/);\n  assert.equal(fs.readFileSync(path.join(foreign, 'keep'), 'utf8'), 'unchanged');\n});\n\ntest('only exact SDK upload-pack operations are admitted, including Git protocol-v2 arguments', () => {\n  for (const repository of [\n    'davidpovarsky/iTorahShortcutsKit', 'davidpovarsky/iTorahShortcutsKit.git',\n    '/davidpovarsky/iTorahShortcutsKit', '/davidpovarsky/iTorahShortcutsKit.git',\n  ]) {\n    const command = \"git-upload-pack '\" + repository + \"'\";\n    for (const options of [[], ['-o', 'SendEnv=GIT_PROTOCOL'], ['-oSendEnv=GIT_PROTOCOL'], ['-p', '22']]) {\n      assert.deepEqual(classifySSH([...options, 'git@' + SDK_SSH_ALIAS, command]), { sdk: true, command });\n    }\n  }\n  for (const command of [\n    \"git-receive-pack '/davidpovarsky/iTorahShortcutsKit'\",\n    \"git-upload-pack '/davidpovarsky/iTorahShortcutsKitOther'\",\n    \"git-upload-pack '/davidpovarsky/iTorahShortcutsKit.git/extra'\",\n    \"git-upload-pack '/davidpovarsky/iTorahShortcutsKit/../other'\",\n    \"git-upload-pack '/other/iTorahShortcutsKit'\",\n    \"git-upload-pack '/davidpovarsky/iTorahShortcutsKit'; echo wrong\",\n  ]) {\n    assert.throws(() => sshCommand(['git@' + SDK_SSH_ALIAS, command], {}), /REPOSITORY_OR_OPERATION_REJECTED/);\n  }\n  const read = \"git-upload-pack '/davidpovarsky/iTorahShortcutsKit'\";\n  assert.throws(() => classifySSH(['git@' + SDK_SSH_ALIAS + '-other', read]), /REPOSITORY_OR_OPERATION_REJECTED/);\n  assert.throws(() => classifySSH(['-p', '2222', 'git@' + SDK_SSH_ALIAS, read]), /SSH_OPTIONS_REJECTED/);\n  assert.throws(() => classifySSH(['-o', 'StrictHostKeyChecking=no', 'git@' + SDK_SSH_ALIAS, read]), /SSH_OPTIONS_REJECTED/);\n  assert.throws(() => classifySSH(['git@' + SDK_SSH_ALIAS, read, 'extra']), /REPOSITORY_OR_OPERATION_REJECTED/);\n});\n\ntest('SDK SSH uses the pinned host and owned key without agent, password, proxy or forwarding fallback', t => {\n  const f = fixture(t);\n  const { directory } = prepare(f);\n  const command = sshCommand(['git@' + SDK_SSH_ALIAS, \"git-upload-pack '/davidpovarsky/iTorahShortcutsKit'\"], {\n    RUNNER_TEMP: f.root, [AUTH_DIRECTORY_VARIABLE]: directory,\n  });\n  assert.equal(command.sdk, true);\n  assert.equal(command.executable, '/usr/bin/ssh');\n  assert.deepEqual(command.args.slice(0, 2), ['-F', '/dev/null']);\n  for (const option of [\n    'IdentityFile=' + path.join(directory, 'identity'),\n    'UserKnownHostsFile=' + path.join(directory, 'known_hosts'),\n    'GlobalKnownHostsFile=/dev/null', 'StrictHostKeyChecking=yes',\n    'HostKeyAlias=github.com', 'HostKeyAlgorithms=ssh-ed25519',\n    'IdentityAgent=none', 'IdentitiesOnly=yes', 'PasswordAuthentication=no',\n    'KbdInteractiveAuthentication=no', 'ForwardAgent=no', 'ClearAllForwardings=yes',\n    'ProxyCommand=none', 'ProxyJump=none', 'ControlPath=none',\n  ]) assert.ok(command.args.includes(option), option);\n  assert.deepEqual(command.args.slice(-2), ['git@github.com', \"git-upload-pack '/davidpovarsky/iTorahShortcutsKit'\"]);\n  const foreign = ['git@example.test', \"git-upload-pack 'public/project'\"];\n  assert.deepEqual(sshCommand(foreign, {}), { sdk: false, executable: '/usr/bin/ssh', args: foreign });\n});\n\ntest('host-key tampering and a symlinked identity are rejected before any SSH invocation', t => {\n  const f = fixture(t);\n  const { directory } = prepare(f);\n  const env = { RUNNER_TEMP: f.root, [AUTH_DIRECTORY_VARIABLE]: directory };\n  const args = ['git@' + SDK_SSH_ALIAS, \"git-upload-pack '/davidpovarsky/iTorahShortcutsKit'\"];\n  fs.writeFileSync(path.join(directory, 'known_hosts'), 'changed\\n');\n  assert.throws(() => sshCommand(args, env), /HOST_KEY_MISMATCH/);\n  fs.writeFileSync(path.join(directory, 'known_hosts'), GITHUB_KNOWN_HOST);\n  const foreign = path.join(f.root, 'foreign-key');\n  fs.writeFileSync(foreign, FORMAT_ONLY_KEY, { mode: 0o600 });\n  fs.unlinkSync(path.join(directory, 'identity'));\n  fs.symlinkSync(foreign, path.join(directory, 'identity'));\n  assert.throws(() => sshCommand(args, env), /FILE_IDENTITY_MISMATCH/);\n  cleanup(postEnv(f, directory));\n  assert.equal(fs.existsSync(foreign), true);\n});\n\ntest('the checked-in host key is bound to GitHub official Ed25519 fingerprint', () => {\n  assert.equal(GITHUB_HOST_FINGERPRINT, 'SHA256:+DiY3wvvV6TuJJhbpZisF/zLDA0zPMSvHdkr4UvCOqU');\n  assert.doesNotThrow(() => verifyPublishedHostKey());\n});\n\n\ntest('explicit SDK target preserves the original default configuration and unknown targets refuse before writes', t => {\n  for (const target of [undefined, '', 'itorah-shortcuts-sdk']) {\n    const f = fixture(t);\n    if (target !== undefined) f.env.INPUT_TARGET = target;\n    const { directory } = prepare(f);\n    const exported = entries(f.environmentFile);\n    assert.equal(exported.GIT_CONFIG_COUNT, '3');\n    assert.equal(exported.GIT_CONFIG_KEY_0, 'url.ssh://git@' + SDK_SSH_ALIAS + '/davidpovarsky/iTorahShortcutsKit.insteadOf');\n    assert.equal(exported.GIT_CONFIG_VALUE_0, SDK_HTTPS_URL);\n    assert.equal(exported.HANLIN_PRIVATE_DEPENDENCY_READ_TARGET, undefined);\n    assert.equal(entries(f.stateFile)[STATE_DIRECTORY_VARIABLE], directory);\n    cleanup(postEnv(f, directory));\n    assert.equal(fs.existsSync(directory), false);\n  }\n  for (const target of ['other', 'task-visualization-kit-other', ' task-visualization-kit',\n    'https://github.com/davidpovarsky/task-visualization-kit', '__proto__', 'constructor', null, 1]) {\n    const f = fixture(t);\n    assert.throws(() => setup({ ...f.env, INPUT_TARGET: target }, () => assert.fail('unknown target must not inspect Git')),\n      /TARGET_REJECTED/);\n    assert.deepEqual(fs.readdirSync(f.root).sort(), ['environment', 'state']);\n    assert.equal(fs.readFileSync(f.environmentFile, 'utf8'), '');\n    assert.equal(fs.readFileSync(f.stateFile, 'utf8'), '');\n  }\n});\n\ntest('TaskVisualizationKit uses the same owned transport and post cleanup with an explicit fixed target', t => {\n  const f = fixture(t);\n  f.env.INPUT_TARGET = 'task-visualization-kit';\n  f.env.GIT_CONFIG_COUNT = '1';\n  f.env.GIT_CONFIG_KEY_0 = 'example.original';\n  f.env.GIT_CONFIG_VALUE_0 = 'unchanged';\n  const before = { ...f.env };\n  const { directory } = prepare(f);\n  assert.deepEqual(f.env, before);\n  const exported = entries(f.environmentFile);\n  assert.equal(exported.HANLIN_PRIVATE_DEPENDENCY_READ_TARGET, 'task-visualization-kit');\n  assert.equal(exported.GIT_CONFIG_COUNT, '4');\n  assert.equal(exported.GIT_CONFIG_KEY_0, undefined);\n  assert.equal(exported.GIT_CONFIG_KEY_1, 'url.ssh://git@hanlin-task-visualization-kit/davidpovarsky/task-visualization-kit.insteadOf');\n  assert.equal(exported.GIT_CONFIG_VALUE_1, 'https://github.com/davidpovarsky/task-visualization-kit');\n  assert.equal(exported.GIT_CONFIG_KEY_2, 'core.sshCommand');\n  assert.equal(exported.GIT_CONFIG_KEY_3, 'ssh.variant');\n  assert.equal(exported.GIT_CONFIG_VALUE_3, 'ssh');\n  assert.equal(exported[AUTH_DIRECTORY_VARIABLE], directory);\n  assert.equal(entries(f.stateFile)[STATE_DIRECTORY_VARIABLE], directory);\n  assert.equal(path.dirname(directory), f.root);\n  assert.ok(path.basename(directory).startsWith(DIRECTORY_PREFIX));\n  assert.equal(fs.lstatSync(directory).mode & 0o777, 0o700);\n  assert.deepEqual(fs.readdirSync(directory).sort(), ['identity', 'known_hosts']);\n  for (const name of ['identity', 'known_hosts']) {\n    const stat = fs.lstatSync(path.join(directory, name));\n    assert.equal(stat.uid, process.getuid());\n    assert.equal(stat.nlink, 1);\n    assert.equal(stat.mode & 0o777, 0o600);\n  }\n  assert.equal(fs.readFileSync(path.join(directory, 'identity'), 'utf8'), FORMAT_ONLY_KEY);\n  assert.equal(fs.readFileSync(path.join(directory, 'known_hosts'), 'utf8'), GITHUB_KNOWN_HOST);\n  for (const filename of [f.environmentFile, f.stateFile]) {\n    assert.equal(fs.readFileSync(filename, 'utf8').includes(FORMAT_ONLY_KEY.trim()), false);\n    assert.equal(fs.readFileSync(filename, 'utf8').includes('OPENSSH PRIVATE KEY'), false);\n    assert.equal(fs.readFileSync(filename, 'utf8').includes('INPUT_READ_KEY'), false);\n  }\n  const invocationEnv = { ...f.env, ...exported };\n  for (const repository of [\n    'davidpovarsky/task-visualization-kit', 'davidpovarsky/task-visualization-kit.git',\n    '/davidpovarsky/task-visualization-kit', '/davidpovarsky/task-visualization-kit.git',\n  ]) {\n    const read = \"git-upload-pack '\" + repository + \"'\";\n    for (const options of [[], ['-o', 'SendEnv=GIT_PROTOCOL'], ['-oSendEnv=GIT_PROTOCOL'], ['-p', '22']]) {\n      const args = [...options, 'git@hanlin-task-visualization-kit', read];\n      assert.deepEqual(classifySSH(args, 'task-visualization-kit'), { sdk: true, command: read });\n      const command = sshCommand(args, invocationEnv);\n      assert.equal(command.executable, '/usr/bin/ssh');\n      assert.equal(command.sdk, true);\n      assert.deepEqual(command.args.slice(0, 2), ['-F', '/dev/null']);\n      assert.deepEqual(command.args.slice(-2), ['git@github.com', read]);\n      for (const option of [\n        'IdentityFile=' + path.join(directory, 'identity'),\n        'UserKnownHostsFile=' + path.join(directory, 'known_hosts'),\n        'GlobalKnownHostsFile=/dev/null', 'StrictHostKeyChecking=yes',\n        'HostKeyAlias=github.com', 'HostKeyAlgorithms=ssh-ed25519',\n        'IdentityAgent=none', 'IdentitiesOnly=yes', 'PasswordAuthentication=no',\n        'KbdInteractiveAuthentication=no', 'ForwardAgent=no', 'ClearAllForwardings=yes',\n        'ProxyCommand=none', 'ProxyJump=none', 'ControlPath=none',\n      ]) assert.ok(command.args.includes(option), option);\n    }\n  }\n  cleanup(postEnv(f, directory));\n  assert.equal(fs.existsSync(directory), false);\n  assert.doesNotThrow(() => cleanup(postEnv(f, directory)));\n});\n\ntest('TaskVisualizationKit rejects cross-target reads, write commands and inherited transport before credential use', t => {\n  const f = fixture(t);\n  const targetEnv = { ...f.env, INPUT_TARGET: 'task-visualization-kit' };\n  for (const name of ['GIT_SSH', 'GIT_SSH_COMMAND', 'GIT_SSH_VARIANT', 'GIT_CONFIG_PARAMETERS',\n    AUTH_DIRECTORY_VARIABLE, 'HANLIN_PRIVATE_DEPENDENCY_READ_TARGET']) {\n    assert.throws(() => setup({ ...targetEnv, [name]: 'preexisting' }, () => {}),\n      /EXISTING_TRANSPORT_CONFIGURATION/);\n    assert.deepEqual(fs.readdirSync(f.root).sort(), ['environment', 'state']);\n    assert.equal(fs.readFileSync(f.environmentFile, 'utf8'), '');\n    assert.equal(fs.readFileSync(f.stateFile, 'utf8'), '');\n  }\n  assert.throws(() => setup({ ...targetEnv, INPUT_READ_KEY: '' }, () => assert.fail('missing key must not inspect Git')),\n    /TASK_VISUALIZATION_KIT_READ_KEY/);\n  const read = \"git-upload-pack '/davidpovarsky/task-visualization-kit'\";\n  assert.throws(() => classifySSH(['git@hanlin-task-visualization-kit', read]), /TARGET_MISMATCH/);\n  assert.throws(() => classifySSH(['git@' + SDK_SSH_ALIAS, \"git-upload-pack '/davidpovarsky/iTorahShortcutsKit'\"],\n    'task-visualization-kit'), /TARGET_MISMATCH/);\n  const env = { HANLIN_PRIVATE_DEPENDENCY_READ_TARGET: 'task-visualization-kit' };\n  for (const command of [\n    \"git-receive-pack '/davidpovarsky/task-visualization-kit'\",\n    \"git-upload-pack '/davidpovarsky/task-visualization-kitOther'\",\n    \"git-upload-pack '/davidpovarsky/task-visualization-kit.git/extra'\",\n    \"git-upload-pack '/davidpovarsky/task-visualization-kit/../other'\",\n    \"git-upload-pack '/other/task-visualization-kit'\",\n    \"git-upload-pack '/davidpovarsky/iTorahShortcutsKit'\",\n    \"git-upload-pack '/davidpovarsky/task-visualization-kit'; echo wrong\",\n  ]) {\n    assert.throws(() => sshCommand(['git@hanlin-task-visualization-kit', command], env),\n      /REPOSITORY_OR_OPERATION_REJECTED/);\n  }\n  assert.throws(() => sshCommand(['git@hanlin-task-visualization-kit-other', read], env), /REPOSITORY_OR_OPERATION_REJECTED/);\n  assert.throws(() => sshCommand(['-p', '2222', 'git@hanlin-task-visualization-kit', read], env), /SSH_OPTIONS_REJECTED/);\n  assert.throws(() => sshCommand(['-o', 'StrictHostKeyChecking=no', 'git@hanlin-task-visualization-kit', read], env),\n    /SSH_OPTIONS_REJECTED/);\n  assert.throws(() => sshCommand(['git@hanlin-task-visualization-kit', read, 'extra'], env), /REPOSITORY_OR_OPERATION_REJECTED/);\n  assert.throws(() => sshCommand(['git@hanlin-task-visualization-kit', read],\n    { HANLIN_PRIVATE_DEPENDENCY_READ_TARGET: 'other' }), /TARGET_REJECTED/);\n  const foreign = ['git@example.test', \"git-upload-pack 'public/project'\"];\n  assert.deepEqual(sshCommand(foreign, env), { sdk: false, executable: '/usr/bin/ssh', args: foreign });\n});\n",
+      "forwardRule": "Require path absent, then create exactly afterText as Git mode100644.",
+      "inverseRule": "Require whole afterText and identity, then restore path absence; no host deletion is performed.",
+      "forwardWholeExact": true,
+      "inverseWholeExact": true
+    },
+    {
+      "id": "main-original-sdk-call",
+      "path": ".github/workflows/build-ios26-unsigned-ipa.yml",
+      "beforePathState": "regular100644",
+      "afterPathState": "regular100644",
+      "before": {
+        "gitBlob": "0db884a7fcf4e5da8687bc52e48947276dc30b8d",
+        "bytes": 229248,
+        "sha256": "1fb88fd746b34e708a21aa22728c3799cbd55c9f76d0c548c9218d432914df1a"
+      },
+      "after": {
+        "gitBlob": "bb1b2866ad5413346be02f01079387fc09ffd551",
+        "bytes": 229462,
+        "sha256": "41989e791d026eab391624499430dd58ccc89f430313662859196de87aebcf99"
+      },
+      "offsetCharacters": 141380,
+      "offsetUTF8": 141420,
+      "beforeText": "",
+      "afterText": "      - name: Configure read-only access to the pinned Shortcuts SDK\n        uses: ./.github/actions/itorah-shortcuts-sdk-read-access\n        with:\n          read_key: ${{ secrets.ITORAH_SHORTCUTS_SDK_READ_KEY }}\n\n",
+      "forwardRule": "Exact positional insertion into whole before body.",
+      "inverseRule": "At the same offset in the immediate after body remove exactly afterText; require whole parent identity.",
+      "forwardWholeExact": true,
+      "inverseWholeExact": true
+    },
+    {
+      "id": "main-selected-taskviz-call",
+      "path": ".github/workflows/build-ios26-unsigned-ipa.yml",
+      "beforePathState": "regular100644",
+      "afterPathState": "regular100644",
+      "before": {
+        "gitBlob": "bb1b2866ad5413346be02f01079387fc09ffd551",
+        "bytes": 229462,
+        "sha256": "41989e791d026eab391624499430dd58ccc89f430313662859196de87aebcf99"
+      },
+      "after": {
+        "gitBlob": "d8219045454638fffa2d3afc892c78fc689f8b38",
+        "bytes": 229721,
+        "sha256": "3679d758112039b5fb0b65b3458e6f22b79258544c777ad1f342c9206c5b9cb2"
+      },
+      "offsetCharacters": 16392,
+      "offsetUTF8": 16392,
+      "beforeText": "",
+      "afterText": "      - name: Configure read-only access to pinned TaskVisualizationKit\n        uses: ./.github/actions/itorah-shortcuts-sdk-read-access\n        with:\n          target: task-visualization-kit\n          read_key: ${{ secrets.TASK_VISUALIZATION_KIT_READ_KEY }}\n",
+      "forwardRule": "Exact positional insertion into whole before body.",
+      "inverseRule": "At the same offset in the immediate after body remove exactly afterText; require whole parent identity.",
+      "forwardWholeExact": true,
+      "inverseWholeExact": true
+    },
+    {
+      "id": "split-original-sdk-call",
+      "path": ".github/workflows/validate-app-split.yml",
+      "beforePathState": "regular100644",
+      "afterPathState": "regular100644",
+      "before": {
+        "gitBlob": "3726f6b4f9300e18ff618e0288fb6b6db7636363",
+        "bytes": 39762,
+        "sha256": "2a1385a5cecaadd87c214ce556526514613faa571653eed8d8d61227c3c0dab4"
+      },
+      "after": {
+        "gitBlob": "946dadeef3cc1d6a6d987cd2aeaff54e9627c6ad",
+        "bytes": 40026,
+        "sha256": "5d101f8468308474334b5b86648ad54f46cc05d934431c64894cb181bb6a620d"
+      },
+      "offsetCharacters": 31394,
+      "offsetUTF8": 31394,
+      "beforeText": "",
+      "afterText": "      - name: Configure read-only access to the pinned Shortcuts SDK\n        if: ${{ !inputs.signing_preflight_only }}\n        uses: ./.github/actions/itorah-shortcuts-sdk-read-access\n        with:\n          read_key: ${{ secrets.ITORAH_SHORTCUTS_SDK_READ_KEY }}\n\n",
+      "forwardRule": "Exact positional insertion into whole before body.",
+      "inverseRule": "At the same offset in the immediate after body remove exactly afterText; require whole parent identity.",
+      "forwardWholeExact": true,
+      "inverseWholeExact": true
+    }
+  ],
+  "treeTransitions": [
+    {
+      "path": ".github/actions/itorah-shortcuts-sdk-read-access/action.yml",
+      "before": null,
+      "after": {
+        "mode": "100644",
+        "type": "blob",
+        "sha": "20c78dc55d1fdb73e1cff8f5a9f4ca112a10d1ad"
+      },
+      "originalPR61": {
+        "mode": "100644",
+        "type": "blob",
+        "sha": "79f58e91d2194de45a97949f8bd8a839e610b954"
+      },
+      "inverseRestoresBefore": true
+    },
+    {
+      "path": ".github/actions/itorah-shortcuts-sdk-read-access/read-access.mjs",
+      "before": null,
+      "after": {
+        "mode": "100644",
+        "type": "blob",
+        "sha": "b3ea7560c930f7051fe42e4bbf384fb5790c464f"
+      },
+      "originalPR61": {
+        "mode": "100644",
+        "type": "blob",
+        "sha": "522f54d3a53881716e2bb2ebaa76572bd5bc35c8"
+      },
+      "inverseRestoresBefore": true
+    },
+    {
+      "path": ".github/actions/itorah-shortcuts-sdk-read-access/cleanup.mjs",
+      "before": null,
+      "after": {
+        "mode": "100644",
+        "type": "blob",
+        "sha": "35bfb98515f6e33348a1a6c046dee3a1b350e922"
+      },
+      "originalPR61": {
+        "mode": "100644",
+        "type": "blob",
+        "sha": "35bfb98515f6e33348a1a6c046dee3a1b350e922"
+      },
+      "inverseRestoresBefore": true
+    },
+    {
+      "path": "Scripts/CI/Tests/itorah-sdk-read-access.test.mjs",
+      "before": null,
+      "after": {
+        "mode": "100644",
+        "type": "blob",
+        "sha": "9296129902058a36bfd5c731c7fc58187909d3c8"
+      },
+      "originalPR61": {
+        "mode": "100644",
+        "type": "blob",
+        "sha": "7fe951715a1ffb9b7ec4fd5a4b2b25500641cc31"
+      },
+      "inverseRestoresBefore": true
+    },
+    {
+      "path": ".github/workflows/build-ios26-unsigned-ipa.yml",
+      "before": {
+        "mode": "100644",
+        "type": "blob",
+        "sha": "0db884a7fcf4e5da8687bc52e48947276dc30b8d"
+      },
+      "after": {
+        "mode": "100644",
+        "type": "blob",
+        "sha": "d8219045454638fffa2d3afc892c78fc689f8b38"
+      },
+      "originalPR61": {
+        "mode": "100644",
+        "type": "blob",
+        "sha": "bb1b2866ad5413346be02f01079387fc09ffd551"
+      },
+      "inverseRestoresBefore": true
+    },
+    {
+      "path": ".github/workflows/validate-app-split.yml",
+      "before": {
+        "mode": "100644",
+        "type": "blob",
+        "sha": "3726f6b4f9300e18ff618e0288fb6b6db7636363"
+      },
+      "after": {
+        "mode": "100644",
+        "type": "blob",
+        "sha": "946dadeef3cc1d6a6d987cd2aeaff54e9627c6ad"
+      },
+      "originalPR61": {
+        "mode": "100644",
+        "type": "blob",
+        "sha": "946dadeef3cc1d6a6d987cd2aeaff54e9627c6ad"
+      },
+      "inverseRestoresBefore": true
+    },
+    {
+      "path": "docs/miniapp-sdk/evidence/private-sdk-read-access01/APP6-FAILURE-REVIEW.json",
+      "before": null,
+      "after": {
+        "mode": "100644",
+        "type": "blob",
+        "sha": "f5d2e221cf7cac5fcc6779b948bdc2b129da4d60"
+      },
+      "originalPR61": {
+        "mode": "100644",
+        "type": "blob",
+        "sha": "f5d2e221cf7cac5fcc6779b948bdc2b129da4d60"
+      },
+      "inverseRestoresBefore": true
+    },
+    {
+      "path": "docs/miniapp-sdk/evidence/private-sdk-read-access01/APP6-PROVIDER.json",
+      "before": null,
+      "after": {
+        "mode": "100644",
+        "type": "blob",
+        "sha": "ef56e527255970f061cd46b0c031932d34b6fe0e"
+      },
+      "originalPR61": {
+        "mode": "100644",
+        "type": "blob",
+        "sha": "ef56e527255970f061cd46b0c031932d34b6fe0e"
+      },
+      "inverseRestoresBefore": true
+    },
+    {
+      "path": "docs/miniapp-sdk/evidence/private-sdk-read-access01/APP6-RAW.log",
+      "before": null,
+      "after": {
+        "mode": "100644",
+        "type": "blob",
+        "sha": "52a75b5b95c26914f8f8d9ca652d9cdf40a9af5f"
+      },
+      "originalPR61": {
+        "mode": "100644",
+        "type": "blob",
+        "sha": "52a75b5b95c26914f8f8d9ca652d9cdf40a9af5f"
+      },
+      "inverseRestoresBefore": true
+    },
+    {
+      "path": "docs/miniapp-sdk/evidence/private-sdk-read-access01/LOCAL-TEST-RESULT.json",
+      "before": null,
+      "after": {
+        "mode": "100644",
+        "type": "blob",
+        "sha": "bf6a8c7aadbec502011159804019e510da7d8351"
+      },
+      "originalPR61": {
+        "mode": "100644",
+        "type": "blob",
+        "sha": "bf6a8c7aadbec502011159804019e510da7d8351"
+      },
+      "inverseRestoresBefore": true
+    },
+    {
+      "path": "docs/miniapp-sdk/evidence/private-sdk-read-access01/README.md",
+      "before": null,
+      "after": {
+        "mode": "100644",
+        "type": "blob",
+        "sha": "21b73c6d0ee29152c3f97c513a90891d361b816f"
+      },
+      "originalPR61": {
+        "mode": "100644",
+        "type": "blob",
+        "sha": "21b73c6d0ee29152c3f97c513a90891d361b816f"
+      },
+      "inverseRestoresBefore": true
+    },
+    {
+      "path": "docs/miniapp-sdk/evidence/private-sdk-read-access01/SOURCE-PEER.json",
+      "before": null,
+      "after": {
+        "mode": "100644",
+        "type": "blob",
+        "sha": "46369db23986ea0eb966add45aeb01a559bb5ed0"
+      },
+      "originalPR61": {
+        "mode": "100644",
+        "type": "blob",
+        "sha": "46369db23986ea0eb966add45aeb01a559bb5ed0"
+      },
+      "inverseRestoresBefore": true
+    },
+    {
+      "path": "docs/miniapp-sdk/evidence/private-sdk-read-access01/SOURCE-RECEIPT.json",
+      "before": null,
+      "after": {
+        "mode": "100644",
+        "type": "blob",
+        "sha": "dd323840e6cce7f74d200efed0b0acc933a941fc"
+      },
+      "originalPR61": {
+        "mode": "100644",
+        "type": "blob",
+        "sha": "dd323840e6cce7f74d200efed0b0acc933a941fc"
+      },
+      "inverseRestoresBefore": true
+    },
+    {
+      "path": "docs/miniapp-sdk/evidence/private-sdk-read-access01/SOURCE.patch",
+      "before": null,
+      "after": {
+        "mode": "100644",
+        "type": "blob",
+        "sha": "a752f3426fa2d7d5f3fc705add98d50471f5f01f"
+      },
+      "originalPR61": {
+        "mode": "100644",
+        "type": "blob",
+        "sha": "a752f3426fa2d7d5f3fc705add98d50471f5f01f"
+      },
+      "inverseRestoresBefore": true
+    }
+  ],
+  "priorFourPathExtension": {
+    "patch": {
+      "gitBlob": "068f7c9f766c06e3a808ed885df380b5cbacedbd",
+      "bytes": 33639,
+      "sha256": "faaf3f5985da5c2e2ee9345c043fc68da7a0e5e4cf1aae38056a2285f8b047c2"
+    },
+    "checks": [
+      {
+        "path": ".github/actions/itorah-shortcuts-sdk-read-access/action.yml",
+        "mode": "100644",
+        "old": {
+          "gitBlob": "79f58e91d2194de45a97949f8bd8a839e610b954",
+          "bytes": 346,
+          "sha256": "9771e45bc0c3a8969bd94716553028407d4ded9993e22206b8fa25b8d6435df5"
+        },
+        "new": {
+          "gitBlob": "20c78dc55d1fdb73e1cff8f5a9f4ca112a10d1ad",
+          "bytes": 528,
+          "sha256": "181724b135094ffbb172b17420ef44bae72a4f87bfee2da154f3e7d050b35b18"
+        },
+        "hunks": 1,
+        "oldStart": 1,
+        "oldCount": 6,
+        "newStart": 1,
+        "newCount": 10,
+        "forwardExact": true,
+        "wholeReverseExact": true
+      },
+      {
+        "path": ".github/actions/itorah-shortcuts-sdk-read-access/read-access.mjs",
+        "mode": "100644",
+        "old": {
+          "gitBlob": "522f54d3a53881716e2bb2ebaa76572bd5bc35c8",
+          "bytes": 11716,
+          "sha256": "ddb7bdaf13c2ee1a358b67779760e2f5f51703cd0483ba7e3d57a84139f20f54"
+        },
+        "new": {
+          "gitBlob": "b3ea7560c930f7051fe42e4bbf384fb5790c464f",
+          "bytes": 13847,
+          "sha256": "c59054d9a05ecdae5e372e4ef4aafca377c188112816b5e395277228371ef1c6"
+        },
+        "hunks": 1,
+        "oldStart": 24,
+        "oldCount": 235,
+        "newStart": 24,
+        "newCount": 281,
+        "forwardExact": true,
+        "wholeReverseExact": true
+      },
+      {
+        "path": "Scripts/CI/Tests/itorah-sdk-read-access.test.mjs",
+        "mode": "100644",
+        "old": {
+          "gitBlob": "7fe951715a1ffb9b7ec4fd5a4b2b25500641cc31",
+          "bytes": 13469,
+          "sha256": "dc6847ad3ab551f13223ca07c97b67103de6666398009fdd5bfe60ac8ad931a8"
+        },
+        "new": {
+          "gitBlob": "9296129902058a36bfd5c731c7fc58187909d3c8",
+          "bytes": 21588,
+          "sha256": "f9e7f54cbfa5317d88dfa961d7599469baaa053b0f098ab680e6b919cc601e80"
+        },
+        "hunks": 1,
+        "oldStart": 267,
+        "oldCount": 0,
+        "newStart": 268,
+        "newCount": 134,
+        "forwardExact": true,
+        "wholeReverseExact": true
+      },
+      {
+        "path": ".github/workflows/build-ios26-unsigned-ipa.yml",
+        "mode": "100644",
+        "old": {
+          "gitBlob": "bb1b2866ad5413346be02f01079387fc09ffd551",
+          "bytes": 229462,
+          "sha256": "41989e791d026eab391624499430dd58ccc89f430313662859196de87aebcf99"
+        },
+        "new": {
+          "gitBlob": "d8219045454638fffa2d3afc892c78fc689f8b38",
+          "bytes": 229721,
+          "sha256": "3679d758112039b5fb0b65b3458e6f22b79258544c777ad1f342c9206c5b9cb2"
+        },
+        "hunks": 1,
+        "oldStart": 292,
+        "oldCount": 0,
+        "newStart": 293,
+        "newCount": 5,
+        "forwardExact": true,
+        "wholeReverseExact": true
+      }
+    ],
+    "wholeOriginalPR61SourceBeforeAndAfterSameAsPriorPacket": true,
+    "patchAppliedAsWholeTree": false
+  },
+  "evidenceByExactObject": {
+    "count": 8,
+    "unchanged": true,
+    "completeOriginalDirectoryTree": "793950eb007fb69c7d736ecca4f486f36550062c",
+    "largeLogReRead": false
+  },
+  "verification": {
+    "sevenGroupForwardAndReverseExact": true,
+    "sixFullFileForwardAndReverseExact": true,
+    "strictPatchHunks": 7,
+    "modifiedTargetSourceFiles": 2,
+    "newTargetSourceFiles": 4,
+    "totalObjectTransitions": 14,
+    "executedCodeOrHostMutation": false
+  },
+  "targetCommit": "11d4778d203e714c67e3e0de3c890fd9768e5416",
+  "proposedParents": [
+    "11e8959096a59f603e17e8dbec507a867e4d4ec8",
+    "11d4778d203e714c67e3e0de3c890fd9768e5416"
+  ]
+}

@@ -537,6 +537,12 @@ jobs:
           python3 Scripts/CI/xcode_cache_inputs.py --repository "$GITHUB_WORKSPACE" capture \
             --manifest "$SPLIT_DERIVED_DATA/CacheMetadata/xcode-build-inputs.json" --head "$GITHUB_SHA" \
             --directory-root . AI_HLY AI_HLYTests AI_HLYUITests HanlinMiniAppsApp HanlinMiniAppsUITests HanlinMiniAppsTests Packages AI_HLY.xcodeproj Vendor Config.xcconfig RuntimeDependencies.lock.json
+      - name: Configure read-only access to the pinned Shortcuts SDK
+        if: ${{ !inputs.signing_preflight_only }}
+        uses: ./.github/actions/itorah-shortcuts-sdk-read-access
+        with:
+          read_key: ${{ secrets.ITORAH_SHORTCUTS_SDK_READ_KEY }}
+
       - name: Execute actual standalone target XCUITests
         id: split-native-acceptance
         if: ${{ !inputs.paired_product_acceptance && !inputs.signed_release_archives }}

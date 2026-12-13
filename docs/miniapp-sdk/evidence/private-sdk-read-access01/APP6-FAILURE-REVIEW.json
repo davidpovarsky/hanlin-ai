@@ -1,0 +1,431 @@
+{
+  "schemaVersion": 1,
+  "kind": "ACTUAL_APP6_E862_HOST_PASS_PRIVATE_SDK_RESOLUTION_FAILURE_REVIEW",
+  "status": "OBSERVED_PREREQUISITE_FAILURE_NO_NATIVE_APP_ACCEPTANCE",
+  "repository": "davidpovarsky/hanlin-ai",
+  "reviewer": "/root/presentation_sdk",
+  "executionOwner": "/root",
+  "actual": {
+    "runID": 48766231204,
+    "jobID": 149918737878,
+    "sourceCommit": "e862548ab0e918f0d4de1b195255af0ecb51adcc",
+    "runAttempt": 1,
+    "runConclusion": "failure",
+    "rawLog": {
+      "gitBlob": "52a75b5b95c26914f8f8d9ca652d9cdf40a9af5f",
+      "bytes": 5105144,
+      "sha256": "28c3dfb088cdb72f5da621119e32b7ad476632e76bcbd4cc57bf4c25e969f7d3"
+    },
+    "provider": {
+      "gitBlob": "ef56e527255970f061cd46b0c031932d34b6fe0e",
+      "bytes": 55592,
+      "sha256": "a17fda3a546cadee1d8dab68251f5102ef75575263ac3b5ae756b1a3a26cb477"
+    },
+    "fullRawAndProviderGitCreateFetchExact": true
+  },
+  "passedScope": {
+    "upstreamAndNativeDependencies": {
+      "steps": [
+        9,
+        12
+      ],
+      "conclusions": "success"
+    },
+    "originalHostSuite": {
+      "commandSource": "original prepare-runtime-core.sh → prepare-runtime-host.sh → locked Host npm test",
+      "tests": 350,
+      "pass": 349,
+      "fail": 0,
+      "cancelled": 0,
+      "skipped": 1,
+      "todo": 0,
+      "durationMilliseconds": 347197.346333,
+      "originalPreviouslyFailingMethod": {
+        "line": 31116,
+        "text": "2026-12-11T11:04:16.7639360Z ✔ the same original service restores exact source and version after accepted failed and cancelled proposal analysis (7287.974833ms)"
+      },
+      "actualSummary": [
+        {
+          "line": 31232,
+          "text": "2026-12-11T11:06:24.4156880Z ℹ tests 350"
+        },
+        {
+          "line": 31233,
+          "text": "2026-12-11T11:06:24.4157100Z ℹ suites 0"
+        },
+        {
+          "line": 31234,
+          "text": "2026-12-11T11:06:24.4158360Z ℹ pass 349"
+        },
+        {
+          "line": 31235,
+          "text": "2026-12-11T11:06:24.4158610Z ℹ fail 0"
+        },
+        {
+          "line": 31236,
+          "text": "2026-12-11T11:06:24.4158830Z ℹ cancelled 0"
+        },
+        {
+          "line": 31237,
+          "text": "2026-12-11T11:06:24.4159020Z ℹ skipped 1"
+        },
+        {
+          "line": 31238,
+          "text": "2026-12-11T11:06:24.4159180Z ℹ todo 0"
+        },
+        {
+          "line": 31239,
+          "text": "2026-12-11T11:06:24.4159480Z ℹ duration_ms 347197.346333"
+        }
+      ],
+      "claim": "The previously reviewed test-only canonical-path correction was exercised successfully in this actual full Host suite."
+    },
+    "runtimePreparation": {
+      "steps": [
+        18,
+        19,
+        20,
+        21,
+        22
+      ],
+      "conclusions": "success",
+      "verifiedRuntimeLine": {
+        "line": 31246,
+        "text": "2026-12-11T11:07:08.0975770Z Prepared verified RuntimeCore c314b28a5a15c7c48fa9ad492e29e4fef3c8b4e235e6b7cd52703f458c86af95: Node 24.5.0, Python 3.14.6."
+      },
+      "exportedArtifact": {
+        "id": 16516495462,
+        "name": "hanlin-sdk-native-prepared",
+        "sizeBytes": 291571303,
+        "providerSHA256": "b5ed504335511c647a4e02edbcaa1541a339c11bfe81e5725eb17eb12dd6a086",
+        "zipIndependentlyRead": false
+      }
+    }
+  },
+  "failure": {
+    "step": 23,
+    "name": "Resolve Swift Package dependencies",
+    "command": [
+      "xcodebuild",
+      "-project",
+      "AI_HLY.xcodeproj",
+      "-scheme",
+      "AI_HLY",
+      "-resolvePackageDependencies",
+      "-clonedSourcePackagesDirPath",
+      "build/SourcePackages",
+      "-skipPackagePluginValidation",
+      "-skipMacroValidation"
+    ],
+    "capturedLog": "simulator-logs/05-resolve-packages.log",
+    "exitCode": 74,
+    "exitLine": {
+      "line": 31565,
+      "text": "2026-12-11T11:10:15.5695840Z ##[error]Process completed with exit code 74."
+    },
+    "repositoryURL": "https://github.com/davidpovarsky/iTorahShortcutsKit",
+    "repositoryConfirmedPrivate": true,
+    "cacheFailureLine": {
+      "line": 31556,
+      "text": "2026-12-11T11:10:14.8933100Z skipping cache due to an error: Failed to clone repository https://github.com/davidpovarsky/iTorahShortcutsKit:"
+    },
+    "exactDiagnostics": [
+      {
+        "line": 31556,
+        "text": "2026-12-11T11:10:14.8933100Z skipping cache due to an error: Failed to clone repository https://github.com/davidpovarsky/iTorahShortcutsKit:"
+      },
+      {
+        "line": 31557,
+        "text": "2026-12-11T11:10:14.9018620Z     Cloning into bare repository '/Users/runner/Library/Caches/org.swift.swiftpm/repositories/iTorahShortcutsKit-d645172c'..."
+      },
+      {
+        "line": 31558,
+        "text": "2026-12-11T11:10:15.1238790Z     fatal: could not read Username for 'https://github.com': terminal prompts disabled"
+      },
+      {
+        "line": 31559,
+        "text": "2026-12-11T11:10:15.1548340Z 2026-12-11 11:10:15.150 xcodebuild[62454:153097] Writing error result bundle to /var/folders/5n/5t77mfb93jd7q8v9s6f0dn0m0000gn/T/ResultBundle_2026-11-12_11-10-0015.xcresult"
+      },
+      {
+        "line": 31560,
+        "text": "2026-12-11T11:10:15.4841100Z xcodebuild: error: Could not resolve package dependencies:"
+      },
+      {
+        "line": 31561,
+        "text": "2026-12-11T11:10:15.4843740Z   Failed to clone repository https://github.com/davidpovarsky/iTorahShortcutsKit:"
+      },
+      {
+        "line": 31562,
+        "text": "2026-12-11T11:10:15.4847720Z     Cloning into bare repository '/Users/runner/work/hanlin-ai/hanlin-ai/build/SourcePackages/repositories/iTorahShortcutsKit-d645172c'..."
+      },
+      {
+        "line": 31563,
+        "text": "2026-12-11T11:10:15.4850550Z     fatal: could not read Username for 'https://github.com': terminal prompts disabled"
+      },
+      {
+        "line": 31564,
+        "text": "2026-12-11T11:10:15.4851900Z "
+      },
+      {
+        "line": 31565,
+        "text": "2026-12-11T11:10:15.5695840Z ##[error]Process completed with exit code 74."
+      }
+    ],
+    "classification": "SwiftPM HTTPS clone had no usable noninteractive credentials for the private SDK repository. The log does not show a source compilation, missing pinned revision, or Host assertion failure."
+  },
+  "nativeScope": {
+    "sixOriginalSelectors": [
+      "AI_HLYTests/HanlinNativePresentationTests/testNativeSnippetHasIndependentDurableSessionsWithoutWidgetInstances",
+      "AI_HLYTests/HanlinNativePresentationTests/testTranslationUsesOriginalAsyncAPIAndReturnsNativeFinishEffect",
+      "AI_HLYTests/HanlinNativePresentationTests/testOriginalDynamicIslandCapturesAllSevenNativeRegionsAndFunctionComponents",
+      "AI_HLYTests/HanlinNativePresentationTests/testNativePresentationRejectsRemovedGenerationAndDifferentProductStore",
+      "AI_HLYTests/HanlinNativePresentationTests/testExpoLayoutEntryUsesItsDeclaredFormatRegardlessOfFileExtension",
+      "AI_HLYTests/HanlinNativePresentationTests/testExpoReloadButtonUsesOriginalConfirmedSnippetActionAndKeepsToggleFence"
+    ],
+    "buildStep32": "skipped",
+    "productValidationStep34": "skipped",
+    "simulatorTestsStep42": "skipped",
+    "appMethodsAccepted": 0,
+    "buildForTesting": "NOT_RUN",
+    "newFixtureByteCustody": "NOT_INDEPENDENTLY_ACCEPTED"
+  },
+  "sourceBoundary": {
+    "workflow": {
+      "path": ".github/workflows/build-ios26-unsigned-ipa.yml",
+      "gitBlob": "0db884a7fcf4e5da8687bc52e48947276dc30b8d",
+      "bytes": 229248,
+      "sha256": "1fb88fd746b34e708a21aa22728c3799cbd55c9f76d0c548c9218d432914df1a"
+    },
+    "pbx": {
+      "path": "AI_HLY.xcodeproj/project.pbxproj",
+      "gitBlob": "5c8241616dc2e74f223537818196c88b46fc508c",
+      "bytes": 341932,
+      "sha256": "0cdfeb87faa4fd33f6fb8a4787d70c0c34939cbfefb1f099e0f66547ab0f98c2"
+    },
+    "pin": {
+      "path": "Scripts/SDK/miniapps_shortcuts.json",
+      "gitBlob": "54eb018dc1236b251e9a78725667f6294a4d6b95",
+      "bytes": 447,
+      "sha256": "e267e26a25b99b4b28e01de9bbd5c4841743bea81c7a7dea85cea5c6fc9343e9",
+      "repositoryURL": "https://github.com/davidpovarsky/iTorahShortcutsKit",
+      "revision": "580beb56669020ad9771ee669d3dd78df8c791a9"
+    },
+    "unchangedRemoteURLRevisionAndLocksRequired": true,
+    "credentials": {
+      "checkoutAction": "actions/checkout@v7.0.1",
+      "checkoutPersistCredentialsObserved": true,
+      "resolveStepHasCredentialEnvironmentBinding": false,
+      "GH_TOKENUsedOnlyInOtherScopedSteps": true,
+      "all25CurrentWorkflowBodiesRead": true,
+      "sdkCredentialConventionFound": false,
+      "additionalReadSecretNameObservedOnly": "HANLIN_UPSTREAM_PROTECTION_READ_TOKEN",
+      "additionalReadSecretContext": "Unrelated upstream protection-review workflow; SDK authorization not established and not reused.",
+      "metadataSecretsAndValuesNotReadByReviewer": true
+    },
+    "readset": [
+      {
+        "path": "Scripts/Runtime/prepare-runtime-core.sh",
+        "gitBlob": "85d29101a43f4ae65698042e3468ce36259bed85",
+        "bytes": 8965,
+        "sha256": "1ff99fabcbf8f40d515f3f1b944299286c1094a19520f9892a97f99cf8b64540"
+      },
+      {
+        "path": "Scripts/Runtime/prepare-runtime-host.sh",
+        "gitBlob": "904e2272331bb141af96aef9ad37b0f1e756936a",
+        "bytes": 5553,
+        "sha256": "1c15b48eaee72c35395e12fbd9eca4cc8e9e7999ead726a40750c7ff5788973a"
+      },
+      {
+        "path": ".github/actions/prepare-nativescript-metadata-tool/action.yml",
+        "gitBlob": "7eeb4fb956149f558036b2cd54dc6ff825df1505",
+        "bytes": 1366,
+        "sha256": "c02a5ef45e1ee1de883aedbd1d8a8bbfb5b508b3f41530868600d6158bab99af"
+      },
+      {
+        "path": "Scripts/SDK/install.py",
+        "gitBlob": "586300f213d332fe0401a6e05743872d0a54e934",
+        "bytes": 29635,
+        "sha256": "18042aa82f029cfbb4fd3aba7972a96dfdf589e877e103c8c6d34f92703a08a5"
+      },
+      {
+        "path": "Docs/SDK/iTorahShortcutsKitIntegration.md",
+        "gitBlob": "6c486a8536dc34a00abbc69ac8b499a046443097",
+        "bytes": 2974,
+        "sha256": "16cf6d6cadd89bffb00c8c6d31c615f3c93f5adb05f8871e5782d6e8b9cd7fb4"
+      },
+      {
+        "path": "Docs/SDK/README.md",
+        "gitBlob": "4f22a39d18c9de0fe917d063c93c4ccc8860cf9e",
+        "bytes": 9537,
+        "sha256": "fa5671cce220a0a7b0fa5be32f38449773ae056adc8c913ed453aad8c2e7c1e1"
+      },
+      {
+        "path": "Docs/SDK/HanlinApplicationEmbedding.md",
+        "gitBlob": "859c211c8d082dda62100e88f6a60933e3bac78c",
+        "bytes": 22902,
+        "sha256": "dbf80e824d35d6def826e329ff98682d7380f4ee79b2f4202b85d7bb8106a280"
+      }
+    ],
+    "workflowSourceScan": [
+      {
+        "path": ".github/workflows/build-expo-native-search-miniapp.yml",
+        "gitBlob": "2dce378d6f1b516b2da7f6b2ebba9a77151d3a95",
+        "bytes": 3947,
+        "sha256": "1570c52bbb4cb7c899bd4f0c108bd39a898f4d22e8521906014e1b33bbad5501"
+      },
+      {
+        "path": ".github/workflows/build-runtime-bundle.yml",
+        "gitBlob": "649d0512656591f09fa37feb62385729984ce44d",
+        "bytes": 46917,
+        "sha256": "b7cb1d1afb5cf52abd7bab654ceac1da89d08076db6ce6ae95e3f8ab12335d61"
+      },
+      {
+        "path": ".github/workflows/check-runtime-dependency-updates.yml",
+        "gitBlob": "eddb821de8ea50c18f594f2e89738093de65db7c",
+        "bytes": 28769,
+        "sha256": "eff917fbe6a4adaf6209ab35f538273322f028f3abcc5bf80b883207ff154c92"
+      },
+      {
+        "path": ".github/workflows/h6-original-sdk-generation.yml",
+        "gitBlob": "0669a6807674bbc119a9d1d85e79df5010d03d56",
+        "bytes": 2613,
+        "sha256": "9f6e634971239c0d5cbb9d058269a1c33676aa455f66fffbc1fe453c70eef365"
+      },
+      {
+        "path": ".github/workflows/live-activity-bridge.yml",
+        "gitBlob": "0cc79f4feec92e1826817736de6a7ad0de882a26",
+        "bytes": 1350,
+        "sha256": "7f801ecefa7af2ecbce07f19ac15182dd4266ece2dd43caa7d35fe031500b1e0"
+      },
+      {
+        "path": ".github/workflows/lorvex-apple-account-preflight.yml",
+        "gitBlob": "f688f17a3a9c5d5d0d6fa37c888c33d76de3504c",
+        "bytes": 3695,
+        "sha256": "2cb416af674f00a2a502c6a2793b08dec3dc93d1abfe02fdc060037746aa3884"
+      },
+      {
+        "path": ".github/workflows/lorvex-apple-provision-profiles.yml",
+        "gitBlob": "0efb8aaa105e9a65d5cb118aeb3922af5ab4fed2",
+        "bytes": 6739,
+        "sha256": "81f0d49bf322ddb824c97dc0757c517601001e22ea2f2e333c35af6fe239da3a"
+      },
+      {
+        "path": ".github/workflows/lorvex-apple-register-identifiers.yml",
+        "gitBlob": "938f756d1d9d65f773c2838030b26cdd336aed61",
+        "bytes": 4444,
+        "sha256": "169c96c495a5cb1858e06121ea080c6ccb394c0ee98b32db8a345f7cae8d5f37"
+      },
+      {
+        "path": ".github/workflows/lorvex-beta-internal.yml",
+        "gitBlob": "4c27b11999f83260323ddeb37670a9bd6cedf9e7",
+        "bytes": 5443,
+        "sha256": "626103d424ce511bd3ed1f30370b4b724081f128837d75d6652343a0bdeb363d"
+      },
+      {
+        "path": ".github/workflows/lorvex-secure-secret-transfer.yml",
+        "gitBlob": "40310d94aa2cf0f5ea5474eb5e423cd4cc4728a7",
+        "bytes": 2174,
+        "sha256": "e0a0f4c8d1d51a047432bbf6479bf120867f2664400dc7cfcb75448f06c8228f"
+      },
+      {
+        "path": ".github/workflows/lorvex-signed-testflight.yml",
+        "gitBlob": "c7952a1316a51ea664c96503f5ea4c0f6fe9344c",
+        "bytes": 14253,
+        "sha256": "1ca44c999f83df05964194ee57a5121957d413393e0d8f731e0cacf0198cd7a8"
+      },
+      {
+        "path": ".github/workflows/lorvex-tester-account-probe.yml",
+        "gitBlob": "7bfd42334e1f15789bb1c725913eb5c0e59abb9c",
+        "bytes": 2922,
+        "sha256": "abda23b7e8e89e991f255e6caa58e671a6565dba0d87966990528281f11db407"
+      },
+      {
+        "path": ".github/workflows/publish-sdk-native-artifacts.yml",
+        "gitBlob": "240d6f485ba53550614e60bcf6d2a6e358866051",
+        "bytes": 3785,
+        "sha256": "11e560f7ae2333360ca334907e162f45815e65a7a07b5c7eea011da84496aae5"
+      },
+      {
+        "path": ".github/workflows/testflight.yml",
+        "gitBlob": "c79059818e17a8d89b3cd47923ef36c25b1f643c",
+        "bytes": 35162,
+        "sha256": "30b397c5e236b433dc14485fa8d624fe753ba657e429f5b1f7d38d27ae6b0b86"
+      },
+      {
+        "path": ".github/workflows/upstream-candidate-proof.yml",
+        "gitBlob": "27dc650f55c6c940eb41947031614144ff53097d",
+        "bytes": 2556,
+        "sha256": "a428742fa4ac70c6f395e6231cc0d72697b5c4207767aeeb83c6ca8c2db0c592"
+      },
+      {
+        "path": ".github/workflows/validate-app-split.yml",
+        "gitBlob": "3726f6b4f9300e18ff618e0288fb6b6db7636363",
+        "bytes": 39762,
+        "sha256": "2a1385a5cecaadd87c214ce556526514613faa571653eed8d8d61227c3c0dab4"
+      },
+      {
+        "path": ".github/workflows/validate-chat-code-fences.yml",
+        "gitBlob": "6dfeaa3f224a78c724791e6e24528f765487ba42",
+        "bytes": 4192,
+        "sha256": "de644f5fe302eba6a9cf30d62d5be9a8fc309b6707d45103e683377f021a055d"
+      },
+      {
+        "path": ".github/workflows/validate-chat-diagnostics.yml",
+        "gitBlob": "7a35ed1c49b7bb262b37dabe4b06e98793898e01",
+        "bytes": 9066,
+        "sha256": "7e30e1f6c0fbc23e6c7d003a0cae933f534c2a51a67f98ff088062a60e020806"
+      },
+      {
+        "path": ".github/workflows/validate-chat-markdown.yml",
+        "gitBlob": "a048a11e954e1b512eabb70859a8dad9bcd32990",
+        "bytes": 5072,
+        "sha256": "ebfce6f6f06568ff958123844f3f3da358d0ef5e2fdbaf7e7c777e4d49f252c7"
+      },
+      {
+        "path": ".github/workflows/validate-expo-runtime-spike.yml",
+        "gitBlob": "d9774602b7b49fde12db60dd70cfc76ce20bd3bb",
+        "bytes": 34832,
+        "sha256": "410596b035e364b7e8b9111673b04c33ed7d1bd917179060e4a75d3538521295"
+      },
+      {
+        "path": ".github/workflows/validate-original-agent-adapters.yml",
+        "gitBlob": "a44051ba84d7393b401e5e2f6a7651ac8ff838a6",
+        "bytes": 2135,
+        "sha256": "fe824a8b604b8b53e0b4bda1dc47f9552629c6011fa6824afb27ebcbbca32c66"
+      },
+      {
+        "path": ".github/workflows/validate-original-application-models.yml",
+        "gitBlob": "cf787e54353eb7820937e6e980f29dddb243333e",
+        "bytes": 3836,
+        "sha256": "b7ebda81f07a9b2927b096b90220e91cbe60ce00706ee579b68f1bd2681bf551"
+      },
+      {
+        "path": ".github/workflows/validate-performance-regression.yml",
+        "gitBlob": "39c1f086025777f7145d71d4b9683f57b8c5f9aa",
+        "bytes": 22888,
+        "sha256": "90ce9ef75b3349f21d82b4b4bf807b2944a050758b9e945b7f33a146cded15bd"
+      },
+      {
+        "path": ".github/workflows/validate-scripting-runtime.yml",
+        "gitBlob": "cdd1819fe94aa9630d5fe17fd4fd981d33fa1312",
+        "bytes": 10010,
+        "sha256": "395ea6430af04b1ca8c66386af45073a1b0abc4d0c6ed20a1c46b30854fe0016"
+      }
+    ]
+  },
+  "sharedRoute": {
+    "NotebookE5d": "Same unchanged workflow resolver and PBX dependency; credential availability remains a prerequisite when that run reaches resolution. This is source analysis, not an observed outcome of that run.",
+    "pairedE862": "No outcome inferred from this App6 result."
+  },
+  "nextDisposition": {
+    "retry": "NOT_REQUESTED_OR_PERFORMED_BY_REVIEWER",
+    "sourceChange": "NONE_IN_THIS_REVIEW",
+    "requirement": "Root must bind authorized read access for the unchanged private SDK URL before a new run can be expected to resolve it. Do not replace remote inputs or relax revision/source/native gates."
+  },
+  "limits": {
+    "providerArtifactHashesNotIndependentZipHashes": true,
+    "knownPIDClosure": "NOT_OBSERVED",
+    "sourceAndCredentialChanges": false,
+    "hostOrCompilerOrWorkflowDispatchByReviewer": false
+  }
+}

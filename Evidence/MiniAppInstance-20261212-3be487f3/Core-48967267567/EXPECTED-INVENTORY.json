@@ -1,0 +1,388 @@
+{
+  "schemaVersion": 1,
+  "kind": "CORE_INSTANCE_RUN_EXPECTED_ACCEPTANCE_INVENTORY",
+  "status": "SOURCE_INVENTORY_ONLY_AWAITING_ROOT_TERMINAL_EVIDENCE",
+  "reviewer": "/root/miniapps_share",
+  "repository": "davidpovarsky/hanlin-ai",
+  "runBinding": {
+    "runID": 48967267567,
+    "workflowID": 360824688,
+    "head": "11d4778d203e714c67e3e0de3c890fd9768e5416",
+    "tree": "1d503e1b140d7d68f58ee7b28f7d572a3be072e6",
+    "attemptExpected": 1,
+    "eventExpected": "workflow_dispatch",
+    "jobExpected": "validate-widget-package",
+    "rootWatcher": "job_39470d389225",
+    "watcherPolledHere": false,
+    "statusFetchedHere": false
+  },
+  "sourceEquivalence": {
+    "integrationTreePeer": {
+      "gitBlob": "d68e978b309360153bafbbeb7f07c17c9657ab97",
+      "bytes": 44217,
+      "sha256": "17aff52e3671f420dd5cfb4e1b5bf5633f7b92c13c017c5c3a4704ac47c6db08"
+    },
+    "replacementCommitPeer": {
+      "gitBlob": "c9dd188c850559de3527bb06118da812f33ccbfa",
+      "bytes": 6049,
+      "sha256": "d68c7c5df51146a96f62c8cd78e31adb2336f6cc323836067bdad028cb5a01da"
+    },
+    "originalRoutePeer": {
+      "gitBlob": "cc445df2aaef3b40c1f413d2606351a83d586c30",
+      "bytes": 20666,
+      "sha256": "5b43a5e8b339fb5949f74cdcd334a93af6fcb93eb563f8cec350a31d29202a4b"
+    },
+    "fixtureInReviewedIntegrationTree": {
+      "path": "Packages/HanlinPlatform/Tests/HanlinMiniAppCoreTests/HanlinMiniAppInstancePortTests.swift",
+      "role": "source",
+      "before": null,
+      "after": {
+        "mode": "100644",
+        "type": "blob",
+        "sha": "8fec0946c4aed5df077ddf54494f869cd9af7bbb",
+        "bytes": 11840,
+        "sha256": "ebc072d507b209c3e49f0cdc3c4d15c0f242e7dbf66ecfcd82104cbd6b38a4fa"
+      },
+      "fullBodyPreviouslyReadAndRehashed": true
+    },
+    "allExpectedInputsUnchanged": true,
+    "qualification": "Same-tree binding and prior full source joins; no whole Packages equality assertion."
+  },
+  "inputs": {
+    "validation_scope": "widget-package",
+    "package_test_filter": "HanlinMiniAppInstancePortTests",
+    "simulator_suite": "all",
+    "simulator_tests": ""
+  },
+  "heldAndRejoinedSources": [
+    {
+      "gitBlob": "067f3c7ca3a08cf3692b84cf077314d94a208625",
+      "bytes": 35410,
+      "sha256": "b04cc4bd6d2e32f881928b60b54376f45ea503a6029e3a844bde9145cba2ec72"
+    },
+    {
+      "gitBlob": "8fec0946c4aed5df077ddf54494f869cd9af7bbb",
+      "bytes": 11840,
+      "sha256": "ebc072d507b209c3e49f0cdc3c4d15c0f242e7dbf66ecfcd82104cbd6b38a4fa"
+    },
+    {
+      "gitBlob": "ad74e2ada783452522ef2a748a44f956a714deee",
+      "bytes": 8677,
+      "sha256": "85dcba7c47a30ccec0fc49618f46c03cd8bfa610b7514cb9416e9a77155a523c"
+    }
+  ],
+  "workflow": {
+    "path": ".github/workflows/validate-expo-runtime-spike.yml",
+    "identity": {
+      "gitBlob": "067f3c7ca3a08cf3692b84cf077314d94a208625",
+      "bytes": 35410,
+      "sha256": "b04cc4bd6d2e32f881928b60b54376f45ea503a6029e3a844bde9145cba2ec72"
+    },
+    "permissions": {
+      "actions": "read",
+      "contents": "read"
+    },
+    "runner": "xcode-27",
+    "jobTimeoutMinutes": 30,
+    "checkout": "actions/checkout@v7.0.1 has no ref override. Actual event/head must equal the published composition; the old base cannot stand in for the absent fixture.",
+    "otherJobsExcludedByCondition": [
+      "validate-widget-native-subset",
+      "validate-expo-runtime"
+    ],
+    "noNumericRAMOrDiskAdmissionInOriginalJob": true
+  },
+  "originalCommands": {
+    "setupNode": "actions/setup-node@v7.1.0, node-version 24.5.0",
+    "toolchain": "Select the highest installed /Applications/Xcode_27([._][0-9]+)*.app, require a nonempty selection, export DEVELOPER_DIR, record Xcode build and xcodebuild/swift versions. This does not promise a particular future installed Xcode build.",
+    "node": "node --test Scripts/Widgets/Tests/compiler-and-actions.test.mjs 2>&1 | tee build-logs/widgets/javascript-tests.log",
+    "swift": "swift test --package-path \"$WIDGET_PACKAGE_TEST_PATH\" --filter \"$WIDGET_PACKAGE_TEST_FILTER\" 2>&1 | tee build-logs/widgets/package-tests.log",
+    "resolvedSwift": "swift test --package-path Packages/HanlinPlatform --filter HanlinMiniAppInstancePortTests",
+    "failurePropagation": "Both original shell steps use set -euo pipefail. The Node step has no continue-on-error or optional condition; failure prevents the later Swift step. Neither command skips building or uses a substitute manifest/target.",
+    "filterBoundary": "The fixed two-suite allowlist is only for bridge-package. The widget-package route uses the quoted filter unchanged. Filtering selected tests does not reduce package resolution/compilation to Core alone."
+  },
+  "expectedCore": {
+    "packagePath": "Packages/HanlinPlatform",
+    "libraryModule": "HanlinMiniAppCore",
+    "contractsModule": "HanlinPlatformContracts",
+    "testModule": "HanlinMiniAppCoreTests",
+    "suiteType": "HanlinMiniAppInstancePortTests",
+    "suiteDisplayName": "Native document MiniApp instance port",
+    "framework": "Swift Testing",
+    "suiteActor": "MainActor",
+    "fixturePath": "Packages/HanlinPlatform/Tests/HanlinMiniAppCoreTests/HanlinMiniAppInstancePortTests.swift",
+    "standardDiscovery": true,
+    "sourceDeclaredCount": 6,
+    "argumentParameterizedCases": 0,
+    "unconditional": 5,
+    "conditionalSwiftUI": 1,
+    "methods": [
+      {
+        "name": "forwardsExactNativeReferencePayloadAndOperationID",
+        "line": 15,
+        "sourceDeclaration": "@Test",
+        "displayInvocation": "forwardsExactNativeReferencePayloadAndOperationID()",
+        "expectedModule": "HanlinMiniAppCoreTests",
+        "conditional": "unconditional",
+        "expectedOnEligibleAppleRunner": true,
+        "purpose": "Forwards exact opaque native reference, payload, replacement, fallback summary and operation ID; preserves supplied commit/durability and forwards export bytes.",
+        "actualStarted": null,
+        "actualResult": null
+      },
+      {
+        "name": "appliedNativeCommitSurvivesSourceRetirement",
+        "line": 43,
+        "sourceDeclaration": "@Test",
+        "displayInvocation": "appliedNativeCommitSurvivesSourceRetirement()",
+        "expectedModule": "HanlinMiniAppCoreTests",
+        "conditional": "unconditional",
+        "expectedOnEligibleAppleRunner": true,
+        "purpose": "Preserves a supplied applied result when the recording owner retires during the operation; later calls are not entered.",
+        "actualStarted": null,
+        "actualResult": null
+      },
+      {
+        "name": "appliedNativeCommitSurvivesLateTaskCancellation",
+        "line": 62,
+        "sourceDeclaration": "@Test",
+        "displayInvocation": "appliedNativeCommitSurvivesLateTaskCancellation()",
+        "expectedModule": "HanlinMiniAppCoreTests",
+        "conditional": "unconditional",
+        "expectedOnEligibleAppleRunner": true,
+        "purpose": "Self-cancels the real operation task after recording-owner entry; preserves its supplied commit and reports requestCancelled.",
+        "actualStarted": null,
+        "actualResult": null
+      },
+      {
+        "name": "expiredIssuedAccessNeverBecomesStandaloneOrALookalike",
+        "line": 79,
+        "sourceDeclaration": "@Test",
+        "displayInvocation": "expiredIssuedAccessNeverBecomesStandaloneOrALookalike()",
+        "expectedModule": "HanlinMiniAppCoreTests",
+        "conditional": "unconditional",
+        "expectedOnEligibleAppleRunner": true,
+        "purpose": "Releases the weak original owner, refuses closed access and never redirects to a same-identity lookalike.",
+        "actualStarted": null,
+        "actualResult": null
+      },
+      {
+        "name": "inconsistentOwnerReceiptIsPreservedWithoutBeingQualified",
+        "line": 97,
+        "sourceDeclaration": "@Test",
+        "displayInvocation": "inconsistentOwnerReceiptIsPreservedWithoutBeingQualified()",
+        "expectedModule": "HanlinMiniAppCoreTests",
+        "conditional": "unconditional",
+        "expectedOnEligibleAppleRunner": true,
+        "purpose": "Preserves the original mismatched receipt bytes and reports inconsistentNativeReceipt rather than qualifying it as current.",
+        "actualStarted": null,
+        "actualResult": null
+      },
+      {
+        "name": "mountedHandleUsesActualPresentationCallbacksAndRevokesBeforeRelease",
+        "line": 114,
+        "sourceDeclaration": "@Test",
+        "displayInvocation": "mountedHandleUsesActualPresentationCallbacksAndRevokesBeforeRelease()",
+        "expectedModule": "HanlinMiniAppCoreTests",
+        "conditional": "#if canImport(SwiftUI)",
+        "expectedOnEligibleAppleRunner": true,
+        "purpose": "Calls the supplied presentation drain/replacement callbacks; revokes the context before one revoke/release pair; refuses later calls.",
+        "actualStarted": null,
+        "actualResult": null
+      }
+    ],
+    "resultOrder": "No fabricated execution-order requirement; match the six complete unique method names and their terminal outcomes.",
+    "SwiftUIBoundary": "The sixth method is compiled only when canImport(SwiftUI). Eligible Apple/macOS package execution is expected to discover it; five passes alone must be reported as incomplete six-method coverage. A source condition or suite heading is not an actual method result.",
+    "legacyXCTestSummary": "The SwiftPM runner may emit a separate XCTest zero-test summary before Swift Testing results. Do not treat that zero as no Swift Testing execution, or use it as the selected method count."
+  },
+  "expectedNode": {
+    "path": "Scripts/Widgets/Tests/compiler-and-actions.test.mjs",
+    "identity": {
+      "gitBlob": "ad74e2ada783452522ef2a748a44f956a714deee",
+      "bytes": 8677,
+      "sha256": "85dcba7c47a30ccec0fc49618f46c03cd8bfa610b7514cb9416e9a77155a523c"
+    },
+    "nodeVersionConfigured": "24.5.0",
+    "callbacks": [
+      {
+        "name": "P3-02: real Expo JSX wrappers run source callbacks, including arbitrary props",
+        "line": 26,
+        "actualResult": null
+      },
+      {
+        "name": "P3-09: original Expo JSX preserves named slot and nested text nodes",
+        "line": 38,
+        "actualResult": null
+      },
+      {
+        "name": "P3-08: separate executions cannot retain another package global",
+        "line": 45,
+        "actualResult": null
+      },
+      {
+        "name": "P3-15: the widget module closure excludes an unrelated foreground bundle",
+        "line": 49,
+        "actualResult": null
+      },
+      {
+        "name": "P3-03/P3-24: ScriptWidget source functions preserve typed state",
+        "line": 56,
+        "actualResult": null
+      },
+      {
+        "name": "ScriptWidget starts an independent original compile budget for every Babel operation",
+        "line": 75,
+        "actualResult": null
+      },
+      {
+        "name": "P3-12: reserved guard identifiers and malformed JSX fail compilation",
+        "line": 116,
+        "actualResult": null
+      },
+      {
+        "name": "P3-26: fixture archives rebuild byte-for-byte in all three locations",
+        "line": 122,
+        "actualResult": null
+      },
+      {
+        "name": "P3-26: Expo fixture contracts match the exact embedded native widget versions",
+        "line": 130,
+        "actualResult": null
+      }
+    ],
+    "declaredCount": 9,
+    "mandatoryBeforeSwift": true,
+    "noContinueOnError": true,
+    "originalSourceResources": [
+      "Deterministic ZIP equality for each original widget sample at Fixtures/Widgets, AI_HLYUITests/Fixtures, and AI_HLYTests/Fixtures/WidgetEngineFixtures.bundle.",
+      "Original Scripts/Expo/package.json dependency versions must match the sample fixture contracts."
+    ],
+    "limits": "JavaScript/compiler/fixture semantics in Node; no Apple native timing, device UI, full app or new Editor adapter acceptance."
+  },
+  "dependencyClosure": {
+    "manifest": {
+      "gitBlob": "2a948c9bea501e20cce094a6d906f3baffc2f9bd",
+      "bytes": 11187,
+      "sha256": "b9a0f78cdd43aab5af95e5fb2923fad23b6876e94c71b714e5493a394d002b82"
+    },
+    "lock": {
+      "gitBlob": "09c0181f5a6df0c2d1b21237c717bfae8f60cca5",
+      "bytes": 1771,
+      "sha256": "453087cb3345b7c6bb24c00a682f41ffa9708ebd328e60b583f6e04276bf789d"
+    },
+    "directRemoteDependencies": 4,
+    "committedPins": [
+      {
+        "repository": "open-telemetry/opentelemetry-swift-core",
+        "identity": "opentelemetry-swift-core",
+        "location": "https://github.com/open-telemetry/opentelemetry-swift-core.git",
+        "state": {
+          "revision": "c6fcee77cfc21ba400366f12475217c7b6e1d605",
+          "version": "2.6.0"
+        }
+      },
+      {
+        "repository": "davidpovarsky/swift-ai-sdk",
+        "identity": "swift-ai-sdk",
+        "location": "https://github.com/davidpovarsky/swift-ai-sdk.git",
+        "state": {
+          "revision": "abf0921c6e89e6521cc2b510ff11016b45a0ef08"
+        }
+      },
+      {
+        "repository": "apple/swift-argument-parser",
+        "identity": "swift-argument-parser",
+        "location": "https://github.com/apple/swift-argument-parser",
+        "state": {
+          "revision": "6a52f3251125d74daf04fcbd5e6f08a75d074382",
+          "version": "1.8.2"
+        }
+      },
+      {
+        "repository": "apple/swift-atomics",
+        "identity": "swift-atomics",
+        "location": "https://github.com/apple/swift-atomics.git",
+        "state": {
+          "revision": "0442cb5a3f98ab802acb777929fdb446bda11a34",
+          "version": "1.3.1"
+        }
+      },
+      {
+        "repository": "SwiftyJSON/SwiftyJSON",
+        "identity": "swiftyjson",
+        "location": "https://github.com/SwiftyJSON/SwiftyJSON.git",
+        "state": {
+          "revision": "b3dcd7dbd0d488e1a7077cb33b00f2083e382f07",
+          "version": "5.0.1"
+        }
+      },
+      {
+        "repository": "weichsel/ZIPFoundation",
+        "identity": "zipfoundation",
+        "location": "https://github.com/weichsel/ZIPFoundation.git",
+        "state": {
+          "revision": "02b6abe5f6eef7e3cbd5f247c5cc24e246efcfe0",
+          "version": "0.9.19"
+        }
+      }
+    ],
+    "previouslyObservedPublicRepositories": 6,
+    "privateSDKDeclared": false,
+    "privateTaskVizDeclared": false,
+    "localPackageDependencyDeclared": false,
+    "packageToolVersion": "6.2",
+    "languageMode": "6",
+    "platforms": [
+      "macOS26",
+      "iOS27"
+    ],
+    "boundary": "The filter selects tests, not package graph resolution/compilation. Fresh actual toolchain and resolution failures must still be distinguished from test failures."
+  },
+  "noOverclaim": {
+    "recordedOwner": "The six fixtures call the real Core facade through an explicitly recording owner returning supplied native outcomes. They do not implement or exercise a real native CAS store.",
+    "opaqueMarkers": "Native reference/commit and export bytes are opaque test markers, not real persisted Editor revisions.",
+    "lateCancellation": "One actual task cancellation exercises forwarding disposition; it does not prove native process closure or storage atomicity.",
+    "SwiftUIPresentation": "The conditional method creates AnyView(EmptyView()) and invokes real library presentation callbacks in process. It does not mount a production app or real editor screen.",
+    "nativeEditorAdapter": "Unfinished/NOT_RUN; real persistence, reopen, export and document CAS are outside this selected route.",
+    "factory": {
+      "originalMethods": 13,
+      "newOwnerMethods": 10,
+      "totalAppFactoryMethods": 23,
+      "selectedByThisCoreFilter": 0,
+      "newNames": [
+        "miniAppSessionsFollowCurrentServicesWithoutQueuingAnotherPublication",
+        "miniAppSessionCannotReplaceOwnerConfigurationAndPublishesThroughOwner",
+        "miniAppSessionsShareTheOriginalStoreAndBalancedTransferAccounting",
+        "miniAppPreviewKeepsOriginalTransferLifetimeUntilDiscardAndSessionRelease",
+        "miniAppSessionsObserveOriginalStoreInstallAndEnablementMutations",
+        "disablingOriginalExpoPackageShutsDownBothLiveMiniAppSessions",
+        "miniAppSessionRestoreAndDismissLeaveTheOwnersDurableQueueUntouched",
+        "miniAppNotificationIngressStaysWithOwnerAcrossUnavailableStorageAndChildRestore",
+        "miniAppSessionCreationPreservesTheExistingForegroundContinuation",
+        "miniAppSessionAdmissionAndCallbacksStayIndependent"
+      ],
+      "originalFixtureRequirement": "The factory cases retain original HostServicesProbe.bundle / ExpoSwiftUIProbeA.hanlinExpo, Metro and original AI_HLY app-host prerequisites. A current compatible native build remains required."
+    },
+    "scriptedDelivery": "No scripted snapshot/input-drain or exact deliveryID ACK E2E acceptance is created by these six recording-owner cases.",
+    "full29AffectedMethods": "Not inferred from Core6.",
+    "mountedTaskWorkspaceSix": "Distinct route; not covered.",
+    "ShortcutsAndPhysicalDevice": "NOT_RUN"
+  },
+  "actualEvidenceRequired": [
+    "Full terminal provider metadata: exact run/workflow/event/head/ref/attempt and selected job, with start/end/conclusion.",
+    "Checkout and original Node/Xcode/Swift setup evidence; actual versions and any dependency/compile error locations.",
+    "All nine Node callback names, counts and complete terminal output.",
+    "All six unique Swift Testing method outcomes, including the SwiftUI method, suite summary and actual issue/failure details.",
+    "Warnings attributed to exact source paths and separated from failed assertions or build failures.",
+    "Unrelated original jobs remain unselected; no invented completion of app-hosted factory tests.",
+    "Complete original log and artifact custody from Root's accepted collection; no independent status poll or extra artifact GET by this lane."
+  ],
+  "actual": null,
+  "operations": {
+    "sourceReadsOnly": true,
+    "hostAction": false,
+    "testsLaunched": false,
+    "statusPolled": false,
+    "workflowDispatched": false,
+    "refOrSourceMutation": false
+  },
+  "acceptancePending": true
+}
