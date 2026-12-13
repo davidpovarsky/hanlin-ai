@@ -98,7 +98,7 @@ def create_profile(bundle_id, certificate_id, name):
         raise AppleReadFailure("PROFILE_CREATE_OUTCOME_UNKNOWN_RECONCILE_BEFORE_RETRY") from None
 
 
-def decode_cms(encoded, private_directory):
+def decode_cms(encoded, private_directory, *, cms_keychain=None):
     content = decode(encoded)
     if len(content) > 2 * 1024 * 1024:
         raise ValueError("Oversized provisioning profile")
@@ -107,7 +107,8 @@ def decode_cms(encoded, private_directory):
         path.write_bytes(content)
         path.chmod(0o600)
         result = subprocess.run(
-            ["security", "cms", "-D", "-i", str(path)],
+            ["security", "cms", "-D", "-i", str(path)]
+            + (["-k", str(cms_keychain)] if cms_keychain is not None else []),
             capture_output=True, timeout=20,
         )
         if result.returncode:
@@ -197,16 +198,21 @@ def resolve_profile(role, bundle, required, certificate_sha, certificate_id, tea
             "profile_id": selected_id, "decoded": profile}, facts
 
 
-def resolve_original_profiles(certificate_sha, private_directory, facts):
+def resolve_original_profiles(certificate_sha, private_directory, facts, *, cms_keychain=None):
     certificate_id = original_certificate_id(apple_get("/v1/certificates", {
         "filter[certificateType]": "DISTRIBUTION,IOS_DISTRIBUTION",
         "fields[certificates]": "certificateType,certificateContent", "limit": 200,
     }), certificate_sha)
+    decode_options = {}
+    if cms_keychain is not None:
+        decode_options["decode_content"] = lambda encoded, directory: decode_cms(
+            encoded, directory, cms_keychain=cms_keychain)
     resolved = []
     for role, bundle, _, source in ROLES:
         profile, result = resolve_profile(
             role, bundle, plistlib.loads((ROOT / source).read_bytes()),
             certificate_sha, certificate_id, os.environ["APPLE_TEAM_ID"], private_directory,
+            **decode_options,
         )
         resolved.append(profile)
         facts.append(result)

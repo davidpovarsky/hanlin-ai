@@ -23,7 +23,7 @@ import zipfile
 from audit_release_resources import ROLES, ROOT, evaluate_profile
 
 
-def installed_profile_receipt(profiles, directories, receipt):
+def installed_profile_receipt(profiles, directories, receipt, *, cms_keychain=None):
     """Read the installed CMS bytes, not merely the in-memory API response."""
     receipt.update(status="NOT_RUN", profiles=[])
     home = Path.home()
@@ -63,7 +63,8 @@ def installed_profile_receipt(profiles, directories, receipt):
             facts["bytes_match"] = raw == profile["content"]
             if not facts["regular"] or not facts["bytes_match"]:
                 raise RuntimeError("Installed profile bytes changed: " + profile["bundle"])
-            decoded = subprocess.run(["security", "cms", "-D", "-i", str(path)],
+            decoded = subprocess.run(["security", "cms", "-D", "-i", str(path)]
+                                     + (["-k", str(cms_keychain)] if cms_keychain is not None else []),
                                      capture_output=True, timeout=15)
             if decoded.returncode:
                 raise RuntimeError("Installed profile CMS decode failed: " + profile["bundle"])
@@ -521,7 +522,8 @@ def observe_owned_signing_build_settings(archive_argv, probe_root, nonce, deadli
     return receipt
 
 
-def run_profile_discovery_preflight(folder, profiles, team, identity, certificate_sha, run, receipt):
+def run_profile_discovery_preflight(folder, profiles, team, identity, certificate_sha, run, receipt,
+                                    *, cms_keychain=None):
     """At most four minutes, stopping on the first native failure."""
     receipt.update(status="RUNNING", scope="PROFILE_DISCOVERY_ONLY_NOT_PRODUCT_ACCEPTANCE",
                    native_products=[], deadline_seconds=240)
@@ -627,7 +629,8 @@ def run_profile_discovery_preflight(folder, profiles, team, identity, certificat
             bounded(["codesign", "--verify", "--deep", "--strict", apps[0]],
                     "profile-discovery-" + role + "-signature")
             embedded = private_native(["security", "cms", "-D", "-i",
-                apps[0] / "embedded.mobileprovision"])
+                apps[0] / "embedded.mobileprovision"]
+                + (["-k", str(cms_keychain)] if cms_keychain is not None else []))
             signed = private_native(["codesign", "--display", "--entitlements", "-", "--xml", apps[0]])
             raw = signed.stdout + signed.stderr
             start = raw.find(b"<?xml")

@@ -191,6 +191,7 @@ def main(product_selection: str = "all", *, identity_mode: str = "p12",
             state["existing_distribution_identity"] = cert
             if cert["status"] != "READY_RESOURCE":
                 raise RuntimeError("Existing distribution identity failed the resource checks")
+            cms_options = {"cms_keychain": installed_keychain} if identity_mode == "installed" else {}
             if identity_mode == "installed":
                 # The shared keychain never enters the owned temporary cleanup variables.
                 distribution_identity = installed_identity
@@ -224,7 +225,7 @@ def main(product_selection: str = "all", *, identity_mode: str = "p12",
                     raise RuntimeError("The existing distribution identity is not trusted for local code signing")
             state["existing_distribution_identity"]["os_codesigning_trust"] = "VERIFIED"
             state["provisioning_profiles"] = []
-            profiles = resolve_original_profiles(cert_sha, folder, state["provisioning_profiles"])
+            profiles = resolve_original_profiles(cert_sha, folder, state["provisioning_profiles"], **cms_options)
             if identity_mode == "installed":
                 facts = state["provisioning_profiles"]
                 if (len(facts) != len(ROLES)
@@ -241,7 +242,7 @@ def main(product_selection: str = "all", *, identity_mode: str = "p12",
                 install_profile(profile, profile_directories, installed_profiles)
             profile_mapping = {profile["bundle"]: profile["uuid"] for profile in profiles}
             state["installed_profile_readback"] = {}
-            installed_profile_receipt(profiles, profile_directories, state["installed_profile_readback"])
+            installed_profile_receipt(profiles, profile_directories, state["installed_profile_readback"], **cms_options)
             preflight_only = os.environ.get("SPLIT_SIGNING_PREFLIGHT_ONLY", "false").lower() == "true"
             _, sdk = run(["xcrun", "--sdk", "iphoneos", "--show-sdk-version"], "device-sdk")
             if int(sdk.strip().split(".")[0]) != 27:
@@ -251,7 +252,7 @@ def main(product_selection: str = "all", *, identity_mode: str = "p12",
             state["provisioning_preflight"] = {}
             run_profile_discovery_preflight(
                 folder, profiles, os.environ["APPLE_TEAM_ID"], distribution_identity,
-                cert_sha, run, state["provisioning_preflight"])
+                cert_sha, run, state["provisioning_preflight"], **cms_options)
             derived = ROOT / "build/ReleaseDerivedData"
             packages = ROOT / "build/SourcePackages"
             common = ["xcodebuild", "-project", "AI_HLY.xcodeproj",
@@ -301,7 +302,7 @@ def main(product_selection: str = "all", *, identity_mode: str = "p12",
                 product["profile_cache_at_export"] = {}
                 installed_profile_receipt(
                     [profile for profile in profiles if profile["bundle"] in selected_bundles],
-                    profile_directories, product["profile_cache_at_export"])
+                    profile_directories, product["profile_cache_at_export"], **cms_options)
                 result, _ = run(["xcodebuild", "-exportArchive", "-archivePath", archive,
                     "-exportPath", export, "-exportOptionsPlist", export_options],
                     role + "-export", 600, required=False)
@@ -328,7 +329,8 @@ def main(product_selection: str = "all", *, identity_mode: str = "p12",
                 observed = {}
                 for identity, target in targets.items():
                     name, source = expected[identity]
-                    decoded = subprocess.run(["security", "cms", "-D", "-i", str(target / "embedded.mobileprovision")],
+                    decoded = subprocess.run(["security", "cms", "-D", "-i", str(target / "embedded.mobileprovision")]
+                                             + (["-k", str(installed_keychain)] if identity_mode == "installed" else []),
                                              capture_output=True, timeout=20, check=True)
                     check = evaluate_profile(plistlib.loads(decoded.stdout),
                         plistlib.loads((ROOT / source).read_bytes()), identity,
