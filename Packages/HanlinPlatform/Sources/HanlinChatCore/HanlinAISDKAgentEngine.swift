@@ -1150,11 +1150,14 @@ public actor HanlinAISDKAgentEngine {
         includeSystemMessages: Bool,
         breakpointOptions: ProviderOptions?
     ) throws -> [ModelMessage] {
-        messages.compactMap { message in
+        try messages.compactMap { message in
             let cacheOptions = message.cacheBreakpoint ? breakpointOptions : nil
             switch message.role {
             case .system:
                 guard includeSystemMessages else { return nil }
+                guard message.parts.allSatisfy({ part in
+                    if case .text = part { return true }; return false
+                }) else { throw HanlinAISDKError.invalidConversation("System messages support only text.") }
                 let text = message.parts.compactMap { part -> String? in
                     if case .text(let value) = part { return value }
                     return nil
@@ -1162,6 +1165,9 @@ public actor HanlinAISDKAgentEngine {
                 guard !text.isEmpty else { return nil }
                 return .system(SystemModelMessage(content: text, providerOptions: cacheOptions))
             case .assistant:
+                guard message.parts.allSatisfy({ part in
+                    if case .text = part { return true }; return false
+                }) else { throw HanlinAISDKError.invalidConversation("Assistant messages support only text.") }
                 let text = message.parts.compactMap { part -> String? in
                     if case .text(let value) = part { return value }
                     return nil
