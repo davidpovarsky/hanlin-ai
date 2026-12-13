@@ -45,6 +45,19 @@
       "exportedSymbol": "surface.run"
     }
   ],
+  "nativePresentations": {
+    "surface-intent": {
+      "engine": "expo",
+      "sourcePath": "native/snippet.json",
+      "sourceFormat": "expo-layout",
+      "actions": [
+        {
+          "id": "choose",
+          "kind": "expoCallback"
+        }
+      ]
+    }
+  },
   "intentInputTypes": [
     "Text",
     "URLs"

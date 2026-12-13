@@ -1,0 +1,166 @@
+{
+  "schema": "saved-snippet-acceptance-packet-manifest.v1",
+  "repository": "davidpovarsky/hanlin-ai",
+  "parent": "3ecdd57934aafe98a93ac86dd7c5701dda0bc07a",
+  "sourceFiles": [
+    {
+      "path": "AI_HLYUITests/HanlinEntrypointSystemSurfaceUITests.swift",
+      "mode": "100644",
+      "before": {
+        "git": "dcf2815aeb5b27820883bfa641fb42435d65f76d",
+        "bytes": 380116,
+        "sha256": "bf57a7e6bda26fa30acf7806ff9152991a4965b8d68f6b39c1f1ea13a9fdea08"
+      },
+      "after": {
+        "git": "132f7c4ed3b10f54008acec15011f531a4b3f314",
+        "bytes": 401267,
+        "sha256": "d3953027f79175272bff6156478ad0c64091656d292e6577ebea75585a7de5b6"
+      }
+    },
+    {
+      "path": "Scripts/ProductSplit/run_paired_acceptance.py",
+      "mode": "100644",
+      "before": {
+        "git": "8b9164ecf344d817ec1745d92be766ce9754e460",
+        "bytes": 123586,
+        "sha256": "faf4d5a406fd14301229a6084ee6005df66179c4ba253bee89befd6f805249bb"
+      },
+      "after": {
+        "git": "c146fdebe3a372b263ba1a92ee897435769c4f9f",
+        "bytes": 135799,
+        "sha256": "e4444e542b34c7773148a0072b8bb7fc71e4d07c40eb847f64143e8100253406"
+      }
+    },
+    {
+      "path": "Scripts/ProductSplit/observe_shortcut_surfaces.py",
+      "mode": "100644",
+      "before": {
+        "git": "11ec981ffc85bdb0c08745ed1631a76bda3685f2",
+        "bytes": 69559,
+        "sha256": "c2c7433aa3e26608467e8a912b93218de6b7cd378a65d1a4516576661648822c"
+      },
+      "after": {
+        "git": "2d88d78d6470285f25431ea578ec6de8786a5597",
+        "bytes": 102376,
+        "sha256": "b130a1da8312bb4ed3fa54727a616ea7f175008f3db7b1a6b3ccb11b44e44bee"
+      }
+    },
+    {
+      "path": "Fixtures/HostActionSurfaces/expo/script.json",
+      "mode": "100644",
+      "before": {
+        "git": "c80d2d9f4ccc40a32e3153943ae0a8365dcf9ef1",
+        "bytes": 1726,
+        "sha256": "68a345460b4af4cec4e2fecaa5a602b665ef5561f28d1edbb5ab9176f31a8fe7"
+      },
+      "after": {
+        "git": "0f08a22c02a6cd84387263231a30a313e32c157e",
+        "bytes": 1998,
+        "sha256": "57ee8c4d25e9c5712b63ea75b9c4fadad673a9e048f3c6a7bc3428141bdbe8ba"
+      }
+    },
+    {
+      "path": "Fixtures/HostActionSurfaces/expo/native/snippet.json",
+      "mode": "100644",
+      "before": null,
+      "after": {
+        "git": "b080b37486f7196e6b2a9f1690260009237d733e",
+        "bytes": 1131,
+        "sha256": "8abd4c522715cd48c481200d4e7a854ee3553cf25ceb66d4e9427cc95566d0dd"
+      }
+    }
+  ],
+  "evidence": [
+    {
+      "path": "SOURCE.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "e5dcfd6110f58da86ff110f578736872bb7c7b00",
+      "bytes": 52695,
+      "sha256": "5e66c36a8f7a717889a7a968d0de222dc09c3f24da4b178189c54c150187be57"
+    },
+    {
+      "path": "AUTHOR.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "f6d904a3f34ea9b2683d473a8f0c9adba5a4fcfd",
+      "bytes": 6508,
+      "sha256": "a97bc86b3b3cabefd6ee24818b91624684c52a2df57a7bd9306e513560a86307"
+    },
+    {
+      "path": "PEER.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "ced806cfe0ddd3d8ad36710f362ea9fa90067e45",
+      "bytes": 49102,
+      "sha256": "862df0b8511b000a25f231d7a2ed038448515c0f6271655dfd14599986856445"
+    },
+    {
+      "path": "README.md",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "04bd1e6208d3e6fbbff03fbedbad5f4d34621cf5",
+      "bytes": 13137,
+      "sha256": "6f60e28da5b90f523c34491174ff43b82464213a4da1b27527544254188b969b"
+    },
+    {
+      "path": "INVERSE.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "5c16c5dae2483733a5bb218b7d8fbe7ba3c30a4e",
+      "bytes": 88100,
+      "sha256": "2cf790f4e0a20279384cc1c7fe6fa9a015d8c41893d8a85bcdc91cd15096d34f"
+    },
+    {
+      "path": "PATCH.diff",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "538dd5e8589a2b151a5ab71c34bd68b240030b40",
+      "bytes": 83704,
+      "sha256": "47d710611caba7e920a879b967a1e12b82e5c34cabddb3e5d0320301ae009c45"
+    },
+    {
+      "path": "SCOPED-TREES.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "1127d845c167f1212b01a780a60689582a424022",
+      "bytes": 92258,
+      "sha256": "6bf11398299666c4aa0023eaf3b8f26263c43fbd61e02cbd45bd3d92d66564d5"
+    },
+    {
+      "path": "FUNCTION-DEPENDENCY-PROTOCOL.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "808b11618646e151d0532501a537fe71ff4de415",
+      "bytes": 116790,
+      "sha256": "aca330ae02322a85cb7a2b3dc0e0dfcaf3d1921e47fdc45d15e611450eeecb5e"
+    },
+    {
+      "path": "ROOT.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "eb1aa07235ff5abfbc4b182dea7ff2fdf39b3d96",
+      "bytes": 11502,
+      "sha256": "d95ce36ca7a31655f3ecc19f8cd007a1ddf3374081c310c5e600fe6b185ff9ab"
+    },
+    {
+      "path": "SYNTAX.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "8e3bbd502ea19e009c2122609b79d7a254399c6d",
+      "bytes": 1020,
+      "sha256": "61c25d9062078028dcde7d38a0f58e82500c0b74c171e667774d9cac249e678d"
+    },
+    {
+      "path": "SYNTAX-TRANSPORT.py",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "8560642d3a03f3601f2eb1b3f7d0ac191964c26c",
+      "bytes": 2199,
+      "sha256": "70314f850ed2994a5f9984bb39ea2b5ed9b6f66fa352293e97dca66ea79df973"
+    }
+  ],
+  "evidenceMembersExcludingThisManifest": 11,
+  "status": "SOURCE_PEER_ROOT_CLEAR_PYTHON_SYNTAX_PASS_PUBLIC_ACCEPTANCE_NOT_RUN",
+  "historicalAuthorStatePreserved": true
+}

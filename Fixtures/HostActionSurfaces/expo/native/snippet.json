@@ -1,0 +1,33 @@
+(props, environment) => {
+  const presentation = environment.presentation;
+  return React.createElement(VStack, {},
+    React.createElement(Text, {}, "Snippet session: " + presentation.sessionID),
+    React.createElement(Text, {}, "Snippet challenge: " + presentation.inputText),
+    React.createElement(Text, {}, "Snippet choice count: " + String(props.count || 0)),
+    React.createElement(Button, {
+      target: "choose",
+      onPress: () => {
+        const count = (props.count || 0) + 1;
+        return {
+          ...props,
+          count: count,
+          __hanlinPresentationEffect: {
+            output: {
+              surface: "nativeSnippet",
+              sessionID: presentation.sessionID,
+              challenge: presentation.inputText,
+              parameters: presentation.parameters,
+              selection: {
+                text: "שלום עולם",
+                count: count,
+                integer: 42,
+                enabled: true,
+                empty: null
+              }
+            }
+          }
+        };
+      }
+    }, React.createElement(Text, {}, "Choose this Snippet result"))
+  );
+}

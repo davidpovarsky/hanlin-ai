@@ -1,0 +1,1064 @@
+{
+  "schema": 1,
+  "kind": "SOLE_INDEPENDENT_SOURCE_PEER",
+  "repository": "davidpovarsky/hanlin-ai",
+  "title": "Original saved-Shortcut Run MiniApp Snippet five-seam source peer",
+  "reviewer": {
+    "lane": "/root/miniapps_share",
+    "authorLane": "/root/presentation_sdk",
+    "coordinator": "/root",
+    "independence": "Reviewer did not author or modify any of the five candidate bodies. Shared prior interface context is disclosed: this lane authored earlier original Share integration and has reviewed the existing native presentation contracts. Those frozen dependencies are context, not new code authored in this peer."
+  },
+  "verdict": "CLEAR_SOURCE_ONLY_FIVE_SNIPPET_UI_SEAMS_ACTUAL_AX_AND_NATIVE_ACCEPTANCE_UNBOUND",
+  "correctionRequired": false,
+  "operativeFindings": [],
+  "basis": {
+    "commit": "04b8f803dd366a1e6082865c61766176837db186",
+    "tree": "3e36d0b7139330f4e1217bc55879beeb46e5ec00",
+    "parent": "9308600a2b55ea5a11a40263f65e6ae44e751155",
+    "sourceReceipt": {
+      "git": "e5dcfd6110f58da86ff110f578736872bb7c7b00",
+      "bytes": 52695,
+      "sha256": "5e66c36a8f7a717889a7a968d0de222dc09c3f24da4b178189c54c150187be57"
+    },
+    "authorReceipt": {
+      "git": "f6d904a3f34ea9b2683d473a8f0c9adba5a4fcfd",
+      "bytes": 6508,
+      "sha256": "a97bc86b3b3cabefd6ee24818b91624684c52a2df57a7bd9306e513560a86307"
+    },
+    "scope": {
+      "productPaths": 5,
+      "modifications": 4,
+      "addition": 1,
+      "productionRuntimeChanges": 0,
+      "testHarness": "Extends same existing XCTest/paired runner/read-only observer and actual authored Expo fixture; no replacement test engine",
+      "sourceArtifactsOnly": true
+    }
+  },
+  "independentMembership": {
+    "members": [
+      {
+        "role": "uiCandidate",
+        "git": "132f7c4ed3b10f54008acec15011f531a4b3f314",
+        "bytes": 401267,
+        "sha256": "d3953027f79175272bff6156478ad0c64091656d292e6577ebea75585a7de5b6",
+        "wholeIndependentReadback": true
+      },
+      {
+        "role": "runnerCandidate",
+        "git": "c146fdebe3a372b263ba1a92ee897435769c4f9f",
+        "bytes": 135799,
+        "sha256": "e4444e542b34c7773148a0072b8bb7fc71e4d07c40eb847f64143e8100253406",
+        "wholeIndependentReadback": true
+      },
+      {
+        "role": "observerCandidate",
+        "git": "2d88d78d6470285f25431ea578ec6de8786a5597",
+        "bytes": 102376,
+        "sha256": "b130a1da8312bb4ed3fa54727a616ea7f175008f3db7b1a6b3ccb11b44e44bee",
+        "wholeIndependentReadback": true
+      },
+      {
+        "role": "expoCandidate",
+        "git": "0f08a22c02a6cd84387263231a30a313e32c157e",
+        "bytes": 1998,
+        "sha256": "57ee8c4d25e9c5712b63ea75b9c4fadad673a9e048f3c6a7bc3428141bdbe8ba",
+        "wholeIndependentReadback": true
+      },
+      {
+        "role": "layoutCandidate",
+        "git": "b080b37486f7196e6b2a9f1690260009237d733e",
+        "bytes": 1131,
+        "sha256": "8abd4c522715cd48c481200d4e7a854ee3553cf25ceb66d4e9427cc95566d0dd",
+        "wholeIndependentReadback": true
+      },
+      {
+        "role": "inverse",
+        "git": "5c16c5dae2483733a5bb218b7d8fbe7ba3c30a4e",
+        "bytes": 88100,
+        "sha256": "2cf790f4e0a20279384cc1c7fe6fa9a015d8c41893d8a85bcdc91cd15096d34f",
+        "wholeIndependentReadback": true
+      },
+      {
+        "role": "patch",
+        "git": "538dd5e8589a2b151a5ab71c34bd68b240030b40",
+        "bytes": 83704,
+        "sha256": "47d710611caba7e920a879b967a1e12b82e5c34cabddb3e5d0320301ae009c45",
+        "wholeIndependentReadback": true
+      },
+      {
+        "role": "treeProof",
+        "git": "1127d845c167f1212b01a780a60689582a424022",
+        "bytes": 92258,
+        "sha256": "6bf11398299666c4aa0023eaf3b8f26263c43fbd61e02cbd45bd3d92d66564d5",
+        "wholeIndependentReadback": true
+      },
+      {
+        "role": "readset",
+        "git": "808b11618646e151d0532501a537fe71ff4de415",
+        "bytes": 116790,
+        "sha256": "aca330ae02322a85cb7a2b3dc0e0dfcaf3d1921e47fdc45d15e611450eeecb5e",
+        "wholeIndependentReadback": true
+      },
+      {
+        "role": "readme",
+        "git": "04bd1e6208d3e6fbbff03fbedbad5f4d34621cf5",
+        "bytes": 13137,
+        "sha256": "6f60e28da5b90f523c34491174ff43b82464213a4da1b27527544254188b969b",
+        "wholeIndependentReadback": true
+      },
+      {
+        "role": "source",
+        "git": "e5dcfd6110f58da86ff110f578736872bb7c7b00",
+        "bytes": 52695,
+        "sha256": "5e66c36a8f7a717889a7a968d0de222dc09c3f24da4b178189c54c150187be57",
+        "wholeIndependentReadback": true
+      },
+      {
+        "role": "author",
+        "git": "f6d904a3f34ea9b2683d473a8f0c9adba5a4fcfd",
+        "bytes": 6508,
+        "sha256": "a97bc86b3b3cabefd6ee24818b91624684c52a2df57a7bd9306e513560a86307",
+        "wholeIndependentReadback": true
+      }
+    ],
+    "totalObjects": 12,
+    "totalBytes": 1095763,
+    "sourceDeclaredPayloadCount": 10,
+    "sourceDeclaredPayloadBytes": 1036560,
+    "authorDeclaredPayloadCount": 11,
+    "authorDeclaredPayloadBytes": 1089255,
+    "allSourceAndAuthorMembershipMatches": true
+  },
+  "fullBodyIdentityMethod": "Official immutable GitHub blob reads with complete raw UTF-8 Git blob SHA1, SHA256 and byte length re-computation in pure JavaScript analysis. No JSON roundtrip substitutes for source identity; every member is complete.",
+  "originalPreimages": [
+    {
+      "path": "AI_HLYUITests/HanlinEntrypointSystemSurfaceUITests.swift",
+      "mode": "100644",
+      "before": {
+        "git": "dcf2815aeb5b27820883bfa641fb42435d65f76d",
+        "bytes": 380116,
+        "sha256": "bf57a7e6bda26fa30acf7806ff9152991a4965b8d68f6b39c1f1ea13a9fdea08"
+      },
+      "after": {
+        "git": "132f7c4ed3b10f54008acec15011f531a4b3f314",
+        "bytes": 401267,
+        "sha256": "d3953027f79175272bff6156478ad0c64091656d292e6577ebea75585a7de5b6"
+      }
+    },
+    {
+      "path": "Scripts/ProductSplit/run_paired_acceptance.py",
+      "mode": "100644",
+      "before": {
+        "git": "8b9164ecf344d817ec1745d92be766ce9754e460",
+        "bytes": 123586,
+        "sha256": "faf4d5a406fd14301229a6084ee6005df66179c4ba253bee89befd6f805249bb"
+      },
+      "after": {
+        "git": "c146fdebe3a372b263ba1a92ee897435769c4f9f",
+        "bytes": 135799,
+        "sha256": "e4444e542b34c7773148a0072b8bb7fc71e4d07c40eb847f64143e8100253406"
+      }
+    },
+    {
+      "path": "Scripts/ProductSplit/observe_shortcut_surfaces.py",
+      "mode": "100644",
+      "before": {
+        "git": "11ec981ffc85bdb0c08745ed1631a76bda3685f2",
+        "bytes": 69559,
+        "sha256": "c2c7433aa3e26608467e8a912b93218de6b7cd378a65d1a4516576661648822c"
+      },
+      "after": {
+        "git": "2d88d78d6470285f25431ea578ec6de8786a5597",
+        "bytes": 102376,
+        "sha256": "b130a1da8312bb4ed3fa54727a616ea7f175008f3db7b1a6b3ccb11b44e44bee"
+      }
+    },
+    {
+      "path": "Fixtures/HostActionSurfaces/expo/script.json",
+      "mode": "100644",
+      "before": {
+        "git": "c80d2d9f4ccc40a32e3153943ae0a8365dcf9ef1",
+        "bytes": 1726,
+        "sha256": "68a345460b4af4cec4e2fecaa5a602b665ef5561f28d1edbb5ab9176f31a8fe7"
+      },
+      "after": {
+        "git": "0f08a22c02a6cd84387263231a30a313e32c157e",
+        "bytes": 1998,
+        "sha256": "57ee8c4d25e9c5712b63ea75b9c4fadad673a9e048f3c6a7bc3428141bdbe8ba"
+      }
+    },
+    {
+      "path": "Fixtures/HostActionSurfaces/expo/native/snippet.json",
+      "mode": "100644",
+      "before": null,
+      "after": {
+        "git": "b080b37486f7196e6b2a9f1690260009237d733e",
+        "bytes": 1131,
+        "sha256": "8abd4c522715cd48c481200d4e7a854ee3553cf25ceb66d4e9427cc95566d0dd"
+      }
+    }
+  ],
+  "mechanicalReview": {
+    "files": [
+      {
+        "path": "AI_HLYUITests/HanlinEntrypointSystemSurfaceUITests.swift",
+        "mode": "100644",
+        "before": {
+          "git": "dcf2815aeb5b27820883bfa641fb42435d65f76d",
+          "bytes": 380116,
+          "sha256": "bf57a7e6bda26fa30acf7806ff9152991a4965b8d68f6b39c1f1ea13a9fdea08"
+        },
+        "after": {
+          "git": "132f7c4ed3b10f54008acec15011f531a4b3f314",
+          "bytes": 401267,
+          "sha256": "d3953027f79175272bff6156478ad0c64091656d292e6577ebea75585a7de5b6"
+        },
+        "groups": 1,
+        "wholeForward": true,
+        "wholeReverse": true,
+        "untouchedOriginalBytes": 380116,
+        "originalByteCount": 380116
+      },
+      {
+        "path": "Scripts/ProductSplit/run_paired_acceptance.py",
+        "mode": "100644",
+        "before": {
+          "git": "8b9164ecf344d817ec1745d92be766ce9754e460",
+          "bytes": 123586,
+          "sha256": "faf4d5a406fd14301229a6084ee6005df66179c4ba253bee89befd6f805249bb"
+        },
+        "after": {
+          "git": "c146fdebe3a372b263ba1a92ee897435769c4f9f",
+          "bytes": 135799,
+          "sha256": "e4444e542b34c7773148a0072b8bb7fc71e4d07c40eb847f64143e8100253406"
+        },
+        "groups": 14,
+        "wholeForward": true,
+        "wholeReverse": true,
+        "untouchedOriginalBytes": 120659,
+        "originalByteCount": 123586
+      },
+      {
+        "path": "Scripts/ProductSplit/observe_shortcut_surfaces.py",
+        "mode": "100644",
+        "before": {
+          "git": "11ec981ffc85bdb0c08745ed1631a76bda3685f2",
+          "bytes": 69559,
+          "sha256": "c2c7433aa3e26608467e8a912b93218de6b7cd378a65d1a4516576661648822c"
+        },
+        "after": {
+          "git": "2d88d78d6470285f25431ea578ec6de8786a5597",
+          "bytes": 102376,
+          "sha256": "b130a1da8312bb4ed3fa54727a616ea7f175008f3db7b1a6b3ccb11b44e44bee"
+        },
+        "groups": 3,
+        "wholeForward": true,
+        "wholeReverse": true,
+        "untouchedOriginalBytes": 69559,
+        "originalByteCount": 69559
+      },
+      {
+        "path": "Fixtures/HostActionSurfaces/expo/script.json",
+        "mode": "100644",
+        "before": {
+          "git": "c80d2d9f4ccc40a32e3153943ae0a8365dcf9ef1",
+          "bytes": 1726,
+          "sha256": "68a345460b4af4cec4e2fecaa5a602b665ef5561f28d1edbb5ab9176f31a8fe7"
+        },
+        "after": {
+          "git": "0f08a22c02a6cd84387263231a30a313e32c157e",
+          "bytes": 1998,
+          "sha256": "57ee8c4d25e9c5712b63ea75b9c4fadad673a9e048f3c6a7bc3428141bdbe8ba"
+        },
+        "groups": 1,
+        "wholeForward": true,
+        "wholeReverse": true,
+        "untouchedOriginalBytes": 1726,
+        "originalByteCount": 1726
+      },
+      {
+        "path": "Fixtures/HostActionSurfaces/expo/native/snippet.json",
+        "mode": "100644",
+        "before": null,
+        "after": {
+          "git": "b080b37486f7196e6b2a9f1690260009237d733e",
+          "bytes": 1131,
+          "sha256": "8abd4c522715cd48c481200d4e7a854ee3553cf25ceb66d4e9427cc95566d0dd"
+        },
+        "groups": 1,
+        "wholeForward": true,
+        "wholeReverse": true,
+        "untouchedOriginalBytes": 0,
+        "originalByteCount": 0
+      }
+    ],
+    "groups": 20,
+    "strictHunks": 19,
+    "strictWholeForwardReverse": true,
+    "originalTests": 52,
+    "afterTests": 54,
+    "originalTestsInOriginalOrder": [
+      "testMiniAppsSystemAppearanceControlsExposeRestorableNativeBaseline",
+      "testExpoPlacedWidgetInvokesAllFiveRuntimes",
+      "testNativeScriptPlacedWidgetInvokesAllFiveRuntimes",
+      "testExpoLiveActivityInvokesAllFiveRuntimes",
+      "testNativeScriptLiveActivityInvokesAllFiveRuntimes",
+      "testExpoShortcutInvokesAllFiveRuntimes",
+      "testNativeScriptShortcutInvokesAllFiveRuntimes",
+      "testExpoSystemShareInvokesAllFiveRuntimes",
+      "testNativeScriptSystemShareInvokesAllFiveRuntimes",
+      "testExpoSystemTranslationInvokesAllFiveRuntimes",
+      "testNativeScriptSystemTranslationInvokesAllFiveRuntimes",
+      "testExpoRunMiniAppActionSavedBackgroundReturnsTypedResult",
+      "testNativeScriptRunMiniAppActionSavedBackgroundReturnsTypedResult",
+      "testExpoRunMiniAppActionSavedForegroundReturnsTypedResult",
+      "testNativeScriptRunMiniAppActionSavedForegroundReturnsTypedResult",
+      "testMiniAppsPlacedWidgetRetainsLastGoodAfterRealFailureAndRecovers",
+      "testMiniAppsPlacedWidgetToggleKeepsIndependentInstanceState",
+      "testMiniAppsPlacedWidgetToggleVoiceOverAnnouncesAndSetsBothValues",
+      "testMiniAppsLargeWidgetComponentsTrackActualNativeState",
+      "testMiniAppsMediumWidgetNativeControlsStayVisibleAcrossStateAndRotation",
+      "testMiniAppsSmallWidgetRetainsFamilyAndInstanceAcrossRotation",
+      "testMiniAppsMediumWidgetRetainsFamilyAndInstanceAcrossRotation",
+      "testMiniAppsLargeWidgetRetainsFamilyAndInstanceAcrossRotation",
+      "testMiniAppsExtraLargeWidgetRetainsFamilyAndInstanceAcrossRotation",
+      "testNativeScriptOwnerSurvivesThreeOverlappingBackgroundShortcutsInReverseOrder",
+      "testNativeScriptOwnerSurvivesCancellingOneOfThreeOverlappingBackgroundShortcuts",
+      "testStudioExpoHelloWorldCopiesEditsBuildsInstallsAndRuns",
+      "testStudioDepartureBudgetCopiesEditsBuildsInstallsAndRuns",
+      "testStudioNativeScriptHelloWorldCopiesEditsBuildsInstallsAndRuns",
+      "testStudioTableShareCopiesEditsBuildsInstallsAndRuns",
+      "testStudioNativeImageDrawingCopiesEditsBuildsInstallsAndRuns",
+      "testStudioExpoCreatesMovesStylesAndReopensSource",
+      "testStudioNativeScriptCreatesMovesStylesAndReopensSource",
+      "testStudioOriginalTypeScriptHelpPreferencesAndLiveLogExport",
+      "testStudioImportsActualFilesSourceAndReopensIndependentEdit",
+      "testStudioTwoRealWindowsConflictReloadAndRecoverSeparateCopy",
+      "testExpoSavedLongRunningBackgroundActionReturnsAfterThreeHundredSeconds",
+      "testNativeScriptSavedLongRunningBackgroundActionReturnsAfterThreeHundredSeconds",
+      "testExpoSavedLongRunningBackgroundActionCancelsAfterThreeHundredSeconds",
+      "testNativeScriptSavedLongRunningBackgroundActionCancelsAfterThreeHundredSeconds",
+      "testNativeScriptSavedTextListReopensThenClearsToEmpty",
+      "testNativeScriptSavedIntegerListReopensThenClearsToEmpty",
+      "testNativeScriptSavedNumberListReopensThenClearsToEmpty",
+      "testNativeScriptSavedBooleanListReopensThenClearsToEmpty",
+      "testExpoSavedTextListReopensThenClearsToEmpty",
+      "testExpoSavedIntegerListReopensThenClearsToEmpty",
+      "testExpoSavedNumberListReopensThenClearsToEmpty",
+      "testExpoSavedBooleanListReopensThenClearsToEmpty",
+      "testNativeScriptSavedJSONListSurvivesFiveToNineParameterAppUpgrade",
+      "testExpoSavedJSONListSurvivesFiveToNineParameterAppUpgrade",
+      "testExpoLiveActivityLifecycleKeepsTwoActualIDsAndSystemViewsIndependent",
+      "testNativeScriptLiveActivityLifecycleKeepsTwoActualIDsAndSystemViewsIndependent"
+    ],
+    "addedTests": [
+      "testExpoRunMiniAppSnippetSavedConfirmationReturnsTypedResult",
+      "testExpoRunMiniAppSnippetSavedCancellationDoesNotRunResultChain"
+    ]
+  },
+  "completeFunctionReview": {
+    "topLevelOldFunctions": 63,
+    "wholeExactOldFunctions": 58,
+    "wholeExactOldFunctionBytes": 107364,
+    "addedFunctions": 10,
+    "maps": [
+      {
+        "path": "Scripts/ProductSplit/run_paired_acceptance.py",
+        "before": 23,
+        "after": 25,
+        "oldExact": 20,
+        "changed": [
+          "shortcut_surface_fixtures",
+          "start_shortcut_observer",
+          "main"
+        ],
+        "added": [
+          "native_snippet_case_outcomes",
+          "native_snippet_capture_exports"
+        ]
+      },
+      {
+        "path": "Scripts/ProductSplit/observe_shortcut_surfaces.py",
+        "before": 40,
+        "after": 48,
+        "oldExact": 38,
+        "changed": [
+          "observe",
+          "main"
+        ],
+        "added": [
+          "native_snippet_file",
+          "load_native_snippet_contract",
+          "create_native_snippet_inputs",
+          "native_snippet_sessions",
+          "native_snippet_output",
+          "native_snippet_current",
+          "native_snippet_capture_case",
+          "observe_native_snippet_case"
+        ]
+      }
+    ],
+    "originalUIHelpers": [
+      {
+        "name": "capture",
+        "bytes": 851,
+        "sha256": "cd0bdfbdf096bd2d8c7449613c7e2d39c2f70540cbac42c7339482c50f1982e4"
+      },
+      {
+        "name": "appearanceObserve",
+        "bytes": 5894,
+        "sha256": "8232214956b49a63af06280b76b3c724c56cdccb70d1def72e6eefe6ecd4c088"
+      },
+      {
+        "name": "appearanceNodeJSON",
+        "bytes": 447,
+        "sha256": "b2071cf54ae2dd783ceb6dc0fecaf6245a8da4bbe099fe19ce0544c5d7bcc768"
+      },
+      {
+        "name": "equalTypedJSON",
+        "bytes": 1564,
+        "sha256": "49d3b8cbf9cfd2523a341cb5440edfe0c0cee219fb43e7df95225cb6c2a6714f"
+      },
+      {
+        "name": "createSystemShortcut",
+        "bytes": 1964,
+        "sha256": "f6698a1d368fb09417c2c968635e4d03d2fbdb440f925f98261f5be39d1b75c7"
+      },
+      {
+        "name": "findShortcutActionSearch",
+        "bytes": 2061,
+        "sha256": "5c661c9ea925ba817d483ae11c0d4bd8d79aad46177b7add39d7498a3ac53b7e"
+      },
+      {
+        "name": "addShortcutAction",
+        "bytes": 920,
+        "sha256": "36a9c5fe99a306ecd365127ddc08cce881ea9e5ba5c2e78c190f0f8fa4b29049"
+      },
+      {
+        "name": "fillShortcutParameter",
+        "bytes": 863,
+        "sha256": "929cf75d4dd5e34fc76d90669bdfbb6c1b5076b95999e8255158e73309aa0715"
+      },
+      {
+        "name": "checkpoint",
+        "bytes": 709,
+        "sha256": "978ad0071882baaf737bf76beca37d81089e1cfe4980bb3b4fc6127b73983e8a"
+      },
+      {
+        "name": "response",
+        "bytes": 721,
+        "sha256": "bdbb97843da23f69ac62af646466c143ca65a71a777020af8bfb2d126534b9b7"
+      }
+    ],
+    "oldUIMethods": 52,
+    "allUIMethods": 54,
+    "addedUI": [
+      "testExpoRunMiniAppSnippetSavedConfirmationReturnsTypedResult",
+      "testExpoRunMiniAppSnippetSavedCancellationDoesNotRunResultChain"
+    ],
+    "sourceTextAndByteAnalysisOnly": true
+  },
+  "completeScopedTreeReview": {
+    "normalizedApiFields": [
+      "path",
+      "mode",
+      "type",
+      "sha"
+    ],
+    "allAvailableSizesMatch": true,
+    "apiUrlMetadataIgnored": true,
+    "actualTrees": 7,
+    "computedTrees": 8,
+    "completeCurrentMembershipVerified": true,
+    "computedProductTree": "e71b2eeb3c2240ea21dbf0aa3b050a18ede3c2ea",
+    "rows": [
+      {
+        "path": "",
+        "before": "3e36d0b7139330f4e1217bc55879beeb46e5ec00",
+        "after": "e71b2eeb3c2240ea21dbf0aa3b050a18ede3c2ea",
+        "beforeCount": 53,
+        "afterCount": 53,
+        "changed": [
+          "AI_HLYUITests",
+          "Fixtures",
+          "Scripts"
+        ]
+      },
+      {
+        "path": "AI_HLYUITests",
+        "before": "b6a7c183320c9c2e5ad233b1352d59aaf747394f",
+        "after": "bb251a2033b0988497fc2b0a5fc42388a8ddc09b",
+        "beforeCount": 39,
+        "afterCount": 39,
+        "changed": [
+          "HanlinEntrypointSystemSurfaceUITests.swift"
+        ]
+      },
+      {
+        "path": "Scripts",
+        "before": "66c62729b91e7b67601b0e507bad935f5caa4d97",
+        "after": "4e16cabb9f1e670f334ab67ee35795c5cd127fbe",
+        "beforeCount": 24,
+        "afterCount": 24,
+        "changed": [
+          "ProductSplit"
+        ]
+      },
+      {
+        "path": "Scripts/ProductSplit",
+        "before": "ffcf3523dce72909b89507af55e54b3384fa0f5e",
+        "after": "15c061ac40059e5b6679819058e29c1b430d001e",
+        "beforeCount": 66,
+        "afterCount": 66,
+        "changed": [
+          "observe_shortcut_surfaces.py",
+          "run_paired_acceptance.py"
+        ]
+      },
+      {
+        "path": "Fixtures",
+        "before": "1b18b673e0354fce1e67761d7e40ec7953bc12b4",
+        "after": "04cc6e01bfbeeefb4b72e37ea5e28de2bd505061",
+        "beforeCount": 10,
+        "afterCount": 10,
+        "changed": [
+          "HostActionSurfaces"
+        ]
+      },
+      {
+        "path": "Fixtures/HostActionSurfaces",
+        "before": "2a3bd76199fa5687237e3c1ab3128381a44d1565",
+        "after": "f44b5926901eb92182098afa79496938742dc2f2",
+        "beforeCount": 3,
+        "afterCount": 3,
+        "changed": [
+          "expo"
+        ]
+      },
+      {
+        "path": "Fixtures/HostActionSurfaces/expo",
+        "before": "55012358edca2268cfc8cda7fa87a54db368bd9e",
+        "after": "3590d25358452feea00a188d3a36d7d056c503d4",
+        "beforeCount": 8,
+        "afterCount": 9,
+        "changed": [
+          "native",
+          "script.json"
+        ]
+      },
+      {
+        "path": "Fixtures/HostActionSurfaces/expo/native",
+        "before": null,
+        "after": "b1c85cb5e6c4b0358600f8e42bff6c0af6fcad12",
+        "beforeCount": 0,
+        "afterCount": 1,
+        "changed": [
+          "snippet.json"
+        ]
+      }
+    ],
+    "protectedCompanion": {
+      "path": "test_run_paired_acceptance.py",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "834ef26a45f9de18c9a275c6114f9769937b0bae",
+      "size": 21142
+    },
+    "status": "COMPUTED_ONLY_NO_TREE_MUTATION"
+  },
+  "dependencyReadset": {
+    "authority": {
+      "git": "808b11618646e151d0532501a537fe71ff4de415",
+      "bytes": 116790,
+      "sha256": "aca330ae02322a85cb7a2b3dc0e0dfcaf3d1921e47fdc45d15e611450eeecb5e"
+    },
+    "rows": [
+      {
+        "path": "AI_HLYUITests/HanlinEntrypointSystemSurfaceUITests.swift",
+        "git": "dcf2815aeb5b27820883bfa641fb42435d65f76d",
+        "bytes": 380116,
+        "sha256": "bf57a7e6bda26fa30acf7806ff9152991a4965b8d68f6b39c1f1ea13a9fdea08",
+        "mode": "100644",
+        "role": "current UI host fixture",
+        "authorPathQualification": "Whole UTF-8 body fetched through exact current commit/path, independently Git/SHA256 checked",
+        "peerCompleteRawBodyHashMatch": true
+      },
+      {
+        "path": "Scripts/ProductSplit/run_paired_acceptance.py",
+        "git": "8b9164ecf344d817ec1745d92be766ce9754e460",
+        "bytes": 123586,
+        "sha256": "faf4d5a406fd14301229a6084ee6005df66179c4ba253bee89befd6f805249bb",
+        "mode": "100644",
+        "role": "current paired native runner",
+        "authorPathQualification": "Whole UTF-8 body fetched through exact current commit/path, independently Git/SHA256 checked",
+        "peerCompleteRawBodyHashMatch": true
+      },
+      {
+        "path": "Scripts/ProductSplit/observe_shortcut_surfaces.py",
+        "git": "11ec981ffc85bdb0c08745ed1631a76bda3685f2",
+        "bytes": 69559,
+        "sha256": "c2c7433aa3e26608467e8a912b93218de6b7cd378a65d1a4516576661648822c",
+        "mode": "100644",
+        "role": "current read-only observer",
+        "authorPathQualification": "Whole UTF-8 body fetched through exact current commit/path, independently Git/SHA256 checked",
+        "peerCompleteRawBodyHashMatch": true
+      },
+      {
+        "path": "Fixtures/HostActionSurfaces/expo/script.json",
+        "git": "c80d2d9f4ccc40a32e3153943ae0a8365dcf9ef1",
+        "bytes": 1726,
+        "sha256": "68a345460b4af4cec4e2fecaa5a602b665ef5561f28d1edbb5ab9176f31a8fe7",
+        "mode": "100644",
+        "role": "current real authored fixture declaration",
+        "authorPathQualification": "Whole UTF-8 body fetched through exact current commit/path, independently Git/SHA256 checked",
+        "peerCompleteRawBodyHashMatch": true
+      },
+      {
+        "path": "Packages/HanlinAppExtensionsSDK/Sources/HanlinTranslationUI/HanlinNativePresentationView.swift",
+        "git": "24749953e60e112e0676701bb3138c1930ba2a6d",
+        "bytes": 21212,
+        "sha256": "cf61c40cfc3b663472c8c6254d0f0871bf12301c029a6a0f9b1106b2095a5046",
+        "mode": "100644",
+        "role": "unchanged current public Run and system snippet/action intents",
+        "authorPathQualification": "Whole UTF-8 body fetched through exact current commit/path, independently Git/SHA256 checked",
+        "peerCompleteRawBodyHashMatch": true
+      },
+      {
+        "path": "Packages/HanlinPlatform/Sources/HanlinScriptExtensions/HanlinNativePresentation.swift",
+        "git": "b0ad267814890d693e43e531c5f2859bf1e34b5e",
+        "bytes": 40618,
+        "sha256": "339db3530139c87bea2b6cecece718418e57cee2e9eccb56225d0249f7feb7d8",
+        "mode": "100644",
+        "role": "unchanged original session/revision/confirmation/cancellation authority",
+        "authorPathQualification": "Whole UTF-8 body fetched through exact current commit/path, independently Git/SHA256 checked",
+        "peerCompleteRawBodyHashMatch": true
+      },
+      {
+        "path": "Packages/HanlinPlatform/Sources/HanlinScriptExtensions/HanlinScriptExtensionContracts.swift",
+        "git": "2b2de911a9885fa425a789a51a4f224c0c44eb9c",
+        "bytes": 31860,
+        "sha256": "a3e52795996881112c2936773d1880581e091d4591a5d560a5b61d3e19e18bb2",
+        "mode": "100644",
+        "role": "five-field identity Codable",
+        "authorPathQualification": "Whole UTF-8 body fetched through exact current commit/path, independently Git/SHA256 checked",
+        "peerCompleteRawBodyHashMatch": true
+      },
+      {
+        "path": "Packages/HanlinPlatform/Sources/HanlinScriptExtensions/HanlinInvocationResultFile.swift",
+        "git": "96ff0d2f6f71c7d251f8a94ccf2a6f9ee765793e",
+        "bytes": 3619,
+        "sha256": "1b3e58a2a1612eb9f0bdbd39bc2182b99225419a5ca93c0057f3c8678d66a97a",
+        "mode": "100644",
+        "role": "unchanged output-to-IntentFile conversion",
+        "authorPathQualification": "Whole UTF-8 body fetched through exact current commit/path, independently Git/SHA256 checked",
+        "peerCompleteRawBodyHashMatch": true
+      },
+      {
+        "path": "Packages/HanlinPlatform/Tests/HanlinScriptExtensionsTests/HanlinNativeSnippetConfirmationTests.swift",
+        "git": "9a710f36a59a0e5d76384b2794ddf37c2a5f1362",
+        "bytes": 30563,
+        "sha256": "f2d2a9be9ebd739d189ca24f7dfcf1966bd31fd3d199c2fc7e9675c3600d407a",
+        "mode": "100644",
+        "role": "original Expo callback source pattern; no public Run acceptance",
+        "authorPathQualification": "Whole UTF-8 body fetched through exact current commit/path, independently Git/SHA256 checked",
+        "peerCompleteRawBodyHashMatch": true
+      },
+      {
+        "path": "Scripts/MiniApps/miniapp.mjs",
+        "git": "782e44105c78e31460f0ad4a0fae6a8941568595",
+        "bytes": 4101,
+        "sha256": "1c256c00392c626a54ebee2abe3ededaa792c5bfa6dd9b6c5aceb89be84e5b30",
+        "mode": "100644",
+        "role": "unchanged original validate/build/ZIP CLI",
+        "authorPathQualification": "Whole UTF-8 body fetched through exact current commit/path, independently Git/SHA256 checked",
+        "peerCompleteRawBodyHashMatch": true
+      },
+      {
+        "path": "AI_HLY/Downstream/RuntimeCore/Node/Host/miniapp-authoring.mjs",
+        "git": "b8af681ad5253d56022ca3c36464ee0db8aafe4e",
+        "bytes": 95725,
+        "sha256": "91acc5b9ef6f5dabd5a879173166f972a18da95384115645f22d5727ff591967",
+        "mode": "100644",
+        "role": "actual source validation/copy/build",
+        "authorPathQualification": "Whole UTF-8 body fetched through exact current commit/path, independently Git/SHA256 checked",
+        "peerCompleteRawBodyHashMatch": true
+      },
+      {
+        "path": "Packages/HanlinPlatform/Sources/HanlinWidgetCompiler/HanlinWidgetCompiler.swift",
+        "git": "f5e4a69fdf3f870010ce2d8b4524ee426f5aba30",
+        "bytes": 33123,
+        "sha256": "d0bfc83db099556185b8ce8eade9c78d881e97c489658c6dee7371f37aa7fe84",
+        "mode": "100644",
+        "role": "genuine installed native program compiler",
+        "authorPathQualification": "Whole UTF-8 body fetched through exact current commit/path, independently Git/SHA256 checked",
+        "peerCompleteRawBodyHashMatch": true
+      },
+      {
+        "path": "Scripts/MiniApps/native-presentations.d.ts",
+        "git": "53c7cd5e650d7e740b2194939cc6b0e4e4b7722d",
+        "bytes": 7332,
+        "sha256": "4cc1766e4a259df07a1b53135f1b21b2480e31280f83e9264c4147e3df98b35d",
+        "mode": "100644",
+        "role": "existing typed declaration and result context",
+        "authorPathQualification": "Whole UTF-8 body fetched through exact current commit/path, independently Git/SHA256 checked",
+        "peerCompleteRawBodyHashMatch": true
+      },
+      {
+        "path": "Scripts/ProductSplit/observe_share_translation_surfaces.py",
+        "git": "65e01145bbc2d06665161273251fd0a8a0dc7d78",
+        "bytes": 38887,
+        "sha256": "2e0f924d57cf0204758ad458f01b1208d86ade00a7883375f1f9e375bbfc4e9d",
+        "mode": "100644",
+        "role": "reused exact archive/sourceDigest/generation verification helper",
+        "authorPathQualification": "Whole UTF-8 body fetched through exact current commit/path, independently Git/SHA256 checked",
+        "peerCompleteRawBodyHashMatch": true
+      },
+      {
+        "path": "Scripts/ProductSplit/Tests/test_shortcut_surface_observer.py",
+        "git": "445843f47f26cb5b6fc2b088dbdb75edf3b1e5c7",
+        "bytes": 28326,
+        "sha256": "1f815e35156e64bb63ee7a13fc06b1e790ff079f76d7db09607bfd4aed79f2a1",
+        "mode": "100644",
+        "role": "existing unchanged observer regression controls",
+        "authorPathQualification": "Whole UTF-8 body fetched through exact current commit/path, independently Git/SHA256 checked",
+        "peerCompleteRawBodyHashMatch": true
+      },
+      {
+        "path": "Fixtures/HostActionSurfaces/expo/App.tsx",
+        "git": "6707d0563a2a6299779da829d397cede5aef7774",
+        "bytes": 7425,
+        "sha256": "7d09e80c5f24291e6375d76def7b7d0208de2607db62a04225cc08f89881dfae",
+        "mode": "100644",
+        "role": "unchanged real fixture UI/challenge and registered action",
+        "authorPathQualification": "Whole UTF-8 body fetched through exact current commit/path, independently Git/SHA256 checked",
+        "peerCompleteRawBodyHashMatch": true
+      },
+      {
+        "path": "Fixtures/HostActionSurfaces/expo/proof.ts",
+        "git": "74ae15eb4e49cc879c999fd9dbaf7d451f51b762",
+        "bytes": 14447,
+        "sha256": "8500ec2ddd4d6b102f8bf40b2039eafe24f66f4e816c44a6b13480374b4db486",
+        "mode": "100644",
+        "role": "unchanged actual five-runtime/private proof",
+        "authorPathQualification": "Whole UTF-8 body fetched through exact current commit/path, independently Git/SHA256 checked",
+        "peerCompleteRawBodyHashMatch": true
+      },
+      {
+        "path": "Fixtures/HostActionSurfaces/expo/widget.json",
+        "git": "ecbc763a52ba39ce4020837d51fee5c130728824",
+        "bytes": 328,
+        "sha256": "8aaeb330827651453d60466993ed7252130cadc49873e840bf33a112bd8c4925",
+        "mode": "100644",
+        "role": "unchanged widget local source",
+        "authorPathQualification": "Whole UTF-8 body fetched through exact current commit/path, independently Git/SHA256 checked",
+        "peerCompleteRawBodyHashMatch": true
+      },
+      {
+        "path": "Fixtures/HostActionSurfaces/README.md",
+        "git": "89d19128cb78581cc7cd36d812b480e635d90cd6",
+        "bytes": 9850,
+        "sha256": "32a0dbb938e3bb8ea40b18f791c3536640c3d7b8d4e34510e916241165eacb23",
+        "mode": "100644",
+        "role": "unchanged historical fixture scope",
+        "authorPathQualification": "Whole UTF-8 body fetched through exact current commit/path, independently Git/SHA256 checked",
+        "peerCompleteRawBodyHashMatch": true
+      },
+      {
+        "path": "Packages/HanlinPlatform/Sources/HanlinPlatformContracts/HanlinShortcutValueCodec.swift",
+        "git": "d2c531fa5daffa911f59458188d502bbade216fd",
+        "bytes": 3401,
+        "sha256": "be5460363c80ea395595b0928bed3898b3bd0764ecae6e1078a91a27183f9584",
+        "mode": "100644",
+        "role": "Actual canonical ordinary-JSON parameter decode and output encode; no replacement codec",
+        "authorPathQualification": "Whole UTF-8 exact current commit/path read; mode not independently re-surveyed beyond retained repository convention",
+        "peerCompleteRawBodyHashMatch": true
+      },
+      {
+        "path": "Packages/HanlinPlatform/Sources/HanlinScriptContracts/HanlinWidgetProgram.swift",
+        "git": "2ab1d53c777cb238d419106db46dabcf29b83c25",
+        "bytes": 5834,
+        "sha256": "1553704463c32e72e07fc6b6c1464df286e01d65c003fd6cb9bdb5e6170cb77a",
+        "mode": "100644",
+        "role": "Actual program/artifact/action Codable fields and source/compiler/engine binding",
+        "authorPathQualification": "Whole UTF-8 exact current commit/path read; mode not independently re-surveyed beyond retained repository convention",
+        "peerCompleteRawBodyHashMatch": true
+      },
+      {
+        "path": "Packages/HanlinPlatform/Sources/HanlinScriptExtensions/ExpoWidgets/HanlinExpoWidgetsRuntime.swift",
+        "git": "cb3be1bec3e7e3d9e0288ce58b15a85d54333ebc",
+        "bytes": 5638,
+        "sha256": "cf2b278230ac56365825094e6c6360a386a7ff7c507a6684196ab8c5726038c0",
+        "mode": "100644",
+        "role": "Original JS stringify/Foundation/HanlinValue callback boundary; no new runtime",
+        "authorPathQualification": "Whole UTF-8 exact current commit/path read; mode not independently re-surveyed beyond retained repository convention",
+        "peerCompleteRawBodyHashMatch": true
+      },
+      {
+        "path": "Scripts/ProductSplit/test_run_paired_acceptance.py",
+        "git": "834ef26a45f9de18c9a275c6114f9769937b0bae",
+        "bytes": 21142,
+        "sha256": "48ae766a40eff2e58987c12e9d3372c020e2bb15f7dd5c7110e4d7b5bf529d72",
+        "mode": "100644",
+        "role": "Unchanged integrated c67 portable fixture, all ten methods; historical two-method evidence is not a new run",
+        "authorPathQualification": "Exact current scoped tree and whole body joined",
+        "peerCompleteRawBodyHashMatch": true
+      },
+      {
+        "path": "Scripts/CI/verify_selected_tests.py",
+        "git": "b19ac545b8ef1310456318c3b47076e01fa01779",
+        "bytes": 2000,
+        "sha256": "4ae4a28934341461b364a9b83fb891ca214da64cf3046635278fb4e6837caad5",
+        "mode": "100644",
+        "role": "Original presence-only actual xcresult-node verifier, left exact",
+        "authorPathQualification": "Exact04b8 file API path/content plus whole current Scripts tree -> CI tree -> verifier mode/type/SHA row",
+        "peerCompleteRawBodyHashMatch": true
+      }
+    ],
+    "fullRawBodyCount": 24,
+    "fullRawBodyBytes": 980418,
+    "modeBoundary": "The seven current operative directory tree memberships were independently fetched and canonically rehashed. The additional dependency path/mode provenance is attributed as stated in the author's current readset, including its explicit convention-only qualifications for three modes. This peer does not invent a fresh complete native build tree audit.",
+    "semanticFocus": "Actual production Run/cancel/displayed-revision/value return, five-field session identity, Expo callback/numeric representation, original authoring/compiler format, immutable original capture, current original xcresult presence verifier and c67/runtime companion.",
+    "verifierActualCurrentPathProof": {
+      "sha": "efb3f7484204ae8e31b6a9e2c5dbdc6c9e41961a",
+      "memberCount": 64,
+      "canonicalWholeRehash": true,
+      "parentScriptsTree": "66c62729b91e7b67601b0e507bad935f5caa4d97",
+      "leaf": {
+        "path": "verify_selected_tests.py",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "b19ac545b8ef1310456318c3b47076e01fa01779",
+        "bytes": 2000
+      }
+    }
+  },
+  "sourceSemantics": {
+    "outcome": "CLEAR_SOURCE_ONLY_NO_OPERATIVE_CORRECTION",
+    "scope": "Exactly four modifications and one absent-file addition on frozen 04b8. Extends existing XCTest, paired runner, read-only observer and authored Expo fixture; no production/runtime/store implementation is changed.",
+    "publicRoute": {
+      "actualIntentSource": "24749953e60e112e0676701bb3138c1930ba2a6d",
+      "sameSavedShortcut": "Each case creates the actual public Run MiniApp Snippet action with the current native entity, challenge Text and typed Parameters JSON; appends the original Get Text from Input and Show Result actions, saves, terminates/reopens and verifies saved content before running.",
+      "sourceSelectors": [
+        "hanlin.nativePresentation.snippet",
+        "hanlin.nativePresentation.action.choose"
+      ],
+      "systemSelectors": "Neither carrier bundle nor system confirm/cancel controls are supplied by this source proposal. A future complete observed public AX contract is mandatory; the UI reobserves the actual foreground carrier, positive PID and one enabled/hittable matching button and frame before tapping.",
+      "positiveConfirmation": "Actual system confirm must produce the original completed terminal and exact typed ordinary JSON through the genuine following actions.",
+      "positiveCancellation": "Actual system cancel tap and original cancelled terminal are both required. Snippet dismissal and an eight-second sampled absence of this fresh session/challenge result are supplementary, not a proof of unbounded future absence."
+    },
+    "originalSessionContract": {
+      "executor": "b0ad267814890d693e43e531c5f2859bf1e34b5e",
+      "identity": "2b2de911a9885fa425a789a51a4f224c0c44eb9c",
+      "currentProgram": "2ab1d53c777cb238d419106db46dabcf29b83c25",
+      "identityHash": "Actual five-field identity Codable with sorted JSON and without escaped slashes; selected ASCII-qualified field values make the observer serialization compatible. Session filename is the actual canonical uppercase UUID.",
+      "initial": "One session absent the case baseline, current installed generation/native program, revision1, empty values/nonces, nil output and terminal.",
+      "localDraft": "One real choose AppIntent advances the same revision once and records one nonce, values.count1 and the exact typed output. The draft itself does not satisfy completion.",
+      "terminal": "Completed/cancelled retains the same session/input/program/revision/values/nonces/draft output and confirmation contract. Confirm validates the displayed revision; cancellation retains the original draft rather than silently returning it as a result.",
+      "observerProductWrites": false,
+      "oldSessionsAndQueues": "All prior session hashes and the original private challenge/queue IDs remain bound; no direct session write, executor call, fake result or seeded terminal is introduced."
+    },
+    "originalFixture": {
+      "script": "0f08a22c02a6cd84387263231a30a313e32c157e",
+      "source": "b080b37486f7196e6b2a9f1690260009237d733e",
+      "declaration": "surface-intent, engine expo, sourceFormat expo-layout, sourcePath native/snippet.json, one choose expoCallback action.",
+      "expressionFormat": "The .json suffix is not interpreted as a fabricated JSON schema. The unchanged original authoring implementation explicitly accepts a serialized Expo layout expression and parses it using its existing Babel parser.",
+      "noInitialOutput": true,
+      "realActionRequired": true,
+      "typedValues": "Exact session/challenge/parameters, Hebrew UTF-8, integer42, count1, Bool true and null. Original equalTypedJSON keeps Bool/number and integer/floating distinctions.",
+      "numericAuthority": "9a710f36a59a0e5d76384b2794ddf37c2a5f1362 explicitly expects the original Expo callback safe integer as .integer(1). cb3be1bec3e7e3d9e0288ce58b15a85d54333ebc is the unchanged original JSON.stringify/Foundation boundary; d2c531fa5daffa911f59458188d502bbade216fd and 96ff0d2f6f71c7d251f8a94ccf2a6f9ee765793e are the canonical codec and IntentFile conversion.",
+      "existingCLI": "782e44105c78e31460f0ad4a0fae6a8941568595 calls b8af681ad5253d56022ca3c36464ee0db8aafe4e for real validate/build and the original archive path. No compiled layout, archive, shipping SDK, source digest or output is supplied by the proposal.",
+      "buildExecuted": false
+    },
+    "exactCaseAndCaptureGate": {
+      "scope": "miniapp_snippet_confirmation_os",
+      "selectors": [
+        "AI_HLYUITests/HanlinEntrypointSystemSurfaceUITests/testExpoRunMiniAppSnippetSavedConfirmationReturnsTypedResult",
+        "AI_HLYUITests/HanlinEntrypointSystemSurfaceUITests/testExpoRunMiniAppSnippetSavedCancellationDoesNotRunResultChain"
+      ],
+      "strictCaseResults": "Actual xcresult Test Case nodes must be exactly the two requested selectors once each with result Passed. Duplicate, extra, skipped, failed or expected-failure cases refuse the new scope. Existing aggregate and original presence-only verifier are retained.",
+      "originalVerifier": "Scripts/CI/verify_selected_tests.py b19ac545b8ef1310456318c3b47076e01fa01779 remains unchanged and does not itself provide the stricter outcome claim. Exact current file path/content and complete CI tree mode were independently joined.",
+      "captureSource": "The unchanged original capture helper attaches the very same PNG/AX bytes that it writes into the unique current XCTest run directory. The observer reads/copies the actual files before acknowledging the case.",
+      "perCase": "Four actual PNG/AX pairs: initial mount, local choice, before actual decision, and confirmed chained JSON or cancelled no-result window. Each retains selector/test/decision/runID/session and source/input hashes.",
+      "expectedTotalCaptureFiles": 16,
+      "export": "Only a successful original Paired.xcresult export into a destination absent before this run can supply the complete matching bytes. Missing, changed, invalid or unmatched capture, or export failure, withholds EXECUTED_PASS.",
+      "noInventedAttachmentManifest": true,
+      "associationLimit": "Case association is grounded in the actual test/control records and unchanged capture source. Whole bytes may match several export files; no filename or unparsed export manifest establishes unique case ownership."
+    },
+    "originalBehaviorPreservation": {
+      "UIOriginalBytes": 380116,
+      "UIInsertionBytes": 21151,
+      "original52MethodsUnchangedInOrder": true,
+      "total54Methods": true,
+      "observerOriginalBytes": 69559,
+      "observerPureInsertions": 3,
+      "originalPythonFunctions": 63,
+      "wholeExactOriginalPythonFunctions": 58,
+      "newTopLevelFunctions": 10,
+      "changedOriginalFunctions": [
+        {
+          "path": "Scripts/ProductSplit/run_paired_acceptance.py",
+          "name": "shortcut_surface_fixtures"
+        },
+        {
+          "path": "Scripts/ProductSplit/run_paired_acceptance.py",
+          "name": "start_shortcut_observer"
+        },
+        {
+          "path": "Scripts/ProductSplit/run_paired_acceptance.py",
+          "name": "main"
+        },
+        {
+          "path": "Scripts/ProductSplit/observe_shortcut_surfaces.py",
+          "name": "observe"
+        },
+        {
+          "path": "Scripts/ProductSplit/observe_shortcut_surfaces.py",
+          "name": "main"
+        }
+      ],
+      "integratedC67": "Current runner8b916 and companion834ef remain the receiver; both original selection helpers and all companion bytes are preserved. No old cc704 overwrite.",
+      "originalRoutes": "All original Action4, queue/five-runtime, Share/translation, Widget/Live Activity, Studio and list/migration UI methods remain source-exact. No old case replay is automatically required by the new scope.",
+      "existingTimeouts": {
+        "fixtureValidateSeconds": 300,
+        "fixtureBuildSeconds": 600,
+        "miniAppsBuildSeconds": 3600,
+        "aiBuildForTestingSeconds": 1800,
+        "testWithoutBuildingOuterSeconds": 2100,
+        "maximumXCTestSeconds": 600,
+        "newCaseInnerSeconds": 420,
+        "observerSeconds": 2100
+      },
+      "deadlines": "These are original per-child limits, not a newly admitted aggregate job deadline or resource lease."
+    },
+    "requiredFutureAcceptance": {
+      "actualAXContract": null,
+      "actualCarrier": null,
+      "actualConfirmControl": null,
+      "actualCancelControl": null,
+      "actualNativeHostAllocation": null,
+      "actualDevice": null,
+      "shippingSDKAndLocks": null,
+      "currentReceivingJoin": "Frozen review is on 04b8. Root's reported later docs/evidence successor needs its own exact receiving join; no current-ref or Main adoption is asserted here.",
+      "syntax": "NOT_RUN",
+      "portableRunner10": "NOT_RUN",
+      "portableObserver22": "NOT_RUN",
+      "SwiftBuild": "NOT_RUN",
+      "fixtureBuild": "NOT_RUN",
+      "publicSavedConfirmation": "NOT_RUN",
+      "publicSavedCancellation": "NOT_RUN",
+      "expectedTestsAreNotResults": true,
+      "sourceReadsetNotExhaustiveNativeClosure": true,
+      "noInheritedEvidence": "No hosted Audit17/5, SQC67, Core/source fixtures, prior SDK pair, historical c67 portable2 or old Action4 result is promoted into acceptance of these new native cases."
+    }
+  },
+  "actualOperations": {
+    "cloudImmutableReads": true,
+    "pureJavaScriptByteAndTextAnalysis": true,
+    "unreferencedPeerEvidenceBlobPublication": true,
+    "hostCalls": 0,
+    "syntaxOrAST": 0,
+    "portableTests": 0,
+    "SwiftOrNativeBuild": 0,
+    "fixtureBuild": 0,
+    "uiTestRuns": 0,
+    "CIOrDispatch": 0,
+    "treeCreate": 0,
+    "commitCreate": 0,
+    "refMutation": 0,
+    "productSourceEdits": 0
+  },
+  "ownership": {
+    "exactFiveScopeConcurrence": "Root-attributed authentic Main/A/B/C message d303a0bf33b94914949a62663b56e5fe18. Ownership only; not native or semantic adoption.",
+    "ownOverlappingWriter": "NONE",
+    "laterTextStudioScope": "Excluded",
+    "rootOwnsReceivingIntegrationAndExecution": true
+  },
+  "sourceAuthorStatusPreserved": "The author's PENDING_AT_AUTHOR_SEAL and NOT_RUN snapshots remain unchanged. This separately published peer resolves the source-review gate only.",
+  "conclusion": "All twelve source/proof members, complete reversible deltas, current scoped trees, original function preservation and the new real-session/result/capture protocol are source-qualified without correction. Actual matched public AX, genuine shipping/native closure, receiving integration and all real commands/outcomes remain separate pending gates.",
+  "documentationCorrection": {
+    "kind": "Documentation-only verifier path and provenance correction",
+    "historical": {
+      "source": {
+        "git": "8f0216d24a1abe56421ae0c483e69b9e0ae029da",
+        "bytes": 21188,
+        "sha256": "67c23d0c76301294471f997111d3a4ae0f65a29afa33d268bdb16fbc1a3acfc6"
+      },
+      "author": {
+        "git": "237f55a917fb1700b5bcb108b66d6d0576b79671",
+        "bytes": 5792,
+        "sha256": "771b45b783239ee274d6dd85e874c5e844cdf1d6498b353e5bf51390bfdb1938"
+      },
+      "readset": {
+        "git": "103943edcfb5700910946e1d91abbcc9d2411466",
+        "bytes": 91654,
+        "sha256": "6af97df523f7d0e49fb0e073f1f1934944d1447069be3d50e8d9ae28c71051f9"
+      },
+      "readme": {
+        "git": "80ca18abe7a28b29deb7225895f8e6a1a75e4a7b",
+        "bytes": 12658,
+        "sha256": "1906338e7ee5411fc183f7d2c32f884c6e916602f6b642263c1f329a2eef461e"
+      }
+    },
+    "refinements": [
+      {
+        "role": "readset",
+        "groups": 2,
+        "before": {
+          "git": "103943edcfb5700910946e1d91abbcc9d2411466",
+          "bytes": 91654,
+          "sha256": "6af97df523f7d0e49fb0e073f1f1934944d1447069be3d50e8d9ae28c71051f9"
+        },
+        "after": {
+          "git": "808b11618646e151d0532501a537fe71ff4de415",
+          "bytes": 116790,
+          "sha256": "aca330ae02322a85cb7a2b3dc0e0dfcaf3d1921e47fdc45d15e611450eeecb5e"
+        },
+        "wholeForward": true,
+        "wholeReverse": true
+      },
+      {
+        "role": "readme",
+        "groups": 2,
+        "before": {
+          "git": "80ca18abe7a28b29deb7225895f8e6a1a75e4a7b",
+          "bytes": 12658,
+          "sha256": "1906338e7ee5411fc183f7d2c32f884c6e916602f6b642263c1f329a2eef461e"
+        },
+        "after": {
+          "git": "04bd1e6208d3e6fbbff03fbedbad5f4d34621cf5",
+          "bytes": 13137,
+          "sha256": "6f60e28da5b90f523c34491174ff43b82464213a4da1b27527544254188b969b"
+        },
+        "wholeForward": true,
+        "wholeReverse": true
+      }
+    ],
+    "independentCurrentPathFetch": {
+      "path": "Scripts/CI/verify_selected_tests.py",
+      "ref": "04b8f803dd366a1e6082865c61766176837db186",
+      "git": "b19ac545b8ef1310456318c3b47076e01fa01779",
+      "bytes": 2000,
+      "sha256": "4ae4a28934341461b364a9b83fb891ca214da64cf3046635278fb4e6837caad5"
+    },
+    "ciTree": {
+      "sha": "efb3f7484204ae8e31b6a9e2c5dbdc6c9e41961a",
+      "memberCount": 64,
+      "canonicalWholeRehash": true,
+      "parentScriptsTree": "66c62729b91e7b67601b0e507bad935f5caa4d97",
+      "leaf": {
+        "path": "verify_selected_tests.py",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "b19ac545b8ef1310456318c3b47076e01fa01779",
+        "bytes": 2000
+      }
+    },
+    "onlyOneReadsetRowChanged": true,
+    "allOtherReadsetFieldsExact": true,
+    "allFiveOperativesInversePatchAndOperativeTreeProofUnchanged": true,
+    "sourceReceiptChanges": "Membership/readset pins, truthful correction disclosure and complete documentation inverses only.",
+    "authorReceiptChanges": "Membership/readset pins and successor disclosure only.",
+    "unpublishedPeerDraft": "An in-memory peer prepared before the correction was never published; this is the sole published final peer."
+  }
+}

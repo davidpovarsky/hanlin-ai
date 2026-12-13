@@ -86,6 +86,11 @@ TEST_PLANS["miniapp_shortcut_migration_expo_os"] = ([
     "AI_HLYUITests/HanlinEntrypointSystemSurfaceUITests/testExpoSavedJSONListSurvivesFiveToNineParameterAppUpgrade",
 ], 1)
 
+TEST_PLANS["miniapp_snippet_confirmation_os"] = ([
+    "AI_HLYUITests/HanlinEntrypointSystemSurfaceUITests/testExpoRunMiniAppSnippetSavedConfirmationReturnsTypedResult",
+    "AI_HLYUITests/HanlinEntrypointSystemSurfaceUITests/testExpoRunMiniAppSnippetSavedCancellationDoesNotRunResultChain",
+], 2)
+
 TEST_PLANS["miniapp_shortcuts_os"] = ([
     "AI_HLYUITests/HanlinEntrypointSystemSurfaceUITests/testExpoRunMiniAppActionSavedBackgroundReturnsTypedResult",
     "AI_HLYUITests/HanlinEntrypointSystemSurfaceUITests/testNativeScriptRunMiniAppActionSavedBackgroundReturnsTypedResult",
@@ -675,7 +680,7 @@ def shortcut_surface_fixtures(documents):
     for engine in ("expo", "nativescript"):
         project = ROOT / "Fixtures/HostActionSurfaces" / engine
         names = ["package.json", "script.json", "tsconfig.json", "hanlin.authoring.json",
-                 "index.ts", "proof.ts"] + (["App.tsx", "widget.json"] if engine == "expo" else ["widget.jsx"])
+                 "index.ts", "proof.ts"] + (["App.tsx", "widget.json", "native/snippet.json"] if engine == "expo" else ["widget.jsx"])
         for name in names:
             source = project / name
             inputs[source.relative_to(ROOT).as_posix()] = hashlib.sha256(source.read_bytes()).hexdigest()
@@ -1175,6 +1180,138 @@ def liveactivity_lifecycle_fixture(documents, engine):
         shutil.rmtree(extracted)
 
 
+
+def native_snippet_case_outcomes(selectors):
+    """Use the original xcresult Test Case fields, with exact Passed-only scope."""
+    from urllib.parse import unquote, urlparse
+    from observe_shortcut_surfaces import native_snippet_file
+    document = native_snippet_file(EVIDENCE / "test-nodes.json", EVIDENCE, json_value=True)
+    pending = list(document["value"].get("testNodes", []))
+    observed = []
+    while pending:
+        node = pending.pop()
+        if not isinstance(node, dict) or not isinstance(node.get("children", []), list):
+            raise RuntimeError("The original xcresult node structure is invalid")
+        pending.extend(node.get("children", []))
+        if node.get("nodeType") != "Test Case":
+            continue
+        identifier = node.get("nodeIdentifierURL") or node.get("nodeIdentifier", "")
+        if not isinstance(identifier, str):
+            raise RuntimeError("The actual test case has no original identifier")
+        if identifier.startswith("test://"):
+            identifier = unquote(urlparse(identifier).path).strip("/")
+        identifier = identifier.removesuffix("()")
+        matches = [selector for selector in selectors
+                   if identifier == selector or identifier == selector.split("/", 1)[-1]]
+        if len(matches) != 1 or node.get("result") != "Passed":
+            raise RuntimeError("The Snippet scope contains an unexpected, skipped or nonpassing actual Test Case")
+        observed.append({"selector": matches[0], "actualIdentifier": identifier, "result": node["result"]})
+    if len(observed) != 2 or {row["selector"] for row in observed} != set(selectors):
+        raise RuntimeError("The actual result must contain exactly both requested Snippet cases, once each")
+    return {"nodes": document, "cases": observed,
+            "scope": "Exact actual per-case Passed; no failed/expected-failure/skipped/extra case substitution"}
+
+
+def native_snippet_capture_exports(state):
+    """Link actual per-case capture bytes to this run's original Paired export."""
+    from observe_shortcut_surfaces import native_snippet_file, equal_typed_json
+    fresh = state.get("snippet_attachment_export", {})
+    destination = EVIDENCE / "paired-attachments"
+    if fresh.get("absentBeforeExport") is not True or fresh.get("path") != str(destination):
+        raise RuntimeError("The actual Paired attachment destination was not proven fresh")
+    exports = [row for row in state.get("attachment_exports", []) if row.get("result") == "Paired.xcresult"]
+    if len(exports) != 1 or exports[0].get("exit_code") != 0 or exports[0].get("path") != destination.name:
+        raise RuntimeError("The original Paired xcresult attachment export did not succeed")
+    if not destination.is_dir() or destination.is_symlink():
+        raise RuntimeError("The owned actual Paired attachment export is unavailable")
+    observer = state["shortcut_observer"]
+    observer_root = Path(observer["outputDirectory"])
+    runs = observer["report"]["runs"]
+    if len(runs) != 2 or not observer.get("allSelectedCasesObserved"):
+        raise RuntimeError("Both original native session/capture observations are required")
+    selectors = state["selected_tests"]
+    outcome_selectors = {row["selector"] for row in state["snippet_exact_case_outcomes"]["cases"]}
+    if outcome_selectors != set(selectors):
+        raise RuntimeError("Actual per-case outcomes and the selected Snippet scope differ")
+    bindings, required, sessions, selected = [], [], set(), set()
+    for run_id in sorted(runs):
+        if str(uuid.UUID(run_id)) != run_id:
+            raise RuntimeError("The actual observer returned an invalid case directory")
+        case_root = observer_root / run_id
+        binding = native_snippet_file(case_root / "capture-binding.json", observer_root, json_value=True)
+        value = binding["value"]
+        selector = value.get("selectedMethod")
+        decision = value.get("decision")
+        expected = ("testExpoRunMiniAppSnippetSavedConfirmationReturnsTypedResult" if decision == "confirm"
+                    else "testExpoRunMiniAppSnippetSavedCancellationDoesNotRunResultChain" if decision == "cancel" else "")
+        if (value.get("status") != "CASE_CAPTURES_RETAINED_XCTEST_FINAL_PENDING"
+                or value.get("runID") != run_id or selector not in outcome_selectors
+                or selector != "AI_HLYUITests/HanlinEntrypointSystemSurfaceUITests/" + expected
+                or selector in selected or value.get("sessionID") in sessions
+                or value.get("inputManifestSHA256") != state["snippet_inputs"]["sha256"]):
+            raise RuntimeError("The real case/test/decision/session/capture binding is inconsistent")
+        selected.add(selector)
+        sessions.add(value["sessionID"])
+        record = native_snippet_file(case_root / "native-snippet-ui.json", observer_root, json_value=True)
+        if not equal_typed_json(record, value["caseRecord"]):
+            raise RuntimeError("The actual case record changed after capture retention")
+        if (record["value"].get("runID") != run_id
+                or record["value"].get("sessionID") != value["sessionID"]
+                or record["value"].get("selectedMethod") != selector
+                or record["value"].get("decision") != decision
+                or record["value"].get("test") != value.get("test")):
+            raise RuntimeError("The retained screenshot record lost its exact XCTest case identity")
+        labels = ["snippet-mounted-initial", "snippet-local-choice", "snippet-before-" + decision,
+                  "snippet-confirmed-chained-json" if decision == "confirm"
+                  else "snippet-cancelled-no-chained-result"]
+        expected_pairs = {(label, kind) for label in labels for kind in ("PNG", "AX")}
+        captures = value.get("captures", [])
+        if len(captures) != len(expected_pairs) or {(row.get("label"), row.get("kind")) for row in captures} != expected_pairs:
+            raise RuntimeError("Required case-associated screenshot/accessibility captures are incomplete")
+        for row in captures:
+            suffix = ".png" if row["kind"] == "PNG" else "-accessibility.txt"
+            path = case_root / (row["label"] + suffix)
+            current = native_snippet_file(path, observer_root)
+            retained = row["retained"]
+            if not equal_typed_json(current, retained):
+                raise RuntimeError("A retained actual case capture changed")
+            source = row["source"]
+            if (Path(source["path"]).parent.name != run_id or Path(source["path"]).name != path.name
+                    or current["sha256"] != source["sha256"] or current["bytes"] != source["bytes"]):
+                raise RuntimeError("The actual capture does not join its distinct XCTest-run source")
+            required.append({"selector": selector, "runID": run_id, "sessionID": value["sessionID"],
+                             "decision": decision, "kind": row["kind"], "label": row["label"],
+                             "sha256": current["sha256"], "bytes": current["bytes"], "source": source,
+                             "retained": current})
+        bindings.append(binding)
+    if selected != outcome_selectors or len(sessions) != 2:
+        raise RuntimeError("The two actual Snippet cases did not have distinct sessions and exact selectors")
+    sizes = {row["bytes"] for row in required}
+    exported = {}
+    for path in destination.rglob("*"):
+        info = path.lstat()
+        if stat.S_ISLNK(info.st_mode):
+            raise RuntimeError("The actual xcresult attachment export contains a link")
+        if stat.S_ISDIR(info.st_mode):
+            continue
+        if not stat.S_ISREG(info.st_mode):
+            raise RuntimeError("The actual xcresult attachment export contains a nonregular member")
+        if info.st_size in sizes:
+            document = native_snippet_file(path, destination)
+            exported.setdefault((document["sha256"], document["bytes"]), []).append(document)
+    joined = []
+    for row in required:
+        matches = exported.get((row["sha256"], row["bytes"]), [])
+        if not matches:
+            raise RuntimeError("A required case capture is absent from this run's actual Paired xcresult export")
+        joined.append({**row, "actualExportMatches": matches})
+    return {
+        "status": "EXACT_TWO_CASE_CAPTURE_BYTES_EXPORTED", "caseBindings": bindings, "captures": joined,
+        "originalExport": exports[0], "freshDestination": fresh, "exportManifestInterpreted": False,
+        "associationBasis": "Original capture() attaches and writes the same bytes; actual runID/test/decision/session records establish case identity, and whole byte hashes join only this fresh Paired export. Identical bytes may have multiple export matches; no unparsed manifest or filename claims a unique case association."
+    }
+
+
 def start_shortcut_observer(derived, simulator, state):
     candidates = []
     for runner in (derived / "Build/Products/Debug-iphonesimulator").glob("*-Runner.app"):
@@ -1203,6 +1340,10 @@ def start_shortcut_observer(derived, simulator, state):
             "--output", str(observer_output), "--duration",
             "7200" if TEST_SCOPE in {"miniapp_studio_gallery_os", "miniapp_studio_editor_os"} else
             "5400" if TEST_SCOPE == "miniapp_system_surfaces_os" else "2100"]
+    if TEST_SCOPE == "miniapp_snippet_confirmation_os":
+        from observe_shortcut_surfaces import create_native_snippet_inputs
+        state["snippet_inputs"] = create_native_snippet_inputs(ROOT, EVIDENCE, runner, test, state, simulator)
+        argv += ["--snippet-inputs", state["snippet_inputs"]["path"]]
     if TEST_SCOPE in MIGRATION_SCOPES:
         if state["migration_inputs"]["runnerBundleID"] != bundle:
             raise RuntimeError("The current migration AI runner differs from its descriptor")
@@ -1318,6 +1459,14 @@ def main():
         if TEST_SCOPE == "miniapp_shortcut_long_running_os":
             state["long_running_scope"] = {"cases": 4, "profile": "paced-35-v1",
                 "scope": "Real saved background return/cancel after >300s on both engines; paced finite work, Simulator only"}
+        if TEST_SCOPE == "miniapp_snippet_confirmation_os":
+            from observe_shortcut_surfaces import load_native_snippet_contract
+            state["native_snippet_qualification"] = load_native_snippet_contract(
+                os.environ.get("MINIAPP_SNIPPET_SYSTEM_AX", ""),
+                os.environ.get("MINIAPP_SNIPPET_SYSTEM_AX_SHA256", ""))
+            state["scope"] = "Two real saved Run MiniApp Snippet cases: confirm typed next-action output and cancel the acknowledged native draft"
+            state["model_boundary"] = "Original Expo authoring/import/compiler, native local AppIntent and Apple confirmation; no output/session/receipt seeding or replacement renderer"
+            state["acceptance_boundary"] = "Only the actual matched public AX host/runtime; no guessed carrier/buttons, five-runtime substitution, physical-device or unobserved platform claim"
         if TEST_SCOPE == "miniapp_shortcuts_os":
             state["scope"] = "Four additional real Shortcuts cases: current installed action, saved background/foreground preference, typed JSON and built-in result chain"
             state["model_boundary"] = "No model response fixture; original authoring SDK, importer, system UI, invocation executor and private/durable results"
@@ -1409,7 +1558,7 @@ def main():
         }
         _, raw = command(["xcrun", "simctl", "list", "devicetypes", "-j"], "device-types.json")
         supported = {item["identifier"] for item in runtime["supportedDeviceTypes"]}
-        device_family = "iPad" if TEST_SCOPE in {"miniapp_authoring", "miniapp_sdk04", "miniapp_complete", "miniapp_native_lists_nativescript_os", "miniapp_native_lists_expo_os", "miniapp_shortcuts_os", "miniapp_shortcut_concurrency_os", "miniapp_shortcut_long_running_os", "miniapp_widget_recovery_os", "miniapp_widget_state_os", "miniapp_widget_voiceover_os", "miniapp_widget_families_os", "miniapp_widget_layout_os", "miniapp_widget_components_os", "miniapp_widget_appearance_controls_os", "miniapp_system_surfaces_os", "miniapp_studio_gallery_os", "miniapp_studio_editor_os"} or TEST_SCOPE in MIGRATION_SCOPES else "iPhone"
+        device_family = "iPad" if TEST_SCOPE in {"miniapp_authoring", "miniapp_sdk04", "miniapp_complete", "miniapp_native_lists_nativescript_os", "miniapp_native_lists_expo_os", "miniapp_shortcuts_os", "miniapp_snippet_confirmation_os", "miniapp_shortcut_concurrency_os", "miniapp_shortcut_long_running_os", "miniapp_widget_recovery_os", "miniapp_widget_state_os", "miniapp_widget_voiceover_os", "miniapp_widget_families_os", "miniapp_widget_layout_os", "miniapp_widget_components_os", "miniapp_widget_appearance_controls_os", "miniapp_system_surfaces_os", "miniapp_studio_gallery_os", "miniapp_studio_editor_os"} or TEST_SCOPE in MIGRATION_SCOPES else "iPhone"
         device = next(item for item in json.loads(raw)["devicetypes"]
             if item.get("productFamily") == device_family and item["identifier"] in supported)
         if TEST_SCOPE in ACTIVITY_LIFECYCLE_SCOPES:
@@ -1417,6 +1566,13 @@ def main():
             _, actual_xcode = command(["xcodebuild", "-version"], "liveactivity-xcode-version.txt")
             device, state["liveactivity_device_admission"] = admit_device(
                 sdk, runtime, json.loads(raw)["devicetypes"], actual_xcode)
+        if TEST_SCOPE == "miniapp_snippet_confirmation_os":
+            actual = {"sdkVersion": sdk, "deviceTypeIdentifier": device["identifier"],
+                      "runtime": {key: runtime.get(key) for key in ("identifier", "version", "buildversion")}}
+            observed = state["native_snippet_qualification"]["value"]
+            if any(actual[key] != observed[key] for key in actual):
+                raise RuntimeError("The actual SDK/runtime/device selection has no matched public confirmation AX contract")
+            state["native_snippet_host_selection"] = actual
         _, raw = command(["xcrun", "simctl", "create",
             "HanlinPaired-" + os.environ.get("GITHUB_RUN_ID", "local"),
             device["identifier"], runtime["identifier"]], "created-simulator.txt")
@@ -1586,7 +1742,7 @@ def main():
             documents = Path(raw.strip()) / "Documents"
             documents.mkdir(exist_ok=True)
             state["long_running_fixtures"] = long_running_shortcut_fixtures(documents)
-        if TEST_SCOPE in {"miniapp_shortcuts_os", "miniapp_shortcut_concurrency_os", "miniapp_system_surfaces_os"}:
+        if TEST_SCOPE in {"miniapp_shortcuts_os", "miniapp_snippet_confirmation_os", "miniapp_shortcut_concurrency_os", "miniapp_system_surfaces_os"}:
             _, raw = command(["xcrun", "simctl", "get_app_container", simulator,
                 "com.itorah.hanlinminiapps", "data"], "shortcuts-mini-data-container.txt")
             documents = Path(raw.strip()) / "Documents"
@@ -1678,7 +1834,7 @@ def main():
             if (documents / archive.name).exists():
                 raise RuntimeError("The fresh owned simulator already has a transfer package input")
             shutil.copy2(archive, documents / archive.name)
-        if TEST_SCOPE in {"miniapp_shortcut_migration_nativescript_os", "miniapp_shortcut_migration_expo_os", "miniapp_native_lists_nativescript_os", "miniapp_native_lists_expo_os", "miniapp_shortcuts_os", "miniapp_shortcut_concurrency_os", "miniapp_shortcut_long_running_os", "miniapp_widget_recovery_os", "miniapp_widget_state_os", "miniapp_widget_voiceover_os", "miniapp_widget_families_os", "miniapp_widget_layout_os", "miniapp_widget_components_os", "miniapp_system_surfaces_os", "miniapp_studio_gallery_os", "miniapp_studio_editor_os", "miniapp_liveactivity_lifecycle_expo_os", "miniapp_liveactivity_lifecycle_nativescript_os"}:
+        if TEST_SCOPE in {"miniapp_shortcut_migration_nativescript_os", "miniapp_shortcut_migration_expo_os", "miniapp_native_lists_nativescript_os", "miniapp_native_lists_expo_os", "miniapp_shortcuts_os", "miniapp_snippet_confirmation_os", "miniapp_shortcut_concurrency_os", "miniapp_shortcut_long_running_os", "miniapp_widget_recovery_os", "miniapp_widget_state_os", "miniapp_widget_voiceover_os", "miniapp_widget_families_os", "miniapp_widget_layout_os", "miniapp_widget_components_os", "miniapp_system_surfaces_os", "miniapp_studio_gallery_os", "miniapp_studio_editor_os", "miniapp_liveactivity_lifecycle_expo_os", "miniapp_liveactivity_lifecycle_nativescript_os"}:
             if TEST_SCOPE == "miniapp_system_surfaces_os":
                 adapter_assets = start_native_adapter_assets(
                     state, system_resources, state["system_surface_inputs"]["value"]["transportLog"])
@@ -1735,12 +1891,14 @@ def main():
             command([sys.executable, "Scripts/CI/verify_selected_tests.py",
                 "--results", str(EVIDENCE / "test-nodes.json"), "--selectors", ",".join(selectors)],
                 "requested-tests.log")
+            if TEST_SCOPE == "miniapp_snippet_confirmation_os":
+                state["snippet_exact_case_outcomes"] = native_snippet_case_outcomes(selectors)
             if code == 0 and summary.get("passedTests") == expected_tests and summary.get("failedTests", 0) == 0 \
                     and summary.get("skippedTests", 0) == 0:
                 state.update(status="EXECUTED_PASS", ui="EXECUTED_PASS")
             elif summary.get("failedTests", 0):
                 state.update(status="TEST_FAILED", ui="TEST_FAILED")
-        if TEST_SCOPE in {"miniapp_shortcut_migration_nativescript_os", "miniapp_shortcut_migration_expo_os", "miniapp_native_lists_nativescript_os", "miniapp_native_lists_expo_os", "miniapp_shortcuts_os", "miniapp_shortcut_concurrency_os", "miniapp_shortcut_long_running_os", "miniapp_widget_recovery_os", "miniapp_widget_state_os", "miniapp_widget_voiceover_os", "miniapp_widget_families_os", "miniapp_widget_layout_os", "miniapp_widget_components_os", "miniapp_system_surfaces_os", "miniapp_studio_gallery_os", "miniapp_studio_editor_os", "miniapp_liveactivity_lifecycle_expo_os", "miniapp_liveactivity_lifecycle_nativescript_os"} and not state["shortcut_observer"].get("allSelectedCasesObserved"):
+        if TEST_SCOPE in {"miniapp_shortcut_migration_nativescript_os", "miniapp_shortcut_migration_expo_os", "miniapp_native_lists_nativescript_os", "miniapp_native_lists_expo_os", "miniapp_shortcuts_os", "miniapp_snippet_confirmation_os", "miniapp_shortcut_concurrency_os", "miniapp_shortcut_long_running_os", "miniapp_widget_recovery_os", "miniapp_widget_state_os", "miniapp_widget_voiceover_os", "miniapp_widget_families_os", "miniapp_widget_layout_os", "miniapp_widget_components_os", "miniapp_system_surfaces_os", "miniapp_studio_gallery_os", "miniapp_studio_editor_os", "miniapp_liveactivity_lifecycle_expo_os", "miniapp_liveactivity_lifecycle_nativescript_os"} and not state["shortcut_observer"].get("allSelectedCasesObserved"):
             state["status"] = "INFRA_ERROR"
             raise RuntimeError("The real system-surface observer did not retain every correlated terminal result")
         if TEST_SCOPE == "miniapp_system_surfaces_os" and not state["system_surface_share_inputs"].get("allSelectedInputsStaged"):
@@ -1806,7 +1964,7 @@ def main():
             thread.join(timeout=5)
         # Retain the actual test attachments for visual inspection of the sheet
         # and repaired app; a final simulator screenshot is not a substitute.
-        if TEST_SCOPE in {"miniapp_shortcut_migration_nativescript_os", "miniapp_shortcut_migration_expo_os", "miniapp_authoring", "miniapp_sdk04", "miniapp_complete", "miniapp_native_lists_nativescript_os", "miniapp_native_lists_expo_os", "miniapp_shortcuts_os", "miniapp_shortcut_concurrency_os", "miniapp_shortcut_long_running_os", "miniapp_widget_recovery_os", "miniapp_widget_state_os", "miniapp_widget_voiceover_os", "miniapp_widget_families_os", "miniapp_widget_layout_os", "miniapp_widget_components_os", "miniapp_widget_appearance_controls_os", "miniapp_system_surfaces_os", "miniapp_studio_gallery_os", "miniapp_studio_editor_os", "miniapp_liveactivity_lifecycle_expo_os", "miniapp_liveactivity_lifecycle_nativescript_os"}:
+        if TEST_SCOPE in {"miniapp_shortcut_migration_nativescript_os", "miniapp_shortcut_migration_expo_os", "miniapp_authoring", "miniapp_sdk04", "miniapp_complete", "miniapp_native_lists_nativescript_os", "miniapp_native_lists_expo_os", "miniapp_shortcuts_os", "miniapp_snippet_confirmation_os", "miniapp_shortcut_concurrency_os", "miniapp_shortcut_long_running_os", "miniapp_widget_recovery_os", "miniapp_widget_state_os", "miniapp_widget_voiceover_os", "miniapp_widget_families_os", "miniapp_widget_layout_os", "miniapp_widget_components_os", "miniapp_widget_appearance_controls_os", "miniapp_system_surfaces_os", "miniapp_studio_gallery_os", "miniapp_studio_editor_os", "miniapp_liveactivity_lifecycle_expo_os", "miniapp_liveactivity_lifecycle_nativescript_os"}:
             state["attachment_exports"] = []
             for name in ["OriginalRuntimes", "Paired"]:
                 bundle = EVIDENCE / (name + ".xcresult")
@@ -1814,6 +1972,12 @@ def main():
                     continue
                 destination = EVIDENCE / (name.lower() + "-attachments")
                 try:
+                    if TEST_SCOPE == "miniapp_snippet_confirmation_os" and name == "Paired":
+                        if destination.exists() or destination.is_symlink():
+                            raise RuntimeError("The owned Paired attachment destination is not fresh")
+                        state["snippet_attachment_export"] = {
+                            "path": str(destination), "absentBeforeExport": True,
+                            "resultBundle": str(bundle), "observedAt": time.time()}
                     code, _ = command(["xcrun", "xcresulttool", "export", "attachments",
                         "--path", str(bundle), "--output-path", str(destination)],
                         name.lower() + "-attachments-export.log", timeout=60, allow_failure=True)
@@ -1821,6 +1985,13 @@ def main():
                         "path": destination.name, "exit_code": code})
                 except Exception as error:
                     state["attachment_exports"].append({"result": bundle.name, "error": str(error)})
+        if TEST_SCOPE == "miniapp_snippet_confirmation_os":
+            try:
+                state["snippet_case_capture_exports"] = native_snippet_capture_exports(state)
+            except Exception as error:
+                state["snippet_evidence_error"] = str(error)
+                state["status_before_snippet_evidence_check"] = state["status"]
+                state["status"] = "INFRA_ERROR"
         record_build_phases(state)
         state["result_bundles"] = [p.name for p in EVIDENCE.glob("*.xcresult")]
         state["duration_seconds"] = time.time() - state["started_at"]
