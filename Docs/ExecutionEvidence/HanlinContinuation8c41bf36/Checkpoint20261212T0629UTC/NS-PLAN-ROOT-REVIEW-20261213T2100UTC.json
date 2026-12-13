@@ -1,0 +1,170 @@
+{
+  "schema": "ROOT_NS_THREE_SEAM_SOURCE_PLAN_MECHANICAL_DISPOSITION_V1",
+  "atUTC": "2026-12-13 20:08:27 UTC",
+  "reviewer": "/root",
+  "author": "/root/miniapps_release",
+  "verdict": "MECHANICAL_CLEAR_EXACT_PLAN_READY_PENDING_PRECISE_SQC_DISPOSITION",
+  "candidate": {
+    "bytes": 972823,
+    "sha256": "8f10464e084f2a0aba39d05b36e826cc66d0af7b96773d8f5fca6bc689d8f875",
+    "gitBlob": "76035eefb1a5bf40a5d12f8b6e52ef2c2d9d3378"
+  },
+  "sourceProposal": {
+    "bytes": 707168,
+    "sha256": "d1a46000f5478a20a54b3cb752c9f3d868f234f2ef023b9c18a9e9da9f91938d",
+    "gitBlob": "c9bc6c076c70ec7b12bbe7e4fc7ace23113e6a70"
+  },
+  "soleSemanticPeer": {
+    "bytes": 159068,
+    "sha256": "8b07ee0e79739eb0d0644a5d0b058bcb4b48d7168c29aa81aadd8f59f13e4fd2",
+    "gitBlob": "3d35004100e1209e87377a6d09061ff1ef7ddf42"
+  },
+  "authorReception": {
+    "bytes": 6184,
+    "sha256": "dd534b54e11f25bd1fbee4e3cf0d1b40b2675a1978354ca850a679bf0e4e8489",
+    "gitBlob": "f42d2cb8f6cd1148eab9420a24321e1d11caf3c0"
+  },
+  "original51RecordsUnchanged": true,
+  "source": {
+    "before": {
+      "bytes": 202736,
+      "sha256": "6c4997501a31fb442b1de51303c04beb5ef427b375a97b58d044ddc7b752462b",
+      "gitBlob": "24e405b0a4dce807d14b4e052172b1b7c029222e"
+    },
+    "after": {
+      "bytes": 203818,
+      "sha256": "76d3e61bb8f4b7d25cd87ca49a0d43f5ce23fec33dfbe3ff67587081243c2ede",
+      "gitBlob": "bde4f78e2b31c5ba34e5b565b8a903702836d87c"
+    },
+    "patch": {
+      "bytes": 3360,
+      "sha256": "0a86d0a52f89ff8a7da40bf6a1bad45182c9bbc7afa1cf349649895c80e76771",
+      "gitBlob": "4ec01cdf041c53dd6b3fb7d1d93307dd32977c6e"
+    },
+    "wholeForward": true,
+    "wholeInverse": true,
+    "hunks": 3,
+    "additions": 22,
+    "deletions": 4
+  },
+  "trees": [
+    {
+      "kind": "current",
+      "name": "AI_HLY__Downstream__ScriptingPlatform",
+      "sha": "42b4c2cefec13db4cbde2c0a45ace106f1ea5680",
+      "rows": 19
+    },
+    {
+      "kind": "proposed",
+      "name": "AI_HLY__Downstream__ScriptingPlatform",
+      "sha": "1c98e18f165619f935630ae97513e2b413d5df10",
+      "rows": 19
+    },
+    {
+      "kind": "inverse",
+      "name": "AI_HLY__Downstream__ScriptingPlatform",
+      "sha": "42b4c2cefec13db4cbde2c0a45ace106f1ea5680",
+      "rows": 19
+    },
+    {
+      "kind": "current",
+      "name": "AI_HLY__Downstream",
+      "sha": "3707623f8360d68146b6e6466f174f688cc3ab26",
+      "rows": 25
+    },
+    {
+      "kind": "proposed",
+      "name": "AI_HLY__Downstream",
+      "sha": "e5c96e87862217d8361c82758163793992c85511",
+      "rows": 25
+    },
+    {
+      "kind": "inverse",
+      "name": "AI_HLY__Downstream",
+      "sha": "3707623f8360d68146b6e6466f174f688cc3ab26",
+      "rows": 25
+    },
+    {
+      "kind": "current",
+      "name": "AI_HLY",
+      "sha": "8bf2380abf621b7ea43703bea245f58376a80065",
+      "rows": 23
+    },
+    {
+      "kind": "proposed",
+      "name": "AI_HLY",
+      "sha": "48aabb1d44cb7a547f16825dc2a2ab8bb0ef605e",
+      "rows": 23
+    },
+    {
+      "kind": "inverse",
+      "name": "AI_HLY",
+      "sha": "8bf2380abf621b7ea43703bea245f58376a80065",
+      "rows": 23
+    },
+    {
+      "kind": "current",
+      "name": "ROOT",
+      "sha": "6823ff42cc457cc5ea54ddc09f534205d84530e6",
+      "rows": 55
+    },
+    {
+      "kind": "proposed",
+      "name": "ROOT",
+      "sha": "a8b5cba4c585de41c6606e951e08a651212e4289",
+      "rows": 55
+    },
+    {
+      "kind": "inverse",
+      "name": "ROOT",
+      "sha": "6823ff42cc457cc5ea54ddc09f534205d84530e6",
+      "rows": 55
+    }
+  ],
+  "connectedChanges": [
+    {
+      "parent": "AI_HLY__Downstream__ScriptingPlatform",
+      "onlyChangedChild": "HanlinScriptingPlatform.swift",
+      "beforeChild": "24e405b0a4dce807d14b4e052172b1b7c029222e",
+      "afterChild": "bde4f78e2b31c5ba34e5b565b8a903702836d87c"
+    },
+    {
+      "parent": "AI_HLY__Downstream",
+      "onlyChangedChild": "ScriptingPlatform",
+      "beforeChild": "42b4c2cefec13db4cbde2c0a45ace106f1ea5680",
+      "afterChild": "1c98e18f165619f935630ae97513e2b413d5df10"
+    },
+    {
+      "parent": "AI_HLY",
+      "onlyChangedChild": "Downstream",
+      "beforeChild": "3707623f8360d68146b6e6466f174f688cc3ab26",
+      "afterChild": "e5c96e87862217d8361c82758163793992c85511"
+    },
+    {
+      "parent": "ROOT",
+      "onlyChangedChild": "AI_HLY",
+      "beforeChild": "8bf2380abf621b7ea43703bea245f58376a80065",
+      "afterChild": "48aabb1d44cb7a547f16825dc2a2ab8bb0ef605e"
+    }
+  ],
+  "requests": {
+    "calls": 9,
+    "creates": 3,
+    "reads": 6,
+    "entered": 0,
+    "allPrettyJSONPinsExact": true,
+    "onlyPlaceholder": "{actualChildCommit}",
+    "onlyNewBranch": "hanlin/nativescript-resume-command-identity-54e690-8c41bf36",
+    "soleParent": "54e6908d845cc76d7802020319c5b4cfb4608ff1",
+    "expectedTree": "a8b5cba4c585de41c6606e951e08a651212e4289"
+  },
+  "ownership": {
+    "Main": "All four exact NONE, actual messagesa332/84a5 held byRoot.",
+    "SDK": "Fresh all-four exact NONE, msg130b3b77@19:40:11.",
+    "SQC": "Pending original73b1 and phase update8d881@19:54:10; latest observed heartbeat still working."
+  },
+  "disposition": "Once Root relays the exact current SQC disposition, M may enter the unchanged plan once, requiring actual new-branch404 and full frozen readbacks. This review alone does not clear the pending scope. No shared/Main ref, new fixture/test hook, whole-file transplant or native action.",
+  "semanticReviewRepeated": false,
+  "tests": 0,
+  "host": 0
+}

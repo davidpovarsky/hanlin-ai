@@ -1,0 +1,138 @@
+{
+  "schema": "INT06_EXPO_NUMERIC_FIXTURE_B_PEER_AUTHOR_RECEPTION_V1",
+  "status": "CLOSED_FULL_AUTHOR_RECEPTION",
+  "author": "/root/miniapps_release",
+  "reviewer": "/root/backlog_product",
+  "repository": "davidpovarsky/hanlin-ai",
+  "input": {
+    "bytes": 597440,
+    "sha256": "a01bbd48f30a8308c29510183458c5901c221bf80cd47a0d20b47b7cfd6e06fc",
+    "gitBlob": "2fe34bdc1f9dce1eaf791b8f64bf3a953dfb6540"
+  },
+  "peer": {
+    "bytes": 90309,
+    "sha256": "1491bff969018e33fc2b97027d160c7749d8a32beccf7d4b90d1f88df92c6b75",
+    "gitBlob": "a8f686c2a0759a0ebfa8c9dd29e91abc1748c4cf"
+  },
+  "peerRead": {
+    "request": {
+      "url": "https://api.github.com/repos/davidpovarsky/hanlin-ai/git/blobs/a8f686c2a0759a0ebfa8c9dd29e91abc1748c4cf"
+    },
+    "enteredAtUTC": "2026-12-13T20:44:29.165Z",
+    "returnedAtUTC": "2026-12-13T20:44:29.626Z",
+    "providerPin": {
+      "bytes": 198749,
+      "sha256": "4b845b8ccb149c1b0e06d0e6d4a6183a440ae966f6c33476e9ac6209526dc611",
+      "gitBlob": "9a5f682fda4c868944aeb69d1b03cb9884593cd1"
+    }
+  },
+  "verdict": "SOURCE_CLEAR_NEW_CONSUMER_FIXTURE_NO_CORRECTION",
+  "fixture": {
+    "path": "AI_HLYTests/HanlinUnifiedHostServicesTests.swift",
+    "parent": "54e6908d845cc76d7802020319c5b4cfb4608ff1",
+    "before": {
+      "bytes": 31652,
+      "sha256": "d35febfd253ceeeb60bfed893b5123901e3cb306f6194e9de25b072f52c866d3",
+      "gitBlob": "8f5fa35087e1dbe1b37e88b5cf9146b86debc971"
+    },
+    "after": {
+      "bytes": 34563,
+      "sha256": "aa6dd385bb5f80c717b483f10f0a6b6cd3d4b68347ee499e997442f6c3d41361",
+      "gitBlob": "76e8b3db5e882c39ee3dab8860bb674f2e96d574"
+    },
+    "insert": {
+      "bytes": 2911,
+      "sha256": "3abf01e0e8ea4e1b47f488043aa99edb5389f288ce91df13971ddfa422410859",
+      "gitBlob": "50c63434b6e81c5b161b9a850a3355e74fa79b3f"
+    },
+    "patch": {
+      "bytes": 3231,
+      "sha256": "dc719d19ff7a867418dd93683b230e455371aa210d8f9c6089c4cfe73f8cc1b5",
+      "gitBlob": "2dbbbd4a0b527d66443340b57534020b9ef6c347"
+    },
+    "additions": 55,
+    "deletions": 0,
+    "hunks": 1,
+    "methods": 1,
+    "invocations": 7,
+    "originalMethods": 30,
+    "originalBytesPreserved": true
+  },
+  "custody": {
+    "all13PeerEntriesAuthenticated": true,
+    "peerAggregateBytes": 81722,
+    "all36InputPinsExact": true,
+    "completeReportsRead": true,
+    "all18FullSourceSpansEqualHeldBodies": true,
+    "all5ReviewedFullRecordsExact": true,
+    "restoredWholeOriginalProvider": {
+      "bytes": 1362025,
+      "sha256": "e67d31579314a660eb4e1747dcd23888fb877958d6577b820717a7cdb06f6ebe",
+      "gitBlob": "fa814541fed68c2d363c552683ea9fd9958277ae"
+    },
+    "declaredInputLeaves": 2
+  },
+  "acceptedFindings": [
+    {
+      "id": "F1",
+      "conclusion": "The fixture is a real consumer of the required production path.",
+      "boundary": "The same required production afterimage feeb606e is explicitly a dependency. The fixture-only computed tree still contains the old product leaf and is not an executable integrated source claim. Root's production review is neither repeated nor superseded."
+    },
+    {
+      "id": "F2",
+      "conclusion": "The seven oracles are literal and distinguish the requested rendering behaviors.",
+      "boundary": "Finite numeric rows only. Equality for the negative-zero row checks numeric equality and returned zero text, not the sign bit after persistence. No claim for NaN, Infinity, all integers, installed Metro/Hermes or the full JS-to-native module bridge."
+    },
+    {
+      "id": "F3",
+      "conclusion": "The observation uses the original invocation's ID and persisted terminal record.",
+      "boundary": "The fixture deliberately does not rely on the transient observed state being the last monotonically delivered state. A preexisting progress task is canceled by the service; any in-flight report is for that same immutable execution ID. This source review does not independently prove runtime scheduling or compiler acceptance."
+    },
+    {
+      "id": "F4",
+      "conclusion": "Workspace handling is narrow and acknowledges retained state.",
+      "boundary": "Nonce plus absence check is not a cross-process lease. Cleanup is best effort, not a physical-return or all-artifacts-removed assertion. AppRuntimeCore and JobStore can initialize/recover shared runtime state, so future execution requires a genuinely isolated app/runtime, not a user installation or unrelated active runtime."
+    },
+    {
+      "id": "F5",
+      "conclusion": "The timing declaration does not change runtime interruption policy.",
+      "boundary": "No forcible JSC deadline, runtime termination, resource admission, toolchain, simulator, native, test-discovery or selected-run acceptance follows from the fixture source."
+    },
+    {
+      "id": "F6",
+      "conclusion": "All original tests and the current file/tree boundary are preserved.",
+      "boundary": "Only one new parameterized method and seven declared invocations. No old test is selected or executed; no source publication plan/ref or app adoption is entered."
+    }
+  ],
+  "limits": [
+    "The six complete producer bodies authenticate to the supplied source-chain pins. Their complete remote path-table/provider ancestry remains in the separate original production packet/Root peer; B did not fetch or recreate it.",
+    "The existing 30 tests are preserved mechanically, not semantically re-reviewed or rerun.",
+    "The suite's serialized trait is not a guarantee against other suites, processes or external runtime work; execution isolation remains an explicit future requirement.",
+    "All source/compiler/test/native/host actions are zero. No new crash or runtime incident was manufactured."
+  ],
+  "correctionRequired": false,
+  "fixtureChanged": false,
+  "productionSemanticReviewRepeated": false,
+  "laterProductionPublication": {
+    "commit": "c6b445f0a21276b146c9706bf8311f1fa1abd69e",
+    "tree": "c13c78224c81a311da7f98a61b921b99c9b680b6",
+    "source": {
+      "bytes": 22049,
+      "sha256": "d93ac92f0153e5393c55469367e2ca4401141e63a7007f40654768c03dce48ee",
+      "gitBlob": "feeb606ed44b3fbda00835b116b02ca10f9f287d"
+    },
+    "terminal": {
+      "bytes": 452142,
+      "sha256": "435a07b659a4bc8dc6dfca90f978b79d062a2bc8c81d465db891a72279cac210",
+      "gitBlob": "ec025e34eecbd8f3eab43dde4c10d164fb3d6d78"
+    },
+    "separateFromEarlierPeerChronology": true
+  },
+  "next": "Exact fixture current-owner joins and a separately qualified source plan. Fixture-only original root is not the integrated source; any future execution must bind the actual production correction.",
+  "authorClosedAtUTC": "2026-12-13T20:45:45.497Z",
+  "fixtureSourceCalls": 0,
+  "compiler": 0,
+  "tests": 0,
+  "native": 0,
+  "host": 0
+}

@@ -1,0 +1,181 @@
+{
+  "schema": "HANLIN_INT06_NUMERIC_FINITE_PUBLICATION_ROOT_MECHANICAL_REVIEW_V1",
+  "createdAtUTC": "2026-12-13T20:39:30.787Z",
+  "reviewer": "/root",
+  "verdict": "READY_EXACT_NINE_CALL_CREATE_ONLY_PUBLICATION",
+  "plan": {
+    "bytes": 426000,
+    "sha256": "5e698762a884fa828a106d345966e5eff785b488ffa30b8f55449bf63e777510",
+    "gitBlob": "96d653eb89665b1783b866b35d9876047d8ad59a"
+  },
+  "custody": {
+    "records": 74,
+    "aggregateBytes": 370422,
+    "allPins": true
+  },
+  "original69Members": {
+    "all69Exact": true,
+    "count": 69
+  },
+  "sourcePeer": {
+    "bytes": 16911,
+    "sha256": "ca063c5981335dd3e8bbcb270aab06c868725042b803553d7197e1aa5932fd2c",
+    "gitBlob": "ef9ae375f91c574434431965882d3bc00856df96",
+    "fullReadback": true
+  },
+  "authorConsumption": {
+    "bytes": 3671,
+    "sha256": "be72887c0843f523400f35289c17cf21d3f7768e10f0b6102125a260d9b74078",
+    "gitBlob": "c8191901b37edb28e02684f319c0f5a042ab8769"
+  },
+  "sourcePeerReplayed": false,
+  "boundary": {
+    "repository": "davidpovarsky/hanlin-ai",
+    "parent": "54e6908d845cc76d7802020319c5b4cfb4608ff1",
+    "baseTree": "6823ff42cc457cc5ea54ddc09f534205d84530e6",
+    "expectedTree": "c13c78224c81a311da7f98a61b921b99c9b680b6",
+    "branch": "hanlin/expo-legacy-numeric-rendering-54e690-8c41bf36",
+    "path": "AI_HLY/Downstream/HostServices/Adapters/ExpoHostServicesAdapter.swift",
+    "after": {
+      "bytes": 22049,
+      "sha256": "d93ac92f0153e5393c55469367e2ca4401141e63a7007f40654768c03dce48ee",
+      "gitBlob": "feeb606ed44b3fbda00835b116b02ca10f9f287d"
+    },
+    "changedFiles": 1,
+    "hunks": 1,
+    "additions": 1,
+    "deletions": 1,
+    "fixtureIncluded": false
+  },
+  "calls": [
+    {
+      "id": "R01",
+      "tool": "github_fetch",
+      "pin": {
+        "bytes": 135,
+        "sha256": "4eff6cc0aa0fe09e2d9d62de3d4af307cd06d2ed4fdf61b4a6ea42fc43b0b50a",
+        "gitBlob": "9851e342edb927a5ae7b53eca5809ee32aa0431d"
+      }
+    },
+    {
+      "id": "W01",
+      "tool": "github_create_tree",
+      "pin": {
+        "bytes": 23038,
+        "sha256": "21f887deecb775e103ac77e6d2734041e6b3a7413b394c6bac890d8ef27926db",
+        "gitBlob": "7e81d280b681818c9b0087821d9d79f9b08502ac"
+      }
+    },
+    {
+      "id": "W02",
+      "tool": "github_create_commit",
+      "pin": {
+        "bytes": 745,
+        "sha256": "af1d0ce7731f699816062af7ebaa10f21bfd0f82d796986d99eb24f790a8b411",
+        "gitBlob": "89ffeff3e2e642d58275641bab14e1138b6f6f5a"
+      }
+    },
+    {
+      "id": "R02",
+      "tool": "github_fetch",
+      "pin": {
+        "bytes": 100,
+        "sha256": "60ab332af06794175e166cd94860bf096ff9a17f6518f57ff05455f7cf77e14a",
+        "gitBlob": "8083765c86034b704f72edeb2f56dffe18f92673"
+      }
+    },
+    {
+      "id": "R03",
+      "tool": "github_fetch",
+      "pin": {
+        "bytes": 119,
+        "sha256": "6845f1c18202af7ce8665a815bc2846cc998e8372de7f31fe88c7c0326450078",
+        "gitBlob": "59e60a31174755a95b8e7a5d6f96a632ba3091af"
+      }
+    },
+    {
+      "id": "R04",
+      "tool": "github_fetch",
+      "pin": {
+        "bytes": 139,
+        "sha256": "195750408ba0076024bc4f829b2c584a88eabfdbcf53d16425bd91312b66cdd5",
+        "gitBlob": "258a73010df29123df446b691d081dfea58f1678"
+      }
+    },
+    {
+      "id": "R05",
+      "tool": "github_fetch_file",
+      "pin": {
+        "bytes": 194,
+        "sha256": "20ea0027c184e67321fd29faa81dec90a26de1cbf021cab966cef5457703a357",
+        "gitBlob": "782663a2952c694d47bbf59e4c4329383def118d"
+      }
+    },
+    {
+      "id": "W03",
+      "tool": "github_create_branch",
+      "pin": {
+        "bytes": 161,
+        "sha256": "12d38d2484beab2cf62b9d1ee33a95d2fc1a9c61b75632037ae841b5f17314bf",
+        "gitBlob": "70c79c44747aa7971f65a7a6e99093cc3f2589fa"
+      }
+    },
+    {
+      "id": "R06",
+      "tool": "github_fetch",
+      "pin": {
+        "bytes": 135,
+        "sha256": "4eff6cc0aa0fe09e2d9d62de3d4af307cd06d2ed4fdf61b4a6ea42fc43b0b50a",
+        "gitBlob": "9851e342edb927a5ae7b53eca5809ee32aa0431d"
+      }
+    }
+  ],
+  "order": [
+    "R01",
+    "W01",
+    "W02",
+    "R02",
+    "R03",
+    "R04",
+    "R05",
+    "W03",
+    "R06"
+  ],
+  "onlyPlaceholder": "{actualChildCommit}",
+  "placeholderLocations": [
+    "R02/url",
+    "R04/url",
+    "R05/ref",
+    "W03/sha"
+  ],
+  "qualification": {
+    "allRequestPinsExact": true,
+    "fullW01SourceContentExact": true,
+    "soleParentAndTreeExact": true,
+    "isolatedNewBranchOnly": true,
+    "actual404RequiredBeforeWrites": true,
+    "completeCommitRootCompareSourceRequiredBeforeBranch": true,
+    "finalRefReadbackRequired": true,
+    "unexpectedOrUncertainResultStops": true,
+    "semanticCorrection": false
+  },
+  "ownership": {
+    "main": "msg-8b0200ed29f44fe7be398fe45abf5cd9",
+    "sdk": "msg-b9c9bbfbf010432f8f4818c084bb2528",
+    "exactCurrentAllFourNone": true,
+    "scope": "Only the original production numeric expression, with local H/B NONE; fixture owner query remains separate."
+  },
+  "entryDisposition": "Author M may execute the exact nine original plan requests once in the frozen order, after consuming this full review. Bind only actualChildCommit from successful W02; any existing ref, uncertain write or mismatch stops. Preserve actual full terminal evidence and release.",
+  "counts": {
+    "sourceCallsByRoot": 0,
+    "compiler": 0,
+    "tests": 0,
+    "native": 0,
+    "host": 0
+  },
+  "limitations": [
+    "No Main merge/adoption or native execution is authorized by this isolated source plan.",
+    "Separate consumer fixture2fe34 and B peer have their own exact scope and remain NOT_RUN.",
+    "The frozen plan's source-peer-pending metadata is superseded solely by ef9ae375 full peer and c819 author receipt; no plan bytes are rewritten."
+  ]
+}

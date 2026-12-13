@@ -1,0 +1,103 @@
+{
+  "schema": "B_MEMORY06_EMPTY_STATE_EXACT_CURRENT_WRITER_QUERY_V1",
+  "status": "FROZEN_FOR_CURRENT_OWNER_DISPOSITIONS_SOURCE0",
+  "author": "/root/backlog_product",
+  "repository": "davidpovarsky/hanlin-ai",
+  "taskID": "1221442861462820",
+  "base": "54e6908d845cc76d7802020319c5b4cfb4608ff1",
+  "baseTree": "6823ff42cc457cc5ea54ddc09f534205d84530e6",
+  "question": "For only the complete literal scopes below, does your actual root or any child hold an active, pending, unpublished or equivalent writer/adoption? Reply with exact NONE/NO_OVERLAP for each covered lane, or the real owner/path/delta. A missing answer is not vacancy.",
+  "files": [
+    {
+      "path": "AI_HLY/Views/Components/MemoryArchiveView.swift",
+      "current": {
+        "bytes": 15939,
+        "sha256": "45d0aef9b84de7dab1af5e455ad7fb0c8ff5eaa0d20a17c8d54cf05449b43503",
+        "gitBlob": "944b4ad92316672c3d1f9a6195720934b08e7cad"
+      },
+      "existingPublishedIncumbent": {
+        "bytes": 17965,
+        "sha256": "1dba4facc8558eb55835542920899c61487c2ff7f2f680f3430b51818b710bf6",
+        "gitBlob": "619cd8e096fabf76bb96e5c688a1a0627dcec328"
+      },
+      "proposed": {
+        "bytes": 18916,
+        "sha256": "2b6e6a1b7fc77f2b0dceee7cd64b9d65da4e69f7d1a381de151b1ff85eb8c172",
+        "gitBlob": "3f3850dc04c40a84647e618c5d87d7332d4ee184"
+      },
+      "scope": "Compose the exact existing nine save/delete/preference-feedback hunks unchanged, then one new empty-state presentation hunk. No whole-file ownership is requested."
+    },
+    {
+      "path": "Packages/HanlinPresentationSDK/Sources/HanlinLocalization/Resources/MemoryArchiveStates.xcstrings",
+      "current": null,
+      "proposed": {
+        "bytes": 1529,
+        "sha256": "2d55081f76d5e0e3188130204e6faa601225e8f924fa7ddd10b18f6d6e542403",
+        "gitBlob": "574ce2053f7037e0a28cd826292be1d2a508904f"
+      },
+      "scope": "New dedicated two-key EN/HE/zh-Hans table only; all70 existing resources and both manifests unchanged."
+    }
+  ],
+  "existingAcceptedReuse": {
+    "uiMap": "c7e2e30d859adfb9db0be83f57ca7df442cb7f61",
+    "originalBranch": "hanlin/agent06-memory-save-feedback-8c41bf36",
+    "lastPublishedHead": "ecb6cedff44387d54b49f8535f18517919fb8157",
+    "saveDeleteTerminal": "e7194ea3aa0c8691e6ed8d195db7409d12b841df",
+    "preferenceTerminal": "2afdb958a9d5047dba7663804a5fbc21ea028506",
+    "patch": {
+      "bytes": 5885,
+      "sha256": "0875036b676b7008fac3234fd846dc6aad1a9ebb92df9831ead6958d2cc813e4",
+      "gitBlob": "672da1a1957c2a268e84d3a82dea781fcda10052"
+    },
+    "hunks": 9,
+    "additions": 56,
+    "deletions": 7,
+    "semantics": "Reuse original accepted save/edit pending-draft handling, deletion failure feedback without rollback, and mounted memory preference failure feedback. No new review or redesign of those components."
+  },
+  "newScope": {
+    "viewHunks": 1,
+    "viewAdditions": 17,
+    "viewDeletions": 1,
+    "resourceLines": 54,
+    "visibleBehavior": "Inside the existing enabled branch, evaluate the unchanged filteredMemories once. When empty, explain either no rows to display for a trimmed-empty query or no matches for a nonempty query. Existing disabled state, error rows, add/edit/delete controls and filtering logic remain unchanged.",
+    "newIdentifier": "hanlin-memory-empty-state",
+    "newKeys": [
+      "No memories to display",
+      "No matching memories"
+    ],
+    "admission": "Local H/M both exact NONE for the new row/table; foreign current joins still pending.",
+    "designatedNewSolePeer": "/root/hanlin_release"
+  },
+  "literalPatch": "diff --git a/AI_HLY/Views/Components/MemoryArchiveView.swift b/AI_HLY/Views/Components/MemoryArchiveView.swift\n--- a/AI_HLY/Views/Components/MemoryArchiveView.swift\n+++ b/AI_HLY/Views/Components/MemoryArchiveView.swift\n@@ -20,6 +20,9 @@\n     @State private var showMemorySheet = false\n     @State private var memoryContent = \"\"\n     @State private var memoryToEdit: MemoryArchive? = nil\n+    @State private var saveError: String? = nil\n+    @State private var deletionError: String? = nil\n+    @State private var preferenceError: String? = nil\n \n     // 获取用户的 useMemory 状态（默认 true）\n     private var memoryEnabledBinding: Binding<Bool> {\n@@ -27,8 +30,13 @@\n             get: { userInfos.first?.useMemory ?? true },\n             set: { newValue in\n                 if let userInfo = userInfos.first {\n+                    preferenceError = nil\n                     userInfo.useMemory = newValue\n+                    do {\n+                        try modelContext.save()\n+                    } catch {\n+                        preferenceError = error.localizedDescription\n+                    }\n-                    try? modelContext.save()\n                 }\n             }\n         )\n@@ -84,6 +92,12 @@\n                             .scrollContentBackground(.hidden)    // 隐藏默认滚动视图背景\n                             .background(Color.clear)             // 背景设为透明\n                             .foregroundColor(.hanlinHLBluefont)        // 文本颜色\n+                        if let saveError {\n+                            Text(saveError)\n+                                .foregroundColor(.red)\n+                                .textSelection(.enabled)\n+                                .accessibilityIdentifier(\"hanlin-memory-save-error\")\n+                        }\n                     }\n                     .padding(.horizontal, 12)\n                     .visualEffect { content, proxy in\n@@ -97,6 +111,7 @@\n                         Button {\n                             isFeedBack.toggle()\n                             showMemorySheet = false\n+                            saveError = nil\n                             memoryToEdit = nil\n                             memoryContent = \"\"\n                         } label: {\n@@ -116,16 +131,22 @@\n                     ToolbarItemGroup(placement: .navigationBarTrailing) {\n                         Button {\n                             isFeedBack.toggle()\n+                            saveError = nil\n                             if let mem = memoryToEdit {\n                                 mem.content = memoryContent\n                             } else {\n                                 let newMem = MemoryArchive(content: memoryContent, timestamp: Date())\n                                 modelContext.insert(newMem)\n+                                memoryToEdit = newMem\n                             }\n+                            do {\n+                                try modelContext.save()\n+                                showMemorySheet = false\n+                                memoryToEdit = nil\n+                                memoryContent = \"\"\n+                            } catch {\n+                                saveError = error.localizedDescription\n+                            }\n-                            try? modelContext.save()\n-                            showMemorySheet = false\n-                            memoryToEdit = nil\n-                            memoryContent = \"\"\n                         } label: {\n                             HStack {\n                                 Image(systemName: \"checkmark\")\n@@ -169,6 +190,22 @@\n \n     private var memoryListView: some View {\n         List {\n+            if let preferenceError {\n+                Text(preferenceError)\n+                    .foregroundColor(.red)\n+                    .textSelection(.enabled)\n+                    .accessibilityIdentifier(\"hanlin-memory-preference-error\")\n+                    .listRowSeparator(.hidden)\n+                    .listRowBackground(Color.clear)\n+            }\n+            if let deletionError {\n+                Text(deletionError)\n+                    .foregroundColor(.red)\n+                    .textSelection(.enabled)\n+                    .accessibilityIdentifier(\"hanlin-memory-deletion-error\")\n+                    .listRowSeparator(.hidden)\n+                    .listRowBackground(Color.clear)\n+            }\n             if searchText.isEmpty {\n                 // MARK: 信息提示区\n                 VStack(alignment: .center) {\n@@ -208,7 +245,23 @@\n             }\n             \n             if memoryEnabledBinding.wrappedValue {\n-                ForEach(filteredMemories, id: \\.id) { memory in\n+                let visibleMemories = filteredMemories\n+                if visibleMemories.isEmpty {\n+                    Text(\n+                        searchText.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty\n+                            ? String(localized: \"No memories to display\", table: \"MemoryArchiveStates\", bundle: HanlinLocalization.bundle)\n+                            : String(localized: \"No matching memories\", table: \"MemoryArchiveStates\", bundle: HanlinLocalization.bundle)\n+                    )\n+                    .font(HanlinTypography.footnote)\n+                    .foregroundColor(.secondary)\n+                    .multilineTextAlignment(.center)\n+                    .frame(maxWidth: .infinity)\n+                    .padding(.vertical, 8)\n+                    .accessibilityIdentifier(\"hanlin-memory-empty-state\")\n+                    .listRowSeparator(.hidden)\n+                    .listRowBackground(Color.clear)\n+                }\n+                ForEach(visibleMemories, id: \\.id) { memory in\n                     memoryCard(for: memory)\n                         .listRowSeparator(.hidden)\n                         .listRowBackground(Color.clear)\n@@ -222,6 +275,7 @@\n                         }\n                         .swipeActions(edge: .leading, allowsFullSwipe: true) {\n                             Button {\n+                                saveError = nil\n                                 memoryToEdit = memory\n                                 memoryContent = memory.content ?? \"\"\n                                 showMemorySheet = true\n@@ -233,6 +287,7 @@\n                 }\n                 \n                 Button(action: {\n+                    saveError = nil\n                     memoryToEdit = nil\n                     memoryContent = \"\"\n                     showMemorySheet = true\n@@ -352,14 +407,24 @@\n     }\n \n     private func deleteMemory(_ memory: MemoryArchive) {\n+        deletionError = nil\n         modelContext.delete(memory)\n+        do {\n+            try modelContext.save()\n+        } catch {\n+            deletionError = error.localizedDescription\n+        }\n-        try? modelContext.save()\n     }\n \n     private func clearAllMemories() {\n+        deletionError = nil\n         for memory in memories {\n             modelContext.delete(memory)\n         }\n+        do {\n+            try modelContext.save()\n+        } catch {\n+            deletionError = error.localizedDescription\n+        }\n-        try? modelContext.save()\n     }\n }\ndiff --git a/Packages/HanlinPresentationSDK/Sources/HanlinLocalization/Resources/MemoryArchiveStates.xcstrings b/Packages/HanlinPresentationSDK/Sources/HanlinLocalization/Resources/MemoryArchiveStates.xcstrings\n--- /dev/null\n+++ b/Packages/HanlinPresentationSDK/Sources/HanlinLocalization/Resources/MemoryArchiveStates.xcstrings\n@@ -0,0 +1,54 @@\n+{\n+  \"sourceLanguage\": \"en\",\n+  \"strings\": {\n+    \"No memories to display\": {\n+      \"comment\": \"Shown by the existing enabled memory archive when its current filtered list is empty and the trimmed search query is empty. This describes displayed rows, not durable deletion.\",\n+      \"extractionState\": \"manual\",\n+      \"localizations\": {\n+        \"en\": {\n+          \"stringUnit\": {\n+            \"state\": \"translated\",\n+            \"value\": \"No memories to display\"\n+          }\n+        },\n+        \"he\": {\n+          \"stringUnit\": {\n+            \"state\": \"translated\",\n+            \"value\": \"אין זיכרונות להצגה\"\n+          }\n+        },\n+        \"zh-Hans\": {\n+          \"stringUnit\": {\n+            \"state\": \"translated\",\n+            \"value\": \"暂无可显示的记忆\"\n+          }\n+        }\n+      }\n+    },\n+    \"No matching memories\": {\n+      \"comment\": \"Shown by the existing enabled memory archive when a nonempty trimmed search query has no matching displayed rows.\",\n+      \"extractionState\": \"manual\",\n+      \"localizations\": {\n+        \"en\": {\n+          \"stringUnit\": {\n+            \"state\": \"translated\",\n+            \"value\": \"No matching memories\"\n+          }\n+        },\n+        \"he\": {\n+          \"stringUnit\": {\n+            \"state\": \"translated\",\n+            \"value\": \"לא נמצאו זיכרונות תואמים\"\n+          }\n+        },\n+        \"zh-Hans\": {\n+          \"stringUnit\": {\n+            \"state\": \"translated\",\n+            \"value\": \"没有匹配的记忆\"\n+          }\n+        }\n+      }\n+    }\n+  },\n+  \"version\": \"1.0\"\n+}\n",
+  "patchPin": {
+    "bytes": 9167,
+    "sha256": "1256775fcf938700dea0d17fc5974625b3fee66d6c9bbd36e32c5f5dea35127e",
+    "gitBlob": "c722c2578ac8ccd8fe49f1ab26ddac871e05feb5"
+  },
+  "patchPresentation": {
+    "componentPreserving": {
+      "files": 2,
+      "hunks": 11,
+      "additions": 127,
+      "deletions": 8
+    },
+    "dataGeneratedWholeViewAlternative": "10hunks74+/9 instead of component-preserving73+/8; exact whole forward/inverse equal. This is presentation alignment only, not a source difference."
+  },
+  "scopeLimits": [
+    "No new store, model, migration, provider, scope/privacy semantics, import/export adapter, offline detection or connection status.",
+    "No change to unmounted cross-memory binding, existing search/highlighting, error wording or pending-context/no-rollback behavior.",
+    "No Main/UI Lab/ref/workspace adoption, host/compiler/test/native execution, or whole MEMORY06 completion."
+  ],
+  "requestedRoutes": [
+    "Main actual root and original children",
+    "SDK actual root and original children",
+    "PRO actual root and original children"
+  ],
+  "counts": {
+    "sourcePlanCalls": 0,
+    "semanticPeerReplay": 0,
+    "tests": 0,
+    "native": 0,
+    "host": 0
+  }
+}

@@ -1,0 +1,158 @@
+{
+  "schema": "ROOT_TRIGGER_PREVIEW_CREATE_ONLY_PLAN_DISPOSITION_V1",
+  "reviewer": "/root",
+  "author": {
+    "bytes": 1940,
+    "sha256": "be5d89ccb2bd8d1d0ebca3663073847cd2a478caaf3bf952b446597cb18224fb",
+    "gitBlob": "29fb3d9e2a22d33bd06e235466e7b200cbad147d"
+  },
+  "atUTC": "2026-12-13 20:24:27 UTC",
+  "verdict": "MECHANICAL_CLEAR_READY_PENDING_CURRENT_PRO_DISPOSITION",
+  "packet": {
+    "bytes": 63298,
+    "sha256": "7298764fdebfe145d8b709b5324571b59191c7ba63aacd3a58ebb6dfe70397aa",
+    "gitBlob": "0dc3836e56d24484f5e640250998876447b99d45"
+  },
+  "soleSemanticPeer": {
+    "bytes": 7244,
+    "sha256": "4c2e140cedbc364e4bf86d05989893af80bc4a973abe002328aefa7539236cd7",
+    "gitBlob": "d9c44e842d037a3adc6cf16434a4e23611334a2b",
+    "fullReadback": true
+  },
+  "plan": {
+    "parent": "c24df5c267ed3a6df66066dea500d53fd86b029f",
+    "baseTree": "16a6add472d3a2ab022cfb9112d41adad2ffb51a",
+    "expectedTree": "1669af5c5724b94df1d14c1ebdd62810cad0ce59",
+    "branch": "hanlin/core-trigger-preview-feedback-c24-8c41bf36",
+    "requestCount": 9,
+    "creates": 3,
+    "reads": 6,
+    "entered": 0,
+    "source": {
+      "bytes": 25750,
+      "sha256": "16b769415fc2f33956cf70bdcede1f2cbc96dde0c99c578b4f9f2fd868174b6c",
+      "gitBlob": "973cbb1f8e077a1a14e4e2488c5624f58250fd10"
+    },
+    "onlyAllowedBinding": {
+      "placeholder": "{{ACTUAL_W02_COMMIT_SHA}}",
+      "source": "Only the actual successful W02 create_commit returned SHA, verified by R02.",
+      "allowedExactSubstitutions": [
+        {
+          "id": "R02",
+          "field": "url"
+        },
+        {
+          "id": "W03",
+          "field": "sha"
+        },
+        {
+          "id": "R04",
+          "field": "ref"
+        },
+        {
+          "id": "R05",
+          "field": "url"
+        }
+      ],
+      "requirements": [
+        "No template with unresolved placeholders is dispatched.",
+        "No guessed commit identity, branch tip, parent substitute or additional content binding.",
+        "Each exact dispatched request/provider/entered/returned outcome is retained in the source journal."
+      ]
+    },
+    "sourceIsExact": true,
+    "allEarlierTreeProofReused": true
+  },
+  "requests": [
+    {
+      "id": "R01",
+      "tool": "mcp__codex_apps__github_fetch",
+      "pin": {
+        "bytes": 132,
+        "sha256": "a89235279d27beef3809e30878b7ef56fbcdeccdadc704039e150c1e3d94288a",
+        "gitBlob": "2a2550c137be43ca196e38f4578543ea02c130bd"
+      }
+    },
+    {
+      "id": "W01",
+      "tool": "mcp__codex_apps__github_create_tree",
+      "pin": {
+        "bytes": 26827,
+        "sha256": "faa94326b92eda470640c254c1626b90f56f620721e359c7c623cc53bff41253",
+        "gitBlob": "364dc2984c15ef32bb7fca38d6d11d2231987b3a"
+      }
+    },
+    {
+      "id": "W02",
+      "tool": "mcp__codex_apps__github_create_commit",
+      "pin": {
+        "bytes": 639,
+        "sha256": "b20540c7939fc910ee39eb7677ac1200ebe5f25b700b876f919bfb2275db8ca8",
+        "gitBlob": "79fadbc5c41affa2231b9750fd3d326d5ecf37e0"
+      }
+    },
+    {
+      "id": "R02",
+      "tool": "mcp__codex_apps__github_fetch",
+      "pin": {
+        "bytes": 106,
+        "sha256": "ed00562387a4b77748716d42506bede2a0077d5c47e7312f74f2a7e586e024e5",
+        "gitBlob": "c7175588914151f163356a6a2ef28a207af6d7a1"
+      }
+    },
+    {
+      "id": "W03",
+      "tool": "mcp__codex_apps__github_create_branch",
+      "pin": {
+        "bytes": 164,
+        "sha256": "b24cfe9674a594e805b650cb48e6a7545a01565d443343871d0540f933e4e34c",
+        "gitBlob": "8a6ca4d390fa27bec8f8d54d316fbfca25cbe48e"
+      }
+    },
+    {
+      "id": "R03",
+      "tool": "mcp__codex_apps__github_fetch",
+      "pin": {
+        "bytes": 119,
+        "sha256": "7f090b648f71f7ede7fbd927c52b1fc28a31ef6afaf6b19fff9c0feec6f58c58",
+        "gitBlob": "00247fc84537458f646525528c4e03790c2c91f0"
+      }
+    },
+    {
+      "id": "R04",
+      "tool": "mcp__codex_apps__github_fetch_file",
+      "pin": {
+        "bytes": 191,
+        "sha256": "4c52c337e65b13ec49ad6bc7e6fc800129a837c39caef586d8512e395921ba92",
+        "gitBlob": "d4b2e271256ea5b73fb0b7c3cd191c09ad3a58c0"
+      }
+    },
+    {
+      "id": "R05",
+      "tool": "mcp__codex_apps__github_fetch",
+      "pin": {
+        "bytes": 145,
+        "sha256": "0be1729d8d7091c7f8f071ba2e4395b5b8f3cc5919bdcec13a0cd7f0196fcbe3",
+        "gitBlob": "5c9e17a10e28e61990fbee4c392190719ee6f704"
+      }
+    },
+    {
+      "id": "R06",
+      "tool": "mcp__codex_apps__github_fetch",
+      "pin": {
+        "bytes": 132,
+        "sha256": "a89235279d27beef3809e30878b7ef56fbcdeccdadc704039e150c1e3d94288a",
+        "gitBlob": "2a2550c137be43ca196e38f4578543ea02c130bd"
+      }
+    }
+  ],
+  "ownerState": {
+    "Main": "Actual c7e72c80@20:19:11 root+A+B+C exactNO_OVERLAP.",
+    "SDK": "Actual ad49561c@20:17:24 root+3 exactNONE.",
+    "PRO": "Original c3e6c32f@20:06:40 pending.",
+    "local": "B/M exactNONE;Rootsolepeer."
+  },
+  "disposition": "After Root relays the exact current PRO outcome, H may enter the unchanged nine-call source plan once. R01 must show actual404. W01's exact expected tree plus R02's raw commit/sole parent/tree/message are required before create-only W03. Full root/source/compare/final-ref readbacks complete closure. No existing ref, Main workspace, compiler/test/native or release change.",
+  "tests": 0,
+  "semanticReviewRepeated": false
+}

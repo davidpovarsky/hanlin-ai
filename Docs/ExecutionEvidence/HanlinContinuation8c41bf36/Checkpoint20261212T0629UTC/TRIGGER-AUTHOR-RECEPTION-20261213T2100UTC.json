@@ -1,0 +1,56 @@
+{
+  "schema": "H_TRIGGER_PREVIEW_FULL_SOLE_PEER_AUTHOR_RECEPTION_V1",
+  "status": "CLOSED_SOURCE_CLEAR_NO_CORRECTION_NOT_RUN",
+  "author": "/root/hanlin_release",
+  "reviewer": "/root",
+  "receivedAtUTC": "2026-12-13T20:15:28.314Z",
+  "candidate": {
+    "bytes": 347388,
+    "sha256": "638608f2c12c9674794fc6a4295de918942acd54f33ee2febe28e8599223d616",
+    "gitBlob": "813adac4ea3c407e8b4ce78b986d43bb4602a8ba"
+  },
+  "peer": {
+    "bytes": 7244,
+    "sha256": "4c2e140cedbc364e4bf86d05989893af80bc4a973abe002328aefa7539236cd7",
+    "gitBlob": "d9c44e842d037a3adc6cf16434a4e23611334a2b"
+  },
+  "completePeerConsumed": true,
+  "allSourceAndPatchPinsExact": true,
+  "acceptedVerdict": "SOURCE_CLEAR_NO_CORRECTION",
+  "sourceCorrectionRequested": false,
+  "acceptedEvidence": {
+    "sourceForwardInverse": true,
+    "oneInsertedLine": true,
+    "preservedPrefixBytes": 24397,
+    "preservedSuffixBytes": 1317,
+    "currentComputedTrees": 8,
+    "fullTreeInverses": 4,
+    "realCodableAndPreviewProducers": true
+  },
+  "preservedLimits": [
+    "Source-demonstrated existing consumer transition, not a claimed device reproduction.",
+    "Original JSON field/shape errors, event onChange, Evaluate handling, scheduler/persistence/expression behavior remain exact.",
+    "All previous component/native tests remain unreplayed; three proposed UI checks NOT_RUN.",
+    "Source publication is separately prepared and still unentered pending actual current Main/SDK/PRO dispositions and Root's publication decision."
+  ],
+  "currentPublication": {
+    "branch": null,
+    "commit": null,
+    "sourceRefCalls": 0,
+    "rootSourcePeerClosed": true,
+    "Main": null,
+    "SDK": null,
+    "PRO": null,
+    "CoreB": "NONE exact callback",
+    "CoreM": "NONE exact callback"
+  },
+  "counts": {
+    "immutablePeerReads": 1,
+    "newOriginalSourceReads": 0,
+    "semanticRereviews": 0,
+    "compiler": 0,
+    "tests": 0,
+    "host": 0,
+    "native": 0
+  }
+}

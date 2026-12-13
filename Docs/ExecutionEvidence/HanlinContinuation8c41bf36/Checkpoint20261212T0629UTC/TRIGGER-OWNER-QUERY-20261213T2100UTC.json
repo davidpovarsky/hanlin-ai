@@ -1,0 +1,65 @@
+{
+  "schema": "H_TRIGGER_PREVIEW_FEEDBACK_EXACT_CURRENT_WRITER_QUERY_V1",
+  "purpose": "Coordination only: report active, pending, unpublished or equivalent writer in this exact insertion; no whole-file or semantic/native/adoption approval is requested.",
+  "author": "/root/hanlin_release",
+  "coordinator": "/root",
+  "repository": "davidpovarsky/hanlin-ai",
+  "qualifiedParent": "c24df5c267ed3a6df66066dea500d53fd86b029f",
+  "current54Applicability": "B's held current54/c24 Agents tree is identical at4ee1107b6c0ec9f8ba24e40233031fd3438fa1f1; no live workspace or latest branch assertion.",
+  "source": {
+    "path": "AI_HLY/Downstream/Agents/HanlinAgentTriggerLibraryView.swift",
+    "mode": "100644",
+    "before": {
+      "bytes": 25714,
+      "sha256": "9b677648614803ff0a76a2475d05c0dd4783aaeceb94e5ba0db38f02ae0a6640",
+      "gitBlob": "c15db941886c20508ff5eb0813e6f78f141c5b51"
+    },
+    "after": {
+      "bytes": 25750,
+      "sha256": "16b769415fc2f33956cf70bdcede1f2cbc96dde0c99c578b4f9f2fd868174b6c",
+      "gitBlob": "973cbb1f8e077a1a14e4e2488c5624f58250fd10"
+    }
+  },
+  "scope": {
+    "type": "private HanlinTriggerPreviewView",
+    "closure": "Original event Codable-field validity callback only",
+    "meaning": "Clear the prior local preview error whenever the event field reports a draft update, alongside the existing result reset.",
+    "lineAdded": "error = nil",
+    "beforeCallback": "                HanlinWorkflowCodableField(text(\"trigger.previewEvent\"), key: \"trigger-preview-event\",\n                    value: $event) { key, valid in\n                        if valid { invalidFields.remove(key) } else { invalidFields.insert(key) }\n                        result = nil\n                    }\n",
+    "afterCallback": "                HanlinWorkflowCodableField(text(\"trigger.previewEvent\"), key: \"trigger-preview-event\",\n                    value: $event) { key, valid in\n                        if valid { invalidFields.remove(key) } else { invalidFields.insert(key) }\n                        result = nil\n                        error = nil\n                    }\n"
+  },
+  "fullPatch": "diff --git a/AI_HLY/Downstream/Agents/HanlinAgentTriggerLibraryView.swift b/AI_HLY/Downstream/Agents/HanlinAgentTriggerLibraryView.swift\nindex c15db941886c20508ff5eb0813e6f78f141c5b51..973cbb1f8e077a1a14e4e2488c5624f58250fd10 100644\n--- a/AI_HLY/Downstream/Agents/HanlinAgentTriggerLibraryView.swift\n+++ b/AI_HLY/Downstream/Agents/HanlinAgentTriggerLibraryView.swift\n@@ -443,6 +443,7 @@\n                     value: $event) { key, valid in\n                         if valid { invalidFields.remove(key) } else { invalidFields.insert(key) }\n                         result = nil\n+                        error = nil\n                     }\n                 Button(text(\"trigger.evaluate\")) {\n                     do { result = try HanlinTriggerEditing.preview(definition, event: event); error = nil }\n",
+  "patchPin": {
+    "bytes": 797,
+    "sha256": "7808eca7d5e441b3f25930c001295daab4623c050bf7b6ecc3afbad1cea20ef0",
+    "gitBlob": "18ce3b32ca504270450f2b08fec517a7678cf1c7"
+  },
+  "producer": {
+    "path": "AI_HLY/Downstream/Agents/HanlinWorkflowEditorSupport.swift",
+    "pin": {
+      "bytes": 11405,
+      "sha256": "e202f50855f770bfe74aa323ab50218b06c6872f24b307de9f037f3b5bf956c0",
+      "gitBlob": "d9e22af1719c654339c8db0fa34cc044d117f24c"
+    },
+    "fact": "HanlinWorkflowCodableField.update writes the bound value only after successful decode; failed decoding reports validity(false) while preserving that last parsed event."
+  },
+  "preserved": [
+    "Existing .onChange(of:event), Evaluate success/error handling and disabled state",
+    "Original JSON field, shape errors, trigger definition and scheduling/persistence/dispatch semantics",
+    "PRO expression editor and B Workflow Apply/TEAM/Agent10 scopes"
+  ],
+  "knownCoreDisposition": {
+    "B": "NONE for exact preview callback and Codable field; retained-only response",
+    "M": null,
+    "Root": "Coordinator/sole future source peer"
+  },
+  "requestedCurrentOwners": [
+    "Main Root and its current writer workers",
+    "SDK Root and current source/presentation/share workers",
+    "PRO current Root and its writer workers"
+  ],
+  "sourceRefCalls": 0,
+  "compiler": 0,
+  "tests": 0,
+  "host": 0
+}

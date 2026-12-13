@@ -1,0 +1,192 @@
+{
+  "schema": "ROOT_TRIGGER_PREVIEW_DRAFT_ERROR_RESET_SOLE_SOURCE_PEER_V1",
+  "reviewer": "/root",
+  "author": "/root/hanlin_release",
+  "reviewClosedAtUTC": "2026-12-13 20:13:38 UTC",
+  "verdict": "SOURCE_CLEAR_NO_CORRECTION",
+  "input": {
+    "bytes": 347388,
+    "sha256": "638608f2c12c9674794fc6a4295de918942acd54f33ee2febe28e8599223d616",
+    "gitBlob": "813adac4ea3c407e8b4ce78b986d43bb4602a8ba"
+  },
+  "custody": {
+    "records": 41,
+    "aggregateBytes": 304769,
+    "allPins": true
+  },
+  "ownerQuery": {
+    "bytes": 4324,
+    "sha256": "2e9dbc9aaeab66d8bbe03ea6be8d8353e48f6a5bc925ee1ed2d80c4a69079997",
+    "gitBlob": "035d79b43ac037a77795dfd83530791f57936975"
+  },
+  "mechanical": {
+    "source": {
+      "before": {
+        "bytes": 25714,
+        "sha256": "9b677648614803ff0a76a2475d05c0dd4783aaeceb94e5ba0db38f02ae0a6640",
+        "gitBlob": "c15db941886c20508ff5eb0813e6f78f141c5b51"
+      },
+      "after": {
+        "bytes": 25750,
+        "sha256": "16b769415fc2f33956cf70bdcede1f2cbc96dde0c99c578b4f9f2fd868174b6c",
+        "gitBlob": "973cbb1f8e077a1a14e4e2488c5624f58250fd10"
+      },
+      "patch": {
+        "bytes": 797,
+        "sha256": "7808eca7d5e441b3f25930c001295daab4623c050bf7b6ecc3afbad1cea20ef0",
+        "gitBlob": "18ce3b32ca504270450f2b08fec517a7678cf1c7"
+      },
+      "hunks": 1,
+      "additions": 1,
+      "deletions": 0,
+      "wholeForward": true,
+      "wholeInverse": true,
+      "soleCallbackReplacement": true
+    },
+    "prefix": {
+      "bytes": 24397,
+      "sha256": "63b454185d9042a90afc1f71f863d0f9cd3a1b722c9e23d118b718271f9e5423",
+      "gitBlob": "b6e3c645badafe7b813b60a03ef19100caeb37e1"
+    },
+    "suffix": {
+      "bytes": 1317,
+      "sha256": "23539c435372f2e4604e4154570e8f52af2cd77aa6a494da5500a400d7e3ba45",
+      "gitBlob": "fb4c966f139747622145381efcef3c3c0748d3ff"
+    },
+    "trees": [
+      {
+        "kind": "current",
+        "path": "Agents",
+        "sha": "4ee1107b6c0ec9f8ba24e40233031fd3438fa1f1",
+        "rows": 61
+      },
+      {
+        "kind": "computed",
+        "path": "Agents",
+        "sha": "4fe5255c66b77006e6e5ef8502d88fed72d26381",
+        "rows": 61
+      },
+      {
+        "kind": "current",
+        "path": "Downstream",
+        "sha": "3707623f8360d68146b6e6466f174f688cc3ab26",
+        "rows": 25
+      },
+      {
+        "kind": "computed",
+        "path": "Downstream",
+        "sha": "a255bbcd4bcfc1445785e979ae10e98a22d91700",
+        "rows": 25
+      },
+      {
+        "kind": "current",
+        "path": "AI_HLY",
+        "sha": "8bf2380abf621b7ea43703bea245f58376a80065",
+        "rows": 23
+      },
+      {
+        "kind": "computed",
+        "path": "AI_HLY",
+        "sha": "1990f8700e60882436cf268c524afcdbe133c96c",
+        "rows": 23
+      },
+      {
+        "kind": "current",
+        "path": "Root",
+        "sha": "16a6add472d3a2ab022cfb9112d41adad2ffb51a",
+        "rows": 55
+      },
+      {
+        "kind": "computed",
+        "path": "Root",
+        "sha": "1669af5c5724b94df1d14c1ebdd62810cad0ce59",
+        "rows": 55
+      }
+    ],
+    "links": [
+      {
+        "path": "Agents",
+        "child": "HanlinAgentTriggerLibraryView.swift",
+        "before": "c15db941886c20508ff5eb0813e6f78f141c5b51",
+        "after": "973cbb1f8e077a1a14e4e2488c5624f58250fd10",
+        "inverseExact": true
+      },
+      {
+        "path": "Downstream",
+        "child": "Agents",
+        "before": "4ee1107b6c0ec9f8ba24e40233031fd3438fa1f1",
+        "after": "4fe5255c66b77006e6e5ef8502d88fed72d26381",
+        "inverseExact": true
+      },
+      {
+        "path": "AI_HLY",
+        "child": "Downstream",
+        "before": "3707623f8360d68146b6e6466f174f688cc3ab26",
+        "after": "a255bbcd4bcfc1445785e979ae10e98a22d91700",
+        "inverseExact": true
+      },
+      {
+        "path": "Root",
+        "child": "AI_HLY",
+        "before": "8bf2380abf621b7ea43703bea245f58376a80065",
+        "after": "1990f8700e60882436cf268c524afcdbe133c96c",
+        "inverseExact": true
+      }
+    ]
+  },
+  "sourceFindings": [
+    {
+      "id": "TP01",
+      "finding": "The existing preview owns separate decoded event, result, invalidFields and local error state. Evaluate preserves its original throwing preview call and catch that displays the current error. The original validity callback resets result on every reported draft/shape update, while its old error reset depends on the decoded event onChange."
+    },
+    {
+      "id": "TP02",
+      "finding": "The complete original HanlinWorkflowCodableField.update assigns the bound event only after a successful Codable decode. An invalid shaped draft updates its private JSON/shapeError and reports validity(false), retaining the last parsed bound event. Consequently an old evaluation error can persist without an event onChange. This is a source-demonstrated consumer transition, not a claimed device reproduction."
+    },
+    {
+      "id": "TP03",
+      "finding": "The sole added error=nil in that same original validity callback keeps the local evaluation feedback consistent with the already-reset result. It preserves original JSON/shape error presentation, invalidFields tracking and Evaluate.disabled, so the invalid draft remains visible and cannot execute. A later valid Evaluate retains the original success/catch handling."
+    },
+    {
+      "id": "TP04",
+      "finding": "The full25714→25750 source roundtrip and exact797-byte patch show only one inserted line. Prefix24397 and suffix1317 bytes are unchanged. All8 current/computed trees rehash, only the intended leaf and4 connected parent rows change, and each inverse restores the current table."
+    },
+    {
+      "id": "TP05",
+      "finding": "No scheduling, durable delivery, expression editor, permission, persistence, shared JSON field, localization, existing component or runtime semantics are changed. Original accepted scheduler/calendar/interval/tool suites are reused without repeat review or test."
+    }
+  ],
+  "producers": [
+    {
+      "path": "AI_HLY/Downstream/Agents/HanlinWorkflowEditorSupport.swift",
+      "pin": {
+        "bytes": 11405,
+        "sha256": "e202f50855f770bfe74aa323ab50218b06c6872f24b307de9f037f3b5bf956c0",
+        "gitBlob": "d9e22af1719c654339c8db0fa34cc044d117f24c"
+      },
+      "role": "Original Codable draft/shape producer, unchanged."
+    },
+    {
+      "path": "AI_HLY/Downstream/Agents/HanlinTriggerEditorSupport.swift",
+      "pin": {
+        "bytes": 4614,
+        "sha256": "37ff7136796785546ba73697a37d2fd50b4d2e9e8cd8c445aabe4613b02c8b98",
+        "gitBlob": "ccc27aaa7afa1e01381c15ed214523fea797085b"
+      },
+      "role": "Original local preview evaluation, unchanged."
+    }
+  ],
+  "publication": {
+    "entered": 0,
+    "condition": "Prepare a distinct create-only exact source plan. External Main/SDK/PRO precise current dispositions remain pending; local B/M NONE held. This source peer does not enter or authorize a shared/Main ref."
+  },
+  "validation": {
+    "staticSourceAndTrees": true,
+    "newCompilerRuns": 0,
+    "newTests": 0,
+    "oldTestsReplayed": 0,
+    "hostCalls": 0,
+    "native": 0,
+    "uiAcceptance": "PROPOSED_NOT_RUN. Existing invalid-edit-after-failure, later-valid-evaluation and untouched-failure checks remain separate."
+  }
+}

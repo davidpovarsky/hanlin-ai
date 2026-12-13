@@ -1,0 +1,96 @@
+{
+  "schema": "INT06_EXPO_NUMERIC_ROOT_PEER_AUTHOR_RECEPTION_V1",
+  "status": "CLOSED_FULL_AUTHOR_RECEPTION",
+  "author": "/root/miniapps_release",
+  "reviewer": "/root",
+  "repository": "davidpovarsky/hanlin-ai",
+  "peer": {
+    "bytes": 16911,
+    "sha256": "ca063c5981335dd3e8bbcb270aab06c868725042b803553d7197e1aa5932fd2c",
+    "gitBlob": "ef9ae375f91c574434431965882d3bc00856df96"
+  },
+  "originalCandidate": {
+    "bytes": 379004,
+    "sha256": "911a0bef06b0a5de0300457f7ab872e8fa481274685ba7579bf0ea63bac0200c",
+    "gitBlob": "bc7ab7eab7c18ab4e1d9392fe3f7f5746a627c75"
+  },
+  "actualPeerRead": {
+    "request": {
+      "url": "https://api.github.com/repos/davidpovarsky/hanlin-ai/git/blobs/ef9ae375f91c574434431965882d3bc00856df96"
+    },
+    "enteredAtUTC": "2026-12-13T20:37:22.728Z",
+    "returnedAtUTC": "2026-12-13T20:37:23.140Z",
+    "providerPin": {
+      "bytes": 37549,
+      "sha256": "950a0e1efb61dfa62f28561948a27215e5da3b715e1083e2ed3d9cf2ee66caf5",
+      "gitBlob": "205c19b492e0d6a6257baceb3d4a89d740042f54"
+    }
+  },
+  "verdict": "SOURCE_CLEAR_EXACT_LEGACY_NUMERIC_RETURN_NO_CORRECTION",
+  "source": {
+    "path": "AI_HLY/Downstream/HostServices/Adapters/ExpoHostServicesAdapter.swift",
+    "parent": "54e6908d845cc76d7802020319c5b4cfb4608ff1",
+    "before": {
+      "bytes": 22072,
+      "sha256": "d0197bde1d077ae3f4506fcacb9e9e92536451b4d70ba7f94674000edc8dfb73",
+      "gitBlob": "8157bc694ba9c8ab48d00b9302dd404876cbf81e"
+    },
+    "after": {
+      "bytes": 22049,
+      "sha256": "d93ac92f0153e5393c55469367e2ca4401141e63a7007f40654768c03dce48ee",
+      "gitBlob": "feeb606ed44b3fbda00835b116b02ca10f9f287d"
+    },
+    "patch": {
+      "bytes": 773,
+      "sha256": "ebbc7f065544aa27b483316e869478ee07d766201f4e5caaf514ce3747dea53e",
+      "gitBlob": "ae84d5e16152fc8c2484ff47941b63448df916f6"
+    },
+    "oldLine": "            case let .number(n): return n.truncatingRemainder(dividingBy: 1) == 0 ? String(Int64(n)) : String(n)",
+    "newLine": "            case let .number(n): return Int64(exactly: n).map { String($0) } ?? String(n)",
+    "originalLine": 221
+  },
+  "root": "c13c78224c81a311da7f98a61b921b99c9b680b6",
+  "consumed": [
+    "Complete single 16,911-byte Root report",
+    "Whole source forward/inverse and exact prefix/suffix findings",
+    "All 19 current/proposed/inverse tree/ancestry findings",
+    "All 14 original provider joins and six defining body pins",
+    "Primary Apple Double/integer contract and semantics/limits",
+    "Current exact one-line Main/SDK owner dispositions",
+    "Separate fixture and no-native boundaries"
+  ],
+  "checks": {
+    "originalInputPinMatches": true,
+    "beforeAfterPatchPinsMatch": true,
+    "exactOneLineScopeMatches": true,
+    "computedRootMatches": true,
+    "correctionRequired": false,
+    "sourceChanged": false,
+    "sourceReviewRepeated": false
+  },
+  "sourcePlan": {
+    "pin": {
+      "bytes": 426000,
+      "sha256": "5e698762a884fa828a106d345966e5eff785b488ffa30b8f55449bf63e777510",
+      "gitBlob": "96d653eb89665b1783b866b35d9876047d8ad59a"
+    },
+    "state": "Frozen unchanged. This reception closes the source-peer prerequisite only; Root's finite-plan disposition remains pending.",
+    "entered": 0
+  },
+  "separateFixture": {
+    "pin": {
+      "bytes": 597440,
+      "sha256": "a01bbd48f30a8308c29510183458c5901c221bf80cd47a0d20b47b7cfd6e06fc",
+      "gitBlob": "2fe34bdc1f9dce1eaf791b8f64bf3a953dfb6540"
+    },
+    "peer": "B sole new fixture peer",
+    "invocations": 7,
+    "status": "AUTHORED_NOT_RUN",
+    "includedInProductionPeer": false
+  },
+  "closedAtUTC": "2026-12-13T20:37:56.450Z",
+  "compiler": 0,
+  "tests": 0,
+  "native": 0,
+  "host": 0
+}
