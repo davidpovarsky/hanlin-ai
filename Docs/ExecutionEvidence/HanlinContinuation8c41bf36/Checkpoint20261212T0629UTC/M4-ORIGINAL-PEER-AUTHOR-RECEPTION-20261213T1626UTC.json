@@ -1,0 +1,298 @@
+{
+  "schema": "M_ORIGINAL_M4_PEER_FULL_AUTHOR_RECEPTION_V1",
+  "status": "FULL_ORIGINAL_PEER_RECOVERED_AND_ACCEPTED_SOURCE_CLEAR_NO_CORRECTION",
+  "atUTC": "2026-12-13T15:47:15.211Z",
+  "author": "/root/miniapps_release",
+  "reviewer": "/root/backlog_product",
+  "originalPeer": {
+    "bytes": 52315,
+    "sha256": "9ede8cded527cfb0fdb3a60107a6473ab9e0d4dc94cc1c88192073aa9a1497aa",
+    "gitBlob": "7c9e4561b19158f85f985dc48db5e2f61b298237"
+  },
+  "originalCandidate": {
+    "bytes": 306821,
+    "sha256": "d4c3dc48db814e2995c86a44095aa2ac3e3eda6f4f69c400832fb025edeb481e",
+    "gitBlob": "3765335b0bfc6e9f3521c5c4c43997afc0b4ad20"
+  },
+  "completePeer": {
+    "entries": 14,
+    "aggregateBytes": 42689,
+    "allPinsExact": true,
+    "manifest": [
+      {
+        "name": "peer/HANDOFF.json",
+        "pin": {
+          "bytes": 2901,
+          "sha256": "b2ea28f5388fb8377ff128428c7f37ae0dc3dc9e116d0a5bc3229e580048a919",
+          "gitBlob": "2c10b164b84901d4af305383b56bb7ae40420dec"
+        }
+      },
+      {
+        "name": "peer/FINDINGS.json",
+        "pin": {
+          "bytes": 9253,
+          "sha256": "de57cb717f0317141f319f3e83c1effe5bbb9c38aae4d0fe2cbe759920c57896",
+          "gitBlob": "3db8de358da87f170e6e09ba9e6a69ad2a5b7cc5"
+        }
+      },
+      {
+        "name": "peer/MECHANICAL.json",
+        "pin": {
+          "bytes": 2671,
+          "sha256": "e0a48ca913768ebf01defeccef617910ece63c4c0f24c4c984e781f57e41197d",
+          "gitBlob": "17b2c81de6d11b535b06f8703391116f2b3d3280"
+        }
+      },
+      {
+        "name": "peer/PARENT-JOIN.json",
+        "pin": {
+          "bytes": 8615,
+          "sha256": "0568cbb79a2a046b3dc99e957aba881d57ef0942dea3f200fc13840205257b18",
+          "gitBlob": "583ae5800cb8b60a6ef5989859d8d6daf52a6274"
+        }
+      },
+      {
+        "name": "peer/INPUT-AUTHENTICATION.json",
+        "pin": {
+          "bytes": 14095,
+          "sha256": "8a2338c4ddbcd3eeaa570995a35cbec58d27b80cee5d5311a83d1f7958fca4b3",
+          "gitBlob": "8408a48876bf2dc3c684d2221d7009ada6df4151"
+        }
+      },
+      {
+        "name": "peer/RELEASE.json",
+        "pin": {
+          "bytes": 597,
+          "sha256": "fae14f1c79ecb65e99b82a12a9fb12063110403e58aea78b7c77343b9694faa1",
+          "gitBlob": "40c98c4e241de784c9baede1bbe648d851c70fb4"
+        }
+      },
+      {
+        "name": "peer/LATER-ACK.json",
+        "pin": {
+          "bytes": 247,
+          "sha256": "8022cd3921924d2e4c96db31e60095b70e14727ed4f7240bf7e3ecb6a4341cdd",
+          "gitBlob": "50633939339fadbee16a613040af5bf7e7a54590"
+        }
+      },
+      {
+        "name": "calls/READ-REQUEST.json",
+        "pin": {
+          "bytes": 119,
+          "sha256": "bfb2a57cfe6c167fef1d38bf627ed91bdb25f6199a33ce2c900729bb1a718903",
+          "gitBlob": "fc5e75577b2a6e419d1ef92f35b8cc6d62a99639"
+        }
+      },
+      {
+        "name": "calls/READ-ONCE.json",
+        "pin": {
+          "bytes": 165,
+          "sha256": "750dbb4cbd58c94d4208551222eda5fd877acdcea0c7414d5207b67060ee860f",
+          "gitBlob": "569ecdf9ebc5b05f7f8aaf13fda3597f15043995"
+        }
+      },
+      {
+        "name": "calls/READ-RETURN.json",
+        "pin": {
+          "bytes": 668,
+          "sha256": "713e3e81fa5dd094d0ee4e5bee12ff3924e89acad1358b56bb4eff2d627c6510",
+          "gitBlob": "c03d2559e1bfdc2b8cb4c72f2899fd475c52290b"
+        }
+      },
+      {
+        "name": "calls/READ-PROVIDER-TEMPLATE.json",
+        "pin": {
+          "bytes": 867,
+          "sha256": "63e876e7a7d100f399386e6dcc4f7a0c855501952bf8a4724bdb07c79d725985",
+          "gitBlob": "554d86607c3b22a490b94761fa573964bc9142b3"
+        }
+      },
+      {
+        "name": "calls/READ-PROVIDER-RESTORATION.json",
+        "pin": {
+          "bytes": 1196,
+          "sha256": "836dd35e68b4eb7f62e88a28670a501ea700873ae230dc1ab5f55845d1a02dd2",
+          "gitBlob": "07c306558a41166e34488970e97249e338e0eca2"
+        }
+      },
+      {
+        "name": "history/LOCAL-ENTRY-FIELD-CORRECTION.json",
+        "pin": {
+          "bytes": 490,
+          "sha256": "fb520d63ceb2721a1e13c64d3d5fbf6256ecc69edaa207b01bb743537b53570f",
+          "gitBlob": "237a900bba6dff7e782da345414a36b2c2136025"
+        }
+      },
+      {
+        "name": "candidate/EXACT-REVIEWED.patch",
+        "pin": {
+          "bytes": 805,
+          "sha256": "eeb82cdd9d53cbcbf51972bd7b22d343e488319d0702447c7e3aeb288cc8f3d9",
+          "gitBlob": "ad17cdb60670a4742691fed95952c421f2f8c62a"
+        }
+      }
+    ],
+    "reportsConsumed": [
+      "peer/HANDOFF.json",
+      "peer/FINDINGS.json",
+      "peer/MECHANICAL.json",
+      "peer/PARENT-JOIN.json"
+    ]
+  },
+  "inputManifestMatch": {
+    "record": "peer/INPUT-AUTHENTICATION.json",
+    "entries": 53,
+    "allExact": true
+  },
+  "exactMatch": {
+    "id": "M4",
+    "peer": {
+      "bytes": 52315,
+      "sha256": "9ede8cded527cfb0fdb3a60107a6473ab9e0d4dc94cc1c88192073aa9a1497aa",
+      "gitBlob": "7c9e4561b19158f85f985dc48db5e2f61b298237"
+    },
+    "input": {
+      "bytes": 306821,
+      "sha256": "d4c3dc48db814e2995c86a44095aa2ac3e3eda6f4f69c400832fb025edeb481e",
+      "gitBlob": "3765335b0bfc6e9f3521c5c4c43997afc0b4ad20"
+    },
+    "outerInputMatches": true,
+    "handoffInputMatches": true,
+    "findingsInputMatches": true,
+    "exactReviewedPatchEqualsOriginal": true,
+    "reviewedPatch": {
+      "bytes": 805,
+      "sha256": "eeb82cdd9d53cbcbf51972bd7b22d343e488319d0702447c7e3aeb288cc8f3d9",
+      "gitBlob": "ad17cdb60670a4742691fed95952c421f2f8c62a"
+    },
+    "historicalActualProviderRestoration": {
+      "expected": {
+        "bytes": 685479,
+        "sha256": "2340ecd7cdf0229bf73e5cff2b9427a4697d7063245b72cfce1f19b0d22a6577",
+        "gitBlob": "4d7f7bfe7e7c54d89740712cc6a8f284486c63a8"
+      },
+      "actual": {
+        "bytes": 685479,
+        "sha256": "2340ecd7cdf0229bf73e5cff2b9427a4697d7063245b72cfce1f19b0d22a6577",
+        "gitBlob": "4d7f7bfe7e7c54d89740712cc6a8f284486c63a8"
+      },
+      "wholeExact": true,
+      "source": "Complete exact original capsule at both declared JSON-string leaves; no new provider event",
+      "bytesHeld": true
+    },
+    "sourceVerdict": "CLEAR_SCOPED_EXISTING_LOCALIZED_TITLE_SOURCE_ONLY",
+    "verdictText": "No source correction requested for the exact one-literal Hub title candidate.",
+    "sourceCorrectionRequested": false,
+    "originalParent": {
+      "commit": "d842e9da514edcf5270a27a4d77ea28e2a57231a",
+      "tree": "47b61d3dc0f854effe918f006c76cd63f42248ff",
+      "soleParent": "6f1bd7c78a28053fb540edc9068ad02d0d6db56f"
+    },
+    "originalPeerMembers": 14,
+    "originalPeerAggregate": 42689,
+    "completeInputAuthenticated": 53,
+    "authEntryShape": [
+      "schema",
+      "capsule",
+      "entries",
+      "aggregateBytes",
+      "allPinsExact",
+      "provider",
+      "readReturnObservedAt",
+      "rows"
+    ],
+    "counts": {
+      "newSourceGET": 0,
+      "newSemanticReview": 0,
+      "sourceCalls": 0,
+      "compiler": 0,
+      "tests": 0,
+      "native": 0
+    }
+  },
+  "historicalReadProvider": {
+    "expected": {
+      "bytes": 685479,
+      "sha256": "2340ecd7cdf0229bf73e5cff2b9427a4697d7063245b72cfce1f19b0d22a6577",
+      "gitBlob": "4d7f7bfe7e7c54d89740712cc6a8f284486c63a8"
+    },
+    "actual": {
+      "bytes": 685479,
+      "sha256": "2340ecd7cdf0229bf73e5cff2b9427a4697d7063245b72cfce1f19b0d22a6577",
+      "gitBlob": "4d7f7bfe7e7c54d89740712cc6a8f284486c63a8"
+    },
+    "wholeExact": true,
+    "source": "Complete exact original capsule at both declared JSON-string leaves; no new provider event",
+    "bytesHeld": true
+  },
+  "actualAuthorPeerRead": {
+    "request": {
+      "url": "https://api.github.com/repos/davidpovarsky/hanlin-ai/git/blobs/7c9e4561b19158f85f985dc48db5e2f61b298237"
+    },
+    "enteredAt": "2026-12-13T15:45:08.035Z",
+    "returnedAt": "2026-12-13T15:45:08.699Z",
+    "providerPin": {
+      "bytes": 118891,
+      "sha256": "c6e29ce55613830fdc0d66daea1ec90c43f189811f09ac44db3833b58e68d1ee",
+      "gitBlob": "725ab9ab9bcfc4e6463e89964ecdadbb1b2d2ff9"
+    },
+    "losslessTemplate": {
+      "content": [
+        {
+          "type": "text",
+          "text": "Action completed."
+        }
+      ],
+      "structuredContent": {
+        "content": "__COMPLETE_EXACT_ORIGINAL_PEER_CAPSULE_TEXT__",
+        "title": "7c9e4561b19158f85f985dc48db5e2f61b298237",
+        "modified_date": null,
+        "url": "https://api.github.com/repos/davidpovarsky/hanlin-ai/git/blobs/7c9e4561b19158f85f985dc48db5e2f61b298237",
+        "display_url": "https://api.github.com/repos/davidpovarsky/hanlin-ai/git/blobs/7c9e4561b19158f85f985dc48db5e2f61b298237",
+        "display_title": "7c9e4561b19158f85f985dc48db5e2f61b298237",
+        "structuredContent": {
+          "title": "7c9e4561b19158f85f985dc48db5e2f61b298237",
+          "content": "__COMPLETE_EXACT_ORIGINAL_PEER_CAPSULE_TEXT__",
+          "display_url": "https://api.github.com/repos/davidpovarsky/hanlin-ai/git/blobs/7c9e4561b19158f85f985dc48db5e2f61b298237"
+        }
+      },
+      "isError": false
+    },
+    "exactPaths": [
+      [
+        "structuredContent",
+        "content"
+      ],
+      [
+        "structuredContent",
+        "structuredContent",
+        "content"
+      ]
+    ],
+    "body": {
+      "bytes": 52315,
+      "sha256": "9ede8cded527cfb0fdb3a60107a6473ab9e0d4dc94cc1c88192073aa9a1497aa",
+      "gitBlob": "7c9e4561b19158f85f985dc48db5e2f61b298237"
+    },
+    "serialization": "Replace only both marker leaves with complete exact peer capsule text; JSON.stringify(object,null,2)+one LF.",
+    "wholeRestorationVerified": true
+  },
+  "currentApplicability": {
+    "bytes": 162990,
+    "sha256": "70d82f4cf40b3e222375c7f54f50c955ceccea762b8109c014177ec4a09748e3",
+    "gitBlob": "a2c6adf4fb5a13d6aa7fc076f59397b23b178cef"
+  },
+  "history": "The earlier finite applicability packet and retained peer-custody limits remain immutable as chronology. This later full recovery resolves only the original peer locator/reception gap; it is not a fresh semantic review and does not replace current exact owner/mechanical/publication conditions.",
+  "preservedLimits": "Title-only source verdict retains original launch/error/clearing/lifetime behavior. Existing key mechanism is reused without locale/native rendering acceptance. Current changed sibling Catalog is preserved, not semantically re-reviewed.",
+  "currentPublication": "No later actual source publication/retirement is inferred from this peer. Current named54 applicability is separate from original d842 semantic verdict. Source calls remain zero.",
+  "counts": {
+    "immutablePeerRead": 1,
+    "newOriginalSourceGET": 0,
+    "semanticReviewRepeated": 0,
+    "sourceCalls": 0,
+    "newPlan": 0,
+    "compiler": 0,
+    "tests": 0,
+    "native": 0
+  }
+}

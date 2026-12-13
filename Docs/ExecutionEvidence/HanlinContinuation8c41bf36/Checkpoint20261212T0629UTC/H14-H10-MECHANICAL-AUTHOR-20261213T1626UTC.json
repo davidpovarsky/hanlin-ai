@@ -1,0 +1,77 @@
+{
+  "schema": "H_H14_H10_CURRENT_C24_ROOT_MECHANICAL_AUTHOR_RECEPTION_V1",
+  "status": "CLOSED_MECHANICAL_ACCEPTED_CURRENT_MAIN_JOIN_PENDING_SOURCE_NOT_ENTERED",
+  "author": "/root/hanlin_release",
+  "reviewer": "/root",
+  "receivedAtUTC": "2026-12-13T15:53:23.301Z",
+  "accepted": [
+    {
+      "scope": "H14",
+      "candidate": {
+        "bytes": 1170734,
+        "sha256": "092d25964ee82ee3008f098ee24799d1bf2ccec55676a54012a5c3525d24f2fe",
+        "gitBlob": "4368e333c3e21cef72c42081474cf84e84462f96"
+      },
+      "rootMechanicalProof": {
+        "bytes": 6445,
+        "sha256": "af481d4a84c3600d1638c6795ce503dee381e2626544e5e40d22f2eb8329783c",
+        "gitBlob": "4b49bf137cca73ea66091a2869c8bd63b75f009d"
+      },
+      "proofReturnedAtUTC": "2026-12-13T15:52:38.840Z",
+      "parent": "c24df5c267ed3a6df66066dea500d53fd86b029f",
+      "branch": "hanlin/core-explicit-zero-top-p-c24-8c41bf36",
+      "expectedTree": "4b92e3150ccd98692d001a84ec364a32f09cff76",
+      "sourceAndFixturePinsExact": true,
+      "wholePatchAndPreparedW01Exact": true,
+      "completeRootProofConsumed": true,
+      "currentTreePairs": 7,
+      "originalSemanticPeer": {
+        "bytes": 86753,
+        "sha256": "65f297cb99ef67e7fef223628ab97daa2f5de92f6318edca56441231a7025ecc",
+        "gitBlob": "e392b0d883c02897278cc8d31a6f9e909ef47c64"
+      },
+      "tests": "Two invocations/six internal rows AUTHORED_NOT_RUN"
+    },
+    {
+      "scope": "H10",
+      "candidate": {
+        "bytes": 1308103,
+        "sha256": "eab9e3fb714c903a9ac30d3631e50746c2285f7b8eca6c80cd73bc942e18c2e0",
+        "gitBlob": "ed00b19b9e016b21209cd15456b77166eaa23f13"
+      },
+      "rootMechanicalProof": {
+        "bytes": 6499,
+        "sha256": "9517043caacc178f31db70e242b5308d81dfa306a8dc3d9621cb9eba94d5e091",
+        "gitBlob": "3c749be8011d86659cf980dc6820ef5d98d63a17"
+      },
+      "proofReturnedAtUTC": "2026-12-13T15:52:38.840Z",
+      "parent": "c24df5c267ed3a6df66066dea500d53fd86b029f",
+      "branch": "hanlin/core-request-zero-temperature-c24-8c41bf36",
+      "expectedTree": "7089d92d20e1bf5a05975813dacfb7b5e3c8bba2",
+      "sourceAndFixturePinsExact": true,
+      "wholePatchAndPreparedW01Exact": true,
+      "completeRootProofConsumed": true,
+      "currentTreePairs": 7,
+      "originalSemanticPeer": {
+        "bytes": 72794,
+        "sha256": "a4b0ec1c4545abdcfdec08bf5bebf00122bdc1ee43374e68548240455727622e",
+        "gitBlob": "7385b645ff22edd9d1027eb4e9769c7b28fd87fd"
+      },
+      "tests": "Three invocations/twelve internal rows AUTHORED_NOT_RUN"
+    }
+  ],
+  "limits": [
+    "Each exact current-c24 proposal remains a separate create-only sibling; no whole-file composition.",
+    "Original M/B semantic peers are reused without another semantic review or test.",
+    "Root reports exact current SDK and PRO no-overlap; Main current group join remains pending.",
+    "No source branch, compiler, native, provider or live workspace operation entered by this receipt."
+  ],
+  "counts": {
+    "immutableRootProofReads": 2,
+    "newOriginalSourceGETs": 0,
+    "semanticReviews": 0,
+    "sourcePlanCalls": 0,
+    "tests": 0,
+    "native": 0
+  }
+}

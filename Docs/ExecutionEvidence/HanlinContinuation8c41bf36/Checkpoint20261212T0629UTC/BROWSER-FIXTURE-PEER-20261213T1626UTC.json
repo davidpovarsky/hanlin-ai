@@ -1,0 +1,115 @@
+{
+  "schema": "ROOT_BROWSER03_NEW_FIXTURE_SOLE_SOURCE_PEER_V1",
+  "status": "SOURCE_CLEAR_AUTHORED_NOT_RUN",
+  "reviewer": "/root",
+  "author": "/root/miniapps_release",
+  "createdAtUTC": "2026-12-13T14:59:48.159Z",
+  "repository": "davidpovarsky/hanlin-ai",
+  "path": "Packages/HanlinAgentSDK/Tests/HanlinHostContractsTests/HanlinBrowserContractsTests.swift",
+  "sourcePrerequisite": {
+    "actualCommit": "acd21025e56c6404302dbb18df561605a6c97e06",
+    "tree": "8f152d7a42e3157d307b347d6139904e82f50fe9",
+    "production": {
+      "bytes": 8169,
+      "sha256": "0278f730d8e2d6dd7454d08257b120ef94eb23a954c3cdb142d064f49e7d0373",
+      "gitBlob": "9c649a557729a6e724ae34321ff1747672f378fc"
+    },
+    "terminal": "dc30a425a7bdef990184feea0eb3ef5130125cca",
+    "testTreeUnchanged": "The actual one-file production compare and complete ancestor composition preserve original f910c879f1165fc456d5f267d37ec6300a554ce5."
+  },
+  "candidate": {
+    "bytes": 119697,
+    "sha256": "1fac4b624980680e0f559cc28d1b6de589ffe9f0f586f6e9881d5e9299f5231d",
+    "gitBlob": "a501e345a0005bf93fec5cbe20b6f464890d68ae",
+    "records": 11,
+    "fullReadback": true
+  },
+  "fixture": {
+    "source": {
+      "bytes": 18906,
+      "sha256": "c55a1b3f43de5a22e2431c5a7e4f7e5cfb190994db1d3acf403fee8fd45758a8",
+      "gitBlob": "d0b43927b5cce0ba9dbeeaf0887fd2795097c207"
+    },
+    "patch": {
+      "bytes": 19587,
+      "sha256": "60a49f5128205f29c7a61739690add04138953644cf03808b36f3a7523fca3ec",
+      "gitBlob": "bcdbd078875a6a15f25af0149bba80848a88fcf5"
+    },
+    "lines": 317,
+    "methods": 11,
+    "plannedInvocations": 37,
+    "entireAddedFileReconstructed": true,
+    "sourceRead": "All 317 lines read in three bounded consecutive sections; independent semantic fixture review completed before compaction and preserved. No original production re-review."
+  },
+  "existingFixtures": {
+    "context": {
+      "bytes": 7648,
+      "sha256": "938de0af4222ce5446c7fb77a665defd43567cf922897e6e039e4437204f65da",
+      "gitBlob": "227a5341005d97aeb5b906a2de39cc2ce04191af"
+    },
+    "intervention": {
+      "bytes": 10452,
+      "sha256": "ce6eceb6003b8a11cbc10658f6d1d626f7f90c6f1c6ee278d367c1e0a1b7c37c",
+      "gitBlob": "372241c8296adf4a90788fd24bd85e2edbfbe6fb"
+    },
+    "unchanged": true
+  },
+  "targetAndAbsence": {
+    "originalTestTree": "f910c879f1165fc456d5f267d37ec6300a554ce5",
+    "rows": 9,
+    "filenameAbsent": true,
+    "actualProductionCommitPreservesTestTree": true,
+    "manifestQualification": "Reuses actual full root/AgentSDK manifests and no explicit source-list target proof in878b and Roota58815; no manifest edit."
+  },
+  "findings": [
+    {
+      "criterion": "Complete identity and correlation",
+      "result": "CLEAR",
+      "detail": "Eight variants cover session, conversation, run, account, scene, generation, selection and sourceRevision. Result and cancellation reject mismatches. Same-ID changed URL/action/element/fill/consent/deadline/account changes canonical bytes; NFC/NFD control distinguishes exact UTF8 while Swift strings compare canonically."
+    },
+    {
+      "criterion": "Five ordinary actions and value roundtrips",
+      "result": "CLEAR",
+      "detail": "Read, navigate, select, scroll and fill preserve original scope/request/consent/deadline and canonical payload. Empty fill is valid structural data. No fake dispatcher, side effect or secondary authority is introduced."
+    },
+    {
+      "criterion": "Version and request boundaries",
+      "result": "CLEAR",
+      "detail": "Explicit unsupported versions -1/0/2 cover request/result/cancellation and original request inputs; wrong action UUID rejects. Matching cancellation only roundtrips intent."
+    },
+    {
+      "criterion": "URL syntax and exact original bytes",
+      "result": "CLEAR_WITH_PLATFORM_NOT_RUN",
+      "detail": "Ten malformed/credential/non-HTTP values are exercised at expected, navigation and observation URL boundaries. Three HTTP(S) controls preserve ports, escapes, query, fragments and case. Foundation behavior requires the original eventual native test; no platform result is claimed."
+    },
+    {
+      "criterion": "Encoded payload limits",
+      "result": "CLEAR",
+      "detail": "Hebrew/emoji exact byte cap is accepted; one-byte underflow and nonpositive limits reject for request/result/cancellation. The test measures the post-encoding payload boundary and makes no pre-allocation or memory guarantee."
+    },
+    {
+      "criterion": "Observation and expiry boundaries",
+      "result": "CLEAR",
+      "detail": "Duplicate UUID variants reject despite labels, distinct UUIDs with matching labels are accepted. Nonpositive deadlines reject; positive past1 is explicitly structurally valid and preserves original Host current-time expiry responsibility."
+    },
+    {
+      "criterion": "Unknown action and fixture conventions",
+      "result": "CLEAR",
+      "detail": "Unknown synthesized Codable action rejects via DecodingError using existing Swift Testing conventions. Immutable fixture inputs and helpers have no host I/O, runtime registration, queue, consent or cancellation effects."
+    }
+  ],
+  "currentOwnerJoins": {
+    "SDK": "Actual Root/Source/Presentation/Share220f53ced7dd4c2fb7f66af73144a8e5@14:26:09 exact new filename NONE.",
+    "Main": "Actual MainRoot/A/B/C msg-ff1afefccb474bf681467a7a53f34a0a@14:50:13 exact new filename NO_OVERLAP; Root full inbox14:57:26."
+  },
+  "limitations": {
+    "tests": "ALL37_AUTHORED_NOT_RUN",
+    "compiler": "NOT_RUN",
+    "native": "NOT_RUN",
+    "runtimeOrAdapter": "NOT_IMPLEMENTED_BY_FIXTURE",
+    "productionPeer": "Originala58815 and publicationacd210/dc30 unchanged.",
+    "newPublicationPlan": "Separate current-acd210 nine-call mechanical plan37ffe received; full Root transport qualification remains separate.",
+    "mainAdoption": "NOT_AUTHORIZED_BY_THIS_SOURCE_VERDICT"
+  },
+  "disposition": "Fixture semantic source CLEAR, no correction requested. Author may retain exact d0b43927 fixture and complete current-acd210 publication plan. Publication entry requires Root full mechanical plan qualification; current actual Main/SDK writer joins are now closed. No original production review or test replay."
+}

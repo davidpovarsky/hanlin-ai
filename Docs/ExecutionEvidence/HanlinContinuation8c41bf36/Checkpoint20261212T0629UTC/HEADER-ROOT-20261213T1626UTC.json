@@ -1,0 +1,123 @@
+{
+  "schema": "ROOT_CURRENT_SOURCE_MECHANICAL_QUALIFICATION_V1",
+  "scope": "header",
+  "atUTC": "2026-12-13T15:42:22.930Z",
+  "status": "MECHANICAL_CLOSED_CURRENT_OWNER_JOINS_SEPARATE",
+  "input": {
+    "bytes": 502849,
+    "sha256": "3bb12ca380a4e0a8f7ba0f46ecb89ef95a91310565a8c07134a86da0b02790ee",
+    "gitBlob": "c1c6083763e2f203b7d058f59494b25efcd376c3"
+  },
+  "parent": "c24df5c267ed3a6df66066dea500d53fd86b029f",
+  "branch": "hanlin/apple-runtime-header-c24-8c41bf36",
+  "baseTree": "16a6add472d3a2ab022cfb9112d41adad2ffb51a",
+  "expectedTree": "c8fa68abc8f8b6a080131d7e4780a7c73794d754",
+  "path": "AI_HLY/Downstream/RuntimeCore/UI/HanlinAppleCodePlaygroundView.swift",
+  "before": {
+    "bytes": 13901,
+    "sha256": "9108856fb9a5e4cc3fbd3699d02a5261a6a65ebec481950d789780f9e611651a",
+    "gitBlob": "84bdb7ffa953f5bf8348712006da6a598fed8654"
+  },
+  "after": {
+    "bytes": 13986,
+    "sha256": "a22384a67f6db258221d3f42b4b7dc759435225b7eeb10d9e9b1d011204861d4",
+    "gitBlob": "749c70fb57e77d771aacad89170ad42752a676e6"
+  },
+  "patch": {
+    "bytes": 1057,
+    "sha256": "5291305d3b637be9b537e0567b0e608e55e3628ade1a944ad37ea0df2339a52d",
+    "gitBlob": "ad47810ffdba8a2e3a28dd779ff3ce3aec05b403"
+  },
+  "forward": true,
+  "inverse": true,
+  "changes": {
+    "hunks": 1,
+    "additions": 2,
+    "deletions": 1
+  },
+  "trees": [
+    {
+      "name": "UI",
+      "before": "aaf45dd8950689aa0cf1a54a37b04a0ad90a7032",
+      "after": "fde3f75591f207816fbfca023eb126af8fe9ad55",
+      "rows": 15,
+      "changes": [
+        {
+          "path": "HanlinAppleCodePlaygroundView.swift",
+          "before": "84bdb7ffa953f5bf8348712006da6a598fed8654",
+          "after": "749c70fb57e77d771aacad89170ad42752a676e6",
+          "size": 13986
+        }
+      ],
+      "wholeInverseExact": true
+    },
+    {
+      "name": "RuntimeCore",
+      "before": "60d9e18044abf0f0d4950b24ea676dcdff1fccf4",
+      "after": "adeb5a503f68a6616a3bd28cb3bd4d1ea41098da",
+      "rows": 13,
+      "changes": [
+        {
+          "path": "UI",
+          "before": "aaf45dd8950689aa0cf1a54a37b04a0ad90a7032",
+          "after": "fde3f75591f207816fbfca023eb126af8fe9ad55"
+        }
+      ],
+      "wholeInverseExact": true
+    },
+    {
+      "name": "Downstream",
+      "before": "3707623f8360d68146b6e6466f174f688cc3ab26",
+      "after": "37ef221d0c04b5fc90d1e67ce017b67de6cc7f2f",
+      "rows": 25,
+      "changes": [
+        {
+          "path": "RuntimeCore",
+          "before": "60d9e18044abf0f0d4950b24ea676dcdff1fccf4",
+          "after": "adeb5a503f68a6616a3bd28cb3bd4d1ea41098da"
+        }
+      ],
+      "wholeInverseExact": true
+    },
+    {
+      "name": "AI_HLY",
+      "before": "8bf2380abf621b7ea43703bea245f58376a80065",
+      "after": "d32bf92cfd77bfe0efd629e44d3d8e918b07c29b",
+      "rows": 23,
+      "changes": [
+        {
+          "path": "Downstream",
+          "before": "3707623f8360d68146b6e6466f174f688cc3ab26",
+          "after": "37ef221d0c04b5fc90d1e67ce017b67de6cc7f2f"
+        }
+      ],
+      "wholeInverseExact": true
+    },
+    {
+      "name": "Root",
+      "before": "16a6add472d3a2ab022cfb9112d41adad2ffb51a",
+      "after": "c8fa68abc8f8b6a080131d7e4780a7c73794d754",
+      "rows": 55,
+      "changes": [
+        {
+          "path": "AI_HLY",
+          "before": "8bf2380abf621b7ea43703bea245f58376a80065",
+          "after": "d32bf92cfd77bfe0efd629e44d3d8e918b07c29b"
+        }
+      ],
+      "wholeInverseExact": true
+    }
+  ],
+  "preparedW01": {
+    "bytes": 14688,
+    "sha256": "40fc990ed668d748bc46fba6ddf9f54e43aad20b4e8dfa56f74186a7574193f7",
+    "gitBlob": "a1721e401ad9a253962f95c5da9108bf37867beb"
+  },
+  "originalPeer": "b98502939a649d041301943510eea4369b5c487a",
+  "limits": "Original sole semantic verdict reused. Whole original current/proposed/inverse tree tables independently rehashed; no added source review/test/host/native. Exact current external owners must join before isolated create-only plan. No Main adoption.",
+  "counts": {
+    "sourceCalls": 0,
+    "tests": 0,
+    "native": 0
+  }
+}

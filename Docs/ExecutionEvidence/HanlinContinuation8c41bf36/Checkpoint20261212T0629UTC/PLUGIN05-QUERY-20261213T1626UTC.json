@@ -1,0 +1,92 @@
+{
+  "schema": "B_PLUGIN05_CURRENT_C24_EXACT_WRITER_QUERY_V1",
+  "author": "/root/backlog_product",
+  "atUTC": "2026-12-13T14:37:34.700Z",
+  "taskID": "1221194469175939",
+  "umbrellaTaskID": "1221194198355812",
+  "parent": "c24df5c267ed3a6df66066dea500d53fd86b029f",
+  "branch": "hanlin/plugin05-tool-search-profile-contract-c24-8c41bf36",
+  "files": [
+    {
+      "path": "AI_HLY/Downstream/AgentSkills/ToolSearchTool.swift",
+      "mode": "100644",
+      "before": {
+        "bytes": 6696,
+        "sha256": "32f0629c4c48f436d2dea7a1465266f5f18474e54e7241b3fd3bb46543f175a1",
+        "gitBlob": "1cb1f9a4a638e8b682cf840e6ffdca6e1898f60a"
+      },
+      "after": {
+        "bytes": 6649,
+        "sha256": "595a2ef4cf78b29d3ad33e3989b98b601ee01a5a1ce166fc6588be5ef35b6e30",
+        "gitBlob": "0b352b8399f07c963be0d8b5aeadf2236b5036e8"
+      }
+    },
+    {
+      "path": "AI_HLYTests/AgentSkillsExposureTests.swift",
+      "mode": "100644",
+      "before": {
+        "bytes": 21003,
+        "sha256": "b0c15397d7b35a301c97e7f2f108184691776ee6b09c682268b01c929d46f60c",
+        "gitBlob": "43bd0f8f6bec5059254414630a010c5faf78aef4"
+      },
+      "after": {
+        "bytes": 25271,
+        "sha256": "164105798c6c7fb64f668e115d4942c439d84760a98bca4c07609a8d13f11f2d",
+        "gitBlob": "f6fb19d292996551d8b4a5adbcf68542a6b018d8"
+      }
+    }
+  ],
+  "originalPatch": {
+    "bytes": 5934,
+    "sha256": "f080f02d77185c421adb67a5a292e2ea0ffd967adc6ab6e48dc36252a4ef6cf9",
+    "gitBlob": "9f3535d2dcf13141e465fb4a07ab29ec9d4c52bd",
+    "files": 2,
+    "hunks": 3,
+    "additions": 89,
+    "deletions": 1
+  },
+  "fullLiteralPatch": "diff --git a/AI_HLY/Downstream/AgentSkills/ToolSearchTool.swift b/AI_HLY/Downstream/AgentSkills/ToolSearchTool.swift\nindex 1cb1f9a4a638e8b682cf840e6ffdca6e1898f60a..0b352b8399f07c963be0d8b5aeadf2236b5036e8 100644\n--- a/AI_HLY/Downstream/AgentSkills/ToolSearchTool.swift\n+++ b/AI_HLY/Downstream/AgentSkills/ToolSearchTool.swift\n@@ -59,7 +59,7 @@\n         let limit = min(max(args.limit ?? 10, 1), 50)\n         let offset = max(args.offset ?? 0, 0)\n         let found = searchProvider(query, limit, offset, session.activeSkillToolHints)\n-        let results = session.capabilityRestriction == nil ? found : found.filter { session.permitsToolAlias($0.alias) }\n+        let results = found.filter { session.permitsToolAlias($0.alias) }\n \n         guard !results.isEmpty else {\n             if offset > 0 {\ndiff --git a/AI_HLYTests/AgentSkillsExposureTests.swift b/AI_HLYTests/AgentSkillsExposureTests.swift\nindex 43bd0f8f6bec5059254414630a010c5faf78aef4..f6fb19d292996551d8b4a5adbcf68542a6b018d8 100644\n--- a/AI_HLYTests/AgentSkillsExposureTests.swift\n+++ b/AI_HLYTests/AgentSkillsExposureTests.swift\n@@ -1,4 +1,6 @@\n import Foundation\n+import HanlinAgentCore\n+import HanlinHostContracts\n import HanlinPlatformContracts\n import HanlinChatCore\n import AISDKProviderUtils\n@@ -465,6 +467,92 @@\n         #expect(interceptedStepActiveTools[1].contains(\"calculate_metrics\"), \"Round 2 must expose calculate_metrics after skill loaded\")\n     }\n \n+    @MainActor\n+    @Test(\"Tool search reports only aliases permitted by an agent profile without a capability restriction\")\n+    func toolSearchHonorsProfileWithoutCapabilityRestriction() async throws {\n+        let toolName = \"profile_weather\"\n+        let presentation = ToolPresentationProfile.generic(toolName: toolName)\n+        let schema = NativeToolSchema.function(\n+            name: toolName,\n+            description: \"Weather metadata for the profile fixture\",\n+            parameters: NativeToolSchema.object(properties: [:], required: [])\n+        )\n+        let nativeSource = HanlinCanonicalToolAuthority.NativeSource(\n+            entry: NativeToolCatalogEntry(\n+                name: toolName,\n+                title: \"Profile Weather\",\n+                summary: \"Weather metadata\",\n+                presentationProfile: presentation\n+            ),\n+            canonicalSchema: schema,\n+            modelSchema: ToolSchemaDecorator.decorate(\n+                schema: schema,\n+                profile: presentation,\n+                progressSummaryRequired: false\n+            ),\n+            preferredAlias: toolName\n+        )\n+        let authority = try HanlinCanonicalToolAuthority.build(\n+            nativeSources: [nativeSource],\n+            mcpTools: []\n+        )\n+        #expect(authority.schemasByAlias[toolName] != nil)\n+        var executionCount = 0\n+        let executors = AssistantToolBridge.Executors(\n+            executeNative: { _, _, _, _ in\n+                executionCount += 1\n+                return NativeToolResult(modelText: \"Unexpected metadata-only execution\", outcome: .failed)\n+            },\n+            executeScripting: { _, _ in\n+                executionCount += 1\n+                return NativeToolResult(modelText: \"Unexpected metadata-only execution\", outcome: .failed)\n+            }\n+        )\n+        let preparedTools = AssistantToolBridge.PreparedTools(authority: authority, executors: executors)\n+        var profile = HanlinAgentProfile(id: UUID(), revision: 1,\n+            name: \"Tool search profile fixture\",\n+            model: .init(provider: \"LOCAL\", modelID: \"tool-search-profile-fixture\"))\n+        profile.defaultToolExposure = .disabled\n+        let profiledSession = AssistantCapabilitySession(agentProfile: profile)\n+        try await profiledSession.prepareAgentProfile(using: preparedTools, catalog: HanlinSkillCatalog())\n+        #expect(profiledSession.capabilityRestriction == nil)\n+        #expect(!profiledSession.permitsToolAlias(toolName))\n+\n+        let records = [CanonicalToolSearchRecord(\n+            alias: toolName,\n+            title: \"Profile Weather\",\n+            summary: \"Weather metadata\",\n+            source: \"native\",\n+            keywords: [\"weather\"]\n+        )]\n+        var searchCalls = 0\n+        let searchProvider: (String, Int, Int, Set<String>) -> [CanonicalToolSearchRecord] = { query, limit, offset, _ in\n+            #expect(query == \"weather\")\n+            #expect(limit == 5)\n+            #expect(offset == 0)\n+            searchCalls += 1\n+            return records\n+        }\n+        let arguments = \"{\\\"query\\\": \\\"weather\\\", \\\"limit\\\": 5}\"\n+        let profiledResult = ToolSearchTool.execute(\n+            argumentsJSON: arguments, session: profiledSession, searchProvider: searchProvider)\n+        #expect(profiledResult == \"No matching tools found for 'weather'. Try different keywords or load a relevant skill.\")\n+        #expect(profiledSession.exposedToolAliases.isEmpty)\n+        #expect(profiledSession.discoveredToolAliases.isEmpty)\n+\n+        let unrestrictedSession = AssistantCapabilitySession()\n+        #expect(unrestrictedSession.capabilityRestriction == nil)\n+        #expect(unrestrictedSession.permitsToolAlias(toolName))\n+        let unrestrictedResult = ToolSearchTool.execute(\n+            argumentsJSON: arguments, session: unrestrictedSession, searchProvider: searchProvider)\n+        #expect(unrestrictedResult.hasPrefix(\"Found 1 matching tool(s).\"))\n+        #expect(unrestrictedResult.contains(\"- `\\(toolName)`:\"))\n+        #expect(unrestrictedSession.exposedToolAliases == Set([toolName]))\n+        #expect(unrestrictedSession.discoveredToolAliases == [toolName])\n+        #expect(searchCalls == 2)\n+        #expect(executionCount == 0)\n+    }\n+\n     private static func makeSSEResponse(chunks: [String], url: URL) -> FetchResponse {\n         let stream = AsyncThrowingStream<Data, Error> { continuation in\n             for chunk in chunks {\n",
+  "expectedRoot": "42af73992c6546aa7329130e6e3364bb06206a50",
+  "sourcePlan": {
+    "pin": {
+      "bytes": 12173,
+      "sha256": "b8eb1f105a9fe85cb19bbcdc76849ded2f32fe7bca9db7a9ce900974963735df",
+      "gitBlob": "c5be260a9f3a03e6fee6d847a6cdebed8dcec7fe"
+    },
+    "calls": 9,
+    "entered": 0
+  },
+  "existingPublication": "5bbc5b1a43bc4a28a4645818b1903f838960f4ad",
+  "originalAcceptancePrivate": {
+    "context_id": "sentinelx_context_sxc_6S6GYPRN",
+    "revision": 1,
+    "link_id": "link_6b037fa8537081919acb0c7a2cb11e3e",
+    "pin": {
+      "bytes": 22919,
+      "sha256": "2d56b8c0e55b2789c862e8323f0e0a95530cbbd87e6710c2c9adec468932419e",
+      "gitBlob": "1218533fb9e91ef991bb41472c904e21ff383e8a"
+    },
+    "fullReadbackExact": true,
+    "canonicalLFRestored": false,
+    "closedAt": "2026-12-13T14:32:12.078Z"
+  },
+  "request": "Return actual active/pending/unpublished/equivalent writer disposition for this exact existing production-line replacement and original88-line fixture/import append. Join actual Main Root/A/B/C and SDK Root/Source/Presentation/Share; disclose any specifically known original C2/FINAL04/sourceRoot overlap without assuming vacancy.",
+  "localScopes": {
+    "H": "Reports NONE for ToolSearch; no new lookup",
+    "M": "Reports no equivalent ToolSearch writer; original author retains published tuple"
+  },
+  "excluded": [
+    "Session/Profile/exports/permission policy implementation",
+    "LoadSkillTool and H OPENCLAW work",
+    "Composer search/metadata UI or Plugin06 localization",
+    "Current Main/native/test execution or integration"
+  ],
+  "limits": {
+    "scope": "Exactly the already-published ToolSearch supplied-provider response filter and original88-line fixture/import append. Existing permitsToolAlias policy is reused; no policy/executor/profile rewrite.",
+    "current": "Both current whole files match the exact inverse of original published postimages. Current dependencies outside the two files are not claimed universally unchanged.",
+    "tests": "All11 old bodies stay byte-identical. The one original new regression remains AUTHORED_NOT_RUN; no actor-check/compiler/test result.",
+    "reachability": "Original application adapters already prefiltered aliases according to the preserved handoff. No new reachable user-route failure or execution-bypass claim.",
+    "siblings": "No other current-c24 proposal is implicitly composed.",
+    "ownership": "Session/Profile/exports and app integration remain with their original owners; current exact dispositions are still required."
+  }
+}

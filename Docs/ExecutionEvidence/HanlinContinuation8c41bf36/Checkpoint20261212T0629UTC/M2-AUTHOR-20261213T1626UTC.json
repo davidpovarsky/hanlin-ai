@@ -1,0 +1,141 @@
+{
+  "schema": "M_ORIGINAL_M2_ROOT_PEER_AUTHOR_RECEPTION_V1",
+  "status": "FULL_ORIGINAL_PEER_AUTHENTICATED_SOURCE_CLEAR_REUSED",
+  "receivedAtUTC": "2026-12-13T15:24:19.486Z",
+  "repository": "davidpovarsky/hanlin-ai",
+  "peer": {
+    "bytes": 36574,
+    "sha256": "ccf97c05e4479d5ca8e239291ed7a21862f335d2fbcfcc8bc48a8cd3298b2892",
+    "gitBlob": "10d1f338085110f8937d157a540cee57d14ceca1"
+  },
+  "originalInput": {
+    "bytes": 305598,
+    "sha256": "57760cfef6be4af9d5f8f48643451ecdc764bc3df68e6ad7550dfccf30f17a5e",
+    "gitBlob": "80d11c3e6b38ae402bd4749ad768184ed912fe4b"
+  },
+  "currentTransport": {
+    "bytes": 759126,
+    "sha256": "38af6bc109058e578bba8370031b06a3f6a8f9bea1689832c2cf3e6bba4e22e2",
+    "gitBlob": "594930c37993a07d0cb9a63b04bf12f8b3360c98"
+  },
+  "completeReportsRead": [
+    "peer/HANDOFF.json",
+    "peer/FINDINGS.json",
+    "peer/MECHANICAL.json",
+    "peer/TREE-JOIN.json"
+  ],
+  "peerEntries": 7,
+  "peerAggregateBytes": 31086,
+  "allPeerPinsExact": true,
+  "allOriginal35InputPinsExact": true,
+  "exactOriginalPatch": true,
+  "exactOriginalRunTransform": true,
+  "acceptedVerdict": "SOURCE_CLEAR",
+  "correctionRequested": false,
+  "source": {
+    "bytes": 36944,
+    "sha256": "a334dd38c7b427b12be6411c753b9f6265ede1816eb51450a251f1e232efcdd1",
+    "gitBlob": "d55c3cae1a40a3ab53c97cdfc42d1586b80100d8"
+  },
+  "patch": {
+    "bytes": 1817,
+    "sha256": "e8ac3ea2e8ae7ca2f2ca0b8f501b9b156116a0040c32a48714b7a94174dcd666",
+    "gitBlob": "1bc50a35c892ecb56357e8c68dc1c0900640680f"
+  },
+  "currentJoin": {
+    "parent": "54e6908d845cc76d7802020319c5b4cfb4608ff1",
+    "wholeSources": {
+      "original": "c9623888ad8f2f722214f5e5fd2f6e33c622144a",
+      "current": "c9623888ad8f2f722214f5e5fd2f6e33c622144a",
+      "actualEquality": true,
+      "unchangedBodyGETs": 0
+    },
+    "expectedRoot": "c2f565ad5944cfacd70c0d103603ac57b864e9c2",
+    "preservedCurrentTests": "3eb7a427b9b8324b8c4527cfe0922ae6017acf12"
+  },
+  "localCurrentOwnerDispositions": {
+    "H": {
+      "status": "NONE",
+      "scope": "Only exact originalM2 TransformView optional-output, placeholder/color/action and initial-trigger hunks in NativeAppTextStudioViews.swift",
+      "source": "Direct retained-only /root/hanlin_release courier",
+      "recordedAtUTC": "2026-12-13T15:19:10.976Z",
+      "statement": "NONE from H’s retained active/pending/unpublished/equivalent work for those exact M2 TransformView optional-output, placeholder/color/action and initial-trigger hunks in NativeAppTextStudioViews.swift. My current work is the separate H14/H10 Builder publication readiness and reviewed Source03 live-binding preparation. No new lookup, review or test for this disposition."
+    },
+    "B": {
+      "status": "NO_OVERLAP",
+      "source": "Direct retained-only /root/backlog_product courier",
+      "recordedAtUTC": "2026-12-13T15:22:03.378Z",
+      "scope": "Exactly originalM2 threeTransformView hunks; String? output, nil-versus-completed-empty placeholder/color/actions, nil initial-transform trigger.",
+      "active": false,
+      "pending": false,
+      "unpublished": false,
+      "equivalent": false,
+      "newLookup": false,
+      "newReview": false,
+      "newTest": false
+    }
+  },
+  "history": "Frozen594930 accurately recorded the then-missing original full peer and pending localB. This later receipt resolves those custody/local disposition points without rewriting594930, original80d or Root10d1. Current Main/SDK/PRO scope and Root current-tree/publication disposition remain separate. Root's held anchor contained no later publication locator; that is not repository-wide absence.",
+  "providerRestoration": {
+    "request": {
+      "url": "https://api.github.com/repos/davidpovarsky/hanlin-ai/git/blobs/10d1f338085110f8937d157a540cee57d14ceca1"
+    },
+    "enteredAtUTC": "2026-12-13T15:23:30.218Z",
+    "returnedAtUTC": "2026-12-13T15:23:30.935Z",
+    "fullProviderPin": {
+      "bytes": 84235,
+      "sha256": "1c9445a5c51057fb34f1a85c03394a629ef84f362564f4ac39d5079e34be7bf2",
+      "gitBlob": "f0d8c35fe83994e00ae726ee139edd9af2c3764f"
+    },
+    "template": {
+      "content": [
+        {
+          "type": "text",
+          "text": "Action completed."
+        }
+      ],
+      "structuredContent": {
+        "content": "__COMPLETE_ROOT_M2_PEER_10d1__",
+        "title": "10d1f338085110f8937d157a540cee57d14ceca1",
+        "modified_date": null,
+        "url": "https://api.github.com/repos/davidpovarsky/hanlin-ai/git/blobs/10d1f338085110f8937d157a540cee57d14ceca1",
+        "display_url": "https://api.github.com/repos/davidpovarsky/hanlin-ai/git/blobs/10d1f338085110f8937d157a540cee57d14ceca1",
+        "display_title": "10d1f338085110f8937d157a540cee57d14ceca1",
+        "structuredContent": {
+          "title": "10d1f338085110f8937d157a540cee57d14ceca1",
+          "content": "__COMPLETE_ROOT_M2_PEER_10d1__",
+          "display_url": "https://api.github.com/repos/davidpovarsky/hanlin-ai/git/blobs/10d1f338085110f8937d157a540cee57d14ceca1"
+        }
+      },
+      "isError": false
+    },
+    "bodyPaths": [
+      [
+        "structuredContent",
+        "content"
+      ],
+      [
+        "structuredContent",
+        "structuredContent",
+        "content"
+      ]
+    ],
+    "bodyPin": {
+      "bytes": 36574,
+      "sha256": "ccf97c05e4479d5ca8e239291ed7a21862f335d2fbcfcc8bc48a8cd3298b2892",
+      "gitBlob": "10d1f338085110f8937d157a540cee57d14ceca1"
+    },
+    "substitution": "Replace only the two named template leaves with the complete immutable10d1 body, serialize JSON.stringify(object,null,2)+LF; independently whole-compared exact.",
+    "fullRestorationExact": true
+  },
+  "notRepeated": {
+    "originalSemanticReview": true,
+    "originalSourceGET": true,
+    "compiler": true,
+    "tests": true,
+    "native": true
+  },
+  "sourceCalls": 0,
+  "hostCalls": 0,
+  "finalDisposition": "Original source verdict retained unchanged. Current54 transport remains unentered pending actual current owner and Root mechanical scope disposition; accepted prior native results retain their original inputs."
+}

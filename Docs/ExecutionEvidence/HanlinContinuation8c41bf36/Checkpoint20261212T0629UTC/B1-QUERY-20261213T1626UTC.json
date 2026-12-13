@@ -1,0 +1,67 @@
+{
+  "schema": "B_APPLE_OBSERVED_CATALOG_CURRENT_C24_EXACT_WRITER_QUERY_V1",
+  "taskID": "1221038457219235",
+  "author": "/root/backlog_product",
+  "candidate": {
+    "bytes": 592835,
+    "sha256": "3e18ee42b34aaa0d7fa79ffdf9a8fe6b4e8553d3bfb2f7acfb8fad43b40d6e87",
+    "gitBlob": "187aac6583de9d462512456d2c830fe12031c941"
+  },
+  "parent": "c24df5c267ed3a6df66066dea500d53fd86b029f",
+  "baseTree": "16a6add472d3a2ab022cfb9112d41adad2ffb51a",
+  "expectedRoot": "821b8e842e3bcfb2f6c7c0d6c713505260e465b5",
+  "proposedNewBranch": "hanlin/apple-catalog-observed-state-c24-8c41bf36",
+  "scope": {
+    "path": "AI_HLY/Downstream/RuntimeCore/UI/HanlinAppleDeveloperPlaygroundView.swift",
+    "before": {
+      "bytes": 13082,
+      "sha256": "a8f5b63ed7b2bd0634a0b50489843d051e907df10f3ab1b0302f92bd504ca387",
+      "gitBlob": "cddfea8a0663c5ac6242f12702461cc3892ff0b4"
+    },
+    "after": {
+      "bytes": 13164,
+      "sha256": "331e9c3570f6a76df225da498372b74e5bef7ddb5846b20291699997136827fd",
+      "gitBlob": "80b68c64d798d14e1335230a9fb7a91cb4d28f3a"
+    },
+    "patch": {
+      "bytes": 1453,
+      "sha256": "01676347f879342e60e434b664fdd46a12b963fb336430a8497b19c8f518e875",
+      "gitBlob": "096c64e365a7c6bb0be71cd4c8c4abc9812f96e7"
+    },
+    "files": 1,
+    "hunks": 2,
+    "additions": 2,
+    "deletions": 1
+  },
+  "fullPatch": "diff --git a/AI_HLY/Downstream/RuntimeCore/UI/HanlinAppleDeveloperPlaygroundView.swift b/AI_HLY/Downstream/RuntimeCore/UI/HanlinAppleDeveloperPlaygroundView.swift\nindex cddfea8a0663c5ac6242f12702461cc3892ff0b4..80b68c64d798d14e1335230a9fb7a91cb4d28f3a\n--- a/AI_HLY/Downstream/RuntimeCore/UI/HanlinAppleDeveloperPlaygroundView.swift\n+++ b/AI_HLY/Downstream/RuntimeCore/UI/HanlinAppleDeveloperPlaygroundView.swift\n@@ -56,7 +56,7 @@\n             }\n             Section {\n                 if catalog.isLoading { ProgressView(text(\"playground.loadingCatalog\")) }\n-                if !catalog.isLoading && catalog.visibleOperations.isEmpty {\n+                if !catalog.isLoading, catalog.observedAt != nil, catalog.visibleOperations.isEmpty {\n                     ContentUnavailableView(text(\"playground.noOperations\"), systemImage: \"magnifyingglass\")\n                 }\n                 ForEach(catalog.visibleOperations, id: \\.operationID) { operation in\n@@ -105,6 +105,7 @@\n                             try ApplePlaygroundSource.json(catalog.operations)\n                         }\n                     }\n+                    .disabled(catalog.observedAt == nil)\n                     Button(text(\"playground.exportTypes\"), systemImage: \"curlybraces\") {\n                         export(\"apple-capabilities.d.ts\", type: UTType(filenameExtension: \"ts\") ?? .sourceCode) {\n                             try HanlinAppleCapabilityCatalog.typeScriptDeclarations()\n",
+  "question": "For ONLY these two original observedAt/noOperations and JSON-export-disabled hunks, does each current owning lane have an active, pending, unpublished or equivalent writer? Reply separately for the actual root and children. This is exact writer coordination, not a semantic review or native/adoption grant.",
+  "originalSolePeer": "18310e76315f2fcf33a8819e1cf76a93522a5f48",
+  "reusedWithoutReview": true,
+  "currentSourceProof": "Full RuntimeCore tree 60d9e180 equals the original f91 tree; the complete current leaf remains cddfea8a. Current c24 outside bytes are untouched.",
+  "excluded": [
+    "B2 code-header",
+    "B3 caret",
+    "B13 implementation-state filter",
+    "Catalog/Model/broker/load/retry changes",
+    "Main source merge and native acceptance"
+  ],
+  "localDispositions": {
+    "receivedAtUTC": "2026-12-13T14:49:36.021Z",
+    "H": {
+      "actor": "/root/hanlin_release",
+      "status": "NONE",
+      "scope": "Exact two noOperations observedAt / JSON export disabled hunks",
+      "message": "No active, pending, unpublished or equivalent writer. Original 18310e76 source verdict retained without a new review."
+    },
+    "M": {
+      "actor": "/root/miniapps_release",
+      "status": "NO_OVERLAP",
+      "scope": "Exact two noOperations observedAt / JSON export disabled hunks",
+      "message": "No active, pending, unpublished or equivalent writer. Source03/CMS/Widget histories do not claim these Playground hunks."
+    },
+    "Main": null,
+    "SDK": null,
+    "PRO": null
+  },
+  "sourceCalls": 0
+}

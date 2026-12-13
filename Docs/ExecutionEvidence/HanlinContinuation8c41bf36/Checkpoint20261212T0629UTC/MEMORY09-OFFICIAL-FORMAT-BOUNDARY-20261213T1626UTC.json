@@ -1,0 +1,71 @@
+{
+  "schema": "B_MEMORY09_OFFICIAL_EXPORT_BOUNDARY_V1",
+  "atUTC": "2026-12-13T15:56:32.867Z",
+  "author": "/root/backlog_product",
+  "taskID": "1221446144927390",
+  "status": "OFFICIAL_CAPABILITY_BOUNDARY_QUALIFIED_IMPLEMENTATION_AND_FORMAT_SCHEMA_NOT_YET_QUALIFIED",
+  "supportedSourceSummaries": [
+    {
+      "url": "https://help.openai.com/en/articles/7260999-exporting-your-chatgpt-history-and-data",
+      "ref": "turn260649457view0",
+      "finding": "The official export is a ZIP containing conversation JSON and other account data. The current viewer is index.html; older archives may use chat.html. Availability depends on account/workspace eligibility. This article does not specify a complete versioned conversation JSON schema."
+    },
+    {
+      "url": "https://support.claude.com/en/articles/9450526-export-your-claude-data",
+      "ref": "turn260649457view1",
+      "finding": "Conversation/account exports exclude original uploaded files. Artifacts are represented by links and metadata, with documented content omissions. Exported data cannot be imported into another personal Claude account. This article does not define the full archive schema."
+    },
+    {
+      "url": "https://support.claude.com/en/articles/12123587-import-and-export-your-memory-from-claude",
+      "ref": "turn260649457view2",
+      "finding": "Claude supports a user-driven text memory import/export flow. Import is experimental and may not incorporate every item; it is distinct from importing a conversation archive."
+    }
+  ],
+  "authoredImplementationConsequences": [
+    "Recognize the actual archive variant and preserve an explicit unsupported/partial state. A legacy viewer filename alone cannot establish the archive's supported schema.",
+    "Only fields actually present in a qualified format may supply conversation/message identifiers, branches, timestamps and attachment metadata. Do not manufacture absent attachment contents or claim that every conversation or memory can be transferred.",
+    "Keep account-archive import, copied memory text and Hanlin JSON/Markdown/context export as distinct input/output contracts. A Hanlin export or clipboard handoff is not automatic native ChatGPT/Claude history import.",
+    "Before authoring a parser, qualify a versioned public field contract or a consented representative synthetic format fixture with traceable field provenance. Do not access a private account/archive to fill that gap.",
+    "The existing canonical scope, provenance, idempotence, rollback and tombstone requirements remain dependent on the real MEMORY03 producer. This document does not authorize a separate store or a legacy replace bypass."
+  ],
+  "sourceCustody": {
+    "webRequest": {
+      "open": [
+        {
+          "ref_id": "https://help.openai.com/en/articles/7260999-exporting-your-chatgpt-history-and-data"
+        },
+        {
+          "ref_id": "https://support.claude.com/en/articles/9450526-export-your-claude-data"
+        },
+        {
+          "ref_id": "https://support.claude.com/en/articles/12123587-import-and-export-your-memory-from-claude"
+        }
+      ],
+      "response_length": "long"
+    },
+    "returnedAtUTC": "2026-12-13T15:47:07.677Z",
+    "fullInternalProviderPin": {
+      "bytes": 29754,
+      "sha256": "a8f45debc6609214cb6648456b8b06632fe85d1d133032fa6d577ea56142c9ae",
+      "gitBlob": "8d268def0e23586d4bbae2443ac252d57aae3c28"
+    },
+    "rawProviderPublished": false,
+    "reason": "Retain only authored findings and original public URLs; full help-page text is not republished."
+  },
+  "canonicalProducerQuery": {
+    "gitBlob": "71b5cc089dd96a5a3feebf215d7398d1ecfbabf7",
+    "bytes": 6779,
+    "sha256": "98ee9d385c3147786d772b60793b9f268561c4e84c23ad6a6986daf7311daa1f",
+    "fullMetadataCapsule": "4738db5f7a86caabdf6632725d858be087436a1e",
+    "state": "Actual current owner/producer response pending. No schema/API hunk authored."
+  },
+  "noAcceptanceInferred": {
+    "privateExportsRead": 0,
+    "providerDataCalls": 0,
+    "sourceEdits": 0,
+    "parserExecution": 0,
+    "tests": 0,
+    "nativeCalls": 0,
+    "taskCompleted": false
+  }
+}

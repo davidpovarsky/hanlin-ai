@@ -1,0 +1,119 @@
+{
+  "schema": "B_MEMORY09_CANONICAL_SOURCE_FRONTIER_OWNER_QUERY_V1",
+  "status": "READY_TO_ROUTE_CURRENT_OWNER_AND_PRODUCER_QUESTION_NO_NEW_HUNK",
+  "atUTC": "2026-12-13T15:44:59.297Z",
+  "author": "/root/backlog_product",
+  "taskID": "1221446144927390",
+  "parentTaskID": "1221038457230171",
+  "handoffTaskID": "1221446144953066",
+  "reason": "The actual new MEMORY09 requirement needs consented official-export preview/reimport/export while preserving the existing canonical store, scope and tombstone/migration contract. Original owner identity and current task ACK are closed.",
+  "recipients": "Original Main Root/A/B/C and current SDK Root/source/presentation/share owner routes, coordinated by Root; no new external owner is invented.",
+  "qualifiedPinnedSource": {
+    "commit": "c24df5c267ed3a6df66066dea500d53fd86b029f",
+    "root": "16a6add472d3a2ab022cfb9112d41adad2ffb51a",
+    "AI_HLY": "8bf2380abf621b7ea43703bea245f58376a80065",
+    "scope": "Pinned current-c24 integration target only; this is not a live Main/private branch head or16cd equivalence claim.",
+    "paths": [
+      {
+        "path": "AI_HLY/Model/MemoryArchive.swift",
+        "leaf": {
+          "path": "MemoryArchive.swift",
+          "mode": "100644",
+          "type": "blob",
+          "sha": "b824d45d49f6b8c0355442d673671891396f856d",
+          "size": 2380,
+          "url": "https://api.github.com/repos/davidpovarsky/hanlin-ai/git/blobs/b824d45d49f6b8c0355442d673671891396f856d"
+        },
+        "oldWholeSource": {
+          "bytes": 2380,
+          "sha256": "de55adbb09b93f8694d6bdf26c43459c8893cfe40e6ab6c97fba85076a1aa9a7",
+          "gitBlob": "b824d45d49f6b8c0355442d673671891396f856d"
+        },
+        "join": "Exact full original6508 model blob and size; existing accepted scope map reused."
+      },
+      {
+        "path": "AI_HLY/Services/ChatServices/APIManager.swift",
+        "leaf": {
+          "path": "APIManager.swift",
+          "mode": "100644",
+          "type": "blob",
+          "sha": "4345086a6bc992ef059a5b2e30f556fefbcf3e8c",
+          "size": 327501,
+          "url": "https://api.github.com/repos/davidpovarsky/hanlin-ai/git/blobs/4345086a6bc992ef059a5b2e30f556fefbcf3e8c"
+        },
+        "oldWholeSource": {
+          "bytes": 327501,
+          "sha256": "6a691016977b984013e3f132f8b4b7be077515f5f73655452ad64dabd9417c76",
+          "gitBlob": "4345086a6bc992ef059a5b2e30f556fefbcf3e8c"
+        },
+        "join": "Exact full original6508 source blob/size. Its qualified original read/replace/save/update blocks remain the source contract, not a new review."
+      },
+      {
+        "path": "AI_HLY/Views/Components/MemoryArchiveView.swift",
+        "leaf": {
+          "path": "MemoryArchiveView.swift",
+          "mode": "100644",
+          "type": "blob",
+          "sha": "944b4ad92316672c3d1f9a6195720934b08e7cad",
+          "size": 15939,
+          "url": "https://api.github.com/repos/davidpovarsky/hanlin-ai/git/blobs/944b4ad92316672c3d1f9a6195720934b08e7cad"
+        },
+        "join": "Exact original pre-feedback blob from full e719 publication receipt. Existing incumbent afterimage remains separate."
+      }
+    ]
+  },
+  "originalSDKSupport": {
+    "path": "Packages/HanlinAgentSDK/Sources/HanlinHostContracts/HanlinHostIntegration.swift",
+    "originalBase": "6508b71024ec6db4f9b5e82af1b710072a33135d",
+    "whole": {
+      "bytes": 9826,
+      "sha256": "caf7beba523d9e462ef8b173b814308d22047cc666aa47a19e1e564162916124",
+      "gitBlob": "a43fab2862f70897a69372cd6a1eb103dd70723d"
+    },
+    "symbol": "HanlinMemoryStore",
+    "currentC24WholeLeaf": "Not newly joined by this bounded path intake; do not infer equality"
+  },
+  "originalSchemaMount": {
+    "path": "AI_HLY/Downstream/SDK/HanlinApplicationConfiguration.swift",
+    "symbols": [
+      "AppDataManager.schema",
+      "AppDataManager.makeDefaultModelContainer()"
+    ],
+    "basis": "Complete accepted P0-03 source map6641; main .hanlin mount is qualified at6508, actual default schema/migration defining path remains unjoined",
+    "definingPath": null
+  },
+  "existingIncumbentFixes": {
+    "branch": "hanlin/agent06-memory-save-feedback-8c41bf36",
+    "historicalLastHead": "ecb6cedff44387d54b49f8535f18517919fb8157",
+    "historicalTree": "6d617b54d2bdee7ba09fa5dbbde295305fc40e91",
+    "publishedWholeView": {
+      "bytes": 17965,
+      "sha256": "1dba4facc8558eb55835542920899c61487c2ff7f2f680f3430b51818b710bf6",
+      "gitBlob": "619cd8e096fabf76bb96e5c688a1a0627dcec328"
+    },
+    "currentTargetContainsPublishedWholeView": false,
+    "rule": "Preserve original Save/deletion/preference fixes. No overwrite, new review, test replay, or current adoption inferred; current integration must explicitly join this history."
+  },
+  "preciseQuestions": [
+    "Identify the actual current Main/private/source commit and original owner for the canonical MemoryArchive schema, default ModelContainer and migration plan; provide only a positively held defining path/provider locator, not a broad scan or user-data receipt.",
+    "For only these original Memory model/API/UI and HanlinMemoryStore adapter boundaries, disclose any active, pending, unpublished or equivalent import/export/provenance/revision/tombstone/migration writer. The currently unassigned Asana fields do not imply vacancy.",
+    "Does an existing canonical import/export or typed conditional commit/receipt adapter already satisfy this new09 requirement? If so return its exact path/base and original acceptance locator; do not duplicate it.",
+    "Join the current Main adoption status of the original incumbent memory-save/delete/preference fixes before a new MemoryArchiveView integration.",
+    "Confirm the actual original SDK contract owner/source row for HanlinMemoryStore and any later typed receipt/deletion/scope extension; the old string read/replace protocol must not be treated as an overwrite or revision/tombstone API."
+  ],
+  "noAuthorityInferred": {
+    "newSourceHunk": null,
+    "newBranch": null,
+    "newSchema": null,
+    "packageSelection": null,
+    "importsExecuted": 0,
+    "realExportsAccessed": 0,
+    "providerCalls": 0,
+    "sourceWrites": 0,
+    "builds": 0,
+    "tests": 0,
+    "hostCalls": 0
+  },
+  "preservedLimits": "Original APIManager.replace refuses legacy replacement; save returns Bool rather than row/revision receipt; content-match update is not a durable typed conditional commit. Exact current c24 equality does not expand those APIs or qualify later private16cd. New09 code must not silently bypass these limits.",
+  "nextBoundedWork": "Resolve the named existing producer/owner and official supported export format boundary, then freeze one narrow synthetic import-planning/adapter proposal; no implicit provider data access or new canonical store."
+}

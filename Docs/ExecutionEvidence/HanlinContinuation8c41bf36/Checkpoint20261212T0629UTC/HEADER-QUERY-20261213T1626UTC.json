@@ -1,0 +1,68 @@
+{
+  "schema": "B_APPLE_RUNTIME_HEADER_CURRENT_C24_EXACT_WRITER_QUERY_V1",
+  "taskID": "1221038457219235",
+  "author": "/root/backlog_product",
+  "candidate": {
+    "bytes": 502849,
+    "sha256": "3bb12ca380a4e0a8f7ba0f46ecb89ef95a91310565a8c07134a86da0b02790ee",
+    "gitBlob": "c1c6083763e2f203b7d058f59494b25efcd376c3"
+  },
+  "parent": "c24df5c267ed3a6df66066dea500d53fd86b029f",
+  "baseTree": "16a6add472d3a2ab022cfb9112d41adad2ffb51a",
+  "expectedRoot": "c8fa68abc8f8b6a080131d7e4780a7c73794d754",
+  "proposedNewBranch": "hanlin/apple-runtime-header-c24-8c41bf36",
+  "scope": {
+    "path": "AI_HLY/Downstream/RuntimeCore/UI/HanlinAppleCodePlaygroundView.swift",
+    "before": {
+      "bytes": 13901,
+      "sha256": "9108856fb9a5e4cc3fbd3699d02a5261a6a65ebec481950d789780f9e611651a",
+      "gitBlob": "84bdb7ffa953f5bf8348712006da6a598fed8654"
+    },
+    "after": {
+      "bytes": 13986,
+      "sha256": "a22384a67f6db258221d3f42b4b7dc759435225b7eeb10d9e9b1d011204861d4",
+      "gitBlob": "749c70fb57e77d771aacad89170ad42752a676e6"
+    },
+    "patch": {
+      "bytes": 1057,
+      "sha256": "5291305d3b637be9b537e0567b0e608e55e3628ade1a944ad37ea0df2339a52d",
+      "gitBlob": "ad47810ffdba8a2e3a28dd779ff3ce3aec05b403"
+    },
+    "files": 1,
+    "hunks": 1,
+    "additions": 2,
+    "deletions": 1
+  },
+  "fullPatch": "diff --git a/AI_HLY/Downstream/RuntimeCore/UI/HanlinAppleCodePlaygroundView.swift b/AI_HLY/Downstream/RuntimeCore/UI/HanlinAppleCodePlaygroundView.swift\nindex 84bdb7ffa953f5bf8348712006da6a598fed8654..749c70fb57e77d771aacad89170ad42752a676e6\n--- a/AI_HLY/Downstream/RuntimeCore/UI/HanlinAppleCodePlaygroundView.swift\n+++ b/AI_HLY/Downstream/RuntimeCore/UI/HanlinAppleCodePlaygroundView.swift\n@@ -36,7 +36,8 @@\n                     Text(operation.operationID).font(.caption.monospaced()).textSelection(.enabled)\n                     Text(ApplePlaygroundText.localized(operation.summary)).font(.caption).foregroundStyle(.secondary)\n                 }\n-                if let snapshot = session.runtimeSnapshot {\n+                if let runtime = session.consumer.runtime, let snapshot = session.runtimeSnapshot,\n+                   snapshot.kind == runtime {\n                     Text(session.consumer.title + \" · \" + RuntimeL10n.string(snapshot.state.localizationKey))\n                         .font(.caption).foregroundStyle(.secondary)\n                 }\n",
+  "question": "For ONLY this original runtime-header condition requiring a nonnil actual consumer.runtime and snapshot.kind equality, does each current owning lane hold an active, pending, unpublished or equivalent writer? Please return actual root and child dispositions. This is current writer coordination, not a semantic review, host window or Main adoption.",
+  "originalSolePeer": "b98502939a649d041301943510eea4369b5c487a",
+  "reusedWithoutReview": true,
+  "currentSourceProof": "Complete current RuntimeCore60d9 equals original f91; this full current View remains84bdb7ff. All other current bytes and tree children are unchanged.",
+  "localDispositions": {
+    "receivedAtUTC": "2026-12-13T14:58:19.957Z",
+    "H": {
+      "actor": "/root/hanlin_release",
+      "status": "NONE",
+      "scope": "Exact one runtime-header consumer.runtime/snapshot.kind condition",
+      "message": "No active, pending, unpublished or equivalent writer; original b9850293 unchanged."
+    },
+    "M": {
+      "actor": "/root/miniapps_release",
+      "status": "NO_OVERLAP",
+      "scope": "Exact one runtime-header consumer.runtime/snapshot.kind condition",
+      "message": "No active, pending, unpublished or equivalent writer; Browser/Studio/Widget/Source03 scopes remain separate."
+    },
+    "Main": null,
+    "SDK": null,
+    "PRO": null,
+    "note": "Plan metadata's H reply-pending string is the earlier preparation boundary. This later exact disposition changes no frozen request/source/patch."
+  },
+  "excluded": [
+    "B1 observed catalog",
+    "B3 caret/model",
+    "B13 implementation-state filter",
+    "Runtime freshness/order/authority changes",
+    "Main/native integration"
+  ],
+  "sourceCalls": 0
+}

@@ -1,0 +1,119 @@
+{
+  "schema": "ROOT_B1_CURRENT_C24_MECHANICAL_QUALIFICATION_V1",
+  "createdAtUTC": "2026-12-13T15:10:20.736Z",
+  "status": "MECHANICAL_CLEAR_WAIT_CURRENT_MAIN_AND_PRO",
+  "candidate": {
+    "bytes": 592835,
+    "sha256": "3e18ee42b34aaa0d7fa79ffdf9a8fe6b4e8553d3bfb2f7acfb8fad43b40d6e87",
+    "gitBlob": "187aac6583de9d462512456d2c830fe12031c941"
+  },
+  "fullRecords": 41,
+  "aggregateBytes": 516980,
+  "source": {
+    "before": {
+      "bytes": 13082,
+      "sha256": "a8f5b63ed7b2bd0634a0b50489843d051e907df10f3ab1b0302f92bd504ca387",
+      "gitBlob": "cddfea8a0663c5ac6242f12702461cc3892ff0b4"
+    },
+    "after": {
+      "bytes": 13164,
+      "sha256": "331e9c3570f6a76df225da498372b74e5bef7ddb5846b20291699997136827fd",
+      "gitBlob": "80b68c64d798d14e1335230a9fb7a91cb4d28f3a"
+    },
+    "patch": {
+      "bytes": 1453,
+      "sha256": "01676347f879342e60e434b664fdd46a12b963fb336430a8497b19c8f518e875",
+      "gitBlob": "096c64e365a7c6bb0be71cd4c8c4abc9812f96e7"
+    },
+    "wholeForwardInverse": true,
+    "hunks": 2,
+    "additions": 2,
+    "deletions": 1
+  },
+  "trees": [
+    {
+      "name": "UI",
+      "before": "aaf45dd8950689aa0cf1a54a37b04a0ad90a7032",
+      "after": "611961813e677d940c68adfd0064c55f8c6ebd81",
+      "rows": 15,
+      "changed": "HanlinAppleDeveloperPlaygroundView.swift",
+      "wholeInverse": true
+    },
+    {
+      "name": "RuntimeCore",
+      "before": "60d9e18044abf0f0d4950b24ea676dcdff1fccf4",
+      "after": "5f65797df1c9552a03e6bb95cd6cd06f7faef761",
+      "rows": 13,
+      "changed": "UI",
+      "wholeInverse": true
+    },
+    {
+      "name": "Downstream",
+      "before": "3707623f8360d68146b6e6466f174f688cc3ab26",
+      "after": "1fbfd9f931381b8b71ea81d89075636c5026f4e6",
+      "rows": 25,
+      "changed": "RuntimeCore",
+      "wholeInverse": true
+    },
+    {
+      "name": "AI_HLY",
+      "before": "8bf2380abf621b7ea43703bea245f58376a80065",
+      "after": "9c2210c54e0138e88afd7dc9f17e0b161d7b3b3c",
+      "rows": 23,
+      "changed": "Downstream",
+      "wholeInverse": true
+    },
+    {
+      "name": "Root",
+      "before": "16a6add472d3a2ab022cfb9112d41adad2ffb51a",
+      "after": "821b8e842e3bcfb2f6c7c0d6c713505260e465b5",
+      "rows": 55,
+      "changed": "AI_HLY",
+      "wholeInverse": true
+    }
+  ],
+  "originalReadiness": {
+    "bytes": 159635,
+    "sha256": "05a72191fe898b6876cf82e8fedfdb0d87883949985941447af8600affd30c79",
+    "gitBlob": "5451cf32439afad050f8bbf541a4685d59ddb4e3"
+  },
+  "originalNestedEntries": 8,
+  "originalSolePeer": {
+    "bytes": 32094,
+    "sha256": "2876918315817b52815922626fab4e6f5bc19e71f9037e016b5c5d9b1815ca5e",
+    "gitBlob": "18310e76315f2fcf33a8819e1cf76a93522a5f48",
+    "peerEntries": 12
+  },
+  "originalSemanticReview": "REUSED_NO_REPEAT",
+  "manifestRegistration": true,
+  "plan": {
+    "pin": {
+      "bytes": 7547,
+      "sha256": "ae3371e45c18b1c2b7afe5a507f60921260cc31869c9c5d47cd2f4887bb754f7",
+      "gitBlob": "350827bf80c5b04e6e515297183dc87ae8a5750c"
+    },
+    "W01": {
+      "bytes": 13908,
+      "sha256": "603651afe2114bea1eb07f7e89e9f71ccc57694bf9b9e0cc3578ac2028747e6b",
+      "gitBlob": "f674878b56cbaf0e86340ba6092f084e4a0b3281"
+    },
+    "parent": "c24df5c267ed3a6df66066dea500d53fd86b029f",
+    "base": "16a6add472d3a2ab022cfb9112d41adad2ffb51a",
+    "expected": "821b8e842e3bcfb2f6c7c0d6c713505260e465b5",
+    "branch": "hanlin/apple-catalog-observed-state-c24-8c41bf36",
+    "calls": 8,
+    "entered": 0
+  },
+  "ownerJoins": {
+    "SDK": "Actual fdb59a76d6c14182b603edd17c4a7da4@15:07 all four exactNONE",
+    "Main": "PENDING current2c476d05",
+    "PRO": "PENDING current9f6963a4"
+  },
+  "compiler": 0,
+  "tests": 0,
+  "host": 0,
+  "localMechanicalHistory": [
+    "The capsule aggregate field is aggregateEntryBytes; exact41-entry516980 sum qualified without source/network repetition.",
+    "The eight-call plan W01 binds a requestEntry/requestPin rather than embedding request; exact referenced13908-byte request authenticated. An initial checker expected embedded request and stopped without source operation."
+  ]
+}

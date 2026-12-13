@@ -1,0 +1,168 @@
+{
+  "schema": "ROOT_BROWSER03_FIXTURE_CURRENT_ACD210_MECHANICAL_DISPOSITION_V1",
+  "createdAtUTC": "2026-12-13T15:03:41.654Z",
+  "reviewer": "/root",
+  "candidate": {
+    "bytes": 437779,
+    "sha256": "cf0228f8dd9dd421d5eac247a52397bac81d5831546870eee4b6064ad1b9b979",
+    "gitBlob": "37ffeeb65007a86968a838fbe3a383b56baa304a"
+  },
+  "fullRecords": 60,
+  "aggregateBytes": 382815,
+  "semanticPeer": {
+    "bytes": 6210,
+    "sha256": "df3576fd82742b1e2c8220e5623150320f00ea20375762ad59982d2f084dd7c0",
+    "gitBlob": "042faadc43fb9371eee0f8ef6c8840de857dc01c"
+  },
+  "current": [
+    {
+      "name": "ROOT",
+      "sha": "8f152d7a42e3157d307b347d6139904e82f50fe9",
+      "rows": 55
+    },
+    {
+      "name": "Packages",
+      "sha": "d9099089f84de431a3f811e62d4cd0c495496b1b",
+      "rows": 25
+    },
+    {
+      "name": "HanlinAgentSDK",
+      "sha": "7dfbc9effc4670c1de9149dc31be5a1687cb1ec3",
+      "rows": 6
+    },
+    {
+      "name": "Tests",
+      "sha": "af22b84e49ea0c1e99e21547318ebe6af8fa5e37",
+      "rows": 7
+    },
+    {
+      "name": "HostContractsTests",
+      "sha": "f910c879f1165fc456d5f267d37ec6300a554ce5",
+      "rows": 9
+    },
+    {
+      "name": "Sources",
+      "sha": "1d5d5e4c2856099ce49380b7e61946a9877ee9aa",
+      "rows": 4
+    },
+    {
+      "name": "HostContracts",
+      "sha": "1c7a8d33267361d9f33fc3c76b28f5557025b2d0",
+      "rows": 19
+    }
+  ],
+  "deltas": [
+    {
+      "name": "HostContractsTests",
+      "before": "f910c879f1165fc456d5f267d37ec6300a554ce5",
+      "after": "93f2c8479b843c9b4d7bb635978224895504c221",
+      "changed": "HanlinBrowserContractsTests.swift",
+      "wholeInverse": true,
+      "unrelatedRowsPreserved": true
+    },
+    {
+      "name": "Tests",
+      "before": "af22b84e49ea0c1e99e21547318ebe6af8fa5e37",
+      "after": "c059e1a7e19076f2dfb0cb1c8e97c6b3ae5a5c98",
+      "changed": "HanlinHostContractsTests",
+      "wholeInverse": true,
+      "unrelatedRowsPreserved": true
+    },
+    {
+      "name": "HanlinAgentSDK",
+      "before": "7dfbc9effc4670c1de9149dc31be5a1687cb1ec3",
+      "after": "c851a013db0d7fb78aeeefaf3a8d49c5a123f753",
+      "changed": "Tests",
+      "wholeInverse": true,
+      "unrelatedRowsPreserved": true
+    },
+    {
+      "name": "Packages",
+      "before": "d9099089f84de431a3f811e62d4cd0c495496b1b",
+      "after": "0a11e491e751846721d1a2b5aa468f70573fc420",
+      "changed": "HanlinAgentSDK",
+      "wholeInverse": true,
+      "unrelatedRowsPreserved": true
+    },
+    {
+      "name": "ROOT",
+      "before": "8f152d7a42e3157d307b347d6139904e82f50fe9",
+      "after": "7dd3ada0d7c59d6af48bd91cf072786aacc7f93a",
+      "changed": "Packages",
+      "wholeInverse": true,
+      "unrelatedRowsPreserved": true
+    }
+  ],
+  "bodyJoins": [
+    {
+      "member": "context/HanlinHostContext.swift",
+      "pin": {
+        "bytes": 8843,
+        "sha256": "fd308d1d583a0205fb1305677b87878d6e82396b21eb20082ddd335981be2f6f",
+        "gitBlob": "4066d54a7aa9aa77ffca4db47611623c193ec30a"
+      }
+    },
+    {
+      "member": "context/PUBLISHED-HanlinBrowserContracts.swift",
+      "pin": {
+        "bytes": 8169,
+        "sha256": "0278f730d8e2d6dd7454d08257b120ef94eb23a954c3cdb142d064f49e7d0373",
+        "gitBlob": "9c649a557729a6e724ae34321ff1747672f378fc"
+      }
+    },
+    {
+      "member": "context/ContextTests.swift",
+      "pin": {
+        "bytes": 7648,
+        "sha256": "938de0af4222ce5446c7fb77a665defd43567cf922897e6e039e4437204f65da",
+        "gitBlob": "227a5341005d97aeb5b906a2de39cc2ce04191af"
+      }
+    },
+    {
+      "member": "context/HanlinAgentInterventionTests.swift",
+      "pin": {
+        "bytes": 10452,
+        "sha256": "ce6eceb6003b8a11cbc10658f6d1d626f7f90c6f1c6ee278d367c1e0a1b7c37c",
+        "gitBlob": "372241c8296adf4a90788fd24bd85e2edbfbe6fb"
+      }
+    },
+    {
+      "member": "context/ROOT-Package.swift",
+      "pin": {
+        "bytes": 103503,
+        "sha256": "d3d24a8f76edddd773ec4f65b81cf809e9987e3f99fa55329cd5fdc34bce0f86",
+        "gitBlob": "5862804e7e4bca21da5a91a725fc16ac9ac3ad39"
+      }
+    },
+    {
+      "member": "context/AgentSDK-Package.swift",
+      "pin": {
+        "bytes": 3581,
+        "sha256": "e3fd67bdf7296b35d72340557fb433aec5cb977c0f49c95048f8b2198f962b6c",
+        "gitBlob": "6d2262bd483772180516f033e8f461ab7ec690cc"
+      }
+    }
+  ],
+  "plan": {
+    "pin": {
+      "bytes": 26734,
+      "sha256": "a6e6dcbba45643ff0f8f5928c52319779cda2dea2d7d5121a310480d82aeb63e",
+      "gitBlob": "2004cc96402d2b9bf6e9944c626b2ab4dea71e72"
+    },
+    "calls": 9,
+    "writes": 3,
+    "reads": 6,
+    "parent": "acd21025e56c6404302dbb18df561605a6c97e06",
+    "base": "8f152d7a42e3157d307b347d6139904e82f50fe9",
+    "expected": "7dd3ada0d7c59d6af48bd91cf072786aacc7f93a",
+    "branch": "hanlin/browser03-contract-tests-acd210-8c41bf36",
+    "exactContentOnlyOne": true
+  },
+  "status": "CURRENT_TRANSPORT_QUALIFIED",
+  "ownerJoins": {
+    "Main": "msg-ff1afefccb474bf681467a7a53f34a0a exact MainRoot/A/B/C NO_OVERLAP",
+    "SDK": "msg-220f53ced7dd4c2fb7f66af73144a8e5 exact Root/Source/Presentation/Share NONE"
+  },
+  "disposition": "PROCEED exact37ffe nine-call create-only plan as sole M publisher. R01 must now establish actual404; any existing ref, mismatch or uncertain write stops without retry. All317 source lines,11methods and37 intended invocations remain AUTHORED_NOT_RUN. No Main/SDK existing ref, runtime adapter, compiler, native or source03 action.",
+  "mechanicalScope": "Only current full rows, ancestor links, exact source/manifest bindings and literal plan. Reuses042fa fixture semantics without a second review; original productiona588/acd210/dc30 unchanged."
+}

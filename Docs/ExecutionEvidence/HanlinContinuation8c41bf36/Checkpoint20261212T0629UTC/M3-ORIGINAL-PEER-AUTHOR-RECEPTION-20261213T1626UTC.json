@@ -1,0 +1,299 @@
+{
+  "schema": "M_ORIGINAL_M3_PEER_FULL_AUTHOR_RECEPTION_V1",
+  "status": "FULL_ORIGINAL_PEER_RECOVERED_AND_ACCEPTED_SOURCE_CLEAR_NO_CORRECTION",
+  "atUTC": "2026-12-13T15:47:14.905Z",
+  "author": "/root/miniapps_release",
+  "reviewer": "/root/backlog_product",
+  "originalPeer": {
+    "bytes": 49538,
+    "sha256": "fc30286c875206e983b8083a0c1bb821e42e1b04c7759775436c9420a9396d2a",
+    "gitBlob": "a9a3cb01202587901556a9d674636479974c5623"
+  },
+  "originalCandidate": {
+    "bytes": 211584,
+    "sha256": "5fc7c9f3bdfda4b5ec1d3f2d2b80621d8437234e070060164055f4b0982694c7",
+    "gitBlob": "2e59fcf41f86f6f592543ea4b48a9d7d7106b07c"
+  },
+  "completePeer": {
+    "entries": 14,
+    "aggregateBytes": 40611,
+    "allPinsExact": true,
+    "manifest": [
+      {
+        "name": "HANDOFF.json",
+        "pin": {
+          "bytes": 2755,
+          "sha256": "0b6b1e56d627917a0c647807adf2126632ac367badfcc0ce40596190dd13ef06",
+          "gitBlob": "5a146c8e8c5ff4a603e390986bf5a0b9469ac117"
+        }
+      },
+      {
+        "name": "FINDINGS.json",
+        "pin": {
+          "bytes": 9943,
+          "sha256": "802ec11f22db0737567f52616c380ee45b948b7f8ef6423757ced3d293983f4b",
+          "gitBlob": "946318e93da2e1261b1305016cc8c65925f39063"
+        }
+      },
+      {
+        "name": "MECHANICAL.json",
+        "pin": {
+          "bytes": 6579,
+          "sha256": "420357e381c0ab8eeeda659bf19298afbfb2864b4a4257010565cad16328b608",
+          "gitBlob": "c6ca904fb553e887382c59590a6dfc4cec5bba80"
+        }
+      },
+      {
+        "name": "PARENT-JOIN.json",
+        "pin": {
+          "bytes": 3839,
+          "sha256": "fe16773b5974b55bc859dc96a071ae5dc8714d3c79f737daba72c1c1c829f38b",
+          "gitBlob": "8aa3e830f131d2f4fe4ff7d56f63f3808171a764"
+        }
+      },
+      {
+        "name": "AUTHENTICATION.json",
+        "pin": {
+          "bytes": 11032,
+          "sha256": "04d1647b3d0be14809a0b5301b9b8e4305b4aac30076de4a7f6f4f7bc97030ec",
+          "gitBlob": "29aa9b1002caa2cac1fb44f599f706a95d88f1ce"
+        }
+      },
+      {
+        "name": "EARLY-CLEAR.json",
+        "pin": {
+          "bytes": 932,
+          "sha256": "ae21cc8799831a626ceec77565210f21a6f8ac0d4e005c7017d0e5329719e8f5",
+          "gitBlob": "962aace7420e17289fb550f8842bbbe5de582468"
+        }
+      },
+      {
+        "name": "RELEASE.json",
+        "pin": {
+          "bytes": 1177,
+          "sha256": "635547c18c734e2ddd908927e37ca4e441df2fb20f93c7f90fbe8859f9433940",
+          "gitBlob": "1e78b26774bcb3c2014c9f051f6e632671ffc5d7"
+        }
+      },
+      {
+        "name": "LATER-ACK.json",
+        "pin": {
+          "bytes": 302,
+          "sha256": "cdc0c83ad4640b6063a0057000cd9842c98b223ade2b6d27b04cfbd22dedf79d",
+          "gitBlob": "dda72e5cbfa9a63812ae2cf3fd3881139171a6c6"
+        }
+      },
+      {
+        "name": "READ-REQUEST.json",
+        "pin": {
+          "bytes": 119,
+          "sha256": "640a8c497466079859648e9a01a3b769faefb15fe6fb4cdee1bb36732bdfdfd2",
+          "gitBlob": "c1594ca45191fadb1cdb622a473ac0c22b9f0bd1"
+        }
+      },
+      {
+        "name": "READ-ONCE.json",
+        "pin": {
+          "bytes": 200,
+          "sha256": "7c002dfc2b24ae70d61be5143e31a8b1c6e6416e00c21bfebfb50554732ea835",
+          "gitBlob": "44fb4309bb4d521c8a5b84d9e549d339599d3778"
+        }
+      },
+      {
+        "name": "READ-RETURN.json",
+        "pin": {
+          "bytes": 62,
+          "sha256": "3b13cd8cc5b39607225944597926baca783d0da23a3f3056d4a01e2ae9441d56",
+          "gitBlob": "19e6c1a8764e4799df37705c85afdbbeb0311651"
+        }
+      },
+      {
+        "name": "READ-PROVIDER-TEMPLATE.json",
+        "pin": {
+          "bytes": 867,
+          "sha256": "184f830e2769ee87b1600979060663b4f81b62bb65ad1f6bd9995f487fa7bd13",
+          "gitBlob": "db3b3b06cdafd8fd41c716f03355f86e8f1143ba"
+        }
+      },
+      {
+        "name": "READ-PROVIDER-RESTORATION.json",
+        "pin": {
+          "bytes": 1299,
+          "sha256": "8e8b383a8947e5910f00a84c7e4cb179d1189a3998e8b891f0c96c80fafec848",
+          "gitBlob": "ed9a7286e06023de22bc1ddb2943519a3d6660ff"
+        }
+      },
+      {
+        "name": "candidate/FULL.patch",
+        "pin": {
+          "bytes": 1505,
+          "sha256": "445effce5b63d825808805f4f46b6a9081f45e1daa60848706c02bf90ffb3897",
+          "gitBlob": "787fa92076af23db900c84c8d3e28a5fc53cd1ae"
+        }
+      }
+    ],
+    "reportsConsumed": [
+      "HANDOFF.json",
+      "FINDINGS.json",
+      "MECHANICAL.json",
+      "PARENT-JOIN.json"
+    ]
+  },
+  "inputManifestMatch": {
+    "record": "AUTHENTICATION.json",
+    "entries": 42,
+    "allExact": true
+  },
+  "exactMatch": {
+    "id": "M3",
+    "peer": {
+      "bytes": 49538,
+      "sha256": "fc30286c875206e983b8083a0c1bb821e42e1b04c7759775436c9420a9396d2a",
+      "gitBlob": "a9a3cb01202587901556a9d674636479974c5623"
+    },
+    "input": {
+      "bytes": 211584,
+      "sha256": "5fc7c9f3bdfda4b5ec1d3f2d2b80621d8437234e070060164055f4b0982694c7",
+      "gitBlob": "2e59fcf41f86f6f592543ea4b48a9d7d7106b07c"
+    },
+    "outerInputMatches": true,
+    "handoffInputMatches": true,
+    "findingsInputMatches": true,
+    "exactReviewedPatchEqualsOriginal": true,
+    "reviewedPatch": {
+      "bytes": 1505,
+      "sha256": "445effce5b63d825808805f4f46b6a9081f45e1daa60848706c02bf90ffb3897",
+      "gitBlob": "787fa92076af23db900c84c8d3e28a5fc53cd1ae"
+    },
+    "historicalActualProviderRestoration": {
+      "expected": {
+        "bytes": 485061,
+        "sha256": "d1978503c5bd6c2a0d9d76c3fa17373086d1d8efa396eafd5e581b66740005dc",
+        "gitBlob": "1fdf8cd2388a53c7d3464863d9854c50192c1550"
+      },
+      "actual": {
+        "bytes": 485061,
+        "sha256": "d1978503c5bd6c2a0d9d76c3fa17373086d1d8efa396eafd5e581b66740005dc",
+        "gitBlob": "1fdf8cd2388a53c7d3464863d9854c50192c1550"
+      },
+      "wholeExact": true,
+      "source": "Complete exact original capsule at both declared JSON-string leaves; no new provider event",
+      "bytesHeld": true
+    },
+    "sourceVerdict": "SOURCE_CLEAR_EXACT_NO_CORRECTION",
+    "verdictText": "No source correction requested for the exact frozen candidate.",
+    "sourceCorrectionRequested": false,
+    "originalParent": {
+      "commit": "d842e9da514edcf5270a27a4d77ea28e2a57231a",
+      "tree": "47b61d3dc0f854effe918f006c76cd63f42248ff"
+    },
+    "originalPeerMembers": 14,
+    "originalPeerAggregate": 40611,
+    "completeInputAuthenticated": 42,
+    "authEntryShape": [
+      "schema",
+      "capsule",
+      "entries",
+      "aggregateBytes",
+      "allExact",
+      "checks",
+      "originalSourceGET",
+      "compiler",
+      "tests",
+      "native"
+    ],
+    "counts": {
+      "newSourceGET": 0,
+      "newSemanticReview": 0,
+      "sourceCalls": 0,
+      "compiler": 0,
+      "tests": 0,
+      "native": 0
+    }
+  },
+  "historicalReadProvider": {
+    "expected": {
+      "bytes": 485061,
+      "sha256": "d1978503c5bd6c2a0d9d76c3fa17373086d1d8efa396eafd5e581b66740005dc",
+      "gitBlob": "1fdf8cd2388a53c7d3464863d9854c50192c1550"
+    },
+    "actual": {
+      "bytes": 485061,
+      "sha256": "d1978503c5bd6c2a0d9d76c3fa17373086d1d8efa396eafd5e581b66740005dc",
+      "gitBlob": "1fdf8cd2388a53c7d3464863d9854c50192c1550"
+    },
+    "wholeExact": true,
+    "source": "Complete exact original capsule at both declared JSON-string leaves; no new provider event",
+    "bytesHeld": true
+  },
+  "actualAuthorPeerRead": {
+    "request": {
+      "url": "https://api.github.com/repos/davidpovarsky/hanlin-ai/git/blobs/a9a3cb01202587901556a9d674636479974c5623"
+    },
+    "enteredAt": "2026-12-13T15:45:08.035Z",
+    "returnedAt": "2026-12-13T15:45:08.514Z",
+    "providerPin": {
+      "bytes": 112367,
+      "sha256": "ea2a628f40acb986ed4e6a847bcdc3b14c1c6a63b91ebc9f31b414a52eb10b3d",
+      "gitBlob": "996d24786f72076f16d7a4ddbf81ee50cf0bd3a5"
+    },
+    "losslessTemplate": {
+      "content": [
+        {
+          "type": "text",
+          "text": "Action completed."
+        }
+      ],
+      "structuredContent": {
+        "content": "__COMPLETE_EXACT_ORIGINAL_PEER_CAPSULE_TEXT__",
+        "title": "a9a3cb01202587901556a9d674636479974c5623",
+        "modified_date": null,
+        "url": "https://api.github.com/repos/davidpovarsky/hanlin-ai/git/blobs/a9a3cb01202587901556a9d674636479974c5623",
+        "display_url": "https://api.github.com/repos/davidpovarsky/hanlin-ai/git/blobs/a9a3cb01202587901556a9d674636479974c5623",
+        "display_title": "a9a3cb01202587901556a9d674636479974c5623",
+        "structuredContent": {
+          "title": "a9a3cb01202587901556a9d674636479974c5623",
+          "content": "__COMPLETE_EXACT_ORIGINAL_PEER_CAPSULE_TEXT__",
+          "display_url": "https://api.github.com/repos/davidpovarsky/hanlin-ai/git/blobs/a9a3cb01202587901556a9d674636479974c5623"
+        }
+      },
+      "isError": false
+    },
+    "exactPaths": [
+      [
+        "structuredContent",
+        "content"
+      ],
+      [
+        "structuredContent",
+        "structuredContent",
+        "content"
+      ]
+    ],
+    "body": {
+      "bytes": 49538,
+      "sha256": "fc30286c875206e983b8083a0c1bb821e42e1b04c7759775436c9420a9396d2a",
+      "gitBlob": "a9a3cb01202587901556a9d674636479974c5623"
+    },
+    "serialization": "Replace only both marker leaves with complete exact peer capsule text; JSON.stringify(object,null,2)+one LF.",
+    "wholeRestorationVerified": true
+  },
+  "currentApplicability": {
+    "bytes": 121794,
+    "sha256": "f4afe68e9827d80fbc20e1aef579c3bcf5a4b341a370ab461188133d47925ea7",
+    "gitBlob": "b67b5982acbfdb7ba3305b7c0052d06c43f3c628"
+  },
+  "history": "The earlier finite applicability packet and retained peer-custody limits remain immutable as chronology. This later full recovery resolves only the original peer locator/reception gap; it is not a fresh semantic review and does not replace current exact owner/mechanical/publication conditions.",
+  "preservedLimits": "Captured Binding clears its selected state field; no new same-field generation guard, automatic sequential alert or framework timing guarantee. Current exact target/provider parity is separate; M6/M7 are not composed.",
+  "currentPublication": "No later actual source publication/retirement is inferred from this peer. Current named54 applicability is separate from original d842 semantic verdict. Source calls remain zero.",
+  "counts": {
+    "immutablePeerRead": 1,
+    "newOriginalSourceGET": 0,
+    "semanticReviewRepeated": 0,
+    "sourceCalls": 0,
+    "newPlan": 0,
+    "compiler": 0,
+    "tests": 0,
+    "native": 0
+  }
+}

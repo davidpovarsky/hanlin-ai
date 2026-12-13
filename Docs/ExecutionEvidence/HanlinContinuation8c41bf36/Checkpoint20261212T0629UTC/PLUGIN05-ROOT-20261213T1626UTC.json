@@ -1,0 +1,245 @@
+{
+  "schema": "ROOT_PLUGIN05_CURRENT_C24_MECHANICAL_DISPOSITION_V1",
+  "createdAtUTC": "2026-12-13T15:05:47.247Z",
+  "reviewer": "/root",
+  "status": "CURRENT_MECHANICAL_CLEAR_ORIGINAL_ACCEPTANCE_REUSED",
+  "candidate": {
+    "bytes": 712802,
+    "sha256": "33335b08e034811f37ad9d68b2daabd11ff87fd4b0804b16a414d31f9236bfc2",
+    "gitBlob": "f458c734df5e4ce902cdb219aac4ffef80e883d2"
+  },
+  "patches": [
+    {
+      "path": "AI_HLY/Downstream/AgentSkills/ToolSearchTool.swift",
+      "before": {
+        "bytes": 6696,
+        "sha256": "32f0629c4c48f436d2dea7a1465266f5f18474e54e7241b3fd3bb46543f175a1",
+        "gitBlob": "1cb1f9a4a638e8b682cf840e6ffdca6e1898f60a"
+      },
+      "after": {
+        "bytes": 6649,
+        "sha256": "595a2ef4cf78b29d3ad33e3989b98b601ee01a5a1ce166fc6588be5ef35b6e30",
+        "gitBlob": "0b352b8399f07c963be0d8b5aeadf2236b5036e8"
+      },
+      "actualPatch": {
+        "bytes": 735,
+        "sha256": "d761521cf6f5b08d72597b5d901f9ef39ea7e16856f2118a9a350ae3701ec665",
+        "gitBlob": "511f11bfe41b9a08efd498aafdacca43e7b4e79b"
+      },
+      "hunks": 1,
+      "additions": 1,
+      "deletions": 1,
+      "wholeForwardAndInverse": true
+    },
+    {
+      "path": "AI_HLYTests/AgentSkillsExposureTests.swift",
+      "before": {
+        "bytes": 21003,
+        "sha256": "b0c15397d7b35a301c97e7f2f108184691776ee6b09c682268b01c929d46f60c",
+        "gitBlob": "43bd0f8f6bec5059254414630a010c5faf78aef4"
+      },
+      "after": {
+        "bytes": 25271,
+        "sha256": "164105798c6c7fb64f668e115d4942c439d84760a98bca4c07609a8d13f11f2d",
+        "gitBlob": "f6fb19d292996551d8b4a5adbcf68542a6b018d8"
+      },
+      "actualPatch": {
+        "bytes": 5070,
+        "sha256": "d1c612f1c315afde830b57909ad5d5cd66be07677d3351be5804c79ba35f4aec",
+        "gitBlob": "93bf5992728950241c6b6fafd03c7603c9096131"
+      },
+      "hunks": 2,
+      "additions": 88,
+      "deletions": 0,
+      "wholeForwardAndInverse": true
+    }
+  ],
+  "trees": [
+    {
+      "name": "AgentSkills",
+      "before": "90dd4786cc535061c1ad2f547fdcd5169617097b",
+      "after": "d3fe931f9a0bb8f11766a8d55990fedbc44d0e41",
+      "rows": 23,
+      "changed": [
+        "ToolSearchTool.swift"
+      ],
+      "wholeInverse": true
+    },
+    {
+      "name": "Downstream",
+      "before": "3707623f8360d68146b6e6466f174f688cc3ab26",
+      "after": "73d3bc1898aba351cbb6dbe2bc8748bfd7e80b67",
+      "rows": 25,
+      "changed": [
+        "AgentSkills"
+      ],
+      "wholeInverse": true
+    },
+    {
+      "name": "AI_HLY",
+      "before": "8bf2380abf621b7ea43703bea245f58376a80065",
+      "after": "8dcdad9c486499bdd13548ed4a051bbbc9562f32",
+      "rows": 23,
+      "changed": [
+        "Downstream"
+      ],
+      "wholeInverse": true
+    },
+    {
+      "name": "Tests",
+      "before": "4a5c4e517a20504b6527a48af36157bdc2a7b466",
+      "after": "5189016f949553de5d4f57596b1f20d5baff1e85",
+      "rows": 301,
+      "changed": [
+        "AgentSkillsExposureTests.swift"
+      ],
+      "wholeInverse": true
+    },
+    {
+      "name": "Root",
+      "before": "16a6add472d3a2ab022cfb9112d41adad2ffb51a",
+      "after": "42af73992c6546aa7329130e6e3364bb06206a50",
+      "rows": 55,
+      "changed": [
+        "AI_HLY",
+        "AI_HLYTests"
+      ],
+      "wholeInverse": true
+    }
+  ],
+  "children": [
+    {
+      "tree": "AgentSkills",
+      "path": "ToolSearchTool.swift",
+      "before": "1cb1f9a4a638e8b682cf840e6ffdca6e1898f60a",
+      "after": "0b352b8399f07c963be0d8b5aeadf2236b5036e8"
+    },
+    {
+      "tree": "Downstream",
+      "path": "AgentSkills",
+      "before": "90dd4786cc535061c1ad2f547fdcd5169617097b",
+      "after": "d3fe931f9a0bb8f11766a8d55990fedbc44d0e41"
+    },
+    {
+      "tree": "AI_HLY",
+      "path": "Downstream",
+      "before": "3707623f8360d68146b6e6466f174f688cc3ab26",
+      "after": "73d3bc1898aba351cbb6dbe2bc8748bfd7e80b67"
+    },
+    {
+      "tree": "Tests",
+      "path": "AgentSkillsExposureTests.swift",
+      "before": "43bd0f8f6bec5059254414630a010c5faf78aef4",
+      "after": "f6fb19d292996551d8b4a5adbcf68542a6b018d8"
+    },
+    {
+      "tree": "Root",
+      "path": "AI_HLY",
+      "before": "8bf2380abf621b7ea43703bea245f58376a80065",
+      "after": "8dcdad9c486499bdd13548ed4a051bbbc9562f32"
+    },
+    {
+      "tree": "Root",
+      "path": "AI_HLYTests",
+      "before": "4a5c4e517a20504b6527a48af36157bdc2a7b466",
+      "after": "5189016f949553de5d4f57596b1f20d5baff1e85"
+    }
+  ],
+  "plan": {
+    "parent": "c24df5c267ed3a6df66066dea500d53fd86b029f",
+    "baseTree": "16a6add472d3a2ab022cfb9112d41adad2ffb51a",
+    "expectedRoot": "42af73992c6546aa7329130e6e3364bb06206a50",
+    "branch": "hanlin/plugin05-tool-search-profile-contract-c24-8c41bf36",
+    "calls": 9,
+    "sourceCalls": 0,
+    "pin": {
+      "bytes": 12173,
+      "sha256": "b8eb1f105a9fe85cb19bbcdc76849ded2f32fe7bca9db7a9ce900974963735df",
+      "gitBlob": "c5be260a9f3a03e6fee6d847a6cdebed8dcec7fe"
+    },
+    "W01": {
+      "bytes": 502,
+      "sha256": "d131f3aaa3bc93847fa2725e8f9b8e6bb173b8dc5a68ee7d516d2dad17fb001f",
+      "gitBlob": "d0d90f9287c4240d7b005f986ac6c27cce37f90e"
+    }
+  },
+  "acceptance": {
+    "schema": "B_PLUGIN05_ORIGINAL_ACCEPTANCE_ATTRIBUTION_RECOVERED_V1",
+    "recoveredAtUTC": "2026-12-13T14:28:02.677Z",
+    "privateTask": "1221194469175939",
+    "originalReadEntered": "2026-12-12T11:10:12.530Z",
+    "originalReadReturned": "2026-12-12T11:10:14.088Z",
+    "originalReadProviderPin": {
+      "bytes": 32967,
+      "sha256": "cec660a91a8d313fda989234ad50d3d62959ce0e118800b40cec153cde3d8d5a"
+    },
+    "recoveryCapsule": {
+      "bytes": 420955,
+      "sha256": "16349b647fae771535b64e27d932bfb024100920238406fa7a47752931522dbb",
+      "gitBlob": "1bac5ba933d21e1cf68f66f25d55944a874a4629"
+    },
+    "entry": "intake/TASK-READ-JOURNAL.json",
+    "proposalStory": {
+      "id": "1221431724233045",
+      "atUTC": "2026-12-11T20:14:40.118Z"
+    },
+    "publicationStory": {
+      "id": "1221432887718752",
+      "atUTC": "2026-12-11T21:03:02.310Z"
+    },
+    "originalPeer": {
+      "reviewer": "/root/hanlin_release",
+      "reportedDecision": "CLEAR_STATIC_SOURCE_AND_FIXTURE_WITH_EXPLICIT_LIMITS",
+      "handoff": {
+        "bytes": 3300,
+        "sha256": "3539efb82e993056198ab989a7c5bebdece58fd49f23f5fd7fa449239723bbcf"
+      },
+      "findings": {
+        "bytes": 14396,
+        "sha256": "528592f15c0026eb55fa355fc423af928b08dfa25342a2b6e4a4567c6a786635"
+      },
+      "mechanical": {
+        "bytes": 3604,
+        "sha256": "069deb24bcbf6e2dbc5c21305c1a6f530f8d1f764078735551fe26abb06dc274"
+      },
+      "completeRawPeerLocatorHeld": false
+    },
+    "actualPublication": {
+      "commit": "5bbc5b1a43bc4a28a4645818b1903f838960f4ad",
+      "soleParent": "7c03877bdde8d2f77f9c1a54535579bf3e1b7f4f",
+      "tree": "010744fc3ee74dddc06d5eb609b68ce0f75401d3",
+      "branch": "hanlin/plugin05-tool-search-profile-contract-8c41bf36",
+      "author": "/root/miniapps_release",
+      "reportedTenCallsNoRetry": true,
+      "reportedRootIndependentFiveGetVerification": true,
+      "reportedSummary": {
+        "bytes": 8716,
+        "sha256Prefix": "665c1128"
+      },
+      "completeRawTerminalLocatorHeld": false
+    },
+    "originalPatch": {
+      "bytes": 5934,
+      "sha256": "f080f02d77185c421adb67a5a292e2ea0ffd967adc6ab6e48dc36252a4ef6cf9",
+      "gitBlob": "9f3535d2dcf13141e465fb4a07ab29ec9d4c52bd"
+    },
+    "exactOriginalPatchRecoveredAndBothWholeInversesQualified": true,
+    "limits": [
+      "Task stories are actual retained source-attribution evidence, not replacements for the missing full raw peer/terminal bodies.",
+      "Current actual immutable commit and both published full sources are independently held and pin-qualified.",
+      "Original11 existing test bodies were preserved; new regression AUTHORED_NOT_RUN. No test/compiler/native acceptance is inferred.",
+      "Original source is a public supplied-provider response-contract correction. The old application adapters already prefiltered aliases; no reproduced user-route exploit or new authority policy claim.",
+      "Original Session/Profile/exports and app integration ownership stays with the original C2/FINAL04/sourceRoot."
+    ],
+    "newTaskReads": 0,
+    "newSemanticReview": 0,
+    "newSourceWriter": false
+  },
+  "originalFullRawPeerAndTerminalHeld": false,
+  "tests": "NEW_REGRESSION_AUTHORED_NOT_RUN_ORIGINAL11_PRESERVED",
+  "currentOwnerJoins": {
+    "Main": "Actual msg-22f3e2fa475b488786f611bda281de8c A/B/C/root NO_OVERLAP for exact two original scopes.",
+    "SDK": "Actual msg-414e0d948bd343bb9d48b60b85fa550c Root/Source/Presentation/Share each NONE for same two original scopes."
+  },
+  "disposition": "PROCEED exact f458 current-c24 nine-call create-only plan as sole B publisher after closing previous import sequence. Source03 new genuine finite window interrupts at safe boundary. Reuse published5bbc source bytes and actual documented original H/Root acceptance; missing raw old peer/terminal remains explicit. Fresh actual404 required. No new semantic review, compiler, test, Main adoption, Session/Profile owner overwrite, native or resource grant."
+}

@@ -1,0 +1,134 @@
+{
+  "schema": "H_NATIVE_SOURCE03_INVOCATION_FULL_PEER_AUTHOR_RECEPTION_V1",
+  "status": "CLOSED_SOURCE_CONTROL_CLEAR_NO_CORRECTION_UNISSUED",
+  "author": "/root/hanlin_release",
+  "reviewer": "/root/miniapps_release",
+  "coordinator": "/root",
+  "receivedAtUTC": "2026-12-13T14:45:55.235Z",
+  "repository": "davidpovarsky/hanlin-ai",
+  "candidate": {
+    "bytes": 493578,
+    "sha256": "efbdb5ac4450adb55cd95efd0e0472be72183248506b7ee8b1449bd9272502dd",
+    "gitBlob": "b70f2b4a7e926b164bb870cc0067ebb350e20bc1"
+  },
+  "peer": {
+    "bytes": 194005,
+    "sha256": "821754bbad99fb42c6ab7b9528addd3999ddc57064dee4df01765be491d88ee1",
+    "gitBlob": "bee01ebbe55bedeacc0d8025eb467fcafc6139ce"
+  },
+  "authentication": {
+    "atUTC": "2026-12-13T14:45:13.387Z",
+    "entries": 15,
+    "aggregateBytes": 172093,
+    "allPinsExact": true
+  },
+  "fullReportsConsumed": [
+    "peer/HANDOFF.json",
+    "peer/FINDINGS.json",
+    "peer/MECHANICAL.json",
+    "peer/OPERATIVE-CONTRACT.json",
+    "peer/PROVENANCE-LIMITS.json"
+  ],
+  "all31OriginalPinsExact": true,
+  "exactReviewedMembers": [
+    {
+      "name": "control/CONTROLLER.py",
+      "pin": {
+        "bytes": 25660,
+        "sha256": "cdb6a574721afe2ab19e8ee2e024ad91e3812d1f758c3eac9fa5d35e5d8fe65b",
+        "gitBlob": "9f5e140189bcfa4201439d719c164d2e4e448bfd"
+      },
+      "exact": true
+    },
+    {
+      "name": "control/BOOTSTRAP.py",
+      "pin": {
+        "bytes": 5273,
+        "sha256": "17f9f98c7f06957cc7afa9d1a015b779467c43de0a6b2abc9e121cb5201949d8",
+        "gitBlob": "17c5029ebfb4024bf5c230c1c96d7200fa6cd1e6"
+      },
+      "exact": true
+    },
+    {
+      "name": "control/CLOSE.py",
+      "pin": {
+        "bytes": 6204,
+        "sha256": "46e2cb0aeb360e9fb59087138fae74a2dc9886e1b8e4a46e889a90b0f63d229f",
+        "gitBlob": "08be6075e74b211c8c303e8943094c99dc10ef7c"
+      },
+      "exact": true
+    },
+    {
+      "name": "stage/STAGER.py",
+      "pin": {
+        "bytes": 48934,
+        "sha256": "8e0d81fdaca6da5dd93ca9dd4b6e60e9815645fee97e83274919a8004b1d268f",
+        "gitBlob": "1af8f4c2870d54199493a618752413e314c372bc"
+      },
+      "exact": true
+    },
+    {
+      "name": "candidate/PLAN.json",
+      "pin": {
+        "bytes": 8518,
+        "sha256": "6e0f08b3017d9a1260c35d99429cbf624d0773428ca97e388e4ee8584f8fbd10",
+        "gitBlob": "77687e9ecd20a47a080834d4ce49a6d5377beea8"
+      },
+      "exact": true
+    },
+    {
+      "name": "binding/UNISSUED.json",
+      "pin": {
+        "bytes": 5328,
+        "sha256": "62c91710b094f88776ba83e2629956087a8f71a23c787d261bbee1c14a277662",
+        "gitBlob": "bf5fee3bf5642b8af00384fb3c0d500e2cbaec81"
+      },
+      "exact": true
+    },
+    {
+      "name": "request/INVOCATION-PROPOSAL.json",
+      "pin": {
+        "bytes": 16665,
+        "sha256": "db1527f52ec316be8297dfa836ab4937c48e95006d7e99748d134c0e6e3b4f32",
+        "gitBlob": "3729a7335ff82df32671743eba7d9ceaf68832d4"
+      },
+      "exact": true
+    }
+  ],
+  "originalReadProviderRestoration": {
+    "declaredLeaves": 2,
+    "pin": {
+      "bytes": 1149907,
+      "sha256": "efa50ef97bbd951679782a69995b8d3394e93c313e0471d485dbee753d7ac85a",
+      "gitBlob": "c80f658fd7beff5e61295d3b0c0c917b8615c5a7"
+    },
+    "exact": true,
+    "limit": "Only M's actual b70 input provider is restored; no original private/helper/provider read invented."
+  },
+  "acceptedVerdict": "SOURCE_CONTROL_CLEAR_NO_CORRECTION",
+  "sourceCorrectionRequested": false,
+  "limits": [
+    "All live installation, identity/keychain,13 profiles, reservation, runtime/source/cache physical values, secret owner channel, UI prerequisites, feasible build estimate and current allocation/window remain unissued.",
+    "Original Source03, six helper bodies, capture/finish_owned and prior CMS semantics/acceptance are unchanged.",
+    "The3300 work/300 cleanup reserve/3600 transport are a proposed bounded envelope, not a guaranteed completion under arbitrary stalls/termination. Stage20 work is declared, while request30 transport is the actual source bound.",
+    "Native8GiB/24GiB and stage128MiB/1MiB remain forecasts, not hard aggregate quotas.",
+    "The closure reader qualifies only exact controller PID and capture PG observations; it does not establish native success, shared/escaped service drain or resource return.",
+    "Root must join actual terminal and full caller/utility/source/profile/keychain cleanup plus later acknowledgement before any runtime/release decision.",
+    "No Python grammar/source/controller simulation or test was executed."
+  ],
+  "counts": {
+    "immutablePeerReads": 1,
+    "newOriginalSourceGETs": 0,
+    "semanticReviewsRepeated": 0,
+    "sourceCorrections": 0,
+    "hostCalls": 0,
+    "secretReads": 0,
+    "securityCalls": 0,
+    "ASCQueries": 0,
+    "installerCalls": 0,
+    "compiler": 0,
+    "tests": 0,
+    "native": 0,
+    "productSourceWrites": 0
+  }
+}

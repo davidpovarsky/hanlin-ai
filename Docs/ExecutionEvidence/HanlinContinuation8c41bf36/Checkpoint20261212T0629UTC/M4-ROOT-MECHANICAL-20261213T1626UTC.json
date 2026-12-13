@@ -1,0 +1,104 @@
+{
+  "schema": "ROOT_CURRENT54_ORIGINAL_MINIAPP_TRANSPORT_MECHANICAL_V1",
+  "scope": "m4",
+  "atUTC": "2026-12-13T16:08:01.595Z",
+  "status": "MECHANICAL_CLOSED_CURRENT_EXACT_OWNERS_PENDING",
+  "input": {
+    "bytes": 384633,
+    "sha256": "45746f696b8515744a4a623e001da1ade4528a803fa7fa777175379b8b00a17c",
+    "gitBlob": "12ab8b8d4824eaee2e684486dafe10cc1c4f89d5"
+  },
+  "parent": "54e6908d845cc76d7802020319c5b4cfb4608ff1",
+  "branch": "hanlin/native-miniapps-error-title-54e690-8c41bf36",
+  "path": "AI_HLY/NativeAppPlatform/AppsHub/NativeAppsHubView.swift",
+  "baseTree": "6823ff42cc457cc5ea54ddc09f534205d84530e6",
+  "expectedTree": "ddadfca10ff37c70011c688875190f231ccf528d",
+  "before": {
+    "bytes": 6748,
+    "sha256": "606e33b89ec2152f971410c2ad3e906996a331c68ede331a2a0c7ae1c6f6ce7b",
+    "gitBlob": "5de0fc3bd50afa550e53bfeeb853c615b4a5bd73"
+  },
+  "after": {
+    "bytes": 6752,
+    "sha256": "f53d656d6b6a6521125e17c7d9f82f87a04a1c59140364326db034969f4b928f",
+    "gitBlob": "0879c28ff9f197431d66a176a3795002e69ddc0e"
+  },
+  "patch": {
+    "bytes": 805,
+    "sha256": "eeb82cdd9d53cbcbf51972bd7b22d343e488319d0702447c7e3aeb288cc8f3d9",
+    "gitBlob": "ad17cdb60670a4742691fed95952c421f2f8c62a"
+  },
+  "changes": {
+    "hunks": 1,
+    "additions": 1,
+    "deletions": 1
+  },
+  "forward": true,
+  "inverse": true,
+  "trees": [
+    {
+      "name": "APPS-HUB",
+      "path": "NativeAppsHubView.swift",
+      "before": "44fe89b691919388bdbc62c05bebfca749c183d7",
+      "after": "e4891b65df6ddd3dc4b7b1f822b2951817c64546",
+      "rows": 7,
+      "onlyDeclaredRowChanged": true,
+      "wholeInverseExact": true
+    },
+    {
+      "name": "NATIVE-PLATFORM",
+      "path": "AppsHub",
+      "before": "925cc563ec317079ded3094021e868118ffcb22c",
+      "after": "e8aa691629048e71f79a6607d724ec1ebd917681",
+      "rows": 8,
+      "onlyDeclaredRowChanged": true,
+      "wholeInverseExact": true
+    },
+    {
+      "name": "AI_HLY",
+      "path": "NativeAppPlatform",
+      "before": "8bf2380abf621b7ea43703bea245f58376a80065",
+      "after": "8ebb8d9a1dbf499d62a71e4362ce0e60ab7f442f",
+      "rows": 23,
+      "onlyDeclaredRowChanged": true,
+      "wholeInverseExact": true
+    },
+    {
+      "name": "ROOT",
+      "path": "AI_HLY",
+      "before": "6823ff42cc457cc5ea54ddc09f534205d84530e6",
+      "after": "ddadfca10ff37c70011c688875190f231ccf528d",
+      "rows": 55,
+      "onlyDeclaredRowChanged": true,
+      "wholeInverseExact": true
+    }
+  ],
+  "preparedW01": {
+    "bytes": 7236,
+    "sha256": "de1f61812abba1246dfaa10293d29578a4bc6ae0e7b7fd4a9a45eedc21762cb7",
+    "gitBlob": "bf9f5bd971a3cd3f49f0c25f658c570eafdd6397"
+  },
+  "originalPeer": {
+    "bytes": 52315,
+    "sha256": "9ede8cded527cfb0fdb3a60107a6473ab9e0d4dc94cc1c88192073aa9a1497aa",
+    "gitBlob": "7c9e4561b19158f85f985dc48db5e2f61b298237"
+  },
+  "authorReception": {
+    "bytes": 10723,
+    "sha256": "a2eaa7a214792c901fe83e079d3fa7f297bd8ae5d0c280770673d7459f75f786",
+    "gitBlob": "14e78c741f548df6f12266d9b07a7a88ae945b8d"
+  },
+  "currentApplicability": {
+    "bytes": 162990,
+    "sha256": "70d82f4cf40b3e222375c7f54f50c955ceccea762b8109c014177ec4a09748e3",
+    "gitBlob": "a2c6adf4fb5a13d6aa7fc076f59397b23b178cef"
+  },
+  "counts": {
+    "sourceCalls": 0,
+    "newSemanticReviews": 0,
+    "tests": 0,
+    "host": 0,
+    "native": 0
+  },
+  "limits": "Original exact peer reused. Isolated named54 only; no sibling composition, Main/SDK/UI Lab adoption or runtime acceptance. Current actual exact writer dispositions and Root dispatch are separate. Branch absence remains unobserved."
+}

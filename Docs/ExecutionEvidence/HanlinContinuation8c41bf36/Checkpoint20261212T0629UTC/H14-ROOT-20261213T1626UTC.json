@@ -1,0 +1,192 @@
+{
+  "schema": "ROOT_CURRENT_SOURCE_MECHANICAL_QUALIFICATION_V1",
+  "scope": "h14",
+  "atUTC": "2026-12-13T15:41:55.164Z",
+  "status": "MECHANICAL_CLOSED_CURRENT_OWNER_JOINS_SEPARATE",
+  "input": {
+    "bytes": 1170734,
+    "sha256": "092d25964ee82ee3008f098ee24799d1bf2ccec55676a54012a5c3525d24f2fe",
+    "gitBlob": "4368e333c3e21cef72c42081474cf84e84462f96"
+  },
+  "parent": "c24df5c267ed3a6df66066dea500d53fd86b029f",
+  "branch": "hanlin/core-explicit-zero-top-p-c24-8c41bf36",
+  "baseTree": "16a6add472d3a2ab022cfb9112d41adad2ffb51a",
+  "expectedTree": "4b92e3150ccd98692d001a84ec364a32f09cff76",
+  "source": [
+    {
+      "path": "Packages/HanlinPlatform/Sources/HanlinChatCore/HanlinChatRequestBuilder.swift",
+      "forward": true,
+      "inverse": true,
+      "hunks": 2,
+      "additions": 2,
+      "deletions": 2,
+      "before": {
+        "bytes": 22024,
+        "sha256": "3fdb79a52045c9b47f58fcd9989add41a8523aa33f1cbacfba0e9fc7d4e7ec7d",
+        "gitBlob": "e328083ec4100b93d2b74c333bc7402cc598110f"
+      },
+      "after": {
+        "bytes": 22026,
+        "sha256": "1675b33d63e7928ea909f32539599977b207cad1e51f3b78464731f5bf09ed7b",
+        "gitBlob": "b8b98c5b6967f354cadde6aec6e859872e5c5993"
+      }
+    },
+    {
+      "path": "Packages/HanlinPlatform/Tests/HanlinChatCoreTests/HanlinChatCoreTests.swift",
+      "forward": true,
+      "inverse": true,
+      "hunks": 1,
+      "additions": 45,
+      "deletions": 0,
+      "before": {
+        "bytes": 15219,
+        "sha256": "078ada7b03364b27dcf24e319960a331e1fd9fc1929a8a3f49c1cba2764e4b98",
+        "gitBlob": "4e173b6b5cb695780b8dbe7494094b55b2ee9c29"
+      },
+      "after": {
+        "bytes": 17716,
+        "sha256": "5193833ac26e88be662769d052302f8c16f1e5c2f354d49440d53bd4e45fe9b4",
+        "gitBlob": "5f631443f201e12ff351eafab4cf56043ea2ab87"
+      }
+    }
+  ],
+  "fullPatch": {
+    "bytes": 4217,
+    "sha256": "fe51630d5da09572533966d1d539bbe9f8842ee8b7eb35f857724fbd737c4c47",
+    "gitBlob": "486752eba4db396f58103fb9a39c9402026a725b"
+  },
+  "trees": [
+    {
+      "name": "ChatCore",
+      "before": "7d829a339b838706534a3f99fe103f4c9e83165b",
+      "after": "232d7572c69f1b49c3d4d2f8035f32a9a540434c",
+      "rows": 30,
+      "changes": [
+        {
+          "path": "HanlinChatRequestBuilder.swift",
+          "before": "e328083ec4100b93d2b74c333bc7402cc598110f",
+          "after": "b8b98c5b6967f354cadde6aec6e859872e5c5993",
+          "size": 22026
+        }
+      ],
+      "wholeInverseExact": true
+    },
+    {
+      "name": "ChatCoreTests",
+      "before": "f9732a50cababef9d4e0192948b0708a38794453",
+      "after": "c8516a1f5ed3328241a209eb822010cc228108db",
+      "rows": 30,
+      "changes": [
+        {
+          "path": "HanlinChatCoreTests.swift",
+          "before": "4e173b6b5cb695780b8dbe7494094b55b2ee9c29",
+          "after": "5f631443f201e12ff351eafab4cf56043ea2ab87",
+          "size": 17716
+        }
+      ],
+      "wholeInverseExact": true
+    },
+    {
+      "name": "Sources",
+      "before": "414bb2f9df743ce19c42a4c95b4c8f698123bd92",
+      "after": "e916f92db3ee2b682b9b67aea596e35d44b8c7a9",
+      "rows": 17,
+      "changes": [
+        {
+          "path": "HanlinChatCore",
+          "before": "7d829a339b838706534a3f99fe103f4c9e83165b",
+          "after": "232d7572c69f1b49c3d4d2f8035f32a9a540434c"
+        }
+      ],
+      "wholeInverseExact": true
+    },
+    {
+      "name": "Tests",
+      "before": "b99f32c52349457e48db8af67a98a520235111f1",
+      "after": "102660e8f4f4c83ebe164b9eb81a04afbcb4c5c7",
+      "rows": 14,
+      "changes": [
+        {
+          "path": "HanlinChatCoreTests",
+          "before": "f9732a50cababef9d4e0192948b0708a38794453",
+          "after": "c8516a1f5ed3328241a209eb822010cc228108db"
+        }
+      ],
+      "wholeInverseExact": true
+    },
+    {
+      "name": "Platform",
+      "before": "ca9a2acca13e6b4b52adb345e2c95a1b2f217eed",
+      "after": "582bea9ad79d85cf72fb66a9e44fa47c78d2f99a",
+      "rows": 7,
+      "changes": [
+        {
+          "path": "Sources",
+          "before": "414bb2f9df743ce19c42a4c95b4c8f698123bd92",
+          "after": "e916f92db3ee2b682b9b67aea596e35d44b8c7a9"
+        },
+        {
+          "path": "Tests",
+          "before": "b99f32c52349457e48db8af67a98a520235111f1",
+          "after": "102660e8f4f4c83ebe164b9eb81a04afbcb4c5c7"
+        }
+      ],
+      "wholeInverseExact": true
+    },
+    {
+      "name": "Packages",
+      "before": "e4d4649c904f4110e89c565e136144796798c279",
+      "after": "448ad165f5f8f9afcbd8676b164c61b5d818d0d4",
+      "rows": 25,
+      "changes": [
+        {
+          "path": "HanlinPlatform",
+          "before": "ca9a2acca13e6b4b52adb345e2c95a1b2f217eed",
+          "after": "582bea9ad79d85cf72fb66a9e44fa47c78d2f99a"
+        }
+      ],
+      "wholeInverseExact": true
+    },
+    {
+      "name": "root",
+      "before": "16a6add472d3a2ab022cfb9112d41adad2ffb51a",
+      "after": "4b92e3150ccd98692d001a84ec364a32f09cff76",
+      "rows": 55,
+      "changes": [
+        {
+          "path": "Packages",
+          "before": "e4d4649c904f4110e89c565e136144796798c279",
+          "after": "448ad165f5f8f9afcbd8676b164c61b5d818d0d4"
+        }
+      ],
+      "wholeInverseExact": true
+    }
+  ],
+  "preparedW01": {
+    "bytes": 42263,
+    "sha256": "a13ee9586227a7cb3d76ba53f9b8c13d319812d5bd415396546b7677e84d8fc1",
+    "gitBlob": "ae0c96624487e66ebabf2d1e4c19988a8c1d9cc3"
+  },
+  "originalPeer": {
+    "candidate": {
+      "bytes": 568135,
+      "sha256": "c4b88218292b69257a3b7d8e8307b9f83860c2aefc92b1ddc3312331b1c4b9f6",
+      "gitBlob": "404f8b51df0dae941db7d2fd449bd5bda64c9fea"
+    },
+    "semanticPeer": {
+      "bytes": 86753,
+      "sha256": "65f297cb99ef67e7fef223628ab97daa2f5de92f6318edca56441231a7025ecc",
+      "gitBlob": "e392b0d883c02897278cc8d31a6f9e909ef47c64"
+    },
+    "sourceParent": "1033948d7e151eead08d807657c86b70602e3cee",
+    "branch": "hanlin/explicit-zero-top-p-8c41bf36",
+    "planMember": "candidate/PLAN.json",
+    "status": "Original source/fixture/patch and semantic verdict unchanged; no original1033 branch entry from this current-base packet."
+  },
+  "limits": "Reuses original sole semantic peer; no new source review or test. Each isolated branch remains on original c24; H14/H10 are not whole-file composed. Main current owner join pending; SDK cbdd0 and PRO0118 actual NONE. No publication/native/runtime acceptance.",
+  "counts": {
+    "sourceCalls": 0,
+    "tests": 0,
+    "native": 0
+  }
+}

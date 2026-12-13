@@ -1,0 +1,99 @@
+{
+  "schema": "ROOT_CURRENT_M2_SOURCE_MECHANICAL_QUALIFICATION_V1",
+  "atUTC": "2026-12-13T15:43:01.859Z",
+  "status": "MECHANICAL_CLOSED_CURRENT_OWNERS_SEPARATE",
+  "input": {
+    "bytes": 759126,
+    "sha256": "38af6bc109058e578bba8370031b06a3f6a8f9bea1689832c2cf3e6bba4e22e2",
+    "gitBlob": "594930c37993a07d0cb9a63b04bf12f8b3360c98"
+  },
+  "parent": "54e6908d845cc76d7802020319c5b4cfb4608ff1",
+  "branch": "hanlin/textstudio-empty-transform-54e690-8c41bf36",
+  "baseTree": "6823ff42cc457cc5ea54ddc09f534205d84530e6",
+  "expectedTree": "c2f565ad5944cfacd70c0d103603ac57b864e9c2",
+  "path": "Packages/HanlinTextStudioMiniApp/Sources/HanlinTextStudioMiniApp/NativeAppTextStudioViews.swift",
+  "before": {
+    "bytes": 36963,
+    "sha256": "03c6f8009ef717263b08fa499cc245c6f8aa1bccef21e266e7219620827d3e5f",
+    "gitBlob": "24b87eb9761bd8aed65007d999834c9b79dcc33d"
+  },
+  "after": {
+    "bytes": 36944,
+    "sha256": "a334dd38c7b427b12be6411c753b9f6265ede1816eb51450a251f1e232efcdd1",
+    "gitBlob": "d55c3cae1a40a3ab53c97cdfc42d1586b80100d8"
+  },
+  "patch": {
+    "bytes": 1817,
+    "sha256": "e8ac3ea2e8ae7ca2f2ca0b8f501b9b156116a0040c32a48714b7a94174dcd666",
+    "gitBlob": "1bc50a35c892ecb56357e8c68dc1c0900640680f"
+  },
+  "changes": {
+    "hunks": 3,
+    "additions": 5,
+    "deletions": 5
+  },
+  "forward": true,
+  "inverse": true,
+  "trees": [
+    {
+      "name": "Source",
+      "before": "593d828afecc9d48f89605101ea7f91eec0e9bf6",
+      "after": "7a0587d8c6f8fdd5bc8e404047808cf2e80cac83",
+      "rows": 6,
+      "path": "NativeAppTextStudioViews.swift",
+      "allOtherRowsExact": true,
+      "wholeInverseExact": true
+    },
+    {
+      "name": "Sources",
+      "before": "c9623888ad8f2f722214f5e5fd2f6e33c622144a",
+      "after": "dc6552cf74943313773e8ef5c632273711053d24",
+      "rows": 1,
+      "path": "HanlinTextStudioMiniApp",
+      "allOtherRowsExact": true,
+      "wholeInverseExact": true
+    },
+    {
+      "name": "Package",
+      "before": "cf47eca70758d8cca99bddc86fbc7da311df79ae",
+      "after": "7f4f9d2279110bf9d06b16eb1ebaecf765a15960",
+      "rows": 4,
+      "path": "Sources",
+      "allOtherRowsExact": true,
+      "wholeInverseExact": true
+    },
+    {
+      "name": "Packages",
+      "before": "e4d4649c904f4110e89c565e136144796798c279",
+      "after": "9ca58b3ea1fbb9ba0c3b89daf2cd822dc7c057fe",
+      "rows": 25,
+      "path": "HanlinTextStudioMiniApp",
+      "allOtherRowsExact": true,
+      "wholeInverseExact": true
+    },
+    {
+      "name": "ROOT",
+      "before": "6823ff42cc457cc5ea54ddc09f534205d84530e6",
+      "after": "c2f565ad5944cfacd70c0d103603ac57b864e9c2",
+      "rows": 55,
+      "path": "Packages",
+      "allOtherRowsExact": true,
+      "wholeInverseExact": true
+    }
+  ],
+  "preparedW01": {
+    "bytes": 38460,
+    "sha256": "fe0644d9b10460534cc9789f86641db61fbfc74e700f71d3809d9759fe68e218",
+    "gitBlob": "3b27da4458800763667a8c5cd64b0ff7609a1702"
+  },
+  "originalPeer": "10d1f338085110f8937d157a540cee57d14ceca1",
+  "authorReception": "9c1ed8a27b6c50dcee8f988cde93481a20f8aaf0",
+  "preservedCurrentTests": "3eb7a427b9b8324b8c4527cfe0922ae6017acf12",
+  "localCheckerNote": "Initial common checker expected .tree; M2 table schema uses .rows. Corrected local parsing only, no repeated fetch/source/test.",
+  "limits": "Original sole semantic peer reused. Only exact current original5 replacements. No source publication, host/native/test calls. Current external owner query18f77/713425/eb612 is pending; localH/B NONE. No Main adoption.",
+  "counts": {
+    "sourceCalls": 0,
+    "tests": 0,
+    "native": 0
+  }
+}
