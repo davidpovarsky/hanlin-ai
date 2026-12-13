@@ -1,0 +1,92 @@
+{
+  "schema": 1,
+  "repository": "davidpovarsky/hanlin-ai",
+  "commit": "8433f1b055cbd29bc059db518d6a0635e82e89b3",
+  "files": [
+    {
+      "name": "zstd_gcp",
+      "path": "docs/runtime/linux/zstd-gcp-source-20261209/collect_zstd_source.py",
+      "ref": "8433f1b055cbd29bc059db518d6a0635e82e89b3",
+      "git_blob": "c6b51d7ec888b16cf4fea960dd7197d21dd7c129"
+    },
+    {
+      "name": "zstd_gcp_plan",
+      "path": "docs/runtime/linux/zstd-gcp-source-20261209/plan.json",
+      "ref": "8433f1b055cbd29bc059db518d6a0635e82e89b3",
+      "git_blob": "f1471a4112c27e10993c649353fa2f730adcc090"
+    },
+    {
+      "name": "zstd_mac",
+      "path": "docs/runtime/linux/zstd-mac-source-20261209/collect_zstd_source.py",
+      "ref": "8433f1b055cbd29bc059db518d6a0635e82e89b3",
+      "git_blob": "d1c0cfb9bb5956c07b7736481f46e7d6248ee6d9"
+    },
+    {
+      "name": "zstd_mac_plan",
+      "path": "docs/runtime/linux/zstd-mac-source-20261209/plan.json",
+      "ref": "8433f1b055cbd29bc059db518d6a0635e82e89b3",
+      "git_blob": "a8db3558f854e489f54fc39ddaf76325f29019a7"
+    },
+    {
+      "name": "xz_gcp",
+      "path": "docs/runtime/linux/xz-gcp-source-20261209/collect_xz_source.py",
+      "ref": "8433f1b055cbd29bc059db518d6a0635e82e89b3",
+      "git_blob": "d2e9c7eb7062dd92ae0424d3132c5662eebd8690"
+    },
+    {
+      "name": "xz_gcp_plan",
+      "path": "docs/runtime/linux/xz-gcp-source-20261209/plan.json",
+      "ref": "8433f1b055cbd29bc059db518d6a0635e82e89b3",
+      "git_blob": "19fa05cbb15fe96969338b6561e7dce245007af6"
+    },
+    {
+      "name": "xz_mac",
+      "path": "docs/runtime/linux/xz-mac-source-20261209/collect_xz_source.py",
+      "ref": "8433f1b055cbd29bc059db518d6a0635e82e89b3",
+      "git_blob": "13203c27b18c0280b7c0f7e26549b82bae9dcb2c"
+    },
+    {
+      "name": "xz_mac_plan",
+      "path": "docs/runtime/linux/xz-mac-source-20261209/plan.json",
+      "ref": "8433f1b055cbd29bc059db518d6a0635e82e89b3",
+      "git_blob": "3ea41395d620bb42a31122c2bcd867174be64414"
+    },
+    {
+      "name": "nghttp2_diag_collect_nghttp2_source.py",
+      "path": "docs/runtime/linux/nghttp2-location-diagnostic-ci-20261210/collect_nghttp2_source.py",
+      "ref": "8433f1b055cbd29bc059db518d6a0635e82e89b3",
+      "git_blob": "ec05316773331ee540e728b925d9d15a93e7912a"
+    },
+    {
+      "name": "nghttp2_diag_plan.json",
+      "path": "docs/runtime/linux/nghttp2-location-diagnostic-ci-20261210/plan.json",
+      "ref": "8433f1b055cbd29bc059db518d6a0635e82e89b3",
+      "git_blob": "2fe5a2825672b90a52957ad6eb1e709772cd9859"
+    },
+    {
+      "name": "diag_policy",
+      "path": "docs/runtime/linux/nghttp2-location-diagnostic-ci-20261210/diagnostic-policy.json",
+      "ref": "8433f1b055cbd29bc059db518d6a0635e82e89b3",
+      "git_blob": "ef6e0dfdf6399e62f229dec839d439a033b6470d"
+    },
+    {
+      "name": "nghttp2_diag_README.md",
+      "path": "docs/runtime/linux/nghttp2-location-diagnostic-ci-20261210/README.md",
+      "ref": "8433f1b055cbd29bc059db518d6a0635e82e89b3",
+      "git_blob": "04dee21b0aba75401725ad9d3f88cd82e91d6073"
+    },
+    {
+      "name": "nghttp2_collector",
+      "path": "docs/runtime/linux/nghttp2-source-ci-20261210/collect_nghttp2_source.py",
+      "ref": "8433f1b055cbd29bc059db518d6a0635e82e89b3",
+      "git_blob": "c5a73cd6e23660eccbdfd60958c086439cfc9a3c"
+    },
+    {
+      "name": "workflow",
+      "path": ".github/workflows/check-runtime-dependency-updates.yml",
+      "ref": "8433f1b055cbd29bc059db518d6a0635e82e89b3",
+      "git_blob": "b6015cc1e9849820c4e195d2fc874809ba8ed6ab"
+    }
+  ],
+  "retrieval": "Existing original source via authorized GitHub file connector only; no archive request."
+}

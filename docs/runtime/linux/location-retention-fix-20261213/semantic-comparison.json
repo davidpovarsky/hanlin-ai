@@ -1,0 +1,564 @@
+{
+  "schema": 1,
+  "at": "2026-12-13T05:59:54.260742+00:00",
+  "stage": "read-only comparison of retained actual synthetic runs",
+  "red_result_sha256": "e1a6cfd3892ec3dec5899d075835f835f064cee2645c7bbb3df73084a6fc79e3",
+  "green_result_sha256": "874cb650bd37d0a44eae86407af4df6d6b05c73beae91228ab21cb8f3be08a92",
+  "scenario_count": 32,
+  "observed_gate_behavior_identical": true,
+  "green_raw_Location_keys": 0,
+  "green_synthetic_marker_artifacts": [],
+  "comparisons": [
+    {
+      "profile": "nghttp2",
+      "scenario": "private-location",
+      "unchanged_observed_gate_fields": [
+        "profile",
+        "scenario",
+        "failure",
+        "receipt_status",
+        "request_events",
+        "connections_closed",
+        "response_read_calls",
+        "timer_calls",
+        "authentication_stub_calls",
+        "real_network_attempts",
+        "process_launch_attempts"
+      ]
+    },
+    {
+      "profile": "xz_gcp",
+      "scenario": "private-location",
+      "unchanged_observed_gate_fields": [
+        "profile",
+        "scenario",
+        "failure",
+        "receipt_status",
+        "request_events",
+        "connections_closed",
+        "response_read_calls",
+        "timer_calls",
+        "authentication_stub_calls",
+        "real_network_attempts",
+        "process_launch_attempts"
+      ]
+    },
+    {
+      "profile": "xz_mac",
+      "scenario": "private-location",
+      "unchanged_observed_gate_fields": [
+        "profile",
+        "scenario",
+        "failure",
+        "receipt_status",
+        "request_events",
+        "connections_closed",
+        "response_read_calls",
+        "timer_calls",
+        "authentication_stub_calls",
+        "real_network_attempts",
+        "process_launch_attempts"
+      ]
+    },
+    {
+      "profile": "zstd_gcp",
+      "scenario": "private-location",
+      "unchanged_observed_gate_fields": [
+        "profile",
+        "scenario",
+        "failure",
+        "receipt_status",
+        "request_events",
+        "connections_closed",
+        "response_read_calls",
+        "timer_calls",
+        "authentication_stub_calls",
+        "real_network_attempts",
+        "process_launch_attempts"
+      ]
+    },
+    {
+      "profile": "zstd_mac",
+      "scenario": "private-location",
+      "unchanged_observed_gate_fields": [
+        "profile",
+        "scenario",
+        "failure",
+        "receipt_status",
+        "request_events",
+        "connections_closed",
+        "response_read_calls",
+        "timer_calls",
+        "authentication_stub_calls",
+        "real_network_attempts",
+        "process_launch_attempts"
+      ]
+    },
+    {
+      "profile": "zstd_gcp",
+      "scenario": "header-cap",
+      "unchanged_observed_gate_fields": [
+        "profile",
+        "scenario",
+        "failure",
+        "receipt_status",
+        "request_events",
+        "connections_closed",
+        "response_read_calls",
+        "timer_calls",
+        "authentication_stub_calls",
+        "real_network_attempts",
+        "process_launch_attempts"
+      ]
+    },
+    {
+      "profile": "xz_gcp",
+      "scenario": "header-cap",
+      "unchanged_observed_gate_fields": [
+        "profile",
+        "scenario",
+        "failure",
+        "receipt_status",
+        "request_events",
+        "connections_closed",
+        "response_read_calls",
+        "timer_calls",
+        "authentication_stub_calls",
+        "real_network_attempts",
+        "process_launch_attempts"
+      ]
+    },
+    {
+      "profile": "nghttp2",
+      "scenario": "header-cap",
+      "unchanged_observed_gate_fields": [
+        "profile",
+        "scenario",
+        "failure",
+        "receipt_status",
+        "request_events",
+        "connections_closed",
+        "response_read_calls",
+        "timer_calls",
+        "authentication_stub_calls",
+        "real_network_attempts",
+        "process_launch_attempts"
+      ]
+    },
+    {
+      "profile": "zstd_gcp",
+      "scenario": "archive-cap",
+      "unchanged_observed_gate_fields": [
+        "profile",
+        "scenario",
+        "failure",
+        "receipt_status",
+        "request_events",
+        "connections_closed",
+        "response_read_calls",
+        "timer_calls",
+        "authentication_stub_calls",
+        "real_network_attempts",
+        "process_launch_attempts"
+      ]
+    },
+    {
+      "profile": "zstd_gcp",
+      "scenario": "deadline",
+      "unchanged_observed_gate_fields": [
+        "profile",
+        "scenario",
+        "failure",
+        "receipt_status",
+        "request_events",
+        "connections_closed",
+        "response_read_calls",
+        "timer_calls",
+        "authentication_stub_calls",
+        "real_network_attempts",
+        "process_launch_attempts"
+      ]
+    },
+    {
+      "profile": "xz_gcp",
+      "scenario": "archive-cap",
+      "unchanged_observed_gate_fields": [
+        "profile",
+        "scenario",
+        "failure",
+        "receipt_status",
+        "request_events",
+        "connections_closed",
+        "response_read_calls",
+        "timer_calls",
+        "authentication_stub_calls",
+        "real_network_attempts",
+        "process_launch_attempts"
+      ]
+    },
+    {
+      "profile": "xz_gcp",
+      "scenario": "deadline",
+      "unchanged_observed_gate_fields": [
+        "profile",
+        "scenario",
+        "failure",
+        "receipt_status",
+        "request_events",
+        "connections_closed",
+        "response_read_calls",
+        "timer_calls",
+        "authentication_stub_calls",
+        "real_network_attempts",
+        "process_launch_attempts"
+      ]
+    },
+    {
+      "profile": "nghttp2",
+      "scenario": "no-location",
+      "unchanged_observed_gate_fields": [
+        "profile",
+        "scenario",
+        "failure",
+        "receipt_status",
+        "request_events",
+        "connections_closed",
+        "response_read_calls",
+        "timer_calls",
+        "authentication_stub_calls",
+        "real_network_attempts",
+        "process_launch_attempts"
+      ]
+    },
+    {
+      "profile": "nghttp2",
+      "scenario": "multiple",
+      "unchanged_observed_gate_fields": [
+        "profile",
+        "scenario",
+        "failure",
+        "receipt_status",
+        "request_events",
+        "connections_closed",
+        "response_read_calls",
+        "timer_calls",
+        "authentication_stub_calls",
+        "real_network_attempts",
+        "process_launch_attempts"
+      ]
+    },
+    {
+      "profile": "nghttp2",
+      "scenario": "oversize",
+      "unchanged_observed_gate_fields": [
+        "profile",
+        "scenario",
+        "failure",
+        "receipt_status",
+        "request_events",
+        "connections_closed",
+        "response_read_calls",
+        "timer_calls",
+        "authentication_stub_calls",
+        "real_network_attempts",
+        "process_launch_attempts"
+      ]
+    },
+    {
+      "profile": "nghttp2",
+      "scenario": "http200",
+      "unchanged_observed_gate_fields": [
+        "profile",
+        "scenario",
+        "failure",
+        "receipt_status",
+        "request_events",
+        "connections_closed",
+        "response_read_calls",
+        "timer_calls",
+        "authentication_stub_calls",
+        "real_network_attempts",
+        "process_launch_attempts"
+      ]
+    },
+    {
+      "profile": "nghttp2",
+      "scenario": "duplicate-length",
+      "unchanged_observed_gate_fields": [
+        "profile",
+        "scenario",
+        "failure",
+        "receipt_status",
+        "request_events",
+        "connections_closed",
+        "response_read_calls",
+        "timer_calls",
+        "authentication_stub_calls",
+        "real_network_attempts",
+        "process_launch_attempts"
+      ]
+    },
+    {
+      "profile": "nghttp2",
+      "scenario": "invalid-length",
+      "unchanged_observed_gate_fields": [
+        "profile",
+        "scenario",
+        "failure",
+        "receipt_status",
+        "request_events",
+        "connections_closed",
+        "response_read_calls",
+        "timer_calls",
+        "authentication_stub_calls",
+        "real_network_attempts",
+        "process_launch_attempts"
+      ]
+    },
+    {
+      "profile": "xz_gcp",
+      "scenario": "missing",
+      "unchanged_observed_gate_fields": [
+        "profile",
+        "scenario",
+        "failure",
+        "receipt_status",
+        "request_events",
+        "connections_closed",
+        "response_read_calls",
+        "timer_calls",
+        "authentication_stub_calls",
+        "real_network_attempts",
+        "process_launch_attempts"
+      ]
+    },
+    {
+      "profile": "xz_gcp",
+      "scenario": "multiple",
+      "unchanged_observed_gate_fields": [
+        "profile",
+        "scenario",
+        "failure",
+        "receipt_status",
+        "request_events",
+        "connections_closed",
+        "response_read_calls",
+        "timer_calls",
+        "authentication_stub_calls",
+        "real_network_attempts",
+        "process_launch_attempts"
+      ]
+    },
+    {
+      "profile": "xz_gcp",
+      "scenario": "empty",
+      "unchanged_observed_gate_fields": [
+        "profile",
+        "scenario",
+        "failure",
+        "receipt_status",
+        "request_events",
+        "connections_closed",
+        "response_read_calls",
+        "timer_calls",
+        "authentication_stub_calls",
+        "real_network_attempts",
+        "process_launch_attempts"
+      ]
+    },
+    {
+      "profile": "xz_gcp",
+      "scenario": "nonascii",
+      "unchanged_observed_gate_fields": [
+        "profile",
+        "scenario",
+        "failure",
+        "receipt_status",
+        "request_events",
+        "connections_closed",
+        "response_read_calls",
+        "timer_calls",
+        "authentication_stub_calls",
+        "real_network_attempts",
+        "process_launch_attempts"
+      ]
+    },
+    {
+      "profile": "xz_gcp",
+      "scenario": "oversize",
+      "unchanged_observed_gate_fields": [
+        "profile",
+        "scenario",
+        "failure",
+        "receipt_status",
+        "request_events",
+        "connections_closed",
+        "response_read_calls",
+        "timer_calls",
+        "authentication_stub_calls",
+        "real_network_attempts",
+        "process_launch_attempts"
+      ]
+    },
+    {
+      "profile": "xz_gcp",
+      "scenario": "second302",
+      "unchanged_observed_gate_fields": [
+        "profile",
+        "scenario",
+        "failure",
+        "receipt_status",
+        "request_events",
+        "connections_closed",
+        "response_read_calls",
+        "timer_calls",
+        "authentication_stub_calls",
+        "real_network_attempts",
+        "process_launch_attempts"
+      ]
+    },
+    {
+      "profile": "xz_gcp",
+      "scenario": "allowed-then-checksum",
+      "unchanged_observed_gate_fields": [
+        "profile",
+        "scenario",
+        "failure",
+        "receipt_status",
+        "request_events",
+        "connections_closed",
+        "response_read_calls",
+        "timer_calls",
+        "authentication_stub_calls",
+        "real_network_attempts",
+        "process_launch_attempts"
+      ]
+    },
+    {
+      "profile": "zstd_gcp",
+      "scenario": "missing",
+      "unchanged_observed_gate_fields": [
+        "profile",
+        "scenario",
+        "failure",
+        "receipt_status",
+        "request_events",
+        "connections_closed",
+        "response_read_calls",
+        "timer_calls",
+        "authentication_stub_calls",
+        "real_network_attempts",
+        "process_launch_attempts"
+      ]
+    },
+    {
+      "profile": "zstd_gcp",
+      "scenario": "multiple",
+      "unchanged_observed_gate_fields": [
+        "profile",
+        "scenario",
+        "failure",
+        "receipt_status",
+        "request_events",
+        "connections_closed",
+        "response_read_calls",
+        "timer_calls",
+        "authentication_stub_calls",
+        "real_network_attempts",
+        "process_launch_attempts"
+      ]
+    },
+    {
+      "profile": "zstd_gcp",
+      "scenario": "empty",
+      "unchanged_observed_gate_fields": [
+        "profile",
+        "scenario",
+        "failure",
+        "receipt_status",
+        "request_events",
+        "connections_closed",
+        "response_read_calls",
+        "timer_calls",
+        "authentication_stub_calls",
+        "real_network_attempts",
+        "process_launch_attempts"
+      ]
+    },
+    {
+      "profile": "zstd_gcp",
+      "scenario": "nonascii",
+      "unchanged_observed_gate_fields": [
+        "profile",
+        "scenario",
+        "failure",
+        "receipt_status",
+        "request_events",
+        "connections_closed",
+        "response_read_calls",
+        "timer_calls",
+        "authentication_stub_calls",
+        "real_network_attempts",
+        "process_launch_attempts"
+      ]
+    },
+    {
+      "profile": "zstd_gcp",
+      "scenario": "oversize",
+      "unchanged_observed_gate_fields": [
+        "profile",
+        "scenario",
+        "failure",
+        "receipt_status",
+        "request_events",
+        "connections_closed",
+        "response_read_calls",
+        "timer_calls",
+        "authentication_stub_calls",
+        "real_network_attempts",
+        "process_launch_attempts"
+      ]
+    },
+    {
+      "profile": "zstd_gcp",
+      "scenario": "second302",
+      "unchanged_observed_gate_fields": [
+        "profile",
+        "scenario",
+        "failure",
+        "receipt_status",
+        "request_events",
+        "connections_closed",
+        "response_read_calls",
+        "timer_calls",
+        "authentication_stub_calls",
+        "real_network_attempts",
+        "process_launch_attempts"
+      ]
+    },
+    {
+      "profile": "zstd_gcp",
+      "scenario": "allowed-then-checksum",
+      "unchanged_observed_gate_fields": [
+        "profile",
+        "scenario",
+        "failure",
+        "receipt_status",
+        "request_events",
+        "connections_closed",
+        "response_read_calls",
+        "timer_calls",
+        "authentication_stub_calls",
+        "real_network_attempts",
+        "process_launch_attempts"
+      ]
+    }
+  ],
+  "limitations": [
+    "No actual network or archive request",
+    "collect() invoked with named stubs; main() not invoked",
+    "No reference authentication or archive/source custody acceptance",
+    "Main stdout path reviewed as unchanged JSON serialization, not executed"
+  ],
+  "review": "Awaiting independent Avner source/evidence receipt"
+}

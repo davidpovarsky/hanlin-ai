@@ -48,7 +48,7 @@
     "scope": "Original nghttp2 collector/reference source review only; no hosted execution credit.",
     "sha256": "f1e9883c0370727d996bec511f495ad740cc25552c061da6587e71a1fbf6aa3f"
   },
-  "collectorSHA256": "890f30c892463d23ab9d95b4ffd7a2214cd7c1286298741e0b82af53176b2f7f",
+  "collectorSHA256": "b56d878efc321a63e5a71670451c37186a28084072bf21530447d577cf72fd73",
   "completeCorrespondingSource": false,
   "compositionAuthority": "Root expressly authorized the four exact diagnostic insertions into the complete closed nghttp2 collector; only diagnostic identity/path labels additionally change.",
   "currentAuthority": {
@@ -112,9 +112,9 @@
         "outcome": "NO_LOCATION_FIELD"
       },
       {
-        "completeValueRetained": true,
+        "completeValueRetained": false,
         "fieldCount": "exactly1",
-        "outcome": "SINGLE_COMPLETE_LOCATION_VALUE_RETAINED",
+        "outcome": "SINGLE_LOCATION_IDENTITY_RETAINED_VALUE_OMITTED",
         "utf8Bytes": "0..8192"
       },
       {
@@ -138,7 +138,7 @@
     "sourceCustodyQualified": false,
     "valueSemantics": "UTF-8 identity of unchanged HTTPResponse.getheaders() values; not raw wire bytes"
   },
-  "diagnosticPolicySHA256": "89fe13f8d43f128fa4f9d4507eddbc764c71a657bceedd2d48a4bf4f07652673",
+  "diagnosticPolicySHA256": "bab49fa27e627d6b11d48b4d553352be0801b0b5c7b7124ee8475a4c3cf218db",
   "distributionAllowed": false,
   "donorCAresFailureAnd238ContextHistoricalOnly": true,
   "expectedArchiveBytes": null,

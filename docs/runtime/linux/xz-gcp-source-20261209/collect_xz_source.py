@@ -462,7 +462,7 @@ def collect(plan, bindings, receipt, deadline):
                     hop['locationBytes'] = len(location_bytes)
                     hop['locationSHA256'] = sha(location_bytes)
                     if len(location_bytes) <= LOCATION_CAP:
-                        hop['privateLocationValue'] = locations[0]
+                        hop['privateLocationValueOmittedForPrivacy'] = True
                     else:
                         hop['privateLocationValueOmittedAboveCap'] = True
                 receipt['http'] = {

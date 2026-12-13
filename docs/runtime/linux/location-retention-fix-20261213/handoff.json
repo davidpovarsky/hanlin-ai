@@ -1,0 +1,299 @@
+{
+  "schema": 2,
+  "created_at": "2026-12-13T06:11:36.230078+00:00",
+  "owner": "Guy / agent-40e5a119ec5745e980476c20a1f24bb0",
+  "parent": "Matan / agent-3aae29ac29ab446899788596fb4a0629",
+  "conversation_id": "conv-37f1ec2403794b598be924905c5d7982",
+  "repository": "davidpovarsky/hanlin-ai",
+  "base_commit": "8433f1b055cbd29bc059db518d6a0635e82e89b3",
+  "status": "SOURCE_READY_FOR_PARENT_GUARDED_PUBLICATION",
+  "publication_root": "/workspace/scratch/aacc42e7b21c/guy_source_retention_fix/publication-candidate",
+  "canonical_paths_count": 12,
+  "publication_paths": [
+    {
+      "path": "docs/runtime/linux/zstd-gcp-source-20261209/collect_zstd_source.py",
+      "family": "zstd",
+      "bytes": 38566,
+      "sha256": "6137ad6c99aefc8058fb5f9eb8ac7a1249126998b94136f8a6d545603600505a",
+      "git_blob": "78043cebe5582c3e6bf521932029c3557a58dc57",
+      "manifestExact": true
+    },
+    {
+      "path": "docs/runtime/linux/zstd-gcp-source-20261209/plan.json",
+      "family": "zstd",
+      "bytes": 9085,
+      "sha256": "1f3b31d31605894b25d27702cf8454af40a7a596e8cb280b465140defd5c1bdc",
+      "git_blob": "75130a03d5448af4117213450dece111d83bbcee",
+      "manifestExact": true
+    },
+    {
+      "path": "docs/runtime/linux/zstd-mac-source-20261209/collect_zstd_source.py",
+      "family": "zstd",
+      "bytes": 38550,
+      "sha256": "70e1abe6b4c41ab245405c73c224b64110a9b728edbfc6d5a2275612e04d891b",
+      "git_blob": "116ef8fdb20259906f266424b5ef371b22e365b5",
+      "manifestExact": true
+    },
+    {
+      "path": "docs/runtime/linux/zstd-mac-source-20261209/plan.json",
+      "family": "zstd",
+      "bytes": 10086,
+      "sha256": "59b55ebcab012faf0737bcaf76a495413a1ecfed2ac0e35e818c1ae7de6b9aee",
+      "git_blob": "18b0c4beab0a5aef8f7c443360b7615e96a9150d",
+      "manifestExact": true
+    },
+    {
+      "path": "docs/runtime/linux/xz-gcp-source-20261209/collect_xz_source.py",
+      "family": "xz",
+      "bytes": 38013,
+      "sha256": "f06930f595e529f35f0978f62f76bb701cff9c490f6ead127530344dcd996647",
+      "git_blob": "8e50b72a9a02600390547ebcfca5d3436b938f6f",
+      "manifestExact": true
+    },
+    {
+      "path": "docs/runtime/linux/xz-gcp-source-20261209/plan.json",
+      "family": "xz",
+      "bytes": 8088,
+      "sha256": "85dd27fe0d9801a9886c56e5f87204f79f9024902d6ae9325b0564ee41ab1428",
+      "git_blob": "f2527d701fd13a9065768814136b7c97ccd60245",
+      "manifestExact": true
+    },
+    {
+      "path": "docs/runtime/linux/xz-mac-source-20261209/collect_xz_source.py",
+      "family": "xz",
+      "bytes": 37997,
+      "sha256": "5ff53b67db3c40a09f7b69966e954b3a28541f3c256a68604040036f0aff2d25",
+      "git_blob": "fbab40e0ae7edf680af5c8e3a779b4b20ab41291",
+      "manifestExact": true
+    },
+    {
+      "path": "docs/runtime/linux/xz-mac-source-20261209/plan.json",
+      "family": "xz",
+      "bytes": 9138,
+      "sha256": "a919fd7a7c2f36dbee19607205ea528f3ef2e36ab3a883beec4c47faad8f173a",
+      "git_blob": "fcce95c1d3af0ab8a75e3f779b0e8bf68c9cf9e7",
+      "manifestExact": true
+    },
+    {
+      "path": "docs/runtime/linux/nghttp2-location-diagnostic-ci-20261210/collect_nghttp2_source.py",
+      "family": "nghttp2",
+      "bytes": 37806,
+      "sha256": "b56d878efc321a63e5a71670451c37186a28084072bf21530447d577cf72fd73",
+      "git_blob": "bc091099db966471158f1faa9d4b76d90fe8956f",
+      "manifestExact": true
+    },
+    {
+      "path": "docs/runtime/linux/nghttp2-location-diagnostic-ci-20261210/diagnostic-policy.json",
+      "family": "nghttp2",
+      "bytes": 1998,
+      "sha256": "bab49fa27e627d6b11d48b4d553352be0801b0b5c7b7124ee8475a4c3cf218db",
+      "git_blob": "43de4309b1e572dbdd92ab6ec73b465bcdf90dce",
+      "manifestExact": true
+    },
+    {
+      "path": "docs/runtime/linux/nghttp2-location-diagnostic-ci-20261210/plan.json",
+      "family": "nghttp2",
+      "bytes": 18436,
+      "sha256": "638a4ae96fedc3552dc99a431bfab9d50da886f7ac966ce03a0e76bf4826a93e",
+      "git_blob": "33b1f9e717c96fe8eeb46a4d3d20c7b47f24daa1",
+      "manifestExact": true
+    },
+    {
+      "path": "docs/runtime/linux/nghttp2-location-diagnostic-ci-20261210/README.md",
+      "family": "nghttp2",
+      "bytes": 4112,
+      "sha256": "07010ffd5965eeb632912180bc2edf1fea305f18cb5998bab454d0e1e92d1dbb",
+      "git_blob": "2873349a2a07f7e581cb547759ef03088f41d408",
+      "manifestExact": true
+    }
+  ],
+  "publication_scope": "New successor commit on PR48 for these12 canonical paths only. ImmutableW8433 and all original runtime source refs remain preserved. No workflow/selector or acquisition dispatch changes.",
+  "publication_manifest_sha256": "374522450bc8c11ae579e10e0ab26e4b0cdea0f636fb275d9cb2203042294ca2",
+  "executed_source_manifest_sha256": "cc1996d841ba27854e2cc0f81464bd1cd2b22c48d01dc305c5c7099bb43fb554",
+  "peer": {
+    "path": "/workspace/scratch/aacc42e7b21c/guy_source_retention_fix/peer-review.json",
+    "original_path": "/workspace/scratch/aacc42e7b21c/avner_reviews/zstd-xz-nghttp2-location-retention-peer-review-20261213.json",
+    "bytes": 27693,
+    "sha256": "79e4fe99877eedcb94c61230cc33d29365d621e11df4831b19a79c3c5998fad6",
+    "decision": "SOURCE_CLEAR_ZSTD_XZ_NGHTTP2_LOCATION_RETENTION_FIXES_ONLY",
+    "reviewer_executed_tests": false
+  },
+  "archive": {
+    "archive": "source-and-synthetic-evidence.zip",
+    "bytes": 834619,
+    "sha256": "4c6a8c8682e9a4f1c1fc6507743083f295ce562739379494600b3087a70b594f",
+    "manifest": "archive-contents.json",
+    "manifest_bytes": 104084,
+    "manifest_sha256": "408a95c58f8ce338c6ec6cdb3ed8c479a695e6006e076972bc156b2627f52780",
+    "file_count": 516,
+    "archive_entries": 517,
+    "uncompressed_source_and_evidence_bytes": 2129914,
+    "all_entries_round_trip_size_sha_verified": true,
+    "combined_owned_allocated_bytes_after": 7843840,
+    "tests_rerun": 0,
+    "source_or_evidence_modified": false,
+    "publication_owner": "Matan",
+    "path": "/workspace/scratch/aacc42e7b21c/guy_source_retention_fix/source-and-synthetic-evidence.zip"
+  },
+  "separate_compact_artifacts": [
+    {
+      "path": "/workspace/scratch/aacc42e7b21c/guy_source_retention_fix/source-manifest-r2.json",
+      "bytes": 6996,
+      "sha256": "374522450bc8c11ae579e10e0ab26e4b0cdea0f636fb275d9cb2203042294ca2"
+    },
+    {
+      "path": "/workspace/scratch/aacc42e7b21c/guy_source_retention_fix/source-manifest.json",
+      "bytes": 6600,
+      "sha256": "cc1996d841ba27854e2cc0f81464bd1cd2b22c48d01dc305c5c7099bb43fb554"
+    },
+    {
+      "path": "/workspace/scratch/aacc42e7b21c/guy_source_retention_fix/test-inputs.json",
+      "bytes": 6307,
+      "sha256": "bbad06e9ffe7466461719018fdc4fad7c20b02298cea43126eca61de996c43cc"
+    },
+    {
+      "path": "/workspace/scratch/aacc42e7b21c/guy_source_retention_fix/test-plan.json",
+      "bytes": 2165,
+      "sha256": "887726834aeab0c7204eae8babb2a395a8a4d8dd59e5f1030ecd5e7396d628f9"
+    },
+    {
+      "path": "/workspace/scratch/aacc42e7b21c/guy_source_retention_fix/test-summary.json",
+      "bytes": 3021,
+      "sha256": "b42e7fbb86b952f0fd9f49b77f09fb03b699658dc214503381cbec0504ce9da2"
+    },
+    {
+      "path": "/workspace/scratch/aacc42e7b21c/guy_source_retention_fix/peer-review.json",
+      "bytes": 27693,
+      "sha256": "79e4fe99877eedcb94c61230cc33d29365d621e11df4831b19a79c3c5998fad6"
+    },
+    {
+      "path": "/workspace/scratch/aacc42e7b21c/guy_source_retention_fix/archive-contents.json",
+      "bytes": 104084,
+      "sha256": "408a95c58f8ce338c6ec6cdb3ed8c479a695e6006e076972bc156b2627f52780"
+    },
+    {
+      "path": "/workspace/scratch/aacc42e7b21c/guy_source_retention_fix/archive-receipt.json",
+      "bytes": 603,
+      "sha256": "8a144e15ab7b120de6a0f617b230cc4bba11879b873bdaad3803520952d9ae24"
+    },
+    {
+      "path": "/workspace/scratch/aacc42e7b21c/guy_source_retention_fix/zstd.patch",
+      "bytes": 2268,
+      "sha256": "8cb10ebf477830b2d9111521fe0c763ba931628eb4db43d3e51ba4d77b6a59fe"
+    },
+    {
+      "path": "/workspace/scratch/aacc42e7b21c/guy_source_retention_fix/xz.patch",
+      "bytes": 2244,
+      "sha256": "1d0f320352ea6d1673f39114900ab46ba579573396bc7a3052a7e60ea816f852"
+    },
+    {
+      "path": "/workspace/scratch/aacc42e7b21c/guy_source_retention_fix/nghttp2-r2.patch",
+      "bytes": 9248,
+      "sha256": "a61021da206cdae4aada61da8614f2165dd7db0c044e3940216b9a5fe1a3a7a7"
+    },
+    {
+      "path": "/workspace/scratch/aacc42e7b21c/guy_source_retention_fix/semantic-comparison.json",
+      "bytes": 14322,
+      "sha256": "3def99da779831f2e3adf8fdebba9d3dbc0ad67160962343c88fc117ffd505b8"
+    },
+    {
+      "path": "/workspace/scratch/aacc42e7b21c/guy_source_retention_fix/review-prose-only.patch",
+      "bytes": 2153,
+      "sha256": "3375bbcaa6cf728c656ef1b7dda46134d004a7a9a8b733de945d127c3d049cf7"
+    }
+  ],
+  "test_summary": {
+    "schema": 1,
+    "kind": "actual local synthetic source controls only",
+    "runtime_platform": "Linux-6.18.64-x86_64-with-glibc2.41",
+    "methods_each_phase": 9,
+    "scenarios_each_phase": 32,
+    "red_expected_privacy_failures": 5,
+    "green_failures_errors_skips": 0,
+    "four_guard_methods_passed_both_phases": true,
+    "all_32_paired_request_response_refusal_close_timer_observations_equal": true,
+    "collect_and_original_JSON_writer_invoked": true,
+    "main_authenticator_real_HTTP_codec_archive_inspector_invoked": false,
+    "real_socket_or_process_attempts": 0,
+    "Mac_profile_names_identify_source_variants_not_actual_Mac_execution": true,
+    "peer_sha256": "79e4fe99877eedcb94c61230cc33d29365d621e11df4831b19a79c3c5998fad6",
+    "stages": {
+      "red": {
+        "result": {
+          "path": "evidence/red/result.json",
+          "sha256": "e1a6cfd3892ec3dec5899d075835f835f064cee2645c7bbb3df73084a6fc79e3",
+          "bytes": 101880
+        },
+        "execution_sha256": "306c603a8adb90bf080dbc14404a0f7578e155f7748a21f97526918e5894e344",
+        "entry_sha256": "195e04f4750bce4eaf906ab0c80f38f16cbe659f730ec9578a6e1284437b0b40",
+        "stdout_sha256": "e5ccfefd57ddb956029464e0b0cf1f9f82758d4277c41fcf957316c89d8d60df",
+        "stderr_sha256": "869ae11caa040c6c3cd54372d0dace981952341c22fff4f81d7cc82165886df6",
+        "actual_start": "2026-12-13T05:59:07.220518+00:00",
+        "actual_end": "2026-12-13T05:59:07.715575+00:00",
+        "methods": 9,
+        "scenarios": 32,
+        "failures": 5,
+        "errors": 0,
+        "skips": 0,
+        "actual_child_returncode": 1,
+        "child_reaped": true,
+        "signals": [],
+        "elapsed_after_closure_seconds": 0.49507001600431977,
+        "conservative_parent_child_RSS_peak_bytes": 85196800,
+        "owned_combined_bytes": 4009984,
+        "python": "3.12.16 (main, Oct 26 2026, 14:08:45) [Clang 23.1.3 ]",
+        "source_inputs_unchanged": true
+      },
+      "green": {
+        "result": {
+          "path": "evidence/green/result.json",
+          "sha256": "874cb650bd37d0a44eae86407af4df6d6b05c73beae91228ab21cb8f3be08a92",
+          "bytes": 102009
+        },
+        "execution_sha256": "2468d1593540503d5d773ee7b5c8e6c37bb37badf7927c96780f84998d933852",
+        "entry_sha256": "5b81061fc453d48f48e7e6a71416b8fe7c6f1c1efea37503690d66146c012d6f",
+        "stdout_sha256": "e311e7be48c72880d178d41a32617a35ef507596a782c30daeb19eb315f60207",
+        "stderr_sha256": "b7dc63c0ef7e35aad04234afad00509604ac5c1d3984194b9b96c9acb2461573",
+        "actual_start": "2026-12-13T05:59:14.841034+00:00",
+        "actual_end": "2026-12-13T05:59:15.345327+00:00",
+        "methods": 9,
+        "scenarios": 32,
+        "failures": 0,
+        "errors": 0,
+        "skips": 0,
+        "actual_child_returncode": 0,
+        "child_reaped": true,
+        "signals": [],
+        "elapsed_after_closure_seconds": 0.5043067539954791,
+        "conservative_parent_child_RSS_peak_bytes": 85196800,
+        "owned_combined_bytes": 6414336,
+        "python": "3.12.16 (main, Oct 26 2026, 14:08:45) [Clang 23.1.3 ]",
+        "source_inputs_unchanged": true
+      }
+    }
+  },
+  "unchanged": [
+    "all collector source predicates and caps",
+    "all runtime refs",
+    "normal nghttp2 archive collector",
+    "workflow",
+    "Brotli owner Nevo source",
+    "Main UI SDK and MiniApps",
+    "all executed candidate inputs and raw evidence"
+  ],
+  "source_review_findings_remaining": [],
+  "current_acquisition_CI_runtime_binding": "UNBOUND for successor; parent must bind genuine source/plan/pack/workflow and fresh admission before any future entry",
+  "status_boundaries": {
+    "SOURCE_LOCAL_SYNTHETIC": "PASS",
+    "SOURCE_INDEPENDENT_REVIEW": "PASS exact37452245",
+    "BUILD": "NOT_RUN",
+    "NATIVE": "NOT_RUN",
+    "PHYSICAL": "NOT_RUN",
+    "TestFlight": "NOT_RUN",
+    "new_custody_rows": 0,
+    "G0_G1_G6": "UNCHANGED_OPEN"
+  },
+  "writer_publication_or_dispatch_performed": false,
+  "additional_tests_after_original_RED_GREEN": 0,
+  "next_owner": "Matan owns guarded publication, compact raw archive retention and any later separately admitted execution."
+}

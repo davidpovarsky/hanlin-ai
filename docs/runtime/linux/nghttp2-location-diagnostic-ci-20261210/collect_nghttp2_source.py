@@ -494,7 +494,7 @@ def collect(plan, bindings, receipt, deadline):
                            'safeHeaders': [[k, v] for k, v in headers if k.lower() in SAFE_HEADERS],
                            'omittedHeaderNames': sorted({k for k, v in headers if k.lower() not in SAFE_HEADERS}),
                            'redirectsFollowed': 0, 'entityBytesOnlyNotHTTPFraming': True}
-        # Retain Location evidence privately; it never selects a request target.
+        # Retain Location identities only; they never select a request target.
         location_values = [v for k, v in headers if k.lower() == 'location']
         location_bytes = [value.encode('utf-8') for value in location_values]
         location_identities = [
@@ -515,9 +515,8 @@ def collect(plan, bindings, receipt, deadline):
         elif len(location_bytes[0]) > LOCATION_CAP:
             location_trace['outcome'] = 'SINGLE_LOCATION_EXCEEDS_CAP_VALUE_NOT_RETAINED'
         else:
-            location_trace['outcome'] = 'SINGLE_COMPLETE_LOCATION_VALUE_RETAINED'
-            location_trace['completeValueRetained'] = True
-            location_trace['privateLocationValue'] = location_values[0]
+            location_trace['outcome'] = 'SINGLE_LOCATION_IDENTITY_RETAINED_VALUE_OMITTED'
+            location_trace['privateLocationValueOmittedForPrivacy'] = True
         receipt['locationEvidenceIdentity'] = dict(
             write_json(OUTPUT / 'location-evidence.private.json', location_trace),
             logicalName='location-evidence.private.json', privateOnly=True)
