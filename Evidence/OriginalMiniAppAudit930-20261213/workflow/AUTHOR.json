@@ -1,0 +1,90 @@
+{
+  "schema": "hanlin-original-audit-hosted-workflow-author.v1",
+  "repository": "davidpovarsky/hanlin-ai",
+  "author": "/root/presentation_sdk",
+  "status": "WHOLE_SOURCE_MEMBERSHIP_READBACK_EXACT_NO_EXECUTION",
+  "source": {
+    "git": "bb36715c4389df6af7af56edc76d74cb6310f205",
+    "bytes": 90500,
+    "sha256": "d5fb7a0692c3304c453143c5a21285b8202ea626a0a9d8125449685bbf2b256e"
+  },
+  "candidate": {
+    "git": "d55aa7db392ffeae3a37c39239b34ce33450d7b0",
+    "bytes": 284104,
+    "sha256": "a176221c8792554ce43a906b8634d6bbb01567a7e7933a1ca0bbb0ba558f8881"
+  },
+  "members": [
+    {
+      "role": "workflow",
+      "git": "d55aa7db392ffeae3a37c39239b34ce33450d7b0",
+      "bytes": 284104,
+      "sha256": "a176221c8792554ce43a906b8634d6bbb01567a7e7933a1ca0bbb0ba558f8881",
+      "wholeUTF8ReadbackExact": true
+    },
+    {
+      "role": "inverse",
+      "git": "f8f5770df69a85947b98f9a5cc6711dcc13779cc",
+      "bytes": 204295,
+      "sha256": "a827f673d8932985e7d34760f317d998c4b46ec490e3deba8b80275faa849d99",
+      "wholeUTF8ReadbackExact": true
+    },
+    {
+      "role": "patch",
+      "git": "efc4c66a3fc6adc7750fcdcb782d6e5c6db3a66d",
+      "bytes": 96786,
+      "sha256": "8dc5434b0e2a46d206c67b768981a96e916eb394d4ae0760ce02e943915f0be7",
+      "wholeUTF8ReadbackExact": true
+    },
+    {
+      "role": "README",
+      "git": "227f4e81bc846d1c5639d87a5e04474dc72088b3",
+      "bytes": 6339,
+      "sha256": "d05f502e5500572d518e8b9a68ba2c7e12bd32774d7fc5c25ad85e1395e43312",
+      "wholeUTF8ReadbackExact": true
+    },
+    {
+      "role": "SOURCE",
+      "git": "bb36715c4389df6af7af56edc76d74cb6310f205",
+      "bytes": 90500,
+      "sha256": "d5fb7a0692c3304c453143c5a21285b8202ea626a0a9d8125449685bbf2b256e",
+      "wholeUTF8ReadbackExact": true
+    }
+  ],
+  "payloadCount": 5,
+  "payloadBytes": 682024,
+  "preimage": {
+    "path": ".github/workflows/build-ios26-unsigned-ipa.yml",
+    "git": "f5eda56fac4e34508889bb11cf889fffef5d1c65",
+    "bytes": 230967,
+    "sha256": "5d2b7d26c6ba75bc3c126752ed61e1cf43d2a7aa26a4c340f71a7696e05a82c1"
+  },
+  "productCommit": "9308600a2b55ea5a11a40263f65e6ae44e751155",
+  "proof": {
+    "authorSequentialGroups": 33,
+    "cumulativeLineGroups": 32,
+    "refinementLineGroups": 9,
+    "strictContextHunks": 28,
+    "allWholeForwardAndReverse": true,
+    "oldInputs": 25,
+    "oldJobBodiesProtected": 30,
+    "originalWholeHelpers": 16,
+    "hostedDerivativeHelpers": 3,
+    "finalFunctionCount": 30
+  },
+  "authorOperations": [
+    "GitHub immutable source/evidence blob creation",
+    "official whole-body immutable readback",
+    "pure source-data hashing, comparison and proof construction"
+  ],
+  "authorDidNotPerform": [
+    "host or product execution",
+    "syntax/bytecode check",
+    "npm install",
+    "workflow dispatch",
+    "Git tree/commit/ref update",
+    "native build/device/UI"
+  ],
+  "independentPeer": "Share sole peer pending durable receipt; operative/mechanics review reported clear",
+  "rootInertCheck": "Root reports separate actual final d55 YAML/Python verification; this author does not reattribute it as own execution",
+  "readbackLimit": "This record covers complete UTF8 source bodies and their Git/length/SHA identities, not future hosted data or test success."
+}
