@@ -117,11 +117,11 @@ struct HanlinLocalOutputProjection {
         }
         
         // 检测累积输出中是否出现停止标记
-        if accumulatedOutput.contains("im_end") {
+        if accumulatedOutput.contains("<|im_end|>") {
             // 检测到停止标记后调用停止方法，让底层模型尽快结束生成
             return false
         }
-        if accumulatedOutput.contains("im_start") {
+        if accumulatedOutput.contains("<|im_start|>") {
             // 检测到停止标记后调用停止方法，让底层模型尽快结束生成
             return false
         }
