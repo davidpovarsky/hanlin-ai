@@ -475,7 +475,23 @@ struct HanlinAgentConfigurationView: View {
                     TextField(text("Child instructions"), text: $child.instructions, axis: .vertical)
                     Toggle(text("Pin current revision"), isOn: Binding(
                         get: { child.revision != nil },
-                        set: { pin in child.revision = pin ? models.first { $0.id == child.agentID }?.agentProfile?.revision : nil }))
+                        set: { pin in
+                            guard pin else {
+                                child.revision = nil
+                                return
+                            }
+                            do {
+                                let rows = try modelContext.fetch(FetchDescriptor<AllModels>()).filter {
+                                    !$0.isDeleted && $0.modelContext === modelContext
+                                        && $0.identity == "agent" && $0.id == child.agentID
+                                }
+                                guard rows.count == 1, let row = rows.first,
+                                      let current = try row.agentProfileSnapshot() else {
+                                    throw HanlinHostError.staleContext
+                                }
+                                child.revision = current.revision
+                            } catch { self.error = error.localizedDescription }
+                        }))
                     if let revision = child.revision { LabeledContent(text("Revision"), value: revision.formatted()) }
                 } label: {
                     Text(models.first { $0.id == child.agentID }?.presentationName ?? child.agentID.uuidString)
