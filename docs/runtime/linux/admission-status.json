@@ -1,6 +1,6 @@
 {
   "automaticRoutingEnabled": false,
-  "conversationID": "conv-ff770f81be75451e8b0afb40f1d7e7da",
+  "conversationID": "conv-37f1ec2403794b598be924905c5d7982",
   "distributionAllowed": false,
   "executedObservations": {
     "adaRetainedNoticeActualCustody": {
@@ -811,21 +811,69 @@
       "vmmKernel": "7.3.8-0-virt",
       "warmupsPerRoute": 5
     },
+    "recoveryV2SourceContinuation": {
+      "BUILD": "NO_NEW_APP_PASS",
+      "DarwinObserver7": "NOT_ENTERED",
+      "GitArchiveAcquisition": "NOT_DISPATCHED",
+      "NATIVE": "NO_NEW_PRODUCT_PASS",
+      "PHYSICAL": "NO_NEW_PASS",
+      "TestFlight": "NO_NEW_UPLOAD",
+      "allExistingGateStatusesPreserved": true,
+      "conversationID": "conv-37f1ec2403794b598be924905c5d7982",
+      "currentCustodyAuthorityReviewedAtUTC": "2026-12-10T23:20:00.897840+00:00",
+      "currentCustodyIsReusedAcceptedEvidence": true,
+      "evidencePaths": [
+        "docs/runtime/linux/receipt-cleanup-20261213/README.md",
+        "docs/runtime/linux/cleanup-exit-race-20261213/README.md",
+        "docs/runtime/linux/timeout-deadline-20261213/README.md"
+      ],
+      "newCustodyRows": 0,
+      "observedAtUTC": "2026-12-13T04:16:36.150908+00:00",
+      "previousConversationRecoveryOnly": "conv-ff770f81be75451e8b0afb40f1d7e7da",
+      "previousStatusObservedAtUTC": "2026-12-09T19:49:36.528920+00:00",
+      "priorCurrentAcceptedSourceCustody": {
+        "accepted": 238,
+        "authorityPath": "docs/runtime/linux/ada-retained-notice-results-20261209/root-intake.json",
+        "correspondingSourceOrLicenseClosureClaimed": false,
+        "fullIdentitySetDigestRecomputed": false,
+        "latestSingleAddition": [
+          "ada",
+          "ada-4.1.1.tar.gz",
+          "a755608c8f4be9116365ee73e1154139c5fd93e441310ace19a5974b2f7a6b9923206fa686f9a9a9c9759fbf2b5b726f08bd8bf8606cb076c7ba335672176538"
+        ],
+        "observedAtUTC": "2026-12-09T19:49:36.528920+00:00",
+        "previousAuthorityPath": "docs/runtime/linux/hdrhistogram-c-redirect-results-20261209/root-intake.json",
+        "previousAuthoritySHA256": "e026841d464d66c00ac73f01dfe978c7e7670caf74368f7198c04bf11ea95437",
+        "totalLiteralRows": 266,
+        "unresolved": 28
+      },
+      "priorG0Reason": "No accepted combined-work distribution model or alternate rightsholder grant. Current independently reviewed literal recipe-source custody is 238/266 with 28 unresolved, including separately accepted SQLite, Bash, HdrHistogram and Ada base archives. The original 266-row/76-custody ledger and earlier 234/235/236/237 snapshots remain historical evidence. Forty origin-group recipes and all 56 installed APK identities are retained. Full corresponding source, additional installation scripts, complete notices/toolchains, source-to-installed-build correspondence, immutable provenance/signature decisions, combined-work and Apple distribution acceptance remain open. Twelve already accepted Bash local/patch inputs are not recounted; the 5.3 base archive does not reproduce installed 5.3.9-r2. HdrHistogram recipe checksum verification does not authenticate its observed PAX Git comment. Earlier failed operations remain unchanged. The accepted Ada archive row excludes the already accepted use-any-simdjson-version.patch. Two retained Ada notice candidates do not establish full coverage of the declared ( Apache-2.0 OR MIT ) AND CC0-1.0 expression; noticeInventoryComplete remains false. The original Ada failed notice-selection operation and later R1 NO_DISPATCH remain unchanged.",
+      "sourceCommits": [
+        "d17de02eb04eca31a0170629ddc1d964f1317d31",
+        "0584d9317f4f1374ead7501c67fc44a242ad37b6",
+        "e1d9e67b195ad80b4e415f8cbafaf991bb38328f",
+        "2715c29f5d0d21c178cfe910719d5a7a40bf2d5e"
+      ]
+    },
     "currentAcceptedSourceCustody": {
-      "accepted": 238,
-      "authorityPath": "docs/runtime/linux/ada-retained-notice-results-20261209/root-intake.json",
+      "accepted": 243,
+      "authorityPath": "docs/runtime/linux/libunistring-source-ci-root-intake-20261210/root-intake.json",
+      "authoritySHA256": "208b1620959efaa70f08b91e1a150f1714043b2fc7bea808e5dd6e628a229e83",
       "correspondingSourceOrLicenseClosureClaimed": false,
       "fullIdentitySetDigestRecomputed": false,
       "latestSingleAddition": [
-        "ada",
-        "ada-4.1.1.tar.gz",
-        "a755608c8f4be9116365ee73e1154139c5fd93e441310ace19a5974b2f7a6b9923206fa686f9a9a9c9759fbf2b5b726f08bd8bf8606cb076c7ba335672176538"
+        "libunistring",
+        "libunistring-1.4.2.tar.xz",
+        "0215f7f40f426227eca5174140654a3fa43ac1520eeb212c2ba08043470f905687b2703afdda12e9635359a6187643900136b6bb11b422bd7567d17ca71b555f"
       ],
-      "observedAtUTC": "2026-12-09T19:49:36.528920+00:00",
-      "previousAuthorityPath": "docs/runtime/linux/hdrhistogram-c-redirect-results-20261209/root-intake.json",
-      "previousAuthoritySHA256": "e026841d464d66c00ac73f01dfe978c7e7670caf74368f7198c04bf11ea95437",
+      "newCustodyRowsDuringRecoveryV2": 0,
+      "observedAtUTC": "2026-12-10T23:20:00.897840+00:00",
+      "previousAuthorityPath": "docs/runtime/linux/curl-source-ci-root-intake-20261210/root-intake.json",
+      "previousAuthoritySHA256": "fc3679548288b3668b408e729b7944a6a0f6788894cb4fd3053694843cb52beb",
+      "remainingVectorPath": "docs/runtime/linux/libunistring-source-ci-root-intake-20261210/remaining23-identities.json",
+      "remainingVectorSHA256": "d002dd80da8cc8c05e40386edfdf6c85ed7a5fdfb63d18e0e86e03d2598e7901",
       "totalLiteralRows": 266,
-      "unresolved": 28
+      "unresolved": 23
     },
     "currentCandidateMetadata0504": {
       "G0Approved": false,
@@ -3712,7 +3760,7 @@
   "gates": [
     {
       "id": "G0",
-      "reason": "No accepted combined-work distribution model or alternate rightsholder grant. Current independently reviewed literal recipe-source custody is 238/266 with 28 unresolved, including separately accepted SQLite, Bash, HdrHistogram and Ada base archives. The original 266-row/76-custody ledger and earlier 234/235/236/237 snapshots remain historical evidence. Forty origin-group recipes and all 56 installed APK identities are retained. Full corresponding source, additional installation scripts, complete notices/toolchains, source-to-installed-build correspondence, immutable provenance/signature decisions, combined-work and Apple distribution acceptance remain open. Twelve already accepted Bash local/patch inputs are not recounted; the 5.3 base archive does not reproduce installed 5.3.9-r2. HdrHistogram recipe checksum verification does not authenticate its observed PAX Git comment. Earlier failed operations remain unchanged. The accepted Ada archive row excludes the already accepted use-any-simdjson-version.patch. Two retained Ada notice candidates do not establish full coverage of the declared ( Apache-2.0 OR MIT ) AND CC0-1.0 expression; noticeInventoryComplete remains false. The original Ada failed notice-selection operation and later R1 NO_DISPATCH remain unchanged.",
+      "reason": "No accepted combined-work distribution model or alternate rightsholder grant. The latest root-accepted literal recipe-source custody is 243/266 with 23 unresolved, as recorded by docs/runtime/linux/libunistring-source-ci-root-intake-20261210/root-intake.json and its remaining23 vector. This recovery adds zero custody rows; the Git source profile and offline reference pack are preparation, not an accepted source archive. Full corresponding source, all notices/install scripts/toolchains, source-to-installed-build correspondence, signature decisions, combined-work and Apple distribution acceptance remain open. Earlier 238/266 and other intermediate custody snapshots, failures and qualifications are retained as historical evidence; no earlier archive or notice qualification is broadened. G0 remains BLOCKED.",
       "status": "BLOCKED",
       "tasks": [
         "1221274730156742"
@@ -3772,7 +3820,7 @@
     }
   ],
   "masterTask": "1221274717260888",
-  "observedAtUTC": "2026-12-09T19:49:36.528920+00:00",
+  "observedAtUTC": "2026-12-13T04:16:36.150908+00:00",
   "phase": "INTERNAL_POC_AND_ADMISSION",
   "productionDependencyAdded": false,
   "productionProviderRegistered": false,
