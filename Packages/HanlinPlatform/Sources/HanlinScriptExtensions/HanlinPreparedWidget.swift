@@ -17,10 +17,13 @@ public struct HanlinWidgetActionContext: Codable, Hashable, Sendable {
     public let presentation: HanlinNativePresentationRequest?
     /// Optional for old persisted commands and ordinary widgets.
     public let presentationRevision: UInt64?
+    /// A placement's optional text override for the existing widget-param environment value.
+    public let placementParameter: String?
 
     public init(identity: HanlinScriptExtensionIdentity, engine: HanlinWidgetEngine,
                 artifactSHA256: String, family: String, environment: [String: HanlinValue] = [:],
                 actions: [HanlinWidgetActionDeclaration] = [], resources: [String: URL] = [:],
+                placementParameter: String? = nil,
                 presentation: HanlinNativePresentationRequest? = nil, presentationRevision: UInt64? = nil) {
         self.identity = identity
         self.engine = engine
@@ -31,6 +34,7 @@ public struct HanlinWidgetActionContext: Codable, Hashable, Sendable {
         self.resources = resources
         self.presentation = presentation
         self.presentationRevision = presentationRevision
+        self.placementParameter = placementParameter
     }
 }
 
@@ -292,10 +296,12 @@ public enum HanlinWidgetPreparation {
     /// authored output or error content are written to the system log.
     private static func recordRetainedExpoRender(
         snapshot: HanlinScriptExtensionSnapshot, widget: HanlinScriptWidgetSnapshot,
-        instance: HanlinWidgetInstance, programSHA256: String, stateRevision: UInt64
+        instance: HanlinWidgetInstance, programSHA256: String, stateRevision: UInt64,
+        placementParameter: String?
     ) {
         guard let retained = snapshot.widgetLastSuccessfulRenders.first(where: {
-            $0.matches(widget: widget, instance: instance, programSHA256: programSHA256)
+            $0.matches(widget: widget, instance: instance, programSHA256: programSHA256,
+                placementParameter: placementParameter)
         }) else { return }
         let identity = widget.identity
         let fields = [identity.installedPackageID.rawValue, identity.packageID.rawValue,
@@ -306,7 +312,10 @@ public enum HanlinWidgetPreparation {
         renderLogger.error("widget_render_retained v=1 engine=expo identitySHA256=\(identitySHA256, privacy: .public) generation=\(identity.generation) family=\(widget.family, privacy: .public) programSHA256=\(programSHA256, privacy: .public) stateRevision=\(stateRevision) renderSHA256=\(retained.renderSHA256, privacy: .public) pid=\(ProcessInfo.processInfo.processIdentifier)")
     }
 
-    public static func prepare(store: HanlinScriptExtensionStore, entityID: String, family: String) -> HanlinPreparedWidget {
+    /// nil preserves the original environment; an empty string is an explicit override.
+    /// The placement shares the selected instance's state, not its parameter.
+    public static func prepare(store: HanlinScriptExtensionStore, entityID: String, family: String,
+                               placementParameter: String? = nil) -> HanlinPreparedWidget {
         do {
           var prepared = HanlinPreparedWidget.failure("Widget preparation did not finish")
           try store.update { snapshot in
@@ -325,7 +334,12 @@ public enum HanlinWidgetPreparation {
             if case let .malformed(reason) = widget.payload { throw HanlinScriptWidgetError(reason) }
             guard !snapshot.inactiveWidgetInstallations.contains(widget.identity.installedPackageID.rawValue) else { throw HanlinScriptWidgetError("Widget package is being updated or is disabled.") }
             guard widget.validUntil > .now else { throw HanlinScriptWidgetError("The widget snapshot has expired. Open Hanlin to republish it.") }
-            if widget.engine == .legacy { prepared = .legacy(widget); return snapshot }
+            if widget.engine == .legacy {
+                guard placementParameter == nil else {
+                    throw HanlinScriptWidgetError("This legacy widget does not support a placement parameter.")
+                }
+                prepared = .legacy(widget); return snapshot
+            }
             guard let instance = snapshot.widgetInstances.first(where: { $0.identity == widget.identity && $0.engine == widget.engine }) else {
                 throw HanlinScriptWidgetError("This widget instance is no longer active.")
             }
@@ -335,12 +349,14 @@ public enum HanlinWidgetPreparation {
             var environment: [String: HanlinValue] = ["widgetFamily": .string(family), "family": .string(family),
                 "timestamp": .number(Date.now.timeIntervalSince1970 * 1_000)]
             environment["settings"] = try HanlinWidgetJSON.value(instance.settings.mapValues { $0.toAny() })
+            if let placementParameter { environment["widget-param"] = .string(placementParameter) }
             if case let .scriptwidget(descriptor) = widget.payload {
                 environment.merge(descriptor.environment ?? [:]) { current, _ in current }
             }
             let resources = try store.materializeResources(program.resources, identity: widget.identity)
             let context = HanlinWidgetActionContext(identity: widget.identity, engine: widget.engine, artifactSHA256: digest,
-                family: family, environment: environment, actions: program.actions, resources: resources)
+                family: family, environment: environment, actions: program.actions, resources: resources,
+                placementParameter: placementParameter)
             if widget.engine == .expo {
                 let props = state?.values ?? {
                     if case let .expo(descriptor) = widget.payload { return descriptor.props ?? [:] }
@@ -353,15 +369,17 @@ public enum HanlinWidgetPreparation {
                     node = try HanlinWidgetJSON.value(rendered)
                 } catch {
                     guard let cached = try? store.lastSuccessfulWidgetNode(in: snapshot, widget: widget,
-                        instance: instance, programSHA256: digest), case let .expo(previous) = cached else { throw error }
+                        instance: instance, programSHA256: digest, placementParameter: placementParameter),
+                        case let .expo(previous) = cached else { throw error }
                     prepared = .expo(node: previous, context: context)
                     recordRetainedExpoRender(snapshot: snapshot, widget: widget, instance: instance,
-                        programSHA256: digest, stateRevision: state?.revision ?? 0)
+                        programSHA256: digest, stateRevision: state?.revision ?? 0,
+                        placementParameter: placementParameter)
                     return snapshot
                 }
                 prepared = .expo(node: node, context: context)
                 let record = try store.storeSuccessfulWidgetNode(.expo(node), widget: widget,
-                    instance: instance, programSHA256: digest)
+                    instance: instance, programSHA256: digest, placementParameter: placementParameter)
                 return snapshot.retainingSuccessfulWidgetRender(record)
             }
             let result: HanlinScriptWidgetExecution
@@ -371,13 +389,14 @@ public enum HanlinWidgetPreparation {
                     nativeIdentity: try HanlinScriptWidgetRuntime.nativeIdentity(widget.identity, artifactSHA256: digest))
             } catch {
                 guard let cached = try? store.lastSuccessfulWidgetNode(in: snapshot, widget: widget,
-                    instance: instance, programSHA256: digest), case let .scriptwidget(previous) = cached else { throw error }
+                    instance: instance, programSHA256: digest, placementParameter: placementParameter),
+                    case let .scriptwidget(previous) = cached else { throw error }
                 prepared = .scriptwidget(node: previous, context: context)
                 return snapshot
             }
             prepared = .scriptwidget(node: result.node, context: context)
             let record = try store.storeSuccessfulWidgetNode(.scriptwidget(result.node), widget: widget,
-                instance: instance, programSHA256: digest)
+                instance: instance, programSHA256: digest, placementParameter: placementParameter)
             // ScriptWidget scripts can populate typed storage during timeline
             // preparation too. Publish those writes in this same transaction;
             // a concurrent AppIntent cannot be overwritten by an old read.

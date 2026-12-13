@@ -85,10 +85,14 @@ public struct HanlinWidgetConfigurationIntent: WidgetConfigurationIntent {
     @Parameter(title: LocalizedStringResource("Widget instance", table: "HanlinAppIntents"))
     public var package: HanlinScriptPackageEntity?
 
+    @Parameter(title: LocalizedStringResource("Widget parameter", table: "HanlinAppIntents"))
+    public var parameter: String?
+
     public init() {}
 
-    public init(package: HanlinScriptPackageEntity?) {
+    public init(package: HanlinScriptPackageEntity?, parameter: String? = nil) {
         self.package = package
+        self.parameter = parameter
     }
 }
 public struct HanlinWidgetEntry: TimelineEntry {
@@ -130,12 +134,14 @@ public struct HanlinWidgetTimelineProvider: AppIntentTimelineProvider {
         case .accessoryInline: familyName = "accessoryInline"
         default: return .init(date: .now, presentation: .failure("Unsupported widget family"))
         }
+        let placementParameter = configuration.parameter
         let presentation = await Task.detached(priority: .userInitiated) {
             do {
                 let store = try HanlinScriptExtensionStore()
                 let snapshot = try store.load()
                 let resolved = snapshot?.widgetEntityMigrations[id] ?? id
-                return HanlinWidgetPreparation.prepare(store: store, entityID: resolved, family: familyName)
+                return HanlinWidgetPreparation.prepare(store: store, entityID: resolved, family: familyName,
+                    placementParameter: placementParameter)
             } catch {
                 if let diag = HanlinScriptExtensionStore.latestDiagnostic {
                     return HanlinPreparedWidget.failure("\(diag.userFacingHeadline) (\(diag.correlationID))")
