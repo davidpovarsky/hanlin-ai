@@ -1,0 +1,211 @@
+{
+  "schema": "HANLIN_MINI_CMS_SELECTED_ACTUAL_ACCEPTANCE_V1",
+  "status": "PASS_THREE_NEW_METHODS_FIVE_FAILURE_SUBTESTS",
+  "source": {
+    "commit": "a41a7f1ab75e9a777bc924efc98c82bc551f84a0",
+    "parent": "9bc58e5134afab94e3a06b09ed7ed1bfbfa487b0",
+    "tree": "57a104e6e061df254ec5e3c426547746d41e5f84",
+    "sourceCandidate": "0291a9963f8bcde2499c587547b788839831eb1e",
+    "transportCandidate": "f04894890686066d247cf41e0030e4bcef1a688e",
+    "transportSolePeer": "3aa64c89fe65af1741660c0fab2ebb71a51f8707",
+    "transportAuthor": "f1c45dc069500365a69a05006542da65b73e17c0"
+  },
+  "actual": {
+    "startedUTC": "2026-12-13T12:38:34.226394+00:00",
+    "finishedUTC": "2026-12-13T12:38:35.672475+00:00",
+    "elapsedSeconds": 1.4461116349993972,
+    "providerReturnCode": 0,
+    "providerDuration": 1.6,
+    "python": {
+      "executable": "/usr/bin/python3.12",
+      "version": "3.12.3 (main, Nov 25 2026, 18:13:16) [GCC 13.3.0]"
+    },
+    "cryptographyVersion": "51.0.1",
+    "interfaces": {
+      "NameOID.COMMON_NAME": true,
+      "NameOID.ORGANIZATIONAL_UNIT_NAME": true,
+      "ec.SECP256R1": true,
+      "ec.generate_private_key": true,
+      "hashes.SHA1": true,
+      "hashes.SHA256": true,
+      "pkcs12.load_key_and_certificates": true,
+      "pkcs12.serialize_key_and_certificates": true,
+      "serialization.BestAvailableEncryption": true,
+      "serialization.Encoding.DER": true,
+      "serialization.Encoding.PEM": true,
+      "serialization.PublicFormat.SubjectPublicKeyInfo": true,
+      "x509.Certificate.fingerprint": true,
+      "x509.Certificate.not_valid_after_utc": true,
+      "x509.Certificate.not_valid_before_utc": true,
+      "x509.Certificate.public_bytes": true,
+      "x509.CertificateBuilder": true,
+      "x509.Name": true,
+      "x509.NameAttribute": true,
+      "x509.load_pem_x509_certificates": true,
+      "x509.random_serial_number": true
+    },
+    "tests": {
+      "errors": 0,
+      "failures": 0,
+      "fixtureContractPrepareCalls": 7,
+      "prepareCallCountMeaning": "Source contract of the exact three methods, not a separate runtime spy.",
+      "run": 3,
+      "selected": [
+        "test_cms_keychain_routing.CMSKeychainRoutingTests.test_installed_selection_reaches_all_four_native_cms_sites",
+        "test_cms_keychain_routing.CMSKeychainRoutingTests.test_p12_retains_original_implicit_cms_and_decoder_defaults",
+        "test_cms_keychain_routing.CMSKeychainRoutingTests.test_native_cms_failure_stops_each_reachable_phase_without_fallback"
+      ],
+      "skipped": 0,
+      "subtests": [
+        {
+          "case": "test_native_cms_failure_stops_each_reachable_phase_without_fallback (test_cms_keychain_routing.CMSKeychainRoutingTests.test_native_cms_failure_stops_each_reachable_phase_without_fallback) (phase='resolver')",
+          "success": true,
+          "test": "test_cms_keychain_routing.CMSKeychainRoutingTests.test_native_cms_failure_stops_each_reachable_phase_without_fallback"
+        },
+        {
+          "case": "test_native_cms_failure_stops_each_reachable_phase_without_fallback (test_cms_keychain_routing.CMSKeychainRoutingTests.test_native_cms_failure_stops_each_reachable_phase_without_fallback) (phase='readback-initial')",
+          "success": true,
+          "test": "test_cms_keychain_routing.CMSKeychainRoutingTests.test_native_cms_failure_stops_each_reachable_phase_without_fallback"
+        },
+        {
+          "case": "test_native_cms_failure_stops_each_reachable_phase_without_fallback (test_cms_keychain_routing.CMSKeychainRoutingTests.test_native_cms_failure_stops_each_reachable_phase_without_fallback) (phase='discovery')",
+          "success": true,
+          "test": "test_cms_keychain_routing.CMSKeychainRoutingTests.test_native_cms_failure_stops_each_reachable_phase_without_fallback"
+        },
+        {
+          "case": "test_native_cms_failure_stops_each_reachable_phase_without_fallback (test_cms_keychain_routing.CMSKeychainRoutingTests.test_native_cms_failure_stops_each_reachable_phase_without_fallback) (phase='readback-export')",
+          "success": true,
+          "test": "test_cms_keychain_routing.CMSKeychainRoutingTests.test_native_cms_failure_stops_each_reachable_phase_without_fallback"
+        },
+        {
+          "case": "test_native_cms_failure_stops_each_reachable_phase_without_fallback (test_cms_keychain_routing.CMSKeychainRoutingTests.test_native_cms_failure_stops_each_reachable_phase_without_fallback) (phase='export')",
+          "success": true,
+          "test": "test_cms_keychain_routing.CMSKeychainRoutingTests.test_native_cms_failure_stops_each_reachable_phase_without_fallback"
+        }
+      ],
+      "transcript": "test_installed_selection_reaches_all_four_native_cms_sites (test_cms_keychain_routing.CMSKeychainRoutingTests.test_installed_selection_reaches_all_four_native_cms_sites) ... ok\ntest_p12_retains_original_implicit_cms_and_decoder_defaults (test_cms_keychain_routing.CMSKeychainRoutingTests.test_p12_retains_original_implicit_cms_and_decoder_defaults) ... ok\ntest_native_cms_failure_stops_each_reachable_phase_without_fallback (test_cms_keychain_routing.CMSKeychainRoutingTests.test_native_cms_failure_stops_each_reachable_phase_without_fallback) ... ok\n\n----------------------------------------------------------------------\nRan 3 tests in 0.973s\n\nOK\n"
+    },
+    "oldTestsSelected": 0,
+    "nativeCommands": 0,
+    "networkCalls": 0,
+    "inputPins": {
+      "audit_release_resources.py": {
+        "bytes": 19808,
+        "gitBlob": "26f2db70cc5f9040e92967308bee3f8e85634357",
+        "sha256": "7e01e54ce19a58d31767b59641db095c48881b10acf5657766593927f7f3d596"
+      },
+      "extension_inventory.py": {
+        "bytes": 4263,
+        "gitBlob": "c9d999f03373778da87bf19f28df5ca5428f2426",
+        "sha256": "969011d17099fada7c7010528579ec8b3a256b8c7bb25fcfd609789e800068a8"
+      },
+      "miniapps_extensions.py": {
+        "bytes": 8789,
+        "gitBlob": "63c48092ca2792b7a68180466115c59c52e83371",
+        "sha256": "c1221938e89b5a4d3ae944c2678046dcf022d24c5693c11ab5d39f2660004a9b"
+      },
+      "prepare_signed_products.py": {
+        "bytes": 25260,
+        "gitBlob": "53c6ad8cf756b994cc989045bbbc4af8f7b3efc6",
+        "sha256": "7fd04aa8b7bf4c31dab8f55279e8e2d23b0e6cfb2f2de332e607f5b7a6cfedc7"
+      },
+      "resolve_signing_profiles.py": {
+        "bytes": 15416,
+        "gitBlob": "898f37d156ef5e2ab11dd9345203f3b104d7ba37",
+        "sha256": "176b9d85e29cbbb9250dcaca238dfe0da9b3f31e9f98979b38a70e04072326f3"
+      },
+      "signing_profile_preflight.py": {
+        "bytes": 37897,
+        "gitBlob": "669a8e6e817df3ae1eb023b47f2654409106d668",
+        "sha256": "6526e201f42bc9ce9d5c00fac3a86746e28afe384f4a2dace262f898c972f456"
+      },
+      "test_cms_keychain_routing.py": {
+        "bytes": 20292,
+        "gitBlob": "9c4db79989b5730f6e0891c665656ef7121d9c05",
+        "sha256": "379254caa7d62fb0ff8b8527b4d01140c1a675756e2637157eacd9f68822d6a7"
+      }
+    },
+    "inputModes": {
+      "audit_release_resources.py": "0600",
+      "extension_inventory.py": "0600",
+      "miniapps_extensions.py": "0600",
+      "prepare_signed_products.py": "0600",
+      "resolve_signing_profiles.py": "0600",
+      "signing_profile_preflight.py": "0600",
+      "test_cms_keychain_routing.py": "0600"
+    }
+  },
+  "closure": {
+    "stage": {
+      "closed": true,
+      "foreignSignals": 0,
+      "samples": [
+        {
+          "atUTC": "2026-12-13T12:37:43.854081+00:00",
+          "group691679Present": false,
+          "pid691680Present": false
+        },
+        {
+          "atUTC": "2026-12-13T12:37:43.954484+00:00",
+          "group691679Present": false,
+          "pid691680Present": false
+        }
+      ],
+      "schema": "CMS_S01_EXACT_PROCESS_RETURN_V1",
+      "sourceTestsNative": 0
+    },
+    "run": {
+      "closed": true,
+      "foreignSignals": 0,
+      "futureOwnNEW": 0,
+      "futureOwnRAM": 0,
+      "newProductOrNativeCommands": 0,
+      "retainedRuntimeAndNamespaces": "PRESERVED_NOT_FREED",
+      "samples": [
+        {
+          "atUTC": "2026-12-13T12:42:05.456537+00:00",
+          "group691850Present": false,
+          "pid691851Present": false
+        },
+        {
+          "atUTC": "2026-12-13T12:42:05.707043+00:00",
+          "group691850Present": false,
+          "pid691851Present": false
+        }
+      ],
+      "schema": "CMS_R01_EXACT_PROCESS_RETURN_V1"
+    },
+    "ownRAMFutureBytes": 0,
+    "ownNEWFutureBytes": 0,
+    "retainedFilesFreed": false,
+    "observedFinalAllocation": {
+      "allocatedBytes": 319488,
+      "landingAllocatedBytes": 147456,
+      "landingEntries": 2,
+      "private": {
+        "allocatedBytes": 172032,
+        "entries": 13,
+        "qualification": "Observed sample, not a filesystem quota or transient peak"
+      },
+      "qualification": "Observed combined sample, not a filesystem quota or transient peak; uploader spool and provider storage separate"
+    }
+  },
+  "fullActualPrivateEvidence": {
+    "context": "sxc_77EQZK15",
+    "revision": 1,
+    "pin": {
+      "bytes": 42662,
+      "sha256": "3ba6e9ea9237120d07847d693e6ff1cda3f37f4ba198bc61139bc9b8c87cef67",
+      "gitBlob": "8bd4c7d0549646ab2e3c665ca4628db2441c9b18"
+    },
+    "allSevenProvidersAndExactRequestBindings": true,
+    "fullReadbackExact": true
+  },
+  "limits": [
+    "Only exactly three newly authored CMS methods were run. Five failure subtests are included within the third method.",
+    "Cryptography 51.0.1 is genuine; Apple native CMS and signing boundaries are fixture-controlled. No Mac or Apple native acceptance is claimed.",
+    "Seven prepare calls is the frozen fixture source contract; it is not an additional observed runtime spy count.",
+    "The original source and fixture-work-directory guards passed before PASS was emitted. All seven 131725-byte source inputs remained exact.",
+    "All source03 installation, current signing identity, 13 profiles, version/build, native archive/export, upload and TestFlight gates remain separate. No previous failure is relabeled."
+  ]
+}

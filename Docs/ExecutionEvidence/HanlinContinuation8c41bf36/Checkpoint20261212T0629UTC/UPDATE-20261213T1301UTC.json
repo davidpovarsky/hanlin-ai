@@ -1,0 +1,102 @@
+{
+  "schema": "HANLIN_CONTINUATION_EVIDENCE_APPEND_V1",
+  "asOfUTC": "2026-12-13T13:01:00Z",
+  "parentCommit": "9e2b3045f178d38980ca2f949f5ce87f800d1e69",
+  "baseTree": "66b962b23a8bf9b46e2698d8c0aa7ff82d678e97",
+  "branch": "refs/heads/evidence/hanlin-8c41bf36-continuation-20261212-0629",
+  "oldRows": 535,
+  "addedArtifactRows": 11,
+  "newIndexRows": 1,
+  "expectedTotalRows": 547,
+  "artifacts": [
+    {
+      "name": "MINI-CMS-UID999-TRANSPORT-SOURCE-F0489489.json",
+      "bytes": 578469,
+      "sha256": "77bdbf1e942ec9a0ef34be3e5472b31b09e68bf835039cdb7a932b56c40fc642",
+      "gitBlob": "f04894890686066d247cf41e0030e4bcef1a688e",
+      "status": "EXECUTED_SELECTED_THREE_METHODS_PASS"
+    },
+    {
+      "name": "MINI-CMS-UID999-TRANSPORT-SOLE-PEER-3AA64C89.json",
+      "bytes": 85413,
+      "sha256": "ee4dac152fff61bcf5c146a4fa1080df4b2535125a06442096b3e62c91f3a223",
+      "gitBlob": "3aa64c89fe65af1741660c0fab2ebb71a51f8707",
+      "status": "SOURCE_CONTROL_CLEAR"
+    },
+    {
+      "name": "MINI-CMS-UID999-TRANSPORT-AUTHOR-F1C45DC0.json",
+      "bytes": 3449,
+      "sha256": "0730406a47e2ee564ef7880fe02b8c396ef754f58ed6da1a1b3514cafcd9fe11",
+      "gitBlob": "f1c45dc069500365a69a05006542da65b73e17c0",
+      "status": "AUTHOR_CONSUMED_SOLE_PEER"
+    },
+    {
+      "name": "MINI-CMS-THREE-NEW-METHODS-ACTUAL-PASS-20261213.json",
+      "bytes": 10027,
+      "sha256": "0baf51782970e4e1e41741722e5fb5a70e5493674d47fcb2ce75512dfe9a38ae",
+      "gitBlob": "902390a2bf66fc6be4177b27471a8021b921f836",
+      "status": "ACTUAL_PASS_NATIVE_ZERO"
+    },
+    {
+      "name": "MINI-SOURCE03-INSTALLER-READY-HANDOFF-2CB4CE87.json",
+      "bytes": 53385,
+      "sha256": "f06400d5629ca0acf4cbe40b2ddfaaca076b052363b2c72bb3f604af81d9c3c2",
+      "gitBlob": "2cb4ce876c7d05ab6dacef26c71f48ceeb6bcf60",
+      "status": "READY_UNINSTALLED_FRESH_MAC_WINDOW_PENDING"
+    },
+    {
+      "name": "MINI-NATIVE-ORIGINAL-REQUEST-RECOVERY-6DFF49CD.json",
+      "bytes": 57197,
+      "sha256": "34ec258095cb54da8c453d2fe1f695f75d53622d49f65f47cd5a837aad2ef82d",
+      "gitBlob": "6dff49cd01d0d5f1b025f0634321d68381e06cd5",
+      "status": "HISTORICAL_UNISSUED_CONTRACT_NOT_EXECUTABLE"
+    },
+    {
+      "name": "PLUGIN06-RESOURCE-PREVIEW-SOURCE-B7AA1924.json",
+      "bytes": 701304,
+      "sha256": "baa534942ee2edf84a0e352e591a7ffe06c0f75f6689cc85b3b6dd56be14b3de",
+      "gitBlob": "b7aa1924afdef84aa958823b2838337a49c2a31f",
+      "status": "SOURCE_CLEAR_WRITER_JOIN_PENDING"
+    },
+    {
+      "name": "PLUGIN06-RESOURCE-PREVIEW-SOLE-PEER-3A7E8E91.json",
+      "bytes": 76890,
+      "sha256": "a93ba99351cef32f543a13909bc5e7367091c080a00189e0073a6b6400b901c3",
+      "gitBlob": "3a7e8e916654e0c16d87f0067c000449dd73b305",
+      "status": "SOURCE_CONTROL_CLEAR_FIRST_PEER"
+    },
+    {
+      "name": "PLUGIN06-RESOURCE-PREVIEW-AUTHOR-15C857D7.json",
+      "bytes": 4790,
+      "sha256": "b8a6df7a211bcc4a8644eefc7ec43ed85c440779b4858e95905a79269194dc19",
+      "gitBlob": "15c857d737e6f50def7d90913c5be811d45e4f06",
+      "status": "AUTHOR_CONSUMED_SOLE_PEER"
+    },
+    {
+      "name": "PLUGIN03-FIVE-EXACT-PATCH-MAP-24B6C064.json",
+      "bytes": 18529,
+      "sha256": "8584322cd643fed4d91620647248f27407f2d115800d9da0e08614d459a0d51d",
+      "gitBlob": "24b6c06474bd4612122466942ea474149201e35c",
+      "status": "EXACT_WRITER_SCOPE_MAP"
+    },
+    {
+      "name": "PLUGIN06-RESOURCE-PREVIEW-WRITER-QUERY-A4716FD2.json",
+      "bytes": 12844,
+      "sha256": "a6845a159675eb99f852b55a0f5a57fbeb18d5c5139de24dee489dc44e8d2a4e",
+      "gitBlob": "a4716fd2857747a895fd094bc7155db8736026cc",
+      "status": "EXACT_SCOPE_MAIN_PENDING_SDK_FOUR_NONE"
+    }
+  ],
+  "actualMilestone": {
+    "CMS": "Three genuinely new CMS methods and five failure subtests passed. No old tests, native command or network call. Full raw private seven providers and independent process closure remain separately retained.",
+    "installer": "Complete source03 handoff ready; no installer or native caller entry yet.",
+    "plugins": "Five Plugin03 and one Plugin06 proposals source-qualified. Exact actual Main writer dispositions remain outstanding; SDK lanes do not authorize Main adoption.",
+    "matching": "Window02 was late and unentered. New window03 issued; actual B receipt/outcome belongs to separate original operational record.",
+    "UI": "H has authored twelve isolated XCTest methods and six phase requests; packet sealing and sole M peer remain, no host/compiler/test entry."
+  },
+  "preservation": "Append-only Docs evidence. Every 535 existing row must retain its path, Git blob and size; production source, Main branches and UI Lab adoption unchanged.",
+  "excluded": [
+    "Raw private operational contexts, credentials, Gmail and Asana providers are not added to this technical Git anchor.",
+    "This index is a point-in-time report; later actual milestones are appended separately."
+  ]
+}

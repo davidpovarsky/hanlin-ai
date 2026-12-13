@@ -1,0 +1,105 @@
+{
+  "schema": "ROOT_EXISTING_PLUGIN03_FIVE_EXACT_WRITER_SCOPES_V1",
+  "base": "c24df5c267ed3a6df66066dea500d53fd86b029f",
+  "soleAuthorPublisher": "B",
+  "purpose": "Only actual current/pending/unpublished/equivalent writer dispositions from existing Main and SDK lanes. No semantic review, whole-file adoption or execution grant.",
+  "scopes": [
+    {
+      "key": "Globald22dfa",
+      "proposal": "ccef7fcafb6f1ae7dedaf1ef5aa15d8faf4b61cc",
+      "before": "84fdbc10",
+      "after": "21a8fdf2",
+      "counts": "19+/2-",
+      "description": "Global toggle pending/administration/load guards, setEnabledReporting and local failure display without duplicate provider error.",
+      "fullPatch": "diff --git a/AI_HLY/Downstream/MCP/UI/Settings/MCPServersSettingsView.swift b/AI_HLY/Downstream/MCP/UI/Settings/MCPServersSettingsView.swift\nindex 84fdbc10a8c2e7afef511e9215e7652d9a1924db..21a8fdf20824aa7d7ff02127378e9837fa8abf77\n--- a/AI_HLY/Downstream/MCP/UI/Settings/MCPServersSettingsView.swift\n+++ b/AI_HLY/Downstream/MCP/UI/Settings/MCPServersSettingsView.swift\n@@ -6,14 +6,28 @@\n \n struct MCPServersSettingsView: View {\n     @State private var provider = MCPRuntimeProvider.shared\n+    @State private var isChangingEnabledState = false\n+    @State private var enabledStateError: String?\n \n     var body: some View {\n         List {\n             Section {\n                 Toggle(MCPL10n.string(\"Enable MCP Servers\"), isOn: Binding(\n                     get: { provider.configuration.isEnabled },\n-                    set: { value in Task { await provider.setEnabled(value) } }\n+                    set: { value in\n+                        guard !isChangingEnabledState, !provider.isPerformingAdministration,\n+                              provider.persistentLoadState == .loaded else { return }\n+                        isChangingEnabledState = true\n+                        enabledStateError = nil\n+                        Task { @MainActor in\n+                            defer { isChangingEnabledState = false }\n+                            do { try await provider.setEnabledReporting(value) }\n+                            catch { enabledStateError = error.localizedDescription }\n+                        }\n+                    }\n                 ))\n+                .disabled(isChangingEnabledState || provider.isPerformingAdministration\n+                    || provider.persistentLoadState != .loaded)\n             }\n             Section {\n                 NavigationLink {\n@@ -88,7 +102,10 @@\n                     }\n                 }\n             }\n-            if let error = provider.lastError { Section { Text(error).foregroundStyle(.red) } }\n+            if let error = enabledStateError { Section { Text(error).foregroundStyle(.red) } }\n+            if let error = provider.lastError, error != enabledStateError {\n+                Section { Text(error).foregroundStyle(.red) }\n+            }\n         }\n         .navigationTitle(MCPL10n.string(\"MCP Servers\"))\n         .task { await provider.loadIfNeeded(startHost: false) }\n",
+      "patchPin": {
+        "bytes": 2344,
+        "sha256": "9784a5ea8eb348bf85a1162d4d65ac02d7b45c42263733728ed2d103c0f76def",
+        "gitBlob": "4489f38657433d6bff61f13eecb574db2f4deb78"
+      },
+      "literalBoundaries": [
+        "diff --git a/AI_HLY/Downstream/MCP/UI/Settings/MCPServersSettingsView.swift b/AI_HLY/Downstream/MCP/UI/Settings/MCPServersSettingsView.swift",
+        "@@ -6,14 +6,28 @@",
+        "@@ -88,7 +102,10 @@"
+      ]
+    },
+    {
+      "key": "Preloadf30b",
+      "proposal": "ce4531566816b670c67ed5a89c4e39b4bc0151ad",
+      "before": "9a9cfb9d",
+      "after": "17d71c85",
+      "counts": "41+/11-",
+      "description": "Current installed-server preload binding, reporting update and per-selected-server failure; re-resolve stale navigation row.",
+      "fullPatch": "diff --git a/AI_HLY/Downstream/MCP/UI/Settings/MCPServerDiagnosticsView.swift b/AI_HLY/Downstream/MCP/UI/Settings/MCPServerDiagnosticsView.swift\nindex 9a9cfb9df113dd85b1b74da01ec9cbc5787d2a39..17d71c85039495f08e1835338c86f047a548ebab\n--- a/AI_HLY/Downstream/MCP/UI/Settings/MCPServerDiagnosticsView.swift\n+++ b/AI_HLY/Downstream/MCP/UI/Settings/MCPServerDiagnosticsView.swift\n@@ -43,13 +43,13 @@\n \n struct MCPServerDiagnosticsView: View {\n     @State private var provider = MCPRuntimeProvider.shared\n-    @State private var preloadOnLaunch: Bool\n+    @State private var isSavingPreload = false\n+    @State private var preloadFailure: (serverID: UUID, message: String)?\n \n     let server: MCPServerDescriptor\n \n     init(server: MCPServerDescriptor) {\n         self.server = server\n-        _preloadOnLaunch = State(initialValue: server.preloadOnLaunch)\n     }\n \n     var body: some View {\n@@ -124,20 +124,50 @@\n                 )\n             }\n             Section {\n-                Toggle(MCPL10n.string(\"Preload when the app opens\"), isOn: $preloadOnLaunch)\n-                    .onChange(of: preloadOnLaunch) { _, value in\n-                        var updated = server\n-                        updated.preloadOnLaunch = value\n-                        Task { await provider.update(updated) }\n-                    }\n-                Text(MCPL10n.string(\"Preloading shortens the first-use wait. It is not required to use the server in a chat.\"))\n-                    .font(HanlinTypography.caption)\n-                    .foregroundStyle(.secondary)\n+                if let current = provider.servers.first(where: { $0.id == server.id }),\n+                   current.remoteConfiguration == nil {\n+                    Toggle(MCPL10n.string(\"Preload when the app opens\"), isOn: Binding(\n+                        get: { current.preloadOnLaunch },\n+                        set: savePreload\n+                    ))\n+                    .disabled(isSavingPreload || provider.isPerformingAdministration\n+                        || provider.persistentLoadState != .loaded)\n+                    Text(MCPL10n.string(\"Preloading shortens the first-use wait. It is not required to use the server in a chat.\"))\n+                        .font(HanlinTypography.caption)\n+                        .foregroundStyle(.secondary)\n+                }\n+                if let preloadFailure, preloadFailure.serverID == server.id {\n+                    Text(preloadFailure.message).foregroundStyle(.red)\n+                }\n             }\n         }\n         .navigationTitle(server.displayName)\n     }\n \n+    private func savePreload(_ value: Bool) {\n+        guard !isSavingPreload, !provider.isPerformingAdministration,\n+              provider.persistentLoadState == .loaded else { return }\n+        let selectedServerID = server.id\n+        isSavingPreload = true\n+        preloadFailure = nil\n+        Task { @MainActor in\n+            defer { isSavingPreload = false }\n+            do {\n+                // Resolve the current row; the navigation descriptor may be stale.\n+                guard var current = provider.servers.first(where: { $0.id == selectedServerID }) else {\n+                    throw MCPError.serverNotFound\n+                }\n+                guard current.remoteConfiguration == nil else {\n+                    throw MCPRemoteServerError.installedPackageRequired\n+                }\n+                current.preloadOnLaunch = value\n+                _ = try await provider.updateSettingsReporting(.init(server: current), for: selectedServerID)\n+            } catch {\n+                preloadFailure = (selectedServerID, error.localizedDescription)\n+            }\n+        }\n+    }\n+\n     private var status: MCPServerStatus {\n         provider.statuses[server.id] ?? MCPServerStatus(\n             id: server.id,\n",
+      "patchPin": {
+        "bytes": 3813,
+        "sha256": "4a4ec1fcfc93958c535853572ff0adca62f96ca636f11c9d80e730566c8ccb18",
+        "gitBlob": "4193f63d0b22b0f3e61c3f23246e2bea65595276"
+      },
+      "literalBoundaries": [
+        "diff --git a/AI_HLY/Downstream/MCP/UI/Settings/MCPServerDiagnosticsView.swift b/AI_HLY/Downstream/MCP/UI/Settings/MCPServerDiagnosticsView.swift",
+        "@@ -43,13 +43,13 @@",
+        "@@ -124,20 +124,50 @@"
+      ]
+    },
+    {
+      "key": "Tools179c",
+      "proposal": "7f3ab4f630be499cbb3d9d1b7d660f39b43e4092",
+      "before": "e4cab6f9",
+      "after": "9da6a159",
+      "counts": "30+/4-",
+      "description": "Selected-server/request identity, toolsReporting error rendering and stale async-result guard.",
+      "fullPatch": "diff --git a/AI_HLY/Downstream/MCP/UI/Settings/MCPServerToolsView.swift b/AI_HLY/Downstream/MCP/UI/Settings/MCPServerToolsView.swift\nindex e4cab6f9c7a77e174a91eaf8f43fc8572014643a..9da6a1591fb6cc1d49e27fd67fa1dc0d9df6a2e7\n--- a/AI_HLY/Downstream/MCP/UI/Settings/MCPServerToolsView.swift\n+++ b/AI_HLY/Downstream/MCP/UI/Settings/MCPServerToolsView.swift\n@@ -7,13 +7,18 @@\n     @State private var provider = MCPRuntimeProvider.shared\n     @State private var tools: [MCPToolDescriptor] = []\n     @State private var loading = true\n+    @State private var resultServerID: UUID?\n+    @State private var loadError: String?\n+    @State private var activeLoad: (requestID: UUID, serverID: UUID)?\n \n     let server: MCPServerDescriptor\n \n     var body: some View {\n         List {\n-            if loading {\n+            if loading || resultServerID != server.id {\n                 ProgressView()\n+            } else if let loadError {\n+                Text(loadError).foregroundStyle(.red)\n             } else if tools.isEmpty {\n                 ContentUnavailableView(\n                     MCPL10n.string(\"No tools\"),\n@@ -33,13 +38,34 @@\n             }\n         }\n         .navigationTitle(MCPL10n.string(\"Tools\"))\n-        .task { await loadTools() }\n+        .task(id: server.id) { await loadTools() }\n         .refreshable { await loadTools() }\n     }\n \n+    @MainActor\n     private func loadTools() async {\n+        let selectedServer = server\n+        guard activeLoad?.serverID != selectedServer.id else { return }\n+        let requestID = UUID()\n+        activeLoad = (requestID, selectedServer.id)\n         loading = true\n-        tools = await provider.tools(for: server)\n-        loading = false\n+        loadError = nil\n+        defer {\n+            if activeLoad?.requestID == requestID {\n+                activeLoad = nil\n+                loading = false\n+            }\n+        }\n+        do {\n+            let loaded = try await provider.toolsReporting(for: selectedServer)\n+            guard activeLoad?.requestID == requestID else { return }\n+            tools = loaded\n+            resultServerID = selectedServer.id\n+            loadError = nil\n+        } catch {\n+            guard activeLoad?.requestID == requestID else { return }\n+            resultServerID = selectedServer.id\n+            loadError = error.localizedDescription\n+        }\n     }\n }\n",
+      "patchPin": {
+        "bytes": 2364,
+        "sha256": "d1b7312ad772d7cdc5868a145eb38bc8cafb4a3f00ccd93d68161e0321756b3b",
+        "gitBlob": "48987c637a71e1efe75406acf21de93e20809e26"
+      },
+      "literalBoundaries": [
+        "diff --git a/AI_HLY/Downstream/MCP/UI/Settings/MCPServerToolsView.swift b/AI_HLY/Downstream/MCP/UI/Settings/MCPServerToolsView.swift",
+        "@@ -7,13 +7,18 @@",
+        "@@ -33,13 +38,34 @@"
+      ]
+    },
+    {
+      "key": "Logs9f141",
+      "proposal": "ed40f1529a986f8e6f95c1929af971f3bc2c43a1",
+      "before": "e6f1b80d",
+      "after": "fecb83ea",
+      "counts": "28+/5-",
+      "description": "Selected-server/request identity, source-correct runtime title and stale-result/overlapping-refresh guard.",
+      "fullPatch": "diff --git a/AI_HLY/Downstream/MCP/UI/Settings/MCPServerLogsView.swift b/AI_HLY/Downstream/MCP/UI/Settings/MCPServerLogsView.swift\nindex e6f1b80d224da02591cd60a61214b3237f9fdad2..fecb83eaf3265fdf33b75f35d8e7ae34891ed312\n--- a/AI_HLY/Downstream/MCP/UI/Settings/MCPServerLogsView.swift\n+++ b/AI_HLY/Downstream/MCP/UI/Settings/MCPServerLogsView.swift\n@@ -2,9 +2,12 @@\n \n struct MCPServerLogsView: View {\n     let server: MCPServerDescriptor?\n-    @State private var text = \"\"\n+    @State private var loadedLogs: (serverID: UUID?, text: String, isRuntime: Bool)?\n+    @State private var activeLoad: (requestID: UUID, serverID: UUID?)?\n \n     var body: some View {\n+        let currentLogs = loadedLogs?.serverID == server?.id ? loadedLogs : nil\n+        let text = currentLogs?.text ?? \"\"\n         ScrollView {\n             Text(text.isEmpty ? MCPL10n.string(\"No logs\") : text)\n                 .font(HanlinTypography.caption.monospaced())\n@@ -12,20 +15,40 @@\n                 .frame(maxWidth: .infinity, alignment: .leading)\n                 .padding()\n         }\n-        .navigationTitle(server?.displayName ?? MCPL10n.string(\"Runtime logs\"))\n-        .task { await load() }\n-        .toolbar { Button(MCPL10n.string(\"Refresh\")) { Task { await load() } } }\n+        .navigationTitle(currentLogs?.isRuntime == true\n+            ? MCPL10n.string(\"Runtime logs\")\n+            : server?.displayName ?? MCPL10n.string(\"Runtime logs\"))\n+        .task(id: server?.id) { await load() }\n+        .toolbar {\n+            Button(MCPL10n.string(\"Refresh\")) { Task { await load() } }\n+                .disabled(activeLoad != nil)\n+        }\n     }\n \n+    @MainActor\n     private func load() async {\n-        if let server,\n+        let selectedServer = server\n+        let selectedID = selectedServer?.id\n+        if let activeLoad, activeLoad.serverID == selectedID { return }\n+        let requestID = UUID()\n+        activeLoad = (requestID, selectedID)\n+        defer {\n+            if activeLoad?.requestID == requestID { activeLoad = nil }\n+        }\n+        let text: String\n+        let isRuntime: Bool\n+        if let server = selectedServer,\n            let connection = try? await MCPRuntimeProvider.shared.nodeRuntime.currentConnection(),\n            let data = try? await connection.data(path: \"/v1/servers/\\(server.id.uuidString.lowercased())/logs\"),\n            let object = try? JSONSerialization.jsonObject(with: data) as? [String: Any],\n            let lines = object[\"lines\"] as? [String] {\n             text = MCPLogRedactor.redact(lines.joined(separator: \"\\n\"))\n+            isRuntime = false\n         } else {\n             text = await MCPTraceLogger.shared.contents()\n+            isRuntime = true\n         }\n+        guard activeLoad?.requestID == requestID else { return }\n+        loadedLogs = (selectedID, text, isRuntime)\n     }\n }\n",
+      "patchPin": {
+        "bytes": 2846,
+        "sha256": "ce1b5215ed2cbf40beb5fa7ee7439683776845005a83d3ec860fc8418224e666",
+        "gitBlob": "989ca44ca9b371ef583ed42c8643ee7c1b00a276"
+      },
+      "literalBoundaries": [
+        "diff --git a/AI_HLY/Downstream/MCP/UI/Settings/MCPServerLogsView.swift b/AI_HLY/Downstream/MCP/UI/Settings/MCPServerLogsView.swift",
+        "@@ -2,9 +2,12 @@",
+        "@@ -12,20 +15,40 @@"
+      ]
+    },
+    {
+      "key": "Redactorf499",
+      "proposal": "d7c246336195a87e7666deef0a36bcb03700da0c",
+      "before": "6d894786",
+      "after": "c558b1cc",
+      "counts": "production5+/5-,newfixture25+/0",
+      "description": "Only original Authorization redaction ordering plus its exact new ordering fixture;1method4inputsAUTHORED_NOT_RUN.",
+      "fullPatch": "diff --git a/AI_HLY/Downstream/MCP/Diagnostics/MCPLogRedactor.swift b/AI_HLY/Downstream/MCP/Diagnostics/MCPLogRedactor.swift\nindex 6d8947865f802648e81d1256d4590b9d67a0ae7b..c558b1ccc947f8ddcd6501adb0049fbe8583cc58\n--- a/AI_HLY/Downstream/MCP/Diagnostics/MCPLogRedactor.swift\n+++ b/AI_HLY/Downstream/MCP/Diagnostics/MCPLogRedactor.swift\n@@ -7,6 +7,11 @@\n \n     static func redact(_ value: String) -> String {\n         var redacted = value\n+        redacted = redacted.replacingOccurrences(\n+            of: \"(?i)Bearer\\\\s+[A-Za-z0-9._~+/=-]+\",\n+            with: \"Bearer <redacted>\",\n+            options: .regularExpression\n+        )\n         for key in keys {\n             let pattern = \"(?i)(\\(NSRegularExpression.escapedPattern(for: key))\\\\s*[:=]\\\\s*)([^\\\\s,;]+)\"\n             redacted = redacted.replacingOccurrences(\n@@ -15,11 +20,6 @@\n                 options: .regularExpression\n             )\n         }\n-        redacted = redacted.replacingOccurrences(\n-            of: \"(?i)Bearer\\\\s+[A-Za-z0-9._~+/=-]+\",\n-            with: \"Bearer <redacted>\",\n-            options: .regularExpression\n-        )\n         return redacted\n     }\n }\ndiff --git a/AI_HLYTests/MCPLogRedactorOrderingTests.swift b/AI_HLYTests/MCPLogRedactorOrderingTests.swift\nnew file mode 100644\nindex 0000000000000000000000000000000000000000..edbf722017c6c7a8f2de2ded7d56d747e9b93a26 100644\n--- /dev/null\n+++ b/AI_HLYTests/MCPLogRedactorOrderingTests.swift\n@@ -0,0 +1,25 @@\n+import Testing\n+@testable import AI_Hanlin\n+\n+@MainActor\n+@Suite(\"MCP log redaction ordering\")\n+struct MCPLogRedactorOrderingTests {\n+    @Test func masksBearerCredentialsBeforeGenericHeaderKeys() {\n+        let credential = \"MCP_ORDERING_FIXTURE_VALUE_123\"\n+        let messages = [\n+            \"before Authorization: Bearer \\(credential); after\",\n+            \"before authorization=bEaReR \\(credential); after\",\n+            \"before Bearer \\(credential); after\",\n+            \"before token=\\(credential); after\"\n+        ]\n+\n+        for message in messages {\n+            let redacted = MCPLogRedactor.redact(message)\n+\n+            #expect(!redacted.contains(credential))\n+            #expect(redacted.contains(\"<redacted>\"))\n+            #expect(redacted.hasPrefix(\"before \"))\n+            #expect(redacted.hasSuffix(\"; after\"))\n+        }\n+    }\n+}\n",
+      "patchPin": {
+        "bytes": 2309,
+        "sha256": "4eb04aaa0b57c937bb10e2cf548e087b196e64d70ed37ca4b62160a2013f2ba0",
+        "gitBlob": "1422c23acce17bc70a1dc886cba7f918d242fcc0"
+      },
+      "literalBoundaries": [
+        "diff --git a/AI_HLY/Downstream/MCP/Diagnostics/MCPLogRedactor.swift b/AI_HLY/Downstream/MCP/Diagnostics/MCPLogRedactor.swift",
+        "@@ -7,6 +7,11 @@",
+        "@@ -15,11 +20,6 @@",
+        "diff --git a/AI_HLYTests/MCPLogRedactorOrderingTests.swift b/AI_HLYTests/MCPLogRedactorOrderingTests.swift",
+        "@@ -0,0 +1,25 @@"
+      ]
+    }
+  ]
+}

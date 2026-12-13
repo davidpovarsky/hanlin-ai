@@ -1,0 +1,115 @@
+{
+  "schema": "B_PLUGIN06_RESOURCE_PREVIEW_EXACT_CURRENT_WRITER_QUERY_V1",
+  "createdAtUTC": "2026-12-13T12:31:01.059Z",
+  "author": "/root/backlog_product",
+  "coordinator": "/root",
+  "recipients": "Existing Main Root/A/B/C and SDK Root/all three original lanes via Root's current routes",
+  "purpose": "Ownership disposition only; not a second semantic review, source-entry permission, runtime acceptance or resource allocation.",
+  "taskID": "1221194203688852",
+  "source": {
+    "repository": "davidpovarsky/hanlin-ai",
+    "parent": "c24df5c267ed3a6df66066dea500d53fd86b029f",
+    "baseTree": "16a6add472d3a2ab022cfb9112d41adad2ffb51a",
+    "branch": "hanlin/skill-resource-preview-c24-8c41bf36",
+    "path": "AI_HLY/Downstream/AgentSkills/UI/SkillDetailView.swift",
+    "mode": "100644",
+    "before": {
+      "bytes": 32181,
+      "sha256": "7e181465ecf18bb7dc6e18b4cd389cb72d420950c36245620b518d4557057a3a",
+      "gitBlob": "d3bede45743b10f3cef89de57a0edf9023fcafc7"
+    },
+    "after": {
+      "bytes": 36885,
+      "sha256": "54dc533f673c0afa134320b3beb671b9d8ecf2931dc410c8e45a834c2abec36b",
+      "gitBlob": "9d75a9ac246d3f49c524b9ec2d4b010fbfe8f88f"
+    },
+    "patch": {
+      "bytes": 7968,
+      "sha256": "6b08bb7e68a492ed5d2a6c119c339f56e721ab270032ce5c5e15e843449fb265",
+      "gitBlob": "dec328a8851ab1a4274de3d688fee405230688a8"
+    },
+    "stats": {
+      "files": 1,
+      "hunks": 6,
+      "additions": 102,
+      "deletions": 10
+    },
+    "expectedRoot": "44a123b221cc9365c54f52c336ed6fb3acf094d7"
+  },
+  "question": "Do you or any of your original active child lanes hold an active, pending, unpublished or equivalent writer for these exact resource-preview hunks? Reply explicit NONE or identify the exact overlapping hunk/author/branch; a whole-file owner alone is not treated as semantic approval or vacancy.",
+  "sixHunks": [
+    {
+      "atOriginalLine": 23,
+      "change": "Add local presentation UUID and result tuple state."
+    },
+    {
+      "atOriginalLine": 90,
+      "change": "On an actual Skill ID rebind, dismiss/retire the preview and clear its result."
+    },
+    {
+      "atOriginalLine": 106,
+      "change": "Retire request identity/result on preview sheet dismissal."
+    },
+    {
+      "atOriginalLine": 315,
+      "change": "Fresh request identity/result reset at the existing View action."
+    },
+    {
+      "atOriginalLine": 479,
+      "change": "Render original success/error only for current result; ProgressView while pending."
+    },
+    {
+      "atOriginalLine": 503,
+      "change": "Original preview task keyed by Store revision plus two private helpers for owned detached UTF-8 read and fresh publication checks."
+    }
+  ],
+  "excluded": [
+    "Current Imported badge literal remains unchanged; no78f77/b55b sibling adoption.",
+    "SkillStore, SkillModels and SkillResourceDraft remain byte-identical.",
+    "No original editors/import/mutations, permissions, filesystem policy, runtime, fixtures or native action.",
+    "The five separate frozen Plugin03 Global/Preload/Tools/Logs/Redactor proposals are not composed."
+  ],
+  "review": {
+    "soleSourcePeer": "/root/miniapps_release",
+    "status": "PENDING_FIRST_PEER",
+    "originalPendingPeerHistoryPreserved": true,
+    "candidate": {
+      "bytes": 701304,
+      "sha256": "baa534942ee2edf84a0e352e591a7ffe06c0f75f6689cc85b3b6dd56be14b3de",
+      "gitBlob": "b7aa1924afdef84aa958823b2838337a49c2a31f"
+    },
+    "actualEvidenceRelease": {
+      "atUTC": "2026-12-13T12:27:19.110Z",
+      "actualGitBlob": "b7aa1924afdef84aa958823b2838337a49c2a31f",
+      "sourcePlanEntered": 0
+    },
+    "actualLaterACK": {
+      "atUTC": "2026-12-13T12:27:22.930Z",
+      "actualGitBlob": "b7aa1924afdef84aa958823b2838337a49c2a31f",
+      "releaseAtUTC": "2026-12-13T12:27:19.110Z",
+      "completeCapsule": {
+        "bytes": 701304,
+        "sha256": "baa534942ee2edf84a0e352e591a7ffe06c0f75f6689cc85b3b6dd56be14b3de",
+        "gitBlob": "b7aa1924afdef84aa958823b2838337a49c2a31f"
+      },
+      "entryCount": 50,
+      "aggregateEntryBytes": 639329,
+      "sourcePublicationCalls": 0,
+      "compiler": 0,
+      "tests": 0,
+      "native": 0
+    },
+    "sourcePublicationCalls": 0
+  },
+  "currentQualification": {
+    "allFourCompleteContextBodiesMatchCurrentLeaves": true,
+    "fiveActualCurrentAncestorTablesRehashed": true,
+    "noNewDefiningSourceGET": true
+  },
+  "patch": "diff --git a/AI_HLY/Downstream/AgentSkills/UI/SkillDetailView.swift b/AI_HLY/Downstream/AgentSkills/UI/SkillDetailView.swift\nindex d3bede45743b10f3cef89de57a0edf9023fcafc7..9d75a9ac246d3f49c524b9ec2d4b010fbfe8f88f\n--- a/AI_HLY/Downstream/AgentSkills/UI/SkillDetailView.swift\n+++ b/AI_HLY/Downstream/AgentSkills/UI/SkillDetailView.swift\n@@ -23,6 +23,8 @@\n     @State private var showDeleteConfirm: Bool = false\n     @State private var resourceToDelete: String? = nil\n     @State private var previewResource: SkillResourceFile?\n+    @State private var resourcePreviewLoadID = UUID()\n+    @State private var resourcePreviewResult: (id: UUID, revision: UInt64, text: String?)?\n     @State private var resourceDraftRequest: SkillResourceDraft.Request?\n     @State private var resourceDraftError: String?\n     @State private var presentedResourceSkillID: String?\n@@ -90,6 +92,9 @@\n             // Shared State lets a suspended callback from an older View value\n             // observe a real rebind before it accepts bytes or saves a draft.\n             presentedResourceSkillID = current\n+            previewResource = nil\n+            resourcePreviewLoadID = UUID()\n+            resourcePreviewResult = nil\n             resourceImportRequest = nil\n         }\n         .task(id: instructionLoadID) {\n@@ -106,7 +111,10 @@\n         .sheet(isPresented: $showEditor) {\n             editorSheet\n         }\n-        .sheet(item: $previewResource) { res in\n+        .sheet(item: $previewResource, onDismiss: {\n+            resourcePreviewLoadID = UUID()\n+            resourcePreviewResult = nil\n+        }) { res in\n             resourcePreviewSheet(res)\n         }\n         .sheet(item: $resourceDraftRequest) { request in\n@@ -315,6 +323,8 @@\n \n                         if !res.isBinary {\n                             Button(hanlin: \"View\") {\n+                                resourcePreviewLoadID = UUID()\n+                                resourcePreviewResult = nil\n                                 previewResource = res\n                             }\n                             .buttonStyle(.bordered)\n@@ -479,17 +489,25 @@\n     }\n \n     private func resourcePreviewSheet(_ res: SkillResourceFile) -> some View {\n-        NavigationStack {\n+        let loadID = resourcePreviewLoadID\n+        let revision = SkillStore.shared.revision\n+        return NavigationStack {\n             ScrollView {\n-                if let url = SkillStore.shared.safeResourceURL(for: skillID, relativePath: res.relativePath),\n-                   let text = try? String(contentsOf: url, encoding: .utf8) {\n-                    Text(text)\n-                        .font(HanlinTypography.caption.monospaced())\n-                        .padding()\n-                        .frame(maxWidth: .infinity, alignment: .leading)\n+                if let result = resourcePreviewResult,\n+                   result.id == loadID, result.revision == revision,\n+                   isCurrentResourcePreview(res, loadID: loadID, revision: revision) {\n+                    if let text = result.text {\n+                        Text(text)\n+                            .font(HanlinTypography.caption.monospaced())\n+                            .padding()\n+                            .frame(maxWidth: .infinity, alignment: .leading)\n+                    } else {\n+                        Text(\"Unable to load resource.\", bundle: HanlinLocalization.bundle)\n+                            .foregroundColor(.secondary)\n+                            .padding()\n+                    }\n                 } else {\n-                    Text(\"Unable to load resource.\", bundle: HanlinLocalization.bundle)\n-                        .foregroundColor(.secondary)\n+                    ProgressView()\n                         .padding()\n                 }\n             }\n@@ -503,8 +521,82 @@\n                 }\n             }\n         }\n+        .task(id: revision) {\n+            await loadResourcePreview(res, loadID: loadID, revision: revision)\n+        }\n+        .id(loadID)\n     }\n \n+    private func isCurrentResourcePreview(_ res: SkillResourceFile, loadID: UUID,\n+                                          revision: UInt64) -> Bool {\n+        resourcePreviewLoadID == loadID\n+            && SkillStore.shared.revision == revision\n+            && previewResource?.relativePath.utf8.elementsEqual(res.relativePath.utf8) == true\n+            && presentedResourceSkillID?.utf8.elementsEqual(skillID.rawValue.utf8) == true\n+    }\n+\n+    private func loadResourcePreview(_ res: SkillResourceFile, loadID: UUID,\n+                                     revision: UInt64) async {\n+        guard !Task.isCancelled,\n+              isCurrentResourcePreview(res, loadID: loadID, revision: revision) else { return }\n+        resourcePreviewResult = nil\n+        do {\n+            let source = try resourceSourceIdentity()\n+            guard let authorizedURL = SkillStore.shared.safeResourceURL(\n+                for: skillID, relativePath: res.relativePath\n+            ) else { throw SkillResourceDraft.Failure.unavailableSource }\n+            let url = authorizedURL.standardizedFileURL.resolvingSymlinksInPath()\n+            let original = try FileManager.default.attributesOfItem(atPath: url.path)\n+            guard original[.type] as? FileAttributeType == .typeRegular else {\n+                throw SkillResourceDraft.Failure.unavailableSource\n+            }\n+\n+            // Match the original UTF-8 reader, using the editor's existing\n+            // detached-read/cancellation pattern. Cancellation retires the\n+            // result; it does not abort Foundation's in-progress file read.\n+            let worker = Task.detached(priority: .userInitiated) {\n+                try Task.checkCancellation()\n+                let text = try String(contentsOf: url, encoding: .utf8)\n+                try Task.checkCancellation()\n+                return text\n+            }\n+            let text = try await withTaskCancellationHandler {\n+                let value = try await worker.value\n+                try Task.checkCancellation()\n+                return value\n+            } onCancel: {\n+                worker.cancel()\n+            }\n+\n+            guard !Task.isCancelled,\n+                  isCurrentResourcePreview(res, loadID: loadID, revision: revision) else { return }\n+            try SkillResourceDraft.requireSource(source, current: resourceSourceIdentity())\n+            guard let currentURL = SkillStore.shared.safeResourceURL(\n+                for: skillID, relativePath: res.relativePath\n+            ) else { throw SkillResourceDraft.Failure.changedSource }\n+            let resolved = currentURL.standardizedFileURL.resolvingSymlinksInPath()\n+            guard resolved.absoluteString.utf8.elementsEqual(url.absoluteString.utf8) else {\n+                throw SkillResourceDraft.Failure.changedSource\n+            }\n+            let current = try FileManager.default.attributesOfItem(atPath: resolved.path)\n+            guard current[.type] as? FileAttributeType == .typeRegular else {\n+                throw SkillResourceDraft.Failure.changedSource\n+            }\n+            let identityKeys: [FileAttributeKey] = [\n+                .systemNumber, .systemFileNumber, .size, .modificationDate\n+            ]\n+            guard identityKeys.allSatisfy({ key in\n+                guard let old = original[key] as? NSObject, let new = current[key] as? NSObject else { return false }\n+                return old.isEqual(new)\n+            }) else { throw SkillResourceDraft.Failure.changedSource }\n+            resourcePreviewResult = (loadID, revision, text)\n+        } catch {\n+            guard !Task.isCancelled,\n+                  isCurrentResourcePreview(res, loadID: loadID, revision: revision) else { return }\n+            resourcePreviewResult = (loadID, revision, nil)\n+        }\n+    }\n+\n     private func binaryMetadataSheet(_ res: SkillResourceFile) -> some View {\n         NavigationStack {\n             List {\n",
+  "limits": [
+    "This selected immutable c24 input is not a newest/live workspace claim.",
+    "Only Root's actual current relevant owner map determines the required joins; no new human approval or broad ownership assumption is created by this query.",
+    "Source and native acceptance remain separate."
+  ]
+}

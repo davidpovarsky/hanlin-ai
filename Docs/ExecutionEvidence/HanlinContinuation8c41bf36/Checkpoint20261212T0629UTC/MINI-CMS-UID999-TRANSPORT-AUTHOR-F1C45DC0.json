@@ -1,0 +1,91 @@
+{
+  "schema": "M_CMS_UID999_TRANSPORT_FULL_PEER_AUTHOR_RECEPTION_V1",
+  "status": "FULL_PEER_CONSUMED_SOURCE_CONTROL_CLEAR_NO_CORRECTION",
+  "author": "/root/miniapps_release",
+  "peerReviewer": "/root/hanlin_release",
+  "operator": "/root",
+  "receivedAtUTC": "2026-12-13T12:35:31.582Z",
+  "candidate": {
+    "bytes": 578469,
+    "sha256": "77bdbf1e942ec9a0ef34be3e5472b31b09e68bf835039cdb7a932b56c40fc642",
+    "gitBlob": "f04894890686066d247cf41e0030e4bcef1a688e"
+  },
+  "peer": {
+    "bytes": 85413,
+    "sha256": "ee4dac152fff61bcf5c146a4fa1080df4b2535125a06442096b3e62c91f3a223",
+    "gitBlob": "3aa64c89fe65af1741660c0fab2ebb71a51f8707"
+  },
+  "completePeerRecords": 11,
+  "aggregatePeerBytes": 75610,
+  "all28InputPinsMatch": true,
+  "reviewedPatch": {
+    "bytes": 14879,
+    "sha256": "6e316d8fb8654a895567b902e0be073124083dd1ab6a940eeabbffc052f711ff",
+    "gitBlob": "e344c5537b6a9a5e41f5c9119c205c5df2367b6c"
+  },
+  "reviewedPlan": {
+    "bytes": 8501,
+    "sha256": "83f25c1124c7ceba6cf22254eaca7dc8734144cb453294ead77c75382fa3e5b6",
+    "gitBlob": "5424f3019fb972e06555fdf56e248ab574a60955"
+  },
+  "inputProviderRestoration": {
+    "pin": {
+      "bytes": 1253853,
+      "sha256": "74730af0f3b60bd9e7a1f0f6b3b0144833ed32efe5046827204e259fee4fb038",
+      "gitBlob": "eb4042900a9db3450f96feaaea40adeb6e68a0f1"
+    },
+    "exact": true,
+    "leaves": [
+      [
+        "structuredContent",
+        "content"
+      ],
+      [
+        "structuredContent",
+        "structuredContent",
+        "content"
+      ]
+    ],
+    "source": "Exact complete held f048 body; no second read."
+  },
+  "fullReportsConsumed": [
+    "HANDOFF",
+    "FINDINGS",
+    "MECHANICAL",
+    "INHERITED-JOIN",
+    "PAYLOAD-JOIN"
+  ],
+  "unchanged": {
+    "originalHelpers": 22,
+    "runtimeAdmissionBytes": 3360,
+    "payloadCopyExecutionBytes": 5999,
+    "actualRuntimeBindingBytes": 191,
+    "modules": 7,
+    "sourceBytes": 131725,
+    "multipartRequests": [
+      "U02",
+      "U03",
+      "U04",
+      "U05"
+    ]
+  },
+  "verdict": "Source/control CLEAR with no correction. The exact frozen seven-call transport may be considered by Root only under its fresh actual admission and all plan conditions.",
+  "currentExecutionAttribution": "Root's actual runtime02 install and A01 21/21 PASS are prior distinct events. No M host/upload/test operation occurred; selected3methods/5failure subtests remain NOT_RUN in M custody until an actual Root terminal is delivered.",
+  "limitsRetained": [
+    "Exclusive mkdir is a condition, not observed absence.",
+    "Only newly created landing receives fchown; original private root remains UID0/0700.",
+    "No atomic filesystem lock or arbitrary concurrent modification prevention.",
+    "Combined2MiB is sampled allocation, not quota/peak; uploader spool/provider/controller transport separately accounted.",
+    "Original180-second stage age and all controller limits remain.",
+    "No physical native/signing acceptance; seven prepare calls are the fixture source contract."
+  ],
+  "localHistory": "The first author input-index selector chose the numeric entries count rather than this report's rows array and stopped before receipt creation or external action. It was corrected from the same held bytes; provider restoration had already authenticated. No read repeated.",
+  "mutations": {
+    "sourceBranch": 0,
+    "host": 0,
+    "uploads": 0,
+    "tests": 0,
+    "native": 0
+  },
+  "noSecondSemanticReview": true
+}

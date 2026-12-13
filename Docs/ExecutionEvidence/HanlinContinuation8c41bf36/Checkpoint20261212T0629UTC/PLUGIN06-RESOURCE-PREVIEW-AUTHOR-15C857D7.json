@@ -1,0 +1,142 @@
+{
+  "schema": "B_PLUGIN06_RESOURCE_PREVIEW_FIRST_M_PEER_AUTHOR_RECEIPT_V1",
+  "status": "COMPLETE_SOLE_PEER_CONSUMED_SOURCE_CLEAR_UNCHANGED",
+  "author": "/root/backlog_product",
+  "reviewer": "/root/miniapps_release",
+  "receivedAtUTC": "2026-12-13T12:36:24.837Z",
+  "candidate": {
+    "bytes": 701304,
+    "sha256": "baa534942ee2edf84a0e352e591a7ffe06c0f75f6689cc85b3b6dd56be14b3de",
+    "gitBlob": "b7aa1924afdef84aa958823b2838337a49c2a31f"
+  },
+  "peer": {
+    "bytes": 76890,
+    "sha256": "a93ba99351cef32f543a13909bc5e7367091c080a00189e0073a6b6400b901c3",
+    "gitBlob": "3a7e8e916654e0c16d87f0067c000449dd73b305"
+  },
+  "completePeerRecords": 13,
+  "aggregatePeerBytes": 66650,
+  "read": {
+    "request": {
+      "url": "https://api.github.com/repos/davidpovarsky/hanlin-ai/git/blobs/3a7e8e916654e0c16d87f0067c000449dd73b305"
+    },
+    "entered": {
+      "atUTC": "2026-12-13T12:34:35.470Z"
+    },
+    "returnedAtUTC": "2026-12-13T12:34:35.921Z",
+    "actualProvider": {
+      "bytes": 173477,
+      "sha256": "83708081fdf6d76d8fd3b18163e3a5807d8bd76445106762d2b965af5e356acf",
+      "gitBlob": "7628706af87845a8d4780e6b8e9ae1ef7e28fb19"
+    },
+    "immutableReads": 1
+  },
+  "fullReports": [
+    {
+      "name": "peer/HANDOFF.json",
+      "pin": {
+        "bytes": 2496,
+        "sha256": "3302b3d1200d66bb86f4cde36a56c3c73295e32c595107f6a587dd6e2c3d9f7d",
+        "gitBlob": "0ba6514f5c0102887697d74eef22f6746f4b7b34"
+      },
+      "readComplete": true
+    },
+    {
+      "name": "peer/FINDINGS.json",
+      "pin": {
+        "bytes": 8199,
+        "sha256": "e340c3b05dc5dff8f72f619f2b52f542f3314bec6113693b23e5b06aea1ac6a0",
+        "gitBlob": "5d3a69e66436d57cc253505419e61ddc67c2bab0"
+      },
+      "readComplete": true
+    },
+    {
+      "name": "peer/MECHANICAL.json",
+      "pin": {
+        "bytes": 7598,
+        "sha256": "cb9f01b4fd5e79de4e51c4c5d8d8b6568f378745d14b9b54857799f5cd0c919b",
+        "gitBlob": "5b854a9089b5104a046f32c1ca2e96b74fa87ffb"
+      },
+      "readComplete": true
+    },
+    {
+      "name": "peer/TREE-SOURCE-JOIN.json",
+      "pin": {
+        "bytes": 10304,
+        "sha256": "109e9f091683a04f5b3da73f9aa91eb1ea6adcb547be083a6c54e618120a1427",
+        "gitBlob": "53efb58c9bd7466a58d42257c3fc884758031fd3"
+      },
+      "readComplete": true
+    },
+    {
+      "name": "peer/ORIGINAL-PROVIDER-HISTORY-JOIN.json",
+      "pin": {
+        "bytes": 7751,
+        "sha256": "c9f21cef34dc17d76d47d30e3b379b2a13f7a7972068af8d80f9d1c4ad8a9e4f",
+        "gitBlob": "d51882e876d4e816a1917d950a5138ee21f4aaff"
+      },
+      "readComplete": true
+    }
+  ],
+  "providerRestoration": {
+    "declaredInput": {
+      "bytes": 701304,
+      "sha256": "baa534942ee2edf84a0e352e591a7ffe06c0f75f6689cc85b3b6dd56be14b3de",
+      "gitBlob": "b7aa1924afdef84aa958823b2838337a49c2a31f"
+    },
+    "paths": [
+      [
+        "structuredContent",
+        "content"
+      ],
+      [
+        "structuredContent",
+        "structuredContent",
+        "content"
+      ]
+    ],
+    "serialization": "JSON.stringify(object,null,2)+LF",
+    "expected": {
+      "bytes": 1568621,
+      "sha256": "54bc32c63b197859c3a2530f50abe05af3f5b7e8d14db31449822fbb8c1e28cd",
+      "gitBlob": "3fdf51a242dc886860e28c1cfc3359c1e2c35b1c"
+    },
+    "actual": {
+      "bytes": 1568621,
+      "sha256": "54bc32c63b197859c3a2530f50abe05af3f5b7e8d14db31449822fbb8c1e28cd",
+      "gitBlob": "3fdf51a242dc886860e28c1cfc3359c1e2c35b1c"
+    },
+    "wholeExact": true
+  },
+  "accepted": {
+    "corrections": 0,
+    "sourceChanged": false,
+    "patch": {
+      "bytes": 7968,
+      "sha256": "6b08bb7e68a492ed5d2a6c119c339f56e721ab270032ce5c5e15e843449fb265",
+      "gitBlob": "dec328a8851ab1a4274de3d688fee405230688a8"
+    },
+    "after": {
+      "bytes": 36885,
+      "sha256": "54dc533f673c0afa134320b3beb671b9d8ecf2931dc410c8e45a834c2abec36b",
+      "gitBlob": "9d75a9ac246d3f49c524b9ec2d4b010fbfe8f88f"
+    },
+    "originalFirstPeerHistoryPreserved": true,
+    "importedBadgeExcluded": true,
+    "currentContextExact": true
+  },
+  "limits": [
+    "Only the original preview content read leaves view rendering; original metadata/source-document reads remain synchronous within the MainActor task.",
+    "No atomic cross-process snapshot, physical Foundation-read abort, universal coalesced callback behavior, measured speedup, compiler or native UI acceptance.",
+    "Current exact owner dispositions and frozen source publication remain separate; no existing Main branch or workspace is changed."
+  ],
+  "counts": {
+    "sourcePublicationCalls": 0,
+    "sourceReads": 0,
+    "compiler": 0,
+    "tests": 0,
+    "native": 0,
+    "semanticReviewReplay": 0
+  },
+  "next": "Root's current exact writer join, then the unchanged eight-call create-only isolated source plan if concretely authorized."
+}
