@@ -1,0 +1,46 @@
+{
+  "schema": "M_WX_MIXED_TREE_OPTIONAL_CONTRACT_CAPSULE_V1",
+  "status": "OPTIONAL_ORIGINAL_EXPERIMENT_DEFERRED_NO_SOURCE_EDIT",
+  "repository": "davidpovarsky/hanlin-ai",
+  "createdAtUTC": "2026-12-13T06:19:25.017Z",
+  "entryCount": 3,
+  "aggregateBytes": 3217,
+  "entries": [
+    {
+      "name": "report/HANDOFF.json",
+      "provenance": {
+        "kind": "M_AUTHORED_BOUNDED_METADATA_ONLY"
+      },
+      "text": "{\n  \"schema\": \"M_WX_MIXED_TREE_FINITE_HANDOFF_V1\",\n  \"status\": \"OPTIONAL_ORIGINAL_EXPERIMENT_DEFERRED_NO_SOURCE_EDIT\",\n  \"taskID\": \"1220033290249062\",\n  \"verdict\": \"The task is an advanced optional interoperability experiment, not a missing required direct API. It explicitly preserves separate original renderers as the fallback and must not block the original dual-engine delivery. This intake does not authorize a new renderer or native experiment.\",\n  \"counts\": {\n    \"privateTaskReads\": 1,\n    \"sourceGET\": 0,\n    \"treeGET\": 0,\n    \"sourceWrites\": 0,\n    \"compiler\": 0,\n    \"tests\": 0,\n    \"native\": 0\n  },\n  \"limits\": \"No source absence, native result, API support, task completion or new renderer writer claim.\"\n}\n",
+      "pin": {
+        "bytes": 721,
+        "sha256": "c2dab1981d2148b7244cfbd0c9cbf9e4983df390383e666ef3773417db6ba717",
+        "gitBlob": "3ba235466d004fb20b2c580fa611c6bc6cc92abe"
+      }
+    },
+    {
+      "name": "report/FINDINGS.json",
+      "provenance": {
+        "kind": "M_AUTHORED_BOUNDED_METADATA_ONLY"
+      },
+      "text": "{\n  \"schema\": \"M_WX_MIXED_TREE_OPTIONAL_CONTRACT_DECISION_V1\",\n  \"status\": \"OPTIONAL_ORIGINAL_EXPERIMENT_DEFERRED_NO_SOURCE_EDIT\",\n  \"taskID\": \"1220033290249062\",\n  \"verdict\": \"The task is an advanced optional interoperability experiment, not a missing required direct API. It explicitly preserves separate original renderers as the fallback and must not block the original dual-engine delivery. This intake does not authorize a new renderer or native experiment.\",\n  \"contract\": {\n    \"existingSystems\": \"The original task distinguishes ScriptWidget element/AnyView and Expo node/AnyChild trees, execution contexts and compiler handling.\",\n    \"proposedAdapter\": \"The task describes a serialized subtree adapter as a possible experiment, not an existing supported public API or acceptance result.\",\n    \"prerequisites\": \"Original engines working independently, then real mixed-tree widget behavior and lifecycle, state, action isolation and performance evidence. These device prerequisites remain unqualified here.\",\n    \"prohibitedInference\": \"An absent mixed tag in a reviewed dispatch switch does not establish repository-wide absence or justify replacing original renderers. No direct mixed JSX capability is asserted.\"\n  },\n  \"retainedCurrentSource\": {\n    \"base\": \"59f98710355a5c1cb395f5f1c7cdb0c2be6e97bd\",\n    \"capsule\": {\n      \"bytes\": 412576,\n      \"sha256\": \"91999881f4c54b3cf327d8ac6ac845ca3da87744f672e088e5bae6b12dcb0895\",\n      \"gitBlob\": \"1235812f18859df76aa05b794e38ff4b6c5cc39e\"\n    },\n    \"meaning\": \"The already-qualified original dispatcher/consumer matrix is reused only as context. It does not prove a stable mixed-tree adapter or device acceptance.\",\n    \"newSourceReads\": 0\n  },\n  \"decision\": \"Keep this optional experiment with original engine/integration ownership. No duplicated component library, producer, bridge, runtime or acceptance harness is authored.\",\n  \"counts\": {\n    \"privateTaskReads\": 1,\n    \"sourceGET\": 0,\n    \"treeGET\": 0,\n    \"sourceWrites\": 0,\n    \"compiler\": 0,\n    \"tests\": 0,\n    \"native\": 0\n  },\n  \"taskCompleted\": false,\n  \"privateTaskRecordsExcluded\": true\n}\n",
+      "pin": {
+        "bytes": 2114,
+        "sha256": "6afb6e8d8e1ac245223534749772b701296f54661b4e78c1de76cfa10adf2b92",
+        "gitBlob": "dfa0f0fdcd912afb976d539698bbde452761776b"
+      }
+    },
+    {
+      "name": "requirements/TASK-ATTRIBUTION.json",
+      "provenance": {
+        "kind": "M_AUTHORED_BOUNDED_METADATA_ONLY"
+      },
+      "text": "{\n  \"schema\": \"M_WX_MIXED_TREE_AUTHORED_TASK_ATTRIBUTION_V1\",\n  \"taskID\": \"1220033290249062\",\n  \"meaning\": \"Optional advanced ScriptWidget-within-Expo tree experiment, with separate-renderer fallback and original engine/device prerequisites.\",\n  \"scope\": \"Authored bounded attribution only; raw task text, provider, request and comments remain private.\",\n  \"noNewAuthority\": true\n}\n",
+      "pin": {
+        "bytes": 382,
+        "sha256": "e05c5a1006a8a934c745b567fe9d27340e05591506c9ea212f78b075869576bb",
+        "gitBlob": "b9d77df9345c0f581d201ae56572be18745cba68"
+      }
+    }
+  ]
+}

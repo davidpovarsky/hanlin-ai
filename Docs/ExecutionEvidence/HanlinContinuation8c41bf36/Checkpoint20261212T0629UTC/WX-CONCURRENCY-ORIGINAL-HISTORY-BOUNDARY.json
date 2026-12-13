@@ -1,0 +1,46 @@
+{
+  "schema": "M_SCRIPTABLE18_CONCURRENCY_PRIVATE_HISTORY_AUTHORED_OUTCOME_V1",
+  "status": "EXISTING_ORIGINAL_IMPLEMENTATION_AND_ACCEPTANCE_OWNERS_NO_NEW_EDIT",
+  "repository": "davidpovarsky/hanlin-ai",
+  "createdAtUTC": "2026-12-13T06:18:26.040Z",
+  "entryCount": 3,
+  "aggregateBytes": 4299,
+  "entries": [
+    {
+      "name": "report/HANDOFF.json",
+      "provenance": {
+        "kind": "M_AUTHORED_BOUNDED_METADATA_ONLY"
+      },
+      "pin": {
+        "bytes": 975,
+        "sha256": "63b8d230ca3754a5d4f74e8e7e2c60479f8d5b053ae68caac34ef12b74ec895b",
+        "gitBlob": "ccf748ad2ab86f5cc0649a6987a61d3066e57e09"
+      },
+      "text": "{\n  \"schema\": \"M_SCRIPTABLE18_CONCURRENCY_HANDOFF_V1\",\n  \"status\": \"EXISTING_ORIGINAL_IMPLEMENTATION_AND_ACCEPTANCE_OWNERS_NO_NEW_EDIT\",\n  \"taskID\": \"1220917858139541\",\n  \"verdict\": \"The current task history already identifies implemented concurrency fixes, original authors/reviewers, preserved original native cases and their separate acceptance state. This intake does not establish an unimplemented free source requirement or justify a parallel runtime change.\",\n  \"originalPublicSource\": \"3e987a59a92a129de24f94b9873966749629d59a\",\n  \"originalPR\": \"https://github.com/davidpovarsky/hanlin-ai/pull/23\",\n  \"counts\": {\n    \"privateTaskReads\": 1,\n    \"sourceGET\": 0,\n    \"treeGET\": 0,\n    \"sourceWrites\": 0,\n    \"compiler\": 0,\n    \"tests\": 0,\n    \"native\": 0\n  },\n  \"limits\": \"No current source equality, execution, native acceptance, adoption or task completion. Historical original work remains authoritative within its own scope.\",\n  \"privateTaskRecordsExcluded\": true\n}\n"
+    },
+    {
+      "name": "report/FINDINGS.json",
+      "provenance": {
+        "kind": "M_AUTHORED_BOUNDED_METADATA_ONLY"
+      },
+      "pin": {
+        "bytes": 2840,
+        "sha256": "5ca54126b67d4fdbacecb7833078f1d16162e3419f936204136ddfb1fe4058a6",
+        "gitBlob": "b35cb8728483c62c4b74d3f77e2d703e0028c95f"
+      },
+      "text": "{\n  \"schema\": \"M_SCRIPTABLE18_CONCURRENCY_ORIGINAL_HISTORY_BOUNDARY_V1\",\n  \"status\": \"EXISTING_ORIGINAL_IMPLEMENTATION_AND_ACCEPTANCE_OWNERS_NO_NEW_EDIT\",\n  \"taskID\": \"1220917858139541\",\n  \"verdict\": \"The current task history already identifies implemented concurrency fixes, original authors/reviewers, preserved original native cases and their separate acceptance state. This intake does not establish an unimplemented free source requirement or justify a parallel runtime change.\",\n  \"authorship\": {\n    \"originalImplementation\": \"Original wave2_miniapps lane\",\n    \"originalIndependentSourcePeer\": \"Original wave1_chat_sdk lane\",\n    \"originalNativeOperator\": \"Original mac_build_ops lane\",\n    \"currentLiveOwner\": \"Not newly established by this historical task record; current Main Runtime coordination remains separate.\"\n  },\n  \"history\": {\n    \"sourceReferencesAsReported\": [\n      \"4d76e6053662957281ffbcb0a2ad28fc4f0c2f89\",\n      \"65689c797358cfb8cf9b9f0bafdf8a81d784bc86\",\n      \"3e987a59a92a129de24f94b9873966749629d59a\"\n    ],\n    \"publicPointers\": [\n      \"https://github.com/davidpovarsky/hanlin-ai/pull/23\",\n      \"https://github.com/davidpovarsky/hanlin-ai/actions/runs/46147475571\",\n      \"https://github.com/davidpovarsky/hanlin-ai/actions/runs/46152323642\",\n      \"https://github.com/davidpovarsky/hanlin-ai/actions/runs/46181383200\"\n    ],\n    \"implementedScope\": \"The historical original change uses the supported shared NativeScript window session for background actions, keeps action-owned state/storage and cleanup, rejects late delivery, refreshes durable generation authority and preserves the old-host refusal. The current task describes those as existing implementation/review work, not a missing feature.\",\n    \"acceptanceSeparation\": \"The task records original queue/session package evidence separately from app-level overlap, owner/callback/nonce/lease, multi-engine and window acceptance. Several historical OS attempts failed in catalog/setup/action search, and a later attempt cancelled during its first build. Those outcomes do not prove a concurrency-engine assertion failure or success.\",\n    \"limits\": \"Public links and exact source references are authored attribution from the current private task record, not newly read run artifacts or independently repeated result qualification. No source body, tree ancestry, current59f parity or full delivery/adoption claim is made.\"\n  },\n  \"decision\": \"Preserve existing implementation and original selectors, deadlines, owners and acceptance matrix. No tests are recreated or replayed, no producer/queue/window architecture is changed, and no native operation is entered.\",\n  \"counts\": {\n    \"privateTaskReads\": 1,\n    \"sourceGET\": 0,\n    \"treeGET\": 0,\n    \"sourceWrites\": 0,\n    \"compiler\": 0,\n    \"tests\": 0,\n    \"native\": 0\n  },\n  \"taskCompleted\": false\n}\n"
+    },
+    {
+      "name": "requirements/TASK-ATTRIBUTION.json",
+      "provenance": {
+        "kind": "M_AUTHORED_BOUNDED_METADATA_ONLY"
+      },
+      "pin": {
+        "bytes": 484,
+        "sha256": "c1de32361c2a6f24255f82ee4a383a537764df8c9e4f4a02d03bd644e5e39e4d",
+        "gitBlob": "efd8b8e59cf9beecc0e499522a1781475e22ec71"
+      },
+      "text": "{\n  \"schema\": \"M_SCRIPTABLE18_CONCURRENCY_AUTHORED_TASK_ATTRIBUTION_V1\",\n  \"taskID\": \"1220917858139541\",\n  \"parentID\": \"1220917834401761\",\n  \"meaning\": \"Original simultaneous Shortcuts, MiniApps and windows requirement with supported engine and owner/isolation boundaries.\",\n  \"privateRecordsExcluded\": true,\n  \"scope\": \"Current history qualification only. The raw private notes, comments, request and provider are retained privately; no new acceptance or owner grant is inferred.\"\n}\n"
+    }
+  ]
+}

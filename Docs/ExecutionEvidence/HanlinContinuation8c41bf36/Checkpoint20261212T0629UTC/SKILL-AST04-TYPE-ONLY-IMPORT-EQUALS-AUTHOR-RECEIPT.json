@@ -1,0 +1,95 @@
+{
+  "schema": "H_AST04_FULL_SOLE_B_PEER_AUTHOR_CONSUMPTION_V1",
+  "status": "CLOSED_SOURCE_CLEAR_NO_CORRECTION_NOT_RUN",
+  "author": "/root/hanlin_release",
+  "reviewer": "/root/backlog_product",
+  "candidate": {
+    "bytes": 1362442,
+    "sha256": "2d8ae40301a19f6e334d9e0beb5358bc7befe176b15fd97e03433535007de697",
+    "gitBlob": "e61ecdad00e27f0703bea4938f3a294f7e51642c"
+  },
+  "peer": {
+    "bytes": 57680,
+    "sha256": "83fc5fdeb142e8945c1e1efbe78cf03910d11f6d0b676fe02f6608611761d792",
+    "gitBlob": "6e0c7fd42dc403cdf7cf09f554b7a03a0fbdae6f"
+  },
+  "actualRead": {
+    "request": {
+      "url": "https://api.github.com/repos/davidpovarsky/hanlin-ai/git/blobs/6e0c7fd42dc403cdf7cf09f554b7a03a0fbdae6f"
+    },
+    "enteredAtUTC": "2026-12-13T06:37:39.666Z",
+    "returnedAtUTC": "2026-12-13T06:37:40.047Z"
+  },
+  "authentication": {
+    "entries": 10,
+    "aggregateBytes": 50096,
+    "allEntryPinsExact": true
+  },
+  "fullReports": [
+    {
+      "name": "peer/HANDOFF.json",
+      "pin": {
+        "bytes": 3507,
+        "sha256": "f678c3cdb2f093cf4683abac894f0e06988bda117dae6c96c78384918a5b6141",
+        "gitBlob": "676ff9aebc7e42cbdfa927d28f87b616d80e3777"
+      }
+    },
+    {
+      "name": "peer/FINDINGS.json",
+      "pin": {
+        "bytes": 9347,
+        "sha256": "1045173070153b7adc031c7106ecdd2c403ba978136b92d9cd309dfcb7ec21c3",
+        "gitBlob": "9be5b918b7bb397b3357a36ca31c0c60d370ee12"
+      }
+    },
+    {
+      "name": "peer/MECHANICAL.json",
+      "pin": {
+        "bytes": 6134,
+        "sha256": "7e3814d6a9a1c9505dfdc75fb9b629914101c0503238d9286886cb2e4809e4a6",
+        "gitBlob": "0dd1746bbf8f3811b4f3cf0017cae932a982ee69"
+      }
+    },
+    {
+      "name": "peer/SOURCE-PARENT-JOIN.json",
+      "pin": {
+        "bytes": 23572,
+        "sha256": "99b6ce65455343937918a8ba57d8fba630256a72e929d277f5c5c048befbd08e",
+        "gitBlob": "155a96a1fef1ac1030423b955d3d2682ce1fc76f"
+      }
+    }
+  ],
+  "exactPeerInputProvider": {
+    "pin": {
+      "bytes": 1463328,
+      "sha256": "f65b62153fec0cc8a27869488d5b2e885ce9ae6a62866322b378040d96460ccf",
+      "gitBlob": "29fada1aba1154854d1da9c61ecb295244afbb02"
+    },
+    "replacedLeaves": 1,
+    "qualification": "Restored exactly from the complete held e61ecdad input; no original source/provider reread"
+  },
+  "exactReviewedArtifacts": [
+    "candidate/FULL.patch",
+    "candidate/FIXTURE-PLAN.json"
+  ],
+  "verdict": "No source correction requested for the exact frozen two-file candidate.",
+  "correctionRequested": false,
+  "qualification": "Source-only peer. Original five callbacks and 13 TypeScript fixtures preserved; one new callback/two helper invocations AUTHORED_NOT_RUN. The mechanical record's newCallbacks=6 is the complete successor callback count, matching the handoff's totalCallbacks=6.",
+  "ownership": {
+    "main": "Root-reported cdf510d5c3c24ab6a142d013f7f656a8 exact no-overlap",
+    "SDK": "PENDING_OR_NOT_YET_RECEIVED_BY_H",
+    "PRO": "PENDING_OR_NOT_YET_RECEIVED_BY_H",
+    "sourcePlanCallsEntered": 0
+  },
+  "resourceLimit": "Application resource/source/hash-manifest and existing cached-report adoption remain with their original owner; no generated output, archive, lock, Main source or cache migration is changed.",
+  "counts": {
+    "compactPeerReads": 1,
+    "newOriginalSourceGETs": 0,
+    "sourceWrites": 0,
+    "compiler": 0,
+    "nodeExecution": 0,
+    "tests": 0,
+    "native": 0
+  },
+  "consumedAtUTC": "2026-12-13T06:38:31.279Z"
+}

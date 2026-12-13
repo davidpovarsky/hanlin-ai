@@ -1,0 +1,97 @@
+{
+  "schema": "ROOT_HANLIN_EVIDENCE_INDEX_UPDATE_V1",
+  "status": "ORIGINAL_SOURCE_PEER_AND_CONTRACT_CUSTODY_ONLY",
+  "recordedAtUTC": "2026-12-13T07:04:00Z",
+  "repository": "davidpovarsky/hanlin-ai",
+  "branch": "evidence/hanlin-8c41bf36-continuation-20261212-0629",
+  "expectedOldHead": "c8a841e63b76e5f568bc7881dff2297ec9cf6add",
+  "baseTree": "27edb054e2316e149086024eba7b81c367a9dfb8",
+  "existingRows": 415,
+  "expectedRows": 422,
+  "priorEvidencePreserved": "All 415 previous records remain byte-identical.",
+  "objects": [
+    {
+      "name": "SKILL-AST04-TYPE-ONLY-IMPORT-EQUALS-B-SOLE-PEER.json",
+      "pin": {
+        "bytes": 57680,
+        "sha256": "83fc5fdeb142e8945c1e1efbe78cf03910d11f6d0b676fe02f6608611761d792",
+        "gitBlob": "6e0c7fd42dc403cdf7cf09f554b7a03a0fbdae6f"
+      },
+      "entries": 10,
+      "aggregateBytes": 50096,
+      "meaning": "Single independent source peer accepted the frozen original helper and genuine Node fixture; no runtime execution."
+    },
+    {
+      "name": "WX-PER-PLACEMENT-PARAMETER-CONTRACT-HANDOFF.json",
+      "pin": {
+        "bytes": 172463,
+        "sha256": "256440a595154d8408b325d38bba01133e96450b96de7e2e3d9977a9cd8e68e8",
+        "gitBlob": "add5ffb87afaf514456cee9f5a403a883e6a3a02"
+      },
+      "entries": 25,
+      "aggregateBytes": 150079,
+      "meaning": "Exact existing widget intent, preparation, instance and render boundaries; new per-placement parameter implementation remains separate."
+    },
+    {
+      "name": "WX-CONCURRENCY-ORIGINAL-HISTORY-BOUNDARY.json",
+      "pin": {
+        "bytes": 5883,
+        "sha256": "48d194a608918a05af938fcd092ac872d7acebad59160de0db084ad3282d2e6c",
+        "gitBlob": "f8070011d2bf456687b2f983f14c9c7ef47985d8"
+      },
+      "entries": 3,
+      "aggregateBytes": 4299,
+      "meaning": "Original concurrent instance and fixture history retained; no competing fix or repeated acceptance."
+    },
+    {
+      "name": "MINIAPPS-MIXED-TREE-OPTIONAL-CONTRACT-BOUNDARY.json",
+      "pin": {
+        "bytes": 4740,
+        "sha256": "d7d242d0959678efe878d7a629bf7f92b2110a69a2fb7a452158d8c6f55f3de9",
+        "gitBlob": "9a550676547c6a2924838e955cad4c0d0d8e3bc2"
+      },
+      "entries": 3,
+      "aggregateBytes": 3217,
+      "meaning": "Original mixed-tree and optional-parameter contract qualification; no new implementation or native pass."
+    },
+    {
+      "name": "PLUGIN-CENTER-STORE-REVISION-ORIGINAL-PROPOSAL-HANDOFF.json",
+      "pin": {
+        "bytes": 53230,
+        "sha256": "d65455eda9c5343d799ddab02550fca44dd52bf76ba9967e8092eb315e1e0ff8",
+        "gitBlob": "9133c01e5d46440a4175f8a292e1f899b00aab84"
+      },
+      "entries": 6,
+      "aggregateBytes": 47686,
+      "meaning": "Existing original store-revision observer proposal preserved and duplicate writer stopped; no new observer implementation."
+    },
+    {
+      "name": "SKILL-AST04-TYPE-ONLY-IMPORT-EQUALS-AUTHOR-RECEIPT.json",
+      "pin": {
+        "bytes": 3456,
+        "sha256": "52f3f97dfeb0d728f28127a8207eb946fffb923982b7ad28a9f4909e28e78dd9",
+        "gitBlob": "c387f9b40b3f6362e890708c8a440837d59e86d0"
+      },
+      "entries": 0,
+      "aggregateBytes": 0,
+      "meaning": "Original author consumed the sole independent peer and requested no source correction; new Node callback remains not run."
+    }
+  ],
+  "counts": {
+    "newObjects": 6,
+    "newObjectBytes": 297452,
+    "completeMembers": 47,
+    "aggregateMemberBytes": 255377,
+    "productAdoption": 0,
+    "testsRun": 0,
+    "nativeEntries": 0,
+    "TestFlightReleases": 0
+  },
+  "privacy": "Repository source, authored findings and exact technical peer receipts only. Raw private coordination, task records, resource grants, credential material and Apple data are excluded.",
+  "limits": [
+    "AST04 source peer and author intake are complete. The original five callbacks and thirteen fixtures remain preserved; the new real callback remains unexecuted. Main and SDK source-scope replies are retained separately; product publication and PRO scope remain separate.",
+    "Widget parameter and mixed-tree documents preserve actual existing contracts and original owner boundaries. They do not claim the new per-placement feature is implemented or native accepted.",
+    "The Center handoff reuses the existing frozen revision observer. It does not authorize a competing writer or imply Main adoption.",
+    "No original acceptance, provider source acquisition or semantic review was repeated to produce this index."
+  ]
+}
