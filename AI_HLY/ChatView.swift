@@ -3011,6 +3011,7 @@ struct ChatView: View {
         startOriginalDisplayedTask {
             defer { turnLease.release() }
             var diagnostic: (status: String, error: (any Error)?)?
+            @MainActor
             func consumeOriginalResponse() async {
                 do {
                     let originalToolScope = await MCPRuntimeProvider.shared.requestScope(
