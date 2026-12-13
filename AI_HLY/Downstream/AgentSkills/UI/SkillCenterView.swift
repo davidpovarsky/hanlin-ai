@@ -173,6 +173,7 @@ struct SkillCenterView: View {
     @State private var searchQuery: String = ""
     @State private var customRecords: [StoredSkillRecord] = []
     @State private var allSkills: [HanlinSkillDescriptor] = []
+    @State private var loadedStoreRevision: UInt64?
     @State private var compatibilityRefreshID = UUID()
 
     @State private var showImporter: Bool = false
@@ -266,6 +267,10 @@ struct SkillCenterView: View {
         .onAppear {
             reloadData()
             persistenceError = SkillStore.shared.persistenceFailure
+        }
+        .onChange(of: SkillStore.shared.revision) { _, current in
+            guard loadedStoreRevision != current else { return }
+            reloadData()
         }
         .refreshable {
             reloadSavedSettings()
@@ -372,6 +377,7 @@ struct SkillCenterView: View {
         customRecords = store.allStoredRecords()
         // Installed metadata includes disabled entries; execution still uses the catalog's executable view.
         allSkills = HanlinSkillCatalog.shared.allInstalledSkills()
+        loadedStoreRevision = store.revision
     }
 }
 
