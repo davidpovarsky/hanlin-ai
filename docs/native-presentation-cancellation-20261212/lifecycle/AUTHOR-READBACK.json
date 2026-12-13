@@ -1,0 +1,74 @@
+{
+  "schemaVersion": 1,
+  "kind": "author-full-readback",
+  "repository": "davidpovarsky/hanlin-ai",
+  "sourceReceipt": {
+    "bytes": 15484,
+    "sha256": "3c3f84ba7c87980e878de2d404a485f988fcf3a6d2484f9f069ec9a291fc9fa6",
+    "gitBlob": "e763ad5936338b93681aa8ce36505ae11a756e05"
+  },
+  "payloads": [
+    {
+      "name": "HanlinNativePresentationView.swift",
+      "bytes": 16005,
+      "sha256": "1defbf5a5b87f5dc7709f187a7f687d9f0c3309d5afec837328f09fa69694a84",
+      "gitBlob": "775da25789355d7b3c35a862180e928da534aa83",
+      "fullReadback": true,
+      "byteExact": true
+    },
+    {
+      "name": "HanlinNativePresentationTests.swift",
+      "bytes": 23869,
+      "sha256": "01f8f649b3785a25967d5a1779d07eaf44d1633190142a119477287b443e177e",
+      "gitBlob": "d50869a409c9c8d1ec7f40b4c9d404b84d4718ff",
+      "fullReadback": true,
+      "byteExact": true
+    },
+    {
+      "name": "source.patch",
+      "bytes": 14995,
+      "sha256": "b81e9c0ecebb46635a706f7c8a5f5817ca855218b0c453740ea4ffe7b7661d6c",
+      "gitBlob": "6d28034be144238bd0633d4f2313a82c9691d090",
+      "fullReadback": true,
+      "byteExact": true
+    },
+    {
+      "name": "complete-inverse.json",
+      "bytes": 20500,
+      "sha256": "61d4057662aa359593a71a52892425eded6d92b6744a9c08a87a7cbe451d7ae5",
+      "gitBlob": "4d6101114a90dbc556e55fc41f5a57db35848b23",
+      "fullReadback": true,
+      "byteExact": true
+    },
+    {
+      "name": "README.md",
+      "bytes": 3660,
+      "sha256": "04ace869c543660d22610f1bb9eb14ff1976dafdc1094e3295a8589be206db2c",
+      "gitBlob": "bf56c37e9fd063354496f47919f9adb6fc38258c",
+      "fullReadback": true,
+      "byteExact": true
+    },
+    {
+      "name": "SOURCE-RECEIPT.json",
+      "bytes": 15484,
+      "sha256": "3c3f84ba7c87980e878de2d404a485f988fcf3a6d2484f9f069ec9a291fc9fa6",
+      "gitBlob": "e763ad5936338b93681aa8ce36505ae11a756e05",
+      "fullReadback": true,
+      "byteExact": true
+    }
+  ],
+  "payloadCount": 6,
+  "payloadBytes": 94513,
+  "bodyCount": 2,
+  "completeReplacementGroups": 10,
+  "strictHunks": 8,
+  "wholeForwardAndReverseExact": true,
+  "sourceOnly": true,
+  "syntax": "NOT_RUN",
+  "compile": "NOT_RUN",
+  "mountedTests": "NOT_RUN",
+  "nativeOrHostAction": false,
+  "treeCommitOrRefMutation": false,
+  "independentPeer": "PENDING /root/shortcuts_source",
+  "qualificationLimit": "Original-host fixture authored but not admitted or run. All five original methods remain exact. Test observation is not physical closure or rollback acceptance."
+}

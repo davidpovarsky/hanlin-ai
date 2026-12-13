@@ -1,0 +1,76 @@
+{
+  "schemaVersion": 1,
+  "kind": "author-full-readback",
+  "repository": "davidpovarsky/hanlin-ai",
+  "sourceReceipt": {
+    "bytes": 11701,
+    "sha256": "31d76c2ad66b0760ffdbd1c320d31c1427120ed6c0b6879af07490ff2bd58154",
+    "gitBlob": "067d8d1c42ee1f6cf655b0a783f193005bc86997"
+  },
+  "payloads": [
+    {
+      "name": "HanlinScriptingAppIntents.swift",
+      "bytes": 4338,
+      "sha256": "1ebbc574d043d6a1bceaf8dce60b1fa81ddb6bb9d8e56ff0189ac70edf7485e2",
+      "gitBlob": "9c7c5e1a72a071d4e29d0d21b8642038d6d1513e",
+      "fullReadback": true,
+      "byteExact": true
+    },
+    {
+      "name": "MiniAppsShortcutIntentTests.swift",
+      "bytes": 14640,
+      "sha256": "7c0258366f3b0c517ebe3eeedd3212b96fe5263f84923a2dfd35caf910633606",
+      "gitBlob": "f383c355a9fc066d844327d9372adc21118392e9",
+      "fullReadback": true,
+      "byteExact": true
+    },
+    {
+      "name": "source.patch",
+      "bytes": 4708,
+      "sha256": "da5cb06bc66ea8862e3e22ad45cd0153264f7b50dd0093b6d9ddcc61df21262b",
+      "gitBlob": "2be568dbbfeb26b004bafa009062db890957aa6e",
+      "fullReadback": true,
+      "byteExact": true
+    },
+    {
+      "name": "complete-inverse.json",
+      "bytes": 7610,
+      "sha256": "9b23bc5d9b27d3672e0c28f91a8290517588f39e601e007664e558503c797e97",
+      "gitBlob": "05c6f601b711da1f96b412dc9102f568b6128aff",
+      "fullReadback": true,
+      "byteExact": true
+    },
+    {
+      "name": "README.md",
+      "bytes": 3529,
+      "sha256": "a5069c8e5724ce8af1c78dbae0894f621df0acd03dc4d98a9c531843d444e970",
+      "gitBlob": "de9430099c92d1972bbceda5fba4c006726cb298",
+      "fullReadback": true,
+      "byteExact": true
+    },
+    {
+      "name": "SOURCE-RECEIPT.json",
+      "bytes": 11701,
+      "sha256": "31d76c2ad66b0760ffdbd1c320d31c1427120ed6c0b6879af07490ff2bd58154",
+      "gitBlob": "067d8d1c42ee1f6cf655b0a783f193005bc86997",
+      "fullReadback": true,
+      "byteExact": true
+    }
+  ],
+  "payloadCount": 6,
+  "payloadBytes": 46526,
+  "completeGroups": 3,
+  "strictHunks": 3,
+  "wholeForwardAndReverseExact": true,
+  "allEightOriginalMethodsExact": true,
+  "sourceOnly": true,
+  "swiftSyntax": "NOT_RUN",
+  "swiftCompile": "NOT_RUN",
+  "publicPerform": "NOT_RUN",
+  "actualPublicPerformCalls": 0,
+  "actualPublicStoreWrites": 0,
+  "acceptedTestCount": 0,
+  "hostOwnerAdmission": null,
+  "independentPeer": "PENDING_ROOT_SEQUENCING",
+  "referenceMutation": false
+}

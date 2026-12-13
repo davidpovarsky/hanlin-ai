@@ -1,0 +1,225 @@
+{
+  "schemaVersion": 1,
+  "kind": "complete-source-inverse",
+  "repository": "davidpovarsky/hanlin-ai",
+  "baseCommit": "1b039c61c08ce315985d5d12a64dd9dc6aad13d9",
+  "baseTree": "bb8bbdda7e31aff2a0bc2e4c2e85b86d837f941b",
+  "scope": "Two owned source paths; no execution, tree, commit, or reference mutation.",
+  "files": [
+    {
+      "path": "Packages/HanlinAppExtensionsSDK/Sources/HanlinTranslationUI/HanlinNativePresentationView.swift",
+      "before": {
+        "bytes": 14602,
+        "sha256": "2fc21502dad49b6eb888c9c53bec8b504e4990e51deea4515c5975153a276f4e",
+        "gitBlob": "f227999eebc3f0df3c407e9135e5c5bb0d412f86"
+      },
+      "after": {
+        "bytes": 16005,
+        "sha256": "1defbf5a5b87f5dc7709f187a7f687d9f0c3309d5afec837328f09fa69694a84",
+        "gitBlob": "775da25789355d7b3c35a862180e928da534aa83"
+      },
+      "groups": [
+        {
+          "label": "Retain action task and mount lifetime",
+          "offset": 2883,
+          "oldText": "    @State private var executionID: UUID?\n    @State private var error: String?\n",
+          "newText": "    @State private var executionID: UUID?\n    @State private var lifetimeID: UUID?\n    @State private var actionTask: Task<Void, Never>?\n    @State private var error: String?\n",
+          "before": {
+            "bytes": 14602,
+            "sha256": "2fc21502dad49b6eb888c9c53bec8b504e4990e51deea4515c5975153a276f4e",
+            "gitBlob": "f227999eebc3f0df3c407e9135e5c5bb0d412f86"
+          },
+          "after": {
+            "bytes": 14697,
+            "sha256": "764d1af37d95405c3d515e37df4944bf1fa48e96966304272e084a9b89c79c5c",
+            "gitBlob": "9917d739f49a5b5e72bd5bf3b16bdaa871bb8803"
+          }
+        },
+        {
+          "label": "Retry uses owned action task",
+          "offset": 3830,
+          "oldText": "Button(\"Try again\") { Task { await execute() } }",
+          "newText": "Button(\"Try again\") { startAction() }",
+          "before": {
+            "bytes": 14697,
+            "sha256": "764d1af37d95405c3d515e37df4944bf1fa48e96966304272e084a9b89c79c5c",
+            "gitBlob": "9917d739f49a5b5e72bd5bf3b16bdaa871bb8803"
+          },
+          "after": {
+            "bytes": 14686,
+            "sha256": "29d564f3d7b4f8b2b60f2afa2292f71b42f8cb9ef5f412ece8a17d1ba064057e",
+            "gitBlob": "221711c3d26d3c0e197b174008f5b7f79eca67a8"
+          }
+        },
+        {
+          "label": "Toggle uses owned action task",
+          "offset": 4304,
+          "oldText": "                            Task { await execute(update) }",
+          "newText": "                            startAction(update)",
+          "before": {
+            "bytes": 14686,
+            "sha256": "29d564f3d7b4f8b2b60f2afa2292f71b42f8cb9ef5f412ece8a17d1ba064057e",
+            "gitBlob": "221711c3d26d3c0e197b174008f5b7f79eca67a8"
+          },
+          "after": {
+            "bytes": 14675,
+            "sha256": "f9b42ac26a327ed885c8f749d899eca29b56c759c4117cce42199c759fbdf9ea",
+            "gitBlob": "835cde64d7b17e6d079dcd0a3b0d51dc05352fb4"
+          }
+        },
+        {
+          "label": "Button uses owned action task",
+          "offset": 4619,
+          "oldText": "                        Task { await execute(command) }",
+          "newText": "                        startAction(command)",
+          "before": {
+            "bytes": 14675,
+            "sha256": "f9b42ac26a327ed885c8f749d899eca29b56c759c4117cce42199c759fbdf9ea",
+            "gitBlob": "835cde64d7b17e6d079dcd0a3b0d51dc05352fb4"
+          },
+          "after": {
+            "bytes": 14664,
+            "sha256": "2642e954c3af0dd98904887610b0f80c2d5cff07436072f255a4b135c7c690ab",
+            "gitBlob": "631848390f7b05223cbf8e469f143c443ab070ab"
+          }
+        },
+        {
+          "label": "Managed task and disappearance retire the owned lifetime",
+          "offset": 4966,
+          "oldText": "        .task(id: request) { await execute() }\n    }\n\n    @MainActor private func execute(_ command: HanlinWidgetActionCommand? = nil) async {\n        let currentRequest = request\n",
+          "newText": "        .task(id: request) {\n            guard !Task.isCancelled else { return }\n            retireExecution()\n            let currentLifetime = UUID()\n            lifetimeID = currentLifetime\n            defer {\n                if Task.isCancelled, lifetimeID == currentLifetime {\n                    retireExecution()\n                }\n            }\n            await execute(in: currentLifetime)\n        }\n        .onDisappear { retireExecution() }\n    }\n\n    @MainActor private func startAction(_ command: HanlinWidgetActionCommand? = nil) {\n        guard let currentLifetime = lifetimeID, !isLoading else { return }\n        actionTask?.cancel()\n        actionTask = Task { await execute(command, in: currentLifetime) }\n    }\n\n    @MainActor private func retireExecution() {\n        // Invalidate publication before requesting cancellation: original work\n        // may finish after the view has disappeared or its request was replaced.\n        lifetimeID = nil\n        executionID = nil\n        executingRequest = nil\n        isLoading = false\n        actionTask?.cancel()\n        actionTask = nil\n    }\n\n    @MainActor private func execute(_ command: HanlinWidgetActionCommand? = nil,\n                                    in currentLifetime: UUID) async {\n        guard !Task.isCancelled, lifetimeID == currentLifetime else { return }\n        let currentRequest = request\n",
+          "before": {
+            "bytes": 14664,
+            "sha256": "2642e954c3af0dd98904887610b0f80c2d5cff07436072f255a4b135c7c690ab",
+            "gitBlob": "631848390f7b05223cbf8e469f143c443ab070ab"
+          },
+          "after": {
+            "bytes": 15861,
+            "sha256": "ab1391a99667306d5ee1bc37b7075741073798639e7f32af5fba04d665cbd9c7",
+            "gitBlob": "e675358d7924291992b86e2190969bb2127a6416"
+          }
+        },
+        {
+          "label": "Only the current lifetime may clear execution state",
+          "offset": 6802,
+          "oldText": "            if executionID == currentExecution {\n                executionID = nil\n                executingRequest = nil\n                isLoading = false\n",
+          "newText": "            if lifetimeID == currentLifetime, executionID == currentExecution {\n                executionID = nil\n                executingRequest = nil\n                isLoading = false\n                actionTask = nil\n",
+          "before": {
+            "bytes": 15861,
+            "sha256": "ab1391a99667306d5ee1bc37b7075741073798639e7f32af5fba04d665cbd9c7",
+            "gitBlob": "e675358d7924291992b86e2190969bb2127a6416"
+          },
+          "after": {
+            "bytes": 15925,
+            "sha256": "abef56ff5e5f4a02af2493ad5063d51d80c2eccaa22625bed509661c64a529b3",
+            "gitBlob": "cb01b72cfe879c88c308c91a462954bdcad77c8a"
+          }
+        },
+        {
+          "label": "Only the current lifetime may publish a result",
+          "offset": 7603,
+          "oldText": "            guard executionID == currentExecution else { return }\n            prepared = result.prepared",
+          "newText": "            guard lifetimeID == currentLifetime, executionID == currentExecution else { return }\n            prepared = result.prepared",
+          "before": {
+            "bytes": 15925,
+            "sha256": "abef56ff5e5f4a02af2493ad5063d51d80c2eccaa22625bed509661c64a529b3",
+            "gitBlob": "cb01b72cfe879c88c308c91a462954bdcad77c8a"
+          },
+          "after": {
+            "bytes": 15956,
+            "sha256": "5b87de970a92bc35f75ee9be3effea2a6500062db768c36de0179fc97f8c5a28",
+            "gitBlob": "4a8597afdea38c0f3717964271e2947e6c7c9784"
+          }
+        },
+        {
+          "label": "Only the current lifetime may publish an error",
+          "offset": 7851,
+          "oldText": "            guard !Task.isCancelled, executionID == currentExecution else { return }\n            self.error = error.localizedDescription",
+          "newText": "            guard !Task.isCancelled, lifetimeID == currentLifetime,\n                  executionID == currentExecution else { return }\n            self.error = error.localizedDescription",
+          "before": {
+            "bytes": 15956,
+            "sha256": "5b87de970a92bc35f75ee9be3effea2a6500062db768c36de0179fc97f8c5a28",
+            "gitBlob": "4a8597afdea38c0f3717964271e2947e6c7c9784"
+          },
+          "after": {
+            "bytes": 16005,
+            "sha256": "1defbf5a5b87f5dc7709f187a7f687d9f0c3309d5afec837328f09fa69694a84",
+            "gitBlob": "775da25789355d7b3c35a862180e928da534aa83"
+          }
+        }
+      ],
+      "wholeForwardExact": true,
+      "wholeReverseExact": true
+    },
+    {
+      "path": "AI_HLYTests/HanlinNativePresentationTests.swift",
+      "before": {
+        "bytes": 15032,
+        "sha256": "9f6ed98b57d2f7a5f213354ac82f45301e22e7304bedbb206ad4325c1ebd7436",
+        "gitBlob": "4e353a9b24fb442795aa8848b72b45cc8de45e76"
+      },
+      "after": {
+        "bytes": 23869,
+        "sha256": "01f8f649b3785a25967d5a1779d07eaf44d1633190142a119477287b443e177e",
+        "gitBlob": "d50869a409c9c8d1ec7f40b4c9d404b84d4718ff"
+      },
+      "groups": [
+        {
+          "label": "UIKit-only original host imports",
+          "oldText": "import XCTest\n",
+          "newText": "import XCTest\n#if canImport(UIKit)\nimport Darwin\nimport SwiftUI\nimport UIKit\n#endif\n",
+          "offset": 219,
+          "before": {
+            "bytes": 15032,
+            "sha256": "9f6ed98b57d2f7a5f213354ac82f45301e22e7304bedbb206ad4325c1ebd7436",
+            "gitBlob": "4e353a9b24fb442795aa8848b72b45cc8de45e76"
+          },
+          "after": {
+            "bytes": 15102,
+            "sha256": "03c6202008a1e03848d465f97b8458afcc473253e24eced544faa3288945bbfc",
+            "gitBlob": "75fd0968081ec05a39eaca6f823fe442438b4509"
+          }
+        },
+        {
+          "label": "Mounted private-storage lifecycle regression and reused UIKit driver",
+          "oldText": "    private func publish(_ program: HanlinWidgetProgram, identity: HanlinScriptExtensionIdentity,",
+          "newText": "\n#if canImport(UIKit)\n    func testMountedActionRetiresOnUnmountAndFreshMountRemainsUsable() async throws {\n        let root = FileManager.default.temporaryDirectory\n            .appendingPathComponent(\"HanlinNativePresentationLifetime-\" + UUID().uuidString, isDirectory: true)\n            .resolvingSymlinksInPath()\n        try FileManager.default.createDirectory(at: root, withIntermediateDirectories: true)\n        defer { try? FileManager.default.removeItem(at: root) }\n        let store = HanlinScriptExtensionStore(root: root.appendingPathComponent(\"Catalog\", isDirectory: true))\n        let local = root.appendingPathComponent(\"Session\", isDirectory: true)\n        let storage = HanlinNativePresentationStorage.extensionLocal(root: local)\n        let identity = try makeIdentity()\n        let declaration = HanlinNativePresentationMetadata(engine: .scriptwidget,\n            sourcePath: \"native/lifetime.jsx\", sourceFormat: \"jsx\",\n            actions: [.init(id: \"choose\", kind: .function, handler: \"choose\")])\n        let source = \"\"\"\n            export function choose() {\n              $storage.set(\"count\", Number($storage.get(\"count\") || 0) + 1);\n            }\n            export default function render() {\n              $render(<vstack><text>{String($storage.get(\"count\") || 0)}</text><button actionID=\"choose\"><text>Choose value</text></button></vstack>);\n            }\n            \"\"\"\n        let program = try HanlinWidgetCompiler.preparePresentation(declaration,\n            files: [\"native/lifetime.jsx\": Data(source.utf8)])\n        _ = try publish(program, identity: identity, store: store)\n        let first = HanlinNativePresentationRequest(identity: identity, kind: .snippet,\n            actionName: \"search\", inputText: \"first\")\n        let second = HanlinNativePresentationRequest(identity: identity, kind: .snippet,\n            actionName: \"search\", inputText: \"second\")\n        var firstEffects = 0\n        var secondEffects = 0\n        var firstDisappeared = false\n        let firstView = HanlinNativePresentationContentView(request: first, store: store, storage: storage) { _ in\n            firstEffects += 1\n        }.onDisappear { firstDisappeared = true }\n\n        try await withPresentationHost(AnyView(firstView)) { host in\n            try await waitForPresentation {\n                firstEffects == 1 && self.presentationElement(identifier: \"hanlin.nativePresentation.action.choose\",\n                    requiringButton: true, in: host.view) != nil\n            }\n            // Hold the original private store's real lock. The action remains\n            // pending across unmount without substituting an executor or clock.\n            let lockPath = local.appendingPathComponent(\".transaction.lock\").path\n            let descriptor = Darwin.open(lockPath, O_RDWR | O_NOFOLLOW)\n            guard descriptor >= 0 else { throw NSError(domain: NSPOSIXErrorDomain, code: Int(errno)) }\n            var locked = false\n            defer {\n                if locked { _ = Darwin.flock(descriptor, LOCK_UN) }\n                _ = Darwin.close(descriptor)\n            }\n            guard Darwin.flock(descriptor, LOCK_EX | LOCK_NB) == 0 else {\n                throw NSError(domain: NSPOSIXErrorDomain, code: Int(errno))\n            }\n            locked = true\n            try await activatePresentationAction(\"choose\", in: host.view)\n            try await waitForPresentation(timeout: .seconds(2)) {\n                self.presentationElement(identifier: \"hanlin.nativePresentation.loading\", in: host.view) != nil\n            }\n            XCTAssertEqual(firstEffects, 1, \"The action must still be pending behind the private storage lock.\")\n            host.rootView = AnyView(EmptyView())\n            host.view.layoutIfNeeded()\n            try await waitForPresentation(timeout: .seconds(2)) { firstDisappeared }\n            guard Darwin.flock(descriptor, LOCK_UN) == 0 else {\n                throw NSError(domain: NSPOSIXErrorDomain, code: Int(errno))\n            }\n            locked = false\n\n            host.rootView = AnyView(HanlinNativePresentationContentView(\n                request: second, store: store, storage: storage) { _ in secondEffects += 1 })\n            host.view.layoutIfNeeded()\n            try await waitForPresentation {\n                secondEffects == 1 && self.presentationElement(identifier: \"hanlin.nativePresentation.action.choose\",\n                    requiringButton: true, in: host.view) != nil\n            }\n            try await activatePresentationAction(\"choose\", in: host.view)\n            try await waitForPresentation { secondEffects == 2 }\n            // The original engine and public control must still work after a\n            // fresh mount. This settling window also observes late callbacks\n            // from the retired view; it is not a process-closure claim.\n            try await Task.sleep(for: .seconds(2))\n            XCTAssertEqual(firstEffects, 1, \"A retired view must not publish its pending action result.\")\n            XCTAssertEqual(secondEffects, 2, \"The fresh mount must render and complete its own action.\")\n            XCTAssertNil(presentationElement(identifier: \"hanlin.nativePresentation.error\", in: host.view))\n        }\n    }\n\n    // The mounted scene and accessibility traversal follow the existing\n    // HanlinAgentHomeLiveMountTests helpers; no application/ModelContainer is created.\n    private func withPresentationHost(_ content: AnyView,\n                                      operation: @MainActor (UIHostingController<AnyView>) async throws -> Void) async throws {\n        let scene = try XCTUnwrap(UIApplication.shared.connectedScenes.compactMap { $0 as? UIWindowScene }.first,\n            \"This regression requires the original UIKit test host's connected scene.\")\n        let previous = scene.windows.first { $0.isKeyWindow }\n        let window = UIWindow(windowScene: scene)\n        let host = UIHostingController(rootView: content)\n        window.rootViewController = host\n        window.makeKeyAndVisible()\n        host.loadViewIfNeeded()\n        host.view.layoutIfNeeded()\n        defer {\n            host.view.endEditing(true)\n            window.isHidden = true\n            window.rootViewController = nil\n            previous?.makeKey()\n        }\n        try await operation(host)\n    }\n\n    private func activatePresentationAction(_ actionID: String, in view: UIView) async throws {\n        let identifier = \"hanlin.nativePresentation.action.\" + actionID\n        try await waitForPresentation(timeout: .seconds(2)) {\n            guard let element = self.presentationElement(identifier: identifier, requiringButton: true, in: view) else { return false }\n            return !element.accessibilityTraits.contains(.notEnabled)\n        }\n        let element = try XCTUnwrap(presentationElement(identifier: identifier, requiringButton: true, in: view))\n        _ = try XCTUnwrap(element.accessibilityActivate() ? true : nil, \"The original native action must activate.\")\n    }\n\n    private func waitForPresentation(timeout: Duration = .seconds(10),\n                                     _ predicate: @MainActor () -> Bool) async throws {\n        let deadline = ContinuousClock.now.advanced(by: timeout)\n        while !predicate(), ContinuousClock.now < deadline {\n            try await Task.sleep(for: .milliseconds(20))\n        }\n        _ = try XCTUnwrap(predicate() ? true : nil, \"The mounted presentation did not reach its expected state.\")\n    }\n\n    private func presentationElement(identifier: String, requiringButton: Bool = false, in view: UIView) -> NSObject? {\n        var visited: Set<ObjectIdentifier> = []\n        func find(_ object: NSObject) -> NSObject? {\n            guard visited.insert(ObjectIdentifier(object)).inserted else { return nil }\n            if (object as? any UIAccessibilityIdentification)?.accessibilityIdentifier == identifier,\n               !requiringButton || object.accessibilityTraits.contains(.button) {\n                return object\n            }\n            if let view = object as? UIView {\n                for child in view.subviews {\n                    if let found = find(child) { return found }\n                }\n            }\n            for child in (object.accessibilityElements ?? []) + (object.automationElements ?? []) {\n                if let child = child as? NSObject, let found = find(child) { return found }\n            }\n            let count = object.accessibilityElementCount()\n            if count != NSNotFound, count > 0 {\n                for index in 0..<count {\n                    if let child = object.accessibilityElement(at: index) as? NSObject, let found = find(child) { return found }\n                }\n            }\n            return nil\n        }\n        return find(view)\n    }\n#endif\n\n    private func publish(_ program: HanlinWidgetProgram, identity: HanlinScriptExtensionIdentity,",
+          "offset": 13091,
+          "before": {
+            "bytes": 15102,
+            "sha256": "03c6202008a1e03848d465f97b8458afcc473253e24eced544faa3288945bbfc",
+            "gitBlob": "75fd0968081ec05a39eaca6f823fe442438b4509"
+          },
+          "after": {
+            "bytes": 23869,
+            "sha256": "01f8f649b3785a25967d5a1779d07eaf44d1633190142a119477287b443e177e",
+            "gitBlob": "d50869a409c9c8d1ec7f40b4c9d404b84d4718ff"
+          }
+        }
+      ],
+      "wholeForwardExact": true,
+      "wholeReverseExact": true
+    }
+  ],
+  "strictPatch": {
+    "bytes": 14995,
+    "sha256": "b81e9c0ecebb46635a706f7c8a5f5817ca855218b0c453740ea4ffe7b7661d6c",
+    "gitBlob": "6d28034be144238bd0633d4f2313a82c9691d090",
+    "files": [
+      {
+        "path": "Packages/HanlinAppExtensionsSDK/Sources/HanlinTranslationUI/HanlinNativePresentationView.swift",
+        "hunks": 6,
+        "additions": 43,
+        "deletions": 8
+      },
+      {
+        "path": "AI_HLYTests/HanlinNativePresentationTests.swift",
+        "hunks": 2,
+        "additions": 162,
+        "deletions": 0
+      }
+    ],
+    "wholeForwardExact": true,
+    "wholeReverseExact": true
+  }
+}

@@ -1,0 +1,511 @@
+{
+  "schemaVersion": 1,
+  "kind": "ORIGINAL_HOST_CONTRACT_FOR_COMBINED_CANCELLATION_FIXTURES",
+  "repository": "davidpovarsky/hanlin-ai",
+  "baseCommit": "1b039c61c08ce315985d5d12a64dd9dc6aad13d9",
+  "baseTree": "bb8bbdda7e31aff2a0bc2e4c2e85b86d837f941b",
+  "status": "SOURCE_GRAPH_QUALIFIED_INITIALIZED_HOST_OWNER_ADMISSION_AND_COMPILATION_NOT_RUN",
+  "scope": {
+    "originalProject": "AI_HLY.xcodeproj",
+    "projectOrSchemeEdits": 0,
+    "newHostOrEngine": false,
+    "publicStoreCallsExecuted": 0,
+    "deviceOrHostOperations": 0,
+    "refOperations": 0
+  },
+  "sourceGraph": [
+    {
+      "path": "AI_HLY.xcodeproj/project.pbxproj",
+      "bytes": 291047,
+      "sha256": "29178c6252cbea6203ad377d62ec6c8d8d4c1274bd3c5ab2720c623040216d70",
+      "gitBlob": "9e7c04656305aa6378bc27fc5eba17eca18ec13c",
+      "sourceCommit": "1b039c61c08ce315985d5d12a64dd9dc6aad13d9"
+    },
+    {
+      "path": "AI_HLY.xcodeproj/xcshareddata/xcschemes/AI_HLY.xcscheme",
+      "bytes": 5513,
+      "sha256": "1a37dc5e015ee2e29e873f3e6d6035d6e933ec4eb27848c1263e51c9958af480",
+      "gitBlob": "955191a3ac9879d198999af6cd4810518a10ec89",
+      "sourceCommit": "1b039c61c08ce315985d5d12a64dd9dc6aad13d9"
+    },
+    {
+      "path": "AI_HLY.xcodeproj/xcshareddata/xcschemes/HanlinMiniApps.xcscheme",
+      "bytes": 3843,
+      "sha256": "45badd3c80274ccba347b3a511b3a1f889b6a0e9e2adfa53198870cc79eaaad7",
+      "gitBlob": "e4941679bbebe2411aed0e716b2d71f923a28d7b",
+      "sourceCommit": "1b039c61c08ce315985d5d12a64dd9dc6aad13d9"
+    },
+    {
+      "path": "AI_HLY.xcodeproj/xcshareddata/xcschemes/HanlinSimulatorAcceptance.xcscheme",
+      "bytes": 3500,
+      "sha256": "7ce50ebfb37adddadcb81348241eb840c8a70e54074d9a37d7c11a9b91ab1801",
+      "gitBlob": "f2681331dd9f4fa2bb01f5a95e85bc982d982f58",
+      "sourceCommit": "1b039c61c08ce315985d5d12a64dd9dc6aad13d9"
+    },
+    {
+      "path": "Package.swift",
+      "bytes": 103503,
+      "sha256": "d3d24a8f76edddd773ec4f65b81cf809e9987e3f99fa55329cd5fdc34bce0f86",
+      "gitBlob": "5862804e7e4bca21da5a91a725fc16ac9ac3ad39",
+      "sourceCommit": "1b039c61c08ce315985d5d12a64dd9dc6aad13d9"
+    },
+    {
+      "path": "HanlinMiniAppsApp/Info.plist",
+      "bytes": 5439,
+      "sha256": "c3889b212bf4eddcea4da3a5761782971d954e7dfc61a0276465088f5be1b46a",
+      "gitBlob": "298f50c1a2ea7cd0c6c3a7fe548601605b7c4df1",
+      "sourceCommit": "1b039c61c08ce315985d5d12a64dd9dc6aad13d9"
+    },
+    {
+      "path": "HanlinMiniAppsApp/HanlinMiniApps.entitlements",
+      "bytes": 1250,
+      "sha256": "3b41191835437afb791dd7d9bfc9287e2051c059ef8c2c368377e8063f31292e",
+      "gitBlob": "a242e2d4ef1639de4544e5dcc383e2e1e2b941b6",
+      "sourceCommit": "1b039c61c08ce315985d5d12a64dd9dc6aad13d9"
+    },
+    {
+      "path": "HanlinMiniAppsApp/HanlinMiniAppsApp.swift",
+      "bytes": 13491,
+      "sha256": "47b1fbf72f15adc749110f86fc227cda6b6bdcba7912e5c0cf002d8b08b4ce8d",
+      "gitBlob": "0a5b235d999189a78b1fcb1a2c8643fac23f482e",
+      "sourceCommit": "1b039c61c08ce315985d5d12a64dd9dc6aad13d9"
+    }
+  ],
+  "projectFacts": {
+    "packageReference": {
+      "id": "AC1900000000000000000001",
+      "relativePath": "."
+    },
+    "generatedRootManifestUnchanged": true,
+    "swiftToolsVersion": "6.2",
+    "rootPlatforms": [
+      "iOS 27",
+      "macOS 26"
+    ],
+    "affectedXcodeTestSettings": {
+      "configuration": "Debug",
+      "SWIFT_VERSION": "6.0",
+      "IPHONEOS_DEPLOYMENT_TARGET": "27.0",
+      "SUPPORTED_PLATFORMS": [
+        "iphoneos",
+        "iphonesimulator"
+      ],
+      "SWIFT_ENABLE_EXPLICIT_MODULES": "YES",
+      "SWIFT_APPROACHABLE_CONCURRENCY": "YES",
+      "SWIFT_OBJC_INTEROP_MODE": "objcxx"
+    },
+    "sourceInclusion": "Both edited test files are already inside their original PBXFileSystemSynchronizedRootGroup, with no exceptions on those groups. Both production paths are original automatic source directories in the unchanged generated root Package.swift.",
+    "swiftPackageTestLimitation": "The complete root manifest declares neither AI_HLYTests nor HanlinMiniAppsTests as a SwiftPM test target. No swift test substitution is established for either new fixture.",
+    "unrelatedScheme": {
+      "name": "HanlinSimulatorAcceptance",
+      "testConfiguration": "Release",
+      "testTarget": "AI_HLYUITests",
+      "unitTestHostValue": "0",
+      "suitableForTheseTwoFixtures": false
+    }
+  },
+  "mounted": {
+    "productionModule": "HanlinTranslationUI",
+    "originalModuleDependencies": [
+      "HanlinExpoWidgetNative",
+      "HanlinScriptContracts",
+      "HanlinExtensionContracts",
+      "HanlinPlatformContracts",
+      "HanlinScriptExtensions",
+      "HanlinScriptUI",
+      "HanlinChatCore",
+      "HanlinChatUI",
+      "HanlinPresentationKit",
+      "HanlinLocalization"
+    ],
+    "scheme": "AI_HLY",
+    "schemeBlob": "955191a3ac9879d198999af6cd4810518a10ec89",
+    "host": {
+      "target": "HanlinApp",
+      "targetID": "D7B6C3C02D50A55D004E3AD6",
+      "product": "AI_Hanlin.app",
+      "executable": "$(BUILT_PRODUCTS_DIR)/AI_Hanlin.app/AI_Hanlin"
+    },
+    "target": {
+      "name": "AI_HLYTests",
+      "targetID": "B10000000000000000000007",
+      "syncedGroup": "B10000000000000000000003",
+      "path": "AI_HLYTests",
+      "packageProduct": "HanlinApplication",
+      "bundleLoader": "$(TEST_HOST)"
+    },
+    "schemeEnvironment": {
+      "HANLIN_UNIT_TEST_HOST": "1",
+      "shouldUseLaunchSchemeArgsEnv": "NO"
+    },
+    "fixture": {
+      "framework": "XCTest",
+      "class": "HanlinNativePresentationTests",
+      "method": "testMountedActionRetiresOnUnmountAndFreshMountRemainsUsable",
+      "sourceSelector": "AI_HLYTests/HanlinNativePresentationTests/testMountedActionRetiresOnUnmountAndFreshMountRemainsUsable",
+      "selectorStatus": "Source declaration and target mapping; compiled enumeration not performed",
+      "conditionalCompilation": "#if canImport(UIKit)",
+      "actor": "MainActor"
+    },
+    "commandFamily": [
+      "xcodebuild",
+      "-project",
+      "AI_HLY.xcodeproj",
+      "-scheme",
+      "AI_HLY",
+      "-configuration",
+      "Debug",
+      "-only-testing:AI_HLYTests/HanlinNativePresentationTests/testMountedActionRetiresOnUnmountAndFreshMountRemainsUsable"
+    ],
+    "commandBoundary": "Source-derived selector arguments only, not a runnable operator/admission. Root/original owner must bind the existing bounded build/test route, actual destination/runtime, resource admission and physical process/device custody. No destination, build product or invocation is asserted here.",
+    "fixtureReuse": {
+      "path": "AI_HLYTests/HanlinAgentHomeLiveMountTests.swift",
+      "gitBlob": "d1a8ee7902d05844e7aac3f056a4c1e1c13a6706",
+      "reused": "Original UIKit window and accessibility route",
+      "notReused": "No ModelContainer, singleton reset or replacement configured runtime"
+    },
+    "privateStorage": "A fresh UUID-named temporary Catalog and separate Session are explicitly injected through the original extensionLocal location. The fixture locks the real existing private Session/.transaction.lock with Darwin flock; it does not redirect or write the public AppGroup.",
+    "requiredActualChecks": [
+      "Original UIKit host has a connected UIWindowScene; the fixture fails XCTUnwrap if absent.",
+      "Original SwiftUI accessibility action is discoverable and loading is observed before the view is removed.",
+      "Private Darwin flock really delays the original store operation in this destination.",
+      "Original view disappears; a fresh mounted request remains usable; retired success callback stays absent through the fixture's bounded observation."
+    ],
+    "sourceAcceptance": "Five original methods and helpers retained; one new mounted method. Source peer CLEAR_SOURCE_ONLY.",
+    "limitations": [
+      "No compiler, test enumeration, actual mount or original/candidate regression result.",
+      "Retry/toggle use the same owned source path but the new fixture drives the public button only.",
+      "No proof of worker quiescence, durable rollback, stale-error behavior or an overlapping-request matrix."
+    ]
+  },
+  "legacy": {
+    "productionModule": "HanlinScriptingWidgets",
+    "publicReexport": "HanlinWidgetUI",
+    "originalModuleDependencies": [
+      "HanlinExtensionContracts",
+      "HanlinPlatformContracts",
+      "HanlinScriptExtensions",
+      "HanlinScriptDeviceServices",
+      "HanlinScriptUI",
+      "HanlinExpoWidgetNative",
+      "ExpoWidgets",
+      "HanlinLocalization"
+    ],
+    "scheme": "HanlinMiniApps",
+    "schemeBlob": "e4941679bbebe2411aed0e716b2d71f923a28d7b",
+    "host": {
+      "target": "HanlinMiniApps",
+      "targetID": "F80000000000000000000001",
+      "product": "HanlinMiniApps.app",
+      "executable": "$(BUILT_PRODUCTS_DIR)/HanlinMiniApps.app/HanlinMiniApps"
+    },
+    "target": {
+      "name": "HanlinMiniAppsTests",
+      "targetID": "ACBD51096D0F560753B6520B",
+      "syncedGroup": "C1D9E69575D3B7BC691961CD",
+      "path": "HanlinMiniAppsTests",
+      "bundleLoader": "$(TEST_HOST)",
+      "explicitProducts": [
+        "HanlinTextStudioMiniApp",
+        "HanlinMiniAppsBridge",
+        "HanlinProductSplit",
+        "HanlinPlatformContracts"
+      ]
+    },
+    "schemeTestable": {
+      "skipped": "NO",
+      "parallelizable": "NO",
+      "shouldUseLaunchSchemeArgsEnv": "YES",
+      "newInputPresentInCheckedInScheme": false
+    },
+    "fixture": {
+      "framework": "Swift Testing",
+      "suite": "Standalone Shortcuts mode, receipt and localization",
+      "type": "MiniAppsShortcutIntentTests",
+      "method": "preCancelledLegacyPublicIntentDoesNotEnqueueInFreshOwnedHost",
+      "sourceFilterComponents": [
+        "HanlinMiniAppsTests",
+        "MiniAppsShortcutIntentTests",
+        "preCancelledLegacyPublicIntentDoesNotEnqueueInFreshOwnedHost"
+      ],
+      "compiledTestIdentifier": null,
+      "selectorStatus": "The type and method are exact source names. The compiled Swift Testing identifier, including any signature suffix, must be obtained through the original compiled test enumeration; none is invented.",
+      "actor": "MainActor"
+    },
+    "commandFamily": [
+      "xcodebuild",
+      "-project",
+      "AI_HLY.xcodeproj",
+      "-scheme",
+      "HanlinMiniApps",
+      "-configuration",
+      "Debug"
+    ],
+    "selectionBoundary": "Use the original runner's focused filter only after it binds the actual compiled method identifier. The scheme also lists UI and bootstrap targets; this handoff does not authorize running those targets.",
+    "input": "HANLIN_TEST_OWNED_LEGACY_INTENT_STORE_ROOT",
+    "inputSemantics": {
+      "absent": "Explicitly disabled/skipped; NOT_RUN, never a passing accepted case",
+      "invalidPresent": "Test precondition failure",
+      "validPresent": "Absolute canonical path binding to the actual default store, not an override or ownership proof"
+    },
+    "publicStorage": {
+      "configurationFrom": "Bundle.main",
+      "configurationAPI": "HanlinExtensionHostConfiguration.load()",
+      "expectedOriginalProduct": ".miniapps",
+      "appGroup": "group.com.itorah.chavrusachat",
+      "storageNamespace": "HanlinMiniApps/v1",
+      "directory": "ScriptingExtensions",
+      "requiresAbsentRoot": false,
+      "privateInjectedStoreDoesNotRedirectPublicPerform": true,
+      "requiresInitializedRoot": true,
+      "requiresExistingTransactionLock": true,
+      "retainedFixture": "50b06959d316b2eecd0cc821bac6bcec20e72d73"
+    },
+    "realOperation": "The child Task cancels itself, records isCancelled, and unconditionally calls the original public HanlinRunScriptActionIntent.perform(). The test does not throw a cancellation probe before that call. Only CancellationError is caught.",
+    "requiredOriginalOwnerAdmission": [
+      "A separately admitted fresh owned simulator/AppGroup and original configured HanlinMiniApps application, with real Bundle.main identity and effective expected group entitlement.",
+      "Complete normal startup first. The original catalog/restore/queue chain below initializes the same real ScriptingExtensions root.",
+      "Original owner must establish all other producers/consumers of that namespace quiescent for both snapshots and the intervening public perform call. Path binding and lock acquisition do not prove this.",
+      "The existing regular transaction lock and bounded namespace must be readable. The test takes that original lock separately for each snapshot and releases it before perform; it never holds the lock to prevent baseline enqueue.",
+      "Separate fresh initialized namespace custody for old/candidate arms. Baseline may enqueue a real request; the fixture never cleans it up.",
+      "Deliver HANLIN_TEST_OWNED_LEGACY_INTENT_STORE_ROOT through the existing runner and bind its actual compiled Swift Testing selector. Missing input remains an explicit skipped NOT_RUN case."
+    ],
+    "compileRisk": "The added HanlinExtensionContracts/CryptoKit/Darwin imports, bounded C filesystem calls and Swift Testing async public AppIntent case have not been compiled under original Swift6/explicit-module settings. The original target has four direct product entries and the new contracts import follows the original widget dependency graph; no compile success or defect is inferred.",
+    "sourceAcceptance": "Eight original methods and the command helper are byte-exact; one conditionally enabled real public-entry method plus private bounded snapshot helper. Final independent source peer CLEAR_SOURCE_ONLY_INITIALIZED_HOST_COMPILATION_AND_BASELINE_CANDIDATE_NOT_RUN.",
+    "limitations": [
+      "No admitted fresh initialized host or actual quiescence proof; no compiler, test enumeration, public perform call or old/candidate execution.",
+      "Path/configuration input is a binding check, not a store override or ownership proof. Missing input is skip/NOT_RUN; invalid present input fails.",
+      "Per-snapshot locking does not prove interval-wide quiescence. Concurrent activity or an exceeded fixture bound must refuse rather than mask a test result.",
+      "Only pre-entry cancellation is addressed; no atomic cancellation-versus-enqueue, rollback, all-descendant or global user-store claim.",
+      "Source Info/entitlements are not evidence of the actual signed/installed host."
+    ],
+    "startupAndIsolation": {
+      "status": "INITIALIZED_HOST_SOURCE_SEAM_IDENTIFIED_ACTUAL_OWNER_ADMISSION_NOT_RUN",
+      "originalChain": [
+        {
+          "path": "HanlinMiniAppsApp/HanlinMiniAppsApp.swift",
+          "gitBlob": "0a5b235d999189a78b1fcb1a2c8643fac23f482e",
+          "source": "Window .task awaits bootstrap.prepare(); ready branch creates HanlinMiniAppsReadyRoot with shared platform and MiniAppsLibrary."
+        },
+        {
+          "path": "HanlinMiniAppsApp/MiniAppsLibrary.swift",
+          "gitBlob": "527c3694ca767d4846884c819d4111922efe13aa",
+          "source": "MiniAppsLibrary is the original HanlinMiniAppsCatalogView alias."
+        },
+        {
+          "path": "AI_HLY/Downstream/ProductSplitIntegration/HanlinMiniAppsCatalogView.swift",
+          "gitBlob": "844196bce2c0fed1ea555c016d1d6b4f1408c78f",
+          "source": "Automatic .task, while catalogReady is false, calls refreshCatalog(); refreshCatalog calls provider.refreshCatalog()."
+        },
+        {
+          "path": "AI_HLY/Downstream/ProductSplitIntegration/HanlinMiniAppsProvider.swift",
+          "gitBlob": "1a14fd6ab8d73fbf34825ee587e8e4d17a818b0c",
+          "source": "refreshCatalog() first awaits platform.restore()."
+        },
+        {
+          "path": "AI_HLY/Downstream/ScriptingPlatform/HanlinScriptingPlatform.swift",
+          "gitBlob": "24e405b0a4dce807d14b4e052172b1b7c029222e",
+          "source": "The live shared platform creates its original productExtensionStore. Owner restore(), after the real installed-store restore and with a usable store, calls scanPendingCommands(limit:128) before snapshot publication. That catalog scan has no UIApplication.active guard. The separate active foreground resume path also calls reloadPendingResumeCommands() and the same scan."
+        },
+        {
+          "path": "Packages/HanlinProductSplit/Sources/HanlinProductSplit/SplitAppStorageLayout.swift",
+          "gitBlob": "e489989a48086986ebca47a5002caa295f756498",
+          "source": "The actual com.itorah.hanlinminiapps branch selects [HanlinMiniApps,v1,ScriptingExtensions] under the trusted group container, matching current Info.plist/default-store configuration."
+        },
+        {
+          "gitBlob": "2cc62f5c94175f3a74156096557ebd325dbbda2d",
+          "source": "Original scanPendingCommands wraps even an empty queue scan in withLock."
+        },
+        {
+          "gitBlob": "476381c9157e83d704e9ec9410e3098542451905",
+          "source": "Original withLock first rejects symlinks and then createDirectory(at:root,withIntermediateDirectories:true), before opening the real transaction lock. The default store initializer only binds/canonicalizes its root; it does not itself establish absent-root execution ordering."
+        }
+      ],
+      "supportedControlFinding": {
+        "scope": "Complete current MiniApps app entry, original bootstrap, catalog/provider/platform bodies and HanlinMiniApps scheme; relevant existing bootstrap-only test and target settings.",
+        "noQualifiedAbsentStoreMode": true,
+        "originalBootstrapFixture": {
+          "path": "Scripts/CI/IntegrationValidation/MiniAppsBootstrapTests.swift",
+          "gitBlob": "ee0ae3cfa28471dcb06eb60661f1087edc227979",
+          "target": "HanlinMiniAppsBootstrapTests",
+          "targetID": "FA34D7A774EB6BF57D06CAA6",
+          "debugConfig": "FA4E242EAB30BA0FDB576386",
+          "facts": "Tests inject the original preparation closure into HanlinMiniAppsBootstrap. This separate target has no test host or product dependencies in its native target/configuration and does not establish the real configured AppIntent host."
+        },
+        "scopedAbsenceLimit": "No repository-wide absence claim or alternate host search. AI_HLY's separate unit-host environment cannot be assumed to control the MiniApps entry."
+      },
+      "precisePrepareStorageBoundary": "The explicit prepareStorage() body calls product-transfer recovery, original runtime directory preparation and embedded-provider preparation. The complete automatic catalog/queue chain below is sufficient to establish creation of the public store after normal ready-view startup; no claim assigns the mkdir to prepareStorage() itself or infers actual XCTest scheduling.",
+      "currentFixtureUsesNormalInitializedHost": true,
+      "obsoleteAbsenceRequirement": {
+        "test": "f383c355a9fc066d844327d9372adc21118392e9",
+        "peer": "7fa7c1edbb9cfd2ce999219cca3e3f79ae905325",
+        "status": "SUPERSEDED_SOURCE_ONLY_NOT_RUN",
+        "reason": "Normal automatic catalog/queue startup creates the real public store; no qualified absent-store startup mode was established."
+      },
+      "quiescenceBoundary": "The original lock protects each snapshot, not the unlocked interval. Complete host-owner coordination is still an external admission; no new test mode, runtime or injected public-store override is introduced.",
+      "sourceOnly": true
+    },
+    "snapshot": {
+      "helper": "initializedLegacyNamespaceSnapshot",
+      "existingLock": ".transaction.lock",
+      "lockFlags": [
+        "O_RDWR",
+        "O_NOFOLLOW",
+        "O_NONBLOCK"
+      ],
+      "flock": "LOCK_EX|LOCK_NB once per snapshot",
+      "createOrDelete": false,
+      "limits": {
+        "maximumEntriesIncludingRoot": 128,
+        "maximumRegularFileBytes": 1048576,
+        "maximumDepth": 8,
+        "readBufferBytes": 4096
+      },
+      "rejects": [
+        "symbolic links",
+        "special entries",
+        "hard-linked regular files",
+        "invalid names",
+        "busy lock",
+        "incomplete or growing read",
+        "before/open/after file identity drift"
+      ],
+      "compares": [
+        "relative paths",
+        "entry types",
+        "permission modes",
+        "regular-file sizes",
+        "complete SHA-256"
+      ],
+      "doesNotCompare": [
+        "atime",
+        "ACLs",
+        "xattrs",
+        "cross-snapshot inode identity"
+      ],
+      "contentInvariant": "No namespace content addition, change or removal across the real call; ordinary read/lock atime is not an invariant."
+    },
+    "expectedPair": {
+      "baseline": "Same final fixture with original intent15efd: public perform may enqueue/return, so cancellation and namespace-content assertions must expose the regression. Source prediction only.",
+      "candidate": "Same fixture with guarded intent9c7: CancellationError from real public perform and unchanged initialized namespace. Source prediction only.",
+      "unrelatedFailure": "Ownership/input/lock/bound/resource/compile failures are not expected-baseline acceptance."
+    }
+  },
+  "preservation": {
+    "project": true,
+    "schemes": true,
+    "generatedManifest": true,
+    "locks": true,
+    "originalConfiguredRuntime": true,
+    "newFixtureHost": false
+  },
+  "independentSourcePeers": {
+    "lifecycle": "a66c9ad893f13e6dc06e643a7eef37ec278ffb94",
+    "legacyInitialized": "a6d0498f3bf59c0fd75f611720705fd3e677cfa2",
+    "legacyAbsentRootSuperseded": "7fa7c1edbb9cfd2ce999219cca3e3f79ae905325"
+  },
+  "actual": {
+    "compile": "NOT_RUN",
+    "mountedOld": "NOT_RUN",
+    "mountedCandidate": "NOT_RUN",
+    "legacyOld": "NOT_RUN",
+    "legacyCandidate": "NOT_RUN",
+    "hostAdmission": null,
+    "namespaceQuiescence": null,
+    "device": null,
+    "processClosure": null
+  },
+  "startupReadset": [
+    {
+      "path": "AI_HLY/Downstream/ScriptingPlatform/HanlinScriptingPlatform.swift",
+      "bytes": 202736,
+      "sha256": "6c4997501a31fb442b1de51303c04beb5ef427b375a97b58d044ddc7b752462b",
+      "gitBlob": "24e405b0a4dce807d14b4e052172b1b7c029222e",
+      "sourceCommit": "1b039c61c08ce315985d5d12a64dd9dc6aad13d9"
+    },
+    {
+      "path": "AI_HLY/Downstream/RuntimeCore/Core/AppRuntimeCore.swift",
+      "bytes": 6454,
+      "sha256": "2a881551d543a6b3853d1f19e88c618f13ed788bd41436fa8bb5482c201a9490",
+      "gitBlob": "5f22dd8ca1f2d52c390c8df45ac40c57b16f647a",
+      "sourceCommit": "1b039c61c08ce315985d5d12a64dd9dc6aad13d9"
+    },
+    {
+      "path": "AI_HLY/Downstream/ProductSplitIntegration/HanlinMiniAppsBootstrap.swift",
+      "bytes": 1293,
+      "sha256": "8471aac6b0972ea65f6925d042e57da28d7a8644ef89a9732cdfd9c40879f549",
+      "gitBlob": "49102b89947821bcf7e16c7382d4edb77259dc45",
+      "sourceCommit": "1b039c61c08ce315985d5d12a64dd9dc6aad13d9"
+    },
+    {
+      "path": "AI_HLY/Downstream/ProductSplitIntegration/HanlinMiniAppsProvider.swift",
+      "bytes": 15741,
+      "sha256": "0237d66fe0571774c865240744b90d646d2bdea23e356e4621c52376cb32bc32",
+      "gitBlob": "1a14fd6ab8d73fbf34825ee587e8e4d17a818b0c",
+      "sourceCommit": "1b039c61c08ce315985d5d12a64dd9dc6aad13d9"
+    },
+    {
+      "path": "AI_HLY/Downstream/RuntimeCore/Core/RuntimeFileLayout.swift",
+      "bytes": 7582,
+      "sha256": "d373bdbe1c51f256008bfaee5b9b5d2094493221857cc6be692bd319435cb7e0",
+      "gitBlob": "0d5310109eaf3b04c436ee7bbf2fbf6d6fdecc7b",
+      "sourceCommit": "1b039c61c08ce315985d5d12a64dd9dc6aad13d9"
+    },
+    {
+      "path": "Packages/HanlinProductSplit/Sources/HanlinProductSplit/SplitAppStorageLayout.swift",
+      "bytes": 3844,
+      "sha256": "75a94d34c08b1d8538a2a2b26ab746824cc973b33279c4880a8e7520f1087818",
+      "gitBlob": "e489989a48086986ebca47a5002caa295f756498",
+      "sourceCommit": "1b039c61c08ce315985d5d12a64dd9dc6aad13d9"
+    },
+    {
+      "path": "HanlinMiniAppsApp/MiniAppsLibrary.swift",
+      "bytes": 119,
+      "sha256": "17eab9c1023689e4a247f79c669b437a61bab85c432c3d40e866229cb0e7aa66",
+      "gitBlob": "527c3694ca767d4846884c819d4111922efe13aa",
+      "sourceCommit": "1b039c61c08ce315985d5d12a64dd9dc6aad13d9"
+    },
+    {
+      "path": "HanlinMiniAppsApp/MiniAppsServices.swift",
+      "bytes": 153,
+      "sha256": "1364b29c08db993caa6a13d7d2134534ba293af30d8698ff4e80caca0486f428",
+      "gitBlob": "8981c894d877f916a4c05393efdd52009476d5d5",
+      "sourceCommit": "1b039c61c08ce315985d5d12a64dd9dc6aad13d9"
+    },
+    {
+      "path": "Scripts/CI/IntegrationValidation/MiniAppsBootstrapTests.swift",
+      "bytes": 2096,
+      "sha256": "15e459dd05dd1781561dac38c05497356a826eda3c2e7aadc8befc695c605780",
+      "gitBlob": "ee0ae3cfa28471dcb06eb60661f1087edc227979",
+      "sourceCommit": "1b039c61c08ce315985d5d12a64dd9dc6aad13d9"
+    },
+    {
+      "path": "AI_HLY/Downstream/ProductSplitIntegration/HanlinMiniAppsCatalogView.swift",
+      "bytes": 5742,
+      "sha256": "7c25aaff72cd8e26dfe6ec8ce41609b772455829004f7ef0f5c878b4807df0d3",
+      "gitBlob": "844196bce2c0fed1ea555c016d1d6b4f1408c78f",
+      "sourceCommit": "1b039c61c08ce315985d5d12a64dd9dc6aad13d9"
+    },
+    {
+      "path": "Packages/HanlinPresentationSDK/Sources/HanlinMiniAppsUI/HanlinMiniAppsLibrary.swift",
+      "bytes": 8192,
+      "sha256": "fc6748fb30b8accc7290d7ed25bb3ae3bdd353af3ce03e9dce36122627930fd9",
+      "gitBlob": "643d6807e758855fbe3bc71078ffb7045002fda3",
+      "sourceCommit": "1b039c61c08ce315985d5d12a64dd9dc6aad13d9",
+      "scope": "Read to resolve the original UI route; the actual MiniAppsLibrary alias resolves to HanlinMiniAppsCatalogView, not this generic library."
+    }
+  ],
+  "operativeSource": {
+    "view": "775da25789355d7b3c35a862180e928da534aa83",
+    "mountedTests": "d50869a409c9c8d1ec7f40b4c9d404b84d4718ff",
+    "legacyIntent": "9c7c5e1a72a071d4e29d0d21b8642038d6d1513e",
+    "legacyTests": "50b06959d316b2eecd0cc821bac6bcec20e72d73"
+  },
+  "ownerJoin": {
+    "coordinator": "/root",
+    "sourceBase": "1b039c61c08ce315985d5d12a64dd9dc6aad13d9",
+    "mainCurrentPreimageReply": "msg5cc5b87850d5468f90500f61584dc03f",
+    "scope": "Original Main owner granted exact NativePresentation task/unmount/executionID retirement with focused tests, and exact legacy intent first-statement cancellation plus focused public-entry test. Root approved initialized-host test-only successor.",
+    "runtimeOrHostAdmission": false
+  }
+}

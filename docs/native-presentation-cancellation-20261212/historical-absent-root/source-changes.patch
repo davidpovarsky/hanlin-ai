@@ -1,0 +1,74 @@
+diff --git a/Packages/HanlinWidgetSDK/Sources/HanlinScriptingWidgets/HanlinScriptingAppIntents.swift b/Packages/HanlinWidgetSDK/Sources/HanlinScriptingWidgets/HanlinScriptingAppIntents.swift
+index 15efd4f895c0aa21caf2b57d0f4a1e043c83dadb..9c7c5e1a72a071d4e29d0d21b8642038d6d1513e
+--- a/Packages/HanlinWidgetSDK/Sources/HanlinScriptingWidgets/HanlinScriptingAppIntents.swift
++++ b/Packages/HanlinWidgetSDK/Sources/HanlinScriptingWidgets/HanlinScriptingAppIntents.swift
+@@ -87,6 +87,7 @@
+     }
+ 
+     public func perform() async throws -> some IntentResult & ReturnsValue<String> & ProvidesDialog & ShowsSnippetIntent {
++        try Task.checkCancellation()
+         let rawActionID = action.id.components(separatedBy: "::").last ?? action.id
+         let invocation = HanlinScriptIntentInvocation(
+             identity: action.identity,
+diff --git a/HanlinMiniAppsTests/MiniAppsShortcutIntentTests.swift b/HanlinMiniAppsTests/MiniAppsShortcutIntentTests.swift
+index 2ea78322384c6c69ba86613b4043d4d58d17a106..f383c355a9fc066d844327d9372adc21118392e9
+--- a/HanlinMiniAppsTests/MiniAppsShortcutIntentTests.swift
++++ b/HanlinMiniAppsTests/MiniAppsShortcutIntentTests.swift
+@@ -1,4 +1,5 @@
+ import AppIntents
++import HanlinExtensionContracts
+ import Foundation
+ import HanlinPlatformContracts
+ import HanlinScriptExtensions
+@@ -176,6 +177,51 @@
+         }
+     }
+ 
++
++    // This public entry point resolves Bundle.main's real AppGroup. The input
++    // binds an original owner-qualified fresh host; it does not redirect storage.
++    // Without that admission input this case is visibly skipped, not passed.
++    @Test(.enabled(if: ProcessInfo.processInfo.environment["HANLIN_TEST_OWNED_LEGACY_INTENT_STORE_ROOT"] != nil))
++    func preCancelledLegacyPublicIntentDoesNotEnqueueInFreshOwnedHost() async throws {
++        let expectedRoot = try #require(ProcessInfo.processInfo.environment["HANLIN_TEST_OWNED_LEGACY_INTENT_STORE_ROOT"])
++        try #require(expectedRoot.hasPrefix("/") &&
++            URL(filePath: expectedRoot).standardizedFileURL.path == expectedRoot,
++            "The admitted host input must name its actual absolute store root.")
++        let configuration = try HanlinExtensionHostConfiguration.load()
++        let originalProduct = HanlinExtensionHostConfiguration.miniapps
++        try #require(configuration.appGroupIdentifier == originalProduct.appGroupIdentifier &&
++            configuration.storageNamespace == originalProduct.storageNamespace,
++            "Use the original configured MiniApps host, not a replacement group or namespace.")
++        let publicStore = try HanlinScriptExtensionStore()
++        let actualRoot = publicStore.root.resolvingSymlinksInPath().standardizedFileURL.path
++        try #require(actualRoot == expectedRoot, "The input is a binding check, not a store override.")
++        try #require(!FileManager.default.fileExists(atPath: actualRoot),
++            "The original owner must admit a fresh, isolated host with an absent public store.")
++        let identity = try command().invocation.identity
++        let entity = HanlinScriptActionEntity(
++            id: "\(identity.packageID.rawValue)::\(identity.entrypointID)::probe",
++            displayName: "Pre-cancelled original intent", identity: identity)
++        let intent = HanlinRunScriptActionIntent(action: entity, input: "pre-cancelled")
++        let observed = try await Task { () async throws -> (wasCancelled: Bool, threwCancellation: Bool) in
++            withUnsafeCurrentTask { $0?.cancel() }
++            let wasCancelled = Task.isCancelled
++            // No throwing cancellation probe occurs here. The public method
++            // itself must reject this already-cancelled task.
++            do {
++                _ = try await intent.perform()
++                return (wasCancelled, false)
++            } catch is CancellationError {
++                return (wasCancelled, true)
++            }
++        }.value
++        #expect(observed.wasCancelled)
++        #expect(observed.threwCancellation, "The public legacy perform() must throw CancellationError.")
++        #expect(!FileManager.default.fileExists(atPath: actualRoot),
++            "A pre-cancelled public invocation must not create the real store or enqueue a command.")
++        // The fixture does not delete a failed baseline's public-store evidence.
++        // Any such namespace belongs to the separately admitted original host.
++    }
++
+     private func command(foreground: Bool = false) throws -> HanlinScriptResumeCommand {
+         .init(invocation: .init(identity: .init(
+             installedPackageID: try .init(validating: "installed.shortcut"), packageID: try .init(validating: "test.shortcut"),

@@ -87,6 +87,7 @@ public struct HanlinRunScriptActionIntent: AppIntent {
     }
 
     public func perform() async throws -> some IntentResult & ReturnsValue<String> & ProvidesDialog & ShowsSnippetIntent {
+        try Task.checkCancellation()
         let rawActionID = action.id.components(separatedBy: "::").last ?? action.id
         let invocation = HanlinScriptIntentInvocation(
             identity: action.identity,

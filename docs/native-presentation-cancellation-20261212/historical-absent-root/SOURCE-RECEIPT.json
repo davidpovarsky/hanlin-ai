@@ -1,0 +1,260 @@
+{
+  "schemaVersion": 1,
+  "kind": "legacy-public-intent-pre-cancellation-source-proposal",
+  "status": "SOURCE_ONLY_COMPILATION_AND_PUBLIC_PERFORM_NOT_RUN",
+  "repository": "davidpovarsky/hanlin-ai",
+  "base": {
+    "commit": "1b039c61c08ce315985d5d12a64dd9dc6aad13d9",
+    "tree": "bb8bbdda7e31aff2a0bc2e4c2e85b86d837f941b",
+    "exactBothPathBodiesIndependentlyFetched": true
+  },
+  "authority": {
+    "sourceOwnerJoin": "Root reports Main owner joined these exact two preimages and assigned /root/presentation_sdk sole narrow source authorship.",
+    "scope": "First-statement pre-cancellation check plus meaningful original public-entry regression in existing test file.",
+    "actualHostAdmission": null,
+    "sourceScopeDoesNotAuthorizePublicPerform": true
+  },
+  "source": [
+    {
+      "path": "Packages/HanlinWidgetSDK/Sources/HanlinScriptingWidgets/HanlinScriptingAppIntents.swift",
+      "before": {
+        "bytes": 4301,
+        "sha256": "01cc756189febdb6287eeb73c7c4349b8e211da95e49c4e23b42f6271a024cba",
+        "gitBlob": "15efd4f895c0aa21caf2b57d0f4a1e043c83dadb"
+      },
+      "after": {
+        "bytes": 4338,
+        "sha256": "1ebbc574d043d6a1bceaf8dce60b1fa81ddb6bb9d8e56ff0189ac70edf7485e2",
+        "gitBlob": "9c7c5e1a72a071d4e29d0d21b8642038d6d1513e"
+      },
+      "groups": 1,
+      "netBytes": 37
+    },
+    {
+      "path": "HanlinMiniAppsTests/MiniAppsShortcutIntentTests.swift",
+      "before": {
+        "bytes": 11575,
+        "sha256": "f5d10d9cfe428a1be99f9c9314820de9484100ea3ab752c82134f562e74f46dd",
+        "gitBlob": "2ea78322384c6c69ba86613b4043d4d58d17a106"
+      },
+      "after": {
+        "bytes": 14640,
+        "sha256": "7c0258366f3b0c517ebe3eeedd3212b96fe5263f84923a2dfd35caf910633606",
+        "gitBlob": "f383c355a9fc066d844327d9372adc21118392e9"
+      },
+      "groups": 2,
+      "netBytes": 3065
+    }
+  ],
+  "finding": {
+    "basis": "Source-derived; the original perform() constructs and enqueues via the default Bundle.main store without checking existing task cancellation.",
+    "originalQueue": "enqueue() synchronously enters withLock and writes a validated command; no inherited Task cancellation check is present in the read original path.",
+    "runtimeReproduction": "NOT_RUN"
+  },
+  "guard": {
+    "exactInsertedText": "        try Task.checkCancellation()\n",
+    "firstStatement": true,
+    "beforeAll": [
+      "raw action ID extraction",
+      "invocation construction",
+      "command construction",
+      "default store resolution",
+      "enqueue",
+      "value/dialog/snippet result"
+    ],
+    "wholeOriginal4301BytesRestoredByDeletion": true,
+    "preserved": [
+      "entity and query definitions",
+      "short-ID/scoped-ID behavior",
+      "public initializers and parameters",
+      "openAppWhenRun",
+      "foreground continuation flag",
+      "command construction and identity",
+      "queue implementation",
+      "return UUID string",
+      "localized dialog",
+      "original snippet intent"
+    ],
+    "limit": "Checks cancellation already set at method entry. No atomicity against later cancellation, no rollback of an enqueued command and no claim about OS preparation/openAppWhenRun behavior."
+  },
+  "test": {
+    "fileReconstructedByTwoInsertions": true,
+    "oldMethodNames": [
+      "newAndLegacyIntentTitlesLoadTheirActualHostTranslations",
+      "closedAndCancelledProgressCannotAffectAnotherInvocation",
+      "onlyTheMatchingTerminalReceiptSuppliesTheShortcutValue",
+      "successfulForegroundActionWithoutASurfaceSettlesWithoutCancellation",
+      "nativeListInputUsesOnlyTheSelectedParameter",
+      "absentAndExplicitlyEmptyNativeListsKeepLegacyDefaults",
+      "legacyInputBranchesKeepTextJSONAndFileSemantics",
+      "nativeListLabelsLoadActualHostTranslations"
+    ],
+    "newMethodNames": [
+      "newAndLegacyIntentTitlesLoadTheirActualHostTranslations",
+      "closedAndCancelledProgressCannotAffectAnotherInvocation",
+      "onlyTheMatchingTerminalReceiptSuppliesTheShortcutValue",
+      "successfulForegroundActionWithoutASurfaceSettlesWithoutCancellation",
+      "nativeListInputUsesOnlyTheSelectedParameter",
+      "absentAndExplicitlyEmptyNativeListsKeepLegacyDefaults",
+      "legacyInputBranchesKeepTextJSONAndFileSemantics",
+      "nativeListLabelsLoadActualHostTranslations",
+      "preCancelledLegacyPublicIntentDoesNotEnqueueInFreshOwnedHost"
+    ],
+    "oldMethodCount": 8,
+    "addedMethodCount": 1,
+    "name": "MiniAppsShortcutIntentTests.preCancelledLegacyPublicIntentDoesNotEnqueueInFreshOwnedHost",
+    "ordinarySourceTestsPreserved": true,
+    "enableInput": {
+      "name": "HANLIN_TEST_OWNED_LEGACY_INTENT_STORE_ROOT",
+      "actualValue": null,
+      "purpose": "Expected canonical absolute actual public store root. Binding only, never storage override.",
+      "missing": "Swift Testing .enabled(if:) is false: visibly skipped/NOT_RUN, not an accepted test or passing cancellation result.",
+      "presentInvalid": "Explicit #require or original configuration/store error before public perform; no successful return."
+    },
+    "preconditions": [
+      "External original owner has separately admitted a fresh, isolated, exclusively owned host/namespace, with no user state or concurrent public-store consumer.",
+      "Original Bundle.main configuration matches the original MiniApps AppGroup and storageNamespace.",
+      "Supplied absolute canonical path equals the path from the actual default HanlinScriptExtensionStore().",
+      "The actual public store root is absent before entry; readiness predicate alone is not ownership proof."
+    ],
+    "actualStorage": {
+      "resolution": "HanlinExtensionHostConfiguration.load(from: Bundle.main) -> entitled container -> storageNamespace -> ScriptingExtensions",
+      "appGroup": "group.com.itorah.chavrusachat",
+      "storageNamespace": "HanlinMiniApps/v1",
+      "relativeStorePath": "HanlinMiniApps/v1/ScriptingExtensions",
+      "hostConfigurationOverride": false,
+      "temporaryInjectedStoreOverride": false,
+      "realContainerObserved": false
+    },
+    "executionShape": [
+      "Create the original intent with a valid entity using the existing command helper's identity.",
+      "Enter a real Task and cancel that task through withUnsafeCurrentTask.",
+      "Read Task.isCancelled without throwing.",
+      "Unconditionally call the real public perform() inside do/catch.",
+      "Catch only CancellationError from perform; unexpected errors propagate.",
+      "Outside the child task, assert it was pre-cancelled, perform threw cancellation, and the actual public store root remains absent."
+    ],
+    "noThrowingCancellationProbeBeforePerform": true,
+    "oracleLimit": "No direct enqueue mock, fake AppGroup, replacement runtime or injected public store is used. A skipped/unqualified test is never counted as acceptance.",
+    "expectedBaseline": {
+      "intent": "15efd4f895c0aa21caf2b57d0f4a1e043c83dadb",
+      "tests": "f383c355a9fc066d844327d9372adc21118392e9",
+      "outcome": "Expected new cancellation/root-preservation assertions to fail under a genuinely qualified fresh original host; NOT_RUN."
+    },
+    "expectedCandidate": {
+      "intent": "9c7c5e1a72a071d4e29d0d21b8642038d6d1513e",
+      "tests": "f383c355a9fc066d844327d9372adc21118392e9",
+      "outcome": "Expected public perform to throw CancellationError before creating the store; NOT_RUN."
+    },
+    "baselineEvidence": "The fixture does not remove a failed baseline's public-store files. Cleanup/retirement belongs to the separately admitted original owner.",
+    "sameFinalTestForBothArms": true,
+    "reuseScope": "Existing MiniAppsShortcutIntentTests, original command/identity helper, original Swift Testing and public intent/store/configuration APIs.",
+    "hostGap": "No current fresh host locator, owner admission, exact current runner/selector or namespace custody receipt is bound. Each arm needs a separately qualified fresh scope.",
+    "acceptedTestCount": 0
+  },
+  "dependencies": [
+    {
+      "role": "Default public store initialization and original lock",
+      "path": "Packages/HanlinPlatform/Sources/HanlinScriptExtensions/HanlinScriptExtensionStore.swift",
+      "bytes": 57913,
+      "sha256": "0085600e6e48bb8e40565a85e081403854639279e82f2bc72664cf7f56e69248",
+      "gitBlob": "476381c9157e83d704e9ec9410e3098542451905",
+      "changed": false
+    },
+    {
+      "role": "Original public queue",
+      "path": "Packages/HanlinPlatform/Sources/HanlinScriptExtensions/HanlinInvocationQueue.swift",
+      "bytes": 18267,
+      "sha256": "a39e7d674cd4ecba7c95a0162dfd97f4aba7ce9f05af64f194ec2002277e922c",
+      "gitBlob": "2cc62f5c94175f3a74156096557ebd325dbbda2d",
+      "changed": false
+    },
+    {
+      "role": "Original Bundle.main host configuration and MiniApps namespace",
+      "path": "Packages/HanlinPlatform/Sources/HanlinExtensionContracts/HanlinExtensionHostConfiguration.swift",
+      "bytes": 6237,
+      "sha256": "447e9a0b9671b237ca2a20263c0e134c4ab7b3dbf82e9407171835c8adcba3a5",
+      "gitBlob": "efe85c9129b9cefbe08879334b2250426746cb29",
+      "changed": false
+    },
+    {
+      "role": "Original Widget SDK dependency locator",
+      "path": "Packages/HanlinWidgetSDK/Package.swift",
+      "bytes": 1591,
+      "sha256": "e904096c9681b865223482549521137854e5da1c9a69cb0e7100760a592f1658",
+      "gitBlob": "97b9cd8dfbfa28525ed03a6970ecea1eafd7b77b",
+      "changed": false
+    }
+  ],
+  "mechanical": {
+    "completeGroups": 3,
+    "strictHunks": 3,
+    "files": [
+      {
+        "path": "Packages/HanlinWidgetSDK/Sources/HanlinScriptingWidgets/HanlinScriptingAppIntents.swift",
+        "hunks": 1,
+        "additions": 1,
+        "deletions": 0
+      },
+      {
+        "path": "HanlinMiniAppsTests/MiniAppsShortcutIntentTests.swift",
+        "hunks": 2,
+        "additions": 46,
+        "deletions": 0
+      }
+    ],
+    "wholeForwardExact": true,
+    "wholeReverseExact": true,
+    "onlyPureDataVerification": true
+  },
+  "packetMembers": [
+    {
+      "name": "HanlinScriptingAppIntents.swift",
+      "bytes": 4338,
+      "sha256": "1ebbc574d043d6a1bceaf8dce60b1fa81ddb6bb9d8e56ff0189ac70edf7485e2",
+      "gitBlob": "9c7c5e1a72a071d4e29d0d21b8642038d6d1513e"
+    },
+    {
+      "name": "MiniAppsShortcutIntentTests.swift",
+      "bytes": 14640,
+      "sha256": "7c0258366f3b0c517ebe3eeedd3212b96fe5263f84923a2dfd35caf910633606",
+      "gitBlob": "f383c355a9fc066d844327d9372adc21118392e9"
+    },
+    {
+      "name": "source.patch",
+      "bytes": 4708,
+      "sha256": "da5cb06bc66ea8862e3e22ad45cd0153264f7b50dd0093b6d9ddcc61df21262b",
+      "gitBlob": "2be568dbbfeb26b004bafa009062db890957aa6e"
+    },
+    {
+      "name": "complete-inverse.json",
+      "bytes": 7610,
+      "sha256": "9b23bc5d9b27d3672e0c28f91a8290517588f39e601e007664e558503c797e97",
+      "gitBlob": "05c6f601b711da1f96b412dc9102f568b6128aff"
+    },
+    {
+      "name": "README.md",
+      "bytes": 3529,
+      "sha256": "a5069c8e5724ce8af1c78dbae0894f621df0acd03dc4d98a9c531843d444e970",
+      "gitBlob": "de9430099c92d1972bbceda5fba4c006726cb298"
+    }
+  ],
+  "actual": {
+    "sourceAndPathReadbacks": "PASS",
+    "wholeInversesAndStrictPatch": "PASS",
+    "swiftSyntax": "NOT_RUN",
+    "swiftCompile": "NOT_RUN",
+    "existingSuite": "NOT_RUN",
+    "newPublicEntryTest": "NOT_RUN",
+    "publicPerformCalls": 0,
+    "publicStoreWrites": 0,
+    "hostCalls": 0,
+    "referenceMutations": 0
+  },
+  "separateFrozenScope": {
+    "nativePresentationView": "775da25789355d7b3c35a862180e928da534aa83",
+    "nativePresentationTests": "d50869a409c9c8d1ec7f40b4c9d404b84d4718ff",
+    "changedInThisPacket": false
+  },
+  "independentPeer": "Pending Root sequencing; no independent acceptance claimed."
+}

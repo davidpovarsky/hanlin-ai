@@ -1,0 +1,472 @@
+{
+  "schema": "HANLIN_NATIVE_PRESENTATION_AND_LEGACY_CANCELLATION_INTAKE_V1",
+  "repository": "davidpovarsky/hanlin-ai",
+  "status": "SOURCE_ONLY_REVIEWED_COMPILATION_AND_HOST_PAIR_NOT_RUN",
+  "base": {
+    "commit": "1b039c61c08ce315985d5d12a64dd9dc6aad13d9",
+    "tree": "bb8bbdda7e31aff2a0bc2e4c2e85b86d837f941b",
+    "futureSoleParentRequired": true
+  },
+  "authorization": {
+    "coordinator": "/root",
+    "sourceBase": "1b039c61c08ce315985d5d12a64dd9dc6aad13d9",
+    "mainCurrentPreimageReply": "msg5cc5b87850d5468f90500f61584dc03f",
+    "scope": "Original Main owner granted exact NativePresentation task/unmount/executionID retirement with focused tests, and exact legacy intent first-statement cancellation plus focused public-entry test. Root approved initialized-host test-only successor.",
+    "runtimeOrHostAdmission": false
+  },
+  "exactSourceChanges": [
+    {
+      "path": "Packages/HanlinAppExtensionsSDK/Sources/HanlinTranslationUI/HanlinNativePresentationView.swift",
+      "mode": "100644",
+      "type": "blob",
+      "before": {
+        "bytes": 14602,
+        "sha256": "2fc21502dad49b6eb888c9c53bec8b504e4990e51deea4515c5975153a276f4e",
+        "gitBlob": "f227999eebc3f0df3c407e9135e5c5bb0d412f86"
+      },
+      "after": {
+        "bytes": 16005,
+        "sha256": "1defbf5a5b87f5dc7709f187a7f687d9f0c3309d5afec837328f09fa69694a84",
+        "gitBlob": "775da25789355d7b3c35a862180e928da534aa83"
+      },
+      "groups": 8,
+      "hunks": 6,
+      "additions": 43,
+      "deletions": 8,
+      "wholeForwardExact": true,
+      "wholeInverseExact": true
+    },
+    {
+      "path": "AI_HLYTests/HanlinNativePresentationTests.swift",
+      "mode": "100644",
+      "type": "blob",
+      "before": {
+        "bytes": 15032,
+        "sha256": "9f6ed98b57d2f7a5f213354ac82f45301e22e7304bedbb206ad4325c1ebd7436",
+        "gitBlob": "4e353a9b24fb442795aa8848b72b45cc8de45e76"
+      },
+      "after": {
+        "bytes": 23869,
+        "sha256": "01f8f649b3785a25967d5a1779d07eaf44d1633190142a119477287b443e177e",
+        "gitBlob": "d50869a409c9c8d1ec7f40b4c9d404b84d4718ff"
+      },
+      "groups": 2,
+      "hunks": 2,
+      "additions": 162,
+      "deletions": 0,
+      "wholeForwardExact": true,
+      "wholeInverseExact": true
+    },
+    {
+      "path": "Packages/HanlinWidgetSDK/Sources/HanlinScriptingWidgets/HanlinScriptingAppIntents.swift",
+      "mode": "100644",
+      "type": "blob",
+      "before": {
+        "bytes": 4301,
+        "sha256": "01cc756189febdb6287eeb73c7c4349b8e211da95e49c4e23b42f6271a024cba",
+        "gitBlob": "15efd4f895c0aa21caf2b57d0f4a1e043c83dadb"
+      },
+      "after": {
+        "bytes": 4338,
+        "sha256": "1ebbc574d043d6a1bceaf8dce60b1fa81ddb6bb9d8e56ff0189ac70edf7485e2",
+        "gitBlob": "9c7c5e1a72a071d4e29d0d21b8642038d6d1513e"
+      },
+      "groups": 1,
+      "hunks": 1,
+      "additions": 1,
+      "deletions": 0,
+      "wholeForwardExact": true,
+      "wholeInverseExact": true
+    },
+    {
+      "path": "HanlinMiniAppsTests/MiniAppsShortcutIntentTests.swift",
+      "mode": "100644",
+      "type": "blob",
+      "before": {
+        "bytes": 11575,
+        "sha256": "f5d10d9cfe428a1be99f9c9314820de9484100ea3ab752c82134f562e74f46dd",
+        "gitBlob": "2ea78322384c6c69ba86613b4043d4d58d17a106"
+      },
+      "after": {
+        "bytes": 23028,
+        "sha256": "1d362f9c3a8950b4945e5c75040bac4325646604f891f9b21cb54a0df21106d8",
+        "gitBlob": "50b06959d316b2eecd0cc821bac6bcec20e72d73"
+      },
+      "groups": 8,
+      "hunks": 2,
+      "additions": 202,
+      "deletions": 0,
+      "wholeForwardExact": true,
+      "wholeInverseExact": true
+    }
+  ],
+  "evidencePrefix": "docs/native-presentation-cancellation-20261212/",
+  "evidence": [
+    {
+      "path": "docs/native-presentation-cancellation-20261212/lifecycle/HanlinNativePresentationView.swift.txt",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "775da25789355d7b3c35a862180e928da534aa83",
+      "bytes": 16005,
+      "sha256": "1defbf5a5b87f5dc7709f187a7f687d9f0c3309d5afec837328f09fa69694a84",
+      "role": "Current reviewed lifecycle packet; NOT_RUN"
+    },
+    {
+      "path": "docs/native-presentation-cancellation-20261212/lifecycle/tests.swift.txt",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "d50869a409c9c8d1ec7f40b4c9d404b84d4718ff",
+      "bytes": 23869,
+      "sha256": "01f8f649b3785a25967d5a1779d07eaf44d1633190142a119477287b443e177e",
+      "role": "Current reviewed lifecycle packet; NOT_RUN"
+    },
+    {
+      "path": "docs/native-presentation-cancellation-20261212/lifecycle/source-changes.patch",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "6d28034be144238bd0633d4f2313a82c9691d090",
+      "bytes": 14995,
+      "sha256": "b81e9c0ecebb46635a706f7c8a5f5817ca855218b0c453740ea4ffe7b7661d6c",
+      "role": "Current reviewed lifecycle packet; NOT_RUN"
+    },
+    {
+      "path": "docs/native-presentation-cancellation-20261212/lifecycle/source-inverse.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "4d6101114a90dbc556e55fc41f5a57db35848b23",
+      "bytes": 20500,
+      "sha256": "61d4057662aa359593a71a52892425eded6d92b6744a9c08a87a7cbe451d7ae5",
+      "role": "Current reviewed lifecycle packet; NOT_RUN"
+    },
+    {
+      "path": "docs/native-presentation-cancellation-20261212/lifecycle/README.md",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "bf56c37e9fd063354496f47919f9adb6fc38258c",
+      "bytes": 3660,
+      "sha256": "04ace869c543660d22610f1bb9eb14ff1976dafdc1094e3295a8589be206db2c",
+      "role": "Current reviewed lifecycle packet; NOT_RUN"
+    },
+    {
+      "path": "docs/native-presentation-cancellation-20261212/lifecycle/SOURCE-RECEIPT.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "e763ad5936338b93681aa8ce36505ae11a756e05",
+      "bytes": 15484,
+      "sha256": "3c3f84ba7c87980e878de2d404a485f988fcf3a6d2484f9f069ec9a291fc9fa6",
+      "role": "Current reviewed lifecycle packet; NOT_RUN"
+    },
+    {
+      "path": "docs/native-presentation-cancellation-20261212/lifecycle/AUTHOR-READBACK.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "4c6346b503f6a75cf83949edd5f0e1240e2f747c",
+      "bytes": 2503,
+      "sha256": "f397b2239dfb84b51b02c8a505ba229b4f2d282025b68e1f8f33b4d25afc6181",
+      "role": "Current reviewed lifecycle packet; NOT_RUN"
+    },
+    {
+      "path": "docs/native-presentation-cancellation-20261212/lifecycle/INDEPENDENT-PEER.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "a66c9ad893f13e6dc06e643a7eef37ec278ffb94",
+      "bytes": 36631,
+      "sha256": "cce5914288fc1d03a40d017e8d45864b25fa6d4180d348f2f6c4cbd39f01ff3f",
+      "role": "Current reviewed lifecycle packet; NOT_RUN"
+    },
+    {
+      "path": "docs/native-presentation-cancellation-20261212/historical-absent-root/HanlinScriptingAppIntents.swift.txt",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "9c7c5e1a72a071d4e29d0d21b8642038d6d1513e",
+      "bytes": 4338,
+      "sha256": "1ebbc574d043d6a1bceaf8dce60b1fa81ddb6bb9d8e56ff0189ac70edf7485e2",
+      "role": "Superseded absent-root source packet; NOT_RUN"
+    },
+    {
+      "path": "docs/native-presentation-cancellation-20261212/historical-absent-root/tests.swift.txt",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "f383c355a9fc066d844327d9372adc21118392e9",
+      "bytes": 14640,
+      "sha256": "7c0258366f3b0c517ebe3eeedd3212b96fe5263f84923a2dfd35caf910633606",
+      "role": "Superseded absent-root source packet; NOT_RUN"
+    },
+    {
+      "path": "docs/native-presentation-cancellation-20261212/historical-absent-root/source-changes.patch",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "2be568dbbfeb26b004bafa009062db890957aa6e",
+      "bytes": 4708,
+      "sha256": "da5cb06bc66ea8862e3e22ad45cd0153264f7b50dd0093b6d9ddcc61df21262b",
+      "role": "Superseded absent-root source packet; NOT_RUN"
+    },
+    {
+      "path": "docs/native-presentation-cancellation-20261212/historical-absent-root/source-inverse.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "05c6f601b711da1f96b412dc9102f568b6128aff",
+      "bytes": 7610,
+      "sha256": "9b23bc5d9b27d3672e0c28f91a8290517588f39e601e007664e558503c797e97",
+      "role": "Superseded absent-root source packet; NOT_RUN"
+    },
+    {
+      "path": "docs/native-presentation-cancellation-20261212/historical-absent-root/README.md",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "de9430099c92d1972bbceda5fba4c006726cb298",
+      "bytes": 3529,
+      "sha256": "a5069c8e5724ce8af1c78dbae0894f621df0acd03dc4d98a9c531843d444e970",
+      "role": "Superseded absent-root source packet; NOT_RUN"
+    },
+    {
+      "path": "docs/native-presentation-cancellation-20261212/historical-absent-root/SOURCE-RECEIPT.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "067d8d1c42ee1f6cf655b0a783f193005bc86997",
+      "bytes": 11701,
+      "sha256": "31d76c2ad66b0760ffdbd1c320d31c1427120ed6c0b6879af07490ff2bd58154",
+      "role": "Superseded absent-root source packet; NOT_RUN"
+    },
+    {
+      "path": "docs/native-presentation-cancellation-20261212/historical-absent-root/AUTHOR-READBACK.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "a00c810adffa3662152ae4ca0642e346c58b8505",
+      "bytes": 2405,
+      "sha256": "af937eb4b39a0d360e142d58d3fa482c36de7cbb82a53bfee47a015e755220bc",
+      "role": "Superseded absent-root source packet; NOT_RUN"
+    },
+    {
+      "path": "docs/native-presentation-cancellation-20261212/historical-absent-root/INDEPENDENT-PEER.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "7fa7c1edbb9cfd2ce999219cca3e3f79ae905325",
+      "bytes": 23091,
+      "sha256": "876069562f0e7b114e7fd3a24ea14b0c53d2af0e6e5cfab4b9413289d2918f3d",
+      "role": "Superseded absent-root source packet; NOT_RUN"
+    },
+    {
+      "path": "docs/native-presentation-cancellation-20261212/legacy-initialized/HanlinScriptingAppIntents.swift.txt",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "9c7c5e1a72a071d4e29d0d21b8642038d6d1513e",
+      "bytes": 4338,
+      "sha256": "1ebbc574d043d6a1bceaf8dce60b1fa81ddb6bb9d8e56ff0189ac70edf7485e2",
+      "role": "Current initialized-host source packet; NOT_RUN"
+    },
+    {
+      "path": "docs/native-presentation-cancellation-20261212/legacy-initialized/MiniAppsShortcutIntentTests.swift.txt",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "50b06959d316b2eecd0cc821bac6bcec20e72d73",
+      "bytes": 23028,
+      "sha256": "1d362f9c3a8950b4945e5c75040bac4325646604f891f9b21cb54a0df21106d8",
+      "role": "Current initialized-host source packet; NOT_RUN"
+    },
+    {
+      "path": "docs/native-presentation-cancellation-20261212/legacy-initialized/source-changes.patch",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "4f82c050d486962395f85bb27af951696776bd58",
+      "bytes": 13253,
+      "sha256": "c0f39c2482569bbde8b0f811f80a5aae0345d6762e1bfe195d28c7b9dfe702ad",
+      "role": "Current initialized-host source packet; NOT_RUN"
+    },
+    {
+      "path": "docs/native-presentation-cancellation-20261212/legacy-initialized/fixture-refinement.patch",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "f2a469a6b60a9f6b8f5030cc94e8f0318c153a41",
+      "bytes": 12030,
+      "sha256": "3dd5fdfa077e13093393f7adaa0b4d854e500353452f7fdaa587bc27d30850a2",
+      "role": "Current initialized-host source packet; NOT_RUN"
+    },
+    {
+      "path": "docs/native-presentation-cancellation-20261212/legacy-initialized/source-inverse.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "442f9f73c0f9f208e52b971d2cfdf35e4a414663",
+      "bytes": 37366,
+      "sha256": "3d0f633c71bd171dbb0ac9b90db69bc91a96f888629a0b8a4a27e376966baf83",
+      "role": "Current initialized-host source packet; NOT_RUN"
+    },
+    {
+      "path": "docs/native-presentation-cancellation-20261212/legacy-initialized/README.md",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "30c8964e04fbb953f4ae7db96813e5a806e032c7",
+      "bytes": 5326,
+      "sha256": "d4f1bb4635a6a46a7525e208eaeff384fa4f951a539f567a9fadea6cb7d5c7c0",
+      "role": "Current initialized-host source packet; NOT_RUN"
+    },
+    {
+      "path": "docs/native-presentation-cancellation-20261212/legacy-initialized/SOURCE-RECEIPT.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "e4074c0857748cf4bddfde78ab8ed627d830f3ad",
+      "bytes": 18683,
+      "sha256": "9e4dfabfcf09370dabe078455dd9fd6390774fda5625e17da96a9c5d1a01fa77",
+      "role": "Current initialized-host source packet; NOT_RUN"
+    },
+    {
+      "path": "docs/native-presentation-cancellation-20261212/legacy-initialized/AUTHOR-READBACK.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "83d396ce7b91ed5cb9dd9ec7b9d3cd26faa14c86",
+      "bytes": 3034,
+      "sha256": "fb84147875f303e7182d034a061cc26455315c88cf77d18c81c77f7a69a3cf50",
+      "role": "Current initialized-host source packet; NOT_RUN"
+    },
+    {
+      "path": "docs/native-presentation-cancellation-20261212/legacy-initialized/INDEPENDENT-PEER.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "a6d0498f3bf59c0fd75f611720705fd3e677cfa2",
+      "bytes": 32351,
+      "sha256": "32c57528b2d891168bc56e1ed3870731be179c3a155c2537c535d6c54e92ffd8",
+      "role": "Current initialized-host source packet; NOT_RUN"
+    },
+    {
+      "path": "docs/native-presentation-cancellation-20261212/ORIGINAL-HOST-CONTRACT.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "27dd6d4ebd6c71897b7f3c751b2cfd37609c55fd",
+      "bytes": 26106,
+      "sha256": "a32dec4865c37c9a688b4631531fa30adf5076d9ba5aa0801aa251abcd8cae79",
+      "role": "Current original target/scheme/startup/admission contract"
+    },
+    {
+      "path": "docs/native-presentation-cancellation-20261212/README.md",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "a34916da0eed70065aa7b783c91605373ae72960",
+      "bytes": 4794,
+      "sha256": "298163c0d9600f396db28afc0f3b119802d409b28a4df2609f3c0b0c95c85020",
+      "role": "Current combined integration README"
+    }
+  ],
+  "self": {
+    "path": "docs/native-presentation-cancellation-20261212/FINAL-INTAKE.json",
+    "mode": "100644",
+    "identity": "This manifest blob is supplied as the final self entry after serialization; not recursively embedded."
+  },
+  "counts": {
+    "modifiedExistingLeaves": 4,
+    "newEvidenceLeaves": 28,
+    "totalLeafDeltaIncludingSelf": 32,
+    "deletedLeaves": 0,
+    "sourcePostimageBytes": 67240,
+    "oldCompleteDirectoryObjectsRead": 11,
+    "oldCompleteDirectoryRowsRead": 491,
+    "sourceModeChanges": 0,
+    "currentLifecyclePacketMembers": 8,
+    "currentInitializedLegacyPacketMembers": 9,
+    "supersededLegacyPacketMembers": 8,
+    "newIntegrationDocumentsIncludingSelf": 3
+  },
+  "completeBaseTreeBoundaries": [
+    {
+      "path": "",
+      "sha": "bb8bbdda7e31aff2a0bc2e4c2e85b86d837f941b",
+      "entries": 55
+    },
+    {
+      "path": "AI_HLYTests",
+      "sha": "5e1286300b116c1f08b570e6dad6627825a8c3ce",
+      "entries": 301
+    },
+    {
+      "path": "HanlinMiniAppsTests",
+      "sha": "0dded0cfc167c274f419a9f20e91718050ec8f75",
+      "entries": 16
+    },
+    {
+      "path": "Packages",
+      "sha": "835590956b76629e4a07f44531c40a4239d053a0",
+      "entries": 25
+    },
+    {
+      "path": "Packages/HanlinAppExtensionsSDK",
+      "sha": "deb802818961970dc8cd72afadc0c0e163d6a58a",
+      "entries": 3
+    },
+    {
+      "path": "Packages/HanlinAppExtensionsSDK/Sources",
+      "sha": "6d6bf4e6fa6c50efd248dbd36c0d460abaf4f3fb",
+      "entries": 6
+    },
+    {
+      "path": "Packages/HanlinAppExtensionsSDK/Sources/HanlinTranslationUI",
+      "sha": "1c89c9e01b7e45ede70e6fd2b10db7ce711d25ad",
+      "entries": 12
+    },
+    {
+      "path": "Packages/HanlinWidgetSDK",
+      "sha": "111a1dc23b5c614ce94eee6890ecc65c2eb598ac",
+      "entries": 3
+    },
+    {
+      "path": "Packages/HanlinWidgetSDK/Sources",
+      "sha": "1ec33940d3659a2356c83b89b0560b9395ddd253",
+      "entries": 2
+    },
+    {
+      "path": "Packages/HanlinWidgetSDK/Sources/HanlinScriptingWidgets",
+      "sha": "8e716ad17f0c7f468a3a2383fa35e9a020bde0e9",
+      "entries": 8
+    },
+    {
+      "path": "docs",
+      "sha": "a4441e87656657706413c7e584b7240a67f1e685",
+      "entries": 60
+    }
+  ],
+  "preservationProof": {
+    "method": "All complete touched directory vectors were hashed with Git's exact tree encoding and joined to the immutable base root. Each replacement is the sole fixed path/mode/blob substitution; the evidence prefix is absent from the complete original docs tree. All untouched entries/subtree hashes remain equal.",
+    "finalInverse": "From the actual created tree, remove exactly the previously absent evidence prefix and replace the four listed leaves by their original SHA/mode/type. Rehash complete affected ancestors through root; result must equal bb8bbdda7e31aff2a0bc2e4c2e85b86d837f941b.",
+    "repositoryWideLeafCount": null,
+    "whyNoLeafCount": "The oversized recursive metadata endpoint was not repeated. Complete scoped Git tree/Merkle joins prove preservation without claiming an unobserved repository-wide count.",
+    "rootManifestAndProjectAndSchemesUnchanged": true,
+    "locksUnchanged": true,
+    "noGeneratorRun": true,
+    "noDependencyOrVersionChange": true
+  },
+  "sourceReviews": {
+    "lifecycle": "a66c9ad893f13e6dc06e643a7eef37ec278ffb94",
+    "initializedLegacy": "a6d0498f3bf59c0fd75f611720705fd3e677cfa2",
+    "historicalLegacyAbsentRoot": "7fa7c1edbb9cfd2ce999219cca3e3f79ae905325",
+    "historicalStatus": "Superseded source-only, never executed; retained as history only."
+  },
+  "custody": {
+    "all25PacketLeavesFullFetchedAndHashed": true,
+    "uniquePacketBodies": 24,
+    "currentSourceBlobsMatchIndependentPeers": true,
+    "originalHostGraph": "ORIGINAL-HOST-CONTRACT.json",
+    "readme": "README.md",
+    "sourceCopiesHaveTxtSuffixToAvoidNewSwiftCompilationInputs": true
+  },
+  "originalHostAdmission": {
+    "compile": "NOT_RUN",
+    "mountedOld": "NOT_RUN",
+    "mountedCandidate": "NOT_RUN",
+    "legacyOld": "NOT_RUN",
+    "legacyCandidate": "NOT_RUN",
+    "hostAdmission": null,
+    "namespaceQuiescence": null,
+    "device": null,
+    "processClosure": null
+  },
+  "execution": {
+    "sourceCompiler": "NOT_RUN",
+    "mountedBaseline": "NOT_RUN",
+    "mountedCandidate": "NOT_RUN",
+    "legacyBaseline": "NOT_RUN",
+    "legacyCandidate": "NOT_RUN",
+    "publicStoreCalls": 0,
+    "hostCalls": 0,
+    "refMutations": 0,
+    "newRunnersOrHosts": 0
+  },
+  "integrationBoundary": "Tree-only candidate; no commit/ref/Main transition. Root owns final integration, owner handoff and every future actual host decision."
+}

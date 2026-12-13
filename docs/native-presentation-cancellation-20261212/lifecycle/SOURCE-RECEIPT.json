@@ -1,0 +1,344 @@
+{
+  "schemaVersion": 1,
+  "kind": "native-presentation-lifetime-source-proposal",
+  "status": "SOURCE_ONLY_PENDING_INDEPENDENT_REVIEW_COMPILE_AND_MOUNTED_EXECUTION_NOT_RUN",
+  "repository": "davidpovarsky/hanlin-ai",
+  "base": {
+    "commit": "1b039c61c08ce315985d5d12a64dd9dc6aad13d9",
+    "tree": "bb8bbdda7e31aff2a0bc2e4c2e85b86d837f941b",
+    "sourceOwnerReply": "msg-5cc5b87850d5468f90500f61584dc03f",
+    "pathBodiesFetchedAtExactBase": true
+  },
+  "authorization": {
+    "author": "/root/presentation_sdk",
+    "grantedBy": "/root through original Main owner",
+    "scope": "NativePresentationContentView action-task ownership, unmount/task/executionID retirement and focused existing-file test; current public initializer and accepted fences preserved.",
+    "nativeOrHost": false,
+    "treeCommitOrReference": false,
+    "extraBootstrap": false
+  },
+  "diagnosis": {
+    "gitBlob": "3b1d20315f640329da3467571300b243d29fc788",
+    "bytes": 8075,
+    "sha256": "e1e38c142019f92b944482c397c139887ebc6498953c2740a10b50fcadf54e45",
+    "basis": "Source-derived unretained UI tasks and no disappearance invalidation; not an actual runtime reproduction."
+  },
+  "source": [
+    {
+      "path": "Packages/HanlinAppExtensionsSDK/Sources/HanlinTranslationUI/HanlinNativePresentationView.swift",
+      "before": {
+        "bytes": 14602,
+        "sha256": "2fc21502dad49b6eb888c9c53bec8b504e4990e51deea4515c5975153a276f4e",
+        "gitBlob": "f227999eebc3f0df3c407e9135e5c5bb0d412f86"
+      },
+      "after": {
+        "bytes": 16005,
+        "sha256": "1defbf5a5b87f5dc7709f187a7f687d9f0c3309d5afec837328f09fa69694a84",
+        "gitBlob": "775da25789355d7b3c35a862180e928da534aa83"
+      },
+      "groups": 8,
+      "netBytes": 1403,
+      "role": "Operative view correction"
+    },
+    {
+      "path": "AI_HLYTests/HanlinNativePresentationTests.swift",
+      "before": {
+        "bytes": 15032,
+        "sha256": "9f6ed98b57d2f7a5f213354ac82f45301e22e7304bedbb206ad4325c1ebd7436",
+        "gitBlob": "4e353a9b24fb442795aa8848b72b45cc8de45e76"
+      },
+      "after": {
+        "bytes": 23869,
+        "sha256": "01f8f649b3785a25967d5a1779d07eaf44d1633190142a119477287b443e177e",
+        "gitBlob": "d50869a409c9c8d1ec7f40b4c9d404b84d4718ff"
+      },
+      "groups": 2,
+      "netBytes": 8837,
+      "role": "UIKit-only original-host mounted regression and scoped driver helpers"
+    }
+  ],
+  "lifecycle": {
+    "retainedActionEntryPoints": [
+      "retry",
+      "toggle desired-value setter",
+      "action button"
+    ],
+    "taskOwnership": "One @State Task<Void,Never>? holds the current action; replacement cancels the previous retained task, and queued cancelled tasks fail the new early guard.",
+    "retirementOrder": [
+      "invalidate lifetimeID",
+      "invalidate executionID",
+      "clear executingRequest and loading",
+      "cancel retained action task",
+      "release retained action task"
+    ],
+    "retirementTriggers": [
+      "new managed .task(id:request) lifetime",
+      "managed task cancellation after its await, if still current",
+      "onDisappear"
+    ],
+    "normalManagedTaskCompletion": "Leaves the mounted lifetime active for subsequent actions.",
+    "publication": "Result, error and defer require matching lifetime and existing executionID; success retains the original post-await Task.checkCancellation.",
+    "originalDetachedWorker": "Exact original Task.detached plus withTaskCancellationHandler worker.cancel() span retained.",
+    "userState": "Prepared/error storage is not cleared by retireExecution; original execute initialization and durable request/session behavior remain intact.",
+    "cancellationLimit": "Cancellation and callback retirement do not assert rollback of original work or durable state already committed.",
+    "changedTypes": [
+      "HanlinNativePresentationContentView"
+    ],
+    "publicAPIChanged": false,
+    "callerChanged": false,
+    "executorChanged": false,
+    "storeChanged": false
+  },
+  "preservation": {
+    "checks": {
+      "unrelatedPrefix": true,
+      "unrelatedSuffix": true,
+      "publicInit": true,
+      "originalDetachedWorkerAndCancellationHandler": true,
+      "originalRequestReplacementGuard": true
+    },
+    "spans": {
+      "unrelatedPrefix": {
+        "bytes": 2428,
+        "sha256": "2e42aefbdcb09b8c4ea2e6f47166781417b07e3a08821215402bcea97f2f1c7b",
+        "gitBlob": "01fb49212ec9f83a2a96f1ad510636b1b7583d47"
+      },
+      "unrelatedSuffix": {
+        "bytes": 7950,
+        "sha256": "55cd7bd68253684c5e0d9942c921cd4cc5ec9576c456b91dc2fcc6e2d15e5d67",
+        "gitBlob": "26c9e72f909ae141cf74c9638bccc8297b141794"
+      },
+      "publicInit": {
+        "bytes": 380,
+        "sha256": "110d476c1669f3b4368e0ed2c900e9018be2f193c2aed72699ca2ac1cc57c87f",
+        "gitBlob": "1af61b55a5a24ea6f96c8d79b725a6c7cbbfe4af"
+      },
+      "originalDetachedWorkerAndCancellationHandler": {
+        "bytes": 516,
+        "sha256": "e3794bf6536dd32c545d32d4956c36c1e5b88a996f265e9234e38394c5061015",
+        "gitBlob": "b0cb8d6172903a7af0415c0c08dca7f66c4dbb28"
+      },
+      "originalRequestReplacementGuard": {
+        "bytes": 271,
+        "sha256": "beeed06de74a007bf2aca7977d656473a00fd13d479a3c8457bb52802f83b884",
+        "gitBlob": "29f864213a7401f6bc5de00507a5a1438e797cf0"
+      }
+    },
+    "oldContentView": {
+      "bytes": 4224,
+      "sha256": "34bebd6e36dc2442b323e2f3029b5d41dab4644fd2a65b2c8d99af79cdbb9c1d",
+      "gitBlob": "56b8000700b961e0de6c80665b7719b5f842f53e"
+    },
+    "newContentView": {
+      "bytes": 5627,
+      "sha256": "0206827e4046d53ec37596c0d3031ea69d860e4bb8d588c6388aa4c8290cdcde",
+      "gitBlob": "6672afe755488799c50f1da1766790e302410ee6"
+    }
+  },
+  "tests": {
+    "sourceOnly": true,
+    "oldMethods": [
+      "testNativeSnippetHasIndependentDurableSessionsWithoutWidgetInstances",
+      "testTranslationUsesOriginalAsyncAPIAndReturnsNativeFinishEffect",
+      "testOriginalDynamicIslandCapturesAllSevenNativeRegionsAndFunctionComponents",
+      "testNativePresentationRejectsRemovedGenerationAndDifferentProductStore",
+      "testExpoLayoutEntryUsesItsDeclaredFormatRegardlessOfFileExtension"
+    ],
+    "newMethods": [
+      "testNativeSnippetHasIndependentDurableSessionsWithoutWidgetInstances",
+      "testTranslationUsesOriginalAsyncAPIAndReturnsNativeFinishEffect",
+      "testOriginalDynamicIslandCapturesAllSevenNativeRegionsAndFunctionComponents",
+      "testNativePresentationRejectsRemovedGenerationAndDifferentProductStore",
+      "testExpoLayoutEntryUsesItsDeclaredFormatRegardlessOfFileExtension",
+      "testMountedActionRetiresOnUnmountAndFreshMountRemainsUsable"
+    ],
+    "oldFileReconstruction": "Remove exactly the two insertion groups to recover all 15,032 bytes of the current test file; all five prior methods and all prior helpers remain exact.",
+    "newCase": "HanlinNativePresentationTests.testMountedActionRetiresOnUnmountAndFreshMountRemainsUsable",
+    "UIKitCount": 6,
+    "nonUIKitCount": 5,
+    "host": "Uses UIApplication.shared's existing connected UIWindowScene and UIHostingController; donor Home fixture/ModelContainer is not used.",
+    "failureOnMissingHost": "XCTUnwrap connected scene; no skip or fabricated host.",
+    "privateScope": "UUID temporary root with sibling Catalog and Session paths; explicit HanlinNativePresentationStorage.extensionLocal(root:Session); original service data is materialized below Session.",
+    "engine": "Original HanlinWidgetCompiler, HanlinNativePresentationExecutor, ScriptWidget runtime, prepared native renderer and public accessibility button.",
+    "pendingBarrier": "Open the already-created private Session/.transaction.lock with O_RDWR|O_NOFOLLOW and acquire flock LOCK_EX|LOCK_NB. Original SDK worker is held behind its unchanged real lock. Wait for loading, assert only initial callback, remove content, await disappearance, release lock.",
+    "positiveControl": "Fresh request in the same original host must prepare and then finish an actual button action; its callback count must reach two.",
+    "retiredOracle": "First view's callback count must remain one after the positive control and a two-second settling observation.",
+    "directCoverage": [
+      "actual button action",
+      "view removal",
+      "fresh mounted lifetime",
+      "late success callback suppression"
+    ],
+    "sourceOnlySharedPathCoverage": [
+      "retry and toggle use the same owned helper"
+    ],
+    "unclaimedCases": [
+      "separate mounted retry",
+      "separate mounted toggle",
+      "stale error callback fixture",
+      "overlapping request replacement fixture",
+      "process/descendant closure",
+      "cancellation rollback"
+    ],
+    "clocks": "Real ContinuousClock polling and Task.sleep are authored fixture behavior. No clock or executor doubles.",
+    "timeLimits": "Existing original store lock wait remains ten seconds. The three bounded UI waits while holding the lock each request two seconds; scheduler execution is not a hard wall-clock bound. Subsequent original-host waits default to ten seconds.",
+    "expectedSameTestBaseline": {
+      "view": "f227999eebc3f0df3c407e9135e5c5bb0d412f86",
+      "test": "d50869a409c9c8d1ec7f40b4c9d404b84d4718ff",
+      "outcome": "Expected new test failure at the retired callback assertion under a qualified host; NOT_RUN"
+    },
+    "expectedSameTestCandidate": {
+      "view": "775da25789355d7b3c35a862180e928da534aa83",
+      "test": "d50869a409c9c8d1ec7f40b4c9d404b84d4718ff",
+      "outcome": "Expected six UIKit methods pass; NOT_RUN"
+    },
+    "prerequisitesPending": [
+      "Exact current Main workspace/scheme and test selector accepted by Main owner",
+      "Original UIKit test host, app/package resources and real accessibility activation",
+      "Actual compiler and mounted-run admission"
+    ],
+    "noNewPublicTestHook": true,
+    "noModelContainer": true,
+    "noApplicationContext": true,
+    "noPublicSharedAppGroupWrites": true
+  },
+  "sourceDependencies": [
+    {
+      "role": "current translation caller",
+      "path": "Packages/HanlinAppExtensionsSDK/Sources/HanlinTranslationUI/TranslationProviderNativePresentationView.swift",
+      "bytes": 3174,
+      "sha256": "14896029d136da1deaae9a959a2163cc372a5d0b5ef52b2efcae91c54fbdf6e5",
+      "gitBlob": "a6c3b826a70acb937b46fe11644a5d2e2b60ffd3",
+      "scope": "current Main path, read-only",
+      "changed": false
+    },
+    {
+      "role": "original UIKit mount/accessibility donor",
+      "path": "AI_HLYTests/HanlinAgentHomeLiveMountTests.swift",
+      "bytes": 36610,
+      "sha256": "5c267a021ddc28d7cc405cccb6995bbd99b2aa17ce260675e9eb887ef10b8287",
+      "gitBlob": "d1a8ee7902d05844e7aac3f056a4c1e1c13a6706",
+      "scope": "Root-supplied retained donor; source route only, no current execution receipt",
+      "changed": false
+    },
+    {
+      "role": "original executor and storage enum",
+      "path": "Packages/HanlinPlatform/Sources/HanlinScriptExtensions/HanlinNativePresentation.swift",
+      "bytes": 19185,
+      "sha256": "c11e45a4bdf42679f1ed3608bcf11752752ee0d591f2eca2699e12c00ec89f60",
+      "gitBlob": "f1205b94b6d4fd4058ce5f5b56f11500bb32b002",
+      "scope": "current Main directory/blob joined",
+      "changed": false
+    },
+    {
+      "role": "original private file-lock implementation",
+      "path": "Packages/HanlinPlatform/Sources/HanlinScriptExtensions/HanlinScriptExtensionStore.swift",
+      "bytes": 57913,
+      "sha256": "0085600e6e48bb8e40565a85e081403854639279e82f2bc72664cf7f56e69248",
+      "gitBlob": "476381c9157e83d704e9ec9410e3098542451905",
+      "scope": "current Main directory/blob joined",
+      "changed": false
+    },
+    {
+      "role": "original runtime cancellation/drain path",
+      "path": "Packages/HanlinPlatform/Sources/HanlinScriptExtensions/ScriptWidget/HanlinScriptWidgetRuntime.swift",
+      "bytes": 28653,
+      "sha256": "3120840d4ff05eb3fd9e4e47f10d9e5b104dc67fec2934df02601278a5b69360",
+      "gitBlob": "7154d6a462e3b5b12a0434355b169afaff5edb48",
+      "scope": "current Main directory/blob joined",
+      "changed": false
+    },
+    {
+      "role": "original prepared renderer",
+      "path": "Packages/HanlinPlatform/Sources/HanlinScriptExtensions/ScriptWidget/HanlinScriptWidgetElementView.swift",
+      "bytes": 2635,
+      "sha256": "7372481af84e7e8991bbd77dbcf598b7ca09bd204f63ffdcb2c73d6b93dc43e0",
+      "gitBlob": "c4d85040c8160179a36116bb474996bd486e2b63",
+      "scope": "current Main directory/blob joined",
+      "changed": false
+    },
+    {
+      "role": "original action-ID and button dispatch",
+      "path": "Packages/HanlinPlatform/Sources/HanlinScriptExtensions/ScriptWidget/Original/Component/ScriptWidgetElementView.swift",
+      "bytes": 6916,
+      "sha256": "55ef079020840873491c983687a2839b7da84ee80f4270fb7d4ad3b91d1fc1b3",
+      "gitBlob": "b8a7db9444e2ff3a05b229359e69b33699ed592e",
+      "scope": "current Main directory/blob joined",
+      "changed": false
+    },
+    {
+      "role": "original module dependency locator",
+      "path": "Packages/HanlinAppExtensionsSDK/Package.swift",
+      "bytes": 3395,
+      "sha256": "f4dab0e973b57ead0d7092aa392cbda81904ffd0eed4c3a3f847bb6e30ce83c9",
+      "gitBlob": "f21ec18f4d995dff7320395fadc3fa619d71c765",
+      "scope": "current Main path, read-only",
+      "changed": false
+    }
+  ],
+  "mechanical": {
+    "completeGroups": 10,
+    "strictHunks": 8,
+    "strictFiles": [
+      {
+        "path": "Packages/HanlinAppExtensionsSDK/Sources/HanlinTranslationUI/HanlinNativePresentationView.swift",
+        "hunks": 6,
+        "additions": 43,
+        "deletions": 8
+      },
+      {
+        "path": "AI_HLYTests/HanlinNativePresentationTests.swift",
+        "hunks": 2,
+        "additions": 162,
+        "deletions": 0
+      }
+    ],
+    "forwardExact": true,
+    "reverseExact": true,
+    "pureDataOnly": true
+  },
+  "packetMembers": [
+    {
+      "name": "HanlinNativePresentationView.swift",
+      "bytes": 16005,
+      "sha256": "1defbf5a5b87f5dc7709f187a7f687d9f0c3309d5afec837328f09fa69694a84",
+      "gitBlob": "775da25789355d7b3c35a862180e928da534aa83"
+    },
+    {
+      "name": "HanlinNativePresentationTests.swift",
+      "bytes": 23869,
+      "sha256": "01f8f649b3785a25967d5a1779d07eaf44d1633190142a119477287b443e177e",
+      "gitBlob": "d50869a409c9c8d1ec7f40b4c9d404b84d4718ff"
+    },
+    {
+      "name": "source.patch",
+      "bytes": 14995,
+      "sha256": "b81e9c0ecebb46635a706f7c8a5f5817ca855218b0c453740ea4ffe7b7661d6c",
+      "gitBlob": "6d28034be144238bd0633d4f2313a82c9691d090"
+    },
+    {
+      "name": "complete-inverse.json",
+      "bytes": 20500,
+      "sha256": "61d4057662aa359593a71a52892425eded6d92b6744a9c08a87a7cbe451d7ae5",
+      "gitBlob": "4d6101114a90dbc556e55fc41f5a57db35848b23"
+    },
+    {
+      "name": "README.md",
+      "bytes": 3660,
+      "sha256": "04ace869c543660d22610f1bb9eb14ff1976dafdc1094e3295a8589be206db2c",
+      "gitBlob": "bf56c37e9fd063354496f47919f9adb6fc38258c"
+    }
+  ],
+  "validation": {
+    "fullSourceReadbacks": true,
+    "strictDataPatchAndInverse": "PASS",
+    "swiftSyntax": "NOT_RUN",
+    "swiftCompile": "NOT_RUN",
+    "existingTests": "NOT_RUN",
+    "mountedRegression": "NOT_RUN",
+    "nativeHost": "NOT_RUN",
+    "runtimeReproduction": "NOT_RUN",
+    "referenceMutation": false
+  },
+  "qualifiedLimit": "This proposal is reviewable source and authored fixture preparation only. The original mounted donor establishes source form, not a current execution grant or Main/SQC host acceptance."
+}

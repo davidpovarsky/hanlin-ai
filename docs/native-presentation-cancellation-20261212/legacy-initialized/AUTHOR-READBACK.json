@@ -1,0 +1,86 @@
+{
+  "schemaVersion": 1,
+  "kind": "Author full Git readback of initialized-host legacy cancellation fixture",
+  "repository": "davidpovarsky/hanlin-ai",
+  "status": "ALL_SEVEN_PAYLOADS_EXACT_SOURCE_ONLY_INDEPENDENT_REVIEW_PENDING",
+  "sourceReceipt": {
+    "bytes": 18683,
+    "sha256": "9e4dfabfcf09370dabe078455dd9fd6390774fda5625e17da96a9c5d1a01fa77",
+    "gitBlob": "e4074c0857748cf4bddfde78ab8ed627d830f3ad"
+  },
+  "members": [
+    {
+      "role": "unchanged guarded production",
+      "bytes": 4338,
+      "sha256": "1ebbc574d043d6a1bceaf8dce60b1fa81ddb6bb9d8e56ff0189ac70edf7485e2",
+      "gitBlob": "9c7c5e1a72a071d4e29d0d21b8642038d6d1513e",
+      "fullReadback": true
+    },
+    {
+      "role": "initialized-host test successor",
+      "bytes": 23028,
+      "sha256": "1d362f9c3a8950b4945e5c75040bac4325646604f891f9b21cb54a0df21106d8",
+      "gitBlob": "50b06959d316b2eecd0cc821bac6bcec20e72d73",
+      "fullReadback": true
+    },
+    {
+      "role": "cumulative source patch",
+      "bytes": 13253,
+      "sha256": "c0f39c2482569bbde8b0f811f80a5aae0345d6762e1bfe195d28c7b9dfe702ad",
+      "gitBlob": "4f82c050d486962395f85bb27af951696776bd58",
+      "fullReadback": true
+    },
+    {
+      "role": "fixture-only refinement patch",
+      "bytes": 12030,
+      "sha256": "3dd5fdfa077e13093393f7adaa0b4d854e500353452f7fdaa587bc27d30850a2",
+      "gitBlob": "f2a469a6b60a9f6b8f5030cc94e8f0318c153a41",
+      "fullReadback": true
+    },
+    {
+      "role": "complete source and refinement inverse",
+      "bytes": 37366,
+      "sha256": "3d0f633c71bd171dbb0ac9b90db69bc91a96f888629a0b8a4a27e376966baf83",
+      "gitBlob": "442f9f73c0f9f208e52b971d2cfdf35e4a414663",
+      "fullReadback": true
+    },
+    {
+      "role": "rationale and admission README",
+      "bytes": 5326,
+      "sha256": "d4f1bb4635a6a46a7525e208eaeff384fa4f951a539f567a9fadea6cb7d5c7c0",
+      "gitBlob": "30c8964e04fbb953f4ae7db96813e5a806e032c7",
+      "fullReadback": true
+    },
+    {
+      "role": "source receipt",
+      "bytes": 18683,
+      "sha256": "9e4dfabfcf09370dabe078455dd9fd6390774fda5625e17da96a9c5d1a01fa77",
+      "gitBlob": "e4074c0857748cf4bddfde78ab8ed627d830f3ad",
+      "fullReadback": true
+    }
+  ],
+  "payloadCount": 7,
+  "payloadBytes": 114024,
+  "mechanical": {
+    "cumulativeGroups": 9,
+    "cumulativeStrictHunks": 3,
+    "refinementGroups": 6,
+    "refinementStrictHunks": 4,
+    "completeMainAndF383Inverses": true,
+    "originalEightMethodsAndCommandHelperExact": true,
+    "production9c7Exact": true,
+    "lifecycle775AndD508Exact": true
+  },
+  "validation": {
+    "sourceCompilation": "NOT_RUN",
+    "baseline": "NOT_RUN",
+    "candidate": "NOT_RUN",
+    "hostCalls": 0,
+    "publicStoreReads": 0,
+    "publicPerformCalls": 0,
+    "treeCreated": false,
+    "commitCreated": false,
+    "refMutation": false
+  },
+  "note": "All rows were fully fetched as raw UTF-8 and independently recomputed for byte length, SHA-256 and Git blob identity after publication. This is source custody, not host or filesystem acceptance."
+}

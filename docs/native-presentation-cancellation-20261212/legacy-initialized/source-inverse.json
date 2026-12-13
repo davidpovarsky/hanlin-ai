@@ -1,0 +1,333 @@
+{
+  "schemaVersion": 1,
+  "kind": "Original legacy public pre-cancellation: initialized-host fixture successor",
+  "repository": "davidpovarsky/hanlin-ai",
+  "baseCommit": "1b039c61c08ce315985d5d12a64dd9dc6aad13d9",
+  "baseTree": "bb8bbdda7e31aff2a0bc2e4c2e85b86d837f941b",
+  "files": [
+    {
+      "path": "Packages/HanlinWidgetSDK/Sources/HanlinScriptingWidgets/HanlinScriptingAppIntents.swift",
+      "before": {
+        "bytes": 4301,
+        "sha256": "01cc756189febdb6287eeb73c7c4349b8e211da95e49c4e23b42f6271a024cba",
+        "gitBlob": "15efd4f895c0aa21caf2b57d0f4a1e043c83dadb"
+      },
+      "after": {
+        "bytes": 4338,
+        "sha256": "1ebbc574d043d6a1bceaf8dce60b1fa81ddb6bb9d8e56ff0189ac70edf7485e2",
+        "gitBlob": "9c7c5e1a72a071d4e29d0d21b8642038d6d1513e"
+      },
+      "groups": [
+        {
+          "label": "Reject existing task cancellation before any public intent work",
+          "offset": 3466,
+          "oldText": "    public func perform() async throws -> some IntentResult & ReturnsValue<String> & ProvidesDialog & ShowsSnippetIntent {\n",
+          "newText": "    public func perform() async throws -> some IntentResult & ReturnsValue<String> & ProvidesDialog & ShowsSnippetIntent {\n        try Task.checkCancellation()\n",
+          "before": {
+            "bytes": 4301,
+            "sha256": "01cc756189febdb6287eeb73c7c4349b8e211da95e49c4e23b42f6271a024cba",
+            "gitBlob": "15efd4f895c0aa21caf2b57d0f4a1e043c83dadb"
+          },
+          "after": {
+            "bytes": 4338,
+            "sha256": "1ebbc574d043d6a1bceaf8dce60b1fa81ddb6bb9d8e56ff0189ac70edf7485e2",
+            "gitBlob": "9c7c5e1a72a071d4e29d0d21b8642038d6d1513e"
+          }
+        }
+      ],
+      "wholeForwardExact": true,
+      "wholeReverseExact": true
+    },
+    {
+      "path": "HanlinMiniAppsTests/MiniAppsShortcutIntentTests.swift",
+      "before": {
+        "bytes": 11575,
+        "sha256": "f5d10d9cfe428a1be99f9c9314820de9484100ea3ab752c82134f562e74f46dd",
+        "gitBlob": "2ea78322384c6c69ba86613b4043d4d58d17a106"
+      },
+      "after": {
+        "bytes": 23028,
+        "sha256": "1d362f9c3a8950b4945e5c75040bac4325646604f891f9b21cb54a0df21106d8",
+        "gitBlob": "50b06959d316b2eecd0cc821bac6bcec20e72d73"
+      },
+      "groups": [
+        {
+          "label": "Use the original host configuration contract",
+          "offset": 0,
+          "oldText": "import AppIntents\n",
+          "newText": "import AppIntents\nimport HanlinExtensionContracts\n",
+          "before": {
+            "bytes": 11575,
+            "sha256": "f5d10d9cfe428a1be99f9c9314820de9484100ea3ab752c82134f562e74f46dd",
+            "gitBlob": "2ea78322384c6c69ba86613b4043d4d58d17a106"
+          },
+          "after": {
+            "bytes": 11607,
+            "sha256": "1c6603eccccc1dfb8ca13cf315fb6b5c63bd1216db94cbc8d17acccf5b3741e8",
+            "gitBlob": "6cc9c67e7798ae70ed54ce7255bf91950f7a9606"
+          }
+        },
+        {
+          "label": "Owner-gated real public-entry pre-cancellation regression",
+          "offset": 11020,
+          "oldText": "    private func command(foreground: Bool = false) throws -> HanlinScriptResumeCommand {",
+          "newText": "\n    // This public entry point resolves Bundle.main's real AppGroup. The input\n    // binds an original owner-qualified fresh host; it does not redirect storage.\n    // Without that admission input this case is visibly skipped, not passed.\n    @Test(.enabled(if: ProcessInfo.processInfo.environment[\"HANLIN_TEST_OWNED_LEGACY_INTENT_STORE_ROOT\"] != nil))\n    func preCancelledLegacyPublicIntentDoesNotEnqueueInFreshOwnedHost() async throws {\n        let expectedRoot = try #require(ProcessInfo.processInfo.environment[\"HANLIN_TEST_OWNED_LEGACY_INTENT_STORE_ROOT\"])\n        try #require(expectedRoot.hasPrefix(\"/\") &&\n            URL(filePath: expectedRoot).standardizedFileURL.path == expectedRoot,\n            \"The admitted host input must name its actual absolute store root.\")\n        let configuration = try HanlinExtensionHostConfiguration.load()\n        let originalProduct = HanlinExtensionHostConfiguration.miniapps\n        try #require(configuration.appGroupIdentifier == originalProduct.appGroupIdentifier &&\n            configuration.storageNamespace == originalProduct.storageNamespace,\n            \"Use the original configured MiniApps host, not a replacement group or namespace.\")\n        let publicStore = try HanlinScriptExtensionStore()\n        let actualRoot = publicStore.root.resolvingSymlinksInPath().standardizedFileURL.path\n        try #require(actualRoot == expectedRoot, \"The input is a binding check, not a store override.\")\n        try #require(!FileManager.default.fileExists(atPath: actualRoot),\n            \"The original owner must admit a fresh, isolated host with an absent public store.\")\n        let identity = try command().invocation.identity\n        let entity = HanlinScriptActionEntity(\n            id: \"\\(identity.packageID.rawValue)::\\(identity.entrypointID)::probe\",\n            displayName: \"Pre-cancelled original intent\", identity: identity)\n        let intent = HanlinRunScriptActionIntent(action: entity, input: \"pre-cancelled\")\n        let observed = try await Task { () async throws -> (wasCancelled: Bool, threwCancellation: Bool) in\n            withUnsafeCurrentTask { $0?.cancel() }\n            let wasCancelled = Task.isCancelled\n            // No throwing cancellation probe occurs here. The public method\n            // itself must reject this already-cancelled task.\n            do {\n                _ = try await intent.perform()\n                return (wasCancelled, false)\n            } catch is CancellationError {\n                return (wasCancelled, true)\n            }\n        }.value\n        #expect(observed.wasCancelled)\n        #expect(observed.threwCancellation, \"The public legacy perform() must throw CancellationError.\")\n        #expect(!FileManager.default.fileExists(atPath: actualRoot),\n            \"A pre-cancelled public invocation must not create the real store or enqueue a command.\")\n        // The fixture does not delete a failed baseline's public-store evidence.\n        // Any such namespace belongs to the separately admitted original host.\n    }\n\n    private func command(foreground: Bool = false) throws -> HanlinScriptResumeCommand {",
+          "before": {
+            "bytes": 11607,
+            "sha256": "1c6603eccccc1dfb8ca13cf315fb6b5c63bd1216db94cbc8d17acccf5b3741e8",
+            "gitBlob": "6cc9c67e7798ae70ed54ce7255bf91950f7a9606"
+          },
+          "after": {
+            "bytes": 14640,
+            "sha256": "7c0258366f3b0c517ebe3eeedd3212b96fe5263f84923a2dfd35caf910633606",
+            "gitBlob": "f383c355a9fc066d844327d9372adc21118392e9"
+          }
+        },
+        {
+          "label": "Read-only initialized-namespace fixture imports",
+          "offset": 0,
+          "oldText": "import AppIntents\n",
+          "newText": "import AppIntents\nimport CryptoKit\nimport Darwin\n",
+          "before": {
+            "bytes": 14640,
+            "sha256": "7c0258366f3b0c517ebe3eeedd3212b96fe5263f84923a2dfd35caf910633606",
+            "gitBlob": "f383c355a9fc066d844327d9372adc21118392e9"
+          },
+          "after": {
+            "bytes": 14671,
+            "sha256": "5a4bceb61a99e401c7d860a67d449edae9b166bf0d52b548086dfa5e74a2dbfe",
+            "gitBlob": "122ab3273dfad8f6c76fc46fd389449fc39cb16e"
+          }
+        },
+        {
+          "label": "State the original initialized-host admission boundary",
+          "offset": 11052,
+          "oldText": "    // This public entry point resolves Bundle.main's real AppGroup. The input\n    // binds an original owner-qualified fresh host; it does not redirect storage.\n    // Without that admission input this case is visibly skipped, not passed.\n",
+          "newText": "    // This public entry point resolves Bundle.main's real AppGroup. The owner\n    // must admit a fresh host after original startup completes and all other\n    // namespace consumers are quiescent. The input binds, never redirects, it.\n    // Without that admission input this case is visibly skipped, not passed.\n",
+          "before": {
+            "bytes": 14671,
+            "sha256": "5a4bceb61a99e401c7d860a67d449edae9b166bf0d52b548086dfa5e74a2dbfe",
+            "gitBlob": "122ab3273dfad8f6c76fc46fd389449fc39cb16e"
+          },
+          "after": {
+            "bytes": 14746,
+            "sha256": "b50b64673d9d1d7357cf33d2c7be6fee83bace017281bc1ea7e9b69ab781837c",
+            "gitBlob": "ccb1d1e8b17fa250b38c3bba5f501b8eeb5af0e2"
+          }
+        },
+        {
+          "label": "Remove superseded absence assumption without weakening binding",
+          "offset": 12577,
+          "oldText": "        try #require(!FileManager.default.fileExists(atPath: actualRoot),\n            \"The original owner must admit a fresh, isolated host with an absent public store.\")\n",
+          "newText": "        let namespace = URL(filePath: actualRoot, directoryHint: .isDirectory)\n",
+          "before": {
+            "bytes": 14746,
+            "sha256": "b50b64673d9d1d7357cf33d2c7be6fee83bace017281bc1ea7e9b69ab781837c",
+            "gitBlob": "ccb1d1e8b17fa250b38c3bba5f501b8eeb5af0e2"
+          },
+          "after": {
+            "bytes": 14654,
+            "sha256": "46e1c823f18fd217b46b8fb29dd7b5372432d5cf0e5f0067b64a10687f6993c9",
+            "gitBlob": "cd2303c2ff6e814d8969538589ab8706d38c00b5"
+          }
+        },
+        {
+          "label": "Capture original initialized content before the real call",
+          "offset": 12921,
+          "oldText": "        let intent = HanlinRunScriptActionIntent(action: entity, input: \"pre-cancelled\")\n",
+          "newText": "        let intent = HanlinRunScriptActionIntent(action: entity, input: \"pre-cancelled\")\n        let before = try initializedLegacyNamespaceSnapshot(namespace)\n",
+          "before": {
+            "bytes": 14654,
+            "sha256": "46e1c823f18fd217b46b8fb29dd7b5372432d5cf0e5f0067b64a10687f6993c9",
+            "gitBlob": "cd2303c2ff6e814d8969538589ab8706d38c00b5"
+          },
+          "after": {
+            "bytes": 14725,
+            "sha256": "b96f255e90cb78b567a77c848ae856ccff09b52fc0dc50a8ea8b096b511371fc",
+            "gitBlob": "4d85acb4300a09d0d18605b0fc35a786532eeefe"
+          }
+        },
+        {
+          "label": "Compare complete content after the real call",
+          "offset": 13654,
+          "oldText": "        #expect(observed.wasCancelled)\n        #expect(observed.threwCancellation, \"The public legacy perform() must throw CancellationError.\")\n        #expect(!FileManager.default.fileExists(atPath: actualRoot),\n            \"A pre-cancelled public invocation must not create the real store or enqueue a command.\")\n        // The fixture does not delete a failed baseline's public-store evidence.\n        // Any such namespace belongs to the separately admitted original host.\n",
+          "newText": "        let after = try initializedLegacyNamespaceSnapshot(namespace)\n        #expect(observed.wasCancelled)\n        #expect(observed.threwCancellation, \"The public legacy perform() must throw CancellationError.\")\n        #expect(after == before,\n            \"A pre-cancelled public invocation must not add, change or remove namespace content.\")\n        // Snapshots release the original lock before perform(), so a baseline\n        // enqueue remains real and visible. No public-store evidence is deleted.\n",
+          "before": {
+            "bytes": 14725,
+            "sha256": "b96f255e90cb78b567a77c848ae856ccff09b52fc0dc50a8ea8b096b511371fc",
+            "gitBlob": "4d85acb4300a09d0d18605b0fc35a786532eeefe"
+          },
+          "after": {
+            "bytes": 14755,
+            "sha256": "925b13870158419d6c1222b1f6ff9a7eb944e5c494d448b1646e1687adc600c0",
+            "gitBlob": "3878d73be9b8455fa95bd0a38f61dca05461147f"
+          }
+        },
+        {
+          "label": "Bounded read-only snapshot under the original transaction lock",
+          "offset": 14168,
+          "oldText": "    private func command(foreground: Bool = false) throws -> HanlinScriptResumeCommand {\n",
+          "newText": "    private struct LegacyNamespaceEntry: Equatable {\n        let path: String\n        let kind: String\n        let mode: mode_t\n        let bytes: Int64\n        let sha256: String?\n    }\n\n    // Read-only fixture custody under the store's original advisory lock.\n    // The owner must separately establish completed startup and quiescence.\n    private func initializedLegacyNamespaceSnapshot(_ root: URL) throws -> [LegacyNamespaceEntry] {\n        let maximumEntries = 128\n        let maximumBytes = 1_048_576\n        let maximumDepth = 8\n        var entries: [LegacyNamespaceEntry] = []\n        var observed: [(URL, stat)] = []\n        var totalBytes = 0\n\n        func information(_ url: URL) throws -> stat {\n            var value = stat()\n            guard Darwin.lstat(url.path, &value) == 0 else {\n                throw NSError(domain: NSPOSIXErrorDomain, code: Int(errno))\n            }\n            return value\n        }\n        func sameIdentity(_ lhs: stat, _ rhs: stat) -> Bool {\n            lhs.st_dev == rhs.st_dev && lhs.st_ino == rhs.st_ino &&\n                lhs.st_mode == rhs.st_mode && lhs.st_nlink == rhs.st_nlink &&\n                lhs.st_uid == rhs.st_uid && lhs.st_gid == rhs.st_gid &&\n                lhs.st_size == rhs.st_size &&\n                lhs.st_mtimespec.tv_sec == rhs.st_mtimespec.tv_sec &&\n                lhs.st_mtimespec.tv_nsec == rhs.st_mtimespec.tv_nsec &&\n                lhs.st_ctimespec.tv_sec == rhs.st_ctimespec.tv_sec &&\n                lhs.st_ctimespec.tv_nsec == rhs.st_ctimespec.tv_nsec\n        }\n\n        let rootBefore = try information(root)\n        try #require((rootBefore.st_mode & mode_t(S_IFMT)) == mode_t(S_IFDIR),\n                     \"The admitted initialized public store must be a real directory.\")\n        let lockURL = root.appending(path: \".transaction.lock\", directoryHint: .notDirectory)\n        let lockBefore = try information(lockURL)\n        try #require((lockBefore.st_mode & mode_t(S_IFMT)) == mode_t(S_IFREG) &&\n                     lockBefore.st_nlink == 1, \"Use the original existing regular transaction lock.\")\n        let lockDescriptor = Darwin.open(lockURL.path, O_RDWR | O_NOFOLLOW | O_NONBLOCK)\n        guard lockDescriptor >= 0 else {\n            throw NSError(domain: NSPOSIXErrorDomain, code: Int(errno))\n        }\n        defer { _ = Darwin.close(lockDescriptor) }\n        var openedLock = stat()\n        try #require(Darwin.fstat(lockDescriptor, &openedLock) == 0 &&\n                     sameIdentity(lockBefore, openedLock), \"The transaction lock changed.\")\n        guard Darwin.flock(lockDescriptor, LOCK_EX | LOCK_NB) == 0 else {\n            throw NSError(domain: NSPOSIXErrorDomain, code: Int(errno))\n        }\n        defer { _ = Darwin.flock(lockDescriptor, LOCK_UN) }\n        try #require(sameIdentity(rootBefore, try information(root)),\n                     \"The admitted root changed before snapshot custody.\")\n\n        func visit(_ url: URL, relativePath: String, depth: Int) throws {\n            try #require(depth <= maximumDepth && entries.count < maximumEntries,\n                         \"The isolated namespace exceeds the fixture's entry/depth bounds.\")\n            let before = try information(url)\n            let type = before.st_mode & mode_t(S_IFMT)\n            try #require(type == mode_t(S_IFDIR) || type == mode_t(S_IFREG),\n                         \"Links and other non-regular namespace entries are not admitted.\")\n            let flags = O_RDONLY | O_NOFOLLOW | O_NONBLOCK |\n                (type == mode_t(S_IFDIR) ? O_DIRECTORY : 0)\n            let descriptor = Darwin.open(url.path, flags)\n            guard descriptor >= 0 else {\n                throw NSError(domain: NSPOSIXErrorDomain, code: Int(errno))\n            }\n            defer { _ = Darwin.close(descriptor) }\n            var opened = stat()\n            try #require(Darwin.fstat(descriptor, &opened) == 0 && sameIdentity(before, opened),\n                         \"The namespace entry changed while opening it.\")\n\n            if type == mode_t(S_IFDIR) {\n                entries.append(.init(path: relativePath, kind: \"directory\",\n                                     mode: before.st_mode & 0o7777, bytes: 0, sha256: nil))\n                let enumerationDescriptor = Darwin.dup(descriptor)\n                guard enumerationDescriptor >= 0 else {\n                    throw NSError(domain: NSPOSIXErrorDomain, code: Int(errno))\n                }\n                guard let directory = Darwin.fdopendir(enumerationDescriptor) else {\n                    let failure = errno\n                    _ = Darwin.close(enumerationDescriptor)\n                    throw NSError(domain: NSPOSIXErrorDomain, code: Int(failure))\n                }\n                defer { _ = Darwin.closedir(directory) }\n                while true {\n                    errno = 0\n                    guard let item = Darwin.readdir(directory) else {\n                        guard errno == 0 else {\n                            throw NSError(domain: NSPOSIXErrorDomain, code: Int(errno))\n                        }\n                        break\n                    }\n                    let capacity = MemoryLayout.size(ofValue: item.pointee.d_name)\n                    let name = withUnsafePointer(to: &item.pointee.d_name) {\n                        $0.withMemoryRebound(to: CChar.self, capacity: capacity) {\n                            String(validatingCString: $0)\n                        }\n                    }\n                    let component = try #require(name, \"A namespace entry is not a valid filename.\")\n                    if component == \".\" || component == \"..\" { continue }\n                    try #require(!component.isEmpty && !component.contains(\"/\"),\n                                 \"A namespace entry is not one path component.\")\n                    let child = relativePath == \".\" ? component : relativePath + \"/\" + component\n                    try visit(url.appendingPathComponent(component), relativePath: child, depth: depth + 1)\n                }\n            } else {\n                try #require(before.st_nlink == 1 && before.st_size >= 0 &&\n                             before.st_size <= Int64(maximumBytes - totalBytes),\n                             \"Hard links or excessive regular-file bytes are not admitted.\")\n                var bytes = Data()\n                var buffer = [UInt8](repeating: 0, count: 4096)\n                while true {\n                    let count = buffer.withUnsafeMutableBytes {\n                        Darwin.read(descriptor, $0.baseAddress, $0.count)\n                    }\n                    guard count >= 0 else {\n                        throw NSError(domain: NSPOSIXErrorDomain, code: Int(errno))\n                    }\n                    if count == 0 { break }\n                    try #require(bytes.count + count <= Int(before.st_size),\n                                 \"A regular file grew during the bounded read.\")\n                    bytes.append(contentsOf: buffer.prefix(count))\n                }\n                try #require(bytes.count == Int(before.st_size), \"A regular file became incomplete.\")\n                totalBytes += bytes.count\n                let digest = SHA256.hash(data: bytes).map { String(format: \"%02x\", $0) }.joined()\n                entries.append(.init(path: relativePath, kind: \"file\",\n                                     mode: before.st_mode & 0o7777,\n                                     bytes: Int64(bytes.count), sha256: digest))\n            }\n            var after = stat()\n            try #require(Darwin.fstat(descriptor, &after) == 0 && sameIdentity(before, after) &&\n                         sameIdentity(before, try information(url)),\n                         \"A namespace entry changed during snapshot custody.\")\n            observed.append((url, before))\n        }\n\n        try visit(root, relativePath: \".\", depth: 0)\n        for (url, original) in observed {\n            try #require(sameIdentity(original, try information(url)),\n                         \"A namespace entry changed before the snapshot completed.\")\n        }\n        try #require(sameIdentity(lockBefore, try information(lockURL)),\n                     \"The original transaction lock changed.\")\n        return entries.sorted { $0.path < $1.path }\n    }\n\n    private func command(foreground: Bool = false) throws -> HanlinScriptResumeCommand {\n",
+          "before": {
+            "bytes": 14755,
+            "sha256": "925b13870158419d6c1222b1f6ff9a7eb944e5c494d448b1646e1687adc600c0",
+            "gitBlob": "3878d73be9b8455fa95bd0a38f61dca05461147f"
+          },
+          "after": {
+            "bytes": 23028,
+            "sha256": "1d362f9c3a8950b4945e5c75040bac4325646604f891f9b21cb54a0df21106d8",
+            "gitBlob": "50b06959d316b2eecd0cc821bac6bcec20e72d73"
+          }
+        }
+      ],
+      "wholeForwardExact": true,
+      "wholeReverseExact": true
+    }
+  ],
+  "preservedPredecessor": {
+    "test": {
+      "bytes": 14640,
+      "sha256": "7c0258366f3b0c517ebe3eeedd3212b96fe5263f84923a2dfd35caf910633606",
+      "gitBlob": "f383c355a9fc066d844327d9372adc21118392e9"
+    },
+    "sourceReceipt": "067d8d1c42ee1f6cf655b0a783f193005bc86997",
+    "authorReadback": "a00c810adffa3662152ae4ca0642e346c58b8505",
+    "independentPeer": "7fa7c1edbb9cfd2ce999219cca3e3f79ae905325",
+    "status": "Source-only historical absent-root fixture, unexecuted and superseded by initialized-namespace content custody"
+  },
+  "refinement": {
+    "before": {
+      "bytes": 14640,
+      "sha256": "7c0258366f3b0c517ebe3eeedd3212b96fe5263f84923a2dfd35caf910633606",
+      "gitBlob": "f383c355a9fc066d844327d9372adc21118392e9"
+    },
+    "after": {
+      "bytes": 23028,
+      "sha256": "1d362f9c3a8950b4945e5c75040bac4325646604f891f9b21cb54a0df21106d8",
+      "gitBlob": "50b06959d316b2eecd0cc821bac6bcec20e72d73"
+    },
+    "groupCount": 6,
+    "groups": [
+      {
+        "label": "Read-only initialized-namespace fixture imports",
+        "offset": 0,
+        "oldText": "import AppIntents\n",
+        "newText": "import AppIntents\nimport CryptoKit\nimport Darwin\n",
+        "before": {
+          "bytes": 14640,
+          "sha256": "7c0258366f3b0c517ebe3eeedd3212b96fe5263f84923a2dfd35caf910633606",
+          "gitBlob": "f383c355a9fc066d844327d9372adc21118392e9"
+        },
+        "after": {
+          "bytes": 14671,
+          "sha256": "5a4bceb61a99e401c7d860a67d449edae9b166bf0d52b548086dfa5e74a2dbfe",
+          "gitBlob": "122ab3273dfad8f6c76fc46fd389449fc39cb16e"
+        }
+      },
+      {
+        "label": "State the original initialized-host admission boundary",
+        "offset": 11052,
+        "oldText": "    // This public entry point resolves Bundle.main's real AppGroup. The input\n    // binds an original owner-qualified fresh host; it does not redirect storage.\n    // Without that admission input this case is visibly skipped, not passed.\n",
+        "newText": "    // This public entry point resolves Bundle.main's real AppGroup. The owner\n    // must admit a fresh host after original startup completes and all other\n    // namespace consumers are quiescent. The input binds, never redirects, it.\n    // Without that admission input this case is visibly skipped, not passed.\n",
+        "before": {
+          "bytes": 14671,
+          "sha256": "5a4bceb61a99e401c7d860a67d449edae9b166bf0d52b548086dfa5e74a2dbfe",
+          "gitBlob": "122ab3273dfad8f6c76fc46fd389449fc39cb16e"
+        },
+        "after": {
+          "bytes": 14746,
+          "sha256": "b50b64673d9d1d7357cf33d2c7be6fee83bace017281bc1ea7e9b69ab781837c",
+          "gitBlob": "ccb1d1e8b17fa250b38c3bba5f501b8eeb5af0e2"
+        }
+      },
+      {
+        "label": "Remove superseded absence assumption without weakening binding",
+        "offset": 12577,
+        "oldText": "        try #require(!FileManager.default.fileExists(atPath: actualRoot),\n            \"The original owner must admit a fresh, isolated host with an absent public store.\")\n",
+        "newText": "        let namespace = URL(filePath: actualRoot, directoryHint: .isDirectory)\n",
+        "before": {
+          "bytes": 14746,
+          "sha256": "b50b64673d9d1d7357cf33d2c7be6fee83bace017281bc1ea7e9b69ab781837c",
+          "gitBlob": "ccb1d1e8b17fa250b38c3bba5f501b8eeb5af0e2"
+        },
+        "after": {
+          "bytes": 14654,
+          "sha256": "46e1c823f18fd217b46b8fb29dd7b5372432d5cf0e5f0067b64a10687f6993c9",
+          "gitBlob": "cd2303c2ff6e814d8969538589ab8706d38c00b5"
+        }
+      },
+      {
+        "label": "Capture original initialized content before the real call",
+        "offset": 12921,
+        "oldText": "        let intent = HanlinRunScriptActionIntent(action: entity, input: \"pre-cancelled\")\n",
+        "newText": "        let intent = HanlinRunScriptActionIntent(action: entity, input: \"pre-cancelled\")\n        let before = try initializedLegacyNamespaceSnapshot(namespace)\n",
+        "before": {
+          "bytes": 14654,
+          "sha256": "46e1c823f18fd217b46b8fb29dd7b5372432d5cf0e5f0067b64a10687f6993c9",
+          "gitBlob": "cd2303c2ff6e814d8969538589ab8706d38c00b5"
+        },
+        "after": {
+          "bytes": 14725,
+          "sha256": "b96f255e90cb78b567a77c848ae856ccff09b52fc0dc50a8ea8b096b511371fc",
+          "gitBlob": "4d85acb4300a09d0d18605b0fc35a786532eeefe"
+        }
+      },
+      {
+        "label": "Compare complete content after the real call",
+        "offset": 13654,
+        "oldText": "        #expect(observed.wasCancelled)\n        #expect(observed.threwCancellation, \"The public legacy perform() must throw CancellationError.\")\n        #expect(!FileManager.default.fileExists(atPath: actualRoot),\n            \"A pre-cancelled public invocation must not create the real store or enqueue a command.\")\n        // The fixture does not delete a failed baseline's public-store evidence.\n        // Any such namespace belongs to the separately admitted original host.\n",
+        "newText": "        let after = try initializedLegacyNamespaceSnapshot(namespace)\n        #expect(observed.wasCancelled)\n        #expect(observed.threwCancellation, \"The public legacy perform() must throw CancellationError.\")\n        #expect(after == before,\n            \"A pre-cancelled public invocation must not add, change or remove namespace content.\")\n        // Snapshots release the original lock before perform(), so a baseline\n        // enqueue remains real and visible. No public-store evidence is deleted.\n",
+        "before": {
+          "bytes": 14725,
+          "sha256": "b96f255e90cb78b567a77c848ae856ccff09b52fc0dc50a8ea8b096b511371fc",
+          "gitBlob": "4d85acb4300a09d0d18605b0fc35a786532eeefe"
+        },
+        "after": {
+          "bytes": 14755,
+          "sha256": "925b13870158419d6c1222b1f6ff9a7eb944e5c494d448b1646e1687adc600c0",
+          "gitBlob": "3878d73be9b8455fa95bd0a38f61dca05461147f"
+        }
+      },
+      {
+        "label": "Bounded read-only snapshot under the original transaction lock",
+        "offset": 14168,
+        "oldText": "    private func command(foreground: Bool = false) throws -> HanlinScriptResumeCommand {\n",
+        "newText": "    private struct LegacyNamespaceEntry: Equatable {\n        let path: String\n        let kind: String\n        let mode: mode_t\n        let bytes: Int64\n        let sha256: String?\n    }\n\n    // Read-only fixture custody under the store's original advisory lock.\n    // The owner must separately establish completed startup and quiescence.\n    private func initializedLegacyNamespaceSnapshot(_ root: URL) throws -> [LegacyNamespaceEntry] {\n        let maximumEntries = 128\n        let maximumBytes = 1_048_576\n        let maximumDepth = 8\n        var entries: [LegacyNamespaceEntry] = []\n        var observed: [(URL, stat)] = []\n        var totalBytes = 0\n\n        func information(_ url: URL) throws -> stat {\n            var value = stat()\n            guard Darwin.lstat(url.path, &value) == 0 else {\n                throw NSError(domain: NSPOSIXErrorDomain, code: Int(errno))\n            }\n            return value\n        }\n        func sameIdentity(_ lhs: stat, _ rhs: stat) -> Bool {\n            lhs.st_dev == rhs.st_dev && lhs.st_ino == rhs.st_ino &&\n                lhs.st_mode == rhs.st_mode && lhs.st_nlink == rhs.st_nlink &&\n                lhs.st_uid == rhs.st_uid && lhs.st_gid == rhs.st_gid &&\n                lhs.st_size == rhs.st_size &&\n                lhs.st_mtimespec.tv_sec == rhs.st_mtimespec.tv_sec &&\n                lhs.st_mtimespec.tv_nsec == rhs.st_mtimespec.tv_nsec &&\n                lhs.st_ctimespec.tv_sec == rhs.st_ctimespec.tv_sec &&\n                lhs.st_ctimespec.tv_nsec == rhs.st_ctimespec.tv_nsec\n        }\n\n        let rootBefore = try information(root)\n        try #require((rootBefore.st_mode & mode_t(S_IFMT)) == mode_t(S_IFDIR),\n                     \"The admitted initialized public store must be a real directory.\")\n        let lockURL = root.appending(path: \".transaction.lock\", directoryHint: .notDirectory)\n        let lockBefore = try information(lockURL)\n        try #require((lockBefore.st_mode & mode_t(S_IFMT)) == mode_t(S_IFREG) &&\n                     lockBefore.st_nlink == 1, \"Use the original existing regular transaction lock.\")\n        let lockDescriptor = Darwin.open(lockURL.path, O_RDWR | O_NOFOLLOW | O_NONBLOCK)\n        guard lockDescriptor >= 0 else {\n            throw NSError(domain: NSPOSIXErrorDomain, code: Int(errno))\n        }\n        defer { _ = Darwin.close(lockDescriptor) }\n        var openedLock = stat()\n        try #require(Darwin.fstat(lockDescriptor, &openedLock) == 0 &&\n                     sameIdentity(lockBefore, openedLock), \"The transaction lock changed.\")\n        guard Darwin.flock(lockDescriptor, LOCK_EX | LOCK_NB) == 0 else {\n            throw NSError(domain: NSPOSIXErrorDomain, code: Int(errno))\n        }\n        defer { _ = Darwin.flock(lockDescriptor, LOCK_UN) }\n        try #require(sameIdentity(rootBefore, try information(root)),\n                     \"The admitted root changed before snapshot custody.\")\n\n        func visit(_ url: URL, relativePath: String, depth: Int) throws {\n            try #require(depth <= maximumDepth && entries.count < maximumEntries,\n                         \"The isolated namespace exceeds the fixture's entry/depth bounds.\")\n            let before = try information(url)\n            let type = before.st_mode & mode_t(S_IFMT)\n            try #require(type == mode_t(S_IFDIR) || type == mode_t(S_IFREG),\n                         \"Links and other non-regular namespace entries are not admitted.\")\n            let flags = O_RDONLY | O_NOFOLLOW | O_NONBLOCK |\n                (type == mode_t(S_IFDIR) ? O_DIRECTORY : 0)\n            let descriptor = Darwin.open(url.path, flags)\n            guard descriptor >= 0 else {\n                throw NSError(domain: NSPOSIXErrorDomain, code: Int(errno))\n            }\n            defer { _ = Darwin.close(descriptor) }\n            var opened = stat()\n            try #require(Darwin.fstat(descriptor, &opened) == 0 && sameIdentity(before, opened),\n                         \"The namespace entry changed while opening it.\")\n\n            if type == mode_t(S_IFDIR) {\n                entries.append(.init(path: relativePath, kind: \"directory\",\n                                     mode: before.st_mode & 0o7777, bytes: 0, sha256: nil))\n                let enumerationDescriptor = Darwin.dup(descriptor)\n                guard enumerationDescriptor >= 0 else {\n                    throw NSError(domain: NSPOSIXErrorDomain, code: Int(errno))\n                }\n                guard let directory = Darwin.fdopendir(enumerationDescriptor) else {\n                    let failure = errno\n                    _ = Darwin.close(enumerationDescriptor)\n                    throw NSError(domain: NSPOSIXErrorDomain, code: Int(failure))\n                }\n                defer { _ = Darwin.closedir(directory) }\n                while true {\n                    errno = 0\n                    guard let item = Darwin.readdir(directory) else {\n                        guard errno == 0 else {\n                            throw NSError(domain: NSPOSIXErrorDomain, code: Int(errno))\n                        }\n                        break\n                    }\n                    let capacity = MemoryLayout.size(ofValue: item.pointee.d_name)\n                    let name = withUnsafePointer(to: &item.pointee.d_name) {\n                        $0.withMemoryRebound(to: CChar.self, capacity: capacity) {\n                            String(validatingCString: $0)\n                        }\n                    }\n                    let component = try #require(name, \"A namespace entry is not a valid filename.\")\n                    if component == \".\" || component == \"..\" { continue }\n                    try #require(!component.isEmpty && !component.contains(\"/\"),\n                                 \"A namespace entry is not one path component.\")\n                    let child = relativePath == \".\" ? component : relativePath + \"/\" + component\n                    try visit(url.appendingPathComponent(component), relativePath: child, depth: depth + 1)\n                }\n            } else {\n                try #require(before.st_nlink == 1 && before.st_size >= 0 &&\n                             before.st_size <= Int64(maximumBytes - totalBytes),\n                             \"Hard links or excessive regular-file bytes are not admitted.\")\n                var bytes = Data()\n                var buffer = [UInt8](repeating: 0, count: 4096)\n                while true {\n                    let count = buffer.withUnsafeMutableBytes {\n                        Darwin.read(descriptor, $0.baseAddress, $0.count)\n                    }\n                    guard count >= 0 else {\n                        throw NSError(domain: NSPOSIXErrorDomain, code: Int(errno))\n                    }\n                    if count == 0 { break }\n                    try #require(bytes.count + count <= Int(before.st_size),\n                                 \"A regular file grew during the bounded read.\")\n                    bytes.append(contentsOf: buffer.prefix(count))\n                }\n                try #require(bytes.count == Int(before.st_size), \"A regular file became incomplete.\")\n                totalBytes += bytes.count\n                let digest = SHA256.hash(data: bytes).map { String(format: \"%02x\", $0) }.joined()\n                entries.append(.init(path: relativePath, kind: \"file\",\n                                     mode: before.st_mode & 0o7777,\n                                     bytes: Int64(bytes.count), sha256: digest))\n            }\n            var after = stat()\n            try #require(Darwin.fstat(descriptor, &after) == 0 && sameIdentity(before, after) &&\n                         sameIdentity(before, try information(url)),\n                         \"A namespace entry changed during snapshot custody.\")\n            observed.append((url, before))\n        }\n\n        try visit(root, relativePath: \".\", depth: 0)\n        for (url, original) in observed {\n            try #require(sameIdentity(original, try information(url)),\n                         \"A namespace entry changed before the snapshot completed.\")\n        }\n        try #require(sameIdentity(lockBefore, try information(lockURL)),\n                     \"The original transaction lock changed.\")\n        return entries.sorted { $0.path < $1.path }\n    }\n\n    private func command(foreground: Bool = false) throws -> HanlinScriptResumeCommand {\n",
+        "before": {
+          "bytes": 14755,
+          "sha256": "925b13870158419d6c1222b1f6ff9a7eb944e5c494d448b1646e1687adc600c0",
+          "gitBlob": "3878d73be9b8455fa95bd0a38f61dca05461147f"
+        },
+        "after": {
+          "bytes": 23028,
+          "sha256": "1d362f9c3a8950b4945e5c75040bac4325646604f891f9b21cb54a0df21106d8",
+          "gitBlob": "50b06959d316b2eecd0cc821bac6bcec20e72d73"
+        }
+      }
+    ],
+    "patch": {
+      "bytes": 12030,
+      "sha256": "3dd5fdfa077e13093393f7adaa0b4d854e500353452f7fdaa587bc27d30850a2",
+      "gitBlob": "f2a469a6b60a9f6b8f5030cc94e8f0318c153a41"
+    },
+    "strictHunks": 4,
+    "additions": 164,
+    "deletions": 8,
+    "wholeForwardAndInverse": true
+  },
+  "cumulative": {
+    "patch": {
+      "bytes": 13253,
+      "sha256": "c0f39c2482569bbde8b0f811f80a5aae0345d6762e1bfe195d28c7b9dfe702ad",
+      "gitBlob": "4f82c050d486962395f85bb27af951696776bd58"
+    },
+    "groupCount": 9,
+    "strictHunks": 3,
+    "additions": 203,
+    "deletions": 0,
+    "wholeForwardAndInverse": true
+  },
+  "sourceOnly": true,
+  "actualPublicPerformCalls": 0,
+  "hostOrRefOperations": 0
+}

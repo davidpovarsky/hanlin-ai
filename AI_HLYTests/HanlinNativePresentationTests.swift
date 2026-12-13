@@ -7,6 +7,11 @@ import HanlinScriptExtensions
 import HanlinWidgetCompiler
 import HanlinScriptWidgetOriginal
 import XCTest
+#if canImport(UIKit)
+import Darwin
+import SwiftUI
+import UIKit
+#endif
 
 @MainActor
 final class HanlinNativePresentationTests: XCTestCase {
@@ -201,6 +206,163 @@ final class HanlinNativePresentationTests: XCTestCase {
             XCTAssertEqual(props["text"], .string(text))
         }
     }
+
+
+#if canImport(UIKit)
+    func testMountedActionRetiresOnUnmountAndFreshMountRemainsUsable() async throws {
+        let root = FileManager.default.temporaryDirectory
+            .appendingPathComponent("HanlinNativePresentationLifetime-" + UUID().uuidString, isDirectory: true)
+            .resolvingSymlinksInPath()
+        try FileManager.default.createDirectory(at: root, withIntermediateDirectories: true)
+        defer { try? FileManager.default.removeItem(at: root) }
+        let store = HanlinScriptExtensionStore(root: root.appendingPathComponent("Catalog", isDirectory: true))
+        let local = root.appendingPathComponent("Session", isDirectory: true)
+        let storage = HanlinNativePresentationStorage.extensionLocal(root: local)
+        let identity = try makeIdentity()
+        let declaration = HanlinNativePresentationMetadata(engine: .scriptwidget,
+            sourcePath: "native/lifetime.jsx", sourceFormat: "jsx",
+            actions: [.init(id: "choose", kind: .function, handler: "choose")])
+        let source = """
+            export function choose() {
+              $storage.set("count", Number($storage.get("count") || 0) + 1);
+            }
+            export default function render() {
+              $render(<vstack><text>{String($storage.get("count") || 0)}</text><button actionID="choose"><text>Choose value</text></button></vstack>);
+            }
+            """
+        let program = try HanlinWidgetCompiler.preparePresentation(declaration,
+            files: ["native/lifetime.jsx": Data(source.utf8)])
+        _ = try publish(program, identity: identity, store: store)
+        let first = HanlinNativePresentationRequest(identity: identity, kind: .snippet,
+            actionName: "search", inputText: "first")
+        let second = HanlinNativePresentationRequest(identity: identity, kind: .snippet,
+            actionName: "search", inputText: "second")
+        var firstEffects = 0
+        var secondEffects = 0
+        var firstDisappeared = false
+        let firstView = HanlinNativePresentationContentView(request: first, store: store, storage: storage) { _ in
+            firstEffects += 1
+        }.onDisappear { firstDisappeared = true }
+
+        try await withPresentationHost(AnyView(firstView)) { host in
+            try await waitForPresentation {
+                firstEffects == 1 && self.presentationElement(identifier: "hanlin.nativePresentation.action.choose",
+                    requiringButton: true, in: host.view) != nil
+            }
+            // Hold the original private store's real lock. The action remains
+            // pending across unmount without substituting an executor or clock.
+            let lockPath = local.appendingPathComponent(".transaction.lock").path
+            let descriptor = Darwin.open(lockPath, O_RDWR | O_NOFOLLOW)
+            guard descriptor >= 0 else { throw NSError(domain: NSPOSIXErrorDomain, code: Int(errno)) }
+            var locked = false
+            defer {
+                if locked { _ = Darwin.flock(descriptor, LOCK_UN) }
+                _ = Darwin.close(descriptor)
+            }
+            guard Darwin.flock(descriptor, LOCK_EX | LOCK_NB) == 0 else {
+                throw NSError(domain: NSPOSIXErrorDomain, code: Int(errno))
+            }
+            locked = true
+            try await activatePresentationAction("choose", in: host.view)
+            try await waitForPresentation(timeout: .seconds(2)) {
+                self.presentationElement(identifier: "hanlin.nativePresentation.loading", in: host.view) != nil
+            }
+            XCTAssertEqual(firstEffects, 1, "The action must still be pending behind the private storage lock.")
+            host.rootView = AnyView(EmptyView())
+            host.view.layoutIfNeeded()
+            try await waitForPresentation(timeout: .seconds(2)) { firstDisappeared }
+            guard Darwin.flock(descriptor, LOCK_UN) == 0 else {
+                throw NSError(domain: NSPOSIXErrorDomain, code: Int(errno))
+            }
+            locked = false
+
+            host.rootView = AnyView(HanlinNativePresentationContentView(
+                request: second, store: store, storage: storage) { _ in secondEffects += 1 })
+            host.view.layoutIfNeeded()
+            try await waitForPresentation {
+                secondEffects == 1 && self.presentationElement(identifier: "hanlin.nativePresentation.action.choose",
+                    requiringButton: true, in: host.view) != nil
+            }
+            try await activatePresentationAction("choose", in: host.view)
+            try await waitForPresentation { secondEffects == 2 }
+            // The original engine and public control must still work after a
+            // fresh mount. This settling window also observes late callbacks
+            // from the retired view; it is not a process-closure claim.
+            try await Task.sleep(for: .seconds(2))
+            XCTAssertEqual(firstEffects, 1, "A retired view must not publish its pending action result.")
+            XCTAssertEqual(secondEffects, 2, "The fresh mount must render and complete its own action.")
+            XCTAssertNil(presentationElement(identifier: "hanlin.nativePresentation.error", in: host.view))
+        }
+    }
+
+    // The mounted scene and accessibility traversal follow the existing
+    // HanlinAgentHomeLiveMountTests helpers; no application/ModelContainer is created.
+    private func withPresentationHost(_ content: AnyView,
+                                      operation: @MainActor (UIHostingController<AnyView>) async throws -> Void) async throws {
+        let scene = try XCTUnwrap(UIApplication.shared.connectedScenes.compactMap { $0 as? UIWindowScene }.first,
+            "This regression requires the original UIKit test host's connected scene.")
+        let previous = scene.windows.first { $0.isKeyWindow }
+        let window = UIWindow(windowScene: scene)
+        let host = UIHostingController(rootView: content)
+        window.rootViewController = host
+        window.makeKeyAndVisible()
+        host.loadViewIfNeeded()
+        host.view.layoutIfNeeded()
+        defer {
+            host.view.endEditing(true)
+            window.isHidden = true
+            window.rootViewController = nil
+            previous?.makeKey()
+        }
+        try await operation(host)
+    }
+
+    private func activatePresentationAction(_ actionID: String, in view: UIView) async throws {
+        let identifier = "hanlin.nativePresentation.action." + actionID
+        try await waitForPresentation(timeout: .seconds(2)) {
+            guard let element = self.presentationElement(identifier: identifier, requiringButton: true, in: view) else { return false }
+            return !element.accessibilityTraits.contains(.notEnabled)
+        }
+        let element = try XCTUnwrap(presentationElement(identifier: identifier, requiringButton: true, in: view))
+        _ = try XCTUnwrap(element.accessibilityActivate() ? true : nil, "The original native action must activate.")
+    }
+
+    private func waitForPresentation(timeout: Duration = .seconds(10),
+                                     _ predicate: @MainActor () -> Bool) async throws {
+        let deadline = ContinuousClock.now.advanced(by: timeout)
+        while !predicate(), ContinuousClock.now < deadline {
+            try await Task.sleep(for: .milliseconds(20))
+        }
+        _ = try XCTUnwrap(predicate() ? true : nil, "The mounted presentation did not reach its expected state.")
+    }
+
+    private func presentationElement(identifier: String, requiringButton: Bool = false, in view: UIView) -> NSObject? {
+        var visited: Set<ObjectIdentifier> = []
+        func find(_ object: NSObject) -> NSObject? {
+            guard visited.insert(ObjectIdentifier(object)).inserted else { return nil }
+            if (object as? any UIAccessibilityIdentification)?.accessibilityIdentifier == identifier,
+               !requiringButton || object.accessibilityTraits.contains(.button) {
+                return object
+            }
+            if let view = object as? UIView {
+                for child in view.subviews {
+                    if let found = find(child) { return found }
+                }
+            }
+            for child in (object.accessibilityElements ?? []) + (object.automationElements ?? []) {
+                if let child = child as? NSObject, let found = find(child) { return found }
+            }
+            let count = object.accessibilityElementCount()
+            if count != NSNotFound, count > 0 {
+                for index in 0..<count {
+                    if let child = object.accessibilityElement(at: index) as? NSObject, let found = find(child) { return found }
+                }
+            }
+            return nil
+        }
+        return find(view)
+    }
+#endif
 
     private func publish(_ program: HanlinWidgetProgram, identity: HanlinScriptExtensionIdentity,
                          store: HanlinScriptExtensionStore) throws -> HanlinNativePresentationDescriptor {
