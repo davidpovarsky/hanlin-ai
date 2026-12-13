@@ -161,7 +161,8 @@ export function analyzeTypeScriptSource(ts, {file, utf8, maximumBytes = 262144,
         && node.exportClause.elements.length > 0 && node.exportClause.elements.every(element => element.isTypeOnly))
         ? 'typeOnlyExportNotRuntimeRequirement' : 'literalExportNotPackageResolution', conditional);
     else if (ts.isImportEqualsDeclaration(node) && ts.isExternalModuleReference(node.moduleReference))
-      moduleFact(node.moduleReference.expression, node, 'literalImportEqualsNotPackageResolution', conditional);
+      moduleFact(node.moduleReference.expression, node,
+        node.isTypeOnly ? 'typeOnlyImportNotRuntimeRequirement' : 'literalImportEqualsNotPackageResolution', conditional);
     else if (ts.isImportTypeNode(node) && ts.isLiteralTypeNode(node.argument))
       moduleFact(node.argument.literal, node, 'typeOnlyImportNotRuntimeRequirement', conditional);
     else if (ts.isVariableDeclaration(node) && node.initializer && ts.isIdentifier(node.initializer)
