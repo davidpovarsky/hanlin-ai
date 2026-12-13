@@ -340,7 +340,7 @@ final class OpenUIBridgeModel: OpenUICommitParticipant {
     func reloadDocument(from directory: URL) -> Bool {
         guard hasDocumentFailure, let webView, directory.isFileURL else { return false }
         hasDocumentFailure = false
-        guard webView.loadFileURL(directory.appending(path: documentPageName), allowingReadAccessTo: directory) != nil else {
+        guard OpenUIBundledResourceHandler.loadDocument(in: webView, from: directory, pageName: documentPageName) != nil else {
             hasDocumentFailure = true
             return false
         }
@@ -431,6 +431,76 @@ final class OpenUIBridgeModel: OpenUICommitParticipant {
     }
 }
 
+/// The restricted page has no file origin or filesystem read grant. Its custom
+/// scheme serves only these original packaged resources, never a requested path.
+@MainActor
+private final class OpenUIBundledResourceHandler: NSObject, WKURLSchemeHandler {
+    static let scheme = "hanlin-openui-bundle"
+    static let documentURL = URL(string: "hanlin-openui-bundle://resources/index-bundled-media.html")
+    private static let resources: [String: (name: String, mime: String)] = [
+        "/index-bundled-media.html": ("index-bundled-media.html", "text/html"),
+        "/bridge.js": ("bridge.js", "text/javascript"),
+        "/bridge.css": ("bridge.css", "text/css"),
+        "/image-placeholder.svg": ("image-placeholder.svg", "image/svg+xml"),
+    ]
+    private let directory: URL
+
+    init?(directory: URL) {
+        guard directory.isFileURL, let bundled = OpenUICatalogs.resourceDirectory,
+              directory.standardizedFileURL == bundled.standardizedFileURL else { return nil }
+        self.directory = directory.resolvingSymlinksInPath().standardizedFileURL
+        super.init()
+    }
+
+    /// Both first load and the original Refresh action retain the same policy.
+    static func loadDocument(in view: WKWebView, from directory: URL, pageName: String) -> WKNavigation? {
+        guard directory.isFileURL else { return nil }
+        if let handler = view.configuration.urlSchemeHandler(forURLScheme: scheme) as? OpenUIBundledResourceHandler {
+            guard pageName == "index-bundled-media.html",
+                  directory.resolvingSymlinksInPath().standardizedFileURL == handler.directory,
+                  let documentURL else { return nil }
+            return view.load(URLRequest(url: documentURL))
+        }
+        // A missing handler must not turn a restricted page into a file load.
+        guard pageName != "index-bundled-media.html" else { return nil }
+        return view.loadFileURL(directory.appending(path: pageName), allowingReadAccessTo: directory)
+    }
+
+    func webView(_ webView: WKWebView, start urlSchemeTask: any WKURLSchemeTask) {
+        guard (urlSchemeTask.request.httpMethod ?? "GET") == "GET",
+              let url = urlSchemeTask.request.url,
+              let components = URLComponents(url: url, resolvingAgainstBaseURL: false),
+              components.scheme == Self.scheme, components.host == "resources",
+              components.port == nil, components.user == nil, components.password == nil,
+              components.query == nil, components.fragment == nil,
+              let resource = Self.resources[components.percentEncodedPath] else {
+            urlSchemeTask.didFailWithError(URLError(.unsupportedURL))
+            return
+        }
+        // The lookup supplies a fixed filename. Resolve even these trusted
+        // entries so a substituted symlink cannot escape the original bundle.
+        let file = directory.appending(path: resource.name).resolvingSymlinksInPath().standardizedFileURL
+        guard file.deletingLastPathComponent() == directory else {
+            urlSchemeTask.didFailWithError(URLError(.noPermissionsToReadFile))
+            return
+        }
+        do {
+            let data = try Data(contentsOf: file)
+            urlSchemeTask.didReceive(URLResponse(url: url, mimeType: resource.mime,
+                expectedContentLength: data.count, textEncodingName: "utf-8"))
+            urlSchemeTask.didReceive(data)
+            urlSchemeTask.didFinish()
+        } catch {
+            urlSchemeTask.didFailWithError(error)
+        }
+    }
+
+    func webView(_ webView: WKWebView, stop urlSchemeTask: any WKURLSchemeTask) {
+        // Fixed local resources finish synchronously on the main actor; no
+        // asynchronous task or callback remains to deliver after cancellation.
+    }
+}
+
 @MainActor
 private struct OpenUIWebRuntime {
     let part: MessageRichPart
@@ -453,6 +523,11 @@ private struct OpenUIWebRuntime {
         let configuration = WKWebViewConfiguration()
         configuration.websiteDataStore = .nonPersistent()
         configuration.userContentController.addScriptMessageHandler(coordinator, contentWorld: .page, name: "hanlinOpenUI")
+        if self.configuration.mediaPolicy == .bundledOnly,
+           let directory = self.configuration.resourceDirectory,
+           let handler = OpenUIBundledResourceHandler(directory: directory) {
+            configuration.setURLSchemeHandler(handler, forURLScheme: OpenUIBundledResourceHandler.scheme)
+        }
         let view = WKWebView(frame: .zero, configuration: configuration)
         #if canImport(UIKit)
         view.isOpaque = false; view.backgroundColor = .clear
@@ -469,7 +544,10 @@ private struct OpenUIWebRuntime {
         runtime.onRendererLifecycle = onRendererLifecycle
         runtime.attach(commitScope, part: part)
         if let directory = self.configuration.resourceDirectory {
-            view.loadFileURL(directory.appending(path: self.configuration.documentPageName), allowingReadAccessTo: directory)
+            if OpenUIBundledResourceHandler.loadDocument(in: view, from: directory,
+                pageName: self.configuration.documentPageName) == nil {
+                runtime.loadingFailed(OpenUILocalPreviewError.unavailable)
+            }
         } else { runtime.error = "OpenUI assets are unavailable." }
         return view
     }
@@ -918,11 +996,10 @@ private struct OpenUIWebRuntime {
                 }
                 decisionHandler(.cancel)
             } else if parent.configuration.mediaPolicy == .bundledOnly {
-                // Permit only the exact original restricted entry point. A file
-                // navigation to the permissive sibling page must not drop CSP.
-                let expected = parent.configuration.resourceDirectory?
-                    .appending(path: parent.configuration.documentPageName).standardizedFileURL
-                let requested = navigationAction.request.url?.standardizedFileURL
+                // Only the fixed custom-scheme document can own this page.
+                // File navigation, including the permissive sibling, is denied.
+                let expected = OpenUIBundledResourceHandler.documentURL
+                let requested = navigationAction.request.url
                 decisionHandler(navigationAction.targetFrame?.isMainFrame == true &&
                     requested != nil && requested == expected ? .allow : .cancel)
             } else { decisionHandler(navigationAction.request.url?.isFileURL == true ? .allow : .cancel) }
