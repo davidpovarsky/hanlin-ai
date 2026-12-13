@@ -1,0 +1,204 @@
+{
+  "schema": "HANLIN_CONTINUATION_EVIDENCE_APPEND_20261213T1101UTC_V1",
+  "status": "SOURCE_PUBLICATIONS_AND_EXACT_CURRENT_PROPOSALS_NO_NATIVE_PROMOTION",
+  "repository": "davidpovarsky/hanlin-ai",
+  "parent": "97d04c699650f4735c8bce0b115d1b09eb515c09",
+  "directory": "Docs/ExecutionEvidence/HanlinContinuation8c41bf36/Checkpoint20261212T0629UTC",
+  "previousRows": 489,
+  "addedTechnicalArtifacts": 20,
+  "addedIndex": 1,
+  "expectedTotalRows": 510,
+  "sourceMilestones": [
+    {
+      "name": "Node package probe feedback",
+      "commit": "c8ef6b45a9ab944e5557adaf1b87c079257c935f",
+      "tree": "52adc5003cb7397d5a8727b2df93bb07ae72449e",
+      "soleParent": "c24df5c267ed3a6df66066dea500d53fd86b029f",
+      "branch": "hanlin/core-node-probe-feedback-c24-8c41bf36",
+      "files": 1,
+      "additions": 11,
+      "deletions": 1,
+      "actualJournal": "49cfc90d670d6b2d125e476baa4375f9d9a98b92"
+    },
+    {
+      "name": "AST04 exact type-only import-equals fix",
+      "commit": "46bed4d304687829bc5e83c7e9104a78613a3b08",
+      "tree": "b9ce9203698cc162b5d2ecbc3e238e1cd11882a8",
+      "soleParent": "c24df5c267ed3a6df66066dea500d53fd86b029f",
+      "branch": "hanlin/core-skill-ast-type-only-c24-8c41bf36",
+      "files": 2,
+      "additions": 21,
+      "deletions": 1,
+      "actualJournal": "0bc32ace1ef4746ed0771b6bff30cc9d55ba5a24"
+    },
+    {
+      "name": "Skill enablement recheck after asynchronous load",
+      "commit": "a83e16996ef08ffc5362696942ff89d01989e684",
+      "tree": "aedb237e7ff66af03e240576d65be64d0938761b",
+      "soleParent": "c24df5c267ed3a6df66066dea500d53fd86b029f",
+      "branch": "hanlin/core-skill-load-enablement-c24-8c41bf36",
+      "files": 2,
+      "additions": 79,
+      "deletions": 0,
+      "actualJournal": "f76ffc6737b2b8bff8714ba5aac2c11830e1dd6f"
+    }
+  ],
+  "currentSourceProposals": {
+    "Plugin03Global": {
+      "candidate": "ccef7fcafb6f1ae7dedaf1ef5aa15d8faf4b61cc",
+      "mechanical": "a6b62b6247d87865b08bff6416eb806b066f1649",
+      "state": "Frozen source calls0; current exact Main writer disposition pending; original semantic peer reused."
+    },
+    "Preload": {
+      "candidate": "ce4531566816b670c67ed5a89c4e39b4bc0151ad",
+      "mechanical": "13805079a6cb43b3f1841b0fe74f537ea2ad7fdf",
+      "originalActualSupplement": "1e568626aff7e65e532ebdba82f852f9b5ba9c55",
+      "state": "Frozen source calls0; exact current Main writer disposition pending. Original 8dd journal recovered later, without rewriting historical proposal/custody limits."
+    }
+  },
+  "qualification": {
+    "all20TopPinsAuthenticated": true,
+    "completeCapsuleMembersAuthenticated": true,
+    "originalSemanticPeersReused": true,
+    "currentTreeForwardInverseVerified": true,
+    "actualNodeASTOpenClawRequestsAndFullReadbacksClosed": true,
+    "OpenClawActualPatchRepresentation": "Original provider patch is retained in its complete journal; separate parser entries prepend exact ---/+++ path headers and append LF. Root authenticated this transformation, not a source change."
+  },
+  "acceptance": {
+    "newTestExecutionsInAppend": 0,
+    "AST04": "The original one selected callback PASS is reused on byte-identical helper/fixture; no original five callbacks or thirteen scans repeated.",
+    "OpenClaw": "One authored method/two invocations remains NOT_RUN; original five methods not replayed.",
+    "Runtime05": "Both current full fixtures match the original five-selector/twelve-case input. Historical native identities still require owner deduplication; no executable original current controller was established.",
+    "Widget": "Current original SDK route is fixed PresentationSDK/OpenUI build-for-testing, not a Widget execution route. Six new methods/ten invocations remain NOT_RUN.",
+    "MainAndTestFlight": "These are source proposals and custody. No application resource/hash-manifest adoption, native or physical acceptance, signing or new TestFlight acceptance is established."
+  },
+  "limits": [
+    "All489 previous evidence files are preserved byte-for-byte.",
+    "No Main, SDK, UI Lab or other owner's existing source ref/workspace was modified by these source publications.",
+    "Original c24 is an immutable named target; it is not an assertion about the latest live Main workspace.",
+    "Private mailboxes, raw task providers, credentials, signing receipts and private host contexts remain outside this append.",
+    "Missing dependency/native-route/resource acceptance is not converted into a pass by source review or artifact counts."
+  ],
+  "artifacts": [
+    {
+      "name": "WIDGET-NATIVE-ORIGINAL-ROUTE-3BC38E57.json",
+      "bytes": 170078,
+      "sha256": "524531b2c094dd44eabb08c1c246845302696dd85cf65c8914c668cf3a750a78",
+      "gitBlob": "3bc38e57b092ad8a8f4bcd54877572426b1e8198"
+    },
+    {
+      "name": "NODE-PROBE-C24-SOURCE-B7B203C8.json",
+      "bytes": 484544,
+      "sha256": "0f86fdd05673c4e2fe671954f21fbf446bff78e9688517051d0255461412af76",
+      "gitBlob": "b7b203c828f7bcf741bea2876d0ccd7585356dac"
+    },
+    {
+      "name": "NODE-PROBE-SOLE-PEER-5B0BBD51.json",
+      "bytes": 146130,
+      "sha256": "87dfb406a789e31d47ad79623d9617b51dcfdbde22c6b644ea6be0f473ad7d3d",
+      "gitBlob": "5b0bbd51a8d333748ca9f8b117ded7a81820a93c"
+    },
+    {
+      "name": "NODE-PROBE-AUTHOR-770C2F43.json",
+      "bytes": 4478,
+      "sha256": "7def4e70b5c0fbd07bef97088b8f8b1e13beca3290bb3a90c7eb50e8ae09c0e6",
+      "gitBlob": "770c2f43abce6a892b688c294fcb7c0d11e21259"
+    },
+    {
+      "name": "NODE-PROBE-ROOT-MECHANICAL-F2D68FC3.json",
+      "bytes": 4027,
+      "sha256": "2f2295ecd6ede8d7f162e89b50ae08464809ed782bfc1e15174edb56201bf1ce",
+      "gitBlob": "f2d68fc3cb8b5f4c7c55ca182dc201f66d2c30fa"
+    },
+    {
+      "name": "NODE-PROBE-C24-ACTUAL-49CFC90D.json",
+      "bytes": 151940,
+      "sha256": "2f6e4788bb798aea14e7c32a5bdb228dd7574d1605b9df461967562bf5ce5d73",
+      "gitBlob": "49cfc90d670d6b2d125e476baa4375f9d9a98b92"
+    },
+    {
+      "name": "RUNTIME05-CURRENT-FIXTURES-57625B2E.json",
+      "bytes": 188894,
+      "sha256": "a49ec09a051adc3d15c1ae302df1bbe4964fb4a9f0b9a75bf5138708e2d5d27f",
+      "gitBlob": "57625b2e8f30c485db9f5ba4647702435d97e3d4"
+    },
+    {
+      "name": "PLUGIN03-GLOBAL-C24-PROPOSAL-CCEF7FCA.json",
+      "bytes": 431729,
+      "sha256": "6e59842182b7700de08b20b8ea0111e65720036dc7f0eb81804bb6bc17623524",
+      "gitBlob": "ccef7fcafb6f1ae7dedaf1ef5aa15d8faf4b61cc"
+    },
+    {
+      "name": "PLUGIN03-GLOBAL-C24-ROOT-A6B62B62.json",
+      "bytes": 5600,
+      "sha256": "f769c51e23ca859baeaf9b82d20aed51e77f3343501980823c4bfda54c7cd5d9",
+      "gitBlob": "a6b62b6247d87865b08bff6416eb806b066f1649"
+    },
+    {
+      "name": "AST04-C24-COMPOSITION-B3157DEF.json",
+      "bytes": 245640,
+      "sha256": "c41b9d243131931d4f365fda7bc4adcffdaab0d1b328cd55380c7141889ae972",
+      "gitBlob": "b3157def68ce425238789dd14740feeaa467a0c3"
+    },
+    {
+      "name": "AST04-C24-ROOT-MECHANICAL-ECA3007A.json",
+      "bytes": 12233,
+      "sha256": "723ffe3290c030e77e4eba128a4ee647e5a7b00ec04ce543b7a41b2b83d74b38",
+      "gitBlob": "eca3007a9390f95b70c35fa458b9241814fd649d"
+    },
+    {
+      "name": "AST04-C24-AUTHOR-E9AFCB1A.json",
+      "bytes": 2633,
+      "sha256": "4514c2d97c49955348dd787b97e9bce5025abf06991d589e717530188ea705b3",
+      "gitBlob": "e9afcb1a12b593b615db4e081a3e3027ba4d9ad6"
+    },
+    {
+      "name": "AST04-C24-ACTUAL-0BC32ACE.json",
+      "bytes": 234286,
+      "sha256": "a2be77dc2758ed36fd9a499b0d68587156cecbefc29ccd98ff566b6f632a78e3",
+      "gitBlob": "0bc32ace1ef4746ed0771b6bff30cc9d55ba5a24"
+    },
+    {
+      "name": "PLUGIN03-PRELOAD-C24-PROPOSAL-CE453156.json",
+      "bytes": 474341,
+      "sha256": "c4a030bab03ff13e16032ccc61628b0a402e03aa8eb879e5d9708ee530ea33df",
+      "gitBlob": "ce4531566816b670c67ed5a89c4e39b4bc0151ad"
+    },
+    {
+      "name": "PLUGIN03-PRELOAD-C24-ROOT-13805079.json",
+      "bytes": 10548,
+      "sha256": "2768b7782f05c2debb26d7078f1ba028a928c36d2481f6a100833e674d9e9b1d",
+      "gitBlob": "13805079a6cb43b3f1841b0fe74f537ea2ad7fdf"
+    },
+    {
+      "name": "PLUGIN03-PRELOAD-ORIGINAL-ACTUAL-REUSE-1E568626.json",
+      "bytes": 155387,
+      "sha256": "2fc2df1af48584907cdee4ce646363adc1aa2de997339cb8118d825eb1556d4e",
+      "gitBlob": "1e568626aff7e65e532ebdba82f852f9b5ba9c55"
+    },
+    {
+      "name": "OPENCLAW03-C24-COMPOSITION-8F86790F.json",
+      "bytes": 442057,
+      "sha256": "2bd20cb303f0698b4229c88db860da1a7f3e2228d617ec6b311e66c253792762",
+      "gitBlob": "8f86790f0a70f9664ca5aab2b064949d582a20c3"
+    },
+    {
+      "name": "OPENCLAW03-C24-ROOT-MECHANICAL-A01A35D1.json",
+      "bytes": 10522,
+      "sha256": "ffb041aba76e3ab6fc6ad7fbbb8daad05ec76149536cd5ee2c096277718fecd9",
+      "gitBlob": "a01a35d1b4553842b704cfe8d017f57faf368ee7"
+    },
+    {
+      "name": "OPENCLAW03-C24-AUTHOR-8A0159E3.json",
+      "bytes": 2731,
+      "sha256": "a1510d686b0bf655ef18e46a2c4771de742fb7f88abeb49bf30a9c46d49bfc96",
+      "gitBlob": "8a0159e30eb40031f01ecc806d874bc4ec19cbe2"
+    },
+    {
+      "name": "OPENCLAW03-C24-ACTUAL-F76FFC67.json",
+      "bytes": 283222,
+      "sha256": "45ee93198cc9d94ff9707128ab010be78b94815c9f5ecb9da8f168bde74125cd",
+      "gitBlob": "f76ffc6737b2b8bff8714ba5aac2c11830e1dd6f"
+    }
+  ]
+}

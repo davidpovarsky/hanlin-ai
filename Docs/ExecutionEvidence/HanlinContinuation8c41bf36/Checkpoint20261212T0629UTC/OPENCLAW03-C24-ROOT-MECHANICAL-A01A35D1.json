@@ -1,0 +1,296 @@
+{
+  "schema": "ROOT_OPENCLAW03_CURRENT_C24_MECHANICAL_V1",
+  "status": "MECHANICAL_CLEAR_FOR_EXACT_CREATE_ONLY_SOURCE_PROPOSAL",
+  "candidate": {
+    "pin": {
+      "bytes": 442057,
+      "sha256": "2bd20cb303f0698b4229c88db860da1a7f3e2228d617ec6b311e66c253792762",
+      "gitBlob": "8f86790f0a70f9664ca5aab2b064949d582a20c3"
+    },
+    "entryCount": 39,
+    "aggregateBytes": 399025
+  },
+  "parent": "c24df5c267ed3a6df66066dea500d53fd86b029f",
+  "baseTree": "16a6add472d3a2ab022cfb9112d41adad2ffb51a",
+  "expectedRoot": "aedb237e7ff66af03e240576d65be64d0938761b",
+  "branch": "hanlin/core-skill-load-enablement-c24-8c41bf36",
+  "treeProof": {
+    "expectedBase": "16a6add472d3a2ab022cfb9112d41adad2ffb51a",
+    "expectedNext": "aedb237e7ff66af03e240576d65be64d0938761b",
+    "treeCount": 5,
+    "modifiedFiles": 2,
+    "trees": [
+      {
+        "path": "AI_HLY/Downstream/AgentSkills",
+        "before": "90dd4786cc535061c1ad2f547fdcd5169617097b",
+        "after": "d97316d3180ab7a17c96eff84a8c691ada6a0a95",
+        "rows": 23,
+        "changedRows": [
+          "LoadSkillTool.swift"
+        ],
+        "wholeInverse": true
+      },
+      {
+        "path": "AI_HLY/Downstream",
+        "before": "3707623f8360d68146b6e6466f174f688cc3ab26",
+        "after": "de766ec471c0fd798b2573284429500ef23d0e28",
+        "rows": 25,
+        "changedRows": [
+          "AgentSkills"
+        ],
+        "wholeInverse": true
+      },
+      {
+        "path": "AI_HLY",
+        "before": "8bf2380abf621b7ea43703bea245f58376a80065",
+        "after": "0ec58a0b3209c029db9b4cea25df24f99f72f496",
+        "rows": 23,
+        "changedRows": [
+          "Downstream"
+        ],
+        "wholeInverse": true
+      },
+      {
+        "path": "AI_HLYTests",
+        "before": "4a5c4e517a20504b6527a48af36157bdc2a7b466",
+        "after": "cfe1933f5370b843d0b6a5db1a5f19f884f1a2e4",
+        "rows": 301,
+        "changedRows": [
+          "SkillOpenClawPolicyTests.swift"
+        ],
+        "wholeInverse": true
+      },
+      {
+        "path": "ROOT",
+        "before": "16a6add472d3a2ab022cfb9112d41adad2ffb51a",
+        "after": "aedb237e7ff66af03e240576d65be64d0938761b",
+        "rows": 55,
+        "changedRows": [
+          "AI_HLY",
+          "AI_HLYTests"
+        ],
+        "wholeInverse": true
+      }
+    ],
+    "wholeRootForward": true,
+    "wholeRootInverse": true
+  },
+  "patches": [
+    {
+      "path": "AI_HLY/Downstream/AgentSkills/LoadSkillTool.swift",
+      "before": {
+        "bytes": 10071,
+        "sha256": "79b723d6d85237ebbfacc7586406bf9f2f1acd58031b2a36af3040926c549485",
+        "gitBlob": "dee1f6eb8c20b771fb4b056af49189c739097658"
+      },
+      "after": {
+        "bytes": 10332,
+        "sha256": "0007d466601c167b7894d1f3bb1d99bb882fb328ced328587c55e70e78499910",
+        "gitBlob": "e8fa4071fe9dac29815aa3cd261609300e50e558"
+      },
+      "patch": {
+        "bytes": 954,
+        "sha256": "6b8f50ca5fe1ab3d1b803f47de702935d86bbfbd54c16e49bd0ceb45d36b532c",
+        "gitBlob": "bc707fba03154c5a111a69ff0c2fb1877c1295fd"
+      },
+      "hunks": 1,
+      "additions": 3,
+      "deletions": 0,
+      "wholeForward": true,
+      "wholeInverse": true
+    },
+    {
+      "path": "AI_HLYTests/SkillOpenClawPolicyTests.swift",
+      "before": {
+        "bytes": 15840,
+        "sha256": "cb76a65631f8fb6fede8a87ddb0a552d6082268839273a73cd6c28796e12fae1",
+        "gitBlob": "d3f053287fe63b056bdee0a08dd685b09a68bf86"
+      },
+      "after": {
+        "bytes": 19883,
+        "sha256": "af83c610a326015a0134546fc994a276ff66479636b7c739f9b0323190a8aea6",
+        "gitBlob": "0c64f13e0fd855be7fd64e52cec5cb0126b7b1ba"
+      },
+      "patch": {
+        "bytes": 4602,
+        "sha256": "3c7bac41c4497486db2b008d36f45435fe676f01dd19a9c8eceee1032ccfb480",
+        "gitBlob": "9577e6dcabf37f86b428ed9b668ee57f1ae8ca77"
+      },
+      "hunks": 1,
+      "additions": 76,
+      "deletions": 0,
+      "wholeForward": true,
+      "wholeInverse": true
+    }
+  ],
+  "providerChecks": [
+    {
+      "name": "providers/current-AgentSkills.json",
+      "pin": {
+        "bytes": 13223,
+        "sha256": "88e8a2cc563794d76e624daf5d9f772be3ca8be90ed867426ff83b6ddeb7cf8d",
+        "gitBlob": "6062bdc65a3e145688ca3d064bf4a67d7026f633"
+      },
+      "bodyEntry": "current/trees/AgentSkills.json",
+      "wholeRestorationExact": true
+    },
+    {
+      "name": "providers/current-Downstream.json",
+      "pin": {
+        "bytes": 12965,
+        "sha256": "b4f151056f83741a1db6ad33bbd2deda87b17ac969891ac55da9318751f66de8",
+        "gitBlob": "933506b2b8ec59948377bd9fbf56913d48b84832"
+      },
+      "bodyEntry": "current/trees/Downstream.json",
+      "wholeRestorationExact": true
+    },
+    {
+      "name": "providers/current-AI_HLY.json",
+      "pin": {
+        "bytes": 12357,
+        "sha256": "57a078f9682861068d3e21c1622ec519e978c907bc6d58f9e8572cf5157d9ce3",
+        "gitBlob": "35c64748ce9d2b0b1882fd46a87871c9cfe5da51"
+      },
+      "bodyEntry": "current/trees/AI_HLY.json",
+      "wholeRestorationExact": true
+    },
+    {
+      "name": "providers/current-AI_HLYTests.json",
+      "pin": {
+        "bytes": 166891,
+        "sha256": "2ddd47867259b32f393f29f1ac39475b8e1dc8ef4cb1b33845c38d628c5b8fc6",
+        "gitBlob": "1b7673a1b4d1f0fa355ef9f77ff0bbda6e83a598"
+      },
+      "bodyEntry": "current/trees/AI_HLYTests.json",
+      "wholeRestorationExact": true
+    },
+    {
+      "name": "providers/current-root.json",
+      "pin": {
+        "bytes": 27939,
+        "sha256": "ea614d90936a5cf9eae4108d84be56b864449897a0b38687cb43b4ef70234d46",
+        "gitBlob": "d444bcf471246a2779d75ee8a5ab06161d43e757"
+      },
+      "bodyEntry": "current/trees/root.json",
+      "wholeRestorationExact": true
+    },
+    {
+      "name": "providers/current-COMMIT.json",
+      "pin": {
+        "bytes": 4619,
+        "sha256": "6ac9e61169a0c14ddc9ec8b8265690b462762d01864408a4db3509007ccd565a",
+        "gitBlob": "ef965256ab06bac3f9170c244c20072004b3945a"
+      },
+      "bodyEntry": "current/PARENT-COMMIT.json",
+      "wholeRestorationExact": true
+    },
+    {
+      "name": "providers/original-source-BEFORE-swift.json",
+      "pin": {
+        "bytes": 10943,
+        "sha256": "3222ab28c5fafdfafe9732c4e9e3616d4bfa3cd26748bdb99d88941938048682",
+        "gitBlob": "b9cd8b943a69c7619e48eab02c84de57715b7c61"
+      },
+      "bodyEntry": "source/BEFORE.swift",
+      "wholeRestorationExact": true
+    },
+    {
+      "name": "providers/original-fixture-BEFORE-swift.json",
+      "pin": {
+        "bytes": 16794,
+        "sha256": "5b62ef0948b13c4f92ee94b8ba909a4ec559af0dd9af119c5be42c81fab29387",
+        "gitBlob": "4d93d9457d02e39f64dd4d994eed45cc86d1b4e3"
+      },
+      "bodyEntry": "fixture/BEFORE.swift",
+      "wholeRestorationExact": true
+    },
+    {
+      "name": "providers/original-context-HanlinSkillCatalog+InvocationPolicy-swift.json",
+      "pin": {
+        "bytes": 5292,
+        "sha256": "eb69738c03919d80a85f6f6ff916648a8f5e98c1dacaa06fa70039ea2e72309c",
+        "gitBlob": "24935a0006b5b626abd0ff5f9ae49a6e08f634fe"
+      },
+      "bodyEntry": "context/HanlinSkillCatalog+InvocationPolicy.swift",
+      "wholeRestorationExact": true
+    }
+  ],
+  "currentPolicyDependencies": [
+    {
+      "path": "AI_HLY/Downstream/AgentSkills/HanlinSkillCatalog.swift",
+      "pin": {
+        "bytes": 25078,
+        "sha256": "06cdd57bd953da322abcab354db14dedc9db5b3bdc2d3245ba6626dee705057d",
+        "gitBlob": "33c661e237872a863a5a8a0307ef9424af2feb59"
+      },
+      "exactCurrentRow": true
+    },
+    {
+      "path": "AI_HLY/Downstream/AgentSkills/SkillStore.swift",
+      "pin": {
+        "bytes": 48494,
+        "sha256": "c269635f5fd86b0f0e1422712d85664aedcbba26cf5cd9427e432017197d15fd",
+        "gitBlob": "092a7d9efd0104ead0a7c60b5c50066f8a8d5563"
+      },
+      "exactCurrentRow": true
+    },
+    {
+      "path": "AI_HLY/Downstream/AgentSkills/HanlinSkillCatalog+InvocationPolicy.swift",
+      "pin": {
+        "bytes": 4710,
+        "sha256": "ad58e9d14437223951691e39c65871fbc4d4e3db7711c50c94e82010f8378722",
+        "gitBlob": "436ca1bfc328d614dc63511e512560a9b90d4757"
+      },
+      "exactCurrentRow": true
+    }
+  ],
+  "originalSourceAndSoleSemanticPeerReused": {
+    "candidate": {
+      "bytes": 733449,
+      "sha256": "7d439e9512711187b6b3507bf60ba9bb995e43d818767ffeb1a7adbfad24ac56",
+      "gitBlob": "8b3211f4c57f025764028c333a3ba84f5e7e0c5b"
+    },
+    "peer": {
+      "gitBlob": "4cf9311e67decb412a45b59e4e25ec5467a5b363",
+      "bytes": 17772,
+      "sha256": "5863a99688bc61f629e8d1d1104581eccf772c0850aea9ea9157bf3fcbd5f0a6",
+      "status": "Previously closed SOURCE_CLEAR/no correction; no repeated semantic review."
+    }
+  },
+  "requestPin": {
+    "bytes": 31694,
+    "sha256": "8c4a9790aa014974c6a3ce6f2a66e08982151cb010c7970328607e8167c607cb",
+    "gitBlob": "c2ea193bb05078ab5f694200208281684203b206"
+  },
+  "exactTwoContents": true,
+  "fixture": {
+    "status": "AUTHORED_NOT_RUN",
+    "priorMethods": 5,
+    "newMethods": 1,
+    "plannedInvocations": 2,
+    "method": "suspendedInstructionLoadRequiresCurrentEnablement(disableBeforeCompletion:)"
+  },
+  "conditions": [
+    "Root qualifies this current-c24 mechanical composition before any source operation.",
+    "Original8b321 source and4cf931 sole peer remain unchanged; current Catalog/Store/invocation policy and both preimages match whole bytes by current table identity.",
+    "Any actual equivalent writer, existing branch, unexpected result or uncertain write stops.",
+    "Only create a new isolated Core branch. Pending Main/PRO integration/adoption is not approval; no existing ref/workspace/merge.",
+    "No original or new fixture execution, compiler, package/runtime/host/native operation, generated input or current Main adoption."
+  ],
+  "counts": {
+    "calls": 10,
+    "creates": 3,
+    "reads": 7,
+    "newTests": 0,
+    "repeatedSemanticReviews": 0,
+    "RootSourceMutation": 0
+  },
+  "limits": [
+    "Supported async-loader source counterexample, not an observed Main race.",
+    "No same-ID/generation freshness or full policy reevaluation promise.",
+    "No compiler, test discovery/execution, native or host entry; both new invocations remain unrun.",
+    "No Catalog, Store, Session, invocation-policy, loader or runtime producer change.",
+    "No Main/SDK/other-owner existing ref/workspace mutation, merge, generated resource/hash-manifest rewrite, release or signing.",
+    "Only immutable namedc24 composition; no latest workspace/current Main adoption claim. Python/Node/AST siblings are not composed."
+  ]
+}

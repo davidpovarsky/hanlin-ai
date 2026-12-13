@@ -1,0 +1,152 @@
+{
+  "schema": "ROOT_PLUGIN03_CURRENT_C24_EXACT_EXISTING_HUNK_MECHANICAL_V1",
+  "candidate": {
+    "bytes": 431729,
+    "sha256": "6e59842182b7700de08b20b8ea0111e65720036dc7f0eb81804bb6bc17623524",
+    "gitBlob": "ccef7fcafb6f1ae7dedaf1ef5aa15d8faf4b61cc",
+    "entryCount": 52,
+    "aggregateBytes": 380646
+  },
+  "parent": "c24df5c267ed3a6df66066dea500d53fd86b029f",
+  "baseTree": "16a6add472d3a2ab022cfb9112d41adad2ffb51a",
+  "expectedRoot": "1193682bae0cc26901a434a0ae1ef2a1a67b0530",
+  "branch": "hanlin/plugin03-global-enable-feedback-c24-8c41bf36",
+  "path": "AI_HLY/Downstream/MCP/UI/Settings/MCPServersSettingsView.swift",
+  "before": {
+    "bytes": 6091,
+    "sha256": "4ed6c185baeb358a29a7b61883a71881ea3fe3932fd6cbcf178966b994e9f8ad",
+    "gitBlob": "84fdbc10a8c2e7afef511e9215e7652d9a1924db"
+  },
+  "after": {
+    "bytes": 7063,
+    "sha256": "a2a6f711c921cee939995c82c7b97db812156460b9f689e34145867aa43efeb1",
+    "gitBlob": "21a8fdf20824aa7d7ff02127378e9837fa8abf77"
+  },
+  "patch": {
+    "bytes": 2344,
+    "sha256": "9784a5ea8eb348bf85a1162d4d65ac02d7b45c42263733728ed2d103c0f76def",
+    "gitBlob": "4489f38657433d6bff61f13eecb574db2f4deb78"
+  },
+  "treeProof": {
+    "expectedBase": "16a6add472d3a2ab022cfb9112d41adad2ffb51a",
+    "expectedNext": "1193682bae0cc26901a434a0ae1ef2a1a67b0530",
+    "treeCount": 7,
+    "modifiedFiles": 1,
+    "trees": [
+      {
+        "path": "AI_HLY/Downstream/MCP/UI/Settings",
+        "before": "1d8552f64146d346dee434fda9f5256e40c237f3",
+        "after": "a88df20424e0d1cb31f693687fa77c4dfcb7a89d",
+        "rows": 11,
+        "changedRows": [
+          "MCPServersSettingsView.swift"
+        ],
+        "wholeInverse": true
+      },
+      {
+        "path": "AI_HLY/Downstream/MCP/UI",
+        "before": "65b385b68d45c56e141302503cf8d78d1801cd7a",
+        "after": "60b8d7561cc6dd5827ad8bf00bf775a47e3c3da1",
+        "rows": 3,
+        "changedRows": [
+          "Settings"
+        ],
+        "wholeInverse": true
+      },
+      {
+        "path": "AI_HLY/Downstream/MCP/Runtime",
+        "before": "9ba5079a750acf277d5bfcdaaa5e37f2e3e1c96d",
+        "after": "9ba5079a750acf277d5bfcdaaa5e37f2e3e1c96d",
+        "rows": 13,
+        "changedRows": [],
+        "wholeInverse": true
+      },
+      {
+        "path": "AI_HLY/Downstream/MCP",
+        "before": "83aa33de98a54dc66be25a67078b05dd281163e5",
+        "after": "cc21021233d3f22d23fb0b3b2a2af85a5e1f2ecc",
+        "rows": 8,
+        "changedRows": [
+          "UI"
+        ],
+        "wholeInverse": true
+      },
+      {
+        "path": "AI_HLY/Downstream",
+        "before": "3707623f8360d68146b6e6466f174f688cc3ab26",
+        "after": "33bd547a25136d6770a18e6843146c23e7a07c31",
+        "rows": 25,
+        "changedRows": [
+          "MCP"
+        ],
+        "wholeInverse": true
+      },
+      {
+        "path": "AI_HLY",
+        "before": "8bf2380abf621b7ea43703bea245f58376a80065",
+        "after": "8bb08d4dabe81147cb977dce6423b0a54e6f9305",
+        "rows": 23,
+        "changedRows": [
+          "Downstream"
+        ],
+        "wholeInverse": true
+      },
+      {
+        "path": "ROOT",
+        "before": "16a6add472d3a2ab022cfb9112d41adad2ffb51a",
+        "after": "1193682bae0cc26901a434a0ae1ef2a1a67b0530",
+        "rows": 55,
+        "changedRows": [
+          "AI_HLY"
+        ],
+        "wholeInverse": true
+      }
+    ],
+    "wholeRootForward": true,
+    "wholeRootInverse": true
+  },
+  "wholeOriginalRuntimeSubtreeExact": "9ba5079a750acf277d5bfcdaaa5e37f2e3e1c96d",
+  "currentOriginalProviderExact": {
+    "path": "AI_HLY/Downstream/MCP/Runtime/MCPRuntimeProvider.swift",
+    "mode": "100644",
+    "bytes": 47244,
+    "sha256": "fa4c9ea89066038927403047dacf570caabbd7d0de2b41f69c20bceca1964bf3",
+    "gitBlob": "6dab337a2bb03959fa89534122eeb5472951d4c4"
+  },
+  "originalSourceAndSemanticPeerReused": {
+    "commit": "144139d526bd17df03dbd011e1fe8ce11eb94914",
+    "tree": "b88c5cd74f712d4b2155e8093fe5c908a670ddf8",
+    "soleParent": "4748d373784e24d997e5350fd087df19009aa7ca",
+    "branch": "hanlin/plugin03-global-enable-feedback-8c41bf36",
+    "sourcePeer": {
+      "bytes": 986,
+      "sha256": "06ca77f1e0ab7813ad8729259419df8771a23264225c99a5da1c32769d3864a3",
+      "gitBlob": "5ca8a7be9f5c6d0cc0284a14ec4e8cdc24a50efe"
+    },
+    "publication": {
+      "bytes": 1622,
+      "sha256": "1f0187830d6d1e1ca1878bca39590833c1f475a89d2d8930e1e219a1899e28b8",
+      "gitBlob": "c99791acaced84e23942e25b839a01c3d24d54be"
+    },
+    "runtimeProvider": {
+      "path": "AI_HLY/Downstream/MCP/Runtime/MCPRuntimeProvider.swift",
+      "mode": "100644",
+      "bytes": 47244,
+      "sha256": "fa4c9ea89066038927403047dacf570caabbd7d0de2b41f69c20bceca1964bf3",
+      "gitBlob": "6dab337a2bb03959fa89534122eeb5472951d4c4"
+    },
+    "wholeRuntimeSubtree": "9ba5079a750acf277d5bfcdaaa5e37f2e3e1c96d"
+  },
+  "requestPin": {
+    "bytes": 339,
+    "sha256": "f1431f75e17785752b26cec6ce8e38c563afdc5cc3d16c38456a87d3d1381390",
+    "gitBlob": "07f0be8d5ad88bf967494aaac40cce68f0ab7112"
+  },
+  "requestExactOneExistingBlob": true,
+  "publication": "Eight fixed create-only source calls. Current writer disposition remains pending; this mechanical result is not that disposition or a Main integration/native grant.",
+  "limits": [
+    "No source/body semantic rereview, redesign, provider edit, changed permission policy or added sibling hunk.",
+    "Only original19+/2 global-enable view feedback; later Preload/loaded-empty/replacement/install/Plugin02 remain separate.",
+    "No source ref or live workspace mutation from this check; no compiler/tests/serverstart/native/signing."
+  ]
+}

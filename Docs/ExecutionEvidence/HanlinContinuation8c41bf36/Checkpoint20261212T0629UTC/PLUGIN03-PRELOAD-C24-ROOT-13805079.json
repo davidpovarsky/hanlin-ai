@@ -1,0 +1,278 @@
+{
+  "schema": "ROOT_PRELOAD_C24_EXISTING_HUNK_MECHANICAL_V1",
+  "status": "MECHANICAL_CLEAR_CURRENT_WRITER_AND_HISTORICAL_ACTUAL_JOIN_PENDING",
+  "candidate": {
+    "pin": {
+      "bytes": 474341,
+      "sha256": "c4a030bab03ff13e16032ccc61628b0a402e03aa8eb879e5d9708ee530ea33df",
+      "gitBlob": "ce4531566816b670c67ed5a89c4e39b4bc0151ad"
+    },
+    "entries": 69,
+    "aggregateBytes": 423980
+  },
+  "parent": "c24df5c267ed3a6df66066dea500d53fd86b029f",
+  "baseTree": "16a6add472d3a2ab022cfb9112d41adad2ffb51a",
+  "expectedRoot": "58f1eeed7e114d896f49112a21d7fc067cdff15e",
+  "branch": "hanlin/plugin03-preload-feedback-c24-8c41bf36",
+  "path": "AI_HLY/Downstream/MCP/UI/Settings/MCPServerDiagnosticsView.swift",
+  "before": {
+    "bytes": 7232,
+    "sha256": "a28e690bb9329d671700f67655a41613740c1caac81670c25aeda11a69fc1d13",
+    "gitBlob": "9a9cfb9df113dd85b1b74da01ec9cbc5787d2a39"
+  },
+  "after": {
+    "bytes": 8676,
+    "sha256": "c9f2ee6340e3093c40b473854e634a2775b7e9ca926229f7b94185ac37d6736d",
+    "gitBlob": "17d71c85039495f08e1835338c86f047a548ebab"
+  },
+  "patch": {
+    "bytes": 3813,
+    "sha256": "4a4ec1fcfc93958c535853572ff0adca62f96ca636f11c9d80e730566c8ccb18",
+    "gitBlob": "4193f63d0b22b0f3e61c3f23246e2bea65595276"
+  },
+  "patchCounts": {
+    "hunks": 2,
+    "additions": 41,
+    "deletions": 11,
+    "wholeForward": true,
+    "wholeInverse": true
+  },
+  "treeProof": {
+    "expectedBase": "16a6add472d3a2ab022cfb9112d41adad2ffb51a",
+    "expectedNext": "58f1eeed7e114d896f49112a21d7fc067cdff15e",
+    "treeCount": 9,
+    "modifiedFiles": 1,
+    "trees": [
+      {
+        "path": "AI_HLY/Downstream/MCP/UI/Settings",
+        "before": "1d8552f64146d346dee434fda9f5256e40c237f3",
+        "after": "86d9c34d452324d089558083b0f8b9d5c1d4c744",
+        "rows": 11,
+        "changedRows": [
+          "MCPServerDiagnosticsView.swift"
+        ],
+        "wholeInverse": true
+      },
+      {
+        "path": "AI_HLY/Downstream/MCP/UI",
+        "before": "65b385b68d45c56e141302503cf8d78d1801cd7a",
+        "after": "28bf5231870daeba22976b348b403f739d247701",
+        "rows": 3,
+        "changedRows": [
+          "Settings"
+        ],
+        "wholeInverse": true
+      },
+      {
+        "path": "AI_HLY/Downstream/MCP/Core",
+        "before": "cd6b352f6d14bdb7f2c30d66d2b6de44917b1507",
+        "after": "cd6b352f6d14bdb7f2c30d66d2b6de44917b1507",
+        "rows": 13,
+        "changedRows": [],
+        "wholeInverse": true
+      },
+      {
+        "path": "AI_HLY/Downstream/MCP/Persistence",
+        "before": "59b79a0d4cdfa92d831d4d9f01d4ed157c75673c",
+        "after": "59b79a0d4cdfa92d831d4d9f01d4ed157c75673c",
+        "rows": 6,
+        "changedRows": [],
+        "wholeInverse": true
+      },
+      {
+        "path": "AI_HLY/Downstream/MCP/Runtime",
+        "before": "9ba5079a750acf277d5bfcdaaa5e37f2e3e1c96d",
+        "after": "9ba5079a750acf277d5bfcdaaa5e37f2e3e1c96d",
+        "rows": 13,
+        "changedRows": [],
+        "wholeInverse": true
+      },
+      {
+        "path": "AI_HLY/Downstream/MCP",
+        "before": "83aa33de98a54dc66be25a67078b05dd281163e5",
+        "after": "42f198f0f536ff51c7b0ff94a49a5a975db924f1",
+        "rows": 8,
+        "changedRows": [
+          "UI"
+        ],
+        "wholeInverse": true
+      },
+      {
+        "path": "AI_HLY/Downstream",
+        "before": "3707623f8360d68146b6e6466f174f688cc3ab26",
+        "after": "a3a497a06c8f107e7aa07c0d6f7ade3112ba4518",
+        "rows": 25,
+        "changedRows": [
+          "MCP"
+        ],
+        "wholeInverse": true
+      },
+      {
+        "path": "AI_HLY",
+        "before": "8bf2380abf621b7ea43703bea245f58376a80065",
+        "after": "ca3bdd1821cc420624cc2d528d3238d5251076d0",
+        "rows": 23,
+        "changedRows": [
+          "Downstream"
+        ],
+        "wholeInverse": true
+      },
+      {
+        "path": "ROOT",
+        "before": "16a6add472d3a2ab022cfb9112d41adad2ffb51a",
+        "after": "58f1eeed7e114d896f49112a21d7fc067cdff15e",
+        "rows": 55,
+        "changedRows": [
+          "AI_HLY"
+        ],
+        "wholeInverse": true
+      }
+    ],
+    "wholeRootForward": true,
+    "wholeRootInverse": true
+  },
+  "originalFullMCPExact": "83aa33de98a54dc66be25a67078b05dd281163e5",
+  "currentDependencies": [
+    {
+      "name": "MCPRuntimeProvider.swift",
+      "source": {
+        "bytes": 47244,
+        "sha256": "fa4c9ea89066038927403047dacf570caabbd7d0de2b41f69c20bceca1964bf3",
+        "gitBlob": "6dab337a2bb03959fa89534122eeb5472951d4c4"
+      },
+      "tree": "9ba5079a750acf277d5bfcdaaa5e37f2e3e1c96d",
+      "row": {
+        "path": "MCPRuntimeProvider.swift",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "6dab337a2bb03959fa89534122eeb5472951d4c4",
+        "size": 47244,
+        "url": "https://api.github.com/repos/davidpovarsky/hanlin-ai/git/blobs/6dab337a2bb03959fa89534122eeb5472951d4c4"
+      },
+      "sourceOriginalAndCurrentExact": true
+    },
+    {
+      "name": "MCPServerSettings.swift",
+      "source": {
+        "bytes": 3297,
+        "sha256": "65a95ddb099453784921a3038f51e6e82fd04ccdea339a810190afe588252ef7",
+        "gitBlob": "159300e9ad829843262c4b1f0393e17af2575dcb"
+      },
+      "tree": "cd6b352f6d14bdb7f2c30d66d2b6de44917b1507",
+      "row": {
+        "path": "MCPServerSettings.swift",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "159300e9ad829843262c4b1f0393e17af2575dcb",
+        "size": 3297,
+        "url": "https://api.github.com/repos/davidpovarsky/hanlin-ai/git/blobs/159300e9ad829843262c4b1f0393e17af2575dcb"
+      },
+      "sourceOriginalAndCurrentExact": true
+    },
+    {
+      "name": "MCPServerRegistryStore.swift",
+      "source": {
+        "bytes": 13133,
+        "sha256": "f10286894a5769f89bed8af62da2b42f4ab720b89b24f4128ef2f56dbbec1088",
+        "gitBlob": "315a5df4f0c2278e8ff9013cdaaeff346410cda2"
+      },
+      "tree": "59b79a0d4cdfa92d831d4d9f01d4ed157c75673c",
+      "row": {
+        "path": "MCPServerRegistryStore.swift",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "315a5df4f0c2278e8ff9013cdaaeff346410cda2",
+        "size": 13133,
+        "url": "https://api.github.com/repos/davidpovarsky/hanlin-ai/git/blobs/315a5df4f0c2278e8ff9013cdaaeff346410cda2"
+      },
+      "sourceOriginalAndCurrentExact": true
+    },
+    {
+      "name": "MCPServerDescriptor.swift",
+      "source": {
+        "bytes": 12011,
+        "sha256": "78762083e2c6ebc46e4e7ffc4a3b4e37d20177bc1970d22d4957dc79f85782d5",
+        "gitBlob": "7d61da17eedf3255a88af1b4620b837e24ddc7c0"
+      },
+      "tree": "cd6b352f6d14bdb7f2c30d66d2b6de44917b1507",
+      "row": {
+        "path": "MCPServerDescriptor.swift",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "7d61da17eedf3255a88af1b4620b837e24ddc7c0",
+        "size": 12011,
+        "url": "https://api.github.com/repos/davidpovarsky/hanlin-ai/git/blobs/7d61da17eedf3255a88af1b4620b837e24ddc7c0"
+      },
+      "sourceOriginalAndCurrentExact": true
+    }
+  ],
+  "originalSemanticPeerReused": {
+    "bytes": 1174,
+    "sha256": "5309390fa20a677aa90abb34f0cb67fa8d1bcc6e24f9ad352e5265ca8c51fdec",
+    "gitBlob": "a70dfd342d30ef2dcf69091953fa285611952846"
+  },
+  "providerJoins": [
+    {
+      "name": "Settings",
+      "sha": "1d8552f64146d346dee434fda9f5256e40c237f3",
+      "exactBody": true
+    },
+    {
+      "name": "UI",
+      "sha": "65b385b68d45c56e141302503cf8d78d1801cd7a",
+      "exactBody": true
+    },
+    {
+      "name": "MCP",
+      "sha": "83aa33de98a54dc66be25a67078b05dd281163e5",
+      "exactBody": true
+    },
+    {
+      "name": "Downstream",
+      "sha": "3707623f8360d68146b6e6466f174f688cc3ab26",
+      "exactBody": true
+    },
+    {
+      "name": "AI_HLY",
+      "sha": "8bf2380abf621b7ea43703bea245f58376a80065",
+      "exactBody": true
+    },
+    {
+      "name": "Root",
+      "sha": "16a6add472d3a2ab022cfb9112d41adad2ffb51a",
+      "exactBody": true
+    }
+  ],
+  "requestPin": {
+    "bytes": 341,
+    "sha256": "c9d51d5e90e972f6887c7dd53625225245e29df8295c615f4af272d8edfcb994",
+    "gitBlob": "55e7d302365e0bbf600e8ae3f6bfc2c0fe866966"
+  },
+  "exactOneExistingBlob": true,
+  "publication": {
+    "calls": 8,
+    "creates": 3,
+    "reads": 5,
+    "sourceCallsEnteredByRoot": 0,
+    "currentWriterQueries": {
+      "Main": "msg-f30b2cd8af014ec1a5ee8f9ecab2abcd",
+      "SDK": "msg-c8889298f7df40259ee4642f3d3dc7c8"
+    },
+    "conditions": [
+      "Root's single mechanical qualification of this exact original-hunk integration is received before any source-publication call. The original semantic peer is reused, not repeated.",
+      "Current exact overlapping active/pending/unpublished/equivalent writer disposition is joined by Root. Historical source owner replies are not promoted to current clearance.",
+      "R01 must establish this exact new branch is absent by an explicit404. Other errors are not absence; any existing branch stops this publication.",
+      "Reuse only qualified immutable c24/root and exact original complete Diagnostics preimage, with wholeMCP83aa source subtree equality. No current Main head/live workspace claim.",
+      "A genuine finite marketing/release opportunity immediately interrupts preparation or sequential source work at the next safe boundary; no source call authorizes a host operation.",
+      "Recover/join the original8dd full publication metadata or positively establish existing17d71 afterimage object before W01; this packet reports the task's historical publication without inventing its missing actual journal."
+    ]
+  },
+  "limits": {
+    "scope": "Only the exact original two-hunk41+/11 Preload feedback change in MCPServerDiagnosticsView.swift. Global Enabled feedback, later runtime controls/bulk restart, loaded-empty, replacement/install and Plugin02 are separate.",
+    "sourceAcceptance": "Original Root full consumer/refined-delta/provider/settings/registry/alias source peer reused unchanged; current complete MCP tree83aa matches original source. No semantic rereview.",
+    "native": "No compiler, UI, server startup, provider/persistence operation or test call. No new transaction, per-field CAS, rollback or retry guarantee.",
+    "historicalOwnerReplies": "Old conditional grant is preserved as original history, not current writer disposition or current publication authority.",
+    "historicalPublication": "The actual task reports8dd publication; its complete original publication journal has not been positively recovered in this B store.",
+    "target": "Root-designated c24 repair target only; no newest/live Main claim."
+  }
+}

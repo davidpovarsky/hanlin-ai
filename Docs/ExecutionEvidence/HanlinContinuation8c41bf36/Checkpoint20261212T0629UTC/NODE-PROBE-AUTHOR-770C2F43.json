@@ -1,0 +1,83 @@
+{
+  "schema": "H_NODE_PROBE_FULL_SOLE_PEER_AUTHOR_RECEPTION_V1",
+  "status": "CLOSED_SOURCE_CLEAR_NO_CORRECTION_NOT_RUN",
+  "author": "/root/hanlin_release",
+  "reviewer": "/root/miniapps_release",
+  "repository": "davidpovarsky/hanlin-ai",
+  "receivedAtUTC": "2026-12-13T10:24:00.666Z",
+  "candidate": {
+    "bytes": 484544,
+    "sha256": "0f86fdd05673c4e2fe671954f21fbf446bff78e9688517051d0255461412af76",
+    "gitBlob": "b7b203c828f7bcf741bea2876d0ccd7585356dac"
+  },
+  "peer": {
+    "bytes": 146130,
+    "sha256": "87dfb406a789e31d47ad79623d9617b51dcfdbde22c6b644ea6be0f473ad7d3d",
+    "gitBlob": "5b0bbd51a8d333748ca9f8b117ded7a81820a93c"
+  },
+  "authenticated": {
+    "records": 15,
+    "aggregateBytes": 130910,
+    "allPinsExact": true,
+    "all71ReviewedInputPinsEqualFrozenCandidate": true,
+    "fullHandoffFindingsMechanicalParentSourceTreeOperativeReportsConsumed": true
+  },
+  "originalProviderRestoration": {
+    "leaves": 2,
+    "pin": {
+      "bytes": 1058853,
+      "sha256": "917f7c68eed874ae7688680ffc4867021bb4768a8d48bbaa898387f4da1b4527",
+      "gitBlob": "abcca0998df0b067e7d4a3e0e9efaa2704f24eb8"
+    },
+    "exact": true
+  },
+  "frozenEquality": {
+    "fullPatch": true,
+    "unenteredNineCallPlan": true,
+    "originalAndReviewedProbeBlocks": true
+  },
+  "acceptedVerdict": "SOURCE_CLEAR_NO_CORRECTION",
+  "sourceCorrectionRequested": false,
+  "rootMechanical": {
+    "pin": {
+      "bytes": 4027,
+      "sha256": "2f2295ecd6ede8d7f162e89b50ae08464809ed782bfc1e15174edb56201bf1ce",
+      "gitBlob": "f2d68fc3cb8b5f4c7c55ca182dc201f66d2c30fa"
+    },
+    "entireReceiptConsumed": true,
+    "exactCurrentParentSourcePatchRequestAndBranch": true,
+    "repeatedSemanticReview": false,
+    "repeatedTreeReview": false
+  },
+  "limits": [
+    "SOURCE_ONLY: compiler, tests, Node execution, device rendering and native operation were not run.",
+    "The counterexample is conditional on an ordinarily returned failed validation result; no current installed-package incident is asserted.",
+    "The probe uses the original default RuntimeExecutionLimits with no configured timeout. Handling a returned didTimeOut flag creates no deadline.",
+    "The real current Host constructs numeric terminal exit codes. Nil refusal follows RuntimeExecutionResult.exitCode:Int?; no real nil-exit incident is asserted.",
+    "Original Task cancellation and RuntimeUserOperation interruption may throw before the result returns. Those paths and prior output behavior remain unchanged.",
+    "Original run cancels a prior operation; Cancel clears task/busy state. There is no new generation, late-result, old-defer or physical-drain ownership guarantee.",
+    "Only existing stdout/stderr previews are assigned, in their original concatenation order. Full logs, output truncation and stream interleaving are unchanged.",
+    "The installed/staged package policy, command-only and metadata-only success receipt semantics remain original; this is not a demand for a nonexistent root library import.",
+    "Host scripts, Runtime service, manager, archive/package generation, dependency/toolchain and installed runtime archive are unchanged and not newly accepted.",
+    "Existing locale values and current resource identity are verified as source; extraction, bundle loading, all-locale rendering and the existing English timeout description are not runtime acceptance.",
+    "The candidate is an isolated immutable c24 sibling. The published Python branch is not composed and supplies no Node test pass.",
+    "Current writer coordination and Root's publication check remain separate. This verdict grants neither Main adoption nor test/native execution."
+  ],
+  "publication": {
+    "status": "NOT_ENTERED_AT_AUTHOR_RECEPTION",
+    "parent": "c24df5c267ed3a6df66066dea500d53fd86b029f",
+    "branch": "hanlin/core-node-probe-feedback-c24-8c41bf36",
+    "expectedTree": "52adc5003cb7397d5a8727b2df93bb07ae72449e",
+    "scope": "Only a create-only isolated proposal; pending Main/PRO integration and adoption is not their approval. Stop on actual conflict, existing branch, unexpected result or uncertain write."
+  },
+  "localDisplayHistory": "Two report displays exceeded their output budget. Only the missing held fields were displayed again; no external read, source review or test repeated.",
+  "counts": {
+    "immutablePeerReads": 1,
+    "newOriginalSourceGETs": 0,
+    "productSourceWrites": 0,
+    "compiler": 0,
+    "tests": 0,
+    "nodeExecution": 0,
+    "native": 0
+  }
+}

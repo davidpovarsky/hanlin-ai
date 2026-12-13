@@ -1,0 +1,60 @@
+{
+  "schema": "H_AST04_CURRENT_C24_ROOT_MECHANICAL_AUTHOR_RECEPTION_V1",
+  "status": "CLOSED_CLEAR_FOR_EXACT_ISOLATED_SOURCE_PUBLICATION",
+  "atUTC": "2026-12-13T10:46:16.367Z",
+  "author": "/root/hanlin_release",
+  "reviewer": "/root",
+  "repository": "davidpovarsky/hanlin-ai",
+  "candidate": {
+    "bytes": 245640,
+    "sha256": "c41b9d243131931d4f365fda7bc4adcffdaab0d1b328cd55380c7141889ae972",
+    "gitBlob": "b3157def68ce425238789dd14740feeaa467a0c3"
+  },
+  "rootMechanical": {
+    "bytes": 12233,
+    "sha256": "723ffe3290c030e77e4eba128a4ee647e5a7b00ec04ce543b7a41b2b83d74b38",
+    "gitBlob": "eca3007a9390f95b70c35fa458b9241814fd649d"
+  },
+  "fullReceiptConsumed": true,
+  "exactParentTreeBranchRequestAndSourcePins": true,
+  "rootChecks": {
+    "inputEntries": 48,
+    "aggregateBytes": 211831,
+    "changedTreePairs": 9,
+    "additionalUnchangedRuntimeCoreTable": 1,
+    "completeProviderRestorations": 12,
+    "bothWholePatches": true
+  },
+  "originalSemanticPeer": {
+    "gitBlob": "6e0c7fd42dc403cdf7cf09f554b7a03a0fbdae6f",
+    "bytes": 57680,
+    "sha256": "83fc5fdeb142e8945c1e1efbe78cf03910d11f6d0b676fe02f6608611761d792",
+    "status": "Previously closed SOURCE_CLEAR; not re-reviewed."
+  },
+  "originalSelectedAcceptance": {
+    "gitBlob": "893cfbfb7accf19826769e6033d5ea3c143b6e39",
+    "bytes": 37692,
+    "sha256": "1988407ea309122e7317d2e274749416c0d0e1e7794e7e72e3fa22779413d394",
+    "status": "Previously closed one selected callback PASS; no rerun."
+  },
+  "testsRerun": 0,
+  "semanticReviewRepeated": false,
+  "publication": {
+    "parent": "c24df5c267ed3a6df66066dea500d53fd86b029f",
+    "branch": "hanlin/core-skill-ast-type-only-c24-8c41bf36",
+    "expectedTree": "b9ce9203698cc162b5d2ecbc3e238e1cd11882a8",
+    "plannedCalls": 10,
+    "creates": 3,
+    "reads": 7,
+    "entered": 0,
+    "actualAbsenceRequired": true,
+    "stopOnExistingBranchConflictOrUncertainWrite": true
+  },
+  "limits": [
+    "No new tests, parser, dependency install, source-script execution, runtime/provider/network call or native route.",
+    "No previous Python/Node source siblings or other H proposals silently composed.",
+    "Currentc24 Package.swift/resource/hash-manifest bytes preserved; current generated-resource adoption is not established by the portable test.",
+    "Current Package.swift full body has not been read; old RESOURCE-COMPOSITION describes original manifest only. No current copy/target/hash-manifest inference. Original tested separate helper bytes are published as a source proposal; application resource generation and Main adoption remain distinct."
+  ],
+  "sourceWriteCountsAtReception": 0
+}

@@ -1,0 +1,345 @@
+{
+  "schema": "ROOT_AST04_CURRENT_C24_MECHANICAL_COMPOSITION_V1",
+  "status": "CLEAR_FOR_EXACT_CREATE_ONLY_SOURCE_SEQUENCE",
+  "candidate": {
+    "top": {
+      "bytes": 245640,
+      "sha256": "c41b9d243131931d4f365fda7bc4adcffdaab0d1b328cd55380c7141889ae972",
+      "gitBlob": "b3157def68ce425238789dd14740feeaa467a0c3"
+    },
+    "entries": 48,
+    "aggregateBytes": 211831
+  },
+  "parent": "c24df5c267ed3a6df66066dea500d53fd86b029f",
+  "baseTree": "16a6add472d3a2ab022cfb9112d41adad2ffb51a",
+  "expectedRoot": "b9ce9203698cc162b5d2ecbc3e238e1cd11882a8",
+  "branch": "hanlin/core-skill-ast-type-only-c24-8c41bf36",
+  "treeProof": {
+    "expectedBase": "16a6add472d3a2ab022cfb9112d41adad2ffb51a",
+    "expectedNext": "b9ce9203698cc162b5d2ecbc3e238e1cd11882a8",
+    "treeCount": 10,
+    "modifiedFiles": 2,
+    "trees": [
+      {
+        "path": "AI_HLY/Downstream/AgentSkills/Analysis/Resources",
+        "before": "b34ba7a3f056c8fa06e366d7f4cc7282c1fb2667",
+        "after": "7d36b7613955ee82a6123ef1061cef094c02ab35",
+        "rows": 19,
+        "changedRows": [
+          "hanlin_typescript_ast.mjs"
+        ],
+        "wholeInverse": true
+      },
+      {
+        "path": "AI_HLY/Downstream/AgentSkills/Analysis",
+        "before": "737e254678410a2c2667fec2d819c871dc9442f4",
+        "after": "64f4973db0596190fa0b9ed9dcd00793e9b02506",
+        "rows": 3,
+        "changedRows": [
+          "Resources"
+        ],
+        "wholeInverse": true
+      },
+      {
+        "path": "AI_HLY/Downstream/AgentSkills",
+        "before": "90dd4786cc535061c1ad2f547fdcd5169617097b",
+        "after": "81a2dfc7ab29cf5712165bce92c2ce323ac2aef7",
+        "rows": 23,
+        "changedRows": [
+          "Analysis"
+        ],
+        "wholeInverse": true
+      },
+      {
+        "path": "docs/skills/ast",
+        "before": "a96c0dab43546f2ba77b0c7ec1896f280ad269e5",
+        "after": "443678f59d28290b37311d262e110b9f2919b6fe",
+        "rows": 11,
+        "changedRows": [
+          "test_typescript_helper.mjs"
+        ],
+        "wholeInverse": true
+      },
+      {
+        "path": "AI_HLY/Downstream/RuntimeCore",
+        "before": "60d9e18044abf0f0d4950b24ea676dcdff1fccf4",
+        "after": "60d9e18044abf0f0d4950b24ea676dcdff1fccf4",
+        "rows": 13,
+        "changedRows": [],
+        "wholeInverse": true
+      },
+      {
+        "path": "AI_HLY/Downstream",
+        "before": "3707623f8360d68146b6e6466f174f688cc3ab26",
+        "after": "4dbff9e4cae356ccc7cc5455fb600ba8bb3b6d02",
+        "rows": 25,
+        "changedRows": [
+          "AgentSkills"
+        ],
+        "wholeInverse": true
+      },
+      {
+        "path": "docs/skills",
+        "before": "105166a9c6aa73d69db58622098cb6b93d774cfb",
+        "after": "84d64a2ca11fa7a03ab6333dfbacd97aa1fe5896",
+        "rows": 1,
+        "changedRows": [
+          "ast"
+        ],
+        "wholeInverse": true
+      },
+      {
+        "path": "AI_HLY",
+        "before": "8bf2380abf621b7ea43703bea245f58376a80065",
+        "after": "e461925789fbc22f88931bddbbb02e95314e261a",
+        "rows": 23,
+        "changedRows": [
+          "Downstream"
+        ],
+        "wholeInverse": true
+      },
+      {
+        "path": "docs",
+        "before": "c6aaf428d4ef050818f78a7970dd30e9dbccd9b9",
+        "after": "b0b8469a4523bfc352e1e93d049560bfa700eda3",
+        "rows": 60,
+        "changedRows": [
+          "skills"
+        ],
+        "wholeInverse": true
+      },
+      {
+        "path": "ROOT",
+        "before": "16a6add472d3a2ab022cfb9112d41adad2ffb51a",
+        "after": "b9ce9203698cc162b5d2ecbc3e238e1cd11882a8",
+        "rows": 55,
+        "changedRows": [
+          "AI_HLY",
+          "docs"
+        ],
+        "wholeInverse": true
+      }
+    ],
+    "wholeRootForward": true,
+    "wholeRootInverse": true
+  },
+  "patchChecks": [
+    {
+      "path": "AI_HLY/Downstream/AgentSkills/Analysis/Resources/hanlin_typescript_ast.mjs",
+      "before": {
+        "bytes": 13557,
+        "sha256": "b76c90dae0454bab5de1f729b2dce3086e084ba7d86e60348aabf2761b02cc99",
+        "gitBlob": "0f20a4afdf1a26b3adca55fd5ccef1e5a009983a"
+      },
+      "after": {
+        "bytes": 13623,
+        "sha256": "bf41592986e977fe140c99bb3fa0c3f41fbe1e3c04ca9e26d7ea5e18474ef964",
+        "gitBlob": "b284a32880a0dac6723020f1f91f57767bc55ec3"
+      },
+      "patch": {
+        "bytes": 1344,
+        "sha256": "24e13efc4d35a987b0994fd530320c581f388e52d513c7e749e97904700996d8",
+        "gitBlob": "0dfe29a67e2688eb9b30b1f783543101c827216f"
+      },
+      "hunks": 1,
+      "additions": 2,
+      "deletions": 1,
+      "wholeForward": true,
+      "wholeInverse": true
+    },
+    {
+      "path": "docs/skills/ast/test_typescript_helper.mjs",
+      "before": {
+        "bytes": 6436,
+        "sha256": "0803ffec61651ff2424c2b196da12e62acd62f318ac84204e54181bc3c4843f1",
+        "gitBlob": "42eb8bc66def35f9004b63f667f75e8d632c61b1"
+      },
+      "after": {
+        "bytes": 7314,
+        "sha256": "87c94cb9f988fd0309a3a7abd9377e7a6c28fb940e3b4da84bc590c938a4883c",
+        "gitBlob": "017828a6990e7a05bc03760379a2c32de2a6bc43"
+      },
+      "patch": {
+        "bytes": 1286,
+        "sha256": "c39c8fd887e6d22ffbe05b031ab2e393c906b726fafe1a3bf9ed215e4f3e9c4c",
+        "gitBlob": "d33a30c174f9d30c385952db34b61f6a80b058af"
+      },
+      "hunks": 1,
+      "additions": 19,
+      "deletions": 0,
+      "wholeForward": true,
+      "wholeInverse": true
+    }
+  ],
+  "requestPin": {
+    "bytes": 21791,
+    "sha256": "d58bc022622df66d9de445a545a7db485cfa07742cf1a64051a499aed6b170a2",
+    "gitBlob": "e1c84d16c4a83cd7a9899b8541487035e6cb26e3"
+  },
+  "exactTwoContents": true,
+  "providerChecks": [
+    {
+      "name": "providers/current-root.json",
+      "pin": {
+        "bytes": 27939,
+        "sha256": "ea614d90936a5cf9eae4108d84be56b864449897a0b38687cb43b4ef70234d46",
+        "gitBlob": "d444bcf471246a2779d75ee8a5ab06161d43e757"
+      },
+      "bodyEntry": "current/trees/root.json",
+      "exactRestoration": true
+    },
+    {
+      "name": "providers/current-AI_HLY.json",
+      "pin": {
+        "bytes": 12357,
+        "sha256": "57a078f9682861068d3e21c1622ec519e978c907bc6d58f9e8572cf5157d9ce3",
+        "gitBlob": "35c64748ce9d2b0b1882fd46a87871c9cfe5da51"
+      },
+      "bodyEntry": "current/trees/AI_HLY.json",
+      "exactRestoration": true
+    },
+    {
+      "name": "providers/current-Downstream.json",
+      "pin": {
+        "bytes": 12965,
+        "sha256": "b4f151056f83741a1db6ad33bbd2deda87b17ac969891ac55da9318751f66de8",
+        "gitBlob": "933506b2b8ec59948377bd9fbf56913d48b84832"
+      },
+      "bodyEntry": "current/trees/Downstream.json",
+      "exactRestoration": true
+    },
+    {
+      "name": "providers/current-AgentSkills.json",
+      "pin": {
+        "bytes": 13223,
+        "sha256": "88e8a2cc563794d76e624daf5d9f772be3ca8be90ed867426ff83b6ddeb7cf8d",
+        "gitBlob": "6062bdc65a3e145688ca3d064bf4a67d7026f633"
+      },
+      "bodyEntry": "current/trees/AgentSkills.json",
+      "exactRestoration": true
+    },
+    {
+      "name": "providers/current-docs.json",
+      "pin": {
+        "bytes": 30427,
+        "sha256": "064adbc89cf1f54f001410053ee24029faa9c7f9739159eb4115f860223546ab",
+        "gitBlob": "a2ce61cd4475de99360a8663ebbfaa39eae08d99"
+      },
+      "bodyEntry": "current/trees/docs.json",
+      "exactRestoration": true
+    },
+    {
+      "name": "providers/current-COMMIT.json",
+      "pin": {
+        "bytes": 4619,
+        "sha256": "6ac9e61169a0c14ddc9ec8b8265690b462762d01864408a4db3509007ccd565a",
+        "gitBlob": "ef965256ab06bac3f9170c244c20072004b3945a"
+      },
+      "bodyEntry": "current/PARENT-COMMIT.json",
+      "exactRestoration": true
+    },
+    {
+      "name": "providers/inherited-Analysis.json",
+      "pin": {
+        "bytes": 2717,
+        "sha256": "56f67049b1d315d00ed69b0aad198aa44f6eee9be44ebedf73b2d2632394e662",
+        "gitBlob": "39e0422c314df78119e1bf56b2afd72537a7e56e"
+      },
+      "bodyEntry": "current/trees/Analysis.json",
+      "exactRestoration": true
+    },
+    {
+      "name": "providers/inherited-AnalysisResources.json",
+      "pin": {
+        "bytes": 11447,
+        "sha256": "6be222b0f969cea6768d7c4ce4bd19e128fbf8fa80ea5d9c57f85ce66611ba34",
+        "gitBlob": "3f6c0dbedf23e12e7db53b6caaae429af947252b"
+      },
+      "bodyEntry": "current/trees/AnalysisResources.json",
+      "exactRestoration": true
+    },
+    {
+      "name": "providers/inherited-docs-skills.json",
+      "pin": {
+        "bytes": 1647,
+        "sha256": "b12b7e8d1b1a6bb2d643c71885d005cad840662cf8c953cc8d6be2c3f7f6f787",
+        "gitBlob": "5332ca39e726a83720f6fc6adfe629a9605677b0"
+      },
+      "bodyEntry": "current/trees/docs-skills.json",
+      "exactRestoration": true
+    },
+    {
+      "name": "providers/inherited-docs-ast.json",
+      "pin": {
+        "bytes": 6845,
+        "sha256": "532ecfecd38eb548ceeb1dbc292836ba1caabb0516ba4d802f4f456927ea9403",
+        "gitBlob": "330fb73e075a08e70188e6c7dd6b43917f435135"
+      },
+      "bodyEntry": "current/trees/docs-ast.json",
+      "exactRestoration": true
+    },
+    {
+      "name": "providers/original-helper.json",
+      "pin": {
+        "bytes": 14235,
+        "sha256": "85b526cb02404600f9ca5ba78b6932329fe0c9a93163c7487e91fcaee4f14723",
+        "gitBlob": "a4c51111752717e0662222887f46acc5e88fb300"
+      },
+      "bodyEntry": "source/BEFORE.mjs",
+      "exactRestoration": true
+    },
+    {
+      "name": "providers/original-fixture.json",
+      "pin": {
+        "bytes": 7051,
+        "sha256": "8a87156c792da308de16dc9901e97faff2e65d411889ea7cf9cf6a30f3acf10b",
+        "gitBlob": "b2f0f7bf9b78b38ee8037ba2cf7538402c1a3b12"
+      },
+      "bodyEntry": "fixture/BEFORE.mjs",
+      "exactRestoration": true
+    }
+  ],
+  "originalSourcePeerReused": {
+    "gitBlob": "6e0c7fd42dc403cdf7cf09f554b7a03a0fbdae6f",
+    "bytes": 57680,
+    "sha256": "83fc5fdeb142e8945c1e1efbe78cf03910d11f6d0b676fe02f6608611761d792",
+    "status": "Previously closed SOURCE_CLEAR; not re-reviewed."
+  },
+  "actualSelectedAcceptanceReused": {
+    "gitBlob": "893cfbfb7accf19826769e6033d5ea3c143b6e39",
+    "bytes": 37692,
+    "sha256": "1988407ea309122e7317d2e274749416c0d0e1e7794e7e72e3fa22779413d394",
+    "status": "Previously closed one selected callback PASS; no rerun."
+  },
+  "currentRuntimeSubtreeExact": "60d9e18044abf0f0d4950b24ea676dcdff1fccf4",
+  "currentPackageRow": {
+    "path": "Package.swift",
+    "mode": "100644",
+    "type": "blob",
+    "sha": "5862804e7e4bca21da5a91a725fc16ac9ac3ad39",
+    "size": 103503,
+    "url": "https://api.github.com/repos/davidpovarsky/hanlin-ai/git/blobs/5862804e7e4bca21da5a91a725fc16ac9ac3ad39"
+  },
+  "resourceLimit": "Current Package.swift full body has not been read; old RESOURCE-COMPOSITION describes original manifest only. No current copy/target/hash-manifest inference. Original tested separate helper bytes are published as a source proposal; application resource generation and Main adoption remain distinct.",
+  "counts": {
+    "calls": 10,
+    "creates": 3,
+    "reads": 7,
+    "newTests": 0,
+    "newSemanticReviews": 0,
+    "sourceCallsFromRoot": 0
+  },
+  "conditions": [
+    "Reuse original complete B source peer6e0c7fd4 and already-closed author reception, with no semantic rerun.",
+    "Root independently qualifies this named-c24 two-file composition and finite create-only sequence before mutations.",
+    "Any actual equivalent writer response, existing branch, unexpected result or uncertain write stops dependent operations.",
+    "Pending Main/PRO application integration/adoption is not an approval or a vacancy assertion.",
+    "Original1033 e61 candidate/plan remains immutable and unentered; this is a separate mechanical c24 proposal.",
+    "Current source/resource/hash-manifest generation and Main adoption remain with their owner; no such output, runtime archive, installed compiler, or existing workspace is changed."
+  ],
+  "limits": [
+    "No new tests, parser, dependency install, source-script execution, runtime/provider/network call or native route.",
+    "No previous Python/Node source siblings or other H proposals silently composed.",
+    "Currentc24 Package.swift/resource/hash-manifest bytes preserved; current generated-resource adoption is not established by the portable test."
+  ]
+}

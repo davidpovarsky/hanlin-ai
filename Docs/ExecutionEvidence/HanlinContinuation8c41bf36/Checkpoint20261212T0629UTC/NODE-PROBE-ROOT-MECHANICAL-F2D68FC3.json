@@ -1,0 +1,110 @@
+{
+  "schema": "ROOT_NODE_PROBE_CURRENT_C24_MECHANICAL_V1",
+  "candidate": {
+    "bytes": 484544,
+    "sha256": "0f86fdd05673c4e2fe671954f21fbf446bff78e9688517051d0255461412af76",
+    "gitBlob": "b7b203c828f7bcf741bea2876d0ccd7585356dac",
+    "entryCount": 71,
+    "aggregateBytes": 432908
+  },
+  "parent": "c24df5c267ed3a6df66066dea500d53fd86b029f",
+  "baseTree": "16a6add472d3a2ab022cfb9112d41adad2ffb51a",
+  "expectedTree": "52adc5003cb7397d5a8727b2df93bb07ae72449e",
+  "branch": "hanlin/core-node-probe-feedback-c24-8c41bf36",
+  "source": [
+    {
+      "path": "AI_HLY/Downstream/RuntimeCore/UI/NodePackagesView.swift",
+      "mode": "100644",
+      "before": {
+        "bytes": 7836,
+        "sha256": "aa990bcb80fa830288da2fca69d16fa63caab2ca358ba7db7a28f2f39aa06b9d",
+        "gitBlob": "c9ac083aba048d26e951ba2a2e6bb10e42af581e"
+      },
+      "after": {
+        "bytes": 8166,
+        "sha256": "946827cb505ffc95a74c344c02e7d26c6edca1fc04ef73d1baefa9a11aa7bfe6",
+        "gitBlob": "fcb7c71edd5dee7505d657c2267167a17b9e0a87"
+      }
+    }
+  ],
+  "patch": {
+    "bytes": 1447,
+    "sha256": "eab6352fd4e52be74bfed9cf3892ff6eb8bc8c6c6365094df8dbd379477d1492",
+    "gitBlob": "5b214e4187556ce61db7ebbe7bb2940a3ab8a199"
+  },
+  "requestPin": {
+    "bytes": 8719,
+    "sha256": "0984603f46c7be9560b990878a938c27f897b3ba7ae14da036f219d262d23738",
+    "gitBlob": "e25cd48bf7c476fcee18083f03036a073ab51de6"
+  },
+  "wholeTreeProof": {
+    "expectedBase": "16a6add472d3a2ab022cfb9112d41adad2ffb51a",
+    "expectedNext": "52adc5003cb7397d5a8727b2df93bb07ae72449e",
+    "treeCount": 5,
+    "modifiedFiles": 1,
+    "trees": [
+      {
+        "path": "AI_HLY/Downstream/RuntimeCore/UI",
+        "before": "aaf45dd8950689aa0cf1a54a37b04a0ad90a7032",
+        "after": "f66d5984ce180fe2e6abf0d5de4d91d2a36cb2c5",
+        "rows": 15,
+        "changedRows": [
+          "NodePackagesView.swift"
+        ],
+        "wholeInverse": true
+      },
+      {
+        "path": "AI_HLY/Downstream/RuntimeCore",
+        "before": "60d9e18044abf0f0d4950b24ea676dcdff1fccf4",
+        "after": "dbb378f88cf74a07535db025db4852f2f18a7d94",
+        "rows": 13,
+        "changedRows": [
+          "UI"
+        ],
+        "wholeInverse": true
+      },
+      {
+        "path": "AI_HLY/Downstream",
+        "before": "3707623f8360d68146b6e6466f174f688cc3ab26",
+        "after": "92dd194c2ab29d07b3a5fd1155124faa3eafef9d",
+        "rows": 25,
+        "changedRows": [
+          "RuntimeCore"
+        ],
+        "wholeInverse": true
+      },
+      {
+        "path": "AI_HLY",
+        "before": "8bf2380abf621b7ea43703bea245f58376a80065",
+        "after": "59dfe443e8324ccdb846543ec4cd46206f1b108a",
+        "rows": 23,
+        "changedRows": [
+          "Downstream"
+        ],
+        "wholeInverse": true
+      },
+      {
+        "path": "ROOT",
+        "before": "16a6add472d3a2ab022cfb9112d41adad2ffb51a",
+        "after": "52adc5003cb7397d5a8727b2df93bb07ae72449e",
+        "rows": 55,
+        "changedRows": [
+          "AI_HLY"
+        ],
+        "wholeInverse": true
+      }
+    ],
+    "wholeRootForward": true,
+    "wholeRootInverse": true
+  },
+  "currentTablesByteIdenticalToQualifiedPythonNamedC24": true,
+  "currentLocalizationTablesByteIdenticalToRootQualified7919372": true,
+  "requestExactSoleFullPostimage": true,
+  "sourceSemantics": "M sole independent source peer is pending. This proof does not repeat that review or authorize publication before its successful completion and author reception.",
+  "plan": "Nine fixed calls / three creates / six readbacks. Only new isolated branch, actual404 first, whole immutable source/commit/tree/compare/ref. Any conflicting writer or uncertain return stops.",
+  "limits": [
+    "Python published sibling is not composed into this separate candidate.",
+    "No Main/SDK/UI Lab existing-ref or workspace mutation, runtime producer change, compiler, CI, native test, signing or release.",
+    "No source semantics acceptance or runtime cancellation/deadline/drain claim from this mechanical check."
+  ]
+}
