@@ -103,6 +103,7 @@ public struct HanlinDepthPhotoCarousel<Content:View>: View {
                 }
                 .scrollTargetLayout()
                 .padding(.vertical, 10)
+                .accessibilityElement(children: .contain)
             }
             .contentMargins(.horizontal, max(0, (viewport.size.width - width) / 2), for: .scrollContent)
             .scrollTargetBehavior(.viewAligned)

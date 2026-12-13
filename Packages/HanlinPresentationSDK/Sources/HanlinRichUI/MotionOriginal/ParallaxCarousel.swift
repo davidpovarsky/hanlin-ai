@@ -67,6 +67,7 @@ public struct ParallaxCarousel<Data: RandomAccessCollection, Content: View>: Vie
                     }
                 }
                 .scrollTargetLayout()
+                .accessibilityElement(children: .contain)
             }
             .contentMargins(.horizontal, (geometry.size.width - width) / 2, for: .scrollContent)
             .scrollTargetBehavior(.viewAligned)
