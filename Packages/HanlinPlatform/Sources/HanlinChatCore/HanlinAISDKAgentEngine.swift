@@ -1066,11 +1066,13 @@ public actor HanlinAISDKAgentEngine {
             } catch {
                 throw HanlinAISDKError.invalidToolSchema(name: definition.name)
             }
+            let declaredSchema: Schema<JSONValue> = jsonSchema(schema)
             let rawSchema = Schema<JSONValue>(
                 jsonSchemaResolver: { schema },
                 validator: { value in
                     do {
-                        let converted = try jsonValue(from: value)
+                        let validated = await declaredSchema.validate(value)
+                        guard case .success(let converted) = validated else { return validated }
                         try validateNativeToolInput(converted, providerKind: providerKind)
                         return .success(value: converted)
                     } catch {
