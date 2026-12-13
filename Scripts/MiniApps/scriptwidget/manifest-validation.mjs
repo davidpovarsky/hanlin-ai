@@ -1,6 +1,6 @@
 // Authoring translation of the installed original ScriptWidget Package 2.0
 // validator. Generation verifies the source digest before publishing this mapping.
-export const originalManifestValidationSHA256 = '034d6940bfaf2a7fac8f5de034e03f33c0525caea0b3d333f3b59b4f78a187ed';
+export const originalManifestValidationSHA256 = 'e1f0c689240e77f087a1144cf6e85ce4dbb3f18c848aa5b1698a1a7fdcadbccd';
 const byteCount = value => new TextEncoder().encode(value).length;
 const graphemes = new Intl.Segmenter(undefined, {granularity: 'grapheme'});
 const characterCount = value => [...graphemes.segment(value)].length;
@@ -26,6 +26,81 @@ const supports = (minimum, current) => {
   return requested[0] === available[0] && requested[1] <= available[1];
 };
 const pointer = (base, name) => base + '/' + String(name).replace(/~/g, '~0').replace(/\//g, '~1');
+
+// WidgetPackageSettings.validate. Shape validation runs before this pass.
+function validateSettings(m, permissions, issue) {
+  const runtime = m.minimumRuntimeVersion ?? '0.0';
+  if (permissions.has('bluetooth') && !supports('1.9', runtime))
+    issue('bluetooth_runtime', 'Bluetooth battery levels require minimumRuntimeVersion 1.9 or later.', '/minimumRuntimeVersion');
+  if (m.settings == null) return;
+  if (!supports('1.7', runtime))
+    issue('settings_runtime', 'settings require minimumRuntimeVersion 1.7 or later.', '/minimumRuntimeVersion');
+  if (!m.settings.length) issue('empty_settings', 'Declare at least one setting or omit settings.', '/settings');
+  if (m.settings.length > 24) issue('too_many_settings', 'A package may declare at most 24 settings.', '/settings');
+  const allowed = {
+    toggle: ['default'], choice: ['default', 'options'], text: ['default', 'maxLength', 'placeholder'],
+    number: ['default', 'min', 'max', 'step'], date: ['default'], color: ['default'], place: [], calendar: []
+  };
+  const seen = new Set();
+  const titleOK = value => value.trim().length > 0 && characterCount(value) <= 40;
+  for (const [i, setting] of m.settings.entries()) {
+    const {key, type, title, default: value, options = [], min, max, step, placeholder} = setting;
+    const fail = (code, detail, field) => issue(code, 'Setting ' + key + ' ' + detail, '/settings/' + i + '/' + field);
+    if (!/^[a-z][A-Za-z0-9]{0,31}$/.test(key)) {
+      fail('invalid_setting_key', 'needs a lowercase initial and 1–32 letters or digits.', 'key');
+      continue;
+    }
+    if (seen.has(key.toLowerCase())) fail('duplicate_settings', 'is declared twice.', 'key');
+    seen.add(key.toLowerCase());
+    if (!Object.hasOwn(allowed, type)) {
+      fail('invalid_setting_type', 'has an unknown type.', 'type');
+      continue;
+    }
+    if (!titleOK(title)) fail('invalid_setting_title', 'needs a title of 1–40 characters.', 'title');
+    for (const field of ['default', 'options', 'min', 'max', 'step', 'maxLength', 'placeholder'])
+      if (setting[field] != null && !allowed[type].includes(field))
+        fail('invalid_setting_field', 'cannot declare ' + field + '.', field);
+    const badDefault = detail => fail('invalid_setting_default', detail, 'default');
+    if (type === 'toggle' && value != null && typeof value !== 'boolean') badDefault('needs a boolean default.');
+    if (type === 'choice') {
+      if (!options?.length || options.length > 16) fail('invalid_setting_options', 'needs 1–16 options.', 'options');
+      const values = new Set();
+      for (const [j, option] of (options ?? []).entries()) {
+        const id = option.value.normalize('NFC');
+        if (!id || characterCount(id) > 64 || /[\x00-\x1f\x7f]/.test(id) || values.has(id) || !titleOK(option.title))
+          fail('invalid_setting_options', 'needs unique valid options and titles.', 'options/' + j);
+        values.add(id);
+      }
+      if (value != null && (typeof value !== 'string' || !values.has(value.normalize('NFC'))))
+        badDefault('needs a default that is one of its options.');
+    }
+    if (type === 'text') {
+      const limit = setting.maxLength ?? 100;
+      if (!Number.isInteger(limit) || limit < 1 || limit > 500)
+        fail('invalid_setting_length', 'needs a maxLength from 1 to 500.', 'maxLength');
+      if (value != null && (typeof value !== 'string' || characterCount(value) > limit))
+        badDefault('needs a text default of at most ' + Math.trunc(limit) + ' characters.');
+      if (placeholder != null && characterCount(placeholder) > 80)
+        fail('invalid_setting_placeholder', 'has a placeholder longer than 80 characters.', 'placeholder');
+    }
+    if (type === 'number') {
+      if (min == null || max == null || !(min < max)) fail('invalid_setting_range', 'needs min below max.', 'min');
+      if (step != null && !(step > 0)) fail('invalid_setting_range', 'needs a positive step.', 'step');
+      if (value != null && (typeof value !== 'number' || min == null || max == null || value < min || value > max))
+        badDefault('needs a number default between min and max.');
+    }
+    if (type === 'date' && value != null) {
+      const date = new Date(String(value) + 'T00:00:00Z');
+      if (typeof value !== 'string' || !/^(19\d\d|20\d\d|21\d\d|2200)-\d\d-\d\d$/.test(value) ||
+          !Number.isFinite(date.getTime()) || date.toISOString().slice(0, 10) !== value)
+        badDefault('needs a valid YYYY-MM-DD date in 1900–2200.');
+    }
+    if (type === 'color' && value != null && (typeof value !== 'string' || !/^#[0-9A-F]{6}$/.test(value)))
+      badDefault('needs a color default written as #RRGGBB in capitals.');
+    if (type === 'calendar' && !permissions.has('calendar'))
+      fail('setting_calendar_permission', 'requires the calendar permission.', 'type');
+  }
+}
 
 export async function validateScriptWidgetManifest({text, entry, compiler: ts, schema, exists}) {
   const diagnostics = [];
@@ -75,7 +150,7 @@ export async function validateScriptWidgetManifest({text, entry, compiler: ts, s
     const fail = message => issue(code, (location || 'widget.json') + ': ' + message, location);
     const actual = value === null ? 'null' : Array.isArray(value) ? 'array' : typeof value;
     if ((rule.type === 'integer' && !Number.isInteger(value)) ||
-      (rule.type !== 'integer' && rule.type && actual !== rule.type)) {
+      (rule.type !== 'integer' && rule.type && !(Array.isArray(rule.type) ? rule.type.includes(actual) : actual === rule.type))) {
       fail('expected ' + rule.type + ', received ' + actual + '.'); return;
     }
     if (rule.const !== undefined && value !== rule.const) fail('expected ' + JSON.stringify(rule.const) + '.');
@@ -105,6 +180,7 @@ export async function validateScriptWidgetManifest({text, entry, compiler: ts, s
   if (diagnostics.some(item => item.category === 'error')) return {diagnostics};
 
   const m = manifest, permissions = new Set(m.permissions);
+  validateSettings(m, permissions, issue);
   const nativeRuntime = schema['x-original-contract'].nativeRuntimeVersion;
   if (!m.name.trim() || characterCount(m.name) > 80 || byteCount(m.name) > 240 ||
       m.name.startsWith('.') || m.name.normalize('NFC').toLowerCase() === '__build' || components(m.name)?.length !== 1)

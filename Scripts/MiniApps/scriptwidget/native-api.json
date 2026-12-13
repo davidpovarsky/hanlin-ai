@@ -3,6 +3,7 @@
   "globals": [
     "$alarms",
     "$animation",
+    "$bluetooth",
     "$calendar",
     "$component",
     "$console",
@@ -43,8 +44,8 @@
     "console",
     "fetch"
   ],
-  "nativeObjectCount": 24,
-  "nativeMethodCount": 118,
+  "nativeObjectCount": 25,
+  "nativeMethodCount": 125,
   "bindings": [
     {
       "global": "$alarms",
@@ -139,6 +140,37 @@
           ],
           "returnType": "ScriptWidgetNativePromise<{\"key\": string; \"status\": string}>",
           "nativeSignature": "static func resume(_ key: String) -> ScriptWidgetRuntimePromise",
+          "asynchronous": true,
+          "resultAuthority": "original editor catalog, primitive values widened"
+        }
+      ]
+    },
+    {
+      "global": "$bluetooth",
+      "nativeClass": "ScriptWidgetRuntimeBluetooth",
+      "source": "Packages/HanlinPlatform/Sources/HanlinScriptWidgetOriginal/Original/Widget/API/ScriptWidgetRuntimeBluetooth.swift",
+      "methods": [
+        {
+          "name": "isAvailable",
+          "parameters": [],
+          "returnType": "boolean",
+          "nativeSignature": "static func isAvailable() -> Bool",
+          "asynchronous": false,
+          "resultAuthority": "original editor catalog, primitive values widened"
+        },
+        {
+          "name": "authorizationStatus",
+          "parameters": [],
+          "returnType": "string",
+          "nativeSignature": "static func authorizationStatus() -> String",
+          "asynchronous": false,
+          "resultAuthority": "original editor catalog, primitive values widened"
+        },
+        {
+          "name": "devices",
+          "parameters": [],
+          "returnType": "ScriptWidgetNativePromise<{\"status\": string; \"items\": ({\"name\": string; \"kind\": string; \"battery\": {\"left\": number; \"right\": number; \"case\": number}; \"charging\": boolean} | {\"name\": string; \"kind\": string; \"battery\": {\"level\": number}; \"charging\": null})[]}>",
+          "nativeSignature": "static func devices() -> ScriptWidgetRuntimePromise",
           "asynchronous": true,
           "resultAuthority": "original editor catalog, primitive values widened"
         }
@@ -1615,6 +1647,45 @@
           "nativeSignature": "static func activeProcessorCount() -> Int",
           "asynchronous": false,
           "resultAuthority": "original editor catalog, primitive values widened"
+        },
+        {
+          "name": "cpuUsage",
+          "parameters": [],
+          "returnType": "number",
+          "nativeSignature": "static func cpuUsage() -> Double",
+          "asynchronous": false,
+          "resultAuthority": "original editor catalog, primitive values widened"
+        },
+        {
+          "name": "networkThroughput",
+          "parameters": [],
+          "returnType": "{\"receivedBytesPerSecond\": number; \"sentBytesPerSecond\": number}",
+          "nativeSignature": "static func networkThroughput() -> [AnyHashable: Any]!",
+          "asynchronous": false,
+          "resultAuthority": "original editor catalog, primitive values widened"
+        },
+        {
+          "name": "audioOutput",
+          "parameters": [],
+          "returnType": "{\"name\": string; \"kind\": string; \"volume\": number; \"muted\": boolean}",
+          "nativeSignature": "static func audioOutput() -> Any!",
+          "asynchronous": false,
+          "resultAuthority": "original editor catalog, primitive values widened"
+        },
+        {
+          "name": "supports",
+          "parameters": [
+            {
+              "name": "name",
+              "swiftType": "String",
+              "optional": false,
+              "type": "string"
+            }
+          ],
+          "returnType": "boolean",
+          "nativeSignature": "static func supports(_ name: String) -> Bool",
+          "asynchronous": false,
+          "resultAuthority": "original editor catalog, primitive values widened"
         }
       ]
     },
@@ -1694,6 +1765,10 @@
     {
       "path": "Packages/HanlinPlatform/Sources/HanlinScriptWidgetOriginal/Original/Widget/API/ScriptWidgetRuntimeAlarms.swift",
       "sha256": "9cec76b2b03a9baeab08098b958e4929b70a38bb6c016acb7c6ce788f21e3a5f"
+    },
+    {
+      "path": "Packages/HanlinPlatform/Sources/HanlinScriptWidgetOriginal/Original/Widget/API/ScriptWidgetRuntimeBluetooth.swift",
+      "sha256": "a0f9efdccdc1c24969acc623984b47570d86d3d716b1b7bea1d81bc9cf9e1902"
     },
     {
       "path": "Packages/HanlinPlatform/Sources/HanlinScriptWidgetOriginal/Original/Widget/API/ScriptWidgetRuntimeCalendar.swift",
@@ -1828,6 +1903,10 @@
       "sha256": "bd359b4ec67d5f1d0c560970afb957b36962dcaf3e85eae3b5c72039539cf7ee"
     },
     {
+      "path": "Packages/HanlinPlatform/Sources/HanlinScriptWidgetOriginal/Original/Widget/API/ScriptWidgetSystemAudio.swift",
+      "sha256": "7432763f2043e30c34a0a05378bf2a878d29d092d38402d0c2de0e7ab8fd2c41"
+    },
+    {
       "path": "Packages/HanlinPlatform/Sources/HanlinScriptWidgetOriginal/Original/Widget/Component/ScriptWidgetRuntimeElement.swift",
       "sha256": "0b8175587580d14f71e3dd6b0b6d540cb92e637b5d4c111ac2100370f2ef0090"
     },
@@ -1849,42 +1928,42 @@
     "files": [
       {
         "repository": "https://github.com/everettjf/scriptwidget",
-        "commit": "4da256d58247bbafb9a5cd443a285250b97b3c4b",
+        "commit": "e033a4962e9dff2e131f8a68a86798cfac31a1ea",
         "upstream": "Editor/editorfe/src/scriptWidgetAPI.js",
         "local": "scriptWidgetAPI.js",
-        "sha256": "d021101c46f554cd9ba77a83c088295ff2523e011424982facec8d1c9462ec9e"
+        "sha256": "11651690dce50b4f1505be5f4a90f228fac00fe2cf22b27efebd1645edcd4e61"
       },
       {
         "repository": "https://github.com/everettjf/scriptwidget",
-        "commit": "4da256d58247bbafb9a5cd443a285250b97b3c4b",
+        "commit": "e033a4962e9dff2e131f8a68a86798cfac31a1ea",
         "upstream": "Editor/editorfe/src/storageAPICatalog.js",
         "local": "storageAPICatalog.js",
         "sha256": "9b9cb5e46575b38697d56d0263fa147d50cd9bef6685f82ddd175ebe561b9f45"
       },
       {
         "repository": "https://github.com/everettjf/scriptwidget",
-        "commit": "4da256d58247bbafb9a5cd443a285250b97b3c4b",
+        "commit": "e033a4962e9dff2e131f8a68a86798cfac31a1ea",
         "upstream": "Editor/editorfe/src/dataAPICatalog.js",
         "local": "dataAPICatalog.js",
-        "sha256": "71958adac054862f6fe41100c6709bdbbdae7ed59a07f322f934ad2f73d70e88"
+        "sha256": "e60ba028911218462660b1b7d4e196ce02ef169b1531a5d8ba0644a0148f736a"
       },
       {
         "repository": "https://github.com/everettjf/scriptwidget",
-        "commit": "4da256d58247bbafb9a5cd443a285250b97b3c4b",
+        "commit": "e033a4962e9dff2e131f8a68a86798cfac31a1ea",
         "upstream": "LICENSE",
         "local": "LICENSE",
         "sha256": "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30"
       },
       {
         "repository": "https://github.com/everettjf/scriptwidget",
-        "commit": "4da256d58247bbafb9a5cd443a285250b97b3c4b",
+        "commit": "e033a4962e9dff2e131f8a68a86798cfac31a1ea",
         "upstream": "NOTICE",
         "local": "NOTICE",
         "sha256": "39d8aedeb5890cc1a1cda786d80b0133faf27f72df1158beacd1406ed275c249"
       },
       {
         "repository": "https://github.com/everettjf/scriptwidget",
-        "commit": "4da256d58247bbafb9a5cd443a285250b97b3c4b",
+        "commit": "e033a4962e9dff2e131f8a68a86798cfac31a1ea",
         "upstream": "Editor/editorfe/src/systemAPICatalog.js",
         "local": "systemAPICatalog.js",
         "sha256": "78f83702de1766718ebfde97151a373094fe38f2e480d0b915d99e968b862c90"

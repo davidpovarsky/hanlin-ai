@@ -81,7 +81,7 @@ async function fixture(t) {
 test('manifest declarations/schema match the installed original source and provenance', async () => {
   const result = await generateScriptWidgetManifest({root, check: true});
   assert.equal(result.runtimeVersion, '1.0');
-  assert.equal(result.nativeRuntimeVersion, '1.6');
+  assert.equal(result.nativeRuntimeVersion, '1.10');
   assert.ok(schema.$defs.WidgetPackagePermission.enum.includes('storage'));
   assert.equal(schema.$defs.WidgetPackageManifest.additionalProperties, false);
   assert.deepEqual(schema.$defs.WidgetPackageControlType.enum, ['button', 'toggle']);
@@ -230,4 +230,22 @@ test('changed original semantic rules cannot silently publish a stale authoring 
   assert.ok(policy.includes('if value == "*" { return true }'));
   await fs.writeFile(path.join(temporary, network), policy.replace('if value == "*" { return true }', 'if value == "*" { return false }'));
   await assert.rejects(generateScriptWidgetManifest({root: temporary}), /manifest validation changed/);
+});
+
+test('settings and Bluetooth match native runtime gates and typed defaults', async () => {
+  const settings = [
+    {type: 'toggle', default: false}, {type: 'choice', options: [{value: 'a', title: 'A'}], default: 'a'},
+    {type: 'text', maxLength: 2, default: 'אב'}, {type: 'number', min: 0, max: 2, default: 1},
+    {type: 'date', default: '2024-02-29'}, {type: 'color', default: '#FF00AA'}, {type: 'place'}, {type: 'calendar'}
+  ].map((item, i) => ({...item, key: 'key' + i, title: 'Setting'}));
+  const manifest = {...original(), minimumRuntimeVersion: '1.10', permissions: ['storage', 'bluetooth', 'calendar'], settings};
+  assert.deepEqual((await validate(manifest)).diagnostics, []);
+  for (const [overrides, code] of [
+    [{minimumRuntimeVersion: '1.8'}, 'bluetooth_runtime'],
+    [{minimumRuntimeVersion: '1.6', permissions: ['calendar', 'storage']}, 'settings_runtime'],
+    [{permissions: ['storage']}, 'setting_calendar_permission'],
+    [{settings: [settings[0], settings[0]]}, 'duplicate_settings'],
+    ...['true', 'b', 'אבג', 3, '2025-02-29', '#ff00aa'].map((value, i) =>
+      [{settings: [{...settings[i], default: value}]}, 'invalid_setting_default'])
+  ]) assert.ok((await validate({...manifest, ...overrides})).diagnostics.some(item => item.originalCode === code), code);
 });

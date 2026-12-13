@@ -21,6 +21,16 @@ declare const $alarms: {
   resume(key: string): ScriptWidgetNativePromise<{"key": string; "status": string}>;
 };
 
+/** Original native implementation: Packages/HanlinPlatform/Sources/HanlinScriptWidgetOriginal/Original/Widget/API/ScriptWidgetRuntimeBluetooth.swift */
+declare const $bluetooth: {
+  /** Original catalog: $bluetooth.isAvailable; runtime 1.9. */
+  isAvailable(): boolean;
+  /** Original catalog: $bluetooth.authorizationStatus; runtime 1.9. */
+  authorizationStatus(): string;
+  /** Original catalog: $bluetooth.devices; runtime 1.9. */
+  devices(): ScriptWidgetNativePromise<{"status": string; "items": ({"name": string; "kind": string; "battery": {"left": number; "right": number; "case": number}; "charging": boolean} | {"name": string; "kind": string; "battery": {"level": number}; "charging": null})[]}>;
+};
+
 /** Original native implementation: Packages/HanlinPlatform/Sources/HanlinScriptWidgetOriginal/Original/Widget/API/ScriptWidgetRuntimeCalendar.swift */
 declare const $calendar: {
   /** Original catalog: $calendar.isAvailable; runtime 1.3. */
@@ -304,6 +314,14 @@ declare const $system: {
   processorCount(): number;
   /** Original catalog: $system.activeProcessorCount; runtime 1.0. */
   activeProcessorCount(): number;
+  /** Original catalog: $system.cpuUsage; runtime 1.8. */
+  cpuUsage(): number;
+  /** Original catalog: $system.networkThroughput; runtime 1.8. */
+  networkThroughput(): {"receivedBytesPerSecond": number; "sentBytesPerSecond": number};
+  /** Original catalog: $system.audioOutput; runtime 1.10. */
+  audioOutput(): {"name": string; "kind": string; "volume": number; "muted": boolean};
+  /** Original catalog: $system.supports; runtime 1.8. */
+  supports(name: string): boolean;
 };
 
 /** Original native implementation: Packages/HanlinPlatform/Sources/HanlinScriptWidgetOriginal/Original/Widget/API/ScriptWidgetRuntimeWeather.swift */
