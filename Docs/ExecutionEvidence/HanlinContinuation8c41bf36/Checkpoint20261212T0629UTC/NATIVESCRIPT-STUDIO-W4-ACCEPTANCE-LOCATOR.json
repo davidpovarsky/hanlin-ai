@@ -1,0 +1,37 @@
+{
+  "schema": "M_W4_CURRENT_REQUIREMENT_INTAKE_CAPSULE_V1",
+  "entries": [
+    {
+      "name": "HANDOFF.json",
+      "provenance": "Authored bounded attribution from one privately retained current task read; no source/runtime execution.",
+      "pin": {
+        "bytes": 691,
+        "sha256": "64f2eab9a991ac1080be02773be5dc8b99378c31ab4b620764ff4d19f680d459",
+        "gitBlob": "45374ad9305fb8020df7cc3a112b70711ab22a6e"
+      },
+      "text": "{\n  \"schema\": \"M_W4_REQUIREMENT_INTAKE_HANDOFF_V1\",\n  \"status\": \"EXISTING_ORIGINAL_UI_ACCEPTANCE_LOCATOR_NO_NEW_SOURCE_PROPOSAL\",\n  \"taskID\": \"1221078484607767\",\n  \"findings\": {\n    \"bytes\": 2910,\n    \"sha256\": \"511182df80485fcb1ec1cf115924d46e6c40c3419e9ae897e215164b5f00a587\",\n    \"gitBlob\": \"7c58a92d0203cb2951c7726c5a39a4af839b863e\"\n  },\n  \"positiveOriginalAcceptanceSource\": \"15b2857a21c60855cb90abbc4e438addf4a32997\",\n  \"sourceCalls\": 0,\n  \"native\": 0,\n  \"tests\": 0,\n  \"disposition\": \"Preserve as a positive original UI acceptance locator. No source edit is justified by this metadata-only intake; current source/owner/runner gates remain open.\",\n  \"privateTaskInputIncluded\": false\n}\n"
+    },
+    {
+      "name": "FINDINGS.json",
+      "provenance": "Authored bounded attribution from one privately retained current task read; no source/runtime execution.",
+      "pin": {
+        "bytes": 2910,
+        "sha256": "511182df80485fcb1ec1cf115924d46e6c40c3419e9ae897e215164b5f00a587",
+        "gitBlob": "7c58a92d0203cb2951c7726c5a39a4af839b863e"
+      },
+      "text": "{\n  \"schema\": \"M_W4_EXISTING_REQUIREMENT_METADATA_INTAKE_V1\",\n  \"status\": \"EXISTING_ORIGINAL_UI_ACCEPTANCE_LOCATOR_NO_NEW_SOURCE_PROPOSAL\",\n  \"taskID\": \"1221078484607767\",\n  \"read\": {\n    \"returnedAtUTC\": \"2026-12-13T00:23:02.955Z\",\n    \"taskOpen\": true,\n    \"modifiedAtUTC\": \"2026-12-12T19:58:52.028Z\",\n    \"returnedCommentCount\": 50,\n    \"commentLimit\": 50,\n    \"privateInputRetained\": true,\n    \"rawPrivateInputEmbedded\": false\n  },\n  \"result\": \"The existing Studio requirement has substantial original source and component history. Its bounded current task history supplies a positive original authored UI acceptance case; it does not establish a new missing implementation or a current unowned source hunk.\",\n  \"positiveLead\": {\n    \"commit\": \"15b2857a21c60855cb90abbc4e438addf4a32997\",\n    \"branch\": \"hanlin/studio-native-values-after-miniapps-20261206-8c41bf36\",\n    \"attribution\": \"Task-reported original source publication, not freshly fetched or qualified in this intake.\",\n    \"reportedCase\": \"NativeScript example through the original Gallery and Studio; unit alternatives and required fields; cancel without saving; original Apply/DTO/Workspace; build/install, cold launch and reopening the same source.\",\n    \"reportedAcceptance\": \"AUTHORED_NOT_RUN for the added App/UI case in the returned history.\",\n    \"remainingQualification\": \"Exact current source adoption, original selector/target, source owner, installed inputs and finite runner admission remain separate. No native permission or physical slot is inferred.\"\n  },\n  \"alreadyPresentHistory\": [\n    {\n      \"source\": \"f9a16e56d1ca5c2fd2d5c22fd7cc36edb9c2134d\",\n      \"meaning\": \"Task-reported earlier draft component acceptance; not full App/UI acceptance and not rerun.\"\n    },\n    {\n      \"source\": \"777a4b3abd903f9f358f3fb46a52c11682a82739\",\n      \"meaning\": \"Task-reported structured/native compatibility correction and retained Host evidence; do not recreate the correction or replay accepted cohorts.\"\n    },\n    {\n      \"source\": \"989f9f0771defbbde5b5a917cb746129e1eb89e5\",\n      \"meaning\": \"Latest returned task activity describes separate SDK documentation integration, not execution or adoption of the Studio UI case.\"\n    }\n  ],\n  \"boundaries\": [\n    \"No current Main UI replacement, compiler/SDK authoring or source writer is acquired by this metadata read.\",\n    \"No original requirement is declared fulfilled merely because source exists or prior component tests passed.\",\n    \"No broad task census, source-body scan, Git source read, host probe, runner, test or native operation occurred.\",\n    \"No source candidate is proposed from an old source's absence; existing accepted fixes and current pending M/H/B scopes remain separate.\"\n  ],\n  \"counts\": {\n    \"privateTaskReads\": 1,\n    \"sourceGET\": 0,\n    \"sourceWrites\": 0,\n    \"compiler\": 0,\n    \"tests\": 0,\n    \"native\": 0\n  },\n  \"sealedAtUTC\": \"2026-12-13T00:24:52.166Z\"\n}\n"
+    },
+    {
+      "name": "PRIVATE-INPUT-BOUNDARY.json",
+      "provenance": "Authored bounded attribution from one privately retained current task read; no source/runtime execution.",
+      "pin": {
+        "bytes": 708,
+        "sha256": "2e38f3c65c82b049290bc90f6b451bb11fb2d652abd18e6b8d58d8fbc0be67be",
+        "gitBlob": "61a451a3dcfa1b65fdd26245dd53147fbed30c17"
+      },
+      "text": "{\n  \"schema\": \"M_W4_PRIVATE_INPUT_BOUNDARY_V1\",\n  \"status\": \"AUTHORED_ATTRIBUTION_ONLY\",\n  \"taskID\": \"1221078484607767\",\n  \"meaning\": \"The complete actual task provider is retained privately for this intake. This artifact contains only the author's bounded requirement/source-history attribution. It excludes raw task notes, comments, provider text, account metadata and private excerpts.\",\n  \"notClaimed\": \"No whole-task-history completeness beyond the returned bounded response; no Git source qualification from task-reported commit IDs.\",\n  \"sourceEvidence\": \"Future source or runner qualification must use the actual original route and current ownership; no substitute test or acceptance was created.\"\n}\n"
+    }
+  ],
+  "recordCount": 3,
+  "aggregateBytes": 4309
+}

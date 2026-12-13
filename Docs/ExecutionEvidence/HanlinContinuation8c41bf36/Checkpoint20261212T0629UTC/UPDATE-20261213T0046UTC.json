@@ -1,0 +1,222 @@
+{
+  "schema": "HANLIN_CONTINUATION_EVIDENCE_APPEND_V1",
+  "createdAtUTC": "2026-12-13T00:46:00Z",
+  "author": "/root",
+  "priorCommit": "e7803733240b62eaf73335157c9cf27503e0c21f",
+  "priorTree": "c91df34bdbfe9521ecf6883b5200081f79c10f14",
+  "priorEntryCount": 297,
+  "entries": [
+    {
+      "name": "ENDPOINT-PARSE-ADMISSION-CANDIDATE.json",
+      "pin": {
+        "bytes": 991161,
+        "sha256": "a0906bdac6ef3483b37144314f3fda185f209cc0d42eca24127d593169f2ba65",
+        "gitBlob": "39e379dbd36d180b6064da2c596bdf9766643e30"
+      },
+      "status": "H6 frozen;12 authored invocations NOT_RUN"
+    },
+    {
+      "name": "ENDPOINT-PARSE-ADMISSION-SOURCE-PEER.json",
+      "pin": {
+        "bytes": 102372,
+        "sha256": "3ba020142ebdfebbcd32f2fb0947d972594966aed823cfb0f4ec5e3ce5c91f5a",
+        "gitBlob": "84d5f7eb7d132cc185b2edf2ce7e7f4692af5c8d"
+      },
+      "status": "Sole M SOURCE_CLEAR; author consumed"
+    },
+    {
+      "name": "COMPACT-OPENAI-COMPLETION-TAIL-CANDIDATE.json",
+      "pin": {
+        "bytes": 1119778,
+        "sha256": "fe8d126646dde080ba5d5368fea1ab016ae9ab3303c31468c31950f1ab343bc4",
+        "gitBlob": "64dd6530350e3942e162c1af06db7c0eb8c633e4"
+      },
+      "status": "H7 frozen;5 authored invocations NOT_RUN"
+    },
+    {
+      "name": "COMPACT-OPENAI-COMPLETION-TAIL-SOURCE-PEER.json",
+      "pin": {
+        "bytes": 108115,
+        "sha256": "1e9e7ebc0bb94ac2225231652478a26b4e795ba1c41b9ac93a63c8af02f6091b",
+        "gitBlob": "cc8807ad7ad62ea20ea772b803b012389f460065"
+      },
+      "status": "Sole M SOURCE_CLEAR; author consumed"
+    },
+    {
+      "name": "WORKFLOW-VALUE-APPLY-DRAFT-CANDIDATE.json",
+      "pin": {
+        "bytes": 539789,
+        "sha256": "f2ba054764f607c723881a659d9e8c71b9c2528fc6aad0a0706df104a53a2b93",
+        "gitBlob": "ed412b8d4a6500d16a557d412bfcc73627225d99"
+      },
+      "status": "B12 frozen; native disabled dispatch unobserved"
+    },
+    {
+      "name": "WORKFLOW-VALUE-APPLY-DRAFT-SOURCE-PEER.json",
+      "pin": {
+        "bytes": 55409,
+        "sha256": "91c1e7fb0c791d13c61129729f503d50f1da33767cb656a5f889c9cd31bf1363",
+        "gitBlob": "25f202501727703054b50ad4b7657a935908fdb0"
+      },
+      "status": "Sole M SOURCE_CLEAR; author consumed"
+    },
+    {
+      "name": "MINIAPPS-IMPORT-PREVIEW-CONSUMER-NO-EDIT.json",
+      "pin": {
+        "bytes": 14520,
+        "sha256": "2f15f1f65b3d44481931cc3031f1bfadba57c7c23f54443f415cb9abba7d8b16",
+        "gitBlob": "3eb1671d62c5d2a0489ba649846e99f5a7fdda0a"
+      },
+      "status": "Bounded existing preview/source behavior"
+    },
+    {
+      "name": "AGENT09-CURRENT-SOURCE-TRACE.json",
+      "pin": {
+        "bytes": 186125,
+        "sha256": "ac6f696dfa22922e41332524efb9fba64baa4c34c474a5c37a6004bc02232405",
+        "gitBlob": "dd39909357cf55d05c5dd4447b08f8398d48632e"
+      },
+      "status": "Exact current6508 Coordinator body, not whole module absence"
+    },
+    {
+      "name": "AGENT09-ORIGINAL-C1-RECOVERY.json",
+      "pin": {
+        "bytes": 691343,
+        "sha256": "c992c65e5f1f73da67bbb3390f1d381a7365bab898c0cc2c0075e2bd94116ecc",
+        "gitBlob": "027de52bce995e8c0a0de5e1b97808b6efb6f80b"
+      },
+      "status": "Original producer recovered; historical raw log missing"
+    },
+    {
+      "name": "FALLBACK-FETCH-CANCELLATION-CANDIDATE.json",
+      "pin": {
+        "bytes": 783803,
+        "sha256": "e68495c9b4075ba2965fd2713232678b77966d1cf50e8b1b51a4257490a3b0c4",
+        "gitBlob": "9136a41f7f1223074927d910fe4810095f72463f"
+      },
+      "status": "H8 frozen;2 authored invocations NOT_RUN"
+    },
+    {
+      "name": "FALLBACK-FETCH-CANCELLATION-SOURCE-PEER.json",
+      "pin": {
+        "bytes": 86357,
+        "sha256": "0505e5b2ac9eff6092371edc56a687e9d2ab46e45c51afd148a4cf75643ca862",
+        "gitBlob": "8ce82c638f6eed228294656b6e13f3e2105dac02"
+      },
+      "status": "Sole M SOURCE_CLEAR; author consumed"
+    },
+    {
+      "name": "METADATA-CACHE-CITATION-CONSUMERS-NO-EDIT.json",
+      "pin": {
+        "bytes": 98013,
+        "sha256": "b533a77832dc208287a385c54c78c4c692466c4bd505e549b3dbd05a1b459891",
+        "gitBlob": "95a9f8de5c532b55d5b2cf86f9f9cf7a65ffed1b"
+      },
+      "status": "Bounded original-source behavior; no product/native acceptance"
+    },
+    {
+      "name": "MINIAPPS-RECEIVE-TRANSFER-CONSUMER-NO-EDIT.json",
+      "pin": {
+        "bytes": 118504,
+        "sha256": "650cf143a03d1b782884b484384bce13e66b5cb3445643f15e32ff36124abb9f",
+        "gitBlob": "e6194385f00f8475d83bf7b5694d082e4a382521"
+      },
+      "status": "Sanitized authored source/history; raw private task records excluded"
+    },
+    {
+      "name": "AGENT09-COHERENT-C2-RECOVERY.json",
+      "pin": {
+        "bytes": 1717988,
+        "sha256": "98d1e0da434e2bf302f68cb710764f377684eed6554fa331d4e44bd125973ed4",
+        "gitBlob": "5dc142568fb03c9e34eb92bcda9ec4dd300f6d0a"
+      },
+      "status": "Original6ef/8e6 recovered; C2 later native/current adoption unjoined"
+    },
+    {
+      "name": "TASKWORKSPACE-PINNED-KIT-API-CONTEXT.json",
+      "pin": {
+        "bytes": 187279,
+        "sha256": "ded03db598a1d5e3ef15a4139b93b802129ca214a8948df84eeb749f77f40e20",
+        "gitBlob": "ae5fb9d73fa566078998675ebbef42e059e8099d"
+      },
+      "status": "Exact6492 API only; original27 cases not replayed"
+    },
+    {
+      "name": "GEMINI-PROMPT-FEEDBACK-CANDIDATE.json",
+      "pin": {
+        "bytes": 959898,
+        "sha256": "bcb67fa1ffb573ac6cf3d28ed697e00118a31a7367eeb8c8829398c5bc214f36",
+        "gitBlob": "c00e7b61025c5f9cf228de11e129c4530ed61bbe"
+      },
+      "status": "H9 frozen;13 authored invocations NOT_RUN; upstream lineage correction required in sole peer"
+    },
+    {
+      "name": "SHARE-INBOX-PREPARATION-LIFETIME-CANDIDATE.json",
+      "pin": {
+        "bytes": 534535,
+        "sha256": "9b85fe6bdd20550a72aa3fb5896c147bafc93a02b31f157cbd2560936b09ff72",
+        "gitBlob": "df2f06077477688da23da4eeda784480213ae814"
+      },
+      "status": "M8 conditional component proposal; currentMain mount unqualified"
+    },
+    {
+      "name": "NATIVESCRIPT-STUDIO-W4-ACCEPTANCE-LOCATOR.json",
+      "pin": {
+        "bytes": 5854,
+        "sha256": "5d26cb110fd3dfb580b0375654b6abb74474341d5b586f76d36b32d651e27142",
+        "gitBlob": "4af7d1f1c842c5abd3d0e35e126c5ae6b6d37f55"
+      },
+      "status": "Authored requirement attribution; original UI case not rerun"
+    },
+    {
+      "name": "SHARE-INBOX-PREPARATION-LIFETIME-SOURCE-PEER.json",
+      "pin": {
+        "bytes": 80781,
+        "sha256": "66ff7ffb990f67b1432ab591f90cb7fafadcebf76866d4c1b8df03a37e8c21cc",
+        "gitBlob": "5a93cd0f9d080bb8516622b692aee17795058147"
+      },
+      "status": "Sole H SOURCE_CLEAR; no native/currentMain acceptance"
+    },
+    {
+      "name": "APPLE-CATALOG-IMPLEMENTATION-FILTER-CANDIDATE.json",
+      "pin": {
+        "bytes": 1247823,
+        "sha256": "dddaec5990ae82ea2da11753796ac3d1f1b0245e5ffa32ca254baa1d325973f2",
+        "gitBlob": "30a4f03e9d330e54c100ca09e82fa26c61da8e96"
+      },
+      "status": "B13 three-file frozen proposal; sole M peer pending"
+    },
+    {
+      "name": "GEMINI-PROMPT-BLOCK-PEER.json",
+      "pin": {
+        "bytes": 80087,
+        "sha256": "1155ab03c1bbc11f771fb7de6c84bc2053fad617b2a16211fc9240272ec73fea",
+        "gitBlob": "cad9d1517f678b53ae631189adc0345f04deab9a"
+      },
+      "status": "H9 sole M source peer CLEAR; author consumed; M01 metadata correction explicit;13 NOT_RUN"
+    },
+    {
+      "name": "TASK-WORKSPACE-ORIGINAL-SESSION-API.json",
+      "pin": {
+        "bytes": 203934,
+        "sha256": "8a56f12d0e56157a8794ccaeb898eda73d6b60722aa98bfa924ddf99b8f388c5",
+        "gitBlob": "433c4891d48ee3aeac032b1ff1a079d5992a666b"
+      },
+      "status": "Original d7 session/catalog/identity defining API context; source only; no execution"
+    }
+  ],
+  "claims": [
+    "All 297 prior evidence paths and blob identities are preserved. This append adds 22 complete immutable capsules and this index.",
+    "Source peers H6,H7,H8,H9,B12,M8 are closed and author-consumed; B13 is a frozen candidate and its peer closure is separate. No represented source-publication plan entered.",
+    "H9 peer M01 explicitly corrects an upstream metadata attribution. The OpenAI Sources tree is not claimed as a Google provider ancestor; direct immutable Google source receipts remain preserved.",
+    "Original AGENT09 C1/coherent 6ef/fixture 8e6 artifacts and actual historical receipts are reused. C2 16 methods/29 cases remain pending the original executor.",
+    "Original TaskWorkspace d7 and Kit6492 defining APIs are held. Their API context is not mounted consumer, native, app or release acceptance.",
+    "No raw Asana census, private task notes, email bodies, secrets or private Mini execution command are added."
+  ],
+  "limits": [
+    "H6 12,H7 5,H8 2,H9 13 authored invocations are NOT_RUN.",
+    "M8 current Main constructor/mount is unqualified; SDK four-lane no-overlap is narrow and separate from Main/PRO owners.",
+    "NativeScript Studio W4 case15b2857 remains authored NOT_RUN in task history; no current native result.",
+    "All no-edit findings are bounded source conclusions only. No new native pass, build, signing, upload or TestFlight result is claimed."
+  ]
+}
