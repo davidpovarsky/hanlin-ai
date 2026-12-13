@@ -1,0 +1,119 @@
+{
+  "schema": "H_REACTIONS13DEC_ORIGINAL_OWNER_AND_APPROVAL_HANDOFF_V1",
+  "atUTC": "2026-12-13T21:15:14.034Z",
+  "status": "NEW_REQUIREMENT_INTAKE_CLOSED_ORIGINAL_OWNER_ASSIGNED_H_WRITER_NOT_OPENED",
+  "author": "/root/hanlin_release",
+  "coordinator": "/root",
+  "task": {
+    "id": "1221448416377350",
+    "name": "[P0][HANLIN-REACTIONS-13DEC] סרגל תגובות מונפש בסגנון Telegram — Shared UI SDK + Lab + App + QA",
+    "parent": {
+      "gid": "1221200618285012",
+      "name": "[P0] Hanlin SDK — ממשק משותף מלא והטמעה ב-Hanlin AI ובכלל הצרכנים"
+    },
+    "createdAt": "2026-12-13T20:36:34.110Z",
+    "modifiedAt": "2026-12-13T20:38:43.085Z",
+    "completed": false,
+    "assignee": null,
+    "numSubtasks": 0,
+    "url": "https://app.asana.com/1/1219597879016953/project/1219603102275846/task/1221448416377350"
+  },
+  "evidence": {
+    "currentTaskReads": 1,
+    "commentsRead": 1,
+    "request": {
+      "task_id": "1221448416377350",
+      "include_comments": true,
+      "comment_limit": 50,
+      "include_subtasks": true,
+      "opt_fields": "gid,name,notes,completed,created_at,modified_at,assignee.gid,assignee.name,parent.gid,parent.name,projects.gid,projects.name,num_subtasks,permalink_url"
+    },
+    "entered": "2026-12-13T21:13:08.753Z",
+    "returned": "2026-12-13T21:13:10.273Z",
+    "providerPin": {
+      "bytes": 14111,
+      "sha256": "df937e9f60ed159039426162fd6c3c94192c31f2ac25f2aefe7b3dfbcc4663ac",
+      "gitBlob": "a4672c99063eaca47291bab1bef24b76af20ba79"
+    },
+    "rawPrivateProviderEmbedded": false
+  },
+  "ownership": {
+    "originalUIAndSDKOwner": "conv-f0c3921f61a54a17bf01be2393d744fa",
+    "soleIntegrationAndReleaseOwner": "PRO-03 / conv-654f38d98b684c9d992f9866ade046d5",
+    "CoreSharedStoreRole": "Coordinate only if existing-store persistence is needed; no parallel renderer/store is authorized.",
+    "requiredACK": "Actual current base, branch, worktree and exact file ownership from the original owner.",
+    "currentVerifiedACK": null,
+    "assigneeNullIsNotVacancy": true,
+    "H": "Requirements and retained-source handoff only. No competing component, consumer, Lab, store, source-ref or native writer."
+  },
+  "currentInstructionOrder": [
+    {
+      "source": "Task notes at creation",
+      "meaning": "Actual modular SDK feature and Lab/App QA requested; original UI/SDK and PRO-03 owners retained, frozen149204 untouched, no Main/signing before gates."
+    },
+    {
+      "source": "Later owner clarification",
+      "commentID": "1221448330030642",
+      "atUTC": "2026-12-13T20:38:43.085Z",
+      "meaning": "Original Telegram-iOS source reuse takes priority where licensing permits. Clean-room imitation is not the default; do not switch to it without owner approval."
+    }
+  ],
+  "allowedByCurrentTask": {
+    "sourceAudit": "File/commit/license and complete real dependency/asset closure for the original selected upstream source.",
+    "isolatedExperiment": "An internal isolated original-source experiment with pinned upstream, a minimal adapter and a documented diff/dependency closure.",
+    "limitation": "The task-level internal experiment instruction does not supply a current host/operator/resource window or transfer original SDK file ownership to H."
+  },
+  "explicitFurtherDecisions": [
+    "No integration into the closed SDK or distribution until license compatibility is established.",
+    "If GPL applies to the combined product, a separate owner decision for GPL-compatible distribution or alternative permission is required.",
+    "Framework/Swift Package packaging does not remove the stated license gate.",
+    "The clarification does not authorize publishing our product code or TestFlight uploads.",
+    "All native build/archive/sign/TestFlight must stay on PRO-03's original release route and current capacity gates."
+  ],
+  "exactAuditInputsRequested": [
+    "Original owner's pinned upstream commit and actual ReactionContextNode.swift body/path receipt already referenced by the owner.",
+    "ReactionContextBackgroundNode and ContextUI closure.",
+    "AnimatedStickerNode/Lottie, AsyncDisplayKit/Display, AnimationCache/MultiAnimationRenderer closure.",
+    "AccountContext/TelegramCore/EmojiPager and the actual referenced assets.",
+    "File-specific licenses, permissive component evidence versus GPL scope; no inferred license from a package label."
+  ],
+  "independentPossibleSlice": {
+    "proposed": "Bounded read-only provenance/license/dependency matrix from the original owner's exact source pin, if it is explicitly handed off and not already under that owner's audit.",
+    "scopeNotYetGranted": "No separate native experiment, component implementation or product merge is assigned to H by a null Asana assignee.",
+    "immediateHandoff": "Root should obtain/reuse the original owner's current ACK and already-held upstream pin/body/closure. This avoids a duplicate or differently pinned source audit.",
+    "currentMissing": {
+      "exactUpstreamCommit": null,
+      "originalSourceBodyReceipt": null,
+      "auditWriterDisposition": null,
+      "nativeWindow": null
+    }
+  },
+  "preservedProductRequirements": {
+    "component": "One public modular SwiftUI/UIKit component within original HanlinChatUI/PresentationKit context-menu, selection and message-action state; stable conversation/message identity, typed reaction IDs/capabilities/anchors/host callbacks/slots.",
+    "interactions": "Long press plus VoiceOver/keyboard/pointer; rounded blurred reaction pill, separate expansion picker, drag hover, haptics, dismiss/Escape and message-bound animation with Reduce Motion fallback.",
+    "data": "Toggle/select/replace/removal per host capability, existing store only when persistence is needed, error rollback/retry and recycle identity protection; no provider transmission without explicit host contract.",
+    "preservation": "Keep chat/Composer/Model picker, scrolling/streaming, quote/range selection, copy/fork/edit/retry and supported existing actions. No fake unsupported Telegram actions.",
+    "references": "Seven task-specified initial reactions and a separate full emoji expansion are design requirements, not fetched Telegram assets."
+  },
+  "acceptance": [
+    "Original-source/contracts/ADR/license audit.",
+    "Single SDK implementation with real state/geometry/rapid-tap/isolation/persistence/error unit coverage.",
+    "Native Lab reference with HE/EN states, screenshots/video, accessibility, measured hitch/memory, 60fps target, Reduce Motion and Dynamic Type.",
+    "Hanlin AI consuming the same library/UI with streaming/scroll/rotation/message regressions.",
+    "Version/pin/manifest and actual consumer evidence, then relevant opt-in consumers by original ownership.",
+    "Native/archive/sign/TestFlight through PRO-03 only; exact source/test/xcresult/media/release evidence."
+  ],
+  "counts": {
+    "taskReads": 1,
+    "newSourceGETs": 0,
+    "upstreamReads": 0,
+    "sourceHunks": 0,
+    "sourcePlans": 0,
+    "LabChanges": 0,
+    "host": 0,
+    "compiler": 0,
+    "tests": 0,
+    "release": 0
+  },
+  "outcome": "New requirement is positively owned and not complete. H has identified the exact next handoff and will not reopen old ChatUX or infer a free UI writer."
+}

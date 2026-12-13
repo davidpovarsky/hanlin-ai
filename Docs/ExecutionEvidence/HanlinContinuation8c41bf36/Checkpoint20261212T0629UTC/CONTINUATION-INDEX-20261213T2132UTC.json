@@ -1,0 +1,133 @@
+{
+  "schema": "HANLIN_CONTINUATION_PRODUCT_EVIDENCE_INDEX_V1",
+  "createdAtUTC": "2026-12-13T21:32:25Z",
+  "previousHead": "b9f3f52f34c7c32256de3fc6b8657021c484d75c",
+  "previousRows": 783,
+  "preservedAllPreviousRows": true,
+  "newArtifacts": [
+    {
+      "filename": "INT06-FIXTURE-ROOT-MECHANICAL-20261213T2132UTC.json",
+      "bytes": 6440,
+      "sha256": "aa2c80e9e443037e5292756f9a1bdb1de64577cbcbf46964d532efc42ee38b30",
+      "gitBlob": "84117559da6de8c1c6b1f026964d9cb5fe117c30"
+    },
+    {
+      "filename": "INT06-FIXTURE-NATIVE-ROUTE-20261213T2132UTC.json",
+      "bytes": 114360,
+      "sha256": "37cf7d7a508b16f72c3f2aeb9960690d834c49a222c7187ed439b99dc30eb963",
+      "gitBlob": "808d4275361cfa53e2804cfa41aebacf64051a16"
+    },
+    {
+      "filename": "INT06-FIXTURE-ACTUAL-PUBLICATION-20261213T2132UTC.json",
+      "bytes": 850617,
+      "sha256": "b5f7d7e6ec1438248ec674ec11ec8b9b426bf151bc332826b841a97306f7651d",
+      "gitBlob": "68b42d23af4f697c338f030fe8b753e0e2231d60"
+    },
+    {
+      "filename": "CENTER-CURRENT-OWNER-QUERY-20261213T2132UTC.json",
+      "bytes": 4651,
+      "sha256": "7cf3ce51feacaf7bcd5d5cfb27abe89856350c0c2f1e8a459a7093c3cd64d103",
+      "gitBlob": "f5e096c9a9f600adb84999f8a9dca4e232bcc800"
+    },
+    {
+      "filename": "CENTER-CURRENT54-PROPOSAL-20261213T2132UTC.json",
+      "bytes": 926250,
+      "sha256": "6deceb27159096e69102a9b00525e37413a768c2de8c7a2d4d39f6cccc886522",
+      "gitBlob": "130d0a7e3bb8813ba7dd2c42c0e0c7281b10ec1a"
+    },
+    {
+      "filename": "CENTER-CURRENT54-MECHANICAL-20261213T2132UTC.json",
+      "bytes": 139026,
+      "sha256": "05cb4419b5c4755f96881712af8efa0ce01b6a18f65304716391f980829c3fb6",
+      "gitBlob": "99f15b117b6df6cc65a43d4f4ec57d39cad42d94"
+    },
+    {
+      "filename": "CENTER-CURRENT54-AUTHOR-20261213T2132UTC.json",
+      "bytes": 11696,
+      "sha256": "4ebae5ca9ea8b0cb68aa56e68afdc19ac177cec36f4c113552bc307a296f8da4",
+      "gitBlob": "f82e511b214d6ceb9f3d53c472904acf2d144403"
+    },
+    {
+      "filename": "MEMORY09-LEGACY-EXPORT-TRACE-20261213T2132UTC.json",
+      "bytes": 59663,
+      "sha256": "33aea2ea1b8aa2e20c25c1b2be4c08e43c7895db78990f0d02c88760f3d2ed4f",
+      "gitBlob": "514b83dbc14a688bda6c29d3d926cdaa85f31a27"
+    },
+    {
+      "filename": "MEMORY09-SHARED-HISTORY-TRACE-20261213T2132UTC.json",
+      "bytes": 182657,
+      "sha256": "329226c13782d9e24af09d67dbd001314e442152349c84e5944ec6adfcc7941e",
+      "gitBlob": "1b76e63d01536542868d8ccf5eb04cccaef22840"
+    },
+    {
+      "filename": "MEMORY09-LEGACY-WRITER-TRACE-20261213T2132UTC.json",
+      "bytes": 343967,
+      "sha256": "10f8c346b257cc65f2627c80c3c4a3247e63a7b0563d8cde6dc29b1d345f62b4",
+      "gitBlob": "05f1f684507626c2d37e82b76c4475342abc3f66"
+    },
+    {
+      "filename": "REACTIONS-ORIGINAL-OWNER-HANDOFF-20261213T2132UTC.json",
+      "bytes": 7262,
+      "sha256": "548bcb60fdee9ad62cf62ba119b737ecd088693448f3792790216af9a969f260",
+      "gitBlob": "f47e17c7917540b584f818369ff90c7b2724ac77"
+    },
+    {
+      "filename": "WIDGET-NUMBER-PRODUCER-FINDING-20261213T2132UTC.json",
+      "bytes": 150713,
+      "sha256": "868b48b03e40bf439c9f4536ebe6f91fea51bfbe522f1447d14803d0d66926fc",
+      "gitBlob": "aff12a198e2c036ccb2cc30a3717325cd5c03c4f"
+    },
+    {
+      "filename": "WIDGET-NUMBER-CF-DRAFT-HISTORICAL-QUERY-20261213T2132UTC.json",
+      "bytes": 5876,
+      "sha256": "e2c49afefa4cedc8ea1c41c38861fbef3c81a104ef63922c71619e9b7d344a7d",
+      "gitBlob": "03172310f454ec647ff8fdd24d26a5577de93bb9"
+    },
+    {
+      "filename": "APPLE-NATIVE-UI-INTAKE-NO-EDIT-20261213T2132UTC.json",
+      "bytes": 5624,
+      "sha256": "3c13debe1bdbe0d48f40243df69dee28d20dfded2c6bd65d45fb8fa2def533ba",
+      "gitBlob": "d2f5174a49f085d2f756f5527cd22c09bb403db2"
+    },
+    {
+      "filename": "INT06-FIXTURE-ROOT-ACTUAL-CLOSURE-20261213T2132UTC.json",
+      "bytes": 6058,
+      "sha256": "288b49d53d45ba37019c0fa9720be8b91302e07163484a44459971c6247cedc6",
+      "gitBlob": "9b83ab2c2597eb2587e9fa962f8ae8ae4d5a47e1"
+    }
+  ],
+  "expectedDirectoryRows": 799,
+  "publications": {
+    "count": 7,
+    "newFixture": {
+      "commit": "a3cab73d5badc593e60e20ce1e9421795496111f",
+      "tree": "1e7de0005bf38740a7bfffc8ff6c4d026f60cc69",
+      "soleParent": "c6b445f0a21276b146c9706bf8311f1fa1abd69e",
+      "terminal": "68b42d23af4f697c338f030fe8b753e0e2231d60",
+      "sourceReleaseUTC": "2026-12-13T21:12:26.937Z",
+      "rootActualReadback": "FULL_CLOSED",
+      "calls": 9,
+      "newNativeInvocations": "7 AUTHORED_NOT_RUN"
+    },
+    "previousSix": "Preserved in the complete previous anchor. No source calls repeated."
+  },
+  "center": {
+    "status": "CURRENT54_MECHANICAL_CLEAR_AUTHOR_ACCEPTED_UNCHANGED",
+    "candidate": "130d0a7e3bb8813ba7dd2c42c0e0c7281b10ec1a",
+    "mechanical": "99f15b117b6df6cc65a43d4f4ec57d39cad42d94",
+    "author": "f82e511b214d6ceb9f3d53c472904acf2d144403",
+    "originalSemanticPeer": "ca8592ea7b15fd0ffd20cca357eb86fd84d1f145",
+    "semanticReviewRepeated": 0,
+    "sourceCalls": 0,
+    "ownerDisposition": "Current exact Main and SDK quartets NONE; precise PRO still pending at this index."
+  },
+  "otherWork": {
+    "memory09": "Positive original conversation export/history/writer route, NO_EDIT; exact private adapter and owner continuation sent. No parallel schema/store/parser.",
+    "reactions": "Original UI/SDK and PRO ownership retained; later original-source-first/license decision applies. No duplicate audit or Main/UI Lab writer.",
+    "appleNative": "Bounded existing preview/share consumer intake NO_EDIT; existing named scopes preserved.",
+    "widget": "Concrete numeric classification defect finding. CFNumberCompare query031 is a historical unentered draft; final original-block upper-edge choice is being qualified. No frozen source plan or actual source operation."
+  },
+  "nativeStatus": "Original SDK strict6 accepted/18 unproved remains FAILED_OR_PARTIAL. Existing original Main CI continues. No new native acceptance or TestFlight publication is claimed here.",
+  "privacy": "Product source evidence only. Private host allocation, identity, keychain, credentials and signing-control bodies are excluded.",
+  "noRepeatedExecution": true
+}

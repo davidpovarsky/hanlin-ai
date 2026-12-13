@@ -1,0 +1,77 @@
+{
+  "schema": "B_SKILLCENTER_ORIGINAL_OBSERVER_CURRENT54_EXACT_WRITER_QUERY_V1",
+  "createdAtUTC": "2026-12-13T21:05:06.534Z",
+  "task": "1221194203688852",
+  "repository": "davidpovarsky/hanlin-ai",
+  "parent": "54e6908d845cc76d7802020319c5b4cfb4608ff1",
+  "branch": "hanlin/skill-center-store-revision-54-8c41bf36",
+  "path": "AI_HLY/Downstream/AgentSkills/UI/SkillCenterView.swift",
+  "before": {
+    "bytes": 26512,
+    "sha256": "98ddf788ba7f2a0ce84587b77d5a0eea7ccd7ff0c9c152e4d0ef6f0652bd73c8",
+    "gitBlob": "014fa4d9f61ad4a79518530e3d1fc9abe8c1c192"
+  },
+  "after": {
+    "bytes": 26775,
+    "sha256": "f44db58136e6e8b6bfd9b8a4e1ae863d26d939cea6360916708240550ac7c72c",
+    "gitBlob": "7758b17117405f639d461cdf9385b84be58b8565"
+  },
+  "patch": {
+    "bytes": 1368,
+    "sha256": "547c426a56c8178760309b1a55ce207a011b090ae724d8b3397be2d6dfdb9df0",
+    "gitBlob": "86c05f65c9846fe0c51c6808a025429ba108c822"
+  },
+  "fullPatch": "diff --git a/AI_HLY/Downstream/AgentSkills/UI/SkillCenterView.swift b/AI_HLY/Downstream/AgentSkills/UI/SkillCenterView.swift\nindex 014fa4d9f61ad4a79518530e3d1fc9abe8c1c192..7758b17117405f639d461cdf9385b84be58b8565\n--- a/AI_HLY/Downstream/AgentSkills/UI/SkillCenterView.swift\n+++ b/AI_HLY/Downstream/AgentSkills/UI/SkillCenterView.swift\n@@ -173,6 +173,7 @@\n     @State private var searchQuery: String = \"\"\n     @State private var customRecords: [StoredSkillRecord] = []\n     @State private var allSkills: [HanlinSkillDescriptor] = []\n+    @State private var loadedStoreRevision: UInt64?\n     @State private var compatibilityRefreshID = UUID()\n \n     @State private var showImporter: Bool = false\n@@ -267,6 +268,10 @@\n             reloadData()\n             persistenceError = SkillStore.shared.persistenceFailure\n         }\n+        .onChange(of: SkillStore.shared.revision) { _, current in\n+            guard loadedStoreRevision != current else { return }\n+            reloadData()\n+        }\n         .refreshable {\n             reloadSavedSettings()\n         }\n@@ -372,6 +377,7 @@\n         customRecords = store.allStoredRecords()\n         // Installed metadata includes disabled entries; execution still uses the catalog's executable view.\n         allSkills = HanlinSkillCatalog.shared.allInstalledSkills()\n+        loadedStoreRevision = store.revision\n     }\n }\n \n",
+  "scope": "Only optional loadedStoreRevision State, the guarded original Store.revision observer and revision capture after original two snapshot reads; three hunks6+/0.",
+  "original": {
+    "author": "/root",
+    "proposal": {
+      "bytes": 417006,
+      "sha256": "22928cbc34f3b22d69d89a6002c9ba86e926ecc6836184142ebd29dba85ca992",
+      "gitBlob": "7f641a55602450b4aa717c8641971f9a82a690fd"
+    },
+    "soleHpeer": {
+      "bytes": 37106,
+      "sha256": "669341f33d81ac80354312ec2cb4aba814b22eb0bae4466ea52ca370c43263fe",
+      "gitBlob": "ca8592ea7b15fd0ffd20cca357eb86fd84d1f145"
+    },
+    "verdict": "CLEAR_EXACT_ORIGINAL_REVISION_REFRESH_SOURCE_ONLY",
+    "originalParent": "92997799cbba2f303ca53bcf47e390b0932a34f8",
+    "originalPlannedRefObservation": {
+      "status": 404,
+      "atUTC": "2026-12-13T21:01:33.481Z",
+      "notHistoryAbsence": true
+    }
+  },
+  "current": {
+    "root": "6823ff42cc457cc5ea54ddc09f534205d84530e6",
+    "fullCenterSource": {
+      "bytes": 26512,
+      "sha256": "98ddf788ba7f2a0ce84587b77d5a0eea7ccd7ff0c9c152e4d0ef6f0652bd73c8",
+      "gitBlob": "014fa4d9f61ad4a79518530e3d1fc9abe8c1c192"
+    },
+    "Store": {
+      "bytes": 48494,
+      "sha256": "c269635f5fd86b0f0e1422712d85664aedcbba26cf5cd9427e432017197d15fd",
+      "gitBlob": "092a7d9efd0104ead0a7c60b5c50066f8a8d5563"
+    },
+    "Catalog": {
+      "bytes": 25078,
+      "sha256": "06cdd57bd953da322abcab354db14dedc9db5b3bdc2d3245ba6626dee705057d",
+      "gitBlob": "33c661e237872a863a5a8a0307ef9424af2feb59"
+    },
+    "producerWholeEquality": true,
+    "threeLiteralHunksUnchanged": true,
+    "wholeOutsideBytesPreserved": true,
+    "semanticReviewReplayed": false
+  },
+  "ask": "Please have the current Root and each actual child lane independently disclose active, pending, unpublished or equivalent work and any positively known actual adoption/publication for these exact three insertion hunks. An absent answer or old whole-file coordination is not an exact disposition.",
+  "excluded": [
+    "Separate six metadata-search additions and all other already-published Plugin06 labels/preview/detail-rebind/revision scopes",
+    "Store/Catalog/runtime/permission changes",
+    "Whole-file ownership, native acceptance or Main/SDK/UI-Lab adoption"
+  ],
+  "sourceCalls": 0,
+  "tests": 0,
+  "host": 0
+}

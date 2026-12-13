@@ -1,0 +1,124 @@
+{
+  "schema": "H_APPLE_NATIVE_UI_TO_DOCUMENT_CONSUMER_REQUIREMENT_HANDOFF_V1",
+  "status": "BOUNDED_EXISTING_CONSUMER_TRACE_NO_CONFIRMED_NEW_HUNK",
+  "atUTC": "2026-12-13T21:28:58.515Z",
+  "requirements": {
+    "ui": {
+      "task": "1221037513908843",
+      "modifiedAt": "2026-12-04T23:46:13.101Z",
+      "comments": 12,
+      "parent": "1221037595047730",
+      "provider": {
+        "bytes": 109201,
+        "sha256": "048a43548898356d8fca36e89f4434cd62ba8a765af34468de9cd8d611445427",
+        "gitBlob": "718079ad0dfbd6b90a02403b8b0ed37f256c5edc"
+      }
+    },
+    "sibling": {
+      "task": "1221037366220835",
+      "modifiedAt": "2026-12-12T08:57:55.885Z",
+      "comments": 32,
+      "parent": "1221037595047730",
+      "provider": {
+        "bytes": 205147,
+        "sha256": "172024f0319059c3f6812a2d8cf3a4ee369ef41bfe5a1d0abe443009c9f51b86",
+        "gitBlob": "c4a2f90a2ac94cdeabb1cc496be60fc46b32464b"
+      }
+    },
+    "parentMetadata": {
+      "task": "1221037595047730",
+      "children": 11,
+      "provider": {
+        "bytes": 6312,
+        "sha256": "5cbd6aea842c45d27e9cddc04ff740824877408eb4776965941826b243c50ef8",
+        "gitBlob": "c0b036abbf0b43360395281862b74f996f4fe6b7"
+      }
+    }
+  },
+  "originalScopesPreserved": [
+    {
+      "scope": "Shared Map model/view, original NativeUIBlock field, two App Map delegates",
+      "owner": "Original FINAL01 with FINAL02/Apple allocation",
+      "sourceHistory": [
+        "c1ba766519ddec7290f3386663d04948f00a9344",
+        "6c286ed5ccd04179c43c44a3a6e05bebebd1d046",
+        "f2313179dcfeabd5ed0fc036dd12d6d97e6025f0"
+      ],
+      "limits": "Historical actual task reports are reused; no latest adoption or runtime claim."
+    },
+    {
+      "scope": "AppleNativeTool Map DTO-to-card producer and central broker/tool",
+      "owner": "Original Apple completion root",
+      "sourceHistory": [
+        "b9bafb037fd09ff4ee4c62e15c1ed372e5084e98"
+      ],
+      "limits": "No whole central-file replacement or duplicate renderer/service."
+    },
+    {
+      "scope": "Optional Bool-without-default display and original UIKit public-view fixture",
+      "owner": "Original FINAL01 Navigation",
+      "allocationComment": "1221188804164071",
+      "paths": [
+        "Packages/HanlinPresentationSDK/Sources/HanlinChatUI/Composer/HanlinCapabilityConfigurationView.swift",
+        "Packages/HanlinPresentationSDK/Tests/HanlinChatUITests/HanlinCapabilityOptionalToggleTests.swift"
+      ],
+      "limits": "Do not reopen the explicit allocation or change saved Bool/wire precedence."
+    },
+    {
+      "scope": "Apple02 Snapshot cleanup lifetime/copy/data-to-file and original Cloud asset consumer",
+      "owner": "Existing B/Root accepted work",
+      "limits": "Original native acceptance and later source/test wrapper publications are not replayed."
+    },
+    {
+      "scope": "Photo image_data/PDF export password/Vision rectangles/Tabular filter schemas and Tabular preview",
+      "owner": "Existing original source authors",
+      "limits": "Task's published/pending source scopes retained; no duplicate fixes or provider/native credit."
+    }
+  ],
+  "currentCandidateConsumer": {
+    "request": {
+      "repository_full_name": "davidpovarsky/hanlin-ai",
+      "path": "AI_HLY/NativeAgentExtensions/UI/NativeUIRenderer.swift",
+      "ref": "54e6908d845cc76d7802020319c5b4cfb4608ff1",
+      "encoding": "utf-8"
+    },
+    "pin": {
+      "bytes": 30737,
+      "sha256": "81e0b161227c1418e793bd873625568dfaf15ae9cfdf45f870c373b31fb3cfc4",
+      "gitBlob": "8460a34ac0def92892986749f9564d9b0900511e"
+    },
+    "pathProvenance": {
+      "task": "1221037513908843",
+      "comment": "1221162018500390",
+      "meaning": "Positive exact existing App result-card consumer path; historical Map delegate already published and excluded from new work.",
+      "newTask": "1221037366220835"
+    },
+    "wholeSourceRead": true,
+    "selectedDefinition": "NativeActionButton.perform(_:)",
+    "findings": [
+      "The existing previewFile/shareFile branch requires an actual NativeUIFileReference, uses injected nativeUIRetainedFileAccess.resolve(reference), checks cancellation after await, then selects Quick Look or the existing share sheet.",
+      "It already handles untrusted references, changed artifacts and ordinary read failures. It cancels the retained task on disappearance. No missing preview implementation or observed runtime race is inferred.",
+      "The separate openURL branch constructs URL from action.url and forwards through the SwiftUI environment without a completion result. Outcome/producer/authority contract is not yet qualified, so no defect, fallback, action policy or hunk is proposed."
+    ],
+    "remainingDependency": "A real source-qualified producer/action/outcome contract and exact current external writer scope would be required before selecting a new open-result feedback hunk."
+  },
+  "currentLocalWriterDisposition": {
+    "receivedAtUTC": "2026-12-13T21:27:24.587Z",
+    "source": "Retained B collaboration",
+    "status": "NONE active/pending/unpublished/equivalent in Apple02 document/preview/open consumers",
+    "exclusions": "B1/B2/B3/B13 Playground and Maps/history work remain separate",
+    "positiveDefiningPathHeld": false,
+    "newLookup": false
+  },
+  "externalOwnerGrant": null,
+  "next": "Pause this bounded read-only trace for M's higher-priority original widget NSNumber source peer; no new Apple/shared UI writer.",
+  "counts": {
+    "requirementsReads": 2,
+    "parentMetadataReads": 1,
+    "currentSourceReads": 1,
+    "sourceWrites": 0,
+    "tests": 0,
+    "host": 0,
+    "native": 0
+  }
+}

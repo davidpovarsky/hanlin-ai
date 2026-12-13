@@ -1,0 +1,189 @@
+{
+  "schema": "HANLIN_EXPO_NUMERIC_FIXTURE_CURRENT_PARENT_ROOT_MECHANICAL_REVIEW_V1",
+  "createdAtUTC": "2026-12-13T21:09:47.559Z",
+  "reviewer": "/root",
+  "author": "/root/miniapps_release",
+  "verdict": "READY_EXACT_NINE_CALL_FIXTURE_PUBLICATION",
+  "plan": {
+    "bytes": 800015,
+    "sha256": "249fb38a6c79ca71912d13924627ce33144744e0d80906eea32d7e84c79f8822",
+    "gitBlob": "1773baa8926c59339ca7b8c01c7f5b706d6b033b"
+  },
+  "planCustody": {
+    "records": 39,
+    "aggregateBytes": 713659,
+    "allPins": true
+  },
+  "originalFixture": {
+    "bytes": 597440,
+    "sha256": "a01bbd48f30a8308c29510183458c5901c221bf80cd47a0d20b47b7cfd6e06fc",
+    "gitBlob": "2fe34bdc1f9dce1eaf791b8f64bf3a953dfb6540"
+  },
+  "soleBPeer": {
+    "bytes": 90309,
+    "sha256": "1491bff969018e33fc2b97027d160c7749d8a32beccf7d4b90d1f88df92c6b75",
+    "gitBlob": "a8f686c2a0759a0ebfa8c9dd29e91abc1748c4cf"
+  },
+  "authorReceipt": {
+    "bytes": 6710,
+    "sha256": "d567699faa0d7b660c952f7a5e5cec4951a562a955cde4345f61449ff263162c",
+    "gitBlob": "590f23189d59b76c091348322271249c3caac5cd"
+  },
+  "semanticsReplayed": false,
+  "mechanical": {
+    "fourOriginalFixtureMembersExact": true,
+    "wholePeerAndAuthorExact": true,
+    "fullActualC6CommitRootAndProductionSourceJoined": true,
+    "all10TreeHashesExact": true,
+    "testRows": 301,
+    "exactOneLeafAndAncestorsChanged": true,
+    "inverseTablesWholeExact": true,
+    "allProductionPathRowsPreserved": true,
+    "parent": "c6b445f0a21276b146c9706bf8311f1fa1abd69e",
+    "baseTree": "c13c78224c81a311da7f98a61b921b99c9b680b6",
+    "expectedTree": "1e7de0005bf38740a7bfffc8ff6c4d026f60cc69",
+    "branch": "hanlin/expo-legacy-numeric-consumer-tests-c6b445-8c41bf36",
+    "path": "AI_HLYTests/HanlinUnifiedHostServicesTests.swift",
+    "fixtureAfter": {
+      "bytes": 34563,
+      "sha256": "aa6dd385bb5f80c717b483f10f0a6b6cd3d4b68347ee499e997442f6c3d41361",
+      "gitBlob": "76e8b3db5e882c39ee3dab8860bb674f2e96d574"
+    },
+    "unchangedProduction": {
+      "bytes": 22049,
+      "sha256": "d93ac92f0153e5393c55469367e2ca4401141e63a7007f40654768c03dce48ee",
+      "gitBlob": "feeb606ed44b3fbda00835b116b02ca10f9f287d"
+    },
+    "requestPins": [
+      {
+        "id": "R01",
+        "tool": "github_fetch",
+        "pin": {
+          "bytes": 140,
+          "sha256": "cad01876cde743b1b6deb6542aebb18aaaed7e05af2d661e69fb0c1d3a2ea182",
+          "gitBlob": "bfae81b552c2359917f527fcbdcc82c055d2a31c"
+        }
+      },
+      {
+        "id": "W01",
+        "tool": "github_create_tree",
+        "pin": {
+          "bytes": 36290,
+          "sha256": "dac3315b299a3a00d464db612669a6e684d5701e83715db85597bfd7f84fb854",
+          "gitBlob": "977f027ea6ca296d445aebf0d8a4049c53c42e3d"
+        }
+      },
+      {
+        "id": "W02",
+        "tool": "github_create_commit",
+        "pin": {
+          "bytes": 800,
+          "sha256": "3386ef886ab2ae615077004a40ed6c7d32a85a8efdf99f1c624c8c570ecd1ddc",
+          "gitBlob": "05268eb2572a816a390c9a651d6571d7925053e6"
+        }
+      },
+      {
+        "id": "R02",
+        "tool": "github_fetch",
+        "pin": {
+          "bytes": 100,
+          "sha256": "60ab332af06794175e166cd94860bf096ff9a17f6518f57ff05455f7cf77e14a",
+          "gitBlob": "8083765c86034b704f72edeb2f56dffe18f92673"
+        }
+      },
+      {
+        "id": "R03",
+        "tool": "github_fetch",
+        "pin": {
+          "bytes": 119,
+          "sha256": "7b4cac2d6c5e0ca8dc4189d7ddad6bb28df156406c374541932f029316f39f44",
+          "gitBlob": "0af7e4edc2de75584a92e9f845f8d75dc24c69c6"
+        }
+      },
+      {
+        "id": "R04",
+        "tool": "github_fetch",
+        "pin": {
+          "bytes": 139,
+          "sha256": "da22a79357b7f5eb7e167a9dc3f4f43fec26a64411699dd4b5c2a4f885d5b75a",
+          "gitBlob": "e40be2fe6e24e00ff7195d170dbcd89779271130"
+        }
+      },
+      {
+        "id": "R05",
+        "tool": "github_fetch_file",
+        "pin": {
+          "bytes": 173,
+          "sha256": "44be2aa578533fcbfe9010eed18552ca35e98ac67e6df3b645a0bb628221fce8",
+          "gitBlob": "55a29287485e203ef6da1a3a6d9398d531ee925f"
+        }
+      },
+      {
+        "id": "W03",
+        "tool": "github_create_branch",
+        "pin": {
+          "bytes": 166,
+          "sha256": "910f93a876040cbdd45044602c362096332534c203bbc74a447917fc88667865",
+          "gitBlob": "078e2fb74d44ec193ba6d0fabbc92cbff1eda009"
+        }
+      },
+      {
+        "id": "R06",
+        "tool": "github_fetch",
+        "pin": {
+          "bytes": 140,
+          "sha256": "cad01876cde743b1b6deb6542aebb18aaaed7e05af2d661e69fb0c1d3a2ea182",
+          "gitBlob": "bfae81b552c2359917f527fcbdcc82c055d2a31c"
+        }
+      }
+    ],
+    "order": [
+      "R01",
+      "W01",
+      "W02",
+      "R02",
+      "R03",
+      "R04",
+      "R05",
+      "W03",
+      "R06"
+    ],
+    "onlyPlaceholder": "{actualChildCommit}",
+    "placeholderLocations": [
+      "R02/url",
+      "R04/url",
+      "R05/ref",
+      "W03/sha"
+    ]
+  },
+  "currentOwnership": {
+    "Main": {
+      "message": "msg-f604a751307244a79819dd749eaac9ab",
+      "atUTC": "2026-12-13T20:41:16Z",
+      "allFourExactNone": true
+    },
+    "SDK": {
+      "message": "msg-8a31e7c54162451f9935883775524a88",
+      "atUTC": "2026-12-13T20:58:05Z",
+      "allFourExactNone": true
+    },
+    "scope": "Only the 55-line appended seven-row parameterized method and its private observation holder; old thirty methods remain unchanged.",
+    "localHAndB": "Original exact NONE held; B's sole peer is complete."
+  },
+  "entryDisposition": "M may execute the unchanged1773 nine-call plan once after consuming this full review. Require actual exact404, successful expected-tree W01, bind only actualChildCommit from W02, and complete actual commit/root/compare/source readbacks before create-only branch and final ref. Existing ref, uncertain mutation, conflict or mismatch stops.",
+  "execution": {
+    "rootSourceCalls": 0,
+    "compiler": 0,
+    "tests": 0,
+    "native": 0,
+    "host": 0
+  },
+  "acceptance": {
+    "newMethods": 1,
+    "declaredInvocations": 7,
+    "status": "AUTHORED_NOT_RUN",
+    "requiredProductionInherited": true,
+    "selectionRoute": "Original app target/host provenance808d retained; seven actual discovery IDs and source/build/result bindings remain unbound. No new runner or native window is granted.",
+    "scope": "No Main/SDK adoption, project membership change, runtime operation or old-test replay."
+  }
+}

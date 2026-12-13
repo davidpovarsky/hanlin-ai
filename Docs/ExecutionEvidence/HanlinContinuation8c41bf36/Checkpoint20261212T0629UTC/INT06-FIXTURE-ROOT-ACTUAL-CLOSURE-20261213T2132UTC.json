@@ -1,0 +1,183 @@
+{
+  "status": "ROOT_ACTUAL_PUBLICATION_FULL_CLOSED",
+  "commit": "a3cab73d5badc593e60e20ce1e9421795496111f",
+  "tree": "1e7de0005bf38740a7bfffc8ff6c4d026f60cc69",
+  "parent": "c6b445f0a21276b146c9706bf8311f1fa1abd69e",
+  "branch": "hanlin/expo-legacy-numeric-consumer-tests-c6b445-8c41bf36",
+  "custody": {
+    "count": 33,
+    "aggregate": 767385,
+    "wholePin": {
+      "bytes": 850617,
+      "sha256": "b5f7d7e6ec1438248ec674ec11ec8b9b426bf151bc332826b841a97306f7651d",
+      "gitBlob": "68b42d23af4f697c338f030fe8b753e0e2231d60"
+    }
+  },
+  "actualCalls": [
+    {
+      "id": "R01",
+      "request": {
+        "bytes": 140,
+        "sha256": "cad01876cde743b1b6deb6542aebb18aaaed7e05af2d661e69fb0c1d3a2ea182",
+        "gitBlob": "bfae81b552c2359917f527fcbdcc82c055d2a31c"
+      },
+      "provider": {
+        "bytes": 629,
+        "sha256": "929fdc37b1bd92a54d1a68b22cde5c9ceb70e2eab86f02af7b921970af5aac8b",
+        "gitBlob": "47cd51d22561d8222ca1cb3f9fe45fd9c8877060"
+      },
+      "body": null
+    },
+    {
+      "id": "W01",
+      "request": {
+        "bytes": 36290,
+        "sha256": "dac3315b299a3a00d464db612669a6e684d5701e83715db85597bfd7f84fb854",
+        "gitBlob": "977f027ea6ca296d445aebf0d8a4049c53c42e3d"
+      },
+      "provider": {
+        "bytes": 195,
+        "sha256": "d6a074bb30371557caed906d971f530dcc13269d577c224e9a594165e36f66ba",
+        "gitBlob": "203eee2f56a43c8a73871d5893f2e3f478b181b0"
+      },
+      "body": null
+    },
+    {
+      "id": "W02",
+      "request": {
+        "bytes": 800,
+        "sha256": "3386ef886ab2ae615077004a40ed6c7d32a85a8efdf99f1c624c8c570ecd1ddc",
+        "gitBlob": "05268eb2572a816a390c9a651d6571d7925053e6"
+      },
+      "provider": {
+        "bytes": 195,
+        "sha256": "adb4cf4ef9ec563399dd687d9b3fc04f14e8bd0f7cd58e8028e4da5eb1be1772",
+        "gitBlob": "d9d190d417cbc3dc25d40af03ddbeea2667effc0"
+      },
+      "body": null
+    },
+    {
+      "id": "R02",
+      "request": {
+        "bytes": 121,
+        "sha256": "bb22e061aa1c931ed0955e34a1068dc7f8364835f3d00ce942b77d11e72365a0",
+        "gitBlob": "06e2026e7cbc623eb1ddb8f0702105d40ef4a7d0"
+      },
+      "provider": {
+        "bytes": 4437,
+        "sha256": "e70a38ee6e72e8899d6eb4fd27e56ea652aabe6fecb1426e59a46c442d43d883",
+        "gitBlob": "537bbc459cf55e57647761b36b755d7f9e21f422"
+      },
+      "body": {
+        "bytes": 1729,
+        "sha256": "e5ec1ba0b676e41d577b48cec5dec4b223c0b8c64f845dfd98341b25364cea24",
+        "gitBlob": "8efda723e729294bd4a489629e2eb2b070d86f17"
+      }
+    },
+    {
+      "id": "R03",
+      "request": {
+        "bytes": 119,
+        "sha256": "7b4cac2d6c5e0ca8dc4189d7ddad6bb28df156406c374541932f029316f39f44",
+        "gitBlob": "0af7e4edc2de75584a92e9f845f8d75dc24c69c6"
+      },
+      "provider": {
+        "bytes": 27939,
+        "sha256": "c5506395e5b8d32b167562f0d09175e5f3b2bf39b8b203b52fa37ae4b1c6d7b7",
+        "gitBlob": "0abc91ce46a9fdfd82447432a8719cbf5f46f840"
+      },
+      "body": {
+        "bytes": 12413,
+        "sha256": "c9926e0798755b5844bda60989a4aa380669f91a7d3ed73d658ba776f6798ebf",
+        "gitBlob": "4cf7652fcfbf272c19b09b642e0c29b57af2e73c"
+      }
+    },
+    {
+      "id": "R04",
+      "request": {
+        "bytes": 160,
+        "sha256": "20a579ec01c0081c677963b5d4e3b1de5bdba0737d7a7ca97032c92e7d6e8c95",
+        "gitBlob": "d65a7bd8489a5d062a72d1986f8bd133f06b9a0c"
+      },
+      "provider": {
+        "bytes": 35995,
+        "sha256": "7fc88ea8cb46218b673a43b1b600dec0bca5cbc8943cabd27429343626e13ef9",
+        "gitBlob": "689415cb811bc864b3fc7fbe449f4c4030fdaf8f"
+      },
+      "body": {
+        "bytes": 16524,
+        "sha256": "4a3ba14e460dfe2a2aa3a3eec992549f7281e52967898b11dbebf4577cfd1388",
+        "gitBlob": "b9279f702e0558a03a9b572a94cae987fef7d7ed"
+      }
+    },
+    {
+      "id": "R05",
+      "request": {
+        "bytes": 194,
+        "sha256": "984f8fdc8629a47b0c62af29e10ead41a964abd2fb257f2ea7d2628ff46eeb59",
+        "gitBlob": "48367459266a443e86cfde3801234ca069ee6ee4"
+      },
+      "provider": {
+        "bytes": 36461,
+        "sha256": "01e957b5f9739d8af828ff52cbd7b9f679028fd3112777b47c276055734cb369",
+        "gitBlob": "abd2fcf9ec3f149c65ae7457edf5df533037491b"
+      },
+      "body": {
+        "bytes": 34563,
+        "sha256": "aa6dd385bb5f80c717b483f10f0a6b6cd3d4b68347ee499e997442f6c3d41361",
+        "gitBlob": "76e8b3db5e882c39ee3dab8860bb674f2e96d574"
+      }
+    },
+    {
+      "id": "W03",
+      "request": {
+        "bytes": 187,
+        "sha256": "4c5e601054e68b1cd327237da6e6a88c7cb935abf69cf813e109378c89386bf4",
+        "gitBlob": "87077338081b93228868cfaff351f9049e08cffa"
+      },
+      "provider": {
+        "bytes": 215,
+        "sha256": "3c7863e456dab2f5b1396cea3dc6bb44227f38d0c16174e13ea704d43c472838",
+        "gitBlob": "78d3c4a17cfb8620345383ed6c2d1d11c5f37011"
+      },
+      "body": null
+    },
+    {
+      "id": "R06",
+      "request": {
+        "bytes": 140,
+        "sha256": "cad01876cde743b1b6deb6542aebb18aaaed7e05af2d661e69fb0c1d3a2ea182",
+        "gitBlob": "bfae81b552c2359917f527fcbdcc82c055d2a31c"
+      },
+      "provider": {
+        "bytes": 1984,
+        "sha256": "cfe0930757a61393675a42705dbbda8f9be5e81440cfcb6717115d3dfaa81f80",
+        "gitBlob": "af9e14a9192f30e287666326f014704cc4477ca0"
+      },
+      "body": {
+        "bytes": 523,
+        "sha256": "02b69816439c1a992f80bf22d352e0b44d7c75eea5d3a7518a5ab38791ced3a5",
+        "gitBlob": "6cf57258739391291510faf72591fd9b8efa2602"
+      }
+    }
+  ],
+  "patches": [
+    {
+      "name": "fixture/AUTHORED.patch",
+      "hunks": 1,
+      "additions": 55,
+      "deletions": 0
+    },
+    {
+      "name": "fixture/ACTUAL-COMPARE.patch",
+      "hunks": 1,
+      "additions": 55,
+      "deletions": 0
+    }
+  ],
+  "sourceRelease": "2026-12-13T21:12:26.937Z",
+  "nativeInvocations": "7 NOT_RUN",
+  "sourceRequestsRepeated": 0,
+  "semanticReviewRepeated": 0,
+  "localParserCorrection": "Actual REST fragment must be joined to the literal three diff header lines and one terminal LF; no source difference or remote replay."
+}
