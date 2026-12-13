@@ -725,4 +725,56 @@ struct HanlinUnifiedHostServicesTests {
     private final class LegacyExpoNumericObservation {
         var latest: RuntimeJobSnapshot?
     }
+
+    // Exercise the real JSON-to-widget-node consumer without preboxing the token.
+    @Test(arguments: [
+        ("9223372036854775807", Int64.max as Int64?),
+        ("9223372036854775806", (Int64.max - 1) as Int64?),
+        ("9223372036854775808", nil as Int64?),
+        ("9223372036854775809", nil as Int64?),
+        ("9.223372036854776e18", nil as Int64?)
+    ])
+    func expoUntaggedJSONPreservesRoundedInt64UpperBoundary(
+        numberJSON: String, expectedInteger: Int64?
+    ) throws {
+        let payloadJSON = """
+        {
+          "entrypointID": "numeric-upper-boundary",
+          "family": "systemSmall",
+          "root": {
+            "kind": "text",
+            "properties": {
+              "content": "Numeric boundary",
+              "boundary": \(numberJSON),
+              "truth": true,
+              "falsehood": false,
+              "negativeZero": -0.0
+            },
+            "children": []
+          }
+        }
+        """
+        let decoded = try JSONSerialization.jsonObject(with: Data(payloadJSON.utf8))
+        let payload = try #require(decoded as? [String: Any])
+        let root = try #require(payload["root"] as? [String: Any])
+        let properties = try #require(root["properties"] as? [String: Any])
+        let boxed = try #require(properties["boundary"] as? NSNumber)
+        let roundedUpper = 9_223_372_036_854_775_808.0
+        try #require(boxed.doubleValue == roundedUpper)
+
+        let node = try ExpoHostServicesAdapter.parseUntaggedNode(root, depth: 0)
+        let boundary = try #require(node.properties["boundary"])
+        #expect(node.properties["truth"] == .bool(true))
+        #expect(node.properties["falsehood"] == .bool(false))
+        #expect(node.properties["negativeZero"] == .integer(0))
+        switch boundary {
+        case let .integer(value):
+            let expected = try #require(expectedInteger)
+            #expect(value == expected)
+        default:
+            #expect(expectedInteger == nil)
+            let expected = try HanlinValue.finiteNumber(roundedUpper)
+            #expect(boundary == expected)
+        }
+    }
 }
