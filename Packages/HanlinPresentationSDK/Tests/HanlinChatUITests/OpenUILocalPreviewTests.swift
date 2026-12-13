@@ -265,7 +265,7 @@ struct OpenUILocalPreviewTests {
 
     @Test(arguments: ["Image", "ImageBlock", "ImageGallery", "ListBlock"])
     func originalNativeImageMappingsAcquireOnlyInLiveMode(_ type: String) async throws {
-        let images = try OpenUIPreviewImageServer()
+        let images = try await OpenUIPreviewImageServer.start()
         defer {
             #expect(images.stop(), "The fixture listener and request worker must actually close")
             #expect(images.failures.isEmpty, "The real loopback response must be delivered completely")
@@ -290,7 +290,7 @@ struct OpenUILocalPreviewTests {
     }
 
     @Test func nativeGalleryPreviewReusesTheSelectedLoadedImageAndClosesLocally() async throws {
-        let images = try OpenUIPreviewImageServer()
+        let images = try await OpenUIPreviewImageServer.start()
         defer {
             #expect(images.stop(), "The fixture listener and request worker must actually close")
             #expect(images.failures.isEmpty, "The real loopback response must be delivered completely")
@@ -332,7 +332,7 @@ struct OpenUILocalPreviewTests {
 
     @Test(arguments: ["source", "policy", "navigation"])
     func nativeGalleryPreviewRetiresOnOriginalSourcePolicyOrNavigationChange(_ change: String) async throws {
-        let images = try OpenUIPreviewImageServer()
+        let images = try await OpenUIPreviewImageServer.start()
         defer {
             #expect(images.stop(), "The fixture listener and request worker must actually close")
             #expect(images.failures.isEmpty, "The real loopback response must be delivered completely")
@@ -390,7 +390,7 @@ struct OpenUILocalPreviewTests {
     }
 
     @Test func nativeGalleryPreviewRetiresWhenItsRealParentIsRemoved() async throws {
-        let images = try OpenUIPreviewImageServer()
+        let images = try await OpenUIPreviewImageServer.start()
         defer {
             #expect(images.stop(), "The fixture listener and request worker must actually close")
             #expect(images.failures.isEmpty, "The real loopback response must be delivered completely")
@@ -610,7 +610,7 @@ struct OpenUILocalPreviewTests {
     // controller, input ACK and network acquisition paths are the shipping ones.
     @Test(arguments: ["Image", "ImageBlock", "ImageGallery", "ListBlock"])
     func bundledLiveNativeImagesDoNotAcquireUnlistedURLs(_ type: String) async throws {
-        let images = try OpenUIPreviewImageServer()
+        let images = try await OpenUIPreviewImageServer.start()
         defer {
             #expect(images.stop())
             #expect(images.failures.isEmpty)
@@ -644,7 +644,7 @@ struct OpenUILocalPreviewTests {
 
     @Test(arguments: [false, true])
     func bundledOriginalDocumentAndEditorKeepNativeInputACK(_ useEditor: Bool) async throws {
-        let images = try OpenUIPreviewImageServer()
+        let images = try await OpenUIPreviewImageServer.start()
         defer { #expect(images.stop()); #expect(images.failures.isEmpty) }
         let deniedURL = try images.observe("document.png")
         let fence = String(repeating: "\u{60}", count: 3)
@@ -697,7 +697,7 @@ struct OpenUILocalPreviewTests {
     }
 
     @Test func bundledReactPageLoadsRealBundledMediaAndRejectsRemoteAndForeignFilesAcrossRefresh() async throws {
-        let images = try OpenUIPreviewImageServer()
+        let images = try await OpenUIPreviewImageServer.start()
         defer { #expect(images.stop()); #expect(images.failures.isEmpty) }
         let positiveURL = try images.observe("positive.png")
         try await withHost(NativeOpenUINode(value: imageTree("Image", url: positiveURL),
@@ -803,7 +803,7 @@ struct OpenUILocalPreviewTests {
     // original positive acquisition and pixel assertions remain unchanged.
     @Test(arguments: ["plain-image", "editorial-image", "parallax", "layered", "inspector"])
     func bundledNativeAcquisitionSitesUseExactValuesWithoutLegacyResolution(_ site: String) async throws {
-        let images = try OpenUIPreviewImageServer()
+        let images = try await OpenUIPreviewImageServer.start()
         defer {
             #expect(images.stop(), "The original listener and request worker must close")
             #expect(images.failures.isEmpty)
@@ -1406,6 +1406,7 @@ private final class OpenUIPreviewImageServer: @unchecked Sendable {
         var failures: [String] = []
         var stopped = false
         var readyPort: UInt16?
+        var listenerState = "setup"
     }
 
     /// clients and listenerEnded are confined to queue. Only values crosses
@@ -1587,7 +1588,25 @@ private final class OpenUIPreviewImageServer: @unchecked Sendable {
     private let port: UInt16
     private let namespace = UUID().uuidString.lowercased()
 
-    init() throws {
+    // Importing the Security identity and waiting for the asynchronous listener
+    // must not block the original tests' main actor. Keep the same bounded
+    // initializer on a dedicated GCD queue, outside Swift's cooperative pool.
+    private static let startupQueue = DispatchQueue(
+        label: "Hanlin.OpenUIPreviewImageServer.Startup", qos: .userInitiated)
+
+    static func start() async throws -> OpenUIPreviewImageServer {
+        try await withCheckedThrowingContinuation { continuation in
+            startupQueue.async {
+                do {
+                    continuation.resume(returning: try OpenUIPreviewImageServer())
+                } catch {
+                    continuation.resume(throwing: error)
+                }
+            }
+        }
+    }
+
+    private init() throws {
         let identity = try Self.ownedSimulatorIdentity()
         let tls = NWProtocolTLS.Options()
         sec_protocol_options_set_min_tls_protocol_version(tls.securityProtocolOptions, .TLSv12)
@@ -1601,6 +1620,7 @@ private final class OpenUIPreviewImageServer: @unchecked Sendable {
         storage.finished.enter()
         listener.newConnectionHandler = { connection in storage.accept(connection) }
         listener.stateUpdateHandler = { state in
+            storage.values.withLock { $0.listenerState = String(describing: state) }
             switch state {
             case .ready:
                 guard let port = listener.port?.rawValue, port > 0 else {
@@ -1625,14 +1645,24 @@ private final class OpenUIPreviewImageServer: @unchecked Sendable {
             }
         }
         listener.start(queue: storage.queue)
-        guard storage.ready.wait(timeout: .now() + 2) == .success,
+        let readiness = storage.ready.wait(timeout: .now() + 2)
+        guard readiness == .success,
               let port = storage.values.withLock({ $0.readyPort }),
               storage.values.withLock({ $0.failures.isEmpty }) else {
+            // Capture the startup state before cancellation replaces it. A
+            // waiting or failed listener is not necessarily a timeout.
+            let details: [String: Any] = storage.values.withLock {
+                ["listenerState": $0.listenerState,
+                 "listenerReadinessTimedOut": readiness == .timedOut,
+                 "listenerHadPort": $0.readyPort != nil,
+                 "listenerFailures": $0.failures]
+            }
             storage.values.withLock { $0.stopped = true }
             listener.cancel()
             let closed = storage.finished.wait(timeout: .now() + 3) == .success
             throw Self.error(closed ? "bounded TLS listener did not become ready" :
-                             "TLS listener cleanup did not finish", ETIMEDOUT)
+                             "TLS listener cleanup did not finish", ETIMEDOUT,
+                             details: details)
         }
         self.port = port
     }
@@ -1727,9 +1757,12 @@ private final class OpenUIPreviewImageServer: @unchecked Sendable {
         SHA256.hash(data: value).map { String(format: "%02x", $0) }.joined()
     }
 
-    private static func error(_ operation: String, _ code: Int32) -> NSError {
-        NSError(domain: "OpenUIPreviewImageServer", code: Int(code),
-                userInfo: [NSLocalizedDescriptionKey: operation])
+    private static func error(_ operation: String, _ code: Int32,
+                              details: [String: Any] = [:]) -> NSError {
+        var userInfo = details
+        userInfo[NSLocalizedDescriptionKey] = operation
+        return NSError(domain: "OpenUIPreviewImageServer", code: Int(code),
+                       userInfo: userInfo)
     }
 }
 #endif
