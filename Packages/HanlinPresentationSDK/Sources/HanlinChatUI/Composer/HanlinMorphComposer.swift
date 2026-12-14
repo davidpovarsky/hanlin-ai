@@ -144,11 +144,12 @@ public enum HanlinMorphGeometry {
         return min(naturalHeight, maxHeight)
     }
 
-    /// Keep the original panel-to-launcher gap after controls or a long draft
-    /// make the input taller than the 52-point launcher. This is material-only:
-    /// the equal outer negative inset preserves the panel content's layout.
+    /// Extend the original panel material to the bottom launcher's top edge.
+    /// A remaining gap can enclose a hole where all three native glass shapes
+    /// meet. The equal outer negative inset preserves the panel content's layout.
     public static func panelGlassExtension(inputHeight: CGFloat) -> CGFloat {
-        max(0, finiteHeight(inputHeight) - HanlinMorphStyle.launcherSize)
+        max(0, finiteHeight(inputHeight) - HanlinMorphStyle.launcherSize
+            + HanlinMorphStyle.panelInputSpacing)
     }
 
     public static func launcherPanelGap(inputHeight: CGFloat) -> CGFloat {
