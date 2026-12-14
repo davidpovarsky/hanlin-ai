@@ -582,6 +582,7 @@ private struct HanlinWorkflowInterventionView: View {
             ToolbarItem(placement: .cancellationAction) { Button(text("workflow.run.dismiss")) { dismiss() } }
             ToolbarItem(placement: .confirmationAction) {
                 Button(text("workflow.run.apply")) {
+                    guard !submitting else { return }
                     submitting = true
                     Task { @MainActor in
                         defer { submitting = false }
