@@ -1,0 +1,773 @@
+{
+  "schema": "ROOT_NATIVEUI_ORIGINAL12_INTEGRATION_REVIEW_V1",
+  "at": "2026-12-14 16:40:30 UTC",
+  "receiving": {
+    "commit": "944629477ca555963c716d043eaffe0983353571",
+    "tree": "cecc16f7f5391bac0f88fdcfe2f0ee55884f6879",
+    "parent": "85f3188ed26b4563280364fc04fe5627e9b5d0d7"
+  },
+  "source": {
+    "git": "95a9c7b4a275519e87987acf7e228c96055fbc80",
+    "bytes": 108443,
+    "sha256": "c94f362066624cfe3b057b47866e872eef0700254cb7a577a511503cac81317d"
+  },
+  "mechanics": {
+    "git": "52c2ba2807a4f69c2b55a17927587c17c1fcd352",
+    "bytes": 188594,
+    "sha256": "ceb40407ed3332d22c2f52a67839ba395abe509cdb473bd531c8e89ff9e0170e"
+  },
+  "peer": {
+    "git": "6be52b385ec3206d844c3ff214c8fdb2313ec286",
+    "bytes": 64091,
+    "sha256": "73f947219d335499a71114e3487f78a5b059aeae4aedcdaf9db4fc3725c342b5"
+  },
+  "verdict": "CLEAR_SOURCE_ONLY_FOR_ISOLATED_ORIGINAL_INTAKE",
+  "originalOperations": [
+    {
+      "commit": "52d1affa3b0a3a3124488c0ee8bc9c335d852090",
+      "parent": "6bdd61d28e8b442a250d2beed1cce1d70e3d82b7",
+      "tree": "1b7ad7a3bf3b77c29e9e807bbabacbd1e1852ba7",
+      "files": 2,
+      "added": 73,
+      "removed": 9,
+      "reason": "Exact missing original canonical nativeUI revision prerequisite, including its three-variant original regression."
+    },
+    {
+      "commit": "8ec3bb7a8c3d58ed24a6052be1ee38233dd31ef2",
+      "parent": "e56e477ed12228ecfa96a2a0856e730b888c10f0",
+      "tree": "9ad17299343e9e02c664da0cfb1b6cc67383f14d",
+      "files": 4,
+      "added": 91,
+      "removed": 4,
+      "reason": "Optional original invocation propagation under existing complete identity and alias check."
+    },
+    {
+      "commit": "72046c474d277020b2b32a294a7f49e01dabc26a",
+      "parent": "8ec3bb7a8c3d58ed24a6052be1ee38233dd31ef2",
+      "tree": "7a8e074b3fc92ac7393d2576fed48857d27ed826",
+      "files": 8,
+      "added": 253,
+      "removed": 21,
+      "reason": "Optional actual output-schema/nativeUI declaration projection; no original producer selected."
+    }
+  ],
+  "verified": {
+    "wholeBodies": 26,
+    "transitions": [
+      {
+        "stage": "original52d1catalogPrerequisite",
+        "path": "AI_HLY/Downstream/SDK/HanlinOriginalToolCatalog.swift",
+        "before": {
+          "git": "5e47a6b8e3c9f957d8fa856516b4d06d3eced738",
+          "bytes": 4894,
+          "sha256": "d2fa62d9389a97692d74b0c332540310e416a8a5e7a978935880159ec7ac60f0"
+        },
+        "after": {
+          "git": "85b69082606d367fe920758191c45dd15d9e0986",
+          "bytes": 5202,
+          "sha256": "8e9874b2f1d7573c778a00969610218455657eb4b44cf4c53bd1132a99fa7e27"
+        },
+        "hunks": 1,
+        "added": 15,
+        "removed": 9,
+        "forwardReverse": true
+      },
+      {
+        "stage": "original52d1catalogPrerequisite",
+        "path": "AI_HLYTests/HanlinHostCatalogEffectRevisionTests.swift",
+        "before": {
+          "git": "37be141e36b917c6a294f7fb8aca91488fc3642c",
+          "bytes": 3415,
+          "sha256": "22fd940ca0dae6d7bc38a53e9e40fdb9974309414dabf7e7ce26cbc883ef286a"
+        },
+        "after": {
+          "git": "c622fce8c8ba535372e56464b9e02b7e1b877a40",
+          "bytes": 7434,
+          "sha256": "a498e901931236d6ef7fd4d4e260e967930a18048b8f7bcc3a4e5230ce2a3367"
+        },
+        "hunks": 1,
+        "added": 58,
+        "removed": 0,
+        "forwardReverse": true
+      },
+      {
+        "stage": "original8ecInvocation",
+        "path": "AI_HLY/Downstream/AgentSkills/HanlinAISDKToolAdapter.swift",
+        "before": {
+          "git": "7ad268fa3e96e2b58947e0d73602229f3aa47b84",
+          "bytes": 52798,
+          "sha256": "9db85d37f93f2f512eab84511526a7727880c350d95b3be1fb37cebeb7eca78a"
+        },
+        "after": {
+          "git": "f4289693a3502e769400ae26c43920e0f34dd967",
+          "bytes": 53179,
+          "sha256": "3a42d1b1ab3a6c3558ab0385991e98f4e7298680d22758489303607102ef2688"
+        },
+        "hunks": 2,
+        "added": 10,
+        "removed": 1,
+        "forwardReverse": true
+      },
+      {
+        "stage": "original8ecInvocation",
+        "path": "AI_HLY/NativeAgentExtensions/ToolRuntime/NativeTool.swift",
+        "before": {
+          "git": "6b5f3df9bab50f172bb7b864ecbd74bb4a6f096f",
+          "bytes": 4223,
+          "sha256": "f4ae616c8da1ee610029c25820f9d8d079b2536ffcf76bfc282732a819b37fef"
+        },
+        "after": {
+          "git": "a8c0ccc27c1c47ad54fb5571b785fb349283af48",
+          "bytes": 4509,
+          "sha256": "54b6e625df61e8b137669dc6d585a446faca03b4d3f3da64eb51e2a7997f9847"
+        },
+        "hunks": 3,
+        "added": 6,
+        "removed": 1,
+        "forwardReverse": true
+      },
+      {
+        "stage": "original8ecInvocation",
+        "path": "AI_HLYTests/HanlinAppAgentSessionOwnerTests.swift",
+        "before": {
+          "git": "f823bf6f4fcb12a4b6e03f52e1fcaf4980931037",
+          "bytes": 250275,
+          "sha256": "40b1b6168cc8885f71614af51c22e800b83d596c4f64fd95c52cb91cc61139aa"
+        },
+        "after": {
+          "git": "a5219c8bcf37d1f5079b1f8733454334b8c6d341",
+          "bytes": 251320,
+          "sha256": "354f94df99361adf496c89bbf2bc1fac34962b41616da4171ca33fa5a90a8215"
+        },
+        "hunks": 2,
+        "added": 15,
+        "removed": 2,
+        "forwardReverse": true
+      },
+      {
+        "stage": "original8ecInvocation",
+        "path": "AI_HLYTests/HanlinEmbeddedResultSourceIdentityTests.swift",
+        "before": {
+          "git": "cffb4c22fdc06ec4fdb2ddb0ed685b8f21e45d3f",
+          "bytes": 6911,
+          "sha256": "32cb453e8cee97b206bba59737bdb9e5aa3719318fe6e27c40672673797e9d4c"
+        },
+        "after": {
+          "git": "afe2177d12b761b3ce68320534809a9ddf207c50",
+          "bytes": 11873,
+          "sha256": "35f07565e761d566c163b5af5ca1768ac18e96421e85e0da290a8d454572710c"
+        },
+        "hunks": 1,
+        "added": 60,
+        "removed": 0,
+        "forwardReverse": true
+      },
+      {
+        "stage": "original720Declarations",
+        "path": "AI_HLY/Downstream/CanonicalAdapters/NativeToolCanonicalShadowAdapter.swift",
+        "before": {
+          "git": "03299b6d9adcd4301b5f3ad19531451dcb1f24a6",
+          "bytes": 5102,
+          "sha256": "62f0ed9d01a911b65490ba777a6a0310e6e45f84e9fc763c69528077a8eee7b7"
+        },
+        "after": {
+          "git": "9f606a3ad58efb416f0ee05b4a4b8cdd47df75e6",
+          "bytes": 5231,
+          "sha256": "487564c0f146295cb67d40f68360c90a0b7fffad26710d8bbca72b326d40c624"
+        },
+        "hunks": 3,
+        "added": 15,
+        "removed": 13,
+        "forwardReverse": true
+      },
+      {
+        "stage": "original720Declarations",
+        "path": "AI_HLY/Downstream/CanonicalTools/HanlinCanonicalToolAuthority.swift",
+        "before": {
+          "git": "7b19f4044eb594ef45e33cf690ba6e2f8eee2988",
+          "bytes": 22114,
+          "sha256": "6abf63683c93f1ce4228d46a4e277894df79ebf5ff21e34c0203abbb940f4f65"
+        },
+        "after": {
+          "git": "6df00a0cb5863312f8498c406c93a08d5169458d",
+          "bytes": 23694,
+          "sha256": "75c9edaa8ce0819a19c11e53fb56b6928ee856290889789755c5b3f279753685"
+        },
+        "hunks": 11,
+        "added": 44,
+        "removed": 6,
+        "forwardReverse": true
+      },
+      {
+        "stage": "original720Declarations",
+        "path": "AI_HLY/Downstream/SDK/HanlinAISDKToolAdapter+OriginalExecution.swift",
+        "before": {
+          "git": "2e523964f9d62bd0fb7ddca18cdbb67f01a365d4",
+          "bytes": 787,
+          "sha256": "61e61ebc32cd891f2948fcf6c7a8c3b5c5232696c094f89d470eff57a6c36c3f"
+        },
+        "after": {
+          "git": "a7dd4a9f78289017582caa868656f6afaabd3073",
+          "bytes": 958,
+          "sha256": "6d8ccec3c0103d308a0320d713e675763990eed5c94f106391706dac924fa31e"
+        },
+        "hunks": 2,
+        "added": 4,
+        "removed": 0,
+        "forwardReverse": true
+      },
+      {
+        "stage": "original720Declarations",
+        "path": "AI_HLY/Downstream/SDK/HanlinOriginalToolCatalog.swift",
+        "before": {
+          "git": "85b69082606d367fe920758191c45dd15d9e0986",
+          "bytes": 5202,
+          "sha256": "8e9874b2f1d7573c778a00969610218455657eb4b44cf4c53bd1132a99fa7e27"
+        },
+        "after": {
+          "git": "449e66dbfb730759dfafb8fec0c88484210214fb",
+          "bytes": 5288,
+          "sha256": "7065562241ee9eb094c929be94f3aa2ab8224504450847d9ed4f5427a872246a"
+        },
+        "hunks": 2,
+        "added": 2,
+        "removed": 1,
+        "forwardReverse": true
+      },
+      {
+        "stage": "original720Declarations",
+        "path": "AI_HLY/Downstream/SDK/HanlinOriginalToolExecution.swift",
+        "before": {
+          "git": "4536af7080356c68d3319fc27686c75631724b14",
+          "bytes": 19578,
+          "sha256": "2cef8c2799de25db00c0d9316bcb6f281bd8776a02f4987823bd54d42517403b"
+        },
+        "after": {
+          "git": "001b1c90f33ec2dc7b99328dde8b6ea6ba3523c3",
+          "bytes": 19844,
+          "sha256": "bf2237465d0f031085add45e74e5d370d7b65ba31a4b9d16a533f2d731356945"
+        },
+        "hunks": 2,
+        "added": 7,
+        "removed": 0,
+        "forwardReverse": true
+      },
+      {
+        "stage": "original720Declarations",
+        "path": "AI_HLY/NativeAgentExtensions/ToolCatalog/NativeToolCatalogEntry.swift",
+        "before": {
+          "git": "1b7e9d01a7c2c40114bfaaa89c43b722becf2897",
+          "bytes": 2194,
+          "sha256": "ab2bc97dc154f65f38ed09b1d886a008622b94b9427c1103f5bad1a759910e1a"
+        },
+        "after": {
+          "git": "11337d484768eb70e3b0f994fb583e2964f6836f",
+          "bytes": 2669,
+          "sha256": "b5456dcff293ea173d07420646f4283fe06e49c9760eac0dce09a060ba5c1022"
+        },
+        "hunks": 4,
+        "added": 10,
+        "removed": 1,
+        "forwardReverse": true
+      },
+      {
+        "stage": "original720Declarations",
+        "path": "AI_HLYTests/CanonicalAdapterTests.swift",
+        "before": {
+          "git": "d210633a574e0e08b080396b08381f2697df7f22",
+          "bytes": 26079,
+          "sha256": "790cbdaa0339138ad3b10366c3d9a4c026e5b7c3290b467ddee875435b963a8f"
+        },
+        "after": {
+          "git": "5cae3d1348a92a7148a65168f54c0e673c5a52ba",
+          "bytes": 27692,
+          "sha256": "50a069bfe03bc37545f625e974df7bc79df183b6e129b243035aa86c57ac83ca"
+        },
+        "hunks": 1,
+        "added": 26,
+        "removed": 0,
+        "forwardReverse": true
+      },
+      {
+        "stage": "original720Declarations",
+        "path": "AI_HLYTests/HanlinHostCatalogEffectRevisionTests.swift",
+        "before": {
+          "git": "c622fce8c8ba535372e56464b9e02b7e1b877a40",
+          "bytes": 7434,
+          "sha256": "a498e901931236d6ef7fd4d4e260e967930a18048b8f7bcc3a4e5230ce2a3367"
+        },
+        "after": {
+          "git": "b7417245ed081569f7dbf18a8454389a3ad23295",
+          "bytes": 17868,
+          "sha256": "d0cd9808c06eed5af85e3d56ba45a76ea779057a18bda4984a0a39915824d155"
+        },
+        "hunks": 1,
+        "added": 145,
+        "removed": 0,
+        "forwardReverse": true
+      }
+    ],
+    "trees": [
+      {
+        "path": "AI_HLY/NativeAgentExtensions/ToolRuntime",
+        "before": "0285fcc425ec6b76d8b6f76a1f94476998f0d516",
+        "after": "578aff2cccc1e3a32ab5e7318ac154c5c737dfbe",
+        "entries": 3
+      },
+      {
+        "path": "AI_HLY/NativeAgentExtensions/ToolCatalog",
+        "before": "c54b30c675e25485cfe72036b63e0c39c27f5bb3",
+        "after": "59c8dc86fca776802ec2f236b6ac3dbf0e5b2b91",
+        "entries": 3
+      },
+      {
+        "path": "AI_HLY/Downstream/CanonicalAdapters",
+        "before": "ce64da6dcd9030087c901accc2320041c89b9947",
+        "after": "658cb6b59a34a70ff131ca16dc3ae960eea27698",
+        "entries": 5
+      },
+      {
+        "path": "AI_HLY/Downstream/CanonicalTools",
+        "before": "78514f4fd48d8be87472c40aa87fd7a4fe6679da",
+        "after": "f91a7f3cccd8286c067697635afccdfe5588c30e",
+        "entries": 3
+      },
+      {
+        "path": "AI_HLY/Downstream/AgentSkills",
+        "before": "90dd4786cc535061c1ad2f547fdcd5169617097b",
+        "after": "aa9ddcdc41f4829009b1b632a7c9bc1cdc54047c",
+        "entries": 23
+      },
+      {
+        "path": "AI_HLY/Downstream/SDK",
+        "before": "18775f376e0e32c85925ca04b9f6327b4ca97ee3",
+        "after": "5c711650be3719ba2f9847de264e06813cb5178b",
+        "entries": 31
+      },
+      {
+        "path": "AI_HLY/NativeAgentExtensions",
+        "before": "f98a22504251d8e357093db3aa7a488dbabf000b",
+        "after": "ad0de7f288e988647b3485a5f75651002d1f2a66",
+        "entries": 8
+      },
+      {
+        "path": "AI_HLY/Downstream",
+        "before": "6e738b3d28f1d669e4a90da665358cb81ae276c5",
+        "after": "2e1953c03ab748b2d8849661734e6b4a03a80222",
+        "entries": 25
+      },
+      {
+        "path": "AI_HLYTests",
+        "before": "e0dcd290bf870bead271b69d73c7daa57c46911c",
+        "after": "d3bdacbcc41cb1999907b680a8227bc0d7b43ecd",
+        "entries": 301
+      },
+      {
+        "path": "AI_HLY",
+        "before": "651439bf755db806a93d38ef7967a94489b6fe82",
+        "after": "a564fa4b60732081fd5d02c297dfe213d289c49a",
+        "entries": 23
+      },
+      {
+        "path": "",
+        "before": "cecc16f7f5391bac0f88fdcfe2f0ee55884f6879",
+        "after": "4f6e9d9eda12180e8a9570599b894e0d241e9eeb",
+        "entries": 53
+      }
+    ],
+    "hunks": 36,
+    "added": 417,
+    "removed": 34,
+    "exact": true
+  },
+  "protectedExecutor": {
+    "path": "AI_HLY/Downstream/SDK/HanlinOriginalToolExecution.swift",
+    "marker": "/// Extracted from HanlinAppHostIntegration.",
+    "currentOffset": 1104,
+    "postOffset": 1370,
+    "identity": {
+      "git": "f7d7d24714e246e098cfb60014b0d9f39b29b954",
+      "bytes": 18474,
+      "sha256": "16b76b4ca3507113ae0bf035168ce4152546d416fed67b42d7c47445291fbbaa"
+    },
+    "wholeExact": true,
+    "rootFullBytesVerified": true
+  },
+  "findings": [
+    {
+      "topic": "Original call identity",
+      "paths": [
+        "Packages/HanlinAgentSDK/Sources/HanlinAgentCore/HanlinHostDispatcher.swift",
+        "AI_HLY/Downstream/SDK/HanlinOriginalToolExecution.swift",
+        "AI_HLY/Downstream/AgentSkills/HanlinAISDKToolAdapter.swift"
+      ],
+      "finding": "Dispatcher creates a canonical invocation ID and separate result UUID once, reserves session/run/provider-call/step/alias/exact arguments before Host entry, returns retained results only for exact equivalent calls and rejects unresolved duplicates. Original execution binds full call identity and TaskLocal invocation.8ec forwards that immutable value only when alias and the existing complete identity/result lookup agree; nil remains default. This is correlation, not consent."
+    },
+    {
+      "topic": "Result ownership and commit",
+      "paths": [
+        "Packages/HanlinAgentSDK/Sources/HanlinHostContracts/HanlinHostNativeUI.swift",
+        "Packages/HanlinAgentSDK/Sources/HanlinAgentCore/HanlinHostDispatcher.swift",
+        "AI_HLY/Downstream/SDK/HanlinOriginalToolExecution.swift"
+      ],
+      "finding": "HanlinHostNativeUIResult.completed requires the exact request's real mount receipt. modelValue rechecks exact request/context/deadline, output byte bound and original output schema. The Host still supplies actual effectState and failure/cancel receipt; mount, nonempty text, model projection and onClose do not prove a business commit. Dispatcher retains a correlated receipt before stale/cancellation suppresses delivery; a durable journal remains the original Host's responsibility for surviving operations. The unchanged original executor marks writes confirmedCommitted only from its actual succeeded outcome and preserves uncertainty otherwise."
+    },
+    {
+      "topic": "Existing factory/mount boundary",
+      "paths": [
+        "AI_HLY/Downstream/SDK/HanlinApplicationComponents.swift",
+        "AI_HLY/NativeAppPlatform/AppsHub/NativeAppSessionContainerView.swift",
+        "AI_HLY/NativeAppPlatform/Core/NativeAppSession.swift",
+        "AI_HLY/NativeAppPlatform/Core/NativeAppModule.swift",
+        "AI_HLY/NativeAppPlatform/Core/NativeAppRegistry.swift",
+        "Packages/HanlinPresentationSDK/Sources/HanlinChatUI/HanlinHostNativeUIMountObserver.swift"
+      ],
+      "finding": "HanlinNativeAppView delegates to the original registry/container and keys context/request identity. The container rejects a foreign initialRoute appID, attaches the original observer only to the installed factory while session is open and closes session before optional idempotent onClose. NativeAppModule.makeRootView returns an original view, not a typed business result. Mount tracker fences pending tasks by generation, exact request, actual window and live authority; it owns observation only. No general business completion callback is present in this original interface."
+    },
+    {
+      "topic": "Cancellation and stale delivery",
+      "paths": [
+        "AI_HLY/Downstream/SDK/HanlinOriginalToolExecution.swift",
+        "Packages/HanlinAgentSDK/Sources/HanlinAgentCore/HanlinHostDispatcher.swift",
+        "AI_HLY/NativeAppPlatform/Core/NativeAppSession.swift"
+      ],
+      "finding": "Original execution cancels and joins the actual keyed task. Dispatcher fences the exact run before cancellation awaits, joins executing calls and an optional original host worker drain, validates invocation/logical-tool/context/limits, and retains scoped metadata. NativeAppSession.close marks closed before cancelling owned tasks; late registration cancels immediately and successful finishTask removes without cancelling. These mechanisms are existing owners and remain unchanged."
+    },
+    {
+      "topic": "Share invocation, durable ACK and retrieval",
+      "paths": [
+        "Packages/HanlinWidgetSDK/Sources/HanlinScriptingWidgets/HanlinScriptingAppIntents.swift",
+        "Packages/HanlinPlatform/Sources/HanlinScriptExtensions/HanlinInvocationExecutor.swift",
+        "Packages/HanlinPlatform/Sources/HanlinScriptExtensions/HanlinInvocationQueue.swift",
+        "Packages/HanlinAppExtensionsSDK/Sources/HanlinMiniAppShareUI/HanlinMiniAppShareSession.swift",
+        "Packages/HanlinPlatform/Sources/HanlinScriptExtensions/HanlinGetInvocationResultIntent.swift",
+        "Packages/HanlinPlatform/Sources/HanlinScriptExtensions/HanlinCancelInvocationIntent.swift",
+        "Packages/HanlinAppExtensionsSDK/Sources/HanlinMiniAppShareUI/HanlinMiniAppOpenUIPresentation.swift",
+        "Packages/HanlinPlatform/Sources/HanlinScriptExtensions/HanlinNativePresentation.swift",
+        "Packages/HanlinPlatform/Sources/HanlinScriptExtensions/HanlinInvocationResultFile.swift",
+        "Packages/HanlinAppExtensionsSDK/Sources/HanlinMiniAppShareUI/HanlinMiniAppShareViewController.swift",
+        "Packages/HanlinAppExtensionsSDK/Sources/HanlinTranslationUI/HanlinPrepareMiniAppShareIntent.swift",
+        "Packages/HanlinPlatform/Sources/HanlinScriptExtensions/HanlinSharedMiniAppRequest.swift"
+      ],
+      "finding": "Current thirteen read Share/Run bodies are exact to the retained map. HanlinSharedMiniAppRequest binds invocationID=command.id and native presentation sessionID=command.id after strict delivery/installed-source validation. UI starts only inside the original fenced claim. Renderer input is durably staged before ACK; acknowledgement rechecks mount/renderer/request authority before and after commitPendingChanges. confirm validates the exact output and current revision, synchronously persists completed before returning output. Cancellation drains preparation/confirmation, preserves a real committed winner, persists a tombstone otherwise, and reports persistence failures as failures. Executor drains the actual handler and preserves its real success/failure after cancellation. Get reads exactly one UUID and never dispatches, searches latest, acknowledges or replays."
+    },
+    {
+      "topic": "Do not equate namespaces",
+      "paths": [
+        "Packages/HanlinAgentSDK/Sources/HanlinHostContracts/HanlinHostIntegration.swift",
+        "Packages/HanlinPlatform/Sources/HanlinScriptExtensions/HanlinSharedMiniAppRequest.swift",
+        "Packages/HanlinPlatform/Sources/HanlinScriptExtensions/HanlinInvocationResultFile.swift"
+      ],
+      "finding": "The Host call's typed request.id, separately reserved resultID, run/session/context and the Share command UUID/presentation session UUID are distinct original contracts. Within Share command.id=sessionID is explicit. No authenticated cross-Host→Share mapping or operation owner is held; similarity of UUID representation is insufficient. If a real selected operation bridges these domains, its existing owner must supply that mapping and authoritative completion path."
+    },
+    {
+      "topic": "Original application Host entry",
+      "path": "AI_HLY/Downstream/ChatCore/HanlinAppHostIntegration.swift",
+      "finding": "Non-split execute delegates to HanlinOriginalToolExecution; cancel delegates to that owner. prepareInteraction explicitly creates a new canonical model turn and is not same-call result delivery. open validates context then reports unsupportedProviderCapability because this adapter has no scene-mount ACK. Do not repurpose either method as an inferred native business completion."
+    }
+  ],
+  "ownership": "Main4d2447 exactNONE: B releases8ec/720, C holds released/Root-adopted52d1; Bdoesnot independentlycertify52d1. Core565c exactNONE. Originalcreation-time fields stayunchanged; this is additive current release.",
+  "acceptance": "No compiler, native, UI, fixture or business result acceptance. Genuine same-call UI producer and live factory callback still OPEN in separate concreteproposal2ef5.",
+  "cohortImpact": {
+    "authorities": [
+      {
+        "role": "googleOpenUI63",
+        "git": "16868d2daf7814944b50b074b7cdf7dd8854a64b",
+        "bytes": 48122,
+        "sha256": "306644f78f9d82996ff032b26decc196285ea71fe4bdc3e6d38ec21bd8bbb359"
+      },
+      {
+        "role": "hostedOpenUI63",
+        "git": "c8b4126c27b630ae62ea64471c7adbdcfa50e5b7",
+        "bytes": 56941,
+        "sha256": "e3c96a700bfab16e0aed945ca9bd33f9a02c17a1e714f729578c140ab94f655a"
+      },
+      {
+        "role": "nativeAPI46",
+        "git": "bf4cc26bf812f04877f270441e035fb357918d21",
+        "bytes": 101587,
+        "sha256": "ebbb2b0a60d2b795c3117a1f160a5896fa650168cc07bb266d63772c2d7ed276"
+      },
+      {
+        "role": "nativeAPIGenerator",
+        "git": "346cd08b01ee0476514b442aadd1fd2f0d3da103",
+        "bytes": 19542,
+        "sha256": "165a69a9ce33412455f49f5805afd0ff12590b3c53b49b12931e21d22b2ded0c"
+      },
+      {
+        "role": "sdkFingerprintSource",
+        "git": "62e40bcb96aef78dfefe710d9d22f1a0330e3df4",
+        "bytes": 28382,
+        "sha256": "3bc949927e1e992e648bf993b0f0f94a252709675dc6fe3f6621cab040d8c2e3"
+      },
+      {
+        "role": "earlierCurrentFootprint",
+        "git": "d73f88c16aba0609459a8d74ffadea7a1943c053",
+        "bytes": 167167,
+        "sha256": "ada7a2ce053c4be20db9505b0f722af5a3a92e6c95a8f0ad5e1aba22b6d5f3af"
+      }
+    ],
+    "current63Joins": {
+      "googleCount": 63,
+      "hostedCount": 63,
+      "allAtReceivingWholeGitIdentity": true,
+      "mismatchCount": 0,
+      "basis": {
+        "receivingCommit": "944629477ca555963c716d043eaffe0983353571",
+        "selectedH6Inventory": "343f183e0a53bb849eff5ccf9f05d50d61922187",
+        "untruncatedScriptsTree": "4df010b3e5e17ce67e48b573e7da25a76184795d",
+        "docsMiniappTree": "686fa5728d750f740e47a1d817585acf2c429463",
+        "docsLeaf": "76593b5c5581706a9332093a7f8931dae4ba201a"
+      },
+      "qualification": "Complete Git tree identities; no second full63-body fetch, target execution or physical restaging. H6 sparse map alone is not the whole repository."
+    },
+    "currentSelectorSource": {
+      "path": "Scripts/MiniApps/stage-sdk.mjs",
+      "identity": {
+        "git": "62e40bcb96aef78dfefe710d9d22f1a0330e3df4",
+        "bytes": 28382,
+        "sha256": "3bc949927e1e992e648bf993b0f0f94a252709675dc6fe3f6621cab040d8c2e3"
+      },
+      "explicitInputCount": 53,
+      "explicitInputs": [
+        "Scripts/CI/IntegrationValidation/project_graph.py",
+        "Scripts/ProductSplit/extension_inventory.py",
+        "Scripts/Expo/package.json",
+        "Scripts/Expo/package-lock.json",
+        "Scripts/Expo/dependency-lock.json",
+        "Scripts/Expo/babel.config.cjs",
+        "Scripts/Expo/metro.config.cjs",
+        "Scripts/Expo/prepare-types.mjs",
+        "Scripts/Expo/build-original-widget-runtime.mjs",
+        "Scripts/Expo/sync-original-ui-exports.mjs",
+        "Scripts/NativeScript/package.json",
+        "Scripts/NativeScript/package-lock.json",
+        "Scripts/NativeScript/dependency-lock.json",
+        "Scripts/ExpoNativeAPI/dependency-lock.json",
+        "Tools/SwiftUIBridge/configuration.json",
+        "Packages/HanlinExpoNativeAPI/Sources/HanlinExpoNativeAPI/HanlinExpoNativeAPIManager.swift",
+        "Packages/HanlinExpoNativeAPI/Sources/HanlinExpoNativeAPI/HanlinExpoNativeAPIHostVersions.swift",
+        "Packages/HanlinPlatform/Package.swift",
+        "Packages/HanlinPlatform/Sources/HanlinPlatformContracts/HanlinIdentifiers.swift",
+        "Packages/HanlinPlatform/Sources/HanlinPlatformContracts/HanlinDescriptors.swift",
+        "Packages/HanlinPlatform/Sources/HanlinPlatformContracts/HanlinRuntimeProfiles.swift",
+        "Packages/HanlinPlatform/Sources/HanlinPlatformContracts/Resources/HanlinAppManifest.schema.json",
+        "Packages/HanlinPlatform/Sources/HanlinScriptContracts/HanlinInstallContracts.swift",
+        "Packages/HanlinPlatform/Sources/HanlinScriptCompiler/HanlinScriptAnalyzer.swift",
+        "Packages/HanlinAppExtensionsSDK/Package.swift",
+        "Packages/HanlinPlatform/Sources/HanlinScriptContracts/HanlinWidgetProgram.swift",
+        "Packages/HanlinPlatform/Sources/HanlinScriptContracts/HanlinNativePresentationMetadata.swift",
+        "Packages/HanlinPlatform/Sources/HanlinScriptContracts/HanlinOpenUIPresentationMetadata.swift",
+        "Packages/HanlinPlatform/Sources/HanlinScriptCompiler/HanlinWidgetPackagePreparation.swift",
+        "Packages/HanlinPlatform/Sources/HanlinScriptExtensions/HanlinRichPresentation.swift",
+        "Packages/HanlinPlatform/Sources/HanlinScriptExtensions/HanlinNativePresentation.swift",
+        "Packages/HanlinAppExtensionsSDK/Sources/HanlinMiniAppShareUI/HanlinMiniAppOpenUIPresentation.swift",
+        "Packages/HanlinAppExtensionsSDK/Sources/HanlinMiniAppShareUI/HanlinMiniAppOpenUIValues.swift",
+        "Packages/HanlinAppExtensionsSDK/Sources/HanlinMiniAppShareUI/HanlinMiniAppShareSession.swift",
+        "Packages/HanlinPresentationSDK/Sources/HanlinRichUI/OpenUICatalogs.swift",
+        "Packages/HanlinPresentationSDK/Sources/HanlinRichUI/Resources/OpenUI/catalog-manifest.json",
+        "Packages/HanlinPlatform/Sources/HanlinWidgetCompiler/HanlinWidgetCompiler.swift",
+        "Packages/HanlinPlatform/Sources/HanlinScriptExtensions/HanlinNotificationEvent.swift",
+        "Packages/HanlinPlatform/Sources/HanlinScriptExtensions/HanlinNotificationInvocation.swift",
+        "Packages/HanlinPlatform/Sources/HanlinScriptExtensions/HanlinInvocationDelivery.swift",
+        "Packages/HanlinPlatform/Sources/HanlinScriptExtensions/HanlinInvocationQueue.swift",
+        "Packages/HanlinPlatform/Sources/HanlinScriptExtensions/HanlinWidgetHostAction.swift",
+        "Packages/HanlinPlatform/Sources/HanlinScriptExtensions/HanlinWidgetHostActionIntent.swift",
+        "Packages/HanlinPlatform/Sources/HanlinScriptExtensions/HanlinLiveActivityHostActionIntent.swift",
+        "Packages/HanlinPlatform/Sources/HanlinScriptExtensions/HanlinScriptAppIntentBridge.swift",
+        "Packages/HanlinPlatform/Sources/HanlinScriptExtensions/HanlinExtensionNodeView.swift",
+        "Packages/HanlinPlatform/Sources/HanlinScriptExtensions/HanlinScriptExtensionContracts.swift",
+        "Packages/HanlinPlatform/Sources/HanlinScriptExtensions/HanlinScriptExtensionStore.swift",
+        "Packages/HanlinAppExtensionsSDK/Sources/HanlinNotificationExtension/HanlinNotificationService.swift",
+        "AI_HLY/Downstream/ScriptingPlatform/HanlinNotificationApplicationDelegate.swift",
+        "docs/widget-engines/UPSTREAM_SOURCE_MANIFEST.json",
+        "docs/miniapp-sdk/source-inventory.json",
+        "docs/miniapp-sdk/extension-reachability.json"
+      ],
+      "recursiveRootCount": 14,
+      "recursiveRoots": [
+        "Scripts/MiniApps",
+        "Packages/HanlinExpoUI",
+        "Packages/HanlinExpoNativeAPIJS",
+        "Packages/HanlinNativeScriptRuntime/Sources/HanlinNativeScriptRuntime/Resources/NativeScriptSharedRuntime/@hanlin/host-services",
+        "Packages/HanlinNativeScriptRuntime/Sources/HanlinNativeScriptRuntime/Resources/NativeScriptSharedRuntime/@hanlin/window-factory",
+        "Packages/HanlinPlatform/Sources/HanlinScriptWidgetOriginal",
+        "Packages/HanlinPlatform/Sources/HanlinScriptExtensions",
+        "Packages/HanlinAppExtensionsSDK/Sources",
+        "AI_HLY/Downstream/ScriptingPlatform",
+        "Packages/HanlinExpoRuntime/Sources/ExpoWidgets",
+        "Packages/HanlinPlatform/Sources/HanlinScriptExtensions/ScriptWidget/HanlinScriptWidgetRuntime.swift",
+        "docs/miniapp-sdk",
+        "docs/hanlin-nativescript-guide.md",
+        "docs/hanlin-expo-runtime.md"
+      ],
+      "exclusionRule": "Names node_modules, Tests, evidence and .git are excluded, as are names containing .bak.; these exclusions are not needed to exclude any of the twelve changed paths.",
+      "pathMatchRule": "Exact input equality; each root matches its exact path or path plus slash descendants, never a broader AI_HLY prefix.",
+      "priorFootprintListsEqual": true,
+      "extractedSourceExecuted": false
+    },
+    "changedPathCoverage": [
+      {
+        "path": "AI_HLY/Downstream/AgentSkills/HanlinAISDKToolAdapter.swift",
+        "current": "7ad268fa3e96e2b58947e0d73602229f3aa47b84",
+        "post": "f4289693a3502e769400ae26c43920e0f34dd967",
+        "googleOpenUI63": false,
+        "hostedOpenUI63": false,
+        "nativeAPI46": false,
+        "explicitSDK53": false,
+        "fingerprintRootMatches": [],
+        "fullH6Physical4913": true,
+        "currentSemantic834Role": "app-source-path-inventory-content-not-read-by-generator"
+      },
+      {
+        "path": "AI_HLY/NativeAgentExtensions/ToolRuntime/NativeTool.swift",
+        "current": "6b5f3df9bab50f172bb7b864ecbd74bb4a6f096f",
+        "post": "a8c0ccc27c1c47ad54fb5571b785fb349283af48",
+        "googleOpenUI63": false,
+        "hostedOpenUI63": false,
+        "nativeAPI46": false,
+        "explicitSDK53": false,
+        "fingerprintRootMatches": [],
+        "fullH6Physical4913": true,
+        "currentSemantic834Role": "app-source-path-inventory-content-not-read-by-generator"
+      },
+      {
+        "path": "AI_HLYTests/HanlinAppAgentSessionOwnerTests.swift",
+        "current": "f823bf6f4fcb12a4b6e03f52e1fcaf4980931037",
+        "post": "a5219c8bcf37d1f5079b1f8733454334b8c6d341",
+        "googleOpenUI63": false,
+        "hostedOpenUI63": false,
+        "nativeAPI46": false,
+        "explicitSDK53": false,
+        "fingerprintRootMatches": [],
+        "fullH6Physical4913": true,
+        "currentSemantic834Role": null
+      },
+      {
+        "path": "AI_HLYTests/HanlinEmbeddedResultSourceIdentityTests.swift",
+        "current": "cffb4c22fdc06ec4fdb2ddb0ed685b8f21e45d3f",
+        "post": "afe2177d12b761b3ce68320534809a9ddf207c50",
+        "googleOpenUI63": false,
+        "hostedOpenUI63": false,
+        "nativeAPI46": false,
+        "explicitSDK53": false,
+        "fingerprintRootMatches": [],
+        "fullH6Physical4913": true,
+        "currentSemantic834Role": null
+      },
+      {
+        "path": "AI_HLY/Downstream/CanonicalAdapters/NativeToolCanonicalShadowAdapter.swift",
+        "current": "03299b6d9adcd4301b5f3ad19531451dcb1f24a6",
+        "post": "9f606a3ad58efb416f0ee05b4a4b8cdd47df75e6",
+        "googleOpenUI63": false,
+        "hostedOpenUI63": false,
+        "nativeAPI46": false,
+        "explicitSDK53": false,
+        "fingerprintRootMatches": [],
+        "fullH6Physical4913": true,
+        "currentSemantic834Role": "app-source-path-inventory-content-not-read-by-generator"
+      },
+      {
+        "path": "AI_HLY/Downstream/CanonicalTools/HanlinCanonicalToolAuthority.swift",
+        "current": "7b19f4044eb594ef45e33cf690ba6e2f8eee2988",
+        "post": "6df00a0cb5863312f8498c406c93a08d5169458d",
+        "googleOpenUI63": false,
+        "hostedOpenUI63": false,
+        "nativeAPI46": false,
+        "explicitSDK53": false,
+        "fingerprintRootMatches": [],
+        "fullH6Physical4913": true,
+        "currentSemantic834Role": "app-source-path-inventory-content-not-read-by-generator"
+      },
+      {
+        "path": "AI_HLY/Downstream/SDK/HanlinAISDKToolAdapter+OriginalExecution.swift",
+        "current": "2e523964f9d62bd0fb7ddca18cdbb67f01a365d4",
+        "post": "a7dd4a9f78289017582caa868656f6afaabd3073",
+        "googleOpenUI63": false,
+        "hostedOpenUI63": false,
+        "nativeAPI46": false,
+        "explicitSDK53": false,
+        "fingerprintRootMatches": [],
+        "fullH6Physical4913": true,
+        "currentSemantic834Role": "app-source-path-inventory-content-not-read-by-generator"
+      },
+      {
+        "path": "AI_HLY/Downstream/SDK/HanlinOriginalToolCatalog.swift",
+        "current": "5e47a6b8e3c9f957d8fa856516b4d06d3eced738",
+        "post": "449e66dbfb730759dfafb8fec0c88484210214fb",
+        "googleOpenUI63": false,
+        "hostedOpenUI63": false,
+        "nativeAPI46": false,
+        "explicitSDK53": false,
+        "fingerprintRootMatches": [],
+        "fullH6Physical4913": true,
+        "currentSemantic834Role": "app-source-path-inventory-content-not-read-by-generator"
+      },
+      {
+        "path": "AI_HLY/Downstream/SDK/HanlinOriginalToolExecution.swift",
+        "current": "4536af7080356c68d3319fc27686c75631724b14",
+        "post": "001b1c90f33ec2dc7b99328dde8b6ea6ba3523c3",
+        "googleOpenUI63": false,
+        "hostedOpenUI63": false,
+        "nativeAPI46": false,
+        "explicitSDK53": false,
+        "fingerprintRootMatches": [],
+        "fullH6Physical4913": true,
+        "currentSemantic834Role": "app-source-path-inventory-content-not-read-by-generator"
+      },
+      {
+        "path": "AI_HLY/NativeAgentExtensions/ToolCatalog/NativeToolCatalogEntry.swift",
+        "current": "1b7e9d01a7c2c40114bfaaa89c43b722becf2897",
+        "post": "11337d484768eb70e3b0f994fb583e2964f6836f",
+        "googleOpenUI63": false,
+        "hostedOpenUI63": false,
+        "nativeAPI46": false,
+        "explicitSDK53": false,
+        "fingerprintRootMatches": [],
+        "fullH6Physical4913": true,
+        "currentSemantic834Role": "app-source-path-inventory-content-not-read-by-generator"
+      },
+      {
+        "path": "AI_HLYTests/CanonicalAdapterTests.swift",
+        "current": "d210633a574e0e08b080396b08381f2697df7f22",
+        "post": "5cae3d1348a92a7148a65168f54c0e673c5a52ba",
+        "googleOpenUI63": false,
+        "hostedOpenUI63": false,
+        "nativeAPI46": false,
+        "explicitSDK53": false,
+        "fingerprintRootMatches": [],
+        "fullH6Physical4913": true,
+        "currentSemantic834Role": null
+      },
+      {
+        "path": "AI_HLYTests/HanlinHostCatalogEffectRevisionTests.swift",
+        "current": "37be141e36b917c6a294f7fb8aca91488fc3642c",
+        "post": "b7417245ed081569f7dbf18a8454389a3ad23295",
+        "googleOpenUI63": false,
+        "hostedOpenUI63": false,
+        "nativeAPI46": false,
+        "explicitSDK53": false,
+        "fingerprintRootMatches": [],
+        "fullH6Physical4913": true,
+        "currentSemantic834Role": null
+      }
+    ],
+    "conclusion": {
+      "googleOpenUI63Intersection": 0,
+      "hostedOpenUI63Intersection": 0,
+      "nativeAPI46Intersection": 0,
+      "explicitSDK53Intersection": 0,
+      "fingerprintRootIntersection": 0,
+      "fullSelectedH6InventoryIntersection": 12,
+      "existingApplicationSourcePathRows": 8,
+      "manifestPathMembershipChanged": false,
+      "fixedPackageOrGeneratorOrProfileChanged": false,
+      "selectedOpenUISourceRestagingRequiredByThisDelta": false,
+      "currentFingerprintRegenerated": false,
+      "fullReceivingHeadRuntimeAcceptance": false,
+      "originalH6Map": "The original 944629 map remains a frozen historical map. A future whole-source H6 acquisition must bind the new receiving commit/tree and these twelve new blob identities; it cannot silently reuse the old inventory.",
+      "semanticVsPhysical": "The manifest generator's app-source list is path-only. Its unchanged membership does not make the changed physical source blobs equal. No generated root manifest or PBX output is fabricated.",
+      "fixedControllerAttribution": "A future actual invocation must still truthfully bind its own source/commit metadata. This zero-intersection result does not rename historical source63 or test results as full new-head acceptance."
+    }
+  }
+}

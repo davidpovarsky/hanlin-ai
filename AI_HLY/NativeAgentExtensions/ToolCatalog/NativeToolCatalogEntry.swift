@@ -4,6 +4,7 @@
 //
 
 import Foundation
+import HanlinHostContracts
 import HanlinPlatformContracts
 
 struct NativeToolCatalogEntry: Identifiable, Hashable {
@@ -24,6 +25,10 @@ struct NativeToolCatalogEntry: Identifiable, Hashable {
     var isVisibleInSettings: Bool
     var presentationProfile: ToolPresentationProfile
     var composerConfiguration: HanlinComposerConfiguration?
+    /// Explicit declarations from the original tool owner; absent on legacy tools.
+    var outputSchema: HanlinJSONSchemaDocument?
+    /// Describes an installed host component; this is not permission or a UI result.
+    var nativeUI: HanlinHostNativeUIComponent?
 
     init(
         name: String,
@@ -41,7 +46,9 @@ struct NativeToolCatalogEntry: Identifiable, Hashable {
         isEnabledByDefault: Bool = true,
         isVisibleInSettings: Bool = true,
         presentationProfile: ToolPresentationProfile,
-        composerConfiguration: HanlinComposerConfiguration? = nil
+        composerConfiguration: HanlinComposerConfiguration? = nil,
+        outputSchema: HanlinJSONSchemaDocument? = nil,
+        nativeUI: HanlinHostNativeUIComponent? = nil
     ) {
         self.name = name
         self.title = title
@@ -61,5 +68,7 @@ struct NativeToolCatalogEntry: Identifiable, Hashable {
         display.activity.presentationIconKey = display.activity.presentationIconKey ?? HanlinToolIdentityKey.tool(name)
         self.presentationProfile = display
         self.composerConfiguration = composerConfiguration
+        self.outputSchema = outputSchema
+        self.nativeUI = nativeUI
     }
 }

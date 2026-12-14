@@ -1,0 +1,57 @@
+{
+  "schema": "hanlin.native-miniapp-business-result-adapter.author.v1",
+  "status": "SEALED_SOURCE_ONLY_PROPOSAL_NO_PRODUCT_OR_FIXTURE_POSTIMAGE",
+  "author": "miniapps_share",
+  "repository": "davidpovarsky/hanlin-ai",
+  "task": "Define the smallest honest NEW thin MiniApp UI-producing adapter using the original Run/Share/Host machinery; return exact missing owner API/decision if a complete implementation cannot yet be bound.",
+  "members": [
+    {
+      "role": "SOURCE: source readset, exact original boundaries, new contract and focused owner request",
+      "git": "2ef5d874c38a2cfcca1bd0c094892c240d60cb50",
+      "bytes": 33630,
+      "sha256": "dfcfa44c4b6c9ab90a002f33306b86bb0e93974667400fc560aa5941089a2639"
+    }
+  ],
+  "payloadCount": 1,
+  "payloadBytes": 33630,
+  "receiving": {
+    "head": "944629477ca555963c716d043eaffe0983353571",
+    "tree": "cecc16f7f5391bac0f88fdcfe2f0ee55884f6879"
+  },
+  "mechanicalChecks": {
+    "wholeSourceBodyReadback": true,
+    "completeReadsetBodiesHashed": 29,
+    "logicalReadsetBytes": 554349,
+    "selectedExcerpts": 9,
+    "excerptHashConvention": "Exact LF-terminated source excerpts, not full function extent claims.",
+    "newProductDiff": null,
+    "inverse": null,
+    "reason": "No product, test, controller or workflow body changed. Full inverse is not applicable to a new data-only proposal."
+  },
+  "findings": [
+    "The genuine Run MiniApp Action efdccf already awaits its leased executor and exact receipt; it is distinct from the legacy UUID-only Run Script Action.",
+    "Existing Shortcuts foreground preparation/admission is explicitly source.shortcuts and real OS-mode fenced. No spoofed Host-to-Shortcuts entry proposed.",
+    "Original Share wait/confirm/cancel and durable queue are reusable; presenter/view are extension-private.",
+    "New production scene/factory/live-authority callable and explicit Host UUID/provenance mapping are unbound owner decisions.",
+    "The proposal suggests command.id = presentation.sessionID = Host.resultID only as a NEW explicit mapping, not an original fact.",
+    "The first bounded production candidate class is existing published native-presentation-v1, subject to owner choice; no installed production tuple, schema, route or risk is fabricated.",
+    "NativeUI12 SOURCE95a9/52c2/36dc and sole source peer6be52 remain frozen and separate."
+  ],
+  "scope": {
+    "root": "Sole owner coordination and integration/operator.",
+    "thisLane": "Read-only analysis and immutable data proposal only.",
+    "mainCoreExactNewRelease": "NOT_HELD",
+    "nativeExecution": "NOT_RUN",
+    "portable19": "NOT_RERUN",
+    "externalMessage": "NONE",
+    "sourceMutation": "NONE",
+    "host": "NONE",
+    "refsPRsCommitsTrees": "NONE"
+  },
+  "next": "Root sends the literal scoped owner request in SOURCE. After original Main/B/Core resolve scene entry/factory, production selection and provenance/mapping, authorize exact minimal product seams and additive original fixtures.",
+  "review": {
+    "independentPeer": null,
+    "rootIntake": null
+  },
+  "historicalAcceptance": "No earlier portable, syntax, consumer or native result transfers to a new Host business-result adapter."
+}

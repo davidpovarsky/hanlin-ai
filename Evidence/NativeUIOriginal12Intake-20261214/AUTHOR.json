@@ -1,0 +1,81 @@
+{
+  "schema": "hanlin-nativeui-original-consumer-handoff-author-v1",
+  "author": "/root/miniapps_share",
+  "status": "SEALED_READ_ONLY_SOURCE_PROPOSAL_CURRENT_OWNER_RELEASE_AND_NATIVE_ROUNDTRIP_UNQUALIFIED",
+  "repository": "davidpovarsky/hanlin-ai",
+  "receiving": {
+    "commit": "944629477ca555963c716d043eaffe0983353571",
+    "tree": "cecc16f7f5391bac0f88fdcfe2f0ee55884f6879",
+    "parent": "85f3188ed26b4563280364fc04fe5627e9b5d0d7",
+    "pullRequest": 90
+  },
+  "payloads": [
+    {
+      "role": "source",
+      "git": "95a9c7b4a275519e87987acf7e228c96055fbc80",
+      "bytes": 108443,
+      "sha256": "c94f362066624cfe3b057b47866e872eef0700254cb7a577a511503cac81317d",
+      "repository": "davidpovarsky/hanlin-ai",
+      "wholeReadbackExact": true
+    },
+    {
+      "role": "mechanics",
+      "git": "52c2ba2807a4f69c2b55a17927587c17c1fcd352",
+      "bytes": 188594,
+      "sha256": "ceb40407ed3332d22c2f52a67839ba395abe509cdb473bd531c8e89ff9e0170e",
+      "repository": "davidpovarsky/hanlin-ai",
+      "wholeReadbackExact": true
+    }
+  ],
+  "payloadCount": 2,
+  "payloadBytes": 297037,
+  "membership": "Exactly these two new evidence payloads precede this AUTHOR. Original product preimages/postimages remain separately authenticated existing Git objects; no product source or tree has been created.",
+  "qualification": {
+    "completeWholeUTF8Bodies": 51,
+    "completeWholeUTF8Bytes": 1060187,
+    "sourceProposalPaths": 12,
+    "productionPaths": 8,
+    "fixturePaths": 4,
+    "originalTransitions": 14,
+    "strictHunks": 36,
+    "linesAdded": 417,
+    "linesRemoved": 34,
+    "wholeForwardAndReverse": true,
+    "sequentialCurrentCompositionAndReverse": true,
+    "canonicalProductBoundaryTreePairs": 11,
+    "computedOnlyRoot": "4f6e9d9eda12180e8a9570599b894e0d241e9eeb",
+    "computedTreeCreated": false,
+    "originalExecutorTailWholeExactBytes": 18474,
+    "freshCurrentShareProductionBodies": 13,
+    "allEqualToRetainedMap": true,
+    "actualNativeUIOwnerOperationTuple": "NONE_POSITIVELY_HELD",
+    "original52PrerequisiteRecovered": true
+  },
+  "interpretation": [
+    "8ec and720 are commit identities. Initial blob-endpoint404 lookups were resolved by authentic commit records, not treated as missing source.",
+    "All four8ec current preimages are exact;720 needs the authentic two-file52d1 catalog revision prerequisite before its two nonmatching preimages. No private substitute or receiving-source adaptation was authored.",
+    "Optional invocation correlation, optional declarations, actual scene mount, actual business effect commitment and canonical result delivery are distinct boundaries. The first two can be restored from original source; the current task/owner evidence leaves the actual operation/factory/result-owner tuple open.",
+    "The existing original Host and Share mechanisms remain authoritative. No new registry, renderer, result store, cancellation engine, synthesized UUID mapping, onClose-as-success or direct Apple Share return is proposed.",
+    "Historical original source reviews/contract tests/consent tests/AppKit/Main native outcomes and current Share19 portable acceptance remain their own evidence; none qualifies this source proposal or a future native roundtrip."
+  ],
+  "ownership": {
+    "mainBExactCurrentRelease": "NOT_HELD; unsent exact12-path inquiry and operation-owner question are in SOURCE for Root",
+    "presentationHeldScope": "NONE and NONE_HELD for exact8ec/720/52 hunks",
+    "shortcutsSourceHeldScope": "NONE and NONE_HELD for exact8ec/720/52 hunks",
+    "root": "Sole integrator/operator. No external owner message was sent by this lane."
+  },
+  "actions": {
+    "hostCalls": 0,
+    "sourceTests": 0,
+    "nativeTests": 0,
+    "syntaxInvocations": 0,
+    "artifactGETs": 0,
+    "refWrites": 0,
+    "commitWrites": 0,
+    "treeWrites": 0,
+    "productPostimagesAuthored": 0,
+    "newFixtureMethodsAuthored": 0,
+    "evidenceBlobPublicationsBeforeAuthor": 2
+  },
+  "independentReview": "PENDING_ROOT_REVIEW; this is an author qualification, not an independent peer or execution acceptance."
+}

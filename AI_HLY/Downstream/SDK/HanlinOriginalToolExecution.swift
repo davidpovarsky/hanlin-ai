@@ -12,6 +12,7 @@ protocol HanlinOriginalToolSource: AnyObject {
     var session: AssistantCapabilitySession { get }
     func allToolDefinitions() throws -> [HanlinAISDKToolDefinition]
     func descriptor(for alias: String) -> HanlinToolDescriptor?
+    func nativeUI(for alias: String) -> HanlinHostNativeUIComponent?
     func isMCP(_ alias: String) -> Bool
     func originalMCPInputSchema(for alias: String) -> Data?
     func mcpServerID(for alias: String) -> UUID?
@@ -19,6 +20,12 @@ protocol HanlinOriginalToolSource: AnyObject {
     var sdkPreDispatchHandlers: [String: @MainActor @Sendable (String) throws -> Void] { get set }
     var sdkPreDispatchFailureHandlers: [String: @MainActor @Sendable (Error) -> Void] { get set }
     var sdkOutcomeHandlers: [String: @MainActor @Sendable (NativeToolExecutionOutcome) -> Void] { get set }
+}
+
+@MainActor
+extension HanlinOriginalToolSource {
+    /// Legacy sources do not declare a pending native UI operation.
+    func nativeUI(for alias: String) -> HanlinHostNativeUIComponent? { nil }
 }
 
 /// Extracted from HanlinAppHostIntegration. The application and embedding
