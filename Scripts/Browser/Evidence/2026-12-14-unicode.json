@@ -1,0 +1,395 @@
+{
+  "schemaVersion": 1,
+  "scope": "Original Browser page adapter Unicode display-output repair; source and native codec only",
+  "reporter": {
+    "name": "Eyal",
+    "agent": "agent-085fc530b6e644f683eb74cd72ee417b",
+    "run": "chat-6811b48b16eb4a8382efd33a66dd133a",
+    "conversation": "conv-4b467304f2a443edb800c531ec62f34a"
+  },
+  "parent": "38afe571a5b298bbccf581ec11eaca00067974de",
+  "originalContract": "acd21025e56c6404302dbb18df561605a6c97e06",
+  "inputs": {
+    "baselineAdapterSHA256": "56eb501f67e365f5a77cf8794402ac9f43de94816fbf40e6f935591f32021369",
+    "candidateAdapterSHA256": "b167a33b9d1b4812ff0d3d9754dc145b0286b39f608a378d83ae1e3225b4a760",
+    "testSHA256": "6daa2c5580f95c23b386a98315892a5b22a5ba62c84344ac58ac5369e09c338e",
+    "node": "24.22.0"
+  },
+  "baseline": {
+    "command": [
+      "node",
+      "--test",
+      "--test-name-pattern=^unicode",
+      "Scripts/Browser/Tests/page-adapter.test.mjs"
+    ],
+    "source": "38afe571a5b298bbccf581ec11eaca00067974de",
+    "test_sha256": "6daa2c5580f95c23b386a98315892a5b22a5ba62c84344ac58ac5369e09c338e",
+    "returncode": 1,
+    "stdout": "✖ unicode observations normalize lone UTF-16 surrogates into valid scalar text (29.90207ms)\n✖ unicode output prefixes count replacement and astral scalars within every byte limit (47.383921ms)\n✔ unicode output preserves valid composed and decomposed spellings (1.817934ms)\n✔ unicode multibyte excerpts remain bounded at the normal observation size (168.80862ms)\nℹ tests 4\nℹ suites 0\nℹ pass 2\nℹ fail 2\nℹ cancelled 0\nℹ skipped 0\nℹ todo 0\nℹ duration_ms 611.74635\n\n✖ failing tests:\n\ntest at Scripts/Browser/Tests/page-adapter.test.mjs:313:1\n✖ unicode observations normalize lone UTF-16 surrogates into valid scalar text (29.90207ms)\n  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:\n  + actual - expected\n  \n  + 'אב\\ud800ג\\udc00 😀'\n  - 'אב�ג� 😀'\n       ^\n  \n      at TestContext.<anonymous> (file:///mnt/development/projects/hanlin-eyal-v5-4b467304/baseline/Scripts/Browser/Tests/page-adapter.test.mjs:319:12)\n      at async Test.run (node:internal/test_runner/test:1409:7)\n      at async startSubtestAfterBootstrap (node:internal/test_runner/harness:387:3) {\n    generatedMessage: true,\n    code: 'ERR_ASSERTION',\n    actual: 'אב\\ud800ג\\udc00 😀',\n    expected: 'אב�ג� 😀',\n    operator: 'strictEqual',\n    diff: 'simple'\n  }\n\ntest at Scripts/Browser/Tests/page-adapter.test.mjs:327:1\n✖ unicode output prefixes count replacement and astral scalars within every byte limit (47.383921ms)\n  AssertionError [ERR_ASSERTION]: text byte limit 3\n  \n  '' !== '�'\n  \n      at TestContext.<anonymous> (file:///mnt/development/projects/hanlin-eyal-v5-4b467304/baseline/Scripts/Browser/Tests/page-adapter.test.mjs:338:20)\n      at async Test.run (node:internal/test_runner/test:1409:7)\n      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {\n    generatedMessage: false,\n    code: 'ERR_ASSERTION',\n    actual: '',\n    expected: '�',\n    operator: 'strictEqual',\n    diff: 'simple'\n  }\n",
+    "stderr": "",
+    "atUTC": "2026-12-14T16:37:31.818830+00:00"
+  },
+  "candidate": {
+    "command": [
+      "node",
+      "--test",
+      "--test-name-pattern=^unicode|^observation collection",
+      "Scripts/Browser/Tests/page-adapter.test.mjs"
+    ],
+    "source_sha256": "b167a33b9d1b4812ff0d3d9754dc145b0286b39f608a378d83ae1e3225b4a760",
+    "returncode": 0,
+    "stdout": "✔ observation collection and serialization obey explicit host bounds (21.981548ms)\n✔ unicode observations normalize lone UTF-16 surrogates into valid scalar text (5.777252ms)\n✔ unicode output prefixes count replacement and astral scalars within every byte limit (36.271476ms)\n✔ unicode output preserves valid composed and decomposed spellings (2.770859ms)\n✔ unicode multibyte excerpts remain bounded at the normal observation size (6.010704ms)\nℹ tests 5\nℹ suites 0\nℹ pass 5\nℹ fail 0\nℹ cancelled 0\nℹ skipped 0\nℹ todo 0\nℹ duration_ms 304.446189\n",
+    "stderr": "",
+    "atUTC": "2026-12-14T16:37:54.025019+00:00"
+  },
+  "native": {
+    "startUTC": "2026-12-14T16:47:34.142337+00:00",
+    "endUTC": "2026-12-14T16:47:52.398882+00:00",
+    "seconds": 18.256212,
+    "exit": 0,
+    "stdout": "PASS baseline/lone-surrogates: original decoder rejected malformed scalar output\nPASS baseline/replacement-byte-boundary: original decoder rejected malformed scalar output\nPASS baseline/preserve-valid-spelling: original decoder, identity, canonical size, exact text and label bytes\nPASS baseline/astral-byte-boundary: original decoder, identity, canonical size, exact text and label bytes\nPASS candidate/lone-surrogates: original decoder, identity, canonical size, exact text and label bytes\nPASS candidate/replacement-byte-boundary: original decoder, identity, canonical size, exact text and label bytes\nPASS candidate/preserve-valid-spelling: original decoder, identity, canonical size, exact text and label bytes\nPASS candidate/astral-byte-boundary: original decoder, identity, canonical size, exact text and label bytes\nNATIVE_CODEC_PASS 8/8\n",
+    "stderr": "Building for debugging...\n[Planning deferred tasks]\n[40 / 65] HanlinBrowserUnicodeProbe_HanlinPlatformContracts\n[42 / 65]\n[43 / 66] HanlinPlatformContracts\n[47 / 114]\n[49 / 114]\n[52 / 114]\n[53 / 114]\n[55 / 114]\n[59 / 114]\n[61 / 114]\n[63 / 114]\n[66 / 114]\n[67 / 114]\n[69 / 114]\n[70 / 114]\n[72 / 114]\n[76 / 114]\n[77 / 114]\n[78 / 114]\n[79 / 114]\n[80 / 114]\n[83 / 114] HanlinPlatformContracts\n[84 / 114] HanlinPlatformContracts\n[86 / 114] HanlinPlatformContracts\n[91 / 114] HanlinPlatformContracts\n[93 / 114] HanlinPlatformContracts\n[94 / 114] HanlinPlatformContracts\n[95 / 114] HanlinPlatformContracts\n[96 / 114] HanlinPlatformContracts\n[97 / 114] HanlinPlatformContracts\n[97 / 114] HanlinHostContracts\n[98 / 115]\n[100 / 115] HanlinPlatformContracts\n[103 / 118] HanlinHostContracts\n[104 / 118] HanlinHostContracts\n[112 / 119]\n[114 / 119] UnicodeContractProbe-product\n[116 / 121] UnicodeContractProbe-product\n[117 / 121] UnicodeContractProbe-product\n[119 / 121] UnicodeContractProbe-product\nBuild complete! (17,18 secs)\n",
+    "command": [
+      "xcrun",
+      "swift",
+      "run",
+      "--jobs",
+      "2",
+      "UnicodeContractProbe",
+      "/Users/m1/builds/hanlin-eyal-v5-browser-4b467304/wire-cases.json"
+    ]
+  },
+  "nativeHost": {
+    "host": "host_ad3ff7114858ff16",
+    "user": "m1",
+    "architecture": "arm64",
+    "ramBytes": 34359738368,
+    "freeDiskBytes": 887248494592,
+    "swift": "Apple Swift version 6.4 (swiftlang-6.4.0.34.1 clang-2100.3.34.1)",
+    "xcode": "27.0 / 27A266a",
+    "preflight": "2026-12-14; observed before this finite run",
+    "route": "Original route_probe and canonical d_povarsky SSH scaleway-mac"
+  },
+  "originalSourceClosure": {
+    "commit": "acd21025e56c6404302dbb18df561605a6c97e06",
+    "files": [
+      {
+        "path": "Packages/HanlinPlatform/Sources/HanlinPlatformContracts/HanlinAgentWorkspaceIdentity.swift",
+        "blob": "c58b2d91569df853c0cc51a5fb89fa92a53cd7b1",
+        "sha256": "d99ec0e6a0e6370a56a05b7c8ea5eb99995aba68a1caada9d3060e5306526d2d",
+        "bytes": 2897
+      },
+      {
+        "path": "Packages/HanlinPlatform/Sources/HanlinPlatformContracts/HanlinAssistantToolDeclaration.swift",
+        "blob": "c31b1de6b371dbcdf8e792aa6fa24049f72bd247",
+        "sha256": "eced270fa6b134eb082125550af2518f59d43b72ff99fe75ec05b7150aa8b6ab",
+        "bytes": 5839
+      },
+      {
+        "path": "Packages/HanlinPlatform/Sources/HanlinPlatformContracts/HanlinCapabilityAttachment.swift",
+        "blob": "7c2ecc107f600362a2ddbc761b408d48e3300bd3",
+        "sha256": "c2e7d99680eae1616d6170833b6eca2f5ac4177f77919b1189dda2b2d5e8a966",
+        "bytes": 6978
+      },
+      {
+        "path": "Packages/HanlinPlatform/Sources/HanlinPlatformContracts/HanlinCatalogContracts.swift",
+        "blob": "9526fe7c52589500dd7baa6cbef12fbc037baf4c",
+        "sha256": "757478b238a1fc3144ef51c70275539502f959dd2aca9e67dbbf2449b24f7473",
+        "bytes": 9413
+      },
+      {
+        "path": "Packages/HanlinPlatform/Sources/HanlinPlatformContracts/HanlinChatStructuredPart.swift",
+        "blob": "e5b10543c2fe174934c17a328ec38db58fa71a82",
+        "sha256": "07479b91a7ce77a8fdf5d53f3cb16939d9d46b0287efbd50b8b20b446c8ea2fa",
+        "bytes": 3784
+      },
+      {
+        "path": "Packages/HanlinPlatform/Sources/HanlinPlatformContracts/HanlinComposerConfiguration.swift",
+        "blob": "2d531a3305dd26654679ed08972e9ff8d211d7df",
+        "sha256": "3693dca787f4c4baf6f3362073013845712ed59557b67eac3f45dbc682f0bf86",
+        "bytes": 15251
+      },
+      {
+        "path": "Packages/HanlinPlatform/Sources/HanlinPlatformContracts/HanlinComposerTemporalValue.swift",
+        "blob": "095923f53e9c86c8a546b707c81a3c28802cee5b",
+        "sha256": "d3fa4305e79ebdb72a440d3fc3931ec159dcf9d31b875190be0151182690f576",
+        "bytes": 6030
+      },
+      {
+        "path": "Packages/HanlinPlatform/Sources/HanlinPlatformContracts/HanlinContractError.swift",
+        "blob": "1ba95599146746e21dc29d48fcf6437d2cd8a3e1",
+        "sha256": "ad59a698345d7c218b3787c721b93fc6104ae462f7f11000d9204b1dd03e8518",
+        "bytes": 5423
+      },
+      {
+        "path": "Packages/HanlinPlatform/Sources/HanlinPlatformContracts/HanlinDescriptors.swift",
+        "blob": "13c2f7bf9c3672ab7ced6629d68792d55c06355f",
+        "sha256": "0361871be9ee96a8c35cab4e69b19d6385969feb4892b9fa066efbc585ee9d9a",
+        "bytes": 45402
+      },
+      {
+        "path": "Packages/HanlinPlatform/Sources/HanlinPlatformContracts/HanlinExposureContracts.swift",
+        "blob": "0aea0d29247271384d2b4cbb084d7ecf5d2aacbc",
+        "sha256": "a975c82c8584d3f46e06150efc1222c4688283c62b5cb767b777fbafaf08ed64",
+        "bytes": 21909
+      },
+      {
+        "path": "Packages/HanlinPlatform/Sources/HanlinPlatformContracts/HanlinIdentifiers.swift",
+        "blob": "21850d5a3d5282e54debdc11cf008dc5b6dd4f5d",
+        "sha256": "02d34beb9cd36bc236e0326427e800d369c50cab0d052b773c2e8c19bb0c6f8c",
+        "bytes": 16108
+      },
+      {
+        "path": "Packages/HanlinPlatform/Sources/HanlinPlatformContracts/HanlinJSONSchemaDocument.swift",
+        "blob": "2e1fe2d9c7704334cdebda127d3bd2c7e1dcc347",
+        "sha256": "559d81f64b491d08a5e40a4a8f4a8feba35125614a666a6be33d807711f1037c",
+        "bytes": 5670
+      },
+      {
+        "path": "Packages/HanlinPlatform/Sources/HanlinPlatformContracts/HanlinManifestJSONValue.swift",
+        "blob": "4fb40198f65397841da584e6d7520bfe9c026014",
+        "sha256": "ebf50ac1114b9f7c3d2264ab2ef86dadb7b3b720c5e4201901a7cbcc30a64e72",
+        "bytes": 3308
+      },
+      {
+        "path": "Packages/HanlinPlatform/Sources/HanlinPlatformContracts/HanlinManifestSchema.swift",
+        "blob": "0f46e4f63e5f6a42e081b693b955767dc4a5d5ad",
+        "sha256": "c1dd837d01913bc58b72d62cf47a9a21ef4bf1f23a1b3ccdaf93858e987c4d23",
+        "bytes": 565
+      },
+      {
+        "path": "Packages/HanlinPlatform/Sources/HanlinPlatformContracts/HanlinMiniAppAuthoring.swift",
+        "blob": "a73f006bef1744d5a9a82738d99abd3e1328d0b9",
+        "sha256": "ef40e7b0ee39954a7d704a121adb03a13b1cd02db0cba8c28e47fb0af49a7a33",
+        "bytes": 5169
+      },
+      {
+        "path": "Packages/HanlinPlatform/Sources/HanlinPlatformContracts/HanlinMiniAppContracts.swift",
+        "blob": "0224586d26cd2dc5b1f9f4618c61ba493093c917",
+        "sha256": "eb880c3c00a789bcd21d8e0cbc353018e32b4e7d7f781415809781751515ae63",
+        "bytes": 6472
+      },
+      {
+        "path": "Packages/HanlinPlatform/Sources/HanlinPlatformContracts/HanlinModelAttempt.swift",
+        "blob": "51d584589806e3a248901928d9abc0336d38142f",
+        "sha256": "f6575497334b398e1822fac3620ae1a8c7bcd66147ea547853b98e1291b6e4bc",
+        "bytes": 2058
+      },
+      {
+        "path": "Packages/HanlinPlatform/Sources/HanlinPlatformContracts/HanlinPackagePath.swift",
+        "blob": "20ba19dcda2fda7b886124ba51c623f6e75d3080",
+        "sha256": "702dc8262423afd43c3a6edd8ee3602f1c402d20d1b5a068eda9287e02339a85",
+        "bytes": 1842
+      },
+      {
+        "path": "Packages/HanlinPlatform/Sources/HanlinPlatformContracts/HanlinPermissionContracts.swift",
+        "blob": "3f7819721750b12326c6b8c5c37dce89eb9eb197",
+        "sha256": "f0911d44d578d35f2714b30e4aa925a953475d54fb4f9ee2da39cf0f8590fed3",
+        "bytes": 8912
+      },
+      {
+        "path": "Packages/HanlinPlatform/Sources/HanlinPlatformContracts/HanlinPreparedRuntimeVersion.swift",
+        "blob": "34c86b40cd1741240ef4553f8dc4862a9a1e0e27",
+        "sha256": "e7e6dcb882b853a086c8ea33023de3a3f6889eefd6ed7c7075ba26d1ba511134",
+        "bytes": 1806
+      },
+      {
+        "path": "Packages/HanlinPlatform/Sources/HanlinPlatformContracts/HanlinPresentationContracts.swift",
+        "blob": "77fc5f4932300b4d96c97510320a545fcb77fb87",
+        "sha256": "2e6c055d35355a88b2ba92ea88ddc07fe932cb00bc006dfe9b241d43f1f07548",
+        "bytes": 12525
+      },
+      {
+        "path": "Packages/HanlinPlatform/Sources/HanlinPlatformContracts/HanlinRuntimeProfiles.swift",
+        "blob": "583adfd86eef1311d149f8258aaeda3406817113",
+        "sha256": "43bffad1d4245d9a00924aab08ffd498a622d32321b5165ff036f0e425140262",
+        "bytes": 5825
+      },
+      {
+        "path": "Packages/HanlinPlatform/Sources/HanlinPlatformContracts/HanlinScriptContracts.swift",
+        "blob": "067bf52abf36d99c01d9cd209c66b1eaf19ae845",
+        "sha256": "a4977c18a612674e935f2068005b759de4890dc088764b86b4eaf616c3e1932c",
+        "bytes": 32209
+      },
+      {
+        "path": "Packages/HanlinPlatform/Sources/HanlinPlatformContracts/HanlinSessionContracts.swift",
+        "blob": "89d5d8be6916d7024efeb8d548dba719d5ac9657",
+        "sha256": "03493cb4f2f414088282d97b2b4c0a01a918c0df1db78451974400bbfcba7386",
+        "bytes": 6805
+      },
+      {
+        "path": "Packages/HanlinPlatform/Sources/HanlinPlatformContracts/HanlinShortcutProgress.swift",
+        "blob": "0e0128cfb0fa21dcce9385af20c5937a280336a8",
+        "sha256": "da618582dbed4d29b36fe512fe566c1dfc3382156ba4e2f5e88076dc77f90d00",
+        "bytes": 881
+      },
+      {
+        "path": "Packages/HanlinPlatform/Sources/HanlinPlatformContracts/HanlinShortcutValueCodec.swift",
+        "blob": "80787261c28bebc1da8fb28ca157c388143aea87",
+        "sha256": "633f70697d883b7c2b0e5a70bba016d6341ca55cc25038c2c87ba4edfbf5d605",
+        "bytes": 2577
+      },
+      {
+        "path": "Packages/HanlinPlatform/Sources/HanlinPlatformContracts/HanlinSkillContracts.swift",
+        "blob": "8a796f3329ee2f04da1bb74e1fa03ecd96e08170",
+        "sha256": "cb8910c6d12ac4cc0f8546e89a0a514151fc9d3cd53d30aacd8abc479f2af99f",
+        "bytes": 3494
+      },
+      {
+        "path": "Packages/HanlinPlatform/Sources/HanlinPlatformContracts/HanlinStoreFileAccess.swift",
+        "blob": "512b38ccdd73737f4449ec8943ada3b76f3fae38",
+        "sha256": "ee87c52bc778c1a3848c37e125a709378f69e032ca91f80cc58f250a3c81a3f5",
+        "bytes": 523
+      },
+      {
+        "path": "Packages/HanlinPlatform/Sources/HanlinPlatformContracts/HanlinToolApprovalDescriptor.swift",
+        "blob": "2c725546d8bca3fa6188a5bd1a0f1052869ec191",
+        "sha256": "f091f9d83f629f5ba94b4fd30c6775255226f13a671eb047a1dc40f3c3a30ca7",
+        "bytes": 2265
+      },
+      {
+        "path": "Packages/HanlinPlatform/Sources/HanlinPlatformContracts/HanlinToolContracts.swift",
+        "blob": "35c9d07d1ad921e9cc8256a790df0d7f23608ffe",
+        "sha256": "2f472acac6ae2c88be79a0b96489efa286c309a92167468479197fa0c737ce6d",
+        "bytes": 8939
+      },
+      {
+        "path": "Packages/HanlinPlatform/Sources/HanlinPlatformContracts/HanlinToolIconSet.swift",
+        "blob": "077b414b3894629f2e02e4685842f4247b354d00",
+        "sha256": "2aa2a0e4f1e686ad146bfe914350cb87df271903312667a2e66cfbb7c579f350",
+        "bytes": 9250
+      },
+      {
+        "path": "Packages/HanlinPlatform/Sources/HanlinPlatformContracts/HanlinValue.swift",
+        "blob": "54c6240e836d3b69712069bab130cc94f8a4d18b",
+        "sha256": "ee9976e8f249971878670fd57cc207db59fdc331757ab7783e192826638b52b7",
+        "bytes": 57818
+      },
+      {
+        "path": "Packages/HanlinPlatform/Sources/HanlinPlatformContracts/HanlinVersions.swift",
+        "blob": "a369ab1b4ebbbb21e89c80164700a9db63b8e6c1",
+        "sha256": "45c1343d9a5021119deabca2dd7255fae522db8d2573a86674c3bf4f59520bed",
+        "bytes": 16332
+      },
+      {
+        "path": "Packages/HanlinPlatform/Sources/HanlinPlatformContracts/HanlinWireProtocol.swift",
+        "blob": "1de464fa8ce1371b3496fabd860754cffae24e92",
+        "sha256": "13fc4ffbffef08ac7d439f6e9f961b4b94b05d6d0e45ba3cec6522709b7870d7",
+        "bytes": 6725
+      },
+      {
+        "path": "Packages/HanlinPlatform/Sources/HanlinPlatformContracts/Resources/HanlinAppManifest.schema.json",
+        "blob": "7eed68e359738d9cf720b2a6d063713b9bda8d8e",
+        "sha256": "52ffb442d344a4dbcf508be28aa262c01f58e12f335809a0238a1dd669b7bd01",
+        "bytes": 26766
+      },
+      {
+        "path": "HanlinBrowserContracts.swift",
+        "sha256": "0278f730d8e2d6dd7454d08257b120ef94eb23a954c3cdb142d064f49e7d0373",
+        "bytes": 8169
+      },
+      {
+        "path": "HanlinHostContext.swift",
+        "sha256": "fd308d1d583a0205fb1305677b87878d6e82396b21eb20082ddd335981be2f6f",
+        "bytes": 8843
+      }
+    ]
+  },
+  "syntheticWireCases": [
+    {
+      "name": "baseline/lone-surrogates",
+      "requestBase64": "eyJzY2hlbWFWZXJzaW9uIjoxLCJpZCI6IjAwZDkzMTc2LTdiMzMtNGU1Yi1hZTZlLTdlMTdhMjZjZTExOSIsInNjb3BlIjp7InJ1bklEIjoiMmM0Mjc1MWQtNzc4Yi00NDVmLWI0YTEtNTVmYmNlMjE3MzdiIiwic2Vzc2lvbiI6eyJpZCI6IjBkMWNiMjQ2LTc2ODItNGRkZi04YzVmLTM2YjBhOTc1NWVkZCIsImNvbnZlcnNhdGlvbklEIjoiNzZhYWU3NWQtYmJiMS00MmNiLWJlYWMtYmZmNzNiNGY3ZjYyIiwiY29udGV4dCI6eyJuYW1lc3BhY2UiOnsiYXBwIjoiaGFubGluIiwiYWNjb3VudCI6ImZpeHR1cmUiLCJ3b3Jrc3BhY2UiOiJmaXh0dXJlIiwic3BhY2UiOiJmaXh0dXJlIn0sInNjZW5lSUQiOiJkYTIxZjE2Ni01OTExLTRkMGEtYWZiNy1jMzkzZGFlNmZhYjAiLCJnZW5lcmF0aW9uIjoiN2NjN2I2YzYtN2VhNS00MTU2LWE0ODAtOWViMjhlOGQ2YzU5Iiwic2VsZWN0aW9uUmVmZXJlbmNlcyI6W10sImxvY2FsZUlkZW50aWZpZXIiOiJoZSJ9fX0sImV4cGVjdGVkVVJMIjoiaHR0cDovL2hhbmxpbi1icm93c2VyLWZpeHR1cmUuaW52YWxpZC8iLCJhY3Rpb24iOnsicmVhZCI6e319LCJkZWFkbGluZUVwb2NoTWlsbGlzZWNvbmRzIjoxNzk3MjY2ODIyNzgxfQ==",
+      "resultBase64": "eyJzY2hlbWFWZXJzaW9uIjoxLCJpZCI6IjAwZDkzMTc2LTdiMzMtNGU1Yi1hZTZlLTdlMTdhMjZjZTExOSIsInNjb3BlIjp7InJ1bklEIjoiMmM0Mjc1MWQtNzc4Yi00NDVmLWI0YTEtNTVmYmNlMjE3MzdiIiwic2Vzc2lvbiI6eyJpZCI6IjBkMWNiMjQ2LTc2ODItNGRkZi04YzVmLTM2YjBhOTc1NWVkZCIsImNvbnZlcnNhdGlvbklEIjoiNzZhYWU3NWQtYmJiMS00MmNiLWJlYWMtYmZmNzNiNGY3ZjYyIiwiY29udGV4dCI6eyJuYW1lc3BhY2UiOnsiYXBwIjoiaGFubGluIiwiYWNjb3VudCI6ImZpeHR1cmUiLCJ3b3Jrc3BhY2UiOiJmaXh0dXJlIiwic3BhY2UiOiJmaXh0dXJlIn0sInNjZW5lSUQiOiJkYTIxZjE2Ni01OTExLTRkMGEtYWZiNy1jMzkzZGFlNmZhYjAiLCJnZW5lcmF0aW9uIjoiN2NjN2I2YzYtN2VhNS00MTU2LWE0ODAtOWViMjhlOGQ2YzU5Iiwic2VsZWN0aW9uUmVmZXJlbmNlcyI6W10sImxvY2FsZUlkZW50aWZpZXIiOiJoZSJ9fX0sIm91dGNvbWUiOnsib2JzZXJ2YXRpb24iOnsidXJsIjoiaHR0cDovL2hhbmxpbi1icm93c2VyLWZpeHR1cmUuaW52YWxpZC8iLCJ0ZXh0Ijoi15DXkVx1ZDgwMNeSXHVkYzAwIPCfmIAiLCJlbGVtZW50cyI6W3siaWQiOiIyYWQ4OThhMi1iMzBkLTRjMWEtODcxYy01Zjg3NDA4Y2JlMzUiLCJsYWJlbCI6IkxhYmVsIFx1ZGMwMCAvIFx1ZDgwMCBlbmQifV19fX0=",
+      "expectDecode": false,
+      "expectedText": "אב�ג� 😀",
+      "expectedLabel": "Label � / � end"
+    },
+    {
+      "name": "baseline/replacement-byte-boundary",
+      "requestBase64": "eyJzY2hlbWFWZXJzaW9uIjoxLCJpZCI6ImU4NjEzMWE3LTkzZTEtNDVmNS05NjMyLTcwZDRjNTQyMzU4MCIsInNjb3BlIjp7InJ1bklEIjoiMDAwYzMyMDUtZTlmOS00NzVmLThjNDEtNmQwY2Y2OTAyYjcwIiwic2Vzc2lvbiI6eyJpZCI6ImM1NTQxM2E4LTZjNmMtNDFmMS04Y2VhLWIxOTVhMTMzYTU1MCIsImNvbnZlcnNhdGlvbklEIjoiYjZhYzQ4ZGEtZDVlZi00NThhLTkwZWEtN2FmZTZmOGYzYzQ1IiwiY29udGV4dCI6eyJuYW1lc3BhY2UiOnsiYXBwIjoiaGFubGluIiwiYWNjb3VudCI6ImZpeHR1cmUiLCJ3b3Jrc3BhY2UiOiJmaXh0dXJlIiwic3BhY2UiOiJmaXh0dXJlIn0sInNjZW5lSUQiOiJkNzY1MjIzZS00NmI5LTRhZDgtOGRhYS0xNzA0YWQ0ODZlYjkiLCJnZW5lcmF0aW9uIjoiYzU3ZTk1NjMtNDViMS00ODFiLThkMGItYzU2ZWRmODMwZjZlIiwic2VsZWN0aW9uUmVmZXJlbmNlcyI6W10sImxvY2FsZUlkZW50aWZpZXIiOiJoZSJ9fX0sImV4cGVjdGVkVVJMIjoiaHR0cDovL2hhbmxpbi1icm93c2VyLWZpeHR1cmUuaW52YWxpZC8iLCJhY3Rpb24iOnsicmVhZCI6e319LCJkZWFkbGluZUVwb2NoTWlsbGlzZWNvbmRzIjoxNzk3MjY2ODIyNzg2fQ==",
+      "resultBase64": "eyJzY2hlbWFWZXJzaW9uIjoxLCJpZCI6ImU4NjEzMWE3LTkzZTEtNDVmNS05NjMyLTcwZDRjNTQyMzU4MCIsInNjb3BlIjp7InJ1bklEIjoiMDAwYzMyMDUtZTlmOS00NzVmLThjNDEtNmQwY2Y2OTAyYjcwIiwic2Vzc2lvbiI6eyJpZCI6ImM1NTQxM2E4LTZjNmMtNDFmMS04Y2VhLWIxOTVhMTMzYTU1MCIsImNvbnZlcnNhdGlvbklEIjoiYjZhYzQ4ZGEtZDVlZi00NThhLTkwZWEtN2FmZTZmOGYzYzQ1IiwiY29udGV4dCI6eyJuYW1lc3BhY2UiOnsiYXBwIjoiaGFubGluIiwiYWNjb3VudCI6ImZpeHR1cmUiLCJ3b3Jrc3BhY2UiOiJmaXh0dXJlIiwic3BhY2UiOiJmaXh0dXJlIn0sInNjZW5lSUQiOiJkNzY1MjIzZS00NmI5LTRhZDgtOGRhYS0xNzA0YWQ0ODZlYjkiLCJnZW5lcmF0aW9uIjoiYzU3ZTk1NjMtNDViMS00ODFiLThkMGItYzU2ZWRmODMwZjZlIiwic2VsZWN0aW9uUmVmZXJlbmNlcyI6W10sImxvY2FsZUlkZW50aWZpZXIiOiJoZSJ9fX0sIm91dGNvbWUiOnsib2JzZXJ2YXRpb24iOnsidXJsIjoiaHR0cDovL2hhbmxpbi1icm93c2VyLWZpeHR1cmUuaW52YWxpZC8iLCJ0ZXh0IjoiIiwiZWxlbWVudHMiOlt7ImlkIjoiZjc5MjA2YjQtMjY0Ni00OGFlLTgwMTctYTE0YjRlZmQwYjliIiwibGFiZWwiOiJcdWRjMDAifV19fX0=",
+      "expectDecode": false,
+      "expectedText": "�",
+      "expectedLabel": "�"
+    },
+    {
+      "name": "baseline/preserve-valid-spelling",
+      "requestBase64": "eyJzY2hlbWFWZXJzaW9uIjoxLCJpZCI6IjFkOGE5YzIyLTQ5NjAtNDMyMS04N2ZhLWIyYWZlM2E3M2RhNyIsInNjb3BlIjp7InJ1bklEIjoiMDkyZjVlMzctMjkxMC00OTY2LWEzNTQtOTcwYTFhNmJiODA0Iiwic2Vzc2lvbiI6eyJpZCI6IjJjMjQ2OWJjLTE4MjktNGUwNi1iOTMwLTA2NjM3ZjU5Y2UyZiIsImNvbnZlcnNhdGlvbklEIjoiNzI5ZDI3ZjAtNDU4Ni00ZmQ4LTk5ZDQtMjNkYzFjZmYwNzc0IiwiY29udGV4dCI6eyJuYW1lc3BhY2UiOnsiYXBwIjoiaGFubGluIiwiYWNjb3VudCI6ImZpeHR1cmUiLCJ3b3Jrc3BhY2UiOiJmaXh0dXJlIiwic3BhY2UiOiJmaXh0dXJlIn0sInNjZW5lSUQiOiJjM2RlZDViYS02N2FiLTQ5MWQtOGE5YS1jZDFmODVhNmQwNGYiLCJnZW5lcmF0aW9uIjoiYWI2MTEyMTYtM2E1MS00NzliLThkNzUtMTQ5NmY0MTk2OGUzIiwic2VsZWN0aW9uUmVmZXJlbmNlcyI6W10sImxvY2FsZUlkZW50aWZpZXIiOiJoZSJ9fX0sImV4cGVjdGVkVVJMIjoiaHR0cDovL2hhbmxpbi1icm93c2VyLWZpeHR1cmUuaW52YWxpZC8iLCJhY3Rpb24iOnsicmVhZCI6e319LCJkZWFkbGluZUVwb2NoTWlsbGlzZWNvbmRzIjoxNzk3MjY2ODIyNzkwfQ==",
+      "resultBase64": "eyJzY2hlbWFWZXJzaW9uIjoxLCJpZCI6IjFkOGE5YzIyLTQ5NjAtNDMyMS04N2ZhLWIyYWZlM2E3M2RhNyIsInNjb3BlIjp7InJ1bklEIjoiMDkyZjVlMzctMjkxMC00OTY2LWEzNTQtOTcwYTFhNmJiODA0Iiwic2Vzc2lvbiI6eyJpZCI6IjJjMjQ2OWJjLTE4MjktNGUwNi1iOTMwLTA2NjM3ZjU5Y2UyZiIsImNvbnZlcnNhdGlvbklEIjoiNzI5ZDI3ZjAtNDU4Ni00ZmQ4LTk5ZDQtMjNkYzFjZmYwNzc0IiwiY29udGV4dCI6eyJuYW1lc3BhY2UiOnsiYXBwIjoiaGFubGluIiwiYWNjb3VudCI6ImZpeHR1cmUiLCJ3b3Jrc3BhY2UiOiJmaXh0dXJlIiwic3BhY2UiOiJmaXh0dXJlIn0sInNjZW5lSUQiOiJjM2RlZDViYS02N2FiLTQ5MWQtOGE5YS1jZDFmODVhNmQwNGYiLCJnZW5lcmF0aW9uIjoiYWI2MTEyMTYtM2E1MS00NzliLThkNzUtMTQ5NmY0MTk2OGUzIiwic2VsZWN0aW9uUmVmZXJlbmNlcyI6W10sImxvY2FsZUlkZW50aWZpZXIiOiJoZSJ9fX0sIm91dGNvbWUiOnsib2JzZXJ2YXRpb24iOnsidXJsIjoiaHR0cDovL2hhbmxpbi1icm93c2VyLWZpeHR1cmUuaW52YWxpZC8iLCJ0ZXh0Ijoi16nWsNec15XWudedIGNhZsOpIGNhZmXMgSDwn5iAIiwiZWxlbWVudHMiOlt7ImlkIjoiOTljZWZlNWQtMGIxNC00OThmLWI0OTktNzNkOTJlYzZiYTExIiwibGFiZWwiOiLXqdaw15zXlda5150gY2Fmw6kgY2FmZcyBIPCfmIAifV19fX0=",
+      "expectDecode": true,
+      "expectedText": "שְלוֹם café café 😀",
+      "expectedLabel": "שְלוֹם café café 😀"
+    },
+    {
+      "name": "baseline/astral-byte-boundary",
+      "requestBase64": "eyJzY2hlbWFWZXJzaW9uIjoxLCJpZCI6IjkzN2E5YTM0LThjYTgtNGY5Mi1iMDc2LTAxYjg2NDM4Yzg0OSIsInNjb3BlIjp7InJ1bklEIjoiZWUxMDc2YmUtYzYxOC00ODBmLThhOGMtMDU3MGQ4ZmY5MjcyIiwic2Vzc2lvbiI6eyJpZCI6Ijc0MzhmMjhhLWViMWItNGJhNC04YjQ1LTdhYTZkMTMwZWNmNyIsImNvbnZlcnNhdGlvbklEIjoiYTllYjdiMzktODYwYy00NThmLTliMDktMDk5MWM1MGJlOGFjIiwiY29udGV4dCI6eyJuYW1lc3BhY2UiOnsiYXBwIjoiaGFubGluIiwiYWNjb3VudCI6ImZpeHR1cmUiLCJ3b3Jrc3BhY2UiOiJmaXh0dXJlIiwic3BhY2UiOiJmaXh0dXJlIn0sInNjZW5lSUQiOiJjZmYwYzAxMS02Zjc5LTRjZGEtOWFjNi0zNDA2Y2ZjZTE2ZGEiLCJnZW5lcmF0aW9uIjoiNjkxNjVmODEtYzI1My00MDIzLWEwZGQtNWRmN2UyZDYzZDVhIiwic2VsZWN0aW9uUmVmZXJlbmNlcyI6W10sImxvY2FsZUlkZW50aWZpZXIiOiJoZSJ9fX0sImV4cGVjdGVkVVJMIjoiaHR0cDovL2hhbmxpbi1icm93c2VyLWZpeHR1cmUuaW52YWxpZC8iLCJhY3Rpb24iOnsicmVhZCI6e319LCJkZWFkbGluZUVwb2NoTWlsbGlzZWNvbmRzIjoxNzk3MjY2ODIyNzkxfQ==",
+      "resultBase64": "eyJzY2hlbWFWZXJzaW9uIjoxLCJpZCI6IjkzN2E5YTM0LThjYTgtNGY5Mi1iMDc2LTAxYjg2NDM4Yzg0OSIsInNjb3BlIjp7InJ1bklEIjoiZWUxMDc2YmUtYzYxOC00ODBmLThhOGMtMDU3MGQ4ZmY5MjcyIiwic2Vzc2lvbiI6eyJpZCI6Ijc0MzhmMjhhLWViMWItNGJhNC04YjQ1LTdhYTZkMTMwZWNmNyIsImNvbnZlcnNhdGlvbklEIjoiYTllYjdiMzktODYwYy00NThmLTliMDktMDk5MWM1MGJlOGFjIiwiY29udGV4dCI6eyJuYW1lc3BhY2UiOnsiYXBwIjoiaGFubGluIiwiYWNjb3VudCI6ImZpeHR1cmUiLCJ3b3Jrc3BhY2UiOiJmaXh0dXJlIiwic3BhY2UiOiJmaXh0dXJlIn0sInNjZW5lSUQiOiJjZmYwYzAxMS02Zjc5LTRjZGEtOWFjNi0zNDA2Y2ZjZTE2ZGEiLCJnZW5lcmF0aW9uIjoiNjkxNjVmODEtYzI1My00MDIzLWEwZGQtNWRmN2UyZDYzZDVhIiwic2VsZWN0aW9uUmVmZXJlbmNlcyI6W10sImxvY2FsZUlkZW50aWZpZXIiOiJoZSJ9fX0sIm91dGNvbWUiOnsib2JzZXJ2YXRpb24iOnsidXJsIjoiaHR0cDovL2hhbmxpbi1icm93c2VyLWZpeHR1cmUuaW52YWxpZC8iLCJ0ZXh0IjoiQdep8J+YgCIsImVsZW1lbnRzIjpbeyJpZCI6ImQ5MTM1MzE5LTY3MDMtNDE0MC05Y2E0LWExMzI3ZjVmNTM5ZSIsImxhYmVsIjoiQdep8J+YgCJ9XX19fQ==",
+      "expectDecode": true,
+      "expectedText": "Aש😀",
+      "expectedLabel": "Aש😀"
+    },
+    {
+      "name": "candidate/lone-surrogates",
+      "requestBase64": "eyJzY2hlbWFWZXJzaW9uIjoxLCJpZCI6IjAwMDYwYTg1LTNjYzEtNDIwNC1iZDNjLTY2YWNhNWQxMzliZSIsInNjb3BlIjp7InJ1bklEIjoiNzJmMzU2NjAtN2ExZi00ODIxLTlhOWEtYmY3YmUwMjFlM2E5Iiwic2Vzc2lvbiI6eyJpZCI6ImQ2Y2FkMjNjLTYyZmMtNGUzNS1iNGY3LTFlMjE5OWJjMGQ1OSIsImNvbnZlcnNhdGlvbklEIjoiMzkzNjI1N2UtNTE5MC00ZTBmLTgxYzYtODI0OTgxYjRkZTFiIiwiY29udGV4dCI6eyJuYW1lc3BhY2UiOnsiYXBwIjoiaGFubGluIiwiYWNjb3VudCI6ImZpeHR1cmUiLCJ3b3Jrc3BhY2UiOiJmaXh0dXJlIiwic3BhY2UiOiJmaXh0dXJlIn0sInNjZW5lSUQiOiI0OTE4Zjk4Ny00MjVmLTRmYTktYmFjNi02YWNkZTI0ZmY1MjAiLCJnZW5lcmF0aW9uIjoiMjhhZTQ4YzAtMTNkZC00ZTM3LWIyNTgtMTk0ZjQyMzY4ZTM3Iiwic2VsZWN0aW9uUmVmZXJlbmNlcyI6W10sImxvY2FsZUlkZW50aWZpZXIiOiJoZSJ9fX0sImV4cGVjdGVkVVJMIjoiaHR0cDovL2hhbmxpbi1icm93c2VyLWZpeHR1cmUuaW52YWxpZC8iLCJhY3Rpb24iOnsicmVhZCI6e319LCJkZWFkbGluZUVwb2NoTWlsbGlzZWNvbmRzIjoxNzk3MjY2ODIyODgzfQ==",
+      "resultBase64": "eyJzY2hlbWFWZXJzaW9uIjoxLCJpZCI6IjAwMDYwYTg1LTNjYzEtNDIwNC1iZDNjLTY2YWNhNWQxMzliZSIsInNjb3BlIjp7InJ1bklEIjoiNzJmMzU2NjAtN2ExZi00ODIxLTlhOWEtYmY3YmUwMjFlM2E5Iiwic2Vzc2lvbiI6eyJpZCI6ImQ2Y2FkMjNjLTYyZmMtNGUzNS1iNGY3LTFlMjE5OWJjMGQ1OSIsImNvbnZlcnNhdGlvbklEIjoiMzkzNjI1N2UtNTE5MC00ZTBmLTgxYzYtODI0OTgxYjRkZTFiIiwiY29udGV4dCI6eyJuYW1lc3BhY2UiOnsiYXBwIjoiaGFubGluIiwiYWNjb3VudCI6ImZpeHR1cmUiLCJ3b3Jrc3BhY2UiOiJmaXh0dXJlIiwic3BhY2UiOiJmaXh0dXJlIn0sInNjZW5lSUQiOiI0OTE4Zjk4Ny00MjVmLTRmYTktYmFjNi02YWNkZTI0ZmY1MjAiLCJnZW5lcmF0aW9uIjoiMjhhZTQ4YzAtMTNkZC00ZTM3LWIyNTgtMTk0ZjQyMzY4ZTM3Iiwic2VsZWN0aW9uUmVmZXJlbmNlcyI6W10sImxvY2FsZUlkZW50aWZpZXIiOiJoZSJ9fX0sIm91dGNvbWUiOnsib2JzZXJ2YXRpb24iOnsidXJsIjoiaHR0cDovL2hhbmxpbi1icm93c2VyLWZpeHR1cmUuaW52YWxpZC8iLCJ0ZXh0Ijoi15DXke+/vdeS77+9IPCfmIAiLCJlbGVtZW50cyI6W3siaWQiOiJjMDk2NzlkZi0yYWM5LTRlMzgtYjRiNS1lNTVjNzgyZmI3ZTUiLCJsYWJlbCI6IkxhYmVsIO+/vSAvIO+/vSBlbmQifV19fX0=",
+      "expectDecode": true,
+      "expectedText": "אב�ג� 😀",
+      "expectedLabel": "Label � / � end"
+    },
+    {
+      "name": "candidate/replacement-byte-boundary",
+      "requestBase64": "eyJzY2hlbWFWZXJzaW9uIjoxLCJpZCI6IjNkZmFkYWE5LWRkZDQtNGI2Ny05OWExLTk0MTc1ZTVmZmU4OCIsInNjb3BlIjp7InJ1bklEIjoiYmVjYWRlN2QtOTc0MC00YWRiLTg4ZjItN2NjZGQ1NjllNWU2Iiwic2Vzc2lvbiI6eyJpZCI6ImMwMDBlYzMzLTcyNDYtNDFlOS04ODQyLTJkMzM3ZTNhMzc2ZCIsImNvbnZlcnNhdGlvbklEIjoiNDdkYmU1OWUtZWQ5YS00ZDIyLWI3NjUtZmZjMTJkZDc3M2YzIiwiY29udGV4dCI6eyJuYW1lc3BhY2UiOnsiYXBwIjoiaGFubGluIiwiYWNjb3VudCI6ImZpeHR1cmUiLCJ3b3Jrc3BhY2UiOiJmaXh0dXJlIiwic3BhY2UiOiJmaXh0dXJlIn0sInNjZW5lSUQiOiJlNmIxZDA5Mi1mYmQ5LTQ5OTYtOTE5My1iZTJmM2JkZmViMjQiLCJnZW5lcmF0aW9uIjoiNzE5YTE4MTgtYTM5NC00NTA1LTk1ZTMtOTVmZWJjYzc3YmYwIiwic2VsZWN0aW9uUmVmZXJlbmNlcyI6W10sImxvY2FsZUlkZW50aWZpZXIiOiJoZSJ9fX0sImV4cGVjdGVkVVJMIjoiaHR0cDovL2hhbmxpbi1icm93c2VyLWZpeHR1cmUuaW52YWxpZC8iLCJhY3Rpb24iOnsicmVhZCI6e319LCJkZWFkbGluZUVwb2NoTWlsbGlzZWNvbmRzIjoxNzk3MjY2ODIyODg3fQ==",
+      "resultBase64": "eyJzY2hlbWFWZXJzaW9uIjoxLCJpZCI6IjNkZmFkYWE5LWRkZDQtNGI2Ny05OWExLTk0MTc1ZTVmZmU4OCIsInNjb3BlIjp7InJ1bklEIjoiYmVjYWRlN2QtOTc0MC00YWRiLTg4ZjItN2NjZGQ1NjllNWU2Iiwic2Vzc2lvbiI6eyJpZCI6ImMwMDBlYzMzLTcyNDYtNDFlOS04ODQyLTJkMzM3ZTNhMzc2ZCIsImNvbnZlcnNhdGlvbklEIjoiNDdkYmU1OWUtZWQ5YS00ZDIyLWI3NjUtZmZjMTJkZDc3M2YzIiwiY29udGV4dCI6eyJuYW1lc3BhY2UiOnsiYXBwIjoiaGFubGluIiwiYWNjb3VudCI6ImZpeHR1cmUiLCJ3b3Jrc3BhY2UiOiJmaXh0dXJlIiwic3BhY2UiOiJmaXh0dXJlIn0sInNjZW5lSUQiOiJlNmIxZDA5Mi1mYmQ5LTQ5OTYtOTE5My1iZTJmM2JkZmViMjQiLCJnZW5lcmF0aW9uIjoiNzE5YTE4MTgtYTM5NC00NTA1LTk1ZTMtOTVmZWJjYzc3YmYwIiwic2VsZWN0aW9uUmVmZXJlbmNlcyI6W10sImxvY2FsZUlkZW50aWZpZXIiOiJoZSJ9fX0sIm91dGNvbWUiOnsib2JzZXJ2YXRpb24iOnsidXJsIjoiaHR0cDovL2hhbmxpbi1icm93c2VyLWZpeHR1cmUuaW52YWxpZC8iLCJ0ZXh0Ijoi77+9IiwiZWxlbWVudHMiOlt7ImlkIjoiNGZjZTNlOTAtMzEzNS00N2UzLWI3MWMtNjdhYmFmN2UwM2E3IiwibGFiZWwiOiLvv70ifV19fX0=",
+      "expectDecode": true,
+      "expectedText": "�",
+      "expectedLabel": "�"
+    },
+    {
+      "name": "candidate/preserve-valid-spelling",
+      "requestBase64": "eyJzY2hlbWFWZXJzaW9uIjoxLCJpZCI6IjkxMTZhMTNiLTRlZjUtNDcxYS05MGFjLTM3NmI0MWQ4OTI0YyIsInNjb3BlIjp7InJ1bklEIjoiOTBmYjdjYTUtZWRiNy00N2FhLTk5MjMtYmNlOWM4YjM0ODcwIiwic2Vzc2lvbiI6eyJpZCI6IjRjYjQ4ODQzLTM5YWQtNDU2Ny04YzNkLTIzYzE3MWQ5NjIwMyIsImNvbnZlcnNhdGlvbklEIjoiZTgzODA0NjYtZmE4MC00NWM3LWIxNGQtY2Q5MmIwZjI0OWM3IiwiY29udGV4dCI6eyJuYW1lc3BhY2UiOnsiYXBwIjoiaGFubGluIiwiYWNjb3VudCI6ImZpeHR1cmUiLCJ3b3Jrc3BhY2UiOiJmaXh0dXJlIiwic3BhY2UiOiJmaXh0dXJlIn0sInNjZW5lSUQiOiJhMDNkYTVlNy1iN2NjLTRiMmEtODViNi05Mjc5Y2I2ZmVjYTgiLCJnZW5lcmF0aW9uIjoiZTI4OWJkNjQtYTdlOS00OGU1LWE0YzEtNDJlMzc2YjA3MTIxIiwic2VsZWN0aW9uUmVmZXJlbmNlcyI6W10sImxvY2FsZUlkZW50aWZpZXIiOiJoZSJ9fX0sImV4cGVjdGVkVVJMIjoiaHR0cDovL2hhbmxpbi1icm93c2VyLWZpeHR1cmUuaW52YWxpZC8iLCJhY3Rpb24iOnsicmVhZCI6e319LCJkZWFkbGluZUVwb2NoTWlsbGlzZWNvbmRzIjoxNzk3MjY2ODIyODkxfQ==",
+      "resultBase64": "eyJzY2hlbWFWZXJzaW9uIjoxLCJpZCI6IjkxMTZhMTNiLTRlZjUtNDcxYS05MGFjLTM3NmI0MWQ4OTI0YyIsInNjb3BlIjp7InJ1bklEIjoiOTBmYjdjYTUtZWRiNy00N2FhLTk5MjMtYmNlOWM4YjM0ODcwIiwic2Vzc2lvbiI6eyJpZCI6IjRjYjQ4ODQzLTM5YWQtNDU2Ny04YzNkLTIzYzE3MWQ5NjIwMyIsImNvbnZlcnNhdGlvbklEIjoiZTgzODA0NjYtZmE4MC00NWM3LWIxNGQtY2Q5MmIwZjI0OWM3IiwiY29udGV4dCI6eyJuYW1lc3BhY2UiOnsiYXBwIjoiaGFubGluIiwiYWNjb3VudCI6ImZpeHR1cmUiLCJ3b3Jrc3BhY2UiOiJmaXh0dXJlIiwic3BhY2UiOiJmaXh0dXJlIn0sInNjZW5lSUQiOiJhMDNkYTVlNy1iN2NjLTRiMmEtODViNi05Mjc5Y2I2ZmVjYTgiLCJnZW5lcmF0aW9uIjoiZTI4OWJkNjQtYTdlOS00OGU1LWE0YzEtNDJlMzc2YjA3MTIxIiwic2VsZWN0aW9uUmVmZXJlbmNlcyI6W10sImxvY2FsZUlkZW50aWZpZXIiOiJoZSJ9fX0sIm91dGNvbWUiOnsib2JzZXJ2YXRpb24iOnsidXJsIjoiaHR0cDovL2hhbmxpbi1icm93c2VyLWZpeHR1cmUuaW52YWxpZC8iLCJ0ZXh0Ijoi16nWsNec15XWudedIGNhZsOpIGNhZmXMgSDwn5iAIiwiZWxlbWVudHMiOlt7ImlkIjoiN2MwMzgyZDgtYmIyNy00MjU0LWFhYmItZWYxMTFhYTY0MWQzIiwibGFiZWwiOiLXqdaw15zXlda5150gY2Fmw6kgY2FmZcyBIPCfmIAifV19fX0=",
+      "expectDecode": true,
+      "expectedText": "שְלוֹם café café 😀",
+      "expectedLabel": "שְלוֹם café café 😀"
+    },
+    {
+      "name": "candidate/astral-byte-boundary",
+      "requestBase64": "eyJzY2hlbWFWZXJzaW9uIjoxLCJpZCI6ImZhN2NlZDk1LWJjMWUtNDlmMC1hOGZlLTUwYzYxMzU3ZGY0NyIsInNjb3BlIjp7InJ1bklEIjoiNjBkZTY3OGEtZDViZS00ZjJhLTg1NGMtMzAxOGM0ZTkwNjU4Iiwic2Vzc2lvbiI6eyJpZCI6Ijk3MTRlYmI4LTBmNmYtNDM1My1iYjg1LTNhOWI0NjcxMDc5MiIsImNvbnZlcnNhdGlvbklEIjoiMTdjNjk3OGMtN2JkNC00MzM3LTg0Y2UtNDdlMWUxYTY1ZWRlIiwiY29udGV4dCI6eyJuYW1lc3BhY2UiOnsiYXBwIjoiaGFubGluIiwiYWNjb3VudCI6ImZpeHR1cmUiLCJ3b3Jrc3BhY2UiOiJmaXh0dXJlIiwic3BhY2UiOiJmaXh0dXJlIn0sInNjZW5lSUQiOiJiY2RhMTAwYi04N2NjLTRlYjAtYmJjYS1hODZjNTliNjg0YTEiLCJnZW5lcmF0aW9uIjoiOGM3MjAwMDgtYTE5NC00MjA5LTliY2MtZDUwMTA0ZGFjZDQ2Iiwic2VsZWN0aW9uUmVmZXJlbmNlcyI6W10sImxvY2FsZUlkZW50aWZpZXIiOiJoZSJ9fX0sImV4cGVjdGVkVVJMIjoiaHR0cDovL2hhbmxpbi1icm93c2VyLWZpeHR1cmUuaW52YWxpZC8iLCJhY3Rpb24iOnsicmVhZCI6e319LCJkZWFkbGluZUVwb2NoTWlsbGlzZWNvbmRzIjoxNzk3MjY2ODIyODkyfQ==",
+      "resultBase64": "eyJzY2hlbWFWZXJzaW9uIjoxLCJpZCI6ImZhN2NlZDk1LWJjMWUtNDlmMC1hOGZlLTUwYzYxMzU3ZGY0NyIsInNjb3BlIjp7InJ1bklEIjoiNjBkZTY3OGEtZDViZS00ZjJhLTg1NGMtMzAxOGM0ZTkwNjU4Iiwic2Vzc2lvbiI6eyJpZCI6Ijk3MTRlYmI4LTBmNmYtNDM1My1iYjg1LTNhOWI0NjcxMDc5MiIsImNvbnZlcnNhdGlvbklEIjoiMTdjNjk3OGMtN2JkNC00MzM3LTg0Y2UtNDdlMWUxYTY1ZWRlIiwiY29udGV4dCI6eyJuYW1lc3BhY2UiOnsiYXBwIjoiaGFubGluIiwiYWNjb3VudCI6ImZpeHR1cmUiLCJ3b3Jrc3BhY2UiOiJmaXh0dXJlIiwic3BhY2UiOiJmaXh0dXJlIn0sInNjZW5lSUQiOiJiY2RhMTAwYi04N2NjLTRlYjAtYmJjYS1hODZjNTliNjg0YTEiLCJnZW5lcmF0aW9uIjoiOGM3MjAwMDgtYTE5NC00MjA5LTliY2MtZDUwMTA0ZGFjZDQ2Iiwic2VsZWN0aW9uUmVmZXJlbmNlcyI6W10sImxvY2FsZUlkZW50aWZpZXIiOiJoZSJ9fX0sIm91dGNvbWUiOnsib2JzZXJ2YXRpb24iOnsidXJsIjoiaHR0cDovL2hhbmxpbi1icm93c2VyLWZpeHR1cmUuaW52YWxpZC8iLCJ0ZXh0IjoiQdep8J+YgCIsImVsZW1lbnRzIjpbeyJpZCI6ImE5Y2EwZGQwLTQyMzctNDNhOS1hZDFhLTIyOTVkZjE1NDBkZCIsImxhYmVsIjoiQdep8J+YgCJ9XX19fQ==",
+      "expectDecode": true,
+      "expectedText": "Aש😀",
+      "expectedLabel": "Aש😀"
+    }
+  ],
+  "probeSources": {
+    "fixtureGenerator": "import assert from 'node:assert/strict';\nimport { EventEmitter } from 'node:events';\nimport { randomUUID } from 'node:crypto';\nimport { test } from 'node:test';\nimport { BrowserAdapterError, HanlinPlaywrightPageAdapter } from '../hanlin-playwright-page-adapter.mjs';\n\nconst origin = 'http://hanlin-browser-fixture.invalid';\nconst encode = (value) => Buffer.from(JSON.stringify(value));\nconst scope = () => ({ runID: randomUUID(), session: { id: randomUUID(), conversationID: randomUUID(), context: {\n    namespace: { app: 'hanlin', account: 'fixture', workspace: 'fixture', space: 'fixture' },\n    sceneID: randomUUID(), generation: randomUUID(), selectionReferences: [], localeIdentifier: 'he'\n} } });\n\nclass Element {\n    constructor(properties = {}) {\n        this.meta = { connected: true, tag: 'button', type: '', role: '', name: '', identifier: '',\n            autocomplete: '', href: '', formAction: '', sensitive: false, oversized: false, label: 'Save', ...properties };\n        this.effects = []; this.disposed = 0;\n    }\n    async evaluate() { return { ...this.meta }; }\n    async isVisible() { return true; }\n    async isEnabled() { return true; }\n    async click() { this.effects.push(['click']); }\n    async fill(value) { this.effects.push(['fill', value]); }\n    async dispose() { this.disposed++; }\n}\n\nclass Page extends EventEmitter {\n    constructor() { super(); this.currentURL = origin + '/'; this.closed = false; this.elements = [new Element()];\n        this.text = 'Owned fixture'; this.effects = []; this.mouse = { wheel: async (...args) => this.effects.push(['wheel', ...args]) }; }\n    url() { return this.currentURL; }\n    isClosed() { return this.closed; }\n    mainFrame() { return this; }\n    async evaluate() { return this.text; }\n    locator() { return { count: async () => this.elements.length,\n        nth: (index) => ({ elementHandle: async () => this.elements[index] }) }; }\n    async goto(url) { this.effects.push(['goto', url]); this.currentURL = url; this.emit('framenavigated', this); }\n    navigateSameURL() { this.emit('framenavigated', this); }\n}\n\nfunction setup(options = {}) {\n    const s = scope(); const page = new Page(); let allow = true; let active = true;\n    const invocations = []; const cancellations = [];\n    const host = {\n        isCurrent: () => active,\n        withInvocation: async (request, bytes, environment, perform) => {\n            invocations.push({ request, bytes, environment });\n            if (allow) await perform();\n        },\n        cancel: async (request) => { cancellations.push(request.id); }\n    };\n    const adapter = new HanlinPlaywrightPageAdapter({ page, scope: s, host, allowedOrigins: [origin], ...options });\n    const request = (action = { read: {} }, changes = {}) => ({ schemaVersion: 1, id: randomUUID(), scope: s,\n        expectedURL: page.url(), action, deadlineEpochMilliseconds: Date.now() + 5000, ...changes });\n    return { s, page, host, adapter, request, invocations, cancellations,\n        deny: () => { allow = false; }, revoke: () => { active = false; } };\n}\n\n\nconst cases = [\n    { name: 'lone-surrogates', text: 'אב\\uD800ג\\uDC00 😀', label: 'Label \\uDC00 / \\uD800 end',\n      expectedText: 'אב\\uFFFDג\\uFFFD 😀', expectedLabel: 'Label \\uFFFD / \\uFFFD end', malformed: true },\n    { name: 'replacement-byte-boundary', text: '\\uD800X', label: '\\uDC00X', limit: 3,\n      expectedText: '\\uFFFD', expectedLabel: '\\uFFFD', malformed: true },\n    { name: 'preserve-valid-spelling', text: 'שְלוֹם café cafe\\u0301 😀', label: 'שְלוֹם café cafe\\u0301 😀',\n      expectedText: 'שְלוֹם café cafe\\u0301 😀', expectedLabel: 'שְלוֹם café cafe\\u0301 😀' },\n    { name: 'astral-byte-boundary', text: 'Aש😀B', label: 'Aש😀B', limit: 7,\n      expectedText: 'Aש😀', expectedLabel: 'Aש😀' }\n];\nconst records = [];\nfor (const c of cases) {\n    const f = setup(c.limit ? { limits: { textBytes: c.limit, labelBytes: c.limit } } : {});\n    f.page.text = c.text; f.page.elements = [new Element({ label: c.label })];\n    const request = encode(f.request());\n    const response = await f.adapter.execute(request);\n    records.push({ name: process.argv[2] + '/' + c.name, requestBase64: request.toString('base64'),\n        resultBase64: response.wire.toString('base64'),\n        expectDecode: !(process.argv[2] === 'baseline' && c.malformed),\n        expectedText: c.expectedText, expectedLabel: c.expectedLabel });\n    await f.adapter.dispose();\n}\nprocess.stdout.write(JSON.stringify(records));\n",
+    "swiftProbe": "import Foundation\nimport HanlinHostContracts\n\nstruct ProbeCase: Decodable {\n    let name: String\n    let requestBase64: String\n    let resultBase64: String\n    let expectDecode: Bool\n    let expectedText: String\n    let expectedLabel: String\n}\n@main struct UnicodeContractProbe {\n    static func main() throws {\n        let decoder = JSONDecoder()\n        let input = try Data(contentsOf: URL(fileURLWithPath: CommandLine.arguments[1]))\n        let cases = try decoder.decode([ProbeCase].self, from: input)\n        var passed = 0\n        for item in cases {\n            let request = try decoder.decode(HanlinBrowserActionRequest.self, from: Data(base64Encoded: item.requestBase64)!)\n            let bytes = Data(base64Encoded: item.resultBase64)!\n            let result: HanlinBrowserActionResult\n            do {\n                result = try decoder.decode(HanlinBrowserActionResult.self, from: bytes)\n            } catch {\n                guard !item.expectDecode else { throw error }\n                print(\"PASS \\(item.name): original decoder rejected malformed scalar output\")\n                passed += 1\n                continue\n            }\n            precondition(item.expectDecode, \"baseline malformed output unexpectedly decoded\")\n            let canonical = try result.canonicalPayloadData(for: request, maximumBytes: 16384)\n            precondition(!canonical.isEmpty && result.id == request.id && result.scope == request.scope)\n            guard case .observation(_, let text, let elements) = result.outcome else {\n                preconditionFailure(\"expected original observation case\")\n            }\n            precondition(text.utf8.elementsEqual(item.expectedText.utf8), \"text byte mismatch\")\n            precondition(elements.count == 1 && elements[0].label.utf8.elementsEqual(item.expectedLabel.utf8), \"label byte mismatch\")\n            print(\"PASS \\(item.name): original decoder, identity, canonical size, exact text and label bytes\")\n            passed += 1\n        }\n        precondition(cases.count == 8)\n        print(\"NATIVE_CODEC_PASS \\(passed)/\\(cases.count)\")\n    }\n}\n",
+    "isolatedPackage": "// swift-tools-version: 6.2\nimport PackageDescription\nlet package = Package(\n name: \"HanlinBrowserUnicodeProbe\",\n platforms: [.macOS(.v26)],\n targets: [\n  .target(name: \"HanlinPlatformContracts\", resources: [.process(\"Resources\")]),\n  .target(name: \"HanlinHostContracts\", dependencies: [\"HanlinPlatformContracts\"]),\n  .executableTarget(name: \"UnicodeContractProbe\", dependencies: [\"HanlinHostContracts\"])\n ],\n swiftLanguageModes: [.v6]\n)\n"
+  },
+  "interpretation": {
+    "nodeBaseline": {
+      "pass": 2,
+      "fail": 2
+    },
+    "nodeCandidate": {
+      "pass": 5,
+      "fail": 0
+    },
+    "native": {
+      "pass": 8,
+      "fail": 0,
+      "expectedBaselineRejections": 2
+    },
+    "priorEvidence": "25 baseline,10 cancellation and9 Chromium fixture tests not rerun. Prior receipts retained at their original source.",
+    "performance": "Linear prefix walk replaces repeated full-prefix encoding. Individual test durations are observations, not a performance benchmark or product acceptance."
+  },
+  "remainingGates": [
+    "Original Host/transport binding",
+    "Browser04 authority integration",
+    "Stable target through Playwright auto-wait",
+    "Linux sandbox-enabled launch",
+    "Native UI/application end-to-end",
+    "Distribution signing and release",
+    "Physical devices and performance acceptance"
+  ]
+}

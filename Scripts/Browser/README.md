@@ -74,6 +74,20 @@ node --test Scripts/Browser/Tests/cancellation-adapter.test.mjs
 
 All 10 new tests passed. They exercise the original envelope, complete scope binding, duplicate/late cancellation, initial refusal, revocation, drain joining and failed-drain fencing, including cancellation during delayed handle disposal, using controlled Host/Page doubles. See `Evidence/2026-12-14-cancellation.json` and `Evidence/cancellation-tests.txt`. The baseline 25 tests and 9 accepted Chromium fixtures were not replayed: their exact original receipts, source/test/runner/fixture hashes and limitations remain preserved. This successor adds no browser operation or launch change and does not promote the prior runtime result to proof of the new cancellation entry point.
 
+### Unicode wire repair (V5)
+
+The observation prefix now counts each Unicode scalar once and replaces only lone UTF-16 surrogates with U+FFFD in display text and labels. Each replacement counts as three UTF-8 bytes; astral scalars are never split. Valid composed and decomposed spelling remains byte exact. Request identities, URLs, consent, Host admission, cancellation and browser launch behavior are unchanged.
+
+The original prefix repeatedly encoded shorter strings and could emit escaped lone surrogates that the original Swift decoder rejects. The repair is linear in the inspected prefix. The focused regression command is:
+
+```sh
+node --test --test-name-pattern='^unicode|^observation collection' Scripts/Browser/Tests/page-adapter.test.mjs
+```
+
+On Node 24.22.0, the four new cases first produced **2 FAIL / 2 PASS** on unchanged `38afe571`. The repaired source passed **5/5** selected tests: the four new cases plus the existing observation bounds test. The 25 original baseline tests, 10 cancellation tests and accepted Chromium pilot were not replayed or reattributed.
+
+A separate finite codec probe compiled the **unmodified original** Core03 `acd21025` Browser and HostContext sources with their original HanlinPlatformContracts closure on the new Mac1 (M4, Swift 6.4 / Xcode 27.0). All **8/8 assertions passed**: two malformed baseline outputs were rejected by the actual `HanlinBrowserActionResult` decoder, two valid baseline controls and all four repaired outputs decoded with exact text/label UTF-8 bytes, request/scope correlation and the original canonical output limit. This is native codec evidence, not a connected Host transport, Chromium run or application acceptance. The raw Node/native results, exact original closure hashes, synthetic wire cases and finite probe sources are retained in `Evidence/2026-12-14-unicode.json`.
+
 The optional runner requires an existing exact core package and existing executable; it has no download/install fallback:
 
 ```sh

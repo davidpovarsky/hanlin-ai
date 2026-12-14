@@ -309,3 +309,61 @@ test('read failure releases any acquired handle and dispose does not close the h
     assert.equal(result.result.outcome.failed.code, 'invalidRecord'); assert.equal(element.disposed, 1);
     await f.adapter.dispose(); assert.equal(f.page.closed, false); assert.equal(f.page.listenerCount('framenavigated'), 0);
 });
+
+test('unicode observations normalize lone UTF-16 surrogates into valid scalar text', async () => {
+    const f = setup();
+    f.page.text = 'אב\uD800ג\uDC00 😀';
+    f.page.elements = [new Element({ label: 'Label \uDC00 / \uD800 end' })];
+    const response = await f.adapter.execute(encode(f.request()));
+    const observation = response.result.outcome.observation;
+    assert.equal(observation.text, 'אב\uFFFDג\uFFFD 😀');
+    assert.equal(observation.elements[0].label, 'Label \uFFFD / \uFFFD end');
+    assert.ok(observation.text.isWellFormed());
+    assert.ok(observation.elements[0].label.isWellFormed());
+    assert.deepEqual(JSON.parse(response.wire), response.result);
+    await f.adapter.dispose();
+});
+
+test('unicode output prefixes count replacement and astral scalars within every byte limit', async () => {
+    const cases = [
+        ['Aש😀B', ['', 'A', 'A', 'Aש', 'Aש', 'Aש', 'Aש', 'Aש😀', 'Aש😀B']],
+        ['\uD800X', ['', '', '', '\uFFFD', '\uFFFDX']],
+        ['\uDC00X', ['', '', '', '\uFFFD', '\uFFFDX']]
+    ];
+    for (const [input, expected] of cases) {
+        for (let limit = 1; limit < expected.length; limit++) {
+            const f = setup({ limits: { textBytes: limit, labelBytes: limit } });
+            f.page.text = input; f.page.elements = [new Element({ label: input })];
+            const observation = (await f.adapter.execute(encode(f.request()))).result.outcome.observation;
+            assert.equal(observation.text, expected[limit], 'text byte limit ' + limit);
+            assert.equal(observation.elements[0].label, expected[limit], 'label byte limit ' + limit);
+            assert.ok(Buffer.byteLength(observation.text, 'utf8') <= limit);
+            assert.ok(observation.text.isWellFormed());
+            await f.adapter.dispose();
+        }
+    }
+});
+
+test('unicode output preserves valid composed and decomposed spellings', async () => {
+    const text = 'שְלוֹם café cafe\u0301 😀';
+    const limit = Buffer.byteLength(text, 'utf8');
+    const f = setup({ limits: { textBytes: limit, labelBytes: limit } });
+    f.page.text = text; f.page.elements = [new Element({ label: text })];
+    const response = await f.adapter.execute(encode(f.request()));
+    assert.equal(response.result.outcome.observation.text, text);
+    assert.equal(response.result.outcome.observation.elements[0].label, text);
+    assert.ok(response.wire.includes(Buffer.from(text, 'utf8')));
+    await f.adapter.dispose();
+});
+
+test('unicode multibyte excerpts remain bounded at the normal observation size', async () => {
+    const f = setup();
+    f.page.text = '😀'.repeat(4096);
+    f.page.elements = [new Element({ label: 'ש'.repeat(512) })];
+    const observation = (await f.adapter.execute(encode(f.request()))).result.outcome.observation;
+    assert.equal(observation.text, '😀'.repeat(2048));
+    assert.equal(observation.elements[0].label, 'ש'.repeat(128));
+    assert.equal(Buffer.byteLength(observation.text, 'utf8'), 8192);
+    assert.equal(Buffer.byteLength(observation.elements[0].label, 'utf8'), 256);
+    await f.adapter.dispose();
+});
