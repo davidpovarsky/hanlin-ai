@@ -45,13 +45,15 @@ private final class NodePackagesModel {
         isBusy = true
         message = nil
         operation = Task {
-            defer { self.isBusy = false }
+            guard !Task.isCancelled else { return }
+            defer { if !Task.isCancelled { self.isBusy = false } }
             do {
                 try await body()
+                guard !Task.isCancelled else { return }
                 if markCompleted { self.message = RuntimeL10n.string("Completed") }
             }
-            catch is CancellationError { self.message = RuntimeL10n.string("Cancelled") }
-            catch { self.message = error.localizedDescription }
+            catch is CancellationError { if !Task.isCancelled { self.message = RuntimeL10n.string("Cancelled") } }
+            catch { if !Task.isCancelled { self.message = error.localizedDescription } }
         }
     }
 }
