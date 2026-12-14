@@ -1,0 +1,144 @@
+{
+  "schema": "hanlin.original-pr82-six-path-receiving-author.v1",
+  "status": "SEALED_SOURCE_ONLY_PENDING_ROOT_INDEPENDENT_REVIEW",
+  "author": "/root/presentation_sdk",
+  "repository": "davidpovarsky/hanlin-ai",
+  "receiving": {
+    "commit": "aad1fa4a3b35aba39e4fa4cb37bb7cf69678ca6f",
+    "tree": "b5117fb95ed452817506fb06bf31dad9f1b81f9f",
+    "pullRequest": 90,
+    "afterSourceRootComputedOnly": "6998d5f13117a4e3522f7a48e75ad94988ae5f34",
+    "actualCommitAfterIntake": null
+  },
+  "original": {
+    "commit": "0f50469b164cfb8a886134280c65dafb18eb7b83",
+    "tree": "6ed58e6fb55652c2b771c32214b9f29c46ce47a6",
+    "plan": {
+      "git": "9f6f5001b1f1e6ec46797adc9b62912b41c98e8a",
+      "bytes": 112970,
+      "sha256": "089aeca5f21b0c50e7b8434c1ca2365680c460593dbb9222183fa85f9e7b5952"
+    }
+  },
+  "payloadMembership": [
+    {
+      "role": "Packages/HanlinAgentSDK/Sources/HanlinHostContracts/HanlinHostContext.swift",
+      "git": "dc60a928ae154e14d42971db824228902576476c",
+      "bytes": 9192,
+      "sha256": "405dd5390342834793f3065d6bde417c4f99f1be6405fbbb7882ccec3cee32ea",
+      "fullReadback": true
+    },
+    {
+      "role": "Packages/HanlinAgentSDK/Sources/HanlinHostContracts/HanlinHostNativeUI.swift",
+      "git": "b7d11d4393f0e25134839850cb436ecc4b0f9f8b",
+      "bytes": 11314,
+      "sha256": "6f795a28ee4094b3424468ca99ce132eadcc3ecc7f6474453264e349947b464e",
+      "fullReadback": true
+    },
+    {
+      "role": "Packages/HanlinAgentSDK/Tests/HanlinHostContractsTests/HanlinHostNativeUITests.swift",
+      "git": "06e9d24f14c882607eba2d4cc63050a684b09e3b",
+      "bytes": 16469,
+      "sha256": "756ed56976fbbb9b746378a31ad57b28646570099ad50dae2a6d88899d33892d",
+      "fullReadback": true
+    },
+    {
+      "role": "Packages/HanlinPresentationSDK/Package.swift",
+      "git": "adbd96e2bc268ab9be3c2bc0b833f47738ed9207",
+      "bytes": 7703,
+      "sha256": "4c81c3fa687277f85cf4c4794970b27b66a00ab80f8786f4088f527ac3d4993c",
+      "fullReadback": true
+    },
+    {
+      "role": "Packages/HanlinPresentationSDK/Sources/HanlinChatUI/HanlinHostNativeUIMountObserver.swift",
+      "git": "24bfa117a3dd3a824aa74cb8cd5ebb6e3d532bdf",
+      "bytes": 10149,
+      "sha256": "67aea91ca237d09d1ad50649d6f32771b2cd647c73b0e3016f3b37744f7d4134",
+      "fullReadback": true
+    },
+    {
+      "role": "Packages/HanlinPresentationSDK/Tests/HanlinChatUITests/HanlinHostNativeUIMountObserverTests.swift",
+      "git": "b67fe0af0f3b29029e584d41e2b95f4b41dd9fa9",
+      "bytes": 10049,
+      "sha256": "d8e36dbd647f7b7667db602ce677ea05d91a5db499ed19d1c85850eb57ca31a1",
+      "fullReadback": true
+    },
+    {
+      "role": "strict.patch",
+      "git": "75eb7908cf1a4b259e2f6946d0b055941ed539bf",
+      "bytes": 53238,
+      "sha256": "98f894eed686659931fd6479a8c9f9fb3570d77cc5f8f20ee0e9ffe83b54bd21",
+      "fullReadback": true
+    },
+    {
+      "role": "mechanics.json",
+      "git": "0b1b9c5a171492e7f141ee45424ca98f89c4e8e7",
+      "bytes": 233711,
+      "sha256": "661afab9ceb150aaa617b377abd3fb9cc044ff9d13033de071062c78600bbcd6",
+      "fullReadback": true
+    },
+    {
+      "role": "SOURCE.json",
+      "git": "3adc8b0242776880f3dae26b308e49fb74aac209",
+      "bytes": 39481,
+      "sha256": "fbaa33b736c53c8fb1b442744d757099bb8eb4d3b91584c4445d5485167d12e5",
+      "fullReadback": true
+    }
+  ],
+  "payloadCount": 9,
+  "payloadBytes": 391306,
+  "packetObjectCountIncludingThisAuthor": 10,
+  "readbackAttestation": "All nine payloads were freshly whole-fetched from Git and their complete UTF-8 byte lengths, raw SHA256 and Git blob identities independently recomputed before this author record was created. The six operative source bodies were reused without reupload; patch, mechanics and SOURCE were published as immutable unreferenced blobs.",
+  "authorChecks": {
+    "exactOriginalWholePostimages": 6,
+    "noNewProductBodyInvented": true,
+    "actualBeforeMembership": true,
+    "fourNewPathsAbsentInCurrentFullParentTrees": true,
+    "groups": 7,
+    "strictHunks": 7,
+    "addedLines": 891,
+    "removedLines": 1,
+    "netAddedBytes": 48412,
+    "allGroupsWholeForwardAndReverse": true,
+    "allStrictSectionsWholeForwardAndReverse": true,
+    "packageOnlyOriginal82ByteInsertion": true,
+    "all7621OldPackageBytesPreserved": true,
+    "exactFinalPublicMatchesContract": true,
+    "currentCanonicalBeforeAfterTreePairs": 12,
+    "fullOriginalDonorBoundaryTrees": 12,
+    "allCanonicalBodiesRehashWithRawByteSHA256": true,
+    "allCurrentTreeInverses": true,
+    "evidenceSubtreePreserved": "52281ec149e6e1ea0dc907d41ec83eb55769eaa6",
+    "newerAgentManifestCodecAndTwoChatTestsPreserved": true,
+    "TaskVizCurrentSourceAndFixturesPreserved": true,
+    "noRefCommitTreeMutation": true
+  },
+  "provenancePrecision": {
+    "fiveCompleteFinalBodiesEqualOriginalPR82": true,
+    "sixthPackageComposesOriginalLineOnCurrentTaskVizAndEqualsMainAdoptedBody": true,
+    "positivelyHeldMainAdoption": "97343bbc3b1e21e8384669b6c0ea66621061f67a",
+    "mainAdoptionDoesNotQualifyCurrentPR90Execution": true,
+    "ownershipReplies": "Exact six-region release reported by Root (Main782184, Core1993 prefixes only). No full message identifiers have been invented.",
+    "noNativeHostWiringAuthority": true,
+    "noNewDependencyVersionOrInstaller": true
+  },
+  "review": {
+    "independentReviewer": "/root",
+    "status": "PENDING_AT_AUTHOR_SEAL",
+    "publicationAndReceivingCompositionOwner": "/root"
+  },
+  "outcomes": {
+    "sourceMechanicalChecks": "PASS_SOURCE_ONLY",
+    "originalReceivingSwiftCompilation": "NOT_RUN",
+    "originalReceivingContractTests": "NOT_RUN",
+    "originalReceivingAppKitObserverTests": "NOT_RUN",
+    "originalReceivingUIKitBuild": "NOT_RUN",
+    "generator": "NOT_RUN",
+    "nativeProductWiring": "NOT_HELD",
+    "ShortcutsShareSnippetAcceptance": "NOT_RUN",
+    "hostEntry": false,
+    "noCurrentNativeOrRuntimeAcceptanceClaim": true
+  },
+  "sourceFrozen": true,
+  "knownPendingOperativeCorrection": null,
+  "unrelatedURLScope": "Frozen read-only 044e/962f; no URL postimage authored by this packet."
+}
