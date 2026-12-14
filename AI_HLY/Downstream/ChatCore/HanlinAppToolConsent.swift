@@ -55,6 +55,9 @@ public final class HanlinAppToolConsent {
                 continuation = reply
                 pending = request
                 if let pending { onChange?(pending, nil) }
+                // The original observer may answer or revoke synchronously.
+                // Do not leave a timeout behind after that request has finished.
+                guard pending?.id == id, continuation != nil else { return }
                 deadlineTask = Task { @MainActor [weak self] in
                     do { try await Task.sleep(for: .seconds(remaining)) }
                     catch { return }
@@ -67,7 +70,12 @@ public final class HanlinAppToolConsent {
     }
 
     public func answer(id: UUID, allowed: Bool) {
-        guard let pending, pending.id == id else { return }
+        guard let pending, pending.id == id, let reply = continuation else { return }
+        // Consume the one reply before storage or observers can reenter. Keep
+        // pending visible until notification ends so the original owner can
+        // still associate the answer with pendingApprovalRowID.
+        continuation = nil
+        deadlineTask?.cancel(); deadlineTask = nil
         let accepted: Bool
         if allowed, let scope = pending.approvalScope {
             accepted = grants.remember(scope, title: pending.tool)
@@ -75,10 +83,8 @@ public final class HanlinAppToolConsent {
             accepted = allowed
         }
         onChange?(pending, accepted)
-        let reply = continuation
-        deadlineTask?.cancel(); deadlineTask = nil
-        self.pending = nil; continuation = nil
-        reply?.resume(returning: accepted)
+        if self.pending?.id == id { self.pending = nil }
+        reply.resume(returning: accepted)
     }
 
     public func revoke() {
