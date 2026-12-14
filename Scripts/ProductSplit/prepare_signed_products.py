@@ -60,7 +60,20 @@ def exported_bundle_targets(app: Path, expected: set[str]) -> dict[str, Path]:
     return observed
 
 
+def selected_products(value):
+    products = (("miniapps", "HanlinMiniApps", "com.itorah.hanlinminiapps"),
+                ("ai", "AI_HLY", "com.itorah.chavrusachat"))
+    if value is None or value == "":
+        return products
+    for product in products:
+        if value == product[0]:
+            return (product,)
+    raise ValueError("SPLIT_SIGNING_PRODUCT must be unset, miniapps, or ai")
+
+
 def main():
+    selected_product = os.environ.get("SPLIT_SIGNING_PRODUCT")
+    requested_products = selected_products(selected_product)
     OUT = Path(os.environ["SPLIT_EVIDENCE"]) / "signed-products"
     OUT.mkdir(parents=True, exist_ok=False)
     state = {"sha": os.environ["GITHUB_SHA"], "run_id": os.environ["GITHUB_RUN_ID"],
@@ -169,7 +182,8 @@ def main():
                 raise RuntimeError("The existing distribution identity is not trusted for local code signing")
             state["existing_distribution_identity"]["os_codesigning_trust"] = "VERIFIED"
             state["provisioning_profiles"] = []
-            profiles = resolve_original_profiles(cert_sha, folder, state["provisioning_profiles"])
+            profiles = resolve_original_profiles(
+                cert_sha, folder, state["provisioning_profiles"], product=selected_product or None)
             # Xcode's current cache and the established legacy cache both receive
             # the same verified bytes. Cleanup removes only this job's own files.
             profile_directories = [
@@ -208,9 +222,7 @@ def main():
                 "signingCertificate": distribution_identity, "uploadSymbols": False,
                 "manageAppVersionAndBuildNumber": False, "stripSwiftSymbols": True
             }
-            product_archives = [] if preflight_only else [
-                ("miniapps", "HanlinMiniApps", "com.itorah.hanlinminiapps"),
-                ("ai", "AI_HLY", "com.itorah.chavrusachat")]
+            product_archives = [] if preflight_only else requested_products
             for role, scheme, bundle in product_archives:
                 product = {"role": role, "bundle_id": bundle, "archive": "NOT_RUN", "export": "NOT_RUN",
                            "entitlements": "NOT_RUN"}
@@ -299,7 +311,7 @@ def main():
                 state["status"] = "PROVISIONING_PREFLIGHT_PASS"
                 state["scope"] = "Original identity and entitlement provisioning preflight only; original product archives were not run."
             else:
-                state["status"] = "EXECUTED_PASS" if len(state["products"]) == 2 and all(
+                state["status"] = "EXECUTED_PASS" if len(state["products"]) == len(requested_products) and all(
                     p["entitlements"] == "EXECUTED_PASS" for p in state["products"]) else "SIGNING_OR_BUILD_FAILED"
         except Exception as error:
             state["error"] = sanitize(str(error))

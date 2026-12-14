@@ -197,13 +197,14 @@ def resolve_profile(role, bundle, required, certificate_sha, certificate_id, tea
             "profile_id": selected_id, "decoded": profile}, facts
 
 
-def resolve_original_profiles(certificate_sha, private_directory, facts):
+def resolve_original_profiles(certificate_sha, private_directory, facts, *, product=None):
+    roles = ROLES if product is None else product_roles(product)
     certificate_id = original_certificate_id(apple_get("/v1/certificates", {
         "filter[certificateType]": "DISTRIBUTION,IOS_DISTRIBUTION",
         "fields[certificates]": "certificateType,certificateContent", "limit": 200,
     }), certificate_sha)
     resolved = []
-    for role, bundle, _, source in ROLES:
+    for role, bundle, _, source in roles:
         profile, result = resolve_profile(
             role, bundle, plistlib.loads((ROOT / source).read_bytes()),
             certificate_sha, certificate_id, os.environ["APPLE_TEAM_ID"], private_directory,
