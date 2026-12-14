@@ -368,12 +368,20 @@ struct EmbeddedResultResolverTests {
             id: UUID(),
             appID: "nativeapp.maps",
             presentationStyle: .fullScreen,
-            initialRoute: nil
+            initialRoute: NativeAppRoute(
+                appID: "nativeapp.maps", screen: "search",
+                payload: .dictionary(["query": "ירושלים", "selection": "e\u{0301}"])
+            )
         )
 
         let canonicalRequest = legacyRequest.toCanonical()
         #expect(canonicalRequest.target.appID == appID)
         #expect(canonicalRequest.presentation == .fullScreen)
+        #expect(canonicalRequest.initialRoute?.appID == appID)
+        #expect(canonicalRequest.initialRoute?.routeID.rawValue == "search")
+        #expect(canonicalRequest.initialRoute?.requestID == canonicalRequest.requestID)
+        #expect(canonicalRequest.initialRoute?.parameters ==
+            .object(["query": .string("ירושלים"), "selection": .string("e\u{0301}")]))
 
         let action = HanlinEmbeddedContentAction(
             id: "navigate_maps",
@@ -397,6 +405,64 @@ struct EmbeddedResultResolverTests {
         let roundTripLegacy = canonicalRequest.toLegacy()
         #expect(roundTripLegacy.appID == "nativeapp.maps")
         #expect(roundTripLegacy.presentationStyle == .fullScreen)
+        #expect(roundTripLegacy.id == legacyRequest.id)
+        #expect(roundTripLegacy.initialRoute == legacyRequest.initialRoute)
+        #expect(roundTripLegacy.initialRoute?.payload.string("selection")?.utf8
+            .elementsEqual("e\u{0301}".utf8) == true)
+    }
+
+    @MainActor
+    @Test("Nil and empty native routes keep their navigation meaning")
+    func launchBridgePreservesAbsentAndEmptyRoutes() {
+        let absent = NativeAppLaunchRequest(appID: "nativeapp.maps", presentationStyle: .largeSheet)
+        #expect(absent.toCanonical().initialRoute == nil)
+        #expect(absent.toCanonical().toLegacy().initialRoute == nil)
+        let empty = NativeAppLaunchRequest(
+            appID: "nativeapp.maps", presentationStyle: .newWindow,
+            initialRoute: NativeAppRoute(appID: "nativeapp.maps", screen: "search")
+        )
+        let restored = empty.toCanonical().toLegacy()
+        #expect(restored.initialRoute == empty.initialRoute)
+        #expect(restored.presentationStyle == .newWindow)
+    }
+
+    @MainActor
+    @Test("Legacy route projection does not coerce unsupported canonical payloads")
+    func launchBridgeRejectsLossyLegacyRoutes() throws {
+        let appID = try HanlinAppID(validating: "nativeapp.maps")
+        let requestID = HanlinRequestID(unchecked: "route-projection")
+        let routeID = try HanlinRouteID(validating: "search")
+        let collision = try HanlinObject<HanlinJSONValue>(uniqueMembers: [
+            (key: "\u{00e9}", value: .string("first")),
+            (key: "e\u{0301}", value: .string("second"))
+        ])
+        let unsupported: [HanlinJSONValue] = [
+            .string("not an object"),
+            .object(["count": .integer(2)]),
+            .object(["nested": .object(["query": .string("value")])]),
+            .object(collision)
+        ]
+        for parameters in unsupported {
+            let request = HanlinLaunchRequest(
+                id: HanlinLaunchID(unchecked: "route-projection"), requestID: requestID,
+                target: HanlinLaunchTarget(appID: appID), presentation: .largeSheet,
+                initialRoute: HanlinRouteRequest(
+                    requestID: requestID, appID: appID, routeID: routeID, parameters: parameters),
+                origin: .assistantModel
+            )
+            #expect(request.toLegacy().initialRoute == nil)
+            #expect(request.initialRoute?.parameters == parameters)
+        }
+        let mismatched = NativeAppLaunchRequest(
+            appID: "nativeapp.maps", presentationStyle: .fullScreen,
+            initialRoute: NativeAppRoute(appID: "nativeapp.files", screen: "search")
+        )
+        #expect(mismatched.toCanonical().initialRoute == nil)
+        let invalidScreen = NativeAppLaunchRequest(
+            appID: "nativeapp.maps", presentationStyle: .fullScreen,
+            initialRoute: NativeAppRoute(appID: "nativeapp.maps", screen: "Search Screen")
+        )
+        #expect(invalidScreen.toCanonical().initialRoute == nil)
     }
 
     @MainActor
@@ -407,6 +473,12 @@ struct EmbeddedResultResolverTests {
             requestID: HanlinRequestID(unchecked: "req-pipeline-test"),
             target: HanlinLaunchTarget(appID: try HanlinAppID(validating: "test.app")),
             presentation: .largeSheet,
+            initialRoute: HanlinRouteRequest(
+                requestID: HanlinRequestID(unchecked: "req-pipeline-test"),
+                appID: try HanlinAppID(validating: "test.app"),
+                routeID: try HanlinRouteID(validating: "details"),
+                parameters: .object(["record": .string("שלום")])
+            ),
             origin: .assistantModel
         )
         let action1 = HanlinEmbeddedContentAction(
@@ -456,6 +528,8 @@ struct EmbeddedResultResolverTests {
         }
         #expect(dispatchedLegacyLaunch?.appID == "test.app")
         #expect(dispatchedLegacyLaunch?.presentationStyle == .largeSheet)
+        #expect(dispatchedLegacyLaunch?.initialRoute?.screen == "details")
+        #expect(dispatchedLegacyLaunch?.initialRoute?.payload.string("record") == "שלום")
     }
 
     @MainActor

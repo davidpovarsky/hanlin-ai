@@ -440,12 +440,22 @@ extension HanlinLaunchRequest {
     case .largeSheet: .largeSheet
     case .newWindow: .newWindow
     }
+    let initialRoute: HanlinRouteRequest? = legacy.initialRoute.flatMap { route in
+      guard route.appID == appID.rawValue,
+        let routeID = try? HanlinRouteID(validating: route.screen)
+      else { return nil }
+      var parameters: HanlinObject<HanlinJSONValue> = [:]
+      for (key, value) in route.payload.values { parameters[key] = .string(value) }
+      return HanlinRouteRequest(
+        requestID: reqID, appID: appID, routeID: routeID, parameters: .object(parameters)
+      )
+    }
     self.init(
       id: launchID,
       requestID: reqID,
       target: HanlinLaunchTarget(appID: appID),
       presentation: intent,
-      initialRoute: nil,
+      initialRoute: initialRoute,
       origin: .assistantModel
     )
   }
@@ -462,11 +472,28 @@ extension NativeAppLaunchRequest {
     case .largeSheet: .largeSheet
     case .newWindow: .newWindow
     }
+    // Legacy native screens accept string dictionaries. Preserve that original
+    // route losslessly; never coerce typed values or collapse distinct JSON keys.
+    let initialRoute: NativeAppRoute? = canonical.initialRoute.flatMap { route in
+      guard route.appID == canonical.target.appID,
+        case .object(let parameters) = route.parameters
+      else { return nil }
+      var values: [String: String] = [:]
+      for (key, value) in parameters {
+        guard case .string(let text) = value,
+          values.updateValue(text, forKey: key) == nil
+        else { return nil }
+      }
+      return NativeAppRoute(
+        appID: route.appID.rawValue, screen: route.routeID.rawValue,
+        payload: values.isEmpty ? .empty : .dictionary(values)
+      )
+    }
     self.init(
       id: UUID(uuidString: canonical.id.rawValue) ?? UUID(),
       appID: canonical.target.appID.rawValue,
       presentationStyle: style,
-      initialRoute: nil
+      initialRoute: initialRoute
     )
   }
 
