@@ -1,0 +1,398 @@
+{
+  "schema": "hanlin-independent-consumer-stage-reader-and-own-return-peer.v1",
+  "verdict": "CLEAR_ACTUAL_STAGE_PHYSICAL_RETURN_AND_READER_KNOWN_RETURN_ORIGINAL_PRODUCERS_NOT_RUN",
+  "reviewer": "/root/presentation_sdk",
+  "operator": "/root",
+  "requiredCorrection": null,
+  "members": {
+    "readerActual": {
+      "git": "f4557d04ac0b094225a0390bd4a82d04e48d6cd8",
+      "bytes": 114919,
+      "sha256": "0727454253e290388d68f2d824a8342a952746476a43a54143266c920bf30931"
+    },
+    "readerProvider": {
+      "git": "4beb17f7814da4962b43fe3d526a2237cd1793dd",
+      "bytes": 1411,
+      "sha256": "3e91aeda1a432f2f8e6474fb65d913c9162799f0f7d4edfd49d7a113fbd03f0f"
+    },
+    "readerInput": {
+      "git": "44d6474321c7c58583fb8b144ad8a2f1d8f11f47",
+      "bytes": 6529,
+      "sha256": "ab0dc085d75207a39ce0c06db33aa5fa69a55e48ddf4609a0f452b82938b0efd"
+    },
+    "readerSource": {
+      "git": "0962744a6a635eb51d20bbd4042f8091de3fbccf",
+      "bytes": 31969,
+      "sha256": "e8c656f4e3ef757f62ba64c25004c14d83c49603250e418eed31ca216db5a405"
+    },
+    "readerBindingProof": {
+      "git": "a5a63cdf50bb1f4e28d2052c96424488cea8ce06",
+      "bytes": 4335,
+      "sha256": "5bd599b8cfef77d14a50ec6d2bcf851550127cc7ea69ff32ce6834e5f72acbf6"
+    },
+    "ownReturnActual": {
+      "git": "e683fa462908f1c406cd1bd47bca50ff6511e569",
+      "bytes": 667,
+      "sha256": "63cff9e6ac0a17263e45f8b4b40b8ab8a2098d71aac88efecf6e385c4af9f1e3"
+    },
+    "ownReturnProvider": {
+      "git": "bc78f52f769b19cb4277cc95e405024a321684c6",
+      "bytes": 1011,
+      "sha256": "01abf0834cf65cf82264b2f154ab45af664faa096e5dfa13d3d01e53d9ce45f1"
+    },
+    "ownReturnSource": {
+      "git": "66bb2c3c0496bed53cbb1f9105623db7a4b79226",
+      "bytes": 2424,
+      "sha256": "c7d2ddf5368160d0e3af39ed2a5df3f523ac91b4f9111f5d8f1db0f8feed7430"
+    }
+  },
+  "priorAuthorities": {
+    "stageActual": {
+      "git": "eb173ed1769610f55cbafa1d6e8b40fe2399b3e7",
+      "bytes": 134463,
+      "sha256": "20d3849e470850796d213b3802bd08366a72386cc4b33e72425db3e86a52acf7"
+    },
+    "stageBoundSource": {
+      "git": "24aa5aac65c8c1bb368f3272132c0b81d7c610ea",
+      "bytes": 72499,
+      "sha256": "e22e9c74e95f245c42c55f92de0306982fa64c9f7d234183e3b43cd3bc03355b"
+    },
+    "stageActualPeer": "967ed02b44cd2da89f470fedb8411409eb96ed43",
+    "originalReader": {
+      "git": "f13617aba5efa9332e21e932699f15bbef6880fd",
+      "bytes": 29190,
+      "sha256": "47f1b75eea6f5c531422bbf13bdae35eaeb1e44977c2cee69425d404cafe1c19"
+    },
+    "originalReaderInput": {
+      "git": "5ce0765f7fb1a33784dd07a111562779f3d76518",
+      "bytes": 3750,
+      "sha256": "4b869569e8096997ba806d965b332441b57a5da63a3cfbdb43a019e293b0a03f"
+    },
+    "currentExecutionInput": {
+      "git": "3d2fd1e79f27c40e711c735f91f2fdc007431502",
+      "bytes": 38592,
+      "sha256": "7050e4c1cf682c89a4c58dff54327eca745c357a529632f1d58da2c12dee3640"
+    },
+    "consumerSource": "366e8cc1308f52ef6a65cd1e70bb9c056046ef47",
+    "sourcePeer": "0e6ca23c824b5da5715ea77e34b9b56ff7c0bfcd"
+  },
+  "scope": "Full immutable actual reader/own-return records, their complete providers, exact seven-field binding and source derivation, original stage physical/log/source/control comparison and noncreating lock observations. No host call, replay, publication of synthetic outputs or new resource grant.",
+  "readerSourceBinding": {
+    "originalInput": {
+      "git": "5ce0765f7fb1a33784dd07a111562779f3d76518",
+      "bytes": 3750,
+      "sha256": "4b869569e8096997ba806d965b332441b57a5da63a3cfbdb43a019e293b0a03f"
+    },
+    "currentInput": {
+      "git": "44d6474321c7c58583fb8b144ad8a2f1d8f11f47",
+      "bytes": 6529,
+      "sha256": "ab0dc085d75207a39ce0c06db33aa5fa69a55e48ddf4609a0f452b82938b0efd"
+    },
+    "originalSource": {
+      "git": "f13617aba5efa9332e21e932699f15bbef6880fd",
+      "bytes": 29190,
+      "sha256": "47f1b75eea6f5c531422bbf13bdae35eaeb1e44977c2cee69425d404cafe1c19"
+    },
+    "currentSource": {
+      "git": "0962744a6a635eb51d20bbd4042f8091de3fbccf",
+      "bytes": 31969,
+      "sha256": "e8c656f4e3ef757f62ba64c25004c14d83c49603250e418eed31ca216db5a405"
+    },
+    "exactFields": [
+      "expectedReceipt",
+      "expectedRoot",
+      "expectedEvidence",
+      "boundMaterializerGit",
+      "expectedController",
+      "expectedTrackedChildren",
+      "expectedStageAdmission"
+    ],
+    "fieldValuesJoinActualStage": true,
+    "independentSevenGroupForwardAndReverseWholeExact": true,
+    "readerInputPinAndEmbeddedTextOnly": true,
+    "all12OriginalFunctionsAndOtherSourceBytesExact": true,
+    "inputAndReaderByteDelta": 2779,
+    "boundStageGit": "24aa5aac65c8c1bb368f3272132c0b81d7c610ea",
+    "reviewedStageGit": "dfdc259314f31c9491488007916ec74971ebfffe",
+    "expectedTrackedChildrenIsActualInteger": 25,
+    "pastStageAdmissionUnchangedAndNotFreshGrant": true,
+    "actualRoot": {
+      "dev": 2049,
+      "gid": 1003,
+      "inode": 1335346,
+      "mode": "0o2700",
+      "uid": 999
+    },
+    "actualEvidence": {
+      "dev": 2049,
+      "gid": 1003,
+      "inode": 1335424,
+      "mode": "0o2700",
+      "uid": 999
+    },
+    "actualStageController": {
+      "pid": 1645933,
+      "startTicks": 12428386,
+      "pgid": 1645933,
+      "sid": 1645933
+    },
+    "original45SecondBudgetAnd60SecondProviderUnchanged": true,
+    "originalAddressSpaceBytes": 268435456,
+    "wholeNamespaceBytes": 16777216,
+    "receiptReserveBytes": 8388608
+  },
+  "readerActual": {
+    "schema": "hanlin-sdk-consumer-materialization-independent-return.v1",
+    "status": "QUALIFIED_EXACT21_STAGE_CUSTODY_AND_KNOWN_RETURN_ORIGINAL_CONSUMER_NOT_RUN",
+    "started": "2026-12-14T08:10:54.885478+00:00",
+    "finished": "2026-12-14T08:10:56.315705+00:00",
+    "elapsedSeconds": 1.4303978809912223,
+    "providerReturncode": 0,
+    "providerSeconds": 1.53,
+    "providerCompactOutputEveryFieldJoined": true,
+    "rawReceiptIdentity": {
+      "git": "f4557d04ac0b094225a0390bd4a82d04e48d6cd8",
+      "bytes": 114919,
+      "sha256": "0727454253e290388d68f2d824a8342a952746476a43a54143266c920bf30931"
+    },
+    "materializationIdentity": {
+      "allocatedBytes": 135168,
+      "bytes": 134463,
+      "ctime_ns": "1797234964129038083",
+      "dev": 2049,
+      "gid": 1003,
+      "git": "eb173ed1769610f55cbafa1d6e8b40fe2399b3e7",
+      "inode": 1336933,
+      "mode": "0o600",
+      "mtime_ns": "1797234964129038083",
+      "sha256": "20d3849e470850796d213b3802bd08366a72386cc4b33e72425db3e86a52acf7",
+      "uid": 999
+    },
+    "sourceCommit": "85d524c2ac297c19f0abe03bec764d4ec928e12a",
+    "sourceTree": "3395dd9c409d37594d7eafeb2cb72075ca43d952",
+    "sdkCommit": "6f3f6cd0a4ce92a7694e714c9dc8045354a1880d",
+    "sourceKind": "ISOLATED_SOURCE_COMPOSITION_ON_RECEIVING_COMMIT",
+    "checkoutOrIndexClaim": false,
+    "root": {
+      "dev": 2049,
+      "gid": 1003,
+      "inode": 1335346,
+      "mode": "0o2700",
+      "uid": 999
+    },
+    "evidence": {
+      "dev": 2049,
+      "gid": 1003,
+      "inode": 1335424,
+      "mode": "0o2700",
+      "uid": 999
+    },
+    "errors": [],
+    "maximumRSSKiB": 73188,
+    "maximumRSSBytes": 74944512,
+    "allocatedBytesBeforeObserverReceipt": 1916928,
+    "allocatedPlusOriginalReceiptReserve": 10305536,
+    "ownEvidenceReceiptCreatedExclusively": true
+  },
+  "physicalAndControlJoins": {
+    "all21RowsEqualStageFinalWholeContentAndPhysicalTuples": true,
+    "all3DependencyRowsEqualStageFinalWholeContentAndPhysicalTuples": true,
+    "pythonRawRecordWholeIdentityAndPhysicalTupleExact": true,
+    "PythonAndGHDriverObservationsWholeExact": true,
+    "sourceInventory35EntriesWholeExact": true,
+    "sourceCount21Bytes559268": true,
+    "initialHanlinFiles": 14,
+    "initialSDKFiles": 7,
+    "expectedSixInstallerRowsMatchOriginalInput": true,
+    "sixGeneratedDestinationsRemainAbsent": true,
+    "deliveryAuxiliaryFiles": [],
+    "namespaceFiles": 76,
+    "namespaceDirectories": 24,
+    "namespaceExactToExpectedSet": true,
+    "firstCurrentPhysicalAuthorities": [
+      "evidence/materialization.json",
+      "evidence/EXECUTION-INPUTS.json",
+      "evidence/materialization.lock"
+    ],
+    "firstCurrentBoundaryPrecision": "Stage gave whole-content authority for the raw receipt/EXECUTION-INPUTS and did not retain these complete physical tuples. Reader qualifies their current tuples after exact content match; this peer does not invent historical tuples.",
+    "namespaceReceiptTiming": "76 files/24 directories are the full namespace before this reader exclusively appends its own receipt. The reader receipt is not counted as a previously staged file.",
+    "allOriginalSourcesAndOutputsUnmodified": true,
+    "sourceWrites": 0,
+    "gitCommands": 0,
+    "productCommands": 0
+  },
+  "rawStreamAndPayloadQualification": {
+    "streamCount": 48,
+    "fetchCount": 24,
+    "allStreamPhysicalAndContentIdentitiesEqualPriorStage": true,
+    "eachRawStdoutWholeDigestRecheckedByExecutedReader": true,
+    "eachResponseGitEncodingBase64AndSizeChecked": true,
+    "all24PayloadsStrictBase64DecodedAndWholeGitSHA256BytesChecked": true,
+    "all24StderrRemainEmpty": true,
+    "allocationBeforeAfter48RowsJoined": true,
+    "streamsLogicalBytes": 886653,
+    "rawBodiesEmbeddedInReaderReceipt": false,
+    "executionWitness": "The Root-executed original reader re-read each recorded raw stream, checked its digest, parsed its Git response, strictly decoded the payload, checked selected full identity, and re-observed the stream. This reviewer verifies the unchanged source and all actual result/identity joins through immutable records; no second host read or GET was performed."
+  },
+  "knownStageReturn": {
+    "count": 26,
+    "knownChildren": 25,
+    "includesOriginalStageController": true,
+    "groupCount": 26,
+    "sessionCount": 25,
+    "completeKnownIdentityVectorMatchesStagePlusController": true,
+    "entrySamples": [
+      {
+        "at": "2026-12-14T08:10:54.893848+00:00",
+        "matches": []
+      },
+      {
+        "at": "2026-12-14T08:10:55.146501+00:00",
+        "matches": []
+      }
+    ],
+    "finalSamples": [
+      {
+        "at": "2026-12-14T08:10:55.807209+00:00",
+        "matches": []
+      },
+      {
+        "at": "2026-12-14T08:10:56.061097+00:00",
+        "matches": []
+      }
+    ],
+    "allFourSamplesEmpty": true,
+    "knownScopeOnly": true,
+    "noGlobalIdleOrUnknownProcessClaim": true
+  },
+  "lockQualification": {
+    "sourceOpenFlags": "os.O_RDWR|os.O_NOFOLLOW; no O_CREAT",
+    "sourceFlock": "LOCK_EX|LOCK_NB",
+    "regularOwnedSingleLinkZeroByteSourcePredicatesPreserved": true,
+    "actual": [
+      {
+        "dev": 2049,
+        "gid": 1003,
+        "inode": 1335656,
+        "mode": "0o600",
+        "noncreatingAvailable": true,
+        "path": "/mnt/development/projects/worktrees/hanlin-sdk-consumer-first-insertion-uid999-3be487f3-01/evidence/materialization.lock",
+        "physicalAuthority": "FIRST_CURRENT_OBSERVER_TUPLE",
+        "uid": 999
+      }
+    ],
+    "releaseRecords": [
+      {
+        "descriptorClosed": true,
+        "path": "/mnt/development/projects/worktrees/hanlin-sdk-consumer-first-insertion-uid999-3be487f3-01/evidence/materialization.lock",
+        "released": true
+      }
+    ],
+    "locksReleased": true,
+    "firstCurrentTupleNotInventedStageTuple": true,
+    "noLockContentsWritten": true,
+    "noNewLockCreated": true,
+    "noFutureAvailabilityGrant": true
+  },
+  "readerOwnReturn": {
+    "source": {
+      "git": "66bb2c3c0496bed53cbb1f9105623db7a4b79226",
+      "bytes": 2424,
+      "sha256": "c7d2ddf5368160d0e3af39ed2a5df3f523ac91b4f9111f5d8f1db0f8feed7430"
+    },
+    "sourceKind": "NEW_FINITE_READ_ONLY_CARRIER",
+    "authenticNewFiniteCarrierNotRelabeledOriginal": true,
+    "actual": {
+      "git": "e683fa462908f1c406cd1bd47bca50ff6511e569",
+      "bytes": 667,
+      "sha256": "63cff9e6ac0a17263e45f8b4b40b8ab8a2098d71aac88efecf6e385c4af9f1e3"
+    },
+    "provider": {
+      "git": "bc78f52f769b19cb4277cc95e405024a321684c6",
+      "bytes": 1011,
+      "sha256": "01abf0834cf65cf82264b2f154ab45af664faa096e5dfa13d3d01e53d9ce45f1"
+    },
+    "expectedReaderLiteralWholeTargetJoin": true,
+    "priorObserver": {
+      "pgid": 1651131,
+      "pid": 1651131,
+      "sid": 1651131,
+      "startTicks": 12520044
+    },
+    "joinsReaderObserver": {
+      "pgid": 1651131,
+      "pid": 1651131,
+      "ppid": 512,
+      "rssBytes": 19771392,
+      "sid": 1651131,
+      "startTicks": 12520044,
+      "state": "R"
+    },
+    "status": "KNOWN_READER_RETURN_QUALIFIED",
+    "samples": [
+      {
+        "at": "2026-12-14T08:12:00.474514+00:00",
+        "matches": []
+      },
+      {
+        "at": "2026-12-14T08:12:00.727394+00:00",
+        "matches": []
+      }
+    ],
+    "allTwoLaterSamplesEmpty": true,
+    "elapsedSeconds": 0.505592635992798,
+    "providerReturncode": 0,
+    "providerSeconds": 0.57,
+    "providerWholeOutputMatchesActual": true,
+    "uid": 999,
+    "euid": 999,
+    "pythonOptimize": 0,
+    "internalDeadlineSeconds": 30,
+    "hardAddressSpaceBytes": 67108864,
+    "noSubprocessOrSourceFilesystemWrite": true,
+    "locksRechecked": false,
+    "carrierOwnReturnQualified": false,
+    "scopePrecision": "This later carrier qualifies the prior reader's exact PID+startTicks and its PGID/SID among UID999 rows at two points. Its own provider returned0; carrierOwnReturnQualified remains false as recorded. It did not recheck locks, and no recursive new observation requirement or global process claim is introduced."
+  },
+  "rawPrecision": {
+    "readerUnsafeUnquotedIntegerTokens": 0,
+    "readerNanosecondDecimalStrings": 308,
+    "allNSLexemesPreserved": true,
+    "duplicateJSONKeys": false,
+    "method": "Raw published bodies remain byte-exact. The analysis-only lossless decoder rejects duplicate keys and preserves unsafe numeric tokens rather than rounding; actual reader ns fields are already decimal strings.",
+    "noRawReceiptReserialization": true
+  },
+  "nonExecutionAndCapacity": {
+    "originalMaterializationStatusUnchanged": true,
+    "stageAdmissionPreserved": true,
+    "stageAdmissionGrantsFutureEntry": false,
+    "originalInstallerExecuted": false,
+    "wireProducerExecuted": false,
+    "originalEightTestsExecuted": false,
+    "testsExecuted": false,
+    "nativeAcceptance": "NOT_RUN",
+    "providerWideValidateGraph": "EXCLUDED_UNKNOWN",
+    "freshProducerAdmissionSeparate": true
+  },
+  "laterProducerAttempt": {
+    "attribution": "Root-reported and not independently reviewed in this peer",
+    "reportedPin": "e8b592fe52dd441815a090d2ee64fcde319f2c11",
+    "reportedLaunchUTC": "2026-12-14T08:14:32Z",
+    "reportedProviderReturncode": 1,
+    "reportedProviderSeconds": 1.28,
+    "reportedBoundary": "line244 PRE-LOCK capacity assertion before installer/wire/tests",
+    "exactRefusingNumericDimension": "UNKNOWN_IN_THIS_PEER",
+    "effectOnSuccessfulReaderQualification": "None; retain separate raw failure and unchanged gates.",
+    "retryByReviewer": false
+  },
+  "conclusion": "The existing physical/source/log/lock stage-return gap is covered by actualf455, and the reader's own known PID/birth/group/session return is covered by actuale683. No source or record correction is required. Neither success is product execution, future capacity or Main/native adoption.",
+  "operationsByReviewer": {
+    "host": false,
+    "resourceSample": false,
+    "sourceExecution": false,
+    "originalTests": false,
+    "sourceMutation": false,
+    "ref": false,
+    "secondStage": false
+  }
+}

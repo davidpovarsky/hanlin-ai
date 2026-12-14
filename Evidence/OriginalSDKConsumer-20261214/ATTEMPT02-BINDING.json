@@ -1,0 +1,60 @@
+{
+  "sourceBefore": {
+    "git": "37a270910f5e619ee65b6eee617ac2aed218efc7",
+    "bytes": 42960,
+    "sha256": "1b64a0dc15b5efc9e4f16c069dbdbbd1ef0746c922af6768d10fa8ef03ad043c"
+  },
+  "sourceAfter": {
+    "git": "68c87c86efb6ae0666338295b91b9702dff5b764",
+    "bytes": 45754,
+    "sha256": "2516e295b77d7f8e4605a1110c19e5f341d73d8eec960e8b53b4c2d7ad46476f"
+  },
+  "fourLaunchFieldsOnly": true,
+  "inverse": true,
+  "admission": {
+    "phase": "original-consumer-first-insertion-01",
+    "root": "/mnt/development/projects/worktrees/hanlin-sdk-consumer-first-insertion-uid999-3be487f3-01",
+    "sourceCommit": "85d524c2ac297c19f0abe03bec764d4ec928e12a",
+    "inputsGit": "3d2fd1e79f27c40e711c735f91f2fdc007431502",
+    "observedAtUTC": "2026-12-14T08:16:28.119597+00:00",
+    "authority": "Root explicit second pre-entry attempt after original attempt01 returned1 at unchanged capacity assertion before lock/producer creation. Fresh read-only diagnostic d574d9883df306c31a070aa5cd7a47897658596b proves all capacity floors now fit, producer lock/receipt/baseline/generated destinations absent, generation empty. No first-attempt products/tests existed. Retain named review b7c65d4600e3199209ce5678e021327dcba3bcce and all conservative Fleet3GiB/extra2GiB assumptions; no floors reduced, allocations released or test bypass. Successful independent stage reader f4557d04ac0b094225a0390bd4a82d04e48d6cd8 and reader own-return e683fa462908f1c406cd1bd47bca50ff6511e569 retained.",
+    "namedPeerReviewComplete": true,
+    "ownRAMBytes": 268435456,
+    "ownNEWBytes": 16777216,
+    "osRAMReserveBytes": 2147483648,
+    "osDiskReserveBytes": 2147483648,
+    "ordinaryRAMMarginBytes": 536870912,
+    "ordinaryDiskMarginBytes": 134217728,
+    "peers": [
+      {
+        "name": "Hanlin Main A, Root, B and C standing GCP allocations",
+        "ramBytes": 0,
+        "newBytes": 0,
+        "authority": "Authenticated original inbox msg-0ff01f1cabe6419f840a1f86a2161e41 from agent-2ce29d90badc4a2c8c90b62fdf24379f, created1797233463; explicit standing allocations0/0, not global idle. Transient metadata stays in ordinary margins."
+      },
+      {
+        "name": "Fleet active task-9518 / Wave5B and unresolved migration planning allowance",
+        "ramBytes": 3221225472,
+        "newBytes": 3221225472,
+        "authority": "Root retained conservative planning assumption, NOT a Fleet-authenticated forecast or upper bound. Original Fleet task1221440469347633/story1221457892337412 reports active work. Old allowance remains; no release or zeroing. Current owner clarification requested in story1221457843931601."
+      },
+      {
+        "name": "Additional shared GCP activity including historically observed SQC or unattributed workloads",
+        "ramBytes": 2147483648,
+        "newBytes": 2147483648,
+        "authority": "Additional Root conservative planning allowance beyond Fleet, OS and ordinary margins. No assertion these workloads are absent, no owner-declared upper bound, no prior reserve released."
+      },
+      {
+        "name": "Current internal Source, Presentation and Share lanes",
+        "ramBytes": 0,
+        "newBytes": 0,
+        "authority": "Root coordinates real agents14daa35a/ba2fd4f1/9c293c1c on connector/source review only; no persistent GCP process or stage assigned. Root is sole host executor. Actual consumer stage and independent reader completed, own-return e683fa462908f1c406cd1bd47bca50ff6511e569 verified. No global idle claim."
+      }
+    ]
+  },
+  "previous": {
+    "git": "ed923980a7da06192619d4cce6db7303d58d472d",
+    "bytes": 425,
+    "sha256": "69463432a0c082b92072755a243a934c427e133d0fb3879ed9099e450ca6b58d"
+  }
+}

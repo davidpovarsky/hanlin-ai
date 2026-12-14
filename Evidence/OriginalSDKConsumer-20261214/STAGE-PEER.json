@@ -1,0 +1,437 @@
+{
+  "schema": "hanlin-independent-consumer-stage-actual-peer.v1",
+  "verdict": "CLEAR_ACTUAL_STAGE_RECORD_AND_PROVIDER_JOIN_ORIGINAL_PRODUCERS_NOT_RUN",
+  "reviewer": "/root/presentation_sdk",
+  "operator": "/root",
+  "requiredCorrection": null,
+  "scope": "Independent complete immutable stage receipt, exact bound source/carrier/provider, admission, selected21+3 dependencies, all24 fetch/result/log records, tools, namespace, resource samples and known-process return fields. No host call or additional materialization.",
+  "members": {
+    "actualReceipt": {
+      "git": "eb173ed1769610f55cbafa1d6e8b40fe2399b3e7",
+      "bytes": 134463,
+      "sha256": "20d3849e470850796d213b3802bd08366a72386cc4b33e72425db3e86a52acf7"
+    },
+    "boundStage": {
+      "git": "24aa5aac65c8c1bb368f3272132c0b81d7c610ea",
+      "bytes": 72499,
+      "sha256": "e22e9c74e95f245c42c55f92de0306982fa64c9f7d234183e3b43cd3bc03355b"
+    },
+    "provider": {
+      "git": "f4785d6a946c6872feaeedbf1385a27114b5761a",
+      "bytes": 1207,
+      "sha256": "6b8b48ce95caa762e825bb503776088c7f798d5ed65ada5fdb0cfddd61c44089"
+    },
+    "quotedStdinCarrier": {
+      "git": "a894862a47c2c259482d16512be8bc8ba2f4e5fd",
+      "bytes": 72594,
+      "sha256": "c3cbd1b8c9f1fbf57192439b22fea2602b22137fceb9cf326a7894d98c83a179"
+    },
+    "freshReadiness": {
+      "git": "66d90ae23f56ce88590120f84f81c89fb4cd6b62",
+      "bytes": 2198,
+      "sha256": "5b40495162a34295edc360aaa227d3d4e93d45ba19974f35e2cf495f8205cbd8"
+    },
+    "originalStage": {
+      "git": "dfdc259314f31c9491488007916ec74971ebfffe",
+      "bytes": 69987,
+      "sha256": "5812abbfe8a15498851bfdd06917e751dd737217a68d7b5c5abda3b7c2ee34c5"
+    },
+    "executionInput": {
+      "git": "3d2fd1e79f27c40e711c735f91f2fdc007431502",
+      "bytes": 38592,
+      "sha256": "7050e4c1cf682c89a4c58dff54327eca745c357a529632f1d58da2c12dee3640"
+    },
+    "source": "366e8cc1308f52ef6a65cd1e70bb9c056046ef47",
+    "originalSoleSourcePeer": "0e6ca23c824b5da5715ea77e34b9b56ff7c0bfcd",
+    "literalPolicy": "1c5e2d2db385a4a629911f3586e730c76a1cfa6f",
+    "bindingRecipe": "65c90464472be368bc282e8a5480b7a8bb2d0117",
+    "futureOutputMapping": "a1d126eb5192acb22c988070ecd0f8f9b0db7c0f"
+  },
+  "sourceCarrierJoin": {
+    "singleOriginalLine": "RUNTIME_ADMISSION_TEXT=None\n",
+    "boundLineIdentity": {
+      "git": "383d4444ff022acbf1d28309ad0684be08565dfd",
+      "bytes": 2540,
+      "sha256": "ca4d19141825da520c3ecf830f99fd3e1b03ced4ef1d0cab5354723759e8857e"
+    },
+    "boundLine": "RUNTIME_ADMISSION_TEXT=\"{\\\"phase\\\":\\\"consumer-materialization-01\\\",\\\"root\\\":\\\"/mnt/development/projects/worktrees/hanlin-sdk-consumer-first-insertion-uid999-3be487f3-01\\\",\\\"sourceCommit\\\":\\\"85d524c2ac297c19f0abe03bec764d4ec928e12a\\\",\\\"inputsGit\\\":\\\"3d2fd1e79f27c40e711c735f91f2fdc007431502\\\",\\\"observedAtUTC\\\":\\\"2026-12-14T07:54:33.094408+00:00\\\",\\\"authority\\\":\\\"Root agent-d14b8a6f85cc47e1a22c53d1d47477a3 completed named review b7c65d4600e3199209ce5678e021327dcba3bcce; fresh original39f4 readiness raw 66d90ae23f56ce88590120f84f81c89fb4cd6b62. Fleet and EXTRA allowances are retained Root conservative assumptions, not peer acknowledgment or guaranteed peaks. Main0/0 is authenticated msg-0ff01f1cabe6419f840a1f86a2161e41. No allocation release.\\\",\\\"namedPeerReviewComplete\\\":true,\\\"ownRAMBytes\\\":268435456,\\\"ownNEWBytes\\\":16777216,\\\"osRAMReserveBytes\\\":2147483648,\\\"osDiskReserveBytes\\\":2147483648,\\\"ordinaryRAMMarginBytes\\\":536870912,\\\"ordinaryDiskMarginBytes\\\":134217728,\\\"peers\\\":[{\\\"name\\\":\\\"Hanlin Main A, Root, B and C standing GCP allocations\\\",\\\"ramBytes\\\":0,\\\"newBytes\\\":0,\\\"authority\\\":\\\"Authenticated original inbox msg-0ff01f1cabe6419f840a1f86a2161e41 from agent-2ce29d90badc4a2c8c90b62fdf24379f, created1797233463; explicit standing allocations0/0, not global idle. Transient metadata stays in ordinary margins.\\\"},{\\\"name\\\":\\\"Fleet active task-9518 / Wave5B and unresolved migration planning allowance\\\",\\\"ramBytes\\\":3221225472,\\\"newBytes\\\":3221225472,\\\"authority\\\":\\\"Root retained conservative planning assumption, NOT a Fleet-authenticated forecast or upper bound. Original Fleet task1221440469347633/story1221457892337412 reports active work. Old allowance remains; no release or zeroing. Current owner clarification requested in story1221457843931601.\\\"},{\\\"name\\\":\\\"Additional shared GCP activity including historically observed SQC or unattributed workloads\\\",\\\"ramBytes\\\":2147483648,\\\"newBytes\\\":2147483648,\\\"authority\\\":\\\"Additional Root conservative planning allowance beyond Fleet, OS and ordinary margins. No assertion these workloads are absent, no owner-declared upper bound, no prior reserve released.\\\"},{\\\"name\\\":\\\"Current internal Source, Presentation and Share lanes\\\",\\\"ramBytes\\\":0,\\\"newBytes\\\":0,\\\"authority\\\":\\\"Root coordination of real agents14daa35a/ba2fd4f1/9c293c1c: current work is connector/source review only; no persistent GCP process or stage assigned. Root is sole host executor. Completed07:45 Expo observer provider0 and three own child groups returned; it is not an active worker.\\\"}]}\"\n",
+    "wholeReverseToOriginal": true,
+    "netAdditionalBytes": 2512,
+    "original20FunctionDefinitionsUnchanged": true,
+    "carrierPrefix": "exec /usr/bin/python3 -B - <<'__SDK_CONSUMER_STAGE_3BE487F3__'\n",
+    "carrierSuffix": "__SDK_CONSUMER_STAGE_3BE487F3__\n",
+    "carrierBodyWholeExact": true,
+    "providerCommandIsUploadedBashScript": true,
+    "providerCleanupFieldIsNotOwnedNamespaceCleanup": true,
+    "noSourceBodyExecutedByReviewer": true,
+    "allOutsideSingleBindingLineBytesPreserved": true,
+    "originalSourceBytes": 69987,
+    "unchangedOutsideBindingLineBytes": 69959
+  },
+  "providerJoin": {
+    "ok": true,
+    "sudo": false,
+    "returncode": 0,
+    "durationSeconds": 25.91,
+    "compactOutputWholeFieldJoin": true,
+    "compactReceiptPath": "/mnt/development/projects/worktrees/hanlin-sdk-consumer-first-insertion-uid999-3be487f3-01/evidence/materialization.json",
+    "compactReceiptIdentity": {
+      "git": "eb173ed1769610f55cbafa1d6e8b40fe2399b3e7",
+      "bytes": 134463,
+      "sha256": "20d3849e470850796d213b3802bd08366a72386cc4b33e72425db3e86a52acf7"
+    },
+    "entireProviderFetched": true,
+    "providerIsNotIndependentPhysicalPostflight": true,
+    "launchTimeAttribution": "07:55:35UTC is Root-reported provider launch; it is not receipt completion.",
+    "receiptStarted": "2026-12-14T07:55:38.687501+00:00",
+    "receiptFinished": "2026-12-14T07:56:04.122320+00:00",
+    "receiptElapsedSeconds": 25.43483162499615
+  },
+  "sourceAttribution": {
+    "baseCommit": "85d524c2ac297c19f0abe03bec764d4ec928e12a",
+    "baseTree": "3395dd9c409d37594d7eafeb2cb72075ca43d952",
+    "sdkCommit": "6f3f6cd0a4ce92a7694e714c9dc8045354a1880d",
+    "sourceKind": "ISOLATED_SOURCE_COMPOSITION_ON_RECEIVING_COMMIT",
+    "checkoutOrIndexClaim": false,
+    "actualStatus": "MATERIALIZED_EXACT21_CONSUMER_ORIGINAL_PRODUCERS_NOT_RUN",
+    "phase": "consumer-materialization-01",
+    "inputsGit": "3d2fd1e79f27c40e711c735f91f2fdc007431502",
+    "consumerInputGit": "4a2a600a6d010bf4a961c0de7c16524f245f8f25",
+    "uid": 999,
+    "euid": 999,
+    "rootCreated": true,
+    "root": "/mnt/development/projects/worktrees/hanlin-sdk-consumer-first-insertion-uid999-3be487f3-01",
+    "rootIdentity": {
+      "dev": 2049,
+      "gid": 1003,
+      "inode": 1335346,
+      "mode": "0o2700",
+      "uid": 999
+    },
+    "evidenceIdentity": {
+      "dev": 2049,
+      "gid": 1003,
+      "inode": 1335424,
+      "mode": "0o2700",
+      "uid": 999
+    },
+    "rootIdentityUnchanged": true,
+    "sourceFiles": 21,
+    "sourceBytes": 559268,
+    "sourceMembershipEntries": 35
+  },
+  "admission": {
+    "exact14FieldObject": {
+      "authority": "Root agent-d14b8a6f85cc47e1a22c53d1d47477a3 completed named review b7c65d4600e3199209ce5678e021327dcba3bcce; fresh original39f4 readiness raw 66d90ae23f56ce88590120f84f81c89fb4cd6b62. Fleet and EXTRA allowances are retained Root conservative assumptions, not peer acknowledgment or guaranteed peaks. Main0/0 is authenticated msg-0ff01f1cabe6419f840a1f86a2161e41. No allocation release.",
+      "inputsGit": "3d2fd1e79f27c40e711c735f91f2fdc007431502",
+      "namedPeerReviewComplete": true,
+      "observedAtUTC": "2026-12-14T07:54:33.094408+00:00",
+      "ordinaryDiskMarginBytes": 134217728,
+      "ordinaryRAMMarginBytes": 536870912,
+      "osDiskReserveBytes": 2147483648,
+      "osRAMReserveBytes": 2147483648,
+      "ownNEWBytes": 16777216,
+      "ownRAMBytes": 268435456,
+      "peers": [
+        {
+          "authority": "Authenticated original inbox msg-0ff01f1cabe6419f840a1f86a2161e41 from agent-2ce29d90badc4a2c8c90b62fdf24379f, created1797233463; explicit standing allocations0/0, not global idle. Transient metadata stays in ordinary margins.",
+          "name": "Hanlin Main A, Root, B and C standing GCP allocations",
+          "newBytes": 0,
+          "ramBytes": 0
+        },
+        {
+          "authority": "Root retained conservative planning assumption, NOT a Fleet-authenticated forecast or upper bound. Original Fleet task1221440469347633/story1221457892337412 reports active work. Old allowance remains; no release or zeroing. Current owner clarification requested in story1221457843931601.",
+          "name": "Fleet active task-9518 / Wave5B and unresolved migration planning allowance",
+          "newBytes": 3221225472,
+          "ramBytes": 3221225472
+        },
+        {
+          "authority": "Additional Root conservative planning allowance beyond Fleet, OS and ordinary margins. No assertion these workloads are absent, no owner-declared upper bound, no prior reserve released.",
+          "name": "Additional shared GCP activity including historically observed SQC or unattributed workloads",
+          "newBytes": 2147483648,
+          "ramBytes": 2147483648
+        },
+        {
+          "authority": "Root coordination of real agents14daa35a/ba2fd4f1/9c293c1c: current work is connector/source review only; no persistent GCP process or stage assigned. Root is sole host executor. Completed07:45 Expo observer provider0 and three own child groups returned; it is not an active worker.",
+          "name": "Current internal Source, Presentation and Share lanes",
+          "newBytes": 0,
+          "ramBytes": 0
+        }
+      ],
+      "phase": "consumer-materialization-01",
+      "root": "/mnt/development/projects/worktrees/hanlin-sdk-consumer-first-insertion-uid999-3be487f3-01",
+      "sourceCommit": "85d524c2ac297c19f0abe03bec764d4ec928e12a"
+    },
+    "encodedInOneBoundLiteralAndActualReceiptExact": true,
+    "actualFreshReadinessIdentity": {
+      "git": "66d90ae23f56ce88590120f84f81c89fb4cd6b62",
+      "bytes": 2198,
+      "sha256": "5b40495162a34295edc360aaa227d3d4e93d45ba19974f35e2cf495f8205cbd8"
+    },
+    "freshReadinessTimestamp": "2026-12-14T07:54:33.094408+00:00",
+    "freshReadinessRAMBytes": 9026801664,
+    "freshReadinessFreeBytes": 33136672768,
+    "readinessRootWasAbsent": true,
+    "originalCommonParentFiveFieldsExact": true,
+    "receiptStartAfterObservationSeconds": 65.593,
+    "agePrecision": "Receipt start is later than the actual admission predicate. Original code's -5..120s predicate is preserved; this peer does not invent a stored exact predicate timestamp.",
+    "requiredRAMBytes": 8321499136,
+    "requiredDiskBytes": 7667187712,
+    "actualPreMkdirEntry": {
+      "freeBytes": 33542287360,
+      "memoryAvailableBytes": 9055633408
+    },
+    "entryRAMHeadroomBytes": 734134272,
+    "entryDiskHeadroomBytes": 25875099648,
+    "peerAuthorityBoundary": "Main0/0 and local-lane0/0 retain their stated scope; Fleet3GiB/3GiB and EXTRA2GiB/2GiB remain Root-reviewed conservative assumptions, not peer acknowledgments, guaranteed peaks or allocation returns.",
+    "noNewAdmissionByReviewer": true
+  },
+  "sourceAndControlChecks": {
+    "all21PathsRepositoryModeRoleAndFullContentIdentitiesMatchInput": true,
+    "all21WrittenPhysicalIdentitiesEqualFinalRows": true,
+    "fileUID": 999,
+    "fileGID": 1003,
+    "filePhysicalMode": "0o600",
+    "repositoryMode": "100644",
+    "allSourceInventoryFilesSingleLink": true,
+    "sourceNamespace14HanlinAnd7SDKExact": true,
+    "dependencyCount": 3,
+    "dependencyWholeContentAndPhysicalBeforeAfterExact": true,
+    "dependencies": [
+      {
+        "path": "evidence/FIRST-INSERTION-INPUTS.json",
+        "git": "4a2a600a6d010bf4a961c0de7c16524f245f8f25",
+        "sha256": "4ff7b37a1237ada2fa63c0d8eb0d238c3c831057dd656d38e727843883782a14",
+        "bytes": 23524
+      },
+      {
+        "path": "controllers/APPLY-FIRST-INSERTION-TEMPLATE.py",
+        "git": "a757473fbf253c96fe8e6be87b3fa88285ca2ed1",
+        "sha256": "1cfe96df047c8ebb3c9e575221897ce035470c8c726936deb8284c68a5ce0fb0",
+        "bytes": 12667
+      },
+      {
+        "path": "controllers/run_original_consumer.py",
+        "git": "37a270910f5e619ee65b6eee617ac2aed218efc7",
+        "sha256": "1b64a0dc15b5efc9e4f16c069dbdbbd1ef0746c922af6768d10fa8ef03ad043c",
+        "bytes": 42960
+      }
+    ],
+    "executionInputWholeGitExact": true,
+    "pythonRawRecordIdentity": {
+      "bytes": 2169,
+      "git": "dae98c05652b001746bf56fefedf16bf510592c6",
+      "sha256": "033deb667684ca7b42b3a45c57d2dfd1e17ff0ece6cecbc6802c9b5eeeacdbbc"
+    },
+    "pythonRawRecordAfterWholeExact": true,
+    "sixExpectedInstallerIdentityRowsMatchInput": true,
+    "sixGeneratedDestinationsAbsent": true,
+    "tmpAndGenerationDirectoriesEmpty": true,
+    "generatedFilesNotCountedAsPhysicallyPresent": true,
+    "noInstallerNoWireNoTests": true
+  },
+  "fetchAndLogChecks": {
+    "exactOrderedFetchCount": 24,
+    "uniqueBlobCount": 24,
+    "exactThreeDependencyThen21SelectedSourceOrder": true,
+    "allArgvOriginalGHApiRepoAndBlob": true,
+    "allDecodedPayloadGitSHA256BytesMatchInput": true,
+    "allDirectReturncodesZero": true,
+    "allStatuses": "EXACT_BLOB_READ_AND_FAMILY_RETURNED",
+    "maximumRecordedFetchSeconds": 1.0549454970023362,
+    "originalPerFetchSeconds": 8,
+    "closedStableLogRecords": 48,
+    "stdoutLogicalBytes": 886653,
+    "stderrLogicalBytes": 0,
+    "all24StderrEmptyIdentitiesExact": true,
+    "maximumIndividualStdoutBytes": 403607,
+    "stdoutCap": 8388608,
+    "stderrCap": 1048576,
+    "allLogPathsNamesUIDModeCapsJoined": true,
+    "eachFetchHasTwoEmptyDescendantSamples": true,
+    "logsResampledAtTerminalByOriginalSource": true,
+    "rawLogBodiesEmbeddedInReceipt": false,
+    "scopePrecision": "The receipt contains complete final physical/hash metadata for all48 streams and each decoded-payload identity. This review did not read host files or independently fetch their raw contents. The already-planned original return reader performs that physical/log requalification; no new reader or gate is invented."
+  },
+  "toolChecks": {
+    "pythonBefore": {
+      "binary": {
+        "bytes": 8025024,
+        "ctime_ns": "1796191442105927517",
+        "dev": 2049,
+        "gid": 0,
+        "inode": 4291,
+        "mode": "0o755",
+        "mtime_ns": "1795630396000000000",
+        "path": "/usr/bin/python3",
+        "resolved": "/usr/bin/python3.12",
+        "sha256": "6aadb2fdb67d93edade833a074619e6be6b060d25ef47b0cebb6f0aa952bd410",
+        "uid": 0
+      },
+      "link": {
+        "st_ctime_ns": "1795594193506384245",
+        "st_dev": 2049,
+        "st_gid": 0,
+        "st_ino": 1393,
+        "st_mode": 41471,
+        "st_mtime_ns": "1762949744000000000",
+        "st_size": 10,
+        "st_uid": 0
+      },
+      "version": "3.12.3 (main, Nov 25 2026, 18:13:16) [GCC 13.3.0]"
+    },
+    "pythonBeforeAfterExact": true,
+    "ghBefore": {
+      "bytes": 41373856,
+      "ctime_ns": "1796067718746359206",
+      "dev": 2049,
+      "gid": 0,
+      "inode": 60807,
+      "mode": "0o755",
+      "mtime_ns": "1795646527000000000",
+      "path": "/usr/bin/gh",
+      "resolved": "/usr/bin/gh",
+      "sha256": "8b9e0e460b7373a42296b83d2683b12af7f2c6e0c7007d01252fc066acbf83cb",
+      "uid": 0
+    },
+    "ghBeforeAfterExact": true,
+    "selectedPythonRawHistoricalLinkAndBinaryTuplesEqualFreshReadiness": true,
+    "fullDriverHashesAndSizesExact": true,
+    "ghVersionStringNotObserved": true,
+    "normalPythonOptimizationZero": true,
+    "HOMEReassigned": false,
+    "explicitEnvironment": {
+      "GH_HOST": "github.com",
+      "GH_PROMPT_DISABLED": "1",
+      "NO_COLOR": "1",
+      "TMPDIR": "/mnt/development/projects/worktrees/hanlin-sdk-consumer-first-insertion-uid999-3be487f3-01/delivery-tmp",
+      "XDG_CACHE_HOME": "/mnt/development/projects/worktrees/hanlin-sdk-consumer-first-insertion-uid999-3be487f3-01/delivery-cache"
+    },
+    "credentialContentsNotReadOrPublished": true,
+    "noWholeStdlibHashClaim": true
+  },
+  "resources": {
+    "sourceDeclaredLimits": {
+      "checkedWholeSeconds": 240,
+      "diskMarginBytes": 7650410496,
+      "hardKernelQuota": false,
+      "hardWholeDeadline": false,
+      "perExactFetchSeconds": 8,
+      "proposedCombinedRAMBytes": 268435456,
+      "proposedWholeNamespaceBytes": 16777216,
+      "providerSeconds": 300,
+      "receiptReserveBytes": 8388608,
+      "requiredDiskBytes": 7667187712,
+      "requiredRAMBytes": 8321499136,
+      "sampledNotContinuousPeak": true,
+      "stderrLimitBytes": 1048576,
+      "stdoutLimitBytes": 8388608
+    },
+    "resourceCheckpointCount": 94,
+    "all94CheckedPredicatesPass": true,
+    "maxSampledControllerAndFamilyRSSBytes": 47702016,
+    "maximumObservedAllocatedBytes": 1781760,
+    "maximumAllocationPlusReceiptReserve": 10170368,
+    "minObservedFreeBytes": 33540464640,
+    "receiptBytes": 134463,
+    "terminalBudgetWithReceiptReservePassed": true,
+    "noHardKernelQuotaOrContinuousPeakClaim": true,
+    "noFutureCapacityGrant": true
+  },
+  "processReturn": {
+    "controller": {
+      "pgid": 1645933,
+      "pid": 1645933,
+      "ppid": 512,
+      "pythonOptimize": 0,
+      "pythonVersion": "3.12.3 (main, Nov 25 2026, 18:13:16) [GCC 13.3.0]",
+      "rssBytes": 20258816,
+      "sid": 1645933,
+      "startTicks": 12428386,
+      "state": "R",
+      "subreaper": true
+    },
+    "knownBirthCount": 25,
+    "knownIdentitiesUnique": true,
+    "successfulDirectFetchChildren": 24,
+    "eachDirectBirthJoinsKnownSet": true,
+    "additionalKnownIdentity": [
+      {
+        "last": {
+          "pgid": 1646061,
+          "pid": 1646061,
+          "ppid": 1645933,
+          "rssBytes": 0,
+          "sid": 1646054,
+          "startTicks": 12430324,
+          "state": "Z"
+        },
+        "pid": 1646061,
+        "startTicks": 12430324
+      }
+    ],
+    "finalDescendantReturnSamples": [
+      {
+        "at": "2026-12-14T07:56:03.513809+00:00",
+        "members": []
+      },
+      {
+        "at": "2026-12-14T07:56:03.718298+00:00",
+        "members": []
+      }
+    ],
+    "remainingOwnedDescendants": [],
+    "wholeFamilyCurrentlyAbsent": true,
+    "ownLockAcquired": true,
+    "ownLockReleased": true,
+    "lockDescriptorClosed": true,
+    "recordedControllerReturn": "REQUIRES_INDEPENDENT_POSTFLIGHT",
+    "providerReturnedZero": true,
+    "independentControllerBirthGroupSessionAndPhysicalLockReturn": "The existing original return-reader task remains separate. Provider0 and this stage's own samples are not relabeled as that independent observation.",
+    "noUnknownHostProcessAbsenceClaim": true
+  },
+  "rawJSONPrecision": {
+    "receiptDuplicateKeys": false,
+    "receiptUnsafeUnquotedIntegerTokens": 0,
+    "receiptNanosecondDecimalStrings": 206,
+    "all206LexemesPreserved": true,
+    "freshReadinessUnsafeIntegerTokens": 6,
+    "historicalPythonRawObservationUnsafeIntegerTokens": 6,
+    "inspectionMethod": "Raw text is retained unchanged. A bounded analysis-only JSON decoder preserves unsafe integers as exact decimal token records; string comparisons join those tokens to original Python receipt strings. No JS Number round-trip or serialization replaces either raw authority.",
+    "rawActualBodyWholeHash": {
+      "git": "eb173ed1769610f55cbafa1d6e8b40fe2399b3e7",
+      "bytes": 134463,
+      "sha256": "20d3849e470850796d213b3802bd08366a72386cc4b33e72425db3e86a52acf7"
+    }
+  },
+  "remainingBoundaries": {
+    "sourceOrRecordCorrectionRequired": false,
+    "existingIndependentReturnReadRequired": true,
+    "stageRecordIsNotOriginalProducerAcceptance": true,
+    "actualInstallerOutputs": null,
+    "actualPBX": null,
+    "actualEightTests": null,
+    "compilerExecuted": false,
+    "nativeAcceptance": "NOT_RUN",
+    "freshRunnerAdmissionStillSeparate": true,
+    "providerWideGraphOrMainAdoption": false
+  },
+  "operations": {
+    "host": false,
+    "additionalFetchOfStagePayloadFromHost": false,
+    "secondMaterialization": false,
+    "test": false,
+    "syntax": false,
+    "sourceMutation": false,
+    "ref": false,
+    "branch": false
+  },
+  "provenance": {
+    "initialUnhandedPeer": {
+      "git": "25ead2db3a378b761a9912c2e01216c06c8c4969",
+      "bytes": 20797,
+      "sha256": "f21e5ba58c7c625def13c385fd71f263c354a686a73294d2b939498d8e9b7852"
+    },
+    "amendment": "Correct one documentary byte-count label to exact unchanged bytes outside the replaced binding line; no review conclusion or source/actual body changed."
+  }
+}

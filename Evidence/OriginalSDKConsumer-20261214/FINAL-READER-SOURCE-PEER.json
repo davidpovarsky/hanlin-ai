@@ -1,0 +1,727 @@
+{
+  "schema": "hanlin-consumer-retained-failure-postflight-independent-source-peer.v1",
+  "repository": "davidpovarsky/hanlin-ai",
+  "reviewer": "/root/presentation_sdk",
+  "status": "CLEAR_SOURCE_ONLY_RETAINED_FAILURE_CUSTODY_READER_NOT_RUN",
+  "correctionRequired": null,
+  "subject": {
+    "source": {
+      "git": "b7cda1c51025321e11e1607754401ac7812103e5",
+      "bytes": 26865,
+      "sha256": "9653ed6c3b0c02ebcb4f31c7d60fe8a755085c35791af11555381bc07eef9640"
+    },
+    "author": {
+      "git": "1cc9080517ad654ebda0e96e83429367ba4963d5",
+      "bytes": 3192,
+      "sha256": "ba3175c9af343be290ddc495f800584848fe0ab77aee013b5989ca5289ecdb92"
+    },
+    "reader": {
+      "git": "adc5859e34280f9d3b506e806fda7f2db17e7a88",
+      "bytes": 48575,
+      "sha256": "1bc9cd81975bcbc8b2a306b5500db91c2e3216d5ea036cff50f81b1491cac417"
+    },
+    "input": {
+      "git": "88db28cd1f98bdbb7ba63f332e0a396fa7367a40",
+      "bytes": 8252,
+      "sha256": "7722b009884e56e08a8316994626262ed4e4792dcd72984697de488e268cc38c"
+    },
+    "mechanics": {
+      "git": "b9df566b1f136f04874dfc68c9e1c41683ec8871",
+      "bytes": 129003,
+      "sha256": "1f62b130d722c3899209994d55e918365843704679b3344a5976e5b9ffc49c6a"
+    },
+    "strictPatch": {
+      "git": "35df0434ad99c91c6526c84addb62594087dba31",
+      "bytes": 70130,
+      "sha256": "6ea916c8ae4873df6bdb384163a19b35433031c4f37f621704d517927527db4c"
+    },
+    "payloadsBeforeAuthor": 5,
+    "payloadBytesBeforeAuthor": 282825,
+    "completeObjects": 6,
+    "completeBytes": 286017,
+    "completeWholeReadsAndHashes": true,
+    "sourceAndAuthorMembershipExact": true
+  },
+  "originalAuthority": {
+    "parentReader": {
+      "git": "4efd571c4363deb39dec80797d743e3590d76810",
+      "bytes": 33302,
+      "sha256": "4141a523dc06bf1929e1fad8f82291ea016cb20730ba8a800a610c9e3a166183"
+    },
+    "parentInput": {
+      "git": "71b3c75f081e4fa37eb92d11c806fa162408b4e1",
+      "bytes": 4670,
+      "sha256": "30e67e6b040aba778e33665860a94f685b274e1896ecd3f73ed4d2c84930530f"
+    },
+    "consumerStageReader": {
+      "git": "f13617aba5efa9332e21e932699f15bbef6880fd",
+      "bytes": 29190,
+      "sha256": "47f1b75eea6f5c531422bbf13bdae35eaeb1e44977c2cee69425d404cafe1c19"
+    },
+    "consumerRunner": {
+      "git": "37a270910f5e619ee65b6eee617ac2aed218efc7",
+      "bytes": 42960,
+      "sha256": "1b64a0dc15b5efc9e4f16c069dbdbbd1ef0746c922af6768d10fa8ef03ad043c"
+    },
+    "originalConsumerSourcePeer": "0e6ca23c824b5da5715ea77e34b9b56ff7c0bfcd",
+    "historicalPortableAcceptanceTransferred": false,
+    "scope": "Explicit adaptation of the original finite postflight reader to the already produced consumer files. The reader is not claimed whole-byte unchanged or literal-only; its complete semantic delta is reviewed."
+  },
+  "mechanics": {
+    "fileReplays": [
+      {
+        "role": "input",
+        "groups": 25,
+        "hunks": 1,
+        "before": {
+          "git": "71b3c75f081e4fa37eb92d11c806fa162408b4e1",
+          "bytes": 4670,
+          "sha256": "30e67e6b040aba778e33665860a94f685b274e1896ecd3f73ed4d2c84930530f"
+        },
+        "after": {
+          "git": "88db28cd1f98bdbb7ba63f332e0a396fa7367a40",
+          "bytes": 8252,
+          "sha256": "7722b009884e56e08a8316994626262ed4e4792dcd72984697de488e268cc38c"
+        },
+        "wholeForward": true,
+        "wholeReverse": true
+      },
+      {
+        "role": "reader",
+        "groups": 64,
+        "hunks": 8,
+        "before": {
+          "git": "4efd571c4363deb39dec80797d743e3590d76810",
+          "bytes": 33302,
+          "sha256": "4141a523dc06bf1929e1fad8f82291ea016cb20730ba8a800a610c9e3a166183"
+        },
+        "after": {
+          "git": "adc5859e34280f9d3b506e806fda7f2db17e7a88",
+          "bytes": 48575,
+          "sha256": "1bc9cd81975bcbc8b2a306b5500db91c2e3216d5ea036cff50f81b1491cac417"
+        },
+        "wholeForward": true,
+        "wholeReverse": true
+      }
+    ],
+    "strictPatchReplays": [
+      {
+        "role": "input",
+        "path": "b/consumer-retained-return-inputs.json",
+        "hunks": 1,
+        "added": 148,
+        "removed": 68,
+        "wholeForward": true,
+        "wholeReverse": true
+      },
+      {
+        "role": "reader",
+        "path": "b/consumer-retained-return-reader.py",
+        "hunks": 8,
+        "added": 312,
+        "removed": 157,
+        "wholeForward": true,
+        "wholeReverse": true
+      }
+    ],
+    "totalGroups": 89,
+    "totalStrictHunks": 9,
+    "embeddedInputWholeExact": true,
+    "exactHelpers": [
+      {
+        "name": "digest",
+        "bytes": 147,
+        "git": "2d3000d1dea78b70fd29a8d9f48c7a763cfcc3c1",
+        "authority": "4efd571c4363deb39dec80797d743e3590d76810"
+      },
+      {
+        "name": "stable",
+        "bytes": 71,
+        "git": "92a8235d831280a50eebda366235ff09f9bc2501",
+        "authority": "4efd571c4363deb39dec80797d743e3590d76810"
+      },
+      {
+        "name": "tick",
+        "bytes": 85,
+        "git": "d21689859f998c130a0bf7a5834a59f088d0026b",
+        "authority": "4efd571c4363deb39dec80797d743e3590d76810"
+      },
+      {
+        "name": "bounded_identity",
+        "bytes": 1357,
+        "git": "58abd8b8a4c533a2b19f96ac6a9b93915132b5f6",
+        "authority": "4efd571c4363deb39dec80797d743e3590d76810"
+      },
+      {
+        "name": "procrows",
+        "bytes": 506,
+        "git": "b0d4d0485eeec8af9e74d334c5bf7ed189707631",
+        "authority": "4efd571c4363deb39dec80797d743e3590d76810"
+      },
+      {
+        "name": "directory_identity",
+        "bytes": 254,
+        "git": "302995e86c953e8fc66e66d4231c7deb9139ba23",
+        "authority": "4efd571c4363deb39dec80797d743e3590d76810"
+      },
+      {
+        "name": "snapshot_tree",
+        "bytes": 757,
+        "git": "16a48f62b7de6f23a172d0f315af7eb3fd5ca9f6",
+        "authority": "4efd571c4363deb39dec80797d743e3590d76810"
+      },
+      {
+        "name": "filehash",
+        "bytes": 148,
+        "git": "df84e1f89a2d433de01db9929d8cfd97cee5fa12",
+        "authority": "4efd571c4363deb39dec80797d743e3590d76810"
+      },
+      {
+        "name": "allocated",
+        "bytes": 360,
+        "git": "2897024117a9ca1bdac18d9321290c1aa61f9bd5",
+        "authority": "4efd571c4363deb39dec80797d743e3590d76810"
+      },
+      {
+        "name": "executable_observation",
+        "bytes": 781,
+        "git": "3bc320a3495dc710654a7a9286dc6d2929ac7758",
+        "authority": "4efd571c4363deb39dec80797d743e3590d76810"
+      },
+      {
+        "name": "selected_python_observation",
+        "bytes": 1040,
+        "git": "2b42b4df76fb9b5344233d1ca2338ee15635f73f",
+        "authority": "4efd571c4363deb39dec80797d743e3590d76810"
+      },
+      {
+        "name": "source_inventory",
+        "bytes": 503,
+        "git": "38743ca48f20175fc3927a1bfbcc2f2e4f6054dc",
+        "authority": "f13617aba5efa9332e21e932699f15bbef6880fd"
+      },
+      {
+        "name": "temporary_capture",
+        "bytes": 676,
+        "git": "baf87a90bbe72aa59ec457b6fa1e1688a72bc4fe",
+        "authority": "37a270910f5e619ee65b6eee617ac2aed218efc7"
+      }
+    ],
+    "exactHelperCount": 13,
+    "exactHelperBytes": 6685,
+    "exactProtectedOperations": [
+      {
+        "name": "twoEntrySamples",
+        "bytes": 360,
+        "git": "f4e4733921ae4a5cd43c6f5e0a0f577833ed53a6"
+      },
+      {
+        "name": "twoNoncreatingLocks",
+        "bytes": 1004,
+        "git": "6259557ef79646c3732612a4a393435b6b2074bf"
+      },
+      {
+        "name": "twoExitSamples",
+        "bytes": 345,
+        "git": "261bb2f2283ecac501013073b4f3cbb393480814"
+      },
+      {
+        "name": "unconditionalLockFinalizer",
+        "bytes": 695,
+        "git": "64c851ecc8633cd68d4ffe881c0aa5f7cafa865f"
+      }
+    ],
+    "protectedOperationBytes": 2404,
+    "convention": "Whole function extents retain the original terminal LF and exclude following separator blank lines. All byte offsets and hashes were independently checked against complete source bodies."
+  },
+  "fixedActualAuthority": {
+    "readset": [
+      {
+        "role": "execution",
+        "git": "e82c81a20ee7cbc7f7a5a6845d0f628db17865d8",
+        "bytes": 152923,
+        "sha256": "e8bb94f7620c88a95846cf568baac9d3521656d4c95d72fd792aa38fc47e2bc1"
+      },
+      {
+        "role": "boundExecution",
+        "git": "68c87c86efb6ae0666338295b91b9702dff5b764",
+        "bytes": 45754,
+        "sha256": "2516e295b77d7f8e4605a1110c19e5f341d73d8eec960e8b53b4c2d7ad46476f"
+      },
+      {
+        "role": "stage",
+        "git": "eb173ed1769610f55cbafa1d6e8b40fe2399b3e7",
+        "bytes": 134463,
+        "sha256": "20d3849e470850796d213b3802bd08366a72386cc4b33e72425db3e86a52acf7"
+      },
+      {
+        "role": "stageReturn",
+        "git": "f4557d04ac0b094225a0390bd4a82d04e48d6cd8",
+        "bytes": 114919,
+        "sha256": "0727454253e290388d68f2d824a8342a952746476a43a54143266c920bf30931"
+      },
+      {
+        "role": "executionInputs",
+        "git": "3d2fd1e79f27c40e711c735f91f2fdc007431502",
+        "bytes": 38592,
+        "sha256": "7050e4c1cf682c89a4c58dff54327eca745c357a529632f1d58da2c12dee3640"
+      },
+      {
+        "role": "generation",
+        "git": "1488318c63474e8ca19e800f2756082d772e933d",
+        "bytes": 70090,
+        "sha256": "564cc034ed3cafe7514a8aee15967a31d9076f792abafb9d92a435040ee55402"
+      },
+      {
+        "role": "pbx",
+        "git": "855b00bd8e49a92cb74afaa86a1171ccb4851c0c",
+        "bytes": 293815,
+        "sha256": "d7c48f02c03042886b30f1b12d0aa15e7fef928c07454c332dc9806ffe89f822"
+      },
+      {
+        "role": "testsLog",
+        "git": "d2e76d264c7b2de39733bdffbe3092867d7892c5",
+        "bytes": 1176,
+        "sha256": "e0d13b048b30839d432fba7a528e1bc3bd437dab4fe77bb210c8faaa7a7cd28a"
+      },
+      {
+        "role": "installerLog",
+        "git": "39d0fea74c0de800bc6a438c5c7f1b8aa44ae9f7",
+        "bytes": 872,
+        "sha256": "d2e98ae30fccee7b3547de7a87f10b951e27c6409ad811ce5997ea61ee5a23f4"
+      },
+      {
+        "role": "generationLog",
+        "git": "5fcf1e7aa86436affd50d0ca0b7db98b8e114fbd",
+        "bytes": 64534,
+        "sha256": "4c640550e565d7505ca69a5e3c2c09dffa4c91961d1d9ff225e97388d0855768"
+      },
+      {
+        "role": "baseline",
+        "git": "223709242006af875f46961903f46c7d96689c7c",
+        "bytes": 12437,
+        "sha256": "6fe04d9fe54f38342a337c54fbf8ebfbed714e8caef614e23ea32e2aafaec4c5"
+      },
+      {
+        "role": "actualWire",
+        "git": "e69dfb64f36aff3d1afc9b0dc2d14cd016f3ccdc",
+        "bytes": 12897,
+        "sha256": "7b5e7fc4a39e9c2ac8473b43c7146424b2e401aca89cc519d40493250254b883"
+      },
+      {
+        "role": "binding",
+        "git": "2c2430789854eb8b519b2453e43e11459f626d0f",
+        "bytes": 1330,
+        "sha256": "9a54719c2fa4529b54eddaea77a4ca413934bb5b6a6825b1f88807766ef91599"
+      },
+      {
+        "role": "producerProvider",
+        "git": "9934ecdfe4769b9a252cbe4df808c30ca2fdfa34",
+        "bytes": 5545,
+        "sha256": "5bb9fec2d9ae0730c0e1fb3619d958a4e6cefae091357da42dea8fa7a8e56526"
+      },
+      {
+        "role": "rootRawCollection",
+        "git": "0d325baeb7f756ffc77a84e1285c04f12d8ab8bc",
+        "bytes": 19108,
+        "sha256": "1135d7dbbbffbca478ea7917ad7be55f608657720c9c7b18cec17e5dbec8c9d9"
+      },
+      {
+        "role": "CURRENT_CONSUMER_INPUT",
+        "git": "4a2a600a6d010bf4a961c0de7c16524f245f8f25",
+        "bytes": 23524,
+        "sha256": "4ff7b37a1237ada2fa63c0d8eb0d238c3c831057dd656d38e727843883782a14"
+      },
+      {
+        "role": "CURRENT_WIRE_TEMPLATE",
+        "git": "a757473fbf253c96fe8e6be87b3fa88285ca2ed1",
+        "bytes": 12667,
+        "sha256": "1cfe96df047c8ebb3c9e575221897ce035470c8c726936deb8284c68a5ce0fb0"
+      }
+    ],
+    "readsetRowsVerified": 17,
+    "actualProductOraclePeer": {
+      "git": "0634359f737f94ebc2ee2d0fc759071fb1c19064",
+      "bytes": 40771,
+      "sha256": "11f30b4571c794bfb3582071b52c447e8679a77ce2d8b61015922a87c7c282d3"
+    },
+    "stageActualPeer": "967ed02b44cd2da89f470fedb8411409eb96ed43",
+    "stageReaderAndOwnReturnActualPeer": "a23a0cf9079a21ac9377526a5c986965ee100054",
+    "priorActualRecordsAreNotFreshPhysicalObservation": true
+  },
+  "failureSeparation": {
+    "requiredReceipt": {
+      "git": "e82c81a20ee7cbc7f7a5a6845d0f628db17865d8",
+      "bytes": 152923,
+      "sha256": "e8bb94f7620c88a95846cf568baac9d3521656d4c95d72fd792aa38fc47e2bc1"
+    },
+    "requiredStatus": "ORIGINAL_CONSUMER_EXECUTION_OR_CUSTODY_INCOMPLETE_FAILURE_RETAINED",
+    "requiredErrors": [
+      "controller high-water RSS exceeds64MiB allowance"
+    ],
+    "requiredControllerHighWaterKiB": 72924,
+    "requiredControllerHighWaterBytes": 74674176,
+    "unchangedProducerControllerLimitBytes": 67108864,
+    "evaluatedOriginalResourceChecks": {
+      "sampledFamilyRSS": true,
+      "sampledControllerRSS": true,
+      "controllerHighWaterRSS": false,
+      "wholeElapsed": true,
+      "initialRAM": true,
+      "initialDisk": true,
+      "initialNamespace": true,
+      "terminalNamespace": true,
+      "maximumObservedNamespace": true
+    },
+    "readerRequiresExactlyOneFalsePredicate": "controllerHighWaterRSS",
+    "producerAccepted": false,
+    "originalResourceGatePassed": false,
+    "independentSuccessStatus": "QUALIFIED_RETAINED_CONSUMER_CUSTODY_AND_KNOWN_RETURN_ORIGINAL_PRODUCER_FAILED",
+    "independentFailureStatus": "FAILED_RETAINED_CONSUMER_RETURN_READER",
+    "sourceConclusion": "The reader cannot accept a PASS producer record, another failure or another high-water value. It preserves the exact failure in its own result and compact stdout. It cannot rewrite the original receipt or promote the three successful commands into overall producer success.",
+    "causeInference": "NONE; the Linux high-water cause review is separate."
+  },
+  "sourceAndProductChecks": {
+    "initial21WholeTuplesJoinStageAndStageReader": true,
+    "installerPreservesAll21AndAddsSixExpectedBodies": true,
+    "postInstaller27AndGenerated27SetsExact": true,
+    "nonPBX26Preserved": true,
+    "sourceEntries": 34,
+    "sdkEntries": 8,
+    "actualSourceBytesAfterGeneration": 610674,
+    "postInstallerBytes": 609585,
+    "allSevenSDKInputsPreserved": true,
+    "current27BodiesMustMatchRetainedPhysicalAndContentTuples": true,
+    "sixOutputsAlsoMustMatchTheirGenuineSDKTemplateBytes": true,
+    "fourCreatedControlsAndThreeOperatorBindingsWholeInverse": true,
+    "baselineRows": 20,
+    "all42PhysicalMappingsLossless": true,
+    "PBX": "Existing ten-group inverse must recover the exact original f8b85 body from actual855b; original generator/imports are not executed by this reader.",
+    "originalEightTests": "All three fixed complete logs are read. The generation log must equal the generation receipt; installer output order is exact; eight original unique names, each ok, Ran8/OK and zero recorded errors/failures/skips are required. The pinned log hash is already independently reviewed in063435.",
+    "originalAssertions": 26,
+    "testOrSelectorChanges": false
+  },
+  "knownReturnBinding": {
+    "birthCount": 31,
+    "processGroupCount": 31,
+    "sessionCount": 30,
+    "actualKnownUnion": [
+      {
+        "pid": 1645934,
+        "startTicks": 12428447,
+        "pgid": 1645934,
+        "sid": 1645934
+      },
+      {
+        "pid": 1645941,
+        "startTicks": 12428565,
+        "pgid": 1645941,
+        "sid": 1645941
+      },
+      {
+        "pid": 1645947,
+        "startTicks": 12428664,
+        "pgid": 1645947,
+        "sid": 1645947
+      },
+      {
+        "pid": 1645953,
+        "startTicks": 12428782,
+        "pgid": 1645953,
+        "sid": 1645953
+      },
+      {
+        "pid": 1645961,
+        "startTicks": 12428904,
+        "pgid": 1645961,
+        "sid": 1645961
+      },
+      {
+        "pid": 1645968,
+        "startTicks": 12429002,
+        "pgid": 1645968,
+        "sid": 1645968
+      },
+      {
+        "pid": 1645974,
+        "startTicks": 12429101,
+        "pgid": 1645974,
+        "sid": 1645974
+      },
+      {
+        "pid": 1645980,
+        "startTicks": 12429200,
+        "pgid": 1645980,
+        "sid": 1645980
+      },
+      {
+        "pid": 1645986,
+        "startTicks": 12429298,
+        "pgid": 1645986,
+        "sid": 1645986
+      },
+      {
+        "pid": 1645994,
+        "startTicks": 12429398,
+        "pgid": 1645994,
+        "sid": 1645994
+      },
+      {
+        "pid": 1646001,
+        "startTicks": 12429497,
+        "pgid": 1646001,
+        "sid": 1646001
+      },
+      {
+        "pid": 1646007,
+        "startTicks": 12429596,
+        "pgid": 1646007,
+        "sid": 1646007
+      },
+      {
+        "pid": 1646013,
+        "startTicks": 12429695,
+        "pgid": 1646013,
+        "sid": 1646013
+      },
+      {
+        "pid": 1646019,
+        "startTicks": 12429794,
+        "pgid": 1646019,
+        "sid": 1646019
+      },
+      {
+        "pid": 1646025,
+        "startTicks": 12429892,
+        "pgid": 1646025,
+        "sid": 1646025
+      },
+      {
+        "pid": 1646036,
+        "startTicks": 12429992,
+        "pgid": 1646036,
+        "sid": 1646036
+      },
+      {
+        "pid": 1646042,
+        "startTicks": 12430091,
+        "pgid": 1646042,
+        "sid": 1646042
+      },
+      {
+        "pid": 1646048,
+        "startTicks": 12430189,
+        "pgid": 1646048,
+        "sid": 1646048
+      },
+      {
+        "pid": 1646054,
+        "startTicks": 12430289,
+        "pgid": 1646054,
+        "sid": 1646054
+      },
+      {
+        "pid": 1646061,
+        "startTicks": 12430324,
+        "pgid": 1646061,
+        "sid": 1646054
+      },
+      {
+        "pid": 1646068,
+        "startTicks": 12430408,
+        "pgid": 1646068,
+        "sid": 1646068
+      },
+      {
+        "pid": 1646076,
+        "startTicks": 12430507,
+        "pgid": 1646076,
+        "sid": 1646076
+      },
+      {
+        "pid": 1646082,
+        "startTicks": 12430606,
+        "pgid": 1646082,
+        "sid": 1646082
+      },
+      {
+        "pid": 1646091,
+        "startTicks": 12430707,
+        "pgid": 1646091,
+        "sid": 1646091
+      },
+      {
+        "pid": 1646097,
+        "startTicks": 12430807,
+        "pgid": 1646097,
+        "sid": 1646097
+      },
+      {
+        "pid": 1645933,
+        "startTicks": 12428386,
+        "pgid": 1645933,
+        "sid": 1645933
+      },
+      {
+        "pid": 1651131,
+        "startTicks": 12520044,
+        "pgid": 1651131,
+        "sid": 1651131
+      },
+      {
+        "pid": 1653394,
+        "startTicks": 12560560,
+        "pgid": 1653394,
+        "sid": 1653394
+      },
+      {
+        "pid": 1653400,
+        "startTicks": 12560668,
+        "pgid": 1653400,
+        "sid": 1653400
+      },
+      {
+        "pid": 1653402,
+        "startTicks": 12561129,
+        "pgid": 1653402,
+        "sid": 1653402
+      },
+      {
+        "pid": 1653388,
+        "startTicks": 12560533,
+        "pgid": 1653388,
+        "sid": 1653388
+      }
+    ],
+    "includes": "26 historical stage births, the original stage-reader observer, three producer children and the producer controller.",
+    "sourceSamples": {
+      "entry": 2,
+      "exit": 2,
+      "sleepSecondsPerSample": 0.25
+    },
+    "matching": "Exact recorded PID/startTicks or recorded process group or session, with the original UID999 /proc filter.",
+    "currentAbsence": "NOT_OBSERVED_BY_THIS_SOURCE_PEER",
+    "unknownProcessesOrGlobalIdleClaim": false,
+    "readerOwnReturn": "Separate future Root provider and observer-return observation."
+  },
+  "locks": {
+    "paths": [
+      "evidence/materialization.lock",
+      "evidence/original-consumer-first-insertion-01.lock"
+    ],
+    "openFlags": "O_RDWR | O_NOFOLLOW, without O_CREAT",
+    "acquisition": "LOCK_EX | LOCK_NB",
+    "identity": "Regular empty UID999 one-link mode0600 files; descriptor/path tuple equality. Materialization lock also matches the existing stage-reader tuple.",
+    "protectedOriginalSpanWholeExact": true,
+    "finalizer": "Both held descriptors are unlocked and closed unconditionally. A failed acquisition, release or close prevents qualification.",
+    "currentAvailability": "NOT_OBSERVED_BY_THIS_SOURCE_PEER"
+  },
+  "namespace": {
+    "beforeFiles": 76,
+    "beforeDirectories": 24,
+    "newFiles": [
+      "evidence/BASELINE.json",
+      "evidence/generation01/APPLY-FIRST-INSERTION.py",
+      "evidence/generation01/OPERATOR-BINDING.json",
+      "evidence/generation01/RECEIPT.json",
+      "evidence/materialization-independent-return-01.json",
+      "evidence/original-consumer-first-insertion-01-generation01.log",
+      "evidence/original-consumer-first-insertion-01-installer01.log",
+      "evidence/original-consumer-first-insertion-01-tests01.log",
+      "evidence/original-consumer-first-insertion-01.json",
+      "evidence/original-consumer-first-insertion-01.lock",
+      "source/HanlinMiniAppsApp/ShortcutsSDK/Devices.swift",
+      "source/HanlinMiniAppsApp/ShortcutsSDK/Diagnostics.swift",
+      "source/HanlinMiniAppsApp/ShortcutsSDK/HostBindings.swift",
+      "source/HanlinMiniAppsApp/ShortcutsSDK/NativeData.swift",
+      "source/HanlinMiniAppsApp/ShortcutsSDK/Pickers.swift",
+      "source/HanlinMiniAppsApp/ShortcutsSDK/Spotlight.swift"
+    ],
+    "newDirectories": [
+      "source/HanlinMiniAppsApp/ShortcutsSDK"
+    ],
+    "expectedFiles": 92,
+    "expectedDirectories": 25,
+    "actuallyObservedByReviewer": false,
+    "all48OriginalStageStreamsMustRemainExact": true,
+    "priorBodiesOnlyAllowedContentException": "source/AI_HLY.xcodeproj/project.pbxproj, bound to the exact produced PBX",
+    "originalTempDirectoryMustRemainEmpty": true,
+    "newObserverOutput": "evidence/original-consumer-first-insertion-independent-return-01.json",
+    "outputCreation": "One exclusive mode0600 O_CREAT|O_EXCL|O_WRONLY|O_NOFOLLOW receipt, after exact root/evidence checks; existing output refuses.",
+    "noUnlistedResidueAllowed": true,
+    "receiptDoesNotCountAsAnAlreadyObservedNamespaceMember": true
+  },
+  "bounds": {
+    "comparison": {
+      "wholeSeconds": {
+        "parent": 45,
+        "candidate": 45,
+        "equal": true
+      },
+      "providerSeconds": {
+        "parent": 60,
+        "candidate": 60,
+        "equal": true
+      },
+      "hardAddressSpaceBytes": {
+        "parent": 268435456,
+        "candidate": 268435456,
+        "equal": true
+      },
+      "receiptCapBytes": {
+        "parent": 8388608,
+        "candidate": 8388608,
+        "equal": true
+      },
+      "wholeNamespaceBytes": {
+        "parent": 67108864,
+        "candidate": 16777216,
+        "equal": false
+      },
+      "receiptReserveBytes": {
+        "parent": 8388608,
+        "candidate": 8388608,
+        "equal": true
+      }
+    },
+    "interpretation": "45-second checked duration, 60-second provider budget, AS256MiB, 8MiB receipt cap and reserve are unchanged from the portable reader. Its former64MiB namespace is replaced by the consumer's already original16MiB namespace limit; this tightens the reused reader to the consumer contract rather than relaxing it.",
+    "preservedProducerLimits": {
+      "familyRSSBytes": 201326592,
+      "controllerRSSBytes": 67108864,
+      "totalForecastBytes": 268435456,
+      "namespaceBytes": 16777216,
+      "receiptReserveBytes": 8388608,
+      "commandSeconds": [
+        20,
+        60,
+        60
+      ],
+      "wholeCheckedSeconds": 165,
+      "providerSeconds": 240
+    },
+    "timingBoundary": "45s is checked at original checkpoints and terminal qualification, not a kernel wall-clock kill. Root supplies the original60s provider bound. No new gate or admission grant is introduced.",
+    "hardAddressSpaceLineWholeExact": true,
+    "normalNonoptimizedPythonRefusalPreserved": true
+  },
+  "executionBoundary": {
+    "intendedInvocation": [
+      "/usr/bin/python3",
+      "-B",
+      "-"
+    ],
+    "imports": "Original Python standard library only, with re for original eight-line outcome matching.",
+    "targetSourceImports": 0,
+    "subprocessCalls": 0,
+    "signals": 0,
+    "networkCalls": 0,
+    "sourceWrites": 0,
+    "cleanupOrRollback": false,
+    "syntax": "NOT_RUN",
+    "readerExecution": "NOT_RUN",
+    "nativeAcceptance": "NOT_RUN",
+    "rootSoleOperator": true,
+    "freshPhysical92Files25Directories": "REQUIRED_AT_EXECUTION, NOT_CLAIMED_HERE"
+  },
+  "reviewMethod": "Immutable Git reads, complete literal and strict-patch replay in analysis, whole helper/span hashing, and lossless comparisons of the already published raw records. No Python reader/target, source/test/controller or host operation was executed.",
+  "authorSnapshot": "Frozen SOURCE/AUTHOR pending-peer fields remain unchanged creation-time metadata. This verdict is additive."
+}

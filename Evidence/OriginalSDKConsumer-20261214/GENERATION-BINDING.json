@@ -1,0 +1,41 @@
+{
+  "schema": "hanlin-sdk-first-insertion-three-actual-bindings.v1",
+  "before": {
+    "bytes": 12667,
+    "git": "a757473fbf253c96fe8e6be87b3fa88285ca2ed1",
+    "sha256": "1cfe96df047c8ebb3c9e575221897ce035470c8c726936deb8284c68a5ce0fb0"
+  },
+  "after": {
+    "bytes": 12897,
+    "git": "e69dfb64f36aff3d1afc9b0dc2d14cd016f3ccdc",
+    "sha256": "7b5e7fc4a39e9c2ac8473b43c7146424b2e401aca89cc519d40493250254b883"
+  },
+  "bindings": [
+    {
+      "before": "W_PATH = None\n",
+      "after": "W_PATH = '/mnt/development/projects/worktrees/hanlin-sdk-consumer-first-insertion-uid999-3be487f3-01/source'\n"
+    },
+    {
+      "before": "E_PATH = None\n",
+      "after": "E_PATH = '/mnt/development/projects/worktrees/hanlin-sdk-consumer-first-insertion-uid999-3be487f3-01/evidence'\n"
+    },
+    {
+      "before": "BASELINE_GIT = None\n",
+      "after": "BASELINE_GIT = '223709242006af875f46961903f46c7d96689c7c'\n"
+    }
+  ],
+  "wholeInverseExact": true,
+  "baseline": {
+    "dev": 2049,
+    "inode": 1337054,
+    "uid": 999,
+    "gid": 1003,
+    "mode": "0o600",
+    "mtime_ns": "1797236260688439282",
+    "ctime_ns": "1797236260688439282",
+    "allocatedBytes": 16384,
+    "bytes": 12437,
+    "git": "223709242006af875f46961903f46c7d96689c7c",
+    "sha256": "6fe04d9fe54f38342a337c54fbf8ebfbed714e8caef614e23ea32e2aafaec4c5"
+  }
+}

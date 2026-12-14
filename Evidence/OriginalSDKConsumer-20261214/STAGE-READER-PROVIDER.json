@@ -1,0 +1,14 @@
+{
+  "ok": true,
+  "interpreter": "bash",
+  "sudo": false,
+  "cwd": null,
+  "cleanup": true,
+  "command": [
+    "bash",
+    "/var/lib/sentinelx/uploads/.sentinelx_uploads/script_job_4c23816e9a1d4d78b83857048d2d8740/script.sh"
+  ],
+  "output": "{\"path\": \"/mnt/development/projects/worktrees/hanlin-sdk-consumer-first-insertion-uid999-3be487f3-01/evidence/materialization-independent-return-01.json\", \"identity\": {\"bytes\": 114919, \"git\": \"f4557d04ac0b094225a0390bd4a82d04e48d6cd8\", \"sha256\": \"0727454253e290388d68f2d824a8342a952746476a43a54143266c920bf30931\"}, \"status\": \"QUALIFIED_EXACT21_STAGE_CUSTODY_AND_KNOWN_RETURN_ORIGINAL_CONSUMER_NOT_RUN\", \"materializationIdentity\": {\"git\": \"eb173ed1769610f55cbafa1d6e8b40fe2399b3e7\", \"bytes\": 134463, \"sha256\": \"20d3849e470850796d213b3802bd08366a72386cc4b33e72425db3e86a52acf7\"}, \"errors\": [], \"elapsedSeconds\": 1.4303978809912223, \"knownProcesses\": 26, \"knownGroups\": 26, \"knownSessions\": 25, \"locksReleased\": true, \"sourceFiles\": 21, \"streams\": 48, \"observer\": {\"pid\": 1651131, \"state\": \"R\", \"ppid\": 512, \"pgid\": 1651131, \"sid\": 1651131, \"startTicks\": 12520044, \"rssBytes\": 19771392}, \"observerOwnReturnQualified\": false, \"completeProviderIdentityMustBeCapturedSeparately\": true, \"originalConsumerCommandsExecuted\": false, \"futureEntryGranted\": false}",
+  "duration": 1.53,
+  "returncode": 0
+}
