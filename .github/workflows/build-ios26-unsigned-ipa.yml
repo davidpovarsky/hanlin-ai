@@ -4924,6 +4924,10 @@ jobs:
            assert len(json.dumps(result,separators=(",",":")).encode())<=INDEX_LIMIT,"complete checkout membership byte bound exceeded"
            return sorted(result,key=lambda x:x["path"])
           
+          def source_inventory_record():
+           members=source_inventory()
+           return (len(members),digest((json.dumps(members,sort_keys=True,separators=(",",":"))+"\n").encode()))
+          
           def capture_source(initial=False):
            result={}
            for number,row in enumerate(selected):
@@ -4948,7 +4952,7 @@ jobs:
            assert set(observed)==set(reference)==set(before)
            for path in observed:
             if path not in permitted:assert observed[path]==reference[path],label+": source/output outside original write scope changed: "+path
-           assert source_inventory()==members_before,label+": checkout membership changed"
+           assert source_inventory_record()==members_before,label+": checkout membership changed"
            assert git_metadata_observation()==metadata_before,label+": actual Git HEAD/index/config changed"
            r["sourceCheckpoints"].append({"label":label,"at":now(),"selectedCount":len(observed),"immutableCount":len(before)-len(allowed_changes),"permittedWrites":sorted(permitted),"record":digest((json.dumps(observed,sort_keys=True,separators=(",",":"))+"\n").encode()),"outputs":{p:observed[p] for p in sorted(allowed_changes)}})
            checkpoint("boundary-"+label)
@@ -5047,6 +5051,7 @@ jobs:
            namespace_raw=(json.dumps(members_before,sort_keys=True,separators=(",",":"))+"\n").encode();create(EVID/"checkout-namespace-before.json",namespace_raw)
            control_records["checkoutNamespace"]={"path":str(EVID/"checkout-namespace-before.json"),"identity":bounded_identity(EVID/"checkout-namespace-before.json",INDEX_LIMIT)}
            r["checkoutNamespaceBefore"]=digest(namespace_raw);r["checkoutNamespaceCount"]=len(members_before)
+           members_before=(r["checkoutNamespaceCount"],r["checkoutNamespaceBefore"])
            del namespace_raw
            latest=verify_boundary("before-original-seventeen",set(),latest)
            out,err=run_command("original-seventeen",[str(PYTHON),*expected_argv[1:]],180,role="original-fixture")
@@ -5094,9 +5099,9 @@ jobs:
              if before is not None:
               r["sourceAfter"]=capture_source()
               r["gitMetadataAfter"]=git_metadata_observation()
-              assert source_inventory()==members_before and r["gitMetadataAfter"]==metadata_before
+              assert source_inventory_record()==members_before and r["gitMetadataAfter"]==metadata_before
               assert r["sourceAfter"]==before
-              r["checkoutNamespaceAfter"]=digest((json.dumps(source_inventory(),sort_keys=True,separators=(",",":"))+"\n").encode())
+              r["checkoutNamespaceAfter"]=source_inventory_record()[1]
              if tools_before is not None:r["toolsAfter"]=tool_observation();assert r["toolsAfter"]==tools_before
              r["controlsAfter"]={}
              for name,c in control_records.items():

@@ -1,0 +1,655 @@
+{
+  "schema": "SHORTCUTS_SOURCE_SHARE17_FIXED_PYTHON_ORIGINAL_INERT_QUALIFIER_INDEPENDENT_PEER_V1",
+  "repository": "davidpovarsky/hanlin-ai",
+  "reviewer": "shortcuts_source",
+  "author": "miniapps_share",
+  "decision": "CLEAR_SOURCE_ONLY_FIXED_PYTHON_AST_COMPILE_ROUTE_ACTUAL_QUALIFICATION_NOT_RUN",
+  "correctionRequired": false,
+  "unresolvedSourceFinding": null,
+  "scope": {
+    "repository": "davidpovarsky/hanlin-ai",
+    "selectedInput": {
+      "name": "share17HostedPython",
+      "repository": "davidpovarsky/hanlin-ai",
+      "git": "bbeeb84c681bed6ece747213cdf1b95375889493",
+      "bytes": 34964,
+      "sha256": "95e421ed5ea893e2be352ca8878b6ab1fe1571abe82cfedbb98776fb37548fa9"
+    },
+    "projection": {
+      "workflow": {
+        "git": "92d3257dc4bdbd803a25cffdd6719717d70f5e33",
+        "bytes": 325720,
+        "sha256": "82acee578641eef2aad5011da5983013a437842519161bbc7fec8f84d307026d"
+      },
+      "extractedPython": {
+        "git": "bbeeb84c681bed6ece747213cdf1b95375889493",
+        "bytes": 34964,
+        "sha256": "95e421ed5ea893e2be352ca8878b6ab1fe1571abe82cfedbb98776fb37548fa9"
+      },
+      "source": "bb240a7fad581ebb0be1d9620c0421b064f5220e",
+      "author": "687fa51452ee292eafbc73582921ba412de84966",
+      "completeMechanics": "de1b1fb44c73cca7c712e28e5c80120360d6e192",
+      "soleSourcePeer": "bbbe831de5b2aece31034c83d9e6f0517faffae0",
+      "completeHeredocProjectionAndOutsideBytesJoined": true,
+      "workflowFetchedOrParsedByThisQualifier": false,
+      "bashExecutedOrSyntaxCheckedByThisQualifier": false,
+      "currentDriverBeforeIntegration": "d79c8ce25abbdd9e3164840a39e51a998cfce5e8",
+      "proposedWorkflowStillSourceOnly": true
+    },
+    "workflowYAML": "NOT_PARSED_BY_THIS_QUALIFIER",
+    "bashSyntax": "NOT_CHECKED_BY_THIS_QUALIFIER"
+  },
+  "independence": {
+    "currentDerivativeAuthoredBy": "miniapps_share",
+    "currentDerivativeAndFinalMembershipIndependentlyReviewedBy": "shortcuts_source",
+    "historicalContext": "The reviewer previously authored or reviewed parts of the original consumer/portable custody family and separately reviewed the selected bbeeb workflow projection. This is an independent review of the new four-group qualifier derivative and its final membership, not a claim of independence from all ancestral helpers.",
+    "executionOrHostRoleInThisReview": false,
+    "rootOwnsActualEntryAndAnyIntegration": true
+  },
+  "wholeReadback": {
+    "objects": [
+      {
+        "role": "operative",
+        "git": "e5fc8686a58249ef04215895f5b73f1e29b76298",
+        "bytes": 7531,
+        "sha256": "8b9059ecec1cfba17cfbb8fbc16486f00eea5c6d8b0a392ee0742a14193b16d5"
+      },
+      {
+        "role": "source_readme_and_complete_mechanics",
+        "git": "f3cf525d5f0d8d074cda0ce8ba109588e6fbd910",
+        "bytes": 27732,
+        "sha256": "bbc388d48d22fd31246c546e8d3ca045a732c30d455968a8966e92a2de150706"
+      },
+      {
+        "role": "author",
+        "git": "3dd69d89bf9b882b193d1490716cb42c18480d98",
+        "bytes": 4619,
+        "sha256": "cc8d97e4d3ba91808345898f749c83c6c89d930dd86d3f52442485c069941797"
+      }
+    ],
+    "payloadCount": 2,
+    "payloadBytes": 35263,
+    "totalObjects": 3,
+    "totalBytes": 39882,
+    "eachCompleteFetchedBodyGitSha256AndUTF8BytesMatched": true,
+    "sourceAuthorMembershipJoins": true,
+    "sourceAndAuthorCreationTimePendingPeerFieldsRemainHistorical": true,
+    "originalBodiesUnmodified": true
+  },
+  "originalAuthority": {
+    "parent": {
+      "git": "e5ef37a88fa521d506ebd0eee1e2c1dd3b80530c",
+      "bytes": 8145,
+      "sha256": "42eb22b6fb5ee738e6a9c1c3d5437409c9d413c0bbab412f527d7541cf1d10a2"
+    },
+    "parentSource": {
+      "git": "f7d175991a145186a0307a92bec10496b8b56ca0",
+      "bytes": 10230,
+      "sha256": "93aad76ea61655297339302272e5b8e04c972998c646c78bf6ba460c5bed49df"
+    },
+    "parentAuthor": {
+      "git": "a7b9afe186da6ebce908cafd01af6fa5a48b2afc",
+      "bytes": 3747,
+      "sha256": "56e8e3439141e1172463a295af05d46ab8de8b7fae8dd2b7997462ba838b5941"
+    },
+    "preparent": {
+      "git": "b5ce2401dca1432e13a219c05e3988704e912bf8",
+      "bytes": 8582,
+      "sha256": "d2ecf6576da65541381aa76f88d4e6ce9f5cf66f33d5320b1e1780f61e70077a"
+    },
+    "parentCompleteMechanics": {
+      "git": "0a3d8b843836aab4b85e6c504f7d845cc1505bb7",
+      "bytes": 13970,
+      "sha256": "5941b0ff474ac6a50cb0b6980e9af7ed87f5493a93fa767e2b9c29eae79de878"
+    },
+    "rootSourceReview": {
+      "git": "49bfd606b12f89755397512e567f5c9d88139b02",
+      "bytes": 794,
+      "sha256": "fefa98afea64d1f45a5c15b4a47a8a334f6a6308072cec804fb12faa8bb7c21a"
+    },
+    "rootSourceReviewClassification": "SOURCE_REVIEW; explicitly actualSyntax, actualTest17 and actualNative NOT_RUN",
+    "allSixCompleteAuthorityBodiesReadAndHashJoined": true,
+    "parentHistoricalActual": "NOT_RUN",
+    "ancestryReconstructedInBothDirections": true
+  },
+  "mechanicalVerification": {
+    "currentGroups": [
+      {
+        "label": "scope_docstring",
+        "offset": 0,
+        "beforeSpan": {
+          "git": "87515eea260fa4b0952960d38b26df43d5abba03",
+          "bytes": 88,
+          "sha256": "baeea9f845546780bd6ac8a2e0adda40467e0af964fbf35da1ca5158da27f457"
+        },
+        "afterSpan": {
+          "git": "65e7e4aa6b0c15d4cadd8a4d2b0793c53db6684b",
+          "bytes": 94,
+          "sha256": "540d5d1b89280f27b7aac4a073effb84e595cf242eb7caa7c999e7a933e8fac6"
+        },
+        "state": {
+          "git": "557be9bd91cd18b2b0f4f4e55c47f146890edd22",
+          "bytes": 8151,
+          "sha256": "bafe1a96a20fdd2934e2397c3a30beff20085dd95fedb7bcbbde5bfbe23f66b3"
+        }
+      },
+      {
+        "label": "one_fixed_extracted_python_selection",
+        "offset": 5483,
+        "beforeSpan": {
+          "git": "a2a355eb14f5b1e7481c1938e2155c8de91ddd3d",
+          "bytes": 922,
+          "sha256": "f3c19974ac385eb79009634bb76fb35f30a3bdf571b43784e4683170e4efa5ee"
+        },
+        "afterSpan": {
+          "git": "a42235037a1101e22e7b22d74a63a5df6079b793",
+          "bytes": 247,
+          "sha256": "cdf73a6cda56ffb1b7273dd2c669b8655dcc0ecca4e27388099d2616d8f27d33"
+        },
+        "state": {
+          "git": "fa4679a3dd0126c1ee3e06ec2b2d11929406fd4c",
+          "bytes": 7476,
+          "sha256": "8cf9b6f1fafbbbdabe0ac87dc9c279d0e6042ccf9d78b297d7d8b610636e07ac"
+        }
+      },
+      {
+        "label": "qualification_schema_label",
+        "offset": 6830,
+        "beforeSpan": {
+          "git": "8a59403ef9a98ff5f5b17419c4c802190ef91e91",
+          "bytes": 64,
+          "sha256": "501977fba39a5399c2a60cebe60375dba8a4490b54018b45dc5759437c33d7b6"
+        },
+        "afterSpan": {
+          "git": "1b7e5e96e19d5ad649605d88697a647d28496e8f",
+          "bytes": 61,
+          "sha256": "1e5c44aa0828968530bd0782ed047c74ead5d8f8c87944258c094620aa6d04a6"
+        },
+        "state": {
+          "git": "b0716b1e2bd4c02397a777064be509ca175ceb3a",
+          "bytes": 7473,
+          "sha256": "c191d277340b4f9d87d412d48a98defbfc8de2c817827af21d0c9c0f66eea4de"
+        }
+      },
+      {
+        "label": "explicit_unexecuted_and_unsupported_reporting",
+        "offset": 7332,
+        "beforeSpan": {
+          "git": "f3c3cd835cb2289e8174d4b67a808cd0d6355640",
+          "bytes": 96,
+          "sha256": "a2c199f594a5faaf1c1f83af7c28c0f4301337fc8222fd9d029796e6e698033b"
+        },
+        "afterSpan": {
+          "git": "e8ae3101eb45946d8db1ac5548304146fb664375",
+          "bytes": 154,
+          "sha256": "ddec532b49ada1351c4c2a86f7e3744c78ac92d5e46f990d891b3fbc9f1e2b71"
+        },
+        "state": {
+          "git": "e5fc8686a58249ef04215895f5b73f1e29b76298",
+          "bytes": 7531,
+          "sha256": "8b9059ecec1cfba17cfbb8fbc16486f00eea5c6d8b0a392ee0742a14193b16d5"
+        }
+      }
+    ],
+    "currentReverseGroups": [
+      {
+        "label": "explicit_unexecuted_and_unsupported_reporting",
+        "offset": 7332,
+        "beforeSpan": {
+          "git": "e8ae3101eb45946d8db1ac5548304146fb664375",
+          "bytes": 154,
+          "sha256": "ddec532b49ada1351c4c2a86f7e3744c78ac92d5e46f990d891b3fbc9f1e2b71"
+        },
+        "afterSpan": {
+          "git": "f3c3cd835cb2289e8174d4b67a808cd0d6355640",
+          "bytes": 96,
+          "sha256": "a2c199f594a5faaf1c1f83af7c28c0f4301337fc8222fd9d029796e6e698033b"
+        },
+        "state": {
+          "git": "b0716b1e2bd4c02397a777064be509ca175ceb3a",
+          "bytes": 7473,
+          "sha256": "c191d277340b4f9d87d412d48a98defbfc8de2c817827af21d0c9c0f66eea4de"
+        }
+      },
+      {
+        "label": "qualification_schema_label",
+        "offset": 6830,
+        "beforeSpan": {
+          "git": "1b7e5e96e19d5ad649605d88697a647d28496e8f",
+          "bytes": 61,
+          "sha256": "1e5c44aa0828968530bd0782ed047c74ead5d8f8c87944258c094620aa6d04a6"
+        },
+        "afterSpan": {
+          "git": "8a59403ef9a98ff5f5b17419c4c802190ef91e91",
+          "bytes": 64,
+          "sha256": "501977fba39a5399c2a60cebe60375dba8a4490b54018b45dc5759437c33d7b6"
+        },
+        "state": {
+          "git": "fa4679a3dd0126c1ee3e06ec2b2d11929406fd4c",
+          "bytes": 7476,
+          "sha256": "8cf9b6f1fafbbbdabe0ac87dc9c279d0e6042ccf9d78b297d7d8b610636e07ac"
+        }
+      },
+      {
+        "label": "one_fixed_extracted_python_selection",
+        "offset": 5483,
+        "beforeSpan": {
+          "git": "a42235037a1101e22e7b22d74a63a5df6079b793",
+          "bytes": 247,
+          "sha256": "cdf73a6cda56ffb1b7273dd2c669b8655dcc0ecca4e27388099d2616d8f27d33"
+        },
+        "afterSpan": {
+          "git": "a2a355eb14f5b1e7481c1938e2155c8de91ddd3d",
+          "bytes": 922,
+          "sha256": "f3c19974ac385eb79009634bb76fb35f30a3bdf571b43784e4683170e4efa5ee"
+        },
+        "state": {
+          "git": "557be9bd91cd18b2b0f4f4e55c47f146890edd22",
+          "bytes": 8151,
+          "sha256": "bafe1a96a20fdd2934e2397c3a30beff20085dd95fedb7bcbbde5bfbe23f66b3"
+        }
+      },
+      {
+        "label": "scope_docstring",
+        "offset": 0,
+        "beforeSpan": {
+          "git": "65e7e4aa6b0c15d4cadd8a4d2b0793c53db6684b",
+          "bytes": 94,
+          "sha256": "540d5d1b89280f27b7aac4a073effb84e595cf242eb7caa7c999e7a933e8fac6"
+        },
+        "afterSpan": {
+          "git": "87515eea260fa4b0952960d38b26df43d5abba03",
+          "bytes": 88,
+          "sha256": "baeea9f845546780bd6ac8a2e0adda40467e0af964fbf35da1ca5158da27f457"
+        },
+        "state": {
+          "git": "e5ef37a88fa521d506ebd0eee1e2c1dd3b80530c",
+          "bytes": 8145,
+          "sha256": "42eb22b6fb5ee738e6a9c1c3d5437409c9d413c0bbab412f527d7541cf1d10a2"
+        }
+      }
+    ],
+    "currentStrictPatch": {
+      "hunks": 3,
+      "added": 3,
+      "removed": 3,
+      "patch": {
+        "git": "252e9027de93460c40afe9f8adc7cc750bfbad54",
+        "bytes": 3792,
+        "sha256": "4638bf04f423157bab72c9b6434ccd5e4fd9bf6acd23a104070f76032a069adb"
+      },
+      "wholeForward": true,
+      "wholeReverse": true
+    },
+    "originalParentGroups": [
+      {
+        "label": "scope_docstring",
+        "offset": 0,
+        "beforeSpan": {
+          "git": "9aea42d7cec5cbff03a5b5676ee423aaf3022945",
+          "bytes": 88,
+          "sha256": "ed56a0c59ec929c6b616bf3f5e5a93845ef33e751a6a1c7c3014dedcb46b7867"
+        },
+        "afterSpan": {
+          "git": "87515eea260fa4b0952960d38b26df43d5abba03",
+          "bytes": 88,
+          "sha256": "baeea9f845546780bd6ac8a2e0adda40467e0af964fbf35da1ca5158da27f457"
+        },
+        "state": {
+          "git": "9769162aadb0d7e677ef0a2c4e4bf4b94dc6c27c",
+          "bytes": 8582,
+          "sha256": "948e96c463a6f5b3b84a2c42e4bc50af07776632d3832c6eb49061fb9201c27c"
+        }
+      },
+      {
+        "label": "four_exact_source_body_selection",
+        "offset": 5477,
+        "beforeSpan": {
+          "git": "197ad176207ace22d8f9f8826d3842674f975aad",
+          "bytes": 1386,
+          "sha256": "06da40932ed48ab9690b81a789e3b80f6543a7038dfbfa3d59e0b5f9617ca039"
+        },
+        "afterSpan": {
+          "git": "a2a355eb14f5b1e7481c1938e2155c8de91ddd3d",
+          "bytes": 922,
+          "sha256": "f3c19974ac385eb79009634bb76fb35f30a3bdf571b43784e4683170e4efa5ee"
+        },
+        "state": {
+          "git": "d9d086a254b0af58d34955761bccb32cad05a9e5",
+          "bytes": 8118,
+          "sha256": "d8d205c1c97ff576a89ebc54175fec8da103ef051e7ab06e3bdafc179cd4fb50"
+        }
+      },
+      {
+        "label": "qualification_schema_label",
+        "offset": 7499,
+        "beforeSpan": {
+          "git": "e76e2760538c6b2121a39560517c5b03107b74fc",
+          "bytes": 64,
+          "sha256": "485580818d7661deb41c59ad8bfa1c69060a09a43ed53b26eef7956834895359"
+        },
+        "afterSpan": {
+          "git": "8a59403ef9a98ff5f5b17419c4c802190ef91e91",
+          "bytes": 64,
+          "sha256": "501977fba39a5399c2a60cebe60375dba8a4490b54018b45dc5759437c33d7b6"
+        },
+        "state": {
+          "git": "faac1b76153e15628f5a192d8b7ea936fdb0d231",
+          "bytes": 8118,
+          "sha256": "2fa1e0c9c700d78c195b3ae22fc37c5e836a5ec2061f1cd9412b699a255dacb2"
+        }
+      },
+      {
+        "label": "unexecuted_status_labels",
+        "offset": 8004,
+        "beforeSpan": {
+          "git": "4dad1738d01e2a7d2ef15d62f30fd9544e5a5ef3",
+          "bytes": 69,
+          "sha256": "f15217f7ddf6956544498ecddb84c2a565c46d2a6bf8f7bb4bafb6d01a247e63"
+        },
+        "afterSpan": {
+          "git": "f3c3cd835cb2289e8174d4b67a808cd0d6355640",
+          "bytes": 96,
+          "sha256": "a2c199f594a5faaf1c1f83af7c28c0f4301337fc8222fd9d029796e6e698033b"
+        },
+        "state": {
+          "git": "e5ef37a88fa521d506ebd0eee1e2c1dd3b80530c",
+          "bytes": 8145,
+          "sha256": "42eb22b6fb5ee738e6a9c1c3d5437409c9d413c0bbab412f527d7541cf1d10a2"
+        }
+      }
+    ],
+    "originalParentReverseGroups": [
+      {
+        "label": "unexecuted_status_labels",
+        "offset": 8004,
+        "beforeSpan": {
+          "git": "f3c3cd835cb2289e8174d4b67a808cd0d6355640",
+          "bytes": 96,
+          "sha256": "a2c199f594a5faaf1c1f83af7c28c0f4301337fc8222fd9d029796e6e698033b"
+        },
+        "afterSpan": {
+          "git": "4dad1738d01e2a7d2ef15d62f30fd9544e5a5ef3",
+          "bytes": 69,
+          "sha256": "f15217f7ddf6956544498ecddb84c2a565c46d2a6bf8f7bb4bafb6d01a247e63"
+        },
+        "state": {
+          "git": "faac1b76153e15628f5a192d8b7ea936fdb0d231",
+          "bytes": 8118,
+          "sha256": "2fa1e0c9c700d78c195b3ae22fc37c5e836a5ec2061f1cd9412b699a255dacb2"
+        }
+      },
+      {
+        "label": "qualification_schema_label",
+        "offset": 7499,
+        "beforeSpan": {
+          "git": "8a59403ef9a98ff5f5b17419c4c802190ef91e91",
+          "bytes": 64,
+          "sha256": "501977fba39a5399c2a60cebe60375dba8a4490b54018b45dc5759437c33d7b6"
+        },
+        "afterSpan": {
+          "git": "e76e2760538c6b2121a39560517c5b03107b74fc",
+          "bytes": 64,
+          "sha256": "485580818d7661deb41c59ad8bfa1c69060a09a43ed53b26eef7956834895359"
+        },
+        "state": {
+          "git": "d9d086a254b0af58d34955761bccb32cad05a9e5",
+          "bytes": 8118,
+          "sha256": "d8d205c1c97ff576a89ebc54175fec8da103ef051e7ab06e3bdafc179cd4fb50"
+        }
+      },
+      {
+        "label": "four_exact_source_body_selection",
+        "offset": 5477,
+        "beforeSpan": {
+          "git": "a2a355eb14f5b1e7481c1938e2155c8de91ddd3d",
+          "bytes": 922,
+          "sha256": "f3c19974ac385eb79009634bb76fb35f30a3bdf571b43784e4683170e4efa5ee"
+        },
+        "afterSpan": {
+          "git": "197ad176207ace22d8f9f8826d3842674f975aad",
+          "bytes": 1386,
+          "sha256": "06da40932ed48ab9690b81a789e3b80f6543a7038dfbfa3d59e0b5f9617ca039"
+        },
+        "state": {
+          "git": "9769162aadb0d7e677ef0a2c4e4bf4b94dc6c27c",
+          "bytes": 8582,
+          "sha256": "948e96c463a6f5b3b84a2c42e4bc50af07776632d3832c6eb49061fb9201c27c"
+        }
+      },
+      {
+        "label": "scope_docstring",
+        "offset": 0,
+        "beforeSpan": {
+          "git": "87515eea260fa4b0952960d38b26df43d5abba03",
+          "bytes": 88,
+          "sha256": "baeea9f845546780bd6ac8a2e0adda40467e0af964fbf35da1ca5158da27f457"
+        },
+        "afterSpan": {
+          "git": "9aea42d7cec5cbff03a5b5676ee423aaf3022945",
+          "bytes": 88,
+          "sha256": "ed56a0c59ec929c6b616bf3f5e5a93845ef33e751a6a1c7c3014dedcb46b7867"
+        },
+        "state": {
+          "git": "b5ce2401dca1432e13a219c05e3988704e912bf8",
+          "bytes": 8582,
+          "sha256": "d2ecf6576da65541381aa76f88d4e6ce9f5cf66f33d5320b1e1780f61e70077a"
+        }
+      }
+    ],
+    "originalParentStrictPatch": {
+      "hunks": 3,
+      "added": 3,
+      "removed": 3,
+      "patch": {
+        "git": "562aef46f95d5be39e5dda599d9f4fdd6c85b4bd",
+        "bytes": 4829,
+        "sha256": "b06e5e500de30293c85b70930f17163596fd95c894f0f9adf4a977f7a98853f8"
+      },
+      "wholeForward": true,
+      "wholeReverse": true
+    },
+    "lineCounts": {
+      "lineCount": 58,
+      "changedLines": [
+        1,
+        43,
+        58
+      ],
+      "unchangedLines": 55,
+      "unchangedLineBytes": 6469
+    },
+    "allChangesConfinedTo": "Docstring, complete fixed pin-list literal, output schema label, and explicit unexecuted/unsupported reporting fields.",
+    "threePhysicalChangedLinesFourLiteralGroups": true,
+    "helpers": [
+      {
+        "name": "filehash",
+        "git": "df84e1f89a2d433de01db9929d8cfd97cee5fa12",
+        "bytes": 148,
+        "sha256": "f7f67c470ee46acd43832ea90b7371fbca4cddc594ce67b8f600d595b4671e4d",
+        "wholeExactAcrossPreparentParentCandidate": true
+      },
+      {
+        "name": "executable_observation",
+        "git": "3bc320a3495dc710654a7a9286dc6d2929ac7758",
+        "bytes": 781,
+        "sha256": "e2c732f6785a100ac172c253ba093905e9ec0f8b6d7774c4f7092dcc13a4f623",
+        "wholeExactAcrossPreparentParentCandidate": true
+      },
+      {
+        "name": "selected_python_observation",
+        "git": "2b42b4df76fb9b5344233d1ca2338ee15635f73f",
+        "bytes": 1040,
+        "sha256": "08a209fdb2400c9e5ffd1083416997330cef23269d3da2b53b427b20e81943da",
+        "wholeExactAcrossPreparentParentCandidate": true
+      }
+    ],
+    "exactHelperBytes": 1969,
+    "originalOperationSpans": [
+      {
+        "name": "imports_and_original_tools",
+        "git": "e53a58d583cba7a7d8d0da877fa3cc297b338e3e",
+        "bytes": 4370,
+        "sha256": "0629e77af5ffc8c28dd402fe87ca16fb355e7dd122a6cd9d54c62c30364292b2",
+        "parentOffset": 89,
+        "candidateOffset": 95,
+        "preparentOffset": 89
+      },
+      {
+        "name": "entry_resource_and_tool_gates",
+        "git": "0ff4431087c5f9197a4ddd1cdf0d0f28c0681788",
+        "bytes": 1018,
+        "sha256": "233e202c1c6440a689ef0b6b55f8cf9e6b29b04aa7e39d9e4e0d04eb0c1bdfe7",
+        "parentOffset": 4459,
+        "candidateOffset": 4465,
+        "preparentOffset": 4459
+      },
+      {
+        "name": "original_fetch_and_parse_loop",
+        "git": "3e71020b0509a9b9c5b89b2716f07cbe725cb24f",
+        "bytes": 1081,
+        "sha256": "f836d0679e898b7133963aec107c6f9f5cf52f55f9a7b17ecd8bf04128fb8072",
+        "parentOffset": 6400,
+        "candidateOffset": 5731,
+        "preparentOffset": 6864
+      }
+    ],
+    "allSourceClaimedOffsetsBytesAndHashesRecomputed": true,
+    "rawPythonRecord": {
+      "git": "dae98c05652b001746bf56fefedf16bf510592c6",
+      "bytes": 2169,
+      "sha256": "033deb667684ca7b42b3a45c57d2dfd1e17ff0ece6cecbc6802c9b5eeeacdbbc",
+      "wholeExact": true,
+      "binding": "Exact embedded 2,169-byte original raw JSON string; the large nanosecond decimal tokens are preserved as source bytes, not recreated through a lossy JSON parse/stringify.",
+      "usedFields": "Original interpreter version, requested/resolved path, full link and physical tuple, hash and size.",
+      "historicalCapacityAndRootFieldsAreNotFreshAdmission": true
+    }
+  },
+  "selectedInputJoin": {
+    "git": "bbeeb84c681bed6ece747213cdf1b95375889493",
+    "bytes": 34964,
+    "sha256": "95e421ed5ea893e2be352ca8878b6ab1fe1571abe82cfedbb98776fb37548fa9",
+    "sourceDerivedFunctionNames": [
+      "now",
+      "digest",
+      "filehash",
+      "bounded_identity",
+      "create",
+      "allocated",
+      "family",
+      "reap_adopted",
+      "signal_owned",
+      "process_memory",
+      "closed_log",
+      "safe_relative",
+      "parse_index",
+      "tool_observation",
+      "stable_fields",
+      "procrows",
+      "read_owned_payload",
+      "run_command",
+      "directory_identity",
+      "receipt_parent_is_owned",
+      "execution_allocation",
+      "checkpoint",
+      "original_blob",
+      "git_metadata_observation",
+      "source_inventory",
+      "source_inventory_record",
+      "capture_source",
+      "verify_boundary",
+      "temporary_capture",
+      "share17_oracle"
+    ],
+    "sourceDerivedNamesOnly": true,
+    "actualASTObservedByReviewer": false,
+    "expectedNamesAreReportingExpectationsNotAddedCodePredicates": true,
+    "qualifierSelectsExactlyOneFixedBody": true,
+    "pinsLiteralEqualsSourceAndAuthorSelection": true,
+    "fullSelectedBodyAlreadyReadAndHashJoined": true,
+    "correspondingWorkflow": {
+      "git": "92d3257dc4bdbd803a25cffdd6719717d70f5e33",
+      "bytes": 325720,
+      "sha256": "82acee578641eef2aad5011da5983013a437842519161bbc7fec8f84d307026d"
+    },
+    "projectionSource": "bb240a7fad581ebb0be1d9620c0421b064f5220e",
+    "projectionAuthor": "687fa51452ee292eafbc73582921ba412de84966",
+    "projectionMechanics": "de1b1fb44c73cca7c712e28e5c80120360d6e192",
+    "soleProjectionPeer": "bbbe831de5b2aece31034c83d9e6f0517faffae0",
+    "priorCompleteWorkflowHeredocAndExteriorSourceProofReused": true,
+    "workflowFetchedOrParsedByNewQualifier": false,
+    "noArbitraryRefSelectionIntroduced": true
+  },
+  "semanticReview": {
+    "optimizedPython": "The original unconditional sys.flags.optimize refusal remains before all assertions. UID and effective UID must both equal 999.",
+    "resourceEntry": "Fresh MemAvailable >= 6 GiB and /mnt/development statvfs available bytes >= 4 GiB remain unchanged; retained historical measurements are not admission.",
+    "interpreter": "Both original full link/physical observations and exact Python 3.12.3 sys.version/path/content expectations remain, with before/after equality.",
+    "gh": "Original /usr/bin/gh initial 41,373,856-byte length and SHA256 plus final full SHA256 remain. The source does not claim a new gh physical tuple check.",
+    "fetch": "One fixed gh api Git-blob GET. The original 12-second subprocess timeout, returncode-zero, empty stderr and <=150,000-byte captured stdout checks remain.",
+    "content": "Response sha and base64 encoding plus decoded full byte count, SHA256 and Git blob identity must match the one fixed bbeeb body.",
+    "compiler": "Original ast.parse followed by compile(tree, name, 'exec', dont_inherit=True, optimize=0) creates a code object in memory. The selected body is neither imported nor executed and no bytecode file is written. The word exec is compile mode, not execution.",
+    "reporting": "Successful qualification can report PASS_SYNTAX_ONLY and one AST_AND_BYTECODE_COMPILE_ONLY result. Hosted controller, original17 and native remain NOT_RUN; YAML is NOT_PARSED and bash NOT_CHECKED.",
+    "failure": "Original transport, capacity, tool, assertion or parse/compile failures propagate. No retry, polling, synthetic receipt or failed-outcome rewriting was introduced.",
+    "noProductOrNativeInvocationAdded": true,
+    "noNewFrameworkOrParserAdded": true
+  },
+  "boundsAndPrecisions": {
+    "availableRAMBytes": 6442450944,
+    "freeDiskBytes": 4294967296,
+    "entryDiskPath": "/mnt/development",
+    "perGitSubprocessTimeoutSeconds": 12,
+    "perCapturedStdoutMaximumBytes": 150000,
+    "responseLimitIsPostCaptureAssertionNotStreamingQuota": true,
+    "selectedRawBytes": 34964,
+    "selectedUnwrappedBase64Bytes": 46620,
+    "actualAPIEnvelopeMustStillPassOriginalCap": true,
+    "excludedWorkflowRawBytes": 325720,
+    "excludedWorkflowUnwrappedBase64Bytes": 434296,
+    "wholeWorkflowExceedsResponseCapAndIsNotPython": true,
+    "wholeOperationWatchdog": "Not present in the retained qualifier; elapsed time is reported. No whole-operation deadline is claimed.",
+    "hardRSSLimit": "Not present in this retained qualifier; original entry floors and peak-self observation remain. No new limit is inferred.",
+    "providerTimeout": "Outside the source qualifier; Root's actual invocation remains separately attributable.",
+    "ownReturn": "Not established by a source review or syntax result; actual provider/return evidence remains separate.",
+    "noFutureResourceFitClaim": true
+  },
+  "preservedHistory": {
+    "originalE5Qualifier": "Historical actual NOT_RUN",
+    "shareRun49184597452": "FAILED before original fixture launch; original17 NOT_RUN",
+    "shareRun49188297899": "FAILED before original fixture launch; original17 NOT_RUN",
+    "priorNamespaceSourcePeer": "bbbe831de5b2aece31034c83d9e6f0517faffae0",
+    "noHistoricalReceiptOrVerdictRewritten": true
+  },
+  "reviewerOperations": {
+    "immutableGitConnectorReads": true,
+    "pureJavaScriptTextHashForwardInverseAndStrictPatchAnalysis": true,
+    "selectedPythonASTCompileOrImport": false,
+    "shellOrPythonCommand": false,
+    "hostOrNativeCalls": false,
+    "fixtureOrProducerExecution": false,
+    "artifactURLCalls": false,
+    "sourceFilesystemWrites": false,
+    "treeCommitRefMutation": false,
+    "newUnreferencedReviewBlobPublicationOnly": true
+  },
+  "statusAtSeal": {
+    "sourceReview": "CLEAR",
+    "qualifierExecution": "NOT_RUN_BY_REVIEWER",
+    "currentSyntaxOutcome": "NOT_ESTABLISHED_BY_THIS_PEER",
+    "hostedController": "NOT_RUN_BY_THIS_PEER",
+    "originalSeventeenTests": "NOT_RUN_BY_THIS_PEER",
+    "workflowYAML": "NOT_PARSED",
+    "bashSyntax": "NOT_CHECKED",
+    "native": "NOT_RUN_BY_THIS_PEER"
+  },
+  "rootHandoff": {
+    "acceptedSourceOnlyEntry": "Exact e5fc8686a58249ef04215895f5b73f1e29b76298 with its sole fixed bbeeb input, when the unchanged fresh resource and tool gates pass.",
+    "requiredActualEvidence": [
+      "Complete unmodified provider result",
+      "Actual one-result syntax output with exact bbeeb identity",
+      "Original interpreter before/after observations",
+      "Separate owned process/provider return as applicable"
+    ],
+    "sourceDecisionDoesNotAuthorizeGateRelaxationOrBroaderFormatChecking": true,
+    "noAdditionalAuthorCorrectionRequired": true
+  }
+}

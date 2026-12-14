@@ -1,0 +1,66 @@
+{
+  "schema": "original-share17-second-failure-publisher-fixed-binding-v1",
+  "author": "/root",
+  "repository": "davidpovarsky/hanlin-ai",
+  "parent": {
+    "git": "4c942d29f5a0a8f4a4f311137f1517a9d1257676",
+    "actualTransport": "f5e260c0e2daaf4eb8dff35b4626abfb18d95716",
+    "solePeer": "cdadac1cb3da57839158109f4c553db8933d3417"
+  },
+  "candidate": {
+    "git": "3e38a49d91dfad62f0f3b0ee611dfc138c768766",
+    "bytes": 2523,
+    "sha256": "947b7100832889008561e03c9b50784ca7f934cb709e6d1210388c47a97f821b"
+  },
+  "groups": [
+    {
+      "label": "artifact identity",
+      "before": "16705053061",
+      "after": "16706388494",
+      "beforeGit": "4c942d29f5a0a8f4a4f311137f1517a9d1257676",
+      "afterGit": "322e502e697f7a55d9179395049d3034f1e1bfa4"
+    },
+    {
+      "label": "actual ZIP length",
+      "before": "1641776",
+      "after": "1641783",
+      "beforeGit": "322e502e697f7a55d9179395049d3034f1e1bfa4",
+      "afterGit": "bf331f21751e127dfe323c68de57a83246a1d954"
+    },
+    {
+      "label": "actual ZIP SHA256",
+      "before": "f9fc79249a86cf378454a02963e01af85d60a517a9ed1b2a299463326c216934",
+      "after": "83a8dd692c8c93e08c2feaf148761e48fd5ca7041fc0ed058abffbaab594c4d9",
+      "beforeGit": "bf331f21751e127dfe323c68de57a83246a1d954",
+      "afterGit": "3e38a49d91dfad62f0f3b0ee611dfc138c768766"
+    }
+  ],
+  "wholeInverse": true,
+  "onlyThreeLiteralBindings": true,
+  "fixed": {
+    "artifact": 16706388494,
+    "run": 49188297899,
+    "job": 151317152958,
+    "driver": "d79c8ce25abbdd9e3164840a39e51a998cfce5e8",
+    "zipBytes": 1641783,
+    "zipSHA256": "83a8dd692c8c93e08c2feaf148761e48fd5ca7041fc0ed058abffbaab594c4d9",
+    "members": 18
+  },
+  "unchanged": {
+    "entryRAM": 6442450944,
+    "entryDisk": 4294967296,
+    "ZIPReadCap": 4194305,
+    "logicalCap": 33554432,
+    "memberCap": 8388608,
+    "GETSeconds": 20,
+    "POSTSeconds": 15,
+    "iterationStartBudgetSeconds": 100,
+    "notGlobalWatchdog": true,
+    "allCRCAndSafeMemberChecks": true,
+    "pinnedGH": true,
+    "sourceCommands": 0,
+    "extraction": false
+  },
+  "actualOutcome": "NOT_RUN",
+  "next": "Sole source peer, fresh original6/4 entry observation, then exactly one URL acquisition and original publisher invocation by Root."
+}
