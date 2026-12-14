@@ -4,8 +4,23 @@ import Foundation
 import HanlinPlatformContracts
 import SwiftAISDK
 
-public enum HanlinNativeStructuredResponseError: String, Error, Sendable {
+public enum HanlinNativeStructuredResponseError: String, LocalizedError, Sendable {
     case unsupportedProviderOrModel, invalidResponse, incompleteResponse, outputLimitExceeded
+
+    /// Readable Foundation fallback for every host, including headless consumers.
+    /// Presentation hosts can resolve these messages through their localization tables.
+    public var errorDescription: String? {
+        switch self {
+        case .unsupportedProviderOrModel:
+            return "This model does not support interactive responses. Choose another model."
+        case .invalidResponse:
+            return "The response could not be displayed. Try again."
+        case .incompleteResponse:
+            return "The response did not finish. Try again."
+        case .outputLimitExceeded:
+            return "The response is too large. Ask for a shorter response."
+        }
+    }
 }
 
 /// An explicit MODEL response contract in the existing engine, not a tool result or prose detector.

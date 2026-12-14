@@ -10,6 +10,19 @@ import Testing
 /// These tests execute the pinned production Responses adapter with intercepted HTTP.
 /// They prove provider-wire mapping and canonical delivery, not live-model/renderer acceptance.
 @Suite struct HanlinNativeStructuredResponseTests {
+    @Test(arguments: [HanlinNativeStructuredResponseError.unsupportedProviderOrModel,
+                      .invalidResponse, .incompleteResponse, .outputLimitExceeded])
+    func structuredFailuresKeepReadableDescriptionsThroughFoundation(
+        _ error: HanlinNativeStructuredResponseError
+    ) throws {
+        let description = try #require(error.errorDescription)
+        let erased: any Error = error
+        #expect(!description.isEmpty)
+        #expect(erased.localizedDescription == description)
+        #expect((error as NSError).localizedDescription == description)
+        #expect(!description.contains("HanlinChatCore"))
+    }
+
     private static func configuration(model: String = HanlinNativeStructuredResponse.modelID,
                                       api: String = "openai-responses") -> HanlinChatModelConfiguration {
         .init(modelID: model, company: "OPENAI", apiType: api,
@@ -192,7 +205,11 @@ import Testing
             for try await event in source {
                 if case .structuredPart = event { Issue.record("Rejected batch partially published") }
             }
-        } catch { #expect(error as? HanlinNativeStructuredResponseError == .invalidResponse); failed = true }
+        } catch {
+            #expect(error as? HanlinNativeStructuredResponseError == .invalidResponse)
+            #expect(error.localizedDescription == "The response could not be displayed. Try again.")
+            failed = true
+        }
         #expect(failed)
     }
 

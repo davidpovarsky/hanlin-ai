@@ -46,6 +46,98 @@
           }
         }
       }
+    },
+    "This model does not support interactive responses. Choose another model.": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "This model does not support interactive responses. Choose another model."
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "המודל שנבחר אינו תומך בתשובות אינטראקטיביות. יש לבחור מודל אחר."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "所选模型不支持交互式回答。请选择其他模型。"
+          }
+        }
+      }
+    },
+    "The response could not be displayed. Try again.": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "The response could not be displayed. Try again."
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "לא ניתן להציג את התשובה שהתקבלה. אפשר לנסות שוב."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "无法显示收到的回答。请重试。"
+          }
+        }
+      }
+    },
+    "The response did not finish. Try again.": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "The response did not finish. Try again."
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "התשובה לא הושלמה. אפשר לנסות שוב."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "回答尚未完成。请重试。"
+          }
+        }
+      }
+    },
+    "The response is too large. Ask for a shorter response.": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "The response is too large. Ask for a shorter response."
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "התשובה ארוכה מדי. אפשר לבקש תשובה קצרה יותר."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "回答过长。请请求更简短的回答。"
+          }
+        }
+      }
     }
   },
   "version": "1.0"

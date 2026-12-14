@@ -10,6 +10,23 @@ struct HanlinLocalizationTests {
     }
 
     #if canImport(Darwin)
+    @Test(arguments: ["en", "he", "zh-Hans"])
+    func structuredFailureMessagesUseOriginalTranslatedResources(locale: String) throws {
+        let languageURL = try #require(HanlinLocalization.bundle.url(forResource: locale, withExtension: "lproj"))
+        let language = try #require(Bundle(url: languageURL))
+        let messages: [(String, String, String)] = [
+            ("This model does not support interactive responses. Choose another model.", "המודל שנבחר אינו תומך בתשובות אינטראקטיביות. יש לבחור מודל אחר.", "所选模型不支持交互式回答。请选择其他模型。"),
+            ("The response could not be displayed. Try again.", "לא ניתן להציג את התשובה שהתקבלה. אפשר לנסות שוב.", "无法显示收到的回答。请重试。"),
+            ("The response did not finish. Try again.", "התשובה לא הושלמה. אפשר לנסות שוב.", "回答尚未完成。请重试。"),
+            ("The response is too large. Ask for a shorter response.", "התשובה ארוכה מדי. אפשר לבקש תשובה קצרה יותר.", "回答过长。请请求更简短的回答。")
+        ]
+        for (english, hebrew, chinese) in messages {
+            let expected = locale == "he" ? hebrew : locale == "zh-Hans" ? chinese : english
+            #expect(language.localizedString(forKey: english, value: nil,
+                table: "ConversationUIErrors") == expected)
+        }
+    }
+
     @Test func deferredOriginalTitleKeepsItsTableLocaleAndBundle() {
         let locale = Locale(identifier: "he")
         let resource = HanlinLocalization.resource("Response stopped",

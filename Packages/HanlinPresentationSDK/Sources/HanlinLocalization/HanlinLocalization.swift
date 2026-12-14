@@ -5,6 +5,14 @@ import Foundation
 public enum HanlinLocalization {
     public static var bundle: Bundle { .module }
 
+    /// Localizes known conversation failures in the original SDK bundle while
+    /// preserving descriptions supplied by providers and host applications.
+    public static func errorDescription(_ error: any Error) -> String {
+        let fallback = error.localizedDescription
+        return bundle.localizedString(forKey: fallback, value: fallback,
+            table: "ConversationUIErrors")
+    }
+
     #if canImport(Darwin)
     /// Creates an original Hanlin title before deferred localization. Keep
     /// interpolation, the caller's table and locale in the resource itself.
