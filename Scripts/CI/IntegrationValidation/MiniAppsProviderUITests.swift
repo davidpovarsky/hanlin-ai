@@ -44,7 +44,8 @@ final class MiniAppsProviderUITests: XCTestCase {
         cancel.tap()
         app.buttons["hanlin-apps-more"].tap()
         XCTAssertTrue(app.buttons["hanlin-share-inbox-link"].waitForExistence(timeout: 10))
-        XCTAssertTrue(app.buttons["hanlin-hidden-apps"].exists)
+        XCTAssertFalse(app.buttons["hanlin-hidden-apps"].exists,
+                       "QA04 forbids a Hidden Apps management route.")
     }
 
     @MainActor

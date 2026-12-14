@@ -95,13 +95,67 @@ private func invocation(id: UUID = UUID(), text: String = "שלום 🙂") -> Mi
     let cold = try MiniAppBridgeStore(containerURL: root)
     let preferences = try cold.preferences()
     #expect(preferences.favorites == ["b", "c", "a"])
-    #expect(preferences.hidden == ["d"])
+    #expect(preferences.hidden.isEmpty)
     #expect(!preferences.opensInNewWindow)
-    #expect(preferences.orderedItems(try cold.loadCatalog()).map(\.id) == ["b", "c", "a"])
+    #expect(preferences.orderedItems(try cold.loadCatalog()).map(\.id) == ["b", "c", "a", "d"])
     try cold.updatePreferences { $0.setFavorite("d", true) }
     #expect(try cold.preferences().hidden.isEmpty)
     try cold.updatePreferences { $0.setFavorite("b", false) }
     #expect(try cold.preferences().orderedItems(catalog).map(\.id) == ["c", "a", "d", "b"])
+}
+
+@Test func legacyHiddenPreferencesRestoreEveryInstalledAppWithoutLosingFavorites() throws {
+    let (root, store) = try fixture()
+    defer { try? FileManager.default.removeItem(at: root) }
+    let catalog = ["a", "b", "c"].map { MiniAppCatalogItem(id: $0, title: $0) }
+    try store.publishCatalog(catalog)
+
+    // Exercise migration beside genuine persisted transport, not a replacement store.
+    let pending = invocation(text: "pending שלום")
+    let completed = invocation(text: "completed 👩‍💻")
+    try store.enqueue(pending)
+    try store.enqueue(completed)
+    let attachmentBytes = Data("unchanged attachment שלום 👩‍💻".utf8)
+    let attachment = try store.writeAttachment(attachmentBytes, name: "original.txt",
+                                               typeIdentifier: "public.text")
+    let result = MiniAppResult(requestID: completed.id,
+                               items: [.init(kind: .text, text: "original result"), attachment])
+    try store.complete(result)
+    #expect(try store.acknowledgeResult(id: completed.id, sourceAppID: completed.source.appID))
+    let protectedFiles = [
+        store.rootURL.appendingPathComponent("catalog.json"),
+        store.rootURL.appendingPathComponent("requests/\(pending.id.uuidString.lowercased()).json"),
+        store.rootURL.appendingPathComponent("requests/\(completed.id.uuidString.lowercased()).json"),
+        try store.attachmentURL(id: #require(attachment.attachmentID))
+    ]
+    let originalBytes = try protectedFiles.map { (url: $0, bytes: try Data(contentsOf: $0)) }
+
+    let legacy = Data(#"{"schemaVersion":1,"value":{"favorites":["a","a"],"hidden":["b","a"],"opensInNewWindow":false}}"#.utf8)
+    let preferencesFile = store.rootURL.appendingPathComponent("preferences.json")
+    try legacy.write(to: preferencesFile)
+    let preferences = try store.preferences()
+    #expect(preferences.hidden.isEmpty)
+    #expect(preferences.favorites == ["a"])
+    #expect(!preferences.opensInNewWindow)
+    #expect(preferences.orderedItems(catalog).map(\.id) == ["a", "b", "c"])
+    #expect(try Data(contentsOf: preferencesFile) == legacy,
+            "A normalized read must not rewrite the historical on-disk preference record.")
+
+    try store.updatePreferences { $0.setVisible("a", false) }
+    let cold = try MiniAppBridgeStore(containerURL: root)
+    #expect(try cold.preferences().favorites == ["a"])
+    #expect(try cold.preferences().hidden.isEmpty)
+    #expect(try !cold.preferences().opensInNewWindow)
+    #expect(try cold.loadCatalog() == catalog)
+    #expect(try cold.pendingRequests() == [pending])
+    #expect(try cold.request(id: completed.id) == completed)
+    #expect(try cold.result(id: completed.id) == result)
+    #expect(try cold.pendingResults(sourceAppID: completed.source.appID).isEmpty)
+    #expect(try !cold.acknowledgeResult(id: completed.id, sourceAppID: completed.source.appID))
+    for entry in originalBytes {
+        #expect(try Data(contentsOf: entry.url) == entry.bytes,
+                "Preference migration must preserve catalog, request, result, acknowledgement and attachment bytes.")
+    }
 }
 
 @Test func filteredFavoriteReorderPreservesOtherSlotsAndConcurrentChanges() throws {

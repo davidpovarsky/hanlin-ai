@@ -58,7 +58,12 @@ public struct HanlinMiniAppsCatalogView: View {
             refreshCatalog: refreshCatalog,
             onLaunch: { item in open { try await provider.launch(item) } },
             onLaunchPackage: { packageID in open { try await provider.launch(packageID: packageID) } },
-            presentsSourceReader: true
+            presentsSourceReader: true,
+            onSetFavorites: { ids, favorite in
+                try MiniAppBridgeStore().updatePreferences { preferences in
+                    for id in ids { preferences.setFavorite(id, favorite) }
+                }
+            }
         ) {
             if let onOpenDeveloperStudio {
                 ToolbarItem(placement: .topBarTrailing) {

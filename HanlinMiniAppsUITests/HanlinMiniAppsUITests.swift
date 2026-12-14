@@ -174,7 +174,7 @@ final class HanlinMiniAppsUITests: XCTestCase {
                        "A widget-only package must not advertise an application launch.")
     }
 
-    func testOriginalCardMenuHideRestoreAndSearch() {
+    func testOriginalCardMenuSelectionAndSearchHaveNoHide() {
         app.launch()
         let card = app.buttons["hanlin-package-card-Swift Parity"].firstMatch
         revealCard(card)
@@ -182,24 +182,41 @@ final class HanlinMiniAppsUITests: XCTestCase {
         XCTAssertTrue(actions.waitForExistence(timeout: 10))
         actions.tap()
         XCTAssertTrue(app.buttons["Open"].waitForExistence(timeout: 10))
-        XCTAssertTrue(app.buttons["Hide App"].exists)
+        XCTAssertFalse(app.buttons["Hide App"].exists)
+        XCTAssertFalse(app.buttons["Delete App"].exists,
+                       "A built-in Swift app must not advertise a package deletion.")
         app.buttons["App Information"].tap()
         XCTAssertTrue(app.navigationBars["App Information"].waitForExistence(timeout: 10))
         app.navigationBars["App Information"].buttons["Done"].tap()
 
-        app.buttons["Edit"].tap()
-        let hide = app.buttons["Hide Swift Parity"].firstMatch
-        XCTAssertTrue(hide.waitForExistence(timeout: 10))
-        hide.tap()
-        XCTAssertTrue(card.waitForNonExistence(timeout: 10))
-        app.buttons["Done"].tap()
+        let edit = app.buttons["hanlin-apps-edit"]
+        edit.tap()
+        XCTAssertFalse(app.buttons["Hide Swift Parity"].exists)
+        let delete = app.buttons["hanlin-apps-delete-selected"]
+        XCTAssertTrue(delete.waitForExistence(timeout: 10))
+        XCTAssertFalse(delete.isEnabled)
+        card.tap()
+        XCTAssertTrue(card.isSelected,
+                      "Editing selects the real card instead of hiding or launching it.")
+        XCTAssertFalse(delete.isEnabled,
+                       "Selecting a built-in app must not permit deletion.")
+        card.tap()
+        XCTAssertFalse(card.isSelected)
+        let selectAll = app.buttons["hanlin-apps-select-all"]
+        XCTAssertTrue(selectAll.isEnabled)
+        selectAll.tap()
+        XCTAssertTrue(card.isSelected)
+        XCTAssertFalse(delete.isEnabled,
+                       "A selection containing a built-in app cannot be uninstalled.")
+        selectAll.tap()
+        XCTAssertFalse(card.isSelected)
+        edit.tap()
 
         app.buttons["hanlin-apps-more"].tap()
-        app.buttons["hanlin-hidden-apps"].tap()
-        XCTAssertTrue(app.navigationBars["Hidden Apps"].waitForExistence(timeout: 10))
-        XCTAssertFalse(app.staticTexts["Bundled Swift Apps"].exists)
-        app.buttons["hanlin-unhide-app-hanlin.demo.swift-parity"].tap()
-        app.buttons["hanlin-hidden-apps-done"].tap()
+        XCTAssertTrue(app.buttons["hanlin-share-inbox-link"].waitForExistence(timeout: 10))
+        XCTAssertFalse(app.buttons["hanlin-hidden-apps"].exists)
+        app.terminate()
+        app.launch()
         revealCard(card)
 
         let search = app.searchFields["Search Apps"].firstMatch
@@ -208,6 +225,80 @@ final class HanlinMiniAppsUITests: XCTestCase {
         search.tap()
         search.typeText("Swift Parity")
         XCTAssertTrue(card.waitForExistence(timeout: 10))
+        let screenshot = XCTAttachment(screenshot: app.screenshot())
+        screenshot.name = "Original catalog selection and cold search without hiding"
+        screenshot.lifetime = .keepAlways
+        add(screenshot)
+    }
+
+    func testInstalledPackageDeletionRequiresConfirmationAndSurvivesColdRelaunch() {
+        executionTimeAllowance = 300
+        app.launch()
+        let addPackage = app.buttons["hanlin-apps-add"].firstMatch
+        XCTAssertTrue(addPackage.waitForExistence(timeout: 30))
+        addPackage.tap()
+        app.hanlinSelectPackageArchive("HanlinScriptUIValid")
+        let install = app.buttons["hanlin-package-install"]
+        XCTAssertTrue(install.waitForExistence(timeout: 30))
+        XCTAssertTrue(install.isEnabled)
+        install.tap()
+        let installed = XCTNSPredicateExpectation(predicate: NSPredicate(format: "exists == false"), object: install)
+        XCTAssertEqual(XCTWaiter.wait(for: [installed], timeout: 60), .completed)
+        app.hanlinFinishPackageImport()
+
+        let card = app.buttons["hanlin-package-card-Hanlin ScriptUI Valid"].firstMatch
+        for confirmsDeletion in [false, true] {
+            revealCard(card)
+            card.press(forDuration: 1)
+            let information = app.buttons["hanlin-package-information-menu-item"].firstMatch
+            XCTAssertTrue(information.waitForExistence(timeout: 10))
+            information.tap()
+            let uninstall = app.buttons["hanlin-package-uninstall"].firstMatch
+            for _ in 0..<8 {
+                if uninstall.exists && uninstall.isHittable { break }
+                app.swipeUp()
+            }
+            XCTAssertTrue(uninstall.exists && uninstall.isHittable)
+            uninstall.tap()
+            let confirm = app.buttons["hanlin-confirm-package-uninstall"].firstMatch
+            XCTAssertTrue(confirm.waitForExistence(timeout: 10),
+                          "The real uninstall must wait for the explicit destructive confirmation.")
+            let screenshot = XCTAttachment(screenshot: app.screenshot())
+            screenshot.name = confirmsDeletion ? "Confirm installed package deletion" : "Cancel installed package deletion"
+            screenshot.lifetime = .keepAlways
+            add(screenshot)
+            if confirmsDeletion {
+                confirm.tap()
+                XCTAssertTrue(addPackage.waitForExistence(timeout: 30),
+                              "Successful package absence must return to the original catalog.")
+                XCTAssertTrue(card.waitForNonExistence(timeout: 15))
+            } else {
+                app.buttons["Cancel"].firstMatch.tap()
+                XCTAssertTrue(confirm.waitForNonExistence(timeout: 10))
+                let done = app.buttons["hanlin-package-details-done"].firstMatch
+                XCTAssertTrue(done.waitForExistence(timeout: 10))
+                done.tap()
+                revealCard(card)
+                app.terminate()
+                app.launch()
+                revealCard(card)
+            }
+        }
+
+        app.terminate()
+        app.launch()
+        XCTAssertTrue(addPackage.waitForExistence(timeout: 30))
+        let search = app.searchFields["Search Apps"].firstMatch
+        if !search.isHittable { app.swipeDown() }
+        XCTAssertTrue(search.waitForExistence(timeout: 15))
+        search.tap()
+        search.typeText("Hanlin ScriptUI Valid")
+        XCTAssertTrue(card.waitForNonExistence(timeout: 15),
+                      "A confirmed uninstall must remain absent after the product process restarts.")
+        let screenshot = XCTAttachment(screenshot: app.screenshot())
+        screenshot.name = "Confirmed package uninstall persisted after cold launch"
+        screenshot.lifetime = .keepAlways
+        add(screenshot)
     }
 
     func testStudioComponentReferencePreservesDraftWithoutSubmitting() throws {
