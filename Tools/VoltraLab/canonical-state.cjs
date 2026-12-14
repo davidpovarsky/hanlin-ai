@@ -18,16 +18,22 @@ function createCanonicalValidator(sourceRoot,{python='python3'}={}){
     throw new TypeError('Canonical iTorahPush source root is required');
   }
   let root;
-  try {
-    root=realpathSync(sourceRoot);
-    for(const [name,expected] of Object.entries(lock.sources)){
-      const actual=createHash('sha256').update(readFileSync(join(root,name))).digest('hex');
-      if(actual!==expected)throw new Error('source hash mismatch');
+  function verifySource(){
+    try {
+      const currentRoot=realpathSync(sourceRoot);
+      if(root!==undefined && currentRoot!==root)throw new Error('source root changed');
+      root=currentRoot;
+      for(const [name,expected] of Object.entries(lock.sources)){
+        const actual=createHash('sha256').update(readFileSync(join(root,name))).digest('hex');
+        if(actual!==expected)throw new Error('source hash mismatch');
+      }
+    } catch {
+      throw new TypeError('Canonical iTorahPush source is unavailable or differs from the pinned revision');
     }
-  } catch {
-    throw new TypeError('Canonical iTorahPush source is unavailable or differs from the pinned revision');
   }
+  verifySource();
   return (state,now)=>{
+    verifySource();
     const input=JSON.stringify({state,now},jsonValue);
     if(Buffer.byteLength(input,'utf8')>32768)throw new TypeError('Validation request exceeds transport bound');
     const result=spawnSync(python,['-I',join(__dirname,'canonical-state.py'),root],{

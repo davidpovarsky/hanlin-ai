@@ -110,3 +110,25 @@ test('canonical validation returns a detached state snapshot',()=>{
  input.metrics[0].value='changed';
  assert.equal(accepted.metrics[0].value,'1');
 });
+
+test('canonical checkout drift is rejected before validator invocation',()=>{
+ const {createCanonicalValidator}=require('./canonical-state.cjs');
+ const {mkdtempSync,mkdirSync,copyFileSync,appendFileSync,existsSync,rmSync}=require('node:fs');
+ const {tmpdir}=require('node:os'),{join}=require('node:path');
+ const root=mkdtempSync(join(tmpdir(),'voltra-canonical-drift-'));
+ try {
+  mkdirSync(join(root,'server'));
+  for(const name of Object.keys(require('./canonical-validator.lock.json').sources)) {
+   copyFileSync(join(process.env.ITORAH_PUSH_ROOT,name),join(root,name));
+  }
+  const validate=createCanonicalValidator(root);
+  assert.equal(validate(base,now).title,base.title);
+  const marker=join(root,'unexpected-import');
+  appendFileSync(join(root,'server/agent_live_activity.py'),
+   '\nwith open('+JSON.stringify(marker)+', "w") as marker:\n    marker.write("unexpected import")\n');
+  assert.throws(()=>validate(base,now),/differs from the pinned revision/);
+  assert.equal(existsSync(marker),false,'changed validator must not be imported');
+ } finally {
+  rmSync(root,{recursive:true,force:true});
+ }
+});
