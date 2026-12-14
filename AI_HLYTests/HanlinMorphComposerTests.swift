@@ -100,21 +100,22 @@ struct HanlinMorphComposerTests {
         #expect(HanlinMorphGeometry.editorBudget(availableHeight: 100, accessoryHeight: 100, inputHeight: 300, editorHeight: 200, toolbarHeight: 60, isExpanded: true) == 0)
     }
 
-    @Test("Panel material stays directly adjacent to the bottom launcher at every input height")
+    @Test("Panel material reaches the bottom launcher before native glass blending")
     func originalLauncherConnection() {
-        // Test both real minimum chrome (102 points) and the grown editor;
-        // checking only adjacent stack spacing missed the shipping regression.
+        // Keep the real minimum chrome and grown-editor matrix. A gap below
+        // the merge distance can still enclose a void among three rounded
+        // surfaces, so their material bounds must meet before native blending.
         for inputHeight in [CGFloat(52), 70, 102, 150, 240, 500, 900] {
             let extensionHeight = HanlinMorphGeometry.panelGlassExtension(inputHeight: inputHeight)
             let panelContentBottom: CGFloat = 300
             let launcherTop = panelContentBottom + 13 + max(0, inputHeight - 52)
             let materialBottom = panelContentBottom + extensionHeight
-            #expect(launcherTop - materialBottom == 13)
+            #expect(launcherTop - materialBottom == 0)
             #expect(launcherTop - materialBottom < HanlinMorphStyle.glassMergeDistance)
-            #expect(HanlinMorphGeometry.launcherPanelGap(inputHeight: inputHeight) == 13)
+            #expect(HanlinMorphGeometry.launcherPanelGap(inputHeight: inputHeight) == 0)
         }
-        #expect(HanlinMorphGeometry.panelGlassExtension(inputHeight: 52) == 0)
-        #expect(HanlinMorphGeometry.panelGlassExtension(inputHeight: 102) == 50)
+        #expect(HanlinMorphGeometry.panelGlassExtension(inputHeight: 52) == 13)
+        #expect(HanlinMorphGeometry.panelGlassExtension(inputHeight: 102) == 63)
         #expect(HanlinMorphStyle.launcherInputSpacing < HanlinMorphStyle.glassMergeDistance)
         #expect(HanlinMorphStyle.panelInputSpacing < HanlinMorphStyle.glassMergeDistance)
     }
