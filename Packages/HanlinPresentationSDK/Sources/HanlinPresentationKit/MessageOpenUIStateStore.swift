@@ -91,7 +91,7 @@ public final class MessageOpenUIStateStore {
     /// only the fields it has mounted. Exact equal updates do not echo forever.
     public func merge(_ updates: [String: PresentationValue]) {
         let merged = values.merging(updates) { _, new in new }
-        guard merged != values else { return }
+        guard !rendererValuesEqual(.object(merged), .object(values)) else { return }
         values = merged; changed()
     }
     public func set(_ value: PresentationValue, for key: String) { merge([key: value]) }
@@ -112,23 +112,38 @@ public final class MessageOpenUIStateStore {
         var candidate = snapshot
         candidate.values = merged
         try validate(candidate)
-        guard merged != values else { return }
+        guard !rendererValuesEqual(.object(merged), .object(values)) else { return }
         values = merged; changed()
     }
 
     private func rendererUpdates(_ next: [String: PresentationValue], previous: [String: PresentationValue]) -> [String: PresentationValue] {
         var updates: [String: PresentationValue] = [:]
-        for (key, value) in next where value != previous[key] {
+        for (key, value) in next where !rendererValuesEqual(value, previous[key]) {
             if !key.hasPrefix("$"), let fields = value.object, fields["componentType"] == nil {
                 let oldFields = previous[key]?.object ?? [:]
                 var currentFields = values[key]?.object ?? [:]
-                for (field, fieldValue) in fields where fieldValue != oldFields[field] {
+                for (field, fieldValue) in fields where !rendererValuesEqual(fieldValue, oldFields[field]) {
                     currentFields[field] = fieldValue
                 }
                 updates[key] = .object(currentFields)
             } else { updates[key] = value }
         }
         return updates
+    }
+    // Keep the original JavaScript string values through nested form state.
+    private func rendererValuesEqual(_ left: PresentationValue?, _ right: PresentationValue?) -> Bool {
+        switch (left, right) {
+        case (.some(.string(let left)), .some(.string(let right))):
+            return left.utf8.elementsEqual(right.utf8)
+        case (.some(.array(let left)), .some(.array(let right))):
+            return left.count == right.count &&
+                zip(left, right).allSatisfy { rendererValuesEqual($0.0, $0.1) }
+        case (.some(.object(let left)), .some(.object(let right))):
+            return left.count == right.count &&
+                left.allSatisfy { rendererValuesEqual($0.value, right[$0.key]) }
+        default:
+            return left == right
+        }
     }
     public func setExpanded(_ expanded: Bool, activityID: String) {
         let wasExpanded = expandedActivityIDs.contains(activityID)

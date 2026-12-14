@@ -62,6 +62,68 @@ private func host(app: String = "hanlin", version: Int = 1,
     #expect(restored.values == store.values)
 }
 
+@MainActor @Test(arguments: [false, true])
+func rendererStringChangesPreserveRawValuesAndSiblingState(validating: Bool) throws {
+    let id = UUID()
+    let store = MessageOpenUIStateStore(snapshot: .init(
+        identity: .init(appID: "hanlin", conversationID: id, messageID: UUID()),
+        profile: try ProfileResolver.resolve(host: host(), conversationID: id)))
+    let composed = "\u{00e9}", decomposed = "e\u{0301}"
+    let previous: [String: PresentationValue] = [
+        "choice": .object(["componentType": .string("OptionCards"), "value": .string(composed)]),
+        "form": .object(["choice": .string(composed), "sibling": .number(1)]),
+        "$selection": .array([.string(composed)])
+    ]
+    let next: [String: PresentationValue] = [
+        "choice": .object(["componentType": .string("OptionCards"), "value": .string(decomposed)]),
+        "form": .object(["choice": .string(decomposed), "sibling": .number(1)]),
+        "$selection": .array([.string(decomposed)])
+    ]
+    var observed: [MessagePresentationSnapshot] = []
+    store.onChange = { observed.append($0) }
+    store.merge(previous)
+    store.merge(["form": .object(["choice": .string(composed), "sibling": .number(2)]),
+                 "untouched": .bool(true)])
+    if validating {
+        try store.mergeRendererState(next, previous: previous) { candidate in
+            #expect(try #require(candidate.values["choice"]?.object?["value"]?.string)
+                .utf8.elementsEqual(decomposed.utf8))
+            #expect(candidate.values["form"]?.object?["sibling"] == .number(2))
+        }
+    } else {
+        store.mergeRendererState(next, previous: previous)
+    }
+    #expect(store.revision == 3)
+    #expect(observed.count == 3)
+    #expect(try #require(store.values["choice"]?.object?["value"]?.string)
+        .utf8.elementsEqual(decomposed.utf8))
+    #expect(try #require(store.values["form"]?.object?["choice"]?.string)
+        .utf8.elementsEqual(decomposed.utf8))
+    #expect(store.values["form"]?.object?["sibling"] == .number(2))
+    #expect(store.values["untouched"] == .bool(true))
+    #expect(store.values["$selection"]?.array?.compactMap(\.string).map { Data($0.utf8) } ==
+        [Data(decomposed.utf8)])
+
+    // An identical renderer echo remains a no-op after the byte-distinct edit.
+    store.mergeRendererState(next, previous: next)
+    #expect(store.revision == 3)
+    #expect(observed.count == 3)
+    if validating {
+        enum Rejection: Error, Equatable { case expected }
+        #expect(throws: Rejection.expected) {
+            try store.mergeRendererState(previous, previous: next) { _ in throw Rejection.expected }
+        }
+        #expect(store.revision == 3)
+        #expect(observed.count == 3)
+        #expect(try #require(store.values["choice"]?.object?["value"]?.string)
+            .utf8.elementsEqual(decomposed.utf8))
+    }
+    let restored = try JSONDecoder().decode(MessagePresentationSnapshot.self,
+        from: JSONEncoder().encode(store.snapshot))
+    #expect(try #require(restored.values["choice"]?.object?["value"]?.string)
+        .utf8.elementsEqual(decomposed.utf8))
+}
+
 @MainActor @Test func messageAndHostStateAreIsolated() throws {
     let conversationID = UUID()
     let profile = try ProfileResolver.resolve(host: host(), conversationID: conversationID)

@@ -54,6 +54,23 @@ struct OpenUINativeSelectionChartTests {
         #expect(NativeOpenUINode.toggledSelection(["a"], value: "b", multiple: true) == .array([.string("a"), .string("b")]))
     }
 
+    @Test func nativeSelectionKeepsDistinctJavaScriptStringValues() throws {
+        let composed = "\u{00e9}", decomposed = "e\u{0301}"
+        let first = NativeOpenUINode.toggledSelection([composed], value: decomposed, multiple: false)
+        #expect(try #require(first.string).utf8.elementsEqual(decomposed.utf8))
+        #expect(NativeOpenUINode.toggledSelection([decomposed], value: decomposed, multiple: false) == .null)
+
+        let added = try #require(NativeOpenUINode.toggledSelection(
+            [composed], value: decomposed, multiple: true).array)
+        #expect(added.compactMap(\.string).map { Data($0.utf8) } ==
+            [Data(composed.utf8), Data(decomposed.utf8)])
+        let remaining = try #require(NativeOpenUINode.toggledSelection(
+            [composed, decomposed], value: composed, multiple: true).array)
+        #expect(remaining.compactMap(\.string).map { Data($0.utf8) } == [Data(decomposed.utf8)])
+        #expect(NativeOpenUINode.toggledSelection(
+            [decomposed], value: decomposed, multiple: true) == .array([]))
+    }
+
     @Test func polarProjectionPreservesEverySuppliedValueAndDoesNotInventZeros() {
         let radar = NativeOpenUIPolarChartData(kind: .radar, properties: [
             "labels": .array([.string("צפון"), .string("East"), .string("South")]),

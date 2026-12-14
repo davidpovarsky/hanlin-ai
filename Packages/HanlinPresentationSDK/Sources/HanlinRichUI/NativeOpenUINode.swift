@@ -416,6 +416,7 @@ struct NativeOpenUINode: View {
             ForEach(Array(array("items").enumerated()), id: \.offset) { index, item in
                 let itemProps = item.object?["props"]?.object ?? [:]
                 let itemValue = itemProps["value"]?.string ?? ""
+                let isSelected = selected.contains { $0.utf8.elementsEqual(itemValue.utf8) }
                 if !itemValue.isEmpty {
                     Button {
                         guard enabled, itemProps["disabled"] != .bool(true) else { return }
@@ -428,15 +429,15 @@ struct NativeOpenUINode: View {
                         runtime.field(id, value: Self.toggledSelection(latest, value: itemValue,
                                                                      multiple: selectionIsMultiple))
                     } label: {
-                        selectionLabel(itemProps, selected: selected.contains(itemValue))
+                        selectionLabel(itemProps, selected: isSelected)
                             .frame(maxWidth: .infinity,
                                    minHeight: HanlinControlMetrics.minimumHitTarget, alignment: .leading)
                     }
                     .buttonStyle(.bordered)
-                    .tint(selected.contains(itemValue) ? Color.accentColor : Color.secondary)
+                    .tint(isSelected ? Color.accentColor : Color.secondary)
                     .disabled(!enabled || itemProps["disabled"] == .bool(true))
-                    .accessibilityAddTraits(selected.contains(itemValue) ? .isSelected : [])
-                    .accessibilityValue(selected.contains(itemValue)
+                    .accessibilityAddTraits(isSelected ? .isSelected : [])
+                    .accessibilityValue(isSelected
                         ? String(localized: "Selected", table: "OpenUINativeComponents",
                                  bundle: HanlinLocalization.bundle)
                         : String(localized: "Not selected", table: "OpenUINativeComponents",
@@ -495,8 +496,11 @@ struct NativeOpenUINode: View {
     }
 
     static func toggledSelection(_ selected: [String], value: String, multiple: Bool) -> PresentationValue {
-        if !multiple { return selected.first == value ? .null : .string(value) }
-        let next = selected.contains(value) ? selected.filter { $0 != value } : selected + [value]
+        if !multiple {
+            return selected.first?.utf8.elementsEqual(value.utf8) == true ? .null : .string(value)
+        }
+        let containsValue = selected.contains { $0.utf8.elementsEqual(value.utf8) }
+        let next = containsValue ? selected.filter { !$0.utf8.elementsEqual(value.utf8) } : selected + [value]
         return .array(next.map(PresentationValue.string))
     }
 
