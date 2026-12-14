@@ -1,0 +1,839 @@
+﻿2026-12-14T00:56:23.4530568Z Current runner version: '2.338.2'
+2026-12-14T00:56:23.4548175Z ##[group]Runner Image Provisioner
+2026-12-14T00:56:23.4548837Z Hosted Compute Agent
+2026-12-14T00:56:23.4549274Z Version: 20261111.635
+2026-12-14T00:56:23.4549728Z Commit: b8a594ea514ff44cadb5342986c68b1eac6e22ed
+2026-12-14T00:56:23.4550250Z Build Date: 2026-11-11T01:49:01Z
+2026-12-14T00:56:23.4550745Z Worker ID: {1e5cdfc8-09e7-4c92-903a-6c545dc2a61b}
+2026-12-14T00:56:23.4551269Z Region: us-west-2
+2026-12-14T00:56:23.4551691Z Cloud: AWS
+2026-12-14T00:56:23.4552064Z ##[endgroup]
+2026-12-14T00:56:23.4553151Z ##[group]Operating System
+2026-12-14T00:56:23.4553593Z Ubuntu
+2026-12-14T00:56:23.4553973Z 24.04.5
+2026-12-14T00:56:23.4554321Z LTS
+2026-12-14T00:56:23.4554699Z ##[endgroup]
+2026-12-14T00:56:23.4555077Z ##[group]Runner Image
+2026-12-14T00:56:23.4555498Z Image: ubuntu-24.04
+2026-12-14T00:56:23.4555921Z Version: 20261129.29.1
+2026-12-14T00:56:23.4556873Z Included Software: https://github.com/actions/runner-images/blob/ubuntu24/20261129.29/images/ubuntu/Ubuntu2404-Readme.md
+2026-12-14T00:56:23.4558195Z Image Release: https://github.com/actions/runner-images/releases/tag/ubuntu24%2F20261129.29
+2026-12-14T00:56:23.4558882Z ##[endgroup]
+2026-12-14T00:56:23.4559713Z ##[group]GITHUB_TOKEN Permissions
+2026-12-14T00:56:23.4561455Z Contents: read
+2026-12-14T00:56:23.4561865Z Metadata: read
+2026-12-14T00:56:23.4562238Z ##[endgroup]
+2026-12-14T00:56:23.4563735Z Secret source: Actions
+2026-12-14T00:56:23.4564358Z Cache mode: write
+2026-12-14T00:56:23.4564887Z Prepare workflow directory
+2026-12-14T00:56:23.4788441Z Prepare all required actions
+2026-12-14T00:56:23.4838710Z Getting action download info
+2026-12-14T00:56:23.9786202Z Download action repository 'actions/setup-node@v7.1.0' (SHA:949feb2413d6458794dcd2491c4babbbce0c15c1)
+2026-12-14T00:56:24.7696248Z Download action repository 'actions/setup-python@v7.1.0' (SHA:6d4fd22b20465ccc0f7354476588e8df7c9ca0e0)
+2026-12-14T00:56:24.8305878Z Download action repository 'actions/checkout@v7.0.1' (SHA:3d3c42e5aac5ba805825da76410c181273ba90b1)
+2026-12-14T00:56:24.8554969Z Download action repository 'actions/upload-artifact@v7.0.2' (SHA:cf430e030ddbb5b0abf93d22962f4752f3646cd9)
+2026-12-14T00:56:25.0157022Z Complete job name: Original Share17 portable fixture on frozen f87
+2026-12-14T00:56:25.0774890Z ##[group]Run case "$ORIGINAL_HOSTED_SELECTOR" in
+2026-12-14T00:56:25.0776179Z [36;1mcase "$ORIGINAL_HOSTED_SELECTOR" in[0m
+2026-12-14T00:56:25.0777260Z [36;1m  ""|"HanlinMiniAppSharePortable17") ;;[0m
+2026-12-14T00:56:25.0778813Z [36;1m  *) echo "Unsupported original hosted selector" >&2; exit 2 ;;[0m
+2026-12-14T00:56:25.0780056Z [36;1mesac[0m
+2026-12-14T00:56:25.5122994Z shell: /usr/bin/bash --noprofile --norc -e -o pipefail {0}
+2026-12-14T00:56:25.5124147Z env:
+2026-12-14T00:56:25.5124999Z   ORIGINAL_HOSTED_SELECTOR: HanlinMiniAppSharePortable17
+2026-12-14T00:56:25.5125913Z ##[endgroup]
+2026-12-14T00:56:25.5462798Z ##[group]Run actions/setup-python@v7.1.0
+2026-12-14T00:56:25.5463791Z with:
+2026-12-14T00:56:25.5464493Z   python-version: 3.12.3
+2026-12-14T00:56:25.5465218Z   check-latest: false
+2026-12-14T00:56:25.5470824Z   token: ***
+2026-12-14T00:56:25.5471718Z   mirror: https://raw.githubusercontent.com/actions/python-versions/main
+2026-12-14T00:56:25.5472742Z   update-environment: true
+2026-12-14T00:56:25.5473476Z   allow-prereleases: false
+2026-12-14T00:56:25.5474174Z   freethreaded: false
+2026-12-14T00:56:25.5474806Z ##[endgroup]
+2026-12-14T00:56:28.2608198Z ##[group]Installed versions
+2026-12-14T00:56:28.2888549Z Version 3.12.3 was not found in the local cache
+2026-12-14T00:56:29.0393711Z Version 3.12.3 is available for downloading
+2026-12-14T00:56:29.0394446Z Download from "https://github.com/actions/python-versions/releases/download/3.12.3-11057844995/python-3.12.3-linux-24.04-x64.tar.gz"
+2026-12-14T00:56:30.1346452Z Extract downloaded archive
+2026-12-14T00:56:30.1461702Z [command]/usr/bin/tar xz --warning=no-unknown-keyword --overwrite -C /home/runner/work/_temp/82380b75-afe2-43f6-bf27-e61ff20a3217 -f /home/runner/work/_temp/1970a8b6-094e-496d-8d76-a0bf28a57660
+2026-12-14T00:56:31.8921627Z Execute installation script
+2026-12-14T00:56:31.9002236Z Check if Python hostedtoolcache folder exist...
+2026-12-14T00:56:31.9002863Z Create Python 3.12.3 folder
+2026-12-14T00:56:31.9011294Z Copy Python binaries to hostedtoolcache folder
+2026-12-14T00:56:32.1147950Z Create additional symlinks (Required for the UsePythonVersion Azure Pipelines task and the setup-python GitHub Action)
+2026-12-14T00:56:32.1176625Z Upgrading pip...
+2026-12-14T00:56:34.2558790Z Looking in links: /tmp/tmpvkr_my63
+2026-12-14T00:56:34.2562170Z Requirement already satisfied: pip in /opt/hostedtoolcache/Python/3.12.3/x64/lib/python3.12/site-packages (24.0)
+2026-12-14T00:56:35.6665413Z Collecting pip
+2026-12-14T00:56:35.7100363Z Downloading pip-26.3.1-py3-none-any.whl.metadata (4.6 kB)
+2026-12-14T00:56:35.7209411Z Downloading pip-26.3.1-py3-none-any.whl (2.0 MB)
+2026-12-14T00:56:35.7670099Z ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 2.0/2.0 MB 46.1 MB/s eta 0:00:00
+2026-12-14T00:56:35.7670507Z 
+2026-12-14T00:56:35.7797791Z Installing collected packages: pip
+2026-12-14T00:56:35.7798424Z Attempting uninstall: pip
+2026-12-14T00:56:35.7813470Z Found existing installation: pip 24.0
+2026-12-14T00:56:35.8028066Z Uninstalling pip-24.0:
+2026-12-14T00:56:35.8060267Z Successfully uninstalled pip-24.0
+2026-12-14T00:56:36.4280593Z Successfully installed pip-26.3.1
+2026-12-14T00:56:36.4862044Z Create complete file
+2026-12-14T00:56:36.4890766Z Successfully set up CPython (3.12.3)
+2026-12-14T00:56:36.4963134Z ##[endgroup]
+2026-12-14T00:56:36.5120458Z ##[group]Run actions/checkout@v7.0.1
+2026-12-14T00:56:36.5120740Z with:
+2026-12-14T00:56:36.5121023Z   ref: f87cc63cf37aa206e78cefdfa48214bf4c850f9c
+2026-12-14T00:56:36.5121309Z   path: audit-source
+2026-12-14T00:56:36.5121536Z   fetch-depth: 1
+2026-12-14T00:56:36.5121797Z   persist-credentials: false
+2026-12-14T00:56:36.5122054Z   lfs: false
+2026-12-14T00:56:36.5122298Z   submodules: false
+2026-12-14T00:56:36.5122539Z   repository: davidpovarsky/hanlin-ai
+2026-12-14T00:56:36.5124438Z   token: ***
+2026-12-14T00:56:36.5124677Z   ssh-strict: true
+2026-12-14T00:56:36.5124897Z   ssh-user: git
+2026-12-14T00:56:36.5125143Z   clean: true
+2026-12-14T00:56:36.5125369Z   sparse-checkout-cone-mode: true
+2026-12-14T00:56:36.5125637Z   fetch-tags: false
+2026-12-14T00:56:36.5125864Z   show-progress: true
+2026-12-14T00:56:36.5126092Z   set-safe-directory: true
+2026-12-14T00:56:36.5126349Z   allow-unsafe-pr-checkout: false
+2026-12-14T00:56:36.5126639Z env:
+2026-12-14T00:56:36.5127010Z   pythonLocation: /opt/hostedtoolcache/Python/3.12.3/x64
+2026-12-14T00:56:36.5127387Z   PKG_CONFIG_PATH: /opt/hostedtoolcache/Python/3.12.3/x64/lib/pkgconfig
+2026-12-14T00:56:36.5128047Z   Python_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.3/x64
+2026-12-14T00:56:36.5128430Z   Python2_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.3/x64
+2026-12-14T00:56:36.5128760Z   Python3_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.3/x64
+2026-12-14T00:56:36.5129119Z   LD_LIBRARY_PATH: /opt/hostedtoolcache/Python/3.12.3/x64/lib
+2026-12-14T00:56:36.5129422Z ##[endgroup]
+2026-12-14T00:56:36.5789924Z Syncing repository: davidpovarsky/hanlin-ai
+2026-12-14T00:56:36.5790909Z ##[group]Getting Git version info
+2026-12-14T00:56:36.5801489Z Working directory is '/home/runner/work/hanlin-ai/hanlin-ai/audit-source'
+2026-12-14T00:56:36.5840376Z [command]/usr/bin/git version
+2026-12-14T00:56:36.7032030Z git version 2.56.1
+2026-12-14T00:56:36.7051630Z ##[endgroup]
+2026-12-14T00:56:36.7061279Z Temporarily overriding HOME='/home/runner/work/_temp/ed242a7d-4791-4e0f-94a2-dc32ea7032fb' before making global git config changes
+2026-12-14T00:56:36.7061893Z Adding repository directory to the temporary git global config as a safe directory
+2026-12-14T00:56:36.7065697Z [command]/usr/bin/git config --global --add safe.directory /home/runner/work/hanlin-ai/hanlin-ai/audit-source
+2026-12-14T00:56:36.7384295Z ##[group]Determining repository object format
+2026-12-14T00:56:36.7385701Z ##[endgroup]
+2026-12-14T00:56:36.7386154Z ##[group]Initializing the repository
+2026-12-14T00:56:36.7389164Z [command]/usr/bin/git init /home/runner/work/hanlin-ai/hanlin-ai/audit-source
+2026-12-14T00:56:36.8336365Z hint: Using 'master' as the name for the initial branch. This default branch name
+2026-12-14T00:56:36.8336882Z hint: will change to "main" in Git 3.0. To configure the initial branch name
+2026-12-14T00:56:36.8337412Z hint: to use in all of your new repositories, which will suppress this warning,
+2026-12-14T00:56:36.8337963Z hint: call:
+2026-12-14T00:56:36.8338179Z hint:
+2026-12-14T00:56:36.8338529Z hint: 	git config --global init.defaultBranch <name>
+2026-12-14T00:56:36.8338810Z hint:
+2026-12-14T00:56:36.8339119Z hint: Names commonly chosen instead of 'master' are 'main', 'trunk' and
+2026-12-14T00:56:36.8339540Z hint: 'development'. The just-created branch can be renamed via this command:
+2026-12-14T00:56:36.8339888Z hint:
+2026-12-14T00:56:36.8340160Z hint: 	git branch -m <name>
+2026-12-14T00:56:36.8340471Z hint:
+2026-12-14T00:56:36.8340750Z hint: Disable this message with "git config set advice.defaultBranchName false"
+2026-12-14T00:56:36.8352948Z Initialized empty Git repository in /home/runner/work/hanlin-ai/hanlin-ai/audit-source/.git/
+2026-12-14T00:56:36.8362699Z [command]/usr/bin/git remote add origin https://github.com/davidpovarsky/hanlin-ai
+2026-12-14T00:56:36.8418196Z ##[endgroup]
+2026-12-14T00:56:36.8421879Z ##[group]Disabling automatic garbage collection
+2026-12-14T00:56:36.8422221Z [command]/usr/bin/git config --local gc.auto 0
+2026-12-14T00:56:36.8448287Z ##[endgroup]
+2026-12-14T00:56:36.8448968Z ##[group]Setting up auth
+2026-12-14T00:56:36.8449320Z Removing SSH command configuration
+2026-12-14T00:56:36.8453929Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+2026-12-14T00:56:36.8487438Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+2026-12-14T00:56:37.0360984Z Removing HTTP extra header
+2026-12-14T00:56:37.0364925Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-12-14T00:56:37.0390814Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+2026-12-14T00:56:37.0538822Z Removing includeIf entries pointing to credentials config files
+2026-12-14T00:56:37.0542963Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+2026-12-14T00:56:37.0570931Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+2026-12-14T00:56:37.0722196Z [command]/usr/bin/git config --file /home/runner/work/_temp/git-credentials-db67a9b1-83c2-4c70-a5c1-e14907c7100c.config http.https://github.com/.extraheader AUTHORIZATION: basic ***
+2026-12-14T00:56:37.0750878Z [command]/usr/bin/git config --local includeIf.gitdir:/home/runner/work/hanlin-ai/hanlin-ai/audit-source/.git.path /home/runner/work/_temp/git-credentials-db67a9b1-83c2-4c70-a5c1-e14907c7100c.config
+2026-12-14T00:56:37.0773107Z [command]/usr/bin/git config --local includeIf.gitdir:/home/runner/work/hanlin-ai/hanlin-ai/audit-source/.git/worktrees/*.path /home/runner/work/_temp/git-credentials-db67a9b1-83c2-4c70-a5c1-e14907c7100c.config
+2026-12-14T00:56:37.0798027Z [command]/usr/bin/git config --local includeIf.gitdir:/github/workspace/audit-source/.git.path /github/runner_temp/git-credentials-db67a9b1-83c2-4c70-a5c1-e14907c7100c.config
+2026-12-14T00:56:37.0819764Z [command]/usr/bin/git config --local includeIf.gitdir:/github/workspace/audit-source/.git/worktrees/*.path /github/runner_temp/git-credentials-db67a9b1-83c2-4c70-a5c1-e14907c7100c.config
+2026-12-14T00:56:37.0841537Z ##[endgroup]
+2026-12-14T00:56:37.0842001Z ##[group]Fetching the repository
+2026-12-14T00:56:37.0846085Z [command]/usr/bin/git -c protocol.version=2 fetch --no-tags --prune --no-recurse-submodules --depth=1 origin f87cc63cf37aa206e78cefdfa48214bf4c850f9c
+2026-12-14T00:56:43.7141402Z From https://github.com/davidpovarsky/hanlin-ai
+2026-12-14T00:56:43.7142013Z  * branch              f87cc63cf37aa206e78cefdfa48214bf4c850f9c -> FETCH_HEAD
+2026-12-14T00:56:43.7148710Z [command]/usr/bin/git rev-parse --verify --quiet f87cc63cf37aa206e78cefdfa48214bf4c850f9c^{object}
+2026-12-14T00:56:43.7172899Z f87cc63cf37aa206e78cefdfa48214bf4c850f9c
+2026-12-14T00:56:43.7174999Z ##[endgroup]
+2026-12-14T00:56:43.7175535Z ##[group]Determining the checkout info
+2026-12-14T00:56:43.7176165Z ##[endgroup]
+2026-12-14T00:56:43.7179477Z [command]/usr/bin/git sparse-checkout disable
+2026-12-14T00:56:43.7244972Z [command]/usr/bin/git config --local --unset-all extensions.worktreeConfig
+2026-12-14T00:56:43.7268688Z ##[group]Checking out the ref
+2026-12-14T00:56:43.7271828Z [command]/usr/bin/git checkout --progress --force f87cc63cf37aa206e78cefdfa48214bf4c850f9c
+2026-12-14T00:56:44.7663235Z Updating files:  56% (13192/23468)
+2026-12-14T00:56:44.7831797Z Updating files:  57% (13377/23468)
+2026-12-14T00:56:44.7965653Z Updating files:  58% (13612/23468)
+2026-12-14T00:56:44.8041298Z Updating files:  59% (13847/23468)
+2026-12-14T00:56:44.8358562Z Updating files:  60% (14081/23468)
+2026-12-14T00:56:44.8459689Z Updating files:  61% (14316/23468)
+2026-12-14T00:56:44.8541602Z Updating files:  62% (14551/23468)
+2026-12-14T00:56:44.8796554Z Updating files:  63% (14785/23468)
+2026-12-14T00:56:44.9080765Z Updating files:  64% (15020/23468)
+2026-12-14T00:56:44.9134467Z Updating files:  65% (15255/23468)
+2026-12-14T00:56:44.9164931Z Updating files:  66% (15489/23468)
+2026-12-14T00:56:44.9195148Z Updating files:  67% (15724/23468)
+2026-12-14T00:56:44.9452679Z Updating files:  68% (15959/23468)
+2026-12-14T00:56:44.9590882Z Updating files:  69% (16193/23468)
+2026-12-14T00:56:44.9904746Z Updating files:  70% (16428/23468)
+2026-12-14T00:56:45.0155380Z Updating files:  71% (16663/23468)
+2026-12-14T00:56:45.0465185Z Updating files:  72% (16897/23468)
+2026-12-14T00:56:45.0737336Z Updating files:  73% (17132/23468)
+2026-12-14T00:56:45.1258370Z Updating files:  74% (17367/23468)
+2026-12-14T00:56:45.1564954Z Updating files:  75% (17601/23468)
+2026-12-14T00:56:45.2048599Z Updating files:  76% (17836/23468)
+2026-12-14T00:56:45.2263348Z Updating files:  77% (18071/23468)
+2026-12-14T00:56:45.2449437Z Updating files:  78% (18306/23468)
+2026-12-14T00:56:45.2589415Z Updating files:  79% (18540/23468)
+2026-12-14T00:56:45.2673373Z Updating files:  80% (18775/23468)
+2026-12-14T00:56:45.2978453Z Updating files:  81% (19010/23468)
+2026-12-14T00:56:45.3087190Z Updating files:  82% (19244/23468)
+2026-12-14T00:56:45.3515408Z Updating files:  83% (19479/23468)
+2026-12-14T00:56:45.3613781Z Updating files:  84% (19714/23468)
+2026-12-14T00:56:45.3712278Z Updating files:  85% (19948/23468)
+2026-12-14T00:56:45.3866550Z Updating files:  86% (20183/23468)
+2026-12-14T00:56:45.4071978Z Updating files:  87% (20418/23468)
+2026-12-14T00:56:45.4339832Z Updating files:  88% (20652/23468)
+2026-12-14T00:56:45.4785827Z Updating files:  89% (20887/23468)
+2026-12-14T00:56:45.5007957Z Updating files:  90% (21122/23468)
+2026-12-14T00:56:45.5403631Z Updating files:  91% (21356/23468)
+2026-12-14T00:56:45.5641552Z Updating files:  92% (21591/23468)
+2026-12-14T00:56:45.5909475Z Updating files:  93% (21826/23468)
+2026-12-14T00:56:45.5980055Z Updating files:  94% (22060/23468)
+2026-12-14T00:56:45.6046839Z Updating files:  95% (22295/23468)
+2026-12-14T00:56:45.6121311Z Updating files:  96% (22530/23468)
+2026-12-14T00:56:45.6252946Z Updating files:  97% (22764/23468)
+2026-12-14T00:56:45.6401308Z Updating files:  98% (22999/23468)
+2026-12-14T00:56:45.6585201Z Updating files:  99% (23234/23468)
+2026-12-14T00:56:45.6585706Z Updating files: 100% (23468/23468)
+2026-12-14T00:56:45.6586075Z Updating files: 100% (23468/23468), done.
+2026-12-14T00:56:45.6922078Z Note: switching to 'f87cc63cf37aa206e78cefdfa48214bf4c850f9c'.
+2026-12-14T00:56:45.6922409Z 
+2026-12-14T00:56:45.6922646Z You are in 'detached HEAD' state. You can look around, make experimental
+2026-12-14T00:56:45.6923439Z changes and commit them, and you can discard any commits you make in this
+2026-12-14T00:56:45.6923956Z state without impacting any branches by switching back to a branch.
+2026-12-14T00:56:45.6924269Z 
+2026-12-14T00:56:45.6924471Z If you want to create a new branch to retain commits you create, you may
+2026-12-14T00:56:45.6924973Z do so (now or later) by using -c with the switch command. Example:
+2026-12-14T00:56:45.6925274Z 
+2026-12-14T00:56:45.6925466Z   git switch -c <new-branch-name>
+2026-12-14T00:56:45.6925654Z 
+2026-12-14T00:56:45.6925819Z Or undo this operation with:
+2026-12-14T00:56:45.6926023Z 
+2026-12-14T00:56:45.6926160Z   git switch -
+2026-12-14T00:56:45.6926341Z 
+2026-12-14T00:56:45.6926574Z Turn off this advice by setting config variable advice.detachedHead to false
+2026-12-14T00:56:45.6926909Z 
+2026-12-14T00:56:45.6927233Z HEAD is now at f87cc63c test(share): restore original system fixtures and current SDK preparation profile
+2026-12-14T00:56:45.6994039Z ##[endgroup]
+2026-12-14T00:56:45.7038651Z [command]/usr/bin/git log -1 --format=%H
+2026-12-14T00:56:45.7059227Z f87cc63cf37aa206e78cefdfa48214bf4c850f9c
+2026-12-14T00:56:45.7067205Z ##[group]Removing auth
+2026-12-14T00:56:45.7067916Z Removing SSH command configuration
+2026-12-14T00:56:45.7070695Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+2026-12-14T00:56:45.7098237Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+2026-12-14T00:56:45.7288716Z Removing HTTP extra header
+2026-12-14T00:56:45.7291217Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-12-14T00:56:45.7315598Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+2026-12-14T00:56:45.7495603Z Removing includeIf entries pointing to credentials config files
+2026-12-14T00:56:45.7498849Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+2026-12-14T00:56:45.7522007Z includeif.gitdir:/home/runner/work/hanlin-ai/hanlin-ai/audit-source/.git.path
+2026-12-14T00:56:45.7522812Z includeif.gitdir:/home/runner/work/hanlin-ai/hanlin-ai/audit-source/.git/worktrees/*.path
+2026-12-14T00:56:45.7523383Z includeif.gitdir:/github/workspace/audit-source/.git.path
+2026-12-14T00:56:45.7523841Z includeif.gitdir:/github/workspace/audit-source/.git/worktrees/*.path
+2026-12-14T00:56:45.7528585Z [command]/usr/bin/git config --local --get-all includeif.gitdir:/home/runner/work/hanlin-ai/hanlin-ai/audit-source/.git.path
+2026-12-14T00:56:45.7547811Z /home/runner/work/_temp/git-credentials-db67a9b1-83c2-4c70-a5c1-e14907c7100c.config
+2026-12-14T00:56:45.7554424Z [command]/usr/bin/git config --local --unset includeif.gitdir:/home/runner/work/hanlin-ai/hanlin-ai/audit-source/.git.path \/home\/runner\/work\/_temp\/git\-credentials\-db67a9b1\-83c2\-4c70\-a5c1\-e14907c7100c\.config
+2026-12-14T00:56:45.7579865Z [command]/usr/bin/git config --local --get-all includeif.gitdir:/home/runner/work/hanlin-ai/hanlin-ai/audit-source/.git/worktrees/*.path
+2026-12-14T00:56:45.7597743Z /home/runner/work/_temp/git-credentials-db67a9b1-83c2-4c70-a5c1-e14907c7100c.config
+2026-12-14T00:56:45.7603831Z [command]/usr/bin/git config --local --unset includeif.gitdir:/home/runner/work/hanlin-ai/hanlin-ai/audit-source/.git/worktrees/*.path \/home\/runner\/work\/_temp\/git\-credentials\-db67a9b1\-83c2\-4c70\-a5c1\-e14907c7100c\.config
+2026-12-14T00:56:45.7627340Z [command]/usr/bin/git config --local --get-all includeif.gitdir:/github/workspace/audit-source/.git.path
+2026-12-14T00:56:45.7645902Z /github/runner_temp/git-credentials-db67a9b1-83c2-4c70-a5c1-e14907c7100c.config
+2026-12-14T00:56:45.7651090Z [command]/usr/bin/git config --local --unset includeif.gitdir:/github/workspace/audit-source/.git.path \/github\/runner_temp\/git\-credentials\-db67a9b1\-83c2\-4c70\-a5c1\-e14907c7100c\.config
+2026-12-14T00:56:45.7675049Z [command]/usr/bin/git config --local --get-all includeif.gitdir:/github/workspace/audit-source/.git/worktrees/*.path
+2026-12-14T00:56:45.7694113Z /github/runner_temp/git-credentials-db67a9b1-83c2-4c70-a5c1-e14907c7100c.config
+2026-12-14T00:56:45.7700498Z [command]/usr/bin/git config --local --unset includeif.gitdir:/github/workspace/audit-source/.git/worktrees/*.path \/github\/runner_temp\/git\-credentials\-db67a9b1\-83c2\-4c70\-a5c1\-e14907c7100c\.config
+2026-12-14T00:56:45.7727476Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+2026-12-14T00:56:45.7907394Z Removing credentials config '/home/runner/work/_temp/git-credentials-db67a9b1-83c2-4c70-a5c1-e14907c7100c.config'
+2026-12-14T00:56:45.7914429Z ##[endgroup]
+2026-12-14T00:56:45.8007344Z ##[group]Run set -euo pipefail
+2026-12-14T00:56:45.8009003Z [36;1mset -euo pipefail[0m
+2026-12-14T00:56:45.8009242Z [36;1mpython3 -B - <<'PY'[0m
+2026-12-14T00:56:45.8009730Z [36;1mimport base64, ctypes, datetime, fcntl, hashlib, json, os, pathlib, platform, re, resource, shutil, signal, stat, subprocess, sys, time, urllib.request[0m
+2026-12-14T00:56:45.8010225Z [36;1mif sys.flags.optimize != 0:[0m
+2026-12-14T00:56:45.8010553Z [36;1m raise SystemExit("optimized Python is not an admitted execution mode")[0m
+2026-12-14T00:56:45.8010913Z [36;1mUID=os.getuid()[0m
+2026-12-14T00:56:45.8011218Z [36;1mif UID != os.geteuid() or UID == 0 or platform.system() != "Linux":[0m
+2026-12-14T00:56:45.8011617Z [36;1m raise SystemExit("ordinary Linux hosted identity required")[0m
+2026-12-14T00:56:45.8012088Z [36;1mif os.environ.get("AUDIT_RUNNER_ENVIRONMENT") != "github-hosted" or os.environ.get("GITHUB_ACTIONS") != "true":[0m
+2026-12-14T00:56:45.8012665Z [36;1m raise SystemExit("this route is restricted to an actual GitHub-hosted job")[0m
+2026-12-14T00:56:45.8013035Z [36;1mif sys.version_info[:3] != (3,12,3):[0m
+2026-12-14T00:56:45.8013326Z [36;1m raise SystemExit("original Python 3.12.3 required")[0m
+2026-12-14T00:56:45.8013730Z [36;1mif os.environ.get("ORIGINAL_HOSTED_SELECTOR") != "HanlinMiniAppSharePortable17":[0m
+2026-12-14T00:56:45.8014138Z [36;1m raise SystemExit("fixed original Share17 selection required")[0m
+2026-12-14T00:56:45.8014535Z [36;1mRUN_ID=os.environ["GITHUB_RUN_ID"];ATTEMPT=os.environ["GITHUB_RUN_ATTEMPT"][0m
+2026-12-14T00:56:45.8015031Z [36;1mWORKFLOW_SHA=os.environ["AUDIT_WORKFLOW_SHA"];WORKFLOW_REF=os.environ["AUDIT_WORKFLOW_REF"][0m
+2026-12-14T00:56:45.8015475Z [36;1mif not re.fullmatch(r"[0-9a-f]{40}",WORKFLOW_SHA) or not WORKFLOW_REF:[0m
+2026-12-14T00:56:45.8015868Z [36;1m raise SystemExit("actual workflow source identity required")[0m
+2026-12-14T00:56:45.8016254Z [36;1mif not re.fullmatch(r"[0-9]+",RUN_ID) or not re.fullmatch(r"[0-9]+",ATTEMPT):[0m
+2026-12-14T00:56:45.8016617Z [36;1m raise SystemExit("invalid hosted run identity")[0m
+2026-12-14T00:56:45.8016977Z [36;1mSOURCE_COMMIT="f87cc63cf37aa206e78cefdfa48214bf4c850f9c"[0m
+2026-12-14T00:56:45.8017345Z [36;1mSOURCE_TREE="b98f80ade2cac6ebbe1830c5bb5d18470d51b35c"[0m
+2026-12-14T00:56:45.8018008Z [36;1mROOT=pathlib.Path(os.environ["RUNNER_TEMP"]).resolve()/("hanlin-original-share-system17-"+RUN_ID+"-"+ATTEMPT)[0m
+2026-12-14T00:56:45.8018509Z [36;1mSRC=pathlib.Path(os.environ["GITHUB_WORKSPACE"]).resolve()/"audit-source"[0m
+2026-12-14T00:56:45.8018921Z [36;1mEVID=ROOT/"evidence";PHASEDIR=EVID/"execution";LOGS=PHASEDIR/"logs"[0m
+2026-12-14T00:56:45.8019265Z [36;1mMiB=1024*1024;GiB=1024*MiB[0m
+2026-12-14T00:56:45.8019551Z [36;1mRAM=256*MiB;CONTROLLER_RAM=64*MiB;DESCENDANT_RAM=192*MiB[0m
+2026-12-14T00:56:45.8020094Z [36;1mNEW=128*MiB;RECEIPT_RESERVE=8*MiB;OUTPUT_LIMIT=4*MiB;LOG_LIMIT=4*MiB;INDEX_LIMIT=8*MiB;DIAGNOSTIC_LIMIT=4*MiB;WHOLE_SECONDS=210;CASE_ENTRY_CAP=256[0m
+2026-12-14T00:56:45.8020608Z [36;1mrequired_ram=2*GiB+512*MiB;required_disk=2*GiB+128*MiB[0m
+2026-12-14T00:56:45.8021105Z [36;1mwall_start=time.monotonic();OWN=os.getpid();known={};proc=None;current=None[0m
+2026-12-14T00:56:45.8021521Z [36;1mphase_created=False;lockfd=None;lock_acquired=False;start_alloc=0[0m
+2026-12-14T00:56:45.8021982Z [36;1mbefore=None;latest=None;metadata_before=None;members_before=None;tools_before=None;auxiliary_before={}[0m
+2026-12-14T00:56:45.8022570Z [36;1mselected=[];allowed_changes=set();source_output_allocations_before={};control_records={};tools={"executables":[]};inputs={}[0m
+2026-12-14T00:56:45.8023098Z [36;1menv=os.environ.copy();env.pop("GH_TOKEN",None);env.pop("GITHUB_TOKEN",None)[0m
+2026-12-14T00:56:45.8025408Z [36;1mr={"schema":"hanlin-hosted-original-share17.v1","status":"IN_PROGRESS","sourceCommit":SOURCE_COMMIT,"sourceTree":SOURCE_TREE,"workflowCommit":WORKFLOW_SHA,"workflowRef":WORKFLOW_REF,"runID":RUN_ID,"attempt":ATTEMPT,"uid":UID,"euid":os.geteuid(),"root":str(ROOT),"source":str(SRC),"commands":[],"errors":[],"originalCommandCount":0,"resourceCheckpoints":[],"sourceCheckpoints":[],"maximumObservedAllocatedBytes":0,"maxSampledControllerAndFamilyRSSBytes":0,"nativeAcceptance":"NOT_RUN","originalSeventeenOutcome":"NOT_RUN","originalAuditCommandsExecuted":False,"processScope":"this controller and its exact observed descendants only","hostedQualificationDoesNotInheritGCPPhysicalCustody":True,"managedCheckoutAndSetupAreOutsideExecutionPhaseBudget":True,"inlineWorkflowPythonHasNoSeparateKernelBodyHashAttestation":True}[0m
+2026-12-14T00:56:45.8028251Z [36;1mPINS={"share":{"git":"203a3a5a0d32021439a8b629b911586fb7ef9f17","bytes":27785,"sha256":"a475380b1e5ea5079bdf9580b27e093474051b66ae2589a7dc0c30122162e0d1"}}[0m
+2026-12-14T00:56:45.8028842Z [36;1mdef now():return datetime.datetime.now(datetime.timezone.utc).isoformat()[0m
+2026-12-14T00:56:45.8029198Z [36;1m[0m
+2026-12-14T00:56:45.8029645Z [36;1mdef digest(b):return {"bytes":len(b),"git":hashlib.sha1(b"blob "+str(len(b)).encode()+bytes([0])+b).hexdigest(),"sha256":hashlib.sha256(b).hexdigest()}[0m
+2026-12-14T00:56:45.8030129Z [36;1m[0m
+2026-12-14T00:56:45.8030331Z [36;1mdef filehash(p):[0m
+2026-12-14T00:56:45.8030555Z [36;1m h=hashlib.sha256()[0m
+2026-12-14T00:56:45.8030815Z [36;1m with p.open("rb") as f:[0m
+2026-12-14T00:56:45.8031129Z [36;1m  for chunk in iter(lambda:f.read(1048576),b""):h.update(chunk)[0m
+2026-12-14T00:56:45.8031436Z [36;1m return h.hexdigest()[0m
+2026-12-14T00:56:45.8031665Z [36;1m[0m
+2026-12-14T00:56:45.8031881Z [36;1mdef bounded_identity(p,maximum_bytes):[0m
+2026-12-14T00:56:45.8032169Z [36;1m try:[0m
+2026-12-14T00:56:45.8032389Z [36;1m  s=p.lstat()[0m
+2026-12-14T00:56:45.8032699Z [36;1m  if not stat.S_ISREG(s.st_mode) or p.is_symlink() or s.st_size>maximum_bytes:[0m
+2026-12-14T00:56:45.8033353Z [36;1m   return {"capture":"NONREGULAR_SYMLINK_OR_OVERSIZED_RETAINED","bytes":s.st_size,"mode":oct(stat.S_IMODE(s.st_mode)),"uid":s.st_uid,"mtime_ns":str(s.st_mtime_ns),"ctime_ns":str(s.st_ctime_ns)}[0m
+2026-12-14T00:56:45.8034080Z [36;1m  def stable_tuple(x):return (x.st_dev,x.st_ino,x.st_uid,x.st_gid,x.st_mode,x.st_size,x.st_mtime_ns,x.st_ctime_ns,x.st_blocks)[0m
+2026-12-14T00:56:45.8034536Z [36;1m  fd=os.open(p,os.O_RDONLY|os.O_NOFOLLOW)[0m
+2026-12-14T00:56:45.8034855Z [36;1m  with os.fdopen(fd,"rb") as f:[0m
+2026-12-14T00:56:45.8035117Z [36;1m   opened=os.fstat(f.fileno())[0m
+2026-12-14T00:56:45.8035493Z [36;1m   if stable_tuple(opened)!=stable_tuple(s):return {"capture":"CHANGED_BEFORE_OPEN_RETAINED"}[0m
+2026-12-14T00:56:45.8035906Z [36;1m   b=f.read(maximum_bytes+1);after_fd=os.fstat(f.fileno())[0m
+2026-12-14T00:56:45.8036211Z [36;1m  after_path=p.lstat()[0m
+2026-12-14T00:56:45.8036650Z [36;1m  if len(b)>maximum_bytes or len(b)!=s.st_size or stable_tuple(s)!=stable_tuple(after_fd) or stable_tuple(s)!=stable_tuple(after_path):[0m
+2026-12-14T00:56:45.8037351Z [36;1m   return {"capture":"CHANGED_DURING_BOUNDED_READ_OR_OVERSIZED_RETAINED","beforeBytes":s.st_size,"afterBytes":after_path.st_size,"capturedBytes":len(b)}[0m
+2026-12-14T00:56:45.8038442Z [36;1m  return {"dev":s.st_dev,"inode":s.st_ino,"uid":s.st_uid,"gid":s.st_gid,"mode":oct(stat.S_IMODE(s.st_mode)),"mtime_ns":str(s.st_mtime_ns),"ctime_ns":str(s.st_ctime_ns),"allocatedBytes":s.st_blocks*512,**digest(b)}[0m
+2026-12-14T00:56:45.8039180Z [36;1m except (OSError,AssertionError) as exc:return {"capture":"UNAVAILABLE","error":type(exc).__name__+": "+str(exc)}[0m
+2026-12-14T00:56:45.8039622Z [36;1m[0m
+2026-12-14T00:56:45.8039918Z [36;1mdef create(p,b):[0m
+2026-12-14T00:56:45.8040219Z [36;1m fd=os.open(p,os.O_WRONLY|os.O_CREAT|os.O_EXCL|os.O_NOFOLLOW,0o600)[0m
+2026-12-14T00:56:45.8040619Z [36;1m with os.fdopen(fd,"wb") as f:f.write(b);f.flush();os.fsync(f.fileno())[0m
+2026-12-14T00:56:45.8040929Z [36;1m[0m
+2026-12-14T00:56:45.8041167Z [36;1mdef allocated(root):[0m
+2026-12-14T00:56:45.8041405Z [36;1m total=0;seen=set()[0m
+2026-12-14T00:56:45.8041764Z [36;1m for parent,dirs,files in os.walk(root,followlinks=False):[0m
+2026-12-14T00:56:45.8042117Z [36;1m  for name in [".",*dirs,*files]:[0m
+2026-12-14T00:56:45.8042480Z [36;1m   p=pathlib.Path(parent) if name=="." else pathlib.Path(parent)/name[0m
+2026-12-14T00:56:45.8042840Z [36;1m   try:s=p.lstat()[0m
+2026-12-14T00:56:45.8043095Z [36;1m   except FileNotFoundError:continue[0m
+2026-12-14T00:56:45.8043354Z [36;1m   key=(s.st_dev,s.st_ino)[0m
+2026-12-14T00:56:45.8043665Z [36;1m   if key not in seen:total+=s.st_blocks*512;seen.add(key)[0m
+2026-12-14T00:56:45.8043958Z [36;1m return total[0m
+2026-12-14T00:56:45.8044198Z [36;1m[0m
+2026-12-14T00:56:45.8044418Z [36;1mdef family():[0m
+2026-12-14T00:56:45.8044674Z [36;1m rows=procrows();ids={OWN}[0m
+2026-12-14T00:56:45.8044940Z [36;1m changed=True[0m
+2026-12-14T00:56:45.8045166Z [36;1m while changed:[0m
+2026-12-14T00:56:45.8045408Z [36;1m  changed=False[0m
+2026-12-14T00:56:45.8045659Z [36;1m  for pid,x in rows.items():[0m
+2026-12-14T00:56:45.8045977Z [36;1m   if x["ppid"] in ids and pid not in ids:ids.add(pid);changed=True[0m
+2026-12-14T00:56:45.8046322Z [36;1m for pid,x in rows.items():[0m
+2026-12-14T00:56:45.8046607Z [36;1m  if (pid,x["startTicks"]) in known:ids.add(pid)[0m
+2026-12-14T00:56:45.8046998Z [36;1m current=[rows[pid] for pid in ids if pid!=OWN and pid in rows][0m
+2026-12-14T00:56:45.8047371Z [36;1m for x in current:known[(x["pid"],x["startTicks"])]=x.copy()[0m
+2026-12-14T00:56:45.8047849Z [36;1m return current[0m
+2026-12-14T00:56:45.8048093Z [36;1m[0m
+2026-12-14T00:56:45.8048310Z [36;1mdef reap_adopted(main_pid):[0m
+2026-12-14T00:56:45.8048570Z [36;1m for x in family():[0m
+2026-12-14T00:56:45.8048879Z [36;1m  if x["ppid"]==OWN and x["pid"]!=main_pid and x["state"]=="Z":[0m
+2026-12-14T00:56:45.8049204Z [36;1m   try:os.waitpid(x["pid"],os.WNOHANG)[0m
+2026-12-14T00:56:45.8049578Z [36;1m   except (ChildProcessError,ProcessLookupError):pass[0m
+2026-12-14T00:56:45.8049880Z [36;1m[0m
+2026-12-14T00:56:45.8050081Z [36;1mdef signal_owned(sig):[0m
+2026-12-14T00:56:45.8050446Z [36;1m rows=procrows()[0m
+2026-12-14T00:56:45.8050737Z [36;1m for x in family():[0m
+2026-12-14T00:56:45.8050986Z [36;1m  current=rows.get(x["pid"])[0m
+2026-12-14T00:56:45.8051341Z [36;1m  if current and current["startTicks"]==x["startTicks"] and current["pid"]!=OWN:[0m
+2026-12-14T00:56:45.8051722Z [36;1m   try:os.kill(current["pid"],sig)[0m
+2026-12-14T00:56:45.8052047Z [36;1m   except ProcessLookupError:pass[0m
+2026-12-14T00:56:45.8052295Z [36;1m[0m
+2026-12-14T00:56:45.8052504Z [36;1mdef process_memory():[0m
+2026-12-14T00:56:45.8052960Z [36;1m return int(next(x.split()[1] for x in pathlib.Path("/proc/self/status").read_text().splitlines() if x.startswith("VmRSS:")))*1024[0m
+2026-12-14T00:56:45.8053412Z [36;1m[0m
+2026-12-14T00:56:45.8053645Z [36;1mdef closed_log(path,limit,closed):[0m
+2026-12-14T00:56:45.8053972Z [36;1m if not path.exists():return {"path":str(path),"capture":"MISSING"}[0m
+2026-12-14T00:56:45.8054477Z [36;1m if not closed:return {"path":str(path),"capture":"RETAINED_WITHOUT_FULL_CAPTURE","bytes":path.lstat().st_size}[0m
+2026-12-14T00:56:45.8054984Z [36;1m value=bounded_identity(path,limit)[0m
+2026-12-14T00:56:45.8055399Z [36;1m return {"path":str(path),"capture":"COMPLETE_STABLE" if "capture" not in value else value["capture"],**value}[0m
+2026-12-14T00:56:45.8055798Z [36;1m[0m
+2026-12-14T00:56:45.8056021Z [36;1mdef safe_relative(value,pattern=False):[0m
+2026-12-14T00:56:45.8056291Z [36;1m p=pathlib.PurePosixPath(value)[0m
+2026-12-14T00:56:45.8056738Z [36;1m assert value and not p.is_absolute() and p.as_posix()==value and all(x not in ("",".","..",".git") for x in p.parts)[0m
+2026-12-14T00:56:45.8057166Z [36;1m assert "\x00" not in value[0m
+2026-12-14T00:56:45.8057418Z [36;1m if pattern:[0m
+2026-12-14T00:56:45.8057883Z [36;1m  assert not any(ord(c)<32 or ord(c)==127 for c in value)[0m
+2026-12-14T00:56:45.8058324Z [36;1m  assert not any(c in value for c in "\\*?[]") and not value.endswith(" "),"unreviewed sparse-pattern metacharacter"[0m
+2026-12-14T00:56:45.8058819Z [36;1m return value[0m
+2026-12-14T00:56:45.8059039Z [36;1m[0m
+2026-12-14T00:56:45.8059242Z [36;1mdef parse_index(raw):[0m
+2026-12-14T00:56:45.8059592Z [36;1m assert raw and raw.endswith(b"\0"),"full index requires natural complete NUL stream"[0m
+2026-12-14T00:56:45.8059950Z [36;1m result={}[0m
+2026-12-14T00:56:45.8060215Z [36;1m for line in raw[:-1].split(b"\0"):[0m
+2026-12-14T00:56:45.8060536Z [36;1m  header,path=line.split(b"\t",1);mode,oid,stage=header.split(b" ")[0m
+2026-12-14T00:56:45.8060883Z [36;1m  name=path.decode("utf-8");safe_relative(name)[0m
+2026-12-14T00:56:45.8061244Z [36;1m  m=mode.decode("ascii");g=oid.decode("ascii")[0m
+2026-12-14T00:56:45.8061684Z [36;1m  assert stage==b"0" and m in ("100644","100755","120000","160000") and not name.endswith("/") and re.fullmatch("[0-9a-f]{40}",g)[0m
+2026-12-14T00:56:45.8062195Z [36;1m  assert name not in result;result[name]={"mode":m,"git":g}[0m
+2026-12-14T00:56:45.8062482Z [36;1m return result[0m
+2026-12-14T00:56:45.8062694Z [36;1m[0m
+2026-12-14T00:56:45.8062906Z [36;1mdef tool_observation():[0m
+2026-12-14T00:56:45.8063142Z [36;1m rows=[][0m
+2026-12-14T00:56:45.8063390Z [36;1m for x in tools["executables"]:[0m
+2026-12-14T00:56:45.8063779Z [36;1m  p=pathlib.Path(x["path"]);rp=p.resolve()[0m
+2026-12-14T00:56:45.8064054Z [36;1m  assert str(rp)==x["resolved"][0m
+2026-12-14T00:56:45.8064401Z [36;1m  s=rp.stat();assert stat.S_ISREG(s.st_mode) and s.st_size==x["bytes"][0m
+2026-12-14T00:56:45.8064764Z [36;1m  sha=filehash(rp);e=rp.stat()[0m
+2026-12-14T00:56:45.8065118Z [36;1m  a=(s.st_dev,s.st_ino,s.st_uid,s.st_gid,s.st_mode,s.st_size,s.st_mtime_ns,s.st_ctime_ns)[0m
+2026-12-14T00:56:45.8065557Z [36;1m  b=(e.st_dev,e.st_ino,e.st_uid,e.st_gid,e.st_mode,e.st_size,e.st_mtime_ns,e.st_ctime_ns)[0m
+2026-12-14T00:56:45.8065949Z [36;1m  assert a==b and str(p.resolve())==str(rp) and sha==x["sha256"][0m
+2026-12-14T00:56:45.8066652Z [36;1m  rows.append({"path":x["path"],"resolved":str(rp),"dev":s.st_dev,"inode":s.st_ino,"uid":s.st_uid,"gid":s.st_gid,"mode":oct(stat.S_IMODE(s.st_mode)),"bytes":s.st_size,"mtime_ns":str(s.st_mtime_ns),"ctime_ns":str(s.st_ctime_ns),"sha256":sha})[0m
+2026-12-14T00:56:45.8067309Z [36;1m return rows[0m
+2026-12-14T00:56:45.8067665Z [36;1m[0m
+2026-12-14T00:56:45.8067874Z [36;1mdef stable_fields(value):[0m
+2026-12-14T00:56:45.8068160Z [36;1m return {k:v for k,v in value.items() if k!="allocatedBytes"}[0m
+2026-12-14T00:56:45.8068476Z [36;1m[0m
+2026-12-14T00:56:45.8068695Z [36;1mdef procrows():[0m
+2026-12-14T00:56:45.8068911Z [36;1m out={}[0m
+2026-12-14T00:56:45.8069154Z [36;1m for p in pathlib.Path("/proc").iterdir():[0m
+2026-12-14T00:56:45.8069436Z [36;1m  if not p.name.isdigit():continue[0m
+2026-12-14T00:56:45.8069722Z [36;1m  try:[0m
+2026-12-14T00:56:45.8069954Z [36;1m   if p.stat().st_uid!=UID:continue[0m
+2026-12-14T00:56:45.8070290Z [36;1m   text=(p/"stat").read_text();right=text.rfind(")");a=text[right+2:].split()[0m
+2026-12-14T00:56:45.8070868Z [36;1m   pid=int(p.name);out[pid]={"pid":pid,"state":a[0],"ppid":int(a[1]),"pgid":int(a[2]),"sid":int(a[3]),"startTicks":int(a[19]),"rssBytes":int(a[21])*os.sysconf("SC_PAGE_SIZE")}[0m
+2026-12-14T00:56:45.8071595Z [36;1m  except (FileNotFoundError,ProcessLookupError,PermissionError,ValueError,IndexError):continue[0m
+2026-12-14T00:56:45.8072024Z [36;1m return out[0m
+2026-12-14T00:56:45.8072272Z [36;1m[0m
+2026-12-14T00:56:45.8072560Z [36;1mdef read_owned_payload(path,maximum_bytes,expected=None,physical=None):[0m
+2026-12-14T00:56:45.8072901Z [36;1m s=path.lstat()[0m
+2026-12-14T00:56:45.8073299Z [36;1m assert stat.S_ISREG(s.st_mode) and not path.is_symlink() and s.st_uid==UID and s.st_nlink==1 and s.st_size<=maximum_bytes[0m
+2026-12-14T00:56:45.8073898Z [36;1m def same(x):return (x.st_dev,x.st_ino,x.st_uid,x.st_gid,x.st_mode,x.st_size,x.st_mtime_ns,x.st_ctime_ns,x.st_blocks,x.st_nlink)[0m
+2026-12-14T00:56:45.8074354Z [36;1m fd=os.open(path,os.O_RDONLY|os.O_NOFOLLOW)[0m
+2026-12-14T00:56:45.8074664Z [36;1m with os.fdopen(fd,"rb") as f:[0m
+2026-12-14T00:56:45.8075054Z [36;1m  assert same(os.fstat(f.fileno()))==same(s),"retained payload changed before open"[0m
+2026-12-14T00:56:45.8075452Z [36;1m  body=f.read(maximum_bytes+1);after_fd=os.fstat(f.fileno())[0m
+2026-12-14T00:56:45.8076008Z [36;1m assert len(body)==s.st_size and len(body)<=maximum_bytes and same(after_fd)==same(s) and same(path.lstat())==same(s),"retained payload changed during read"[0m
+2026-12-14T00:56:45.8076812Z [36;1m actual={"dev":s.st_dev,"inode":s.st_ino,"uid":s.st_uid,"gid":s.st_gid,"mode":oct(stat.S_IMODE(s.st_mode)),"mtime_ns":str(s.st_mtime_ns),"ctime_ns":str(s.st_ctime_ns),"allocatedBytes":s.st_blocks*512,**digest(body)}[0m
+2026-12-14T00:56:45.8077792Z [36;1m if expected is not None:assert {k:actual[k] for k in ("bytes","git","sha256")}=={k:expected[k] for k in ("bytes","git","sha256")},"retained payload whole-body mismatch"[0m
+2026-12-14T00:56:45.8078410Z [36;1m if physical is not None:assert actual==physical,"retained payload physical identity changed"[0m
+2026-12-14T00:56:45.8078786Z [36;1m return body,actual[0m
+2026-12-14T00:56:45.8079027Z [36;1m[0m
+2026-12-14T00:56:45.8079389Z [36;1mdef run_command(label,argv,seconds,role="read-only-qualification",stdout_limit=DIAGNOSTIC_LIMIT,cwd=None):[0m
+2026-12-14T00:56:45.8079792Z [36;1m global proc,current[0m
+2026-12-14T00:56:45.8080048Z [36;1m if cwd is None:cwd=SRC[0m
+2026-12-14T00:56:45.8080304Z [36;1m proc=None[0m
+2026-12-14T00:56:45.8080677Z [36;1m checkpoint("before-"+label);assert not family(),"owned descendant remains before command"[0m
+2026-12-14T00:56:45.8081156Z [36;1m assert tool_observation()==tools_before,"qualified hosted Python/Git identities changed"[0m
+2026-12-14T00:56:45.8081615Z [36;1m assert shutil.which("git",path=env["PATH"])==str(GIT),"original Git PATH resolution changed"[0m
+2026-12-14T00:56:45.8082054Z [36;1m outpath=LOGS/(label+".stdout");errpath=LOGS/(label+".stderr")[0m
+2026-12-14T00:56:45.8082414Z [36;1m command_env=env.copy()[0m
+2026-12-14T00:56:45.8083226Z [36;1m current={"label":label,"argv":argv,"cwd":str(cwd),"secondsLimit":seconds,"role":role,"networkAllowed":role=="dependency-install","tracePacket":False,"stdoutLimitBytes":stdout_limit,"stderrLimitBytes":DIAGNOSTIC_LIMIT,"started":now(),"returncode":None,"status":"IN_PROGRESS"}[0m
+2026-12-14T00:56:45.8083981Z [36;1m r["commands"].append(current)[0m
+2026-12-14T00:56:45.8084215Z [36;1m try:[0m
+2026-12-14T00:56:45.8084538Z [36;1m  outfd=os.open(outpath,os.O_CREAT|os.O_EXCL|os.O_WRONLY|os.O_NOFOLLOW,0o600)[0m
+2026-12-14T00:56:45.8084958Z [36;1m  errfd=os.open(errpath,os.O_CREAT|os.O_EXCL|os.O_WRONLY|os.O_NOFOLLOW,0o600)[0m
+2026-12-14T00:56:45.8085313Z [36;1m  start=time.monotonic()[0m
+2026-12-14T00:56:45.8085739Z [36;1m  with os.fdopen(outfd,"wb",buffering=0) as out,os.fdopen(errfd,"wb",buffering=0) as err:[0m
+2026-12-14T00:56:45.8086301Z [36;1m   proc=subprocess.Popen(current["argv"],cwd=cwd,env=command_env,stdin=subprocess.DEVNULL,stdout=out,stderr=err,start_new_session=True)[0m
+2026-12-14T00:56:45.8086952Z [36;1m   if role=="original-fixture":r["originalSeventeenOutcome"]="ATTEMPTED_RESULT_PENDING"[0m
+2026-12-14T00:56:45.8087411Z [36;1m   current["directPID"]=proc.pid;last_checkpoint=0[0m
+2026-12-14T00:56:45.8087959Z [36;1m   if role in ("original-producer","original-fixture"):r["originalCommandCount"]+=1[0m
+2026-12-14T00:56:45.8088316Z [36;1m   while True:[0m
+2026-12-14T00:56:45.8088570Z [36;1m    members=family();elapsed=time.monotonic()-start[0m
+2026-12-14T00:56:45.8088909Z [36;1m    if current.get("directIdentity") is None:[0m
+2026-12-14T00:56:45.8089317Z [36;1m     current["directIdentity"]=next((x.copy() for x in members if x["pid"]==proc.pid),None)[0m
+2026-12-14T00:56:45.8089862Z [36;1m     if current["directIdentity"] is None:raise RuntimeError("direct command birth identity unavailable")[0m
+2026-12-14T00:56:45.8090532Z [36;1m    if outpath.stat().st_size>stdout_limit or errpath.stat().st_size>DIAGNOSTIC_LIMIT:raise RuntimeError(label+" complete capture cap exceeded")[0m
+2026-12-14T00:56:45.8091231Z [36;1m    if role=="original-fixture" and outpath.stat().st_size+errpath.stat().st_size>LOG_LIMIT:raise RuntimeError("original17 combined log exceeds4MiB")[0m
+2026-12-14T00:56:45.8091822Z [36;1m    if elapsed>seconds:raise TimeoutError(label+" command deadline reached")[0m
+2026-12-14T00:56:45.8092355Z [36;1m    if time.monotonic()-wall_start>WHOLE_SECONDS-15:raise TimeoutError("checked210s Share17 closure reserve reached")[0m
+2026-12-14T00:56:45.8092945Z [36;1m    if elapsed-last_checkpoint>=2 or last_checkpoint==0:checkpoint(label);last_checkpoint=elapsed[0m
+2026-12-14T00:56:45.8093362Z [36;1m    rc=proc.poll();reap_adopted(proc.pid)[0m
+2026-12-14T00:56:45.8093662Z [36;1m    if rc is not None:current["returncode"]=rc;break[0m
+2026-12-14T00:56:45.8093973Z [36;1m    time.sleep(.2)[0m
+2026-12-14T00:56:45.8094290Z [36;1m   drain_end=min(wall_start+WHOLE_SECONDS-12,time.monotonic()+5)[0m
+2026-12-14T00:56:45.8094626Z [36;1m   while time.monotonic()<drain_end:[0m
+2026-12-14T00:56:45.8094911Z [36;1m    reap_adopted(proc.pid)[0m
+2026-12-14T00:56:45.8095170Z [36;1m    if not family():break[0m
+2026-12-14T00:56:45.8095460Z [36;1m    time.sleep(.2)[0m
+2026-12-14T00:56:45.8095727Z [36;1m   samples=[][0m
+2026-12-14T00:56:45.8095955Z [36;1m   for _ in range(2):[0m
+2026-12-14T00:56:45.8096365Z [36;1m    reap_adopted(proc.pid);members=family();samples.append({"at":now(),"members":members});time.sleep(.2)[0m
+2026-12-14T00:56:45.8096786Z [36;1m   current["returnSamples"]=samples[0m
+2026-12-14T00:56:45.8097238Z [36;1m   if any(x["members"] for x in samples) or family():raise RuntimeError(label+" returned with remaining owned descendants")[0m
+2026-12-14T00:56:45.8097984Z [36;1m  current["stdout"]=closed_log(outpath,stdout_limit,True);current["stderr"]=closed_log(errpath,DIAGNOSTIC_LIMIT,True)[0m
+2026-12-14T00:56:45.8098610Z [36;1m  assert current["stdout"]["capture"]==current["stderr"]["capture"]=="COMPLETE_STABLE","original command capture incomplete"[0m
+2026-12-14T00:56:45.8099097Z [36;1m  assert current["returncode"]==0,label+" returned nonzero"[0m
+2026-12-14T00:56:45.8099453Z [36;1m  stdout=outpath.read_bytes();stderr=errpath.read_bytes()[0m
+2026-12-14T00:56:45.8099860Z [36;1m  assert digest(stdout)=={k:current["stdout"][k] for k in ("bytes","git","sha256")}[0m
+2026-12-14T00:56:45.8100301Z [36;1m  assert digest(stderr)=={k:current["stderr"][k] for k in ("bytes","git","sha256")}[0m
+2026-12-14T00:56:45.8100923Z [36;1m  assert bounded_identity(outpath,stdout_limit)=={k:v for k,v in current["stdout"].items() if k not in ("path","capture")},"stdout identity changed during full read"[0m
+2026-12-14T00:56:45.8101684Z [36;1m  assert bounded_identity(errpath,DIAGNOSTIC_LIMIT)=={k:v for k,v in current["stderr"].items() if k not in ("path","capture")},"stderr identity changed during full read"[0m
+2026-12-14T00:56:45.8102429Z [36;1m  current["status"]="RETURNED_ZERO_COMPLETE_LOGS_OWNED_FAMILY_ABSENT";current["finished"]=now();current["elapsedSeconds"]=time.monotonic()-start[0m
+2026-12-14T00:56:45.8103001Z [36;1m  checkpoint("after-"+label)[0m
+2026-12-14T00:56:45.8103268Z [36;1m  return stdout,stderr[0m
+2026-12-14T00:56:45.8103504Z [36;1m finally:[0m
+2026-12-14T00:56:45.8103918Z [36;1m  if current is not None:current["captureAttemptEnded"]=now()[0m
+2026-12-14T00:56:45.8104220Z [36;1m[0m
+2026-12-14T00:56:45.8104450Z [36;1m[0m
+2026-12-14T00:56:45.8104658Z [36;1mdef directory_identity(p):[0m
+2026-12-14T00:56:45.8104891Z [36;1m s=p.lstat()[0m
+2026-12-14T00:56:45.8105252Z [36;1m assert stat.S_ISDIR(s.st_mode) and not p.is_symlink() and p.resolve()==p and s.st_uid==UID[0m
+2026-12-14T00:56:45.8105740Z [36;1m return {"dev":s.st_dev,"inode":s.st_ino,"uid":s.st_uid,"gid":s.st_gid,"mode":oct(stat.S_IMODE(s.st_mode))}[0m
+2026-12-14T00:56:45.8106157Z [36;1m[0m
+2026-12-14T00:56:45.8106368Z [36;1mdef receipt_parent_is_owned():[0m
+2026-12-14T00:56:45.8106626Z [36;1m if not phase_created:return False[0m
+2026-12-14T00:56:45.8107232Z [36;1m return all(directory_identity(p)==r[k] for p,k in ((ROOT,"rootIdentity"),(EVID,"evidenceIdentity"),(PHASEDIR,"phaseDirectoryIdentity"),(LOGS,"logDirectoryIdentity")))[0m
+2026-12-14T00:56:45.8107904Z [36;1m[0m
+2026-12-14T00:56:45.8108146Z [36;1mdef execution_allocation():[0m
+2026-12-14T00:56:45.8108419Z [36;1m root_bytes=allocated(ROOT);growth={}[0m
+2026-12-14T00:56:45.8108755Z [36;1m for path,baseline in source_output_allocations_before.items():[0m
+2026-12-14T00:56:45.8109116Z [36;1m  p=SRC/path[0m
+2026-12-14T00:56:45.8109351Z [36;1m  try:s=p.lstat()[0m
+2026-12-14T00:56:45.8109590Z [36;1m  except FileNotFoundError:[0m
+2026-12-14T00:56:45.8109843Z [36;1m   growth[path]=0[0m
+2026-12-14T00:56:45.8110072Z [36;1m   continue[0m
+2026-12-14T00:56:45.8110507Z [36;1m  assert stat.S_ISREG(s.st_mode) and not p.is_symlink() and s.st_uid==UID and s.st_nlink==1,"generated output allocation target changed"[0m
+2026-12-14T00:56:45.8110978Z [36;1m  growth[path]=max(0,s.st_blocks*512-baseline)[0m
+2026-12-14T00:56:45.8111584Z [36;1m return {"ownedRootBytes":root_bytes,"sourceOutputGrowthBytes":sum(growth.values()),"sourceOutputGrowthByPath":growth,"combinedBytes":root_bytes+sum(growth.values())}[0m
+2026-12-14T00:56:45.8112127Z [36;1m[0m
+2026-12-14T00:56:45.8112336Z [36;1mdef checkpoint(stage):[0m
+2026-12-14T00:56:45.8112675Z [36;1m assert receipt_parent_is_owned(),"owned evidence namespace changed"[0m
+2026-12-14T00:56:45.8113139Z [36;1m usage=execution_allocation();used=usage["combinedBytes"];elapsed=time.monotonic()-wall_start[0m
+2026-12-14T00:56:45.8113695Z [36;1m mem=int(next(x.split()[1] for x in pathlib.Path("/proc/meminfo").read_text().splitlines() if x.startswith("MemAvailable:")))*1024[0m
+2026-12-14T00:56:45.8114363Z [36;1m free=shutil.disk_usage(ROOT).free;own_rss=process_memory();child_rss=sum(x["rssBytes"] for x in family());rss=own_rss+child_rss[0m
+2026-12-14T00:56:45.8114904Z [36;1m r["maximumObservedAllocatedBytes"]=max(r["maximumObservedAllocatedBytes"],used)[0m
+2026-12-14T00:56:45.8115495Z [36;1m r["maxSampledControllerAndFamilyRSSBytes"]=max(r["maxSampledControllerAndFamilyRSSBytes"],rss)[0m
+2026-12-14T00:56:45.8116309Z [36;1m r["resourceCheckpoints"].append({"at":now(),"stage":stage,"elapsedSeconds":elapsed,"allocatedBytes":used,"allocationComponents":usage,"controllerAndFamilyRSSBytes":rss,"memoryAvailableBytes":mem,"freeBytes":free})[0m
+2026-12-14T00:56:45.8117098Z [36;1m if elapsed>WHOLE_SECONDS-15:raise TimeoutError("prospective 210-second phase closure reserve reached")[0m
+2026-12-14T00:56:45.8117907Z [36;1m if used+RECEIPT_RESERVE>NEW:raise RuntimeError("128 MiB whole owned namespace including 8 MiB receipt reserve exceeded")[0m
+2026-12-14T00:56:45.8118515Z [36;1m if mem<required_ram or free<required_disk:raise RuntimeError("hosted OS residual and ordinary margin unavailable")[0m
+2026-12-14T00:56:45.8119209Z [36;1m if own_rss>CONTROLLER_RAM or child_rss>DESCENDANT_RAM or rss>RAM:raise RuntimeError("sampled64MiB controller/192MiB descendants/256MiB combined bound exceeded")[0m
+2026-12-14T00:56:45.8119787Z [36;1m[0m
+2026-12-14T00:56:45.8119987Z [36;1mdef original_blob(pin):[0m
+2026-12-14T00:56:45.8120400Z [36;1m url="https://api.github.com/repos/davidpovarsky/hanlin-ai/git/blobs/"+pin["git"][0m
+2026-12-14T00:56:45.8121178Z [36;1m request=urllib.request.Request(url,headers={"Accept":"application/vnd.github+json","Authorization":"Bearer "+os.environ["GH_TOKEN"],"X-GitHub-Api-Version":"2022-11-28","User-Agent":"hanlin-original-audit-custody"})[0m
+2026-12-14T00:56:45.8121829Z [36;1m cap=2*pin["bytes"]+65536[0m
+2026-12-14T00:56:45.8122150Z [36;1m with urllib.request.urlopen(request,timeout=30) as response:[0m
+2026-12-14T00:56:45.8122508Z [36;1m  assert response.status==200 and response.geturl()==url[0m
+2026-12-14T00:56:45.8122849Z [36;1m  wire=response.read(cap+1)[0m
+2026-12-14T00:56:45.8123190Z [36;1m assert len(wire)<=cap,"immutable metadata response cap exceeded"[0m
+2026-12-14T00:56:45.8123729Z [36;1m value=json.loads(wire);assert value["sha"]==pin["git"] and value["size"]==pin["bytes"] and value["encoding"]=="base64"[0m
+2026-12-14T00:56:45.8124272Z [36;1m raw=base64.b64decode("".join(value["content"].splitlines()),validate=True)[0m
+2026-12-14T00:56:45.8124720Z [36;1m assert digest(raw)=={k:pin[k] for k in ("bytes","git","sha256")},"immutable metadata identity mismatch"[0m
+2026-12-14T00:56:45.8125096Z [36;1m return raw[0m
+2026-12-14T00:56:45.8125300Z [36;1m[0m
+2026-12-14T00:56:45.8125534Z [36;1mdef git_metadata_observation():[0m
+2026-12-14T00:56:45.8125874Z [36;1m assert (SRC/".git").is_dir() and not (SRC/".git").is_symlink()[0m
+2026-12-14T00:56:45.8126323Z [36;1m for rel in ("commondir","objects/info/alternates","objects/info/http-alternates","refs/replace","index.lock"):[0m
+2026-12-14T00:56:45.8126883Z [36;1m  assert not os.path.lexists(SRC/".git"/rel),"unexpected Git common/alternate/replace/lock path"[0m
+2026-12-14T00:56:45.8127243Z [36;1m result={}[0m
+2026-12-14T00:56:45.8127716Z [36;1m for rel in ("HEAD","index","config","config.worktree","info/sparse-checkout","shallow"):[0m
+2026-12-14T00:56:45.8128089Z [36;1m  path=SRC/".git"/rel[0m
+2026-12-14T00:56:45.8128334Z [36;1m  if os.path.lexists(path):[0m
+2026-12-14T00:56:45.8128703Z [36;1m   value=bounded_identity(path,INDEX_LIMIT);assert "capture" not in value[0m
+2026-12-14T00:56:45.8129035Z [36;1m   result[rel]=value[0m
+2026-12-14T00:56:45.8129317Z [36;1m assert {"HEAD","index","config"}<=set(result)[0m
+2026-12-14T00:56:45.8129668Z [36;1m assert (SRC/".git"/"HEAD").read_bytes()==(SOURCE_COMMIT+"\n").encode()[0m
+2026-12-14T00:56:45.8129982Z [36;1m return result[0m
+2026-12-14T00:56:45.8130208Z [36;1m[0m
+2026-12-14T00:56:45.8130416Z [36;1mdef source_inventory():[0m
+2026-12-14T00:56:45.8130658Z [36;1m result=[][0m
+2026-12-14T00:56:45.8130969Z [36;1m for parent,dirs,files in os.walk(SRC,followlinks=False):[0m
+2026-12-14T00:56:45.8131279Z [36;1m  if pathlib.Path(parent)==SRC:[0m
+2026-12-14T00:56:45.8131609Z [36;1m   assert ".git" in dirs and ".git" not in files;dirs.remove(".git")[0m
+2026-12-14T00:56:45.8131932Z [36;1m  for name in sorted(dirs+files):[0m
+2026-12-14T00:56:45.8132220Z [36;1m   p=pathlib.Path(parent)/name;s=p.lstat()[0m
+2026-12-14T00:56:45.8132713Z [36;1m   kind="symlink" if stat.S_ISLNK(s.st_mode) else "directory" if stat.S_ISDIR(s.st_mode) else "file" if stat.S_ISREG(s.st_mode) else "other"[0m
+2026-12-14T00:56:45.8133190Z [36;1m   assert kind!="other" and s.st_uid==UID[0m
+2026-12-14T00:56:45.8133719Z [36;1m   result.append({"path":p.relative_to(SRC).as_posix(),"kind":kind,"mode":oct(stat.S_IMODE(s.st_mode)),"link":os.readlink(p) if kind=="symlink" else None})[0m
+2026-12-14T00:56:45.8134392Z [36;1m assert len(json.dumps(result,separators=(",",":")).encode())<=INDEX_LIMIT,"complete checkout membership byte bound exceeded"[0m
+2026-12-14T00:56:45.8134855Z [36;1m return sorted(result,key=lambda x:x["path"])[0m
+2026-12-14T00:56:45.8135139Z [36;1m[0m
+2026-12-14T00:56:45.8135357Z [36;1mdef capture_source(initial=False):[0m
+2026-12-14T00:56:45.8135617Z [36;1m result={}[0m
+2026-12-14T00:56:45.8135957Z [36;1m for number,row in enumerate(selected):[0m
+2026-12-14T00:56:45.8136222Z [36;1m  p=SRC/row["path"][0m
+2026-12-14T00:56:45.8136513Z [36;1m  for parent in [p.parent,*p.parent.parents]:[0m
+2026-12-14T00:56:45.8136796Z [36;1m   if parent==SRC.parent:break[0m
+2026-12-14T00:56:45.8137064Z [36;1m   directory_identity(parent)[0m
+2026-12-14T00:56:45.8137454Z [36;1m  value=bounded_identity(p,OUTPUT_LIMIT if row["path"] in allowed_changes else row["bytes"])[0m
+2026-12-14T00:56:45.8138032Z [36;1m  r["lastSelectedSourceObservation"]={"path":row["path"],"value":value}[0m
+2026-12-14T00:56:45.8138497Z [36;1m  assert "capture" not in value and value["uid"]==UID and p.lstat().st_nlink==1[0m
+2026-12-14T00:56:45.8138897Z [36;1m  mode="100755" if stat.S_IMODE(p.lstat().st_mode)&0o111 else "100644"[0m
+2026-12-14T00:56:45.8139214Z [36;1m  assert mode==row["mode"][0m
+2026-12-14T00:56:45.8139769Z [36;1m  if initial:assert {k:value[k] for k in ("bytes","git","sha256")}=={k:row[k] for k in ("bytes","git","sha256")},row["path"]+": actual checkout differs from original selection"[0m
+2026-12-14T00:56:45.8140428Z [36;1m  elif row["path"] not in allowed_changes:assert value==before[row["path"]],row["path"]+": immutable selected source changed"[0m
+2026-12-14T00:56:45.8140952Z [36;1m  else:assert all(value[k]==before[row["path"]][k] for k in ("dev","uid","gid","mode"))[0m
+2026-12-14T00:56:45.8141328Z [36;1m  result[row["path"]]=value[0m
+2026-12-14T00:56:45.8141620Z [36;1m  if number%128==0:checkpoint("source-"+str(number))[0m
+2026-12-14T00:56:45.8141929Z [36;1m return result[0m
+2026-12-14T00:56:45.8142143Z [36;1m[0m
+2026-12-14T00:56:45.8142398Z [36;1mdef verify_boundary(label,permitted,reference):[0m
+2026-12-14T00:56:45.8142694Z [36;1m observed=capture_source()[0m
+2026-12-14T00:56:45.8142965Z [36;1m assert set(observed)==set(reference)==set(before)[0m
+2026-12-14T00:56:45.8143288Z [36;1m for path in observed:[0m
+2026-12-14T00:56:45.8143842Z [36;1m  if path not in permitted:assert observed[path]==reference[path],label+": source/output outside original write scope changed: "+path[0m
+2026-12-14T00:56:45.8144421Z [36;1m assert source_inventory()==members_before,label+": checkout membership changed"[0m
+2026-12-14T00:56:45.8144956Z [36;1m assert git_metadata_observation()==metadata_before,label+": actual Git HEAD/index/config changed"[0m
+2026-12-14T00:56:45.8145919Z [36;1m r["sourceCheckpoints"].append({"label":label,"at":now(),"selectedCount":len(observed),"immutableCount":len(before)-len(allowed_changes),"permittedWrites":sorted(permitted),"record":digest((json.dumps(observed,sort_keys=True,separators=(",",":"))+"\n").encode()),"outputs":{p:observed[p] for p in sorted(allowed_changes)}})[0m
+2026-12-14T00:56:45.8146835Z [36;1m checkpoint("boundary-"+label)[0m
+2026-12-14T00:56:45.8147093Z [36;1m return observed[0m
+2026-12-14T00:56:45.8147338Z [36;1m[0m
+2026-12-14T00:56:45.8147679Z [36;1mdef temporary_capture():[0m
+2026-12-14T00:56:45.8147995Z [36;1m assert directory_identity(ROOT/"tmp")==auxiliary_before["tmp"][0m
+2026-12-14T00:56:45.8148380Z [36;1m temporary=[][0m
+2026-12-14T00:56:45.8148699Z [36;1m for path in sorted((ROOT/"tmp").iterdir(),key=lambda item:item.name):[0m
+2026-12-14T00:56:45.8149166Z [36;1m  assert len(temporary)<CASE_ENTRY_CAP,"bounded original temporary residue entry cap exceeded"[0m
+2026-12-14T00:56:45.8149621Z [36;1m  value=path.lstat();assert value.st_uid==UID[0m
+2026-12-14T00:56:45.8150370Z [36;1m  temporary.append({"name":path.name,"kind":"symlink" if stat.S_ISLNK(value.st_mode) else "directory" if stat.S_ISDIR(value.st_mode) else "file" if stat.S_ISREG(value.st_mode) else "other","bytes":value.st_size,"target":os.readlink(path) if stat.S_ISLNK(value.st_mode) else None})[0m
+2026-12-14T00:56:45.8151230Z [36;1m return {"entries":temporary,"deletedByController":False,"linksFollowed":False}[0m
+2026-12-14T00:56:45.8151583Z [36;1m[0m
+2026-12-14T00:56:45.8151811Z [36;1mdef share17_oracle(stdout,stderr):[0m
+2026-12-14T00:56:45.8152210Z [36;1m assert len(stdout)+len(stderr)<=LOG_LIMIT,"original17 combined log exceeds4MiB"[0m
+2026-12-14T00:56:45.8152663Z [36;1m text=stdout.decode("utf-8")+"\n"+stderr.decode("utf-8")[0m
+2026-12-14T00:56:45.8153060Z [36;1m outcomes=re.findall(r"^(test_\w+) \(([^()\n]+)\) \.\.\. ok$",text,re.M)[0m
+2026-12-14T00:56:45.8153453Z [36;1m seen=[name for name,_ in outcomes];qualified=[name for _,name in outcomes][0m
+2026-12-14T00:56:45.8153978Z [36;1m assert sorted(seen)==inputs["originalMethodNames"] and len(seen)==len(set(seen))==17,"exact original seventeen outcomes required"[0m
+2026-12-14T00:56:45.8154595Z [36;1m assert qualified==inputs["expectedQualifiedMethodNames"],"original class-qualified method order differs"[0m
+2026-12-14T00:56:45.8155121Z [36;1m assert len(re.findall(r"^test_\w+ \([^\n]+\) \.\.\. .+$",text,re.M))==17[0m
+2026-12-14T00:56:45.8155686Z [36;1m assert len(re.findall(r"^Ran 17 tests in [0-9.]+s$",text,re.M))==1 and len(re.findall(r"^OK$",text,re.M))==1[0m
+2026-12-14T00:56:45.8156137Z [36;1m assert "FAILED (" not in text and not re.search(r"^OK \(",text,re.M)[0m
+2026-12-14T00:56:45.8157267Z [36;1m return {"actualMethodNames":seen,"actualQualifiedMethodNames":qualified,"count":17,"allExactOkLines":True,"skips":0,"errors":0,"failures":0,"expectedFailures":0,"unexpectedSuccesses":0,"summary":"Ran17/OK","stdout":digest(stdout),"stderr":digest(stderr),"oldMethodCount":15,"addedMethodCount":2,"sourceDefinedAssertionSites":171,"subtestsAreNotAdditionalReportedMethods":True,"independentRawReview":"PENDING"}[0m
+2026-12-14T00:56:45.8158497Z [36;1m[0m
+2026-12-14T00:56:45.8158689Z [36;1mtry:[0m
+2026-12-14T00:56:45.8158930Z [36;1m r["started"]=now()[0m
+2026-12-14T00:56:45.8159267Z [36;1m assert not os.path.lexists(ROOT),"fresh run/attempt namespace already exists"[0m
+2026-12-14T00:56:45.8159687Z [36;1m assert SRC.is_dir() and SRC.resolve()==SRC and not SRC.is_symlink()[0m
+2026-12-14T00:56:45.8160227Z [36;1m mem=int(next(x.split()[1] for x in pathlib.Path("/proc/meminfo").read_text().splitlines() if x.startswith("MemAvailable:")))*1024[0m
+2026-12-14T00:56:45.8160695Z [36;1m free=shutil.disk_usage(SRC).free[0m
+2026-12-14T00:56:45.8161131Z [36;1m assert mem>=required_ram+RAM and free>=required_disk+NEW,"new hosted phase resource entry refused"[0m
+2026-12-14T00:56:45.8161516Z [36;1m os.umask(0o077)[0m
+2026-12-14T00:56:45.8161935Z [36;1m ROOT.mkdir(mode=0o700);EVID.mkdir(mode=0o700);PHASEDIR.mkdir(mode=0o700);LOGS.mkdir(mode=0o700);(ROOT/"tmp").mkdir(mode=0o700)[0m
+2026-12-14T00:56:45.8162769Z [36;1m r.update({"rootIdentity":directory_identity(ROOT),"evidenceIdentity":directory_identity(EVID),"phaseDirectoryIdentity":directory_identity(PHASEDIR),"logDirectoryIdentity":directory_identity(LOGS)})[0m
+2026-12-14T00:56:45.8163449Z [36;1m auxiliary_before={"tmp":directory_identity(ROOT/"tmp")}[0m
+2026-12-14T00:56:45.8164432Z [36;1m phase_created=True;r["entry"]={"at":now(),"memoryAvailableBytes":mem,"freeBytes":free,"executionRAMBoundBytes":RAM,"controllerRAMBoundBytes":CONTROLLER_RAM,"descendantRAMBoundBytes":DESCENDANT_RAM,"executionWholeOwnedBoundBytes":NEW,"receiptReserveBytes":RECEIPT_RESERVE,"noInheritedMacOrGCPLease":True}[0m
+2026-12-14T00:56:45.8165404Z [36;1m lockfd=os.open(PHASEDIR/"run.lock",os.O_RDWR|os.O_CREAT|os.O_EXCL|os.O_NOFOLLOW,0o600)[0m
+2026-12-14T00:56:45.8165850Z [36;1m fcntl.flock(lockfd,fcntl.LOCK_EX|fcntl.LOCK_NB);lock_acquired=True[0m
+2026-12-14T00:56:45.8166247Z [36;1m r["ownLock"]=bounded_identity(PHASEDIR/"run.lock",0)[0m
+2026-12-14T00:56:45.8166568Z [36;1m libc=ctypes.CDLL(None,use_errno=True)[0m
+2026-12-14T00:56:45.8166899Z [36;1m assert libc.prctl(36,1,0,0,0)==0[0m
+2026-12-14T00:56:45.8167279Z [36;1m state=ctypes.c_int();assert libc.prctl(37,ctypes.byref(state),0,0,0)==0 and state.value==1[0m
+2026-12-14T00:56:45.8167854Z [36;1m r["subreaperVerified"]=True;r["controllerIdentity"]=procrows()[OWN][0m
+2026-12-14T00:56:45.8168324Z [36;1m raw=original_blob(PINS["share"]);path=EVID/"share17-inputs.json";create(path,raw)[0m
+2026-12-14T00:56:45.8168822Z [36;1m control_records["share"]={"path":str(path),"identity":bounded_identity(path,PINS["share"]["bytes"])}[0m
+2026-12-14T00:56:45.8169276Z [36;1m inputs=json.loads(raw)[0m
+2026-12-14T00:56:45.8169687Z [36;1m assert inputs["sourceBasis"]["baseCommit"]==SOURCE_COMMIT and inputs["sourceBasis"]["baseTree"]==SOURCE_TREE[0m
+2026-12-14T00:56:45.8170272Z [36;1m assert inputs["sourceBasis"]["sdkEmbeddedDataCommit"]=="4cf4a56d3967c422bf33d8108b0344dc471a817b"[0m
+2026-12-14T00:56:45.8170925Z [36;1m assert len(inputs["sourceFiles"])==14 and inputs["originalMethodCount"]==17 and inputs["oldMethodCount"]==15 and inputs["addedMethodCount"]==2[0m
+2026-12-14T00:56:45.8171577Z [36;1m assert inputs["oldAssertionSites"]==143 and inputs["addedAssertionSites"]==28 and inputs["totalAssertionSites"]==171[0m
+2026-12-14T00:56:45.8172288Z [36;1m selected=[{"path":row["originalPath"],"mode":row["gitMode"],"git":row["git"],"bytes":row["bytes"],"sha256":row["sha256"]} for row in inputs["sourceFiles"]][0m
+2026-12-14T00:56:45.8172933Z [36;1m assert sum(row["bytes"] for row in selected)==637146 and len({row["path"] for row in selected})==14[0m
+2026-12-14T00:56:45.8173415Z [36;1m assert [row["path"] for row in selected]==sorted(row["path"] for row in selected)[0m
+2026-12-14T00:56:45.8173862Z [36;1m for row in selected:assert row["mode"]=="100644";safe_relative(row["path"])[0m
+2026-12-14T00:56:45.8174399Z [36;1m assert inputs["originalMethodNames"]==sorted(inputs["originalMethodNames"]) and len(set(inputs["originalMethodNames"]))==17[0m
+2026-12-14T00:56:45.8175027Z [36;1m assert len(inputs["expectedQualifiedMethodNames"])==17 and len(set(inputs["expectedQualifiedMethodNames"]))==17[0m
+2026-12-14T00:56:45.8175589Z [36;1m expected_argv=["/usr/bin/python3","-B","Scripts/SDK/tests/test_miniapp_share_adapter.py","-v"][0m
+2026-12-14T00:56:45.8176158Z [36;1m assert inputs["commands"]==[{"label":"original-seventeen","argv":expected_argv,"outerSeconds":180}][0m
+2026-12-14T00:56:45.8176724Z [36;1m for key in inputs["environmentRefusals"]:assert not env.get(key),"unqualified environment override: "+key[0m
+2026-12-14T00:56:45.8177256Z [36;1m assert not any(v for k,v in env.items() if k.startswith("GIT_TRACE") or k=="GIT_CURL_VERBOSE")[0m
+2026-12-14T00:56:45.8178084Z [36;1m env.update({"GIT_ALLOW_PROTOCOL":"","GIT_ATTR_NOSYSTEM":"1","GIT_OPTIONAL_LOCKS":"0","GIT_TERMINAL_PROMPT":"0","TMPDIR":str(ROOT/"tmp"),"PYTHONDONTWRITEBYTECODE":"1","PYTHONNOUSERSITE":"1","PYTHONUTF8":"1"})[0m
+2026-12-14T00:56:45.8178780Z [36;1m git_path=shutil.which("git",path=env["PATH"]);assert git_path[0m
+2026-12-14T00:56:45.8179199Z [36;1m GIT=pathlib.Path(git_path);PYTHON=pathlib.Path(sys.executable)[0m
+2026-12-14T00:56:45.8179551Z [36;1m for p in (PYTHON,GIT):[0m
+2026-12-14T00:56:45.8179934Z [36;1m  resolved=p.resolve();s=resolved.stat();assert stat.S_ISREG(s.st_mode) and 0<s.st_size<=256*MiB[0m
+2026-12-14T00:56:45.8180497Z [36;1m  tools["executables"].append({"path":str(p),"resolved":str(resolved),"bytes":s.st_size,"sha256":filehash(resolved)})[0m
+2026-12-14T00:56:45.8180993Z [36;1m tools_before=tool_observation();r["toolsBefore"]=tools_before[0m
+2026-12-14T00:56:45.8181505Z [36;1m for label,argv in (("python-version",[str(PYTHON),"--version"]),("git-version",[str(GIT),"--version"])):[0m
+2026-12-14T00:56:45.8181940Z [36;1m  out,err=run_command(label,argv,5)[0m
+2026-12-14T00:56:45.8182283Z [36;1m  if label=="python-version":assert out.strip()==b"Python 3.12.3"[0m
+2026-12-14T00:56:45.8182633Z [36;1m  if label=="git-version":[0m
+2026-12-14T00:56:45.8183043Z [36;1m   m=re.fullmatch(rb"git version (\d+)\.(\d+)\.(\d+)(?:[^\n]*)\n?",out);assert m and tuple(map(int,m.groups()))>=(2,43,0)[0m
+2026-12-14T00:56:45.8183467Z [36;1m r["hostedToolsQualified"]=True[0m
+2026-12-14T00:56:45.8183925Z [36;1m head,_=run_command("actual-head",[str(GIT),"rev-parse","HEAD"],20)[0m
+2026-12-14T00:56:45.8184428Z [36;1m tree,_=run_command("actual-tree",[str(GIT),"rev-parse","HEAD^{tree}"],20)[0m
+2026-12-14T00:56:45.8184895Z [36;1m assert head.strip().decode()==SOURCE_COMMIT and tree.strip().decode()==SOURCE_TREE[0m
+2026-12-14T00:56:45.8185474Z [36;1m tree_raw,_=run_command("actual-full-tree",[str(GIT),"ls-tree","-r","-z","HEAD"],20,stdout_limit=INDEX_LIMIT)[0m
+2026-12-14T00:56:45.8186040Z [36;1m index_raw,_=run_command("actual-stage-zero-index",[str(GIT),"ls-files","--stage","-z"],20,stdout_limit=INDEX_LIMIT)[0m
+2026-12-14T00:56:45.8186596Z [36;1m index=parse_index(index_raw);seen_tree=set();index_count=len(index)[0m
+2026-12-14T00:56:45.8186933Z [36;1m assert tree_raw.endswith(b"\0")[0m
+2026-12-14T00:56:45.8187247Z [36;1m for line in tree_raw[:-1].split(b"\0"):[0m
+2026-12-14T00:56:45.8187700Z [36;1m  header,path=line.split(b"\t",1);mode,kind,oid=header.split(b" ")[0m
+2026-12-14T00:56:45.8188157Z [36;1m  name=path.decode("utf-8");safe_relative(name);assert name not in seen_tree and kind in (b"blob",b"commit")[0m
+2026-12-14T00:56:45.8188902Z [36;1m  assert index.get(name)=={"mode":mode.decode(),"git":oid.decode()},"genuine index row differs from pinned HEAD tree"[0m
+2026-12-14T00:56:45.8189319Z [36;1m  seen_tree.add(name)[0m
+2026-12-14T00:56:45.8189739Z [36;1m assert index_count>0 and len(seen_tree)==index_count,"genuine full stage-zero index differs from actual pinned HEAD tree"[0m
+2026-12-14T00:56:45.8190311Z [36;1m for row in selected:assert index[row["path"]]=={k:row[k] for k in ("mode","git")}[0m
+2026-12-14T00:56:45.8190652Z [36;1m del index,index_raw,tree_raw,seen_tree[0m
+2026-12-14T00:56:45.8191233Z [36;1m status,_=run_command("source-status-before",[str(GIT),"status","--porcelain=v1","-z","--untracked-files=all"],20,stdout_limit=INDEX_LIMIT)[0m
+2026-12-14T00:56:45.8191772Z [36;1m assert status==b"","actual checkout must be clean before original fixture"[0m
+2026-12-14T00:56:45.8192217Z [36;1m r["fullStageZeroIndexEntries"]=index_count;r["fullIndexEqualsActualHeadTree"]=True[0m
+2026-12-14T00:56:45.8192817Z [36;1m before=capture_source(True);latest=before;members_before=source_inventory();metadata_before=git_metadata_observation()[0m
+2026-12-14T00:56:45.8193306Z [36;1m r["sourceBefore"]=before;r["gitMetadataBefore"]=metadata_before[0m
+2026-12-14T00:56:45.8193884Z [36;1m namespace_raw=(json.dumps(members_before,sort_keys=True,separators=(",",":"))+"\n").encode();create(EVID/"checkout-namespace-before.json",namespace_raw)[0m
+2026-12-14T00:56:45.8194672Z [36;1m control_records["checkoutNamespace"]={"path":str(EVID/"checkout-namespace-before.json"),"identity":bounded_identity(EVID/"checkout-namespace-before.json",INDEX_LIMIT)}[0m
+2026-12-14T00:56:45.8195377Z [36;1m r["checkoutNamespaceBefore"]=digest(namespace_raw);r["checkoutNamespaceCount"]=len(members_before)[0m
+2026-12-14T00:56:45.8195814Z [36;1m del namespace_raw[0m
+2026-12-14T00:56:45.8196114Z [36;1m latest=verify_boundary("before-original-seventeen",set(),latest)[0m
+2026-12-14T00:56:45.8196601Z [36;1m out,err=run_command("original-seventeen",[str(PYTHON),*expected_argv[1:]],180,role="original-fixture")[0m
+2026-12-14T00:56:45.8197084Z [36;1m r["originalSeventeenOutcome"]="RETURNED_ZERO_FULL_LOG_REVIEW_PENDING"[0m
+2026-12-14T00:56:45.8197477Z [36;1m r["actualSeventeenTests"]=share17_oracle(out,err)[0m
+2026-12-14T00:56:45.8198216Z [36;1m r["temporaryEvidenceAfterOriginal"]=temporary_capture();assert r["temporaryEvidenceAfterOriginal"]["entries"]==[],"original fixture cleanup left owned temporary entries"[0m
+2026-12-14T00:56:45.8198852Z [36;1m latest=verify_boundary("after-original-seventeen",set(),latest)[0m
+2026-12-14T00:56:45.8199434Z [36;1m assert r["originalCommandCount"]==1[0m
+2026-12-14T00:56:45.8199912Z [36;1m status,_=run_command("source-status-after",[str(GIT),"status","--porcelain=v1","-z","--untracked-files=all"],20,stdout_limit=INDEX_LIMIT)[0m
+2026-12-14T00:56:45.8200459Z [36;1m assert status==b"","original fixture changed the actual checkout"[0m
+2026-12-14T00:56:45.8200975Z [36;1m r["actualModifiedPaths"]=[];r["allOriginalCommandsReturnedZero"]=True;r["originalSourcePreservationComplete"]=True[0m
+2026-12-14T00:56:45.8201432Z [36;1mexcept BaseException as exc:[0m
+2026-12-14T00:56:45.8201813Z [36;1m r["errors"].append(type(exc).__name__+": "+str(exc))[0m
+2026-12-14T00:56:45.8202122Z [36;1m if proc is not None:[0m
+2026-12-14T00:56:45.8202357Z [36;1m  try:[0m
+2026-12-14T00:56:45.8202629Z [36;1m   signal_owned(signal.SIGTERM);stop=time.monotonic()+5[0m
+2026-12-14T00:56:45.8203012Z [36;1m   while time.monotonic()<stop:[0m
+2026-12-14T00:56:45.8203310Z [36;1m    proc.poll();reap_adopted(proc.pid)[0m
+2026-12-14T00:56:45.8203599Z [36;1m    if not family():break[0m
+2026-12-14T00:56:45.8203846Z [36;1m    time.sleep(.2)[0m
+2026-12-14T00:56:45.8204117Z [36;1m   if family():[0m
+2026-12-14T00:56:45.8204382Z [36;1m    signal_owned(signal.SIGKILL);stop=time.monotonic()+5[0m
+2026-12-14T00:56:45.8204710Z [36;1m    while time.monotonic()<stop:[0m
+2026-12-14T00:56:45.8205005Z [36;1m     proc.poll();reap_adopted(proc.pid)[0m
+2026-12-14T00:56:45.8205275Z [36;1m     if not family():break[0m
+2026-12-14T00:56:45.8205565Z [36;1m     time.sleep(.2)[0m
+2026-12-14T00:56:45.8205811Z [36;1m   rc=proc.wait(timeout=1)[0m
+2026-12-14T00:56:45.8206104Z [36;1m   if current is not None:current["returncode"]=rc[0m
+2026-12-14T00:56:45.8206550Z [36;1m  except BaseException as e:r["errors"].append("owned cleanup: "+type(e).__name__+": "+str(e))[0m
+2026-12-14T00:56:45.8206912Z [36;1mfinally:[0m
+2026-12-14T00:56:45.8207270Z [36;1m r["ownLockAcquired"]=lock_acquired;r["ownLockReleased"]=False;r["lockDescriptorClosed"]=False[0m
+2026-12-14T00:56:45.8207764Z [36;1m try:[0m
+2026-12-14T00:56:45.8207993Z [36;1m  samples=[][0m
+2026-12-14T00:56:45.8208232Z [36;1m  for _ in range(2):[0m
+2026-12-14T00:56:45.8208506Z [36;1m   if proc is not None:proc.poll();reap_adopted(proc.pid)[0m
+2026-12-14T00:56:45.8208918Z [36;1m   samples.append({"at":now(),"members":family()});time.sleep(.2)[0m
+2026-12-14T00:56:45.8209401Z [36;1m  r["finalOwnedFamilySamples"]=samples;r["ownedFamilyAbsent"]=all(not x["members"] for x in samples) and not family()[0m
+2026-12-14T00:56:45.8209930Z [36;1m  if not r["ownedFamilyAbsent"]:r["errors"].append("owned descendants remain")[0m
+2026-12-14T00:56:45.8210293Z [36;1m  if phase_created:[0m
+2026-12-14T00:56:45.8210534Z [36;1m   assert receipt_parent_is_owned()[0m
+2026-12-14T00:56:45.8210828Z [36;1m   for c in r["commands"]:[0m
+2026-12-14T00:56:45.8211171Z [36;1m    for kind,limit in (("stdout",c["stdoutLimitBytes"]),("stderr",DIAGNOSTIC_LIMIT)):[0m
+2026-12-14T00:56:45.8211694Z [36;1m     value=closed_log(LOGS/(c["label"]+"."+kind),limit,r["ownedFamilyAbsent"]);c[kind+"After"]=value[0m
+2026-12-14T00:56:45.8212213Z [36;1m     if kind in c:assert stable_fields(value)==stable_fields(c[kind]),"closed log immutable identity changed"[0m
+2026-12-14T00:56:45.8212599Z [36;1m   if before is not None:[0m
+2026-12-14T00:56:45.8212883Z [36;1m    r["sourceAfter"]=capture_source()[0m
+2026-12-14T00:56:45.8213578Z [36;1m    r["gitMetadataAfter"]=git_metadata_observation()[0m
+2026-12-14T00:56:45.8213979Z [36;1m    assert source_inventory()==members_before and r["gitMetadataAfter"]==metadata_before[0m
+2026-12-14T00:56:45.8214386Z [36;1m    assert r["sourceAfter"]==before[0m
+2026-12-14T00:56:45.8214841Z [36;1m    r["checkoutNamespaceAfter"]=digest((json.dumps(source_inventory(),sort_keys=True,separators=(",",":"))+"\n").encode())[0m
+2026-12-14T00:56:45.8215421Z [36;1m   if tools_before is not None:r["toolsAfter"]=tool_observation();assert r["toolsAfter"]==tools_before[0m
+2026-12-14T00:56:45.8215810Z [36;1m   r["controlsAfter"]={}[0m
+2026-12-14T00:56:45.8216084Z [36;1m   for name,c in control_records.items():[0m
+2026-12-14T00:56:45.8216577Z [36;1m    raw,ident=read_owned_payload(pathlib.Path(c["path"]),c["identity"]["bytes"],physical=c["identity"]);r["controlsAfter"][name]=ident[0m
+2026-12-14T00:56:45.8217012Z [36;1m    del raw[0m
+2026-12-14T00:56:45.8217415Z [36;1m   r["temporaryEvidenceAfter"]=temporary_capture();r["fixtureResidueDeletedByController"]=False[0m
+2026-12-14T00:56:45.8217966Z [36;1m   checkpoint("terminal-before-receipt")[0m
+2026-12-14T00:56:45.8218606Z [36;1m   r["allocationComponentsBeforeReceipt"]=execution_allocation();r["allocatedBytesBeforeReceipt"]=r["allocationComponentsBeforeReceipt"]["combinedBytes"][0m
+2026-12-14T00:56:45.8219299Z [36;1m   r["terminalBudgetWithReceiptReservePassed"]=r["allocatedBytesBeforeReceipt"]+RECEIPT_RESERVE<=NEW[0m
+2026-12-14T00:56:45.8219840Z [36;1m except BaseException as exc:r["errors"].append("final custody: "+type(exc).__name__+": "+str(exc))[0m
+2026-12-14T00:56:45.8220253Z [36;1m finally:[0m
+2026-12-14T00:56:45.8220471Z [36;1m  try:[0m
+2026-12-14T00:56:45.8220797Z [36;1m   if lock_acquired:fcntl.flock(lockfd,fcntl.LOCK_UN);r["ownLockReleased"]=True[0m
+2026-12-14T00:56:45.8221219Z [36;1m  except BaseException as e:r["errors"].append("unlock: "+str(e))[0m
+2026-12-14T00:56:45.8221534Z [36;1m  finally:[0m
+2026-12-14T00:56:45.8221758Z [36;1m   try:[0m
+2026-12-14T00:56:45.8222089Z [36;1m    if lockfd is not None:os.close(lockfd);r["lockDescriptorClosed"]=True[0m
+2026-12-14T00:56:45.8222506Z [36;1m   except BaseException as e:r["errors"].append("lock close: "+str(e))[0m
+2026-12-14T00:56:45.8223039Z [36;1m r["knownProcessIdentities"]=[{"pid":pid,"startTicks":ticks,"last":value} for (pid,ticks),value in known.items()][0m
+2026-12-14T00:56:45.8223515Z [36;1m r["finished"]=now();r["elapsedSeconds"]=time.monotonic()-wall_start[0m
+2026-12-14T00:56:45.8224150Z [36;1m if r["elapsedSeconds"]>WHOLE_SECONDS:r["errors"].append("prospective210-second checked phase budget exceeded")[0m
+2026-12-14T00:56:45.8225070Z [36;1m good=not r["errors"] and r.get("allOriginalCommandsReturnedZero") and r.get("actualSeventeenTests",{}).get("allExactOkLines") and r.get("ownedFamilyAbsent") and r["ownLockReleased"] and r["lockDescriptorClosed"] and r.get("terminalBudgetWithReceiptReservePassed")[0m
+2026-12-14T00:56:45.8226048Z [36;1m if r["originalSeventeenOutcome"]=="ATTEMPTED_RESULT_PENDING":r["originalSeventeenOutcome"]="ATTEMPTED_FAILED_OR_INCOMPLETE"[0m
+2026-12-14T00:56:45.8226716Z [36;1m r["status"]="HOSTED_ORIGINAL_SHARE17_COMPLETE_INDEPENDENT_REVIEW_PENDING" if good else "FAILED_OR_INCOMPLETE_HOSTED_ORIGINAL_SHARE17"[0m
+2026-12-14T00:56:45.8227268Z [36;1m r["independentAcceptance"]="PENDING_ROOT_RAW_LOG_ARTIFACT_AND_JOB_REVIEW"[0m
+2026-12-14T00:56:45.8227772Z [36;1m if phase_created and receipt_parent_is_owned():[0m
+2026-12-14T00:56:45.8228140Z [36;1m  receipt=(json.dumps(r,sort_keys=True,indent=2)+"\n").encode()[0m
+2026-12-14T00:56:45.8228557Z [36;1m  if len(receipt)>RECEIPT_RESERVE:raise RuntimeError("complete receipt exceeds8MiB reserve")[0m
+2026-12-14T00:56:45.8229008Z [36;1m  create(EVID/"result.json",receipt)[0m
+2026-12-14T00:56:45.8229700Z [36;1m print(json.dumps({"status":r["status"],"errors":r["errors"],"originalCommands":r["originalCommandCount"],"reportedMethods":r.get("actualSeventeenTests",{}).get("count"),"nativeAcceptance":"NOT_RUN","originalAuditCommandsExecuted":False}))[0m
+2026-12-14T00:56:45.8230398Z [36;1msys.exit(0 if good else 1)[0m
+2026-12-14T00:56:45.8230660Z [36;1mPY[0m
+2026-12-14T00:56:45.8258217Z shell: /usr/bin/bash --noprofile --norc -e -o pipefail {0}
+2026-12-14T00:56:45.8258536Z env:
+2026-12-14T00:56:45.8258901Z   pythonLocation: /opt/hostedtoolcache/Python/3.12.3/x64
+2026-12-14T00:56:45.8259273Z   PKG_CONFIG_PATH: /opt/hostedtoolcache/Python/3.12.3/x64/lib/pkgconfig
+2026-12-14T00:56:45.8259633Z   Python_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.3/x64
+2026-12-14T00:56:45.8259968Z   Python2_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.3/x64
+2026-12-14T00:56:45.8260290Z   Python3_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.3/x64
+2026-12-14T00:56:45.8260649Z   LD_LIBRARY_PATH: /opt/hostedtoolcache/Python/3.12.3/x64/lib
+2026-12-14T00:56:45.8262852Z   GH_TOKEN: ***
+2026-12-14T00:56:45.8263109Z   AUDIT_RUNNER_ENVIRONMENT: github-hosted
+2026-12-14T00:56:45.8263444Z   AUDIT_WORKFLOW_SHA: d79c8ce25abbdd9e3164840a39e51a998cfce5e8
+2026-12-14T00:56:45.8264155Z   AUDIT_WORKFLOW_REF: davidpovarsky/hanlin-ai/.github/workflows/build-ios26-unsigned-ipa.yml@refs/heads/proposal/original-miniapp-audit-20261213-3be487f3
+2026-12-14T00:56:45.8264862Z   ORIGINAL_HOSTED_SELECTOR: HanlinMiniAppSharePortable17
+2026-12-14T00:56:45.8265161Z ##[endgroup]
+2026-12-14T00:56:54.8435731Z {"status": "FAILED_OR_INCOMPLETE_HOSTED_ORIGINAL_SHARE17", "errors": ["RuntimeError: sampled64MiB controller/192MiB descendants/256MiB combined bound exceeded", "final custody: RuntimeError: sampled64MiB controller/192MiB descendants/256MiB combined bound exceeded"], "originalCommands": 0, "reportedMethods": null, "nativeAcceptance": "NOT_RUN", "originalAuditCommandsExecuted": false}
+2026-12-14T00:56:54.8606926Z ##[error]Process completed with exit code 1.
+2026-12-14T00:56:54.8679468Z ##[group]Run actions/upload-artifact@v7.0.2
+2026-12-14T00:56:54.8679753Z with:
+2026-12-14T00:56:54.8680005Z   name: original-share-system17-49188297899-1
+2026-12-14T00:56:54.8680415Z   path: /home/runner/work/_temp/hanlin-original-share-system17-49188297899-1/evidence/
+2026-12-14T00:56:54.8680781Z   if-no-files-found: error
+2026-12-14T00:56:54.8681078Z   retention-days: 14
+2026-12-14T00:56:54.8681309Z   overwrite: false
+2026-12-14T00:56:54.8681541Z   compression-level: 6
+2026-12-14T00:56:54.8681801Z   include-hidden-files: false
+2026-12-14T00:56:54.8682031Z   archive: true
+2026-12-14T00:56:54.8682259Z env:
+2026-12-14T00:56:54.8682516Z   pythonLocation: /opt/hostedtoolcache/Python/3.12.3/x64
+2026-12-14T00:56:54.8682888Z   PKG_CONFIG_PATH: /opt/hostedtoolcache/Python/3.12.3/x64/lib/pkgconfig
+2026-12-14T00:56:54.8683278Z   Python_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.3/x64
+2026-12-14T00:56:54.8683636Z   Python2_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.3/x64
+2026-12-14T00:56:54.8684046Z   Python3_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.3/x64
+2026-12-14T00:56:54.8684395Z   LD_LIBRARY_PATH: /opt/hostedtoolcache/Python/3.12.3/x64/lib
+2026-12-14T00:56:54.8684724Z ##[endgroup]
+2026-12-14T00:56:54.9775456Z With the provided path, there will be 18 files uploaded
+2026-12-14T00:56:54.9776579Z Artifact name is valid!
+2026-12-14T00:56:54.9777002Z Root directory input is valid!
+2026-12-14T00:56:55.5312014Z Uploading artifact: original-share-system17-49188297899-1.zip
+2026-12-14T00:56:55.5338442Z Beginning upload of artifact content to blob storage
+2026-12-14T00:56:56.5408061Z Uploaded bytes 1641783
+2026-12-14T00:56:56.6312039Z Finished uploading artifact content to blob storage!
+2026-12-14T00:56:56.6312799Z SHA256 digest of uploaded artifact is 83a8dd692c8c93e08c2feaf148761e48fd5ca7041fc0ed058abffbaab594c4d9
+2026-12-14T00:56:56.6313527Z Finalizing artifact upload
+2026-12-14T00:56:57.1500698Z Artifact original-share-system17-49188297899-1 successfully finalized. Artifact ID 16706388494
+2026-12-14T00:56:57.1501667Z Artifact original-share-system17-49188297899-1 has been successfully uploaded! Final size is 1641783 bytes. Artifact ID is 16706388494
+2026-12-14T00:56:57.1502861Z Artifact download URL: https://github.com/davidpovarsky/hanlin-ai/actions/runs/49188297899/artifacts/16706388494
+2026-12-14T00:56:57.1648266Z Post job cleanup.
+2026-12-14T00:56:57.2314475Z [command]/usr/bin/git version
+2026-12-14T00:56:57.2349547Z git version 2.56.1
+2026-12-14T00:56:57.2380795Z Temporarily overriding HOME='/home/runner/work/_temp/9bd5fcc1-0a7a-4e9a-b91e-3b206d429b61' before making global git config changes
+2026-12-14T00:56:57.2381502Z Adding repository directory to the temporary git global config as a safe directory
+2026-12-14T00:56:57.2386749Z [command]/usr/bin/git config --global --add safe.directory /home/runner/work/hanlin-ai/hanlin-ai/audit-source
+2026-12-14T00:56:57.2411926Z Removing SSH command configuration
+2026-12-14T00:56:57.2416706Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+2026-12-14T00:56:57.2441917Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+2026-12-14T00:56:57.2675459Z Removing HTTP extra header
+2026-12-14T00:56:57.2676124Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-12-14T00:56:57.2698404Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+2026-12-14T00:56:57.2891241Z Removing includeIf entries pointing to credentials config files
+2026-12-14T00:56:57.2900540Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+2026-12-14T00:56:57.2926859Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+2026-12-14T00:56:57.3220564Z Cleaning up orphan processes

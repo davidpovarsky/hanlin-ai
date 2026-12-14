@@ -1,0 +1,2113 @@
+{
+  "schema": "hanlin-hosted-original-share17-source.v1",
+  "status": "SOURCE_ONLY_CORRECTED_ORIGINAL17_HOSTED_ROUTE_NOT_RUN",
+  "repository": "davidpovarsky/hanlin-ai",
+  "path": ".github/workflows/build-ios26-unsigned-ipa.yml",
+  "mode": "100644",
+  "parent": {
+    "commit": "5a4a4e786b00136ca74b114cf36302732b067f9c",
+    "tree": "767f47364d70ef49babfd12ea689fe2246fc925b",
+    "branch": "proposal/original-miniapp-audit-20261213-3be487f3",
+    "pullRequest": 74,
+    "workflowID": 310046367,
+    "git": "d55aa7db392ffeae3a37c39239b34ce33450d7b0",
+    "bytes": 284104,
+    "sha256": "a176221c8792554ce43a906b8634d6bbb01567a7e7933a1ca0bbb0ba558f8881"
+  },
+  "candidate": {
+    "git": "d5605083a3ca881f513279bc124fa83b4d4aac9e",
+    "bytes": 325429,
+    "sha256": "b4327d16f5e5abf4f25bad77e748af46817ca81e976868a1bfc3d514cd7d9acc"
+  },
+  "payloads": [
+    {
+      "role": "SOLE_WORKFLOW_POSTIMAGE",
+      "git": "d5605083a3ca881f513279bc124fa83b4d4aac9e",
+      "bytes": 325429,
+      "sha256": "b4327d16f5e5abf4f25bad77e748af46817ca81e976868a1bfc3d514cd7d9acc"
+    },
+    {
+      "role": "EXACT_EXTRACTED_SHARE17_PYTHON_ANALYSIS_BODY",
+      "git": "7958ff07656b17b3445ecbd0074c55895f1d9bbf",
+      "bytes": 34743,
+      "sha256": "bd8f56bdee542db9c416c26b1a65ea173e2b871262fb4c27868cd381c12b3d55"
+    },
+    {
+      "role": "COMPLETE_EIGHT_GROUP_INVERSE_STRICT_PATCH_FUNCTION_MAP_AND_DRAFT_CORRECTION",
+      "git": "431b20339214091a2c61582eb0fb33d9276299e4",
+      "bytes": 116554,
+      "sha256": "5a9978cbf6a85d8633375db906f8176325a3f235d3d669f4dba557a4a71babdf"
+    },
+    {
+      "role": "HUMAN_SCOPE_AND_LIMITS",
+      "git": "a4163363ca82a484a6ac6af079b0d1c3be2a7278",
+      "bytes": 7273,
+      "sha256": "383e91e5da7c47782fad222811f8918b3ce6f5544e6fdacfced6fb8e04811487"
+    }
+  ],
+  "payloadBytes": 483999,
+  "inputAuthority": [
+    {
+      "role": "FIXED_INPUT14_ORACLE_AUTHORITY",
+      "repository": "davidpovarsky/hanlin-ai",
+      "git": "203a3a5a0d32021439a8b629b911586fb7ef9f17",
+      "bytes": 27785,
+      "sha256": "a475380b1e5ea5079bdf9580b27e093474051b66ae2589a7dc0c30122162e0d1"
+    },
+    {
+      "role": "ORIGINAL_GCP_SOURCE_HELPER_DONOR_NOT_PHYSICAL_AUTHORITY",
+      "repository": "davidpovarsky/hanlin-ai",
+      "git": "068b61dac6ed977a829e8b3e13dee609307ed9f1",
+      "bytes": 35292,
+      "sha256": "41bc20bcf3dd134c73df82f03927376c507c79493355c907fcc4ad19a75e3b09"
+    },
+    {
+      "role": "ACCEPTED_HOSTED_FEASIBILITY_SOURCE_ONLY",
+      "repository": "davidpovarsky/hanlin-ai",
+      "git": "3a37fdcef5f20affaefc985c5f792a3469c5888d",
+      "bytes": 11553,
+      "sha256": "a951b57740f84805f09f30fcfefb825efcd81afa4220bedf75bb45db0ecd9a9f"
+    },
+    {
+      "role": "ORIGINAL_FULL17_SOURCE_CONTROL_PEER",
+      "repository": "davidpovarsky/hanlin-ai",
+      "git": "5f2231b1c0b4c9112505a411bf6c17009b582ddd",
+      "bytes": 69363,
+      "sha256": "7c7fc46d8362288b5538b42d2f07755ee82f787e088f0d74e0e6f92010a7b878"
+    }
+  ],
+  "sourceReceiving": {
+    "baseCommit": "f87cc63cf37aa206e78cefdfa48214bf4c850f9c",
+    "baseTree": "b98f80ade2cac6ebbe1830c5bb5d18470d51b35c",
+    "sourceKind": "EXACT_SELECTED_FILES_FROM_PUBLISHED_RECEIVING_COMMIT",
+    "receivingParent": "818c4ed62740e68416e4a992baab4ba08c984cdc",
+    "restorationSource": "d3a0206a619182bfc2e8f6718829d3fc5cbee732",
+    "restorationAuthor": "0631a8d25fd0993c07a8ade65cee25d6887c3706",
+    "restorationPeer": "692f03c3069ba007493d5323fc6498edc2174793",
+    "historicalIntakeBase": "818c4ed62740e68416e4a992baab4ba08c984cdc",
+    "historicalSourceOnlyTree": "4834c63d4749d7133925425c995d8dd8d4ac278b",
+    "sdkEmbeddedDataCommit": "4cf4a56d3967c422bf33d8108b0344dc471a817b",
+    "noCheckoutOrIndexClaim": true,
+    "all14PathsQualifiedAtReceivingCommit": true,
+    "meaning": "Immutable source/path authority. Runtime must independently observe genuine checkout/index and physical custody; no GCP identity or acceptance is inherited.",
+    "sourceFiles": [
+      {
+        "path": "AI_HLY.xcodeproj/project.pbxproj",
+        "mode": "100644",
+        "git": "f8b85a27b995bd8aebd2560f95725a25cd4195bc",
+        "bytes": 292726,
+        "sha256": "9df8ddf4419df71b8eef31e29fa399b907324c025cfdb5c8ec6791187c9687d8",
+        "role": "READ_ONLY_PROJECT_DATA"
+      },
+      {
+        "path": "Packages/HanlinAppExtensionsSDK/Tests/HanlinMiniAppShareUITests/SystemFixtures/HanlinMiniAppsQA/HanlinSystemShareViewController.swift",
+        "mode": "100644",
+        "git": "f803669558956cdb7a5e4acc1fab4d1c27cb1e91",
+        "bytes": 7403,
+        "sha256": "6d586d003330e0fb3101596765e0c52011916126f33e679038d31add0813106b",
+        "role": "COPIED_ORIGINAL_FIXTURE_DATA_ONLY"
+      },
+      {
+        "path": "Packages/HanlinAppExtensionsSDK/Tests/HanlinMiniAppShareUITests/SystemFixtures/HanlinMiniAppsQA/Info.plist",
+        "mode": "100644",
+        "git": "670a5714ca21df86605001138f080272e9b1cf51",
+        "bytes": 1540,
+        "sha256": "93c710f586418b1ac0b08fa53a9efa4b7fa71b7e340231b1642b2ae6f209625c",
+        "role": "COPIED_ORIGINAL_FIXTURE_DATA_ONLY"
+      },
+      {
+        "path": "Packages/HanlinAppExtensionsSDK/Tests/HanlinMiniAppShareUITests/SystemFixtures/HanlinShareSystemTests/HanlinShareSystemTests.swift",
+        "mode": "100644",
+        "git": "1f0cf3e0a0eba834652b1af1ddf745c07d106756",
+        "bytes": 20009,
+        "sha256": "0cb68d313705c8d4adb2889553576abddd61a950537d02b3e478e1644438a633",
+        "role": "COPIED_ORIGINAL_FIXTURE_DATA_ONLY"
+      },
+      {
+        "path": "Packages/HanlinAppExtensionsSDK/Tests/HanlinMiniAppShareUITests/SystemFixtures/HanlinSystemShareLab.swift",
+        "mode": "100644",
+        "git": "2c122ac586a42703b5a9ef134e4d1b62a809263b",
+        "bytes": 20612,
+        "sha256": "49b3eefad98e2a08c5a5eec90e88884ec322a3dba0532a7c96c4058486d11ff5",
+        "role": "COPIED_ORIGINAL_FIXTURE_DATA_ONLY"
+      },
+      {
+        "path": "Packages/HanlinAppExtensionsSDK/Tests/HanlinMiniAppShareUITests/SystemFixtures/prepare_actions_lab.py",
+        "mode": "100644",
+        "git": "16589f24b93299aef29c693d0ccc1cbe65d60118",
+        "bytes": 18393,
+        "sha256": "5907e484b1cae044ca5b626e45295b04d86504c2d58fb91e483134b559e3f740",
+        "role": "ORIGINAL_PREPARATION_ADAPTER"
+      },
+      {
+        "path": "Scripts/CI/IntegrationValidation/project_graph.py",
+        "mode": "100644",
+        "git": "4c9f175b12098eb488ec23968073a28d89072d9c",
+        "bytes": 26577,
+        "sha256": "220b74fb2a866067c6427ac085612d9baa47cf741fd687078bd7f0fce0c8dcb6",
+        "role": "ORIGINAL_IN_MEMORY_PARSER_AND_TWO_VALIDATORS"
+      },
+      {
+        "path": "Scripts/ProductSplit/extension_inventory.py",
+        "mode": "100644",
+        "git": "f13116eae553fe5bca6ed98bd12dbf8b6c0588d0",
+        "bytes": 4427,
+        "sha256": "020031dea84ec3e5b5f09e399807b9fc1ea594c5bc0b7053b1fcade17cf4e3b0",
+        "role": "STATIC_IMPORT"
+      },
+      {
+        "path": "Scripts/ProductSplit/miniapps_extensions.py",
+        "mode": "100644",
+        "git": "09e05621651e6d3fd74e8c3fa83fa0a80836f39f",
+        "bytes": 9346,
+        "sha256": "f36059adddbfed78c83153a4aec9f87bc526995591ff65883e66d48e0b341ec3",
+        "role": "ORIGINAL_IN_MEMORY_EXTENSION_GENERATOR"
+      },
+      {
+        "path": "Scripts/SDK/generate_manifest.py",
+        "mode": "100644",
+        "git": "64082e5c9d42031335e609381aee48f329b3671c",
+        "bytes": 27167,
+        "sha256": "9a7dd1f7f4d8ac3cb1234299a8cd02d0ca196025023bdaf542a5c88dccab3448",
+        "role": "COPIED_TEST_DATA_ONLY"
+      },
+      {
+        "path": "Scripts/SDK/install.py",
+        "mode": "100644",
+        "git": "591fc538e3718f4d13a7976aee41b5e5f20c2b44",
+        "bytes": 28245,
+        "sha256": "3b9a0fb22b96842b15a41e1dfae0caf1a3d3e6a944ce725112cf574945b8e6c7",
+        "role": "COPIED_TEST_DATA_ONLY"
+      },
+      {
+        "path": "Scripts/SDK/native_artifacts.py",
+        "mode": "100644",
+        "git": "1452ae391816d1b35fe20818816bf3df87889cb6",
+        "bytes": 57346,
+        "sha256": "08b6e367c2deb42c460656c478af66283e375b18b9fd6d50a44a027e239c3fb2",
+        "role": "COPIED_TEST_DATA_ONLY"
+      },
+      {
+        "path": "Scripts/SDK/tests/test_miniapp_share_adapter.py",
+        "mode": "100644",
+        "git": "49154d2caeb9a4288d3cdfbb6f860deb6ab45320",
+        "bytes": 79743,
+        "sha256": "b761ad862d1e935aa18b0d04b9d5251e31f8de4a006f894c64bdb8a86696c0f5",
+        "role": "UNMODIFIED_CURRENT_TEST_ENTRY"
+      },
+      {
+        "path": "Scripts/SDK/update_project.py",
+        "mode": "100644",
+        "git": "47db0d76467d53c62b8ba96d6d4decc3f5aeaf03",
+        "bytes": 43612,
+        "sha256": "c526b8a168a34d6ee0ee730ff64f373f97e0659f97952d3d9be0f5502dc2d56c",
+        "role": "IMPORT_ONLY_EXISTING_PBX_HELPERS"
+      }
+    ],
+    "files": 14,
+    "logicalBytes": 637146
+  },
+  "closedSelector": {
+    "groupInput": "target_validation_group",
+    "groupValue": "original_miniapp_audit",
+    "selectorInput": "exact_test_selector",
+    "cases": [
+      {
+        "value": "",
+        "sourceCommit": "9308600a2b55ea5a11a40263f65e6ae44e751155",
+        "role": "UNCHANGED_ORIGINAL_AUDIT"
+      },
+      {
+        "value": "HanlinMiniAppSharePortable17",
+        "sourceCommit": "f87cc63cf37aa206e78cefdfa48214bf4c850f9c",
+        "sourceTree": "b98f80ade2cac6ebbe1830c5bb5d18470d51b35c",
+        "role": "ORIGINAL_FULL17"
+      }
+    ],
+    "otherValues": "REFUSED_BEFORE_SETUP_CHECKOUT_PRODUCT_STEPS",
+    "arbitraryCommandOrRefInput": false
+  },
+  "preservation": {
+    "all25InputDefinitionsExact": true,
+    "originalJobKeysAndOrderExact": true,
+    "originalJobsNotIncludingHostedAudit": 30,
+    "workflowJobs": 31,
+    "originalPrefix": {
+      "bytes": 234598,
+      "git": "53f84ae7a2996e178d6db6deb1ccb5f586092fd7",
+      "sha256": "f55dcca80d4fec52b5e4afddd973e69625413e123a131b087581016879566dbb",
+      "meaning": "Whole prefix through separator LF before original-miniapp-audit; includes all other jobs, inputs and workflow-level concurrency."
+    },
+    "originalAuditPython": {
+      "bytes": 41829,
+      "git": "7e1af8d0b08c3dc9be345919cc53e288e6108c7b",
+      "sha256": "b101c1adedb49c1a4a0d8b2826e5d52aa7985465e3ee0c4bd123bc9f9d8ad87b",
+      "wholeExact": true
+    },
+    "allOldJobBodiesAndConditionsOutsideHostedJobUnchanged": true,
+    "workflowConcurrencyAndCancelInProgressUnchanged": true,
+    "existingStepChangesOnly": [
+      "conditional-job-display-name",
+      "closed-existing-selector-validation",
+      "node-setup-original-audit-only",
+      "fixed-two-source-checkout",
+      "preserve-original-audit-step-body",
+      "exclusive-share17-step",
+      "conditional-artifact-name",
+      "conditional-artifact-path"
+    ],
+    "noNewJobOrPipeline": true,
+    "noProductOrFixtureMutation": true,
+    "exactAbort": {
+      "name": "complete-original-owned-abort-drain",
+      "git": "14503ce9c0b6dfa1a44ee1d66e6de7f5554ec85d",
+      "bytes": 649,
+      "exact": true
+    },
+    "exactUnconditionalLockFinalizer": {
+      "name": "complete-original-unconditional-unlock-close",
+      "git": "00b7a44f3028a15b687374b034638b71c03df9d7",
+      "bytes": 326,
+      "exact": true
+    }
+  },
+  "originalCommand": {
+    "logical": [
+      "python3",
+      "-B",
+      "Scripts/SDK/tests/test_miniapp_share_adapter.py",
+      "-v"
+    ],
+    "actualArgv": "[str(PYTHON), '-B', 'Scripts/SDK/tests/test_miniapp_share_adapter.py', '-v']; PYTHON is the freshly observed hosted sys.executable.",
+    "productCommandCount": 1,
+    "readOnlyGitAndVersionQualificationCommandsAreSeparate": true,
+    "methods": [
+      "__main__.MiniAppShareAdapterTests.test_adding_adapter_to_legacy_share_or_main_app_is_rejected",
+      "__main__.MiniAppShareAdapterTests.test_duplicate_adapter_declaration_is_rejected",
+      "__main__.MiniAppShareAdapterTests.test_optional_adapter_has_one_shipping_owner",
+      "__main__.MiniAppShareAdapterTests.test_original_extension_generator_is_idempotent",
+      "__main__.MiniAppShareAdapterTests.test_stale_plain_share_dependency_is_rejected",
+      "__main__.OptionalSystemSharePreparationTests.test_optional_preparation_accepts_complete_sdk580_profile",
+      "__main__.OptionalSystemSharePreparationTests.test_optional_preparation_binds_complete_sdk12_qa_profile",
+      "__main__.OptionalSystemSharePreparationTests.test_optional_preparation_binds_complete_sdk4cf_profile",
+      "__main__.OptionalSystemSharePreparationTests.test_optional_preparation_binds_original_targets_storage_and_producers",
+      "__main__.OptionalSystemSharePreparationTests.test_optional_preparation_binds_sdk16_product_and_rejects_qa_projects",
+      "__main__.OptionalSystemSharePreparationTests.test_optional_preparation_preserves_sources_and_exact_original_app_switch",
+      "__main__.OptionalSystemSharePreparationTests.test_optional_preparation_refuses_occupied_or_overlapping_outputs",
+      "__main__.OptionalSystemSharePreparationTests.test_optional_preparation_rejects_incomplete_or_dirty_sdk_profiles",
+      "__main__.OptionalSystemSharePreparationTests.test_optional_preparation_rejects_mixed_incomplete_or_dirty_sdk12_profile",
+      "__main__.OptionalSystemSharePreparationTests.test_optional_preparation_rejects_mixed_incomplete_or_dirty_sdk4cf_profile",
+      "__main__.OptionalSystemSharePreparationTests.test_optional_preparation_rejects_mixed_sdk_profiles_before_writes",
+      "__main__.OptionalSystemSharePreparationTests.test_optional_preparation_rejects_stale_missing_or_ambiguous_sources"
+    ],
+    "oracle": {
+      "classes": [
+        {
+          "name": "MiniAppShareAdapterTests",
+          "methods": [
+            "test_adding_adapter_to_legacy_share_or_main_app_is_rejected",
+            "test_duplicate_adapter_declaration_is_rejected",
+            "test_optional_adapter_has_one_shipping_owner",
+            "test_original_extension_generator_is_idempotent",
+            "test_stale_plain_share_dependency_is_rejected"
+          ]
+        },
+        {
+          "name": "OptionalSystemSharePreparationTests",
+          "methods": [
+            "test_optional_preparation_accepts_complete_sdk580_profile",
+            "test_optional_preparation_binds_complete_sdk12_qa_profile",
+            "test_optional_preparation_binds_complete_sdk4cf_profile",
+            "test_optional_preparation_binds_original_targets_storage_and_producers",
+            "test_optional_preparation_binds_sdk16_product_and_rejects_qa_projects",
+            "test_optional_preparation_preserves_sources_and_exact_original_app_switch",
+            "test_optional_preparation_refuses_occupied_or_overlapping_outputs",
+            "test_optional_preparation_rejects_incomplete_or_dirty_sdk_profiles",
+            "test_optional_preparation_rejects_mixed_incomplete_or_dirty_sdk12_profile",
+            "test_optional_preparation_rejects_mixed_incomplete_or_dirty_sdk4cf_profile",
+            "test_optional_preparation_rejects_mixed_sdk_profiles_before_writes",
+            "test_optional_preparation_rejects_stale_missing_or_ambiguous_sources"
+          ]
+        }
+      ],
+      "printedOrder": "Normal unittest class/name sorting; retain the complete original stdout/stderr and require exactly these class-qualified methods.",
+      "totalMethods": 17,
+      "oldMethods": 15,
+      "newMethods": 2,
+      "oldAssertionCallSites": 143,
+      "addedAssertionCallSites": 28,
+      "totalAssertionCallSites": 171,
+      "newNegativeSubtests": {
+        "count": 10,
+        "enumeration": [
+          "SDK580 generator mixed into SDK4cf",
+          "SDK580 project mixed into SDK4cf",
+          "Missing Package.swift",
+          "Missing HostIntegration/install.py",
+          "Missing Examples/ActionsLab/generate.py",
+          "Missing Examples/ActionsLab/project.yml",
+          "Missing Examples/ActionsLab/Sources/ActionsLabApp.swift",
+          "Missing Examples/ActionsLab/Info.plist",
+          "Missing Examples/ActionsLab/Group.entitlements",
+          "Uncommitted SDK4cf installer bytes"
+        ],
+        "successLineCountClaim": false
+      },
+      "terminal": {
+        "returnCode": 0,
+        "summaryTests": 17,
+        "summary": "OK",
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0,
+        "expectedFailures": 0,
+        "unexpectedSuccesses": 0
+      },
+      "noSuccessFromExpectedCounts": true,
+      "actual": null
+    },
+    "originalSourceAssertionSites": 143,
+    "addedSourceAssertionSites": 28,
+    "totalSourceAssertionSites": 171,
+    "sourceAssertionCountsAreNotIndependentPrintedTestResults": true,
+    "originalTempGitOperations": true,
+    "noNetworkGitFromFixture": true,
+    "embeddedSDK4cfDataOnly": true
+  },
+  "resourceContract": {
+    "scope": "Owned execution namespace and observed own process family; managed setup/checkout explicitly outside this phase.",
+    "hostedPlatform": "ubuntu-24.04",
+    "pythonVersion": "3.12.3",
+    "ordinaryActualUID": true,
+    "notGCPIdentity": true,
+    "commandSeconds": 180,
+    "wholeCheckedSeconds": 210,
+    "workflowStepMinutes": 4,
+    "ownControllerRSSBytes": 67108864,
+    "ownDescendantFamilyRSSBytes": 201326592,
+    "combinedRSSBytes": 268435456,
+    "wholeOwnedNamespaceBytes": 134217728,
+    "completeReceiptReserveBytes": 8388608,
+    "combinedOriginalFixtureLogBytes": 4194304,
+    "osRAMResidualBytes": 2147483648,
+    "ramMarginBytes": 536870912,
+    "osDiskResidualBytes": 2147483648,
+    "diskMarginBytes": 134217728,
+    "snapshotQualifiedToolsAndFourteenSourceFilesBeforeAfter": true,
+    "wholeGenuineCheckoutNamespaceBeforeAfter": true,
+    "tempEntryCap": 256,
+    "successRequiresOriginalTempEmpty": true,
+    "noControllerResidueDeletion": true,
+    "actualAdmission": null,
+    "actualPhysicalTuples": null,
+    "actualResourceResult": null
+  },
+  "statusContract": {
+    "initial": "NOT_RUN",
+    "successfulOriginalPopen": "ATTEMPTED_RESULT_PENDING",
+    "attemptedButRunCommandNeverReturnsZero": "ATTEMPTED_FAILED_OR_INCOMPLETE",
+    "originalRunCommandReturnsZero": "RETURNED_ZERO_FULL_LOG_REVIEW_PENDING",
+    "fullGoodStatus": "HOSTED_ORIGINAL_SHARE17_COMPLETE_INDEPENDENT_REVIEW_PENDING",
+    "anyFailedOrIncompletePhaseStatus": "FAILED_OR_INCOMPLETE_HOSTED_ORIGINAL_SHARE17",
+    "independentAcceptance": "PENDING_ROOT_RAW_LOG_ARTIFACT_AND_JOB_REVIEW",
+    "cannotInferPASSFromExpectedNamesOrWorkflowConclusion": true
+  },
+  "draftHistory": {
+    "unexecuted": {
+      "python": {
+        "git": "171ab59ed4171ece41321c13555465d88f3bd618",
+        "bytes": 34530,
+        "sha256": "0852c914b8fb29c629028ab7a9716ab0a8bc7075a36e14eeef1f703a39956b7f"
+      },
+      "workflow": {
+        "git": "357ea9042398730e169d19f064f7d71a713a4228",
+        "bytes": 325196,
+        "sha256": "1bd5d9e398dec74cb2d879195e9a959fb6fc22959ff5f0ac8b90115c1aef5f7a"
+      },
+      "execution": "NOT_RUN"
+    },
+    "finding": "If original Popen succeeded but run_command raised before returning zero, the initial originalSeventeenOutcome remained NOT_RUN. Source reported this; Root agreed.",
+    "correction": {
+      "groups": [
+        {
+          "label": "record-actual-original-child-launch",
+          "before": "   proc=subprocess.Popen(current[\"argv\"],cwd=cwd,env=command_env,stdin=subprocess.DEVNULL,stdout=out,stderr=err,start_new_session=True)\n",
+          "after": "   proc=subprocess.Popen(current[\"argv\"],cwd=cwd,env=command_env,stdin=subprocess.DEVNULL,stdout=out,stderr=err,start_new_session=True)\n   if role==\"original-fixture\":r[\"originalSeventeenOutcome\"]=\"ATTEMPTED_RESULT_PENDING\"\n",
+          "beforeWholeGit": "171ab59ed4171ece41321c13555465d88f3bd618",
+          "afterWholeGit": "66eee7a9bff6933fd9de979e1a2a4aafa162d348"
+        },
+        {
+          "label": "preserve-real-unaccepted-attempt-in-terminal-record",
+          "before": " r[\"status\"]=\"HOSTED_ORIGINAL_SHARE17_COMPLETE_INDEPENDENT_REVIEW_PENDING\" if good else \"FAILED_OR_INCOMPLETE_HOSTED_ORIGINAL_SHARE17\"\n",
+          "after": " if r[\"originalSeventeenOutcome\"]==\"ATTEMPTED_RESULT_PENDING\":r[\"originalSeventeenOutcome\"]=\"ATTEMPTED_FAILED_OR_INCOMPLETE\"\n r[\"status\"]=\"HOSTED_ORIGINAL_SHARE17_COMPLETE_INDEPENDENT_REVIEW_PENDING\" if good else \"FAILED_OR_INCOMPLETE_HOSTED_ORIGINAL_SHARE17\"\n",
+          "beforeWholeGit": "66eee7a9bff6933fd9de979e1a2a4aafa162d348",
+          "afterWholeGit": "7958ff07656b17b3445ecbd0074c55895f1d9bbf"
+        }
+      ],
+      "wholeEmbeddingReplacement": {
+        "before": {
+          "python": {
+            "git": "171ab59ed4171ece41321c13555465d88f3bd618",
+            "bytes": 34530,
+            "sha256": "0852c914b8fb29c629028ab7a9716ab0a8bc7075a36e14eeef1f703a39956b7f"
+          },
+          "workflow": {
+            "git": "357ea9042398730e169d19f064f7d71a713a4228",
+            "bytes": 325196,
+            "sha256": "1bd5d9e398dec74cb2d879195e9a959fb6fc22959ff5f0ac8b90115c1aef5f7a"
+          },
+          "execution": "NOT_RUN"
+        },
+        "after": {
+          "pythonGit": "7958ff07656b17b3445ecbd0074c55895f1d9bbf",
+          "workflowGit": "d5605083a3ca881f513279bc124fa83b4d4aac9e"
+        }
+      },
+      "finding": "Source found a launched failing fixture could retain NOT_RUN. Exact two-group metadata-only correction; no run occurred.",
+      "historical": {
+        "python": {
+          "git": "171ab59ed4171ece41321c13555465d88f3bd618",
+          "bytes": 34530,
+          "sha256": "0852c914b8fb29c629028ab7a9716ab0a8bc7075a36e14eeef1f703a39956b7f"
+        },
+        "workflow": {
+          "git": "357ea9042398730e169d19f064f7d71a713a4228",
+          "bytes": 325196,
+          "sha256": "1bd5d9e398dec74cb2d879195e9a959fb6fc22959ff5f0ac8b90115c1aef5f7a"
+        },
+        "execution": "NOT_RUN",
+        "status": "UNEXECUTED_SOURCE_PROPOSAL"
+      },
+      "noCommandSourceOracleBudgetOrCleanupChange": true
+    },
+    "onlyTwoOutcomeMetadataInsertions": true,
+    "allOtherDraftCodeExact": true,
+    "noOriginalFixtureWasRunByAuthor": true
+  },
+  "mechanism": {
+    "completeProof": {
+      "git": "431b20339214091a2c61582eb0fb33d9276299e4",
+      "bytes": 116554,
+      "sha256": "5a9978cbf6a85d8633375db906f8176325a3f235d3d669f4dba557a4a71babdf"
+    },
+    "groups": 8,
+    "strictHunks": 3,
+    "addedLines": 536,
+    "removedLines": 4,
+    "originalHelperCount": 25,
+    "originalHelperWholeExtentsIncludingSeparatorLFBytes": 12393,
+    "originalHelperBodiesExcludingSeparatorLFBytes": 12368,
+    "finalFunctions": 29,
+    "functions": [
+      {
+        "name": "now",
+        "firstLine": 35,
+        "bytes": 75,
+        "git": "ac519bd867eceaac2f6a4c2e0fe7eb112720d5f0",
+        "sha256": "d0e9540e8d38e58b40684c5881d3ed1d1b954454a8582ea15be3d575448f497d",
+        "authority": {
+          "git": "7e1af8d0b08c3dc9be345919cc53e288e6108c7b",
+          "workflow": "d55aa7db392ffeae3a37c39239b34ce33450d7b0",
+          "sourceSpanGit": "ac519bd867eceaac2f6a4c2e0fe7eb112720d5f0",
+          "bytes": 75
+        },
+        "wholeExact": true,
+        "scope": "UNCHANGED_ORIGINAL_HELPER"
+      },
+      {
+        "name": "digest",
+        "firstLine": 37,
+        "bytes": 153,
+        "git": "d071182be407777ea5bbc114d17bd0ebd00040c0",
+        "sha256": "1cab930679e5fe70fa160f286570abec05132cba8a9ab22adb3dd66b20e26294",
+        "authority": {
+          "git": "7e1af8d0b08c3dc9be345919cc53e288e6108c7b",
+          "workflow": "d55aa7db392ffeae3a37c39239b34ce33450d7b0",
+          "sourceSpanGit": "d071182be407777ea5bbc114d17bd0ebd00040c0",
+          "bytes": 153
+        },
+        "wholeExact": true,
+        "scope": "UNCHANGED_ORIGINAL_HELPER"
+      },
+      {
+        "name": "filehash",
+        "firstLine": 39,
+        "bytes": 149,
+        "git": "a4d6d2bc16ec920596a54be1af7eb2b6df3c1072",
+        "sha256": "04cb04159ab3fdc0b57d94f25c1a26c9d8eaa7f79434b0d5e7fc1909df0a4daf",
+        "authority": {
+          "git": "7e1af8d0b08c3dc9be345919cc53e288e6108c7b",
+          "workflow": "d55aa7db392ffeae3a37c39239b34ce33450d7b0",
+          "sourceSpanGit": "a4d6d2bc16ec920596a54be1af7eb2b6df3c1072",
+          "bytes": 149
+        },
+        "wholeExact": true,
+        "scope": "UNCHANGED_ORIGINAL_HELPER"
+      },
+      {
+        "name": "bounded_identity",
+        "firstLine": 45,
+        "bytes": 1358,
+        "git": "e137620d4d321be8de9dc280015ce02fd05ea103",
+        "sha256": "f253b838f1c9b459c87ecbc61251fd23898c275dd7bc93345afbc59c07c19504",
+        "authority": {
+          "git": "7e1af8d0b08c3dc9be345919cc53e288e6108c7b",
+          "workflow": "d55aa7db392ffeae3a37c39239b34ce33450d7b0",
+          "sourceSpanGit": "e137620d4d321be8de9dc280015ce02fd05ea103",
+          "bytes": 1358
+        },
+        "wholeExact": true,
+        "scope": "UNCHANGED_ORIGINAL_HELPER"
+      },
+      {
+        "name": "create",
+        "firstLine": 62,
+        "bytes": 158,
+        "git": "aca53b9e94400459800ea9db70989ae7eb515087",
+        "sha256": "49c9b3713b057ba856ce16076d1f5d1466e1967e74b2965f176452c528fc2d23",
+        "authority": {
+          "git": "7e1af8d0b08c3dc9be345919cc53e288e6108c7b",
+          "workflow": "d55aa7db392ffeae3a37c39239b34ce33450d7b0",
+          "sourceSpanGit": "aca53b9e94400459800ea9db70989ae7eb515087",
+          "bytes": 158
+        },
+        "wholeExact": true,
+        "scope": "UNCHANGED_ORIGINAL_HELPER"
+      },
+      {
+        "name": "allocated",
+        "firstLine": 66,
+        "bytes": 361,
+        "git": "8dc0ecfbab47630c35a085d624add4631f1f8e91",
+        "sha256": "4a1d0a9d1c5255a6713dfed3a859263fd234a5496c2fbc8f09e34012b7e15455",
+        "authority": {
+          "git": "7e1af8d0b08c3dc9be345919cc53e288e6108c7b",
+          "workflow": "d55aa7db392ffeae3a37c39239b34ce33450d7b0",
+          "sourceSpanGit": "8dc0ecfbab47630c35a085d624add4631f1f8e91",
+          "bytes": 361
+        },
+        "wholeExact": true,
+        "scope": "UNCHANGED_ORIGINAL_HELPER"
+      },
+      {
+        "name": "family",
+        "firstLine": 77,
+        "bytes": 403,
+        "git": "7a4ad9fbb463b5b83ba9bd5b451e3fa2d633847f",
+        "sha256": "26b9381e99e72d416ed1ee99801ac83575a38ce9b247a7de96d35bbdf5eb0727",
+        "authority": {
+          "git": "7e1af8d0b08c3dc9be345919cc53e288e6108c7b",
+          "workflow": "d55aa7db392ffeae3a37c39239b34ce33450d7b0",
+          "sourceSpanGit": "7a4ad9fbb463b5b83ba9bd5b451e3fa2d633847f",
+          "bytes": 403
+        },
+        "wholeExact": true,
+        "scope": "UNCHANGED_ORIGINAL_HELPER"
+      },
+      {
+        "name": "reap_adopted",
+        "firstLine": 90,
+        "bytes": 206,
+        "git": "6770e76a914db0b26b7f79d6ee4e43af11e2806e",
+        "sha256": "9262d85f589ff214af313b05e80b38a59b44f6a68e1950fcf5f0e6949eb5fd97",
+        "authority": {
+          "git": "7e1af8d0b08c3dc9be345919cc53e288e6108c7b",
+          "workflow": "d55aa7db392ffeae3a37c39239b34ce33450d7b0",
+          "sourceSpanGit": "6770e76a914db0b26b7f79d6ee4e43af11e2806e",
+          "bytes": 206
+        },
+        "wholeExact": true,
+        "scope": "UNCHANGED_ORIGINAL_HELPER"
+      },
+      {
+        "name": "signal_owned",
+        "firstLine": 96,
+        "bytes": 240,
+        "git": "af3e5c7a1e05febd7a0d400da687d136cdd26009",
+        "sha256": "75a430025dc0d989775096d1c022e0994313ff1647f428f509ba05534c8b5e1f",
+        "authority": {
+          "git": "7e1af8d0b08c3dc9be345919cc53e288e6108c7b",
+          "workflow": "d55aa7db392ffeae3a37c39239b34ce33450d7b0",
+          "sourceSpanGit": "af3e5c7a1e05febd7a0d400da687d136cdd26009",
+          "bytes": 240
+        },
+        "wholeExact": true,
+        "scope": "UNCHANGED_ORIGINAL_HELPER"
+      },
+      {
+        "name": "process_memory",
+        "firstLine": 104,
+        "bytes": 154,
+        "git": "ae68bc34cb503e850444a444b8e9bfee3423f8c4",
+        "sha256": "14878d18a86908212e58303287780e85df54dc454dc89a0e28e5542a2b65b96e",
+        "authority": {
+          "git": "7e1af8d0b08c3dc9be345919cc53e288e6108c7b",
+          "workflow": "d55aa7db392ffeae3a37c39239b34ce33450d7b0",
+          "sourceSpanGit": "ae68bc34cb503e850444a444b8e9bfee3423f8c4",
+          "bytes": 154
+        },
+        "wholeExact": true,
+        "scope": "UNCHANGED_ORIGINAL_HELPER"
+      },
+      {
+        "name": "closed_log",
+        "firstLine": 107,
+        "bytes": 363,
+        "git": "ae4deac8d6f087b701c98b882ec2191186fdbde6",
+        "sha256": "02a717abda2fdbae78cc120b26ae48a46a1907d51d962d587536bed5a089c6b9",
+        "authority": {
+          "git": "7e1af8d0b08c3dc9be345919cc53e288e6108c7b",
+          "workflow": "d55aa7db392ffeae3a37c39239b34ce33450d7b0",
+          "sourceSpanGit": "ae4deac8d6f087b701c98b882ec2191186fdbde6",
+          "bytes": 363
+        },
+        "wholeExact": true,
+        "scope": "UNCHANGED_ORIGINAL_HELPER"
+      },
+      {
+        "name": "safe_relative",
+        "firstLine": 113,
+        "bytes": 421,
+        "git": "5adb6f3d8a89e32a9885d5dde0c79607606e9d40",
+        "sha256": "f9deab3b36eee082e07405823998bdef6149db00546455f61eb49fdb509fc355",
+        "authority": {
+          "git": "7e1af8d0b08c3dc9be345919cc53e288e6108c7b",
+          "workflow": "d55aa7db392ffeae3a37c39239b34ce33450d7b0",
+          "sourceSpanGit": "5adb6f3d8a89e32a9885d5dde0c79607606e9d40",
+          "bytes": 421
+        },
+        "wholeExact": true,
+        "scope": "UNCHANGED_ORIGINAL_HELPER"
+      },
+      {
+        "name": "parse_index",
+        "firstLine": 122,
+        "bytes": 524,
+        "git": "f6887cda8633c1227eba19e55ca2dc25d911365e",
+        "sha256": "2571089bc5c938f97e077f6c9186d35c97bac74ac4fc943d46a5b1e2feb7d931",
+        "authority": {
+          "git": "7e1af8d0b08c3dc9be345919cc53e288e6108c7b",
+          "workflow": "d55aa7db392ffeae3a37c39239b34ce33450d7b0",
+          "sourceSpanGit": "f6887cda8633c1227eba19e55ca2dc25d911365e",
+          "bytes": 524
+        },
+        "wholeExact": true,
+        "scope": "UNCHANGED_ORIGINAL_HELPER"
+      },
+      {
+        "name": "tool_observation",
+        "firstLine": 133,
+        "bytes": 743,
+        "git": "e632128b834974a560325d172e7ce3b6d2948ecd",
+        "sha256": "924485cc0511dd0cee67a9ba7bd249006a2cd67f2b8a560411b398095c3bbb79",
+        "authority": {
+          "git": "7e1af8d0b08c3dc9be345919cc53e288e6108c7b",
+          "workflow": "d55aa7db392ffeae3a37c39239b34ce33450d7b0",
+          "sourceSpanGit": "e632128b834974a560325d172e7ce3b6d2948ecd",
+          "bytes": 743
+        },
+        "wholeExact": true,
+        "scope": "UNCHANGED_ORIGINAL_HELPER"
+      },
+      {
+        "name": "stable_fields",
+        "firstLine": 146,
+        "bytes": 89,
+        "git": "76c8a32cf96959e78fa46373ba5db88ed9316bf1",
+        "sha256": "d46afb79fac668ca7416e36789889677108f252c5c72b95dbfea3dbec8cd1433",
+        "authority": {
+          "git": "7e1af8d0b08c3dc9be345919cc53e288e6108c7b",
+          "workflow": "d55aa7db392ffeae3a37c39239b34ce33450d7b0",
+          "sourceSpanGit": "76c8a32cf96959e78fa46373ba5db88ed9316bf1",
+          "bytes": 89
+        },
+        "wholeExact": true,
+        "scope": "UNCHANGED_ORIGINAL_HELPER"
+      },
+      {
+        "name": "procrows",
+        "firstLine": 149,
+        "bytes": 507,
+        "git": "6f16cd428e5fff729ba1959c54fb10e7c03339a0",
+        "sha256": "ca024eeeeed81ae03922e930d3de7e7f3ba448995b43054830544173cde4488e",
+        "authority": {
+          "git": "7e1af8d0b08c3dc9be345919cc53e288e6108c7b",
+          "workflow": "d55aa7db392ffeae3a37c39239b34ce33450d7b0",
+          "sourceSpanGit": "6f16cd428e5fff729ba1959c54fb10e7c03339a0",
+          "bytes": 507
+        },
+        "wholeExact": true,
+        "scope": "UNCHANGED_ORIGINAL_HELPER"
+      },
+      {
+        "name": "read_owned_payload",
+        "firstLine": 160,
+        "bytes": 1218,
+        "git": "a34eea7f2d62c63b926bbc0aaec270d2bf06cc0a",
+        "sha256": "653179e5b075551bf79912ac9fcfbd186009d5ad8f1fe37613f3bb8539550104",
+        "authority": {
+          "git": "7e1af8d0b08c3dc9be345919cc53e288e6108c7b",
+          "workflow": "d55aa7db392ffeae3a37c39239b34ce33450d7b0",
+          "sourceSpanGit": "a34eea7f2d62c63b926bbc0aaec270d2bf06cc0a",
+          "bytes": 1218
+        },
+        "wholeExact": true,
+        "scope": "UNCHANGED_ORIGINAL_HELPER"
+      },
+      {
+        "name": "run_command",
+        "firstLine": 174,
+        "bytes": 4093,
+        "git": "40d4799b9d420b5eb5f4ce1b6cc14ab6377af7cb",
+        "sha256": "4fdb23a2f3947e90cedcc6f132e7294ad1a4f6a3fbebeee308dd9f5bacf23f9f",
+        "authority": {
+          "git": "7e1af8d0b08c3dc9be345919cc53e288e6108c7b",
+          "workflow": "d55aa7db392ffeae3a37c39239b34ce33450d7b0",
+          "sourceSpanGit": "0262e5278a8638b17c23f9791dc1de75363316ae",
+          "bytes": 3855
+        },
+        "wholeExact": false,
+        "scope": "NARROW_COMMAND_OR_BOUND_ADAPTATION"
+      },
+      {
+        "name": "directory_identity",
+        "firstLine": 232,
+        "bytes": 241,
+        "git": "a7144010a508b7807f0f1262443944d6a1ce62a8",
+        "sha256": "c9476f42b6471401d81c6e391b35db3a949d52123799fcd1682a870630eba19f",
+        "authority": {
+          "git": "7e1af8d0b08c3dc9be345919cc53e288e6108c7b",
+          "workflow": "d55aa7db392ffeae3a37c39239b34ce33450d7b0",
+          "sourceSpanGit": "a7144010a508b7807f0f1262443944d6a1ce62a8",
+          "bytes": 241
+        },
+        "wholeExact": true,
+        "scope": "UNCHANGED_ORIGINAL_HELPER"
+      },
+      {
+        "name": "receipt_parent_is_owned",
+        "firstLine": 237,
+        "bytes": 235,
+        "git": "81d12679b00b3f4a6b8a9ba905b39fb7646d0b91",
+        "sha256": "f782579bb841fffb2356d6350bbc5c4edb90d7fc6389d111e83d84a058de5928",
+        "authority": {
+          "git": "7e1af8d0b08c3dc9be345919cc53e288e6108c7b",
+          "workflow": "d55aa7db392ffeae3a37c39239b34ce33450d7b0",
+          "sourceSpanGit": "81d12679b00b3f4a6b8a9ba905b39fb7646d0b91",
+          "bytes": 235
+        },
+        "wholeExact": true,
+        "scope": "UNCHANGED_ORIGINAL_HELPER"
+      },
+      {
+        "name": "execution_allocation",
+        "firstLine": 241,
+        "bytes": 571,
+        "git": "3f131043751c524dd66f48f08c846203d7cd0d56",
+        "sha256": "ff8ada7052a313ee06cea3cfca3b5abb83b44bfcf1ab5da90a6b024e9f0e060e",
+        "authority": {
+          "git": "7e1af8d0b08c3dc9be345919cc53e288e6108c7b",
+          "workflow": "d55aa7db392ffeae3a37c39239b34ce33450d7b0",
+          "sourceSpanGit": "3f131043751c524dd66f48f08c846203d7cd0d56",
+          "bytes": 571
+        },
+        "wholeExact": true,
+        "scope": "UNCHANGED_ORIGINAL_HELPER"
+      },
+      {
+        "name": "checkpoint",
+        "firstLine": 253,
+        "bytes": 1343,
+        "git": "15eeab81049b2ed6fa7b886377c83074773a30ce",
+        "sha256": "9577601f4f0054ddaba30c940d9569ae015edfc78c89117a29531f678a62865a",
+        "authority": {
+          "git": "7e1af8d0b08c3dc9be345919cc53e288e6108c7b",
+          "workflow": "d55aa7db392ffeae3a37c39239b34ce33450d7b0",
+          "sourceSpanGit": "72081c987eff95461b29b740277a3856d3ac73ab",
+          "bytes": 1257
+        },
+        "wholeExact": false,
+        "scope": "NARROW_COMMAND_OR_BOUND_ADAPTATION"
+      },
+      {
+        "name": "original_blob",
+        "firstLine": 266,
+        "bytes": 875,
+        "git": "45fabca1329d6ba4300746d48c61520d46980cc7",
+        "sha256": "32fb2e0b30fc28d50917dc7c420202691a5158f609ab7724c865e2076929ae68",
+        "authority": {
+          "git": "7e1af8d0b08c3dc9be345919cc53e288e6108c7b",
+          "workflow": "d55aa7db392ffeae3a37c39239b34ce33450d7b0",
+          "sourceSpanGit": "45fabca1329d6ba4300746d48c61520d46980cc7",
+          "bytes": 875
+        },
+        "wholeExact": true,
+        "scope": "UNCHANGED_ORIGINAL_HELPER"
+      },
+      {
+        "name": "git_metadata_observation",
+        "firstLine": 279,
+        "bytes": 686,
+        "git": "e608bbfbaea706fea75d16d5fb8da938d3e69e0e",
+        "sha256": "97c69365b7c1a4a0afa639e30250580793639680f6a62082c2fecd0e56fbc56f",
+        "authority": {
+          "git": "7e1af8d0b08c3dc9be345919cc53e288e6108c7b",
+          "workflow": "d55aa7db392ffeae3a37c39239b34ce33450d7b0",
+          "sourceSpanGit": "e608bbfbaea706fea75d16d5fb8da938d3e69e0e",
+          "bytes": 686
+        },
+        "wholeExact": true,
+        "scope": "UNCHANGED_ORIGINAL_HELPER"
+      },
+      {
+        "name": "source_inventory",
+        "firstLine": 293,
+        "bytes": 783,
+        "git": "706b7a80dd0d837b6a1ac5d7068a41a9081dad8f",
+        "sha256": "d212d513e79643811ac5e49a1b5a1c62a3e5cce763fc57cef1f44d11c9f4a7f8",
+        "authority": {
+          "git": "7e1af8d0b08c3dc9be345919cc53e288e6108c7b",
+          "workflow": "d55aa7db392ffeae3a37c39239b34ce33450d7b0",
+          "sourceSpanGit": "706b7a80dd0d837b6a1ac5d7068a41a9081dad8f",
+          "bytes": 783
+        },
+        "wholeExact": true,
+        "scope": "UNCHANGED_ORIGINAL_HELPER"
+      },
+      {
+        "name": "capture_source",
+        "firstLine": 306,
+        "bytes": 1044,
+        "git": "059fa05bc6b0aedf3e0e3c0917fe051fddeeb58c",
+        "sha256": "0b177351adcf75ff654bc78a4b60f60da611e62b38a9e06ae7259856f9f72ceb",
+        "authority": {
+          "git": "7e1af8d0b08c3dc9be345919cc53e288e6108c7b",
+          "workflow": "d55aa7db392ffeae3a37c39239b34ce33450d7b0",
+          "sourceSpanGit": "059fa05bc6b0aedf3e0e3c0917fe051fddeeb58c",
+          "bytes": 1044
+        },
+        "wholeExact": true,
+        "scope": "UNCHANGED_ORIGINAL_HELPER"
+      },
+      {
+        "name": "verify_boundary",
+        "firstLine": 325,
+        "bytes": 836,
+        "git": "1de4f8c6b504c0d20300b5cf17496f0b2b62303e",
+        "sha256": "819567c6c38ddaa768dcff52f9c58fbcb0033ae360bb3fc39fdc20cba891b43a",
+        "authority": {
+          "git": "7e1af8d0b08c3dc9be345919cc53e288e6108c7b",
+          "workflow": "d55aa7db392ffeae3a37c39239b34ce33450d7b0",
+          "sourceSpanGit": "1de4f8c6b504c0d20300b5cf17496f0b2b62303e",
+          "bytes": 836
+        },
+        "wholeExact": true,
+        "scope": "UNCHANGED_ORIGINAL_HELPER"
+      },
+      {
+        "name": "temporary_capture",
+        "firstLine": 336,
+        "bytes": 677,
+        "git": "a645d1d8993a16b126b5373596fb7fcdb911e32a",
+        "sha256": "15d31324fc3aa1f350fd5ce06f845e24c2e7cc32880deb4199bb68aa2fcb5eb7",
+        "authority": {
+          "git": "068b61dac6ed977a829e8b3e13dee609307ed9f1",
+          "sourceSpanGit": "baf87a90bbe72aa59ec457b6fa1e1688a72bc4fe",
+          "bytes": 676,
+          "sha256": "c0dfb2cf131844e418f56a51f6b294a53943bb04e00913d21dd4f61fa277b8c6",
+          "extent": "Actual source bytes through the LF immediately before the next def; no invented separator."
+        },
+        "wholeExact": false,
+        "scope": "ORIGINAL_TEMP_CAPTURE_UID_ONLY_BODY_PLUS_ONE_SEPARATOR_LF",
+        "derivative": {
+          "bodyBytes": 676,
+          "hostedUIDOnly": true,
+          "appendedSeparatorLFBytes": 1,
+          "wholeCandidateExtentBytes": 677,
+          "exactRelationship": "candidate == donor.replaceAll('999','UID') + '\\n'"
+        }
+      },
+      {
+        "name": "share17_oracle",
+        "firstLine": 345,
+        "bytes": 1225,
+        "git": "4133e357135ca8c2236edf88039c58c214dc4406",
+        "sha256": "c1a20c0ad8df8cfe375c5268db244d012a465354d14611f2a17e4d57d58d1edb",
+        "authority": null,
+        "wholeExact": false,
+        "scope": "ORIGINAL17_ORACLE_SEPARATE_STREAM_ADAPTATION"
+      }
+    ],
+    "completeForwardInverseAndStrictPatchVerifiedInPureJavaScript": true,
+    "noPythonASTOrExecutionByAuthor": true,
+    "temporaryCaptureExtent": {
+      "donorBytes": 676,
+      "donorGit": "baf87a90bbe72aa59ec457b6fa1e1688a72bc4fe",
+      "candidateExtentBytes": 677,
+      "functionBodyUIDOnly": true,
+      "extraSeparatorLFBytes": 1
+    }
+  },
+  "currentTreeAndInverse": {
+    "schema": "hanlin-share17-hosted-computed-tree.v1",
+    "baseCommit": "5a4a4e786b00136ca74b114cf36302732b067f9c",
+    "baseTree": "767f47364d70ef49babfd12ea689fe2246fc925b",
+    "computedTree": "c965362fcdd1aa86ec1b2d329acc8046c177c1cd",
+    "changedPaths": [
+      {
+        "path": ".github/workflows/build-ios26-unsigned-ipa.yml",
+        "mode": "100644",
+        "beforeGit": "d55aa7db392ffeae3a37c39239b34ce33450d7b0",
+        "afterGit": "d5605083a3ca881f513279bc124fa83b4d4aac9e"
+      }
+    ],
+    "pairs": [
+      {
+        "path": ".github/workflows",
+        "before": {
+          "git": "63c78334519d225732b1da513ee13b5981ed00e3",
+          "entries": [
+            {
+              "path": "build-expo-native-search-miniapp.yml",
+              "mode": "100644",
+              "type": "blob",
+              "sha": "2dce378d6f1b516b2da7f6b2ebba9a77151d3a95"
+            },
+            {
+              "path": "build-ios26-unsigned-ipa.yml",
+              "mode": "100644",
+              "type": "blob",
+              "sha": "d55aa7db392ffeae3a37c39239b34ce33450d7b0"
+            },
+            {
+              "path": "build-runtime-bundle.yml",
+              "mode": "100644",
+              "type": "blob",
+              "sha": "683fa98d357f681ad84442454a15a9d45da0e530"
+            },
+            {
+              "path": "check-runtime-dependency-updates.yml",
+              "mode": "100644",
+              "type": "blob",
+              "sha": "eddb821de8ea50c18f594f2e89738093de65db7c"
+            },
+            {
+              "path": "h6-original-sdk-generation.yml",
+              "mode": "100644",
+              "type": "blob",
+              "sha": "0669a6807674bbc119a9d1d85e79df5010d03d56"
+            },
+            {
+              "path": "live-activity-bridge.yml",
+              "mode": "100644",
+              "type": "blob",
+              "sha": "0cc79f4feec92e1826817736de6a7ad0de882a26"
+            },
+            {
+              "path": "lorvex-apple-account-preflight.yml",
+              "mode": "100644",
+              "type": "blob",
+              "sha": "f688f17a3a9c5d5d0d6fa37c888c33d76de3504c"
+            },
+            {
+              "path": "lorvex-apple-provision-profiles.yml",
+              "mode": "100644",
+              "type": "blob",
+              "sha": "0efb8aaa105e9a65d5cb118aeb3922af5ab4fed2"
+            },
+            {
+              "path": "lorvex-apple-register-identifiers.yml",
+              "mode": "100644",
+              "type": "blob",
+              "sha": "938f756d1d9d65f773c2838030b26cdd336aed61"
+            },
+            {
+              "path": "lorvex-beta-internal.yml",
+              "mode": "100644",
+              "type": "blob",
+              "sha": "4c27b11999f83260323ddeb37670a9bd6cedf9e7"
+            },
+            {
+              "path": "lorvex-secure-secret-transfer.yml",
+              "mode": "100644",
+              "type": "blob",
+              "sha": "40310d94aa2cf0f5ea5474eb5e423cd4cc4728a7"
+            },
+            {
+              "path": "lorvex-signed-testflight.yml",
+              "mode": "100644",
+              "type": "blob",
+              "sha": "c7952a1316a51ea664c96503f5ea4c0f6fe9344c"
+            },
+            {
+              "path": "lorvex-tester-account-probe.yml",
+              "mode": "100644",
+              "type": "blob",
+              "sha": "7bfd42334e1f15789bb1c725913eb5c0e59abb9c"
+            },
+            {
+              "path": "publish-sdk-native-artifacts.yml",
+              "mode": "100644",
+              "type": "blob",
+              "sha": "240d6f485ba53550614e60bcf6d2a6e358866051"
+            },
+            {
+              "path": "qualify-openui-assets.yml",
+              "mode": "100644",
+              "type": "blob",
+              "sha": "0239efd312a915327195e59ca5e74a9c131742e9"
+            },
+            {
+              "path": "sqc-source-hygiene-guard.yml",
+              "mode": "100644",
+              "type": "blob",
+              "sha": "cad8e162c295b025f84900024c482c356f54f7ab"
+            },
+            {
+              "path": "testflight.yml",
+              "mode": "100644",
+              "type": "blob",
+              "sha": "37e1ed8dcade36a6f2c115bb113a1d232f0fcdfe"
+            },
+            {
+              "path": "upstream-candidate-proof.yml",
+              "mode": "100644",
+              "type": "blob",
+              "sha": "27dc650f55c6c940eb41947031614144ff53097d"
+            },
+            {
+              "path": "validate-app-split.yml",
+              "mode": "100644",
+              "type": "blob",
+              "sha": "2a221e4192e0f571a60a0013f7eb1ef1cd93e6ea"
+            },
+            {
+              "path": "validate-chat-code-fences.yml",
+              "mode": "100644",
+              "type": "blob",
+              "sha": "6dfeaa3f224a78c724791e6e24528f765487ba42"
+            },
+            {
+              "path": "validate-chat-diagnostics.yml",
+              "mode": "100644",
+              "type": "blob",
+              "sha": "7a35ed1c49b7bb262b37dabe4b06e98793898e01"
+            },
+            {
+              "path": "validate-chat-markdown.yml",
+              "mode": "100644",
+              "type": "blob",
+              "sha": "a048a11e954e1b512eabb70859a8dad9bcd32990"
+            },
+            {
+              "path": "validate-expo-runtime-spike.yml",
+              "mode": "100644",
+              "type": "blob",
+              "sha": "d9774602b7b49fde12db60dd70cfc76ce20bd3bb"
+            },
+            {
+              "path": "validate-original-agent-adapters.yml",
+              "mode": "100644",
+              "type": "blob",
+              "sha": "a44051ba84d7393b401e5e2f6a7651ac8ff838a6"
+            },
+            {
+              "path": "validate-original-application-models.yml",
+              "mode": "100644",
+              "type": "blob",
+              "sha": "cf787e54353eb7820937e6e980f29dddb243333e"
+            },
+            {
+              "path": "validate-performance-regression.yml",
+              "mode": "100644",
+              "type": "blob",
+              "sha": "39c1f086025777f7145d71d4b9683f57b8c5f9aa"
+            },
+            {
+              "path": "validate-rich-document-sdk.yml",
+              "mode": "100644",
+              "type": "blob",
+              "sha": "cba89a3ace25b19f17fc40d06b8b5076393f8410"
+            },
+            {
+              "path": "validate-scripting-runtime.yml",
+              "mode": "100644",
+              "type": "blob",
+              "sha": "cdd1819fe94aa9630d5fe17fd4fd981d33fa1312"
+            }
+          ]
+        },
+        "change": {
+          "path": "build-ios26-unsigned-ipa.yml",
+          "mode": "100644",
+          "type": "blob",
+          "beforeGit": "d55aa7db392ffeae3a37c39239b34ce33450d7b0",
+          "afterGit": "d5605083a3ca881f513279bc124fa83b4d4aac9e"
+        },
+        "after": {
+          "git": "4efad8f9f5d128e571ce606baed38196da3462f9",
+          "entries": [
+            {
+              "path": "build-expo-native-search-miniapp.yml",
+              "mode": "100644",
+              "type": "blob",
+              "sha": "2dce378d6f1b516b2da7f6b2ebba9a77151d3a95"
+            },
+            {
+              "path": "build-ios26-unsigned-ipa.yml",
+              "mode": "100644",
+              "type": "blob",
+              "sha": "d5605083a3ca881f513279bc124fa83b4d4aac9e"
+            },
+            {
+              "path": "build-runtime-bundle.yml",
+              "mode": "100644",
+              "type": "blob",
+              "sha": "683fa98d357f681ad84442454a15a9d45da0e530"
+            },
+            {
+              "path": "check-runtime-dependency-updates.yml",
+              "mode": "100644",
+              "type": "blob",
+              "sha": "eddb821de8ea50c18f594f2e89738093de65db7c"
+            },
+            {
+              "path": "h6-original-sdk-generation.yml",
+              "mode": "100644",
+              "type": "blob",
+              "sha": "0669a6807674bbc119a9d1d85e79df5010d03d56"
+            },
+            {
+              "path": "live-activity-bridge.yml",
+              "mode": "100644",
+              "type": "blob",
+              "sha": "0cc79f4feec92e1826817736de6a7ad0de882a26"
+            },
+            {
+              "path": "lorvex-apple-account-preflight.yml",
+              "mode": "100644",
+              "type": "blob",
+              "sha": "f688f17a3a9c5d5d0d6fa37c888c33d76de3504c"
+            },
+            {
+              "path": "lorvex-apple-provision-profiles.yml",
+              "mode": "100644",
+              "type": "blob",
+              "sha": "0efb8aaa105e9a65d5cb118aeb3922af5ab4fed2"
+            },
+            {
+              "path": "lorvex-apple-register-identifiers.yml",
+              "mode": "100644",
+              "type": "blob",
+              "sha": "938f756d1d9d65f773c2838030b26cdd336aed61"
+            },
+            {
+              "path": "lorvex-beta-internal.yml",
+              "mode": "100644",
+              "type": "blob",
+              "sha": "4c27b11999f83260323ddeb37670a9bd6cedf9e7"
+            },
+            {
+              "path": "lorvex-secure-secret-transfer.yml",
+              "mode": "100644",
+              "type": "blob",
+              "sha": "40310d94aa2cf0f5ea5474eb5e423cd4cc4728a7"
+            },
+            {
+              "path": "lorvex-signed-testflight.yml",
+              "mode": "100644",
+              "type": "blob",
+              "sha": "c7952a1316a51ea664c96503f5ea4c0f6fe9344c"
+            },
+            {
+              "path": "lorvex-tester-account-probe.yml",
+              "mode": "100644",
+              "type": "blob",
+              "sha": "7bfd42334e1f15789bb1c725913eb5c0e59abb9c"
+            },
+            {
+              "path": "publish-sdk-native-artifacts.yml",
+              "mode": "100644",
+              "type": "blob",
+              "sha": "240d6f485ba53550614e60bcf6d2a6e358866051"
+            },
+            {
+              "path": "qualify-openui-assets.yml",
+              "mode": "100644",
+              "type": "blob",
+              "sha": "0239efd312a915327195e59ca5e74a9c131742e9"
+            },
+            {
+              "path": "sqc-source-hygiene-guard.yml",
+              "mode": "100644",
+              "type": "blob",
+              "sha": "cad8e162c295b025f84900024c482c356f54f7ab"
+            },
+            {
+              "path": "testflight.yml",
+              "mode": "100644",
+              "type": "blob",
+              "sha": "37e1ed8dcade36a6f2c115bb113a1d232f0fcdfe"
+            },
+            {
+              "path": "upstream-candidate-proof.yml",
+              "mode": "100644",
+              "type": "blob",
+              "sha": "27dc650f55c6c940eb41947031614144ff53097d"
+            },
+            {
+              "path": "validate-app-split.yml",
+              "mode": "100644",
+              "type": "blob",
+              "sha": "2a221e4192e0f571a60a0013f7eb1ef1cd93e6ea"
+            },
+            {
+              "path": "validate-chat-code-fences.yml",
+              "mode": "100644",
+              "type": "blob",
+              "sha": "6dfeaa3f224a78c724791e6e24528f765487ba42"
+            },
+            {
+              "path": "validate-chat-diagnostics.yml",
+              "mode": "100644",
+              "type": "blob",
+              "sha": "7a35ed1c49b7bb262b37dabe4b06e98793898e01"
+            },
+            {
+              "path": "validate-chat-markdown.yml",
+              "mode": "100644",
+              "type": "blob",
+              "sha": "a048a11e954e1b512eabb70859a8dad9bcd32990"
+            },
+            {
+              "path": "validate-expo-runtime-spike.yml",
+              "mode": "100644",
+              "type": "blob",
+              "sha": "d9774602b7b49fde12db60dd70cfc76ce20bd3bb"
+            },
+            {
+              "path": "validate-original-agent-adapters.yml",
+              "mode": "100644",
+              "type": "blob",
+              "sha": "a44051ba84d7393b401e5e2f6a7651ac8ff838a6"
+            },
+            {
+              "path": "validate-original-application-models.yml",
+              "mode": "100644",
+              "type": "blob",
+              "sha": "cf787e54353eb7820937e6e980f29dddb243333e"
+            },
+            {
+              "path": "validate-performance-regression.yml",
+              "mode": "100644",
+              "type": "blob",
+              "sha": "39c1f086025777f7145d71d4b9683f57b8c5f9aa"
+            },
+            {
+              "path": "validate-rich-document-sdk.yml",
+              "mode": "100644",
+              "type": "blob",
+              "sha": "cba89a3ace25b19f17fc40d06b8b5076393f8410"
+            },
+            {
+              "path": "validate-scripting-runtime.yml",
+              "mode": "100644",
+              "type": "blob",
+              "sha": "cdd1819fe94aa9630d5fe17fd4fd981d33fa1312"
+            }
+          ]
+        },
+        "wholeInverseExact": true,
+        "created": false
+      },
+      {
+        "path": ".github",
+        "before": {
+          "git": "5a9fa82f80e656fcc77ad2676925fec1dbe51219",
+          "entries": [
+            {
+              "path": "actions",
+              "mode": "040000",
+              "type": "tree",
+              "sha": "bf66e1206899660f43a17e4e4a4a2527328dfe99"
+            },
+            {
+              "path": "workflows",
+              "mode": "040000",
+              "type": "tree",
+              "sha": "63c78334519d225732b1da513ee13b5981ed00e3"
+            }
+          ]
+        },
+        "change": {
+          "path": "workflows",
+          "mode": "040000",
+          "type": "tree",
+          "beforeGit": "63c78334519d225732b1da513ee13b5981ed00e3",
+          "afterGit": "4efad8f9f5d128e571ce606baed38196da3462f9"
+        },
+        "after": {
+          "git": "419346c0ed20e6dc21bc7dc648ac14948fe61d3c",
+          "entries": [
+            {
+              "path": "actions",
+              "mode": "040000",
+              "type": "tree",
+              "sha": "bf66e1206899660f43a17e4e4a4a2527328dfe99"
+            },
+            {
+              "path": "workflows",
+              "mode": "040000",
+              "type": "tree",
+              "sha": "4efad8f9f5d128e571ce606baed38196da3462f9"
+            }
+          ]
+        },
+        "wholeInverseExact": true,
+        "created": false
+      },
+      {
+        "path": "",
+        "before": {
+          "git": "767f47364d70ef49babfd12ea689fe2246fc925b",
+          "entries": [
+            {
+              "path": ".agents",
+              "mode": "040000",
+              "type": "tree",
+              "sha": "c6f38c80b3ce339aa8604ac7d35432b718514d37"
+            },
+            {
+              "path": ".codex",
+              "mode": "040000",
+              "type": "tree",
+              "sha": "656c1b2bf45bc4740f0b19ccdace63dc5f6a7ae4"
+            },
+            {
+              "path": ".gitattributes",
+              "mode": "100644",
+              "type": "blob",
+              "sha": "e9bba26d0d1ac7513117d4ec7abb09372eb13c4c"
+            },
+            {
+              "path": ".github",
+              "mode": "040000",
+              "type": "tree",
+              "sha": "5a9fa82f80e656fcc77ad2676925fec1dbe51219"
+            },
+            {
+              "path": ".gitignore",
+              "mode": "100644",
+              "type": "blob",
+              "sha": "f576931a47e61c30c22a7b9bb9cf11add87b7028"
+            },
+            {
+              "path": ".renovaterc.json",
+              "mode": "100644",
+              "type": "blob",
+              "sha": "1497486fa45e2684ad3287d94be17fffcd1ca76d"
+            },
+            {
+              "path": "AGENTS.md",
+              "mode": "100644",
+              "type": "blob",
+              "sha": "9b44996af167f35c6e660695f651e4cfb20bd82b"
+            },
+            {
+              "path": "AI-HLY-Info.plist",
+              "mode": "100644",
+              "type": "blob",
+              "sha": "7a9465099427f52fd1bffc98aa734f852ccef07f"
+            },
+            {
+              "path": "AI_HLY.xcodeproj",
+              "mode": "040000",
+              "type": "tree",
+              "sha": "2051e15063e899d4a55e0ebbd6e61d3982d7a1e5"
+            },
+            {
+              "path": "AI_HLY",
+              "mode": "040000",
+              "type": "tree",
+              "sha": "40e06f8b1367cb73569dd397018e8fb52a896064"
+            },
+            {
+              "path": "AI_HLYTests",
+              "mode": "040000",
+              "type": "tree",
+              "sha": "27027d0b01258a45cf60c7c58fb5960909919e11"
+            },
+            {
+              "path": "AI_HLYUITests",
+              "mode": "040000",
+              "type": "tree",
+              "sha": "b6a7c183320c9c2e5ad233b1352d59aaf747394f"
+            },
+            {
+              "path": "CLAUDE (2).md",
+              "mode": "100644",
+              "type": "blob",
+              "sha": "2c941b51825e2a0a8f894cd01fc6d0102ad90360"
+            },
+            {
+              "path": "CLAUDE.md",
+              "mode": "100644",
+              "type": "blob",
+              "sha": "437a4bd7d2d3f355e6870df3846e94b6e62050ba"
+            },
+            {
+              "path": "ChavrusaChatNotificationService",
+              "mode": "040000",
+              "type": "tree",
+              "sha": "78e17ad05e75e2f4c035fa685be8bfa50f9b9e7a"
+            },
+            {
+              "path": "ChavrusaChatShare",
+              "mode": "040000",
+              "type": "tree",
+              "sha": "faa84354b6b56c36c324e67369e8b1067a2244f3"
+            },
+            {
+              "path": "ChavrusaChatTranslationProvider",
+              "mode": "040000",
+              "type": "tree",
+              "sha": "d1754c172a5ffe2d986cdbb4d4855103a8d7e4ec"
+            },
+            {
+              "path": "Config.xcconfig.template",
+              "mode": "100644",
+              "type": "blob",
+              "sha": "c89a3f1be72f9bdab882ff671039b4c77d418d44"
+            },
+            {
+              "path": "DemoMiniApps",
+              "mode": "040000",
+              "type": "tree",
+              "sha": "7ee19c2560398e525b680e9b77431ffad3107f4d"
+            },
+            {
+              "path": "Evidence",
+              "mode": "040000",
+              "type": "tree",
+              "sha": "7d6ff6be21f578cc5a62cef8d1fec1e12e1e95f0"
+            },
+            {
+              "path": "Examples",
+              "mode": "040000",
+              "type": "tree",
+              "sha": "f0cfd1c9c00a46659a8be3afd81bc16b700c2f7a"
+            },
+            {
+              "path": "Fixtures",
+              "mode": "040000",
+              "type": "tree",
+              "sha": "1b18b673e0354fce1e67761d7e40ec7953bc12b4"
+            },
+            {
+              "path": "GEMINI.md",
+              "mode": "100644",
+              "type": "blob",
+              "sha": "0361798d1e0bff6cb853202b38b9339e3268b9db"
+            },
+            {
+              "path": "Generated",
+              "mode": "040000",
+              "type": "tree",
+              "sha": "de7fb8a6ecc6fa6a225fe3b21802fa4fb893eb45"
+            },
+            {
+              "path": "HanlinMiniAppsApp",
+              "mode": "040000",
+              "type": "tree",
+              "sha": "90b265301e86e43060dd15ae35d8d5df16e46859"
+            },
+            {
+              "path": "HanlinMiniAppsExtensions",
+              "mode": "040000",
+              "type": "tree",
+              "sha": "e6b4d2c39ca8196db30e78d311a53ea69c2d1691"
+            },
+            {
+              "path": "HanlinMiniAppsTests",
+              "mode": "040000",
+              "type": "tree",
+              "sha": "4beeb4757c9a2f2f7316ce56ed9f953b9062e36d"
+            },
+            {
+              "path": "HanlinMiniAppsUITests",
+              "mode": "040000",
+              "type": "tree",
+              "sha": "1422c98263c3d128a3509af11b8b6d5facebe6c9"
+            },
+            {
+              "path": "HanlinScriptingWidgets",
+              "mode": "040000",
+              "type": "tree",
+              "sha": "731bf710a66b1c80a519ba89c7d20d03566581fb"
+            },
+            {
+              "path": "LICENSE",
+              "mode": "100644",
+              "type": "blob",
+              "sha": "086a5d9b1c58dff46fd273bf5c8248dc3da07a69"
+            },
+            {
+              "path": "PROJECT_AGENT_GUIDANCE.md",
+              "mode": "100644",
+              "type": "blob",
+              "sha": "5e8d8b3c195ddb5167dc68afac8c4590d0db76b4"
+            },
+            {
+              "path": "PROJECT_BOARD.md",
+              "mode": "100644",
+              "type": "blob",
+              "sha": "5cc830fddee2ca2e001e8ee29084a45e93922492"
+            },
+            {
+              "path": "Package.swift",
+              "mode": "100644",
+              "type": "blob",
+              "sha": "6db48c23d6799f833f97e76697d43a293d283052"
+            },
+            {
+              "path": "Packages",
+              "mode": "040000",
+              "type": "tree",
+              "sha": "873fe2edfa2eeba2f1cb6377ce1c5e81f54165a5"
+            },
+            {
+              "path": "README.md",
+              "mode": "100644",
+              "type": "blob",
+              "sha": "047ec1020f3b476a7b5ee18e01dc0b3fbe5bc716"
+            },
+            {
+              "path": "README_CN.md",
+              "mode": "100644",
+              "type": "blob",
+              "sha": "8d8367a8aba2b101d1065781458cc9d11f1d9cd3"
+            },
+            {
+              "path": "Reference",
+              "mode": "040000",
+              "type": "tree",
+              "sha": "8563d9faef00691a3248f7029cbab69e3c46fed6"
+            },
+            {
+              "path": "RuntimeDependencies.lock.json",
+              "mode": "100644",
+              "type": "blob",
+              "sha": "088982b2f1566d4825b2dffedd4cd141d25b8eea"
+            },
+            {
+              "path": "Scripts",
+              "mode": "040000",
+              "type": "tree",
+              "sha": "663c629f4d910cde6a3c3b44b6357bc377523ac8"
+            },
+            {
+              "path": "Services",
+              "mode": "040000",
+              "type": "tree",
+              "sha": "159952af71a66f004af4c425bd28bfa8a1b88d82"
+            },
+            {
+              "path": "Skills",
+              "mode": "040000",
+              "type": "tree",
+              "sha": "d916567dbee703f455e4f3718637a1817dc0b4e7"
+            },
+            {
+              "path": "Tests",
+              "mode": "040000",
+              "type": "tree",
+              "sha": "2fb945c88706c1ebd1eb2bfb6a359b447f433894"
+            },
+            {
+              "path": "Tools",
+              "mode": "040000",
+              "type": "tree",
+              "sha": "65a99baa78f5a793e655a59c006890433f58404f"
+            },
+            {
+              "path": "Vendor",
+              "mode": "040000",
+              "type": "tree",
+              "sha": "49cdee4fd929bcd7306bb8a99a83bc9c75fd3248"
+            },
+            {
+              "path": "capability-invariants.json",
+              "mode": "100644",
+              "type": "blob",
+              "sha": "d985ba0fe1d0c8e9b230d2b813fc0fd04cdb5a83"
+            },
+            {
+              "path": "capability-invariants.md",
+              "mode": "100644",
+              "type": "blob",
+              "sha": "44dc76ce3c1c2ee187e1e3dd05433c83c7ef9dac"
+            },
+            {
+              "path": "cherry_icon.png",
+              "mode": "100644",
+              "type": "blob",
+              "sha": "f0c37c6053ca14b4c79caf0f0b45d73100b9de05"
+            },
+            {
+              "path": "docs",
+              "mode": "040000",
+              "type": "tree",
+              "sha": "59169c07599e883ab96b19eb81e466c0f95d893d"
+            },
+            {
+              "path": "logo_3_0.png",
+              "mode": "100644",
+              "type": "blob",
+              "sha": "25c87a2cf6d4e5b806cdf1ebeba4710a1927ba64"
+            },
+            {
+              "path": "package-lock.json",
+              "mode": "100644",
+              "type": "blob",
+              "sha": "1dd6769a862e7d436df76cbbe00e261df8a2c6c5"
+            },
+            {
+              "path": "provider-conformance-summary.json",
+              "mode": "100644",
+              "type": "blob",
+              "sha": "860cea85b1c2646f889ac1e6bb7c51b872bb2c44"
+            },
+            {
+              "path": "recovery-state-before.txt",
+              "mode": "100644",
+              "type": "blob",
+              "sha": "dd3bb7c7416fca9c6911a41387278a2e6be97f2d"
+            },
+            {
+              "path": "test-results.jsonl",
+              "mode": "100644",
+              "type": "blob",
+              "sha": "ee9794fa4d2155386ff520e74633f587f06c263b"
+            }
+          ]
+        },
+        "change": {
+          "path": ".github",
+          "mode": "040000",
+          "type": "tree",
+          "beforeGit": "5a9fa82f80e656fcc77ad2676925fec1dbe51219",
+          "afterGit": "419346c0ed20e6dc21bc7dc648ac14948fe61d3c"
+        },
+        "after": {
+          "git": "c965362fcdd1aa86ec1b2d329acc8046c177c1cd",
+          "entries": [
+            {
+              "path": ".agents",
+              "mode": "040000",
+              "type": "tree",
+              "sha": "c6f38c80b3ce339aa8604ac7d35432b718514d37"
+            },
+            {
+              "path": ".codex",
+              "mode": "040000",
+              "type": "tree",
+              "sha": "656c1b2bf45bc4740f0b19ccdace63dc5f6a7ae4"
+            },
+            {
+              "path": ".gitattributes",
+              "mode": "100644",
+              "type": "blob",
+              "sha": "e9bba26d0d1ac7513117d4ec7abb09372eb13c4c"
+            },
+            {
+              "path": ".github",
+              "mode": "040000",
+              "type": "tree",
+              "sha": "419346c0ed20e6dc21bc7dc648ac14948fe61d3c"
+            },
+            {
+              "path": ".gitignore",
+              "mode": "100644",
+              "type": "blob",
+              "sha": "f576931a47e61c30c22a7b9bb9cf11add87b7028"
+            },
+            {
+              "path": ".renovaterc.json",
+              "mode": "100644",
+              "type": "blob",
+              "sha": "1497486fa45e2684ad3287d94be17fffcd1ca76d"
+            },
+            {
+              "path": "AGENTS.md",
+              "mode": "100644",
+              "type": "blob",
+              "sha": "9b44996af167f35c6e660695f651e4cfb20bd82b"
+            },
+            {
+              "path": "AI-HLY-Info.plist",
+              "mode": "100644",
+              "type": "blob",
+              "sha": "7a9465099427f52fd1bffc98aa734f852ccef07f"
+            },
+            {
+              "path": "AI_HLY.xcodeproj",
+              "mode": "040000",
+              "type": "tree",
+              "sha": "2051e15063e899d4a55e0ebbd6e61d3982d7a1e5"
+            },
+            {
+              "path": "AI_HLY",
+              "mode": "040000",
+              "type": "tree",
+              "sha": "40e06f8b1367cb73569dd397018e8fb52a896064"
+            },
+            {
+              "path": "AI_HLYTests",
+              "mode": "040000",
+              "type": "tree",
+              "sha": "27027d0b01258a45cf60c7c58fb5960909919e11"
+            },
+            {
+              "path": "AI_HLYUITests",
+              "mode": "040000",
+              "type": "tree",
+              "sha": "b6a7c183320c9c2e5ad233b1352d59aaf747394f"
+            },
+            {
+              "path": "CLAUDE (2).md",
+              "mode": "100644",
+              "type": "blob",
+              "sha": "2c941b51825e2a0a8f894cd01fc6d0102ad90360"
+            },
+            {
+              "path": "CLAUDE.md",
+              "mode": "100644",
+              "type": "blob",
+              "sha": "437a4bd7d2d3f355e6870df3846e94b6e62050ba"
+            },
+            {
+              "path": "ChavrusaChatNotificationService",
+              "mode": "040000",
+              "type": "tree",
+              "sha": "78e17ad05e75e2f4c035fa685be8bfa50f9b9e7a"
+            },
+            {
+              "path": "ChavrusaChatShare",
+              "mode": "040000",
+              "type": "tree",
+              "sha": "faa84354b6b56c36c324e67369e8b1067a2244f3"
+            },
+            {
+              "path": "ChavrusaChatTranslationProvider",
+              "mode": "040000",
+              "type": "tree",
+              "sha": "d1754c172a5ffe2d986cdbb4d4855103a8d7e4ec"
+            },
+            {
+              "path": "Config.xcconfig.template",
+              "mode": "100644",
+              "type": "blob",
+              "sha": "c89a3f1be72f9bdab882ff671039b4c77d418d44"
+            },
+            {
+              "path": "DemoMiniApps",
+              "mode": "040000",
+              "type": "tree",
+              "sha": "7ee19c2560398e525b680e9b77431ffad3107f4d"
+            },
+            {
+              "path": "Evidence",
+              "mode": "040000",
+              "type": "tree",
+              "sha": "7d6ff6be21f578cc5a62cef8d1fec1e12e1e95f0"
+            },
+            {
+              "path": "Examples",
+              "mode": "040000",
+              "type": "tree",
+              "sha": "f0cfd1c9c00a46659a8be3afd81bc16b700c2f7a"
+            },
+            {
+              "path": "Fixtures",
+              "mode": "040000",
+              "type": "tree",
+              "sha": "1b18b673e0354fce1e67761d7e40ec7953bc12b4"
+            },
+            {
+              "path": "GEMINI.md",
+              "mode": "100644",
+              "type": "blob",
+              "sha": "0361798d1e0bff6cb853202b38b9339e3268b9db"
+            },
+            {
+              "path": "Generated",
+              "mode": "040000",
+              "type": "tree",
+              "sha": "de7fb8a6ecc6fa6a225fe3b21802fa4fb893eb45"
+            },
+            {
+              "path": "HanlinMiniAppsApp",
+              "mode": "040000",
+              "type": "tree",
+              "sha": "90b265301e86e43060dd15ae35d8d5df16e46859"
+            },
+            {
+              "path": "HanlinMiniAppsExtensions",
+              "mode": "040000",
+              "type": "tree",
+              "sha": "e6b4d2c39ca8196db30e78d311a53ea69c2d1691"
+            },
+            {
+              "path": "HanlinMiniAppsTests",
+              "mode": "040000",
+              "type": "tree",
+              "sha": "4beeb4757c9a2f2f7316ce56ed9f953b9062e36d"
+            },
+            {
+              "path": "HanlinMiniAppsUITests",
+              "mode": "040000",
+              "type": "tree",
+              "sha": "1422c98263c3d128a3509af11b8b6d5facebe6c9"
+            },
+            {
+              "path": "HanlinScriptingWidgets",
+              "mode": "040000",
+              "type": "tree",
+              "sha": "731bf710a66b1c80a519ba89c7d20d03566581fb"
+            },
+            {
+              "path": "LICENSE",
+              "mode": "100644",
+              "type": "blob",
+              "sha": "086a5d9b1c58dff46fd273bf5c8248dc3da07a69"
+            },
+            {
+              "path": "PROJECT_AGENT_GUIDANCE.md",
+              "mode": "100644",
+              "type": "blob",
+              "sha": "5e8d8b3c195ddb5167dc68afac8c4590d0db76b4"
+            },
+            {
+              "path": "PROJECT_BOARD.md",
+              "mode": "100644",
+              "type": "blob",
+              "sha": "5cc830fddee2ca2e001e8ee29084a45e93922492"
+            },
+            {
+              "path": "Package.swift",
+              "mode": "100644",
+              "type": "blob",
+              "sha": "6db48c23d6799f833f97e76697d43a293d283052"
+            },
+            {
+              "path": "Packages",
+              "mode": "040000",
+              "type": "tree",
+              "sha": "873fe2edfa2eeba2f1cb6377ce1c5e81f54165a5"
+            },
+            {
+              "path": "README.md",
+              "mode": "100644",
+              "type": "blob",
+              "sha": "047ec1020f3b476a7b5ee18e01dc0b3fbe5bc716"
+            },
+            {
+              "path": "README_CN.md",
+              "mode": "100644",
+              "type": "blob",
+              "sha": "8d8367a8aba2b101d1065781458cc9d11f1d9cd3"
+            },
+            {
+              "path": "Reference",
+              "mode": "040000",
+              "type": "tree",
+              "sha": "8563d9faef00691a3248f7029cbab69e3c46fed6"
+            },
+            {
+              "path": "RuntimeDependencies.lock.json",
+              "mode": "100644",
+              "type": "blob",
+              "sha": "088982b2f1566d4825b2dffedd4cd141d25b8eea"
+            },
+            {
+              "path": "Scripts",
+              "mode": "040000",
+              "type": "tree",
+              "sha": "663c629f4d910cde6a3c3b44b6357bc377523ac8"
+            },
+            {
+              "path": "Services",
+              "mode": "040000",
+              "type": "tree",
+              "sha": "159952af71a66f004af4c425bd28bfa8a1b88d82"
+            },
+            {
+              "path": "Skills",
+              "mode": "040000",
+              "type": "tree",
+              "sha": "d916567dbee703f455e4f3718637a1817dc0b4e7"
+            },
+            {
+              "path": "Tests",
+              "mode": "040000",
+              "type": "tree",
+              "sha": "2fb945c88706c1ebd1eb2bfb6a359b447f433894"
+            },
+            {
+              "path": "Tools",
+              "mode": "040000",
+              "type": "tree",
+              "sha": "65a99baa78f5a793e655a59c006890433f58404f"
+            },
+            {
+              "path": "Vendor",
+              "mode": "040000",
+              "type": "tree",
+              "sha": "49cdee4fd929bcd7306bb8a99a83bc9c75fd3248"
+            },
+            {
+              "path": "capability-invariants.json",
+              "mode": "100644",
+              "type": "blob",
+              "sha": "d985ba0fe1d0c8e9b230d2b813fc0fd04cdb5a83"
+            },
+            {
+              "path": "capability-invariants.md",
+              "mode": "100644",
+              "type": "blob",
+              "sha": "44dc76ce3c1c2ee187e1e3dd05433c83c7ef9dac"
+            },
+            {
+              "path": "cherry_icon.png",
+              "mode": "100644",
+              "type": "blob",
+              "sha": "f0c37c6053ca14b4c79caf0f0b45d73100b9de05"
+            },
+            {
+              "path": "docs",
+              "mode": "040000",
+              "type": "tree",
+              "sha": "59169c07599e883ab96b19eb81e466c0f95d893d"
+            },
+            {
+              "path": "logo_3_0.png",
+              "mode": "100644",
+              "type": "blob",
+              "sha": "25c87a2cf6d4e5b806cdf1ebeba4710a1927ba64"
+            },
+            {
+              "path": "package-lock.json",
+              "mode": "100644",
+              "type": "blob",
+              "sha": "1dd6769a862e7d436df76cbbe00e261df8a2c6c5"
+            },
+            {
+              "path": "provider-conformance-summary.json",
+              "mode": "100644",
+              "type": "blob",
+              "sha": "860cea85b1c2646f889ac1e6bb7c51b872bb2c44"
+            },
+            {
+              "path": "recovery-state-before.txt",
+              "mode": "100644",
+              "type": "blob",
+              "sha": "dd3bb7c7416fca9c6911a41387278a2e6be97f2d"
+            },
+            {
+              "path": "test-results.jsonl",
+              "mode": "100644",
+              "type": "blob",
+              "sha": "ee9794fa4d2155386ff520e74633f587f06c263b"
+            }
+          ]
+        },
+        "wholeInverseExact": true,
+        "created": false
+      }
+    ],
+    "actualTreeOrRefMutation": false
+  },
+  "ownership": {
+    "exactSeams": "Only this existing original-miniapp-audit job selector/checkout/step/artifact seams and existing Node-step condition; no surrounding job/concurrency/input changes.",
+    "rootCurrentDisposition": "NONE; exact implementation direction explicitly authorized.",
+    "sourceCurrentDisposition": "NONE; sole independent source peer assigned.",
+    "presentationCurrentDisposition": "NONE; original d55 authoring closed and is preservation authority.",
+    "externalMainNativeSourceScope": false,
+    "peerStatusAtAuthorSeal": "OPERATIVE_REVIEW_CLEAR_AFTER_TWO_STATUS_INSERTIONS; FINAL_PACKET_PEER_PENDING",
+    "rootControlsActualSyntaxPublicationDispatchAndAcceptance": true
+  },
+  "actual": {
+    "syntax": "NOT_RUN_BY_AUTHOR",
+    "workflowDispatch": "NOT_RUN",
+    "sourceOrFixtureExecution": "NOT_RUN",
+    "original17": "NOT_RUN",
+    "native11": "NOT_RUN",
+    "hostAdmission": null,
+    "receipt": null,
+    "job": null,
+    "artifact": null,
+    "ownReturn": null,
+    "treeCreation": false,
+    "commitCreation": false,
+    "refMutation": false
+  },
+  "metadataHistory": {
+    "source": {
+      "git": "137264be053652ede01ce4df8970bc0aa529868e",
+      "bytes": 75662,
+      "sha256": "737a76388391349404a41fccd31c1ffce798d40fe419a2bff370182759c74a49"
+    },
+    "mechanics": {
+      "git": "f7534a54790ddde5d48ae6d56e1fee7afee7afbc",
+      "bytes": 114072,
+      "sha256": "7cd3826ebb66252e265c1d592752c6c40b511f59a236ab7bd8e770501ddce990"
+    },
+    "readme": {
+      "git": "18ceef6d917d68b41b3e64b717c75d7f3d68605e",
+      "bytes": 6782,
+      "sha256": "694df66179f3b1d2843a4d86a25c6631be5edb6b9828c98807fc1735e2610d73"
+    },
+    "finding": "The prior authority row included an extra LF absent at the actual donor source position. Correct the donor to its real676-byte extent; candidate677-byte extent remains exact.",
+    "exactRowCorrection": {
+      "before": {
+        "name": "temporary_capture",
+        "firstLine": 336,
+        "bytes": 677,
+        "git": "a645d1d8993a16b126b5373596fb7fcdb911e32a",
+        "sha256": "15d31324fc3aa1f350fd5ce06f845e24c2e7cc32880deb4199bb68aa2fcb5eb7",
+        "authority": {
+          "git": "068b61dac6ed977a829e8b3e13dee609307ed9f1",
+          "sourceSpanGit": "fe3a2f93f1509e685b9e68d9620ef90404567e30",
+          "bytes": 677
+        },
+        "wholeExact": false,
+        "scope": "ORIGINAL_TEMP_CAPTURE_UID_ONLY"
+      },
+      "after": {
+        "name": "temporary_capture",
+        "firstLine": 336,
+        "bytes": 677,
+        "git": "a645d1d8993a16b126b5373596fb7fcdb911e32a",
+        "sha256": "15d31324fc3aa1f350fd5ce06f845e24c2e7cc32880deb4199bb68aa2fcb5eb7",
+        "authority": {
+          "git": "068b61dac6ed977a829e8b3e13dee609307ed9f1",
+          "sourceSpanGit": "baf87a90bbe72aa59ec457b6fa1e1688a72bc4fe",
+          "bytes": 676,
+          "sha256": "c0dfb2cf131844e418f56a51f6b294a53943bb04e00913d21dd4f61fa277b8c6",
+          "extent": "Actual source bytes through the LF immediately before the next def; no invented separator."
+        },
+        "wholeExact": false,
+        "scope": "ORIGINAL_TEMP_CAPTURE_UID_ONLY_BODY_PLUS_ONE_SEPARATOR_LF",
+        "derivative": {
+          "bodyBytes": 676,
+          "hostedUIDOnly": true,
+          "appendedSeparatorLFBytes": 1,
+          "wholeCandidateExtentBytes": 677,
+          "exactRelationship": "candidate == donor.replaceAll('999','UID') + '\\n'"
+        }
+      }
+    },
+    "candidateWorkflowAndPythonUnchanged": true,
+    "otherMetadataChanges": "Only referenced mechanics/README identities, affected function-map row and aggregate payload size, plus this explicit correction record."
+  }
+}

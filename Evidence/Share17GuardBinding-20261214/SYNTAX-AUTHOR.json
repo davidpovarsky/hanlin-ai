@@ -1,0 +1,208 @@
+{
+  "schema": "hanlin-original-share17-guard-fixed-python-inert-syntax-author-v1",
+  "repository": "davidpovarsky/hanlin-ai",
+  "author": "/root/miniapps_share",
+  "status": "SEALED_SOURCE_ONLY_AWAITING_INDEPENDENT_PEER_AND_ROOT_ACTUAL",
+  "payloads": [
+    {
+      "role": "operative",
+      "git": "4b015fb8cba60c313e6ad5789608a5765201da76",
+      "bytes": 7531,
+      "sha256": "13bd3039da52b3eba63d39c65de19ece9abed7c21acbff688d55a4667efba24e",
+      "wholeReadback": {
+        "git": "4b015fb8cba60c313e6ad5789608a5765201da76",
+        "bytes": 7531,
+        "sha256": "13bd3039da52b3eba63d39c65de19ece9abed7c21acbff688d55a4667efba24e",
+        "exact": true,
+        "method": "Git connector complete UTF-8 body"
+      }
+    },
+    {
+      "role": "source-and-complete-mechanics",
+      "git": "62114a15f06a979da72fe9275d1fd8d0e010929a",
+      "bytes": 20259,
+      "sha256": "bec02e4ae425f3989cce069404d83cd0c6610fcd12d096af056a7cd50edfee6e",
+      "wholeReadback": {
+        "git": "62114a15f06a979da72fe9275d1fd8d0e010929a",
+        "bytes": 20259,
+        "sha256": "bec02e4ae425f3989cce069404d83cd0c6610fcd12d096af056a7cd50edfee6e",
+        "exact": true,
+        "method": "Git connector complete UTF-8 body"
+      }
+    }
+  ],
+  "payloadCount": 2,
+  "payloadBytes": 27790,
+  "totalObjectCountIncludingThisAuthor": 3,
+  "selfIdentity": "The complete author bytes have their independent Git/SHA256 identity in the publication handoff; no self-referential hash is asserted.",
+  "originalAuthority": {
+    "operative": {
+      "git": "e5fc8686a58249ef04215895f5b73f1e29b76298",
+      "bytes": 7531,
+      "sha256": "8b9059ecec1cfba17cfbb8fbc16486f00eea5c6d8b0a392ee0742a14193b16d5"
+    },
+    "source": {
+      "git": "f3cf525d5f0d8d074cda0ce8ba109588e6fbd910",
+      "bytes": 27732,
+      "sha256": "bbc388d48d22fd31246c546e8d3ca045a732c30d455968a8966e92a2de150706"
+    },
+    "author": {
+      "git": "3dd69d89bf9b882b193d1490716cb42c18480d98",
+      "bytes": 4619,
+      "sha256": "cc8d97e4d3ba91808345898f749c83c6c89d930dd86d3f52442485c069941797"
+    },
+    "solePeer": {
+      "git": "7cc82c5eac6c966284b7efd0a1196b808cdb2d6e",
+      "bytes": 26520,
+      "sha256": "93fd7acb2c6e42969f1aebb2910619ef819e59fbf35fd056a8938905dc55c3d4"
+    },
+    "rootReview": {
+      "git": "cbe4b38be9c29e418d57ce68f12f62bdc6115663",
+      "bytes": 1338,
+      "sha256": "aa208b1c66dc4a7aac145aeed6dc18949e177c5fc198d6cec27acf5d701a97ae"
+    },
+    "historicalActual": {
+      "git": "2058e5082d44050535a8993bfa0d993ce2318612",
+      "bytes": 2531,
+      "sha256": "3b0367d8d58e371151a200bc1e43b6330a3583c91b2001040a6e56f2cf7589b6"
+    },
+    "historicalProvider": {
+      "git": "c2cadfc52161c3389f67ed4eac9f36cfd0e7cf42",
+      "bytes": 3089,
+      "sha256": "fc6a87cff1b3ab5e5357b058515e6d8a2663cbbd03c79a8eda5b306b227f1b7f"
+    },
+    "wholeProviderOutputEqualsActualReceipt": true,
+    "associationAttribution": "Root's recovered checkpoint40 explicitly attributes actual2058/c2cad to exacte5fc, with the preceding immutable Rootcbe4 source review. The complete original operative and provider were recovered; the provider exposes its ephemeral command path but does not independently hash that ephemeral script.",
+    "historicalActualOnlyQualifiedPreviousBbeeb": true,
+    "ephemeralKernelBodyHashAttestation": false,
+    "historicalProviderRequestTimeout": null
+  },
+  "exactDerivative": {
+    "changedPhysicalLine": 43,
+    "offset": 5483,
+    "completeChangedPhysicalLineBytes": 248,
+    "includesTrailingLF": true,
+    "literalGroups": 1,
+    "strictPatchHunks": 1,
+    "addedLines": 1,
+    "removedLines": 1,
+    "oldAndNewBytes": 7531,
+    "otherWholeExactBytes": 7283,
+    "replacedFields": [
+      "sole selected Python Git blob",
+      "sole selected Python SHA256"
+    ],
+    "unchangedSelectionFields": [
+      "share17HostedPython name",
+      "davidpovarsky/hanlin-ai repository",
+      "34964 byte count"
+    ],
+    "completeForwardAndReverse": "Embedded in SOURCE; exact complete-body equality in both directions.",
+    "exactOriginalHelpers": 3,
+    "exactOriginalHelperBytes": 1969,
+    "exactOriginalOperationSpans": 3,
+    "exactRawOriginalPythonObservationBytes": 2169,
+    "originalRawNanosecondTokensPreserved": true,
+    "originalSchemaAndOutputFieldsPreserved": true
+  },
+  "fixedSelection": [
+    {
+      "name": "share17HostedPython",
+      "repository": "davidpovarsky/hanlin-ai",
+      "git": "2ba0f4a14264bad8a709b46e649289588a241f77",
+      "bytes": 34964,
+      "sha256": "e09953400139aa9932ad848f4f4124d2f36a084262f5beeb692c012086384a52"
+    }
+  ],
+  "sourceBinding": {
+    "input": {
+      "git": "07fd816ff4540cc76f7ebb705495ed70ca4ef398",
+      "bytes": 27785,
+      "sha256": "7d47b6755df590d0f889081481a30405f031cece20664899309fa9a1264faaf9"
+    },
+    "workflow": {
+      "git": "8c092e4e09c7896623d475e6c2a8407acf68e8fb",
+      "bytes": 325732,
+      "sha256": "a894b837757bf9e54719c73d8f306f72ac6616bda599b06eeb299080857acecb"
+    },
+    "source": {
+      "git": "b18c0b9f02eb2f0e3b32785ea467db834216e23b",
+      "bytes": 108590,
+      "sha256": "c1e32c139e21a68b4b3da6679d8c77bcd12095769b57720f14b773a961c509e5"
+    },
+    "author": {
+      "git": "dac9de28431bb6b4e1beb9355f6ef9a399b1f834",
+      "bytes": 7551,
+      "sha256": "7dc5edc9b81f725f3beceb4c856eea39908db23451470c089745b2710bf50f55"
+    },
+    "mechanics": {
+      "git": "8132d9bd36aa74cbb90172eb6faff69aa8a434f2",
+      "bytes": 78710,
+      "sha256": "d356fb2a14edce25b0146c85d2e0ce46869a9c43e0214858414dfaa90eb52949"
+    },
+    "soleSourcePeer": {
+      "git": "24105746459f732127c735629d4032899a9c63b1",
+      "bytes": 55052,
+      "sha256": "d3734911971b1172c2207df508d35e1078470a075e5a0fba6e614ab85b3a5a18"
+    },
+    "genuineProductCommit": "e74879a39226efa0771d54d2549c259b98c284a9",
+    "genuineProductTree": "6be73077ce649e6bd179fe503441b7eb67cc98d9",
+    "exactInputPinInSelectedPython": "PINS={\"share\":{\"git\":\"07fd816ff4540cc76f7ebb705495ed70ca4ef398\",\"bytes\":27785,\"sha256\":\"7d47b6755df590d0f889081481a30405f031cece20664899309fa9a1264faaf9\"}}",
+    "inputJSONIsSourceEvidenceNotAnAdditionalParserTarget": true,
+    "fullWorkflowIsNotFetchedOrParsedByQualifier": true
+  },
+  "preservedOriginalLimits": {
+    "freshMemAvailableBytes": 6442450944,
+    "freshFreeDiskBytes": 4294967296,
+    "exactOriginalPythonAndGhObservations": true,
+    "fixedGitGETCount": 1,
+    "GitSubprocessTimeoutSeconds": 12,
+    "capturedStdoutBytes": 150000,
+    "responseLimitIsPostCaptureAssertion": true,
+    "decodedWholeContentIdentityRequired": true,
+    "targetOperation": "ast.parse plus compile(..., 'exec', dont_inherit=True, optimize=0), without importing or executing the target body",
+    "wholeOperationWatchdog": "NOT_PRESENT_IN_ORIGINAL",
+    "hardRSSLimiter": "NOT_PRESENT_IN_ORIGINAL",
+    "providerRequestDeadline": "Outside source; not exposed by the retained historical provider."
+  },
+  "statusBoundaries": {
+    "newQualifierHostInvocation": "NOT_RUN",
+    "newSelectedPythonASTAndBytecode": "NOT_RUN",
+    "targetBodyExecution": "NOT_RUN",
+    "hostedOriginalSeventeen": "NOT_RUN",
+    "native": "NOT_RUN",
+    "workflowYAML": "NOT_PARSED_BY_THIS_QUALIFIER",
+    "bashSyntax": "NOT_CHECKED_BY_THIS_QUALIFIER",
+    "newActualReceipt": null,
+    "newActualProvider": null,
+    "resourceAndToolBookends": null,
+    "independentPeerAtAuthorSeal": null,
+    "peerCreationSnapshotIsAdditive": true,
+    "old2058ActualAndAllHistoricalFailuresUnchanged": true,
+    "noHistoricalResourceMeasurementUsedAsFreshAdmission": true
+  },
+  "validation": {
+    "allPayloadsFreshWholeReadbackAndGitSHA256BytesExact": true,
+    "completeOriginalRouteRecovered": true,
+    "historicalProviderOutputWholeReceiptJoin": true,
+    "oneGroupAndOneStrictHunkWholeForwardReverse": true,
+    "allThreeOriginalHelpersAndSpansExact": true,
+    "originalRawPythonPhysicalRecordExact": true,
+    "targetSourceInputWorkflowAndExistingPeerJoined": true,
+    "noSourceCorrectionPending": true
+  },
+  "actions": {
+    "immutableBlobPublicationOnly": true,
+    "hostCalls": 0,
+    "PythonASTCompileOrSourceExecutions": 0,
+    "testsOrNativeCommands": 0,
+    "targetGitCLIExecutions": 0,
+    "artifactURLRequests": 0,
+    "artifactDownloads": 0,
+    "workflowDispatches": 0,
+    "treeCommitRefMutations": 0,
+    "cleanupOrSignals": 0,
+    "RootOwnsFreshAdmissionInvocationAndProviderReturn": true,
+    "soleIndependentPeer": "/root/shortcuts_source"
+  }
+}

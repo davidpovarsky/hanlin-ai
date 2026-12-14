@@ -1,0 +1,305 @@
+{
+  "schema": "hanlin-hosted-share17-memory-lifetime-source-v1",
+  "status": "SOURCE_ONLY_TWO_BUFFER_RELEASES_ORIGINAL17_AND_CORRECTED_WORKFLOW_NOT_RUN",
+  "author": "/root/miniapps_share",
+  "repository": "davidpovarsky/hanlin-ai",
+  "path": ".github/workflows/build-ios26-unsigned-ipa.yml",
+  "mode": "100644",
+  "assignment": "Root authorized the smallest original-controller memory-lifetime correction after the actual failed receipt. Preserve complete source/Git custody, the same64/192/256MiB bounds, every original oracle and all failures. No new harness or host operation.",
+  "members": [
+    {
+      "role": "workflow",
+      "git": "4437eeda47cd498c5751709a18cf7e312cc1ef65",
+      "bytes": 325480,
+      "sha256": "3c41d3896d934a6c0542b01b7c2454461ce486d77a64d3c4fcf319ec090b1ae5"
+    },
+    {
+      "role": "extractedPython",
+      "git": "a568ba7ac14315e57a61ee3e0d4d3bedb089d7ea",
+      "bytes": 34774,
+      "sha256": "fe35f6f730adb7abe2788797bec09cd44e276b9562e5bc11e762e02493d844ff"
+    },
+    {
+      "role": "mechanics",
+      "git": "0b51b30afa0ba6342532648ed2b2d39a1e8884ce",
+      "bytes": 64156,
+      "sha256": "88e39807252e7540c0b80901035eec3c6e52a4220549cfb5ddef05f812c564ed"
+    }
+  ],
+  "parents": {
+    "workflow": {
+      "git": "d5605083a3ca881f513279bc124fa83b4d4aac9e",
+      "bytes": 325429,
+      "sha256": "b4327d16f5e5abf4f25bad77e748af46817ca81e976868a1bfc3d514cd7d9acc"
+    },
+    "python": {
+      "git": "7958ff07656b17b3445ecbd0074c55895f1d9bbf",
+      "bytes": 34743,
+      "sha256": "bd8f56bdee542db9c416c26b1a65ea173e2b871262fb4c27868cd381c12b3d55"
+    },
+    "originalSource": "66531f2773057a6f2659e0ad1ca6c63e0b428865",
+    "originalAuthor": "1d9e924254bf4fb5c905d25d5812b7bd7351680f",
+    "originalSolePeer": "bd1b0db0bec0b528f3ddd4dc6179d10529af573d",
+    "oldParentAndFailureUnchanged": true
+  },
+  "receiving": {
+    "commit": "23afed46b80e5d991d5340449a392dd1db86acbf",
+    "tree": "583363c7c594b560dd750111744007e838794ab0",
+    "parent": "5a4a4e786b00136ca74b114cf36302732b067f9c",
+    "branch": "proposal/original-miniapp-audit-20261213-3be487f3",
+    "existingPR": 74,
+    "currentPathWholeBodyRead": true,
+    "threeCompleteActualTreesRehashed": true,
+    "wholeOneFileInverse": true,
+    "computedCandidateRoot": "cf23fec76a690ba6b4c6a3ab1e7bed2663e3e069",
+    "treesCreated": false,
+    "actualNewDriverCommit": null,
+    "actualNewDriverRef": null,
+    "freshRefCheckAndPublicationOwner": "/root"
+  },
+  "fixedFixture": {
+    "selector": "HanlinMiniAppSharePortable17",
+    "group": "original_miniapp_audit",
+    "productCommit": "f87cc63cf37aa206e78cefdfa48214bf4c850f9c",
+    "productTree": "b98f80ade2cac6ebbe1830c5bb5d18470d51b35c",
+    "inputs": {
+      "git": "203a3a5a0d32021439a8b629b911586fb7ef9f17",
+      "bytes": 27785,
+      "sha256": "a475380b1e5ea5079bdf9580b27e093474051b66ae2589a7dc0c30122162e0d1"
+    },
+    "selectedFiles": 14,
+    "selectedLogicalBytes": 637146,
+    "originalModule": "Scripts/SDK/tests/test_miniapp_share_adapter.py",
+    "argvTail": [
+      "-B",
+      "Scripts/SDK/tests/test_miniapp_share_adapter.py",
+      "-v"
+    ],
+    "actualInterpreter": "Unchanged qualified hosted Python3.12.3, not inherited GCP identity",
+    "methods": 17,
+    "oldMethods": 15,
+    "newMethods": 2,
+    "oldAssertionSites": 143,
+    "newAssertionSites": 28,
+    "totalSourceAssertionSites": 171,
+    "unchanged": true
+  },
+  "actualFailure": {
+    "limitedTerminalPeer": {
+      "git": "7115f2e8add95a422d921a0cba3b2d942d097b52",
+      "bytes": 18034,
+      "sha256": "974e81d221de3cb524cd2bc6c166c24f7826290a809e1e7cdbd7e9ab7c4a7f8f"
+    },
+    "completeFailureArtifactQualification": {
+      "git": "175989536c156b1f116079a333407c9b2ebc4c2a",
+      "bytes": 20124,
+      "sha256": "ad792b2930f7584c9c7a46a9dcd333d41fdfbce34566ad71500e109443ee3110"
+    },
+    "rawResult": {
+      "git": "8353fd9d37cbf3b45563aa7664622292e2b54fab",
+      "bytes": 52733,
+      "sha256": "5423f5e83735aa7cf32643a2b37d4f5c59155cb0fe87e59332eb2b084aebea45"
+    },
+    "rawLog": {
+      "git": "be29de728aa36cae3d8d46aaaa41755fc2f28670",
+      "bytes": 82662,
+      "sha256": "73e33b6aa83e418f94a6c48c479b72055ca4d24da1796ae54f545e70ee92e10e"
+    },
+    "terminalRun": {
+      "git": "b696827b874366ccb51985b69a905faf47fe94e5",
+      "bytes": 15026,
+      "sha256": "d31fe7586e85a8edc6bf3d0cd6efeaa9474128ce6c0f914592c8e3cd54b31497"
+    },
+    "terminalJobs": {
+      "git": "98f3949034df945420fdf5595268e50798ecc99b",
+      "bytes": 32251,
+      "sha256": "249becf624918e7182389bcf6df8b4077fe737ca9af13f5d9931fc5e389af13a"
+    },
+    "artifactMetadata": {
+      "git": "f2f0f98b6a707746270f48bf420915728a941e25",
+      "bytes": 789,
+      "sha256": "64cf6cfe421c2021287156a0fb5575a416fc9187209707a37631ad5023fdcfac"
+    },
+    "transportRecord": {
+      "git": "f5e260c0e2daaf4eb8dff35b4626abfb18d95716",
+      "bytes": 4139,
+      "sha256": "65d08cd3adae6e70de71beb0316cf64f1385fbdae0ac31d4eb80ac7ffc05c91f"
+    },
+    "transportSourcePeer": {
+      "git": "cdadac1cb3da57839158109f4c553db8933d3417",
+      "bytes": 17772,
+      "sha256": "cb3b916ecb10da6381a6be42d507342a30e2287e504c86cf810b2fbfe25e07e9"
+    },
+    "namespace": {
+      "git": "b05b12f82770162605c8a15f6010ef5e524e1252",
+      "bytes": 5213485,
+      "sha256": "659c0f740c0856edceca36c114a03d3b93f2e62475caf48a9031635379c6ccca"
+    },
+    "runID": 49184597452,
+    "attempt": 1,
+    "jobID": 151305177764,
+    "driver": "23afed46b80e5d991d5340449a392dd1db86acbf",
+    "resultStatus": "FAILED_OR_INCOMPLETE_HOSTED_ORIGINAL_SHARE17",
+    "originalOutcome": "NOT_RUN",
+    "originalCommandCount": 0,
+    "observedBoundary": {
+      "stage": "boundary-before-original-seventeen",
+      "at": "2026-12-14T00:23:15.619432+00:00",
+      "controllerAndFamilyRSSBytes": 67821568,
+      "controllerCapBytes": 67108864,
+      "excessBytes": 712704,
+      "previousSource0RSSBytes": 60887040,
+      "previousAt": "2026-12-14T00:23:13.839644+00:00"
+    },
+    "componentPrecision": "At this synchronous boundary all seven child commands had returned/reaped with two empty samples, and there is no new Popen in the intervening source flow. Therefore the aggregate is attributable to the controller; no separate own_rss field or allocation profiler was recorded.",
+    "finalFailure": {
+      "stage": "source-0",
+      "at": "2026-12-14T00:23:16.041301+00:00",
+      "rssBytes": 67821568,
+      "controlReadLoopReached": false,
+      "absent": [
+        "sourceAfter",
+        "gitMetadataAfter",
+        "toolsAfter",
+        "controlsAfter",
+        "checkoutNamespaceAfter",
+        "terminalBudgetWithReceiptReservePassed"
+      ]
+    },
+    "preservedCustodyFacts": {
+      "artifactMembers": 18,
+      "uniqueBodies": 10,
+      "logicalBytes": 12737430,
+      "fullTreeAndIndexRows": 23468,
+      "fullReconstructedTree": "b98f80ade2cac6ebbe1830c5bb5d18470d51b35c",
+      "namespaceRows": 30849,
+      "namespaceDirectories": 7381,
+      "selectedSourceCheckpoint14": true,
+      "readOnlyCommands": 7,
+      "readOnlyCommandsAllReturned0": true,
+      "knownBirths": 7,
+      "knownPGs": 7,
+      "knownSIDs": 7,
+      "finalTwoEmptyFamilySamples": true,
+      "lockReleasedAndClosed": true
+    },
+    "noWholeTerminalSourceToolCustodyAcceptance": true,
+    "noFailureStatusPromotion": true,
+    "archiveByteWitness": "Root's original fixed transport acquired the ZIP once and read every CRC/member. This lane independently read/hash-joined all ten unique resulting Git bodies, with no second artifact download.",
+    "transportOwnReturn": "Separate Root authority; not inferred from Git member hashes."
+  },
+  "exactChanges": [
+    {
+      "label": "initial namespace buffer",
+      "before": " r[\"checkoutNamespaceBefore\"]=digest(namespace_raw);r[\"checkoutNamespaceCount\"]=len(members_before)\n",
+      "after": " r[\"checkoutNamespaceBefore\"]=digest(namespace_raw);r[\"checkoutNamespaceCount\"]=len(members_before)\n del namespace_raw\n",
+      "sourceReason": "The complete5,213,485-byte namespace bytes are needed for the original create, control identity and digest. After those succeed, namespace_raw has no later consumer. Release only this local byte reference before the next complete boundary verification.",
+      "evidenceRetained": [
+        "checkout-namespace-before.json complete bytes",
+        "control_records checkoutNamespace physical identity",
+        "r.checkoutNamespaceBefore exact digest",
+        "r.checkoutNamespaceCount",
+        "members_before complete comparison baseline"
+      ],
+      "observedRelation": "This live buffer exists at the observed failing boundary. Its payload exceeds the712,704-byte overage. That arithmetic is not an allocator/RSS prediction or proof of a future passing run."
+    },
+    {
+      "label": "final control-read buffer",
+      "before": "    raw,ident=read_owned_payload(pathlib.Path(c[\"path\"]),c[\"identity\"][\"bytes\"],physical=c[\"identity\"]);r[\"controlsAfter\"][name]=ident\n",
+      "after": "    raw,ident=read_owned_payload(pathlib.Path(c[\"path\"]),c[\"identity\"][\"bytes\"],physical=c[\"identity\"]);r[\"controlsAfter\"][name]=ident\n    del raw\n",
+      "sourceReason": "Each existing read_owned_payload finishes every full-body and physical check, and ident is retained in r.controlsAfter before raw is deleted. The checkoutNamespace control is inserted last and would otherwise leave the same large bytes live at the terminal checkpoint.",
+      "evidenceRetained": [
+        "unchanged read_owned_payload body and all its assertions",
+        "r.controlsAfter exact identity",
+        "unchanged physical evidence file",
+        "unchanged terminal resource and finalizer checks"
+      ],
+      "observedRelation": "Preventative source-dataflow release only. Actual8353 failed final source-0 before reaching this control loop, so this lifetime is not attributed as an observed contributor.",
+      "emptyLoopSafety": "del raw is inside the existing loop, only after raw is assigned and ident retained."
+    }
+  ],
+  "scope": {
+    "newStatements": 2,
+    "newCalls": 0,
+    "newFunctions": 0,
+    "newImports": 0,
+    "newFlags": 0,
+    "newFixtureFiles": 0,
+    "newControllers": 0,
+    "fixtureOrProductChanges": 0,
+    "workflowByteDelta": 51,
+    "pythonByteDelta": 31,
+    "wholeIndexDeletionAlreadyPresentAndUntouched": true,
+    "completeNamespaceComparisonStillRequired": true,
+    "noGarbageCollectorAllocatorTrimOrSamplingException": true
+  },
+  "mechanics": {
+    "authority": {
+      "git": "0b51b30afa0ba6342532648ed2b2d39a1e8884ce",
+      "bytes": 64156,
+      "sha256": "88e39807252e7540c0b80901035eec3c6e52a4220549cfb5ddef05f812c564ed"
+    },
+    "groupsEach": 2,
+    "strictHunksEach": 2,
+    "strictAddedLinesEach": 2,
+    "strictRemovedLinesEach": 0,
+    "wholeForwardAndInverse": true,
+    "topLevelDefinitions": 29,
+    "all29WholeExact": true,
+    "unchangedFunctionBodyBytes": 19701,
+    "allOriginalBytesOutsideTwoInsertions": true,
+    "allOuterWorkflowBytesExact": true,
+    "unchangedWorkflowSiblings": 27,
+    "completeCurrentTreePairs": 3
+  },
+  "unchangedGates": {
+    "controllerRSSBytes": 67108864,
+    "descendantRSSBytes": 201326592,
+    "combinedRSSBytes": 268435456,
+    "wholeOwnedBytes": 134217728,
+    "receiptReserveBytes": 8388608,
+    "combinedFixtureLogBytes": 4194304,
+    "sourceIndexCaptureBytes": 8388608,
+    "commandSeconds": 180,
+    "phaseCheckedSeconds": 210,
+    "selectedStepMinutes": 4,
+    "OSRAMResidualBytes": 2147483648,
+    "ordinaryRAMMarginBytes": 536870912,
+    "OSDiskResidualBytes": 2147483648,
+    "ordinaryDiskMarginBytes": 134217728,
+    "originalSourceToolFileProcessLockChecks": true,
+    "full14SourceAndActualFullGitIndexAndNamespace": true,
+    "all17NamesAndNoSkipOracle": true,
+    "unchangedAuditEmptySelectorAndThirtyJobExclusionsAndConcurrency": true,
+    "zeroHiddenGateRelaxation": true
+  },
+  "readiness": {
+    "sourceReview": "SOLE_SHORTCUTS_SOURCE_PEER_PENDING",
+    "actualSyntax": "NOT_RUN",
+    "actualCorrectedExecution": "NOT_RUN",
+    "actual17Tests": "NOT_RUN",
+    "native": "NOT_RUN",
+    "futureFit": "UNPROVEN",
+    "noActualPostCorrectionRSSMeasurement": true,
+    "sourceChangeDoesNotAuthorizeReplay": true,
+    "RootOwnsAnyCurrentRefCheckAndSyntaxAndDispatch": true
+  },
+  "validationPerformed": {
+    "pureJavaScriptWholeInverseAndStrictPatch": true,
+    "all29CompleteDefinitionsCompared": true,
+    "completeThreeTreeHashesAndInverse": true,
+    "fullActual18MemberGitBodyReadbacks": true,
+    "sourceAndFixtureBodyExecution": false,
+    "PythonImportOrAST": false,
+    "hostOperation": false,
+    "GitRefOrTreeMutation": false
+  },
+  "readme": [
+    "The original run failed before the fixture launched. Preserve run49184597452, raw8353 and earlier terminal7115 unchanged.",
+    "Two del statements end unused byte lifetimes after the original evidence checks. No file, source baseline, logged stream, digest or physical identity is removed.",
+    "The initial namespace buffer is live at the observed failing boundary. The final raw release prevents the same unneeded retention later; that loop was not reached in the failed run.",
+    "All guards, source/index/namespace comparisons, original module/oracles, process ownership and finalizers remain byte-exact.",
+    "This packet proves a narrow source change, not allocator behavior, capacity fit, a corrected PASS or native acceptance. Root and the independent peer retain those separate boundaries."
+  ],
+  "memberBytes": 424410
+}
