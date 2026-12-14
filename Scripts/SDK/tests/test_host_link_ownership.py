@@ -72,6 +72,49 @@ class HostLinkOwnershipTests(unittest.TestCase):
     def test_checked_in_hosts_link_only_the_shared_application_image(self):
         self.assert_single_owner(self.project)
 
+    def test_share_and_rich_ack_fixtures_use_the_original_ios_host_once(self):
+        objects = self.project["objects"]
+        targets = {key: value for key, value in objects.items()
+                   if value.get("isa") == "PBXNativeTarget"}
+        unit = next(value for value in targets.values() if value.get("name") == "AI_HLYTests")
+        app_id = next(key for key, value in targets.items() if value.get("name") == "HanlinApp")
+        self.assertEqual(unit["productType"], "com.apple.product-type.bundle.unit-test")
+        self.assertIn(app_id, [objects[key].get("target") for key in unit["dependencies"]])
+        phases = [key for key in unit["buildPhases"] if objects[key].get("isa") == "PBXSourcesBuildPhase"]
+        self.assertEqual(len(phases), 1)
+        expected_paths = (
+            "Packages/HanlinAppExtensionsSDK/Tests/HanlinMiniAppShareUITests/HanlinMiniAppShareSessionTests.swift",
+            "Packages/HanlinAppExtensionsSDK/Tests/HanlinMiniAppShareUITests/HanlinMiniAppOpenUIPresentationTests.swift",
+            "Packages/HanlinAppExtensionsSDK/Tests/HanlinMiniAppShareUITests/HanlinMiniAppOutputSchemaValidationTests.swift",
+            "Packages/HanlinAppExtensionsSDK/Tests/HanlinMiniAppShareUITests/HanlinMiniAppShareProviderTests.swift",
+            "Packages/HanlinPresentationSDK/Tests/HanlinChatUITests/HanlinRichDocumentCommitTests.swift",
+        )
+        for path in expected_paths:
+            with self.subTest(path=path):
+                self.assertTrue((ROOT / path).is_file(), "Keep the original package fixture available")
+                references = [key for key, value in objects.items()
+                              if value.get("isa") == "PBXFileReference" and value.get("path") == path]
+                self.assertEqual(len(references), 1)
+                reference = objects[references[0]]
+                self.assertEqual(reference.get("sourceTree"), "SOURCE_ROOT")
+                self.assertEqual(reference.get("lastKnownFileType"), "sourcecode.swift")
+                builds = [key for key, value in objects.items()
+                          if value.get("isa") == "PBXBuildFile" and value.get("fileRef") == references[0]]
+                self.assertEqual(len(builds), 1)
+                self.assertEqual(objects[phases[0]]["files"].count(builds[0]), 1)
+                owners = [(target["name"], phase) for target in targets.values()
+                          for phase in target["buildPhases"]
+                          if objects[phase].get("isa") == "PBXSourcesBuildPhase"
+                          and builds[0] in objects[phase]["files"]]
+                self.assertEqual(owners, [("AI_HLYTests", phases[0])])
+        configurations = objects[unit["buildConfigurationList"]]["buildConfigurations"]
+        self.assertTrue(configurations)
+        for key in configurations:
+            settings = objects[key]["buildSettings"]
+            self.assertEqual(settings.get("BUNDLE_LOADER"), "$(TEST_HOST)")
+            self.assertEqual(settings.get("TEST_HOST"), "$(BUILT_PRODUCTS_DIR)/AI_Hanlin.app/AI_Hanlin")
+        self.assert_single_owner(self.project)
+
     def test_generator_preserves_declared_source_closure_and_all_unrelated_objects(self):
         # Reintroduce the actual duplicate products observed in the native log.
         # Xcode uses both product declarations and framework phase membership.

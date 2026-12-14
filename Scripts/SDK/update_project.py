@@ -669,6 +669,23 @@ def update(package=None):
     text=insert_object(text,"PBXBuildFile",rich_test_build,
         "\t\t\tisa = PBXBuildFile;\n\t\t\tfileRef = "+rich_test_file+";\n")
     if rich_test_build not in unit_files:unit_files.append(rich_test_build)
+    # Project the unchanged Share and rich-input ACK cases into the same real
+    # iOS host, while keeping the package files as their only source copies.
+    hosted_share_tests = (
+        "Packages/HanlinAppExtensionsSDK/Tests/HanlinMiniAppShareUITests/HanlinMiniAppShareSessionTests.swift",
+        "Packages/HanlinAppExtensionsSDK/Tests/HanlinMiniAppShareUITests/HanlinMiniAppOpenUIPresentationTests.swift",
+        "Packages/HanlinAppExtensionsSDK/Tests/HanlinMiniAppShareUITests/HanlinMiniAppOutputSchemaValidationTests.swift",
+        "Packages/HanlinAppExtensionsSDK/Tests/HanlinMiniAppShareUITests/HanlinMiniAppShareProviderTests.swift",
+        "Packages/HanlinPresentationSDK/Tests/HanlinChatUITests/HanlinRichDocumentCommitTests.swift",
+    )
+    for path in hosted_share_tests:
+        file_id = "AC1C" + hashlib.sha256(("file:" + path).encode()).hexdigest()[:20].upper()
+        build_id = "AC1C" + hashlib.sha256(("build:" + path).encode()).hexdigest()[:20].upper()
+        text=insert_object(text,"PBXFileReference",file_id,
+            "\t\t\tisa = PBXFileReference;\n\t\t\tlastKnownFileType = sourcecode.swift;\n\t\t\tpath = "+json.dumps(path)+";\n\t\t\tsourceTree = SOURCE_ROOT;\n")
+        text=insert_object(text,"PBXBuildFile",build_id,
+            "\t\t\tisa = PBXBuildFile;\n\t\t\tfileRef = "+file_id+";\n")
+        if build_id not in unit_files:unit_files.append(build_id)
     text=edit_object(text,unit_phase,lambda b:replace_list(b,"files",unit_files))
     # Native binary targets are linked/embedded by the SDK graph. Retain the
     # standalone MiniApps target's original independent framework phases.
