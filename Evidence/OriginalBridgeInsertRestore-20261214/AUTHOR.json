@@ -1,0 +1,118 @@
+{
+  "schemaVersion": 1,
+  "kind": "ORIGINAL_BRIDGE02_TWO_FILE_RESTORATION_AUTHOR_WHOLE_READBACK",
+  "author": "/root/miniapps_share",
+  "repository": "davidpovarsky/hanlin-ai",
+  "status": "SEALED_SOURCE_ONLY_EXACT_ORIGINAL_PAIR_CURRENT_EXECUTION_NOT_RUN",
+  "source": {
+    "git": "e25d631f9ae2c61a7a7a5622c5ddcc399fbd57ba",
+    "bytes": 96335,
+    "sha256": "80434810dc73709f2410da1c2808a777c8547316ae794a2196dc4ad9f6fc9aa0"
+  },
+  "members": [
+    {
+      "role": "originalProduct",
+      "path": "Packages/HanlinMiniAppsBridge/Sources/HanlinMiniAppsBridge/MiniAppPreferences.swift",
+      "git": "8cfb037614ae61303805bd4553d821a78afa13b5",
+      "bytes": 4405,
+      "sha256": "1275bb0e02cc800335b328e90b7c0ddf7dd79fee70cbe7d1afba5ba791a82f1f",
+      "origin": "Exact original donor 3657 and tested candidate443de; no new product bytes",
+      "wholeReadbackExact": true
+    },
+    {
+      "role": "originalTest",
+      "path": "Packages/HanlinMiniAppsBridge/Tests/HanlinMiniAppsBridgeTests/MiniAppBridgeExactPayloadTests.swift",
+      "git": "1dc45110a679f621b4c157a9947aaab8ded2d85a",
+      "bytes": 11398,
+      "sha256": "82a662bd511bd1852b7b4ad255fe398f8d5b94613d455de0d3f1ef9a206b7309",
+      "origin": "Exact original donor 3657 and tested candidate443de; no new test bytes",
+      "wholeReadbackExact": true
+    },
+    {
+      "role": "originalStrictPatch",
+      "path": "SOURCE.patch",
+      "git": "f599fe3325f7b28488f58a9b96a8429fd9f94374",
+      "bytes": 5015,
+      "sha256": "71ad59cc9b3162b8c0e38168bf645910ffa1de1bbfce94f6eb2cf87b2b196228",
+      "origin": "Exact original donor patch; applies/reverses current complete two-file preimages",
+      "wholeReadbackExact": true
+    },
+    {
+      "role": "currentRestorationSOURCE",
+      "path": "SOURCE.json",
+      "git": "e25d631f9ae2c61a7a7a5622c5ddcc399fbd57ba",
+      "bytes": 96335,
+      "sha256": "80434810dc73709f2410da1c2808a777c8547316ae794a2196dc4ad9f6fc9aa0",
+      "wholeReadbackExact": true
+    }
+  ],
+  "payloadCount": 4,
+  "uniquePayloadCount": 4,
+  "totalPayloadBytes": 117153,
+  "finalWholeReadback": "Every complete payload was freshly retrieved through the repository blob API after SOURCE publication; exact UTF-8 byte length, Git blob SHA-1 and SHA-256 match the declared member.",
+  "receiving": {
+    "commit": "21b92e1d918b32ae7871ccc0f733a9ea3130bf22",
+    "tree": "93e4c5d7c22809c7b3bc9339cb2be6c534f1ad9e",
+    "pr": 90,
+    "draft": true,
+    "merged": false
+  },
+  "scope": {
+    "paths": {
+      "product": "Packages/HanlinMiniAppsBridge/Sources/HanlinMiniAppsBridge/MiniAppPreferences.swift",
+      "test": "Packages/HanlinMiniAppsBridge/Tests/HanlinMiniAppsBridgeTests/MiniAppBridgeExactPayloadTests.swift"
+    },
+    "twoOriginalDonorBodies": true,
+    "originalProductInsertionBytes": 125,
+    "originalTestAppendBytes": 3442,
+    "completeInverseGroups": 2,
+    "strictHunks": 2,
+    "strictAddedLines": 58,
+    "strictRemovedLines": 0,
+    "actualCurrentTreePairs": 7,
+    "computedOnlyAfterRoot": "d67ac9778ee40befff189c0eb6339743ae739091",
+    "originalFourMethodsWholeExact": true,
+    "proposedSelectedMethods": 5,
+    "currentContractsb9ecdPreserved": true,
+    "unrelatedDonorLocaleDeltaBytes": 178
+  },
+  "historicalEvidence": {
+    "sourceReceipt": "a59ebbf684251673cf8fec2b54395dc7c762dab2",
+    "sourcePeer": "8472c96fe5061db1f2ab9bf699002abca77ee448",
+    "actual": "050942f723e56994083830c20614b60846620346",
+    "readback": "df8575854cd14c81ef9b1c29dd4bd3202eef62ca",
+    "root": "388b4d16f4fd04402a7ce1f706e5445bad4913cd",
+    "baseline": "Exact original48944394059/8b3a source:4 PASS,1 failed method,2 issues after successful compile.",
+    "candidate": "Exact original48944395958/443de source:5 PASS,0 issues after successful compile.",
+    "currentAcceptanceTransfer": false,
+    "freshRawMemberRoles": 6,
+    "freshUniqueRawMembers": 5,
+    "freshLogicalRawMemberBytes": 8496,
+    "rawBodiesUTF8GitSHA256CRCRecomputed": true,
+    "artifactDownloadsByThisAuthor": 0
+  },
+  "ownershipAtSeal": {
+    "rootAuthorizedExactOriginalRestore": true,
+    "localPeerLanes": "Presentation and Source each report NONE for exact125-byte guard/original appended method; no later adopted successor positively held.",
+    "mainCore": "PENDING_ROOT_CURRENT_EXACT_REPLY; no broader adoption or owner release inferred.",
+    "independentCurrentSourcePeer": "PENDING_ROOT_ASSIGNMENT",
+    "rootReview": "PENDING"
+  },
+  "noNewExecution": {
+    "hostCalls": 0,
+    "testRuns": 0,
+    "syntaxExecutions": 0,
+    "artifactPayloadGETs": 0,
+    "refCommitPRMutations": 0,
+    "currentPackage": "NOT_RUN",
+    "currentAppHostShareShortcutsNativePhysical": "NOT_RUN",
+    "consumerOverallHighWaterFailure": "PRESERVED_SEPARATELY",
+    "productAndTestBodies": "Original immutable bodies reused exactly; this author created only current source/evidence metadata."
+  },
+  "notes": [
+    "The SOURCE is self-contained and includes complete inverse literals, original strict-patch reference, seven whole canonical tree pairs, selected dependency identity spans, historical route/tool/bound records and original requirement stories.",
+    "Only the two named leaves may be restored; MiniAppContracts.swift, Package.swift, original store and every other receiving entry remain current.",
+    "The original historical job30-minute timeout is not represented as a new RAM/disk/process-family limiter. No current workflow availability or dispatch authority is inferred.",
+    "This AUTHOR snapshot is immutable; subsequent owner closure, independent peer, actual composition and execution must be recorded additively."
+  ]
+}
