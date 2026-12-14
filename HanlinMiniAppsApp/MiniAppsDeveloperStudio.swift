@@ -1549,13 +1549,13 @@ private struct MiniAppsStudioProjectView: View {
                 onDocumentation: { project.selectedCompletion = $0.name })
                 .accessibilityIdentifier("miniapps-studio-editor")
                 .disabled(project.isBusy || isExporting)
-            if let inspection = project.inspection {
+            if let inspection = project.visualInspection {
                 MiniAppsCodeInspectionView(inspection: inspection)
             }
             HStack {
                 if let report = project.report {
                     Button(report.succeeded ? studioText("Validation succeeded") : studioText("Diagnostics: \(report.diagnostics.count)")) { showsDiagnostics = true }
-                } else if let count = project.inspection?.diagnostics.count, count > 0 {
+                } else if let count = project.visualInspection?.diagnostics.count, count > 0 {
                     Button(studioText("Diagnostics: \(count)")) { showsDiagnostics = true }
                 } else if let helpError = project.helpError {
                     Text(helpError).lineLimit(2)
@@ -1709,7 +1709,7 @@ private struct MiniAppsStudioProjectView: View {
     }
 
     private var diagnostics: some View {
-        MiniAppsCodeDiagnosticsView(diagnostics: project.report?.diagnostics ?? project.inspection?.diagnostics ?? [])
+        MiniAppsCodeDiagnosticsView(diagnostics: project.report?.diagnostics ?? project.visualInspection?.diagnostics ?? [])
     }
 }
 
