@@ -198,7 +198,7 @@ private struct MiniAppsStudioBindingEditorView: View {
             if let failure {
                 Text(failure).foregroundStyle(.red).accessibilityIdentifier("miniapps-binding-error")
             }
-            Button(studioBindingsText("Apply binding")) { editRequest = UUID() }
+            Button(studioBindingsText("Apply binding")) { editRequest = UUID(); failure = nil }
                 .disabled(editRequest != nil || project.isBusy || selected == nil
                     || (selected?.replacement.utf8.elementsEqual(property.expectedText.utf8) ?? false))
                 .accessibilityIdentifier("miniapps-binding-apply")
