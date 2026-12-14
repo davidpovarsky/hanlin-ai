@@ -643,6 +643,65 @@ struct EmbeddedResultResolverTests {
     }
 
     @MainActor
+    @Test("Closing an original native launch cancels both current and late work")
+    func closedNativeLaunchRejectsLateWork() async {
+        let session = NativeAppSession(appID: "test.app", presentationStyle: .largeSheet)
+        var writes = 0
+        let original = Task<Void, Never> { @MainActor in
+            if !Task.isCancelled { writes += 1 }
+        }
+        session.track(original)
+        session.close()
+
+        let late = Task<Void, Never> { @MainActor in
+            if !Task.isCancelled { writes += 1 }
+        }
+        let lateToken = session.track(late)
+        #expect(session.isClosed)
+        #expect(original.isCancelled)
+        #expect(late.isCancelled)
+        session.close()
+        session.finishTask(lateToken)
+
+        await original.value
+        await late.value
+        #expect(writes == 0)
+    }
+
+    @MainActor
+    @Test("Native task cancellation preserves completed work and an open session")
+    func nativeTaskCancellationPreservesCompletedAndFutureWork() async {
+        let session = NativeAppSession(appID: "test.app", presentationStyle: .largeSheet)
+        var completions = 0
+        let completed = Task<Void, Never> { @MainActor in completions += 1 }
+        let completedToken = session.track(completed)
+        await completed.value
+        session.finishTask(completedToken)
+
+        let cancelled = Task<Void, Never> { @MainActor in
+            if !Task.isCancelled { completions += 1 }
+        }
+        session.track(cancelled)
+        session.cancelAllTasks()
+        #expect(!session.isClosed)
+        #expect(cancelled.isCancelled)
+        #expect(!completed.isCancelled)
+
+        let future = Task<Void, Never> { @MainActor in
+            if !Task.isCancelled { completions += 1 }
+        }
+        let futureToken = session.track(future)
+        #expect(!future.isCancelled)
+        await cancelled.value
+        await future.value
+        session.finishTask(futureToken)
+        session.close()
+        #expect(completions == 2)
+        #expect(!completed.isCancelled)
+        #expect(!future.isCancelled)
+    }
+
+    @MainActor
     @Test("Unknown handler is resolved once per appearance and can recover on a new lifetime")
     func unavailableRendererDoesNotRetryOnBodyEvaluation() {
         let lifetime = HanlinEmbeddedResultLifetime()

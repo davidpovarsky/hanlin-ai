@@ -29,6 +29,10 @@ final class NativeAppSession: ObservableObject, Identifiable {
     @discardableResult
     func track(_ task: Task<Void, Never>) -> UUID {
         let token = UUID()
+        guard !isClosed else {
+            task.cancel()
+            return token
+        }
         activeTasks[token] = task
         return token
     }
@@ -39,20 +43,21 @@ final class NativeAppSession: ObservableObject, Identifiable {
     }
 
     func cancelTask(_ token: UUID) {
-        activeTasks[token]?.cancel()
-        activeTasks[token] = nil
+        let task = activeTasks.removeValue(forKey: token)
+        task?.cancel()
     }
 
     func cancelAllTasks() {
-        for task in activeTasks.values {
-            task.cancel()
-        }
+        // Cancellation handlers can reenter the original owner synchronously.
+        // Detach the current set before notifying any task.
+        let tasks = Array(activeTasks.values)
         activeTasks.removeAll()
+        for task in tasks { task.cancel() }
     }
 
     func close() {
         guard !isClosed else { return }
-        cancelAllTasks()
         isClosed = true
+        cancelAllTasks()
     }
 }
