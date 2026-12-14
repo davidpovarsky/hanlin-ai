@@ -9,6 +9,13 @@ struct HanlinLocalizationTests {
         #expect(FileManager.default.fileExists(atPath: HanlinLocalization.bundle.bundleURL.path))
     }
 
+    @Test func unknownProviderErrorsKeepTheirOriginalMessage() {
+        let message = "The provider asked us to try again in a moment."
+        let error = NSError(domain: "HanlinLocalizationTests.Provider", code: 429,
+            userInfo: [NSLocalizedDescriptionKey: message])
+        #expect(HanlinLocalization.errorDescription(error) == message)
+    }
+
     #if canImport(Darwin)
     @Test(arguments: ["en", "he", "zh-Hans"])
     func structuredFailureMessagesUseOriginalTranslatedResources(locale: String) throws {
