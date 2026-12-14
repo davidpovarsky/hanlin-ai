@@ -113,9 +113,13 @@ public struct HanlinHostTool: Sendable {
     /// Optional original host schema before the portable descriptor projection. This is not
     /// evidence of an external provider's source fidelity; the Host owns that provenance check.
     public let originalInputSchemaJSON: Data?
+    /// Optional native component metadata for this same registered tool. Its
+    /// logical ID, localized text, schemas and authority remain the original tool's.
+    public let nativeUI: HanlinHostNativeUIComponent?
     public init(route: HanlinToolRoute, descriptor: HanlinToolDescriptor, writeGuarantee: HanlinHostWriteGuarantee,
-                originalInputSchemaJSON: Data? = nil) {
+                originalInputSchemaJSON: Data? = nil, nativeUI: HanlinHostNativeUIComponent? = nil) {
         self.originalInputSchemaJSON = originalInputSchemaJSON
+        self.nativeUI = nativeUI
         self.route = route; self.descriptor = descriptor; self.writeGuarantee = writeGuarantee
     }
 }
@@ -147,6 +151,7 @@ public struct HanlinHostCatalog: Sendable {
             if tool.writeGuarantee == .readOnly && ![.passive, .read, .sensitiveRead].contains(tool.descriptor.risk) {
                 throw HanlinHostError.invalidArguments
             }
+            try tool.nativeUI?.validate(tool: tool)
         }
     }
 }
