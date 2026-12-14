@@ -1,0 +1,582 @@
+{
+  "schema": "root-original-share17-actual-acceptance-evidence-child.v1",
+  "owner": "agent-d14b8a6f85cc47e1a22c53d1d47477a3",
+  "conversation": "conv-3be487f363704f81bcec61339386b15f",
+  "testedProductCommit": "e74879a39226efa0771d54d2549c259b98c284a9",
+  "testedProductTree": "6be73077ce649e6bd179fe503441b7eb67cc98d9",
+  "soleParent": "e74879a39226efa0771d54d2549c259b98c284a9",
+  "status": "ACTUAL_ORIGINAL_SEVENTEEN_PASS_EVIDENCE_ONLY_CHILD",
+  "acceptance": {
+    "status": "ACTUAL_ORIGINAL_SEVENTEEN_PASS_QUALIFIED",
+    "source": "e74879a39226efa0771d54d2549c259b98c284a9",
+    "driver": "9f6a01f30e58d8282b3105c64d28a45ecd91f537",
+    "run": 49205057149,
+    "job": 151371299114,
+    "tests": 17,
+    "passed": 17,
+    "failed": 0,
+    "skipped": 0,
+    "peer": {
+      "git": "f4aba8e93e733a699609ccd9b7b8b2e906daafc6",
+      "bytes": 80029,
+      "sha256": "e6a6c5d058044a68a067c0c00770d0ec276f12695ec56298b54b77be85842506"
+    },
+    "rootOutcome": {
+      "result": {
+        "git": "b3496c3157d4728b5d1223572d54ae5aa3117cb8",
+        "bytes": 124052,
+        "sha256": "8fb7cf941537408fb166948d8a2797af89b0ede532fd300517d864a69c1e613f"
+      },
+      "stderr": {
+        "git": "abb119144e3fcf9a02a8ab032f8dea2e39cefe89",
+        "bytes": 3064,
+        "sha256": "373f8f3f00a5c1b4671a64f030ef8dec1b2ca3b852bd16f5bab48f9441ee29b8"
+      },
+      "exactOriginal17NameSets": true,
+      "executionOrderFromUnittestPreserved": true,
+      "eachNamedOK": true,
+      "summarySeconds": 3.368,
+      "failures": 0,
+      "skips": 0,
+      "expectedFailures": 0,
+      "unexpectedSuccess": 0,
+      "sourceAssertionSites": 171,
+      "assertionsAreNot171ReportedTests": true,
+      "all14FullSourceBeforeAfterExact": true,
+      "sourceBytes": 638047,
+      "sourcePaths": 14,
+      "unsafePhysicalNumericPaths": [],
+      "all9CommandsReturnedZero": true,
+      "originalFixtureCommands": 1,
+      "rootInitialArrayOrderCheck": "Initially compared declaration-list order with unittest output order; exact sets join, input order is not claimed to be execution order. No fixture or production check changed.",
+      "fullCustodyPeer": "PENDING",
+      "native": "NOT_RUN"
+    },
+    "rootEchoedSource": {
+      "complete514PythonLinesExact": true,
+      "pin": {
+        "git": "2ba0f4a14264bad8a709b46e649289588a241f77",
+        "bytes": 34964,
+        "sha256": "e09953400139aa9932ad848f4f4124d2f36a084262f5beeb692c012086384a52"
+      },
+      "source": {
+        "git": "2ba0f4a14264bad8a709b46e649289588a241f77",
+        "bytes": 34964,
+        "sha256": "e09953400139aa9932ad848f4f4124d2f36a084262f5beeb692c012086384a52"
+      },
+      "all30FunctionsPreserved": true,
+      "rawJobLog": {
+        "git": "08592cbf008fe465f945e5344363ce0c731a59c1",
+        "bytes": 83457,
+        "sha256": "43436c6e645a571cb7c74dbbd775e25737990d1d3c20b5f1ce74d4fb95981140"
+      },
+      "exactWorkflowHead": "9f6a01f30e58d8282b3105c64d28a45ecd91f537",
+      "noNewExecution": true
+    },
+    "publisher": {
+      "git": "fb5978fcf3c7c3712db61f6b67bd2273ee654330",
+      "bytes": 2523,
+      "sha256": "46f43f23250a6bd8995617f25535deaf29d753c949b77bc34722501f1fc56a7d"
+    },
+    "archiveStdout": {
+      "git": "4c45b4d80b21a9343aee84543108f76dc720a976",
+      "bytes": 4991,
+      "sha256": "55e7178f8e6404da3cb3ea7caf2acf610cb9e5cbeafe422c946c33636f82ef8a"
+    },
+    "rawResult": {
+      "git": "b3496c3157d4728b5d1223572d54ae5aa3117cb8",
+      "bytes": 124052,
+      "sha256": "8fb7cf941537408fb166948d8a2797af89b0ede532fd300517d864a69c1e613f"
+    },
+    "rawStderr": {
+      "git": "abb119144e3fcf9a02a8ab032f8dea2e39cefe89",
+      "bytes": 3064,
+      "sha256": "373f8f3f00a5c1b4671a64f030ef8dec1b2ca3b852bd16f5bab48f9441ee29b8"
+    },
+    "nativePhysical": "NOT_RUN",
+    "oldFailuresRetained": true
+  },
+  "sourceLogJoin": {
+    "complete514PythonLinesExact": true,
+    "pin": {
+      "git": "2ba0f4a14264bad8a709b46e649289588a241f77",
+      "bytes": 34964,
+      "sha256": "e09953400139aa9932ad848f4f4124d2f36a084262f5beeb692c012086384a52"
+    },
+    "source": {
+      "git": "2ba0f4a14264bad8a709b46e649289588a241f77",
+      "bytes": 34964,
+      "sha256": "e09953400139aa9932ad848f4f4124d2f36a084262f5beeb692c012086384a52"
+    },
+    "all30FunctionsPreserved": true,
+    "rawJobLog": {
+      "git": "08592cbf008fe465f945e5344363ce0c731a59c1",
+      "bytes": 83457,
+      "sha256": "43436c6e645a571cb7c74dbbd775e25737990d1d3c20b5f1ce74d4fb95981140"
+    },
+    "exactWorkflowHead": "9f6a01f30e58d8282b3105c64d28a45ecd91f537",
+    "noNewExecution": true
+  },
+  "actualCompletePeer": {
+    "git": "f4aba8e93e733a699609ccd9b7b8b2e906daafc6",
+    "bytes": 80029,
+    "sha256": "e6a6c5d058044a68a067c0c00770d0ec276f12695ec56298b54b77be85842506"
+  },
+  "dispatchPeer": {
+    "git": "60c7d3e4c536c87e7da6d5de7819c76a0f5a4ac0",
+    "bytes": 12600,
+    "sha256": "782d8fe4cb4da40d7f4ba99d72ecd1a47e0f29a5ed21359be32527ad4bb11474"
+  },
+  "archiveReaderSourceReview": {
+    "fullSourcesExact": true,
+    "groups": 4,
+    "strictHunks": 1,
+    "forwardReverse": true,
+    "wholeOtherLines": 30,
+    "wholeOtherBytes": 2286,
+    "tail1506Exact": true,
+    "sourcePeer": {
+      "git": "a5bc890d34f8ab283b3410bb3e2b14e1c3390ebd",
+      "bytes": 15178,
+      "sha256": "fbfd53416b52f31c1606210445b8b93f3fea805e8ac794ec4279581a33889d93"
+    },
+    "reviewedOperative": {
+      "git": "fb5978fcf3c7c3712db61f6b67bd2273ee654330",
+      "bytes": 2523,
+      "sha256": "46f43f23250a6bd8995617f25535deaf29d753c949b77bc34722501f1fc56a7d"
+    },
+    "noTestCredit": true
+  },
+  "evidenceFiles": [
+    {
+      "path": "archive--checkout-namespace-before.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "b5a94b8f7dfe7af8f948f61756c9163653fa3fcc",
+      "bytes": 5215117,
+      "sha256": "6b1ca59a3731c51f8939f7582897336c9daa3a6b5a51491a166b30c564425c2f",
+      "originalArtifactPath": "checkout-namespace-before.json"
+    },
+    {
+      "path": "archive--execution--logs--actual-full-tree.stderr",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "originalArtifactPath": "execution/logs/actual-full-tree.stderr"
+    },
+    {
+      "path": "archive--execution--logs--actual-full-tree.stdout",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "47cd3130c2c5ccae65c3ea7029e9fdec38b010b3",
+      "bytes": 3758407,
+      "sha256": "57ab261b6096f6fb9bc3851555a9f5f56e1f0ee9c76c497506f0bf784bef56f5",
+      "originalArtifactPath": "execution/logs/actual-full-tree.stdout"
+    },
+    {
+      "path": "archive--execution--logs--actual-head.stderr",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "originalArtifactPath": "execution/logs/actual-head.stderr"
+    },
+    {
+      "path": "archive--execution--logs--actual-head.stdout",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "313f801e35e1491594d3a060a8aa41585fd85773",
+      "bytes": 41,
+      "sha256": "7523e976e2779dc6dae2d7c2908b32439855949be960b9ba5752c8774160bf85",
+      "originalArtifactPath": "execution/logs/actual-head.stdout"
+    },
+    {
+      "path": "archive--execution--logs--actual-stage-zero-index.stderr",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "originalArtifactPath": "execution/logs/actual-stage-zero-index.stderr"
+    },
+    {
+      "path": "archive--execution--logs--actual-stage-zero-index.stdout",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "29ecd94e5e31fa5db141a7c63d8cd95c9ac60297",
+      "bytes": 3687961,
+      "sha256": "5f2888dadcbd9e6626943d95b3228ce02e7bd5dc4e9db1dcd4cbbdd6ccd6328b",
+      "originalArtifactPath": "execution/logs/actual-stage-zero-index.stdout"
+    },
+    {
+      "path": "archive--execution--logs--actual-tree.stderr",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "originalArtifactPath": "execution/logs/actual-tree.stderr"
+    },
+    {
+      "path": "archive--execution--logs--actual-tree.stdout",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "b7435ebb2e9950c982aa22d143d085d503843270",
+      "bytes": 41,
+      "sha256": "c5e38da97dda618121fe2003875360f0455242d10123b84af14fc809917da7d1",
+      "originalArtifactPath": "execution/logs/actual-tree.stdout"
+    },
+    {
+      "path": "archive--execution--logs--git-version.stderr",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "originalArtifactPath": "execution/logs/git-version.stderr"
+    },
+    {
+      "path": "archive--execution--logs--git-version.stdout",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "eeec1d5a23b1d1fbff5fc0b5e16d084870c8ad1c",
+      "bytes": 19,
+      "sha256": "0eff67955296e123526d7f9b9146fff8d8dc8d6dbf4f49ba5f838923d2b4af71",
+      "originalArtifactPath": "execution/logs/git-version.stdout"
+    },
+    {
+      "path": "archive--execution--logs--original-seventeen.stderr",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "abb119144e3fcf9a02a8ab032f8dea2e39cefe89",
+      "bytes": 3064,
+      "sha256": "373f8f3f00a5c1b4671a64f030ef8dec1b2ca3b852bd16f5bab48f9441ee29b8",
+      "originalArtifactPath": "execution/logs/original-seventeen.stderr"
+    },
+    {
+      "path": "archive--execution--logs--original-seventeen.stdout",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "originalArtifactPath": "execution/logs/original-seventeen.stdout"
+    },
+    {
+      "path": "archive--execution--logs--python-version.stderr",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "originalArtifactPath": "execution/logs/python-version.stderr"
+    },
+    {
+      "path": "archive--execution--logs--python-version.stdout",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "4e0cbc8df831391cb93cba378c5b05925a2a6898",
+      "bytes": 14,
+      "sha256": "5b3e43dc38ca01e3f5a7854ba50d4330864b0c1e0f646650b2c78cf072acc366",
+      "originalArtifactPath": "execution/logs/python-version.stdout"
+    },
+    {
+      "path": "archive--execution--logs--source-status-after.stderr",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "originalArtifactPath": "execution/logs/source-status-after.stderr"
+    },
+    {
+      "path": "archive--execution--logs--source-status-after.stdout",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "originalArtifactPath": "execution/logs/source-status-after.stdout"
+    },
+    {
+      "path": "archive--execution--logs--source-status-before.stderr",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "originalArtifactPath": "execution/logs/source-status-before.stderr"
+    },
+    {
+      "path": "archive--execution--logs--source-status-before.stdout",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "originalArtifactPath": "execution/logs/source-status-before.stdout"
+    },
+    {
+      "path": "archive--execution--run.lock",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "originalArtifactPath": "execution/run.lock"
+    },
+    {
+      "path": "archive--result.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "b3496c3157d4728b5d1223572d54ae5aa3117cb8",
+      "bytes": 124052,
+      "sha256": "8fb7cf941537408fb166948d8a2797af89b0ede532fd300517d864a69c1e613f",
+      "originalArtifactPath": "result.json"
+    },
+    {
+      "path": "archive--share17-inputs.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "07fd816ff4540cc76f7ebb705495ed70ca4ef398",
+      "bytes": 27785,
+      "sha256": "7d47b6755df590d0f889081481a30405f031cece20664899309fa9a1264faaf9",
+      "originalArtifactPath": "share17-inputs.json"
+    },
+    {
+      "path": "TERMINAL-PEER.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "4e217cc7bbac168911ada657ca8dfaebcf51ca6a",
+      "bytes": 17011,
+      "sha256": "e153659a59370a8647ae31e16a86c5f4a89e4f86f8531e1bcb3820800ce21f6d"
+    },
+    {
+      "path": "RUN.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "cb4d6564d58fc7b9c5581cd96cceb3ef7f9238c2",
+      "bytes": 15002,
+      "sha256": "9145a65b9a7a8a1881949f6c63f079f2bc44d8b6f4d1c42bd4715d23fc14628b"
+    },
+    {
+      "path": "JOBS.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "15458fc781e769e04e14c01e53a8d1ff3870c300",
+      "bytes": 32263,
+      "sha256": "756985273f33e638f083738ba97c6224e906cb929f22d45bab493408d772d74d"
+    },
+    {
+      "path": "JOB.log",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "08592cbf008fe465f945e5344363ce0c731a59c1",
+      "bytes": 83457,
+      "sha256": "43436c6e645a571cb7c74dbbd775e25737990d1d3c20b5f1ce74d4fb95981140"
+    },
+    {
+      "path": "ARTIFACTS.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "951c14e0bbae4f5da94205fb5c6c0d59a75c70a4",
+      "bytes": 892,
+      "sha256": "113dd380539fb974997d8fc6499a87fa47fe7caf2119e0e921426be6c71d84d8"
+    },
+    {
+      "path": "DRIVER-COMMIT.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "a9ce27c15588606a442e0447320f82ebebce2f13",
+      "bytes": 1485,
+      "sha256": "16639c08a63f6f00d9a40d0b88584d91be31b9b2a5a50ed2854ae6712bf5f68d"
+    },
+    {
+      "path": "ACTUAL-PEER.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "f4aba8e93e733a699609ccd9b7b8b2e906daafc6",
+      "bytes": 80029,
+      "sha256": "e6a6c5d058044a68a067c0c00770d0ec276f12695ec56298b54b77be85842506"
+    },
+    {
+      "path": "DISPATCH-PEER.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "60c7d3e4c536c87e7da6d5de7819c76a0f5a4ac0",
+      "bytes": 12600,
+      "sha256": "782d8fe4cb4da40d7f4ba99d72ecd1a47e0f29a5ed21359be32527ad4bb11474"
+    },
+    {
+      "path": "ARCHIVE-READER.py",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "fb5978fcf3c7c3712db61f6b67bd2273ee654330",
+      "bytes": 2523,
+      "sha256": "46f43f23250a6bd8995617f25535deaf29d753c949b77bc34722501f1fc56a7d"
+    },
+    {
+      "path": "ARCHIVE-SOURCE.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "335d612074d6cfc192b4b57e009b4afd0de9b8b4",
+      "bytes": 20239,
+      "sha256": "4cf91ead60c7820789ceb089b3bbc894bb6bc6a9d2105fa068c428bf26795e64"
+    },
+    {
+      "path": "ARCHIVE-AUTHOR.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "5820c0e5b5fbde81b02d062bae2ac964d37d62d8",
+      "bytes": 3942,
+      "sha256": "e9c074ca83ce4b78dc999064d9f3a4f92acb32a8508fa365643a69d6f5a60589"
+    },
+    {
+      "path": "ARCHIVE-SOURCE-PEER.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "a5bc890d34f8ab283b3410bb3e2b14e1c3390ebd",
+      "bytes": 15178,
+      "sha256": "fbfd53416b52f31c1606210445b8b93f3fea805e8ac794ec4279581a33889d93"
+    },
+    {
+      "path": "ARCHIVE-STDOUT.jsonl",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "4c45b4d80b21a9343aee84543108f76dc720a976",
+      "bytes": 4991,
+      "sha256": "55e7178f8e6404da3cb3ea7caf2acf610cb9e5cbeafe422c946c33636f82ef8a"
+    },
+    {
+      "path": "ARCHIVE-PROVIDER-URL-REDACTED.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "b60372c73a9e63244910e236aae12e5c59a9b1d7",
+      "bytes": 5821,
+      "sha256": "9f2dfeee5a909e7c41080e1deeb3508dd0138ec78ae1e9c6fc6196672b105f5e"
+    },
+    {
+      "path": "ARCHIVE-PRE-URL.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "5cdcbdcf3234c5c1f04fca39d358c7c8908ffcf9",
+      "bytes": 266,
+      "sha256": "18e1a60893fec71e34486e466ffdd39687eeca1622d0bfe1a8c08e68b17e5a90"
+    },
+    {
+      "path": "CONTROLLER.py",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "2ba0f4a14264bad8a709b46e649289588a241f77",
+      "bytes": 34964,
+      "sha256": "e09953400139aa9932ad848f4f4124d2f36a084262f5beeb692c012086384a52"
+    },
+    {
+      "path": "CONTROLLER-SOURCE.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "b18c0b9f02eb2f0e3b32785ea467db834216e23b",
+      "bytes": 108590,
+      "sha256": "c1e32c139e21a68b4b3da6679d8c77bcd12095769b57720f14b773a961c509e5"
+    },
+    {
+      "path": "CONTROLLER-AUTHOR.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "dac9de28431bb6b4e1beb9355f6ef9a399b1f834",
+      "bytes": 7551,
+      "sha256": "7dc5edc9b81f725f3beceb4c856eea39908db23451470c089745b2710bf50f55"
+    },
+    {
+      "path": "CONTROLLER-SOURCE-PEER.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "24105746459f732127c735629d4032899a9c63b1",
+      "bytes": 55052,
+      "sha256": "d3734911971b1172c2207df508d35e1078470a075e5a0fba6e614ab85b3a5a18"
+    },
+    {
+      "path": "DISPATCH-BOUND.py",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "1074b4ca77b5774c2208f57f2e0116fd4ee336f2",
+      "bytes": 6754,
+      "sha256": "213f5c953272303835e79a484d8944716fe7264a865e21cab0e5b7c99062e7c8"
+    },
+    {
+      "path": "DISPATCH-ROOT.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "de63f6de2ae8aa381c611aeec254a0744edd30e0",
+      "bytes": 2145,
+      "sha256": "b586973642903d21362425df10f86865fb67c14b4357cea34992e48e2f2ce46e"
+    },
+    {
+      "path": "DISPATCH-ACTUAL.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "eb5cc5b25ca41a534655e64512837f27d903420b",
+      "bytes": 3620,
+      "sha256": "edf07a2a81997dc969bcad0e121170623c404dcae01ea3a4d4a98061b04e5371"
+    },
+    {
+      "path": "DISPATCH-PROVIDER.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "30fa820dd3ea19bb82a82803c84c757324051d1d",
+      "bytes": 4340,
+      "sha256": "83a407eaec2b77545aa7d6182ba9b1b49ca3e45e8b371a503443ef578c36c1c9"
+    },
+    {
+      "path": "QA44-COMPATIBILITY-SOURCE-ONLY.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "b20536b323b550d03096c5e265d8e4428b01fd55",
+      "bytes": 29379,
+      "sha256": "924a26db2933932732a47d1b2ca73d80828654c3f06ef1b3e79562ab38f67552"
+    },
+    {
+      "path": "README.md",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "e5317b360f02a14214502d58ff41c36d99b0995a",
+      "bytes": 3509,
+      "sha256": "90dbc3f294ed8712c2e8faf8d679f501ba4b2765ad38ce155668a3df2a699406"
+    }
+  ],
+  "preservation": {
+    "allProductAndTestSourceUnchanged": true,
+    "activeWorkflowsUnchanged": true,
+    "SDKLocksUnchanged": true,
+    "existingEvidenceTree": "70fcd9923664618d0e886994147bc57b114f774b",
+    "noHistoricalRecordEdited": true,
+    "rawPhysicalTuplesRemainTheirOriginalRun": true
+  },
+  "knownQA44Gap": {
+    "git": "b20536b323b550d03096c5e265d8e4428b01fd55",
+    "bytes": 29379,
+    "sha256": "924a26db2933932732a47d1b2ca73d80828654c3f06ef1b3e79562ab38f67552"
+  },
+  "nextSourceProposal": {
+    "privateAuthor": "/root/miniapps_share",
+    "scope": "One exact QA44 seven-input profile and its real main bundle binding, plus two original-fixture methods",
+    "ownershipQueries": [
+      "msg-7f2dcb95783646a09d9969765c60fdd9",
+      "msg-2d76dcbeb64142b68a3cca17d34137de"
+    ],
+    "refChanges": "NONE",
+    "newProfileAcceptance": "NOT_RUN"
+  },
+  "limits": {
+    "native11": "NOT_RUN",
+    "physicalShortcutsShareSnippetToNextAction": "NOT_RUN",
+    "signedRelease": "NOT_RUN",
+    "MainAdoption": "NOT_CLAIMED",
+    "globalProcessClosure": "NOT_CLAIMED"
+  },
+  "selfIdentity": "This record excludes its own identity and final containing tree. Root verifies complete canonical trees/commit/ref separately.",
+  "updatedUTC": "2026-12-14 04:04:26 UTC"
+}

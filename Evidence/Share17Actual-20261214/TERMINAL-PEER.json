@@ -1,0 +1,449 @@
+{
+  "schema": "hanlin-corrected-share17-terminal-source-log-independent-review-v1",
+  "reviewer": "/root/miniapps_share",
+  "repository": "davidpovarsky/hanlin-ai",
+  "verdict": "QUALIFIED_TERMINAL_SUCCESS_EXACT_CONTROLLER_REPORTS_ONE_ORIGINAL17_ARCHIVE_CUSTODY_PENDING",
+  "correctionRequired": false,
+  "scope": "Sole independent terminal run/all31 jobs/full selected job log/actual upload metadata review. The artifact payload, result.json and individual original fixture streams have not been acquired in this review.",
+  "priorSourceRole": "This reviewer authored the closed Share17 hosted bindings and two memory-lifetime repairs, and independently reviewed the newly adapted dispatch client. Root alone publishes/dispatches/executes the transport; this terminal review performs only immutable source and live GET metadata/log reads.",
+  "rawRecords": [
+    {
+      "role": "run",
+      "git": "cb4d6564d58fc7b9c5581cd96cceb3ef7f9238c2",
+      "bytes": 15002,
+      "sha256": "9145a65b9a7a8a1881949f6c63f079f2bc44d8b6f4d1c42bd4715d23fc14628b",
+      "wholeReadback": true,
+      "format": "Complete GitHub Fetch response text."
+    },
+    {
+      "role": "jobs",
+      "git": "15458fc781e769e04e14c01e53a8d1ff3870c300",
+      "bytes": 32263,
+      "sha256": "756985273f33e638f083738ba97c6224e906cb929f22d45bab493408d772d74d",
+      "wholeReadback": true,
+      "format": "Complete GitHub Fetch response text."
+    },
+    {
+      "role": "log",
+      "git": "08592cbf008fe465f945e5344363ce0c731a59c1",
+      "bytes": 83457,
+      "sha256": "43436c6e645a571cb7c74dbbd775e25737990d1d3c20b5f1ce74d4fb95981140",
+      "wholeReadback": true,
+      "format": "Complete decoded original job log, BOM/LF retained; no line filtering in this immutable raw blob."
+    },
+    {
+      "role": "artifacts",
+      "git": "951c14e0bbae4f5da94205fb5c6c0d59a75c70a4",
+      "bytes": 892,
+      "sha256": "113dd380539fb974997d8fc6499a87fa47fe7caf2119e0e921426be6c71d84d8",
+      "wholeReadback": true,
+      "format": "Complete exposed artifact connector structured result, serialized as JSON with LF; not a claimed original HTTP wire envelope."
+    },
+    {
+      "role": "driverCommit",
+      "git": "a9ce27c15588606a442e0447320f82ebebce2f13",
+      "bytes": 1485,
+      "sha256": "16639c08a63f6f00d9a40d0b88584d91be31b9b2a5a50ed2854ae6712bf5f68d",
+      "wholeReadback": true,
+      "format": "Complete GitHub Fetch response text."
+    }
+  ],
+  "actual": {
+    "runID": 49205057149,
+    "attempt": 1,
+    "workflowID": 310046367,
+    "event": "workflow_dispatch",
+    "branch": "proposal/original-miniapp-audit-20261213-3be487f3",
+    "head": "9f6a01f30e58d8282b3105c64d28a45ecd91f537",
+    "driverTree": "902af5162b7c98d5329b1ae98b56a0da4bbccf60",
+    "driverParent": "361e0a376cdcb95f08c2c7d86b3bf91fd5df7706",
+    "runURL": "https://github.com/davidpovarsky/hanlin-ai/actions/runs/49205057149",
+    "runStatus": "completed",
+    "runConclusion": "success",
+    "runCreatedUTC": "2026-12-14T03:23:59Z",
+    "runUpdatedUTC": "2026-12-14T03:25:30Z",
+    "selectedJob": {
+      "id": 151371299114,
+      "name": "Original Share17 portable fixture on fixed validator source",
+      "url": "https://github.com/davidpovarsky/hanlin-ai/actions/runs/49205057149/job/151371299114",
+      "status": "completed",
+      "conclusion": "success",
+      "startedUTC": "2026-12-14T03:24:46Z",
+      "completedUTC": "2026-12-14T03:25:30Z",
+      "labels": [
+        "ubuntu-24.04"
+      ],
+      "runnerID": 1000034296,
+      "runnerName": "GitHub Actions 1000034296",
+      "runnerGroup": "GitHub Actions"
+    },
+    "allJobCount": 31,
+    "completeReturnedJobCount": 31,
+    "selectedJobCount": 1,
+    "otherJobCount": 30,
+    "allOtherJobsCompletedSkipped": true,
+    "allOtherJobStepCountsZero": true,
+    "skippedJobIDs": [
+      151371300137,
+      151371300313,
+      151371300314,
+      151371300345,
+      151371300412,
+      151371300428,
+      151371300495,
+      151371300510,
+      151371300603,
+      151371300650,
+      151371300658,
+      151371300716,
+      151371300812,
+      151371300827,
+      151371300890,
+      151371300935,
+      151371301045,
+      151371301337,
+      151371301434,
+      151371301509,
+      151371301814,
+      151371339542,
+      151371340552,
+      151371342462,
+      151371348429,
+      151371352665,
+      151371355335,
+      151371356897,
+      151371359690,
+      151371360174
+    ],
+    "noSharedMacOperationFromThisRun": true,
+    "sourceCommit": "e74879a39226efa0771d54d2549c259b98c284a9",
+    "sourceTree": "6be73077ce649e6bd179fe503441b7eb67cc98d9",
+    "selectedInputs": {
+      "target_validation_group": "original_miniapp_audit",
+      "exact_test_selector": "HanlinMiniAppSharePortable17",
+      "testflight_upload": false
+    }
+  },
+  "dispatchEvidence": {
+    "boundSource": {
+      "git": "1074b4ca77b5774c2208f57f2e0116fd4ee336f2",
+      "bytes": 6754,
+      "sha256": "213f5c953272303835e79a484d8944716fe7264a865e21cab0e5b7c99062e7c8"
+    },
+    "rootReview": {
+      "git": "de63f6de2ae8aa381c611aeec254a0744edd30e0",
+      "bytes": 2145,
+      "sha256": "b586973642903d21362425df10f86865fb67c14b4357cea34992e48e2f2ce46e"
+    },
+    "actual": {
+      "git": "eb5cc5b25ca41a534655e64512837f27d903420b",
+      "bytes": 3620,
+      "sha256": "edf07a2a81997dc969bcad0e121170623c404dcae01ea3a4d4a98061b04e5371"
+    },
+    "provider": {
+      "git": "30fa820dd3ea19bb82a82803c84c757324051d1d",
+      "bytes": 4340,
+      "sha256": "83a407eaec2b77545aa7d6182ba9b1b49ca3e45e8b371a503443ef578c36c1c9"
+    },
+    "wholeProviderOutputEqualsActual": true,
+    "onlyOneBINDINGLineVersusReviewedUnboundClient": true,
+    "observedGETs": 3,
+    "observedPOSTs": 1,
+    "allReturnedZero": true,
+    "emptyPOSTResponse": true,
+    "automaticRetry": false,
+    "exactHeadWorkflowRefAndSelectorMatchActualRun": true,
+    "newAdaptationNotRecoveredHistoricalDispatcher": true,
+    "separateRunReadDoesNotClaimAtomicRefAndPOSTOrServerIdempotency": true,
+    "noKernelEphemeralScriptHashAttestationInvented": true
+  },
+  "actualSelectedSteps": [
+    {
+      "name": "Set up job",
+      "status": "completed",
+      "conclusion": "success",
+      "number": 1,
+      "started_at": "2026-12-14T03:24:47Z",
+      "completed_at": "2026-12-14T03:24:48Z"
+    },
+    {
+      "name": "Validate the two fixed original selections",
+      "status": "completed",
+      "conclusion": "success",
+      "number": 2,
+      "started_at": "2026-12-14T03:24:48Z",
+      "completed_at": "2026-12-14T03:24:48Z"
+    },
+    {
+      "name": "Select the original Node version",
+      "status": "completed",
+      "conclusion": "skipped",
+      "number": 3,
+      "started_at": "2026-12-14T03:24:48Z",
+      "completed_at": "2026-12-14T03:24:48Z"
+    },
+    {
+      "name": "Select the original Python version",
+      "status": "completed",
+      "conclusion": "success",
+      "number": 4,
+      "started_at": "2026-12-14T03:24:48Z",
+      "completed_at": "2026-12-14T03:24:56Z"
+    },
+    {
+      "name": "Checkout the immutable original product source",
+      "status": "completed",
+      "conclusion": "success",
+      "number": 5,
+      "started_at": "2026-12-14T03:24:56Z",
+      "completed_at": "2026-12-14T03:25:07Z"
+    },
+    {
+      "name": "Execute the five original source commands with hosted custody",
+      "status": "completed",
+      "conclusion": "skipped",
+      "number": 6,
+      "started_at": "2026-12-14T03:25:07Z",
+      "completed_at": "2026-12-14T03:25:07Z"
+    },
+    {
+      "name": "Execute the unchanged original Share17 module with hosted custody",
+      "status": "completed",
+      "conclusion": "success",
+      "number": 7,
+      "started_at": "2026-12-14T03:25:07Z",
+      "completed_at": "2026-12-14T03:25:26Z"
+    },
+    {
+      "name": "Retain complete original logs and actual outputs",
+      "status": "completed",
+      "conclusion": "success",
+      "number": 8,
+      "started_at": "2026-12-14T03:25:26Z",
+      "completed_at": "2026-12-14T03:25:27Z"
+    },
+    {
+      "name": "Post Checkout the immutable original product source",
+      "status": "completed",
+      "conclusion": "success",
+      "number": 15,
+      "started_at": "2026-12-14T03:25:27Z",
+      "completed_at": "2026-12-14T03:25:28Z"
+    },
+    {
+      "name": "Post Select the original Python version",
+      "status": "completed",
+      "conclusion": "success",
+      "number": 16,
+      "started_at": "2026-12-14T03:25:28Z",
+      "completed_at": "2026-12-14T03:25:28Z"
+    },
+    {
+      "name": "Complete job",
+      "status": "completed",
+      "conclusion": "success",
+      "number": 17,
+      "started_at": "2026-12-14T03:25:28Z",
+      "completed_at": "2026-12-14T03:25:28Z"
+    }
+  ],
+  "observedToolAndCheckout": {
+    "runnerVersion": "2.338.2",
+    "runnerImage": "ubuntu-24.04",
+    "runnerImageVersion": "20261129.29.1",
+    "operatingSystem": "Ubuntu24.04.5 LTS",
+    "managedPythonSetup": "CPython3.12.3",
+    "observedCheckoutGit": "2.56.1",
+    "checkoutAction": "actions/checkout@v7.0.1",
+    "fixedCheckoutRef": "e74879a39226efa0771d54d2549c259b98c284a9",
+    "checkoutPath": "audit-source",
+    "fetchDepth": 1,
+    "persistCredentials": false,
+    "lfs": false,
+    "submodules": false,
+    "fullActualGitLogHeadInConsole": "e74879a39226efa0771d54d2549c259b98c284a9",
+    "actualFullIndexAndPhysicalSourceTuples": "PENDING_RAW_ARTIFACT",
+    "managedSetupCheckoutAreOutsideExecutionPhaseBudget": true
+  },
+  "completeSourceLogJoin": {
+    "wholeWorkflowAtActualDriver": {
+      "git": "8c092e4e09c7896623d475e6c2a8407acf68e8fb",
+      "bytes": 325732,
+      "sha256": "a894b837757bf9e54719c73d8f306f72ac6616bda599b06eeb299080857acecb"
+    },
+    "expectedSourcePeer": "24105746459f732127c735629d4032899a9c63b1",
+    "extractedPython": {
+      "git": "2ba0f4a14264bad8a709b46e649289588a241f77",
+      "bytes": 34964,
+      "sha256": "e09953400139aa9932ad848f4f4124d2f36a084262f5beeb692c012086384a52"
+    },
+    "rawJobLogPythonLines": {
+      "first": 276,
+      "last": 789
+    },
+    "method": "Remove only each original log timestamp prefix and ANSI display escape sequence from the complete echoed heredoc, then rejoin its514 Python lines with LF. Result equals the complete reviewed2ba0 body byte-for-byte.",
+    "fullBodyEquality": true,
+    "topLevelFunctionCount": 30,
+    "topLevelFunctionNames": [
+      "now",
+      "digest",
+      "filehash",
+      "bounded_identity",
+      "create",
+      "allocated",
+      "family",
+      "reap_adopted",
+      "signal_owned",
+      "process_memory",
+      "closed_log",
+      "safe_relative",
+      "parse_index",
+      "tool_observation",
+      "stable_fields",
+      "procrows",
+      "read_owned_payload",
+      "run_command",
+      "directory_identity",
+      "receipt_parent_is_owned",
+      "execution_allocation",
+      "checkpoint",
+      "original_blob",
+      "git_metadata_observation",
+      "source_inventory",
+      "source_inventory_record",
+      "capture_source",
+      "verify_boundary",
+      "temporary_capture",
+      "share17_oracle"
+    ],
+    "shell": "/usr/bin/bash --noprofile --norc -e -o pipefail {0}",
+    "heredocPrefix": "set -euo pipefail\npython3 -B - <<'PY'\n",
+    "fixedInput": {
+      "git": "07fd816ff4540cc76f7ebb705495ed70ca4ef398",
+      "bytes": 27785,
+      "sha256": "7d47b6755df590d0f889081481a30405f031cece20664899309fa9a1264faaf9"
+    },
+    "source14LogicalBytes": 638047,
+    "originalFixture": "49154d2caeb9a4288d3cdfbb6f860deb6ab45320",
+    "originalCommand": "/usr/bin/python3 -B Scripts/SDK/tests/test_miniapp_share_adapter.py -v (the runtime uses its observed PYTHON path)",
+    "actualDriverEnvironment": "9f6a01f30e58d8282b3105c64d28a45ecd91f537",
+    "actualWorkflowRef": "davidpovarsky/hanlin-ai/.github/workflows/build-ios26-unsigned-ipa.yml@refs/heads/proposal/original-miniapp-audit-20261213-3be487f3",
+    "actualHostedEnvironment": "github-hosted",
+    "completeNonPythonLogRead": true,
+    "NodeSetupStepSkipped": true,
+    "originalAuditFiveStepSkipped": true,
+    "exactAllOriginalCapsAndOraclesRemainInEchoedSource": true,
+    "noSeparateSyntaxQualificationPerformed": true
+  },
+  "actualControllerReport": {
+    "line": 805,
+    "atUTC": "2026-12-14T03:25:26.4738399Z",
+    "exactConsoleObject": {
+      "status": "HOSTED_ORIGINAL_SHARE17_COMPLETE_INDEPENDENT_REVIEW_PENDING",
+      "errors": [],
+      "originalCommands": 1,
+      "reportedMethods": 17,
+      "nativeAcceptance": "NOT_RUN",
+      "originalAuditCommandsExecuted": false
+    },
+    "originalFixtureStepStartedUTC": "2026-12-14T03:25:07Z",
+    "originalFixtureStepCompletedUTC": "2026-12-14T03:25:26Z",
+    "meaning": "The exact executed source and successful step report one original fixture invocation and17 methods with no reported errors. Its raw status explicitly requires independent review. Individual method names/outcomes and full source/log/resource/return custody await the actual published artifact bodies.",
+    "detailedMethodStdout": null,
+    "detailedMethodStderr": null,
+    "rawResult": null,
+    "independentlyAcceptedOriginal17": false,
+    "nativeAcceptance": "NOT_RUN",
+    "originalAuditCommandsExecuted": false
+  },
+  "artifactMetadata": {
+    "officialExposedRecord": {
+      "id": 16713864664,
+      "name": "original-share-system17-49205057149-1",
+      "size_in_bytes": 1650449,
+      "url": "https://api.github.com/repos/davidpovarsky/hanlin-ai/actions/artifacts/16713864664",
+      "archive_download_url": "https://api.github.com/repos/davidpovarsky/hanlin-ai/actions/artifacts/16713864664/zip",
+      "expired": false,
+      "created_at": "2026-12-14T03:25:27Z",
+      "expires_at": "2026-12-28T03:25:26Z",
+      "updated_at": "2026-12-14T03:25:27Z",
+      "digest": "sha256:d2740f35ab41fe4f7c683232343c35bbe6b56d2e2d8f168b2f6e14f2eae508f5",
+      "workflow_run": {
+        "id": 49205057149,
+        "repository_id": 1295277723,
+        "head_repository_id": 1295277723,
+        "head_branch": "proposal/original-miniapp-audit-20261213-3be487f3",
+        "head_sha": "9f6a01f30e58d8282b3105c64d28a45ecd91f537"
+      }
+    },
+    "uploader": {
+      "files": 22,
+      "fileCountLine": 824,
+      "uploadedBytes": 1650449,
+      "uploadedBytesLine": 829,
+      "wholeZIPSHA256": "d2740f35ab41fe4f7c683232343c35bbe6b56d2e2d8f168b2f6e14f2eae508f5",
+      "digestLine": 831,
+      "artifactID": 16713864664,
+      "completionLine": 834,
+      "exactLines": {
+        "count": [
+          "With the provided path, there will be 22 files uploaded"
+        ],
+        "bytes": [
+          "Uploaded bytes 1650449"
+        ],
+        "digest": [
+          "SHA256 digest of uploaded artifact is d2740f35ab41fe4f7c683232343c35bbe6b56d2e2d8f168b2f6e14f2eae508f5"
+        ],
+        "terminal": [
+          "Artifact original-share-system17-49205057149-1 has been successfully uploaded! Final size is 1650449 bytes. Artifact ID is 16713864664"
+        ]
+      }
+    },
+    "officialAndUploaderIdentitySizeDigestNameRunHeadJoin": true,
+    "uploaderCountNowActuallyObserved": true,
+    "archiveMemberCountFromCRCReader": null,
+    "memberPaths": null,
+    "logicalBytes": null,
+    "downloaded": false,
+    "CRCReviewed": false,
+    "memberBodiesPublished": false,
+    "apparent22DoesNotSupplyFixtureAcceptance": true,
+    "originalIntakePlan": "411672a928bc053da0ffef14d4f422d04b59347c",
+    "futureOriginalPublisher": "fb5978fcf3c7c3712db61f6b67bd2273ee654330",
+    "sourceOnlyPublisherAndIndependentPeerRemainSeparate": true
+  },
+  "priorHistory": {
+    "failedRunsPreserved": [
+      49184597452,
+      49188297899,
+      49194959703
+    ],
+    "firstTwoNeverLaunchedFixture": true,
+    "thirdActuallyFailed15Ok2FailedMethods4Entries": true,
+    "priorActualPeer": "b1792bc80fd0e227401b984da6b37adad7b43086",
+    "historicalStatusesNotRewrittenByCurrentSuccess": true
+  },
+  "pendingAcceptance": [
+    "One Root-owned, newly peer-reviewed fixed original transport using authentic9e83 lineage; fresh original6/4 floors and provider evidence.",
+    "Complete ZIP/member CRC/size/hash/name and immutable full-body readback; original input, namespace, genuine tree/index and all18 raw streams.",
+    "Actual complete result.json: source14/physical/tool/metadata/control equality, source checkpoints, actual resource samples/reserve, known-child return and lock closure.",
+    "Exact original17 detailed log oracle, including17 sorted class-qualified names, Ran17/OK and zero failure/error/skip/unexpected results. No inference from count22 or workflow conclusion alone.",
+    "Any transport own-return or independent post-controller absence remains separately attributed; no reviewer host probe."
+  ],
+  "reviewActions": {
+    "hostCalls": 0,
+    "sourceExecutions": 0,
+    "AST": 0,
+    "tests": 0,
+    "native": 0,
+    "artifactURLAcquisition": 0,
+    "artifactPayloadGETs": 0,
+    "workflowDispatches": 0,
+    "retries": 0,
+    "refMutations": 0,
+    "GitConnectorSourceAndMetadataReads": true,
+    "completeDecodedJobLogRead": true,
+    "immutableBlobPublication": true
+  }
+}
