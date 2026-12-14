@@ -1,0 +1,18 @@
+test_interrupted_full_application_validation_is_retryable (test_install.SDKInstallTests.test_interrupted_full_application_validation_is_retryable) ... FAIL
+test_interrupted_full_application_validation_preserves_later_manual_edits (test_install.SDKInstallTests.test_interrupted_full_application_validation_preserves_later_manual_edits) ... ok
+
+======================================================================
+FAIL: test_interrupted_full_application_validation_is_retryable (test_install.SDKInstallTests.test_interrupted_full_application_validation_is_retryable)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/m1/builds/hanlin-sdk-profile-retry-v5-4b467304/baseline/Scripts/SDK/tests/test_install.py", line 432, in test_interrupted_full_application_validation_is_retryable
+    self.assertEqual(receipt["generatedSHA256"], installer.generated_hashes(sdk))
+AssertionError: {'Pac[125 chars]n': '3e54dc79d2bb16f92543aa9c8bfbd6631d5c52141[20 chars]96e'} != {'Pac[125 chars]n': 'a0c85950079c110b6451e39031d74a65c36cebf17[20 chars]281'}
+  {'Package.swift': '796fc04eeec099759fba8169135e4d63bceb4d25f0292c57846ebc4b7bee321d',
+-  'docs/agent-sdk/unified-package-manifest.json': '3e54dc79d2bb16f92543aa9c8bfbd6631d5c5214174e87a2a6a54f9c1155496e'}
++  'docs/agent-sdk/unified-package-manifest.json': 'a0c85950079c110b6451e39031d74a65c36cebf17eeba8bf16356292aa098281'}
+
+----------------------------------------------------------------------
+Ran 2 tests in 1.835s
+
+FAILED (failures=1)

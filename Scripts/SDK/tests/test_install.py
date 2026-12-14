@@ -383,6 +383,69 @@ class SDKInstallTests(unittest.TestCase):
         self.assertFalse((sdk / ".hanlin-sdk/installation.json").exists())
         self.assertFalse((sdk / ".hanlin-sdk/native-attempted").exists())
 
+    def interrupt_full_application_validation(self):
+        # The original installer must regenerate a full application profile after
+        # its selected source tree is materialized. Use a real pinned fixture
+        # generator and SwiftPM evaluation, with metadata that changes at that
+        # boundary; inject only the following validation failure.
+        generator = GENERATOR.replace("CanonicalCore", "AI_Hanlin")
+        generator += (
+            '\nmetadata_path = root / "docs/agent-sdk/unified-package-manifest.json"\n'
+            'metadata = json.loads(metadata_path.read_text())\n'
+            'metadata["applicationSourcesMaterialized"] = (root / "Sources/AI_Hanlin/Value.swift").is_file()\n'
+            'metadata_path.write_text(json.dumps(metadata))\n'
+        )
+        (self.repository / "Scripts/SDK/generate_manifest.py").write_text(generator)
+        source = self.repository / "Sources/AI_Hanlin/Value.swift"
+        source.parent.mkdir(parents=True)
+        source.write_text("public func applicationValue() -> Int { 42 }\n")
+        self.git("add", ".")
+        self.git("commit", "-m", "Original full application fixture")
+        self.revision = self.git("rev-parse", "HEAD")
+        self.lock_products(["HanlinApplication"])
+
+        original_graph = installer.selected_package_graph
+        calls = 0
+
+        def fail_after_regeneration(root, description):
+            nonlocal calls
+            graph = original_graph(root, description)
+            calls += 1
+            if calls == 2:
+                metadata = json.loads(
+                    (root / "docs/agent-sdk/unified-package-manifest.json").read_text())
+                self.assertTrue(metadata["applicationSourcesMaterialized"])
+                raise ValueError("Full application validation interrupted")
+            return graph
+
+        with mock.patch.object(installer, "selected_package_graph",
+                               side_effect=fail_after_regeneration):
+            with self.assertRaisesRegex(ValueError, "Full application validation interrupted"):
+                self.install()
+        self.assertEqual(calls, 2)
+        return self.host / "Vendor/HanlinSDK"
+
+    def test_interrupted_full_application_validation_is_retryable(self):
+        sdk = self.interrupt_full_application_validation()
+        receipt = json.loads((sdk / installer.RECEIPT).read_text())
+        self.assertNotEqual(receipt["state"], "installed")
+        self.assertEqual(receipt["generatedSHA256"], installer.generated_hashes(sdk))
+        installer.verify_owned_changes(sdk, receipt)
+        installed = self.install()
+        self.assertEqual(installed["state"], "installed")
+        self.assertEqual(
+            installer.check(self.host, self.lock, "Vendor/HanlinSDK")["revision"],
+            self.revision)
+
+    def test_interrupted_full_application_validation_preserves_later_manual_edits(self):
+        sdk = self.interrupt_full_application_validation()
+        manifest = sdk / "Package.swift"
+        manifest.write_text("// user's profile edit after interrupted installation\n")
+        before = manifest.read_bytes()
+        with self.assertRaisesRegex(ValueError, "edited outside the installer"):
+            self.install()
+        self.assertEqual(manifest.read_bytes(), before)
+
 
 if __name__ == "__main__":
     unittest.main()
