@@ -132,10 +132,19 @@ function decodeRequest(payload, maximumBytes) {
 }
 
 function utf8Prefix(value, maximumBytes) {
-    let end = Math.min(value.length, maximumBytes);
-    while (end > 0 && Buffer.byteLength(value.slice(0, end), 'utf8') > maximumBytes) end--;
-    if (end > 0 && /[\uD800-\uDBFF]/u.test(value[end - 1])) end--;
-    return value.slice(0, end);
+    // Count each scalar once. Repeatedly encoding shorter prefixes is quadratic
+    // for multibyte page text. A lone UTF-16 surrogate uses the three-byte
+    // replacement scalar so the original Swift JSON decoder can consume it.
+    let end = 0;
+    let bytes = 0;
+    while (end < value.length) {
+        const scalar = value.codePointAt(end);
+        const size = scalar <= 0x7f ? 1 : scalar <= 0x7ff ? 2 : scalar <= 0xffff ? 3 : 4;
+        if (bytes + size > maximumBytes) break;
+        bytes += size;
+        end += scalar > 0xffff ? 2 : 1;
+    }
+    return value.slice(0, end).toWellFormed();
 }
 
 // These are fixed adapter programs, never JavaScript supplied by a model or page.
