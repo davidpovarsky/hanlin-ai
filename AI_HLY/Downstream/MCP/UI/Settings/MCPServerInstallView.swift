@@ -114,15 +114,22 @@ struct MCPServerInstallView: View {
     private func install() async {
         guard let spec else { return }
         working = true
-        await provider.install(
-            spec: spec,
-            entryPointOverride: preview?.entryPoints.count == 1 ? nil : selectedEntryPoint
-        )
+        var installFailure: String?
+        do {
+            _ = try await provider.installReporting(
+                spec: spec,
+                entryPointOverride: preview?.entryPoints.count == 1 ? nil : selectedEntryPoint
+            )
+        } catch {
+            if !(error is CancellationError) {
+                installFailure = error.localizedDescription
+            }
+        }
         if case .failed = provider.installState {
             // The operation-scoped progress card owns terminal install failures.
             errorMessage = nil
         } else {
-            errorMessage = provider.lastError
+            errorMessage = installFailure ?? provider.lastError
         }
         working = false
     }
