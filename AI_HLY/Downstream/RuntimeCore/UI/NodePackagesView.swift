@@ -22,11 +22,11 @@ private final class NodePackagesModel {
     func install() {
         run {
             self.preview = try await AppRuntimeCore.shared.nodePackages.install(name: self.packageName, version: self.version.nilIfEmpty)
-            await self.reload()
+            self.installed = try await AppRuntimeCore.shared.nodePackages.installed()
         }
     }
     func update(_ item: NodePackageDetails) { packageName = item.name; version = ""; install() }
-    func uninstall(_ item: NodePackageDetails) { run { try await AppRuntimeCore.shared.nodePackages.uninstall(name: item.name); await self.reload() } }
+    func uninstall(_ item: NodePackageDetails) { run { try await AppRuntimeCore.shared.nodePackages.uninstall(name: item.name); self.installed = try await AppRuntimeCore.shared.nodePackages.installed() } }
     func probe(_ item: NodePackageDetails) {
         run {
             let result = try await AppRuntimeCore.shared.nodePackages.probe(item)
