@@ -1,0 +1,218 @@
+{
+  "schema": "ROOT_STUDIO_COMBINED_EEA458_PLAN_MECHANICAL_V1",
+  "atUTC": "2026-12-13T23:27:03.321664+00:00",
+  "status": "FROZEN_COMBINED_PLAN_QUALIFIED_MAIN_EXACT_OWNER_JOINS_STILL_REQUIRED",
+  "input": {
+    "bytes": 587377,
+    "sha256": "ff757a6d70cc6da29968230680c1b2acdca7c2868e76e8bd61c8a906b9ea5baa",
+    "gitBlob": "eea458eda597777addd6dd03e0530aa64b6cc67c"
+  },
+  "members": 39,
+  "aggregateBytes": 542844,
+  "plan": {
+    "bytes": 13816,
+    "sha256": "286e7d8b5083904d99c11f91c964a893d98340bed7fabd0c631c22f4fa77682f",
+    "gitBlob": "d2468a2216cac9f1e157fb3564ecf11add9f0ce3"
+  },
+  "preparedW01": {
+    "bytes": 122372,
+    "sha256": "f7b9e9504b45d7cd32f94ba5d192f84603ae2ed0fad1cb49666d6a79e3089761",
+    "gitBlob": "850c5e77696534b6be117ccd396cc2597d69502c"
+  },
+  "sourceBytes": 118117,
+  "parent": "54e6908d845cc76d7802020319c5b4cfb4608ff1",
+  "baseTree": "6823ff42cc457cc5ea54ddc09f534205d84530e6",
+  "expectedTree": "d3a8ead2764d252b6e3663c17d098a2e571cef99",
+  "branch": "hanlin/studio-copy-background-lifecycle-54e690-8c41bf36",
+  "wholeChanges": [
+    {
+      "path": "AI_HLY/Downstream/RuntimeCore/UI/MiniAppsDeveloperWorkspace.swift",
+      "before": {
+        "bytes": 14078,
+        "sha256": "0dd7f82fc9f8bc3e10a1dfcfaf77a4addaed26cb8844a0a7665048c5033ddb2a",
+        "gitBlob": "c8e473a8b9342c77e071c81186e113026f570e44"
+      },
+      "after": {
+        "bytes": 15037,
+        "sha256": "01637d80333a53be54f1e4c002e57d4c2e20b6e0c49dbe5dd8178009a1b99704",
+        "gitBlob": "a15ef1fcacbbb213031e22f274f6a72f70273706"
+      },
+      "wholeForward": true,
+      "wholeInverse": true,
+      "hunks": 1,
+      "additions": 24,
+      "deletions": 0
+    },
+    {
+      "path": "HanlinMiniAppsApp/MiniAppsDeveloperStudio.swift",
+      "before": {
+        "bytes": 88317,
+        "sha256": "6e178c71ce3dc4b8a89d2f840b20c0cf5ad0710885b939a7290e022d9e90417f",
+        "gitBlob": "0a3faa12a340963c5213dbe81bb993620f241eae"
+      },
+      "after": {
+        "bytes": 89877,
+        "sha256": "47a50efd994930dff7ea1d643a51717259f0d8668b339e13afee2030ae87f117",
+        "gitBlob": "d81d6d6b74b925e5c9858795916f252153e8283b"
+      },
+      "wholeForward": true,
+      "wholeInverse": true,
+      "hunks": 10,
+      "additions": 54,
+      "deletions": 12
+    },
+    {
+      "path": "HanlinMiniAppsTests/MiniAppsDeveloperWorkspaceTests.swift",
+      "before": {
+        "bytes": 9689,
+        "sha256": "200c2783b7da02fd6c9647326bc1ee81f16b9f37e53418cdeaf46625f245edac",
+        "gitBlob": "b9d49b2714e87b958e0ffd0726eaad6e6b56d3a8"
+      },
+      "after": {
+        "bytes": 13203,
+        "sha256": "a2b3411ab85ebbb7a8944f74b050b78b24cc6d34efde3d518b2ae9db711487dd",
+        "gitBlob": "6be4d7d7d435edbc9b68f499a8374230bd72082e"
+      },
+      "wholeForward": true,
+      "wholeInverse": true,
+      "hunks": 1,
+      "additions": 78,
+      "deletions": 0
+    }
+  ],
+  "all21RawHashesAndSevenInversesExact": true,
+  "treeProof": [
+    {
+      "path": "ROOT",
+      "current": "6823ff42cc457cc5ea54ddc09f534205d84530e6",
+      "proposed": "d3a8ead2764d252b6e3663c17d098a2e571cef99",
+      "inverse": "6823ff42cc457cc5ea54ddc09f534205d84530e6",
+      "rows": 55,
+      "onlyChanges": [
+        "AI_HLY",
+        "HanlinMiniAppsApp",
+        "HanlinMiniAppsTests"
+      ],
+      "unchangedSiblingRowsExact": true
+    },
+    {
+      "path": "HanlinMiniAppsApp",
+      "current": "d68bd5c10645e68445606c1622eddc262bcbd6f2",
+      "proposed": "c6f3c502577c21d51e2d1d81d0e6d2510c704852",
+      "inverse": "d68bd5c10645e68445606c1622eddc262bcbd6f2",
+      "rows": 22,
+      "onlyChanges": [
+        "MiniAppsDeveloperStudio.swift"
+      ],
+      "unchangedSiblingRowsExact": true
+    },
+    {
+      "path": "AI_HLY",
+      "current": "8bf2380abf621b7ea43703bea245f58376a80065",
+      "proposed": "26bc9ebd1cd5e9792bcd39c96fd6b2fe901ca194",
+      "inverse": "8bf2380abf621b7ea43703bea245f58376a80065",
+      "rows": 23,
+      "onlyChanges": [
+        "Downstream"
+      ],
+      "unchangedSiblingRowsExact": true
+    },
+    {
+      "path": "AI_HLY/Downstream",
+      "current": "3707623f8360d68146b6e6466f174f688cc3ab26",
+      "proposed": "b35272ddb7a588d0567e660e351cd374911d3e3c",
+      "inverse": "3707623f8360d68146b6e6466f174f688cc3ab26",
+      "rows": 25,
+      "onlyChanges": [
+        "RuntimeCore"
+      ],
+      "unchangedSiblingRowsExact": true
+    },
+    {
+      "path": "AI_HLY/Downstream/RuntimeCore",
+      "current": "60d9e18044abf0f0d4950b24ea676dcdff1fccf4",
+      "proposed": "a3305c8a1d4b482180441180fc699c8e6a13ca88",
+      "inverse": "60d9e18044abf0f0d4950b24ea676dcdff1fccf4",
+      "rows": 13,
+      "onlyChanges": [
+        "UI"
+      ],
+      "unchangedSiblingRowsExact": true
+    },
+    {
+      "path": "AI_HLY/Downstream/RuntimeCore/UI",
+      "current": "aaf45dd8950689aa0cf1a54a37b04a0ad90a7032",
+      "proposed": "bc1af38cbebb0112db9257cda9823531fd38ab11",
+      "inverse": "aaf45dd8950689aa0cf1a54a37b04a0ad90a7032",
+      "rows": 15,
+      "onlyChanges": [
+        "MiniAppsDeveloperWorkspace.swift"
+      ],
+      "unchangedSiblingRowsExact": true
+    },
+    {
+      "path": "HanlinMiniAppsTests",
+      "current": "0dded0cfc167c274f419a9f20e91718050ec8f75",
+      "proposed": "bca7e62df4cdc4975ea3011507b5c01faf0ba2a1",
+      "inverse": "0dded0cfc167c274f419a9f20e91718050ec8f75",
+      "rows": 16,
+      "onlyChanges": [
+        "MiniAppsDeveloperWorkspaceTests.swift"
+      ],
+      "unchangedSiblingRowsExact": true
+    }
+  ],
+  "original64MemberPinsAndAllSixSourceImagesExact": true,
+  "solePeer": {
+    "bytes": 49138,
+    "sha256": "46725c28b2a264c6355ba6893312206769bfdd701ebedddd1b25d2404a6cb3e5",
+    "gitBlob": "18373e5a0fd2d0322d0d3c8ae7b324077b5f241b"
+  },
+  "authorReception": {
+    "bytes": 5826,
+    "sha256": "fddec1231ae09af0e3329294195eab9b00744a4f35704a34909c6a374e763c0d",
+    "gitBlob": "2782113b892bdacd8d711aba3c96e023122b2725"
+  },
+  "allFourReviewedTextsExact": true,
+  "restoredPeerProvider": {
+    "bytes": 109739,
+    "sha256": "9f9bd8a8bfb0c60ccb067ad12684a78a943b7a56399781aae7f2b6ee3db8d942",
+    "gitBlob": "a521ce76159512fd91e2f3600e33e7a26dc3bb6b"
+  },
+  "fixedCallSequence": [
+    "R01",
+    "W01",
+    "W02",
+    "R02",
+    "R03",
+    "R04",
+    "R05",
+    "R06",
+    "R07",
+    "W03",
+    "R08"
+  ],
+  "allowedActualSHAPlaceholderCalls": [
+    "R02",
+    "R04",
+    "R05",
+    "R06",
+    "R07",
+    "W03"
+  ],
+  "calls": 11,
+  "creates": 3,
+  "reads": 8,
+  "entered": 0,
+  "currentOwnerAddendum": {
+    "SDKProduction": "Actual12885 allfour exact NONE retained.",
+    "SDKFixture": "Actual6aa0 allfour exact NONE retained after frozen plan reception; stale pending text is historical, not a new approval demand.",
+    "MainProductionAndFixture": "Existing current queries relayed to original Main coordinator; current replies still required."
+  },
+  "limits": [
+    "Mechanical transfer and fixed-call qualification only; original sole semantic review is not repeated.",
+    "No branch absence, product source write, compiler, discovery, test, host, native, signing or TestFlight result is claimed.",
+    "One combined three-file source publication only; the fixture cannot be published without its reviewed wrapper.",
+    "Current Main target/source inclusion join remains separately owned; this plan changes no project, scheme, manifest or target membership."
+  ]
+}

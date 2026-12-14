@@ -1,0 +1,135 @@
+{
+  "schema": "M_STUDIO_ACTUAL_PUBLICATION_MECHANICAL_AUTHOR_RECEPTION_V1",
+  "status": "AUTHOR_ACCEPTED_COMPLETE_MECHANICAL_PROOF_NO_CORRECTION",
+  "author": "/root/miniapps_release",
+  "reviewer": "/root/hanlin_release",
+  "recordedAtUTC": "2026-12-14T00:07:38.452Z",
+  "input": {
+    "path": "/workspace/scratch/41b2ab139131/h_studio_actual_terminal_mechanical_5829396c.json",
+    "pin": {
+      "bytes": 40920,
+      "sha256": "b7c668495d688c8f32d52d8b9d423252e2ddcf97081f3036bbd7ed7399c4643a",
+      "gitBlob": "4840c877c54b37512589a5bbb8b0634618de5b71"
+    },
+    "intake": {
+      "enteredAtUTC": "2026-12-14T00:06:51.669Z",
+      "returnedAtUTC": "2026-12-14T00:06:51.906Z",
+      "providerPin": {
+        "bytes": 44596,
+        "sha256": "fcc9fd97ddb94e4e744bf852247c8276fd9de0989d8ee621ee6822b44ebfa47b",
+        "gitBlob": "9584dca5c1c2d95a8132882a1b6513de8c112383"
+      },
+      "route": "One complete inert local file read; no remote proof or original source GET"
+    }
+  },
+  "acceptance": {
+    "completeProofFieldsConsumed": [
+      "schema",
+      "status",
+      "atUTC",
+      "peer",
+      "sourcePublisher",
+      "coordinator",
+      "inputs",
+      "inputCustody",
+      "localVerifierHistory",
+      "inputAuthentication",
+      "frozenPlan",
+      "actual",
+      "events",
+      "genuineBranch404",
+      "actualRoot",
+      "trees",
+      "all21RawTreesAndSevenWholeInversesExact",
+      "allConnectedSourceLeavesAndAncestorsExact",
+      "sources",
+      "compare",
+      "sourceAuthority",
+      "newFixture",
+      "limits"
+    ],
+    "all36TerminalPinsExact": true,
+    "all39PlanPinsExact": true,
+    "actualChildExact": true,
+    "fullProofConsumed": true,
+    "semanticReviewRepeated": false,
+    "originalSemanticAuthority": {
+      "soleSemanticPeer": {
+        "bytes": 49138,
+        "sha256": "46725c28b2a264c6355ba6893312206769bfdd701ebedddd1b25d2404a6cb3e5",
+        "gitBlob": "18373e5a0fd2d0322d0d3c8ae7b324077b5f241b"
+      },
+      "authorReception": {
+        "bytes": 5826,
+        "sha256": "fddec1231ae09af0e3329294195eab9b00744a4f35704a34909c6a374e763c0d",
+        "gitBlob": "2782113b892bdacd8d711aba3c96e023122b2725"
+      },
+      "sourceSemanticReviewRepeated": false
+    },
+    "actual": {
+      "commit": "5829396c658ce9b6dc5bf5a0827e35111f6a18d7",
+      "soleParent": "54e6908d845cc76d7802020319c5b4cfb4608ff1",
+      "tree": "d3a8ead2764d252b6e3663c17d098a2e571cef99",
+      "branch": "hanlin/studio-copy-background-lifecycle-54e690-8c41bf36",
+      "finalRef": "refs/heads/hanlin/studio-copy-background-lifecycle-54e690-8c41bf36",
+      "message": "Keep Studio project copying off the UI actor\n\nMove the existing coordinated copier behind a detached, cancellable handoff.\nRetain security-scoped access through worker completion and add two focused\nlifecycle tests in the original fixture.\n\nSource-only isolated proposal; compilation, discovery and native acceptance\nremain unrun, and current application source inclusion is separately owned.",
+      "sourceReleaseAtUTC": "2026-12-13T23:48:17.884Z",
+      "terminalClosureAtUTC": "2026-12-13T23:48:38.877Z"
+    },
+    "sequence": [
+      "R01",
+      "W01",
+      "W02",
+      "R02",
+      "R03",
+      "R04",
+      "R05",
+      "R06",
+      "R07",
+      "W03",
+      "R08"
+    ],
+    "allowedChildSubstitutions": [
+      "R02",
+      "R04",
+      "R05",
+      "R06",
+      "R07",
+      "W03"
+    ],
+    "requestProviderAndChronology": "All11 full H proof events consumed and joined to the already-held terminal; no source calls repeated.",
+    "exactPatchHistory": {
+      "event": "R04",
+      "wholeProviderContentPin": {
+        "bytes": 26315,
+        "sha256": "c5eb26b454b9952757af6776ec965fc6d90703171f975599e64e766bdab3d3ea",
+        "gitBlob": "9f91c22efb2a85b7829f95a793d09a850192063e"
+      },
+      "commitCount": 1,
+      "paths": 3,
+      "authoredHunks": 12,
+      "serverHunks": 11,
+      "additions": 156,
+      "deletions": 12,
+      "allWholeForwardInversesExact": true,
+      "groupingDifferenceOnly": true
+    },
+    "fixtures": {
+      "methods": 2,
+      "sourceDeclaredWrapperCalls": 3,
+      "status": "AUTHORED_NOT_RUN",
+      "oldMethodsUnselected": 8
+    }
+  },
+  "retainedLocalVerifierHistory": [
+    "The first local verifier selected authored patch sections by plan order. The actual authored patch lists Studio before Workspace. This data selector was corrected to unique exact path matching; all whole source, frozen plan and provider bytes remained unchanged. No product test or external input was repeated."
+  ],
+  "boundaries": [
+    "The immutable source commit, tree, three postimages, branch and terminal remain unchanged.",
+    "Root18373 remains the sole original production/fixture semantic peer; H4840 is only first independent actual-terminal mechanics.",
+    "Two new methods and three source-declared wrapper calls remain AUTHORED_NOT_RUN; original eight tests remain unselected.",
+    "The separate Workspace PBX membership prerequisite remains query-only and unresolved; no new IDs, project edits, Main adoption or native acceptance follows.",
+    "No compiler, discovery, test, host, native, installer or product source publication operation was performed for this author reception."
+  ],
+  "noFurtherPeerRequested": true
+}

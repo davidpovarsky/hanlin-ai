@@ -1,0 +1,77 @@
+{
+  "schema": "HANLIN_MEDIA01_EXACT_IMAGE_CONFIG_OWNER_AND_ROLLOUT_QUERY_V1",
+  "status": "READ_ONLY_CURRENT_SOURCE_GATE_QUALIFIED_NO_PATCH_OR_PLAN",
+  "createdAtUTC": "2026-12-13T23:22:34.805Z",
+  "task": "1220491240936330",
+  "privateRequirements": {
+    "context": "sxc_1NEFPAD5",
+    "revision": 1,
+    "pin": {
+      "bytes": 4782,
+      "sha256": "1205ca1315cb7c2c405f0d94e26a221a28401c204fc769c35eea8359ecb7309e",
+      "gitBlob": "b1dea3d4b9f94dc9ffc8e79324a69820cb93b999"
+    },
+    "readbackUTC": "2026-12-13T23:19:17.008Z",
+    "fullExact": true
+  },
+  "currentSource": {
+    "repository": "davidpovarsky/hanlin-ai",
+    "commit": "54e6908d845cc76d7802020319c5b4cfb4608ff1",
+    "path": "AI_HLY/Downstream/ChatPresentation/ChatMarkdownView.swift",
+    "pin": {
+      "bytes": 16982,
+      "sha256": "f95492822760ba5d4396f45c330f0f4501c56ff95d8b3ec7b29c94cacde2a663",
+      "gitBlob": "2715b42cea2e5a55aecb722c752f36c3e8f4bae6"
+    },
+    "literalScope": "    private var imageConfig: ImageConfig {\n        guard allowsRemoteImages else { return .disabled }\n        #if HANLIN_A2UI_POC\n        return ImageConfig(enabled: true,\n            allowedImageTypes: [.remote(allowedDomains: [])], fullscreenViewerEnabled: true)\n        #else\n        return .disabled\n        #endif\n    }",
+    "firstLine": 192,
+    "literalProposedRegion": "    private var imageConfig: ImageConfig {\n        guard allowsRemoteImages else { return .disabled }\n        return ImageConfig(enabled: true,\n            allowedImageTypes: [.remote(allowedDomains: [])], fullscreenViewerEnabled: true)\n    }",
+    "currentRegionPin": {
+      "bytes": 324,
+      "sha256": "81329bbf433c8f4033bb76835323e3140fa01f15d1204a1df7b7246e210b2d5f",
+      "gitBlob": "735b2b66c748df1d5a19a2706699eed6ff9fd7a1"
+    },
+    "proposedRegionPin": {
+      "bytes": 242,
+      "sha256": "f516fc909fba42d3185d04b586b8ba2c0dee802cf84d2f8141c927ac75b34333",
+      "gitBlob": "a5ce5ea64ee8f854d8c742d17b170427e584f518"
+    }
+  },
+  "proposedInvestigation": "Qualify whether this exact source-only imageConfig gate has an active/pending/unpublished/equivalent or already accepted successor, and identify original rollout authority before preparing an isolated proposal that reuses its existing enabled HTTPS/fullscreen branch. No global HANLIN_A2UI_POC definition or other POC branch is within scope.",
+  "positiveContract": {
+    "caller": "ChatMarkdownView body forwards imageConfig unchanged to HanlinMessageMarkdownView35d3f4b8, then HanlinMarkdownViewf819958b.",
+    "policy": "Final permittedImageConfiguration applies the existing bundledOnly remote-type exclusion after host configuration transform. Original104a ImageConfig+SourceResolution permits initial https only and uses existing configured domains; [] allows any host.",
+    "parser": "Original MarkdownParser config overload derives imageSupport from imageConfig.enabled. Document-part parser preserves the same imageConfig when changing selection configuration.",
+    "renderer": "Paragraphd116 converts image-only child to ImageData, which calls the same resolver. BlockViewaa15 mounts original BlockImageView93c7; AsyncImage has success/loading/failure branches and alt accessibility. Tap invokes existing imageViewer modifier when fullscreenViewerEnabled is true.",
+    "policyLimits": "The original resolver accepts initial https with a host and applies configured domain matching. Empty allowedDomains is the original existing POC value and permits any host. This packet makes no new redirect, public-address-only, authentication, resource-size, decode-time or network sandbox guarantee; the original implementation and authority must remain authoritative."
+  },
+  "questions": [
+    "For only the literal imageConfig region, does each current relevant owner hold an active, pending, unpublished, equivalent, or already adopted correction? Return exact current source/branch/hunk if present; do not infer absence from broad team status.",
+    "Is the current non-POC disabled branch an intentionally retained rollout restriction? Identify the original owner or accepted source decision rather than infer approval from this old open task.",
+    "Does the original owner authorize this literal proposal to reuse the already-existing remote(allowedDomains: []) HTTPS/fullscreen branch while preserving allowsRemoteImages, the original configured-domain resolver and shared bundledOnly policy? If an original narrower domain/rollout contract exists, courier that actual input rather than infer it or invent a new policy."
+  ],
+  "localDispositions": {
+    "H": "NONE retained exact MEDIA01 image consumer; NativeUIRenderer separate",
+    "M": "NONE retained exact MEDIA01 image consumer; Studio/NS/numeric separate"
+  },
+  "excluded": [
+    "Global build flags and other POC features",
+    "UI Lab source adoption",
+    "HanlinMarkdownView bundledOnly policy and style hook",
+    "selection/copy/long-press/link browser/citations",
+    "Fork parser/loader/viewer implementation",
+    "Current release/adoption/native result"
+  ],
+  "limits": {
+    "sourcePatch": null,
+    "sourcePlan": null,
+    "sourceCalls": 0,
+    "tests": 0,
+    "hostCalls": 0,
+    "liveImageRequests": 0,
+    "taskCompletion": false,
+    "requestIsOwnershipAndOriginalPolicyRecovery": true
+  },
+  "proposalStatus": "Literal proposed region is frozen solely to bound ownership/rollout query; there is no complete changed source file, patch, tree, source plan, branch, compiler or runtime entry.",
+  "existingDownstreamInteraction": "HanlinMarkdownView.presentationDirection requires !imageConfig.enabled for its simple homogeneous wordReveal prose direction override. Enabling the existing config changes that guard's selection in ordinary builds; its code and the original live paragraph renderer are unchanged. No rendered direction, selection or animation parity is claimed without the original owner's acceptance."
+}

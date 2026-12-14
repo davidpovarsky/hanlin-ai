@@ -1,0 +1,580 @@
+{
+  "schema": "ROOT_MEDIA01_SOLE_SEMANTIC_AND_FIXED_PLAN_DISPOSITION_V1",
+  "status": "SOURCE_CLEAR_FIXED_PLAN_MECHANICAL_CLEAR_NO_CORRECTION",
+  "atUTC": "2026-12-14T00:18:30Z",
+  "peer": "/root",
+  "author": "/root/backlog_product",
+  "task": "1220491240936330",
+  "classification": "UNFLAGGED_CONSUMER_CONFIGURATION_PARITY",
+  "inputs": {
+    "candidate": {
+      "bytes": 714888,
+      "sha256": "2bc2ab3cf68f7d1d613ff32636f51422ce44208f902a542e9ed7e98b55e3dc09",
+      "gitBlob": "97cb774e22d94694b2af6c4ec61004da1446d4a2"
+    },
+    "originalFrontier": {
+      "bytes": 487480,
+      "sha256": "b7b551fd74045ea7e0d89fa81da0fe50cc6d6cc529c72c3cdb9d83d22a5e0f3e",
+      "gitBlob": "56d177f61b443490f66de9f37b368aec3e7f4999"
+    },
+    "plan": {
+      "bytes": 7611,
+      "sha256": "7dc54c6ac205488a570229a58828e252353963d4cb1be485ea52e25581bdc7fc",
+      "gitBlob": "310f718845b2d2a7be082790e4480b3cb2c3af80"
+    },
+    "preparedTreeRequest": {
+      "bytes": 17646,
+      "sha256": "fcf76690e9d7a4e1b0187db305a7aa93fe36eaf4714ba892d4fc1f05f6150407",
+      "gitBlob": "5549f6cf0b62e0844e7dfd7487cad953711bde57"
+    }
+  },
+  "consumption": {
+    "sourceReadHistory": "The full 16982-byte ChatMarkdownView preimage, original ImageConfig and SourceResolution, ImageData and BlockImageView were consumed in Root4523-4524. Exact HanlinMessageMarkdownView forwarding and HanlinMarkdownView configuration, bundledOnly and presentationDirection spans were consumed in Root4525 to close the prior combined-display truncation. No new source provider request was used for this review.",
+    "candidateRead": "Complete FINDINGS, CONTRACT and HANDOFF read from the already-held capsule; complete nine-call plan and exact full patch read. The one region and whole before/after identity are those fixed by the candidate.",
+    "definingSourcePins": [
+      {
+        "name": "source/hanlin-ai/AI_HLY/Downstream/ChatPresentation/ChatMarkdownView.swift",
+        "pin": {
+          "bytes": 16982,
+          "sha256": "f95492822760ba5d4396f45c330f0f4501c56ff95d8b3ec7b29c94cacde2a663",
+          "gitBlob": "2715b42cea2e5a55aecb722c752f36c3e8f4bae6"
+        }
+      },
+      {
+        "name": "source/hanlin-ai/Packages/HanlinPresentationSDK/Sources/HanlinChatUI/HanlinMessageMarkdownView.swift",
+        "pin": {
+          "bytes": 5246,
+          "sha256": "bc9e2881f02ecf7ff2e7956ce7c82a857cdbcd4ee9b1c1c46f4fb385f39502a7",
+          "gitBlob": "35d3f4b8f6fcdc257202fa9477659abb19cd8d3e"
+        }
+      },
+      {
+        "name": "source/hanlin-ai/Packages/HanlinPresentationSDK/Sources/HanlinChatUI/HanlinMarkdownView.swift",
+        "pin": {
+          "bytes": 14018,
+          "sha256": "58ae4645e7700887d0f7ba21946781a9c780e1ca2171df72747e545a55147a2d",
+          "gitBlob": "f819958b2eae10d17d30ed98fb6a551856ed4c72"
+        }
+      },
+      {
+        "name": "source/hanlin-streaming-markdown/Sources/MarkdownText/Models/ImageConfig.swift",
+        "pin": {
+          "bytes": 3261,
+          "sha256": "8b19050c0772fe6212ab3aab840ec0b5f6dbde612280b0c93df04c4e5f388a74",
+          "gitBlob": "6a3a82e39d2c4a18a00e14ac6c906f21a2b0e9fb"
+        }
+      },
+      {
+        "name": "source/hanlin-streaming-markdown/Sources/MarkdownText/Models/ImageConfig+SourceResolution.swift",
+        "pin": {
+          "bytes": 2967,
+          "sha256": "343506b31a9b4b37801b3cf9448ce0ef255141920800f43b6f5c45a6d330d587",
+          "gitBlob": "2a1aff5c0214be01495d26bf387c171f8628537e"
+        }
+      },
+      {
+        "name": "source/hanlin-streaming-markdown/Sources/MarkdownText/Models/MarkdownRenderConfig+Builders.swift",
+        "pin": {
+          "bytes": 10310,
+          "sha256": "d1d8a41e075cae4205c7ec14f894b44b4046967806a975af5f441ee5bde2562d",
+          "gitBlob": "b625b8c1dd509ac830ad15e9b63521994cbd1413"
+        }
+      },
+      {
+        "name": "source/hanlin-streaming-markdown/Sources/MarkdownText/MarkdownView.swift",
+        "pin": {
+          "bytes": 4556,
+          "sha256": "fd42275b135fb6e2b28853dc9b763f7cbc99bed2a37c1aea71f151eb068cf0f8",
+          "gitBlob": "78cf0e116806d3337ad26f8ed5c6d0c4483add8e"
+        }
+      },
+      {
+        "name": "source/hanlin-streaming-markdown/Sources/MarkdownText/Parser/MarkdownParser.swift",
+        "pin": {
+          "bytes": 1604,
+          "sha256": "bd66c7b673a32747df9aacf228c7fdf93e225c16642ae0c13f46fcb23b062f3d",
+          "gitBlob": "f8bc641a9cd07dd3e4bc48ca32d2b32b3d75dd8b"
+        }
+      },
+      {
+        "name": "source/hanlin-streaming-markdown/Sources/MarkdownText/Parser/MarkdownParserImpl.swift",
+        "pin": {
+          "bytes": 1824,
+          "sha256": "22106e45c6bc0e2eb02f723b16cb154cae8b1fae07290bf7e1b16be066062553",
+          "gitBlob": "17c3e2302f18d183048f38ab200c0d6c5824e9aa"
+        }
+      },
+      {
+        "name": "source/hanlin-streaming-markdown/Sources/MarkdownText/Parser/MarkdownDocumentParser.swift",
+        "pin": {
+          "bytes": 1973,
+          "sha256": "f76d399cbef77b767a6bc265c523d13255651351169979ed896ad341c6b36aaf",
+          "gitBlob": "9f4fb5ed1fe6a14cb0415381c8ef5533eade090b"
+        }
+      },
+      {
+        "name": "source/hanlin-streaming-markdown/Sources/MarkdownText/Parser/MarkdownParseOption.swift",
+        "pin": {
+          "bytes": 2254,
+          "sha256": "8ed0839afc2af0b5c13e579f29fd4dfede8fca79b0da9ccfc022d2ab101bc6e9",
+          "gitBlob": "6dc99ef1aed4efbcdfe903d50e3b017724a531ae"
+        }
+      },
+      {
+        "name": "source/hanlin-streaming-markdown/Sources/MarkdownText/Block/Paragraph+.swift",
+        "pin": {
+          "bytes": 3174,
+          "sha256": "9ce2e7f9f7de3a13b41e29eed7a8307d9fda5a4ab9a3cf4ceab4ca9becaa2dff",
+          "gitBlob": "d1162c04f5a18f473387fbfb17aa26ea146ddab5"
+        }
+      },
+      {
+        "name": "source/hanlin-streaming-markdown/Sources/MarkdownText/UI/BlockView.swift",
+        "pin": {
+          "bytes": 3142,
+          "sha256": "04f60269e1ee257edfa3d0f1f08fa0db634603a98d49b6e52f348f0b177d362e",
+          "gitBlob": "aa151d82cf1107c238352da511176c853053aca3"
+        }
+      },
+      {
+        "name": "source/hanlin-streaming-markdown/Sources/MarkdownText/Models/ImageData.swift",
+        "pin": {
+          "bytes": 2625,
+          "sha256": "fe51b87df7d40f70f233015b91fa3067373df47242bb258ac7738bc202dc0639",
+          "gitBlob": "2bfb77419f45aae881ab2ed08c72de9e51065247"
+        }
+      },
+      {
+        "name": "source/hanlin-streaming-markdown/Sources/MarkdownText/UI/Images/BlockImageView.swift",
+        "pin": {
+          "bytes": 2739,
+          "sha256": "b1a55fe410c0dc6991ef620fb4abd2f098cdfe463754f6fee39cbd07d0a5bf0e",
+          "gitBlob": "93c7fe2a5f0e555d6c3d865dc2230940d6e7f2e6"
+        }
+      }
+    ],
+    "manifestAndFork": "Existing current54 package manifests and pinned104a dependency provenance are reused from the original frontier; no dependency move or current-Main equivalence is inferred.",
+    "mechanics": "Root adopts H's first delegated mechanical qualification 4b1c45df once. Its exact complete 72891-byte report is authenticated locally; Root does not replay its original-provider/tree/patch checks. Root alone gives the sole new semantic verdict and final finite publication disposition."
+  },
+  "review": [
+    {
+      "subject": "Exact local change",
+      "finding": "The only edit removes the local #if HANLIN_A2UI_POC, #else, disabled return and #endif in ChatMarkdownView.imageConfig. The per-view allowsRemoteImages early return and existing enabled remote/fullscreen initializer remain literal. No surrounding caller, browser, selection, copy, long-press or code-fence code changes.",
+      "decision": "CLEAR"
+    },
+    {
+      "subject": "Existing Main behavior and scope",
+      "finding": "The current original Main owner positively reports that Main already defines HANLIN_A2UI_POC. Both defined-flag branches select the same configuration before and after this edit. The source improvement is consistency for an unflagged consumer with allowsRemoteImages=true; it is not evidence that current Main images were broken or repaired. No current unflagged native consumer or successful runtime is asserted.",
+      "decision": "CLEAR_WITH_EXPLICIT_SCOPE"
+    },
+    {
+      "subject": "Configuration propagation",
+      "finding": "ChatMarkdownView forwards its image configuration to HanlinMessageMarkdownView. That wrapper stores and forwards it into HanlinMarkdownView. HanlinMarkdownView first applies the existing host configuration transform and then permittedImageConfiguration; bundledOnly filters remote image types after that transform. The parser configuration overload takes the resulting enabled flag. Thus this edit uses the existing policy pipeline without a second loader or bypass.",
+      "decision": "CLEAR"
+    },
+    {
+      "subject": "Original source admission",
+      "finding": "The existing ImageConfig source resolver admits initial HTTPS URLs with a host, with an empty allowedDomains list retaining its original any-host semantics. A populated list uses its existing case-insensitive exact/subdomain matching. Initial http/data/file inputs are not admitted through that remote branch. This edit does not introduce a new host policy and does not prove redirect, credentials, private-address, transport, size, decode or cache restrictions beyond that original implementation.",
+      "decision": "CLEAR_ORIGINAL_POLICY_REUSED"
+    },
+    {
+      "subject": "Existing image display",
+      "finding": "The original ImageData and BlockImageView continue to provide their existing AsyncImage success/loading/failure path, retained cache, alternate-text accessibility and fullscreen flag behavior. Their defining bodies are unchanged. Loading, retry, decode/resource behavior, fullscreen/pinch usability and actual device acceptance are not established by source inspection.",
+      "decision": "CLEAR_SOURCE_ONLY"
+    },
+    {
+      "subject": "Streaming and direction interaction",
+      "finding": "HanlinMarkdownView.presentationDirection uses !imageConfig.enabled as one prerequisite for its simple uniform-direction wordReveal override. In an unflagged allowsRemoteImages=true consumer the new enabled configuration selects the existing layoutDirection fallback even for otherwise plain text. The current flagged Main already selects that path. The live paragraph renderer and its direction implementation are unchanged. This is a real static interaction, not proof of unflagged LTR/RTL/streaming visual parity; it remains part of the original native UI acceptance.",
+      "decision": "CLEAR_WITH_EXPLICIT_RUNTIME_LIMIT"
+    },
+    {
+      "subject": "Requirement and ownership authority",
+      "finding": "The original current Main task and parent disposition requires permitted HTTPS/fullscreen and holds no narrower permanent domain-list or POC-only source restriction. Current user-authorized main-app work supersedes earlier Lab-first sequencing for this exact local proposal while preserving original functional and resource acceptance. Main and SDK exact hunk owner joins and local H/M NONE are already held. PRO supplied only its bounded Notebook-held NONE; no global PRO clearance is invented. No UI Lab branch is merged.",
+      "decision": "CLEAR_EXACT_ISOLATED_SOURCE_SCOPE"
+    }
+  ],
+  "staticConfigurationCases": [
+    {
+      "oldFlagDefined": true,
+      "allowsRemoteImages": false,
+      "before": "disabled",
+      "after": "disabled"
+    },
+    {
+      "oldFlagDefined": true,
+      "allowsRemoteImages": true,
+      "before": "existing enabled HTTPS/fullscreen configuration",
+      "after": "same literal configuration"
+    },
+    {
+      "oldFlagDefined": false,
+      "allowsRemoteImages": false,
+      "before": "disabled",
+      "after": "disabled"
+    },
+    {
+      "oldFlagDefined": false,
+      "allowsRemoteImages": true,
+      "before": "disabled by local conditional branch",
+      "after": "existing enabled HTTPS/fullscreen configuration"
+    }
+  ],
+  "caseQualification": "Static reasoning over the exact conditional branches; no Swift invocation, generated predicate test or runtime pass.",
+  "exactChange": {
+    "path": "AI_HLY/Downstream/ChatPresentation/ChatMarkdownView.swift",
+    "before": {
+      "bytes": 16982,
+      "sha256": "f95492822760ba5d4396f45c330f0f4501c56ff95d8b3ec7b29c94cacde2a663",
+      "gitBlob": "2715b42cea2e5a55aecb722c752f36c3e8f4bae6"
+    },
+    "after": {
+      "bytes": 16900,
+      "sha256": "04403c439d54357486d13cb4188c63a818fa048a314da27317e938b5ca0a5f65",
+      "gitBlob": "116b9c2f3019e1a86c7b5517f2870ff2f2cb7c82"
+    },
+    "patch": {
+      "bytes": 621,
+      "sha256": "80d424deba15b3df420b484249b6315d162685a286423197ab0c480c2065a60d",
+      "gitBlob": "b32ba93af6478539f68863cbee12be3843db5d49"
+    },
+    "inverse": {
+      "bytes": 621,
+      "sha256": "ad8fc16436a8daa829de8a3e7a3d2fae838a308ed1b589fc5af7d0482acaa2f8",
+      "gitBlob": "05d9c5455bb045ec22d580d491d3ccddd3f8d512"
+    },
+    "literal": {
+      "before": "    private var imageConfig: ImageConfig {\n        guard allowsRemoteImages else { return .disabled }\n        #if HANLIN_A2UI_POC\n        return ImageConfig(enabled: true,\n            allowedImageTypes: [.remote(allowedDomains: [])], fullscreenViewerEnabled: true)\n        #else\n        return .disabled\n        #endif\n    }",
+      "after": "    private var imageConfig: ImageConfig {\n        guard allowsRemoteImages else { return .disabled }\n        return ImageConfig(enabled: true,\n            allowedImageTypes: [.remote(allowedDomains: [])], fullscreenViewerEnabled: true)\n    }",
+      "beforePin": {
+        "bytes": 324,
+        "sha256": "81329bbf433c8f4033bb76835323e3140fa01f15d1204a1df7b7246e210b2d5f",
+        "gitBlob": "735b2b66c748df1d5a19a2706699eed6ff9fd7a1"
+      },
+      "afterPin": {
+        "bytes": 242,
+        "sha256": "f516fc909fba42d3185d04b586b8ba2c0dee802cf84d2f8141c927ac75b34333",
+        "gitBlob": "a5ce5ea64ee8f854d8c742d17b170427e584f518"
+      },
+      "startLine": 192,
+      "wholeForward": true,
+      "wholeInverse": true,
+      "outside": [
+        {
+          "i": 0,
+          "pin": {
+            "bytes": 10509,
+            "sha256": "9b274d624a30f2ea995d9d3d56ecdcc48500f0960294b3fd143cf88914e3b721",
+            "gitBlob": "0e3cca68bba0b1ef1a626147f09b69b4644d2174"
+          }
+        },
+        {
+          "i": 1,
+          "pin": {
+            "bytes": 6149,
+            "sha256": "fa426c23166dde1a4a7384528fbfda06464fcb29af86aa4d1fe961b27266cf09",
+            "gitBlob": "f5afe9dd40d72bfab13c5314be5d6710bfc04489"
+          }
+        }
+      ]
+    },
+    "hunks": 1,
+    "additions": 0,
+    "deletions": 4
+  },
+  "ownerReceiptReferences": {
+    "main": "msg-e1d5200bc72e47d1be9eeee801300ec0",
+    "sdk": "msg-f56bb76199754a42b598e6e7dc25df6a",
+    "proBounded": "msg-e25539f0a93543659386884bcc823552",
+    "scope": "Exact local imageConfig guard removal only; existing resolved answers reused without another approval round."
+  },
+  "frozenPublication": {
+    "parent": "54e6908d845cc76d7802020319c5b4cfb4608ff1",
+    "baseTree": "6823ff42cc457cc5ea54ddc09f534205d84530e6",
+    "expectedTree": "a6f7ce88959ffa216d1ea00c0eb319c6e1e1e7a3",
+    "branch": "hanlin/markdown-image-unflagged-parity-54-8c41bf36",
+    "sequence": [
+      "R01",
+      "W01",
+      "W02",
+      "R02",
+      "R03",
+      "R04",
+      "R05",
+      "W03",
+      "R06"
+    ],
+    "permittedActualCommitSubstitutions": [
+      "R02",
+      "R03",
+      "R04",
+      "W03"
+    ],
+    "sourceCallsEntered": 0,
+    "disposition": "Root source semantics and fixed-plan qualification are CLEAR. B alone may prepare its author reception against this exact peer and frozen97cb/310f/W015549. The later explicit Root entry message authorizes only the unchanged nine calls once; no source entry is granted by the evidence blob alone."
+  },
+  "execution": {
+    "compiler": "NOT_RUN",
+    "productTests": "NOT_RUN",
+    "native": "NOT_RUN",
+    "hostCalls": 0,
+    "liveImageRequests": 0,
+    "sourceProviderRefetches": 0,
+    "semanticPeerCountForThisChange": 1
+  },
+  "taskDisposition": "Original MEDIA01 task remains OPEN. Original media resource, security, selection, streaming, RTL and physical acceptance remain with their existing owners.",
+  "correctionsRequired": [],
+  "mechanicalAdoption": {
+    "peer": "/root/hanlin_release",
+    "proof": {
+      "bytes": 72891,
+      "sha256": "78af63276d57818c7fe254379d67a6d709d97eecda08b858f36afdb2a5b5e37b",
+      "gitBlob": "4b1c45df78aae0c5f96800f359e485c273fd3bf9"
+    },
+    "status": "MECHANICAL_CLEAR_NO_CORRECTION_SOURCE_PLAN_UNENTERED",
+    "source": {
+      "path": "AI_HLY/Downstream/ChatPresentation/ChatMarkdownView.swift",
+      "mode": "100644",
+      "before": {
+        "bytes": 16982,
+        "sha256": "f95492822760ba5d4396f45c330f0f4501c56ff95d8b3ec7b29c94cacde2a663",
+        "gitBlob": "2715b42cea2e5a55aecb722c752f36c3e8f4bae6"
+      },
+      "after": {
+        "bytes": 16900,
+        "sha256": "04403c439d54357486d13cb4188c63a818fa048a314da27317e938b5ca0a5f65",
+        "gitBlob": "116b9c2f3019e1a86c7b5517f2870ff2f2cb7c82"
+      },
+      "patch": {
+        "bytes": 621,
+        "sha256": "80d424deba15b3df420b484249b6315d162685a286423197ab0c480c2065a60d",
+        "gitBlob": "b32ba93af6478539f68863cbee12be3843db5d49"
+      },
+      "inversePatch": {
+        "bytes": 621,
+        "sha256": "ad8fc16436a8daa829de8a3e7a3d2fae838a308ed1b589fc5af7d0482acaa2f8",
+        "gitBlob": "05d9c5455bb045ec22d580d491d3ccddd3f8d512"
+      },
+      "wholeForward": true,
+      "wholeReverse": true,
+      "explicitInverseForward": true,
+      "explicitInverseReverse": true,
+      "hunks": 1,
+      "additions": 0,
+      "deletions": 4,
+      "removedBytes": 82,
+      "originalFrontierPreimageExact": true,
+      "literalRegion": {
+        "before": {
+          "bytes": 324,
+          "sha256": "81329bbf433c8f4033bb76835323e3140fa01f15d1204a1df7b7246e210b2d5f",
+          "gitBlob": "735b2b66c748df1d5a19a2706699eed6ff9fd7a1"
+        },
+        "after": {
+          "bytes": 242,
+          "sha256": "f516fc909fba42d3185d04b586b8ba2c0dee802cf84d2f8141c927ac75b34333",
+          "gitBlob": "a5ce5ea64ee8f854d8c742d17b170427e584f518"
+        },
+        "startLine": 192
+      },
+      "unchangedSpans": [
+        {
+          "bytes": 10509,
+          "sha256": "9b274d624a30f2ea995d9d3d56ecdcc48500f0960294b3fd143cf88914e3b721",
+          "gitBlob": "0e3cca68bba0b1ef1a626147f09b69b4644d2174"
+        },
+        {
+          "bytes": 6149,
+          "sha256": "fa426c23166dde1a4a7384528fbfda06464fcb29af86aa4d1fe961b27266cf09",
+          "gitBlob": "f5afe9dd40d72bfab13c5314be5d6710bfc04489"
+        }
+      ]
+    },
+    "parent": {
+      "sha": "54e6908d845cc76d7802020319c5b4cfb4608ff1",
+      "baseTree": "6823ff42cc457cc5ea54ddc09f534205d84530e6",
+      "completeActualCommitMember": "reused/base/actual/MAIN54E-COMMIT.json",
+      "completeActualCommitPin": {
+        "bytes": 1437,
+        "sha256": "ad387193644b5a94b7b9e83e97d8ac0dd1f94c8b28ddb2b0857fc9cb068856a1",
+        "gitBlob": "21b4097ecc963c6b9a9d3a331acf75d13fd82976"
+      },
+      "currentOriginalParentOf54": [
+        {
+          "sha": "c24df5c267ed3a6df66066dea500d53fd86b029f",
+          "url": "https://api.github.com/repos/davidpovarsky/hanlin-ai/git/commits/c24df5c267ed3a6df66066dea500d53fd86b029f",
+          "html_url": "https://github.com/davidpovarsky/hanlin-ai/commit/c24df5c267ed3a6df66066dea500d53fd86b029f"
+        }
+      ],
+      "futureW02SoleParentIs54": true
+    },
+    "plan": {
+      "pin": {
+        "bytes": 7611,
+        "sha256": "7dc54c6ac205488a570229a58828e252353963d4cb1be485ea52e25581bdc7fc",
+        "gitBlob": "310f718845b2d2a7be082790e4480b3cb2c3af80"
+      },
+      "completePlanRead": true,
+      "branch": "hanlin/markdown-image-unflagged-parity-54-8c41bf36",
+      "expectedTree": "a6f7ce88959ffa216d1ea00c0eb319c6e1e1e7a3",
+      "message": "Keep Markdown image configuration consistent without the POC flag\n\nRemove only the local imageConfig compilation guard and reuse the existing\nallowsRemoteImages, HTTPS/domain policy, bundledOnly filtering and viewer.\nMain already defines HANLIN_A2UI_POC according to its current owner; this\nisolated change establishes unflagged-consumer parity, not a Main image fix.\nNative media, selection and streaming acceptance remain separate.",
+      "W01": {
+        "bytes": 17646,
+        "sha256": "fcf76690e9d7a4e1b0187db305a7aa93fe36eaf4714ba892d4fc1f05f6150407",
+        "gitBlob": "5549f6cf0b62e0844e7dfd7487cad953711bde57"
+      },
+      "singleContentEntryExact": true,
+      "calls": [
+        {
+          "id": "R01",
+          "tool": "github_fetch",
+          "literalRequestPin": {
+            "bytes": 133,
+            "sha256": "e775b0282283ea32ef2e6ceb1caa94c1a9fbbe18f28db98a895106fa62d83b0b",
+            "gitBlob": "6e51996f963dc2f47bae1d9687a2c3748778b521"
+          },
+          "request": {
+            "url": "https://api.github.com/repos/davidpovarsky/hanlin-ai/git/ref/heads/hanlin/markdown-image-unflagged-parity-54-8c41bf36"
+          },
+          "actualW02SubstitutionAllowed": false
+        },
+        {
+          "id": "W01",
+          "tool": "github_create_tree",
+          "literalRequestPin": {
+            "bytes": 17646,
+            "sha256": "fcf76690e9d7a4e1b0187db305a7aa93fe36eaf4714ba892d4fc1f05f6150407",
+            "gitBlob": "5549f6cf0b62e0844e7dfd7487cad953711bde57"
+          },
+          "request": {
+            "member": "publication/PREPARED-TREE-REQUEST.json",
+            "wholeContentPin": {
+              "bytes": 16900,
+              "sha256": "04403c439d54357486d13cb4188c63a818fa048a314da27317e938b5ca0a5f65",
+              "gitBlob": "116b9c2f3019e1a86c7b5517f2870ff2f2cb7c82"
+            }
+          },
+          "actualW02SubstitutionAllowed": false
+        },
+        {
+          "id": "W02",
+          "tool": "github_create_commit",
+          "literalRequestPin": {
+            "bytes": 630,
+            "sha256": "89663d54049988736e2da8aa0bcc65dd20710ed8f35cf35bb2c42c903c11abe8",
+            "gitBlob": "f0a0aa97e466f88bc6379b3135d69cd838743b4d"
+          },
+          "request": {
+            "repository_full_name": "davidpovarsky/hanlin-ai",
+            "parent_sha": "54e6908d845cc76d7802020319c5b4cfb4608ff1",
+            "tree_sha": "a6f7ce88959ffa216d1ea00c0eb319c6e1e1e7a3",
+            "message": "Keep Markdown image configuration consistent without the POC flag\n\nRemove only the local imageConfig compilation guard and reuse the existing\nallowsRemoteImages, HTTPS/domain policy, bundledOnly filtering and viewer.\nMain already defines HANLIN_A2UI_POC according to its current owner; this\nisolated change establishes unflagged-consumer parity, not a Main image fix.\nNative media, selection and streaming acceptance remain separate."
+          },
+          "actualW02SubstitutionAllowed": false
+        },
+        {
+          "id": "R02",
+          "tool": "github_fetch",
+          "literalRequestPin": {
+            "bytes": 97,
+            "sha256": "996b377d047f1f596956b463bb918b4c4e4ebb9a8d3030cd856127f4f22a0288",
+            "gitBlob": "550d86b42b1514116e7e002037aed7a8c5148d77"
+          },
+          "request": {
+            "url": "https://api.github.com/repos/davidpovarsky/hanlin-ai/git/commits/<ACTUAL_W02_SHA>"
+          },
+          "actualW02SubstitutionAllowed": true
+        },
+        {
+          "id": "R03",
+          "tool": "github_fetch",
+          "literalRequestPin": {
+            "bytes": 93,
+            "sha256": "9dad2c9ac31de2b226d504aeb46c5de0f900b8ffe974f0d81e821053871ba109",
+            "gitBlob": "5c939a98812490164475eddb73c96227379a1738"
+          },
+          "request": {
+            "url": "https://api.github.com/repos/davidpovarsky/hanlin-ai/commits/<ACTUAL_W02_SHA>"
+          },
+          "actualW02SubstitutionAllowed": true
+        },
+        {
+          "id": "R04",
+          "tool": "github_fetch_file",
+          "literalRequestPin": {
+            "bytes": 179,
+            "sha256": "5a441f540a9da1551cde60188e4e01c6bfea0ea56282c62ed2ae26272940675c",
+            "gitBlob": "00051dc54f823cbea1aa54177f384f9f7dbbb354"
+          },
+          "request": {
+            "repository_full_name": "davidpovarsky/hanlin-ai",
+            "path": "AI_HLY/Downstream/ChatPresentation/ChatMarkdownView.swift",
+            "ref": "<ACTUAL_W02_SHA>",
+            "encoding": "utf-8"
+          },
+          "actualW02SubstitutionAllowed": true
+        },
+        {
+          "id": "R05",
+          "tool": "github_fetch",
+          "literalRequestPin": {
+            "bytes": 133,
+            "sha256": "e775b0282283ea32ef2e6ceb1caa94c1a9fbbe18f28db98a895106fa62d83b0b",
+            "gitBlob": "6e51996f963dc2f47bae1d9687a2c3748778b521"
+          },
+          "request": {
+            "url": "https://api.github.com/repos/davidpovarsky/hanlin-ai/git/ref/heads/hanlin/markdown-image-unflagged-parity-54-8c41bf36"
+          },
+          "actualW02SubstitutionAllowed": false
+        },
+        {
+          "id": "W03",
+          "tool": "github_create_branch",
+          "literalRequestPin": {
+            "bytes": 156,
+            "sha256": "87daf807f306e8c36200edaf29caea158a55210b05e241e9e6926a2e9b9b370d",
+            "gitBlob": "948f208174454c454ab8113a2bcddf854d185428"
+          },
+          "request": {
+            "repository_full_name": "davidpovarsky/hanlin-ai",
+            "branch_name": "hanlin/markdown-image-unflagged-parity-54-8c41bf36",
+            "sha": "<ACTUAL_W02_SHA>"
+          },
+          "actualW02SubstitutionAllowed": true
+        },
+        {
+          "id": "R06",
+          "tool": "github_fetch",
+          "literalRequestPin": {
+            "bytes": 133,
+            "sha256": "e775b0282283ea32ef2e6ceb1caa94c1a9fbbe18f28db98a895106fa62d83b0b",
+            "gitBlob": "6e51996f963dc2f47bae1d9687a2c3748778b521"
+          },
+          "request": {
+            "url": "https://api.github.com/repos/davidpovarsky/hanlin-ai/git/ref/heads/hanlin/markdown-image-unflagged-parity-54-8c41bf36"
+          },
+          "actualW02SubstitutionAllowed": false
+        }
+      ],
+      "onlyActualW02Slots": [
+        "R02",
+        "R03",
+        "R04",
+        "W03"
+      ],
+      "creates": 3,
+      "reads": 6,
+      "sourceCallsEntered": 0
+    },
+    "all12RawHashesAndFourWholeInversesExact": true,
+    "allAncestorAndSourceRowsConnected": true,
+    "limits": [
+      "No second semantic review of the local guard removal or original Markdown image producers was performed.",
+      "This is unflagged-consumer parity as frozen. No current Main image fix, permission expansion, native media/security/streaming result or Main adoption is inferred.",
+      "No original source/API GET, compiler, product test, native operation or source/ref mutation occurred. Only one complete local candidate input was consumed.",
+      "The two future exact branch-absence reads, actual W02 commit and all publication readbacks remain unentered. No current branch absence is claimed.",
+      "All provider restoration checks use complete already-included bodies and declared leaves; no new original provider request was made.",
+      "Root alone supplies the sole new semantic verdict and final entry; B remains sole publisher of this fixed nine-call plan."
+    ],
+    "rootDisposition": "ADOPTED_NO_CORRECTION_NO_SECOND_PRODUCT_OR_SEMANTIC_REVIEW"
+  }
+}

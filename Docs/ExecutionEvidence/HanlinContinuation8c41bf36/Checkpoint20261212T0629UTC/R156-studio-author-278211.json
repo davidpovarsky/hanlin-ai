@@ -1,0 +1,140 @@
+{
+  "schema": "M_STUDIO_COPY_PRODUCTION_AND_FIXTURE_AUTHOR_RECEPTION_V1",
+  "author": "/root/miniapps_release",
+  "solePeer": "/root",
+  "createdAtUTC": "2026-12-13T23:12:24.345Z",
+  "status": "FULL_SOLE_SOURCE_PEER_CONSUMED_NO_CORRECTION",
+  "peer": {
+    "bytes": 49138,
+    "sha256": "46725c28b2a264c6355ba6893312206769bfdd701ebedddd1b25d2404a6cb3e5",
+    "gitBlob": "18373e5a0fd2d0322d0d3c8ae7b324077b5f241b"
+  },
+  "input": {
+    "request": {
+      "url": "https://api.github.com/repos/davidpovarsky/hanlin-ai/git/blobs/18373e5a0fd2d0322d0d3c8ae7b324077b5f241b"
+    },
+    "enteredAtUTC": "2026-12-13T23:11:32.137Z",
+    "returnedAtUTC": "2026-12-13T23:11:32.554Z",
+    "completeProviderPin": {
+      "bytes": 109739,
+      "sha256": "9f9bd8a8bfb0c60ccb067ad12684a78a943b7a56399781aae7f2b6ee3db8d942",
+      "gitBlob": "a521ce76159512fd91e2f3600e33e7a26dc3bb6b"
+    },
+    "completeCapsulePin": {
+      "bytes": 49138,
+      "sha256": "46725c28b2a264c6355ba6893312206769bfdd701ebedddd1b25d2404a6cb3e5",
+      "gitBlob": "18373e5a0fd2d0322d0d3c8ae7b324077b5f241b"
+    },
+    "entries": 8,
+    "aggregateBytes": 43678
+  },
+  "reportsConsumed": [
+    "peer/HANDOFF.json",
+    "peer/SEMANTIC-REVIEW.json",
+    "proof/ROOT-MECHANICAL.json",
+    "proof/COMBINED-ROOT-PROPOSAL.json"
+  ],
+  "exactReviewedEqualities": [
+    {
+      "name": "reviewed/PRODUCTION.patch",
+      "pin": {
+        "bytes": 8066,
+        "sha256": "864216f92b43e2ca1989f150d04d679f76fafd63f1eeabf0030468bd9850029c",
+        "gitBlob": "efeb23f1ebcceed035e41c8c874c53d4067a283a"
+      },
+      "equalsOriginalFrozenText": true
+    },
+    {
+      "name": "reviewed/FIXTURE.patch",
+      "pin": {
+        "bytes": 3923,
+        "sha256": "24e8edfdbe11aca63552f63c7597c6ded28691eacfdca1300d0f9ff4ec6879f2",
+        "gitBlob": "921f6d17cdcf84003a2017f8e3514dcd37b7df54"
+      },
+      "equalsOriginalFrozenText": true
+    },
+    {
+      "name": "reviewed/PRODUCTION-CONTRACT.json",
+      "pin": {
+        "bytes": 4805,
+        "sha256": "bcef69f47128db44e4467c083212f0f8617ccaa74f73708fe9f1f2d928eb2efc",
+        "gitBlob": "794f17ad1c9405fe915667ec1b571c6e56ed5645"
+      },
+      "equalsOriginalFrozenText": true
+    },
+    {
+      "name": "reviewed/FIXTURE-CONTRACT.json",
+      "pin": {
+        "bytes": 3195,
+        "sha256": "30fd40c37e53befebf4c4875b93969d0cfe9b08f139e4a5c6f466de6a8bb93f8",
+        "gitBlob": "5de98a6981f3a545b14b1218ba61c9a283e3668e"
+      },
+      "equalsOriginalFrozenText": true
+    }
+  ],
+  "production": {
+    "bytes": 1058975,
+    "sha256": "32b69bc4929730a27f4f3ddda4041a9e86970437a4d5373618e60aed17d8931a",
+    "gitBlob": "a7bd8490cded6113427301d84d734fafa23f2f6c"
+  },
+  "fixture": {
+    "bytes": 172673,
+    "sha256": "bec4d1529946b047378c0f89889dc37193cf0ac89f4ca443bcecec8872efaa88",
+    "gitBlob": "05e6e2c42cc86c682bed7209f54357fdb2556bde"
+  },
+  "acceptedVerdict": "SOURCE_CLEAR_NO_CORRECTION",
+  "acceptance": {
+    "actualBlockingPath": "Real Gallery action and original importer completion use the synchronous copier. The new worker moves source resolution and copying off the UI actor.",
+    "originalCopier": "All original2143 bytes remain exact; no path/no-overwrite/security-coordination or copy semantics are replaced.",
+    "uiLifetime": "Per-view retained task, single admission, explicit MainActor updates, disappearance cancellation, and handle release after actual completion.",
+    "securityScope": "Successful original startAccessing remains balanced across awaited worker termination.",
+    "cancellation": "Cooperative checks before resolution/copy and after completion; no physical interrupt, rollback, atomic-copy or cross-window guarantee.",
+    "callbackContract": "fileImporter is not falsely described as explicitly MainActor by the API. The new helper and task are explicitly MainActor; compilation remains unrun.",
+    "fixture": "Two genuine new methods append78 lines; all9689 original fixture bytes and eight methods exact; three planned wrapper calls are a source count.",
+    "combinedPublication": "One future three-file create-only plan on54 must carry both production bodies and fixture together, retaining whole54 siblings.",
+    "targetLimit": "Original696312 immutable54 target membership remains separate from original Main's current8175/successor production-inclusion/target receipt."
+  },
+  "liveLimits": {
+    "currentOwners": "SDK original0847 allfour exactregionNONE reported12885. Main production and both fixture current joins remain pending at this receipt.",
+    "sourceBranch": null,
+    "sourceCalls": 0,
+    "compiler": 0,
+    "tests": 0,
+    "discovery": 0,
+    "host": 0,
+    "native": 0,
+    "newMethods": 2,
+    "plannedWrapperInvocations": 3,
+    "oldMethodsUnselected": 8,
+    "actualFilesICloudSwiftUILifetimeAcceptance": false
+  },
+  "unchangedFiles": [
+    {
+      "path": "HanlinMiniAppsApp/MiniAppsDeveloperStudio.swift",
+      "pin": {
+        "bytes": 89877,
+        "sha256": "47a50efd994930dff7ea1d643a51717259f0d8668b339e13afee2030ae87f117",
+        "gitBlob": "d81d6d6b74b925e5c9858795916f252153e8283b"
+      }
+    },
+    {
+      "path": "AI_HLY/Downstream/RuntimeCore/UI/MiniAppsDeveloperWorkspace.swift",
+      "pin": {
+        "bytes": 15037,
+        "sha256": "01637d80333a53be54f1e4c002e57d4c2e20b6e0c49dbe5dd8178009a1b99704",
+        "gitBlob": "a15ef1fcacbbb213031e22f274f6a72f70273706"
+      }
+    },
+    {
+      "path": "HanlinMiniAppsTests/MiniAppsDeveloperWorkspaceTests.swift",
+      "pin": {
+        "bytes": 13203,
+        "sha256": "a2b3411ab85ebbb7a8944f74b050b78b24cc6d34efde3d518b2ae9db711487dd",
+        "gitBlob": "6be4d7d7d435edbc9b68f499a8374230bd72082e"
+      }
+    }
+  ],
+  "combinedRootProposal": "d3a8ead2764d252b6e3663c17d098a2e571cef99",
+  "noSecondSemanticReview": true,
+  "noSourceOrRuntimeActionFromReceipt": true
+}

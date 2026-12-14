@@ -1,0 +1,214 @@
+{
+  "schema": "ROOT_NATIVE_ACTION_EAD79_PLAN_MECHANICAL_V1",
+  "atUTC": "2026-12-13T23:15:34.957490+00:00",
+  "status": "EXACT_SOURCE_AND_FROZEN_PLAN_QUALIFIED_CURRENT_MAIN_JOIN_STILL_REQUIRED",
+  "candidate": {
+    "bytes": 665544,
+    "sha256": "161c96aa4b81caef4f295cb7e0f42cfa9e5bde2aef4ade0caf48ca851bee737d",
+    "gitBlob": "ead79a05382d6d3955b6608b95f2e87d78bf6f1b"
+  },
+  "members": 95,
+  "aggregateBytes": 596642,
+  "plan": {
+    "bytes": 8443,
+    "sha256": "e6b58403288ca00883b01a1360a19a1ab12f981e4f42e114e0bd21ca772cb5e7",
+    "gitBlob": "c107dfd4f82e8110b132c437871b10a99ef4105b"
+  },
+  "W01": {
+    "bytes": 38086,
+    "sha256": "8ec99798edb9cf805e1bf8992f357c2f4864b81846ca4d6b60a1083895959e09",
+    "gitBlob": "317b6c57dec300382968c9dcf03851e136b98a7b"
+  },
+  "actualParent": "25100d3d8d7694786bffa77c31b9afc28ce95631",
+  "baseTree": "29a442b864ed0fc1f2ce7068c619b9a9ea5bbda0",
+  "expectedTree": "d4004ab08720bd2f01d0aa8bbb28fa896aac4007",
+  "wholeChanges": [
+    {
+      "path": "AI_HLY/NativeAgentExtensions/UI/NativeUIRenderer.swift",
+      "before": {
+        "bytes": 31354,
+        "sha256": "5c7458a76d03cd504b975926b3345e09276ca11431141bed501bee81d8d4d0c4",
+        "gitBlob": "be7c67b138b357adc131ea1d495d80248afcafd8"
+      },
+      "after": {
+        "bytes": 31793,
+        "sha256": "8ecef915c45f712f5007919dbe6b9f57746e51cd5416e4c2915183210a579905",
+        "gitBlob": "d1205257e4a91f19d0717884784cbd0c77ab6c9d"
+      },
+      "wholeForward": true,
+      "wholeInverse": true,
+      "hunks": 3,
+      "additions": 12,
+      "deletions": 4
+    },
+    {
+      "path": "Packages/HanlinPresentationSDK/Sources/HanlinLocalization/Resources/NativeResults.xcstrings",
+      "before": {
+        "bytes": 3948,
+        "sha256": "777792cabf284bd27e3f111833f5b9d0b1c255650aa2a04719b70591c2b49cc2",
+        "gitBlob": "728b97c1ea21a5365463830e7909c4ccec0fc83c"
+      },
+      "after": {
+        "bytes": 4382,
+        "sha256": "80b59b6a47365c0059a84ac4348e304d8d60608e763da110ca48729bf6368bab",
+        "gitBlob": "c5eee97249b9fbd5e40fb5bdfac8f0b64efad744"
+      },
+      "wholeForward": true,
+      "wholeInverse": true,
+      "hunks": 1,
+      "additions": 17,
+      "deletions": 0
+    }
+  ],
+  "fullParentTerminalSourcesAndTenEventMembersExact": true,
+  "treeProof": [
+    {
+      "path": "ROOT",
+      "current": "29a442b864ed0fc1f2ce7068c619b9a9ea5bbda0",
+      "proposed": "d4004ab08720bd2f01d0aa8bbb28fa896aac4007",
+      "inverse": "29a442b864ed0fc1f2ce7068c619b9a9ea5bbda0",
+      "rows": 55,
+      "onlyChanges": [
+        "AI_HLY",
+        "Packages"
+      ],
+      "preserved": 53
+    },
+    {
+      "path": "AI_HLY",
+      "current": "dca8b0965592dcba2c36bf19a05197beb628501c",
+      "proposed": "701514ada32406b8bfe36576ddebb17221a24c49",
+      "inverse": "dca8b0965592dcba2c36bf19a05197beb628501c",
+      "rows": 23,
+      "onlyChanges": [
+        "NativeAgentExtensions"
+      ],
+      "preserved": 22
+    },
+    {
+      "path": "AI_HLY/NativeAgentExtensions",
+      "current": "29fbe70d7f06ffffdc25a4abe24e53cb980f0279",
+      "proposed": "d332b6850a21a45a90c49af6670d5873da001aa5",
+      "inverse": "29fbe70d7f06ffffdc25a4abe24e53cb980f0279",
+      "rows": 8,
+      "onlyChanges": [
+        "UI"
+      ],
+      "preserved": 7
+    },
+    {
+      "path": "AI_HLY/NativeAgentExtensions/UI",
+      "current": "01c3c9d0e6c6fafea48886a7bfb081816e959a6a",
+      "proposed": "5aaf799c7d8149c4c207422edd1895aab8926d07",
+      "inverse": "01c3c9d0e6c6fafea48886a7bfb081816e959a6a",
+      "rows": 8,
+      "onlyChanges": [
+        "NativeUIRenderer.swift"
+      ],
+      "preserved": 7
+    },
+    {
+      "path": "Packages",
+      "current": "6f26c1b1af43a9b6f92892e1003a340f6f1774fd",
+      "proposed": "7861315a04fec5c52ef1ce9d1deb70efce8209a4",
+      "inverse": "6f26c1b1af43a9b6f92892e1003a340f6f1774fd",
+      "rows": 25,
+      "onlyChanges": [
+        "HanlinPresentationSDK"
+      ],
+      "preserved": 24
+    },
+    {
+      "path": "Packages/HanlinPresentationSDK",
+      "current": "8fd761cd2f15735ba12f798f0790af9bf43eac04",
+      "proposed": "48850d5fd125a70fb5b72500e2eb22d662e967b4",
+      "inverse": "8fd761cd2f15735ba12f798f0790af9bf43eac04",
+      "rows": 4,
+      "onlyChanges": [
+        "Sources"
+      ],
+      "preserved": 3
+    },
+    {
+      "path": "Packages/HanlinPresentationSDK/Sources",
+      "current": "66ce71d0e023d527f052b1094a0b3c4a7de8078e",
+      "proposed": "5864b6e2d16fea49f79393bd85be047af1886b9d",
+      "inverse": "66ce71d0e023d527f052b1094a0b3c4a7de8078e",
+      "rows": 12,
+      "onlyChanges": [
+        "HanlinLocalization"
+      ],
+      "preserved": 11
+    },
+    {
+      "path": "Packages/HanlinPresentationSDK/Sources/HanlinLocalization",
+      "current": "366da5a03eeaedc58dbd0a49efae78a3f1b50862",
+      "proposed": "c0e8765d8f7ea41cc46822fbb1ac7f70bd3ce008",
+      "inverse": "366da5a03eeaedc58dbd0a49efae78a3f1b50862",
+      "rows": 9,
+      "onlyChanges": [
+        "Resources"
+      ],
+      "preserved": 8
+    },
+    {
+      "path": "Packages/HanlinPresentationSDK/Sources/HanlinLocalization/Resources",
+      "current": "84af8304960579ab32937317e50f565f0abacbd6",
+      "proposed": "020c3e3850c058c1aebf593719c8284194cee95c",
+      "inverse": "84af8304960579ab32937317e50f565f0abacbd6",
+      "rows": 70,
+      "onlyChanges": [
+        "NativeResults.xcstrings"
+      ],
+      "preserved": 69
+    }
+  ],
+  "all27RawHashesAndNineInversesExact": true,
+  "onlyTwoLeafChanges": true,
+  "restoredOriginalContextProviders": [
+    {
+      "recipe": "reused/ROOT_MANIFEST-PROVIDER-RESTORATION.json",
+      "provider": {
+        "bytes": 108127,
+        "sha256": "ba7f3473e80072079f3d385a6f5f2885e15c690e1304913899c03c11c4ff8cb8",
+        "gitBlob": "4f79718648016b877bcfc1f1ff031dd16c94c99c"
+      }
+    },
+    {
+      "recipe": "reused/PRESENTATION_MANIFEST-PROVIDER-RESTORATION.json",
+      "provider": {
+        "bytes": 7198,
+        "sha256": "c32111eab51a43e1ccc24613dfbf347d6b884342e0356fd67ae6fd890afb42e7",
+        "gitBlob": "bd685f3e204e25302f641fb74acf83a6951444be"
+      }
+    },
+    {
+      "recipe": "reads/FILE_RESOLVER-PROVIDER-RESTORATION.json",
+      "provider": {
+        "bytes": 5775,
+        "sha256": "9078178b9c16b6f7f4fd7648d4fd8ab8ae7559dd5c0031f8bb58cdbda2e8f226",
+        "gitBlob": "a1319c737365d6e82b3f015a0921ea880f534dfe"
+      }
+    },
+    {
+      "recipe": "reads/LOCALIZATION_BODY-PROVIDER-RESTORATION.json",
+      "provider": {
+        "bytes": 1332,
+        "sha256": "638589f193adec267e4294e922fdb7a0febbaaf2efc31baa2caec88fa0570086",
+        "gitBlob": "a883d8afebb040588b816b1ebfda613dd8aa1069"
+      }
+    }
+  ],
+  "planCalls": 10,
+  "creates": 3,
+  "reads": 7,
+  "actualSHAPlaceholders": 5,
+  "fixedCreateOnlyBranch": "hanlin/native-action-result-feedback-25100-8c41bf36",
+  "entryCalls": 0,
+  "limits": [
+    "Mechanical qualification only; the original sole B semantic review is not repeated.",
+    "Computed JSON size fields are inherited auxiliary metadata; full afterimage bytes/hash and W01 content are authoritative.",
+    "Current exact Main scope reply and Root entry release remain required. SDK and PRO current replies are separately held.",
+    "No branch absence, source write, compiler, test, host, native, signing or TestFlight acceptance is claimed."
+  ]
+}

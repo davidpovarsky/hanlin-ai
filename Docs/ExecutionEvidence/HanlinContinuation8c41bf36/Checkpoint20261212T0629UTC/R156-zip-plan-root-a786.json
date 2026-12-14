@@ -1,0 +1,209 @@
+{
+  "schema": "ROOT_CHATUX16_E10A_PLAN_MECHANICAL_AND_CUSTODY_V1",
+  "atUTC": "2026-12-13T23:42:28.632163+00:00",
+  "status": "FROZEN_NINE_CALL_SOURCE_PLAN_QUALIFIED_CURRENT_OWNER_REPLIES_REQUIRED",
+  "candidate": {
+    "bytes": 380633,
+    "sha256": "054102a3a3407e481cddac28de5986a538f256239db8368980ce1643a257cdc5",
+    "gitBlob": "e10a412d72557150b8999a4b86aadd3466d95bb9"
+  },
+  "candidateMembers": 46,
+  "candidateAggregateBytes": 339470,
+  "solePeer": {
+    "bytes": 76401,
+    "sha256": "deea9499c7d1fc722ab20a9289e61dba8b4ca53c140331b24b10100cf5978f06",
+    "gitBlob": "3cc39d14529fdddee06549a0405d781ec4fb142a"
+  },
+  "peerMembers": 14,
+  "author": {
+    "bytes": 29378,
+    "sha256": "6b421c0770b3e6c148c901976a357e73289964391f9f021344ef63e98d0c5dce",
+    "gitBlob": "953e55048dc455e72fcdfdbf44cde0d4441fe93d"
+  },
+  "authorMembers": 4,
+  "full25OriginalIntakeRecordsExact": true,
+  "fullSevenOriginalProviderJoinsExact": true,
+  "fourWholeReviewedTextsAndBothZIPSpansExact": true,
+  "completeOriginalPeerInputProviderRestored": {
+    "bytes": 870163,
+    "sha256": "32457e7d5bb9c023ebc68585b1f2aba54219d809964687f2d0a0180181f4e2e3",
+    "gitBlob": "07e7122cdf5cc9f6e4fe7dd8e4eec5948ef04593"
+  },
+  "parent": "54e6908d845cc76d7802020319c5b4cfb4608ff1",
+  "baseTree": "6823ff42cc457cc5ea54ddc09f534205d84530e6",
+  "expectedTree": "2b33fcd1a4ff155712395908fbeb10170a8c19a2",
+  "source": {
+    "path": "AI_HLY/Downstream/AgentDiagnostics/AgentDiagnosticsView.swift",
+    "mode": "100644",
+    "before": {
+      "bytes": 21915,
+      "sha256": "b4f9c5fbc7eab9ef22be9619d2fbaa10623737b5c3d672817e87a3c5a1943332",
+      "gitBlob": "9395b4cdc09fbf027b67d839ca749f80fdc87ab6"
+    },
+    "after": {
+      "bytes": 21953,
+      "sha256": "05324658192f7e24c39cbd44e732e405f88093360297a8f125908882eb03fce8",
+      "gitBlob": "cd05ba87bae949c8bc7c11033db0f53d7161cb6c"
+    }
+  },
+  "patch": {
+    "bytes": 602,
+    "sha256": "dd9e4dc98cc5901ea4dc60807ffc83ab15b429e332a5c80a696acc53a7bd59bf",
+    "gitBlob": "1dc7622dfd980bfe757f328b32211867e9024bd3"
+  },
+  "wholeDiff": {
+    "wholeForward": true,
+    "wholeInverse": true,
+    "hunks": 1,
+    "additions": 1,
+    "deletions": 0
+  },
+  "all12RawHashesAndFourWholeByteInversesExact": true,
+  "treeProof": [
+    {
+      "path": "ROOT",
+      "current": "6823ff42cc457cc5ea54ddc09f534205d84530e6",
+      "proposed": "2b33fcd1a4ff155712395908fbeb10170a8c19a2",
+      "inverse": "6823ff42cc457cc5ea54ddc09f534205d84530e6",
+      "rows": 55,
+      "onlyChange": "AI_HLY",
+      "allSiblingRowsExact": true
+    },
+    {
+      "path": "AI_HLY",
+      "current": "8bf2380abf621b7ea43703bea245f58376a80065",
+      "proposed": "9eaecc03f6e232f174d1a90c56175a00556d59cf",
+      "inverse": "8bf2380abf621b7ea43703bea245f58376a80065",
+      "rows": 23,
+      "onlyChange": "Downstream",
+      "allSiblingRowsExact": true
+    },
+    {
+      "path": "Downstream",
+      "current": "3707623f8360d68146b6e6466f174f688cc3ab26",
+      "proposed": "6c61332bb27534cf4ce8e23afcb1cd70e8e19925",
+      "inverse": "3707623f8360d68146b6e6466f174f688cc3ab26",
+      "rows": 25,
+      "onlyChange": "AgentDiagnostics",
+      "allSiblingRowsExact": true
+    },
+    {
+      "path": "AgentDiagnostics",
+      "current": "2522a84ab1de8cfab76e8f38e71123e77bf51088",
+      "proposed": "94e09d81e64a42e0ed5a6c30f694d04bd26eec12",
+      "inverse": "2522a84ab1de8cfab76e8f38e71123e77bf51088",
+      "rows": 13,
+      "onlyChange": "AgentDiagnosticsView.swift",
+      "allSiblingRowsExact": true
+    }
+  ],
+  "plan": {
+    "bytes": 7484,
+    "sha256": "4c55476499b766aa42771b70358c889b49cfb480609b820d60dfbe0e64c29e70",
+    "gitBlob": "45779a499f7c9ae099625512b23f74e0aaf58757"
+  },
+  "W01": {
+    "bytes": 22823,
+    "sha256": "52cfb44220390d5a58ef630e3490bb00200b643cf553f4b80430422496184d94",
+    "gitBlob": "08aafb52062c1bcc9fc0a5c4ca60125b1ef6896d"
+  },
+  "fixedCallSequence": [
+    {
+      "id": "R01",
+      "tool": "github_fetch",
+      "literalRequestPin": {
+        "bytes": 132,
+        "sha256": "c0512b391cd98137d5394a8c3a790aa444940be3039b08475182d6f06bfa1f12",
+        "gitBlob": "c0dc440b513f155dd13ae2d0179b1dad7203d322"
+      }
+    },
+    {
+      "id": "W01",
+      "tool": "github_create_tree",
+      "literalRequestPin": {
+        "bytes": 22823,
+        "sha256": "52cfb44220390d5a58ef630e3490bb00200b643cf553f4b80430422496184d94",
+        "gitBlob": "08aafb52062c1bcc9fc0a5c4ca60125b1ef6896d"
+      }
+    },
+    {
+      "id": "W02",
+      "tool": "github_create_commit",
+      "literalRequestPin": {
+        "bytes": 602,
+        "sha256": "3ccb217f4c40f5af35b5696b351f69c92f1d2e37087a436f6c009dfe0268f68a",
+        "gitBlob": "def3aec7a4db350a24e62e17fb65027169312e1e"
+      }
+    },
+    {
+      "id": "R02",
+      "tool": "github_fetch",
+      "literalRequestPin": {
+        "bytes": 97,
+        "sha256": "996b377d047f1f596956b463bb918b4c4e4ebb9a8d3030cd856127f4f22a0288",
+        "gitBlob": "550d86b42b1514116e7e002037aed7a8c5148d77"
+      }
+    },
+    {
+      "id": "R03",
+      "tool": "github_fetch",
+      "literalRequestPin": {
+        "bytes": 93,
+        "sha256": "9dad2c9ac31de2b226d504aeb46c5de0f900b8ffe974f0d81e821053871ba109",
+        "gitBlob": "5c939a98812490164475eddb73c96227379a1738"
+      }
+    },
+    {
+      "id": "R04",
+      "tool": "github_fetch_file",
+      "literalRequestPin": {
+        "bytes": 183,
+        "sha256": "e031cd385fcd0159cd21d89c25defd55c0e19f552167cf06c4d50c528bc0c9e1",
+        "gitBlob": "e9b3434cf6f3a6e5a3f38ebbd005d6e859dac318"
+      }
+    },
+    {
+      "id": "R05",
+      "tool": "github_fetch",
+      "literalRequestPin": {
+        "bytes": 132,
+        "sha256": "c0512b391cd98137d5394a8c3a790aa444940be3039b08475182d6f06bfa1f12",
+        "gitBlob": "c0dc440b513f155dd13ae2d0179b1dad7203d322"
+      }
+    },
+    {
+      "id": "W03",
+      "tool": "github_create_branch",
+      "literalRequestPin": {
+        "bytes": 155,
+        "sha256": "5a461960dbd9a2a0d62e888305fa75010f307d52128ef0bcce35c65afa4f4604",
+        "gitBlob": "1556612cd93c40623bf80076e7584b97f9bc6b60"
+      }
+    },
+    {
+      "id": "R06",
+      "tool": "github_fetch",
+      "literalRequestPin": {
+        "bytes": 132,
+        "sha256": "c0512b391cd98137d5394a8c3a790aa444940be3039b08475182d6f06bfa1f12",
+        "gitBlob": "c0dc440b513f155dd13ae2d0179b1dad7203d322"
+      }
+    }
+  ],
+  "onlyActualW02Slots": [
+    "R02",
+    "R03",
+    "R04",
+    "W03"
+  ],
+  "calls": 9,
+  "creates": 3,
+  "reads": 6,
+  "sourceEntries": 0,
+  "limits": [
+    "No second semantic review or old product test was run. Original sole M verdict and H author acceptance bind this exact source.",
+    "Current exact Main/SDK/PRO owner replies and Root source-entry release remain required; neither a 404 nor source publication is claimed.",
+    "This one38-byte insertion changes no exporter, reviewer, cancellation, cleanup, sharing, resources, private diagnostics or target membership.",
+    "No compiler, mounted retry, native, signing or TestFlight acceptance is claimed."
+  ]
+}

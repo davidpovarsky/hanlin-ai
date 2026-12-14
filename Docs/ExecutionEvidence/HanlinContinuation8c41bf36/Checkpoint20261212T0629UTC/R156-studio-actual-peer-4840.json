@@ -1,0 +1,1072 @@
+{
+  "schema": "H_FIRST_INDEPENDENT_STUDIO_ACTUAL_TERMINAL_MECHANICAL_V1",
+  "status": "CLEAR_ACTUAL_PUBLICATION_MECHANICS_NO_CORRECTION_NO_SEMANTIC_REPLAY",
+  "atUTC": "2026-12-14T00:03:55.496323+00:00",
+  "peer": "/root/hanlin_release",
+  "sourcePublisher": "/root/miniapps_release",
+  "coordinator": "/root",
+  "inputs": {
+    "terminal": {
+      "path": "/workspace/scratch/41b2ab139131/m_studio_copy_actual_5829396c_terminal_732f57b7.json",
+      "pin": {
+        "bytes": 788083,
+        "sha256": "24a91d161b9b37cbb856e1a151769d57546da38519a45d6cfb92f01c2765a5b9",
+        "gitBlob": "732f57b7d73e9bcd3ec838bbdc6918cf5203814e"
+      }
+    },
+    "plan": {
+      "path": "/workspace/scratch/41b2ab139131/m_studio_copy_combined_publication_plan_eea458ed.json",
+      "pin": {
+        "bytes": 587377,
+        "sha256": "ff757a6d70cc6da29968230680c1b2acdca7c2868e76e8bd61c8a906b9ea5baa",
+        "gitBlob": "eea458eda597777addd6dd03e0530aa64b6cc67c"
+      }
+    },
+    "rootMechanical": {
+      "path": "/workspace/scratch/41b2ab139131/root4506-studio-plan-mechanical.json",
+      "pin": {
+        "bytes": 7351,
+        "sha256": "d7152a5e503b192d213911cf3b40ac69b9a0ecf1f1fb810608b6640ab72eb4a4",
+        "gitBlob": "7b82ebbdcbabf78028717892e2e6d4fb5f27efeb"
+      }
+    }
+  },
+  "inputCustody": "Three exact already-held local complete files only. No Git/API/source GET or host/compiler/test entry. Source semantic verdict18373 and author278211 are pinned component evidence, not re-reviewed.",
+  "localVerifierHistory": [
+    "The first local verifier selected authored patch sections by plan order. The actual authored patch lists Studio before Workspace. This data selector was corrected to unique exact path matching; all whole source, frozen plan and provider bytes remained unchanged. No product test or external input was repeated."
+  ],
+  "inputAuthentication": {
+    "terminalRecords": 36,
+    "terminalAggregateBytes": 734101,
+    "planRecords": 39,
+    "planAggregateBytes": 542844,
+    "terminalPins": [
+      {
+        "name": "terminal/HANDOFF.json",
+        "bytes": 4475,
+        "sha256": "95a149f3ba5976bbac2dfbc35729bd674f61f2bad97e95e17ea4a75085c3f771",
+        "gitBlob": "379c9393eae3be30dec8835b84f1aeba041f4cbe"
+      },
+      {
+        "name": "terminal/RELEASE.json",
+        "bytes": 6282,
+        "sha256": "cce1f9fcb9675348c16383e07947316d47ffc2a77e90c6d020a3653fa591b71f",
+        "gitBlob": "307dc5d3d918aae55e066f149ee4a42245bf6758"
+      },
+      {
+        "name": "terminal/JOURNAL.json",
+        "bytes": 13357,
+        "sha256": "2a94c86aa19f7302ef303fa5694d0db76ee523316ebab7bfc112b3e53dfc4757",
+        "gitBlob": "2169da8cc07435974116dd769d9a7f7392edf2ff"
+      },
+      {
+        "name": "terminal/READBACKS.json",
+        "bytes": 7920,
+        "sha256": "0fb931d328136afdf59349a55cc61d01e7081e6ea1a949f7992af82df04f38af",
+        "gitBlob": "01fdd72c2582adfcbed0b40ada01c26abcc90f5b"
+      },
+      {
+        "name": "frozen/PLAN.json",
+        "bytes": 13816,
+        "sha256": "286e7d8b5083904d99c11f91c964a893d98340bed7fabd0c631c22f4fa77682f",
+        "gitBlob": "d2468a2216cac9f1e157fb3564ecf11add9f0ce3"
+      },
+      {
+        "name": "frozen/PLAN-CAPSULE-AUTH.json",
+        "bytes": 9584,
+        "sha256": "2f94e282cf7c991cc16cc4663e17adae18ab089adcfc14e456da5404285e2599",
+        "gitBlob": "574d52977320c8339682a2abc10cd7daa8e2163e"
+      },
+      {
+        "name": "proof/ALL-TREES.json",
+        "bytes": 97401,
+        "sha256": "d05d30c1304f963bcf3a65c2db4ef8c6779eba6d879c8e6b0420f6049b6e46b0",
+        "gitBlob": "5cf0d9ca922ac874dd9f39b091e701e8d01d9e6c"
+      },
+      {
+        "name": "source/FULL.patch",
+        "bytes": 11989,
+        "sha256": "03891684d17f48ae475523ec0ffe9006809fa72891d65d60577b40e023658bad",
+        "gitBlob": "2dda98e9cc069806b5edcdeedd47bf37f9189fd1"
+      },
+      {
+        "name": "events/R01-REQUEST.json",
+        "bytes": 138,
+        "sha256": "075a0b3c30cf4b5083766039b07504eb58e4197b963d6c89bed81fc7b5d4662d",
+        "gitBlob": "d57365c9f4e1db1ff30c5679a13cdd5042a88925"
+      },
+      {
+        "name": "events/R01-PROVIDER.json",
+        "bytes": 629,
+        "sha256": "929fdc37b1bd92a54d1a68b22cde5c9ceb70e2eab86f02af7b921970af5aac8b",
+        "gitBlob": "47cd51d22561d8222ca1cb3f9fe45fd9c8877060"
+      },
+      {
+        "name": "events/W01-REQUEST.json",
+        "bytes": 122372,
+        "sha256": "f7b9e9504b45d7cd32f94ba5d192f84603ae2ed0fad1cb49666d6a79e3089761",
+        "gitBlob": "850c5e77696534b6be117ccd396cc2597d69502c"
+      },
+      {
+        "name": "events/W01-PROVIDER.json",
+        "bytes": 195,
+        "sha256": "06385d636ccd28d075bafa782ce837d159d7018599dbc6db68103cb4e231e14e",
+        "gitBlob": "e948b4f4a5948d837f516972545efb411cb8b378"
+      },
+      {
+        "name": "events/W02-REQUEST.json",
+        "bytes": 590,
+        "sha256": "43efebdb62a02283d3695c3d378bc6e087a5d7becc4a295e305bb455f0cfecd9",
+        "gitBlob": "fa6ce9fdb89f07ed211d007918ffedec1c7aebe3"
+      },
+      {
+        "name": "events/W02-PROVIDER.json",
+        "bytes": 195,
+        "sha256": "2e451a34649dfeaab5912fd73a2389af529ccdf2e97992a7470c7a175b146fa5",
+        "gitBlob": "3ae9c62f40c128702a1177eb56bac1fffb66eec0"
+      },
+      {
+        "name": "events/R02-REQUEST.json",
+        "bytes": 121,
+        "sha256": "180145c40131eb82b3793a9271971f30c862345d28a478d1f1b16404096c075b",
+        "gitBlob": "1ec064bde9dc7ee94afc5aaeaf745dd923a5afa4"
+      },
+      {
+        "name": "events/R02-PROVIDER.json",
+        "bytes": 4023,
+        "sha256": "ef5b455292a7e75f9872ff94bea5f613d3fc28ae772792b793f6b1c7c03abb55",
+        "gitBlob": "9e6d78effda8304d288dd044d3fa8be6a1938183"
+      },
+      {
+        "name": "events/R03-REQUEST.json",
+        "bytes": 119,
+        "sha256": "505e84309aaaa9f3b01fdcdb370f6626ed037f38605de29f1bac30118c40ce2c",
+        "gitBlob": "bbae9ff8f448b2d63dfb2c532e710813b050832f"
+      },
+      {
+        "name": "events/R03-PROVIDER.json",
+        "bytes": 27939,
+        "sha256": "4c21ef9d91d262a30f7bbf8afbb022adb915da6f48cb36ec02623fa3361fb3e3",
+        "gitBlob": "4df4c40a7db4e5638c8f800c4a77afc36bc1b138"
+      },
+      {
+        "name": "events/R04-REQUEST.json",
+        "bytes": 160,
+        "sha256": "aaff2ee675df66f4259677db12a6af2405c1a163a8ba768e76aff5426303da3a",
+        "gitBlob": "d2c7bd77afc286f43182eb99f110a2959b88a48e"
+      },
+      {
+        "name": "events/R04-PROVIDER.json",
+        "bytes": 56329,
+        "sha256": "2c042d537121170fdf5b0e55b63a99af457fbab5d5c57006342f7ffe7f1ab884",
+        "gitBlob": "6e48d81b837c14ba7f8b5109c75a6de58992a1ed"
+      },
+      {
+        "name": "events/R05-REQUEST.json",
+        "bytes": 211,
+        "sha256": "1eb567e349b8e1c659f183b059a5515357911f5e956ba9a74e34597ed61e8b0b",
+        "gitBlob": "26f3c3318a5bf21044cf2cfddac3e380cf2cc5fb"
+      },
+      {
+        "name": "events/R05-PROVIDER.json",
+        "bytes": 15905,
+        "sha256": "003e37116692a69b89f935072010275660d7106280f3cc92316c013a379a5d58",
+        "gitBlob": "44d9aacd457caf1b8a565d094382947624b00e0a"
+      },
+      {
+        "name": "events/R06-REQUEST.json",
+        "bytes": 193,
+        "sha256": "7b707c2a638aa70a96b8b9d7561d890dd65b3d0f692c347fb97ca31db28579f0",
+        "gitBlob": "fc6fa9dacd21bfda5392e5fb738f6835bfb3c189"
+      },
+      {
+        "name": "events/R06-PROVIDER.json",
+        "bytes": 93114,
+        "sha256": "ce2671c21b32861574e942dd741d8d194a74c708e3eea67a093bc2696c1210f2",
+        "gitBlob": "04f9b65dea74a44d4447033258c57b0ad4324b40"
+      },
+      {
+        "name": "events/R07-REQUEST.json",
+        "bytes": 203,
+        "sha256": "38d24203607f4d31342b72130ce7dfbf85366fd558751a3e084f95ffa59b025f",
+        "gitBlob": "afb85c0f2a4af5bd8ff7c63160c4edc9b3d1a555"
+      },
+      {
+        "name": "events/R07-PROVIDER.json",
+        "bytes": 14144,
+        "sha256": "db0312da26ca6982806ce342890cfb75d9a36f46179ac35ba672c7ca387faca9",
+        "gitBlob": "267b15ac83f3069b4ecba513237667623baba4d0"
+      },
+      {
+        "name": "events/W03-REQUEST.json",
+        "bytes": 185,
+        "sha256": "cfd305272cfc74b2aed5f79918a30ac9d05fdc3ebd9960f988463a0f40ccbdb7",
+        "gitBlob": "3fb7e344fc867f8e401a5e4ca66f3724cb603ce4"
+      },
+      {
+        "name": "events/W03-PROVIDER.json",
+        "bytes": 213,
+        "sha256": "fb933fab7c3c5537d72bfc9117ddf42ac73bef90346bd434eaf8797e3d82619a",
+        "gitBlob": "f752dc4dbc28724d9043ef1ac31df836e1f86727"
+      },
+      {
+        "name": "events/R08-REQUEST.json",
+        "bytes": 138,
+        "sha256": "075a0b3c30cf4b5083766039b07504eb58e4197b963d6c89bed81fc7b5d4662d",
+        "gitBlob": "d57365c9f4e1db1ff30c5679a13cdd5042a88925"
+      },
+      {
+        "name": "events/R08-PROVIDER.json",
+        "bytes": 1960,
+        "sha256": "3ce6231c5cf923fdfd43fb54d52e6e33b2e88d98adbf0c911606f1283e572f8a",
+        "gitBlob": "563d0639f392f450feeec04fa007932e1fdb3947"
+      },
+      {
+        "name": "source/1-BEFORE.swift",
+        "bytes": 14078,
+        "sha256": "0dd7f82fc9f8bc3e10a1dfcfaf77a4addaed26cb8844a0a7665048c5033ddb2a",
+        "gitBlob": "c8e473a8b9342c77e071c81186e113026f570e44"
+      },
+      {
+        "name": "source/1-AFTER.swift",
+        "bytes": 15037,
+        "sha256": "01637d80333a53be54f1e4c002e57d4c2e20b6e0c49dbe5dd8178009a1b99704",
+        "gitBlob": "a15ef1fcacbbb213031e22f274f6a72f70273706"
+      },
+      {
+        "name": "source/2-BEFORE.swift",
+        "bytes": 88317,
+        "sha256": "6e178c71ce3dc4b8a89d2f840b20c0cf5ad0710885b939a7290e022d9e90417f",
+        "gitBlob": "0a3faa12a340963c5213dbe81bb993620f241eae"
+      },
+      {
+        "name": "source/2-AFTER.swift",
+        "bytes": 89877,
+        "sha256": "47a50efd994930dff7ea1d643a51717259f0d8668b339e13afee2030ae87f117",
+        "gitBlob": "d81d6d6b74b925e5c9858795916f252153e8283b"
+      },
+      {
+        "name": "source/3-BEFORE.swift",
+        "bytes": 9689,
+        "sha256": "200c2783b7da02fd6c9647326bc1ee81f16b9f37e53418cdeaf46625f245edac",
+        "gitBlob": "b9d49b2714e87b958e0ffd0726eaad6e6b56d3a8"
+      },
+      {
+        "name": "source/3-AFTER.swift",
+        "bytes": 13203,
+        "sha256": "a2b3411ab85ebbb7a8944f74b050b78b24cc6d34efde3d518b2ae9db711487dd",
+        "gitBlob": "6be4d7d7d435edbc9b68f499a8374230bd72082e"
+      }
+    ],
+    "planPins": [
+      {
+        "name": "candidate/HANDOFF.json",
+        "bytes": 5342,
+        "sha256": "3d95361d3c4c981b311151a102bb7df1f7c7d09b8d470958d33ef45e84a1f34a",
+        "gitBlob": "58b2d5f151dae7ddc02ad6698983dc6b5cfe0a64"
+      },
+      {
+        "name": "publication/PLAN.json",
+        "bytes": 13816,
+        "sha256": "286e7d8b5083904d99c11f91c964a893d98340bed7fabd0c631c22f4fa77682f",
+        "gitBlob": "d2468a2216cac9f1e157fb3564ecf11add9f0ce3"
+      },
+      {
+        "name": "publication/PREPARED-TREE-REQUEST.json",
+        "bytes": 122372,
+        "sha256": "f7b9e9504b45d7cd32f94ba5d192f84603ae2ed0fad1cb49666d6a79e3089761",
+        "gitBlob": "850c5e77696534b6be117ccd396cc2597d69502c"
+      },
+      {
+        "name": "proof/COMBINED-MECHANICAL.json",
+        "bytes": 5320,
+        "sha256": "a551a50d54894a19409e25f1f8e6e2ffa2e88d9fa7687f88abafd9cbd7228211",
+        "gitBlob": "764cf4b7cb5442b010d7e913c4b983aa2c2bf83b"
+      },
+      {
+        "name": "source/FULL.patch",
+        "bytes": 11989,
+        "sha256": "03891684d17f48ae475523ec0ffe9006809fa72891d65d60577b40e023658bad",
+        "gitBlob": "2dda98e9cc069806b5edcdeedd47bf37f9189fd1"
+      },
+      {
+        "name": "source/1-BEFORE.swift",
+        "bytes": 14078,
+        "sha256": "0dd7f82fc9f8bc3e10a1dfcfaf77a4addaed26cb8844a0a7665048c5033ddb2a",
+        "gitBlob": "c8e473a8b9342c77e071c81186e113026f570e44"
+      },
+      {
+        "name": "source/1-AFTER.swift",
+        "bytes": 15037,
+        "sha256": "01637d80333a53be54f1e4c002e57d4c2e20b6e0c49dbe5dd8178009a1b99704",
+        "gitBlob": "a15ef1fcacbbb213031e22f274f6a72f70273706"
+      },
+      {
+        "name": "source/2-BEFORE.swift",
+        "bytes": 88317,
+        "sha256": "6e178c71ce3dc4b8a89d2f840b20c0cf5ad0710885b939a7290e022d9e90417f",
+        "gitBlob": "0a3faa12a340963c5213dbe81bb993620f241eae"
+      },
+      {
+        "name": "source/2-AFTER.swift",
+        "bytes": 89877,
+        "sha256": "47a50efd994930dff7ea1d643a51717259f0d8668b339e13afee2030ae87f117",
+        "gitBlob": "d81d6d6b74b925e5c9858795916f252153e8283b"
+      },
+      {
+        "name": "source/3-BEFORE.swift",
+        "bytes": 9689,
+        "sha256": "200c2783b7da02fd6c9647326bc1ee81f16b9f37e53418cdeaf46625f245edac",
+        "gitBlob": "b9d49b2714e87b958e0ffd0726eaad6e6b56d3a8"
+      },
+      {
+        "name": "source/3-AFTER.swift",
+        "bytes": 13203,
+        "sha256": "a2b3411ab85ebbb7a8944f74b050b78b24cc6d34efde3d518b2ae9db711487dd",
+        "gitBlob": "6be4d7d7d435edbc9b68f499a8374230bd72082e"
+      },
+      {
+        "name": "authority/ROOT-SOURCE-PEER.json",
+        "bytes": 49138,
+        "sha256": "46725c28b2a264c6355ba6893312206769bfdd701ebedddd1b25d2404a6cb3e5",
+        "gitBlob": "18373e5a0fd2d0322d0d3c8ae7b324077b5f241b"
+      },
+      {
+        "name": "authority/AUTHOR-RECEPTION.json",
+        "bytes": 5826,
+        "sha256": "fddec1231ae09af0e3329294195eab9b00744a4f35704a34909c6a374e763c0d",
+        "gitBlob": "2782113b892bdacd8d711aba3c96e023122b2725"
+      },
+      {
+        "name": "authority/ORIGINAL-CANDIDATE-MEMBER-PINS.json",
+        "bytes": 17939,
+        "sha256": "13a86fb3f31e9f8812f9750c700890d554bc5fff3d7c7b3be0449bab3a3b1f94",
+        "gitBlob": "0a52742de22ed5a4617ac5d80748e172bea4bf2b"
+      },
+      {
+        "name": "authority/TARGET-METADATA-BOUNDARY.json",
+        "bytes": 624,
+        "sha256": "11367c77b2df46397aabb10c2e7f208a40f8a600954b53d1c98d2ad5b64e032c",
+        "gitBlob": "9c824d969527db88a2962b21e0efc48383d00f4f"
+      },
+      {
+        "name": "authority/ROOT-PEER-READ.json",
+        "bytes": 418,
+        "sha256": "50feab299cddabbbc0e275702ef613e57fbed0c2b387ef716044a12734af587e",
+        "gitBlob": "e506c97ced2d9550e4dc9402ea22bccfe779d775"
+      },
+      {
+        "name": "authority/ROOT-PEER-PROVIDER-TEMPLATE.json",
+        "bytes": 873,
+        "sha256": "9e9d5cc4ae1efb5d3a5e586428b65eee50cbe0f7104183ccdb75ecb20c7d553e",
+        "gitBlob": "5e266473a3e7f72bec423528c0cf13ff7032eaa0"
+      },
+      {
+        "name": "authority/ROOT-PEER-PROVIDER-RESTORATION.json",
+        "bytes": 590,
+        "sha256": "16837ac94a088971c498ada27ae44a78a702ea9c41dc58dfcc8c57cec1e90717",
+        "gitBlob": "99c3f71c27a1903b25b1c1fd1a16266b0cdaf5ce"
+      },
+      {
+        "name": "trees/current/ROOT.json",
+        "bytes": 8148,
+        "sha256": "76d02471a74efc519bbb8e47ebd21650f1ad22a34aaa220a87a940eb7f303e31",
+        "gitBlob": "cca00b46875639e9de78b6d123f96c29304d4e23"
+      },
+      {
+        "name": "trees/current/HanlinMiniAppsApp.json",
+        "bytes": 3652,
+        "sha256": "5d3dff67c632349a585174f8fb3beef80b4808b61de2c6c7eb2a0185519c1aa3",
+        "gitBlob": "db16e72e09d4dc97d19af9d39e1dd9ecfadcb935"
+      },
+      {
+        "name": "trees/current/AI_HLY.json",
+        "bytes": 3435,
+        "sha256": "fb7691ca11aebc5a60154a960cdb3353e97f39b03ef5cddac04eb3acdaf389a4",
+        "gitBlob": "d833f42e4292858bea94ad4f7a1aa417977da0e6"
+      },
+      {
+        "name": "trees/current/AI_HLY/Downstream.json",
+        "bytes": 3707,
+        "sha256": "781de05c7eb36d46e54084a750c65b99ef0e4ae44b3415e2519be9d557e14369",
+        "gitBlob": "f81a9ed14bc9e031fde0e10328af484540394a25"
+      },
+      {
+        "name": "trees/current/AI_HLY/Downstream/RuntimeCore.json",
+        "bytes": 1931,
+        "sha256": "dd3ef1977e470c44fe912cb5bb896e2c8919de57d0370608c1756931282b8016",
+        "gitBlob": "3945dc2a7d5f4a11ac9333783351f73ae5424adb"
+      },
+      {
+        "name": "trees/current/AI_HLY/Downstream/RuntimeCore/UI.json",
+        "bytes": 2487,
+        "sha256": "7b1ab330ff5e42893e25826a0d7614fe116c4af8b22b9a24fa6d12da6b6e9f64",
+        "gitBlob": "361616407a37dfceb16841cba49f79805a15faa6"
+      },
+      {
+        "name": "trees/current/HanlinMiniAppsTests.json",
+        "bytes": 2772,
+        "sha256": "340cf28f2397ae46d8f91a15f92f13117b0f2405395496a6ac138dd10eda924a",
+        "gitBlob": "cc8a04199467e2849eb8f22c887843203eb28a32"
+      },
+      {
+        "name": "trees/proposed/ROOT.json",
+        "bytes": 8148,
+        "sha256": "9a3bd29607c893ec0bd20b890d9f035461c6996bae17f2035fb9bfd043ec7b61",
+        "gitBlob": "2ed760edb36439be56bc2b5e4a2141c09352ec11"
+      },
+      {
+        "name": "trees/proposed/HanlinMiniAppsApp.json",
+        "bytes": 3652,
+        "sha256": "493132691ccffd32e6a426076d985e0b302bbb0f2713f71ef622aceaf8266d53",
+        "gitBlob": "f5454032a0af7e0f5b81e3c6ba8d1caaeaabe5d3"
+      },
+      {
+        "name": "trees/proposed/AI_HLY.json",
+        "bytes": 3435,
+        "sha256": "50ff75859a9cf588e75d9ea00d0c9e5b7b1851fdd95cd0d64964d688d041a0fe",
+        "gitBlob": "b021dc426bf00050f7a796578878ea048d11299d"
+      },
+      {
+        "name": "trees/proposed/AI_HLY/Downstream.json",
+        "bytes": 3707,
+        "sha256": "cc1b9c7afae0fd866d7133b8af733eb145478db249a34df224df5d8c5c40d70f",
+        "gitBlob": "9bf56862be19d07a5a083868336797202815d76c"
+      },
+      {
+        "name": "trees/proposed/AI_HLY/Downstream/RuntimeCore.json",
+        "bytes": 1931,
+        "sha256": "eccdbdda11c628dd7e2081fd59cac8861c1878b7d540b6f915dcdfe364360678",
+        "gitBlob": "9ee2aa6979d6b3d4ba08cc28c024edfae948202a"
+      },
+      {
+        "name": "trees/proposed/AI_HLY/Downstream/RuntimeCore/UI.json",
+        "bytes": 2487,
+        "sha256": "50cbbde44fcef0efa689d5d7dcb51af6a1a6d61bb53f281a5e972645abc4695a",
+        "gitBlob": "0cb1f0e5ebcf45196530c7d60f73ce65c94f0253"
+      },
+      {
+        "name": "trees/proposed/HanlinMiniAppsTests.json",
+        "bytes": 2772,
+        "sha256": "c37eb5dac3c6dd15d1866fe72dfe13a318918635d67a8f77814d60569d6ca904",
+        "gitBlob": "2cfb0b2b71f2df7c203303358e3add2aa3e877c7"
+      },
+      {
+        "name": "trees/inverse/ROOT.json",
+        "bytes": 8148,
+        "sha256": "76d02471a74efc519bbb8e47ebd21650f1ad22a34aaa220a87a940eb7f303e31",
+        "gitBlob": "cca00b46875639e9de78b6d123f96c29304d4e23"
+      },
+      {
+        "name": "trees/inverse/HanlinMiniAppsApp.json",
+        "bytes": 3652,
+        "sha256": "5d3dff67c632349a585174f8fb3beef80b4808b61de2c6c7eb2a0185519c1aa3",
+        "gitBlob": "db16e72e09d4dc97d19af9d39e1dd9ecfadcb935"
+      },
+      {
+        "name": "trees/inverse/AI_HLY.json",
+        "bytes": 3435,
+        "sha256": "fb7691ca11aebc5a60154a960cdb3353e97f39b03ef5cddac04eb3acdaf389a4",
+        "gitBlob": "d833f42e4292858bea94ad4f7a1aa417977da0e6"
+      },
+      {
+        "name": "trees/inverse/AI_HLY/Downstream.json",
+        "bytes": 3707,
+        "sha256": "781de05c7eb36d46e54084a750c65b99ef0e4ae44b3415e2519be9d557e14369",
+        "gitBlob": "f81a9ed14bc9e031fde0e10328af484540394a25"
+      },
+      {
+        "name": "trees/inverse/AI_HLY/Downstream/RuntimeCore.json",
+        "bytes": 1931,
+        "sha256": "dd3ef1977e470c44fe912cb5bb896e2c8919de57d0370608c1756931282b8016",
+        "gitBlob": "3945dc2a7d5f4a11ac9333783351f73ae5424adb"
+      },
+      {
+        "name": "trees/inverse/AI_HLY/Downstream/RuntimeCore/UI.json",
+        "bytes": 2487,
+        "sha256": "7b1ab330ff5e42893e25826a0d7614fe116c4af8b22b9a24fa6d12da6b6e9f64",
+        "gitBlob": "361616407a37dfceb16841cba49f79805a15faa6"
+      },
+      {
+        "name": "trees/inverse/HanlinMiniAppsTests.json",
+        "bytes": 2772,
+        "sha256": "340cf28f2397ae46d8f91a15f92f13117b0f2405395496a6ac138dd10eda924a",
+        "gitBlob": "cc8a04199467e2849eb8f22c887843203eb28a32"
+      }
+    ]
+  },
+  "frozenPlan": {
+    "pin": {
+      "bytes": 13816,
+      "sha256": "286e7d8b5083904d99c11f91c964a893d98340bed7fabd0c631c22f4fa77682f",
+      "gitBlob": "d2468a2216cac9f1e157fb3564ecf11add9f0ce3"
+    },
+    "W01": {
+      "bytes": 122372,
+      "sha256": "f7b9e9504b45d7cd32f94ba5d192f84603ae2ed0fad1cb49666d6a79e3089761",
+      "gitBlob": "850c5e77696534b6be117ccd396cc2597d69502c"
+    },
+    "sequence": [
+      "R01",
+      "W01",
+      "W02",
+      "R02",
+      "R03",
+      "R04",
+      "R05",
+      "R06",
+      "R07",
+      "W03",
+      "R08"
+    ],
+    "actualChildBindings": [
+      "R02",
+      "R04",
+      "R05",
+      "R06",
+      "R07",
+      "W03"
+    ],
+    "allLiteralRequestTextsExact": true
+  },
+  "actual": {
+    "commit": "5829396c658ce9b6dc5bf5a0827e35111f6a18d7",
+    "soleParent": "54e6908d845cc76d7802020319c5b4cfb4608ff1",
+    "tree": "d3a8ead2764d252b6e3663c17d098a2e571cef99",
+    "branch": "hanlin/studio-copy-background-lifecycle-54e690-8c41bf36",
+    "finalRef": "refs/heads/hanlin/studio-copy-background-lifecycle-54e690-8c41bf36",
+    "message": "Keep Studio project copying off the UI actor\n\nMove the existing coordinated copier behind a detached, cancellable handoff.\nRetain security-scoped access through worker completion and add two focused\nlifecycle tests in the original fixture.\n\nSource-only isolated proposal; compilation, discovery and native acceptance\nremain unrun, and current application source inclusion is separately owned.",
+    "sourceReleaseAtUTC": "2026-12-13T23:48:17.884Z",
+    "terminalClosureAtUTC": "2026-12-13T23:48:38.877Z"
+  },
+  "events": [
+    {
+      "id": "R01",
+      "tool": "github_fetch",
+      "request": {
+        "url": "https://api.github.com/repos/davidpovarsky/hanlin-ai/git/ref/heads/hanlin/studio-copy-background-lifecycle-54e690-8c41bf36"
+      },
+      "requestPin": {
+        "bytes": 138,
+        "sha256": "075a0b3c30cf4b5083766039b07504eb58e4197b963d6c89bed81fc7b5d4662d",
+        "gitBlob": "d57365c9f4e1db1ff30c5679a13cdd5042a88925"
+      },
+      "providerPin": {
+        "bytes": 629,
+        "sha256": "929fdc37b1bd92a54d1a68b22cde5c9ceb70e2eab86f02af7b921970af5aac8b",
+        "gitBlob": "47cd51d22561d8222ca1cb3f9fe45fd9c8877060"
+      },
+      "enteredAtUTC": "2026-12-13T23:46:35.382Z",
+      "returnedAtUTC": "2026-12-13T23:46:35.771Z",
+      "literalFrozenRequestExact": true,
+      "actualChildSubstitution": false
+    },
+    {
+      "id": "W01",
+      "tool": "github_create_tree",
+      "request": {
+        "repository_full_name": "davidpovarsky/hanlin-ai",
+        "base_tree_sha": "6823ff42cc457cc5ea54ddc09f534205d84530e6",
+        "paths": [
+          "AI_HLY/Downstream/RuntimeCore/UI/MiniAppsDeveloperWorkspace.swift",
+          "HanlinMiniAppsApp/MiniAppsDeveloperStudio.swift",
+          "HanlinMiniAppsTests/MiniAppsDeveloperWorkspaceTests.swift"
+        ]
+      },
+      "requestPin": {
+        "bytes": 122372,
+        "sha256": "f7b9e9504b45d7cd32f94ba5d192f84603ae2ed0fad1cb49666d6a79e3089761",
+        "gitBlob": "850c5e77696534b6be117ccd396cc2597d69502c"
+      },
+      "providerPin": {
+        "bytes": 195,
+        "sha256": "06385d636ccd28d075bafa782ce837d159d7018599dbc6db68103cb4e231e14e",
+        "gitBlob": "e948b4f4a5948d837f516972545efb411cb8b378"
+      },
+      "enteredAtUTC": "2026-12-13T23:46:41.914Z",
+      "returnedAtUTC": "2026-12-13T23:46:42.911Z",
+      "literalFrozenRequestExact": true,
+      "actualChildSubstitution": false
+    },
+    {
+      "id": "W02",
+      "tool": "github_create_commit",
+      "request": {
+        "repository_full_name": "davidpovarsky/hanlin-ai",
+        "parent_sha": "54e6908d845cc76d7802020319c5b4cfb4608ff1",
+        "tree_sha": "d3a8ead2764d252b6e3663c17d098a2e571cef99",
+        "message": "Keep Studio project copying off the UI actor\n\nMove the existing coordinated copier behind a detached, cancellable handoff.\nRetain security-scoped access through worker completion and add two focused\nlifecycle tests in the original fixture.\n\nSource-only isolated proposal; compilation, discovery and native acceptance\nremain unrun, and current application source inclusion is separately owned."
+      },
+      "requestPin": {
+        "bytes": 590,
+        "sha256": "43efebdb62a02283d3695c3d378bc6e087a5d7becc4a295e305bb455f0cfecd9",
+        "gitBlob": "fa6ce9fdb89f07ed211d007918ffedec1c7aebe3"
+      },
+      "providerPin": {
+        "bytes": 195,
+        "sha256": "2e451a34649dfeaab5912fd73a2389af529ccdf2e97992a7470c7a175b146fa5",
+        "gitBlob": "3ae9c62f40c128702a1177eb56bac1fffb66eec0"
+      },
+      "enteredAtUTC": "2026-12-13T23:46:48.235Z",
+      "returnedAtUTC": "2026-12-13T23:46:48.879Z",
+      "literalFrozenRequestExact": true,
+      "actualChildSubstitution": false
+    },
+    {
+      "id": "R02",
+      "tool": "github_fetch",
+      "request": {
+        "url": "https://api.github.com/repos/davidpovarsky/hanlin-ai/git/commits/5829396c658ce9b6dc5bf5a0827e35111f6a18d7"
+      },
+      "requestPin": {
+        "bytes": 121,
+        "sha256": "180145c40131eb82b3793a9271971f30c862345d28a478d1f1b16404096c075b",
+        "gitBlob": "1ec064bde9dc7ee94afc5aaeaf745dd923a5afa4"
+      },
+      "providerPin": {
+        "bytes": 4023,
+        "sha256": "ef5b455292a7e75f9872ff94bea5f613d3fc28ae772792b793f6b1c7c03abb55",
+        "gitBlob": "9e6d78effda8304d288dd044d3fa8be6a1938183"
+      },
+      "enteredAtUTC": "2026-12-13T23:46:54.168Z",
+      "returnedAtUTC": "2026-12-13T23:46:54.599Z",
+      "literalFrozenRequestExact": true,
+      "actualChildSubstitution": true
+    },
+    {
+      "id": "R03",
+      "tool": "github_fetch",
+      "request": {
+        "url": "https://api.github.com/repos/davidpovarsky/hanlin-ai/git/trees/d3a8ead2764d252b6e3663c17d098a2e571cef99"
+      },
+      "requestPin": {
+        "bytes": 119,
+        "sha256": "505e84309aaaa9f3b01fdcdb370f6626ed037f38605de29f1bac30118c40ce2c",
+        "gitBlob": "bbae9ff8f448b2d63dfb2c532e710813b050832f"
+      },
+      "providerPin": {
+        "bytes": 27939,
+        "sha256": "4c21ef9d91d262a30f7bbf8afbb022adb915da6f48cb36ec02623fa3361fb3e3",
+        "gitBlob": "4df4c40a7db4e5638c8f800c4a77afc36bc1b138"
+      },
+      "enteredAtUTC": "2026-12-13T23:47:00.897Z",
+      "returnedAtUTC": "2026-12-13T23:47:01.374Z",
+      "literalFrozenRequestExact": true,
+      "actualChildSubstitution": false
+    },
+    {
+      "id": "R04",
+      "tool": "github_fetch",
+      "request": {
+        "url": "https://api.github.com/repos/davidpovarsky/hanlin-ai/compare/54e6908d845cc76d7802020319c5b4cfb4608ff1...5829396c658ce9b6dc5bf5a0827e35111f6a18d7"
+      },
+      "requestPin": {
+        "bytes": 160,
+        "sha256": "aaff2ee675df66f4259677db12a6af2405c1a163a8ba768e76aff5426303da3a",
+        "gitBlob": "d2c7bd77afc286f43182eb99f110a2959b88a48e"
+      },
+      "providerPin": {
+        "bytes": 56329,
+        "sha256": "2c042d537121170fdf5b0e55b63a99af457fbab5d5c57006342f7ffe7f1ab884",
+        "gitBlob": "6e48d81b837c14ba7f8b5109c75a6de58992a1ed"
+      },
+      "enteredAtUTC": "2026-12-13T23:47:16.907Z",
+      "returnedAtUTC": "2026-12-13T23:47:17.506Z",
+      "literalFrozenRequestExact": true,
+      "actualChildSubstitution": true
+    },
+    {
+      "id": "R05",
+      "tool": "github_fetch_file",
+      "request": {
+        "repository_full_name": "davidpovarsky/hanlin-ai",
+        "path": "AI_HLY/Downstream/RuntimeCore/UI/MiniAppsDeveloperWorkspace.swift",
+        "ref": "5829396c658ce9b6dc5bf5a0827e35111f6a18d7",
+        "encoding": "utf-8"
+      },
+      "requestPin": {
+        "bytes": 211,
+        "sha256": "1eb567e349b8e1c659f183b059a5515357911f5e956ba9a74e34597ed61e8b0b",
+        "gitBlob": "26f3c3318a5bf21044cf2cfddac3e380cf2cc5fb"
+      },
+      "providerPin": {
+        "bytes": 15905,
+        "sha256": "003e37116692a69b89f935072010275660d7106280f3cc92316c013a379a5d58",
+        "gitBlob": "44d9aacd457caf1b8a565d094382947624b00e0a"
+      },
+      "enteredAtUTC": "2026-12-13T23:47:42.123Z",
+      "returnedAtUTC": "2026-12-13T23:47:42.452Z",
+      "literalFrozenRequestExact": true,
+      "actualChildSubstitution": true
+    },
+    {
+      "id": "R06",
+      "tool": "github_fetch_file",
+      "request": {
+        "repository_full_name": "davidpovarsky/hanlin-ai",
+        "path": "HanlinMiniAppsApp/MiniAppsDeveloperStudio.swift",
+        "ref": "5829396c658ce9b6dc5bf5a0827e35111f6a18d7",
+        "encoding": "utf-8"
+      },
+      "requestPin": {
+        "bytes": 193,
+        "sha256": "7b707c2a638aa70a96b8b9d7561d890dd65b3d0f692c347fb97ca31db28579f0",
+        "gitBlob": "fc6fa9dacd21bfda5392e5fb738f6835bfb3c189"
+      },
+      "providerPin": {
+        "bytes": 93114,
+        "sha256": "ce2671c21b32861574e942dd741d8d194a74c708e3eea67a093bc2696c1210f2",
+        "gitBlob": "04f9b65dea74a44d4447033258c57b0ad4324b40"
+      },
+      "enteredAtUTC": "2026-12-13T23:47:50.414Z",
+      "returnedAtUTC": "2026-12-13T23:47:51.237Z",
+      "literalFrozenRequestExact": true,
+      "actualChildSubstitution": true
+    },
+    {
+      "id": "R07",
+      "tool": "github_fetch_file",
+      "request": {
+        "repository_full_name": "davidpovarsky/hanlin-ai",
+        "path": "HanlinMiniAppsTests/MiniAppsDeveloperWorkspaceTests.swift",
+        "ref": "5829396c658ce9b6dc5bf5a0827e35111f6a18d7",
+        "encoding": "utf-8"
+      },
+      "requestPin": {
+        "bytes": 203,
+        "sha256": "38d24203607f4d31342b72130ce7dfbf85366fd558751a3e084f95ffa59b025f",
+        "gitBlob": "afb85c0f2a4af5bd8ff7c63160c4edc9b3d1a555"
+      },
+      "providerPin": {
+        "bytes": 14144,
+        "sha256": "db0312da26ca6982806ce342890cfb75d9a36f46179ac35ba672c7ca387faca9",
+        "gitBlob": "267b15ac83f3069b4ecba513237667623baba4d0"
+      },
+      "enteredAtUTC": "2026-12-13T23:47:57.786Z",
+      "returnedAtUTC": "2026-12-13T23:47:58.109Z",
+      "literalFrozenRequestExact": true,
+      "actualChildSubstitution": true
+    },
+    {
+      "id": "W03",
+      "tool": "github_create_branch",
+      "request": {
+        "repository_full_name": "davidpovarsky/hanlin-ai",
+        "branch_name": "hanlin/studio-copy-background-lifecycle-54e690-8c41bf36",
+        "sha": "5829396c658ce9b6dc5bf5a0827e35111f6a18d7"
+      },
+      "requestPin": {
+        "bytes": 185,
+        "sha256": "cfd305272cfc74b2aed5f79918a30ac9d05fdc3ebd9960f988463a0f40ccbdb7",
+        "gitBlob": "3fb7e344fc867f8e401a5e4ca66f3724cb603ce4"
+      },
+      "providerPin": {
+        "bytes": 213,
+        "sha256": "fb933fab7c3c5537d72bfc9117ddf42ac73bef90346bd434eaf8797e3d82619a",
+        "gitBlob": "f752dc4dbc28724d9043ef1ac31df836e1f86727"
+      },
+      "enteredAtUTC": "2026-12-13T23:48:11.366Z",
+      "returnedAtUTC": "2026-12-13T23:48:12.286Z",
+      "literalFrozenRequestExact": true,
+      "actualChildSubstitution": true
+    },
+    {
+      "id": "R08",
+      "tool": "github_fetch",
+      "request": {
+        "url": "https://api.github.com/repos/davidpovarsky/hanlin-ai/git/ref/heads/hanlin/studio-copy-background-lifecycle-54e690-8c41bf36"
+      },
+      "requestPin": {
+        "bytes": 138,
+        "sha256": "075a0b3c30cf4b5083766039b07504eb58e4197b963d6c89bed81fc7b5d4662d",
+        "gitBlob": "d57365c9f4e1db1ff30c5679a13cdd5042a88925"
+      },
+      "providerPin": {
+        "bytes": 1960,
+        "sha256": "3ce6231c5cf923fdfd43fb54d52e6e33b2e88d98adbf0c911606f1283e572f8a",
+        "gitBlob": "563d0639f392f450feeec04fa007932e1fdb3947"
+      },
+      "enteredAtUTC": "2026-12-13T23:48:17.473Z",
+      "returnedAtUTC": "2026-12-13T23:48:17.884Z",
+      "literalFrozenRequestExact": true,
+      "actualChildSubstitution": false
+    }
+  ],
+  "genuineBranch404": {
+    "event": "R01",
+    "exactStatus404": true,
+    "isError": true,
+    "errorCode": "NOT_FOUND"
+  },
+  "actualRoot": {
+    "event": "R03",
+    "sha": "d3a8ead2764d252b6e3663c17d098a2e571cef99",
+    "rows": 55,
+    "truncated": false,
+    "allModeNameTypeSHARowsExact": true,
+    "independentRawGitHashExact": true
+  },
+  "trees": [
+    {
+      "path": "ROOT",
+      "current": "6823ff42cc457cc5ea54ddc09f534205d84530e6",
+      "proposed": "d3a8ead2764d252b6e3663c17d098a2e571cef99",
+      "inverse": "6823ff42cc457cc5ea54ddc09f534205d84530e6",
+      "rows": 55,
+      "onlyChanges": [
+        "AI_HLY",
+        "HanlinMiniAppsApp",
+        "HanlinMiniAppsTests"
+      ],
+      "allOtherRowsExact": true,
+      "fullInverseTextExact": true
+    },
+    {
+      "path": "HanlinMiniAppsApp",
+      "current": "d68bd5c10645e68445606c1622eddc262bcbd6f2",
+      "proposed": "c6f3c502577c21d51e2d1d81d0e6d2510c704852",
+      "inverse": "d68bd5c10645e68445606c1622eddc262bcbd6f2",
+      "rows": 22,
+      "onlyChanges": [
+        "MiniAppsDeveloperStudio.swift"
+      ],
+      "allOtherRowsExact": true,
+      "fullInverseTextExact": true
+    },
+    {
+      "path": "AI_HLY",
+      "current": "8bf2380abf621b7ea43703bea245f58376a80065",
+      "proposed": "26bc9ebd1cd5e9792bcd39c96fd6b2fe901ca194",
+      "inverse": "8bf2380abf621b7ea43703bea245f58376a80065",
+      "rows": 23,
+      "onlyChanges": [
+        "Downstream"
+      ],
+      "allOtherRowsExact": true,
+      "fullInverseTextExact": true
+    },
+    {
+      "path": "AI_HLY/Downstream",
+      "current": "3707623f8360d68146b6e6466f174f688cc3ab26",
+      "proposed": "b35272ddb7a588d0567e660e351cd374911d3e3c",
+      "inverse": "3707623f8360d68146b6e6466f174f688cc3ab26",
+      "rows": 25,
+      "onlyChanges": [
+        "RuntimeCore"
+      ],
+      "allOtherRowsExact": true,
+      "fullInverseTextExact": true
+    },
+    {
+      "path": "AI_HLY/Downstream/RuntimeCore",
+      "current": "60d9e18044abf0f0d4950b24ea676dcdff1fccf4",
+      "proposed": "a3305c8a1d4b482180441180fc699c8e6a13ca88",
+      "inverse": "60d9e18044abf0f0d4950b24ea676dcdff1fccf4",
+      "rows": 13,
+      "onlyChanges": [
+        "UI"
+      ],
+      "allOtherRowsExact": true,
+      "fullInverseTextExact": true
+    },
+    {
+      "path": "AI_HLY/Downstream/RuntimeCore/UI",
+      "current": "aaf45dd8950689aa0cf1a54a37b04a0ad90a7032",
+      "proposed": "bc1af38cbebb0112db9257cda9823531fd38ab11",
+      "inverse": "aaf45dd8950689aa0cf1a54a37b04a0ad90a7032",
+      "rows": 15,
+      "onlyChanges": [
+        "MiniAppsDeveloperWorkspace.swift"
+      ],
+      "allOtherRowsExact": true,
+      "fullInverseTextExact": true
+    },
+    {
+      "path": "HanlinMiniAppsTests",
+      "current": "0dded0cfc167c274f419a9f20e91718050ec8f75",
+      "proposed": "bca7e62df4cdc4975ea3011507b5c01faf0ba2a1",
+      "inverse": "0dded0cfc167c274f419a9f20e91718050ec8f75",
+      "rows": 16,
+      "onlyChanges": [
+        "MiniAppsDeveloperWorkspaceTests.swift"
+      ],
+      "allOtherRowsExact": true,
+      "fullInverseTextExact": true
+    }
+  ],
+  "all21RawTreesAndSevenWholeInversesExact": true,
+  "allConnectedSourceLeavesAndAncestorsExact": true,
+  "sources": [
+    {
+      "path": "AI_HLY/Downstream/RuntimeCore/UI/MiniAppsDeveloperWorkspace.swift",
+      "before": {
+        "bytes": 14078,
+        "sha256": "0dd7f82fc9f8bc3e10a1dfcfaf77a4addaed26cb8844a0a7665048c5033ddb2a",
+        "gitBlob": "c8e473a8b9342c77e071c81186e113026f570e44"
+      },
+      "after": {
+        "bytes": 15037,
+        "sha256": "01637d80333a53be54f1e4c002e57d4c2e20b6e0c49dbe5dd8178009a1b99704",
+        "gitBlob": "a15ef1fcacbbb213031e22f274f6a72f70273706"
+      },
+      "authoredPatch": {
+        "bytes": 1526,
+        "sha256": "401dfd3d7b670bd5cae6d6418abc64f31c3e4a06c6b6c570a0ab910b889d3c0b",
+        "gitBlob": "3a9c7e3adebe2fe899eae0c56dfdae7fbeefcf12"
+      },
+      "authoredStats": {
+        "hunks": 1,
+        "additions": 24,
+        "deletions": 0
+      },
+      "authoredForwardInverseExact": true,
+      "serverFragment": {
+        "bytes": 1337,
+        "sha256": "c48b067fbb3b067bf5e1031a48e2fd04190e3003180b7f39efc3063a6d179a0a",
+        "gitBlob": "f138575a3e41178aada288d985450d67911792cc"
+      },
+      "serverPatchForStrictGrammar": {
+        "bytes": 1629,
+        "sha256": "10005868c29c6802275b437d29acedaced98738b5c8bd88adaf2bcb681f4d110",
+        "gitBlob": "77fac9bea2dc45c7e528c9dab22f6d098c272145"
+      },
+      "serverStats": {
+        "hunks": 1,
+        "additions": 24,
+        "deletions": 0
+      },
+      "serverForwardInverseExact": true,
+      "wholeReadbackEvent": "R05",
+      "wholeReadbackExact": true,
+      "W01FullContentExact": true
+    },
+    {
+      "path": "HanlinMiniAppsApp/MiniAppsDeveloperStudio.swift",
+      "before": {
+        "bytes": 88317,
+        "sha256": "6e178c71ce3dc4b8a89d2f840b20c0cf5ad0710885b939a7290e022d9e90417f",
+        "gitBlob": "0a3faa12a340963c5213dbe81bb993620f241eae"
+      },
+      "after": {
+        "bytes": 89877,
+        "sha256": "47a50efd994930dff7ea1d643a51717259f0d8668b339e13afee2030ae87f117",
+        "gitBlob": "d81d6d6b74b925e5c9858795916f252153e8283b"
+      },
+      "authoredPatch": {
+        "bytes": 6540,
+        "sha256": "ff4c6aba88745f567518161baf6e928aa91c06b0f88e7ca5b8d0d7ac1c2bda6f",
+        "gitBlob": "a176f3cf3f1af4e4c4c9bb2a05e0cdebbda53dee"
+      },
+      "authoredStats": {
+        "hunks": 10,
+        "additions": 54,
+        "deletions": 12
+      },
+      "authoredForwardInverseExact": true,
+      "serverFragment": {
+        "bytes": 6796,
+        "sha256": "eb885038340d40f0999a6e58f9ca89155f9e7c052c441242e1bb5b6db4a8d174",
+        "gitBlob": "867f59c52fcbab8625de7ea63ed4ece91b3d173c"
+      },
+      "serverPatchForStrictGrammar": {
+        "bytes": 7016,
+        "sha256": "7a3b0195b47ba00ac8b14698849a1187e9ba931db20534ba1cbe18ff2ccdc3f2",
+        "gitBlob": "b4688c6204e6fdc6c358fd79f64fc697d3226a73"
+      },
+      "serverStats": {
+        "hunks": 9,
+        "additions": 54,
+        "deletions": 12
+      },
+      "serverForwardInverseExact": true,
+      "wholeReadbackEvent": "R06",
+      "wholeReadbackExact": true,
+      "W01FullContentExact": true
+    },
+    {
+      "path": "HanlinMiniAppsTests/MiniAppsDeveloperWorkspaceTests.swift",
+      "before": {
+        "bytes": 9689,
+        "sha256": "200c2783b7da02fd6c9647326bc1ee81f16b9f37e53418cdeaf46625f245edac",
+        "gitBlob": "b9d49b2714e87b958e0ffd0726eaad6e6b56d3a8"
+      },
+      "after": {
+        "bytes": 13203,
+        "sha256": "a2b3411ab85ebbb7a8944f74b050b78b24cc6d34efde3d518b2ae9db711487dd",
+        "gitBlob": "6be4d7d7d435edbc9b68f499a8374230bd72082e"
+      },
+      "authoredPatch": {
+        "bytes": 3923,
+        "sha256": "24e8edfdbe11aca63552f63c7597c6ded28691eacfdca1300d0f9ff4ec6879f2",
+        "gitBlob": "921f6d17cdcf84003a2017f8e3514dcd37b7df54"
+      },
+      "authoredStats": {
+        "hunks": 1,
+        "additions": 78,
+        "deletions": 0
+      },
+      "authoredForwardInverseExact": true,
+      "serverFragment": {
+        "bytes": 3709,
+        "sha256": "89bd2a8d4d6b6b6ca0911bd2188937317e62b8e86cf3a16e3e0f1691e85b6a29",
+        "gitBlob": "c18981782d05ae8ee0648a31a010febcf50fed38"
+      },
+      "serverPatchForStrictGrammar": {
+        "bytes": 3969,
+        "sha256": "b30560e7cb6c074dec6f18d7d4a37076fd0d9b98621bc94d90f1d20276c4c66f",
+        "gitBlob": "70c99b45df717a3b65cccfebe079c8cb103506d7"
+      },
+      "serverStats": {
+        "hunks": 1,
+        "additions": 78,
+        "deletions": 0
+      },
+      "serverForwardInverseExact": true,
+      "wholeReadbackEvent": "R07",
+      "wholeReadbackExact": true,
+      "W01FullContentExact": true
+    }
+  ],
+  "compare": {
+    "event": "R04",
+    "wholeProviderContentPin": {
+      "bytes": 26315,
+      "sha256": "c5eb26b454b9952757af6776ec965fc6d90703171f975599e64e766bdab3d3ea",
+      "gitBlob": "9f91c22efb2a85b7829f95a793d09a850192063e"
+    },
+    "commitCount": 1,
+    "paths": 3,
+    "authoredHunks": 12,
+    "serverHunks": 11,
+    "additions": 156,
+    "deletions": 12,
+    "allWholeForwardInversesExact": true,
+    "groupingDifferenceOnly": true
+  },
+  "sourceAuthority": {
+    "soleSemanticPeer": {
+      "bytes": 49138,
+      "sha256": "46725c28b2a264c6355ba6893312206769bfdd701ebedddd1b25d2404a6cb3e5",
+      "gitBlob": "18373e5a0fd2d0322d0d3c8ae7b324077b5f241b"
+    },
+    "authorReception": {
+      "bytes": 5826,
+      "sha256": "fddec1231ae09af0e3329294195eab9b00744a4f35704a34909c6a374e763c0d",
+      "gitBlob": "2782113b892bdacd8d711aba3c96e023122b2725"
+    },
+    "sourceSemanticReviewRepeated": false
+  },
+  "newFixture": {
+    "methods": 2,
+    "sourceDeclaredWrapperCalls": 3,
+    "status": "AUTHORED_NOT_RUN",
+    "oldMethodsUnselected": 8
+  },
+  "limits": [
+    "This is the first independent actual-terminal mechanical qualification assigned to H; Root's pre-publication plan mechanics and sole source semantics are reused.",
+    "All11 supplied events occur once in order with6 allowed child-SHA substitutions. This is the complete supplied journal, not a global process/account scan.",
+    "The actual root55 and all3 full source readbacks qualify. Child subtree representations are frozen computed tables joined by hashes, not new external tree reads.",
+    "Original cancellation/security-scope/product semantics, source-inclusion/PBX prerequisite and native acceptance limits remain unchanged.",
+    "No new compiler/discovery/test/host/native execution, source ref publication or Main adoption is claimed."
+  ]
+}
