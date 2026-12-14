@@ -1,8 +1,8 @@
 #!/usr/bin/env python3
-"""Execute the complete original memory retrieval method for public error privacy.
+"""Execute original retrieval for public error privacy and bounded whole records.
 
 Store and access boundaries are synthetic; no SwiftData, live memory, provider or
-production resource bundle is used. This is error-projection evidence only.
+production resource bundle is used. This validates error projection and output bounds.
 """
 import argparse
 import hashlib
@@ -42,9 +42,9 @@ if not args.source_sha:
     args.source_sha = subprocess.check_output(["git", "-C", str(root), "rev-parse", "HEAD"], text=True).strip()
     source_status = subprocess.check_output(["git", "-C", str(root), "status", "--porcelain"], text=True)
 receipt = {
-    "scope": "Complete original retrieveMemory with synthetic store/access boundaries; public error projection",
+    "scope": "Complete original retrieveMemory with synthetic store/access boundaries; public errors and whole-record UTF-8 output policy",
     "notCovered": ["SwiftData", "actual scope/consent authority", "production memoryConfig resource",
-                   "provider calls", "retrieval quality/budget", "full app/device"],
+                   "provider calls", "retrieval quality/provider token budget", "full app/device"],
     "sourceSHA": args.source_sha, "sourceStatus": source_status, "inputs": inputs,
     "methodSHA256": hashlib.sha256(method.encode()).hexdigest(),
     "generatedHarnessSHA256": hashlib.sha256(harness.encode()).hexdigest(),
@@ -70,7 +70,7 @@ else:
     print(compiled.stdout, end="")
 receipt["passed"] = (
     receipt["compileExitCode"] == 0 and receipt["testExitCode"] == 0
-    and len(receipt.get("cases", [])) == 5
+    and len(receipt.get("cases", [])) == 13
     and all(c["status"] == "EXECUTED_PASS" for c in receipt["cases"])
 )
 receipt["finishedAtUTC"] = time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime())
