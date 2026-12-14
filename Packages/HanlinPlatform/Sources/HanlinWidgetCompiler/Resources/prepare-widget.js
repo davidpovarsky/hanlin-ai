@@ -125,6 +125,7 @@ function __hanlinCompileWidget(input) {
       '\ndefault: throw new Error("Undeclared widget action"); } }\n' +
       '} catch(e) { $error(String(e)); } }';
     return transformScriptWidget(wrapped, {
+      filename: input.entry,
       presets: input.format === 'tsx' ? ['typescript', 'scriptwidget'] : input.format === 'jsx' ? ['scriptwidget'] : [],
       plugins: [guardPlugin]
     }).code;

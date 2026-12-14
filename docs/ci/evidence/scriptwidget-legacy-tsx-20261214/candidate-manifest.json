@@ -1,0 +1,59 @@
+{
+  "base": "9a9ef25b9e9266b0c83094e591c0dd99a559e783",
+  "phase": "candidate",
+  "argv": [
+    "node",
+    "--max-old-space-size=256",
+    "--test",
+    "--test-name-pattern",
+    "P3-03/P3-24|legacy TSX compiles and executes|ScriptWidget starts an independent original compile budget|P3-12",
+    "Scripts/Widgets/Tests/compiler-and-actions.test.mjs"
+  ],
+  "inputs": {
+    "Packages/HanlinPlatform/Sources/HanlinWidgetCompiler/Resources/core.js": {
+      "bytes": 2805380,
+      "sha256": "01546b893cd7951ab5e3dce30009b0e684022f334e9a49d4b498b85b4c4bf163"
+    },
+    "Packages/HanlinPlatform/Sources/HanlinWidgetCompiler/Resources/prepare-widget.js": {
+      "bytes": 11811,
+      "sha256": "10bf3844639748b4139f773755726def75992950076c76e0147cacdbb939bb53"
+    },
+    "Packages/HanlinPlatform/Sources/HanlinScriptExtensions/Resources/ExpoWidgets.bundle": {
+      "bytes": 102063,
+      "sha256": "cad96de7b40d7ae2a5234af49fecdb06e30eb44da062e5ae32dc68bd751e7a00"
+    },
+    "Packages/HanlinPlatform/Sources/HanlinScriptExtensions/Resources/support.bundle/util.js": {
+      "bytes": 1025,
+      "sha256": "08f291ad3d1ddcc0a9c7637bef13506a978b7d2f47da1a69e8adaaf1618ba642"
+    },
+    "Scripts/Widgets/Tests/compiler-and-actions.test.mjs": {
+      "bytes": 10347,
+      "sha256": "74739a6b626f8bb5a53eec74fc605e94d0990682253b89bd88264626a74abbac"
+    },
+    "Scripts/Widgets/samples.mjs": {
+      "bytes": 13246,
+      "sha256": "17276929f27789a85f79f1d5174a67a5a088cde4f92cb0977951d57d3349250d"
+    },
+    "Scripts/Widgets/deterministic-zip.mjs": {
+      "bytes": 2215,
+      "sha256": "853b5c831fe3cc80c6c52f87991095930f5084c99d43f5999990782cdd4c1da0"
+    },
+    "Scripts/Expo/package.json": {
+      "bytes": 1757,
+      "sha256": "2e070056161df4e0666bbfad89e9646c7a939d092f08fdcf7c9349dc40d09544"
+    }
+  },
+  "node": "v24.22.0",
+  "startedAt": "2026-12-14T19:04:12.154105+00:00",
+  "timeoutSeconds": 30,
+  "scope": "Original bundled Babel and adapter. Node compilation/generated JS, not Apple native/WidgetKit rendering.",
+  "selectionRationale": {
+    "new": "Legacy TSX source compilation, Hebrew output, typed action update, fresh context output and original guard execution",
+    "affectedExisting": [
+      "P3-03/P3-24 legacy ScriptWidget source actions and state",
+      "Original per-Babel compile budget including module, import and legacy entry",
+      "P3-12 reserved guard identifier and malformed JSX compilation rejection"
+    ],
+    "notExecuted": "Expo branch and unrelated packaging fixtures; no new full-suite/native claim"
+  }
+}
