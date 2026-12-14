@@ -1,0 +1,33 @@
+{
+  "results" : [
+    {
+      "compressedBytes" : 294,
+      "exactCanonicalRoundTrip" : true,
+      "exactOriginalSemanticTree" : true,
+      "rawFileBytes" : 642,
+      "rows" : 1,
+      "syntheticStateBytes" : 418,
+      "typedCanonicalBytes" : 1566
+    },
+    {
+      "compressedBytes" : 393,
+      "exactCanonicalRoundTrip" : true,
+      "exactOriginalSemanticTree" : true,
+      "rawFileBytes" : 2357,
+      "rows" : 6,
+      "syntheticStateBytes" : 550,
+      "typedCanonicalBytes" : 5746
+    },
+    {
+      "compressedBytes" : 711,
+      "exactCanonicalRoundTrip" : true,
+      "exactOriginalSemanticTree" : true,
+      "rawFileBytes" : 8575,
+      "rows" : 24,
+      "syntheticStateBytes" : 974,
+      "typedCanonicalBytes" : 20838
+    }
+  ],
+  "scope" : "trusted offline actual original HanlinValue codec plus Apple NSData compression, no APNs\/device\/SwiftUI rendering or production integration",
+  "typedValueRoundTrip" : true
+}
