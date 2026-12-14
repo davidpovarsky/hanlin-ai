@@ -21,3 +21,9 @@ The historical package lane is identified by docs/composer-capabilities/evidence
 3. Native unacknowledged input remains visible through failure and load start; only the original new-generation boundary resets it, and old state/tree acknowledgements remain rejected.
 
 Source hashes and exact copied helper bindings are in the adjacent JSON. The failed Mac runs, original GSD WebProcess crash and AppKit control probe remain distinct evidence.
+
+## Native target membership prepared; generator gate still open
+
+The repository already includes HanlinRichDocumentMountedInputTests in AI_HLYTests through Scripts/SDK/update_project.py. The checked-in app project binds that target to the original AI_Hanlin executable with TEST_HOST and BUNDLE_LOADER. This candidate adds only the new canonical recovery test file to the same source phase using two unused stable reference/build IDs; it creates no new target, host, scene, package, implementation or source copy. Every existing project object except that one source-file list is unchanged. Existing host configurations, package products, schemes and signatures are unchanged.
+
+The matching generator addition follows the original mounted-input source-membership code. The checked-in project projection uses the generator's original insert_object/edit_object/replace_list helpers. Full update(package) parity is still required: the original --check on GCP stopped because Swift was unavailable; one original manifest interpretation on Apple stopped at its declared 1 GiB resource budget and produced no JSON. Neither attempt is a generator or native PASS. The failed receipts are preserved separately. Do not launch the app-hosted suite before this source gate, exact native source/host/lock binding, and fresh resource admission.

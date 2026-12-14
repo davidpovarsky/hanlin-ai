@@ -15,5 +15,54 @@
   "expected_cases": 3,
   "native_status": "NOT_RUN",
   "consumer_pin_changed": false,
-  "source_scope_audit": "Two test methods, three parameterized/model cases; only original identifier/traversal/hosting helpers are copied. No media regression cases included."
+  "source_scope_audit": "Two test methods, three parameterized/model cases; only original identifier/traversal/hosting helpers are copied. No media regression cases included.",
+  "native_host_binding": {
+    "target": "AI_HLYTests",
+    "host_product": "AI_Hanlin.app",
+    "original_TEST_HOST": "$(BUILT_PRODUCTS_DIR)/AI_Hanlin.app/AI_Hanlin",
+    "original_BUNDLE_LOADER": "$(TEST_HOST)",
+    "source_reference": "AC1900000000000000000124",
+    "source_build": "AC1900000000000000000125",
+    "original_source_phase": "B10000000000000000000005",
+    "added_project_objects": 2,
+    "changed_existing_project_objects": [
+      "B10000000000000000000005"
+    ],
+    "schemes": [
+      {
+        "file": "AI_HLY.xcodeproj/xcshareddata/xcschemes/AI_HLY.xcscheme",
+        "target_refs": [
+          {
+            "BuildableIdentifier": "primary",
+            "BlueprintIdentifier": "B10000000000000000000007",
+            "BuildableName": "AI_HLYTests.xctest",
+            "BlueprintName": "AI_HLYTests",
+            "ReferencedContainer": "container:AI_HLY.xcodeproj"
+          }
+        ],
+        "environment": [
+          {
+            "key": "HANLIN_UNIT_TEST_HOST",
+            "value": "1",
+            "isEnabled": "YES"
+          }
+        ]
+      }
+    ],
+    "generator": "Scripts/SDK/update_project.py",
+    "project": "AI_HLY.xcodeproj/project.pbxproj",
+    "full_generator_status": "NOT_RUN: GCP Swift unavailable; bounded Apple manifest interpretation stopped at original1GiB budget before producing JSON",
+    "project_projection": "Original insert_object/edit_object/replace_list helpers; full update(package) parity remains required",
+    "native_status": "NOT_RUN",
+    "source_controls": {
+      "original_tests": [
+        "Scripts.SDK.tests.test_host_link_ownership.HostLinkOwnershipTests.test_host_target_name_disambiguates_the_sdk_and_preserves_the_app_product",
+        "Scripts.SDK.tests.test_host_link_ownership.HostLinkOwnershipTests.test_checked_in_hosts_link_only_the_shared_application_image"
+      ],
+      "passed": 2,
+      "failed": 0,
+      "log_sha256": "c12fc175abddcfece0ed96a13ca7bb79d61efb7ac632a8d0a58ba9f5dc7dc4ff",
+      "scope": "Two original host identity/single-image source checks only; no Swift/native test"
+    }
+  }
 }
