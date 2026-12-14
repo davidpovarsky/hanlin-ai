@@ -467,11 +467,15 @@ def prepare_checkout(host: Path, lock: dict, relative: str, repository: str = RE
         receipt_path = destination / RECEIPT
         receipt = json.loads(receipt_path.read_text()) if receipt_path.exists() else None
         verify_owned_changes(destination, receipt)
+        current_revision = git(destination, "rev-parse", "HEAD")
+        # Fetch the requested revision before resetting the installed profile or
+        # removing its selected sources. An unavailable revision must leave the
+        # existing installation usable, including its receipt and sparse paths.
+        if current_revision != lock["revision"] and not has_commit(destination, lock["revision"]):
+            git(destination, "fetch", "--no-tags", "--depth=1", "origin", lock["revision"])
         reset_generated(destination)
         sparse_checkout(destination, BOOTSTRAP_PATTERNS, materialize=True)
-        if git(destination, "rev-parse", "HEAD") != lock["revision"]:
-            if not has_commit(destination, lock["revision"]):
-                git(destination, "fetch", "--no-tags", "--depth=1", "origin", lock["revision"])
+        if current_revision != lock["revision"]:
             git(destination, "checkout", "--detach", lock["revision"])
     else:
         destination.parent.mkdir(parents=True, exist_ok=True)

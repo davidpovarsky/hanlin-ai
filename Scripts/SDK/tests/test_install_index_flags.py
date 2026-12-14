@@ -132,6 +132,66 @@ class SDKIndexFlagTests(unittest.TestCase):
                     self.assertEqual((root / name).read_text(),
                                      self.git("show", "HEAD:" + name) + "\n")
 
+
+    def test_unavailable_revision_preserves_installed_profile_and_sources(self):
+        self.fixture()
+        installer.sparse_checkout(
+            self.root,
+            ["/.gitignore", "/.gitattributes", "/Package.swift",
+             "/docs/agent-sdk/", "/Sources/Original/"],
+            materialize=True)
+        paths = (*installer.GENERATED, "Sources/Original/Value.swift",
+                 installer.RECEIPT, ".git/info/sparse-checkout")
+        before = {name: (self.root / name).read_bytes() for name in paths}
+        flags = self.git("ls-files", "-v")
+
+        with self.assertRaises(RuntimeError):
+            installer.prepare_checkout(
+                self.host, {"revision": "0" * 40}, "Vendor/HanlinSDK",
+                repository=str(self.root))
+
+        self.assertEqual(self.git("rev-parse", "HEAD"), self.revision)
+        self.assertEqual(self.git("ls-files", "-v"), flags)
+        for name, original in before.items():
+            with self.subTest(path=name):
+                self.assertTrue((self.root / name).is_file())
+                self.assertEqual((self.root / name).read_bytes(), original)
+        installer.verify_owned_changes(self.root, self.receipt)
+
+    def test_preparation_fetches_new_revision_then_resets_owned_profile(self):
+        self.fixture()
+        origin = self.host.parent / "next-canonical-source"
+        subprocess.run(
+            ["git", "clone", "--no-hardlinks", str(self.root), str(origin)],
+            check=True, stdout=subprocess.PIPE, stderr=subprocess.PIPE)
+
+        def origin_git(*arguments):
+            return subprocess.check_output(
+                ["git", "-C", str(origin), "-c", "user.name=SDK test fixture",
+                 "-c", "user.email=sdk-fixture@example.invalid", *arguments],
+                text=True, stderr=subprocess.PIPE).rstrip("\n")
+
+        source = origin / "Sources/Original/Value.swift"
+        source.write_text("// next canonical source\n")
+        origin_git("add", str(source))
+        origin_git("commit", "-m", "Next original SDK fixture")
+        next_revision = origin_git("rev-parse", "HEAD")
+        self.git("remote", "set-url", "origin", str(origin))
+        self.assertFalse(installer.has_commit(self.root, next_revision))
+
+        root, receipt = installer.prepare_checkout(
+            self.host, {"revision": next_revision}, "Vendor/HanlinSDK",
+            repository=str(origin))
+
+        self.assertEqual(root, self.root)
+        self.assertEqual(receipt, self.receipt)
+        self.assertEqual(self.git("rev-parse", "HEAD"), next_revision)
+        self.assertEqual(self.git("show", "HEAD:Sources/Original/Value.swift"),
+                         "// next canonical source")
+        for name in installer.GENERATED:
+            self.assertEqual((root / name).read_text(),
+                             self.git("show", "HEAD:" + name) + "\n")
+
     def test_unflagged_external_source_edit_still_blocks_preparation(self):
         self.fixture()
         path = self.root / "Sources/Original/Value.swift"

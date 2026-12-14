@@ -1,0 +1,20 @@
+{
+  "at": "2026-12-14T16:40:45.084394+00:00",
+  "sourceBase": "5f11585ded1d283ba953f196a969fc7ddfe3d2d1",
+  "pr81Composed": "4d122239df7900552632dd34d8aa2c5fa0a364bd",
+  "baselineReturncode": 1,
+  "returncode": 0,
+  "executedMethods": [
+    "test_hidden_generated_edit_is_not_reset_by_prepare_checkout",
+    "test_exact_generated_profile_can_be_prepared_with_either_index_flag",
+    "test_unavailable_revision_preserves_installed_profile_and_sources",
+    "test_preparation_fetches_new_revision_then_resets_owned_profile",
+    "test_unflagged_external_source_edit_still_blocks_preparation",
+    "test_generated_file_replaced_by_identical_symlink_is_preserved"
+  ],
+  "platform": "GCP Ubuntu24.04 x86_64 Python3.12 real local Git fixtures; no Swift/native consumer",
+  "installerSHA256": "50bab3851bcec02285b5d381afa3bc1c837e0e7944c3e0b6c82edf1307ea8d65",
+  "testsSHA256": "16171e9e3462c1beb7658ecf0d8a8cff87ba58ed01a63eb9474dcc9929ad301d",
+  "pr86": "Original consent+tests already byte-identical at current base; not rerun",
+  "priorTests": "PR81 helper-only cases unchanged and not rerun; no full suite or app acceptance claim"
+}
