@@ -3978,7 +3978,7 @@ jobs:
     secrets: inherit
 
   original-miniapp-audit:
-    name: ${{ inputs.exact_test_selector == 'HanlinMiniAppSharePortable17' && 'Original Share17 portable fixture on frozen f87' || 'Original MiniApps Audit producers and Python5 on frozen 930' }}
+    name: ${{ inputs.exact_test_selector == 'HanlinMiniAppSharePortable17' && 'Original Share17 portable fixture on fixed validator source' || 'Original MiniApps Audit producers and Python5 on frozen 930' }}
     if: ${{ (github.event_name == 'workflow_dispatch' && inputs.target_validation_group == 'original_miniapp_audit') }}
     runs-on: ubuntu-24.04
     timeout-minutes: 30
@@ -4010,7 +4010,7 @@ jobs:
         uses: actions/checkout@v7.0.1
         timeout-minutes: 5
         with:
-          ref: ${{ inputs.exact_test_selector == 'HanlinMiniAppSharePortable17' && 'f87cc63cf37aa206e78cefdfa48214bf4c850f9c' || '9308600a2b55ea5a11a40263f65e6ae44e751155' }}
+          ref: ${{ inputs.exact_test_selector == 'HanlinMiniAppSharePortable17' && 'e74879a39226efa0771d54d2549c259b98c284a9' || '9308600a2b55ea5a11a40263f65e6ae44e751155' }}
           path: audit-source
           fetch-depth: 1
           persist-credentials: false
@@ -4637,8 +4637,8 @@ jobs:
            raise SystemExit("actual workflow source identity required")
           if not re.fullmatch(r"[0-9]+",RUN_ID) or not re.fullmatch(r"[0-9]+",ATTEMPT):
            raise SystemExit("invalid hosted run identity")
-          SOURCE_COMMIT="f87cc63cf37aa206e78cefdfa48214bf4c850f9c"
-          SOURCE_TREE="b98f80ade2cac6ebbe1830c5bb5d18470d51b35c"
+          SOURCE_COMMIT="e74879a39226efa0771d54d2549c259b98c284a9"
+          SOURCE_TREE="6be73077ce649e6bd179fe503441b7eb67cc98d9"
           ROOT=pathlib.Path(os.environ["RUNNER_TEMP"]).resolve()/("hanlin-original-share-system17-"+RUN_ID+"-"+ATTEMPT)
           SRC=pathlib.Path(os.environ["GITHUB_WORKSPACE"]).resolve()/"audit-source"
           EVID=ROOT/"evidence";PHASEDIR=EVID/"execution";LOGS=PHASEDIR/"logs"
@@ -4652,7 +4652,7 @@ jobs:
           selected=[];allowed_changes=set();source_output_allocations_before={};control_records={};tools={"executables":[]};inputs={}
           env=os.environ.copy();env.pop("GH_TOKEN",None);env.pop("GITHUB_TOKEN",None)
           r={"schema":"hanlin-hosted-original-share17.v1","status":"IN_PROGRESS","sourceCommit":SOURCE_COMMIT,"sourceTree":SOURCE_TREE,"workflowCommit":WORKFLOW_SHA,"workflowRef":WORKFLOW_REF,"runID":RUN_ID,"attempt":ATTEMPT,"uid":UID,"euid":os.geteuid(),"root":str(ROOT),"source":str(SRC),"commands":[],"errors":[],"originalCommandCount":0,"resourceCheckpoints":[],"sourceCheckpoints":[],"maximumObservedAllocatedBytes":0,"maxSampledControllerAndFamilyRSSBytes":0,"nativeAcceptance":"NOT_RUN","originalSeventeenOutcome":"NOT_RUN","originalAuditCommandsExecuted":False,"processScope":"this controller and its exact observed descendants only","hostedQualificationDoesNotInheritGCPPhysicalCustody":True,"managedCheckoutAndSetupAreOutsideExecutionPhaseBudget":True,"inlineWorkflowPythonHasNoSeparateKernelBodyHashAttestation":True}
-          PINS={"share":{"git":"203a3a5a0d32021439a8b629b911586fb7ef9f17","bytes":27785,"sha256":"a475380b1e5ea5079bdf9580b27e093474051b66ae2589a7dc0c30122162e0d1"}}
+          PINS={"share":{"git":"07fd816ff4540cc76f7ebb705495ed70ca4ef398","bytes":27785,"sha256":"7d47b6755df590d0f889081481a30405f031cece20664899309fa9a1264faaf9"}}
           def now():return datetime.datetime.now(datetime.timezone.utc).isoformat()
           
           def digest(b):return {"bytes":len(b),"git":hashlib.sha1(b"blob "+str(len(b)).encode()+bytes([0])+b).hexdigest(),"sha256":hashlib.sha256(b).hexdigest()}
@@ -5006,7 +5006,7 @@ jobs:
            assert len(inputs["sourceFiles"])==14 and inputs["originalMethodCount"]==17 and inputs["oldMethodCount"]==15 and inputs["addedMethodCount"]==2
            assert inputs["oldAssertionSites"]==143 and inputs["addedAssertionSites"]==28 and inputs["totalAssertionSites"]==171
            selected=[{"path":row["originalPath"],"mode":row["gitMode"],"git":row["git"],"bytes":row["bytes"],"sha256":row["sha256"]} for row in inputs["sourceFiles"]]
-           assert sum(row["bytes"] for row in selected)==637146 and len({row["path"] for row in selected})==14
+           assert sum(row["bytes"] for row in selected)==638047 and len({row["path"] for row in selected})==14
            assert [row["path"] for row in selected]==sorted(row["path"] for row in selected)
            for row in selected:assert row["mode"]=="100644";safe_relative(row["path"])
            assert inputs["originalMethodNames"]==sorted(inputs["originalMethodNames"]) and len(set(inputs["originalMethodNames"]))==17
