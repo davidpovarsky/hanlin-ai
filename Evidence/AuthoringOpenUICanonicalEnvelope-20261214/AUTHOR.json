@@ -1,0 +1,76 @@
+{
+  "schema": "hanlin-openui-authoring-bom-successor-author-v1",
+  "author": "/root/miniapps_share",
+  "soleAuthor": true,
+  "independentReviewer": "/root/shortcuts_source",
+  "reviewStatusAtCreation": "PENDING_FINAL_SEAL",
+  "operatorAndIntegrator": "/root",
+  "repository": "davidpovarsky/hanlin-ai",
+  "status": "SOURCE_ONLY_NO_SYNTAX_OR_FUNCTIONAL_EXECUTION",
+  "members": [
+    {
+      "role": "production",
+      "git": "5370d2ed6845bc4d0cec6f4655e8423e241d51aa",
+      "bytes": 99735,
+      "sha256": "03fbcfa033235dab7552e198c566053a4164e5ba75c3280bc1123523c4b71815"
+    },
+    {
+      "role": "fixture",
+      "git": "dcd2318b8775df2855bb3e1eb58946f794019c23",
+      "bytes": 50847,
+      "sha256": "f700bc79bdd11d6464f2180446cf88842141955b03077c8474d898a1f0d12f24"
+    },
+    {
+      "role": "mechanics",
+      "git": "daaa2c0463e517af3774490cc5f917553a31016a",
+      "bytes": 193264,
+      "sha256": "ef77be886fb40ed93331b033d99ed7347663ab7185b7e77e4d622ada0a5eeab4"
+    },
+    {
+      "role": "strictAlternativePatches",
+      "git": "06a7c1e229e29b4add17cc0a2f50a96b943eb569",
+      "bytes": 17169,
+      "sha256": "d81d04532266f4538d61edcf6aaf5b1da2e028a060fd6414f37956bb892bff3c"
+    },
+    {
+      "role": "source",
+      "git": "df34f669b08963ff54f141622690a4a5ee7cef65",
+      "bytes": 57553,
+      "sha256": "a549938dc615f76ef491cc33b510009ba759e03656f4b00c347ae49e121e5cf2"
+    }
+  ],
+  "payloadObjects": 5,
+  "payloadBytes": 418568,
+  "frozenHistoricalSource": "c0347a0b6f11de2b61692146a9a0137d4101db0b",
+  "frozenHistoricalAuthor": "a122cd51bedd3709e535cb0772198ef1b684d24c",
+  "historicalBodiesUnchanged": true,
+  "receivingCommit": "4210bf5fb0541cc0facffe2d02f723dfeb798686",
+  "receivingTree": "ac99bf8a73f31cca935b112c080472da095e2ab5",
+  "computedOnlyCandidateRoot": "4bee9523b5c74f2acce5a0df58aab8ff8cf0830f",
+  "correction": {
+    "groups": 5,
+    "strictHunks": 3,
+    "wholeForwardAndReverse": true
+  },
+  "aggregate": {
+    "strictHunks": 2,
+    "addedLines": 194,
+    "removedLines": 0,
+    "original28MethodsPreserved": true,
+    "totalMethods": 32,
+    "originalAssertionSites": 160,
+    "finalAssertionSites": 189
+  },
+  "sourceBoundary": "One-leading-BOM validation-only view and four boundary rows inside the existing envelope method. Original raw byte retention and UTF-8 roundtrip remain unchanged. Primary Foundation source is corroboration, not an installed native image or run.",
+  "ownershipBoundary": "Main/Core current scoped NONE are additive Root attributions; Main B retains the distinct private presenter/NativeAppModule/scene async callable implementation. This packet does not implement that callable or a generic production operation.",
+  "actual": {
+    "host": 0,
+    "tests": 0,
+    "syntax": 0,
+    "compiler": 0,
+    "native": 0,
+    "archiveGET": 0,
+    "refChanges": 0
+  },
+  "readback": "All five payloads fully published and fetched byte-exact before this author record; this author is read back separately."
+}

@@ -415,6 +415,56 @@ async function validateNativePresentations(input, sdk, compiler) {
   const diagnostics = [...metadataDiagnostics];
   const visited = new Set();
   for (const [identifier, presentation] of Object.entries(declarations)) {
+    if (presentation && Object.hasOwn(presentation, 'contentType') &&
+        !['widget', 'openUI'].includes(presentation.contentType)) {
+      diagnostics.push(finding('MINIAPP_NATIVE_PRESENTATION_INVALID',
+        'Native presentation ' + identifier + ' has an unsupported contentType.', 'script.json'));
+      continue;
+    }
+    if (presentation?.contentType === 'openUI') {
+      const sourcePath = presentation.sourcePath;
+      const keys = [presentation.profileID, presentation.resultStateKey];
+      // Match the original metadata and package-relative source envelope. Profile
+      // registration and capabilities still belong to the native resolver.
+      if (typeof sourcePath !== 'string' || !sourcePath || sourcePath.includes('\0') ||
+          sourcePath.includes('\\') || /^[\p{L}\p{M}]:/u.test(sourcePath) ||
+          sourcePath.split('/').some(part => !part || part === '.' || part === '..') ||
+          Buffer.from(sourcePath, 'utf8').toString('utf8') !== sourcePath ||
+          Buffer.byteLength(JSON.stringify(sourcePath), 'utf8') > 1_048_576 ||
+          keys.some(value => typeof value !== 'string' || !value ||
+            Buffer.byteLength(value, 'utf8') > 256 || /[\p{Cc}\p{Cf}]/u.test(value) ||
+            Buffer.from(value, 'utf8').toString('utf8') !== value) ||
+          !Number.isInteger(presentation.profileVersion) || presentation.profileVersion <= 0 ||
+          presentation.profileVersion >= 2 ** 63 ||
+          !entries.some(entry => entry?.id === identifier && entry.kind === 'appIntent')) {
+        diagnostics.push(finding('MINIAPP_NATIVE_PRESENTATION_INVALID',
+          'OpenUI presentation ' + identifier + ' requires a declared appIntent, a normalized sourcePath, '
+            + 'a valid profileID, a positive native integer profileVersion, and resultStateKey.', 'script.json'));
+        continue;
+      }
+      const entryFile = child(input.sourceRoot, sourcePath);
+      if (!await fs.stat(entryFile).then(info => info.isFile(), () => false)) {
+        diagnostics.push(finding('MINIAPP_PRESENTATION_SOURCE_MISSING',
+          'Native presentation source does not exist: ' + sourcePath, sourcePath));
+        continue;
+      }
+      if (!inside(input.sourceRoot, await fs.realpath(entryFile))) throw new Error('OpenUI source leaves its project.');
+      const bytes = await fs.readFile(entryFile);
+      const program = bytes.toString('utf8');
+      const validationProgram = program.startsWith('\ufeff') ? program.slice(1) : program;
+      // The native compiler checks a UTF-8, nonblank, canonical-string envelope.
+      // Foundation removes one leading BOM for validation; retain the original source bytes.
+      // The original OpenUI interpreter parses later.
+      if (!Buffer.from(program, 'utf8').equals(bytes) ||
+          !/[^\u0009-\u000d\u0020\u0085\u00a0\u1680\u2000-\u200b\u2028\u2029\u202f\u205f\u3000]/u.test(validationProgram) ||
+          Buffer.byteLength(JSON.stringify(validationProgram), 'utf8') > 1_048_576) {
+        diagnostics.push(finding('MINIAPP_PRESENTATION_OPENUI_INVALID',
+          'OpenUI source must be nonblank UTF-8 within the original canonical JSON string limit.', sourcePath));
+        continue;
+      }
+      sourceFiles.push(entryFile);
+      continue;
+    }
     if (!presentation || !['expo', 'scriptwidget'].includes(presentation.engine) ||
         !['jsx', 'tsx', 'javascript', 'expo-layout'].includes(presentation.sourceFormat) ||
         (presentation.sourceFormat === 'expo-layout' && presentation.engine !== 'expo') ||
