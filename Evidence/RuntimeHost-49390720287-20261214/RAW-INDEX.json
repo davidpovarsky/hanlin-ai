@@ -1,0 +1,208 @@
+{
+  "schema": "D14_COMPLETE_ORIGINAL_HOST_RAW_EVIDENCE_V1",
+  "atUTC": "2026-12-14T21:49:33.296577+00:00",
+  "repository": "davidpovarsky/hanlin-ai",
+  "run": 49390720287,
+  "attempt": 1,
+  "workflow": 449313138,
+  "sourceCommit": "172c9d339346ecc449c67eee991ade0cd24f9f64",
+  "branch": "fix/openui-authoring-20261214-3be487f3",
+  "publisher": {
+    "agent": "agent-696834c3923641ec9055db7d52a52f34",
+    "task": "/root/share_binding_resume",
+    "conversation": "conv-3be487f363704f81bcec61339386b15f"
+  },
+  "originalDispatch": {
+    "receipt": "e0fd5cb000f1fcf8443a9f700584d46194638f4f",
+    "provider": "dde7a232e8f0c0778c89678e3c923bd9c5e23237",
+    "RootSolePOSTOwner": true,
+    "noDispatchRepeatedByPublisher": true
+  },
+  "originalObserver": {
+    "provider": "d95b19fcd17f4320f92db83fddf78a9ca92a11ae",
+    "receipt": "eb1759676fe547705c8ae10f83d09ddb86ff1251",
+    "job": "job_ba85ca98a134",
+    "completedExitCode": 0,
+    "noNewWatch": true
+  },
+  "independentAcceptance": {
+    "peer": "54dcb49744499afd3ffeb8ffeb4fb76a9ff3aa5a",
+    "method": "ae808994e1ffe55884f61ac241a19a7db1d4ed0b",
+    "actualTests": 331,
+    "pass": 330,
+    "fail": 0,
+    "originalSkipped": 1,
+    "authoringPassedExactlyOnce": 32,
+    "newAuthoringCases": 4,
+    "originalSelectedFiles": 42,
+    "interpretation": "Fresh full original Host execution and packed JITless smoke; native/build assembly/release/physical Apple acceptance is not supplied by this run."
+  },
+  "binaryArchiveCustody": {
+    "owner": "Root",
+    "filesEmbedded": false,
+    "sourceArchiveSHA256": "5a519993da9f790363e914dbae469314abb03de08e5e520b7eb3adfc0edbd542",
+    "sourceArchiveBytes": 84531002,
+    "artifactIDs": [
+      16809366603,
+      16809076850
+    ],
+    "originalAcquisitionReceiptsIncluded": true,
+    "noNewArtifactDownloadOrArchiveOperation": true
+  },
+  "encodingAndCompleteness": "All15 original captured text/JSON/patch files are embedded losslessly and also published as individual immutable Git blobs. UTF-8 roundtrip preserves source-status NUL separators through JSON escapes. Nothing has been trimmed or redacted from the already masked original logs. Binary ZIPs remain in Root custody.",
+  "publicationAudit": {
+    "redactionsRequired": false,
+    "originalLogsAlreadyMaskCredentialAssignments": true,
+    "queryURLsObserved": 0,
+    "signedURLsObserved": 0,
+    "knownUnmaskedCredentialPatternsObserved": 0,
+    "authorizationAssignmentsMasked": true,
+    "rawBytes": 214593
+  },
+  "operationsByPublisher": {
+    "newArtifactDownloads": 0,
+    "workflowPOSTs": 0,
+    "newWatchers": 0,
+    "productTestRuns": 0,
+    "nativeBuilds": 0,
+    "archiveOperations": 0,
+    "sourceBranchChanges": 0
+  },
+  "files": [
+    {
+      "path": "host-job.log",
+      "bytes": 83852,
+      "sha256": "6d7da10fdd68b7d0ea1c59648f12122635fb3cbd9c719457dfae39964c444adf",
+      "git": "7e922ac500f72fb1d1d0e41be510180eda8ed176",
+      "encoding": "utf-8",
+      "publishedIndividually": true,
+      "wholeIndividualReadbackExact": true
+    },
+    {
+      "path": "plan-job.log",
+      "bytes": 29748,
+      "sha256": "22be555a8961bb55fe480eac79b0b09ead0cfeb79bb81a2c7353e475b531fa9e",
+      "git": "e6deb77c09cdbd2877035497c3b8d16429f854ff",
+      "encoding": "utf-8",
+      "publishedIndividually": true,
+      "wholeIndividualReadbackExact": true
+    },
+    {
+      "path": "artifact-16809366603/prepare-host.log",
+      "bytes": 41273,
+      "sha256": "3b6ef03b3ce79fcbfa7aac07121976243aca8468df6541354640eb55fd68e9be",
+      "git": "2207e985da5cafd1bfb91b294928a19f81c600e4",
+      "encoding": "utf-8",
+      "publishedIndividually": true,
+      "wholeIndividualReadbackExact": true
+    },
+    {
+      "path": "acquisition-16809366603.json",
+      "bytes": 1394,
+      "sha256": "5cfcd17c0444906c0778fbfc4968b908e5a266cf1dfbdef7a3b98147e9b666f7",
+      "git": "cd0bd4136cafa71c9c821db5467178cfed7726aa",
+      "encoding": "utf-8",
+      "publishedIndividually": true,
+      "wholeIndividualReadbackExact": true
+    },
+    {
+      "path": "acquisition-16809076850.json",
+      "bytes": 1740,
+      "sha256": "f11b9fbd92235b9607f816c37d84b7d06dd76417817ed8ba00db2f647f2184ab",
+      "git": "45db01d0614027447e6e6ea36652f292fbfedaf8",
+      "encoding": "utf-8",
+      "publishedIndividually": true,
+      "wholeIndividualReadbackExact": true
+    },
+    {
+      "path": "artifact-16809076850/host-metadata.json",
+      "bytes": 358,
+      "sha256": "2112c4b52b08f8ff42bec5f5c54b040b9841c11dda1d28911cc4678cf9007d30",
+      "git": "84fed26fc6ff379035f7a883ff47e9f2734aad07",
+      "encoding": "utf-8",
+      "publishedIndividually": true,
+      "wholeIndividualReadbackExact": true
+    },
+    {
+      "path": "artifact-16809076850/producer-environment.json",
+      "bytes": 802,
+      "sha256": "afa95a02f992dd3472b9f97dc9b2b2a543155ce61b2567d6537ada1fdb49f55d",
+      "git": "0e7f528a664e5b43122a395215fb096ba06e62f1",
+      "encoding": "utf-8",
+      "publishedIndividually": true,
+      "wholeIndividualReadbackExact": true
+    },
+    {
+      "path": "artifact-16809076850/source-commit.txt",
+      "bytes": 41,
+      "sha256": "a4bad631581e53a36cac7cfdb4431c4b141097c8bcceed4a432bcb388781403e",
+      "git": "f6393ae345ac614ccfdfb1512f88c087b1a4a1af",
+      "encoding": "utf-8",
+      "publishedIndividually": true,
+      "wholeIndividualReadbackExact": true
+    },
+    {
+      "path": "artifact-16809076850/source-status.porcelain",
+      "bytes": 178,
+      "sha256": "aa4a15209d90c83f11d05ade9c719715ada2bf5e1eebe6d0e8e217b7dcd6b73e",
+      "git": "0a1661cbf45ce072693efe4cd7d580486924c0d5",
+      "encoding": "utf-8",
+      "publishedIndividually": true,
+      "wholeIndividualReadbackExact": true
+    },
+    {
+      "path": "artifact-16809076850/source-output.patch",
+      "bytes": 54115,
+      "sha256": "e63a94b513000a6148a1f7475de1a8e5e3a49e5fb5fa7b29d4190e9520ee611a",
+      "git": "551555a79f5b0cab8e19a876f64518d0a3e2167d",
+      "encoding": "utf-8",
+      "publishedIndividually": true,
+      "wholeIndividualReadbackExact": true
+    },
+    {
+      "path": "artifact-16809076850/runtime-host.sha256",
+      "bytes": 91,
+      "sha256": "6987feed6ae4af5725bcdd8fadd83092ef8536a5d292e3d1c7064c4ca2ac93ed",
+      "git": "2b791afae946e6458c5126a0841185c85f5257ac",
+      "encoding": "utf-8",
+      "publishedIndividually": true,
+      "wholeIndividualReadbackExact": true
+    },
+    {
+      "path": "artifact-16809366603/input-hashes.txt",
+      "bytes": 202,
+      "sha256": "8ad1d926a1308808b0a2e1a4ca674ce9964c47d0ccd852a433a5799c3c0c703a",
+      "git": "d6f571c80d1b0589ee775c22050d48ce17df807e",
+      "encoding": "utf-8",
+      "publishedIndividually": true,
+      "wholeIndividualReadbackExact": true
+    },
+    {
+      "path": "artifact-16809366603/node-version.txt",
+      "bytes": 8,
+      "sha256": "2f30156cd7f9137514ea68d53554f583cf6541fd107dbc8ae8a19253379a735a",
+      "git": "13bbaed213cc275ed305da4967fd80497031c8a5",
+      "encoding": "utf-8",
+      "publishedIndividually": true,
+      "wholeIndividualReadbackExact": true
+    },
+    {
+      "path": "artifact-16809366603/npm-version.txt",
+      "bytes": 7,
+      "sha256": "de447ac4c8bf38f124eddc999aadf58b462d85c19d94fa6ba493249f9aaca53b",
+      "git": "326ba189b4705d73b0ef34ce129b7e1291422da9",
+      "encoding": "utf-8",
+      "publishedIndividually": true,
+      "wholeIndividualReadbackExact": true
+    },
+    {
+      "path": "artifact-16809366603/disk-usage.txt",
+      "bytes": 784,
+      "sha256": "5729234150456ce6dde49ae45dc701b64a97c6a6e5bc4abaf211767b8ae4e0bc",
+      "git": "5a7b65b552d99a31036d9775fd1684897ef9b1f7",
+      "encoding": "utf-8",
+      "publishedIndividually": true,
+      "wholeIndividualReadbackExact": true
+    }
+  ]
+}

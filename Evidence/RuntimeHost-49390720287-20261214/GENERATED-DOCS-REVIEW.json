@@ -1,0 +1,580 @@
+{
+  "schema": "ROOT_ACTUAL_GENERATED_HOST_DOCUMENTS",
+  "run": 49390720287,
+  "head": "172c9d339346ecc449c67eee991ade0cd24f9f64",
+  "source": "exact four actual packed SDK afterimages and original full source-output.patch",
+  "pins": [
+    {
+      "path": "docs/miniapp-sdk/MANIFEST_REFERENCE.md",
+      "afterBytes": 151520,
+      "afterGit": "b03ca084f2f607eb3e0e996a8c041ba908d95b77",
+      "afterSHA256": "5182e0ca4a5ca898763f117b0e0e8433be3ab44b2a4e26ec4f296c21f23423dd",
+      "beforeGitExpected": "82dacebffeb38f56f46260c02315785a6246cc3c",
+      "beforeBytesExpected": 151512,
+      "beforeSHA256": "4f587bcb654f920fa9fece60763a8135106b08a0adf31e3b50f248200b91838c",
+      "reversePatchMatchesExactImmutableBase": true
+    },
+    {
+      "path": "docs/miniapp-sdk/extension-reachability.json",
+      "afterBytes": 242863,
+      "afterGit": "e119e4c96bf62dffc95fd4622d3d24b8898b66a9",
+      "afterSHA256": "3980068390c18f80c2685da5159b0a4932228c5738348be71eda9c90054fc519",
+      "beforeGitExpected": "457ebf146a3b751f1fa4ee3470b75460192942cc",
+      "beforeBytesExpected": 242863,
+      "beforeSHA256": "8968940bd51ec5101042a04e857c28cfa2054ddce5389669c9b653517b9a0f95",
+      "reversePatchMatchesExactImmutableBase": true
+    },
+    {
+      "path": "docs/miniapp-sdk/extension-reachability.md",
+      "afterBytes": 55811,
+      "afterGit": "497e4cab46e58ba209831d0d348f61b113dc417a",
+      "afterSHA256": "c1446f4232bd990a32f910babd72e851212f430d3cd9ece6ecdaf020501c0010",
+      "beforeGitExpected": "c7c6cb6eda577c577576cf5ba881d90f14068939",
+      "beforeBytesExpected": 55811,
+      "beforeSHA256": "6c7345611d13abb55a8f3797451e3926eb5c72e36d08392a1ac48c3b3aba0733",
+      "reversePatchMatchesExactImmutableBase": true
+    },
+    {
+      "path": "docs/miniapp-sdk/source-inventory.json",
+      "afterBytes": 604825,
+      "afterGit": "fd9ded856c2eef6997fa52a9d3760fe9b2b59083",
+      "afterSHA256": "8d21246856792bbf31968c1eac195e184e8f801f4c4277568ec783b90ec550d0",
+      "beforeGitExpected": "5ba4a81b55c609e89b68bbfb3ab8c51acda417d3",
+      "beforeBytesExpected": 604817,
+      "beforeSHA256": "08f90cc2f0dc0825f9fed8b5cc434413e6486013e22c9da24cd617c16ec0060d",
+      "reversePatchMatchesExactImmutableBase": true
+    }
+  ],
+  "commands": [
+    {
+      "argv": [
+        "git",
+        "apply",
+        "--reverse",
+        "--check",
+        "/tmp/shortcuts-host-49390720287-3be487f3-01/artifact-16809076850/source-output.patch"
+      ],
+      "rc": 0,
+      "stdout": "",
+      "stderr": ""
+    },
+    {
+      "argv": [
+        "git",
+        "apply",
+        "--reverse",
+        "/tmp/shortcuts-host-49390720287-3be487f3-01/artifact-16809076850/source-output.patch"
+      ],
+      "rc": 0,
+      "stdout": "",
+      "stderr": ""
+    }
+  ],
+  "changes": {
+    "docs/miniapp-sdk/MANIFEST_REFERENCE.md": [
+      {
+        "line": 150,
+        "before": "| `* (other npm metadata)` | `JSON`; optional | Metadata: copied by builder and/or consumed by original npm/runtime tooling, not a Hanlin native-plugin grant. | partial; [miniapp-authoring.mjs:761](../../AI_HLY/Downstream/RuntimeCore/Node/Host/miniapp-authoring.mjs) |",
+        "after": "| `* (other npm metadata)` | `JSON`; optional | Metadata: copied by builder and/or consumed by original npm/runtime tooling, not a Hanlin native-plugin grant. | partial; [miniapp-authoring.mjs:812](../../AI_HLY/Downstream/RuntimeCore/Node/Host/miniapp-authoring.mjs) |"
+      },
+      {
+        "line": 163,
+        "before": "| `type` | `string`; optional | Metadata: authoring builder emits module for original NativeScript ESM package. | partial; [miniapp-authoring.mjs:763](../../AI_HLY/Downstream/RuntimeCore/Node/Host/miniapp-authoring.mjs) |",
+        "after": "| `type` | `string`; optional | Metadata: authoring builder emits module for original NativeScript ESM package. | partial; [miniapp-authoring.mjs:814](../../AI_HLY/Downstream/RuntimeCore/Node/Host/miniapp-authoring.mjs) |"
+      },
+      {
+        "line": 173,
+        "before": "| `* (other npm metadata)` | `JSON`; optional | Metadata: copied by builder and/or consumed by original npm/runtime tooling, not a Hanlin native-plugin grant. | partial; [miniapp-authoring.mjs:875](../../AI_HLY/Downstream/RuntimeCore/Node/Host/miniapp-authoring.mjs) |",
+        "after": "| `* (other npm metadata)` | `JSON`; optional | Metadata: copied by builder and/or consumed by original npm/runtime tooling, not a Hanlin native-plugin grant. | partial; [miniapp-authoring.mjs:937](../../AI_HLY/Downstream/RuntimeCore/Node/Host/miniapp-authoring.mjs) |"
+      },
+      {
+        "line": 182,
+        "before": "| `hanlinExpo.nativeApi` | `object`; optional | Metadata: builder emits installed SDK host contract provenance; inspected importer/direct-session readers do not independently enforce this field. | partial; [miniapp-authoring.mjs:872](../../AI_HLY/Downstream/RuntimeCore/Node/Host/miniapp-authoring.mjs) |",
+        "after": "| `hanlinExpo.nativeApi` | `object`; optional | Metadata: builder emits installed SDK host contract provenance; inspected importer/direct-session readers do not independently enforce this field. | partial; [miniapp-authoring.mjs:934](../../AI_HLY/Downstream/RuntimeCore/Node/Host/miniapp-authoring.mjs) |"
+      },
+      {
+        "line": 183,
+        "before": "| `hanlinExpo.nativeApi.abiIdentity` | `string`; optional | Metadata: builder emits installed SDK host contract provenance; inspected importer/direct-session readers do not independently enforce this field. | partial; [miniapp-authoring.mjs:872](../../AI_HLY/Downstream/RuntimeCore/Node/Host/miniapp-authoring.mjs) |",
+        "after": "| `hanlinExpo.nativeApi.abiIdentity` | `string`; optional | Metadata: builder emits installed SDK host contract provenance; inspected importer/direct-session readers do not independently enforce this field. | partial; [miniapp-authoring.mjs:934](../../AI_HLY/Downstream/RuntimeCore/Node/Host/miniapp-authoring.mjs) |"
+      },
+      {
+        "line": 184,
+        "before": "| `hanlinExpo.nativeApi.contractVersion` | `string`; optional | Metadata: builder emits installed SDK host contract provenance; inspected importer/direct-session readers do not independently enforce this field. | partial; [miniapp-authoring.mjs:872](../../AI_HLY/Downstream/RuntimeCore/Node/Host/miniapp-authoring.mjs) |",
+        "after": "| `hanlinExpo.nativeApi.contractVersion` | `string`; optional | Metadata: builder emits installed SDK host contract provenance; inspected importer/direct-session readers do not independently enforce this field. | partial; [miniapp-authoring.mjs:934](../../AI_HLY/Downstream/RuntimeCore/Node/Host/miniapp-authoring.mjs) |"
+      },
+      {
+        "line": 210,
+        "before": "| `resources` | `string[]`; optional | Explicit retained source-relative files/directories; ownership and cyclic-directory checks apply. | supported; [miniapp-authoring.mjs:560](../../AI_HLY/Downstream/RuntimeCore/Node/Host/miniapp-authoring.mjs) |",
+        "after": "| `resources` | `string[]`; optional | Explicit retained source-relative files/directories; ownership and cyclic-directory checks apply. | supported; [miniapp-authoring.mjs:611](../../AI_HLY/Downstream/RuntimeCore/Node/Host/miniapp-authoring.mjs) |"
+      },
+      {
+        "line": 212,
+        "before": "| `sdk` | `object`; optional | Metadata: build provenance; import revalidates with current original SDK. A recorded SDK fingerprint alone is not a compatibility rejection. | partial; [miniapp-authoring.mjs:993](../../AI_HLY/Downstream/RuntimeCore/Node/Host/miniapp-authoring.mjs), [miniapp-authoring.mjs:950](../../AI_HLY/Downstream/RuntimeCore/Node/Host/miniapp-authoring.mjs) |",
+        "after": "| `sdk` | `object`; optional | Metadata: build provenance; import revalidates with current original SDK. A recorded SDK fingerprint alone is not a compatibility rejection. | partial; [miniapp-authoring.mjs:1055](../../AI_HLY/Downstream/RuntimeCore/Node/Host/miniapp-authoring.mjs), [miniapp-authoring.mjs:1012](../../AI_HLY/Downstream/RuntimeCore/Node/Host/miniapp-authoring.mjs) |"
+      },
+      {
+        "line": 213,
+        "before": "| `sdk.compilerVersion` | `string`; optional | Metadata: build provenance; import revalidates with current original SDK. A recorded SDK fingerprint alone is not a compatibility rejection. | partial; [miniapp-authoring.mjs:993](../../AI_HLY/Downstream/RuntimeCore/Node/Host/miniapp-authoring.mjs), [miniapp-authoring.mjs:950](../../AI_HLY/Downstream/RuntimeCore/Node/Host/miniapp-authoring.mjs) |",
+        "after": "| `sdk.compilerVersion` | `string`; optional | Metadata: build provenance; import revalidates with current original SDK. A recorded SDK fingerprint alone is not a compatibility rejection. | partial; [miniapp-authoring.mjs:1055](../../AI_HLY/Downstream/RuntimeCore/Node/Host/miniapp-authoring.mjs), [miniapp-authoring.mjs:1012](../../AI_HLY/Downstream/RuntimeCore/Node/Host/miniapp-authoring.mjs) |"
+      },
+      {
+        "line": 214,
+        "before": "| `sdk.manifestSHA256` | `SHA-256 string`; optional | Metadata: build provenance; import revalidates with current original SDK. A recorded SDK fingerprint alone is not a compatibility rejection. | partial; [miniapp-authoring.mjs:993](../../AI_HLY/Downstream/RuntimeCore/Node/Host/miniapp-authoring.mjs), [miniapp-authoring.mjs:950](../../AI_HLY/Downstream/RuntimeCore/Node/Host/miniapp-authoring.mjs) |",
+        "after": "| `sdk.manifestSHA256` | `SHA-256 string`; optional | Metadata: build provenance; import revalidates with current original SDK. A recorded SDK fingerprint alone is not a compatibility rejection. | partial; [miniapp-authoring.mjs:1055](../../AI_HLY/Downstream/RuntimeCore/Node/Host/miniapp-authoring.mjs), [miniapp-authoring.mjs:1012](../../AI_HLY/Downstream/RuntimeCore/Node/Host/miniapp-authoring.mjs) |"
+      },
+      {
+        "line": 215,
+        "before": "| `sdk.packageVersions.*` | `string`; optional | Metadata: build provenance; import revalidates with current original SDK. A recorded SDK fingerprint alone is not a compatibility rejection. | partial; [miniapp-authoring.mjs:993](../../AI_HLY/Downstream/RuntimeCore/Node/Host/miniapp-authoring.mjs), [miniapp-authoring.mjs:950](../../AI_HLY/Downstream/RuntimeCore/Node/Host/miniapp-authoring.mjs) |",
+        "after": "| `sdk.packageVersions.*` | `string`; optional | Metadata: build provenance; import revalidates with current original SDK. A recorded SDK fingerprint alone is not a compatibility rejection. | partial; [miniapp-authoring.mjs:1055](../../AI_HLY/Downstream/RuntimeCore/Node/Host/miniapp-authoring.mjs), [miniapp-authoring.mjs:1012](../../AI_HLY/Downstream/RuntimeCore/Node/Host/miniapp-authoring.mjs) |"
+      },
+      {
+        "line": 229,
+        "before": "| `dependencies` | `record<string, npm specifier>`; optional | Dependency names looked up in actual installed module graph, then copied recursively. | supported; [miniapp-authoring.mjs:673](../../AI_HLY/Downstream/RuntimeCore/Node/Host/miniapp-authoring.mjs) |",
+        "after": "| `dependencies` | `record<string, npm specifier>`; optional | Dependency names looked up in actual installed module graph, then copied recursively. | supported; [miniapp-authoring.mjs:724](../../AI_HLY/Downstream/RuntimeCore/Node/Host/miniapp-authoring.mjs) |"
+      },
+      {
+        "line": 230,
+        "before": "| `dependencies.*` | `npm specifier`; optional | Graph traversal uses module names and already installed source paths; it does not install packages or resolve version ranges. | supported; [miniapp-authoring.mjs:673](../../AI_HLY/Downstream/RuntimeCore/Node/Host/miniapp-authoring.mjs) |",
+        "after": "| `dependencies.*` | `npm specifier`; optional | Graph traversal uses module names and already installed source paths; it does not install packages or resolve version ranges. | supported; [miniapp-authoring.mjs:724](../../AI_HLY/Downstream/RuntimeCore/Node/Host/miniapp-authoring.mjs) |"
+      },
+      {
+        "line": 231,
+        "before": "| `nativescript` | `object`; optional | Original NativeScript package metadata; the nested iOS declaration below drives plugin discovery. | supported; [miniapp-authoring.mjs:666](../../AI_HLY/Downstream/RuntimeCore/Node/Host/miniapp-authoring.mjs) |",
+        "after": "| `nativescript` | `object`; optional | Original NativeScript package metadata; the nested iOS declaration below drives plugin discovery. | supported; [miniapp-authoring.mjs:717](../../AI_HLY/Downstream/RuntimeCore/Node/Host/miniapp-authoring.mjs) |"
+      },
+      {
+        "line": 232,
+        "before": "| `nativescript.platforms` | `object`; optional | Intermediate original platform metadata, not a new Host platform entitlement. | supported; [miniapp-authoring.mjs:666](../../AI_HLY/Downstream/RuntimeCore/Node/Host/miniapp-authoring.mjs) |",
+        "after": "| `nativescript.platforms` | `object`; optional | Intermediate original platform metadata, not a new Host platform entitlement. | supported; [miniapp-authoring.mjs:717](../../AI_HLY/Downstream/RuntimeCore/Node/Host/miniapp-authoring.mjs) |"
+      },
+      {
+        "line": 233,
+        "before": "| `nativescript.platforms.ios` | `JSON value tested for truthiness`; optional | Truthy value marks this installed package as a native iOS plugin and emits its recorded pkg.version into the prepared plugin contract; no npm install or version solving happens here. | supported; [miniapp-authoring.mjs:666](../../AI_HLY/Downstream/RuntimeCore/Node/Host/miniapp-authoring.mjs) |",
+        "after": "| `nativescript.platforms.ios` | `JSON value tested for truthiness`; optional | Truthy value marks this installed package as a native iOS plugin and emits its recorded pkg.version into the prepared plugin contract; no npm install or version solving happens here. | supported; [miniapp-authoring.mjs:717](../../AI_HLY/Downstream/RuntimeCore/Node/Host/miniapp-authoring.mjs) |"
+      },
+      {
+        "line": 234,
+        "before": "| `optionalDependencies` | `record<string, npm specifier>`; optional | Optional graph names; missing installed optional modules are skipped. | supported; [miniapp-authoring.mjs:674](../../AI_HLY/Downstream/RuntimeCore/Node/Host/miniapp-authoring.mjs) |",
+        "after": "| `optionalDependencies` | `record<string, npm specifier>`; optional | Optional graph names; missing installed optional modules are skipped. | supported; [miniapp-authoring.mjs:725](../../AI_HLY/Downstream/RuntimeCore/Node/Host/miniapp-authoring.mjs) |"
+      },
+      {
+        "line": 235,
+        "before": "| `optionalDependencies.*` | `npm specifier`; optional | Graph traversal uses module names and already installed source paths; it does not install packages or resolve version ranges. | supported; [miniapp-authoring.mjs:674](../../AI_HLY/Downstream/RuntimeCore/Node/Host/miniapp-authoring.mjs) |",
+        "after": "| `optionalDependencies.*` | `npm specifier`; optional | Graph traversal uses module names and already installed source paths; it does not install packages or resolve version ranges. | supported; [miniapp-authoring.mjs:725](../../AI_HLY/Downstream/RuntimeCore/Node/Host/miniapp-authoring.mjs) |"
+      },
+      {
+        "line": 236,
+        "before": "| `peerDependencies` | `record<string, npm specifier>`; optional | Merged into required graph; peer value wins when same name also occurs in dependencies. | supported; [miniapp-authoring.mjs:673](../../AI_HLY/Downstream/RuntimeCore/Node/Host/miniapp-authoring.mjs) |",
+        "after": "| `peerDependencies` | `record<string, npm specifier>`; optional | Merged into required graph; peer value wins when same name also occurs in dependencies. | supported; [miniapp-authoring.mjs:724](../../AI_HLY/Downstream/RuntimeCore/Node/Host/miniapp-authoring.mjs) |"
+      },
+      {
+        "line": 237,
+        "before": "| `peerDependencies.*` | `npm specifier`; optional | Graph traversal uses module names and already installed source paths; it does not install packages or resolve version ranges. | supported; [miniapp-authoring.mjs:673](../../AI_HLY/Downstream/RuntimeCore/Node/Host/miniapp-authoring.mjs) |",
+        "after": "| `peerDependencies.*` | `npm specifier`; optional | Graph traversal uses module names and already installed source paths; it does not install packages or resolve version ranges. | supported; [miniapp-authoring.mjs:724](../../AI_HLY/Downstream/RuntimeCore/Node/Host/miniapp-authoring.mjs) |"
+      },
+      {
+        "line": 238,
+        "before": "| `peerDependenciesMeta` | `record<string, object>`; optional | Per-peer metadata; truthy optional moves a required peer into the optional graph. | supported; [miniapp-authoring.mjs:675](../../AI_HLY/Downstream/RuntimeCore/Node/Host/miniapp-authoring.mjs) |",
+        "after": "| `peerDependenciesMeta` | `record<string, object>`; optional | Per-peer metadata; truthy optional moves a required peer into the optional graph. | supported; [miniapp-authoring.mjs:726](../../AI_HLY/Downstream/RuntimeCore/Node/Host/miniapp-authoring.mjs) |"
+      },
+      {
+        "line": 239,
+        "before": "| `peerDependenciesMeta.*.optional` | `JSON value tested for truthiness`; optional | Truthy info.optional moves the peer from required to optional; missing optional resolution is skipped. | supported; [miniapp-authoring.mjs:676](../../AI_HLY/Downstream/RuntimeCore/Node/Host/miniapp-authoring.mjs) |",
+        "after": "| `peerDependenciesMeta.*.optional` | `JSON value tested for truthiness`; optional | Truthy info.optional moves the peer from required to optional; missing optional resolution is skipped. | supported; [miniapp-authoring.mjs:727](../../AI_HLY/Downstream/RuntimeCore/Node/Host/miniapp-authoring.mjs) |"
+      },
+      {
+        "line": 240,
+        "before": "| `version` | `npm package version`; optional | Recorded installed version becomes direct dependency/native plugin version. This function does not solve npm ranges. | supported; [miniapp-authoring.mjs:665](../../AI_HLY/Downstream/RuntimeCore/Node/Host/miniapp-authoring.mjs) |",
+        "after": "| `version` | `npm package version`; optional | Recorded installed version becomes direct dependency/native plugin version. This function does not solve npm ranges. | supported; [miniapp-authoring.mjs:716](../../AI_HLY/Downstream/RuntimeCore/Node/Host/miniapp-authoring.mjs) |"
+      }
+    ],
+    "docs/miniapp-sdk/extension-reachability.json": [
+      {
+        "path": "/sdkSources/10/sha256",
+        "before": "91acc5b9ef6f5dabd5a879173166f972a18da95384115645f22d5727ff591967",
+        "after": "03fbcfa033235dab7552e198c566053a4164e5ba75c3280bc1123523c4b71815"
+      },
+      {
+        "path": "/sourceCommit",
+        "before": "9308600a2b55ea5a11a40263f65e6ae44e751155",
+        "after": "172c9d339346ecc449c67eee991ade0cd24f9f64"
+      },
+      {
+        "path": "/sourceRefs/nativeSurfaceAuthoring/sha256",
+        "before": "05a265ca6c667171bb30cb0ff2ba6608820a56c95c61460ce9c99c9a03951951",
+        "after": "c9941e4d9e487493fdf29c034b5d879d4dbdf76651f84d2fa209c8e27a54087b"
+      },
+      {
+        "path": "/sourceRefs/notificationHostDelegate/sha256",
+        "before": "c35de120b19cf611ae68dbf2422485fe9d6b1daa5a7284385535c767921f56cd",
+        "after": "f36fbed680c79d73c7bcadfceb9a626dac6f205ccbc79dc36a6ef3b1c1af1e26"
+      },
+      {
+        "path": "/sourceRefs/projectTargets/line",
+        "before": 3347,
+        "after": 3357
+      },
+      {
+        "path": "/sourceRefs/projectTargets/sha256",
+        "before": "9df8ddf4419df71b8eef31e29fa399b907324c025cfdb5c8ec6791187c9687d8",
+        "after": "d7c48f02c03042886b30f1b12d0aa15e7fef928c07454c332dc9806ffe89f822"
+      },
+      {
+        "path": "/sourceRefs/shareReview/sha256",
+        "before": "de2ec54c55bad2233cf5e43150069f962641fe979e67545b14440f42c79148b2",
+        "after": "05819dfec8aa5e29ddea79e6727c3b1375aae59bdb45a123bcc406b21f01e296"
+      },
+      {
+        "path": "/sourceRefs/shareSDKFacade/line",
+        "before": 222,
+        "after": 257
+      },
+      {
+        "path": "/sourceRefs/shareSDKFacade/sha256",
+        "before": "1cc06db34d359a1dbe3923ad4ede2f50a31e96302b11fb3b33bc83b210ea4e4d",
+        "after": "5d37c0ec510f170abf4b0e1d862407d26a65ff70492a84966a2c507bc03c3b59"
+      }
+    ],
+    "docs/miniapp-sdk/extension-reachability.md": [
+      {
+        "line": 5,
+        "before": "Base commit: `9308600a2b55ea5a11a40263f65e6ae44e751155`. Exact current file hashes and line anchors are in [the JSON matrix](extension-reachability.json).",
+        "after": "Base commit: `172c9d339346ecc449c67eee991ade0cd24f9f64`. Exact current file hashes and line anchors are in [the JSON matrix](extension-reachability.json)."
+      },
+      {
+        "line": 36,
+        "before": "- **share** (ChavrusaChatShare / HanlinMiniAppsShare): Owned share batches feed a Host chooser of installed NativeScript or Expo declared share actions, bound to installation/generation/entry/action. Resume dispatch uses the request broker; NativeScript invokes its registered action and Expo uses its foreground session action channel. An authored handler can call the canonical Host facade. Durable action receipts exist, but the original share ingress does not return a generic RuntimeExecutionResult automatically. Follow-up: INT-04. Sources: [sharePrincipal](../../ChavrusaChatShare/ShareViewController.swift#L5), [miniAppsSharePrincipal](../../HanlinMiniAppsExtensions/Share/ShareViewController.swift#L4), [shareWrite](../../Packages/HanlinAppExtensionsSDK/Sources/HanlinShareExtensionUI/HanlinShareViewController.swift#L135), [shareOwnedStore](../../Packages/HanlinPlatform/Sources/HanlinScriptStore/HanlinShareInboxStore.swift#L45), [shareProviderCopy](../../Packages/HanlinPlatform/Sources/HanlinScriptStore/HanlinShareItemLoader.swift#L88), [shareRead](../../AI_HLY/Downstream/SystemIntegrations/ChavrusaShareInbox.swift#L230), [shareReview](../../AI_HLY/Downstream/SystemIntegrations/ChavrusaShareInboxView.swift#L9), [shareSelection](../../AI_HLY/Downstream/SystemIntegrations/ChavrusaShareActionTarget.swift#L17), [shareSDKFacade](../../AI_HLY/Downstream/SDK/HanlinApplicationComponents.swift#L222), [shareComposer](../../AI_HLY/Views/Components/ChatViewBottom.swift#L527), [extensionQueue](../../Packages/HanlinPlatform/Sources/HanlinScriptExtensions/HanlinInvocationQueue.swift#L8), [extensionReceipts](../../Packages/HanlinPlatform/Sources/HanlinScriptExtensions/HanlinInvocationDelivery.swift#L43), [resume](../../AI_HLY/Downstream/ScriptingPlatform/HanlinScriptingPlatform.swift#L2841), [resumeDispatch](../../AI_HLY/Downstream/ScriptingPlatform/HanlinScriptingPlatform.swift#L2919), [headless](../../AI_HLY/Downstream/ScriptingPlatform/HanlinScriptingPlatform.swift#L1850), [nativeActionDispatch](../../AI_HLY/Downstream/HostServices/Adapters/NativeScriptHostServicesAdapter.swift#L547), [expoActionDispatch](../../AI_HLY/Downstream/ScriptingPlatform/HanlinScriptingPlatform.swift#L1892).",
+        "after": "- **share** (ChavrusaChatShare / HanlinMiniAppsShare): Owned share batches feed a Host chooser of installed NativeScript or Expo declared share actions, bound to installation/generation/entry/action. Resume dispatch uses the request broker; NativeScript invokes its registered action and Expo uses its foreground session action channel. An authored handler can call the canonical Host facade. Durable action receipts exist, but the original share ingress does not return a generic RuntimeExecutionResult automatically. Follow-up: INT-04. Sources: [sharePrincipal](../../ChavrusaChatShare/ShareViewController.swift#L5), [miniAppsSharePrincipal](../../HanlinMiniAppsExtensions/Share/ShareViewController.swift#L4), [shareWrite](../../Packages/HanlinAppExtensionsSDK/Sources/HanlinShareExtensionUI/HanlinShareViewController.swift#L135), [shareOwnedStore](../../Packages/HanlinPlatform/Sources/HanlinScriptStore/HanlinShareInboxStore.swift#L45), [shareProviderCopy](../../Packages/HanlinPlatform/Sources/HanlinScriptStore/HanlinShareItemLoader.swift#L88), [shareRead](../../AI_HLY/Downstream/SystemIntegrations/ChavrusaShareInbox.swift#L230), [shareReview](../../AI_HLY/Downstream/SystemIntegrations/ChavrusaShareInboxView.swift#L9), [shareSelection](../../AI_HLY/Downstream/SystemIntegrations/ChavrusaShareActionTarget.swift#L17), [shareSDKFacade](../../AI_HLY/Downstream/SDK/HanlinApplicationComponents.swift#L257), [shareComposer](../../AI_HLY/Views/Components/ChatViewBottom.swift#L527), [extensionQueue](../../Packages/HanlinPlatform/Sources/HanlinScriptExtensions/HanlinInvocationQueue.swift#L8), [extensionReceipts](../../Packages/HanlinPlatform/Sources/HanlinScriptExtensions/HanlinInvocationDelivery.swift#L43), [resume](../../AI_HLY/Downstream/ScriptingPlatform/HanlinScriptingPlatform.swift#L2841), [resumeDispatch](../../AI_HLY/Downstream/ScriptingPlatform/HanlinScriptingPlatform.swift#L2919), [headless](../../AI_HLY/Downstream/ScriptingPlatform/HanlinScriptingPlatform.swift#L1850), [nativeActionDispatch](../../AI_HLY/Downstream/HostServices/Adapters/NativeScriptHostServicesAdapter.swift#L547), [expoActionDispatch](../../AI_HLY/Downstream/ScriptingPlatform/HanlinScriptingPlatform.swift#L1892)."
+      }
+    ],
+    "docs/miniapp-sdk/source-inventory.json": [
+      {
+        "path": "/manifests/1/fields/0/sources/0/line",
+        "before": 761,
+        "after": 812
+      },
+      {
+        "path": "/manifests/1/fields/0/sources/0/sha256",
+        "before": "91acc5b9ef6f5dabd5a879173166f972a18da95384115645f22d5727ff591967",
+        "after": "03fbcfa033235dab7552e198c566053a4164e5ba75c3280bc1123523c4b71815"
+      },
+      {
+        "path": "/manifests/1/fields/13/sources/0/line",
+        "before": 763,
+        "after": 814
+      },
+      {
+        "path": "/manifests/1/fields/13/sources/0/sha256",
+        "before": "91acc5b9ef6f5dabd5a879173166f972a18da95384115645f22d5727ff591967",
+        "after": "03fbcfa033235dab7552e198c566053a4164e5ba75c3280bc1123523c4b71815"
+      },
+      {
+        "path": "/manifests/2/fields/0/sources/0/line",
+        "before": 875,
+        "after": 937
+      },
+      {
+        "path": "/manifests/2/fields/0/sources/0/sha256",
+        "before": "91acc5b9ef6f5dabd5a879173166f972a18da95384115645f22d5727ff591967",
+        "after": "03fbcfa033235dab7552e198c566053a4164e5ba75c3280bc1123523c4b71815"
+      },
+      {
+        "path": "/manifests/2/fields/9/sources/0/line",
+        "before": 872,
+        "after": 934
+      },
+      {
+        "path": "/manifests/2/fields/9/sources/0/sha256",
+        "before": "91acc5b9ef6f5dabd5a879173166f972a18da95384115645f22d5727ff591967",
+        "after": "03fbcfa033235dab7552e198c566053a4164e5ba75c3280bc1123523c4b71815"
+      },
+      {
+        "path": "/manifests/2/fields/10/sources/0/line",
+        "before": 872,
+        "after": 934
+      },
+      {
+        "path": "/manifests/2/fields/10/sources/0/sha256",
+        "before": "91acc5b9ef6f5dabd5a879173166f972a18da95384115645f22d5727ff591967",
+        "after": "03fbcfa033235dab7552e198c566053a4164e5ba75c3280bc1123523c4b71815"
+      },
+      {
+        "path": "/manifests/2/fields/11/sources/0/line",
+        "before": 872,
+        "after": 934
+      },
+      {
+        "path": "/manifests/2/fields/11/sources/0/sha256",
+        "before": "91acc5b9ef6f5dabd5a879173166f972a18da95384115645f22d5727ff591967",
+        "after": "03fbcfa033235dab7552e198c566053a4164e5ba75c3280bc1123523c4b71815"
+      },
+      {
+        "path": "/manifests/3/fields/1/sources/0/sha256",
+        "before": "91acc5b9ef6f5dabd5a879173166f972a18da95384115645f22d5727ff591967",
+        "after": "03fbcfa033235dab7552e198c566053a4164e5ba75c3280bc1123523c4b71815"
+      },
+      {
+        "path": "/manifests/3/fields/2/sources/0/sha256",
+        "before": "91acc5b9ef6f5dabd5a879173166f972a18da95384115645f22d5727ff591967",
+        "after": "03fbcfa033235dab7552e198c566053a4164e5ba75c3280bc1123523c4b71815"
+      },
+      {
+        "path": "/manifests/3/fields/3/sources/0/sha256",
+        "before": "91acc5b9ef6f5dabd5a879173166f972a18da95384115645f22d5727ff591967",
+        "after": "03fbcfa033235dab7552e198c566053a4164e5ba75c3280bc1123523c4b71815"
+      },
+      {
+        "path": "/manifests/3/fields/4/sources/0/sha256",
+        "before": "91acc5b9ef6f5dabd5a879173166f972a18da95384115645f22d5727ff591967",
+        "after": "03fbcfa033235dab7552e198c566053a4164e5ba75c3280bc1123523c4b71815"
+      },
+      {
+        "path": "/manifests/3/fields/5/sources/0/line",
+        "before": 560,
+        "after": 611
+      },
+      {
+        "path": "/manifests/3/fields/5/sources/0/sha256",
+        "before": "91acc5b9ef6f5dabd5a879173166f972a18da95384115645f22d5727ff591967",
+        "after": "03fbcfa033235dab7552e198c566053a4164e5ba75c3280bc1123523c4b71815"
+      },
+      {
+        "path": "/manifests/3/fields/6/sources/0/sha256",
+        "before": "91acc5b9ef6f5dabd5a879173166f972a18da95384115645f22d5727ff591967",
+        "after": "03fbcfa033235dab7552e198c566053a4164e5ba75c3280bc1123523c4b71815"
+      },
+      {
+        "path": "/manifests/3/fields/7/sources/0/line",
+        "before": 993,
+        "after": 1055
+      },
+      {
+        "path": "/manifests/3/fields/7/sources/0/sha256",
+        "before": "91acc5b9ef6f5dabd5a879173166f972a18da95384115645f22d5727ff591967",
+        "after": "03fbcfa033235dab7552e198c566053a4164e5ba75c3280bc1123523c4b71815"
+      },
+      {
+        "path": "/manifests/3/fields/7/sources/1/line",
+        "before": 950,
+        "after": 1012
+      },
+      {
+        "path": "/manifests/3/fields/7/sources/1/sha256",
+        "before": "91acc5b9ef6f5dabd5a879173166f972a18da95384115645f22d5727ff591967",
+        "after": "03fbcfa033235dab7552e198c566053a4164e5ba75c3280bc1123523c4b71815"
+      },
+      {
+        "path": "/manifests/3/fields/8/sources/0/line",
+        "before": 993,
+        "after": 1055
+      },
+      {
+        "path": "/manifests/3/fields/8/sources/0/sha256",
+        "before": "91acc5b9ef6f5dabd5a879173166f972a18da95384115645f22d5727ff591967",
+        "after": "03fbcfa033235dab7552e198c566053a4164e5ba75c3280bc1123523c4b71815"
+      },
+      {
+        "path": "/manifests/3/fields/8/sources/1/line",
+        "before": 950,
+        "after": 1012
+      },
+      {
+        "path": "/manifests/3/fields/8/sources/1/sha256",
+        "before": "91acc5b9ef6f5dabd5a879173166f972a18da95384115645f22d5727ff591967",
+        "after": "03fbcfa033235dab7552e198c566053a4164e5ba75c3280bc1123523c4b71815"
+      },
+      {
+        "path": "/manifests/3/fields/9/sources/0/line",
+        "before": 993,
+        "after": 1055
+      },
+      {
+        "path": "/manifests/3/fields/9/sources/0/sha256",
+        "before": "91acc5b9ef6f5dabd5a879173166f972a18da95384115645f22d5727ff591967",
+        "after": "03fbcfa033235dab7552e198c566053a4164e5ba75c3280bc1123523c4b71815"
+      },
+      {
+        "path": "/manifests/3/fields/9/sources/1/line",
+        "before": 950,
+        "after": 1012
+      },
+      {
+        "path": "/manifests/3/fields/9/sources/1/sha256",
+        "before": "91acc5b9ef6f5dabd5a879173166f972a18da95384115645f22d5727ff591967",
+        "after": "03fbcfa033235dab7552e198c566053a4164e5ba75c3280bc1123523c4b71815"
+      },
+      {
+        "path": "/manifests/3/fields/10/sources/0/line",
+        "before": 993,
+        "after": 1055
+      },
+      {
+        "path": "/manifests/3/fields/10/sources/0/sha256",
+        "before": "91acc5b9ef6f5dabd5a879173166f972a18da95384115645f22d5727ff591967",
+        "after": "03fbcfa033235dab7552e198c566053a4164e5ba75c3280bc1123523c4b71815"
+      },
+      {
+        "path": "/manifests/3/fields/10/sources/1/line",
+        "before": 950,
+        "after": 1012
+      },
+      {
+        "path": "/manifests/3/fields/10/sources/1/sha256",
+        "before": "91acc5b9ef6f5dabd5a879173166f972a18da95384115645f22d5727ff591967",
+        "after": "03fbcfa033235dab7552e198c566053a4164e5ba75c3280bc1123523c4b71815"
+      },
+      {
+        "path": "/manifests/3/fields/11/sources/0/sha256",
+        "before": "91acc5b9ef6f5dabd5a879173166f972a18da95384115645f22d5727ff591967",
+        "after": "03fbcfa033235dab7552e198c566053a4164e5ba75c3280bc1123523c4b71815"
+      },
+      {
+        "path": "/manifests/3/fields/12/sources/0/sha256",
+        "before": "91acc5b9ef6f5dabd5a879173166f972a18da95384115645f22d5727ff591967",
+        "after": "03fbcfa033235dab7552e198c566053a4164e5ba75c3280bc1123523c4b71815"
+      },
+      {
+        "path": "/manifests/3/fields/13/sources/0/sha256",
+        "before": "91acc5b9ef6f5dabd5a879173166f972a18da95384115645f22d5727ff591967",
+        "after": "03fbcfa033235dab7552e198c566053a4164e5ba75c3280bc1123523c4b71815"
+      },
+      {
+        "path": "/manifests/3/fields/14/sources/0/sha256",
+        "before": "91acc5b9ef6f5dabd5a879173166f972a18da95384115645f22d5727ff591967",
+        "after": "03fbcfa033235dab7552e198c566053a4164e5ba75c3280bc1123523c4b71815"
+      },
+      {
+        "path": "/manifests/4/fields/0/sources/0/line",
+        "before": 673,
+        "after": 724
+      },
+      {
+        "path": "/manifests/4/fields/0/sources/0/sha256",
+        "before": "91acc5b9ef6f5dabd5a879173166f972a18da95384115645f22d5727ff591967",
+        "after": "03fbcfa033235dab7552e198c566053a4164e5ba75c3280bc1123523c4b71815"
+      },
+      {
+        "path": "/manifests/4/fields/1/sources/0/line",
+        "before": 673,
+        "after": 724
+      },
+      {
+        "path": "/manifests/4/fields/1/sources/0/sha256",
+        "before": "91acc5b9ef6f5dabd5a879173166f972a18da95384115645f22d5727ff591967",
+        "after": "03fbcfa033235dab7552e198c566053a4164e5ba75c3280bc1123523c4b71815"
+      },
+      {
+        "path": "/manifests/4/fields/2/sources/0/line",
+        "before": 666,
+        "after": 717
+      },
+      {
+        "path": "/manifests/4/fields/2/sources/0/sha256",
+        "before": "91acc5b9ef6f5dabd5a879173166f972a18da95384115645f22d5727ff591967",
+        "after": "03fbcfa033235dab7552e198c566053a4164e5ba75c3280bc1123523c4b71815"
+      },
+      {
+        "path": "/manifests/4/fields/3/sources/0/line",
+        "before": 666,
+        "after": 717
+      },
+      {
+        "path": "/manifests/4/fields/3/sources/0/sha256",
+        "before": "91acc5b9ef6f5dabd5a879173166f972a18da95384115645f22d5727ff591967",
+        "after": "03fbcfa033235dab7552e198c566053a4164e5ba75c3280bc1123523c4b71815"
+      },
+      {
+        "path": "/manifests/4/fields/4/sources/0/line",
+        "before": 666,
+        "after": 717
+      },
+      {
+        "path": "/manifests/4/fields/4/sources/0/sha256",
+        "before": "91acc5b9ef6f5dabd5a879173166f972a18da95384115645f22d5727ff591967",
+        "after": "03fbcfa033235dab7552e198c566053a4164e5ba75c3280bc1123523c4b71815"
+      },
+      {
+        "path": "/manifests/4/fields/5/sources/0/line",
+        "before": 674,
+        "after": 725
+      },
+      {
+        "path": "/manifests/4/fields/5/sources/0/sha256",
+        "before": "91acc5b9ef6f5dabd5a879173166f972a18da95384115645f22d5727ff591967",
+        "after": "03fbcfa033235dab7552e198c566053a4164e5ba75c3280bc1123523c4b71815"
+      },
+      {
+        "path": "/manifests/4/fields/6/sources/0/line",
+        "before": 674,
+        "after": 725
+      },
+      {
+        "path": "/manifests/4/fields/6/sources/0/sha256",
+        "before": "91acc5b9ef6f5dabd5a879173166f972a18da95384115645f22d5727ff591967",
+        "after": "03fbcfa033235dab7552e198c566053a4164e5ba75c3280bc1123523c4b71815"
+      },
+      {
+        "path": "/manifests/4/fields/7/sources/0/line",
+        "before": 673,
+        "after": 724
+      },
+      {
+        "path": "/manifests/4/fields/7/sources/0/sha256",
+        "before": "91acc5b9ef6f5dabd5a879173166f972a18da95384115645f22d5727ff591967",
+        "after": "03fbcfa033235dab7552e198c566053a4164e5ba75c3280bc1123523c4b71815"
+      },
+      {
+        "path": "/manifests/4/fields/8/sources/0/line",
+        "before": 673,
+        "after": 724
+      },
+      {
+        "path": "/manifests/4/fields/8/sources/0/sha256",
+        "before": "91acc5b9ef6f5dabd5a879173166f972a18da95384115645f22d5727ff591967",
+        "after": "03fbcfa033235dab7552e198c566053a4164e5ba75c3280bc1123523c4b71815"
+      },
+      {
+        "path": "/manifests/4/fields/9/sources/0/line",
+        "before": 675,
+        "after": 726
+      },
+      {
+        "path": "/manifests/4/fields/9/sources/0/sha256",
+        "before": "91acc5b9ef6f5dabd5a879173166f972a18da95384115645f22d5727ff591967",
+        "after": "03fbcfa033235dab7552e198c566053a4164e5ba75c3280bc1123523c4b71815"
+      },
+      {
+        "path": "/manifests/4/fields/10/sources/0/line",
+        "before": 676,
+        "after": 727
+      },
+      {
+        "path": "/manifests/4/fields/10/sources/0/sha256",
+        "before": "91acc5b9ef6f5dabd5a879173166f972a18da95384115645f22d5727ff591967",
+        "after": "03fbcfa033235dab7552e198c566053a4164e5ba75c3280bc1123523c4b71815"
+      },
+      {
+        "path": "/manifests/4/fields/11/sources/0/line",
+        "before": 665,
+        "after": 716
+      },
+      {
+        "path": "/manifests/4/fields/11/sources/0/sha256",
+        "before": "91acc5b9ef6f5dabd5a879173166f972a18da95384115645f22d5727ff591967",
+        "after": "03fbcfa033235dab7552e198c566053a4164e5ba75c3280bc1123523c4b71815"
+      },
+      {
+        "path": "/sourceCommit",
+        "before": "9308600a2b55ea5a11a40263f65e6ae44e751155",
+        "after": "172c9d339346ecc449c67eee991ade0cd24f9f64"
+      },
+      {
+        "path": "/sources/10/sha256",
+        "before": "91acc5b9ef6f5dabd5a879173166f972a18da95384115645f22d5727ff591967",
+        "after": "03fbcfa033235dab7552e198c566053a4164e5ba75c3280bc1123523c4b71815"
+      }
+    ]
+  },
+  "productTestWorkflowLockMutations": 0,
+  "sourceGenerationReruns": 0
+}
