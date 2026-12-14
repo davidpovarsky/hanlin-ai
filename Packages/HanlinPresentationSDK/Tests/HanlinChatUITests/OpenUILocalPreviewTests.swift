@@ -315,6 +315,32 @@ struct OpenUILocalPreviewTests {
         }
     }
 
+    @Test(arguments: ["Select", "RadioGroup"], [0, 1])
+    func nativeMenuPickersKeepDistinctJavaScriptStringValues(_ type: String, choiceIndex: Int) async throws {
+        let values = ["\u{00e9}", "e\u{0301}"]
+        let labels = ["First raw value", "Second raw value"]
+        let itemType = type == "Select" ? "SelectItem" : "RadioItem"
+        let items: [PresentationValue] = values.enumerated().map { index, value in
+            .object(["id": .string("choice-\(index)"), "typeName": .string(itemType),
+                     "props": .object(["value": .string(value), "label": .string(labels[index])])])
+        }
+        let tree: PresentationValue = .object([
+            "id": .string("choice"), "typeName": .string(type), "enabled": .bool(true),
+            "props": .object(["name": .string("choice"), "items": .array(items),
+                              "currentValue": .string(values[choiceIndex])])
+        ])
+        let content = NativeOpenUINode(value: tree, runtime: OpenUIBridgeModel(), configuration: .bundled)
+        try await withHost(content) { host in
+            // Observe the original menu Picker's own selected value.
+            try await eventually {
+                guard let picker = findGalleryElement(identifier: "openui-native-\(type)-choice",
+                                                       in: host.view) else { return false }
+                return picker.accessibilityValue == labels[choiceIndex] &&
+                    !picker.accessibilityTraits.contains(.notEnabled)
+            }
+        }
+    }
+
     @Test func previewMarkdownRetainsContentFormattingAndWhitespaceWithoutURLAttributes() {
         let text = NativeOpenUINode.previewMarkdown("**Bold**  text\n[Preview source](https://example.invalid)\n![Supplied alt](file:///private/must-not-read.png)")
         #expect(String(text.characters).contains("Bold  text\nPreview source"))

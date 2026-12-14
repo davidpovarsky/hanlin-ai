@@ -311,10 +311,13 @@ struct NativeOpenUINode: View {
             }
         case "TextArea": TextField(text("placeholder"), text: stringBinding, axis: .vertical).lineLimit(3...8).textFieldStyle(.roundedBorder).disabled(!enabled)
         case "Select", "RadioGroup":
-            Picker(text("name"), selection: stringBinding) {
+            let selection = Binding<Data>(
+                get: { Data(stringBinding.wrappedValue.utf8) },
+                set: { stringBinding.wrappedValue = String(decoding: $0, as: UTF8.self) })
+            Picker(text("name"), selection: selection) {
                 ForEach(Array(array("items").enumerated()), id: \.offset) { _, item in
                     let p = item.object?["props"]?.object ?? [:]
-                    Text(p["label"]?.string ?? "").tag(p["value"]?.string ?? "")
+                    Text(p["label"]?.string ?? "").tag(Data((p["value"]?.string ?? "").utf8))
                 }
             }.pickerStyle(.menu).disabled(!enabled)
         case "DatePicker":
