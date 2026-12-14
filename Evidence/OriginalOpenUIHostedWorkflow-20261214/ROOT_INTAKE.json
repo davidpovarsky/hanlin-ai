@@ -1,0 +1,132 @@
+{
+  "schema": "ROOT_ORIGINAL_OPENUI_WORKFLOW_PR90_INTAKE_V1",
+  "atUTC": "2026-12-14 17:01:08 UTC",
+  "reviewer": "agent-d14b8a6f85cc47e1a22c53d1d47477a3",
+  "repository": "davidpovarsky/hanlin-ai",
+  "receiving": {
+    "head": "4210bf5fb0541cc0facffe2d02f723dfeb798686",
+    "tree": "ac99bf8a73f31cca935b112c080472da095e2ab5",
+    "branch": "fix/expo-resource-output-20261214-3be487f3",
+    "pr": 90
+  },
+  "source": {
+    "git": "dc56541c6ddccef465288fb5ce5bc8cc61bdbb65",
+    "bytes": 86746,
+    "sha256": "74b17251b0e6cab12cb4205b28a53d7bf262a6de8bf58858261206acefb6e276"
+  },
+  "author": {
+    "git": "12a81ffe4b86484a46cabb22c98851e5c4f57d55",
+    "bytes": 4786,
+    "sha256": "7ddfca8598bb111e53cd2e5deec894f9abd4bb200402a98a0b3eda5f041660d5"
+  },
+  "mechanics": {
+    "git": "3cb3a3482afe65da853994496d863af5cab938c4",
+    "bytes": 293393,
+    "sha256": "ce59babbeca36a634c5cb851d390907d56431db8138cddacbfcf4e74756e9568"
+  },
+  "workflow": {
+    "git": "cb0a9a3d1263c742d3e4a6ce0aa278cc881ce34f",
+    "bytes": 99988,
+    "sha256": "b6cfe44e1ad6c6ca8936b7ae9a9b62bdb69664f9e7f03a1795dfcfee814c58d1"
+  },
+  "rootWholeReplay": {
+    "groups": 6,
+    "before": {
+      "git": "683fa98d357f681ad84442454a15a9d45da0e530",
+      "bytes": 49042,
+      "sha256": "8dae7d11e1d071f6ab5d942e874e1a95ad7952ef68a29ac311e4551b81062d77"
+    },
+    "after": {
+      "git": "cb0a9a3d1263c742d3e4a6ce0aa278cc881ce34f",
+      "bytes": 99988,
+      "sha256": "b6cfe44e1ad6c6ca8936b7ae9a9b62bdb69664f9e7f03a1795dfcfee814c58d1"
+    },
+    "wholeExact": true
+  },
+  "strictPatch": {
+    "hunks": 11,
+    "added": 652,
+    "removed": 3,
+    "identity": {
+      "git": "323f25878c5d7dbd6d617f8bec803e96a4628433",
+      "bytes": 55900,
+      "sha256": "70736f36f3cbbd3b2c4be6e79cf47e15e783fa5c366e2acc2592446114b24a42"
+    }
+  },
+  "mainActivation": {
+    "head": "2bc0fe3d519ff4e78e6a3ffbfcd8e9cc89b478de",
+    "root": "cd0f762813bbf220272ba3c1fabac38e1efc285c",
+    "parents": [
+      "b602dc9ea8bb17aa9c14e5787dccdc8ee5652c4a",
+      "4ac77708ff30eb79a93fd3e86970fbe1026a597e"
+    ],
+    "pr": 92,
+    "verified": true,
+    "authorizationMessage": "msg-01d43d2d99a844bcbd3a8bb7f65083bd",
+    "oneClosedDispatchOnly": true
+  },
+  "actualSyntax": {
+    "source": {
+      "git": "cb219d74c17ef23c028d2325f058fd6d60854a68",
+      "bytes": 140097,
+      "sha256": "6070ccfc0ac858f77e64d514e38107441ffece17a65940833d3ee9a09375b389"
+    },
+    "review": {
+      "git": "35b3f76dc44af67127c4c857e144bb39e6614db4",
+      "bytes": 13604,
+      "sha256": "d7eab096a4aa954725819cd645888bc15ecf17a2c25288b22d4213f5dec0debb"
+    },
+    "raw": {
+      "git": "0eaac393817357754ad7e27be52f2071307ad1cc",
+      "bytes": 13737,
+      "sha256": "5ac80ed57ea19fb2a4a50886f269667a4da021ac5c2c0b3cc6566deff963f7cd"
+    },
+    "provider": {
+      "git": "c413131aa3fb91ebb62f48bd82c42b477a548b08",
+      "bytes": 1600,
+      "sha256": "19e46ec5d05227405015c5e5fcf73b4bac038faeef8f8957b9bf74b777a7a657"
+    },
+    "status": "PASS_SYNTAX_ONLY",
+    "counts": {
+      "python": 1,
+      "bash": 24,
+      "fixedJSON": 1
+    },
+    "providerReturncode": 0,
+    "providerDurationSeconds": 1.66
+  },
+  "fixedProduct": {
+    "commit": "0314486abb46e489a2f11cce285bfbc80403ac8e",
+    "tree": "b81e38e6101338c34fb06da35c63d669f44d9979",
+    "controller": "a1811853ff053423797de1c4be80c572c1559502",
+    "input": "c8b4126c27b630ae62ea64471c7adbdcfa50e5b7",
+    "native12OutsideSelectedCohort": true
+  },
+  "preserved": {
+    "productSource": true,
+    "packageAndDependencyLocks": true,
+    "originalJobsAndReleaseBodies": true,
+    "originalControllerBounds": true,
+    "defaultDispatchNotUsed": true
+  },
+  "next": {
+    "soleExecutor": "agent-d14b8a6f85cc47e1a22c53d1d47477a3",
+    "permissionMessage": "msg-01d43d2d99a844bcbd3a8bb7f65083bd",
+    "exactInputs": {
+      "host_only": true,
+      "openui_services_only": true,
+      "publish_release": false,
+      "force_rebuild": false,
+      "reuse_artifacts_run_id": ""
+    },
+    "client": {
+      "git": "e709f98610fa7b1b95cb800715bc4ba86c5620a2",
+      "bytes": 6935,
+      "sha256": "85c3f62e7dab5455415547dbe61b065c8c02db820b904636a8dc05c4d031fab6"
+    },
+    "preEntry": "Actual published head binding, fresh GCP admission, workflow active state and current equivalent-run check required.",
+    "dispatch": "NOT_RUN_AT_INTAKE",
+    "fourOriginalFunctionalCases": "NOT_RUN_AT_INTAKE",
+    "nativePhysicalRelease": "NOT_RUN"
+  }
+}

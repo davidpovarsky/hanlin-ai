@@ -1,0 +1,2257 @@
+{
+  "schema": "hanlin-hosted-openui-original-host-only-route-source.v1",
+  "repository": "davidpovarsky/hanlin-ai",
+  "author": "/root/miniapps_share",
+  "status": "PRIVATE_SOURCE_PROPOSAL_PENDING_OWNER_COORDINATION_INDEPENDENT_REVIEW_SYNTAX_AND_ACTUAL",
+  "title": "Opt-in original OpenUI service freshness and four selected tests in the existing Host-only Linux job",
+  "task": "Root-authorized source-only adaptation of the existing build-runtime-bundle.yml host_only route; no new workflow, job, test engine or product source.",
+  "outcome": "Concrete complete workflow, extracted reused controller, fixed input and full inverses are published. No target body, syntax qualifier, host, archive transport or workflow was executed.",
+  "scope": {
+    "soleRepositorySourcePath": ".github/workflows/build-runtime-bundle.yml",
+    "parentWorkflow": {
+      "git": "683fa98d357f681ad84442454a15a9d45da0e530",
+      "bytes": 49042,
+      "sha256": "8dae7d11e1d071f6ab5d942e874e1a95ad7952ef68a29ac311e4551b81062d77"
+    },
+    "candidateWorkflow": {
+      "git": "cb0a9a3d1263c742d3e4a6ce0aa278cc881ce34f",
+      "bytes": 99988,
+      "sha256": "b6cfe44e1ad6c6ca8936b7ae9a9b62bdb69664f9e7f03a1795dfcfee814c58d1"
+    },
+    "privateDataAndReviewBlobsAreNotAdditionalRepositoryPaths": true,
+    "affectedRegions": [
+      "workflow_dispatch.inputs and workflow_call.inputs: one default-false openui_services_only boolean, valid only with the existing host_only flag and the closed no-release/no-reuse tuple.",
+      "plan-runtime: two existing Node setup/read steps receive the opt-in exclusion; four selector env values and an early closed-selector branch precede the whole unchanged original planning/release body.",
+      "prepare-runtime-host: seven existing checkout/setup/prepare/output/evidence/upload step guards exclude only the new selection; five steps add fixed genuine source checkout, original Node/Python setup, the reused original hosted controller, and complete evidence retention."
+    ],
+    "unchangedJobs": [
+      {
+        "name": "build-node",
+        "parent": {
+          "git": "ae614f8e793a12eea426413f9d3e6d79a81272c8",
+          "bytes": 13911,
+          "sha256": "af63cdd5ec65ec00261d078a12401bbef917c35aecb91eff8718460c52c3b488"
+        },
+        "candidate": {
+          "git": "ae614f8e793a12eea426413f9d3e6d79a81272c8",
+          "bytes": 13911,
+          "sha256": "af63cdd5ec65ec00261d078a12401bbef917c35aecb91eff8718460c52c3b488"
+        },
+        "wholeExact": true
+      },
+      {
+        "name": "prepare-python-runtime",
+        "parent": {
+          "git": "262a65b12e0fd11d4ada8f62c64322abe2a3999c",
+          "bytes": 4857,
+          "sha256": "632ca1a7ea40985d3627771247c2d3161c96aadf3b6daed5c77998a53ea7348a"
+        },
+        "candidate": {
+          "git": "262a65b12e0fd11d4ada8f62c64322abe2a3999c",
+          "bytes": 4857,
+          "sha256": "632ca1a7ea40985d3627771247c2d3161c96aadf3b6daed5c77998a53ea7348a"
+        },
+        "wholeExact": true
+      },
+      {
+        "name": "assemble-runtime-bundle",
+        "parent": {
+          "git": "4b6c6ba7c5f082703eb45d318affc40f50fb4c14",
+          "bytes": 11183,
+          "sha256": "e32af79b0f9c118474f8491e4cabb633bdd7157332741c5954f75264213d8399"
+        },
+        "candidate": {
+          "git": "4b6c6ba7c5f082703eb45d318affc40f50fb4c14",
+          "bytes": 11183,
+          "sha256": "e32af79b0f9c118474f8491e4cabb633bdd7157332741c5954f75264213d8399"
+        },
+        "wholeExact": true
+      },
+      {
+        "name": "publish-runtime-release",
+        "parent": {
+          "git": "0ef99481223f1105e762cea4db491ea19a8e8dcc",
+          "bytes": 5930,
+          "sha256": "86bde157c5d89bb8ce76d8dd53cd967a5c36781ed6fba855b3f9d9634801492d"
+        },
+        "candidate": {
+          "git": "0ef99481223f1105e762cea4db491ea19a8e8dcc",
+          "bytes": 5930,
+          "sha256": "86bde157c5d89bb8ce76d8dd53cd967a5c36781ed6fba855b3f9d9634801492d"
+        },
+        "wholeExact": true
+      }
+    ],
+    "existingJobCount": 6,
+    "newJobs": 0,
+    "originalHostSteps": 13,
+    "wholeExactOriginalHostSteps": 6,
+    "guardOnlyOriginalHostSteps": 7,
+    "focusedAddedSteps": 5,
+    "originalPrepareScript": {
+      "path": "Scripts/Runtime/prepare-runtime-host.sh",
+      "git": "931e72cd806ddd1157bea6eeb813042c66920161",
+      "bytes": 5605,
+      "changed": false
+    },
+    "noProductTestGeneratorRendererStoreCatalogOrNativeChange": true,
+    "emptyOrFalseNewSelector": "Original Host and release planning commands remain byte-identical after the added false prelude. The existing push route and defaults are retained; this is a source equivalence finding, not an executed default-path result."
+  },
+  "sourceBinding": {
+    "genuineCommit": "0314486abb46e489a2f11cce285bfbc80403ac8e",
+    "genuineTree": "b81e38e6101338c34fb06da35c63d669f44d9979",
+    "soleParent": "c75354dd6b48d1bcb423bbe46e6b8ff214afeb06",
+    "commitRecord": {
+      "git": "55f99731276a7a54572558287199cd550d204679",
+      "bytes": 1460,
+      "sha256": "92ed398240d24b7308bc9b1ee01cc66a3aeaa67f28fb4f2d37d13f5d92408308"
+    },
+    "selectedSource": {
+      "files": 63,
+      "bytes": 1190932,
+      "swiftFiles": 43,
+      "originalPhysicalStageRemainsBoundTo": "4923e50cfa3045cdacd0ec91ecd9c940549e6e8d",
+      "currentImmutableFootprint": "d73f88c16aba0609459a8d74ffadea7a1943c053",
+      "newHostedPhysicalAcceptance": "NOT_RUN"
+    },
+    "fullIndex": {
+      "entries": 23722,
+      "swiftFiles": 2991,
+      "completeTreeEntries": 31120,
+      "canonicalDirectories": 7399,
+      "allUntruncatedPartitions": 80
+    },
+    "checkout": {
+      "ref": "0314486abb46e489a2f11cce285bfbc80403ac8e",
+      "path": "openui-source",
+      "fetchDepth": 1,
+      "persistCredentials": false,
+      "lfs": false,
+      "submodules": false,
+      "detachedHeadExactlyRequired": true
+    },
+    "noPatchOverlay": true,
+    "noArbitrarySourceRefInput": true,
+    "actualNewWorkflowCommit": null,
+    "computedOnlyReceivingRoot": "0071cc56e097d6f067a6f084a4720ec30d340847",
+    "integrationRequirement": "Root must re-read the then-current receiving workflow/ancestor trees and coordinate its existing owner before composing the one workflow leaf. The computed tree is not an actual commit or ref. The fixed product source remains the genuine 0314486 commit."
+  },
+  "ownership": {
+    "coordinator": "/root",
+    "currentExternalOwnerApproval": "PENDING_NOT_INFERRED",
+    "currentSourcePeer": "UNASSIGNED_BY_THIS_AUTHOR",
+    "heldLocalDispositions": "Source and Presentation previously reported NONE for the exact CI/test-selector seams. These are ownership-only attributions, not semantic or dispatch grants.",
+    "originalHostOnlyIntroduction": {
+      "commit": "e2e9bd874310d5cd3a95372af1e0a6204a4d66d4",
+      "tree": "c9fd528bb894b850d57f86e5e1be12a12c7674fc",
+      "soleParent": "d7ded194ec4b6a819246063ecd9f258e3bbbf6c5",
+      "date": "2026-12-11T04:00:06Z",
+      "subject": "Prepare current Hanlin UI source and isolated Host validation",
+      "originalSourceStatement": "Add opt-in Host-only path to the existing RuntimeCore workflow, preserving native build/release defaults. Source candidate; native/visual pending.",
+      "sameWholeCurrentWorkflow": true,
+      "historicalGitAuthorshipDoesNotEstablishCurrentLaneOrPermission": true
+    },
+    "originalHostPrefixRestoration": {
+      "commit": "89e1be9428f9340864b6c5d82da456f4725aa75d",
+      "parent": "0be1a6097bba8d02615bdd746d3e4644753d9a6e",
+      "path": "Scripts/Runtime/prepare-runtime-host.sh",
+      "scope": "Original command-local HANLIN_AUTHORING_EXPO_SDK prefix remains exact and unmodified; the focused branch does not invoke that broad script."
+    },
+    "literalQuery": "Only .github/workflows/build-runtime-bundle.yml, current blob 683fa98d357f681ad84442454a15a9d45da0e530 → private cb0a9a3d1263c742d3e4a6ce0aa278cc881ce34f: two default-off input declarations; plan-runtime selector/prelude and two setup guards; prepare-runtime-host seven guards and five focused steps using the unchanged 30-function hosted Audit controller. No product, runtime script, NativeUI, Expo producer, native job or release body changes. Any active/pending/unpublished/equivalent writer or positively held adoption exactly in those seams?"
+  },
+  "selectedInvocation": {
+    "workflow": ".github/workflows/build-runtime-bundle.yml",
+    "existingJob": "prepare-runtime-host",
+    "runsOn": "ubuntu-latest",
+    "jobTimeoutMinutes": 20,
+    "planTimeoutMinutes": 10,
+    "requiredInputs": {
+      "host_only": true,
+      "openui_services_only": true,
+      "publish_release": false,
+      "force_rebuild": false,
+      "reuse_artifacts_run_id": "",
+      "sourceRefIsClosed": true,
+      "noRefInput": true
+    },
+    "invalidCombination": "The plan step refuses before release/reuse probes or broad test commands; dependent jobs cannot enter from a failed plan.",
+    "originalConcurrency": {
+      "group": "runtime-core-bundle-${{ github.ref }}",
+      "cancelInProgress": false,
+      "unchanged": true
+    },
+    "existingPermissions": {
+      "actions": "read",
+      "contents": "write",
+      "unchanged": true,
+      "focusedControllerOnlyUsesFixedGitBlobGETs": true
+    },
+    "hostOnlyDependentNativeAssemblyAndReleaseGuards": "The original four jobs remain whole-exact and their existing !host_only guards exclude this selection.",
+    "actualRun": null,
+    "actualJob": null,
+    "actualArtifact": null,
+    "dispatch": "NOT_REQUESTED_OR_PERFORMED"
+  },
+  "originalControlReuse": {
+    "parentController": {
+      "git": "7e1af8d0b08c3dc9be345919cc53e288e6108c7b",
+      "bytes": 41829,
+      "sha256": "b101c1adedb49c1a4a0d8b2826e5d52aa7985465e3ee0c4bd123bc9f9d8ad87b"
+    },
+    "extraction": "Complete original Audit Python heredoc in existing build-ios26-unsigned-ipa.yml original-miniapp-audit job; already accepted for its own historical Audit source/cohort.",
+    "parentWorkflowCurrentInspection": {
+      "git": "bac69803ede916a5d1883881bf35a85412dd58e4",
+      "bytes": 325748,
+      "driver": "b4a8a2490f9ddb64a6cb2d7a1e6f14ab4a15d9a8"
+    },
+    "originalSource": {
+      "git": "dd283c4f1a07ab13f5c5c998553c029cf628f6c1",
+      "bytes": 61771,
+      "sha256": "2b7f04a86c14491a093240ba84080cf2cc7e6886d6cf2108889ea5c9d0da1e0c"
+    },
+    "historicalActualPeer": {
+      "git": "1aa3ad5ff945194c1c1cd95aa6e07cc42b762913",
+      "bytes": 51100,
+      "sha256": "b9ca2550b1c0d7404744af3171bf329e54d003280ea6adcafda08218b65ff050"
+    },
+    "historicalRootAcceptance": {
+      "git": "e88afeb2ea22c057a9a9596018ed95f834753d24",
+      "bytes": 11147,
+      "sha256": "deb9f3af7e38b3d04ae9b7f86c8c6c45dafd025300ce27676e87fa6eeb183490"
+    },
+    "historicalRun": "49146053921",
+    "currentController": {
+      "git": "a1811853ff053423797de1c4be80c572c1559502",
+      "bytes": 41941,
+      "sha256": "99b1e9287e3c21a17bd7b477d4021377dc82fdcfc8816ede4602f8ab486910bf"
+    },
+    "unchangedTopLevelDefinitions": 30,
+    "unchangedDefinitionBytes": 22119,
+    "wholeHelperBlockBytes": 22151,
+    "unusedOriginalHelpers": [
+      "generated_output_join",
+      "python_oracle"
+    ],
+    "unusedHelpersReason": "Left byte-exact but never called in this closed two-operation route; their old Audit output/test claims are not transferred.",
+    "legacyCounter": "The unchanged run_command helper increments originalFiveCommandCount after each successful original Popen. This route binds it to exactly two original commands and reports that identifier explicitly as legacy. Separate recorded-Popen checks distinguish service-fixture NOT_RUN from attempted-but-unaccepted.",
+    "noReplacementTestHarnessOrResultParser": true,
+    "fullInvariantSummary": [
+      "Ordinary non-root Linux identity, actual github-hosted environment and actual run/attempt/workflow source identity are mandatory.",
+      "The same absent-only root, owned 0700 directories, exclusive 0600 run.lock, noncreating comparisons and original lock finalizer remain.",
+      "The same full selected source reads, physical tuple/hash comparisons, complete source namespace, fixed HEAD/tree, whole stage-zero index equality and Git metadata boundaries remain.",
+      "The same exact tool observations, known PID/birth descendants, subreaper, sampled family RSS, original command capture, two return samples, scoped TERM/KILL abort and unconditional lock closure remain.",
+      "The same complete 8 MiB receipt and stream controls remain. Actual independent own-return, log, artifact and case review are still future evidence."
+    ]
+  },
+  "originalCommands": {
+    "commands": [
+      {
+        "name": "original-freshness",
+        "argv": [
+          "/usr/local/bin/node",
+          "Scripts/MiniApps/generate-scriptwidget-service-types.mjs",
+          "--check"
+        ],
+        "seconds": 300,
+        "role": "original-producer",
+        "allowedWrites": []
+      },
+      {
+        "name": "original-openui-four",
+        "argv": [
+          "/usr/local/bin/node",
+          "--test",
+          "--test-name-pattern",
+          "OpenUI|generated API inventory",
+          "Scripts/MiniApps/Tests/scriptwidget-services.test.mjs"
+        ],
+        "seconds": 300,
+        "role": "original-fixture",
+        "allowedWrites": []
+      }
+    ],
+    "oracle": {
+      "testFile": "Scripts/MiniApps/Tests/scriptwidget-services.test.mjs",
+      "testGit": "cfd1b74d05567b0c024c05404b939aade351f62d",
+      "declared": 19,
+      "selected": 4,
+      "unselected": 15,
+      "pattern": "OpenUI|generated API inventory",
+      "selectedNames": [
+        "generated API inventory agrees with actual installed native exports and original catalog provenance",
+        "OpenUI declarations preserve legacy widget typing and narrow the original shared manifest",
+        "OpenUI manifest typing rejects ambiguous engines and incomplete or unknown declarations",
+        "OpenUI documentation metadata is accepted by the original strict TypeScript compiler"
+      ],
+      "declaredNames": [
+        "generated API inventory agrees with actual installed native exports and original catalog provenance",
+        "real TypeScript accepts typed original services, nullable results, native await and JSX",
+        "real TypeScript reports wrong native options, nullable results, unsupported Promise APIs and missing methods",
+        "a new original native method cannot silently receive a fabricated result schema",
+        "actual presentation bindings preserve native context, regions, action values and diagnostics",
+        "freshly generated action parameters retain the real JSON typing contract",
+        "native action parameter bindings reject conversion, payload and registration drift",
+        "the original compiler checks explicit snippet results in both original engine surfaces",
+        "generated original context and public native context agree for Share without widening to arbitrary surfaces",
+        "new native surface kinds cannot silently leave exported authoring declarations stale",
+        "published ScriptWidget native selection example passes the original strict TypeScript compiler",
+        "file JSON reads preserve native undefined results",
+        "unrefined optional synchronous native results require an explicit result schema",
+        "runtime 1.10 exports preserve native settings, audio nullability and catalog availability",
+        "runtime 1.10 types reject settings mutation, fabricated device fields and unchecked audio",
+        "settings declarations reject drift in the original lazy readonly resolver",
+        "OpenUI declarations preserve legacy widget typing and narrow the original shared manifest",
+        "OpenUI manifest typing rejects ambiguous engines and incomplete or unknown declarations",
+        "OpenUI documentation metadata is accepted by the original strict TypeScript compiler"
+      ],
+      "qualification": "Return zero plus complete immutable raw stdout/stderr; the four original case outcomes require independent raw log review. No new result parser or four-PASS inference."
+    },
+    "allowedSourceWrites": [],
+    "originalGenerator": {
+      "path": "Scripts/MiniApps/generate-scriptwidget-service-types.mjs",
+      "git": "346cd08b01ee0476514b442aadd1fd2f0d3da103",
+      "bytes": 19542
+    },
+    "originalFixture": {
+      "path": "Scripts/MiniApps/Tests/scriptwidget-services.test.mjs",
+      "git": "cfd1b74d05567b0c024c05404b939aade351f62d",
+      "bytes": 31705
+    },
+    "originalCommandAuthority": "e4cfa98884e15eb303e44fd3571b6de55bd7efc8",
+    "acceptedTwoOperationPlan": "8ba8f8284fd004c6a6b67b9eb6113c0a34f5a172",
+    "planPeer": "148c9f88864abc43176155763dbaf0f952a9a947",
+    "mutableGeneration": "Not selected: the original --check runs the generator and compares both committed outputs without a redundant mutating generation pass.",
+    "rawAcceptance": "Original commands returning zero with complete custody yields ORIGINAL_FRESHNESS_AND_FOUR_TEST_COMMAND_COMPLETED_RAW_CASE_REVIEW_REQUIRED; the four individual expected case outcomes are not inferred or parsed by a new harness.",
+    "originalQualificationCommands": 10,
+    "originalCompilerBootstrapCommands": 1,
+    "originalTargetCommands": 2,
+    "fourSelectedTestsNotWholeNineteenOrNativeAcceptance": true
+  },
+  "compilerAndTools": {
+    "fixedPackage": {
+      "git": "f85262330b7e8c428f7699112c9f139f25e8192f",
+      "bytes": 223,
+      "sha256": "019f995fcd40a5204188cded362813fc9219d683272858bd48e27586244bcb0a",
+      "content": "{\n  \"name\": \"shortcuts-original-typescript-toolchain\",\n  \"version\": \"0.0.0\",\n  \"private\": true,\n  \"dependencies\": {\n    \"typescript\": \"npm:@typescript/typescript6@6.0.2\",\n    \"@typescript/old\": \"npm:typescript@6.0.3\"\n  }\n}\n"
+    },
+    "fixedLock": {
+      "git": "34a47059db79e11d003098d1a06faa7e7c51485f",
+      "bytes": 1387,
+      "sha256": "b91c1e90285f4919fff5e15079f4c191d4a71f11046bcabca79dc50fd55fa737",
+      "content": "{\n  \"name\": \"shortcuts-original-typescript-toolchain\",\n  \"version\": \"0.0.0\",\n  \"lockfileVersion\": 3,\n  \"requires\": true,\n  \"packages\": {\n    \"\": {\n      \"name\": \"shortcuts-original-typescript-toolchain\",\n      \"version\": \"0.0.0\",\n      \"dependencies\": {\n        \"typescript\": \"npm:@typescript/typescript6@6.0.2\",\n        \"@typescript/old\": \"npm:typescript@6.0.3\"\n      }\n    },\n    \"node_modules/typescript\": {\n      \"name\": \"@typescript/typescript6\",\n      \"version\": \"6.0.2\",\n      \"resolved\": \"https://registry.npmjs.org/@typescript/typescript6/-/typescript6-6.0.2.tgz\",\n      \"integrity\": \"sha512-mbCddXd+jm7hfx7w2YU64/Av4/NqqeG3GoRZgxPcgoTxYjhrcfJRw9ULch71SS4G+Q3bOXFhRvPqjguN0Hyp5w==\",\n      \"devOptional\": true,\n      \"license\": \"Apache-2.0\",\n      \"dependencies\": {\n        \"@typescript/old\": \"npm:typescript@^6\"\n      },\n      \"bin\": {\n        \"tsc6\": \"bin/tsc6\"\n      }\n    },\n    \"node_modules/@typescript/old\": {\n      \"name\": \"typescript\",\n      \"version\": \"6.0.3\",\n      \"resolved\": \"https://registry.npmjs.org/typescript/-/typescript-6.0.3.tgz\",\n      \"integrity\": \"sha512-y2TvuxSZPDyQakkFRPZHKFm+KKVqIisdg9/CZwm9ftvKXLP8NRWj38/ODjNbr43SsoXqNuAisEf1GdCxqWcdBw==\",\n      \"devOptional\": true,\n      \"license\": \"Apache-2.0\",\n      \"bin\": {\n        \"tsc\": \"bin/tsc\",\n        \"tsserver\": \"bin/tsserver\"\n      },\n      \"engines\": {\n        \"node\": \">=14.17\"\n      }\n    }\n  }\n}\n"
+    },
+    "installedManifest": {
+      "git": "e131940125fda192906334dc43bf54a060b65e19",
+      "bytes": 43346,
+      "sha256": "dd4865919cd14e3a8eab3486578bdf912a41aebc80383758642fe3b9bfce3757"
+    },
+    "exactInstalledFiles": 149,
+    "exactInstalledLogicalBytes": 24357375,
+    "mappedOriginalOpenUICompilerFiles": 146,
+    "mappedOriginalOpenUICompilerLogicalBytes": 24357235,
+    "additionalOriginalBinFiles": [
+      {
+        "archiveMode": "0o755",
+        "bytes": 45,
+        "git": "19c62bf7a0004aab7bd188aae51ff2564fdfc18d",
+        "path": "node_modules/typescript/bin/tsc6",
+        "physicalMode": "0o755",
+        "sha256": "8d5fa5bd883fec0979fc2004f1fe1d99aef40570155d550eadc0b03b55513bf0"
+      },
+      {
+        "archiveMode": "0o755",
+        "bytes": 45,
+        "git": "19c62bf7a0004aab7bd188aae51ff2564fdfc18d",
+        "path": "node_modules/@typescript/old/bin/tsc",
+        "physicalMode": "0o755",
+        "sha256": "8d5fa5bd883fec0979fc2004f1fe1d99aef40570155d550eadc0b03b55513bf0"
+      },
+      {
+        "archiveMode": "0o755",
+        "bytes": 50,
+        "git": "7143b6a73ab8a901ccf93752cc36f8e9f8191d93",
+        "path": "node_modules/@typescript/old/bin/tsserver",
+        "physicalMode": "0o755",
+        "sha256": "a088f0c3419bcb2f7b860ad42e4c9f25ead067eda70af6a10d0a7d453954aada"
+      }
+    ],
+    "bootstrap": "The original hosted run_command invokes the original two-package npm ci with the exact package and lock; only this dependency-install command is marked networkAllowed by the unchanged helper. This metadata flag is not a new firewall.",
+    "directCompiler": {
+      "path": "node_modules/@typescript/old/lib/typescript.js",
+      "bytes": 9144216,
+      "sha256": "569177652966bd528c319171c7dd22860dbf72bde116cbc4f644f1d02bb12e39",
+      "version": "6.0.3",
+      "env": "HANLIN_AUTHORING_TYPESCRIPT receives this actual file URI"
+    },
+    "wrapper": {
+      "package": "@typescript/typescript6",
+      "version": "6.0.2",
+      "bytes": 45,
+      "notSubstitutedForDirectCompiler": true
+    },
+    "originalThreeNpmBinSymlinksAndAllFilesRequired": true,
+    "node": {
+      "selectedVersion": "24.22.0",
+      "defaultHostLockVersion": "24.5.0",
+      "defaultLockUnchanged": true,
+      "selectedActualPathHashAndPhysicalTuple": "FRESH_OBSERVATION_REQUIRED",
+      "historicalGCPBinaryIdentityNotBorrowed": true
+    },
+    "python": {
+      "selectedVersion": "3.12.3",
+      "actualPathHashAndPhysicalTuple": "FRESH_OBSERVATION_REQUIRED"
+    },
+    "git": {
+      "minimumVersion": "2.43.0",
+      "actualPathHashAndPhysicalTuple": "FRESH_OBSERVATION_REQUIRED"
+    },
+    "npm": {
+      "actualVersionAndPhysicalTuple": "FRESH_OBSERVATION_REQUIRED"
+    },
+    "toolSetupOutsideControllerNamespace": true,
+    "sourceInstallToolingAndExpoPrepareTypes": "Not invoked in the focused branch. The broad original Host script and its default Node/tooling graph remain untouched.",
+    "archivedGCPCompilerInputsUntouched": true,
+    "noPayloadGETPerformed": true
+  },
+  "resourceAndEffects": {
+    "policy": {
+      "controllerParent": "7e1af8d0b08c3dc9be345919cc53e288e6108c7b",
+      "sampledControllerAndFamilyRSSCapBytes": 536870912,
+      "ownedAllocationCapBytes": 134217728,
+      "receiptReserveAndCapBytes": 8388608,
+      "streamCapEachBytes": 4194304,
+      "fullTreeIndexCapBytes": 8388608,
+      "outputFileCapBytes": 16777216,
+      "checkedWholeSeconds": 600,
+      "closureReserveSeconds": 15,
+      "compilerNpmCiSeconds": 180,
+      "eachOriginalCommandSeconds": 300,
+      "minimumAvailableAtEntryBytes": 3221225472,
+      "minimumDiskAtEntryBytes": 2415919104,
+      "minimumRemainingAvailableBytes": 2684354560,
+      "minimumRemainingDiskBytes": 2281701376,
+      "managedCheckoutAndSetupOutsideExecutionNamespace": true,
+      "actualResourceFit": null,
+      "newResourceAllowance": false,
+      "GCPTmpfsControllerRelocated": false
+    },
+    "boundsAreOriginalHostedAuditNotReducedGCPBounds": true,
+    "oldGCPRoute": {
+      "input": "538209f4f02d86ee8981ad85b9b7b79c443d0d0f",
+      "runtime": "34b4325b109772deb6492ab35271e1301e964157",
+      "ownRAMBytes": 2147483648,
+      "ownNEWBytes": 1073741824,
+      "wholeSeconds": 1200,
+      "unchanged": true,
+      "capacity": "Separate prior NO_FIT; no fit or outcome transfers"
+    },
+    "hostedFit": "UNKNOWN until a future genuine hosted entry and command samples. The 512 MiB cap is not an assertion that the four TypeScript cases fit. Refusal, capture limit, timeout or resource failure must remain failure; no automatic cap raise or retry.",
+    "time": "The original checked 600-second whole budget, 15-second closure reserve and cleanup limits remain. npm ci retains180 s; the two original commands retain their existing300 s per-operation ceilings but remain subject to the tighter600 s whole budget. No hard whole-process watchdog is newly claimed.",
+    "managedEffects": "Checkout and setup-node/setup-python are managed job actions outside the 128 MiB execution namespace, as in the original hosted controller. A genuine complete checkout is made; no source overlay or GCP root reuse.",
+    "ownedEffects": "Only the fresh runner-temp root contains two immutable control records, original compiler install/cache, owned temporary files, complete command streams and result.json. The 8 MiB receipt reserve counts inside128 MiB. Selected source writes are empty; original fixture cleanup is followed by an empty owned TMPDIR assertion.",
+    "artifact": "Always retain the complete execution evidence directory in original-openui-services-${runID}-${attempt},14 days,compression0. An early pre-directory refusal can have no artifact; job/raw logs then remain necessary. No current artifact membership or CRC acceptance is claimed.",
+    "locks": "Only the original exclusive owned phase lock. Existing GitHub concurrency remains; no GCP, shared Mac, external owner or resource lease is acquired.",
+    "originalLiveActivitySteps": "Unchanged existing workflow behavior; this proposal does not create a new external notification route.",
+    "noHostArchiveRefOrDispatchByAuthor": true
+  },
+  "mechanicalVerification": {
+    "completeControllerGroups": 17,
+    "completeWorkflowGroups": 6,
+    "strictControllerHunks": 8,
+    "controllerAddedLines": 47,
+    "controllerRemovedLines": 46,
+    "strictWorkflowHunks": 11,
+    "workflowAddedLines": 652,
+    "workflowRemovedLines": 3,
+    "bothWholeForwardReverse": true,
+    "all30HelpersWholeExact": true,
+    "protectedControllerSpans": [
+      {
+        "label": "original-resource-constants",
+        "parentOffset": 1494,
+        "candidateOffset": 1497,
+        "git": "5a3e1470167e7b102d6961bb70ef869b7c851bdd",
+        "bytes": 207,
+        "sha256": "b3079673fe927a9e68138ab948fb8889595fbcd6365fcede1cccb5ddf23b8277",
+        "wholeExact": true
+      },
+      {
+        "label": "whole-original-helper-block",
+        "parentOffset": 5907,
+        "candidateOffset": 5747,
+        "git": "c3860d3a3dc3a9e56c89546c6259304af4ef5742",
+        "bytes": 22151,
+        "sha256": "fbcf8e61f68b224ca0d2019d676e7f920fa7587e936ecdd31abc397f97f407fc",
+        "wholeExact": true
+      },
+      {
+        "label": "initial-entry-and-own-lock",
+        "parentOffset": 28063,
+        "candidateOffset": 27903,
+        "git": "80faf13216a5a92bce3193ab49077b1b715573f4",
+        "bytes": 1507,
+        "sha256": "fea65997ae71a3824290d87f1b111580196737f224b00d3a51e56e3d326dbe48",
+        "wholeExact": true
+      },
+      {
+        "label": "original-tool-version-and-head-queries",
+        "parentOffset": 30902,
+        "candidateOffset": 31072,
+        "git": "db1aaeeb4ae75e3f67badca20ed10c941931294f",
+        "bytes": 2076,
+        "sha256": "640625dda7b8f3b14bb78ee5b8ea825ef719ca3085054fb56e6149173b51171d",
+        "wholeExact": true
+      },
+      {
+        "label": "original-compiler-bootstrap",
+        "parentOffset": 34376,
+        "candidateOffset": 34220,
+        "git": "0f717dec1464cb4d611df4ed7b65dde289248b50",
+        "bytes": 462,
+        "sha256": "4e961353668899ee7119c58b21b42a10c995ae9df56b1b173191fdad39391538",
+        "wholeExact": true
+      },
+      {
+        "label": "whole-owned-abort",
+        "parentOffset": 37115,
+        "candidateOffset": 36662,
+        "git": "14503ce9c0b6dfa1a44ee1d66e6de7f5554ec85d",
+        "bytes": 649,
+        "sha256": "e132e68b61e6efa248262b6a45f27cc9289ac7c924bff8461ae01045ea2cc153",
+        "wholeExact": true
+      },
+      {
+        "label": "unconditional-lock-finalizer",
+        "parentOffset": 40179,
+        "candidateOffset": 39725,
+        "git": "54055f3c7c5356fe90ca82eb82874b04ad2ded68",
+        "bytes": 327,
+        "sha256": "6f7ac2cc9fd8b766257a726d10d371b59a9b6aa625b59c3902f9fa4505be1fdc",
+        "wholeExact": true
+      },
+      {
+        "label": "complete-receipt-publication",
+        "parentOffset": 41279,
+        "candidateOffset": 41220,
+        "git": "a228e7c9b7ccbf54a5ce6809af4309c9fe75da85",
+        "bytes": 245,
+        "sha256": "c05cffb9e06235847779dd965060d119f998d711c4c557b49d358c220cf4a346",
+        "wholeExact": true
+      }
+    ],
+    "allFourOtherJobsWholeExact": true,
+    "originalPlanReleaseBodyWholeExact": true,
+    "all13OriginalHostStepBodiesPreservedExceptOptInConditions": true,
+    "source63CurrentFullTreeAndModeJoin": true,
+    "compiler146To149Join": true,
+    "computedOnlyThreeTreeForwardInverse": true,
+    "actualTreesCreated": 0,
+    "syntax": "NOT_RUN",
+    "pythonAST": "NOT_RUN",
+    "bash": "NOT_RUN",
+    "YAML": "NOT_RUN",
+    "targetTests": "NOT_RUN"
+  },
+  "priorPrivateDrafts": {
+    "controller": {
+      "git": "ed5d6f92cdc29f992617d202f6d4888c6b54e4bb",
+      "bytes": 41643,
+      "sha256": "3d99dbcd520a86852a6ec228bb237df2e64c30f6127bd779b03422a5b6014649"
+    },
+    "workflow": {
+      "git": "cbb08c184f47b3e2204a8ecc7fdf53fe64d8b45d",
+      "bytes": 99670,
+      "sha256": "84586fd956b701858d7b68950a10637214657476ebaa82d03575825da5f40755"
+    },
+    "reason": "Internal author precision: distinguish any original command attempt from the actual service-fixture Popen. Neither source body was executed or sent for review."
+  },
+  "primaryReadset": {
+    "latestCurrentCommit": {
+      "git": "55f99731276a7a54572558287199cd550d204679",
+      "bytes": 1460,
+      "sha256": "92ed398240d24b7308bc9b1ee01cc66a3aeaa67f28fb4f2d37d13f5d92408308"
+    },
+    "workflowOwnerHistory": {
+      "endpoint": "https://api.github.com/repos/davidpovarsky/hanlin-ai/commits?sha=0314486abb46e489a2f11cce285bfbc80403ac8e&path=.github%2Fworkflows%2Fbuild-runtime-bundle.yml&per_page=10",
+      "returnedCommits": 10,
+      "latest": "e2e9bd874310d5cd3a95372af1e0a6204a4d66d4",
+      "ownerWorkflow": {
+        "git": "683fa98d357f681ad84442454a15a9d45da0e530",
+        "bytes": 49042,
+        "sha256": "8dae7d11e1d071f6ab5d942e874e1a95ad7952ef68a29ac311e4551b81062d77"
+      }
+    },
+    "hostTooling": {
+      "installTooling": {
+        "git": "b7689a96c3760d896d547f77c2fbcbd52c692594",
+        "bytes": 10914,
+        "sha256": "6fb5f130d1a381d628ffa5042eff7ce36d48431ed7636a36c28fec20e5b79120"
+      },
+      "expoPrepareTypes": {
+        "git": "7cf9925613981be9f30b8794de61c5bbfc24b470",
+        "bytes": 7336,
+        "sha256": "e32603c7fd4a24f2c5223155185e35bc59ad87455859cf3bf321a23a5e6f878e"
+      },
+      "expoPackage": {
+        "git": "eaed314caeb1081bd717e57d4d0d98102ac440de",
+        "bytes": 1757,
+        "sha256": "2e070056161df4e0666bbfad89e9646c7a939d092f08fdcf7c9349dc40d09544"
+      },
+      "expoLock": {
+        "git": "69eb38807bf64de8541ef15db9fea8a275922ec4",
+        "bytes": 364787,
+        "sha256": "cc91f00b50138a262618dc8d2db39321f5ec34e3ff51146197d8a19aafcb802d"
+      },
+      "heartbeatCaller": {
+        "git": "5778335a7996365cd50d6aa8d8584eac2e65388e",
+        "bytes": 4201,
+        "sha256": "1bd2e1b431458fe96cdf28271e885a16ec1ad6701678c6c89efe5ba12a52d306"
+      }
+    },
+    "separateHeartbeatCallerNotUsed": "5778335a7996365cd50d6aa8d8584eac2e65388e has no equivalent full source/tool/RAM/custody controls; it was not substituted.",
+    "completeSourceIndexStats": {
+      "root": "b81e38e6101338c34fb06da35c63d669f44d9979",
+      "entries": 31120,
+      "leaves": 23722,
+      "gitlinks": 0,
+      "swifts": 2991,
+      "selectedSwift": 43,
+      "treeBodiesVerified": 7399,
+      "selectedFiles": 63,
+      "selectedBytes": 1190932,
+      "responses": 80,
+      "allUntruncated": true
+    },
+    "priorFeasibilityMemo": "494f5f8a6dcafede85f1c16574a6306a9cb96817",
+    "completeCurrentFootprint": "d73f88c16aba0609459a8d74ffadea7a1943c053"
+  },
+  "receivingTreeProof": {
+    "status": "COMPUTED_ONLY_NO_TREES_OR_COMMIT_CREATED",
+    "basisCommit": "0314486abb46e489a2f11cce285bfbc80403ac8e",
+    "basisTree": "b81e38e6101338c34fb06da35c63d669f44d9979",
+    "soleSourcePath": ".github/workflows/build-runtime-bundle.yml",
+    "before": {
+      "git": "683fa98d357f681ad84442454a15a9d45da0e530",
+      "bytes": 49042,
+      "sha256": "8dae7d11e1d071f6ab5d942e874e1a95ad7952ef68a29ac311e4551b81062d77"
+    },
+    "after": {
+      "git": "cb0a9a3d1263c742d3e4a6ce0aa278cc881ce34f",
+      "bytes": 99988,
+      "sha256": "b6cfe44e1ad6c6ca8936b7ae9a9b62bdb69664f9e7f03a1795dfcfee814c58d1"
+    },
+    "pairs": [
+      {
+        "path": ".github/workflows",
+        "before": {
+          "entries": [
+            {
+              "path": "build-expo-native-search-miniapp.yml",
+              "mode": "100644",
+              "type": "blob",
+              "sha": "2dce378d6f1b516b2da7f6b2ebba9a77151d3a95"
+            },
+            {
+              "path": "build-ios26-unsigned-ipa.yml",
+              "mode": "100644",
+              "type": "blob",
+              "sha": "f5eda56fac4e34508889bb11cf889fffef5d1c65"
+            },
+            {
+              "path": "build-runtime-bundle.yml",
+              "mode": "100644",
+              "type": "blob",
+              "sha": "683fa98d357f681ad84442454a15a9d45da0e530"
+            },
+            {
+              "path": "check-runtime-dependency-updates.yml",
+              "mode": "100644",
+              "type": "blob",
+              "sha": "eddb821de8ea50c18f594f2e89738093de65db7c"
+            },
+            {
+              "path": "h6-original-sdk-generation.yml",
+              "mode": "100644",
+              "type": "blob",
+              "sha": "0669a6807674bbc119a9d1d85e79df5010d03d56"
+            },
+            {
+              "path": "live-activity-bridge.yml",
+              "mode": "100644",
+              "type": "blob",
+              "sha": "0cc79f4feec92e1826817736de6a7ad0de882a26"
+            },
+            {
+              "path": "lorvex-apple-account-preflight.yml",
+              "mode": "100644",
+              "type": "blob",
+              "sha": "f688f17a3a9c5d5d0d6fa37c888c33d76de3504c"
+            },
+            {
+              "path": "lorvex-apple-provision-profiles.yml",
+              "mode": "100644",
+              "type": "blob",
+              "sha": "0efb8aaa105e9a65d5cb118aeb3922af5ab4fed2"
+            },
+            {
+              "path": "lorvex-apple-register-identifiers.yml",
+              "mode": "100644",
+              "type": "blob",
+              "sha": "938f756d1d9d65f773c2838030b26cdd336aed61"
+            },
+            {
+              "path": "lorvex-beta-internal.yml",
+              "mode": "100644",
+              "type": "blob",
+              "sha": "4c27b11999f83260323ddeb37670a9bd6cedf9e7"
+            },
+            {
+              "path": "lorvex-secure-secret-transfer.yml",
+              "mode": "100644",
+              "type": "blob",
+              "sha": "40310d94aa2cf0f5ea5474eb5e423cd4cc4728a7"
+            },
+            {
+              "path": "lorvex-signed-testflight.yml",
+              "mode": "100644",
+              "type": "blob",
+              "sha": "c7952a1316a51ea664c96503f5ea4c0f6fe9344c"
+            },
+            {
+              "path": "lorvex-tester-account-probe.yml",
+              "mode": "100644",
+              "type": "blob",
+              "sha": "7bfd42334e1f15789bb1c725913eb5c0e59abb9c"
+            },
+            {
+              "path": "publish-sdk-native-artifacts.yml",
+              "mode": "100644",
+              "type": "blob",
+              "sha": "240d6f485ba53550614e60bcf6d2a6e358866051"
+            },
+            {
+              "path": "qualify-openui-assets.yml",
+              "mode": "100644",
+              "type": "blob",
+              "sha": "0239efd312a915327195e59ca5e74a9c131742e9"
+            },
+            {
+              "path": "sqc-source-hygiene-guard.yml",
+              "mode": "100644",
+              "type": "blob",
+              "sha": "cad8e162c295b025f84900024c482c356f54f7ab"
+            },
+            {
+              "path": "testflight.yml",
+              "mode": "100644",
+              "type": "blob",
+              "sha": "37e1ed8dcade36a6f2c115bb113a1d232f0fcdfe"
+            },
+            {
+              "path": "upstream-candidate-proof.yml",
+              "mode": "100644",
+              "type": "blob",
+              "sha": "27dc650f55c6c940eb41947031614144ff53097d"
+            },
+            {
+              "path": "validate-app-split.yml",
+              "mode": "100644",
+              "type": "blob",
+              "sha": "2a221e4192e0f571a60a0013f7eb1ef1cd93e6ea"
+            },
+            {
+              "path": "validate-chat-code-fences.yml",
+              "mode": "100644",
+              "type": "blob",
+              "sha": "6dfeaa3f224a78c724791e6e24528f765487ba42"
+            },
+            {
+              "path": "validate-chat-diagnostics.yml",
+              "mode": "100644",
+              "type": "blob",
+              "sha": "7a35ed1c49b7bb262b37dabe4b06e98793898e01"
+            },
+            {
+              "path": "validate-chat-markdown.yml",
+              "mode": "100644",
+              "type": "blob",
+              "sha": "a048a11e954e1b512eabb70859a8dad9bcd32990"
+            },
+            {
+              "path": "validate-expo-runtime-spike.yml",
+              "mode": "100644",
+              "type": "blob",
+              "sha": "d9774602b7b49fde12db60dd70cfc76ce20bd3bb"
+            },
+            {
+              "path": "validate-original-agent-adapters.yml",
+              "mode": "100644",
+              "type": "blob",
+              "sha": "a44051ba84d7393b401e5e2f6a7651ac8ff838a6"
+            },
+            {
+              "path": "validate-original-application-models.yml",
+              "mode": "100644",
+              "type": "blob",
+              "sha": "cf787e54353eb7820937e6e980f29dddb243333e"
+            },
+            {
+              "path": "validate-performance-regression.yml",
+              "mode": "100644",
+              "type": "blob",
+              "sha": "39c1f086025777f7145d71d4b9683f57b8c5f9aa"
+            },
+            {
+              "path": "validate-rich-document-sdk.yml",
+              "mode": "100644",
+              "type": "blob",
+              "sha": "cba89a3ace25b19f17fc40d06b8b5076393f8410"
+            },
+            {
+              "path": "validate-scripting-runtime.yml",
+              "mode": "100644",
+              "type": "blob",
+              "sha": "cdd1819fe94aa9630d5fe17fd4fd981d33fa1312"
+            }
+          ],
+          "git": "72673479dcbee0552da4b084db835ade6b4ca395",
+          "canonicalBodyBytes": 1619,
+          "canonicalBodySHA256": "1f95a05073842c3f822edb862de60d10eaa9b1546903153a924872a9b4ae0ff7"
+        },
+        "after": {
+          "entries": [
+            {
+              "path": "build-expo-native-search-miniapp.yml",
+              "mode": "100644",
+              "type": "blob",
+              "sha": "2dce378d6f1b516b2da7f6b2ebba9a77151d3a95"
+            },
+            {
+              "path": "build-ios26-unsigned-ipa.yml",
+              "mode": "100644",
+              "type": "blob",
+              "sha": "f5eda56fac4e34508889bb11cf889fffef5d1c65"
+            },
+            {
+              "path": "build-runtime-bundle.yml",
+              "mode": "100644",
+              "type": "blob",
+              "sha": "cb0a9a3d1263c742d3e4a6ce0aa278cc881ce34f"
+            },
+            {
+              "path": "check-runtime-dependency-updates.yml",
+              "mode": "100644",
+              "type": "blob",
+              "sha": "eddb821de8ea50c18f594f2e89738093de65db7c"
+            },
+            {
+              "path": "h6-original-sdk-generation.yml",
+              "mode": "100644",
+              "type": "blob",
+              "sha": "0669a6807674bbc119a9d1d85e79df5010d03d56"
+            },
+            {
+              "path": "live-activity-bridge.yml",
+              "mode": "100644",
+              "type": "blob",
+              "sha": "0cc79f4feec92e1826817736de6a7ad0de882a26"
+            },
+            {
+              "path": "lorvex-apple-account-preflight.yml",
+              "mode": "100644",
+              "type": "blob",
+              "sha": "f688f17a3a9c5d5d0d6fa37c888c33d76de3504c"
+            },
+            {
+              "path": "lorvex-apple-provision-profiles.yml",
+              "mode": "100644",
+              "type": "blob",
+              "sha": "0efb8aaa105e9a65d5cb118aeb3922af5ab4fed2"
+            },
+            {
+              "path": "lorvex-apple-register-identifiers.yml",
+              "mode": "100644",
+              "type": "blob",
+              "sha": "938f756d1d9d65f773c2838030b26cdd336aed61"
+            },
+            {
+              "path": "lorvex-beta-internal.yml",
+              "mode": "100644",
+              "type": "blob",
+              "sha": "4c27b11999f83260323ddeb37670a9bd6cedf9e7"
+            },
+            {
+              "path": "lorvex-secure-secret-transfer.yml",
+              "mode": "100644",
+              "type": "blob",
+              "sha": "40310d94aa2cf0f5ea5474eb5e423cd4cc4728a7"
+            },
+            {
+              "path": "lorvex-signed-testflight.yml",
+              "mode": "100644",
+              "type": "blob",
+              "sha": "c7952a1316a51ea664c96503f5ea4c0f6fe9344c"
+            },
+            {
+              "path": "lorvex-tester-account-probe.yml",
+              "mode": "100644",
+              "type": "blob",
+              "sha": "7bfd42334e1f15789bb1c725913eb5c0e59abb9c"
+            },
+            {
+              "path": "publish-sdk-native-artifacts.yml",
+              "mode": "100644",
+              "type": "blob",
+              "sha": "240d6f485ba53550614e60bcf6d2a6e358866051"
+            },
+            {
+              "path": "qualify-openui-assets.yml",
+              "mode": "100644",
+              "type": "blob",
+              "sha": "0239efd312a915327195e59ca5e74a9c131742e9"
+            },
+            {
+              "path": "sqc-source-hygiene-guard.yml",
+              "mode": "100644",
+              "type": "blob",
+              "sha": "cad8e162c295b025f84900024c482c356f54f7ab"
+            },
+            {
+              "path": "testflight.yml",
+              "mode": "100644",
+              "type": "blob",
+              "sha": "37e1ed8dcade36a6f2c115bb113a1d232f0fcdfe"
+            },
+            {
+              "path": "upstream-candidate-proof.yml",
+              "mode": "100644",
+              "type": "blob",
+              "sha": "27dc650f55c6c940eb41947031614144ff53097d"
+            },
+            {
+              "path": "validate-app-split.yml",
+              "mode": "100644",
+              "type": "blob",
+              "sha": "2a221e4192e0f571a60a0013f7eb1ef1cd93e6ea"
+            },
+            {
+              "path": "validate-chat-code-fences.yml",
+              "mode": "100644",
+              "type": "blob",
+              "sha": "6dfeaa3f224a78c724791e6e24528f765487ba42"
+            },
+            {
+              "path": "validate-chat-diagnostics.yml",
+              "mode": "100644",
+              "type": "blob",
+              "sha": "7a35ed1c49b7bb262b37dabe4b06e98793898e01"
+            },
+            {
+              "path": "validate-chat-markdown.yml",
+              "mode": "100644",
+              "type": "blob",
+              "sha": "a048a11e954e1b512eabb70859a8dad9bcd32990"
+            },
+            {
+              "path": "validate-expo-runtime-spike.yml",
+              "mode": "100644",
+              "type": "blob",
+              "sha": "d9774602b7b49fde12db60dd70cfc76ce20bd3bb"
+            },
+            {
+              "path": "validate-original-agent-adapters.yml",
+              "mode": "100644",
+              "type": "blob",
+              "sha": "a44051ba84d7393b401e5e2f6a7651ac8ff838a6"
+            },
+            {
+              "path": "validate-original-application-models.yml",
+              "mode": "100644",
+              "type": "blob",
+              "sha": "cf787e54353eb7820937e6e980f29dddb243333e"
+            },
+            {
+              "path": "validate-performance-regression.yml",
+              "mode": "100644",
+              "type": "blob",
+              "sha": "39c1f086025777f7145d71d4b9683f57b8c5f9aa"
+            },
+            {
+              "path": "validate-rich-document-sdk.yml",
+              "mode": "100644",
+              "type": "blob",
+              "sha": "cba89a3ace25b19f17fc40d06b8b5076393f8410"
+            },
+            {
+              "path": "validate-scripting-runtime.yml",
+              "mode": "100644",
+              "type": "blob",
+              "sha": "cdd1819fe94aa9630d5fe17fd4fd981d33fa1312"
+            }
+          ],
+          "git": "81a908aee3b53cb19b25b3d017a17b1355316b8c",
+          "canonicalBodyBytes": 1619,
+          "canonicalBodySHA256": "6a623a1525042a54f64eca7bb8fb9ccc5dbd3dfff524c731fe1f25f7a38b59d3"
+        },
+        "inverse": {
+          "entries": [
+            {
+              "path": "build-expo-native-search-miniapp.yml",
+              "mode": "100644",
+              "type": "blob",
+              "sha": "2dce378d6f1b516b2da7f6b2ebba9a77151d3a95"
+            },
+            {
+              "path": "build-ios26-unsigned-ipa.yml",
+              "mode": "100644",
+              "type": "blob",
+              "sha": "f5eda56fac4e34508889bb11cf889fffef5d1c65"
+            },
+            {
+              "path": "build-runtime-bundle.yml",
+              "mode": "100644",
+              "type": "blob",
+              "sha": "683fa98d357f681ad84442454a15a9d45da0e530"
+            },
+            {
+              "path": "check-runtime-dependency-updates.yml",
+              "mode": "100644",
+              "type": "blob",
+              "sha": "eddb821de8ea50c18f594f2e89738093de65db7c"
+            },
+            {
+              "path": "h6-original-sdk-generation.yml",
+              "mode": "100644",
+              "type": "blob",
+              "sha": "0669a6807674bbc119a9d1d85e79df5010d03d56"
+            },
+            {
+              "path": "live-activity-bridge.yml",
+              "mode": "100644",
+              "type": "blob",
+              "sha": "0cc79f4feec92e1826817736de6a7ad0de882a26"
+            },
+            {
+              "path": "lorvex-apple-account-preflight.yml",
+              "mode": "100644",
+              "type": "blob",
+              "sha": "f688f17a3a9c5d5d0d6fa37c888c33d76de3504c"
+            },
+            {
+              "path": "lorvex-apple-provision-profiles.yml",
+              "mode": "100644",
+              "type": "blob",
+              "sha": "0efb8aaa105e9a65d5cb118aeb3922af5ab4fed2"
+            },
+            {
+              "path": "lorvex-apple-register-identifiers.yml",
+              "mode": "100644",
+              "type": "blob",
+              "sha": "938f756d1d9d65f773c2838030b26cdd336aed61"
+            },
+            {
+              "path": "lorvex-beta-internal.yml",
+              "mode": "100644",
+              "type": "blob",
+              "sha": "4c27b11999f83260323ddeb37670a9bd6cedf9e7"
+            },
+            {
+              "path": "lorvex-secure-secret-transfer.yml",
+              "mode": "100644",
+              "type": "blob",
+              "sha": "40310d94aa2cf0f5ea5474eb5e423cd4cc4728a7"
+            },
+            {
+              "path": "lorvex-signed-testflight.yml",
+              "mode": "100644",
+              "type": "blob",
+              "sha": "c7952a1316a51ea664c96503f5ea4c0f6fe9344c"
+            },
+            {
+              "path": "lorvex-tester-account-probe.yml",
+              "mode": "100644",
+              "type": "blob",
+              "sha": "7bfd42334e1f15789bb1c725913eb5c0e59abb9c"
+            },
+            {
+              "path": "publish-sdk-native-artifacts.yml",
+              "mode": "100644",
+              "type": "blob",
+              "sha": "240d6f485ba53550614e60bcf6d2a6e358866051"
+            },
+            {
+              "path": "qualify-openui-assets.yml",
+              "mode": "100644",
+              "type": "blob",
+              "sha": "0239efd312a915327195e59ca5e74a9c131742e9"
+            },
+            {
+              "path": "sqc-source-hygiene-guard.yml",
+              "mode": "100644",
+              "type": "blob",
+              "sha": "cad8e162c295b025f84900024c482c356f54f7ab"
+            },
+            {
+              "path": "testflight.yml",
+              "mode": "100644",
+              "type": "blob",
+              "sha": "37e1ed8dcade36a6f2c115bb113a1d232f0fcdfe"
+            },
+            {
+              "path": "upstream-candidate-proof.yml",
+              "mode": "100644",
+              "type": "blob",
+              "sha": "27dc650f55c6c940eb41947031614144ff53097d"
+            },
+            {
+              "path": "validate-app-split.yml",
+              "mode": "100644",
+              "type": "blob",
+              "sha": "2a221e4192e0f571a60a0013f7eb1ef1cd93e6ea"
+            },
+            {
+              "path": "validate-chat-code-fences.yml",
+              "mode": "100644",
+              "type": "blob",
+              "sha": "6dfeaa3f224a78c724791e6e24528f765487ba42"
+            },
+            {
+              "path": "validate-chat-diagnostics.yml",
+              "mode": "100644",
+              "type": "blob",
+              "sha": "7a35ed1c49b7bb262b37dabe4b06e98793898e01"
+            },
+            {
+              "path": "validate-chat-markdown.yml",
+              "mode": "100644",
+              "type": "blob",
+              "sha": "a048a11e954e1b512eabb70859a8dad9bcd32990"
+            },
+            {
+              "path": "validate-expo-runtime-spike.yml",
+              "mode": "100644",
+              "type": "blob",
+              "sha": "d9774602b7b49fde12db60dd70cfc76ce20bd3bb"
+            },
+            {
+              "path": "validate-original-agent-adapters.yml",
+              "mode": "100644",
+              "type": "blob",
+              "sha": "a44051ba84d7393b401e5e2f6a7651ac8ff838a6"
+            },
+            {
+              "path": "validate-original-application-models.yml",
+              "mode": "100644",
+              "type": "blob",
+              "sha": "cf787e54353eb7820937e6e980f29dddb243333e"
+            },
+            {
+              "path": "validate-performance-regression.yml",
+              "mode": "100644",
+              "type": "blob",
+              "sha": "39c1f086025777f7145d71d4b9683f57b8c5f9aa"
+            },
+            {
+              "path": "validate-rich-document-sdk.yml",
+              "mode": "100644",
+              "type": "blob",
+              "sha": "cba89a3ace25b19f17fc40d06b8b5076393f8410"
+            },
+            {
+              "path": "validate-scripting-runtime.yml",
+              "mode": "100644",
+              "type": "blob",
+              "sha": "cdd1819fe94aa9630d5fe17fd4fd981d33fa1312"
+            }
+          ],
+          "git": "72673479dcbee0552da4b084db835ade6b4ca395",
+          "canonicalBodyBytes": 1619,
+          "canonicalBodySHA256": "1f95a05073842c3f822edb862de60d10eaa9b1546903153a924872a9b4ae0ff7"
+        }
+      },
+      {
+        "path": ".github",
+        "before": {
+          "entries": [
+            {
+              "path": "actions",
+              "mode": "040000",
+              "type": "tree",
+              "sha": "bf66e1206899660f43a17e4e4a4a2527328dfe99"
+            },
+            {
+              "path": "workflows",
+              "mode": "040000",
+              "type": "tree",
+              "sha": "72673479dcbee0552da4b084db835ade6b4ca395"
+            }
+          ],
+          "git": "71d22d16d4e80e50236ab918f85edd6fbecc53da",
+          "canonicalBodyBytes": 70,
+          "canonicalBodySHA256": "0d6190c1036226bd02aab76737636bd3e1b055ebcc8c8a8f1560aca5bd2caf25"
+        },
+        "after": {
+          "entries": [
+            {
+              "path": "actions",
+              "mode": "040000",
+              "type": "tree",
+              "sha": "bf66e1206899660f43a17e4e4a4a2527328dfe99"
+            },
+            {
+              "path": "workflows",
+              "mode": "040000",
+              "type": "tree",
+              "sha": "81a908aee3b53cb19b25b3d017a17b1355316b8c"
+            }
+          ],
+          "git": "7e848a9081c666d0c5cc69543a49cd5e9b711f44",
+          "canonicalBodyBytes": 70,
+          "canonicalBodySHA256": "023f7830531d1c9cc9f05906a9cd472ef1bf9b3462cb822961bc7fb18be1f9bb"
+        },
+        "inverse": {
+          "entries": [
+            {
+              "path": "actions",
+              "mode": "040000",
+              "type": "tree",
+              "sha": "bf66e1206899660f43a17e4e4a4a2527328dfe99"
+            },
+            {
+              "path": "workflows",
+              "mode": "040000",
+              "type": "tree",
+              "sha": "72673479dcbee0552da4b084db835ade6b4ca395"
+            }
+          ],
+          "git": "71d22d16d4e80e50236ab918f85edd6fbecc53da",
+          "canonicalBodyBytes": 70,
+          "canonicalBodySHA256": "0d6190c1036226bd02aab76737636bd3e1b055ebcc8c8a8f1560aca5bd2caf25"
+        }
+      },
+      {
+        "path": "",
+        "before": {
+          "entries": [
+            {
+              "path": ".agents",
+              "mode": "040000",
+              "type": "tree",
+              "sha": "c6f38c80b3ce339aa8604ac7d35432b718514d37"
+            },
+            {
+              "path": ".codex",
+              "mode": "040000",
+              "type": "tree",
+              "sha": "656c1b2bf45bc4740f0b19ccdace63dc5f6a7ae4"
+            },
+            {
+              "path": ".gitattributes",
+              "mode": "100644",
+              "type": "blob",
+              "sha": "e9bba26d0d1ac7513117d4ec7abb09372eb13c4c"
+            },
+            {
+              "path": ".github",
+              "mode": "040000",
+              "type": "tree",
+              "sha": "71d22d16d4e80e50236ab918f85edd6fbecc53da"
+            },
+            {
+              "path": ".gitignore",
+              "mode": "100644",
+              "type": "blob",
+              "sha": "f576931a47e61c30c22a7b9bb9cf11add87b7028"
+            },
+            {
+              "path": ".renovaterc.json",
+              "mode": "100644",
+              "type": "blob",
+              "sha": "1497486fa45e2684ad3287d94be17fffcd1ca76d"
+            },
+            {
+              "path": "AGENTS.md",
+              "mode": "100644",
+              "type": "blob",
+              "sha": "9b44996af167f35c6e660695f651e4cfb20bd82b"
+            },
+            {
+              "path": "AI-HLY-Info.plist",
+              "mode": "100644",
+              "type": "blob",
+              "sha": "7a9465099427f52fd1bffc98aa734f852ccef07f"
+            },
+            {
+              "path": "AI_HLY.xcodeproj",
+              "mode": "040000",
+              "type": "tree",
+              "sha": "c6e44d998b9a7289fa80d5b1847db35263c3a483"
+            },
+            {
+              "path": "AI_HLY",
+              "mode": "040000",
+              "type": "tree",
+              "sha": "979f35bb1dd6fdc24c68e5c2e405869ba625d8b5"
+            },
+            {
+              "path": "AI_HLYTests",
+              "mode": "040000",
+              "type": "tree",
+              "sha": "27027d0b01258a45cf60c7c58fb5960909919e11"
+            },
+            {
+              "path": "AI_HLYUITests",
+              "mode": "040000",
+              "type": "tree",
+              "sha": "e476ea02c8939092fba92f02df9bbced4e2511bb"
+            },
+            {
+              "path": "CLAUDE (2).md",
+              "mode": "100644",
+              "type": "blob",
+              "sha": "2c941b51825e2a0a8f894cd01fc6d0102ad90360"
+            },
+            {
+              "path": "CLAUDE.md",
+              "mode": "100644",
+              "type": "blob",
+              "sha": "437a4bd7d2d3f355e6870df3846e94b6e62050ba"
+            },
+            {
+              "path": "ChavrusaChatNotificationService",
+              "mode": "040000",
+              "type": "tree",
+              "sha": "78e17ad05e75e2f4c035fa685be8bfa50f9b9e7a"
+            },
+            {
+              "path": "ChavrusaChatShare",
+              "mode": "040000",
+              "type": "tree",
+              "sha": "faa84354b6b56c36c324e67369e8b1067a2244f3"
+            },
+            {
+              "path": "ChavrusaChatTranslationProvider",
+              "mode": "040000",
+              "type": "tree",
+              "sha": "d1754c172a5ffe2d986cdbb4d4855103a8d7e4ec"
+            },
+            {
+              "path": "Config.xcconfig.template",
+              "mode": "100644",
+              "type": "blob",
+              "sha": "c89a3f1be72f9bdab882ff671039b4c77d418d44"
+            },
+            {
+              "path": "DemoMiniApps",
+              "mode": "040000",
+              "type": "tree",
+              "sha": "7ee19c2560398e525b680e9b77431ffad3107f4d"
+            },
+            {
+              "path": "Evidence",
+              "mode": "040000",
+              "type": "tree",
+              "sha": "6c6f4ebab66db2001ffa857762710f7f66fa6d6f"
+            },
+            {
+              "path": "Examples",
+              "mode": "040000",
+              "type": "tree",
+              "sha": "f0cfd1c9c00a46659a8be3afd81bc16b700c2f7a"
+            },
+            {
+              "path": "Fixtures",
+              "mode": "040000",
+              "type": "tree",
+              "sha": "04cc6e01bfbeeefb4b72e37ea5e28de2bd505061"
+            },
+            {
+              "path": "GEMINI.md",
+              "mode": "100644",
+              "type": "blob",
+              "sha": "0361798d1e0bff6cb853202b38b9339e3268b9db"
+            },
+            {
+              "path": "Generated",
+              "mode": "040000",
+              "type": "tree",
+              "sha": "de7fb8a6ecc6fa6a225fe3b21802fa4fb893eb45"
+            },
+            {
+              "path": "HanlinMiniAppsApp",
+              "mode": "040000",
+              "type": "tree",
+              "sha": "608a58f2543d0c99a4da8e7a911fa1edefdd886e"
+            },
+            {
+              "path": "HanlinMiniAppsExtensions",
+              "mode": "040000",
+              "type": "tree",
+              "sha": "e6b4d2c39ca8196db30e78d311a53ea69c2d1691"
+            },
+            {
+              "path": "HanlinMiniAppsTests",
+              "mode": "040000",
+              "type": "tree",
+              "sha": "4beeb4757c9a2f2f7316ce56ed9f953b9062e36d"
+            },
+            {
+              "path": "HanlinMiniAppsUITests",
+              "mode": "040000",
+              "type": "tree",
+              "sha": "1422c98263c3d128a3509af11b8b6d5facebe6c9"
+            },
+            {
+              "path": "HanlinScriptingWidgets",
+              "mode": "040000",
+              "type": "tree",
+              "sha": "731bf710a66b1c80a519ba89c7d20d03566581fb"
+            },
+            {
+              "path": "LICENSE",
+              "mode": "100644",
+              "type": "blob",
+              "sha": "086a5d9b1c58dff46fd273bf5c8248dc3da07a69"
+            },
+            {
+              "path": "PROJECT_AGENT_GUIDANCE.md",
+              "mode": "100644",
+              "type": "blob",
+              "sha": "5e8d8b3c195ddb5167dc68afac8c4590d0db76b4"
+            },
+            {
+              "path": "PROJECT_BOARD.md",
+              "mode": "100644",
+              "type": "blob",
+              "sha": "5cc830fddee2ca2e001e8ee29084a45e93922492"
+            },
+            {
+              "path": "Package.swift",
+              "mode": "100644",
+              "type": "blob",
+              "sha": "6db48c23d6799f833f97e76697d43a293d283052"
+            },
+            {
+              "path": "Packages",
+              "mode": "040000",
+              "type": "tree",
+              "sha": "67230f2b750e9b66c6d386026e8cb5f01a364210"
+            },
+            {
+              "path": "README.md",
+              "mode": "100644",
+              "type": "blob",
+              "sha": "047ec1020f3b476a7b5ee18e01dc0b3fbe5bc716"
+            },
+            {
+              "path": "README_CN.md",
+              "mode": "100644",
+              "type": "blob",
+              "sha": "8d8367a8aba2b101d1065781458cc9d11f1d9cd3"
+            },
+            {
+              "path": "Reference",
+              "mode": "040000",
+              "type": "tree",
+              "sha": "8563d9faef00691a3248f7029cbab69e3c46fed6"
+            },
+            {
+              "path": "RuntimeDependencies.lock.json",
+              "mode": "100644",
+              "type": "blob",
+              "sha": "088982b2f1566d4825b2dffedd4cd141d25b8eea"
+            },
+            {
+              "path": "Scripts",
+              "mode": "040000",
+              "type": "tree",
+              "sha": "2e44b312ca212b8ce25751f4338ae4b710412b66"
+            },
+            {
+              "path": "Services",
+              "mode": "040000",
+              "type": "tree",
+              "sha": "159952af71a66f004af4c425bd28bfa8a1b88d82"
+            },
+            {
+              "path": "Skills",
+              "mode": "040000",
+              "type": "tree",
+              "sha": "d916567dbee703f455e4f3718637a1817dc0b4e7"
+            },
+            {
+              "path": "Tests",
+              "mode": "040000",
+              "type": "tree",
+              "sha": "2fb945c88706c1ebd1eb2bfb6a359b447f433894"
+            },
+            {
+              "path": "Tools",
+              "mode": "040000",
+              "type": "tree",
+              "sha": "65a99baa78f5a793e655a59c006890433f58404f"
+            },
+            {
+              "path": "Vendor",
+              "mode": "040000",
+              "type": "tree",
+              "sha": "49cdee4fd929bcd7306bb8a99a83bc9c75fd3248"
+            },
+            {
+              "path": "capability-invariants.json",
+              "mode": "100644",
+              "type": "blob",
+              "sha": "d985ba0fe1d0c8e9b230d2b813fc0fd04cdb5a83"
+            },
+            {
+              "path": "capability-invariants.md",
+              "mode": "100644",
+              "type": "blob",
+              "sha": "44dc76ce3c1c2ee187e1e3dd05433c83c7ef9dac"
+            },
+            {
+              "path": "cherry_icon.png",
+              "mode": "100644",
+              "type": "blob",
+              "sha": "f0c37c6053ca14b4c79caf0f0b45d73100b9de05"
+            },
+            {
+              "path": "docs",
+              "mode": "040000",
+              "type": "tree",
+              "sha": "3e1a0f2ef0f12f8fe450f8e2d99ca52130529dc6"
+            },
+            {
+              "path": "logo_3_0.png",
+              "mode": "100644",
+              "type": "blob",
+              "sha": "25c87a2cf6d4e5b806cdf1ebeba4710a1927ba64"
+            },
+            {
+              "path": "package-lock.json",
+              "mode": "100644",
+              "type": "blob",
+              "sha": "1dd6769a862e7d436df76cbbe00e261df8a2c6c5"
+            },
+            {
+              "path": "provider-conformance-summary.json",
+              "mode": "100644",
+              "type": "blob",
+              "sha": "860cea85b1c2646f889ac1e6bb7c51b872bb2c44"
+            },
+            {
+              "path": "recovery-state-before.txt",
+              "mode": "100644",
+              "type": "blob",
+              "sha": "dd3bb7c7416fca9c6911a41387278a2e6be97f2d"
+            },
+            {
+              "path": "test-results.jsonl",
+              "mode": "100644",
+              "type": "blob",
+              "sha": "ee9794fa4d2155386ff520e74633f587f06c263b"
+            }
+          ],
+          "git": "b81e38e6101338c34fb06da35c63d669f44d9979",
+          "canonicalBodyBytes": 2208,
+          "canonicalBodySHA256": "83d67d58bdc04d6dc8280cb0c2d430e99316f1bf5a6508db53ceb74bfcbd8edf"
+        },
+        "after": {
+          "entries": [
+            {
+              "path": ".agents",
+              "mode": "040000",
+              "type": "tree",
+              "sha": "c6f38c80b3ce339aa8604ac7d35432b718514d37"
+            },
+            {
+              "path": ".codex",
+              "mode": "040000",
+              "type": "tree",
+              "sha": "656c1b2bf45bc4740f0b19ccdace63dc5f6a7ae4"
+            },
+            {
+              "path": ".gitattributes",
+              "mode": "100644",
+              "type": "blob",
+              "sha": "e9bba26d0d1ac7513117d4ec7abb09372eb13c4c"
+            },
+            {
+              "path": ".github",
+              "mode": "040000",
+              "type": "tree",
+              "sha": "7e848a9081c666d0c5cc69543a49cd5e9b711f44"
+            },
+            {
+              "path": ".gitignore",
+              "mode": "100644",
+              "type": "blob",
+              "sha": "f576931a47e61c30c22a7b9bb9cf11add87b7028"
+            },
+            {
+              "path": ".renovaterc.json",
+              "mode": "100644",
+              "type": "blob",
+              "sha": "1497486fa45e2684ad3287d94be17fffcd1ca76d"
+            },
+            {
+              "path": "AGENTS.md",
+              "mode": "100644",
+              "type": "blob",
+              "sha": "9b44996af167f35c6e660695f651e4cfb20bd82b"
+            },
+            {
+              "path": "AI-HLY-Info.plist",
+              "mode": "100644",
+              "type": "blob",
+              "sha": "7a9465099427f52fd1bffc98aa734f852ccef07f"
+            },
+            {
+              "path": "AI_HLY.xcodeproj",
+              "mode": "040000",
+              "type": "tree",
+              "sha": "c6e44d998b9a7289fa80d5b1847db35263c3a483"
+            },
+            {
+              "path": "AI_HLY",
+              "mode": "040000",
+              "type": "tree",
+              "sha": "979f35bb1dd6fdc24c68e5c2e405869ba625d8b5"
+            },
+            {
+              "path": "AI_HLYTests",
+              "mode": "040000",
+              "type": "tree",
+              "sha": "27027d0b01258a45cf60c7c58fb5960909919e11"
+            },
+            {
+              "path": "AI_HLYUITests",
+              "mode": "040000",
+              "type": "tree",
+              "sha": "e476ea02c8939092fba92f02df9bbced4e2511bb"
+            },
+            {
+              "path": "CLAUDE (2).md",
+              "mode": "100644",
+              "type": "blob",
+              "sha": "2c941b51825e2a0a8f894cd01fc6d0102ad90360"
+            },
+            {
+              "path": "CLAUDE.md",
+              "mode": "100644",
+              "type": "blob",
+              "sha": "437a4bd7d2d3f355e6870df3846e94b6e62050ba"
+            },
+            {
+              "path": "ChavrusaChatNotificationService",
+              "mode": "040000",
+              "type": "tree",
+              "sha": "78e17ad05e75e2f4c035fa685be8bfa50f9b9e7a"
+            },
+            {
+              "path": "ChavrusaChatShare",
+              "mode": "040000",
+              "type": "tree",
+              "sha": "faa84354b6b56c36c324e67369e8b1067a2244f3"
+            },
+            {
+              "path": "ChavrusaChatTranslationProvider",
+              "mode": "040000",
+              "type": "tree",
+              "sha": "d1754c172a5ffe2d986cdbb4d4855103a8d7e4ec"
+            },
+            {
+              "path": "Config.xcconfig.template",
+              "mode": "100644",
+              "type": "blob",
+              "sha": "c89a3f1be72f9bdab882ff671039b4c77d418d44"
+            },
+            {
+              "path": "DemoMiniApps",
+              "mode": "040000",
+              "type": "tree",
+              "sha": "7ee19c2560398e525b680e9b77431ffad3107f4d"
+            },
+            {
+              "path": "Evidence",
+              "mode": "040000",
+              "type": "tree",
+              "sha": "6c6f4ebab66db2001ffa857762710f7f66fa6d6f"
+            },
+            {
+              "path": "Examples",
+              "mode": "040000",
+              "type": "tree",
+              "sha": "f0cfd1c9c00a46659a8be3afd81bc16b700c2f7a"
+            },
+            {
+              "path": "Fixtures",
+              "mode": "040000",
+              "type": "tree",
+              "sha": "04cc6e01bfbeeefb4b72e37ea5e28de2bd505061"
+            },
+            {
+              "path": "GEMINI.md",
+              "mode": "100644",
+              "type": "blob",
+              "sha": "0361798d1e0bff6cb853202b38b9339e3268b9db"
+            },
+            {
+              "path": "Generated",
+              "mode": "040000",
+              "type": "tree",
+              "sha": "de7fb8a6ecc6fa6a225fe3b21802fa4fb893eb45"
+            },
+            {
+              "path": "HanlinMiniAppsApp",
+              "mode": "040000",
+              "type": "tree",
+              "sha": "608a58f2543d0c99a4da8e7a911fa1edefdd886e"
+            },
+            {
+              "path": "HanlinMiniAppsExtensions",
+              "mode": "040000",
+              "type": "tree",
+              "sha": "e6b4d2c39ca8196db30e78d311a53ea69c2d1691"
+            },
+            {
+              "path": "HanlinMiniAppsTests",
+              "mode": "040000",
+              "type": "tree",
+              "sha": "4beeb4757c9a2f2f7316ce56ed9f953b9062e36d"
+            },
+            {
+              "path": "HanlinMiniAppsUITests",
+              "mode": "040000",
+              "type": "tree",
+              "sha": "1422c98263c3d128a3509af11b8b6d5facebe6c9"
+            },
+            {
+              "path": "HanlinScriptingWidgets",
+              "mode": "040000",
+              "type": "tree",
+              "sha": "731bf710a66b1c80a519ba89c7d20d03566581fb"
+            },
+            {
+              "path": "LICENSE",
+              "mode": "100644",
+              "type": "blob",
+              "sha": "086a5d9b1c58dff46fd273bf5c8248dc3da07a69"
+            },
+            {
+              "path": "PROJECT_AGENT_GUIDANCE.md",
+              "mode": "100644",
+              "type": "blob",
+              "sha": "5e8d8b3c195ddb5167dc68afac8c4590d0db76b4"
+            },
+            {
+              "path": "PROJECT_BOARD.md",
+              "mode": "100644",
+              "type": "blob",
+              "sha": "5cc830fddee2ca2e001e8ee29084a45e93922492"
+            },
+            {
+              "path": "Package.swift",
+              "mode": "100644",
+              "type": "blob",
+              "sha": "6db48c23d6799f833f97e76697d43a293d283052"
+            },
+            {
+              "path": "Packages",
+              "mode": "040000",
+              "type": "tree",
+              "sha": "67230f2b750e9b66c6d386026e8cb5f01a364210"
+            },
+            {
+              "path": "README.md",
+              "mode": "100644",
+              "type": "blob",
+              "sha": "047ec1020f3b476a7b5ee18e01dc0b3fbe5bc716"
+            },
+            {
+              "path": "README_CN.md",
+              "mode": "100644",
+              "type": "blob",
+              "sha": "8d8367a8aba2b101d1065781458cc9d11f1d9cd3"
+            },
+            {
+              "path": "Reference",
+              "mode": "040000",
+              "type": "tree",
+              "sha": "8563d9faef00691a3248f7029cbab69e3c46fed6"
+            },
+            {
+              "path": "RuntimeDependencies.lock.json",
+              "mode": "100644",
+              "type": "blob",
+              "sha": "088982b2f1566d4825b2dffedd4cd141d25b8eea"
+            },
+            {
+              "path": "Scripts",
+              "mode": "040000",
+              "type": "tree",
+              "sha": "2e44b312ca212b8ce25751f4338ae4b710412b66"
+            },
+            {
+              "path": "Services",
+              "mode": "040000",
+              "type": "tree",
+              "sha": "159952af71a66f004af4c425bd28bfa8a1b88d82"
+            },
+            {
+              "path": "Skills",
+              "mode": "040000",
+              "type": "tree",
+              "sha": "d916567dbee703f455e4f3718637a1817dc0b4e7"
+            },
+            {
+              "path": "Tests",
+              "mode": "040000",
+              "type": "tree",
+              "sha": "2fb945c88706c1ebd1eb2bfb6a359b447f433894"
+            },
+            {
+              "path": "Tools",
+              "mode": "040000",
+              "type": "tree",
+              "sha": "65a99baa78f5a793e655a59c006890433f58404f"
+            },
+            {
+              "path": "Vendor",
+              "mode": "040000",
+              "type": "tree",
+              "sha": "49cdee4fd929bcd7306bb8a99a83bc9c75fd3248"
+            },
+            {
+              "path": "capability-invariants.json",
+              "mode": "100644",
+              "type": "blob",
+              "sha": "d985ba0fe1d0c8e9b230d2b813fc0fd04cdb5a83"
+            },
+            {
+              "path": "capability-invariants.md",
+              "mode": "100644",
+              "type": "blob",
+              "sha": "44dc76ce3c1c2ee187e1e3dd05433c83c7ef9dac"
+            },
+            {
+              "path": "cherry_icon.png",
+              "mode": "100644",
+              "type": "blob",
+              "sha": "f0c37c6053ca14b4c79caf0f0b45d73100b9de05"
+            },
+            {
+              "path": "docs",
+              "mode": "040000",
+              "type": "tree",
+              "sha": "3e1a0f2ef0f12f8fe450f8e2d99ca52130529dc6"
+            },
+            {
+              "path": "logo_3_0.png",
+              "mode": "100644",
+              "type": "blob",
+              "sha": "25c87a2cf6d4e5b806cdf1ebeba4710a1927ba64"
+            },
+            {
+              "path": "package-lock.json",
+              "mode": "100644",
+              "type": "blob",
+              "sha": "1dd6769a862e7d436df76cbbe00e261df8a2c6c5"
+            },
+            {
+              "path": "provider-conformance-summary.json",
+              "mode": "100644",
+              "type": "blob",
+              "sha": "860cea85b1c2646f889ac1e6bb7c51b872bb2c44"
+            },
+            {
+              "path": "recovery-state-before.txt",
+              "mode": "100644",
+              "type": "blob",
+              "sha": "dd3bb7c7416fca9c6911a41387278a2e6be97f2d"
+            },
+            {
+              "path": "test-results.jsonl",
+              "mode": "100644",
+              "type": "blob",
+              "sha": "ee9794fa4d2155386ff520e74633f587f06c263b"
+            }
+          ],
+          "git": "0071cc56e097d6f067a6f084a4720ec30d340847",
+          "canonicalBodyBytes": 2208,
+          "canonicalBodySHA256": "5afce1453728c5ff96252a7875210730ff744b297b8c172637a45ffcf7368582"
+        },
+        "inverse": {
+          "entries": [
+            {
+              "path": ".agents",
+              "mode": "040000",
+              "type": "tree",
+              "sha": "c6f38c80b3ce339aa8604ac7d35432b718514d37"
+            },
+            {
+              "path": ".codex",
+              "mode": "040000",
+              "type": "tree",
+              "sha": "656c1b2bf45bc4740f0b19ccdace63dc5f6a7ae4"
+            },
+            {
+              "path": ".gitattributes",
+              "mode": "100644",
+              "type": "blob",
+              "sha": "e9bba26d0d1ac7513117d4ec7abb09372eb13c4c"
+            },
+            {
+              "path": ".github",
+              "mode": "040000",
+              "type": "tree",
+              "sha": "71d22d16d4e80e50236ab918f85edd6fbecc53da"
+            },
+            {
+              "path": ".gitignore",
+              "mode": "100644",
+              "type": "blob",
+              "sha": "f576931a47e61c30c22a7b9bb9cf11add87b7028"
+            },
+            {
+              "path": ".renovaterc.json",
+              "mode": "100644",
+              "type": "blob",
+              "sha": "1497486fa45e2684ad3287d94be17fffcd1ca76d"
+            },
+            {
+              "path": "AGENTS.md",
+              "mode": "100644",
+              "type": "blob",
+              "sha": "9b44996af167f35c6e660695f651e4cfb20bd82b"
+            },
+            {
+              "path": "AI-HLY-Info.plist",
+              "mode": "100644",
+              "type": "blob",
+              "sha": "7a9465099427f52fd1bffc98aa734f852ccef07f"
+            },
+            {
+              "path": "AI_HLY.xcodeproj",
+              "mode": "040000",
+              "type": "tree",
+              "sha": "c6e44d998b9a7289fa80d5b1847db35263c3a483"
+            },
+            {
+              "path": "AI_HLY",
+              "mode": "040000",
+              "type": "tree",
+              "sha": "979f35bb1dd6fdc24c68e5c2e405869ba625d8b5"
+            },
+            {
+              "path": "AI_HLYTests",
+              "mode": "040000",
+              "type": "tree",
+              "sha": "27027d0b01258a45cf60c7c58fb5960909919e11"
+            },
+            {
+              "path": "AI_HLYUITests",
+              "mode": "040000",
+              "type": "tree",
+              "sha": "e476ea02c8939092fba92f02df9bbced4e2511bb"
+            },
+            {
+              "path": "CLAUDE (2).md",
+              "mode": "100644",
+              "type": "blob",
+              "sha": "2c941b51825e2a0a8f894cd01fc6d0102ad90360"
+            },
+            {
+              "path": "CLAUDE.md",
+              "mode": "100644",
+              "type": "blob",
+              "sha": "437a4bd7d2d3f355e6870df3846e94b6e62050ba"
+            },
+            {
+              "path": "ChavrusaChatNotificationService",
+              "mode": "040000",
+              "type": "tree",
+              "sha": "78e17ad05e75e2f4c035fa685be8bfa50f9b9e7a"
+            },
+            {
+              "path": "ChavrusaChatShare",
+              "mode": "040000",
+              "type": "tree",
+              "sha": "faa84354b6b56c36c324e67369e8b1067a2244f3"
+            },
+            {
+              "path": "ChavrusaChatTranslationProvider",
+              "mode": "040000",
+              "type": "tree",
+              "sha": "d1754c172a5ffe2d986cdbb4d4855103a8d7e4ec"
+            },
+            {
+              "path": "Config.xcconfig.template",
+              "mode": "100644",
+              "type": "blob",
+              "sha": "c89a3f1be72f9bdab882ff671039b4c77d418d44"
+            },
+            {
+              "path": "DemoMiniApps",
+              "mode": "040000",
+              "type": "tree",
+              "sha": "7ee19c2560398e525b680e9b77431ffad3107f4d"
+            },
+            {
+              "path": "Evidence",
+              "mode": "040000",
+              "type": "tree",
+              "sha": "6c6f4ebab66db2001ffa857762710f7f66fa6d6f"
+            },
+            {
+              "path": "Examples",
+              "mode": "040000",
+              "type": "tree",
+              "sha": "f0cfd1c9c00a46659a8be3afd81bc16b700c2f7a"
+            },
+            {
+              "path": "Fixtures",
+              "mode": "040000",
+              "type": "tree",
+              "sha": "04cc6e01bfbeeefb4b72e37ea5e28de2bd505061"
+            },
+            {
+              "path": "GEMINI.md",
+              "mode": "100644",
+              "type": "blob",
+              "sha": "0361798d1e0bff6cb853202b38b9339e3268b9db"
+            },
+            {
+              "path": "Generated",
+              "mode": "040000",
+              "type": "tree",
+              "sha": "de7fb8a6ecc6fa6a225fe3b21802fa4fb893eb45"
+            },
+            {
+              "path": "HanlinMiniAppsApp",
+              "mode": "040000",
+              "type": "tree",
+              "sha": "608a58f2543d0c99a4da8e7a911fa1edefdd886e"
+            },
+            {
+              "path": "HanlinMiniAppsExtensions",
+              "mode": "040000",
+              "type": "tree",
+              "sha": "e6b4d2c39ca8196db30e78d311a53ea69c2d1691"
+            },
+            {
+              "path": "HanlinMiniAppsTests",
+              "mode": "040000",
+              "type": "tree",
+              "sha": "4beeb4757c9a2f2f7316ce56ed9f953b9062e36d"
+            },
+            {
+              "path": "HanlinMiniAppsUITests",
+              "mode": "040000",
+              "type": "tree",
+              "sha": "1422c98263c3d128a3509af11b8b6d5facebe6c9"
+            },
+            {
+              "path": "HanlinScriptingWidgets",
+              "mode": "040000",
+              "type": "tree",
+              "sha": "731bf710a66b1c80a519ba89c7d20d03566581fb"
+            },
+            {
+              "path": "LICENSE",
+              "mode": "100644",
+              "type": "blob",
+              "sha": "086a5d9b1c58dff46fd273bf5c8248dc3da07a69"
+            },
+            {
+              "path": "PROJECT_AGENT_GUIDANCE.md",
+              "mode": "100644",
+              "type": "blob",
+              "sha": "5e8d8b3c195ddb5167dc68afac8c4590d0db76b4"
+            },
+            {
+              "path": "PROJECT_BOARD.md",
+              "mode": "100644",
+              "type": "blob",
+              "sha": "5cc830fddee2ca2e001e8ee29084a45e93922492"
+            },
+            {
+              "path": "Package.swift",
+              "mode": "100644",
+              "type": "blob",
+              "sha": "6db48c23d6799f833f97e76697d43a293d283052"
+            },
+            {
+              "path": "Packages",
+              "mode": "040000",
+              "type": "tree",
+              "sha": "67230f2b750e9b66c6d386026e8cb5f01a364210"
+            },
+            {
+              "path": "README.md",
+              "mode": "100644",
+              "type": "blob",
+              "sha": "047ec1020f3b476a7b5ee18e01dc0b3fbe5bc716"
+            },
+            {
+              "path": "README_CN.md",
+              "mode": "100644",
+              "type": "blob",
+              "sha": "8d8367a8aba2b101d1065781458cc9d11f1d9cd3"
+            },
+            {
+              "path": "Reference",
+              "mode": "040000",
+              "type": "tree",
+              "sha": "8563d9faef00691a3248f7029cbab69e3c46fed6"
+            },
+            {
+              "path": "RuntimeDependencies.lock.json",
+              "mode": "100644",
+              "type": "blob",
+              "sha": "088982b2f1566d4825b2dffedd4cd141d25b8eea"
+            },
+            {
+              "path": "Scripts",
+              "mode": "040000",
+              "type": "tree",
+              "sha": "2e44b312ca212b8ce25751f4338ae4b710412b66"
+            },
+            {
+              "path": "Services",
+              "mode": "040000",
+              "type": "tree",
+              "sha": "159952af71a66f004af4c425bd28bfa8a1b88d82"
+            },
+            {
+              "path": "Skills",
+              "mode": "040000",
+              "type": "tree",
+              "sha": "d916567dbee703f455e4f3718637a1817dc0b4e7"
+            },
+            {
+              "path": "Tests",
+              "mode": "040000",
+              "type": "tree",
+              "sha": "2fb945c88706c1ebd1eb2bfb6a359b447f433894"
+            },
+            {
+              "path": "Tools",
+              "mode": "040000",
+              "type": "tree",
+              "sha": "65a99baa78f5a793e655a59c006890433f58404f"
+            },
+            {
+              "path": "Vendor",
+              "mode": "040000",
+              "type": "tree",
+              "sha": "49cdee4fd929bcd7306bb8a99a83bc9c75fd3248"
+            },
+            {
+              "path": "capability-invariants.json",
+              "mode": "100644",
+              "type": "blob",
+              "sha": "d985ba0fe1d0c8e9b230d2b813fc0fd04cdb5a83"
+            },
+            {
+              "path": "capability-invariants.md",
+              "mode": "100644",
+              "type": "blob",
+              "sha": "44dc76ce3c1c2ee187e1e3dd05433c83c7ef9dac"
+            },
+            {
+              "path": "cherry_icon.png",
+              "mode": "100644",
+              "type": "blob",
+              "sha": "f0c37c6053ca14b4c79caf0f0b45d73100b9de05"
+            },
+            {
+              "path": "docs",
+              "mode": "040000",
+              "type": "tree",
+              "sha": "3e1a0f2ef0f12f8fe450f8e2d99ca52130529dc6"
+            },
+            {
+              "path": "logo_3_0.png",
+              "mode": "100644",
+              "type": "blob",
+              "sha": "25c87a2cf6d4e5b806cdf1ebeba4710a1927ba64"
+            },
+            {
+              "path": "package-lock.json",
+              "mode": "100644",
+              "type": "blob",
+              "sha": "1dd6769a862e7d436df76cbbe00e261df8a2c6c5"
+            },
+            {
+              "path": "provider-conformance-summary.json",
+              "mode": "100644",
+              "type": "blob",
+              "sha": "860cea85b1c2646f889ac1e6bb7c51b872bb2c44"
+            },
+            {
+              "path": "recovery-state-before.txt",
+              "mode": "100644",
+              "type": "blob",
+              "sha": "dd3bb7c7416fca9c6911a41387278a2e6be97f2d"
+            },
+            {
+              "path": "test-results.jsonl",
+              "mode": "100644",
+              "type": "blob",
+              "sha": "ee9794fa4d2155386ff520e74633f587f06c263b"
+            }
+          ],
+          "git": "b81e38e6101338c34fb06da35c63d669f44d9979",
+          "canonicalBodyBytes": 2208,
+          "canonicalBodySHA256": "83d67d58bdc04d6dc8280cb0c2d430e99316f1bf5a6508db53ceb74bfcbd8edf"
+        }
+      }
+    ],
+    "actualCandidateCommit": null
+  },
+  "membership": [
+    {
+      "role": "fixed-input",
+      "git": "c8b4126c27b630ae62ea64471c7adbdcfa50e5b7",
+      "bytes": 56941,
+      "sha256": "e3c96a700bfab16e0aed945ca9bd33f9a02c17a1e714f729578c140ab94f655a"
+    },
+    {
+      "role": "complete-extracted-controller",
+      "git": "a1811853ff053423797de1c4be80c572c1559502",
+      "bytes": 41941,
+      "sha256": "99b1e9287e3c21a17bd7b477d4021377dc82fdcfc8816ede4602f8ab486910bf"
+    },
+    {
+      "role": "complete-workflow",
+      "git": "cb0a9a3d1263c742d3e4a6ce0aa278cc881ce34f",
+      "bytes": 99988,
+      "sha256": "b6cfe44e1ad6c6ca8936b7ae9a9b62bdb69664f9e7f03a1795dfcfee814c58d1"
+    },
+    {
+      "role": "complete-mechanics-inverses-and-preservation",
+      "git": "3cb3a3482afe65da853994496d863af5cab938c4",
+      "bytes": 293393,
+      "sha256": "ce59babbeca36a634c5cb851d390907d56431db8138cddacbfcf4e74756e9568"
+    },
+    {
+      "role": "strict-patch-container",
+      "git": "c87e6f75f8c46c11f92ebe673e3ac210a55b6b2b",
+      "bytes": 84406,
+      "sha256": "9bcc2955c91bbd296c9c84e9ab92fee36d5519d7bcc5a868d8c434de8e13b0c4"
+    }
+  ],
+  "finalBoundaries": {
+    "ownerCoordination": "PENDING_ROOT",
+    "independentSourcePeer": "PENDING_ROOT_ASSIGNMENT",
+    "rootSourceReview": "PENDING",
+    "actualSyntax": "NOT_RUN",
+    "actualHostEntry": "NOT_RUN",
+    "actualCommands": "NOT_RUN",
+    "actualFourCases": "NOT_RUN",
+    "actualArtifactCustody": "NOT_RUN",
+    "nativeAcceptance": "NOT_RUN",
+    "sourceRefMutation": false
+  }
+}

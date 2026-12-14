@@ -1,0 +1,313 @@
+{
+  "schema": "ROOT_HANLIN_DEFAULT_MAIN_WORKFLOW_ACTIVATION_REVIEW_V1",
+  "reviewer": "agent-d14b8a6f85cc47e1a22c53d1d47477a3",
+  "repository": "davidpovarsky/hanlin-ai",
+  "status": "SOURCE_CLEAR_FOR_CONCRETE_OWNER_REVIEW_NOT_MERGE_OR_DISPATCH_AUTHORITY",
+  "basis": "b602dc9ea8bb17aa9c14e5787dccdc8ee5652c4a",
+  "solePath": ".github/workflows/build-runtime-bundle.yml",
+  "source": {
+    "git": "e8e4cb97133092d167ccf4f42afa74a2ee564c44",
+    "bytes": 60474,
+    "sha256": "abb421af4f5803cfcaca63dabe1a7a1d9ff82e7ebf975845059299be2355081b"
+  },
+  "author": {
+    "git": "553cfd07d5bb53fc4b3650d2d5d627af6775b72a",
+    "bytes": 5257,
+    "sha256": "d6866b99bfc2db214c6445c243e6e5be6d8c6288629dd8b888098909a95c947d"
+  },
+  "mechanics": {
+    "addFileLines": 1766,
+    "bytes": 99988,
+    "exactWorkflow": {
+      "git": "cb0a9a3d1263c742d3e4a6ce0aa278cc881ce34f",
+      "bytes": 99988,
+      "sha256": "b6cfe44e1ad6c6ca8936b7ae9a9b62bdb69664f9e7f03a1795dfcfee814c58d1"
+    },
+    "wholeForwardInverseToAbsent": true,
+    "preservedWorkflowLeaves": 14,
+    "preservedOtherGithubChildren": 1,
+    "preservedOtherRootEntries": 21,
+    "actualRoot": "a28100bec4ca1a37a4fdaaaff1a18e807afc3fd0",
+    "proposedRoot": "cd0f762813bbf220272ba3c1fabac38e1efc285c",
+    "rootDependencyAbsence": {
+      "lock": true,
+      "capitalScripts": true
+    },
+    "allThreeCanonicalInverses": true
+  },
+  "operativeScope": {
+    "scope": "Independent source mechanics, no syntax/target execution",
+    "replays": [
+      {
+        "kind": "Controller",
+        "groups": 17,
+        "hunks": 8,
+        "added": 47,
+        "removed": 46,
+        "wholeForwardAndInverse": true
+      },
+      {
+        "kind": "Workflow",
+        "groups": 6,
+        "hunks": 11,
+        "added": 652,
+        "removed": 3,
+        "wholeForwardAndInverse": true
+      }
+    ],
+    "exactHelpers": 30,
+    "protectedSpans": 8,
+    "treePairs": 3,
+    "allPassed": true
+  },
+  "actualSyntax": {
+    "root": {
+      "git": "35b3f76dc44af67127c4c857e144bb39e6614db4",
+      "bytes": 13604,
+      "sha256": "d7eab096a4aa954725819cd645888bc15ecf17a2c25288b22d4213f5dec0debb"
+    },
+    "raw": {
+      "git": "0eaac393817357754ad7e27be52f2071307ad1cc",
+      "bytes": 13737,
+      "sha256": "5ac80ed57ea19fb2a4a50886f269667a4da021ac5c2c0b3cc6566deff963f7cd"
+    },
+    "providerRecord": {
+      "git": "c413131aa3fb91ebb62f48bd82c42b477a548b08",
+      "bytes": 1600,
+      "sha256": "19e46ec5d05227405015c5e5fcf73b4bac038faeef8f8957b9bf74b777a7a657"
+    },
+    "status": "PASS_SYNTAX_ONLY",
+    "python": 1,
+    "bash": 24,
+    "fixedJSON": 1,
+    "returncode": 0,
+    "durationSeconds": 1.66,
+    "controllerAndCases": "NOT_RUN"
+  },
+  "trigger": {
+    "triggerHeader": {
+      "body": "name: Build RuntimeCore Bundle\n\non:\n  push:\n    branches:\n      - integration/hanlin-ui-host-only-20261211-f0c3921f\n  workflow_dispatch:\n    inputs:\n      host_only:\n        description: Prepare and validate only the current Host artifact; skip native builds, bundle assembly and release\n        type: boolean\n        required: false\n        default: false\n      openui_services_only:\n        description: With host_only, run only the fixed original OpenUI freshness check and four selected service tests\n        type: boolean\n        required: false\n        default: false\n      publish_release:\n        description: Publish or reuse the immutable verified RuntimeCore release\n        type: boolean\n        required: true\n        default: true\n      force_rebuild:\n        description: Rebuild even when the exact immutable runtime release already exists\n        type: boolean\n        required: true\n        default: false\n      reuse_artifacts_run_id:\n        description: Verify and reuse completed native components; rebuild the current Host\n        type: string\n        required: false\n        default: ''\n  workflow_call:\n    inputs:\n      host_only:\n        description: Prepare and validate only the current Host artifact; skip native builds, bundle assembly and release\n        type: boolean\n        required: false\n        default: false\n      openui_services_only:\n        description: With host_only, run only the fixed original OpenUI freshness check and four selected service tests\n        type: boolean\n        required: false\n        default: false\n      publish_release:\n        type: boolean\n        required: true\n      force_rebuild:\n        type: boolean\n        required: true\n      reuse_artifacts_run_id:\n        type: string\n        required: false\n        default: ''\n\npermissions:\n  actions: read\n  contents: write\n\nconcurrency:\n  group: runtime-core-bundle-${{ github.ref }}\n  cancel-in-progress: false\n\n",
+      "identity": {
+        "git": "070f464439a77009775db36db1968bb1efb8eed6",
+        "bytes": 1932,
+        "sha256": "b9ecd1a57627b2148b9a1c3169f2e6a98ecd96a17cd928128662217430a8a7b0"
+      }
+    },
+    "defaultDispatch": {
+      "host_only": false,
+      "openui_services_only": false,
+      "publish_release": true,
+      "force_rebuild": false,
+      "reuse_artifacts_run_id": ""
+    },
+    "workflowCall": {
+      "host_only": {
+        "type": "boolean",
+        "required": false,
+        "default": false
+      },
+      "openui_services_only": {
+        "type": "boolean",
+        "required": false,
+        "default": false
+      },
+      "publish_release": {
+        "type": "boolean",
+        "required": true,
+        "explicitDefault": null
+      },
+      "force_rebuild": {
+        "type": "boolean",
+        "required": true,
+        "explicitDefault": null
+      },
+      "reuse_artifacts_run_id": {
+        "type": "string",
+        "required": false,
+        "default": ""
+      }
+    },
+    "validFocusedInputs": {
+      "host_only": true,
+      "openui_services_only": true,
+      "publish_release": false,
+      "force_rebuild": false,
+      "reuse_artifacts_run_id": ""
+    },
+    "nativeSideEffectsPreserved": {
+      "nodeMatrix": [
+        "arm64",
+        "arm64-simulator"
+      ],
+      "nodeMatrixMaxParallel": 2,
+      "macOSRunner": "macos-26",
+      "installedXcodeSelection": "newest installed Xcode_26*.app",
+      "nodeCompilerSeconds": 14400,
+      "ccacheMaximum": "3G",
+      "brewInstall": [
+        "cmake",
+        "ccache"
+      ],
+      "nativeComponentAcquisition": "Original source/prebuilt/reuse and artifact routes remain unchanged; not performed here.",
+      "releasePermission": "contents:write",
+      "releaseCreation": "gh release create only after original success and publish_release checks",
+      "immutableReleaseOverwrite": false,
+      "notificationAction": "davidpovarsky/github-automation/live-refresh@main",
+      "notificationContinueOnError": true
+    },
+    "originalJobBoundsMinutes": {
+      "plan-runtime": 10,
+      "build-node": 270,
+      "prepare-python-runtime": 30,
+      "prepare-runtime-host": 20,
+      "assemble-runtime-bundle": 75,
+      "publish-runtime-release": 20
+    },
+    "concurrency": {
+      "group": "runtime-core-bundle-${{ github.ref }}",
+      "cancelInProgress": false
+    },
+    "permissions": {
+      "actions": "read",
+      "contents": "write"
+    }
+  },
+  "consequences": {
+    "defaultDispatchOnProposedMain": {
+      "inputs": {
+        "host_only": false,
+        "openui_services_only": false,
+        "publish_release": true,
+        "force_rebuild": false,
+        "reuse_artifacts_run_id": ""
+      },
+      "intendedCapability": "Original broad runtime planning/build/assembly and enabled immutable-release publication, subject to its original prerequisites.",
+      "actualCurrentSourceFinding": "BLOCKED_MISSING_DEFAULT_MAIN_PREREQUISITES",
+      "firstMissingInput": "RuntimeDependencies.lock.json in Read pinned host Node version",
+      "preciseFailureCaveat": "The missing-file Node command is inside echo substitution. Its failure may yield an empty node_version without failing echo. Later strict plan invocation of absent Scripts/Runtime/Tests and validators independently prevents plan success. No observed terminal step is asserted.",
+      "nativeJobs": "Original needs/if conditions prevent their normal entry after a failed plan; no native run performed or capacity allocated here.",
+      "publishJob": "Its always() condition can schedule it after plan failure. The original Require successful assembly step exits1 if no existing release was qualified and assembly did not succeed; no successful publication is inferred.",
+      "actualRun": null
+    },
+    "defaultDispatchOnAnOtherwiseQualifyingSource": {
+      "releaseAbsent": "If original plan succeeds and release does not exist, the two-arm Node matrix, Python and Host preparation, assembly and publish job retain their original paths.",
+      "releaseExists": "Original plan verifies required asset-name presence. Expensive jobs are skipped unless forced; publish path reuses the immutable release.",
+      "forceRebuild": "Original forced rebuild path remains; it does not overwrite an existing immutable release.",
+      "reuseRun": "Nonempty reuse input retains existing run/jobs/artifact/provenance/source acquisition and verification; it is not used by the closed OpenUI tuple.",
+      "noObservedAcceptance": true
+    },
+    "closedOpenUI": {
+      "inputs": {
+        "host_only": true,
+        "openui_services_only": true,
+        "publish_release": false,
+        "force_rebuild": false,
+        "reuse_artifacts_run_id": ""
+      },
+      "earlyPlanRequiresExactTuple": true,
+      "earlyPlanAvoidsMissingMainRuntimeHelpers": true,
+      "hostSourceIsGenuineFixed0314486": true,
+      "noMainProductBranchAdoption": true,
+      "Node": "24.22.0",
+      "Python": "3.12.3",
+      "originalCommands": [
+        {
+          "name": "original-freshness",
+          "argv": [
+            "/usr/local/bin/node",
+            "Scripts/MiniApps/generate-scriptwidget-service-types.mjs",
+            "--check"
+          ],
+          "seconds": 300,
+          "role": "original-producer",
+          "allowedWrites": []
+        },
+        {
+          "name": "original-openui-four",
+          "argv": [
+            "/usr/local/bin/node",
+            "--test",
+            "--test-name-pattern",
+            "OpenUI|generated API inventory",
+            "Scripts/MiniApps/Tests/scriptwidget-services.test.mjs"
+          ],
+          "seconds": 300,
+          "role": "original-fixture",
+          "allowedWrites": []
+        }
+      ],
+      "originalOracle": {
+        "testFile": "Scripts/MiniApps/Tests/scriptwidget-services.test.mjs",
+        "testGit": "cfd1b74d05567b0c024c05404b939aade351f62d",
+        "declared": 19,
+        "selected": 4,
+        "unselected": 15,
+        "pattern": "OpenUI|generated API inventory",
+        "selectedNames": [
+          "generated API inventory agrees with actual installed native exports and original catalog provenance",
+          "OpenUI declarations preserve legacy widget typing and narrow the original shared manifest",
+          "OpenUI manifest typing rejects ambiguous engines and incomplete or unknown declarations",
+          "OpenUI documentation metadata is accepted by the original strict TypeScript compiler"
+        ],
+        "declaredNames": [
+          "generated API inventory agrees with actual installed native exports and original catalog provenance",
+          "real TypeScript accepts typed original services, nullable results, native await and JSX",
+          "real TypeScript reports wrong native options, nullable results, unsupported Promise APIs and missing methods",
+          "a new original native method cannot silently receive a fabricated result schema",
+          "actual presentation bindings preserve native context, regions, action values and diagnostics",
+          "freshly generated action parameters retain the real JSON typing contract",
+          "native action parameter bindings reject conversion, payload and registration drift",
+          "the original compiler checks explicit snippet results in both original engine surfaces",
+          "generated original context and public native context agree for Share without widening to arbitrary surfaces",
+          "new native surface kinds cannot silently leave exported authoring declarations stale",
+          "published ScriptWidget native selection example passes the original strict TypeScript compiler",
+          "file JSON reads preserve native undefined results",
+          "unrefined optional synchronous native results require an explicit result schema",
+          "runtime 1.10 exports preserve native settings, audio nullability and catalog availability",
+          "runtime 1.10 types reject settings mutation, fabricated device fields and unchecked audio",
+          "settings declarations reject drift in the original lazy readonly resolver",
+          "OpenUI declarations preserve legacy widget typing and narrow the original shared manifest",
+          "OpenUI manifest typing rejects ambiguous engines and incomplete or unknown declarations",
+          "OpenUI documentation metadata is accepted by the original strict TypeScript compiler"
+        ],
+        "qualification": "Return zero plus complete immutable raw stdout/stderr; the four original case outcomes require independent raw log review. No new result parser or four-PASS inference."
+      },
+      "sourceFiles": 63,
+      "sourceBytes": 1190932,
+      "ownExecutionRAMBytes": 536870912,
+      "ownExecutionNewDiskBytes": 134217728,
+      "receiptReserveBytes": 8388608,
+      "wholeSeconds": 600,
+      "managedCheckoutAndSetupOutsideExecutionBudget": true,
+      "freshAdmissionAndToolsSourceProcessCustodyRequired": true,
+      "allFourNativeAssemblyReleaseJobsExcludedByOriginalHostOnlyGuards": true,
+      "casesAcceptance": "NOT_RUN",
+      "fullSDKNativeAcceptance": "NOT_RUN"
+    },
+    "hostOnlyWithoutOpenUI": "Still uses the original broad plan and Host preparation. It is not the focused four-case route and remains dependent on the absent main helpers.",
+    "notificationAndExternalDependencies": "Original Live Activity remote action calls and action setup/install/network paths remain. No secret was inspected and no notification/action was executed here."
+  },
+  "blockers": {
+    "defaultRuntimeOnCurrentMain": "Explicit blocker: missing lock, tests, scripts and Host source. This cannot be called a general ready-to-run default workflow activation.",
+    "closedOpenUISource": "No additional main-helper dependency identified for its exact early-plan/fixed-source path. Source clearance is distinct from syntax, Main activation approval, actual hosted admission, commands and raw four-case results.",
+    "ownerDecision": "Main/Root must review this concrete one-file addition with its original broad defaults and permissions visible. This author does not change defaults, add stubs, import product branches or infer merge/dispatch approval.",
+    "furtherSourceNeededForDefaultGeneralRuntime": "A separate original-owner-approved product/helper integration would be required; excluded from this packet."
+  },
+  "authority": {
+    "requestMessage": "msg-66cce590791246c09c709f1dd218b177",
+    "currentSourceHunkNONE": [
+      "msg-b081cfb83f12452389909a0a14bdd3b6",
+      "msg-3cb8a086bc5545219cfca7e94d8b62af"
+    ],
+    "preparationAuthorized": "Concrete isolated CI-only PR/commit/diff requested. No Main product branch/native source adoption.",
+    "mainActivationDecision": "PENDING",
+    "workflowDispatch": "NOT_AUTHORIZED_BY_OWNER_MESSAGE_AND_NOT_ATTEMPTED",
+    "noAutomaticTriggerFromThisPR": "No pull_request trigger and push branch is exactly integration/hanlin-ui-host-only-20261211-f0c3921f; proposed source branch and main push do not match."
+  },
+  "scopeLimits": [
+    "Exactly one workflow file on actual defaultmain; no helper stubs, lock/products, release-body or permissions edits.",
+    "All four original native/assembly/release job bodies and original plan/release body retained; broad release-capable defaults remain visible.",
+    "General default dispatch is blocked on missing main prerequisites; focused host tuple has a fixed existing source path and remains subject to original execution gates.",
+    "No source/syntax result becomes hosted four-case, native, physical-device or release acceptance."
+  ]
+}

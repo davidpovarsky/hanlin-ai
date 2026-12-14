@@ -1,0 +1,133 @@
+{
+  "schema": "hanlin-hosted-openui-original-route-author-membership.v1",
+  "repository": "davidpovarsky/hanlin-ai",
+  "author": "/root/miniapps_share",
+  "status": "SEALED_PRIVATE_SOURCE_PROPOSAL_PENDING_ROOT_OWNER_AND_INDEPENDENT_SOURCE_REVIEW",
+  "createdUTC": "2026-12-14T14:07:47Z",
+  "source": {
+    "git": "dc56541c6ddccef465288fb5ce5bc8cc61bdbb65",
+    "bytes": 86746,
+    "sha256": "74b17251b0e6cab12cb4205b28a53d7bf262a6de8bf58858261206acefb6e276"
+  },
+  "members": [
+    {
+      "role": "input",
+      "git": "c8b4126c27b630ae62ea64471c7adbdcfa50e5b7",
+      "bytes": 56941,
+      "sha256": "e3c96a700bfab16e0aed945ca9bd33f9a02c17a1e714f729578c140ab94f655a",
+      "wholeReadbackExact": true
+    },
+    {
+      "role": "controller",
+      "git": "a1811853ff053423797de1c4be80c572c1559502",
+      "bytes": 41941,
+      "sha256": "99b1e9287e3c21a17bd7b477d4021377dc82fdcfc8816ede4602f8ab486910bf",
+      "wholeReadbackExact": true
+    },
+    {
+      "role": "workflow",
+      "git": "cb0a9a3d1263c742d3e4a6ce0aa278cc881ce34f",
+      "bytes": 99988,
+      "sha256": "b6cfe44e1ad6c6ca8936b7ae9a9b62bdb69664f9e7f03a1795dfcfee814c58d1",
+      "wholeReadbackExact": true
+    },
+    {
+      "role": "mechanics",
+      "git": "3cb3a3482afe65da853994496d863af5cab938c4",
+      "bytes": 293393,
+      "sha256": "ce59babbeca36a634c5cb851d390907d56431db8138cddacbfcf4e74756e9568",
+      "wholeReadbackExact": true
+    },
+    {
+      "role": "patches",
+      "git": "c87e6f75f8c46c11f92ebe673e3ac210a55b6b2b",
+      "bytes": 84406,
+      "sha256": "9bcc2955c91bbd296c9c84e9ab92fee36d5519d7bcc5a868d8c434de8e13b0c4",
+      "wholeReadbackExact": true
+    },
+    {
+      "role": "source",
+      "git": "dc56541c6ddccef465288fb5ce5bc8cc61bdbb65",
+      "bytes": 86746,
+      "sha256": "74b17251b0e6cab12cb4205b28a53d7bf262a6de8bf58858261206acefb6e276",
+      "wholeReadbackExact": true
+    }
+  ],
+  "payloadCount": 6,
+  "payloadBytes": 663415,
+  "fullFreshReadback": {
+    "allPayloadsFetchedAgain": true,
+    "allBodiesWholeExact": true,
+    "gitAndSHA256AndBytesMatch": true
+  },
+  "mechanics": {
+    "controllerGroups": 17,
+    "workflowGroups": 6,
+    "strictControllerHunks": 8,
+    "strictWorkflowHunks": 11,
+    "wholeForwardInverseBoth": true,
+    "unchangedHelpers": 30,
+    "unchangedHelperBytes": 22119,
+    "otherWholeUnchangedJobs": 4,
+    "sourceFiles": 63,
+    "sourceBytes": 1190932,
+    "currentFullIndexEntries": 23722,
+    "compilerRowsMapped146ToOriginal149": true
+  },
+  "scope": {
+    "repositorySourcePaths": [
+      ".github/workflows/build-runtime-bundle.yml"
+    ],
+    "newWorkflowFiles": 0,
+    "newJobs": 0,
+    "productSourceChanges": 0,
+    "testSourceChanges": 0,
+    "allNativeAssemblyAndReleaseJobsUnchanged": true,
+    "driverCommit": null,
+    "computedTreeOnly": "0071cc56e097d6f067a6f084a4720ec30d340847",
+    "fixedProductCommit": "0314486abb46e489a2f11cce285bfbc80403ac8e"
+  },
+  "resourcePreservation": {
+    "originalHostedControllerAndFamilySampledRSSBytes": 536870912,
+    "ownedNEWIncludingReceiptBytes": 134217728,
+    "receiptReserveBytes": 8388608,
+    "checkedWholeSeconds": 600,
+    "compilerInstallSeconds": 180,
+    "eachOriginalCommandSeconds": 300,
+    "freshHostedAdmissionRequired": true,
+    "actualFit": null,
+    "GCPCapsRelocatedOrRelaxed": false
+  },
+  "owner": {
+    "coordinator": "/root",
+    "externalCurrentScopeResponse": "PENDING_NOT_INFERRED",
+    "independentReviewer": "PENDING_ROOT_ASSIGNMENT",
+    "rootReview": "PENDING"
+  },
+  "execution": {
+    "syntax": "NOT_RUN",
+    "hostEntry": "NOT_RUN",
+    "originalCommands": "NOT_RUN",
+    "fourSelectedCaseAcceptance": "NOT_RUN",
+    "wholeNineteen": "NOT_RUN",
+    "native": "NOT_RUN",
+    "archiveTransportByAuthor": 0,
+    "hostOperationsByAuthor": 0,
+    "refsOrCommitsCreatedByAuthor": 0,
+    "dispatchesByAuthor": 0
+  },
+  "earlyUnenteredDrafts": {
+    "controller": {
+      "git": "ed5d6f92cdc29f992617d202f6d4888c6b54e4bb",
+      "bytes": 41643,
+      "sha256": "3d99dbcd520a86852a6ec228bb237df2e64c30f6127bd779b03422a5b6014649"
+    },
+    "workflow": {
+      "git": "cbb08c184f47b3e2204a8ecc7fdf53fe64d8b45d",
+      "bytes": 99670,
+      "sha256": "84586fd956b701858d7b68950a10637214657476ebaa82d03575825da5f40755"
+    },
+    "reason": "Internal author precision: distinguish any original command attempt from the actual service-fixture Popen. Neither source body was executed or sent for review."
+  },
+  "nextStep": "Root can coordinate the exact existing workflow owner and assign one source peer against these frozen operands. Original inert syntax qualification and a single actual hosted dispatch, if authorized, remain separate later operations. Raw four-case acceptance and complete artifact/controller return must not be inferred from this source seal."
+}
