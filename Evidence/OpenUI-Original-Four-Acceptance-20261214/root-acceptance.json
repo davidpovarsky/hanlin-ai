@@ -1,0 +1,119 @@
+{
+  "schema": "ROOT_ACCEPTED_ORIGINAL_OPENUI_FOUR_CASES_AND_PRESERVED_ARTIFACT_V1",
+  "atUTC": "2026-12-14 20:07:35 UTC",
+  "reviewer": "agent-d14b8a6f85cc47e1a22c53d1d47477a3",
+  "conversation": "conv-3be487f363704f81bcec61339386b15f",
+  "scope": "The original freshness command and exact four selected original cases on product0314486 only.",
+  "run": {
+    "id": 49371506310,
+    "attempt": 1,
+    "conclusion": "success",
+    "workflowHead": "6bc467df9a86dbaea43845974c25e1402700e9c7",
+    "productSource": "0314486abb46e489a2f11cce285bfbc80403ac8e",
+    "productTree": "b81e38e6101338c34fb06da35c63d669f44d9979"
+  },
+  "acceptance": "EXECUTED_PASS_FOR_ORIGINAL_FRESHNESS_AND_EXACT_FOUR_CASES",
+  "caseNames": [
+    "generated API inventory agrees with actual installed native exports and original catalog provenance",
+    "OpenUI declarations preserve legacy widget typing and narrow the original shared manifest",
+    "OpenUI manifest typing rejects ambiguous engines and incomplete or unknown declarations",
+    "OpenUI documentation metadata is accepted by the original strict TypeScript compiler"
+  ],
+  "rawCounts": {
+    "tests": 4,
+    "suites": 0,
+    "pass": 4,
+    "fail": 0,
+    "cancelled": 0,
+    "skipped": 0,
+    "todo": 0,
+    "duration_ms": 1693.951518
+  },
+  "unselectedCases": 15,
+  "rawReceipt": {
+    "git": "6226e4ada28e13003365962343ff1e1952d723af",
+    "bytes": 297566,
+    "sha256": "d3fb41416a12cbc983e4c8bc8ce077d84144b7f1517e942012f24c058eb67dfa"
+  },
+  "peer": {
+    "agent": "agent-c9f5ba88e5354fd084d8b46a35864815",
+    "git": "cb46bdca132ed58ac31c44a70f67adeea345ef11",
+    "bytes": 36624,
+    "sha256": "8f9c9ed7ed29e0320f9efc1be331cac8508c2a5f85cd0025521da5a790602299",
+    "verdict": "CLEAR_FOR_ORIGINAL_FRESHNESS_AND_EXACT_FOUR_CASE_ACCEPTANCE_ON_PINNED_0314486_SOURCE",
+    "notIndependentFixAuthorshipReview": true
+  },
+  "custody": {
+    "completeStreams": 26,
+    "selectedSourceFiles": 63,
+    "fullIndexEntries": 23722,
+    "reconstructedTreeObjects": 7399,
+    "compilerRecords": 152,
+    "compilerOriginalPackageFiles": 149,
+    "allSourceCompilerToolsBeforeAfterExact": true,
+    "allCommandsZero": 13,
+    "resourceCheckpoints": 52,
+    "ownedFamilyAbsent": true,
+    "lockReleasedAndDescriptorClosed": true
+  },
+  "artifact": {
+    "bytes": 7904096,
+    "sha256": "d62f4c235b9c064c4dd20f55f4b7a5531fa682e1555a6196bac23f7b0b7d2875",
+    "gitOfBinary": "95709c79b5c6ecd609a325cbab10ff246bfd51cc",
+    "originalCIDownloads": 1,
+    "archive": "dev_archive_crypt:evidence/iTorahShortcutsKit/49371506310-1/original-openui-services-49371506310-1.zip",
+    "put": "VERIFIED_OFFLOAD_OK",
+    "restore": "VERIFIED_RESTORE_OK",
+    "receiptGit": "883e0394452e179c76b79b19178651bcdf51add6",
+    "postflightGit": "c33ca00b22c8d6673fb684d07f26d27001b9aed6",
+    "postflightAt": "2026-12-14T20:04:30.893218+00:00",
+    "sourcePreserved": true,
+    "localDeletion": false,
+    "observedClosedNamespaceAllocatedBytes": 15851520,
+    "originalArchiveHelperGit": "ef5d8e904fa7bd0ec3b45df4a4b707530beddce9",
+    "notice": "Existing shared Google Drive OAuth client retirement notice remains; no credentials/configuration changed."
+  },
+  "originalReceiptFieldsRetained": {
+    "status": "ORIGINAL_FRESHNESS_AND_FOUR_TEST_COMMAND_COMPLETED_RAW_CASE_REVIEW_REQUIRED",
+    "originalCaseAcceptance": "PENDING_INDEPENDENT_RAW_CASE_REVIEW",
+    "independentAcceptance": "PENDING_ROOT_RAW_LOG_OUTPUT_AND_JOB_REVIEW",
+    "nativeAcceptance": "NOT_RUN"
+  },
+  "earlierFailuresRetained": [
+    {
+      "run": 49342969908,
+      "status": "FAIL_BEFORE_PRODUCT",
+      "reason": "Python 3.12.3 unavailable on the prior Ubuntu 26.04 hosted image",
+      "notRerunOrReinterpretedByThisReview": true
+    },
+    {
+      "run": 49351001543,
+      "status": "FAIL_BEFORE_PRODUCT",
+      "receipt": "026662fa14477355d2bfc2c279e4ade95d98db8b",
+      "reason": "Original temporary namespace nonempty before original product commands; actual 10 setup commands returned zero and 0 product commands ran. Leftover name and creator remained unobserved.",
+      "notRerunOrReinterpretedByThisReview": true
+    }
+  ],
+  "notAccepted": [
+    "15 unselected original cases",
+    "new Node17 suite",
+    "sourceHygiene67 suite",
+    "hosted audit four or Python five suite",
+    "authoring32 on PR106",
+    "declared-risk fixture on PR114",
+    "current integrated candidate",
+    "JSC execution",
+    "native Swift compilation or tests",
+    "AppIntentsTesting",
+    "real Snippet or Shortcuts interaction",
+    "real Share Extension or downstream Shortcut output",
+    "iPhone or iPad physical execution",
+    "signing, archive, export, Apple validation, TestFlight"
+  ],
+  "newCommitPurpose": "Additive evidence only. No product, workflow, fixture, compiler, dependency or original result is changed.",
+  "reporting": {
+    "mail329": "1a276251e0f763d1",
+    "mail329At": "2026-12-14T20:01:14.000Z"
+  },
+  "nativeAcceptance": "NOT_RUN"
+}
