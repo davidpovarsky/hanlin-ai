@@ -1,3 +1,4 @@
+import HanlinAgentActivityCore
 import HanlinLocalization
 import SwiftData
 import SwiftUI
@@ -132,6 +133,33 @@ public struct HanlinLibraryView: View {
             onOpenMiniApps: onOpenMiniApps, onOpenVision: onOpenVision,
             onOpenConversation: { onOpenConversation(.init($0)) })
             .hanlinApplicationContext(context)
+    }
+}
+
+/// Embeds an original native app launch in a presentation owned by the host.
+/// The original registry, module factory, session and application context are
+/// shared with Hanlin's full application. The host chooses the presentation and
+/// can handle its Close action without creating another app session.
+/// Rendering this view alone does not acknowledge a tool mount or result.
+@MainActor
+public struct HanlinNativeAppView: View {
+    private let context: HanlinApplicationContext
+    private let request: HanlinAgentActivityCore.NativeAppLaunchRequest
+    private let onClose: (() -> Void)?
+
+    public init(context: HanlinApplicationContext,
+                request: HanlinAgentActivityCore.NativeAppLaunchRequest,
+                onClose: (() -> Void)? = nil) {
+        self.context = context
+        self.request = request
+        self.onClose = onClose
+    }
+
+    public var body: some View {
+        NativeAppSessionContainerView(request: request, onClose: onClose)
+            .id(request.id)
+            .hanlinApplicationContext(context)
+            .id(ObjectIdentifier(context))
     }
 }
 

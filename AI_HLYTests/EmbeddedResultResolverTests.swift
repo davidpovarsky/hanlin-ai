@@ -3,6 +3,9 @@ import HanlinMiniAppCore
 import HanlinPlatformContracts
 import SwiftUI
 import Testing
+#if canImport(UIKit)
+import UIKit
+#endif
 
 @testable import AI_Hanlin
 
@@ -700,6 +703,120 @@ struct EmbeddedResultResolverTests {
         #expect(!completed.isCancelled)
         #expect(!future.isCancelled)
     }
+
+    #if canImport(UIKit)
+    @MainActor
+    @Test("Public native app embedding uses the original factory and closes once", arguments: [true, false])
+    func publicNativeAppViewUsesOriginalFactoryAndClosesOnce(installed: Bool) async throws {
+        let context = try #require(HanlinApplicationContextRegistry.soleContext(),
+            "The original application test host must supply its existing context")
+        let appID = installed ? "nativeapp.textstudio" : "test.nativeui03.missing"
+        #expect((NativeAppRegistry.shared.module(id: appID) != nil) == installed)
+        let request = NativeAppLaunchRequest(appID: appID, presentationStyle: .largeSheet)
+        var closeCount = 0
+
+        try await withNativeAppHost(HanlinNativeAppView(context: context, request: request,
+            onClose: { closeCount += 1 })) { host in
+            try await eventuallyNativeApp {
+                guard findNativeAppElement(identifier: "hanlin-native-app-close",
+                    button: true, in: host.view) != nil else { return false }
+                return installed
+                    ? findNativeAppElement(identifier: "miniapps.textstudio.editor", in: host.view) != nil
+                    : findNativeAppElement(label: appID, in: host.view) != nil
+            }
+            let close = try #require(findNativeAppElement(identifier: "hanlin-native-app-close",
+                button: true, in: host.view))
+            let firstActivation = close.accessibilityActivate()
+            let secondActivation = close.accessibilityActivate()
+            #expect(firstActivation)
+            #expect(secondActivation)
+            #expect(closeCount == 1)
+        }
+    }
+
+    @MainActor
+    private func nativeAppAccessibilityIdentifier(of object: NSObject) -> String? {
+        if let identifier = (object as? any UIAccessibilityIdentification)?.accessibilityIdentifier {
+            return identifier
+        }
+        let getter = #selector(getter: UIAccessibilityIdentification.accessibilityIdentifier)
+        if object.responds(to: getter),
+           let identifier = object.perform(getter)?.takeUnretainedValue() as? String { return identifier }
+        guard object.responds(to: NSSelectorFromString("accessibilityIdentifierBlock")) else { return nil }
+        return object.accessibilityIdentifierBlock?()
+    }
+
+    @MainActor
+    private func findNativeAppElement(identifier: String? = nil, label: String? = nil,
+                                      button: Bool = false, in view: UIView) -> NSObject? {
+        var visited: [ObjectIdentifier: NSObject] = [:]
+        func find(_ object: NSObject) -> NSObject? {
+            let identity = ObjectIdentifier(object)
+            guard visited[identity] == nil else { return nil }
+            visited[identity] = object
+            let matchesID = identifier != nil && nativeAppAccessibilityIdentifier(of: object) == identifier
+            let matchesLabel = label != nil && object.accessibilityLabel == label
+            if (matchesID || matchesLabel), !button || object.accessibilityTraits.contains(.button) { return object }
+            let accessibilityChildren = object.accessibilityElements
+                ?? (object.responds(to: NSSelectorFromString("accessibilityElementsBlock")) ? object.accessibilityElementsBlock?() : nil)
+                ?? []
+            let automationChildren = object.automationElements
+                ?? (object.responds(to: NSSelectorFromString("automationElementsBlock")) ? object.automationElementsBlock?() : nil)
+                ?? []
+            for child in accessibilityChildren + automationChildren {
+                if let child = child as? NSObject, let found = find(child) { return found }
+            }
+            let count = object.accessibilityElementCount()
+            if count != NSNotFound, count > 0 {
+                for index in 0..<count {
+                    if let child = object.accessibilityElement(at: index) as? NSObject,
+                       let found = find(child) { return found }
+                }
+            }
+            if let view = object as? UIView {
+                for child in view.subviews {
+                    if let found = find(child) { return found }
+                }
+            }
+            return nil
+        }
+        return find(view)
+    }
+
+    @MainActor
+    private func withNativeAppHost<Content: View>(_ content: Content,
+        operation: @MainActor (UIHostingController<Content>) async throws -> Void) async throws {
+        let scene = try #require(UIApplication.shared.connectedScenes
+            .compactMap { $0 as? UIWindowScene }
+            .first(where: { $0.activationState == .foregroundActive }))
+        let previous = scene.windows.first(where: { $0.isKeyWindow })
+        let window = UIWindow(windowScene: scene)
+        let controller = UIHostingController(rootView: content)
+        window.frame = CGRect(x: 0, y: 0, width: 390, height: 760)
+        window.rootViewController = controller
+        window.makeKeyAndVisible()
+        controller.loadViewIfNeeded()
+        controller.view.layoutIfNeeded()
+        defer {
+            controller.view.endEditing(true)
+            window.isHidden = true
+            window.rootViewController = nil
+            previous?.makeKey()
+        }
+        try #require(window.isKeyWindow && !window.isHidden)
+        try #require(controller.view.window === window)
+        try await operation(controller)
+    }
+
+    @MainActor
+    private func eventuallyNativeApp(_ predicate: @MainActor () -> Bool) async throws {
+        let deadline = ContinuousClock.now.advanced(by: .seconds(10))
+        while !predicate(), ContinuousClock.now < deadline {
+            try await Task.sleep(for: .milliseconds(20))
+        }
+        try #require(predicate(), "The original native app did not expose its mounted content and Close action")
+    }
+    #endif
 
     @MainActor
     @Test("Unknown handler is resolved once per appearance and can recover on a new lifetime")
