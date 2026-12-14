@@ -1,3 +1,4 @@
+import Observation
 import SwiftUI
 import UIKit
 import Testing
@@ -177,6 +178,174 @@ struct NativeComposerLineSizingTests {
         #expect(view.text == input)
         #expect(draft.text == input)
         #expect(view.selectedRange == NSRange(location: (input as NSString).length, length: 0))
+    }
+
+    @Test("Synchronous draft observation cannot replay over the native edit being published")
+    func synchronousDraftObservationPreservesNativeDraftAndCursor() {
+        @MainActor
+        final class ObservationWitness {
+            var calls = 0
+        }
+
+        let draft = HanlinComposerDraft(text: "PRO")
+        let parent = editor(for: draft)
+        let coordinator = NativeMultilineTextEditor.Coordinator(parent)
+        let view = MultilineInnerTextView(frame: CGRect(x: 0, y: 0, width: 220, height: 100))
+        view.font = .preferredFont(forTextStyle: .body)
+        view.textColor = .label
+        view.text = draft.text
+        view.selectedRange = NSRange(location: 3, length: 0)
+        coordinator.textViewDidBeginEditing(view)
+        let baseline = draft.snapshot
+        let witness = ObservationWitness()
+
+        // Observation calls onChange before the original snapshot stores its new
+        // value. Reenter the actual reconciler at that synchronous boundary.
+        let reconcileDuringPublication: @MainActor @Sendable () -> Void = {
+            witness.calls += 1
+            #expect(draft.snapshot == baseline)
+            #expect(view.text == "PROM")
+            #expect(view.selectedRange == NSRange(location: 4, length: 0))
+            coordinator.synchronizeText(in: view)
+            #expect(draft.snapshot == baseline)
+            #expect(view.text == "PROM")
+            #expect(view.selectedRange == NSRange(location: 4, length: 0))
+        }
+        withObservationTracking {
+            _ = draft.snapshot
+        } onChange: {
+            // This notification comes directly from the MainActor draft setter;
+            // an async hop would miss the pre-storage boundary under test.
+            MainActor.assumeIsolated { reconcileDuringPublication() }
+        }
+
+        view.insertText("M")
+        coordinator.textViewDidChange(view)
+        #expect(witness.calls == 1)
+        #expect(draft.snapshot.ownerID == baseline.ownerID)
+        #expect(draft.snapshot.revision != baseline.revision)
+        #expect(draft.text == "PROM")
+        #expect(view.text == "PROM")
+        #expect(view.selectedRange == NSRange(location: 4, length: 0))
+
+        // Continue real native input after the observed publication. A character
+        // discarded during reentry must not be hidden by a later model replay.
+        for character in "PT" {
+            view.insertText(String(character))
+            coordinator.textViewDidChange(view)
+        }
+        coordinator.synchronizeText(in: view)
+        #expect(witness.calls == 1)
+        #expect(draft.text == "PROMPT")
+        #expect(view.text == "PROMPT")
+        #expect(view.selectedRange == NSRange(location: 6, length: 0))
+    }
+
+    @Test("Reentrant authoritative clear or owner change retains the next native edit",
+          arguments: [false, true])
+    func reentrantAuthorityDuringPublicationAdmitsNextNativeEdit(_ switchesOwner: Bool) {
+        let first = HanlinComposerDraft()
+        let second = HanlinComposerDraft(text: "NEXT")
+        let baseline = first.snapshot
+        var afterPublication: (@MainActor () -> Void)?
+        var authorityCalls = 0
+        let parent = NativeMultilineTextEditor(
+            text: Binding(get: { first.text }, set: {
+                first.text = $0
+                afterPublication?()
+            }),
+            textHeight: .constant(0), maxHeight: 300,
+            readCurrentTextState: { first.snapshot }
+        )
+        let coordinator = NativeMultilineTextEditor.Coordinator(parent)
+        let view = MultilineInnerTextView(frame: CGRect(x: 0, y: 0, width: 220, height: 100))
+        view.font = .preferredFont(forTextStyle: .body)
+        view.textColor = .label
+        view.text = ""
+        coordinator.textViewDidBeginEditing(view)
+
+        afterPublication = {
+            afterPublication = nil
+            authorityCalls += 1
+            #expect(first.text == "PROM")
+            #expect(view.text == "PROM")
+            if switchesOwner {
+                coordinator.rebind(to: self.editor(for: second), in: view)
+            } else {
+                // The text equals the pre-publication empty baseline, but this
+                // is a genuine new revision that must reconcile immediately.
+                first.text = ""
+                #expect(first.snapshot.ownerID == baseline.ownerID)
+                #expect(first.snapshot.revision != baseline.revision)
+                coordinator.synchronizeText(in: view)
+            }
+        }
+
+        view.insertText("PROM")
+        coordinator.textViewDidChange(view)
+        let current = switchesOwner ? second : first
+        let authoritativeText = switchesOwner ? "NEXT" : ""
+        #expect(authorityCalls == 1)
+        #expect(current.text == authoritativeText)
+        #expect(view.text == authoritativeText)
+        #expect(view.selectedRange == NSRange(location: authoritativeText.utf16.count, length: 0))
+
+        // An outer publication must not overwrite the inner reconciliation's
+        // acknowledgement and then reject the next genuine native character.
+        view.insertText("X")
+        coordinator.textViewDidChange(view)
+        coordinator.synchronizeText(in: view)
+        #expect(authorityCalls == 1)
+        #expect(current.text == authoritativeText + "X")
+        #expect(view.text == authoritativeText + "X")
+        #expect(view.selectedRange == NSRange(location: authoritativeText.utf16.count + 1, length: 0))
+        if switchesOwner { #expect(first.text == "PROM") }
+    }
+
+    @Test("A legacy same-value clear during publication remains authoritative")
+    func legacySameValueClearDuringPublicationAdmitsNextNativeEdit() {
+        var draft = ""
+        var afterPublication: (@MainActor () -> Void)?
+        var authorityCalls = 0
+        let parent = NativeMultilineTextEditor(
+            text: Binding(get: { draft }, set: {
+                draft = $0
+                afterPublication?()
+            }),
+            textHeight: .constant(0), maxHeight: 300
+        )
+        let coordinator = NativeMultilineTextEditor.Coordinator(parent)
+        let view = MultilineInnerTextView(frame: CGRect(x: 0, y: 0, width: 220, height: 100))
+        view.font = .preferredFont(forTextStyle: .body)
+        view.textColor = .label
+        view.text = ""
+        coordinator.textViewDidBeginEditing(view)
+
+        afterPublication = {
+            afterPublication = nil
+            authorityCalls += 1
+            #expect(draft == "PROM")
+            #expect(view.text == "PROM")
+            // There is no TextState/revision on this original legacy Binding.
+            // The same empty text cannot identify a stale pre-storage snapshot.
+            draft = ""
+            coordinator.synchronizeText(in: view)
+        }
+
+        view.insertText("PROM")
+        coordinator.textViewDidChange(view)
+        #expect(authorityCalls == 1)
+        #expect(draft.isEmpty)
+        #expect(view.text.isEmpty)
+        #expect(view.selectedRange == NSRange(location: 0, length: 0))
+
+        view.insertText("X")
+        coordinator.textViewDidChange(view)
+        coordinator.synchronizeText(in: view)
+        #expect(authorityCalls == 1)
+        #expect(draft == "X")
+        #expect(view.text == "X")
+        #expect(view.selectedRange == NSRange(location: 1, length: 0))
     }
 
     @Test("A genuine clear before render acknowledgement and another draft are authoritative")
