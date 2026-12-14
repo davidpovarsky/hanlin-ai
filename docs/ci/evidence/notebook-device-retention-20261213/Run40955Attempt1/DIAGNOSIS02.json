@@ -1,0 +1,23 @@
+{
+  "at": "2026-12-14T00:22:11.055277+00:00",
+  "status": "PROVIDER_NOT_ENTERED",
+  "runID": 49182316239,
+  "attempt": 1,
+  "source": "40955f28bec16f8e06ec5442dd2428b4744a69c1",
+  "deviceJobID": 151298045365,
+  "runnerID": 0,
+  "steps": [],
+  "officialAnnotation": "The job was not acquired by Runner of type hosted even after multiple attempts",
+  "annotationSHA256": "4f2af3e7d0b9a8826b3d370f8164399b774786fdaffd7b118da8bb39fc7b8165",
+  "deviceLogAvailability": "HTTP404 BlobNotFound",
+  "planner": "PASS; immutable artifact16704169194 qualified; exact sdk_native_locked_inputs plan selects original device prerequisite",
+  "newCompile": "NOT_RUN",
+  "newNative": "NOT_RUN",
+  "workflowTimeoutAndIPAOrdering": "NOT_EXERCISED",
+  "sourceChanges": null,
+  "nextAction": "Continue independent work. Retain frozen40955 and wait for concrete same-route availability evidence before a reviewed single retry. No runner label/toolchain/gate change, no immediate identical dispatch.",
+  "observersStartedByDaniel": 0,
+  "MacActions": false,
+  "rootObserverClosure": "Owned by Gilad; not independently claimed here.",
+  "supersedesProposalOnlyFrom": "DIAGNOSIS01.json"
+}

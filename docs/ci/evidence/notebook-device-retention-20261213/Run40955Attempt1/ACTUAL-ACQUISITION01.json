@@ -1,0 +1,57 @@
+{
+  "at": "2026-12-14T00:20:45.932025+00:00",
+  "readOnlyMetadataAndExistingLogs": true,
+  "noObserverOrDispatch": true,
+  "requests": [
+    {
+      "name": "DEVICE-CHECK",
+      "path": "check-runs/151298045365",
+      "returncode": 0,
+      "stdoutPath": "/mnt/development/projects/notebook-hanlin245-terminal-daniel-3ebed39c/RUN49182316239/DEVICE-CHECK.raw",
+      "stderrPath": "/mnt/development/projects/notebook-hanlin245-terminal-daniel-3ebed39c/RUN49182316239/DEVICE-CHECK.stderr",
+      "bytes": 3096,
+      "sha256": "fef66bc541121c1b88c8aa92410d809080ecdc6424758ec8b0f067c58f7a0c66",
+      "stderr": ""
+    },
+    {
+      "name": "DEVICE-ANNOTATIONS",
+      "path": "check-runs/151298045365/annotations?per_page=100",
+      "returncode": 0,
+      "stdoutPath": "/mnt/development/projects/notebook-hanlin245-terminal-daniel-3ebed39c/RUN49182316239/DEVICE-ANNOTATIONS.raw",
+      "stderrPath": "/mnt/development/projects/notebook-hanlin245-terminal-daniel-3ebed39c/RUN49182316239/DEVICE-ANNOTATIONS.stderr",
+      "bytes": 345,
+      "sha256": "4f2af3e7d0b9a8826b3d370f8164399b774786fdaffd7b118da8bb39fc7b8165",
+      "stderr": ""
+    },
+    {
+      "name": "DEVICE-LOG-AVAILABILITY",
+      "path": "actions/jobs/151298045365/logs",
+      "returncode": 1,
+      "stdoutPath": "/mnt/development/projects/notebook-hanlin245-terminal-daniel-3ebed39c/RUN49182316239/DEVICE-LOG-AVAILABILITY.raw",
+      "stderrPath": "/mnt/development/projects/notebook-hanlin245-terminal-daniel-3ebed39c/RUN49182316239/DEVICE-LOG-AVAILABILITY.stderr",
+      "bytes": 215,
+      "sha256": "30b5701c1b1cd3c592192b87e4fe013004bdc2165768bde4eec55f44e2ad9238",
+      "stderr": "gh: HTTP 404\n"
+    },
+    {
+      "name": "PLANNER-JOB-LOG",
+      "path": "actions/jobs/151297885614/logs",
+      "returncode": 1,
+      "stdoutPath": "/mnt/development/projects/notebook-hanlin245-terminal-daniel-3ebed39c/RUN49182316239/PLANNER-JOB-LOG.raw",
+      "stderrPath": "/mnt/development/projects/notebook-hanlin245-terminal-daniel-3ebed39c/RUN49182316239/PLANNER-JOB-LOG.stderr",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderr": "the response contains terminal escape sequences; pass --allow-escape-sequences to output it anyway\n"
+    },
+    {
+      "name": "ARTIFACTS",
+      "path": "actions/runs/49182316239/artifacts?per_page=100",
+      "returncode": 0,
+      "stdoutPath": "/mnt/development/projects/notebook-hanlin245-terminal-daniel-3ebed39c/RUN49182316239/ARTIFACTS.raw",
+      "stderrPath": "/mnt/development/projects/notebook-hanlin245-terminal-daniel-3ebed39c/RUN49182316239/ARTIFACTS.stderr",
+      "bytes": 770,
+      "sha256": "30c54e68140f0ae50c0f76f21bfeabcc576c0d05a29554665389b893c583a788",
+      "stderr": ""
+    }
+  ]
+}

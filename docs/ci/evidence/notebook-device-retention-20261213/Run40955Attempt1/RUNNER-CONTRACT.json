@@ -1,0 +1,143 @@
+{
+  "at": "2026-12-14T00:22:11.054747+00:00",
+  "source": "40955f28bec16f8e06ec5442dd2428b4744a69c1",
+  "configuredRunnerLabel": "xcode-27",
+  "sourceRule": "Select highest stable /Applications/Xcode_27*.app, require iOS27 SDK, record developer directory/Xcode version/build/architecture/SDK; no substitution of UIKit27A266a route.",
+  "originalAttempt245": {
+    "id": 151248166916,
+    "runner_id": 1000033881,
+    "runner_name": "GitHub Actions 1000033881",
+    "runner_group_name": "GitHub Actions",
+    "labels": [
+      "xcode-27"
+    ],
+    "started_at": "2026-12-13T21:33:54Z",
+    "completed_at": "2026-12-13T23:34:11Z"
+  },
+  "originalRawToolchainLines": [
+    {
+      "line": 271,
+      "text": "2026-12-13T21:34:28.5210040Z \u001b[36;1m  echo \"Selected stable Xcode: $selected_xcode\"\u001b[0m"
+    },
+    {
+      "line": 298,
+      "text": "2026-12-13T21:34:28.5242290Z \u001b[36;1mecho \"runner-arch=$runner_arch\" >> \"$GITHUB_OUTPUT\"\u001b[0m"
+    },
+    {
+      "line": 299,
+      "text": "2026-12-13T21:34:28.5243070Z \u001b[36;1mecho \"iphoneos-sdk=$iphoneos_sdk\" >> \"$GITHUB_OUTPUT\"\u001b[0m"
+    },
+    {
+      "line": 318,
+      "text": "2026-12-13T21:34:28.6422330Z + selected_xcode=/Applications/Xcode_27.2.app"
+    },
+    {
+      "line": 319,
+      "text": "2026-12-13T21:34:28.6539490Z + test -d /Applications/Xcode_27.2.app/Contents/Developer"
+    },
+    {
+      "line": 320,
+      "text": "2026-12-13T21:34:28.6562980Z + export DEVELOPER_DIR=/Applications/Xcode_27.2.app/Contents/Developer"
+    },
+    {
+      "line": 321,
+      "text": "2026-12-13T21:34:28.6563780Z + echo 'Selected stable Xcode: /Applications/Xcode_27.2.app'"
+    },
+    {
+      "line": 322,
+      "text": "2026-12-13T21:34:28.6587010Z + DEVELOPER_DIR=/Applications/Xcode_27.2.app/Contents/Developer"
+    },
+    {
+      "line": 323,
+      "text": "2026-12-13T21:34:28.6587860Z Selected stable Xcode: /Applications/Xcode_27.2.app"
+    },
+    {
+      "line": 324,
+      "text": "2026-12-13T21:34:28.6618120Z + echo DEVELOPER_DIR=/Applications/Xcode_27.2.app/Contents/Developer"
+    },
+    {
+      "line": 330,
+      "text": "2026-12-13T21:34:28.6733410Z + echo /Applications/Xcode_27.2.app/Contents/Developer"
+    },
+    {
+      "line": 331,
+      "text": "2026-12-13T21:34:28.6748790Z /Applications/Xcode_27.2.app/Contents/Developer"
+    },
+    {
+      "line": 337,
+      "text": "2026-12-13T21:34:32.9858740Z Xcode 27.2"
+    },
+    {
+      "line": 338,
+      "text": "2026-12-13T21:34:32.9862680Z Build version 27B52"
+    },
+    {
+      "line": 395,
+      "text": "2026-12-13T21:34:38.2223180Z + echo runner-arch=arm64"
+    },
+    {
+      "line": 396,
+      "text": "2026-12-13T21:34:38.2223530Z + echo iphoneos-sdk=27.2"
+    },
+    {
+      "line": 417,
+      "text": "2026-12-13T21:34:38.2382520Z   DEVELOPER_DIR: /Applications/Xcode_27.2.app/Contents/Developer"
+    },
+    {
+      "line": 452,
+      "text": "2026-12-13T21:34:39.4757420Z   DEVELOPER_DIR: /Applications/Xcode_27.2.app/Contents/Developer"
+    },
+    {
+      "line": 482,
+      "text": "2026-12-13T21:34:40.8869740Z   DEVELOPER_DIR: /Applications/Xcode_27.2.app/Contents/Developer"
+    },
+    {
+      "line": 499,
+      "text": "2026-12-13T21:34:40.9016110Z   DEVELOPER_DIR: /Applications/Xcode_27.2.app/Contents/Developer"
+    },
+    {
+      "line": 523,
+      "text": "2026-12-13T21:34:41.1508400Z   DEVELOPER_DIR: /Applications/Xcode_27.2.app/Contents/Developer"
+    },
+    {
+      "line": 546,
+      "text": "2026-12-13T21:34:41.4086900Z   DEVELOPER_DIR: /Applications/Xcode_27.2.app/Contents/Developer"
+    },
+    {
+      "line": 563,
+      "text": "2026-12-13T21:35:04.3606300Z -- Found LibXml2: /Applications/Xcode_27.2.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/lib/libxml2.tbd (found version \"2.9.13\")"
+    },
+    {
+      "line": 594,
+      "text": "2026-12-13T21:35:43.8363490Z {\"schemaVersion\": 1, \"sourceCommit\": \"5d4569c197810cdd4c1e02e7c16d42a01a77d5c0\", \"sourceArchiveSHA256\": \"fad3c54f5d321148e39c46eae6d9cbc8e2891afb414064eb3a10f64ba25d3f8b\", \"cmakeSourceCommit\": \"8856ee520a44641dfed313a71cfc01dd47e0352b\", \"cmakeSHA256\": {\"metadata-generator/CMakeLists.txt\": \"0d64383530493f13d1bce04d367984bb6081e665814d893693f4b065fd1bcf51\", \"metadata-generator/src/CMakeLists.txt\": \"0f0a48c60391e75c62db3387639de62088cb688e2d004a7576db36e02f18788b\"}, \"llvmArchiveSHA256\": \"4d2eade1e9fb7a5fae1a502d0e5d935d20190007477743a1379d81838d87b832\", \"architecture\": \"arm64\", \"xcode\": \"Xcode 27.2\\nBuild version 27B52\", \"patchSourceSHA256\": \"f4318f38b1c6a9c56ba54edb0d270a6374178fa5a8e024ebfddb9790f7ae3cf5\", \"generatorSHA256\": \"ca40f0190fa0f10fc8b6da42ce5956b48698718f20778f09919f9e22d3860ae8\", \"boundary\": \"Build tool only. No NativeScript/Node/Python engine or app rebuilt; no VM pass.\"}"
+    },
+    {
+      "line": 615,
+      "text": "2026-12-13T21:35:43.8870740Z   DEVELOPER_DIR: /Applications/Xcode_27.2.app/Contents/Developer"
+    },
+    {
+      "line": 644,
+      "text": "2026-12-13T21:35:45.5753360Z   DEVELOPER_DIR: /Applications/Xcode_27.2.app/Contents/Developer"
+    },
+    {
+      "line": 1138,
+      "text": "2026-12-13T21:39:35.2059290Z     /Applications/Xcode_27.2.app/Contents/Developer/usr/bin/xcodebuild build -project /Users/runner/work/hanlin-ai/hanlin-ai/build/miniapp-upstreams/expo-native-source/ios/Pods/Pods.xcodeproj -scheme ExpoUI -configuration Release -sdk iphoneos -destination generic/platform=iOS -derivedDataPath /Users/runner/work/hanlin-ai/hanlin-ai/build/miniapp-upstreams/expo-native-source/derived/iphoneos CONFIGURATION_BUILD_DIR=/Users/runner/work/hanlin-ai/hanlin-ai/build/miniapp-upstreams/expo-native-source/products/iphoneos BUILD_LIBRARY_FOR_DISTRIBUTION=NO SKIP_INSTALL=NO ONLY_ACTIVE_ARCH=NO ARCHS=arm64 CODE_SIGNING_ALLOWED=NO CODE_SIGNING_REQUIRED=NO CODE_SIGN_IDENTITY= IPHONEOS_DEPLOYMENT_TARGET=27.0"
+    }
+  ],
+  "attempt40955": {
+    "id": 151298045365,
+    "runner_id": 0,
+    "runner_name": "",
+    "runner_group_name": "",
+    "labels": [
+      "xcode-27"
+    ],
+    "started_at": "2026-12-14T00:02:32Z",
+    "completed_at": "2026-12-14T00:17:33Z",
+    "steps": []
+  },
+  "futureAvailabilityEvidenceRequired": "An actual assignment to the same original xcode-27 runner/toolchain route, or a provider-side availability change. No assumption that another Mac label or source change fixes this queue failure.",
+  "immediateIdenticalRetry": "NOT_REQUESTED_NOT_DISPATCHED",
+  "functionalGates": "All unchanged; job150min, originalMCP24.5/SDKexport/app/package/dyld/whole-producer-success publisher gate retained.",
+  "plannerRaw": "Existing planner log endpoint returned0bytes; that empty retrieval is not treated as a raw execution log. The actual planner artifact was independently downloaded and CRC/SHA verified."
+}
