@@ -1,0 +1,28 @@
+✔ original renderer produces all eight native regions and Hebrew text (304.697473ms)
+✔ all four existing Hanlin layouts render without changing their schema (725.678013ms)
+✔ native timer translates Unix seconds to milliseconds (213.600086ms)
+✔ expired timer displays zero and does not run backwards (217.117996ms)
+✔ custom presentation composes a real native component tree (311.835065ms)
+✔ rejects arbitrary components, raw props and code-like nodes (787.562047ms)
+✔ rejects unknown region and state fields (446.063041ms)
+✔ rejects invalid existing state values (1194.560471ms)
+✔ bounded depth and aggregate node count (242.474108ms)
+✔ bounded complete APNs fixture, not only compressed bytes (141.28994ms)
+✔ server-driven home screen fixture via upstream widget renderer (147.455413ms)
+✔ sizes are UTF-8 and native compressed buffer limit is respected (157.472792ms)
+✔ requires an explicit canonical host validator (1.553612ms)
+✔ canonical deadline window includes its exact past boundary (266.66607ms)
+✔ canonical Unicode validation rejects malformed UTF-16 and keeps emoji (464.144632ms)
+✔ canonical clock and nested fields are used for widgets too (228.11195ms)
+✔ custom presentation text also rejects malformed Unicode (120.128617ms)
+✔ canonical source and interpreter failures have no local fallback (4.565082ms)
+✔ transport rejects non-JSON state without dropping fields (0.805162ms)
+✔ canonical validation returns a detached state snapshot (114.954376ms)
+ℹ tests 20
+ℹ suites 0
+ℹ pass 20
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 6789.868214

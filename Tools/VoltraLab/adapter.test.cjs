@@ -1,7 +1,8 @@
 'use strict';
 const test=require('node:test'),assert=require('node:assert/strict');
 const {brotliDecompressSync}=require('node:zlib');
-const {render,renderWidget,assertEnvelopeBudget,byteSize}=require('./adapter.cjs');
+const {assertEnvelopeBudget,byteSize}=require('./adapter.cjs');
+const {render,renderWidget}=require('./lab-renderer.cjs');
 const now=1800000000;
 const base={revision:1,title:'בדיקות פיתוח',layout:'progress',progressPermille:780,metrics:[{label:'עברו',value:'156/200'}],symbol:'hammer'};
 const unpack=r=>JSON.parse(brotliDecompressSync(Buffer.from(r.contentState.uiJsonData,'base64')).toString('utf8'));
@@ -65,4 +66,69 @@ test('sizes are UTF-8 and native compressed buffer limit is respected',async()=>
  assert.equal(byteSize({x:'א'}),10);
  const r=await render({state:base},now);
  assert.ok(r.rawBytes<=r.compressedBytes*8);
+});
+
+test('requires an explicit canonical host validator',()=>{
+ const {createRenderer}=require('./adapter.cjs');
+ for(const options of [undefined,{}, {validateState:null}])assert.throws(()=>createRenderer(options),/Canonical host state validator/);
+ assert.equal(require('./adapter.cjs').render,undefined);
+});
+test('canonical deadline window includes its exact past boundary',async()=>{
+ const s={revision:1,title:'טיימר',layout:'countdown'};
+ assert.ok(unpack(await render({state:{...s,timerEndsAt:now-259200}},now)).ls);
+ await assert.rejects(render({state:{...s,timerEndsAt:now-259201}},now),/timestamp/);
+});
+test('canonical Unicode validation rejects malformed UTF-16 and keeps emoji',async()=>{
+ for(const title of ['\ud800','\udfff','ok\ud800']){
+  await assert.rejects(render({state:{...base,title}},now),/display text/);
+ }
+ assert.ok(JSON.stringify(unpack(await render({state:{...base,title:'שלום 🌍'}},now))).includes('🌍'));
+});
+test('canonical clock and nested fields are used for widgets too',()=>{
+ assert.throws(()=>renderWidget(base,0),/server time/);
+ assert.throws(()=>renderWidget({...base,metrics:[{label:'\ud800',value:'1'}]},now),/display text/);
+});
+test('custom presentation text also rejects malformed Unicode',async()=>{
+ await assert.rejects(render({state:base,presentation:{lockScreen:{type:'text',value:'\ud800'}}},now),/Invalid text/);
+});
+test('canonical source and interpreter failures have no local fallback',()=>{
+ const {createCanonicalValidator}=require('./canonical-state.cjs');
+ assert.throws(()=>createCanonicalValidator(),/source root/);
+ assert.throws(()=>createCanonicalValidator('/missing/itorah-push-canonical-source'),/pinned revision/);
+ const unavailable=createCanonicalValidator(process.env.ITORAH_PUSH_ROOT,{python:'/missing/python'});
+ assert.throws(()=>unavailable(base,now),/could not run/);
+});
+test('transport rejects non-JSON state without dropping fields',async()=>{
+ await assert.rejects(render({state:{...base,extra:undefined}},now),/finite JSON/);
+ await assert.rejects(render({state:{...base,progressPermille:NaN}},now),/finite JSON/);
+});
+test('canonical validation returns a detached state snapshot',()=>{
+ const {createCanonicalValidator}=require('./canonical-state.cjs');
+ const validate=createCanonicalValidator(process.env.ITORAH_PUSH_ROOT);
+ const input={...base,metrics:[{label:'עברו',value:'1'}]};
+ const accepted=validate(input,now);
+ input.metrics[0].value='changed';
+ assert.equal(accepted.metrics[0].value,'1');
+});
+
+test('canonical checkout drift is rejected before validator invocation',()=>{
+ const {createCanonicalValidator}=require('./canonical-state.cjs');
+ const {mkdtempSync,mkdirSync,copyFileSync,appendFileSync,existsSync,rmSync}=require('node:fs');
+ const {tmpdir}=require('node:os'),{join}=require('node:path');
+ const root=mkdtempSync(join(tmpdir(),'voltra-canonical-drift-'));
+ try {
+  mkdirSync(join(root,'server'));
+  for(const name of Object.keys(require('./canonical-validator.lock.json').sources)) {
+   copyFileSync(join(process.env.ITORAH_PUSH_ROOT,name),join(root,name));
+  }
+  const validate=createCanonicalValidator(root);
+  assert.equal(validate(base,now).title,base.title);
+  const marker=join(root,'unexpected-import');
+  appendFileSync(join(root,'server/agent_live_activity.py'),
+   '\nwith open('+JSON.stringify(marker)+', "w") as marker:\n    marker.write("unexpected import")\n');
+  assert.throws(()=>validate(base,now),/differs from the pinned revision/);
+  assert.equal(existsSync(marker),false,'changed validator must not be imported');
+ } finally {
+  rmSync(root,{recursive:true,force:true});
+ }
 });

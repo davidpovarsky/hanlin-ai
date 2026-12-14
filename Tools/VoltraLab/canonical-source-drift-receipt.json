@@ -1,0 +1,33 @@
+{
+  "at": "2026-12-14T17:41:23.542226+00:00",
+  "baseCommit": "af1bd7c681aa097c379c0615eee43dc40a99c35c",
+  "canonicalValidatorCommit": "aaa2e36ce5ce6eff91fb55017ffa26e82cc51881",
+  "command": [
+    "node",
+    "--test",
+    "--test-name-pattern=canonical checkout drift is rejected before validator invocation",
+    "adapter.test.cjs"
+  ],
+  "tests": {
+    "executed": 1,
+    "passed": 1,
+    "failed": 0,
+    "skipped": 0,
+    "raw": "canonical-source-drift-results.txt"
+  },
+  "checks": [
+    "clean copied source accepts original state",
+    "changed module rejected before import marker is written"
+  ],
+  "priorEvidence": {
+    "commit": "af1bd7c681aa097c379c0615eee43dc40a99c35c",
+    "tests": 20,
+    "path": "canonical-validation-receipt.json",
+    "rerun": false
+  },
+  "sourceSha256": {
+    "canonical-state.cjs": "c829c0e4676d6111fd58092f6b2eee55cdc931a72da50fa46ee95e5585f6e811",
+    "adapter.test.cjs": "f0882fccca941aff7f5c5f161ee5f656338fc5fbbe8b534f747ef7ac061f51cc",
+    "canonical-validator.lock.json": "07dd7fa8dd0667d73f8859923c50766ca1ea0941e6caa3af38401feab8ead90c"
+  }
+}

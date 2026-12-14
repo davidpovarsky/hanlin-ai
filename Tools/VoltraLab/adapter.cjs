@@ -16,7 +16,7 @@ function object(value, allowed, required=[]){
   for(const key of required) if(!Object.hasOwn(value,key)) fail('Missing field: '+key);
 }
 function string(value, max){
-  if(typeof value!=='string' || !value.length || Buffer.byteLength(value,'utf8')>max || /[\x00-\x1f\x7f-\x9f]/u.test(value)) fail('Invalid text');
+  if(typeof value!=='string' || !value.isWellFormed() || !value.length || Buffer.byteLength(value,'utf8')>max || /[\x00-\x1f\x7f-\x9f]/u.test(value)) fail('Invalid text');
   return value;
 }
 function int(value,min,max){if(!Number.isSafeInteger(value)||value<min||value>max)fail('Invalid integer');return value;}
@@ -24,23 +24,6 @@ function nowValue(now){return int(now,0,Math.floor(Number.MAX_SAFE_INTEGER/1000)
 function progress(value){return int(value,0,1000);}
 function timer(value,now){return int(value,0,now+259200);}
 function symbol(value){if(!SYMBOLS.has(value))fail('Unknown symbol');return value;}
-function validateState(s,now){
-  object(s,['revision','title','layout','subtitle','symbol','progressPermille','timerEndsAt','metrics'],['revision','title','layout']);
-  int(s.revision,1,Number.MAX_SAFE_INTEGER);string(s.title,256);
-  if(!['status','progress','countdown','metrics'].includes(s.layout))fail('Unknown layout');
-  if(Object.hasOwn(s,'subtitle'))string(s.subtitle,384);
-  if(Object.hasOwn(s,'symbol'))symbol(s.symbol);
-  if(Object.hasOwn(s,'progressPermille'))progress(s.progressPermille);
-  if(Object.hasOwn(s,'timerEndsAt'))timer(s.timerEndsAt,now);
-  if(Object.hasOwn(s,'metrics')){
-    if(!Array.isArray(s.metrics)||s.metrics.length<1||s.metrics.length>3)fail('Invalid metrics');
-    for(const m of s.metrics){object(m,['label','value'],['label','value']);string(m.label,96);string(m.value,96);}
-  }
-  if(s.layout==='progress'&&!Object.hasOwn(s,'progressPermille'))fail('Missing progress');
-  if(s.layout==='countdown'&&!Object.hasOwn(s,'timerEndsAt'))fail('Missing deadline');
-  if(s.layout==='metrics'&&!Object.hasOwn(s,'metrics'))fail('Missing metrics');
-  return s;
-}
 const fonts={body:15,headline:17,caption:12,title:24};
 const txt=(value,style='body')=>h(V.Text,{style:{fontSize:fonts[style],fontWeight:style==='headline'||style==='title'?'600':'400'}},value);
 const icon=(name)=>h(V.Symbol,{name});
@@ -88,7 +71,7 @@ function node(n,ctx,depth=0){
     default:fail('Unknown component');
   }
 }
-function variants(input,now){
+function variants(input,now,validateState){
   nowValue(now);
   object(input,['state','presentation'],['state']);
   const s=validateState(input.state,now);
@@ -102,8 +85,8 @@ function variants(input,now){
 }
 function byteSize(x){return Buffer.byteLength(JSON.stringify(x),'utf8');}
 function assertEnvelopeBudget(envelope){if(byteSize(envelope)>LIMIT)fail('APNs envelope exceeds 4096 bytes');}
-async function render(input,now){
-  const v=variants(input,now);
+async function render(input,now,validateState){
+  const v=variants(input,now,validateState);
   const raw=renderLiveActivityToJson(v);
   const uiJsonData=await renderLiveActivityToString(v);
   const packed=Buffer.from(uiJsonData,'base64');
@@ -117,8 +100,16 @@ async function render(input,now){
   return {contentState,rawBytes:unpacked.length,compressedBytes:packed.length,contentStateBytes:byteSize(contentState)};
 }
 // Separate widget fixture; no HTTP endpoint and no scheduling.
-function renderWidget(state,now){
-  nowValue(now);validateState(state,now);
-  return renderWidgetToString({systemSmall:baseline(state,now).lockScreen});
+function renderWidget(state,now,validateState){
+  nowValue(now);
+  const accepted=validateState(state,now);
+  return renderWidgetToString({systemSmall:baseline(accepted,now).lockScreen});
 }
-module.exports={render,renderWidget,assertEnvelopeBudget,byteSize};
+function createRenderer({validateState}={}){
+  if(typeof validateState!=='function')fail('Canonical host state validator required');
+  return Object.freeze({
+    render:(input,now)=>render(input,now,validateState),
+    renderWidget:(state,now)=>renderWidget(state,now,validateState)
+  });
+}
+module.exports={createRenderer,assertEnvelopeBudget,byteSize};

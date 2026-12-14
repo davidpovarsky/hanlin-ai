@@ -1,0 +1,28 @@
+{
+  "at": "2026-12-14T17:29:34.162396+00:00",
+  "baseCommit": "8163f0e86331613d6ef96a4cc0a1a4c00b9ae85c",
+  "canonicalValidatorCommit": "aaa2e36ce5ce6eff91fb55017ffa26e82cc51881",
+  "node": "v24.22.0",
+  "tests": {
+    "executed": 20,
+    "passed": 20,
+    "failed": 0,
+    "skipped": 0,
+    "raw": "canonical-validation-results.txt"
+  },
+  "comparisonFixtures": {
+    "count": 4,
+    "parsedOutputUnchanged": true
+  },
+  "sourceSha256": {
+    "adapter.cjs": "cbe153f1c53eb098c070e822596a7fa246a54eab7433914113c6d17d196482b6",
+    "adapter.test.cjs": "fcd598e2c619334002dd39666f1bf6bcb4de1aadf5da071ed3de26194f1458e3",
+    "compare-fixtures.cjs": "581dfee275d80dd961d2dff5f13f684b8275096197935cfa069b0f230bec4602",
+    "canonical-state.cjs": "20f2c37dbd0928bd779855f693ded85b7dfff086a8c160ce3af85d5f6d2bc783",
+    "canonical-state.py": "8b2815908c0bf87ea07a91cdfab264849303d08d7d18778a9fb04bd7e13bb245",
+    "canonical-validator.lock.json": "07dd7fa8dd0667d73f8859923c50766ca1ea0941e6caa3af38401feab8ead90c",
+    "lab-renderer.cjs": "1dace36b761f908889a13b2fe44ba7a115c351d32c8216f3d142dc98c5612335",
+    "package-lock.json": "26ab88ca291b3df1025a4ae213185376aa831daee02df51480b02594f1bcffd1"
+  },
+  "scope": "Offline original validator plus upstream renderer. No native mount, skill registration, authorization grant, provider call or APNs delivery."
+}
