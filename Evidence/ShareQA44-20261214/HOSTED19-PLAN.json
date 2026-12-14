@@ -1,0 +1,562 @@
+{
+  "schema": "hanlin-existing-hosted-share-qa44-nineteen-fixed-data-plan-v1",
+  "author": "miniapps_share",
+  "status": "DATA_ONLY_NO_EXECUTABLE_DERIVATIVE_NO_PRODUCT_COMMIT_NO_DISPATCH",
+  "objective": "Rebind the existing original Share full-module hosted route to the proposed two-file QA44 preparer extension after its real integration commit exists. Require exactly nineteen outcomes including all previously accepted seventeen, with all original custody/resource/failure gates.",
+  "sourceProposal": {
+    "source": {
+      "git": "e7ac3e6d33b71bc723644ec60a4cf9c6b45223d8",
+      "bytes": 31602,
+      "sha256": "4cc666c5186a7c5590ef51c0cb9903ef0cf1689225e7d92882a4fb5328f0ff94"
+    },
+    "author": {
+      "git": "bcd051abfa36939041c9f8c0671f5697b6924055",
+      "bytes": 4002,
+      "sha256": "1281759bdef3e762211a0d43f49e42a4490c30fed8d8498e795aad4f7dd43291"
+    },
+    "actualReceivingCommit": "4e228a82a4f146c64512c54d36f506661e8f0b3d",
+    "computedOnlyTwoSourceRoot": "308523ff6c86fa98cc6811a05916edc1fa4c7c28",
+    "computedRootIsNotAValidActualBinding": true,
+    "sourcePeer": "PENDING"
+  },
+  "currentRoute": {
+    "repository": "davidpovarsky/hanlin-ai",
+    "workflowPath": ".github/workflows/build-ios26-unsigned-ipa.yml",
+    "currentDriverCommit": "9f6a01f30e58d8282b3105c64d28a45ecd91f537",
+    "currentDriverTree": "902af5162b7c98d5329b1ae98b56a0da4bbccf60",
+    "workflow": {
+      "git": "8c092e4e09c7896623d475e6c2a8407acf68e8fb",
+      "bytes": 325732,
+      "sha256": "a894b837757bf9e54719c73d8f306f72ac6616bda599b06eeb299080857acecb"
+    },
+    "extractedPython": {
+      "git": "2ba0f4a14264bad8a709b46e649289588a241f77",
+      "bytes": 34964,
+      "sha256": "e09953400139aa9932ad848f4f4124d2f36a084262f5beeb692c012086384a52"
+    },
+    "input": {
+      "git": "07fd816ff4540cc76f7ebb705495ed70ca4ef398",
+      "bytes": 27785,
+      "sha256": "7d47b6755df590d0f889081481a30405f031cece20664899309fa9a1264faaf9"
+    },
+    "job": "original-miniapp-audit",
+    "group": "original_miniapp_audit",
+    "existingClosedSelector": "HanlinMiniAppSharePortable17",
+    "actualPriorSeventeenRun": "49205057149",
+    "actualPriorSeventeenPeer": "f4aba8e93e733a699609ccd9b7b8b2e906daafc6",
+    "originalFourteenSourceEntrySource": "input.sourceFiles",
+    "exactExistingCommand": {
+      "label": "original-seventeen",
+      "argv": [
+        "/usr/bin/python3",
+        "-B",
+        "Scripts/SDK/tests/test_miniapp_share_adapter.py",
+        "-v"
+      ],
+      "outerSeconds": 180
+    },
+    "completeInlinePythonMatchesPublishedBody": true
+  },
+  "prospectiveActualBindings": {
+    "productCommit": null,
+    "productTree": null,
+    "integratedSourcePeer": null,
+    "newInputGit": null,
+    "newInputBytes": null,
+    "newInputSHA256": null,
+    "newPythonGit": null,
+    "newWorkflowGit": null,
+    "newDriverCommit": null,
+    "newRunID": null,
+    "newJobID": null,
+    "newArtifactID": null
+  },
+  "source14Update": {
+    "fileCount": 14,
+    "oldLogicalBytes": 638047,
+    "newLogicalBytes": 649825,
+    "deltaBytes": 11778,
+    "originalPathsModesDirectoriesAndRolesUnchanged": true,
+    "exactRows": [
+      {
+        "path": "source/AI_HLY.xcodeproj/project.pbxproj",
+        "originalPath": "AI_HLY.xcodeproj/project.pbxproj",
+        "group": "source",
+        "repository": "davidpovarsky/hanlin-ai",
+        "git": "f8b85a27b995bd8aebd2560f95725a25cd4195bc",
+        "bytes": 292726,
+        "sha256": "9df8ddf4419df71b8eef31e29fa399b907324c025cfdb5c8ec6791187c9687d8",
+        "gitMode": "100644",
+        "role": "READ_ONLY_PROJECT_DATA"
+      },
+      {
+        "path": "source/Packages/HanlinAppExtensionsSDK/Tests/HanlinMiniAppShareUITests/SystemFixtures/HanlinMiniAppsQA/HanlinSystemShareViewController.swift",
+        "originalPath": "Packages/HanlinAppExtensionsSDK/Tests/HanlinMiniAppShareUITests/SystemFixtures/HanlinMiniAppsQA/HanlinSystemShareViewController.swift",
+        "group": "source",
+        "repository": "davidpovarsky/hanlin-ai",
+        "git": "f803669558956cdb7a5e4acc1fab4d1c27cb1e91",
+        "bytes": 7403,
+        "sha256": "6d586d003330e0fb3101596765e0c52011916126f33e679038d31add0813106b",
+        "gitMode": "100644",
+        "role": "COPIED_ORIGINAL_FIXTURE_DATA_ONLY"
+      },
+      {
+        "path": "source/Packages/HanlinAppExtensionsSDK/Tests/HanlinMiniAppShareUITests/SystemFixtures/HanlinMiniAppsQA/Info.plist",
+        "originalPath": "Packages/HanlinAppExtensionsSDK/Tests/HanlinMiniAppShareUITests/SystemFixtures/HanlinMiniAppsQA/Info.plist",
+        "group": "source",
+        "repository": "davidpovarsky/hanlin-ai",
+        "git": "670a5714ca21df86605001138f080272e9b1cf51",
+        "bytes": 1540,
+        "sha256": "93c710f586418b1ac0b08fa53a9efa4b7fa71b7e340231b1642b2ae6f209625c",
+        "gitMode": "100644",
+        "role": "COPIED_ORIGINAL_FIXTURE_DATA_ONLY"
+      },
+      {
+        "path": "source/Packages/HanlinAppExtensionsSDK/Tests/HanlinMiniAppShareUITests/SystemFixtures/HanlinShareSystemTests/HanlinShareSystemTests.swift",
+        "originalPath": "Packages/HanlinAppExtensionsSDK/Tests/HanlinMiniAppShareUITests/SystemFixtures/HanlinShareSystemTests/HanlinShareSystemTests.swift",
+        "group": "source",
+        "repository": "davidpovarsky/hanlin-ai",
+        "git": "1f0cf3e0a0eba834652b1af1ddf745c07d106756",
+        "bytes": 20009,
+        "sha256": "0cb68d313705c8d4adb2889553576abddd61a950537d02b3e478e1644438a633",
+        "gitMode": "100644",
+        "role": "COPIED_ORIGINAL_FIXTURE_DATA_ONLY"
+      },
+      {
+        "path": "source/Packages/HanlinAppExtensionsSDK/Tests/HanlinMiniAppShareUITests/SystemFixtures/HanlinSystemShareLab.swift",
+        "originalPath": "Packages/HanlinAppExtensionsSDK/Tests/HanlinMiniAppShareUITests/SystemFixtures/HanlinSystemShareLab.swift",
+        "group": "source",
+        "repository": "davidpovarsky/hanlin-ai",
+        "git": "2c122ac586a42703b5a9ef134e4d1b62a809263b",
+        "bytes": 20612,
+        "sha256": "49b3eefad98e2a08c5a5eec90e88884ec322a3dba0532a7c96c4058486d11ff5",
+        "gitMode": "100644",
+        "role": "COPIED_ORIGINAL_FIXTURE_DATA_ONLY"
+      },
+      {
+        "path": "source/Packages/HanlinAppExtensionsSDK/Tests/HanlinMiniAppShareUITests/SystemFixtures/prepare_actions_lab.py",
+        "originalPath": "Packages/HanlinAppExtensionsSDK/Tests/HanlinMiniAppShareUITests/SystemFixtures/prepare_actions_lab.py",
+        "group": "source",
+        "repository": "davidpovarsky/hanlin-ai",
+        "git": "1fddbd140e04810d98bc83ecb56a4bcce73bbb03",
+        "bytes": 19002,
+        "sha256": "fe4de0f0829ae6da4fa5e0af6e1966a707b678b9df25db2f7a90bf6a4cf8a439",
+        "gitMode": "100644",
+        "role": "ORIGINAL_PREPARATION_ADAPTER"
+      },
+      {
+        "path": "source/Scripts/CI/IntegrationValidation/project_graph.py",
+        "originalPath": "Scripts/CI/IntegrationValidation/project_graph.py",
+        "group": "source",
+        "repository": "davidpovarsky/hanlin-ai",
+        "git": "ac1b665311ccfa391be78204a59c4b32d230ac6c",
+        "bytes": 27478,
+        "sha256": "3eee7fff804cb8cf6b51b5636a4388eae8759f11d314d109d8808378c0b513ef",
+        "gitMode": "100644",
+        "role": "ORIGINAL_IN_MEMORY_PARSER_AND_TWO_VALIDATORS"
+      },
+      {
+        "path": "source/Scripts/ProductSplit/extension_inventory.py",
+        "originalPath": "Scripts/ProductSplit/extension_inventory.py",
+        "group": "source",
+        "repository": "davidpovarsky/hanlin-ai",
+        "git": "f13116eae553fe5bca6ed98bd12dbf8b6c0588d0",
+        "bytes": 4427,
+        "sha256": "020031dea84ec3e5b5f09e399807b9fc1ea594c5bc0b7053b1fcade17cf4e3b0",
+        "gitMode": "100644",
+        "role": "STATIC_IMPORT"
+      },
+      {
+        "path": "source/Scripts/ProductSplit/miniapps_extensions.py",
+        "originalPath": "Scripts/ProductSplit/miniapps_extensions.py",
+        "group": "source",
+        "repository": "davidpovarsky/hanlin-ai",
+        "git": "09e05621651e6d3fd74e8c3fa83fa0a80836f39f",
+        "bytes": 9346,
+        "sha256": "f36059adddbfed78c83153a4aec9f87bc526995591ff65883e66d48e0b341ec3",
+        "gitMode": "100644",
+        "role": "ORIGINAL_IN_MEMORY_EXTENSION_GENERATOR"
+      },
+      {
+        "path": "source/Scripts/SDK/generate_manifest.py",
+        "originalPath": "Scripts/SDK/generate_manifest.py",
+        "group": "source",
+        "repository": "davidpovarsky/hanlin-ai",
+        "git": "64082e5c9d42031335e609381aee48f329b3671c",
+        "bytes": 27167,
+        "sha256": "9a7dd1f7f4d8ac3cb1234299a8cd02d0ca196025023bdaf542a5c88dccab3448",
+        "gitMode": "100644",
+        "role": "COPIED_TEST_DATA_ONLY"
+      },
+      {
+        "path": "source/Scripts/SDK/install.py",
+        "originalPath": "Scripts/SDK/install.py",
+        "group": "source",
+        "repository": "davidpovarsky/hanlin-ai",
+        "git": "591fc538e3718f4d13a7976aee41b5e5f20c2b44",
+        "bytes": 28245,
+        "sha256": "3b9a0fb22b96842b15a41e1dfae0caf1a3d3e6a944ce725112cf574945b8e6c7",
+        "gitMode": "100644",
+        "role": "COPIED_TEST_DATA_ONLY"
+      },
+      {
+        "path": "source/Scripts/SDK/native_artifacts.py",
+        "originalPath": "Scripts/SDK/native_artifacts.py",
+        "group": "source",
+        "repository": "davidpovarsky/hanlin-ai",
+        "git": "1452ae391816d1b35fe20818816bf3df87889cb6",
+        "bytes": 57346,
+        "sha256": "08b6e367c2deb42c460656c478af66283e375b18b9fd6d50a44a027e239c3fb2",
+        "gitMode": "100644",
+        "role": "COPIED_TEST_DATA_ONLY"
+      },
+      {
+        "path": "source/Scripts/SDK/tests/test_miniapp_share_adapter.py",
+        "originalPath": "Scripts/SDK/tests/test_miniapp_share_adapter.py",
+        "group": "source",
+        "repository": "davidpovarsky/hanlin-ai",
+        "git": "0b9ed6491cfd3ffc4f6ea8d5217b1b4f05f64f7d",
+        "bytes": 90912,
+        "sha256": "c1b8e6882cd6518e65b19b045383fd1613aa34e4d28ea8f8b0231710855265e5",
+        "gitMode": "100644",
+        "role": "UNMODIFIED_CURRENT_TEST_ENTRY"
+      },
+      {
+        "path": "source/Scripts/SDK/update_project.py",
+        "originalPath": "Scripts/SDK/update_project.py",
+        "group": "source",
+        "repository": "davidpovarsky/hanlin-ai",
+        "git": "47db0d76467d53c62b8ba96d6d4decc3f5aeaf03",
+        "bytes": 43612,
+        "sha256": "c526b8a168a34d6ee0ee730ff64f373f97e0659f97952d3d9be0f5502dc2d56c",
+        "gitMode": "100644",
+        "role": "IMPORT_ONLY_EXISTING_PBX_HELPERS"
+      }
+    ],
+    "changedPaths": [
+      {
+        "path": "Packages/HanlinAppExtensionsSDK/Tests/HanlinMiniAppShareUITests/SystemFixtures/prepare_actions_lab.py",
+        "mode": "100644",
+        "before": {
+          "git": "16589f24b93299aef29c693d0ccc1cbe65d60118",
+          "bytes": 18393,
+          "sha256": "5907e484b1cae044ca5b626e45295b04d86504c2d58fb91e483134b559e3f740"
+        },
+        "after": {
+          "git": "1fddbd140e04810d98bc83ecb56a4bcce73bbb03",
+          "bytes": 19002,
+          "sha256": "fe4de0f0829ae6da4fa5e0af6e1966a707b678b9df25db2f7a90bf6a4cf8a439"
+        }
+      },
+      {
+        "path": "Scripts/SDK/tests/test_miniapp_share_adapter.py",
+        "mode": "100644",
+        "before": {
+          "git": "49154d2caeb9a4288d3cdfbb6f860deb6ab45320",
+          "bytes": 79743,
+          "sha256": "b761ad862d1e935aa18b0d04b9d5251e31f8de4a006f894c64bdb8a86696c0f5"
+        },
+        "after": {
+          "git": "0b9ed6491cfd3ffc4f6ea8d5217b1b4f05f64f7d",
+          "bytes": 90912,
+          "sha256": "c1b8e6882cd6518e65b19b045383fd1613aa34e4d28ea8f8b0231710855265e5"
+        }
+      }
+    ],
+    "preservedValidator": "ac1b665311ccfa391be78204a59c4b32d230ac6c",
+    "actualCommitRequired": "Root must first publish and read back the integrated two-source commit and full tree. The subsequent input/source/checkout pins use that genuine commit, never the private computed root, 4e228 parent, a fabricated hash or an overlay.",
+    "selectionMeaning": "Only these two source identities change in the fourteen-file selection; full real checkout tree/index/namespace checks cover all other tracked and physical entries independently."
+  },
+  "fixedInputChanges": {
+    "sourceBasis": {
+      "baseCommit": null,
+      "baseTree": null,
+      "receivingParent": "4e228a82a4f146c64512c54d36f506661e8f0b3d",
+      "all14PathsQualifiedAtReceivingCommit": "PENDING_ACTUAL_COMMIT_JOIN"
+    },
+    "methodCounts": {
+      "originalMethodCount": 19,
+      "oldMethodCount": 17,
+      "addedMethodCount": 2
+    },
+    "assertionSites": {
+      "oldAssertionSites": 171,
+      "addedAssertionSites": 28,
+      "totalAssertionSites": 199,
+      "sourceCountsOnly": true
+    },
+    "originalMethodNames": [
+      "test_adding_adapter_to_legacy_share_or_main_app_is_rejected",
+      "test_duplicate_adapter_declaration_is_rejected",
+      "test_optional_adapter_has_one_shipping_owner",
+      "test_optional_preparation_accepts_complete_sdk580_profile",
+      "test_optional_preparation_binds_complete_sdk12_qa_profile",
+      "test_optional_preparation_binds_complete_sdk4cf_profile",
+      "test_optional_preparation_binds_complete_sdkqa44_profile",
+      "test_optional_preparation_binds_original_targets_storage_and_producers",
+      "test_optional_preparation_binds_sdk16_product_and_rejects_qa_projects",
+      "test_optional_preparation_preserves_sources_and_exact_original_app_switch",
+      "test_optional_preparation_refuses_occupied_or_overlapping_outputs",
+      "test_optional_preparation_rejects_incomplete_or_dirty_sdk_profiles",
+      "test_optional_preparation_rejects_mixed_incomplete_or_dirty_sdk12_profile",
+      "test_optional_preparation_rejects_mixed_incomplete_or_dirty_sdk4cf_profile",
+      "test_optional_preparation_rejects_mixed_incomplete_or_dirty_sdkqa44_profile",
+      "test_optional_preparation_rejects_mixed_sdk_profiles_before_writes",
+      "test_optional_preparation_rejects_stale_missing_or_ambiguous_sources",
+      "test_original_extension_generator_is_idempotent",
+      "test_stale_plain_share_dependency_is_rejected"
+    ],
+    "expectedQualifiedMethodNames": [
+      "__main__.MiniAppShareAdapterTests.test_adding_adapter_to_legacy_share_or_main_app_is_rejected",
+      "__main__.MiniAppShareAdapterTests.test_duplicate_adapter_declaration_is_rejected",
+      "__main__.MiniAppShareAdapterTests.test_optional_adapter_has_one_shipping_owner",
+      "__main__.MiniAppShareAdapterTests.test_original_extension_generator_is_idempotent",
+      "__main__.MiniAppShareAdapterTests.test_stale_plain_share_dependency_is_rejected",
+      "__main__.OptionalSystemSharePreparationTests.test_optional_preparation_accepts_complete_sdk580_profile",
+      "__main__.OptionalSystemSharePreparationTests.test_optional_preparation_binds_complete_sdk12_qa_profile",
+      "__main__.OptionalSystemSharePreparationTests.test_optional_preparation_binds_complete_sdk4cf_profile",
+      "__main__.OptionalSystemSharePreparationTests.test_optional_preparation_binds_complete_sdkqa44_profile",
+      "__main__.OptionalSystemSharePreparationTests.test_optional_preparation_binds_original_targets_storage_and_producers",
+      "__main__.OptionalSystemSharePreparationTests.test_optional_preparation_binds_sdk16_product_and_rejects_qa_projects",
+      "__main__.OptionalSystemSharePreparationTests.test_optional_preparation_preserves_sources_and_exact_original_app_switch",
+      "__main__.OptionalSystemSharePreparationTests.test_optional_preparation_refuses_occupied_or_overlapping_outputs",
+      "__main__.OptionalSystemSharePreparationTests.test_optional_preparation_rejects_incomplete_or_dirty_sdk_profiles",
+      "__main__.OptionalSystemSharePreparationTests.test_optional_preparation_rejects_mixed_incomplete_or_dirty_sdk12_profile",
+      "__main__.OptionalSystemSharePreparationTests.test_optional_preparation_rejects_mixed_incomplete_or_dirty_sdk4cf_profile",
+      "__main__.OptionalSystemSharePreparationTests.test_optional_preparation_rejects_mixed_incomplete_or_dirty_sdkqa44_profile",
+      "__main__.OptionalSystemSharePreparationTests.test_optional_preparation_rejects_mixed_sdk_profiles_before_writes",
+      "__main__.OptionalSystemSharePreparationTests.test_optional_preparation_rejects_stale_missing_or_ambiguous_sources"
+    ],
+    "exactOutcomeOracle": {
+      "classes": [
+        {
+          "name": "MiniAppShareAdapterTests",
+          "methods": [
+            "test_adding_adapter_to_legacy_share_or_main_app_is_rejected",
+            "test_duplicate_adapter_declaration_is_rejected",
+            "test_optional_adapter_has_one_shipping_owner",
+            "test_original_extension_generator_is_idempotent",
+            "test_stale_plain_share_dependency_is_rejected"
+          ]
+        },
+        {
+          "name": "OptionalSystemSharePreparationTests",
+          "methods": [
+            "test_optional_preparation_accepts_complete_sdk580_profile",
+            "test_optional_preparation_binds_complete_sdk12_qa_profile",
+            "test_optional_preparation_binds_complete_sdk4cf_profile",
+            "test_optional_preparation_binds_complete_sdkqa44_profile",
+            "test_optional_preparation_binds_original_targets_storage_and_producers",
+            "test_optional_preparation_binds_sdk16_product_and_rejects_qa_projects",
+            "test_optional_preparation_preserves_sources_and_exact_original_app_switch",
+            "test_optional_preparation_refuses_occupied_or_overlapping_outputs",
+            "test_optional_preparation_rejects_incomplete_or_dirty_sdk_profiles",
+            "test_optional_preparation_rejects_mixed_incomplete_or_dirty_sdk12_profile",
+            "test_optional_preparation_rejects_mixed_incomplete_or_dirty_sdk4cf_profile",
+            "test_optional_preparation_rejects_mixed_incomplete_or_dirty_sdkqa44_profile",
+            "test_optional_preparation_rejects_mixed_sdk_profiles_before_writes",
+            "test_optional_preparation_rejects_stale_missing_or_ambiguous_sources"
+          ]
+        }
+      ],
+      "totalMethods": 19,
+      "terminal": {
+        "returnCode": 0,
+        "summaryTests": 19,
+        "summary": "OK",
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0,
+        "expectedFailures": 0,
+        "unexpectedSuccesses": 0
+      },
+      "noSuccessFromExpectedCounts": true,
+      "actual": null
+    },
+    "exactOriginalSeventeenRelativeQualifiedOrderPreserved": true,
+    "newNegativeSubtests": {
+      "count": 11,
+      "enumeration": [
+        "mixed:HostIntegration/install.py",
+        "mixed:Examples/ActionsLab/generate.py",
+        "only:qa-project",
+        "missing:Package.swift",
+        "missing:HostIntegration/install.py",
+        "missing:Examples/ActionsLab/generate.py",
+        "missing:Examples/ActionsLab/project.yml",
+        "missing:Examples/ActionsLab/Sources/ActionsLabApp.swift",
+        "missing:Examples/ActionsLab/Info.plist",
+        "missing:Examples/ActionsLab/Group.entitlements",
+        "dirty:installer"
+      ],
+      "notExtraPrintedMethods": true
+    },
+    "sourceDerivedFixtureAllocations": {
+      "test_optional_preparation_preserves_sources_and_exact_original_app_switch": 1,
+      "test_optional_preparation_binds_original_targets_storage_and_producers": 1,
+      "test_optional_preparation_rejects_stale_missing_or_ambiguous_sources": 5,
+      "test_optional_preparation_refuses_occupied_or_overlapping_outputs": 8,
+      "test_optional_preparation_accepts_complete_sdk580_profile": 1,
+      "test_optional_preparation_rejects_mixed_sdk_profiles_before_writes": 2,
+      "test_optional_preparation_rejects_incomplete_or_dirty_sdk_profiles": 16,
+      "test_optional_preparation_binds_complete_sdk12_qa_profile": 1,
+      "test_optional_preparation_rejects_mixed_incomplete_or_dirty_sdk12_profile": 13,
+      "test_optional_preparation_binds_sdk16_product_and_rejects_qa_projects": 4,
+      "test_optional_preparation_binds_complete_sdk4cf_profile": 1,
+      "test_optional_preparation_rejects_mixed_incomplete_or_dirty_sdk4cf_profile": 10,
+      "test_optional_preparation_binds_complete_sdkqa44_profile": 1,
+      "test_optional_preparation_rejects_mixed_incomplete_or_dirty_sdkqa44_profile": 11
+    },
+    "totalFixturePairsSourceDerived": 75,
+    "totalTemporaryRepositoriesSourceDerived": 150,
+    "maxFixturePairsWithinOneMethod": 16,
+    "forecastPrecision": "Source-derived allocations, not observed child counts or measured RAM/time/disk. Original tests clean their registered TemporaryDirectories; the controller must still observe empty owned tmp and retain failures.",
+    "historicalInputMetadata": "Keep old source/intake/physical-GCP authorities explicitly historical. The hosted controller measures fresh selected tools and uses RUNNER_TEMP; this plan does not retarget the GCP stager, materialization reader, root or lease.",
+    "sdkDataLineage": "Keep sdkEmbeddedDataCommit=4cf4a56d3967c422bf33d8108b0344dc471a817b as the retained original fixture-data basis. Add the explicit shared QA44 seven-row source/arm authority from SOURCE e7ac. Do not relabel every older embedded profile as originating from one QA arm. The pinned entire new test body and input digest bind the additional data.",
+    "oldActualAcceptance": "Keep the previous seventeen-method PASS and all three earlier failures unchanged; future nineteen is NOT_RUN."
+  },
+  "requiredExistingPythonBindings": {
+    "sourceCommitAndTree": {
+      "lines": [
+        19,
+        20
+      ],
+      "after": null
+    },
+    "entireInputPin": {
+      "line": 34,
+      "after": null
+    },
+    "exactLiteralSites": [
+      {
+        "line": 354,
+        "before": "assert sorted(seen)==inputs[\"originalMethodNames\"] and len(seen)==len(set(seen))==17",
+        "proposedAfter": "assert sorted(seen)==inputs[\"originalMethodNames\"] and len(seen)==len(set(seen))==19",
+        "kind": "Fixed acceptance cardinality/selected-byte literal only; no predicate relaxation."
+      },
+      {
+        "line": 356,
+        "before": "assert len(re.findall(r\"^test_\\w+ \\([^\\n]+\\) \\.\\.\\. .+$\",text,re.M))==17",
+        "proposedAfter": "assert len(re.findall(r\"^test_\\w+ \\([^\\n]+\\) \\.\\.\\. .+$\",text,re.M))==19",
+        "kind": "Fixed acceptance cardinality/selected-byte literal only; no predicate relaxation."
+      },
+      {
+        "line": 357,
+        "before": "r\"^Ran 17 tests in [0-9.]+s$\"",
+        "proposedAfter": "r\"^Ran 19 tests in [0-9.]+s$\"",
+        "kind": "Fixed acceptance cardinality/selected-byte literal only; no predicate relaxation."
+      },
+      {
+        "line": 385,
+        "before": "assert len(inputs[\"sourceFiles\"])==14 and inputs[\"originalMethodCount\"]==17 and inputs[\"oldMethodCount\"]==15 and inputs[\"addedMethodCount\"]==2",
+        "proposedAfter": "assert len(inputs[\"sourceFiles\"])==14 and inputs[\"originalMethodCount\"]==19 and inputs[\"oldMethodCount\"]==17 and inputs[\"addedMethodCount\"]==2",
+        "kind": "Fixed acceptance cardinality/selected-byte literal only; no predicate relaxation."
+      },
+      {
+        "line": 386,
+        "before": "assert inputs[\"oldAssertionSites\"]==143 and inputs[\"addedAssertionSites\"]==28 and inputs[\"totalAssertionSites\"]==171",
+        "proposedAfter": "assert inputs[\"oldAssertionSites\"]==171 and inputs[\"addedAssertionSites\"]==28 and inputs[\"totalAssertionSites\"]==199",
+        "kind": "Fixed acceptance cardinality/selected-byte literal only; no predicate relaxation."
+      },
+      {
+        "line": 388,
+        "before": "assert sum(row[\"bytes\"] for row in selected)==638047 and len({row[\"path\"] for row in selected})==14",
+        "proposedAfter": "assert sum(row[\"bytes\"] for row in selected)==649825 and len({row[\"path\"] for row in selected})==14",
+        "kind": "Fixed acceptance cardinality/selected-byte literal only; no predicate relaxation."
+      },
+      {
+        "line": 391,
+        "before": "assert inputs[\"originalMethodNames\"]==sorted(inputs[\"originalMethodNames\"]) and len(set(inputs[\"originalMethodNames\"]))==17",
+        "proposedAfter": "assert inputs[\"originalMethodNames\"]==sorted(inputs[\"originalMethodNames\"]) and len(set(inputs[\"originalMethodNames\"]))==19",
+        "kind": "Fixed acceptance cardinality/selected-byte literal only; no predicate relaxation."
+      },
+      {
+        "line": 392,
+        "before": "assert len(inputs[\"expectedQualifiedMethodNames\"])==17 and len(set(inputs[\"expectedQualifiedMethodNames\"]))==17",
+        "proposedAfter": "assert len(inputs[\"expectedQualifiedMethodNames\"])==19 and len(set(inputs[\"expectedQualifiedMethodNames\"]))==19",
+        "kind": "Fixed acceptance cardinality/selected-byte literal only; no predicate relaxation."
+      },
+      {
+        "line": 359,
+        "before": " return {\"actualMethodNames\":seen,\"actualQualifiedMethodNames\":qualified,\"count\":17,\"allExactOkLines\":True,\"skips\":0,\"errors\":0,\"failures\":0,\"expectedFailures\":0,\"unexpectedSuccesses\":0,\"summary\":\"Ran17/OK\",\"stdout\":digest(stdout),\"stderr\":digest(stderr),\"oldMethodCount\":15,\"addedMethodCount\":2,\"sourceDefinedAssertionSites\":171,\"subtestsAreNotAdditionalReportedMethods\":True,\"independentRawReview\":\"PENDING\"}",
+        "proposedAfter": " return {\"actualMethodNames\":seen,\"actualQualifiedMethodNames\":qualified,\"count\":19,\"allExactOkLines\":True,\"skips\":0,\"errors\":0,\"failures\":0,\"expectedFailures\":0,\"unexpectedSuccesses\":0,\"summary\":\"Ran19/OK\",\"stdout\":digest(stdout),\"stderr\":digest(stderr),\"oldMethodCount\":17,\"addedMethodCount\":2,\"sourceDefinedAssertionSites\":199,\"subtestsAreNotAdditionalReportedMethods\":True,\"independentRawReview\":\"PENDING\"}",
+        "kind": "Truthful fixed result/lineage/source-count metadata; complete raw logs and exact method-list comparisons stay."
+      }
+    ],
+    "diagnosticOnlyWording": "Change the oracle diagnostic 'exact original seventeen outcomes required' to 'exact original nineteen outcomes required'; do not change the condition.",
+    "inputOnlySwapWouldRefuse": true,
+    "preservedAlgorithm": "Only fixed source/pin/count/summary/source-lineage literals need adaptation. Same regex extraction, uniqueness, exact names/order, no skipped/expected-failed/unexpected-success checks, raw log digests, one command and closure predicate.",
+    "functionScope": "The existing share17_oracle needs closed numeric/metadata literal updates. The other twenty-nine original function bodies can remain whole-identical. No new function, process engine or test harness is necessary."
+  },
+  "selectorAndWorkflowPlan": {
+    "minimalCompatibilityChoice": "Retain the existing closed HanlinMiniAppSharePortable17 selector as a legacy route identifier, with empty selector remaining Audit5. Do not add a third choice or arbitrary ref/command input.",
+    "humanLabels": "Update only the Share job/step display text to say original Share preparation module, 19 methods, fixed QA44 source. Legacy internal share17/original-seventeen names are identifiers, not an acceptance count; the actual oracle must say 19.",
+    "noSemanticLabelAssumption": "If Root chooses a renamed closed selector instead, that is a separate explicit fixed-value decision; it is not silently included here.",
+    "sourceCheckout": "Only replace the Share side of the existing fixed checkout conditional with the genuine future product commit; keep 9308600a2b55ea5a11a40263f65e6ae44e751155 for empty-selector Audit.",
+    "inlineController": "Replace exactly the Share inline body with its reviewed fixed-literal derivative; every other job, condition, action, timeout, artifact-root expression and concurrency rule stays.",
+    "outsideJobPrefix": {
+      "git": "53f84ae7a2996e178d6db6deb1ccb5f586092fd7",
+      "bytes": 234598,
+      "sha256": "f55dcca80d4fec52b5e4afddd973e69625413e123a131b087581016879566dbb"
+    },
+    "emptySelectorAuditStep": {
+      "git": "66533421caef218e8cedd10c72768045b100b352",
+      "bytes": 48090,
+      "sha256": "dcee291e4adc84f1c83ed9a999600ac95c587f30b5240aa8020f63475fe8bce8"
+    },
+    "artifactStep": {
+      "git": "4606ed60f2648176abadbd78435c5cdb5fef0522",
+      "bytes": 660,
+      "sha256": "4f81ec200aaab63ad8c65223f8731671c7fa4cc4b25825097b89727dcd11df59"
+    },
+    "noNewPipeline": true,
+    "nativeAndOtherJobs": 30,
+    "allThirtyExclusionExpressionsPreserved": true,
+    "nodeSetupStillEmptySelectorOnly": true
+  },
+  "unchangedCustodyAndBounds": {
+    "pythonVersion": "3.12.3",
+    "optimization": 0,
+    "controllerRAMBytes": 67108864,
+    "descendantRAMBytes": 201326592,
+    "combinedRAMBytes": 268435456,
+    "wholeExecutionNamespaceBytes": 134217728,
+    "receiptReserveBytes": 8388608,
+    "combinedFixtureLogBytes": 4194304,
+    "indexAndCanonicalBaselineLimitBytes": 8388608,
+    "commandSeconds": 180,
+    "checkedWholeSeconds": 210,
+    "cleanupSeconds": {
+      "term": 5,
+      "kill": 5,
+      "wait": 1
+    },
+    "originalEntryResiduals": {
+      "ramBytes": 2684354560,
+      "diskBytes": 2281701376
+    },
+    "actualGatesUnchanged": true,
+    "fullStageZeroIndex": "Existing parsed full ls-tree and ls-files equality with genuine pinned HEAD/tree, unique paths and clean status, measured count.",
+    "fullNamespace": "Existing full path/kind/mode/link canonical baseline file, whole digest and count tuple; fresh full pre/post scans, physical control identity and immutable source/Git metadata/tool/closed-log joins.",
+    "hardcoded30849": false,
+    "hardcoded30864": false,
+    "noIndexOrNamespaceCountSubstitution": true,
+    "memoryLifetimeFixesPreserved": "Keep both byte releases and the canonical count/digest representation; never restore a live full baseline list.",
+    "processAndReturn": "Same owned subreaper/family admission, deadlines, only owned termination if necessary, two terminal absence samples, log closure, noncreating later observation boundary, unconditional lock release/close and final reserve.",
+    "noFreshAdmissionOrFitClaim": true,
+    "hostedStepTimeoutSeconds": 240,
+    "hostedTimeoutPrecision": "The existing Share step has timeout-minutes: 4. This is the hosted step deadline, not an assertion about a separate remote provider watchdog."
+  },
+  "actualAndFuture": {
+    "candidateSyntax": "NOT_RUN",
+    "originalNineteen": "NOT_RUN",
+    "prepareActionsLab": "NOT_RUN",
+    "originalInstallersAndGenerators": "NOT_RUN",
+    "nativeShareEleven": "NOT_RUN",
+    "hostedVsGCPDistinct": true,
+    "actualArtifactMembership": "Bind only after real terminal artifact metadata/uploader count; do not assume the prior successful22-member inventory or reuse its IDs.",
+    "nextOperation": "After Root supplies the genuine integrated product commit/tree and confirms this minimal plan, author one closed input/Python/workflow data successor with complete inverses and source peer. Root remains sole syntax/dispatch/archive operator.",
+    "realQA44CheckoutPreparation": "NOT_RUN",
+    "fixtureInternalPreparation": "The future original unittest methods invoke the original preparer against their own genuine temporary Git fixtures. That is distinct from preparation or generation in a real complete SDK QA checkout."
+  }
+}

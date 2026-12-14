@@ -1,0 +1,534 @@
+{
+  "schema": "ROOT_INDEPENDENT_SHARE_QA44_PROFILE_SOURCE_REVIEW_V1",
+  "repository": "davidpovarsky/hanlin-ai",
+  "reviewer": "agent-d14b8a6f85cc47e1a22c53d1d47477a3",
+  "author": "agent-9c293c1cf55e4140a146da3aff2a16c1",
+  "verdict": "CLEAR_SOURCE_ONLY_ADDITIVE_ORIGINAL_QA44_PROFILE_AND_TWO_METHODS",
+  "corrections": [],
+  "source": {
+    "git": "e7ac3e6d33b71bc723644ec60a4cf9c6b45223d8",
+    "bytes": 31602,
+    "sha256": "4cc666c5186a7c5590ef51c0cb9903ef0cf1689225e7d92882a4fb5328f0ff94"
+  },
+  "authorRecord": {
+    "git": "bcd051abfa36939041c9f8c0671f5697b6924055",
+    "bytes": 4002,
+    "sha256": "1281759bdef3e762211a0d43f49e42a4490c30fed8d8498e795aad4f7dd43291"
+  },
+  "mechanics": {
+    "git": "e1f54c22daf32ca6dbdc18b92bd1ed003e048e23",
+    "bytes": 104534,
+    "sha256": "155eef583777f7eb2110252617071ba37c8e13da4b2a9763a41ce6d058854b58"
+  },
+  "patch": {
+    "git": "0a5399098b2c6a15d35176a708c4a57a129ee39e",
+    "bytes": 14611,
+    "sha256": "c688611defc9d86b2fae0f2aa382d1093cbceb3a7c4587e27a6e723255df6e78"
+  },
+  "futureHostedDataPlan": {
+    "git": "05f842e817e21ec452152d6c2632c17bb3775bc8",
+    "bytes": 31145,
+    "sha256": "8374b6d60a0c90d5e57256ef01e8473063208d7c9f1c175e06277f0a97f08c10"
+  },
+  "receiving": {
+    "commit": "4e228a82a4f146c64512c54d36f506661e8f0b3d",
+    "tree": "cce476f51cb9d0857baf3c28274d7e641d795b13",
+    "sourceOnlyComputedTree": "308523ff6c86fa98cc6811a05916edc1fa4c7c28",
+    "all9CompleteTreesFreshRead": true,
+    "PR87FreshHeadExact": true
+  },
+  "wholeFileMechanics": [
+    {
+      "path": "Packages/HanlinAppExtensionsSDK/Tests/HanlinMiniAppShareUITests/SystemFixtures/prepare_actions_lab.py",
+      "before": {
+        "git": "16589f24b93299aef29c693d0ccc1cbe65d60118",
+        "bytes": 18393,
+        "sha256": "5907e484b1cae044ca5b626e45295b04d86504c2d58fb91e483134b559e3f740"
+      },
+      "after": {
+        "git": "1fddbd140e04810d98bc83ecb56a4bcce73bbb03",
+        "bytes": 19002,
+        "sha256": "fe4de0f0829ae6da4fa5e0af6e1966a707b678b9df25db2f7a90bf6a4cf8a439"
+      },
+      "groups": [
+        {
+          "label": "add-complete-shared-qa44-profile",
+          "offset": 2454,
+          "before": {
+            "git": "43dee16231177d6b131232943a84437a10738947",
+            "bytes": 142,
+            "sha256": "abfca6edbdb0e77ffd653d8a0918aa5de58a77a05667a7c1b42b59f5c51bbfb7"
+          },
+          "after": {
+            "git": "595f6177482f6a4070fc706edff78f0f5ba320d8",
+            "bytes": 379,
+            "sha256": "21d7cc28258412536edb4e74ad257d699c085fad911096c4666cc1a37d18ac54"
+          }
+        },
+        {
+          "label": "bind-original-qa44-main-bundle",
+          "offset": 2833,
+          "before": {
+            "git": "90df5aa9bb38b98feb172e93288c1f9a36e747d7",
+            "bytes": 168,
+            "sha256": "153d4af58c74068224cd9b06f1e3c2e3ab836e2e1c3e3806f3ba5b3cfa6a4ba6"
+          },
+          "after": {
+            "git": "61758b36ee5f2b85d1faf9701012bcefbaabf0cd",
+            "bytes": 304,
+            "sha256": "6c892275f45e777cfc67c667f164a4172a1f80bc57458d4552dc87ce98b0c52b"
+          }
+        },
+        {
+          "label": "append-one-complete-profile",
+          "offset": 3631,
+          "before": {
+            "git": "89ab412e8f6ba2a9c480033343bc1f58cba6b490",
+            "bytes": 20,
+            "sha256": "ada0da1a58983e633924ad20b6c6f6259161e28ba2a05f7136a33e36a8f5653e"
+          },
+          "after": {
+            "git": "161c6ccd1768fdd2bffb367cd7fc238259ab5305",
+            "bytes": 41,
+            "sha256": "6718c7005c60999bc74344bdc51dc0bfb7e010ca3913e66019009800b6a1bdad"
+          }
+        },
+        {
+          "label": "classify-complete-profile-for-original-app-insertions",
+          "offset": 9117,
+          "before": {
+            "git": "2e9bdec507c9fbfeb2477ade086c70ee61719292",
+            "bytes": 17,
+            "sha256": "4648d7d018b892b150f93340e12548666a87b4f4d6ce75164ae2d9a2b922498f"
+          },
+          "after": {
+            "git": "67b4cecc523c99800cfffa8312b5ad3c404a2999",
+            "bytes": 176,
+            "sha256": "c582a3941bd8503f69f14c03cb8ccff2d9eb1e3cf6d68117af83b5a42ca2cd98"
+          }
+        },
+        {
+          "label": "select-existing-derived-qa-binding",
+          "offset": 10314,
+          "before": {
+            "git": "c9aaaaa6daf6d691c936fbc5e503b459ef4da31e",
+            "bytes": 149,
+            "sha256": "db5c7b6784364876c278e5cb9fbf5c92f2adb947d9869627aea88fe2b051614b"
+          },
+          "after": {
+            "git": "3802b44b9c6be55cdcd2f8816a9fa06cf1dfe4fe",
+            "bytes": 211,
+            "sha256": "f9d1bfda7e275718dee4aa7f9d0b2119272882e2e62b3e1474ec9ded3948854e"
+          }
+        },
+        {
+          "label": "bind-derived-ui-and-extension-to-matched-main",
+          "offset": 15139,
+          "before": {
+            "git": "2468a5011eec66c87c0489e603ab558445cc0d3d",
+            "bytes": 57,
+            "sha256": "7b5945d77360aaf75a8d653f0367f57b83b1f1e3571f7d6730a45f89e53cb63e"
+          },
+          "after": {
+            "git": "6d175fbf469537d24b281b1cfa7065ae774435db",
+            "bytes": 51,
+            "sha256": "3807f4acad1f8bd8f344efe5bb703a8fa34135bf98508fe12989c2716b4f5f23"
+          }
+        }
+      ],
+      "fullForward": true,
+      "fullReverse": true,
+      "patch": {
+        "git": "01558578d3906b90f094a4cc6b384582e32af8a7",
+        "bytes": 2896,
+        "sha256": "4eebf51ba1e1879620df24b32e140d099338eaa42df0a90a50167ad669ba54d3"
+      },
+      "hunks": 5,
+      "added": 18,
+      "removed": 3
+    },
+    {
+      "path": "Scripts/SDK/tests/test_miniapp_share_adapter.py",
+      "before": {
+        "git": "49154d2caeb9a4288d3cdfbb6f860deb6ab45320",
+        "bytes": 79743,
+        "sha256": "b761ad862d1e935aa18b0d04b9d5251e31f8de4a006f894c64bdb8a86696c0f5"
+      },
+      "after": {
+        "git": "0b9ed6491cfd3ffc4f6ea8d5217b1b4f05f64f7d",
+        "bytes": 90912,
+        "sha256": "c1b8e6882cd6518e65b19b045383fd1613aa34e4d28ea8f8b0231710855265e5"
+      },
+      "groups": [
+        {
+          "label": "add-exact-qa44-seven-input-fixture",
+          "offset": 36751,
+          "before": {
+            "git": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+            "bytes": 0,
+            "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+          },
+          "after": {
+            "git": "474eda0fbfed39762b5d50f44a574c752bcff471",
+            "bytes": 4092,
+            "sha256": "cd57852acfa729fd7a839fcdb885181ab7f2f2d4accdd630cdfa197a9c1fe6d4"
+          }
+        },
+        {
+          "label": "add-two-original-helper-based-qa44-methods",
+          "offset": 83788,
+          "before": {
+            "git": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+            "bytes": 0,
+            "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+          },
+          "after": {
+            "git": "5a1904190ffee849df393db4657c0dd3b86362e8",
+            "bytes": 7077,
+            "sha256": "a913e70f3e47c01b7c5dfb920926c0cf3d74eba98eda4e52a408f730a94975ae"
+          }
+        }
+      ],
+      "fullForward": true,
+      "fullReverse": true,
+      "patch": {
+        "git": "da95cd680ba2af2690ec2e88ae73763ef179b1c0",
+        "bytes": 11715,
+        "sha256": "7707c34928696fd2f5efd6d22dc5f78f54a2faa161235184f6390e0381dedf51"
+      },
+      "hunks": 2,
+      "added": 219,
+      "removed": 0
+    }
+  ],
+  "independentSourceAndTreeJoins": {
+    "bothArmSevenInputs": [
+      {
+        "arm": "baselineOuterExact",
+        "vector": {
+          "git": "9197d084204b686037307e1e061d47dc5d3fec3e",
+          "bytes": 7797,
+          "sha256": "89997790ef8090bfa18df3d1415b14baa3b4d45c40ae6cea7caf06f510e8b80f"
+        },
+        "selected": [
+          {
+            "path": "Package.swift",
+            "bytes": 539,
+            "sha256": "4ec9bd793dcf3fca0e1a79dff942cb578f5b6a81c19418cfb34cd8a42cd5375e",
+            "git": "3bbef116b038d81a7a5550fa6fe35db09e3a7e13",
+            "mode": "100644"
+          },
+          {
+            "path": "HostIntegration/install.py",
+            "bytes": 2119,
+            "sha256": "216574cc16d5be613a5c68bb843fcd29a297a9315d3b28aba43bfc592e4b536d",
+            "git": "d96dacfba0cbf2ff84b079a5cf5985a73bb4e4f4",
+            "mode": "100644"
+          },
+          {
+            "path": "Examples/ActionsLab/generate.py",
+            "bytes": 3869,
+            "sha256": "0d38ae9e7dfebfe1a4dae5c5485b3eedca0c292a14ce88682ab2bc3a940ae4b1",
+            "git": "e26b0d39118a97f6a4f9d8283054a21ca5c814e6",
+            "mode": "100644"
+          },
+          {
+            "path": "Examples/ActionsLab/project.yml",
+            "bytes": 3899,
+            "sha256": "797081e74e234cd8f4e350ac094c21eddf61024905f6c6a27ddfb2ca36acf499",
+            "git": "4ede047fb2e96363d173dcf94e491a4e84d5f5a1",
+            "mode": "100644"
+          },
+          {
+            "path": "Examples/ActionsLab/Sources/ActionsLabApp.swift",
+            "bytes": 2237,
+            "sha256": "2a28c5bfb1014d90992b4cad67e9c5c313c340b7bd7ce39cef33cbe61dafe4f8",
+            "git": "26023b366f0a96233b6b0f0140b1a874597d710d",
+            "mode": "100644"
+          },
+          {
+            "path": "Examples/ActionsLab/Info.plist",
+            "bytes": 1161,
+            "sha256": "29fa63d5d8051c34afd5716c20383a73c69230ab7671d8d3bbe1efb8648666d7",
+            "git": "be7e9fd74be7317e792562e72cb8b06816d23d9b",
+            "mode": "100644"
+          },
+          {
+            "path": "Examples/ActionsLab/Group.entitlements",
+            "bytes": 296,
+            "sha256": "fafc2ed1ace17c13faa3bc7938a00ac3e6579093918c95143087b8a41f3011ad",
+            "git": "3c6c91362e29af0add8950a92f3a67fb5f1c5403",
+            "mode": "100644"
+          }
+        ]
+      },
+      {
+        "arm": "candidateOuterProof",
+        "vector": {
+          "git": "f78c7f4a8b0c53bc4161c167dbd8a1b22f8d0487",
+          "bytes": 7797,
+          "sha256": "a31bfe637c68f5863eb58b65a9448117c19bb163f63b82aeffbbeb2869e4f2b7"
+        },
+        "selected": [
+          {
+            "path": "Package.swift",
+            "bytes": 539,
+            "sha256": "4ec9bd793dcf3fca0e1a79dff942cb578f5b6a81c19418cfb34cd8a42cd5375e",
+            "git": "3bbef116b038d81a7a5550fa6fe35db09e3a7e13",
+            "mode": "100644"
+          },
+          {
+            "path": "HostIntegration/install.py",
+            "bytes": 2119,
+            "sha256": "216574cc16d5be613a5c68bb843fcd29a297a9315d3b28aba43bfc592e4b536d",
+            "git": "d96dacfba0cbf2ff84b079a5cf5985a73bb4e4f4",
+            "mode": "100644"
+          },
+          {
+            "path": "Examples/ActionsLab/generate.py",
+            "bytes": 3869,
+            "sha256": "0d38ae9e7dfebfe1a4dae5c5485b3eedca0c292a14ce88682ab2bc3a940ae4b1",
+            "git": "e26b0d39118a97f6a4f9d8283054a21ca5c814e6",
+            "mode": "100644"
+          },
+          {
+            "path": "Examples/ActionsLab/project.yml",
+            "bytes": 3899,
+            "sha256": "797081e74e234cd8f4e350ac094c21eddf61024905f6c6a27ddfb2ca36acf499",
+            "git": "4ede047fb2e96363d173dcf94e491a4e84d5f5a1",
+            "mode": "100644"
+          },
+          {
+            "path": "Examples/ActionsLab/Sources/ActionsLabApp.swift",
+            "bytes": 2237,
+            "sha256": "2a28c5bfb1014d90992b4cad67e9c5c313c340b7bd7ce39cef33cbe61dafe4f8",
+            "git": "26023b366f0a96233b6b0f0140b1a874597d710d",
+            "mode": "100644"
+          },
+          {
+            "path": "Examples/ActionsLab/Info.plist",
+            "bytes": 1161,
+            "sha256": "29fa63d5d8051c34afd5716c20383a73c69230ab7671d8d3bbe1efb8648666d7",
+            "git": "be7e9fd74be7317e792562e72cb8b06816d23d9b",
+            "mode": "100644"
+          },
+          {
+            "path": "Examples/ActionsLab/Group.entitlements",
+            "bytes": 296,
+            "sha256": "fafc2ed1ace17c13faa3bc7938a00ac3e6579093918c95143087b8a41f3011ad",
+            "git": "3c6c91362e29af0add8950a92f3a67fb5f1c5403",
+            "mode": "100644"
+          }
+        ]
+      }
+    ],
+    "preservedHelpers": [
+      {
+        "name": "git",
+        "identity": {
+          "git": "cf8f965c83895841d6ef800eb5c65fa60ad7c32d",
+          "bytes": 201,
+          "sha256": "d93d5d85bc4fcbe09dc14e799016083ca04e922b9b053af45aa7650a4d558231"
+        }
+      },
+      {
+        "name": "checkout_inputs",
+        "identity": {
+          "git": "ed4c030672e6cac065f72756fe7fd1de1c132708",
+          "bytes": 1521,
+          "sha256": "f40a6e47be8925c4d12ec2b13b9abd95233bb7cf88625217b7d9d012f1c533e0"
+        }
+      },
+      {
+        "name": "refuse_symlinks",
+        "identity": {
+          "git": "5625103c94dc9d7f25e72cd68fa46dee2b18d1f6",
+          "bytes": 304,
+          "sha256": "ef4f6c53bb5b0c0773356ccc9a8f75ab5fb3d78dbc33b022aeeb659d282fee0d"
+        }
+      },
+      {
+        "name": "main",
+        "identity": {
+          "git": "ee8d097165d46e6fea2be99eba87a9b60683d28f",
+          "bytes": 1805,
+          "sha256": "fc34bdd9cf90fadf672a2ca136cf79219053405d85ab080597b4da697fad428a"
+        }
+      }
+    ],
+    "preservedOperations": [
+      {
+        "name": "full-profile-and-canonical-fixture-refusal",
+        "identity": {
+          "git": "496958572ea6f07c60225022e4571c83f95c0729",
+          "bytes": 637,
+          "sha256": "3db9c9ca4c3c0b9a2acdd9a66205347ecc4c773134543a0ec09f919792264c19"
+        }
+      },
+      {
+        "name": "original-app-insertion-loop",
+        "identity": {
+          "git": "69abce32433b31e863d0d2d42a0bdce5fb4b6ef1",
+          "bytes": 205,
+          "sha256": "e0611853ae5390add2fdcfbf7aacebf72b4f263cacaa5fb5294ae808aaf1ebb2"
+        }
+      },
+      {
+        "name": "original-four-producer-command-plan",
+        "identity": {
+          "git": "2d56421d310ea5568afb7d00ee7f6ce192af5367",
+          "bytes": 693,
+          "sha256": "a992086d0514b05eba12f603ef757218b922b3b6a34e68104afae438b4f1f596"
+        }
+      },
+      {
+        "name": "derived-only-bundle-and-plist-materialization",
+        "identity": {
+          "git": "8004284f7365cbfad481629deb16e45ff5a08470",
+          "bytes": 1025,
+          "sha256": "6294e72cb479a81b471749d153c927ed326ca537918f674667e069e9231ff12c"
+        }
+      },
+      {
+        "name": "all-output-admission-before-first-write",
+        "identity": {
+          "git": "1a6afe931781d6655c3f7be8bf962f75476565e7",
+          "bytes": 339,
+          "sha256": "de0064e6d3bc07ea210fa3f13dc2d208434d582926fd3a6c56960db839d238ac"
+        }
+      }
+    ],
+    "treeChanges": [
+      {
+        "path": "Packages/HanlinAppExtensionsSDK/Tests/HanlinMiniAppShareUITests/SystemFixtures/prepare_actions_lab.py",
+        "type": "blob",
+        "before": "16589f24b93299aef29c693d0ccc1cbe65d60118",
+        "after": "1fddbd140e04810d98bc83ecb56a4bcce73bbb03"
+      },
+      {
+        "path": "Packages/HanlinAppExtensionsSDK/Tests/HanlinMiniAppShareUITests/SystemFixtures",
+        "type": "tree",
+        "before": "9f81ba4e76ecfc0cb4f26951131d82e73ab2b977",
+        "after": "33ca0004c2c01bfaa8e9e1e2bbf7d812b4a239f8"
+      },
+      {
+        "path": "Packages/HanlinAppExtensionsSDK/Tests/HanlinMiniAppShareUITests",
+        "type": "tree",
+        "before": "f58c8228afb6eb1c54870821a185f0bf763671b0",
+        "after": "d94500fdc0ceea0445ab041684dcbec7a401697a"
+      },
+      {
+        "path": "Scripts/SDK/tests/test_miniapp_share_adapter.py",
+        "type": "blob",
+        "before": "49154d2caeb9a4288d3cdfbb6f860deb6ab45320",
+        "after": "0b9ed6491cfd3ffc4f6ea8d5217b1b4f05f64f7d"
+      },
+      {
+        "path": "Packages/HanlinAppExtensionsSDK/Tests",
+        "type": "tree",
+        "before": "e1f0061df527031d606dc6568fcd948504eb2990",
+        "after": "3617954a4cadc26bceeffd24b1148ac5cc98c3ba"
+      },
+      {
+        "path": "Scripts/SDK/tests",
+        "type": "tree",
+        "before": "522b066637ad5ad0f89e59a2748020c91abe4cf5",
+        "after": "2a46a24ccad6dd9d35b69e10b695076c196bfd76"
+      },
+      {
+        "path": "Packages/HanlinAppExtensionsSDK",
+        "type": "tree",
+        "before": "6db6b033fc56cd880f6c761f25421b29773a934c",
+        "after": "ccd161efdc8a7198ccc9871bbba6c7c552fcedcf"
+      },
+      {
+        "path": "Scripts/SDK",
+        "type": "tree",
+        "before": "1f1e0b3beb5091d7e7a7a0d8a1e33760103d4cfc",
+        "after": "77ece261b0341c21797cda1a82127e77cea9374d"
+      },
+      {
+        "path": "Packages",
+        "type": "tree",
+        "before": "395d4cd5c28890e090d8b15f69e43dbc1a8d6a99",
+        "after": "c8d9bfb86e8f5a4180dc183d56458745e82a1ab6"
+      },
+      {
+        "path": "Scripts",
+        "type": "tree",
+        "before": "8fad836fbe7a020cfca4b8fce811570c56ec2204",
+        "after": "ea119e74b89affd61f016dc4ba53e470277c2f68"
+      }
+    ],
+    "all9TreesFullFreshReadback": true,
+    "exactLeafChanges": 2,
+    "sourceOnlyRoot": "308523ff6c86fa98cc6811a05916edc1fa4c7c28",
+    "EvidencePreserved": "ccb10913f0a1b7215cf1dc0b5d5ea427918b4f29",
+    "wholeOriginalFixtureBytes": 79743
+  },
+  "exactProjectLiteral": {
+    "git": "4ede047fb2e96363d173dcf94e491a4e84d5f5a1",
+    "bytes": 3899,
+    "sha256": "797081e74e234cd8f4e350ac094c21eddf61024905f6c6a27ddfb2ca36acf499"
+  },
+  "semanticReview": {
+    "completeSevenInputClassifier": true,
+    "sameOriginalSDK16InsertionPath": true,
+    "actualQA44BundleCorrect": true,
+    "originalFiveProfilesPreserved": true,
+    "original4ProducersPreserved": true,
+    "AppGroupAndStorageNamespacePreserved": true,
+    "canonicalRefusalsBeforeWritesPreserved": true,
+    "originalFixture79743BytesRestoredByOnlyTwoInsertionRemoval": true,
+    "original17Methods171SitesExact": true,
+    "added2Methods28Sites": true,
+    "sourceSitesNotRuntimeCount": true,
+    "negativeSubcases": 11,
+    "noNewRunnerOrRenderer": true
+  },
+  "ownership": {
+    "scope": "Only the complete seven-row SDK_QA44 profile/binding and local binding selections, exact 4ede fixture data and two additive methods preserving the original17.",
+    "root": "NONE",
+    "shortcutsSource": "NONE",
+    "presentationSDK": "NONE",
+    "core": {
+      "message": "87926b27e75d4a93959429a4841d0df6",
+      "attribution": "Root reports the authenticated Core reply: all four lanes NONE for this exact scope."
+    },
+    "main": {
+      "message": "msg-626a0f2c43ff4d979517ab55b789021c",
+      "createdEpochSeconds": "1797222563",
+      "rootReceipt": "04:31:50 UTC as reported by Root",
+      "replyTo": "7f2d",
+      "attribution": "Root reports the authenticated Main reply: root/A/B/C NO_OVERLAP and no authenticated adopted successor for exactly this scope."
+    },
+    "meaning": "Ownership disposition only. No whole-file, generator, runtime, host, native acceptance or Main adoption grant is inferred.",
+    "soleSourcePeer": "PENDING_ROOT_ASSIGNMENT_AT_CREATION"
+  },
+  "priorActual17": {
+    "testedCommit": "e74879a39226efa0771d54d2549c259b98c284a9",
+    "run": 49205057149,
+    "peer": "f4aba8e93e733a699609ccd9b7b8b2e906daafc6",
+    "methods": 17,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0,
+    "notReassigned": true
+  },
+  "futureValidation": {
+    "syntax": "NOT_RUN",
+    "full19": "NOT_RUN",
+    "actualPreparation": "NOT_RUN",
+    "nativeShare11": "NOT_RUN",
+    "signedRelease": "NOT_RUN"
+  },
+  "activity": {
+    "host": 0,
+    "sourceExecution": 0,
+    "test": 0,
+    "artifactGET": 0,
+    "dispatch": 0,
+    "refWrites": 0
+  },
+  "summaryCorrection": "Original fixture49154d2c is79743 bytes, not49154; the earlier carry-forward prose used its hash prefix as a byte count. Complete original17 evidence and this readback agree79743."
+}
