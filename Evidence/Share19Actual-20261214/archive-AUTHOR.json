@@ -1,0 +1,36 @@
+{
+  "schema": "root-original-share22-archive-fixed-binding-author.v1",
+  "repository": "davidpovarsky/hanlin-ai",
+  "author": "agent-d14b8a6f85cc47e1a22c53d1d47477a3",
+  "members": [
+    {
+      "role": "operative",
+      "git": "347b78897db4702faacf6d0c8c58dc3088d35e58",
+      "bytes": 2523,
+      "sha256": "ccf071e34d0827711e781d34df0e3cfc300f2805bfa1a1733f58f9e40dfa248c"
+    },
+    {
+      "role": "source-and-complete-inverse",
+      "git": "8833cf9121e644e68d577260c5a29f3ff9070f55",
+      "bytes": 7425,
+      "sha256": "5bc1bf5b49abf5ff65545f6b432a25117f74dcd9d268709089c40805a7a02244"
+    }
+  ],
+  "payloadCount": 2,
+  "payloadBytes": 9948,
+  "packetObjectCountIncludingAuthor": 3,
+  "scope": "Original three exact artifact identity operands only; no original limit, extraction or fixture execution change.",
+  "independentPeer": "PENDING presentation_sdk",
+  "actual": "NOT_RUN",
+  "sourceReadback": "Root fully fetched and compared both operative and final source payloads.",
+  "metadataAmendment": {
+    "priorAuthor": {
+      "git": "9ede3cf948e698f1781fb92afb876cc76e7d7864",
+      "bytes": 982,
+      "sha256": "d2c9fa9a3af625273aa1931ccee6068c50987578df22dcfa617763dedcd81c45"
+    },
+    "priorPeer": "4d3004f4fa7c374efd1e6d1f63b9d04fbfaaece2",
+    "operativeUnchanged": true,
+    "sourceDifference": "Exact directory/symlink exclusion wording and explicit original metadata provenance only."
+  }
+}

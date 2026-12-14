@@ -1,0 +1,257 @@
+{
+  "schema": "hanlin-share19-original22-archive-binding-independent-source-peer-v1",
+  "repository": "davidpovarsky/hanlin-ai",
+  "reviewer": "/root/presentation_sdk",
+  "author": "/root",
+  "verdict": "CLEAR_SOURCE_ONLY_THREE_FIXED_ARTIFACT_OPERANDS_ORIGINAL22_ROUTE_PRESERVED",
+  "correctionRequired": false,
+  "scope": "Sole independent source review of the three-object fixed archive binding. Full bodies and original parent/source/author/independent peer were fetched; no URL, archive, host, Python or fixture operation occurred.",
+  "members": [
+    {
+      "role": "operative",
+      "git": "347b78897db4702faacf6d0c8c58dc3088d35e58",
+      "bytes": 2523,
+      "sha256": "ccf071e34d0827711e781d34df0e3cfc300f2805bfa1a1733f58f9e40dfa248c"
+    },
+    {
+      "role": "source-and-complete-inverse",
+      "git": "ef9ff9eb55bc74d134fdcf27eeefb758506e54b6",
+      "bytes": 6878,
+      "sha256": "561984999f250ff8e94f5dee81f56b02182a724f2ad9d5e42a8360b75f30ce15"
+    },
+    {
+      "role": "author",
+      "git": "9ede3cf948e698f1781fb92afb876cc76e7d7864",
+      "bytes": 982,
+      "sha256": "d2c9fa9a3af625273aa1931ccee6068c50987578df22dcfa617763dedcd81c45"
+    }
+  ],
+  "membership": {
+    "payloads": 2,
+    "payloadBytes": 9401,
+    "totalObjects": 3,
+    "totalBytes": 10383,
+    "allWholeGitSizeSHA256Matched": true,
+    "sourceAndAuthorMembershipJoined": true
+  },
+  "originalAuthority": {
+    "operative": {
+      "git": "fb5978fcf3c7c3712db61f6b67bd2273ee654330",
+      "bytes": 2523,
+      "sha256": "46f43f23250a6bd8995617f25535deaf29d753c949b77bc34722501f1fc56a7d"
+    },
+    "source": {
+      "git": "335d612074d6cfc192b4b57e009b4afd0de9b8b4",
+      "bytes": 20239,
+      "sha256": "4cf91ead60c7820789ceb089b3bbc894bb6bc6a9d2105fa068c428bf26795e64"
+    },
+    "author": {
+      "git": "5820c0e5b5fbde81b02d062bae2ac964d37d62d8",
+      "bytes": 3942,
+      "sha256": "e9c074ca83ce4b78dc999064d9f3a4f92acb32a8508fa365643a69d6f5a60589"
+    },
+    "independentSourcePeer": {
+      "git": "a5bc890d34f8ab283b3410bb3e2b14e1c3390ebd",
+      "bytes": 15178,
+      "sha256": "fbfd53416b52f31c1606210445b8b93f3fea805e8ac794ec4279581a33889d93"
+    },
+    "retainedHistoricalArtifact": 16713864664,
+    "lineageBoundary": "This review reuses the complete accepted fb5978 source authority and its current independent a5bc peer. The earlier9e83 final-source-peer locator remains UNKNOWN as the original parent packet says. No historical acceptance is transferred.",
+    "wholeBodyRead": true,
+    "wholeContractReused": true
+  },
+  "currentBinding": {
+    "run": 49221462347,
+    "job": 151423829122,
+    "attempt": 1,
+    "driver": "b4a8a2490f9ddb64a6cb2d7a1e6f14ab4a15d9a8",
+    "workflow": "bac69803ede916a5d1883881bf35a85412dd58e4",
+    "product": "29210e76e578e9d6f75194ed558fe396950636f7",
+    "artifact": 16721330621,
+    "zipBytes": 1656318,
+    "zipSHA256": "67603ed1baff7da8eb6a535e33146230a1261e3cbb923940570a06229051be15",
+    "reportedMembers": 22,
+    "artifactName": "original-share-system17-49221462347-1",
+    "actualTerminalPeer": {
+      "git": "673ca448e51a93ee47b19b72b7e7b266df392497",
+      "bytes": 17034,
+      "sha256": "bedb5e1630b0f2aa8e98b68cdcb9331eea4e04e5b66f5473371521e3222e786a"
+    },
+    "terminalPeerScope": "Actual terminal/source-log only: reported19 complete; full archive/result/per-case streams remain unread.",
+    "completeRun": {
+      "git": "aa3dae7da895353f258e6b101a9a217dd50b0fdd",
+      "bytes": 14921,
+      "sha256": "b391e1048849598d40a4d7de82d9ccba70d0dc1918eaa4ba7ffe8d755eb143c6"
+    },
+    "completeJobs": {
+      "git": "a7daee327c0de396f3515e8ed353bb8bd9896423",
+      "bytes": 32280,
+      "sha256": "7e3445160eace601ccf2579c116886bf9a13fa21ab1d34266aadcbc0ef17f803"
+    },
+    "completeArtifacts": {
+      "git": "13868b7ef6168f5dbfc66a13eb65a780fc119d52",
+      "bytes": 789,
+      "sha256": "43c2060f6024b5bfe4380635b62905460141a7ae50cb1375e2e3e4dac887dc33"
+    },
+    "completeLog": {
+      "git": "519866a0775481663bd3370dfcb029b41458bbf2",
+      "bytes": 83861,
+      "sha256": "ea01b7773fbd6ce5e4e6e084d9ef3dbdba54fdaeea4cd65e2edd34426644b42e"
+    },
+    "metadataAndUploaderNameIDSizeSHA256AllJoined": true,
+    "exactExpectedCount": 22,
+    "countMeaning": "Current uploader-reported expectation, independently found in full actual log. Actual central-directory/member count and CRC remain unobserved until Root's one payload read.",
+    "knownZIPBelowOriginal4MiBCap": true,
+    "actualExpandedAndPerMemberFit": "UNKNOWN_NO_BOUND_RAISE"
+  },
+  "mechanics": {
+    "groups": [
+      {
+        "offset": 413,
+        "wholeBefore": "fb5978fcf3c7c3712db61f6b67bd2273ee654330",
+        "wholeAfter": "e23e088c991b54a87e06eed63a2253ddf6c129bb"
+      },
+      {
+        "offset": 759,
+        "wholeBefore": "e23e088c991b54a87e06eed63a2253ddf6c129bb",
+        "wholeAfter": "1caa5579b0618c9e2ccecc989aa0e7d493d18401"
+      },
+      {
+        "offset": 788,
+        "wholeBefore": "1caa5579b0618c9e2ccecc989aa0e7d493d18401",
+        "wholeAfter": "347b78897db4702faacf6d0c8c58dc3088d35e58"
+      }
+    ],
+    "wholeForward": true,
+    "wholeReverse": true,
+    "strictHunks": 1,
+    "strictForward": true,
+    "strictReverse": true,
+    "oldLines": 34,
+    "newLines": 34,
+    "changedLines": [
+      7,
+      14,
+      15
+    ],
+    "unchangedLines": 31,
+    "unchangedIdentity": {
+      "git": "2f34aa69d32fcf9ee754d9d1c8708a5681f7d949",
+      "bytes": 2347,
+      "sha256": "9c6fab32d02dad4a9502db8ddf51bbb361bec36acd3198394035131070fd6fa3"
+    },
+    "patch": {
+      "git": "f40b43e05fb8c109157959b5bfa372a0ceba4812",
+      "bytes": 1161,
+      "sha256": "6ecdb68f9061bba57a70cbd9470a0d3f7b28320e1e80204cda7b07cdd7aeacf5"
+    },
+    "bodyAllASCII": true,
+    "payloadBytes": 9401
+  },
+  "preservedControls": {
+    "entry": {
+      "memoryAvailableBytes": 6442450944,
+      "freeDiskBytes": 4294967296,
+      "diskRoot": "/mnt/development",
+      "beforeGHAndGET": true,
+      "noReservationClaim": true
+    },
+    "input": {
+      "original": "JSON argv[1] with fixed artifactID and Root-supplied authorized ephemeral HTTPS URL",
+      "newAPI": false,
+      "runAndJobProvenance": "Bound by this source/evidence packet; not additional runtime input fields."
+    },
+    "interpreter": "Original normal non-optimized Python required. The unchanged body uses assert and contains no separate optimization refusal.",
+    "gh": {
+      "path": "/usr/bin/gh",
+      "bytes": 41373856,
+      "sha256": "8b9e0e460b7373a42296b83d2683b12af7f2c6e0c7007d01252fc066acbf83cb",
+      "completePreGETRead": true,
+      "afterPhysicalSnapshot": false
+    },
+    "archive": {
+      "oneURLopenCall": true,
+      "GETTimeoutSeconds": 20,
+      "readSentinelBytes": 4194305,
+      "nominalZIPCapBytes": 4194304,
+      "fixedExactZIPBytes": 1656318,
+      "wholeExpectedSHA256BeforeZIP": true,
+      "exactRows": 22,
+      "exactUniqueNames": 22,
+      "totalLogicalBytesAtMost": 33554432,
+      "memberBytesAtMost": 8388608,
+      "checks": [
+        "reject directory entries",
+        "reject leading slash",
+        "reject .. path component",
+        "reject backslash",
+        "reject symlink mode"
+      ],
+      "everyMemberReadWholeByOriginalZipfileRead": true,
+      "CRC": "Original zipfile.read full-member CRC validation; no new parser or extraction.",
+      "rawContentNormalization": false,
+      "filesystemExtraction": false,
+      "wholeZIPBlobPublication": false,
+      "metadataPrecision": "SOURCE's exactUniqueRegularMembers label does not add a general external-type-bit S_ISREG guard. The actual preserved checks are listed above. Member bytes remain opaque and are never extracted."
+    },
+    "publication": {
+      "argv": [
+        "/usr/bin/gh",
+        "api",
+        "--method",
+        "POST",
+        "repos/davidpovarsky/hanlin-ai/git/blobs",
+        "--input",
+        "-"
+      ],
+      "wholeMemberBase64": true,
+      "eachGitComputedFromFullRawMember": true,
+      "requiredChildReturn": 0,
+      "returnedGitMustMatch": true,
+      "perPOSTTimeoutSeconds": 15,
+      "stderrFailureExcerptBytes": 800,
+      "elapsedBeforeEachMemberSeconds": 100,
+      "independentWholeOperationWatchdog": false,
+      "hardRSSLimiter": false,
+      "processFamilyInventory": false,
+      "originalCompactArchiveMemberAndCompletionJSONLines": true,
+      "noBase64Stdout": true,
+      "retry": false,
+      "rollback": false,
+      "partialPublicationOnFailurePreserved": true,
+      "rawJSONUnsafeIntegerLexemes": "Unchanged bytes preserved through base64 publication; do not reserialize artifact member JSON through JS doubles."
+    }
+  },
+  "futureActual": {
+    "URLAcquiredByReviewer": false,
+    "payloadGETByReviewer": false,
+    "actual22Rows": null,
+    "actualExpandedBytes": null,
+    "actualMemberBodies": null,
+    "actualCRC": null,
+    "provider": null,
+    "ownReturn": null,
+    "resourceEntry": null,
+    "rawOriginal19Outcome": "PENDING_ROOT_SINGLE_ARCHIVE_READ_AND_SEPARATE_ACTUAL_REVIEW",
+    "physicalSourceIndexToolsResourcesAndProcessRecords": "PENDING_RAW_RESULT",
+    "nativeShareAndShortcuts": "NOT_RUN"
+  },
+  "additiveRecordPrecision": {
+    "sourceCreationTimePendingPeer": "Frozen SOURCE terminalAuthorities.sourcePeer=PENDING_P and AUTHOR independentPeer=PENDING remain historical. Actual673ca terminal peer and this new source verdict are additive; author objects are unchanged.",
+    "noSourceCorrection": true
+  },
+  "activity": {
+    "immutableGitReads": true,
+    "pureJavaScriptHashAndInverseAnalysis": true,
+    "immutablePeerPublication": true,
+    "hostCalls": 0,
+    "artifactURLRequests": 0,
+    "artifactGETs": 0,
+    "archiveReads": 0,
+    "PythonASTOrExecution": 0,
+    "tests": 0,
+    "dispatches": 0,
+    "refsOrCommits": 0
+  },
+  "conclusion": "The smallest three-literal rebind is exact and retains every original entry, hash, size, member, CRC, publication and timing guard. The binding matches actual run49221462347 metadata and its22-file uploader report. Root may proceed through the separately authorized original entry and one payload read; this source verdict does not claim archive fit, current resource admission, raw19 acceptance or native execution."
+}

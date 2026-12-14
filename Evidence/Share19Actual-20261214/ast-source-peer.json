@@ -1,0 +1,528 @@
+{
+  "schema": "hanlin-original-share19-fixed-ast-qualifier-independent-source-peer.v1",
+  "repository": "davidpovarsky/hanlin-ai",
+  "reviewer": "/root/shortcuts_source",
+  "operativeAuthor": "/root/presentation_sdk",
+  "verdict": "CLEAR_SOURCE_ONLY_ORIGINAL_ONE_TARGET_AST_QUALIFIER_CURRENT_EXECUTION_NOT_RUN",
+  "correctionRequired": false,
+  "scope": "Only the one existing fixed identity line in the original already-used AST/bytecode qualifier is rebound from 2ba0 to cf58. This is independent immutable source and literal-composition review, not a syntax or product execution.",
+  "finalMembership": [
+    {
+      "role": "operative",
+      "git": "463a7925c0b712f086cf370acbbe5c157e8b734f",
+      "bytes": 7531,
+      "sha256": "e43c9ab6f8fc658e9676a4dcea226fa6fb222c748c3ea8206399323b02c5bf7f"
+    },
+    {
+      "role": "source_and_embedded_mechanics",
+      "git": "681c68392e56314d0835a02d13b4cedfa6bfc516",
+      "bytes": 21283,
+      "sha256": "00d5faadb6dfc0e5e7f69b709d55eacc34be01bc66bde0ddd01be39cf21bda62"
+    },
+    {
+      "role": "author",
+      "git": "27fd472c28a506b33f0ef700a19c6c212449509c",
+      "bytes": 5408,
+      "sha256": "6217f258fce24c8b582ba65ef2fd792bcfa5762e87fa38f1a3a1f0db49203e51"
+    }
+  ],
+  "memberCount": 3,
+  "memberBytes": 34222,
+  "allFinalWholeBodiesIndependentlyFetchedAndHashJoined": true,
+  "directParent": {
+    "git": "4b015fb8cba60c313e6ad5789608a5765201da76",
+    "bytes": 7531,
+    "sha256": "13bd3039da52b3eba63d39c65de19ece9abed7c21acbff688d55a4667efba24e"
+  },
+  "mechanicalReview": {
+    "literalForward": true,
+    "literalReverse": true,
+    "strictForward": true,
+    "strictReverse": true,
+    "groups": 1,
+    "hunks": 1,
+    "added": 1,
+    "removed": 1,
+    "changedPhysicalLines": [
+      43
+    ],
+    "linesBefore": 58,
+    "linesAfter": 58,
+    "unchangedLines": 57,
+    "unchangedBytes": 7283,
+    "unchangedConcatenatedIdentity": {
+      "git": "9036edd03dafc204e0cd9a010b831fbe6ff280f6",
+      "bytes": 7283,
+      "sha256": "1db89f6108b3b4bfcdb65635d82da42ab4b2a4075049938395474637539de809"
+    },
+    "prefix": {
+      "git": "8b8c629ceb62cd5a5a8c3cc5dd15ba8cce31fcea",
+      "bytes": 5483,
+      "sha256": "ed6d85fcef0ff605b54d53d86ce6fa7643d83d799df68b33eedaf8e2686f00f7"
+    },
+    "suffix": {
+      "git": "d24f4d9cd7b0f61e2a0a052c3381f8d2d8c1aa63",
+      "bytes": 1800,
+      "sha256": "74bceb9a30c57a6b368a9aad40a3dfa898ee746283897994f700e01fa7ffe5af"
+    },
+    "helpers": [
+      {
+        "name": "filehash",
+        "offset": 299,
+        "git": "df84e1f89a2d433de01db9929d8cfd97cee5fa12",
+        "bytes": 148,
+        "sha256": "f7f67c470ee46acd43832ea90b7371fbca4cddc594ce67b8f600d595b4671e4d",
+        "wholeExact": true,
+        "beforeOffset": 299,
+        "afterOffset": 299,
+        "independentHash": {
+          "git": "df84e1f89a2d433de01db9929d8cfd97cee5fa12",
+          "bytes": 148,
+          "sha256": "f7f67c470ee46acd43832ea90b7371fbca4cddc594ce67b8f600d595b4671e4d"
+        }
+      },
+      {
+        "name": "executable_observation",
+        "offset": 447,
+        "git": "3bc320a3495dc710654a7a9286dc6d2929ac7758",
+        "bytes": 781,
+        "sha256": "e2c732f6785a100ac172c253ba093905e9ec0f8b6d7774c4f7092dcc13a4f623",
+        "wholeExact": true,
+        "beforeOffset": 447,
+        "afterOffset": 447,
+        "independentHash": {
+          "git": "3bc320a3495dc710654a7a9286dc6d2929ac7758",
+          "bytes": 781,
+          "sha256": "e2c732f6785a100ac172c253ba093905e9ec0f8b6d7774c4f7092dcc13a4f623"
+        }
+      },
+      {
+        "name": "selected_python_observation",
+        "offset": 1228,
+        "git": "2b42b4df76fb9b5344233d1ca2338ee15635f73f",
+        "bytes": 1040,
+        "sha256": "08a209fdb2400c9e5ffd1083416997330cef23269d3da2b53b427b20e81943da",
+        "wholeExact": true,
+        "beforeOffset": 1228,
+        "afterOffset": 1228,
+        "independentHash": {
+          "git": "2b42b4df76fb9b5344233d1ca2338ee15635f73f",
+          "bytes": 1040,
+          "sha256": "08a209fdb2400c9e5ffd1083416997330cef23269d3da2b53b427b20e81943da"
+        }
+      }
+    ],
+    "helperTotal": 1969,
+    "operationSpans": [
+      {
+        "name": "imports_and_original_tools",
+        "offset": 95,
+        "git": "e53a58d583cba7a7d8d0da877fa3cc297b338e3e",
+        "bytes": 4370,
+        "sha256": "0629e77af5ffc8c28dd402fe87ca16fb355e7dd122a6cd9d54c62c30364292b2",
+        "wholeExact": true,
+        "beforeOffset": 95,
+        "afterOffset": 95,
+        "independentHash": {
+          "git": "e53a58d583cba7a7d8d0da877fa3cc297b338e3e",
+          "bytes": 4370,
+          "sha256": "0629e77af5ffc8c28dd402fe87ca16fb355e7dd122a6cd9d54c62c30364292b2"
+        }
+      },
+      {
+        "name": "entry_resource_and_tool_gates",
+        "offset": 4465,
+        "git": "0ff4431087c5f9197a4ddd1cdf0d0f28c0681788",
+        "bytes": 1018,
+        "sha256": "233e202c1c6440a689ef0b6b55f8cf9e6b29b04aa7e39d9e4e0d04eb0c1bdfe7",
+        "wholeExact": true,
+        "beforeOffset": 4465,
+        "afterOffset": 4465,
+        "independentHash": {
+          "git": "0ff4431087c5f9197a4ddd1cdf0d0f28c0681788",
+          "bytes": 1018,
+          "sha256": "233e202c1c6440a689ef0b6b55f8cf9e6b29b04aa7e39d9e4e0d04eb0c1bdfe7"
+        }
+      },
+      {
+        "name": "original_fetch_and_parse_loop",
+        "offset": 5731,
+        "git": "3e71020b0509a9b9c5b89b2716f07cbe725cb24f",
+        "bytes": 1081,
+        "sha256": "f836d0679e898b7133963aec107c6f9f5cf52f55f9a7b17ecd8bf04128fb8072",
+        "wholeExact": true,
+        "beforeOffset": 5731,
+        "afterOffset": 5731,
+        "independentHash": {
+          "git": "3e71020b0509a9b9c5b89b2716f07cbe725cb24f",
+          "bytes": 1081,
+          "sha256": "f836d0679e898b7133963aec107c6f9f5cf52f55f9a7b17ecd8bf04128fb8072"
+        }
+      }
+    ],
+    "rawPythonRecord": {
+      "git": "dae98c05652b001746bf56fefedf16bf510592c6",
+      "bytes": 2169,
+      "sha256": "033deb667684ca7b42b3a45c57d2dfd1e17ff0ece6cecbc6802c9b5eeeacdbbc"
+    },
+    "fixedPin": {
+      "name": "share17HostedPython",
+      "repository": "davidpovarsky/hanlin-ai",
+      "git": "cf58db8d03ddff46cc165f44d4f59fab80f3c7a0",
+      "bytes": 34963,
+      "sha256": "1f3523f7fa8e3c7ae7e6cdecfc28a126adcb3680acd43c2e990eedf5a558991d"
+    },
+    "targetTopLevelFunctionNames": [
+      "now",
+      "digest",
+      "filehash",
+      "bounded_identity",
+      "create",
+      "allocated",
+      "family",
+      "reap_adopted",
+      "signal_owned",
+      "process_memory",
+      "closed_log",
+      "safe_relative",
+      "parse_index",
+      "tool_observation",
+      "stable_fields",
+      "procrows",
+      "read_owned_payload",
+      "run_command",
+      "directory_identity",
+      "receipt_parent_is_owned",
+      "execution_allocation",
+      "checkpoint",
+      "original_blob",
+      "git_metadata_observation",
+      "source_inventory",
+      "source_inventory_record",
+      "capture_source",
+      "verify_boundary",
+      "temporary_capture",
+      "share17_oracle"
+    ],
+    "analysisOnly": true,
+    "completeGroup": {
+      "label": "Only existing fixed target tuple: original Share19 controller",
+      "characterOffset": 5483,
+      "utf8Offset": 5483,
+      "physicalLine": 43,
+      "before": "pins=json.loads(\"[{\\\"name\\\":\\\"share17HostedPython\\\",\\\"repository\\\":\\\"davidpovarsky/hanlin-ai\\\",\\\"git\\\":\\\"2ba0f4a14264bad8a709b46e649289588a241f77\\\",\\\"bytes\\\":34964,\\\"sha256\\\":\\\"e09953400139aa9932ad848f4f4124d2f36a084262f5beeb692c012086384a52\\\"}]\")\n",
+      "after": "pins=json.loads(\"[{\\\"name\\\":\\\"share17HostedPython\\\",\\\"repository\\\":\\\"davidpovarsky/hanlin-ai\\\",\\\"git\\\":\\\"cf58db8d03ddff46cc165f44d4f59fab80f3c7a0\\\",\\\"bytes\\\":34963,\\\"sha256\\\":\\\"1f3523f7fa8e3c7ae7e6cdecfc28a126adcb3680acd43c2e990eedf5a558991d\\\"}]\")\n",
+      "beforeWhole": {
+        "git": "4b015fb8cba60c313e6ad5789608a5765201da76",
+        "bytes": 7531,
+        "sha256": "13bd3039da52b3eba63d39c65de19ece9abed7c21acbff688d55a4667efba24e"
+      },
+      "afterWhole": {
+        "git": "463a7925c0b712f086cf370acbbe5c157e8b734f",
+        "bytes": 7531,
+        "sha256": "e43c9ab6f8fc658e9676a4dcea226fa6fb222c748c3ea8206399323b02c5bf7f"
+      },
+      "beforeSpan": {
+        "git": "af49d73f53c9f7ec634b072ee81d2c9bae14e3af",
+        "bytes": 248,
+        "sha256": "e95ef110f9a8462d73eb97edfd74a87390fe336758b5d52374abb6f20f3a1a8e"
+      },
+      "afterSpan": {
+        "git": "de2d93ad92427614ded81cb4469130b987b57ab4",
+        "bytes": 248,
+        "sha256": "10e9e850cd7f1998d2e96e090d9ff3aee55b5721eb091064c1a07f84dba0c7eb"
+      }
+    },
+    "strictPatch": {
+      "body": "--- a/original-share17-ast-qualifier.py\n+++ b/original-share17-ast-qualifier.py\n@@ -40,7 +40,7 @@\n python_expected=json.loads(python_raw)\n assert python_expected[\"requested\"]==\"/usr/bin/python3\" and python_expected[\"resolved\"]==\"/usr/bin/python3.12\" and python_expected[\"uid\"]==999 and python_expected[\"optimization\"]==0 and python_expected[\"stableRead\"] is True\n python_before=selected_python_observation()\n-pins=json.loads(\"[{\\\"name\\\":\\\"share17HostedPython\\\",\\\"repository\\\":\\\"davidpovarsky/hanlin-ai\\\",\\\"git\\\":\\\"2ba0f4a14264bad8a709b46e649289588a241f77\\\",\\\"bytes\\\":34964,\\\"sha256\\\":\\\"e09953400139aa9932ad848f4f4124d2f36a084262f5beeb692c012086384a52\\\"}]\")\n+pins=json.loads(\"[{\\\"name\\\":\\\"share17HostedPython\\\",\\\"repository\\\":\\\"davidpovarsky/hanlin-ai\\\",\\\"git\\\":\\\"cf58db8d03ddff46cc165f44d4f59fab80f3c7a0\\\",\\\"bytes\\\":34963,\\\"sha256\\\":\\\"1f3523f7fa8e3c7ae7e6cdecfc28a126adcb3680acd43c2e990eedf5a558991d\\\"}]\")\n results=[]\n for p in pins:\n  assert p[\"repository\"] in (\"davidpovarsky/hanlin-ai\",\"davidpovarsky/iTorahShortcutsKit\")\n",
+      "git": "0f0ee37a5636083063d52082fd28fe5016890966",
+      "bytes": 1025,
+      "sha256": "2e25f1da660b65799d057f0523a02236ad7354ddf1e3ae301765cb3517602030",
+      "hunks": 1,
+      "added": 1,
+      "removed": 1,
+      "wholeForwardReverse": true
+    },
+    "offsetPrecision": "All qualifier bytes are ASCII, so byte and character offsets coincide. Three helper extents and three operation spans overlap and are not summed as disjoint coverage. Prefix plus suffix prove every one of the 7,283 non-pin bytes unchanged."
+  },
+  "sourceBinding": {
+    "fixedTarget": {
+      "git": "cf58db8d03ddff46cc165f44d4f59fab80f3c7a0",
+      "bytes": 34963,
+      "sha256": "1f3523f7fa8e3c7ae7e6cdecfc28a126adcb3680acd43c2e990eedf5a558991d"
+    },
+    "input": {
+      "git": "1506f8ab36fa23beb8ddb74f025cef58cba40f49",
+      "bytes": 32286,
+      "sha256": "982e4680e42c8fd25949ca9b218706e94dfe812cdcb8516337fbd249831889de"
+    },
+    "workflow": {
+      "git": "bac69803ede916a5d1883881bf35a85412dd58e4",
+      "bytes": 325748,
+      "sha256": "58550f8763c5656a03d722e821a6d34cb3cfca068b8df83fe10169fbe379a151"
+    },
+    "controllerPINSWholeExact": {
+      "git": "1506f8ab36fa23beb8ddb74f025cef58cba40f49",
+      "bytes": 32286,
+      "sha256": "982e4680e42c8fd25949ca9b218706e94dfe812cdcb8516337fbd249831889de"
+    },
+    "completeControllerWorkflowProjection": {
+      "indentSpaces": 10,
+      "occurrences": 1,
+      "characterOffset": 284907,
+      "identity": {
+        "git": "3408b73118573481a9632349d0e9a6b32cf42e0e",
+        "bytes": 40103,
+        "sha256": "2041dc6a606d07ee9ac8fe3609c3adea26a77e283a95d5893d62e5ba48af61e5"
+      }
+    },
+    "productCommit": "29210e76e578e9d6f75194ed558fe396950636f7",
+    "productTree": "b395a9918421b42699dcb37c117b53989afe9be8",
+    "soleProductParent": "4e228a82a4f146c64512c54d36f506661e8f0b3d",
+    "source": {
+      "git": "1e165097597beae9bd05d7a21147ffca4333e5ff",
+      "bytes": 35510,
+      "sha256": "d220741125b7fcef8c75aae4456cd9da1785c65c72fa683585508a9808e1879a"
+    },
+    "author": {
+      "git": "a870d5a0f9c1b715ee028c62c5079c913097b09d",
+      "bytes": 6333,
+      "sha256": "e91bd6dbef12c04e08ee57a93bee9fe3d29dfe79be73ec8ee9d8a01e9b45a119"
+    },
+    "separateAcceptedShare19Peer": {
+      "git": "8a572f05f25ea91c8d8f8e649b448fc3665454ab",
+      "bytes": 22716,
+      "sha256": "452501ff32c7fc6f24a22f15674d32b40326909de9c9966132686b995b3118b8"
+    },
+    "separatePeerVerdict": "CLEAR_SOURCE_ONLY_ORIGINAL_SHARE19_FIXED_ROUTE_ACTUAL_NOT_RUN",
+    "methodCount": 19,
+    "staticAssertionSites": 199,
+    "sourceCountsAreNotExecutionResults": true,
+    "noReReviewOfAcceptedShare19Algorithms": true,
+    "inputJSONIsNotSelectedForAST": true,
+    "workflowYAMLIsNotFetchedOrParsedByQualifier": true
+  },
+  "parentProvenance": {
+    "source": {
+      "git": "62114a15f06a979da72fe9275d1fd8d0e010929a",
+      "bytes": 20259,
+      "sha256": "bec02e4ae425f3989cce069404d83cd0c6610fcd12d096af056a7cd50edfee6e"
+    },
+    "author": {
+      "git": "5c31b88d22fd89aef92a18ce256f06645fbb39fb",
+      "bytes": 8451,
+      "sha256": "8e9ca18adc278580e18c1da512e01779961f69fa39e559f3cc080ca3e87b5ed9"
+    },
+    "priorSourcePeer": {
+      "git": "a7aab0c9d3eae367df14d2d8dd75803977f0e075",
+      "bytes": 16249,
+      "sha256": "8d9e721feadfab3eedfc7d3653cd0a4f887865a9d4f623f9c174cd01f7fec630"
+    },
+    "historicalActual": {
+      "raw": {
+        "git": "8751cb9e301a79cadbdc02f257f9a4f886533a69",
+        "bytes": 2531,
+        "sha256": "7c52e9e14dfa0bbc6a448a15b5d861914b85267e2483996f30847efff9a8ef31"
+      },
+      "provider": {
+        "git": "cdb5764f1439815c806ad961ff03ea27039e41c5",
+        "bytes": 3089,
+        "sha256": "716463be9cffaf1fa88b70baa361d9ed80de616012bce4fe7a8ca09e0e90eded"
+      },
+      "wholeOutputExact": true,
+      "returncode": 0,
+      "providerSeconds": 1.49,
+      "utc": "2026-12-14T03:12:04.323341+00:00",
+      "target": {
+        "name": "share17HostedPython",
+        "repository": "davidpovarsky/hanlin-ai",
+        "git": "2ba0f4a14264bad8a709b46e649289588a241f77",
+        "bytes": 34964,
+        "sha256": "e09953400139aa9932ad848f4f4124d2f36a084262f5beeb692c012086384a52",
+        "status": "AST_AND_BYTECODE_COMPILE_ONLY",
+        "topLevelFunctions": [
+          "now",
+          "digest",
+          "filehash",
+          "bounded_identity",
+          "create",
+          "allocated",
+          "family",
+          "reap_adopted",
+          "signal_owned",
+          "process_memory",
+          "closed_log",
+          "safe_relative",
+          "parse_index",
+          "tool_observation",
+          "stable_fields",
+          "procrows",
+          "read_owned_payload",
+          "run_command",
+          "directory_identity",
+          "receipt_parent_is_owned",
+          "execution_allocation",
+          "checkpoint",
+          "original_blob",
+          "git_metadata_observation",
+          "source_inventory",
+          "source_inventory_record",
+          "capture_source",
+          "verify_boundary",
+          "temporary_capture",
+          "share17_oracle"
+        ]
+      },
+      "status": "PASS_SYNTAX_ONLY",
+      "pythonBeforeAfterWholeExact": true,
+      "bodyExecuted": false,
+      "actualEntryRAMBytes": 6615220224,
+      "actualEntryDiskBytes": 20968464384,
+      "elapsedSeconds": 1.3418080340052256,
+      "peakSelfKiB": 73212,
+      "noCurrentAttribution": true
+    },
+    "attribution": "The previous provider output equals the complete previous raw receipt. Its ephemeral script path is not a kernel hash attestation of source; Root's preserved association supplies that attribution. All earlier results belong to the old target and invocation."
+  },
+  "preservedOriginalContract": {
+    "uidAndEffectiveUID": 999,
+    "optimize": 0,
+    "optimizedInterpreterUnconditionallyRefused": true,
+    "freshMemAvailableBytes": 6442450944,
+    "freshFreeDiskBytes": 4294967296,
+    "diskPath": "/mnt/development",
+    "exactOriginalPythonVersionLinkPhysicalAndContentBeforeAfter": true,
+    "pythonRequested": "/usr/bin/python3",
+    "pythonResolved": "/usr/bin/python3.12",
+    "originalPythonExpectedRawRecord": {
+      "git": "dae98c05652b001746bf56fefedf16bf510592c6",
+      "bytes": 2169,
+      "sha256": "033deb667684ca7b42b3a45c57d2dfd1e17ff0ece6cecbc6802c9b5eeeacdbbc"
+    },
+    "ghPath": "/usr/bin/gh",
+    "ghBytes": 41373856,
+    "ghSHA256": "8b9e0e460b7373a42296b83d2683b12af7f2c6e0c7007d01252fc066acbf83cb",
+    "originalInitialSizeSHAAndFinalGHHashChecksPreserved": true,
+    "fixedGitGETs": 1,
+    "perSubprocessTimeoutSeconds": 12,
+    "emptyStderrAndReturncodeZeroRequired": true,
+    "capturedStdoutByteCap": 150000,
+    "responseLimitIsOriginalPostCaptureAssertion": true,
+    "responseSHAAndBase64EncodingAndWholeDecodedBytesSHA256GitMustJoin": true,
+    "parser": "ast.parse",
+    "compiler": "compile(tree, name, 'exec', dont_inherit=True, optimize=0)",
+    "execIsCompileModeNotExecution": true,
+    "bodyNotImportedOrExecuted": true,
+    "noTargetBytecodeFileWrite": true,
+    "noTargetSourceMaterializationRequired": true,
+    "originalFailurePropagationPreserved": true,
+    "noRetriesOrFallback": true,
+    "wholeOperationWatchdog": "NOT_PRESENT_IN_ORIGINAL",
+    "hardRSSLimiter": "NOT_PRESENT_IN_ORIGINAL",
+    "wholeElapsedAndPeakSelfRSSAreObservationsOnly": true,
+    "providerRequestTimeout": "Outside source; unavailable in retained provider. No timeout is invented by this packet.",
+    "RootOwnsFreshInvocationAndActualProviderReturn": true,
+    "noCurrentResourceFitOrOwnedProcessReturnClaim": true,
+    "rawPythonRecordPreservedAsOriginalBytes": true,
+    "noJavaScriptNumericRoundtripOfRawNanosecondIntegers": true,
+    "threeOriginalHelpersWholeExact": true,
+    "threeWholeOperationSpansExact": true,
+    "allFiftySevenOtherLinesExact": true,
+    "rawReportAndLabelsWholeExact": true,
+    "legacyNameAndSchema": "share17HostedPython and ROOT_SHARE17_HOSTED_ONE_INERT_SYNTAX_QUALIFICATION remain unchanged. The originalSeventeenTests key remains NOT_RUN and cannot qualify either seventeen or nineteen tests."
+  },
+  "responseAndFormatScope": {
+    "expectedPythonRawBytes": 34963,
+    "expectedUnwrappedBase64Bytes": 46620,
+    "actualAPIEnvelopeMustPassOriginal150000ByteCheck": true,
+    "responseLimitIsPostCaptureAssertion": true,
+    "inputRawBytes": 32286,
+    "inputSelectedForAST": false,
+    "workflowRawBytes": 325748,
+    "workflowUnwrappedBase64Bytes": 434332,
+    "workflowNotFetchedOrParsedByQualifier": true,
+    "containsYAMLParser": false,
+    "containsBashSyntaxCheck": false,
+    "YAML": "NOT_PARSED_BY_THIS_QUALIFIER",
+    "bash": "NOT_CHECKED_BY_THIS_QUALIFIER",
+    "inputJSONRuntime": "NOT_CHECKED_BY_THIS_QUALIFIER",
+    "compiledCodeExecuted": false,
+    "compiledCodeWrittenToBytecodeFile": false,
+    "fullWorkflowProjectionAndInputMembership": "Separate source evidence only"
+  },
+  "reportedNames": {
+    "names": [
+      "now",
+      "digest",
+      "filehash",
+      "bounded_identity",
+      "create",
+      "allocated",
+      "family",
+      "reap_adopted",
+      "signal_owned",
+      "process_memory",
+      "closed_log",
+      "safe_relative",
+      "parse_index",
+      "tool_observation",
+      "stable_fields",
+      "procrows",
+      "read_owned_payload",
+      "run_command",
+      "directory_identity",
+      "receipt_parent_is_owned",
+      "execution_allocation",
+      "checkpoint",
+      "original_blob",
+      "git_metadata_observation",
+      "source_inventory",
+      "source_inventory_record",
+      "capture_source",
+      "verify_boundary",
+      "temporary_capture",
+      "share17_oracle"
+    ],
+    "count": 30,
+    "independentLiteralSourceDeclarationOrderJoin": true,
+    "oldActualReportNamesExact": true,
+    "isAddedRuntimeAcceptancePredicate": false
+  },
+  "acceptanceBoundary": {
+    "immutableSourceReview": "CLEAR",
+    "newCf58ASTBytecode": "NOT_RUN",
+    "qualifierExecution": "NOT_RUN",
+    "inputJSONRuntimeCheck": "NOT_RUN",
+    "controllerImportOrExecution": "NOT_RUN",
+    "nineteenOriginalModuleMethods": "NOT_RUN",
+    "workflowYAML": "NOT_PARSED_BY_THIS_QUALIFIER",
+    "bash": "NOT_CHECKED_BY_THIS_QUALIFIER",
+    "native": "NOT_RUN",
+    "currentToolPhysicalObservation": "NOT_OBSERVED",
+    "currentResourceAdmission": "NOT_OBSERVED",
+    "newProviderAndOwnReturn": "NOT_OBSERVED",
+    "oldPassNotTransplanted": true
+  },
+  "reviewActivity": {
+    "immutableConnectorReads": true,
+    "pureJavaScriptAnalysis": true,
+    "hostCalls": 0,
+    "qualifierRuns": 0,
+    "PythonASTCompileOrShellExecutions": 0,
+    "selectedBodyImports": 0,
+    "testRuns": 0,
+    "artifactURLs": 0,
+    "artifactDownloads": 0,
+    "workflowDispatches": 0,
+    "treeCommitOrRefMutations": 0,
+    "Mac1Allocations": 0
+  },
+  "analysisUtility": {
+    "repository": "davidpovarsky/iTorahShortcutsKit",
+    "git": "ecd5d29e8737c1e4a02fe47f4be7049be48afc8d",
+    "bytes": 4216,
+    "sha256": "7e8532de0b996eaa379aeccace3c603f82291879eaeb321d68159f9e72fabaaa",
+    "scope": "Recovered pure-JavaScript hashing utility for review only, not original runtime or product authority."
+  },
+  "conclusion": "No correction is required. One complete 248-byte pin line is the entire operative delta; whole forward/reverse and the strict one-hunk patch reproduce the exact parent and candidate. The existing selected-input and workflow projections join the separately accepted Share19 source packet. Root retains the fresh original tool/resource gates, single invocation and its complete actual/provider result. The frozen author's pending-peer fields remain historical and this verdict is additive."
+}

@@ -1,0 +1,160 @@
+{
+  "schema": "hanlin-share19-original22-archive-binding-final-metadata-membership-peer-v1",
+  "repository": "davidpovarsky/hanlin-ai",
+  "reviewer": "/root/presentation_sdk",
+  "author": "/root",
+  "verdict": "CLEAR_SOURCE_ONLY_FINAL_METADATA_AND_MEMBERSHIP_AMENDMENT",
+  "correctionRequired": false,
+  "previousFullSourcePeer": {
+    "git": "4d3004f4fa7c374efd1e6d1f63b9d04fbfaaece2",
+    "bytes": 10187,
+    "sha256": "2902cdbf94ce23983580cb0d7e5158b1df39c0b0ba1fd9a0ca348e7d231a28f5"
+  },
+  "priorPacket": {
+    "source": {
+      "git": "ef9ff9eb55bc74d134fdcf27eeefb758506e54b6",
+      "bytes": 6878,
+      "sha256": "561984999f250ff8e94f5dee81f56b02182a724f2ad9d5e42a8360b75f30ce15"
+    },
+    "author": {
+      "git": "9ede3cf948e698f1781fb92afb876cc76e7d7864",
+      "bytes": 982,
+      "sha256": "d2c9fa9a3af625273aa1931ccee6068c50987578df22dcfa617763dedcd81c45"
+    }
+  },
+  "finalMembers": [
+    {
+      "role": "operative",
+      "git": "347b78897db4702faacf6d0c8c58dc3088d35e58",
+      "bytes": 2523,
+      "sha256": "ccf071e34d0827711e781d34df0e3cfc300f2805bfa1a1733f58f9e40dfa248c"
+    },
+    {
+      "role": "source-and-complete-inverse",
+      "git": "8833cf9121e644e68d577260c5a29f3ff9070f55",
+      "bytes": 7425,
+      "sha256": "5bc1bf5b49abf5ff65545f6b432a25117f74dcd9d268709089c40805a7a02244"
+    },
+    {
+      "role": "author",
+      "git": "14fbdb4fc2650d93319d40a2f76bf0f096d20a47",
+      "bytes": 1417,
+      "sha256": "c7e439f43e3c0e02aeddcaaebf81bb2685ba9048423d9e4c261ab4a43281cbf0"
+    }
+  ],
+  "totalObjects": 3,
+  "payloadBytes": 9948,
+  "totalBytes": 11365,
+  "fullFinalPayloadReadsAndGitBytesSHA256Joins": true,
+  "exactSourceChanges": [
+    {
+      "path": "/unchangedContract/exactUniqueRegularMembers",
+      "before": 22
+    },
+    {
+      "path": "/unchangedContract/exactUniqueNonDirectoryNonSymlinkMembers",
+      "after": 22
+    },
+    {
+      "path": "/unchangedContract/externalTypePrecision",
+      "after": "The original code excludes directory entries and symlink mode. It does not explicitly exclude every other external mode type; no entry is extracted."
+    },
+    {
+      "path": "/metadataAmendment",
+      "after": {
+        "original": {
+          "git": "ef9ff9eb55bc74d134fdcf27eeefb758506e54b6",
+          "bytes": 6878,
+          "sha256": "561984999f250ff8e94f5dee81f56b02182a724f2ad9d5e42a8360b75f30ce15"
+        },
+        "reason": "Replace an overbroad regular-member label with the exact existing code predicates; operative and all limits unchanged."
+      }
+    }
+  ],
+  "exactAuthorChanges": [
+    {
+      "path": "/members",
+      "before": [
+        {
+          "role": "operative",
+          "git": "347b78897db4702faacf6d0c8c58dc3088d35e58",
+          "bytes": 2523,
+          "sha256": "ccf071e34d0827711e781d34df0e3cfc300f2805bfa1a1733f58f9e40dfa248c"
+        },
+        {
+          "role": "source-and-complete-inverse",
+          "git": "ef9ff9eb55bc74d134fdcf27eeefb758506e54b6",
+          "bytes": 6878,
+          "sha256": "561984999f250ff8e94f5dee81f56b02182a724f2ad9d5e42a8360b75f30ce15"
+        }
+      ],
+      "after": [
+        {
+          "role": "operative",
+          "git": "347b78897db4702faacf6d0c8c58dc3088d35e58",
+          "bytes": 2523,
+          "sha256": "ccf071e34d0827711e781d34df0e3cfc300f2805bfa1a1733f58f9e40dfa248c"
+        },
+        {
+          "role": "source-and-complete-inverse",
+          "git": "8833cf9121e644e68d577260c5a29f3ff9070f55",
+          "bytes": 7425,
+          "sha256": "5bc1bf5b49abf5ff65545f6b432a25117f74dcd9d268709089c40805a7a02244"
+        }
+      ]
+    },
+    {
+      "path": "/payloadBytes",
+      "before": 9401,
+      "after": 9948
+    },
+    {
+      "path": "/sourceReadback",
+      "before": "Root will read both complete payloads before independent handoff.",
+      "after": "Root fully fetched and compared both operative and final source payloads."
+    },
+    {
+      "path": "/metadataAmendment",
+      "after": {
+        "priorAuthor": {
+          "git": "9ede3cf948e698f1781fb92afb876cc76e7d7864",
+          "bytes": 982,
+          "sha256": "d2c9fa9a3af625273aa1931ccee6068c50987578df22dcfa617763dedcd81c45"
+        },
+        "priorPeer": "4d3004f4fa7c374efd1e6d1f63b9d04fbfaaece2",
+        "operativeUnchanged": true,
+        "sourceDifference": "Exact directory/symlink exclusion wording and explicit original metadata provenance only."
+      }
+    }
+  ],
+  "preserved": {
+    "operativeWholeExact": true,
+    "allThreeLiteralGroupsAndWholeStrictPatchExact": true,
+    "allFixedArtifactAndRunIdentitiesExact": true,
+    "fullPreviousSemanticAndOriginalAuthorityReviewReused": true,
+    "entry6GiBRAM4GiBDisk": true,
+    "ZIP4MiBLogical32MiBMember8MiB": true,
+    "GET20SecondsPOST15SecondsPreMember100Seconds": true,
+    "noNewResourceOrWholeWatchdogClaim": true,
+    "original22UploaderExpectationOnly": true,
+    "previous673caTerminalPeerStillLimited": true
+  },
+  "resolvedPrecision": "Final SOURCE now accurately says22 unique non-directory, non-symlink members and explicitly states that other external mode types are not separately excluded and that no entry is extracted. This resolves the prior peer's documentation precision without changing the executable.",
+  "pendingSnapshot": "Creation-time pending-source-peer fields remain historical. This final peer is additive; both old and final metadata packets remain immutable.",
+  "actualBoundary": {
+    "URL": null,
+    "archivePayload": "NOT_READ_BY_REVIEWER",
+    "CRCOrMemberCustody": "PENDING_ROOT_SINGLE_READ",
+    "original19RawAcceptance": "PENDING_ROOT_ARTIFACT_REVIEW",
+    "native": "NOT_RUN"
+  },
+  "activity": {
+    "GitMetadataOnlyReview": true,
+    "hostCalls": 0,
+    "URLRequests": 0,
+    "archiveGETs": 0,
+    "sourceOrFixtureExecution": 0,
+    "refOrCommitWrites": 0
+  },
+  "conclusion": "The final precise metadata and membership are clear. The complete original4d300 source review applies unchanged to operative347b and its three data operands. No further source correction is required."
+}
