@@ -65,6 +65,7 @@ let package = Package(
                      condition: .when(platforms: [.iOS, .macCatalyst]))
         ], resources: [.copy("Resources/ThirdParty")]),
         .target(name: "HanlinChatUI", dependencies: ["HanlinPresentationKit", "HanlinRichUI", "HanlinLocalization",
+                .product(name: "HanlinHostContracts", package: "HanlinAgentSDK"),
                 .product(name: "HanlinPlatformContracts", package: "HanlinPlatform"),
                 .product(name: "SwiftStreamingMarkdown", package: "hanlin-streaming-markdown",
                          condition: .when(platforms: [.iOS, .macCatalyst])),

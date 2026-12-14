@@ -1,0 +1,23 @@
+{
+  "startedUTC": "2026-12-14T00:47:06.948606+00:00",
+  "sourceBase": "339255088b3fba4ba05eccd8e2f1d23f8e368027",
+  "inputs": {
+    "Packages/HanlinAgentSDK/Sources/HanlinHostContracts/HanlinHostNativeUI.swift": "6f795a28ee4094b3424468ca99ce132eadcc3ecc7f6474453264e349947b464e",
+    "Packages/HanlinPresentationSDK/Sources/HanlinChatUI/HanlinHostNativeUIMountObserver.swift": "67aea91ca237d09d1ad50649d6f32771b2cd647c73b0e3016f3b37744f7d4134",
+    "Packages/HanlinPresentationSDK/Tests/HanlinChatUITests/HanlinHostNativeUIMountObserverTests.swift": "d8e36dbd647f7b7667db602ce677ea05d91a5db499ed19d1c85850eb57ca31a1"
+  },
+  "command": [
+    "xcrun",
+    "swift",
+    "test",
+    "--package-path",
+    "/Users/m1/builds/matan-native-ui-cbd5a77e-v1",
+    "--jobs",
+    "1",
+    "--filter",
+    "HanlinHostNativeUIMountObserverTests"
+  ],
+  "scope": "9 AppKit observer tests; final generation/placement/dismantle review fixes. 15 original contract test results reused; matches function only gains public visibility/doc.",
+  "exitCode": 0,
+  "finishedUTC": "2026-12-14T00:47:15.756468+00:00"
+}

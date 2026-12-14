@@ -266,3 +266,12 @@ Potential improvements, features, optimizations, or architectural ideas.
 - New conversations share a localized empty creation path; generated title and validated SF Symbol use one job for UI and headless SDK. Manual metadata edits have a persisted guard against delayed automatic writes.
 - Sidebar uses shared adaptive pale-blue surfaces. Related Hebrew labels are corrected in the canonical localization bundle.
 - Shared activity/bubble, scroll/composer and Node recovery changes are being integrated from isolated scopes. Native acceptance and new TestFlight delivery remain pending; portable PASS is not device acceptance.
+
+
+## Matan — Native UI host contracts — 2026-12-14
+
+Development-only V4 extends the original HanlinHostTool/HostContracts on source 3ef963d2. Exact source-closure inputs and evidence: docs/agent-sdk/native-ui-contracts-20261214/. Fourteen new contract tests plus one affected existing catalog test passed on Mac 2 with Swift 6.4. Independent review identified and corrected raw-output envelope and credential write-classification issues. Remaining: final source review, actual original host factory/presenter integration, trusted credential persistence, same-call cancellation/resume, Lab/Main/MiniApps and consumer native/physical acceptance. Asana 1221445881504132 / 1221445762541680 remain OPEN. No integration/release ref was advanced.
+
+### Native view mount observer follow-up
+
+The original HanlinChatUI module now includes a noninteractive native-window observer over the original host view, with exact request/window matching and live host authority. Elad reviewed terminal dismantle, reentrant generation guards and placement changes. Nine focused AppKit tests PASS; UIKit source closure build PASS for iPhoneSimulator27.0 arm64/x86_64, no runtime UI acceptance. Full raw logs/input hashes: docs/agent-sdk/native-ui-mount-observer-20261214/. Original factory/scene ownership, credential store, app roundtrips and release remain OPEN.
