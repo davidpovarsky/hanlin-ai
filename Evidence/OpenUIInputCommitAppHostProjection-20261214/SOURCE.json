@@ -1,0 +1,382 @@
+{
+  "schemaVersion": 1,
+  "status": "PROVISIONAL_ORIGINAL_PROJECT_PROJECTION_SOURCE_PROPOSAL_ROOT_GENERATION_BLOCKED_NOT_RUN",
+  "repository": "davidpovarsky/hanlin-ai",
+  "actingAgent": "/root/presentation_sdk",
+  "task": "Reuse the existing direct canonical test-source projection for OpenUIInputCommitPublicTests in AI_HLYTests, and recover the original whole-graph manifest generation closure.",
+  "mainPoint": "The missing app-host membership can be expressed as one eight-line/686-byte addition to the original updater, reusing its unchanged insertion/list helpers. A separate three-group/367-byte PBX projection expectation is supplied for review. No root Package.swift or provenance receipt has been fabricated, and the original generator has not executed.",
+  "receiving": {
+    "commit": "85f3188ed26b4563280364fc04fe5627e9b5d0d7",
+    "tree": "db597d262157e086ecf54009b9539aa8e2adeaa5",
+    "soleParent": "0314486abb46e489a2f11cce285bfbc80403ac8e",
+    "branch": "fix/expo-resource-output-20261214-3be487f3",
+    "pullRequest": "https://github.com/davidpovarsky/hanlin-ai/pull/90",
+    "read": "Fresh PR/commit/root read during sealing. The newly published original NativeUI four-path source and its Evidence are retained exactly.",
+    "projectedTwoPathTree": "cadd03b660d6d4189fcb03a105f189c9f66f3ebf",
+    "projectedTreeIsComputedOnly": true,
+    "rootRefOrCommitCreatedByThisTask": false
+  },
+  "coordination": {
+    "authoringScope": "Root-authorized isolated provisional source proposal only; Root retains integration, independent review and execution.",
+    "originalMainResponse": {
+      "message": "msg-6e174e8d6eaa4caa9d2c6ac2c27243f2",
+      "queryPrefix": "643dda",
+      "reportedBy": "/root",
+      "reportedAt": "2026-12-14T13:43Z",
+      "disposition": "Main A/Root/B/C current active, pending, unpublished, equivalent NONE; no authenticated released/adopted successor for only the canonical c508 fixture projection through update_project/PBX into AI_HLYTests."
+    },
+    "priorRichDocumentProjection": "Positive original mechanism, not acceptance/adoption of the proposed OpenUI projection.",
+    "limits": "No whole-updater/PBX grant, native host window, test acceptance or Main-branch publication is inferred.",
+    "independentSourcePeer": "PENDING_ROOT_REVIEW"
+  },
+  "proposal": {
+    "operative": {
+      "path": "Scripts/SDK/update_project.py",
+      "before": {
+        "git": "45a4a7e51be5a2430050935e0458bd89c4842641",
+        "bytes": 47991,
+        "sha256": "b969dca4c5a86d6bb99327458e5d0c0467b225460e45d19806b256114eada28d"
+      },
+      "after": {
+        "git": "b16291f3453b40219992c06204108b1b406fdd1d",
+        "bytes": 48677,
+        "sha256": "1bb60b956446a560c7810a64087a0749901f5220d0815bccaa62c5cee68e1b7b"
+      },
+      "insertedBytes": 686,
+      "insertedLines": 8,
+      "strictHunks": 1,
+      "all47991OldBytesPreserved": true
+    },
+    "insertedSource": "    # Reuse the canonical public input-commit tests in the same app host.\n    openui_test_file=\"AC1900000000000000000124\"\n    openui_test_build=\"AC1900000000000000000125\"\n    text=insert_object(text,\"PBXFileReference\",openui_test_file,\n        \"\\t\\t\\tisa = PBXFileReference;\\n\\t\\t\\tlastKnownFileType = sourcecode.swift;\\n\\t\\t\\tpath = \\\"Packages/HanlinPresentationSDK/Tests/HanlinChatUITests/OpenUIInputCommitPublicTests.swift\\\";\\n\\t\\t\\tsourceTree = SOURCE_ROOT;\\n\")\n    text=insert_object(text,\"PBXBuildFile\",openui_test_build,\n        \"\\t\\t\\tisa = PBXBuildFile;\\n\\t\\t\\tfileRef = \"+openui_test_file+\";\\n\")\n    if openui_test_build not in unit_files:unit_files.append(openui_test_build)\n",
+    "projectionExpectation": {
+      "path": "AI_HLY.xcodeproj/project.pbxproj",
+      "before": {
+        "git": "855b00bd8e49a92cb74afaa86a1171ccb4851c0c",
+        "bytes": 293815,
+        "sha256": "d7c48f02c03042886b30f1b12d0aa15e7fef928c07454c332dc9806ffe89f822"
+      },
+      "after": {
+        "git": "95b3dfc7326d0aa73ac13ee6e1915fd447370c96",
+        "bytes": 294182,
+        "sha256": "6ce52fba581145058764c9e1429ffe55b1dd12666e0d7fcd978901a1730c1a67"
+      },
+      "insertedBytes": 367,
+      "insertedLines": 11,
+      "strictHunks": 3,
+      "all293815OldBytesPreserved": true,
+      "classification": "COMPUTED_PROJECTION_ONLY_NOT_OBSERVED_GENERATOR_OUTPUT",
+      "use": "Review the two inserted PBX objects and existing source-phase append. Do not represent this body as the actual full updater output or use it to overwrite additional legitimate future generator effects."
+    },
+    "originalMechanism": {
+      "source": {
+        "git": "45a4a7e51be5a2430050935e0458bd89c4842641",
+        "bytes": 47991,
+        "sha256": "b969dca4c5a86d6bb99327458e5d0c0467b225460e45d19806b256114eada28d"
+      },
+      "existingCanonicalProjections": [
+        {
+          "path": "Packages/HanlinPresentationSDK/Tests/HanlinLocalizationTests/HanlinLocalizationTests.swift",
+          "fileID": "AC1900000000000000000120",
+          "buildID": "AC1900000000000000000121"
+        },
+        {
+          "path": "Packages/HanlinPresentationSDK/Tests/HanlinChatUITests/HanlinRichDocumentMountedInputTests.swift",
+          "fileID": "AC1900000000000000000122",
+          "buildID": "AC1900000000000000000123",
+          "body": {
+            "git": "6b466e8e82a3775894ed324220978e97ced70323",
+            "bytes": 11451,
+            "sha256": "5f11b00fb0663d31d146b74bbddb6385e94e08b12ca844cdad372ff5f37d766b"
+          }
+        }
+      ],
+      "reusedDefinitions": [
+        "object_span",
+        "edit_object",
+        "replace_list",
+        "insert_object"
+      ],
+      "newRuntimeOrParser": false
+    },
+    "membership": {
+      "fileID": "AC1900000000000000000124",
+      "buildID": "AC1900000000000000000125",
+      "existingSourcePhase": "B10000000000000000000005",
+      "existingTarget": "B10000000000000000000007",
+      "targetName": "AI_HLYTests",
+      "canonicalFixture": {
+        "git": "c508a9f5ccdaf61fb9e9476863a240c187bcab02",
+        "bytes": 14890,
+        "sha256": "00161a9d056641eec49378fdcd31cc8016b5390dfcdc948788e1b541438c6a5e",
+        "path": "Packages/HanlinPresentationSDK/Tests/HanlinChatUITests/OpenUIInputCommitPublicTests.swift",
+        "methods": [
+          "publicCommitCannotPersistAnExpectedPartBeforeItsOriginalMount",
+          "publicCommitPersistsOnlyAcknowledgedOriginalInput",
+          "publicValidationAfterOriginalACKPreventsStalePersistenceWithoutDiscardingInput",
+          "publicNativeInputKeepsDeclaredKeyboardAndAcknowledgedValue"
+        ],
+        "testMacros": 4,
+        "expects": 30,
+        "requires": 9,
+        "fullUnchanged": true
+      },
+      "IDsAbsentInBothWholePreimages": true,
+      "existingNativeTargets": 18,
+      "fixtureCopiesCreated": 0,
+      "newTargets": 0,
+      "newHarnesses": 0,
+      "schemeChanges": 0
+    },
+    "idempotencyBoundary": "The unchanged insert_object helper returns the existing object when the exact ID is present, and the existing if-not-in append prevents duplicate build membership. This is source inspection, not an executed idempotency or plutil proof. Root must recheck ID/path custody against any later receiving head.",
+    "preservation": "All 341,806 old bytes of the two preimages survive exactly; 19 added lines/1,053 bytes, four groups/four strict hunks. Seventeen top-level definition intervals remain named/in-order, sixteen are byte-exact/27,957 bytes. Only update gains the new insertion. Complete raw canonical before/after directory bodies and inverses are in MECHANICS."
+  },
+  "unchangedFixture": {
+    "identity": {
+      "git": "c508a9f5ccdaf61fb9e9476863a240c187bcab02",
+      "bytes": 14890,
+      "sha256": "00161a9d056641eec49378fdcd31cc8016b5390dfcdc948788e1b541438c6a5e",
+      "path": "Packages/HanlinPresentationSDK/Tests/HanlinChatUITests/OpenUIInputCommitPublicTests.swift",
+      "methods": [
+        "publicCommitCannotPersistAnExpectedPartBeforeItsOriginalMount",
+        "publicCommitPersistsOnlyAcknowledgedOriginalInput",
+        "publicValidationAfterOriginalACKPreventsStalePersistenceWithoutDiscardingInput",
+        "publicNativeInputKeepsDeclaredKeyboardAndAcknowledgedValue"
+      ],
+      "testMacros": 4,
+      "expects": 30,
+      "requires": 9,
+      "fullUnchanged": true
+    },
+    "originalPath": "Packages/HanlinPresentationSDK/Tests/HanlinChatUITests/OpenUIInputCommitPublicTests.swift",
+    "packageTree": "40d0c4199656be438bdfb0a5b6b2b850ceb25d6f",
+    "testsTree": "a594ec7dd43cfcdca9197ecf64879282497c0e28",
+    "chatTestsTree": "f7c61fae7bc96a57bee228f8b630a7583d5634a8",
+    "compileGuards": "Outer SwiftUI + WebKit + (UIKit or AppKit); URL keyboard/host case remains under UIKit. Suite stays serialized and MainActor; no guard or import changed.",
+    "declaredCoverage": "Four original methods, ten expanded cases; thirty #expect and nine #require call sites unchanged. The new URL obligation is one original method with five text/email/number/url/password cases.",
+    "selectedFutureMethod": "AI_HLYTests/OpenUIInputCommitPublicTests/publicNativeInputKeepsDeclaredKeyboardAndAcknowledgedValue(_:)",
+    "selectorStatus": "Source-derived exact-selector-compatible future identifier. Not compiled/discovered or executable through current hosted membership until real projection/intake/build.",
+    "hostRequirement": "The existing withHost requires a real UIApplication.shared.connectedScenes UIWindowScene, creates its original UIWindow/UIHostingController, restores the previous key window, and retains original native/WK commit-ack, lifecycle and persistence checks.",
+    "acceptance": "NOT_RUN"
+  },
+  "originalUIKitRoute": {
+    "authorityMemo": {
+      "git": "a75b708931b551d1a9d30440bbc9a02515bc0e32",
+      "bytes": 21499,
+      "sha256": "6fa7415128bf4ace0402ea833975571fb74ded39accf06ed385d435f47379e92"
+    },
+    "workflow": {
+      "path": ".github/workflows/build-ios26-unsigned-ipa.yml",
+      "git": "f5eda56fac4e34508889bb11cf889fffef5d1c65"
+    },
+    "planner": {
+      "path": "Scripts/CI/plan_affected_validation.py",
+      "git": "f9363862414865316ae83288da3eb53fb64ca6cd"
+    },
+    "scheme": {
+      "path": "AI_HLY.xcodeproj/xcshareddata/xcschemes/AI_HLY.xcscheme",
+      "git": "955191a3ac9879d198999af6cd4810518a10ec89",
+      "configuration": "Debug",
+      "originalUnitHostEnvironment": "HANLIN_UNIT_TEST_HOST=1"
+    },
+    "unitAdmission": {
+      "path": "Scripts/CI/current_unit_xctestrun.py",
+      "git": "21af208a965ea8081019289a640eff488ec104c0"
+    },
+    "testHost": "$(BUILT_PRODUCTS_DIR)/AI_Hanlin.app/AI_Hanlin",
+    "dependencies": "Both original app and AI_HLYTests continue using the original HanlinApplication product and BUNDLE_LOADER/TEST_HOST. No independent framework link or cloned package fixture is added.",
+    "untouchedBoundaries": "No exact-test parser, xctestrun policy, App binary, test argument, deadline, resource floor, test filter, required case or result oracle is modified. Actual compiled discovery/result cases remain required; generic iOS build/macOS swift test does not execute these UIKit cases."
+  },
+  "rootManifest": {
+    "originalGenerator": {
+      "path": "Scripts/SDK/generate_manifest.py",
+      "git": "64082e5c9d42031335e609381aee48f329b3671c",
+      "bytes": 27167,
+      "sha256": "9a7dd1f7f4d8ac3cb1234299a8cd02d0ca196025023bdaf542a5c88dccab3448"
+    },
+    "wholeInputBinding": {
+      "git": "caca753b94d7a8ca1043985d275c3d341f3e12b0",
+      "bytes": 241793,
+      "sha256": "cd2fe5ff8711e1b908ff9e1fc3985cb29e65f9e72b5210ce6cbf8aaf5c77c281"
+    },
+    "commands": [
+      {
+        "argv": [
+          "python3",
+          "Scripts/SDK/generate_manifest.py"
+        ],
+        "effect": "Original default whole-graph producer writes root Package.swift and docs/agent-sdk/unified-package-manifest.json."
+      },
+      {
+        "argv": [
+          "python3",
+          "Scripts/SDK/update_project.py"
+        ],
+        "effect": "Original updater evaluates the newly generated root via swift package dump-package with its existing 120-second call bound, and applies all original project wiring plus the proposed projection."
+      },
+      {
+        "argv": [
+          "python3",
+          "Scripts/SDK/generate_manifest.py",
+          "--check"
+        ],
+        "effect": "Original full root text and semantic provenance receipt equality check; no hand-edited output."
+      },
+      {
+        "argv": [
+          "python3",
+          "Scripts/SDK/update_project.py",
+          "--check"
+        ],
+        "effect": "Original full produced PBX equality check."
+      }
+    ],
+    "commandQualification": "Exact original CLI source recovered; argv is a future command recipe, not an executed invocation/provider or new outer controller. Preserve the default profile and omit --products; the CoreAI profile is a separate graph.",
+    "currentInputs": {
+      "includedTopLevelManifests": 21,
+      "retainedLocalManifests": 5,
+      "applicationProducts": {
+        "git": "c3103d3c970222c6528cf14433d2c4570c2fd384",
+        "bytes": 4855,
+        "sha256": "4b6456ae89317c0802fe3d3768c01955b4b03cec2edf711312e17c5bbf4eeb25"
+      },
+      "parser": {
+        "git": "ac1b665311ccfa391be78204a59c4b32d230ac6c",
+        "bytes": 27478,
+        "sha256": "3eee7fff804cb8cf6b51b5636a4388eae8759f11d314d109d8808378c0b513ef"
+      },
+      "PBX": {
+        "git": "855b00bd8e49a92cb74afaa86a1171ccb4851c0c",
+        "bytes": 293815,
+        "sha256": "d7c48f02c03042886b30f1b12d0aa15e7fef928c07454c332dc9806ffe89f822"
+      },
+      "resolved": {
+        "git": "469feea120e1311eb05d50adc6102ad9dc915089",
+        "bytes": 11530,
+        "sha256": "f1acadd0a380a09a02a37397e03778d0008a17ce256621e81fdc8b229d7f07dd"
+      },
+      "orderedApplicationSwiftPaths": 766,
+      "resourceFilePaths": 36,
+      "allLogicalRows": 833,
+      "applicationTree": "651439bf755db806a93d38ef7967a94489b6fe82"
+    },
+    "rawInputComparison": {
+      "currentPresentation": {
+        "git": "adbd96e2bc268ab9be3c2bc0b833f47738ed9207",
+        "bytes": 7703,
+        "sha256": "4c81c3fa687277f85cf4c4794970b27b66a00ab80f8786f4088f527ac3d4993c"
+      },
+      "recordedPresentationSHA256": "0642766cf6135ed0a6f5026709bac414b085f91fd7a9a319ba5401c999956f8c",
+      "other25ManifestBodiesAndApplicationProductsMatchRecordedDigests": true,
+      "applicationPathListUnchanged": true,
+      "notes": "Current three NativeUI app source bodies are correctly rebound in the path vector; the generator reads their paths, not those bodies."
+    },
+    "requiredSemanticIncorporation": [
+      "Flatten canonical HanlinChatUI's original .product(HanlinHostContracts, HanlinAgentSDK) into the existing HanlinHostContracts target dependency.",
+      "Emit original optional HanlinTaskVisualizationUI product, target and test target, retaining the exact TaskVisualizationKit revision c26ea9b07345e0950d2849830bb6e8883016d626.",
+      "Preserve every other evaluated target/dependency/resource and the original SwiftSoup exact 2.14.4 constraint."
+    ],
+    "currentOutputPreimages": [
+      {
+        "path": "Package.swift",
+        "git": "6db48c23d6799f833f97e76697d43a293d283052",
+        "bytes": 105651,
+        "sha256": "0acf36dd3ff3256df319a3143f61d4e83303cb6daa7c85f7f95a10a28586a200"
+      },
+      {
+        "path": "docs/agent-sdk/unified-package-manifest.json",
+        "git": "95e8ce9e64906b1ca021c792e4febdf0afe46cc3",
+        "bytes": 7411,
+        "sha256": "92ad532a1723fc36b8818b335e63697e8049b7d9f860830731d1517786d4aa22"
+      }
+    ],
+    "staleEvidence": "The current canonical Presentation manifest has SHA256 4c81c3fa687277f85cf4c4794970b27b66a00ab80f8786f4088f527ac3d4993c, while the original receipt records 0642766cf6135ed0a6f5026709bac414b085f91fd7a9a319ba5401c999956f8c. The checked-in root HanlinChatUI has no direct HostContracts edge and the restored optional TaskViz declarations are absent. This is source/receipt comparison, not a reported --check exit.",
+    "upstreamUpdaterPrerequisites": "Preserve the original generated AppIntents resource equality, original source-fixture producer/filelist, ProductSplit extension helper, C++ import contract, installed MiniApps Shortcuts source/manifest, and every existing update() check. Do not remove a prerequisite to obtain a projection-only successful run.",
+    "environment": "Original top-level max_workers=2 Swift dump-package clears TORAH_INSPECTOR_KIT_PATH; nested retained reads keep original environment semantics. No local timeout is introduced into generate_manifest.py. Root's original bounded generator outer controls and 10 GiB admission remain required.",
+    "blockedRoute": {
+      "status": "BLOCKED_FOR_ACTUAL_GENERATION_NOT_RUN",
+      "exactMissing": "This source-only V8 analysis environment has no qualified complete current Python/Swift source-generation runtime, original executable stager/provider identity, or fresh original generation admission/ownership tuple. No host entry is authorized in this task.",
+      "retainedAuthorityBoundary": "The earlier original generation stager/provider source recovery remained UNKNOWN. Historical Swift/runtime receipts and the isolated Expo eleven-file checkout are not a current complete manifest-generation source or admission.",
+      "noFabrication": "No root Package.swift/JSON postimage, Swift dump-package output, installer, new generator or substitute evaluator was authored or executed.",
+      "privateKitBoundary": "The fixed private Kit declaration is preserved. Source manifest evaluation is distinct from actual private dependency resolution/build; this task neither assumes credentials nor claims a network fetch is intrinsically required by dump-package.",
+      "concreteNextStep": "Root reviews the one-hunk updater proposal, composes it onto the genuine current source, then uses the original qualified complete generator route after fresh tool/source/capacity/ownership binding. Collect its two actual outputs and the full updater result/checks before calling the app graph current. Any newly exposed producer error remains real."
+    },
+    "projectionInputBinding": "The 833-row input binding is the actual receiving85f state. A complete reversible one-row PBX rebinding is included as computed proposal data; no future input/producer result is assumed."
+  },
+  "payloads": [
+    {
+      "role": "updater",
+      "git": "b16291f3453b40219992c06204108b1b406fdd1d",
+      "bytes": 48677,
+      "sha256": "1bb60b956446a560c7810a64087a0749901f5220d0815bccaa62c5cee68e1b7b",
+      "published": true,
+      "wholeReadbackExact": true
+    },
+    {
+      "role": "pbxProjection",
+      "git": "95b3dfc7326d0aa73ac13ee6e1915fd447370c96",
+      "bytes": 294182,
+      "sha256": "6ce52fba581145058764c9e1429ffe55b1dd12666e0d7fcd978901a1730c1a67",
+      "published": true,
+      "wholeReadbackExact": true
+    },
+    {
+      "role": "patch",
+      "git": "36cf94e32cd8051403b0f46549c5da867af45d25",
+      "bytes": 2302,
+      "sha256": "380ee59c27d11fe260c3bc5057dabb8caa62c8eca3e336a7c48a6fdc6e2d3f08",
+      "published": true,
+      "wholeReadbackExact": true
+    },
+    {
+      "role": "generatorInputs",
+      "git": "caca753b94d7a8ca1043985d275c3d341f3e12b0",
+      "bytes": 241793,
+      "sha256": "cd2fe5ff8711e1b908ff9e1fc3985cb29e65f9e72b5210ce6cbf8aaf5c77c281",
+      "published": true,
+      "wholeReadbackExact": true
+    },
+    {
+      "role": "mechanics",
+      "git": "6d5d78b7563f1dc15faec6a0f98d6841295bbb5d",
+      "bytes": 70216,
+      "sha256": "0c8b52452dc422aa57b1140ac7a9be949ef960263e866796081f54798c7d7bcf",
+      "published": true,
+      "wholeReadbackExact": true
+    }
+  ],
+  "validation": {
+    "performed": "Whole raw-body hashing, exact insertion/inverse replay, strict full patch/reverse replay, current canonical tree reconstruction and unchanged input-source comparison in V8 only.",
+    "counts": {
+      "groups": 4,
+      "strictHunks": 4,
+      "preservedBytes": 341806,
+      "addedBytes": 1053,
+      "newLines": 19,
+      "canonicalPairs": 4,
+      "applicationDirectoryBodiesRebuilt": 165
+    },
+    "PythonAST": "NOT_RUN",
+    "PythonGenerator": "NOT_RUN",
+    "SwiftDumpPackage": "NOT_RUN",
+    "ProjectGenerator": "NOT_RUN",
+    "NativeBuild": "NOT_RUN",
+    "UIKitTests": "NOT_RUN",
+    "ShortcutsShareSnippetAcceptance": "NOT_RUN",
+    "noHostOrCommandExecution": true,
+    "noRefCommitPRMutation": true
+  },
+  "scopeHandoff": "Root is independent reviewer and sole receiving integrator/operator. The prior original NativeUI mounting release is separate. The projection has no current syntax/compiler/runtime acceptance; the original 8 NativeUI cases and 5 URL cases remain NOT_RUN.",
+  "documentaryAmendmentBeforeSeal": {
+    "earlierSource": {
+      "git": "259aaa95f4a50a48d13679f43f89895badc7cdae",
+      "bytes": 20341,
+      "sha256": "74917012ad56f7d8031e32c15010ae56a4d116974d4886ba51f8fbb106c7baa9"
+    },
+    "earlierInputs": {
+      "git": "f38d63553e6dd1a519a9b75f25b7bc2dabdb34f4",
+      "bytes": 240316,
+      "sha256": "d78360660b559a0e196730ac2c17c7b8492a7a462dbee407c42c49ea08be5c17"
+    },
+    "reason": "Add the exact one-row computed PBX input alternative and clarify that current receiving inputs and future producer outputs are distinct; no operative, fixture, patch or tree changes."
+  }
+}

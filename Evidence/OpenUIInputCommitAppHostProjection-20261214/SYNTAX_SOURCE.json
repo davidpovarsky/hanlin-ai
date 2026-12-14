@@ -1,0 +1,203 @@
+{
+  "schema": "ORIGINAL_ONE_BODY_PYTHON_QUALIFIER_FIXED_UPDATER_SOURCE",
+  "repository": "davidpovarsky/hanlin-ai",
+  "author": "/root/presentation_sdk",
+  "status": "SOURCE_ONLY_FIXED_BINDING_READY_FOR_ROOT_REVIEW_CURRENT_SYNTAX_NOT_RUN",
+  "purpose": "Reuse the accepted one-body inert Python qualifier for exact b162 OpenUIInputCommitPublicTests direct-file projection updater. No whole-root generation or test execution is performed.",
+  "operative": {
+    "git": "4366d48fbde070ba1645055878d76e69eddff002",
+    "bytes": 7567,
+    "sha256": "3de208e02a10266b20d3f744ae01e7b5c787ee89cfe747c73f85cb62ec822709"
+  },
+  "parent": {
+    "operative": {
+      "git": "4b015fb8cba60c313e6ad5789608a5765201da76",
+      "bytes": 7531,
+      "sha256": "13bd3039da52b3eba63d39c65de19ece9abed7c21acbff688d55a4667efba24e"
+    },
+    "source": {
+      "git": "62114a15f06a979da72fe9275d1fd8d0e010929a",
+      "bytes": 20259,
+      "sha256": "bec02e4ae425f3989cce069404d83cd0c6610fcd12d096af056a7cd50edfee6e"
+    },
+    "author": {
+      "git": "5c31b88d22fd89aef92a18ce256f06645fbb39fb",
+      "bytes": 8451,
+      "sha256": "8e9ca18adc278580e18c1da512e01779961f69fa39e559f3cc080ca3e87b5ed9"
+    },
+    "solePeer": {
+      "git": "a7aab0c9d3eae367df14d2d8dd75803977f0e075",
+      "bytes": 16249,
+      "sha256": "8d9e721feadfab3eedfc7d3653cd0a4f887865a9d4f623f9c174cd01f7fec630"
+    }
+  },
+  "selection": [
+    {
+      "name": "openUIInputCommitPublicTestsProjectUpdater",
+      "repository": "davidpovarsky/hanlin-ai",
+      "git": "b16291f3453b40219992c06204108b1b406fdd1d",
+      "bytes": 48677,
+      "sha256": "1bb60b956446a560c7810a64087a0749901f5220d0815bccaa62c5cee68e1b7b"
+    }
+  ],
+  "targetSource": {
+    "path": "Scripts/SDK/update_project.py",
+    "genuinePreimage": "45a4a7e51be5a2430050935e0458bd89c4842641",
+    "proposedBody": "b16291f3453b40219992c06204108b1b406fdd1d",
+    "source": "8f91c3b4481f09edcda173bc77db975d8fdba7c2",
+    "author": "1d97eb47db4dd8a60b29584a602a1281d5cc99cb",
+    "actualCandidateCommit": null,
+    "computedPBXIsEvidenceOnly": true,
+    "MainScopedReply": "msg-6e174e8d6eaa4caa9d2c6ac2c27243f2",
+    "CoreScopedReplyRootRelayed": "msg-8254b414856a44b9ba220f3d6a2cd48f",
+    "coordinationDoesNotGrantExecutionOrWholeFileAuthority": true
+  },
+  "mechanics": {
+    "completeSequentialLiteralGroups": [
+      {
+        "label": "truthful fixed Python target label",
+        "before": "\"\"\"Original fixed Share17 hosted Python body: bounded inert AST/compile qualification only.\"\"\"",
+        "after": "\"\"\"Original one-body Python AST/compile qualifier, fixed to the OpenUI test projection updater.\"\"\"",
+        "beforeOffset": 0
+      },
+      {
+        "label": "one immutable updater selection",
+        "before": "pins=json.loads(\"[{\\\"name\\\":\\\"share17HostedPython\\\",\\\"repository\\\":\\\"davidpovarsky/hanlin-ai\\\",\\\"git\\\":\\\"2ba0f4a14264bad8a709b46e649289588a241f77\\\",\\\"bytes\\\":34964,\\\"sha256\\\":\\\"e09953400139aa9932ad848f4f4124d2f36a084262f5beeb692c012086384a52\\\"}]\")",
+        "after": "pins=json.loads(\"[{\\\"name\\\":\\\"openUIInputCommitPublicTestsProjectUpdater\\\",\\\"repository\\\":\\\"davidpovarsky/hanlin-ai\\\",\\\"git\\\":\\\"b16291f3453b40219992c06204108b1b406fdd1d\\\",\\\"bytes\\\":48677,\\\"sha256\\\":\\\"1bb60b956446a560c7810a64087a0749901f5220d0815bccaa62c5cee68e1b7b\\\"}]\")",
+        "beforeOffset": 5487
+      },
+      {
+        "label": "truthful result metadata only",
+        "before": "print(json.dumps({\"schema\":\"ROOT_SHARE17_HOSTED_ONE_INERT_SYNTAX_QUALIFICATION\",\"utc\":datetime.datetime.now(datetime.timezone.utc).isoformat(),\"status\":\"PASS_SYNTAX_ONLY\",\"uid\":os.getuid(),\"python\":sys.version,\"optimization\":sys.flags.optimize,\"availableRAMBytes\":m[\"MemAvailable\"],\"freeDiskBytes\":v.f_bavail*v.f_frsize,\"pythonBefore\":python_before,\"pythonAfter\":python_after,\"results\":results,\"elapsedSeconds\":time.monotonic()-start,\"peakSelfKiB\":resource.getrusage(resource.RUSAGE_SELF).ru_maxrss,\"bodyExecuted\":False,\"hostedController\":\"NOT_RUN\",\"originalSeventeenTests\":\"NOT_RUN\",\"workflowYAML\":\"NOT_PARSED_BY_THIS_QUALIFIER\",\"bashSyntax\":\"NOT_CHECKED_BY_THIS_QUALIFIER\",\"native\":\"NOT_RUN\",\"sourceMutated\":False}))",
+        "after": "print(json.dumps({\"schema\":\"ROOT_OPENUI_INPUT_PROJECT_UPDATER_INERT_SYNTAX_QUALIFICATION\",\"utc\":datetime.datetime.now(datetime.timezone.utc).isoformat(),\"status\":\"PASS_SYNTAX_ONLY\",\"uid\":os.getuid(),\"python\":sys.version,\"optimization\":sys.flags.optimize,\"availableRAMBytes\":m[\"MemAvailable\"],\"freeDiskBytes\":v.f_bavail*v.f_frsize,\"pythonBefore\":python_before,\"pythonAfter\":python_after,\"results\":results,\"elapsedSeconds\":time.monotonic()-start,\"peakSelfKiB\":resource.getrusage(resource.RUSAGE_SELF).ru_maxrss,\"bodyExecuted\":False,\"updaterBody\":\"NOT_RUN\",\"wholeRootGeneratorAndTests\":\"NOT_RUN\",\"workflowYAML\":\"NOT_PARSED_BY_THIS_QUALIFIER\",\"bashSyntax\":\"NOT_CHECKED_BY_THIS_QUALIFIER\",\"native\":\"NOT_RUN\",\"sourceMutated\":False}))",
+        "beforeOffset": 6839
+      }
+    ],
+    "groupCount": 3,
+    "physicalLinesReplaced": 3,
+    "wholeForwardExact": true,
+    "wholeInverseExact": true,
+    "strictPatch": {
+      "identity": {
+        "git": "3336e28cba2756c5008d023622a5fe484d72995c",
+        "bytes": 3238,
+        "sha256": "31c81e6e527029f05e410f4dcd34f4c186dfdcae9a84bc65ef61ec5a5b34740d"
+      },
+      "publishedSeparately": false,
+      "body": "--- a/Tools/InertQualification/openui-input-project-updater.py\n+++ b/Tools/InertQualification/openui-input-project-updater.py\n@@ -1,4 +1,4 @@\n-\"\"\"Original fixed Share17 hosted Python body: bounded inert AST/compile qualification only.\"\"\"\n+\"\"\"Original one-body Python AST/compile qualifier, fixed to the OpenUI test projection updater.\"\"\"\n import ast,base64,datetime,hashlib,json,os,pathlib,resource,stat,subprocess,sys,time\n if sys.flags.optimize!=0:raise SystemExit(\"normal nonoptimized Python required\")\n assert os.getuid()==os.geteuid()==999\n@@ -40,7 +40,7 @@\n python_expected=json.loads(python_raw)\n assert python_expected[\"requested\"]==\"/usr/bin/python3\" and python_expected[\"resolved\"]==\"/usr/bin/python3.12\" and python_expected[\"uid\"]==999 and python_expected[\"optimization\"]==0 and python_expected[\"stableRead\"] is True\n python_before=selected_python_observation()\n-pins=json.loads(\"[{\\\"name\\\":\\\"share17HostedPython\\\",\\\"repository\\\":\\\"davidpovarsky/hanlin-ai\\\",\\\"git\\\":\\\"2ba0f4a14264bad8a709b46e649289588a241f77\\\",\\\"bytes\\\":34964,\\\"sha256\\\":\\\"e09953400139aa9932ad848f4f4124d2f36a084262f5beeb692c012086384a52\\\"}]\")\n+pins=json.loads(\"[{\\\"name\\\":\\\"openUIInputCommitPublicTestsProjectUpdater\\\",\\\"repository\\\":\\\"davidpovarsky/hanlin-ai\\\",\\\"git\\\":\\\"b16291f3453b40219992c06204108b1b406fdd1d\\\",\\\"bytes\\\":48677,\\\"sha256\\\":\\\"1bb60b956446a560c7810a64087a0749901f5220d0815bccaa62c5cee68e1b7b\\\"}]\")\n results=[]\n for p in pins:\n  assert p[\"repository\"] in (\"davidpovarsky/hanlin-ai\",\"davidpovarsky/iTorahShortcutsKit\")\n@@ -55,4 +55,4 @@\n assert hashlib.sha256(open(gh,\"rb\").read()).hexdigest()==\"8b9e0e460b7373a42296b83d2683b12af7f2c6e0c7007d01252fc066acbf83cb\"\n python_after=selected_python_observation()\n assert python_after==python_before,\"selected Python changed during inert qualification\"\n-print(json.dumps({\"schema\":\"ROOT_SHARE17_HOSTED_ONE_INERT_SYNTAX_QUALIFICATION\",\"utc\":datetime.datetime.now(datetime.timezone.utc).isoformat(),\"status\":\"PASS_SYNTAX_ONLY\",\"uid\":os.getuid(),\"python\":sys.version,\"optimization\":sys.flags.optimize,\"availableRAMBytes\":m[\"MemAvailable\"],\"freeDiskBytes\":v.f_bavail*v.f_frsize,\"pythonBefore\":python_before,\"pythonAfter\":python_after,\"results\":results,\"elapsedSeconds\":time.monotonic()-start,\"peakSelfKiB\":resource.getrusage(resource.RUSAGE_SELF).ru_maxrss,\"bodyExecuted\":False,\"hostedController\":\"NOT_RUN\",\"originalSeventeenTests\":\"NOT_RUN\",\"workflowYAML\":\"NOT_PARSED_BY_THIS_QUALIFIER\",\"bashSyntax\":\"NOT_CHECKED_BY_THIS_QUALIFIER\",\"native\":\"NOT_RUN\",\"sourceMutated\":False}))\n+print(json.dumps({\"schema\":\"ROOT_OPENUI_INPUT_PROJECT_UPDATER_INERT_SYNTAX_QUALIFICATION\",\"utc\":datetime.datetime.now(datetime.timezone.utc).isoformat(),\"status\":\"PASS_SYNTAX_ONLY\",\"uid\":os.getuid(),\"python\":sys.version,\"optimization\":sys.flags.optimize,\"availableRAMBytes\":m[\"MemAvailable\"],\"freeDiskBytes\":v.f_bavail*v.f_frsize,\"pythonBefore\":python_before,\"pythonAfter\":python_after,\"results\":results,\"elapsedSeconds\":time.monotonic()-start,\"peakSelfKiB\":resource.getrusage(resource.RUSAGE_SELF).ru_maxrss,\"bodyExecuted\":False,\"updaterBody\":\"NOT_RUN\",\"wholeRootGeneratorAndTests\":\"NOT_RUN\",\"workflowYAML\":\"NOT_PARSED_BY_THIS_QUALIFIER\",\"bashSyntax\":\"NOT_CHECKED_BY_THIS_QUALIFIER\",\"native\":\"NOT_RUN\",\"sourceMutated\":False}))\n",
+      "forward": {
+        "hunks": 3,
+        "added": 3,
+        "removed": 3
+      },
+      "inverse": {
+        "hunks": 3,
+        "added": 3,
+        "removed": 3
+      }
+    },
+    "unchangedPhysicalLines": 55,
+    "unchangedLinesConcatenatedIdentity": {
+      "git": "67d9cabbe15df58b34868260f02f120213868486",
+      "bytes": 6469,
+      "sha256": "ceafe2a4ad05e295987765a18a4949db784b49edf5084e2f5134b925aca89c19"
+    },
+    "helpers": [
+      {
+        "name": "filehash",
+        "git": "c48f098609cd877ef1fd63cb33aaffe0cc37a48d",
+        "bytes": 147,
+        "sha256": "a9abe77a1d640ba71ee6ed5d7b270f62e08987b93f1f84e9bb0c7a30134ac951"
+      },
+      {
+        "name": "executable_observation",
+        "git": "d6e39b1da0304ae7295b005d51dc60cdf7eca1f3",
+        "bytes": 780,
+        "sha256": "b37b13769f988415d5aa0c6b43740c905433bd5dbf3a1acc94c7de69424a61a6"
+      },
+      {
+        "name": "selected_python_observation",
+        "git": "2b42b4df76fb9b5344233d1ca2338ee15635f73f",
+        "bytes": 1040,
+        "sha256": "08a209fdb2400c9e5ffd1083416997330cef23269d3da2b53b427b20e81943da"
+      }
+    ],
+    "allHelperBodiesExact": true,
+    "extentConvention": "Helpers run from their def line to the next def or PYTHON_RECORD_TEXT line, including original separator LFs. All exact bytes are present in the immutable parent and operative.",
+    "onlyChanges": "First docstring, the one pins=json.loads fixed-data line, and the terminal descriptive metadata line. No predicate, operation, bound, helper, import or original Python raw-record byte changes."
+  },
+  "originalContract": {
+    "uidAndEffectiveUID": 999,
+    "optimize": 0,
+    "optimizedInterpreterUnconditionallyRefused": true,
+    "freshMemAvailableBytes": 6442450944,
+    "freshFreeDiskBytes": 4294967296,
+    "diskPath": "/mnt/development",
+    "exactOriginalPythonVersionLinkPhysicalAndContentBeforeAfter": true,
+    "pythonRequested": "/usr/bin/python3",
+    "pythonResolved": "/usr/bin/python3.12",
+    "originalPythonExpectedRawRecord": {
+      "git": "dae98c05652b001746bf56fefedf16bf510592c6",
+      "bytes": 2169,
+      "sha256": "033deb667684ca7b42b3a45c57d2dfd1e17ff0ece6cecbc6802c9b5eeeacdbbc"
+    },
+    "ghPath": "/usr/bin/gh",
+    "ghBytes": 41373856,
+    "ghSHA256": "8b9e0e460b7373a42296b83d2683b12af7f2c6e0c7007d01252fc066acbf83cb",
+    "originalInitialSizeSHAAndFinalGHHashChecksPreserved": true,
+    "fixedGitGETs": 1,
+    "perSubprocessTimeoutSeconds": 12,
+    "emptyStderrAndReturncodeZeroRequired": true,
+    "capturedStdoutByteCap": 150000,
+    "responseLimitIsOriginalPostCaptureAssertion": true,
+    "responseSHAAndBase64EncodingAndWholeDecodedBytesSHA256GitMustJoin": true,
+    "parser": "ast.parse",
+    "compiler": "compile(tree, name, 'exec', dont_inherit=True, optimize=0)",
+    "execIsCompileModeNotExecution": true,
+    "bodyNotImportedOrExecuted": true,
+    "noTargetBytecodeFileWrite": true,
+    "noTargetSourceMaterializationRequired": true,
+    "originalFailurePropagationPreserved": true,
+    "noRetriesOrFallback": true,
+    "wholeOperationWatchdog": "NOT_PRESENT_IN_ORIGINAL",
+    "hardRSSLimiter": "NOT_PRESENT_IN_ORIGINAL",
+    "wholeElapsedAndPeakSelfRSSAreObservationsOnly": true,
+    "providerRequestTimeout": "Outside source; unavailable in retained provider. No timeout is invented by this packet.",
+    "RootOwnsFreshInvocationAndActualProviderReturn": true,
+    "noCurrentResourceFitOrOwnedProcessReturnClaim": true
+  },
+  "responseScope": {
+    "selectedRawBytes": 48677,
+    "unwrappedBase64Bytes": 64904,
+    "postCaptureCapBytes": 150000,
+    "actualEnvelopeMustPassAtExecution": true,
+    "noCapRaised": true
+  },
+  "actualFuture": {
+    "status": "NOT_RUN",
+    "provider": null,
+    "receipt": null,
+    "interpreterAndCapacity": null,
+    "expected": "One result for exact b162 with AST_AND_BYTECODE_COMPILE_ONLY, complete tool bookends, bodyExecuted false. Top-level functions are reported by the unchanged original parser; no fixed function count was added.",
+    "tests": "NOT_RUN",
+    "updaterExecution": "NOT_RUN",
+    "manifestGeneration": "NOT_RUN",
+    "projectGeneration": "NOT_RUN",
+    "native": "NOT_RUN",
+    "YAML": "NOT_PARSED_BY_THIS_QUALIFIER",
+    "bash": "NOT_CHECKED_BY_THIS_QUALIFIER"
+  },
+  "historical": {
+    "originalActual": "8751cb9e301a79cadbdc02f257f9a4f886533a69",
+    "originalProvider": "cdb5764f1439815c806ad961ff03ea27039e41c5",
+    "meaning": "Pointers to previous 4b015 invocation only; no previous result or capacity is transferred to b162."
+  },
+  "validation": {
+    "mechanicalComparison": "PURE_JS_SOURCE_AND_DATA_ONLY",
+    "PythonParsing": "NOT_RUN",
+    "shell": "NOT_RUN",
+    "host": "NONE",
+    "GitBlobReadsAndUnreferencedBlobPublicationOnly": true
+  },
+  "operationsBoundary": "Root independently reviews and owns any fresh original tool/resource-gated invocation and actual provider receipt. The original contains no hard whole-operation watchdog or hard RSS limiter; per-GET timeout and post-capture response assertion remain exactly as inherited. This packet adds no provider schema, timeout, scheduler or infrastructure."
+}

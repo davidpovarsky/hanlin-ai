@@ -1,0 +1,63 @@
+{
+  "schema": "ORIGINAL_FIXED_UPDATER_INERT_SYNTAX_AUTHOR",
+  "repository": "davidpovarsky/hanlin-ai",
+  "author": "/root/presentation_sdk",
+  "status": "SEALED_SOURCE_ONLY_ACTUAL_SYNTAX_NOT_RUN",
+  "payloads": [
+    {
+      "role": "operative",
+      "git": "4366d48fbde070ba1645055878d76e69eddff002",
+      "bytes": 7567,
+      "sha256": "3de208e02a10266b20d3f744ae01e7b5c787ee89cfe747c73f85cb62ec822709",
+      "fullReadback": "WHOLE_BYTES_EXACT"
+    },
+    {
+      "role": "SOURCE",
+      "git": "91adbf091c1269cfc2fece1d4ece2cf393d7b1c9",
+      "bytes": 14104,
+      "sha256": "c5afbe30cfca52d9ef786916f8bfaf9b7289519eb835bcadc9380dd1b518865e",
+      "fullReadback": "WHOLE_BYTES_EXACT"
+    }
+  ],
+  "payloadCount": 2,
+  "payloadBytes": 21671,
+  "totalObjectCountIncludingAuthor": 3,
+  "parent": "4b015fb8cba60c313e6ad5789608a5765201da76",
+  "target": "b16291f3453b40219992c06204108b1b406fdd1d",
+  "changeSummary": {
+    "completeLiteralGroups": 3,
+    "strictHunks": 3,
+    "linesAdded": 3,
+    "linesRemoved": 3,
+    "wholeInverseExact": true,
+    "originalPhysicalLinesPreserved": 55,
+    "originalUnchangedLineBytes": 6469,
+    "helpersExact": 3
+  },
+  "strictPatch": {
+    "git": "3336e28cba2756c5008d023622a5fe484d72995c",
+    "embeddedInSOURCE": true,
+    "publishedAsLooseBlob": false
+  },
+  "retainedControls": {
+    "RAMBytes": 6442450944,
+    "diskBytes": 4294967296,
+    "GitGETTimeoutSeconds": 12,
+    "capturedResponseCapBytes": 150000,
+    "pinnedPythonAndGH": true,
+    "astParseAndCompileOptimize0": true,
+    "selectedBodyExecution": false
+  },
+  "actual": {
+    "syntax": "NOT_RUN",
+    "provider": null,
+    "tests": "NOT_RUN",
+    "generator": "NOT_RUN",
+    "native": "NOT_RUN"
+  },
+  "independentReview": {
+    "owner": "Root",
+    "status": "PENDING_AT_AUTHOR_SEAL"
+  },
+  "selfIdentity": "Git blob identity and whole bytes are supplied by publication; no recursive self hash."
+}

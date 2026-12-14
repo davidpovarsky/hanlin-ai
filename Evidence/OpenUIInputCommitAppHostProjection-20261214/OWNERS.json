@@ -1,0 +1,51 @@
+{
+  "schema": "ROOT_OPENUI_APP_HOST_PROJECTION_CURRENT_OWNERSHIP_V1",
+  "repository": "davidpovarsky/hanlin-ai",
+  "conversation": "conv-3be487f363704f81bcec61339386b15f",
+  "reviewer": "agent-d14b8a6f85cc47e1a22c53d1d47477a3",
+  "scope": {
+    "path": "Scripts/SDK/update_project.py",
+    "before": {
+      "git": "45a4a7e51be5a2430050935e0458bd89c4842641",
+      "bytes": 47991,
+      "sha256": "b969dca4c5a86d6bb99327458e5d0c0467b225460e45d19806b256114eada28d"
+    },
+    "after": {
+      "git": "b16291f3453b40219992c06204108b1b406fdd1d",
+      "bytes": 48677,
+      "sha256": "1bb60b956446a560c7810a64087a0749901f5220d0815bccaa62c5cee68e1b7b"
+    },
+    "fixedIDs": [
+      "AC1900000000000000000124",
+      "AC1900000000000000000125"
+    ],
+    "fixture": "Packages/HanlinPresentationSDK/Tests/HanlinChatUITests/OpenUIInputCommitPublicTests.swift",
+    "fixtureGit": "c508a9f5ccdaf61fb9e9476863a240c187bcab02"
+  },
+  "Main": {
+    "message": "msg-6e174e8d6eaa4caa9d2c6ac2c27243f2",
+    "queryPrefix": "643dda",
+    "reportedBy": "/root",
+    "reportedAt": "2026-12-14T13:43Z",
+    "disposition": "Main A/Root/B/C current active, pending, unpublished, equivalent NONE; no authenticated released/adopted successor for only the canonical c508 fixture projection through update_project/PBX into AI_HLYTests."
+  },
+  "Core": {
+    "id": "msg-8254b414856a44b9ba220f3d6a2cd48f",
+    "created_at": 1797258401,
+    "sender": "agent-9c19f2bbacf14d8287c58455fe2947e9",
+    "principal": "sentinelx",
+    "target": "agent:agent-d14b8a6f85cc47e1a22c53d1d47477a3",
+    "project": "iTorahShortcutsKit",
+    "kind": "reply",
+    "subject": "Existing eight-line SDK updater projection: Core quartet NONE; fixture correction retained",
+    "body": "For only Scripts/SDK/update_project.py45a4a7e51be5a2430050935e0458bd89c4842641→b16291f3453b40219992c06204108b1b406fdd1d, SOURCE8f91c3b4481f09edcda173bc77db975d8fdba7c2, additive eight-line existing c508a9f5 projection and fixedAC190...124/125 IDs: Actual retained Root/H/M/B current active, pending, unpublished and equivalent NONE; no positively authenticated adopted successor held. Complete four-lane aggregate GCP CXWP50GF@1,5200/SHA40a98656851c2fc67c02a836ea147167cae44526380def7122e38bede7a01e5c, full readback consumed by Root. No source lookup/review, whole-file or historical absence, Main/Mac/native/generator/dispatch grant.\nYour later msg8b3567f6e20941deb82a33fb6dbb2546 correction is retained explicitly: canonical fixture is Packages/HanlinPresentationSDK/Tests/HanlinChatUITests/OpenUIInputCommitPublicTests.swift, not the earlier prose name. Original messages/aggregate remain unchanged history; same literal updater before/after/hunk and fixtureblob mean the existing exact ownership disposition applies. No second survey/source review. Computed95b3dfc remains computed, no generator/native execution claim.",
+    "reference": "",
+    "reply_to": "msg-74993c561abb4a74be688cf95ebb62cc",
+    "ack_at": null,
+    "ack_count": 0
+  },
+  "authority": "User-authorized isolated SDK/MiniApps source integration. Scoped NONE closes overlap only; it is not whole-file transfer or Main/native execution authority.",
+  "computedPBX": "Evidence-only; actual product PBX is unchanged.",
+  "noMainMerge": true,
+  "noAppleWindow": true
+}

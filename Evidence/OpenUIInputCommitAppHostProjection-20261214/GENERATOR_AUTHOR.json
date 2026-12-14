@@ -1,0 +1,125 @@
+{
+  "schema": "ORIGINAL_GENERATOR_ROUTE_CURRENT834_836_CORRECTION_AUTHOR",
+  "repository": "davidpovarsky/hanlin-ai",
+  "author": "/root/presentation_sdk",
+  "status": "SEALED_SOURCE_ONLY_DATA_CORRECTION_AND_ORIGINAL_ROUTE_RECOVERY",
+  "payloads": [
+    {
+      "key": "correctedInputPacket",
+      "git": "9ff24655514fd39adac3191f41eec98df4083c0f",
+      "bytes": 244728,
+      "sha256": "156ff5fe5985608a057edd7b32de32070d689ad48be24c1578e8c29309425208",
+      "wholeReadback": true
+    },
+    {
+      "key": "current834",
+      "git": "0210498f0c95091d3266bef144186a11ee29d3e7",
+      "bytes": 128556,
+      "sha256": "7c2185f676068c0f758b23e93abe2c46056795dbee43aaf459642ad94760f1f0",
+      "wholeReadback": true
+    },
+    {
+      "key": "projectFixed",
+      "git": "ffac4523b36c1e17c74c924251516cde10255faa",
+      "bytes": 121135,
+      "sha256": "089ca56c58d61f057616e3555c3eff70a5595824f086f64793be412ea062e826",
+      "wholeReadback": true
+    },
+    {
+      "key": "projectAdditions",
+      "git": "702d4dbb9d9252bc29a618a7b66f067dba6f581d",
+      "bytes": 3582,
+      "sha256": "bc6090c3a72e58759309d1c3cc57b62de526169dc927af1211f79f8dad962ce9",
+      "wholeReadback": true
+    },
+    {
+      "key": "proof",
+      "git": "b60b5ee2724af949276dce9a73b09c4d8bd1672d",
+      "bytes": 141237,
+      "sha256": "11a17041062e0dadcb532a86d4b3f325ca3de17f24ecb5e5decfb07838aca59d",
+      "wholeReadback": true
+    },
+    {
+      "key": "source",
+      "git": "7266f1192f663fd989a3391fb373e93562eabe68",
+      "bytes": 31054,
+      "sha256": "604f54e56e444309707213f6f2b6be780a2e548400ca6c2402768044baf5cf72",
+      "wholeReadback": true
+    }
+  ],
+  "payloadCount": 6,
+  "payloadBytes": 670292,
+  "totalObjectCountIncludingAuthor": 7,
+  "selfIdentity": "External immutable Git identity; no recursive self hash.",
+  "receiving": {
+    "commit": "85f3188ed26b4563280364fc04fe5627e9b5d0d7",
+    "tree": "db597d262157e086ecf54009b9539aa8e2adeaa5",
+    "proposedUpdater": "b16291f3453b40219992c06204108b1b406fdd1d",
+    "actualUpdaterCommit": null
+  },
+  "mechanics": {
+    "prior833RowsAllExact": true,
+    "insertedImportedRow": "Scripts/ProductSplit/extension_inventory.py",
+    "wholeCacaForwardReverse": true,
+    "manifestMapLiteralRebindings": 9,
+    "manifestMapWholeInverse": true,
+    "projectMapChanges": 12,
+    "projectMapAddedRows": 1,
+    "projectMapWholeInverse": true,
+    "projectAdditionChanges": 4,
+    "projectAdditionAddedRows": 1,
+    "projectAdditionWholeInverse": true,
+    "currentAdditionalBoundaryTrees": 19,
+    "currentAdditionalWholeBodies": 16,
+    "allCanonicalTreeRawHashesExact": true
+  },
+  "recoveredOriginals": {
+    "manifestController": "453098eec2c45ce04d804e423004a0da7e7fa9fb",
+    "projectController": "2dbd3ce6986ec4ed1788ba4236acdc7d96533cae",
+    "manifestStageActual": "e411fdb71e6f3d2a00c507bbf7b6a241e2fdebc7",
+    "projectStageActual": "c4e7582dfa4427136eb2ba256080fad51ffa2bdc",
+    "stagerExecutableSource": null,
+    "stagerProviderSource": null,
+    "initialManifestProviderSource": null,
+    "currentPhysicalStage": null,
+    "currentToolAllowance": null
+  },
+  "counts": {
+    "manifestInputs": 834,
+    "initialOutputPreimages": 2,
+    "manifestStage": 836,
+    "projectAdditions": 16,
+    "projectGuardedStage": 852,
+    "projectFixedInputs": 786,
+    "actualGeneratedPackage": null
+  },
+  "existingSource63Disposition": "Does not fit unchanged inventory and checked-time controls; no rebinding or resource increase authored.",
+  "existingH6Disposition": "Current workflow points to absent Tools/H6OriginalGenerator/launch.py; further bounded original recovery assigned separately.",
+  "shortSyntaxSeparatePacket": {
+    "operative": "4366d48fbde070ba1645055878d76e69eddff002",
+    "source": "91adbf091c1269cfc2fece1d4ece2cf393d7b1c9",
+    "author": "21aebd96fcfee2f9e03b5758c532eece7780efb6",
+    "actual": "NOT_RUN"
+  },
+  "claims": {
+    "newGeneratedPackage": false,
+    "newGeneratedManifestReceipt": false,
+    "newGeneratedPBX": false,
+    "computedPBXRemainsEvidenceOnly": true,
+    "currentManifestExecution": "NOT_RUN",
+    "currentUpdaterExecution": "NOT_RUN",
+    "tests": "NOT_RUN",
+    "native": "NOT_RUN",
+    "freshCapacity": "NOT_OBSERVED",
+    "hostCalls": 0,
+    "GitRefChanges": 0,
+    "noNewExecutableOrEvaluator": true,
+    "noBoundsChanged": true
+  },
+  "review": {
+    "owner": "Root",
+    "status": "PENDING_AT_AUTHOR_SEAL",
+    "futureCurrentCoordinationAdditive": true
+  },
+  "validationMethod": "Complete immutable Git bodies and pure-JavaScript data forward/inverse/canonical-tree checks; no code from the target project or recovered controllers was executed."
+}

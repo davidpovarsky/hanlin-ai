@@ -1,0 +1,60 @@
+{
+  "schema": "ROOT_URL_UPDATER_SYNTAX_PROVIDER_RECORD_V1",
+  "operator": "agent-d14b8a6f85cc47e1a22c53d1d47477a3",
+  "source": {
+    "git": "4366d48fbde070ba1645055878d76e69eddff002",
+    "bytes": 7567,
+    "sha256": "3de208e02a10266b20d3f744ae01e7b5c787ee89cfe747c73f85cb62ec822709"
+  },
+  "sourceReview": {
+    "git": "845fbf0a4528cacc867d3b27ff27c6d3b6c7315f",
+    "bytes": 7769,
+    "sha256": "871730c6e21d61352b4fd161ae5356305eaf8d117f1f9240f7ac5cb0486a94f6"
+  },
+  "attempt": {
+    "at": "2026-12-14 14:37:41 UTC",
+    "script": {
+      "git": "4366d48fbde070ba1645055878d76e69eddff002",
+      "bytes": 7567,
+      "sha256": "3de208e02a10266b20d3f744ae01e7b5c787ee89cfe747c73f85cb62ec822709"
+    },
+    "admissionAgeSeconds": 50.386,
+    "timeoutSeconds": 60,
+    "requestCount": 1
+  },
+  "admission": {
+    "schema": "ROOT_URL_UPDATER_SYNTAX_ADMISSION",
+    "observed": "2026-12-14T14:36:50.614317+00:00",
+    "availableRAMBytes": 8945754112,
+    "requiredRAMBytes": 8589934592,
+    "freeDiskBytes": 58995470336,
+    "requiredDiskBytes": 9663676416,
+    "componentsGiB": {
+      "ownForecast": 0.5,
+      "FleetRetained": 3,
+      "otherRetained": 2,
+      "OSReserve": 2,
+      "ordinaryMargin": 0.5
+    },
+    "fit": true,
+    "liveOriginalEntryRecheck": true,
+    "scope": "One original one-Python syntax qualifier; no new numeric hard limit or product execution"
+  },
+  "raw": {
+    "git": "502bf7141f2c318b953f3332cd1d653789e51047",
+    "bytes": 2504,
+    "sha256": "ec7a53fe80ce9c80cd3547cccda8cad0c999220567a254e97046bee25ffbdf9d"
+  },
+  "provider": {
+    "returncode": 0,
+    "durationSeconds": 1.27
+  },
+  "result": {
+    "status": "PASS_SYNTAX_ONLY",
+    "parsedFunctions": 17,
+    "bodyExecuted": false,
+    "wholeRootGeneratorAndTests": "NOT_RUN",
+    "native": "NOT_RUN"
+  },
+  "retry": false
+}

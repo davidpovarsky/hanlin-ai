@@ -1,0 +1,183 @@
+{
+  "schema": "OPENUI_APP_HOST_PROJECTION_EVIDENCE_MEMBERSHIP_V1",
+  "parentCommit": "85f3188ed26b4563280364fc04fe5627e9b5d0d7",
+  "parentTree": "db597d262157e086ecf54009b9539aa8e2adeaa5",
+  "operativeSource": {
+    "git": "b16291f3453b40219992c06204108b1b406fdd1d",
+    "bytes": 48677,
+    "sha256": "1bb60b956446a560c7810a64087a0749901f5220d0815bccaa62c5cee68e1b7b"
+  },
+  "files": [
+    {
+      "path": "SOURCE.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "8f91c3b4481f09edcda173bc77db975d8fdba7c2",
+      "bytes": 21318,
+      "sha256": "94f07e8075331bb7b4dfd1f28b291145d0b780f520a3ddab44b62b8bc23323a7"
+    },
+    {
+      "path": "AUTHOR.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "1d97eb47db4dd8a60b29584a602a1281d5cc99cb",
+      "bytes": 3555,
+      "sha256": "3aa752690c1e4ba9886be3b7ee09579b666139f307e4a1be2c3ce594a53f28a7"
+    },
+    {
+      "path": "MECHANICS.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "6d5d78b7563f1dc15faec6a0f98d6841295bbb5d",
+      "bytes": 70216,
+      "sha256": "0c8b52452dc422aa57b1140ac7a9be949ef960263e866796081f54798c7d7bcf"
+    },
+    {
+      "path": "PROPOSAL.patch",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "36cf94e32cd8051403b0f46549c5da867af45d25",
+      "bytes": 2302,
+      "sha256": "380ee59c27d11fe260c3bc5057dabb8caa62c8eca3e336a7c48a6fdc6e2d3f08"
+    },
+    {
+      "path": "COMPUTED_PROJECT_EXPECTATION.txt",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "95b3dfc7326d0aa73ac13ee6e1915fd447370c96",
+      "bytes": 294182,
+      "sha256": "6ce52fba581145058764c9e1429ffe55b1dd12666e0d7fcd978901a1730c1a67"
+    },
+    {
+      "path": "GENERATOR_SOURCE.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "7266f1192f663fd989a3391fb373e93562eabe68",
+      "bytes": 31054,
+      "sha256": "604f54e56e444309707213f6f2b6be780a2e548400ca6c2402768044baf5cf72"
+    },
+    {
+      "path": "GENERATOR_AUTHOR.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "bed97c07930da862f88846a795be4a1078b40df8",
+      "bytes": 4650,
+      "sha256": "c76d6a976ff9bdec9896dcaefac588e076e97ebe4bb59d3e3dd202278b259fe1"
+    },
+    {
+      "path": "MANIFEST_INPUTS_CORRECTED.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "9ff24655514fd39adac3191f41eec98df4083c0f",
+      "bytes": 244728,
+      "sha256": "156ff5fe5985608a057edd7b32de32070d689ad48be24c1578e8c29309425208"
+    },
+    {
+      "path": "MANIFEST_INPUT_MAP.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "0210498f0c95091d3266bef144186a11ee29d3e7",
+      "bytes": 128556,
+      "sha256": "7c2185f676068c0f758b23e93abe2c46056795dbee43aaf459642ad94760f1f0"
+    },
+    {
+      "path": "PROJECT_INPUT_MAP.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "ffac4523b36c1e17c74c924251516cde10255faa",
+      "bytes": 121135,
+      "sha256": "089ca56c58d61f057616e3555c3eff70a5595824f086f64793be412ea062e826"
+    },
+    {
+      "path": "PROJECT_ADDITIONAL_INPUTS.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "702d4dbb9d9252bc29a618a7b66f067dba6f581d",
+      "bytes": 3582,
+      "sha256": "bc6090c3a72e58759309d1c3cc57b62de526169dc927af1211f79f8dad962ce9"
+    },
+    {
+      "path": "GENERATOR_MECHANICS.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "b60b5ee2724af949276dce9a73b09c4d8bd1672d",
+      "bytes": 141237,
+      "sha256": "11a17041062e0dadcb532a86d4b3f325ca3de17f24ecb5e5decfb07838aca59d"
+    },
+    {
+      "path": "SYNTAX_QUALIFIER.py",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "4366d48fbde070ba1645055878d76e69eddff002",
+      "bytes": 7567,
+      "sha256": "3de208e02a10266b20d3f744ae01e7b5c787ee89cfe747c73f85cb62ec822709"
+    },
+    {
+      "path": "SYNTAX_SOURCE.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "91adbf091c1269cfc2fece1d4ece2cf393d7b1c9",
+      "bytes": 14104,
+      "sha256": "c5afbe30cfca52d9ef786916f8bfaf9b7289519eb835bcadc9380dd1b518865e"
+    },
+    {
+      "path": "SYNTAX_AUTHOR.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "21aebd96fcfee2f9e03b5758c532eece7780efb6",
+      "bytes": 1909,
+      "sha256": "c2ccd9fbafc360e4a5cc4a3ad605d7fb638b43f7aa71597b30db97a4c44ffdef"
+    },
+    {
+      "path": "ROOT_SYNTAX_REVIEW.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "845fbf0a4528cacc867d3b27ff27c6d3b6c7315f",
+      "bytes": 7769,
+      "sha256": "871730c6e21d61352b4fd161ae5356305eaf8d117f1f9240f7ac5cb0486a94f6"
+    },
+    {
+      "path": "SYNTAX_ACTUAL.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "502bf7141f2c318b953f3332cd1d653789e51047",
+      "bytes": 2504,
+      "sha256": "ec7a53fe80ce9c80cd3547cccda8cad0c999220567a254e97046bee25ffbdf9d"
+    },
+    {
+      "path": "SYNTAX_PROVIDER.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "9b334159ac9b43a91590ca72d34bc6a833f8e4fb",
+      "bytes": 1816,
+      "sha256": "3f0fec568f6e3be50ccb5d0c1c5d88341c42268c622545dabd62f884cad79ece"
+    },
+    {
+      "path": "ROOT_REVIEW.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "4ba60ca581de14d42c93b422ceb9a61d2578e796",
+      "bytes": 6304,
+      "sha256": "d055de6b2b8e5fdcd10534c657a7df90094bac4dfb140f1d0c8165dfabe08b94"
+    },
+    {
+      "path": "OWNERS.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "318462a6bbc1950b1e7bb1b23f644d475554639f",
+      "bytes": 3279,
+      "sha256": "d09086d64ed5d5049f08eaf3b8ff7109c3a422841c5f3349e6590a9d1aaaf1b7"
+    },
+    {
+      "path": "README.md",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "10c97affc667684f44017047be0e76d34559a99d",
+      "bytes": 3003,
+      "sha256": "b003af009c54427cb892ebd18800e4814c157c07fd2b1ba478e8ebe3391dbd8f"
+    }
+  ],
+  "listedFiles": 21,
+  "listedBytes": 1114770,
+  "membershipDoesNotIncludeItsOwnIdentity": true
+}

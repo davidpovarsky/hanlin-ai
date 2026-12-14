@@ -744,6 +744,14 @@ def update(package=None):
     text=insert_object(text,"PBXBuildFile",rich_test_build,
         "\t\t\tisa = PBXBuildFile;\n\t\t\tfileRef = "+rich_test_file+";\n")
     if rich_test_build not in unit_files:unit_files.append(rich_test_build)
+    # Reuse the canonical public input-commit tests in the same app host.
+    openui_test_file="AC1900000000000000000124"
+    openui_test_build="AC1900000000000000000125"
+    text=insert_object(text,"PBXFileReference",openui_test_file,
+        "\t\t\tisa = PBXFileReference;\n\t\t\tlastKnownFileType = sourcecode.swift;\n\t\t\tpath = \"Packages/HanlinPresentationSDK/Tests/HanlinChatUITests/OpenUIInputCommitPublicTests.swift\";\n\t\t\tsourceTree = SOURCE_ROOT;\n")
+    text=insert_object(text,"PBXBuildFile",openui_test_build,
+        "\t\t\tisa = PBXBuildFile;\n\t\t\tfileRef = "+openui_test_file+";\n")
+    if openui_test_build not in unit_files:unit_files.append(openui_test_build)
     text=edit_object(text,unit_phase,lambda b:replace_list(b,"files",unit_files))
     # Native binary targets are linked/embedded by the SDK graph. Retain the
     # standalone MiniApps target's original independent framework phases.
