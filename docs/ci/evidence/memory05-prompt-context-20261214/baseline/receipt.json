@@ -1,0 +1,91 @@
+{
+  "cases": [
+    {
+      "error": "mismatch(\"Expected [(\\\"system\\\", \\\"Identity\\\\n\\\\nPreferences\\\"), (\\\"system\\\", \\\"Time now\\\\n\\\\nMemory A\\\"), (\\\"user\\\", \\\"Question\\\")]; observed roles [Optional(\\\"system\\\"), Optional(\\\"user\\\")], content [Optional(\\\"Identity\\\\n\\\\nPreferences\\\"), Optional(\\\"Question\\\")]\")",
+      "name": "nonOpenAIDefaultRetainsStableAndCurrentContext",
+      "status": "FAILED"
+    },
+    {
+      "error": "mismatch(\"Expected [(\\\"system\\\", \\\"Custom identity\\\"), (\\\"system\\\", \\\"Current memory\\\"), (\\\"user\\\", \\\"Question\\\")]; observed roles [Optional(\\\"system\\\"), Optional(\\\"user\\\")], content [Optional(\\\"Custom identity\\\"), Optional(\\\"Question\\\")]\")",
+      "name": "nonOpenAICustomRetainsCurrentContext",
+      "status": "FAILED"
+    },
+    {
+      "error": "mismatch(\"Expected [(\\\"system\\\", \\\"Stable\\\"), (\\\"system\\\", \\\"Time A\\\\n\\\\nMemory A\\\"), (\\\"user\\\", \\\"First\\\")]; observed roles [Optional(\\\"system\\\"), Optional(\\\"user\\\")], content [Optional(\\\"Stable\\\"), Optional(\\\"First\\\")]\")",
+      "name": "contextRefreshPreservesStableCachePrefix",
+      "status": "FAILED"
+    },
+    {
+      "error": "mismatch(\"Expected [(\\\"system\\\", \\\"Stable\\\"), (\\\"system\\\", \\\"Current memory\\\"), (\\\"user\\\", \\\"Question\\\"), (\\\"assistant\\\", \\\"Answer\\\")]; observed roles [Optional(\\\"system\\\"), Optional(\\\"user\\\"), Optional(\\\"assistant\\\")], content [Optional(\\\"Stable\\\"), Optional(\\\"Question\\\"), Optional(\\\"Answer\\\")]\")",
+      "name": "generatedPrefixDoesNotAdmitHistoricalSystem",
+      "status": "FAILED"
+    },
+    {
+      "name": "leadingExplicitSystemKeepsOriginalSingleSystemPolicy",
+      "status": "EXECUTED_PASS"
+    },
+    {
+      "name": "stableOnlyDoesNotCreateEmptyContext",
+      "status": "EXECUTED_PASS"
+    },
+    {
+      "name": "contextOnlyUsesOneSystemSlot",
+      "status": "EXECUTED_PASS"
+    },
+    {
+      "name": "emptyPromptRetainsOriginalHistoricalSystemPolicy",
+      "status": "EXECUTED_PASS"
+    },
+    {
+      "name": "openAIDeveloperSectionsAndExistingSystemPolicyStayIntact",
+      "status": "EXECUTED_PASS"
+    },
+    {
+      "error": "mismatch(\"Expected [(\\\"system\\\", \\\"Stable\\\"), (\\\"system\\\", \\\"Current memory\\\"), (\\\"user\\\", \\\"Question\\\")]; observed roles [Optional(\\\"system\\\"), Optional(\\\"user\\\")], content [Optional(\\\"Stable\\\"), Optional(\\\"Question\\\")]\")",
+      "name": "unknownProviderRetainsContext",
+      "status": "FAILED"
+    },
+    {
+      "name": "caseInsensitiveOpenAIRemainsDeveloper",
+      "status": "EXECUTED_PASS"
+    },
+    {
+      "error": "mismatch(\"Expected [(\\\"system\\\", \\\"  \u05d4\u05d5\u05e8\u05d0\u05d5\u05ea\\\\n\u539f\u6587  \\\"), (\\\"system\\\", \\\"\u05d6\u05d9\u05db\u05e8\u05d5\u05df\\\\n\\\\nTime\\\"), (\\\"user\\\", \\\"results\\\"), (\\\"user\\\", \\\" \u05e9\u05d0\u05dc\u05d4 \\\")]; observed roles [Optional(\\\"system\\\"), Optional(\\\"user\\\"), Optional(\\\"user\\\")], content [Optional(\\\"  \u05d4\u05d5\u05e8\u05d0\u05d5\u05ea\\\\n\u539f\u6587  \\\"), Optional(\\\"results\\\"), Optional(\\\" \u05e9\u05d0\u05dc\u05d4 \\\")]\")",
+      "name": "contentRemainsVerbatimAndNonConversationRolesStayFiltered",
+      "status": "FAILED"
+    }
+  ],
+  "compileCommand": [
+    "swiftc",
+    "-swift-version",
+    "6",
+    "-parse-as-library",
+    "/private/tmp/hanlin-noa-memory05-4b467/evidence-baseline/HanlinSystemPromptSections.swift",
+    "/private/tmp/hanlin-noa-memory05-4b467/evidence-baseline/FormatterTests.swift",
+    "-o",
+    "/private/tmp/hanlin-noa-memory05-4b467/evidence-baseline/formatter-tests"
+  ],
+  "compileExitCode": 0,
+  "formatterSHA256": "fe2bf0f0847a88963e73e8cce214f85ef72fb73ab61426f7f7c1bdd0593626f0",
+  "generatedHarnessSHA256": "a09da3ac6e27b98ea476c21e0d2d02b7dd368681e38a0dec13bec193beeda9c8",
+  "inputs": {
+    "AI_HLY/Downstream/ChatCore/HanlinSystemPromptSections.swift": "dc97c31a0ef9bf4d4dc72f0d4d73df3fc1f584f04bfeda838b410fefb558f593",
+    "AI_HLY/Services/ChatServices/APIManager.swift": "6a691016977b984013e3f132f8b4b7be077515f5f73655452ad64dabd9417c76",
+    "Scripts/Tests/Fixtures/PromptFormatter/FormatterTests.swift": "025e5b4772ce8058ee338a8a4a6f0a987153330729c7d355226ac74214481271",
+    "Scripts/Tests/run_prompt_formatter_tests.py": "e377173d2cd0f8172c971cbea8fd3e6910c8c9c3b38ad304fb51ca07c8085379"
+  },
+  "notCovered": [
+    "memory retrieval",
+    "provider request",
+    "SwiftData",
+    "application build",
+    "device UI"
+  ],
+  "passed": false,
+  "platform": "macOS-27.2.1-arm64-arm-64bit",
+  "scope": "Complete original buildFormattedMessages; synthetic offline dependency fixtures",
+  "sourceSHA": "5f11585ded1d283ba953f196a969fc7ddfe3d2d1",
+  "sourceStatus": "exported source; verify input hashes against the declared revision",
+  "testExitCode": 1,
+  "toolchain": "Apple Swift version 6.4 (swiftlang-6.4.0.34.1 clang-2100.3.34.1)\nTarget: arm64-apple-macosx27.2.0"
+}
