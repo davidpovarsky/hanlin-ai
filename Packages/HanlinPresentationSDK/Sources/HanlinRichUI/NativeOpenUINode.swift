@@ -33,13 +33,29 @@ struct NativeOpenUINode: View {
             runtime == other.runtime && renderer == other.renderer && nodeID == other.nodeID
         }
         var firstValue: String { items.first?.object?["props"]?.object?["value"]?.string ?? "" }
+
+        static func == (lhs: Self, rhs: Self) -> Bool {
+            guard lhs.hasSameMount(as: rhs), lhs.items == rhs.items,
+                  lhs.contentSizes == rhs.contentSizes else { return false }
+            // Original JS values use exact string identity, including encodings
+            // that Swift considers canonically equivalent.
+            return zip(lhs.items, rhs.items).allSatisfy { left, right in
+                let leftValue = left.object?["props"]?.object?["value"]?.string ?? ""
+                let rightValue = right.object?["props"]?.object?["value"]?.string ?? ""
+                return leftValue.utf8.elementsEqual(rightValue.utf8)
+            } && zip(lhs.contentSizes, rhs.contentSizes).allSatisfy { left, right in
+                let leftValue = left.object?["value"]?.string ?? ""
+                let rightValue = right.object?["value"]?.string ?? ""
+                return leftValue.utf8.elementsEqual(rightValue.utf8)
+            }
+        }
     }
 
     private struct TabsSelection {
         var input: TabsInput?
         var active = ""
         var userHasInteracted = false
-        var previousContentSizes: [String: Double] = [:]
+        var previousContentSizes: [Data: Double] = [:]
 
         mutating func update(_ next: TabsInput) {
             if input.map({ !$0.hasSameMount(as: next) }) ?? true { self = .init() }
@@ -47,12 +63,13 @@ struct NativeOpenUINode: View {
             if active.isEmpty { active = next.firstValue }
             guard !userHasInteracted else { return }
             var candidate: String?
-            var nextSizes: [String: Double] = [:]
+            var nextSizes: [Data: Double] = [:]
             for metric in next.contentSizes {
                 guard let value = metric.object?["value"]?.string,
                       let size = metric.object?["size"]?.number, size.isFinite, size >= 0 else { continue }
-                nextSizes[value] = size
-                if size > previousContentSizes[value, default: 0] { candidate = value }
+                let key = Data(value.utf8)
+                nextSizes[key] = size
+                if size > previousContentSizes[key, default: 0] { candidate = value }
             }
             previousContentSizes = nextSizes
             if let candidate, !candidate.isEmpty { active = candidate }
@@ -224,19 +241,23 @@ struct NativeOpenUINode: View {
             let chosen = active.isEmpty ? input.firstValue : active
             VStack(alignment: .leading) {
                 if !items.isEmpty {
-                    Picker(hanlin: "Section", selection: Binding(get: { chosen }, set: { value in
+                    Picker(hanlin: "Section", selection: Binding(get: { Data(chosen.utf8) }, set: { choice in
                         guard let renderer = input.renderer, runtime.rendererGeneration == renderer,
                               tabsSelection.input == input,
-                              items.contains(where: { $0.object?["props"]?.object?["value"]?.string == value }) else { return }
+                              let value = items.first(where: {
+                                  Data(($0.object?["props"]?.object?["value"]?.string ?? "").utf8) == choice
+                              })?.object?["props"]?.object?["value"]?.string else { return }
                         tabsSelection.userHasInteracted = true
                         tabsSelection.active = value
                     })) {
                         ForEach(Array(items.enumerated()), id: \.offset) { _, item in
                             let p = item.object?["props"]?.object ?? [:]
-                            Text(p["trigger"]?.string ?? "").tag(p["value"]?.string ?? "")
+                            Text(p["trigger"]?.string ?? "").tag(Data((p["value"]?.string ?? "").utf8))
                         }
                     }.pickerStyle(.segmented)
-                    if let item = items.first(where: { $0.object?["props"]?.object?["value"]?.string == chosen }) {
+                    if let item = items.first(where: {
+                        ($0.object?["props"]?.object?["value"]?.string ?? "").utf8.elementsEqual(chosen.utf8)
+                    }) {
                         children(item.object?["props"]?.object?["content"])
                     }
                 }

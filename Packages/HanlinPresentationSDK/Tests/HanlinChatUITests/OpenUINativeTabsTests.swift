@@ -168,6 +168,90 @@ struct OpenUINativeTabsTests {
         }
     }
 
+    @Test(arguments: [false, true])
+    func originalTabsKeepDistinctJavaScriptValuesThroughGrowthAndUserChoice(isComplete: Bool) async throws {
+        let firstInitial = "First " + String(repeating: "A", count: 80)
+        let firstShrunk = "First " + String(repeating: "B", count: 40)
+        let firstGrowth = "First " + String(repeating: "C", count: 100)
+        let secondInitial = "Second A", secondReplacement = "Second B"
+        let source = """
+        $choiceVariant = "original"
+        $first = "\(firstInitial)"
+        $second = "\(secondInitial)"
+        first = TabItem($choiceVariant == "swapped" ? "e\u{0301}" : "\u{00e9}", "First", [TextContent($first)])
+        second = TabItem($choiceVariant == "swapped" ? "\u{00e9}" : "e\u{0301}", "Second", [TextContent($second)])
+        root = Tabs([first, second])
+        """
+        let catalogHost = try OpenUICatalogs.host(appID: "openui-tabs-exact-values", capabilities: ["original-host-actions"])
+        let identity = PresentationMessageIdentity(appID: catalogHost.appID, conversationID: UUID(), messageID: UUID())
+        let profile = try ProfileResolver.resolve(host: catalogHost, conversationID: identity.conversationID,
+            assignment: .init(conversationID: identity.conversationID, profile: catalogHost.defaultProfile))
+        let state = MessageOpenUIStateStore(snapshot: .init(identity: identity, profile: profile))
+        state.set(.string("original"), for: "$choiceVariant")
+        state.set(.string(firstInitial), for: "$first")
+        state.set(.string(secondInitial), for: "$second")
+        let recorder = Recorder()
+        try await withHost(TabsParent(block: block(part(source, isComplete: isComplete, state: state),
+            state: state, recorder: recorder), recorder: recorder)) { host in
+            try await eventually { findWebView(in: host.view) != nil }
+            let web = try #require(findWebView(in: host.view))
+            try await waitForGeneration(1, in: web)
+            // Both contents initially grow. The last exact JS value must show
+            // its own body, even though Swift considers the two IDs equivalent.
+            try await waitForSelection(1, text: secondInitial, in: host)
+            #expect(!findAccessibleText(firstInitial, in: host.view))
+            let picker = try #require(findPicker(in: host.view))
+            let initialRevision = state.revision
+            _ = try await web.callAsyncJavaScript("""
+                const update = window.hanlinOpenUI.update;
+                window.hanlinOpenUI.update = input => {
+                  window.__hanlinTabsInput = { generation: input.generation, state: input.state };
+                  return update(input);
+                };
+                """, arguments: [:], in: nil, contentWorld: .page)
+
+            // First shrinks but remains larger than second. Separate exact
+            // history keys must not mistake its size for growth over second.
+            // A changed, equal-length visible second body proves rehydration.
+            #expect(secondInitial.utf16.count == secondReplacement.utf16.count)
+            #expect(firstShrunk.utf16.count > secondReplacement.utf16.count)
+            state.set(.string(firstShrunk), for: "$first")
+            state.set(.string(secondReplacement), for: "$second")
+            try await requireObservedInput("$second", value: secondReplacement, generation: 1, in: web)
+            try await waitForSelection(1, text: secondReplacement, in: host)
+            #expect(!findAccessibleText(firstShrunk, in: host.view))
+            #expect(state.revision == initialRevision + 2)
+            state.set(.string(firstGrowth), for: "$first")
+            try await requireObservedInput("$first", value: firstGrowth, generation: 1, in: web)
+            try await waitForSelection(0, text: firstGrowth, in: host)
+            #expect(findPicker(in: host.view) === picker)
+
+            let beforeChoice = state.values, beforeChoiceRevision = state.revision
+            picker.selectedSegmentIndex = 1
+            picker.sendActions(for: .valueChanged)
+            try await waitForSelection(1, text: secondReplacement, in: host)
+            #expect(state.values == beforeChoice && state.revision == beforeChoiceRevision)
+            #expect(recorder.actions.isEmpty)
+
+            // Only the value encodings swap in the same renderer. The selected
+            // exact value moves to the first item; the current control must then
+            // accept the other value without a Host action or shared-state write.
+            state.set(.string("swapped"), for: "$choiceVariant")
+            try await requireObservedInput("$choiceVariant", value: "swapped", generation: 1, in: web)
+            try await waitForSelection(0, text: firstGrowth, in: host)
+            #expect(!findAccessibleText(secondReplacement, in: host.view))
+            #expect(findPicker(in: host.view) === picker)
+            let swappedState = state.values, swappedRevision = state.revision
+            picker.selectedSegmentIndex = 1
+            picker.sendActions(for: .valueChanged)
+            try await waitForSelection(1, text: secondReplacement, in: host)
+            #expect(!findAccessibleText(firstGrowth, in: host.view))
+            #expect(state.values == swappedState && state.revision == swappedRevision)
+            #expect(recorder.actions.isEmpty)
+            #expect(findWebView(in: host.view) === web)
+        }
+    }
+
     private struct TabsParent: View {
         let block: OpenUIBlock
         let recorder: Recorder
