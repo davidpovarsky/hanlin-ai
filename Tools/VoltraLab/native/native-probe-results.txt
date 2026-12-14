@@ -1,0 +1,21 @@
+PASS: Apple Compression decodes original Node output losslessly
+PASS: original payload version is supported
+PASS: activity region: lockScreen
+PASS: activity region: islandExpandedCenter
+PASS: activity region: islandExpandedLeading
+PASS: activity region: islandExpandedTrailing
+PASS: activity region: islandExpandedBottom
+PASS: activity region: islandCompactLeading
+PASS: activity region: islandCompactTrailing
+PASS: activity region: islandMinimal
+PASS: activity region: supplementalActivityFamiliesSmall
+PASS: Hebrew Unicode survives native decoding
+PASS: native AST contains Chart
+PASS: chart mark data survives native decoding
+PASS: widget family: systemSmall
+PASS: widget family: systemMedium
+PASS: widget family: systemLarge
+PASS: widget family: systemExtraLarge
+PASS: widget family: accessoryCircular
+PASS: widget family: accessoryRectangular
+PASS: widget family: accessoryInline
