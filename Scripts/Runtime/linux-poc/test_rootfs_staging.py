@@ -67,6 +67,30 @@ class RootfsStagingTests(unittest.TestCase):
         self.assertFalse(receipt["matches"])
         self.assertIsNone(receipt["actual_sha256"])
 
+    def test_rejected_complete_input_retains_measured_receipt_after_cleanup(self):
+        for name, payload in (("short", self.payload[:-1]),
+                              ("wrong-hash", b"x" * len(self.payload))):
+            with self.subTest(input=name):
+                archive = self.root / (name + ".tar.gz")
+                archive.write_bytes(payload)
+                workspace = self.root / (name + "-work")
+                argv = ["run_poc.py", "--workspace", str(workspace),
+                        "--rootfs-archive", str(archive)]
+                toolchain = mock.Mock(stdout="fixture toolchain metadata", stderr="")
+                with mock.patch.object(sys, "argv", argv), \
+                     mock.patch.object(run_poc.platform, "system", return_value="Darwin"), \
+                     mock.patch.object(run_poc.platform, "machine", return_value="arm64"), \
+                     mock.patch.object(run_poc.subprocess, "run", return_value=toolchain), \
+                     mock.patch.object(run_poc, "invoke") as native:
+                    with self.assertRaisesRegex(RuntimeError, "size or SHA256"):
+                        run_poc.main()
+                native.assert_not_called()
+                self.assertFalse((workspace / run_poc.ROOTFS_NAME).exists())
+                receipt = json.loads((workspace / "receipts/rootfs.json").read_text())
+                self.assertFalse(receipt["matches"])
+                self.assertEqual(receipt["bytes"], len(payload))
+                self.assertEqual(receipt["actual_sha256"], hashlib.sha256(payload).hexdigest())
+
     def test_exact_input_retains_original_bytes_and_hash(self):
         destination = self.root / "rootfs.tar.gz"
         receipt = run_poc.stage_rootfs_archive(io.BytesIO(self.payload), destination)

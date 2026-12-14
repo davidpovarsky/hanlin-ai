@@ -40,6 +40,15 @@ def write_json(path, value):
     path.write_text(json.dumps(value, indent=2, sort_keys=True) + "\n")
 
 
+class RootfsValidationError(RuntimeError):
+    """Measurements of a completely staged input that failed the original pin."""
+
+    def __init__(self, actual_sha256, actual_size):
+        super().__init__("Rootfs size or SHA256 differs from the audited upstream bytes")
+        self.actual_sha256 = actual_sha256
+        self.actual_size = actual_size
+
+
 def stage_rootfs_archive(incoming, destination):
     """Stage only the pinned rootfs, removing this call's partial file on failure."""
     owned_destination = False
@@ -60,7 +69,7 @@ def stage_rootfs_archive(incoming, destination):
         actual_hash = digest(destination)
         actual_size = destination.stat().st_size
         if count != ROOTFS_BYTES or actual_size != ROOTFS_BYTES or actual_hash != ROOTFS_SHA256:
-            raise RuntimeError("Rootfs size or SHA256 differs from the audited upstream bytes")
+            raise RootfsValidationError(actual_hash, actual_size)
         return {"actual_sha256": actual_hash, "bytes": actual_size, "matches": True}
     except BaseException:
         if owned_destination:
@@ -388,6 +397,8 @@ def main():
             with urllib.request.urlopen(request, timeout=60) as response:
                 rootfs_receipt.update(stage_rootfs_archive(response, rootfs))
     except BaseException as error:
+        if isinstance(error, RootfsValidationError):
+            rootfs_receipt.update(actual_sha256=error.actual_sha256, bytes=error.actual_size)
         rootfs_receipt["staging_error_type"] = type(error).__name__
         raise
     finally:
