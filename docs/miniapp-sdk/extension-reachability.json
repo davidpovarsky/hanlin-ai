@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "sourceCommit": "1b039c61c08ce315985d5d12a64dd9dc6aad13d9",
+  "sourceCommit": "79cae94ef8394ad5a3e5e6e2577c8255dc87c74b",
   "snapshotIdentity": "Base commit plus exact current hashes; uncommitted audit sources are listed separately",
   "uncommittedSourcePaths": [],
   "status": "IN_PROGRESS_SOURCE_AUDIT",
@@ -8,7 +8,7 @@
   "sdkSources": [
     {
       "path": "AI_HLY/Downstream/HostServices/Adapters/ExpoHostServicesAdapter.swift",
-      "sha256": "d0197bde1d077ae3f4506fcacb9e9e92536451b4d70ba7f94674000edc8dfb73"
+      "sha256": "d93ac92f0153e5393c55469367e2ca4401141e63a7007f40654768c03dce48ee"
     },
     {
       "path": "AI_HLY/Downstream/HostServices/Adapters/NativeScriptHostServicesAdapter.swift",
@@ -1015,7 +1015,7 @@
       "file": "AI_HLY/Downstream/HostServices/Adapters/ExpoHostServicesAdapter.swift",
       "line": 118,
       "anchor": "case \"runtime.execute\":",
-      "sha256": "d0197bde1d077ae3f4506fcacb9e9e92536451b4d70ba7f94674000edc8dfb73"
+      "sha256": "d93ac92f0153e5393c55469367e2ca4401141e63a7007f40654768c03dce48ee"
     },
     "runtimeBroker": {
       "file": "AI_HLY/Downstream/HostServices/Runtime/HanlinRuntimeBroker.swift",
@@ -1043,9 +1043,9 @@
     },
     "projectTargets": {
       "file": "AI_HLY.xcodeproj/project.pbxproj",
-      "line": 3318,
+      "line": 3319,
       "anchor": "/* Begin PBXNativeTarget section */",
-      "sha256": "29178c6252cbea6203ad377d62ec6c8d8d4c1274bd3c5ab2720c623040216d70"
+      "sha256": "ecb745110aa0995508ebfa2191357ccb8764bd834b452e42ce2984164b7bc027"
     },
     "audit": {
       "file": "Scripts/Audit/audit_miniapp_reachability.py",
@@ -1087,7 +1087,7 @@
       "file": "AI_HLY/Downstream/HostServices/Adapters/ExpoHostServicesAdapter.swift",
       "line": 119,
       "anchor": "HanlinRuntimeWireProtocol.execute(",
-      "sha256": "d0197bde1d077ae3f4506fcacb9e9e92536451b4d70ba7f94674000edc8dfb73"
+      "sha256": "d93ac92f0153e5393c55469367e2ca4401141e63a7007f40654768c03dce48ee"
     },
     "nativePresentationExecutor": {
       "file": "Packages/HanlinPlatform/Sources/HanlinScriptExtensions/HanlinNativePresentation.swift",
@@ -1159,7 +1159,7 @@
       "file": "Scripts/MiniApps/refresh-original-sources.mjs",
       "line": 445,
       "anchor": "const controlTargetRoot=",
-      "sha256": "a7a627e5a5488f37cdbcaf3855868a54edbfcb57768b1f1007ac1d398fe42a46"
+      "sha256": "9011d5e22094deac34dabfc9a7aac44443b0e3ed3b2c553fb2163044613c071a"
     },
     "scriptWidgetLiveActivity": {
       "file": "Packages/HanlinPlatform/Sources/HanlinScriptExtensions/HanlinScriptWidgetLiveActivity.swift",
