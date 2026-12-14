@@ -540,6 +540,10 @@ def install(host: Path, lock_path: Path, destination: str, cache: Path,
         # The full application manifest inventories its original Swift/resource
         # files. Regenerate only after this selected source tree is materialized.
         description = generate_profile(root, lock["products"])
+        # This second generation can change the owned manifest after sources
+        # arrive. Preserve its hashes before validation can interrupt install.
+        receipt["generatedSHA256"] = generated_hashes(root)
+        write_json(root / RECEIPT, receipt)
         regenerated_graph = selected_package_graph(root, description)
         if regenerated_graph != graph:
             raise ValueError("Selected package closure changed after source materialization")
