@@ -473,6 +473,7 @@ public struct NativeMultilineTextEditor: UIViewRepresentable {
         private var lastSynchronizedModelText: String
         private var lastSynchronizedTextState: TextState?
         private var pendingVersionedEcho: PendingVersionedEcho?
+        private var publicationBaseline: TextState?
         private var isRebindingOwner = false
         private var isSynchronizingText = false
         private var appliedSelectionRequestID: UUID?
@@ -654,12 +655,20 @@ public struct NativeMultilineTextEditor: UIViewRepresentable {
         @discardableResult
         private func publishNativeTextIfChanged(_ nativeText: String) -> Bool {
             let beforeState = parent.currentTextState
-            let changed = !nativeText.utf8.elementsEqual(parent.currentText.utf8)
-            // Acknowledge before the binding write, which can invalidate a
-            // rendered view synchronously. The state is then read from the
-            // same owner; no render acknowledgement or timer is involved.
+            let beforeText = beforeState?.text ?? parent.text
+            let changed = !nativeText.utf8.elementsEqual(beforeText.utf8)
+            // Keep the native acknowledgement before publication so a newer
+            // authoritative write made by the host during the setter can win.
             lastSynchronizedModelText = nativeText
-            if changed { parent.text = nativeText }
+            if changed {
+                // Observation can reenter before the host stores the new value.
+                // Suppress only an unchanged versioned baseline in this setter;
+                // a new revision, owner or text must still reconcile immediately.
+                let previousBaseline = publicationBaseline
+                publicationBaseline = beforeState
+                defer { publicationBaseline = previousBaseline }
+                parent.text = nativeText
+            }
             let afterState = parent.currentTextState
             if let beforeState, let afterState,
                changed,
@@ -686,6 +695,12 @@ public struct NativeMultilineTextEditor: UIViewRepresentable {
             isSynchronizingText = true
             defer { isSynchronizingText = false }
             let incomingState = parent.currentTextState
+            if let baseline = publicationBaseline, incomingState == baseline {
+                #if DEBUG || HANLIN_TESTING
+                traceEdit("model-publication-baseline", in: textView)
+                #endif
+                return
+            }
             if let pending = pendingVersionedEcho {
                 if let incomingState,
                    incomingState.ownerID == pending.ownerID,
