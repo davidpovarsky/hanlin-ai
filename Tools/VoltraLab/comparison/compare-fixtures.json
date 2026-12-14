@@ -1,0 +1,593 @@
+{
+  "scope": "fictional offline same semantic content, eight regions for rich paths; no network or device lifecycle",
+  "now": 1800000000,
+  "cases": [
+    {
+      "id": "status",
+      "state": {
+        "revision": 1,
+        "title": "משימת פיתוח",
+        "layout": "status",
+        "subtitle": "הושלם",
+        "symbol": "checkmark.circle"
+      },
+      "voltra": {
+        "uiJsonData": "G6ICAICqqqrq/3R1YPCjgoOquYE5gJyuDgYG5upq7gqmamBgauDuAAp6ubmBgwG428kvZseLDMDBWBCJSWKAO22iPOIBUgIugCJGkFICGnRmScxiOxfoQREdCPpudOvroT1oO2hnkJLQULTUKWrBC68888Lbjv8888YTf2AQbQNIplQqcWQPKhgfv3nilb/8048EFZ7ageBMfbXdDcIwQYENrjKvvtI2JMyQRmNFJmX6g3VGZcvCdQI1urgfQFIFqIsBjtSkaEVGYoNCFRgxZS21t0bKaW9PvO2MI854AEZs/aKPLkd00DxqmgBSJ4HmCUIhJZJQATYjKTdKSlKZAA=="
+      },
+      "lykta": {
+        "lockScreen": {
+          "vstack": [
+            {
+              "hstack": [
+                {
+                  "symbol": "checkmark.circle"
+                },
+                {
+                  "text": "משימת פיתוח",
+                  "modifiers": [
+                    {
+                      "font": "headline"
+                    }
+                  ]
+                }
+              ],
+              "spacing": 6
+            },
+            {
+              "text": "הושלם",
+              "modifiers": [
+                {
+                  "font": "caption"
+                }
+              ]
+            }
+          ],
+          "alignment": "leading",
+          "spacing": 6
+        },
+        "compactLeading": {
+          "symbol": "checkmark.circle"
+        },
+        "compactTrailing": {
+          "text": "הושלם",
+          "modifiers": [
+            {
+              "font": "caption"
+            }
+          ]
+        },
+        "minimal": {
+          "symbol": "checkmark.circle"
+        },
+        "expanded": {
+          "center": {
+            "text": "משימת פיתוח",
+            "modifiers": [
+              {
+                "font": "headline"
+              }
+            ]
+          },
+          "leading": {
+            "symbol": "checkmark.circle"
+          },
+          "trailing": {
+            "text": "הושלם",
+            "modifiers": [
+              {
+                "font": "caption"
+              }
+            ]
+          },
+          "bottom": {
+            "vstack": [
+              {
+                "text": "הושלם",
+                "modifiers": [
+                  {
+                    "font": "caption"
+                  }
+                ]
+              }
+            ],
+            "alignment": "leading",
+            "spacing": 6
+          }
+        }
+      }
+    },
+    {
+      "id": "progress",
+      "state": {
+        "revision": 2,
+        "title": "בדיקות פיתוח",
+        "layout": "progress",
+        "progressPermille": 780,
+        "metrics": [
+          {
+            "label": "עברו",
+            "value": "156/200"
+          }
+        ],
+        "symbol": "hammer"
+      },
+      "voltra": {
+        "uiJsonData": "Gx8EAICqqqrq/3R1YHC/KbirqpurGcjp6mBgYG5u5m4AqgYGpgbmDmCgl4OBg4GDXR0cwB3seJEBOBgLIjFJDHCnTZSPGEBKwHrQiB6klEABOrMk6siMBFrQiAaEe+5c2SEEoVq01DTqwRO/eOEfz7xu+MsLrzzzGzpr60EyhFSJshZkDGKwycCacA0guY8TAZc/QUp7oSa0MU52BicLJUTeINsTaiQf8ocn/vNsOHFaf6GaeVidzEFLiZhwNGFocguCLfNr3dwgzC9Xh6CBUKsxUu1BGX1qb7Py2WbWKtTcRulETYqMANYagasSrimo3sVtB5IqQF0M6ZSEOj4hCga73IvVF87JUq5wduHqRm9TlTZuCMcH+iTaa1clrjxIxQLVAwQjJYJQAVaTFBlea8ODBhtCUhoA"
+      },
+      "lykta": {
+        "lockScreen": {
+          "vstack": [
+            {
+              "hstack": [
+                {
+                  "symbol": "hammer"
+                },
+                {
+                  "text": "בדיקות פיתוח",
+                  "modifiers": [
+                    {
+                      "font": "headline"
+                    }
+                  ]
+                }
+              ],
+              "spacing": 6
+            },
+            {
+              "hstack": [
+                {
+                  "progress": 0.78
+                },
+                {
+                  "text": "78%",
+                  "modifiers": [
+                    {
+                      "font": "headline"
+                    }
+                  ]
+                }
+              ],
+              "spacing": 6
+            },
+            {
+              "hstack": [
+                {
+                  "vstack": [
+                    {
+                      "text": "עברו",
+                      "modifiers": [
+                        {
+                          "font": "caption"
+                        }
+                      ]
+                    },
+                    {
+                      "text": "156/200",
+                      "modifiers": [
+                        {
+                          "font": "headline"
+                        }
+                      ]
+                    }
+                  ],
+                  "alignment": "leading",
+                  "spacing": 6
+                }
+              ],
+              "spacing": 6
+            }
+          ],
+          "alignment": "leading",
+          "spacing": 6
+        },
+        "compactLeading": {
+          "symbol": "hammer"
+        },
+        "compactTrailing": {
+          "text": "78%",
+          "modifiers": [
+            {
+              "font": "caption"
+            }
+          ]
+        },
+        "minimal": {
+          "symbol": "hammer"
+        },
+        "expanded": {
+          "center": {
+            "text": "בדיקות פיתוח",
+            "modifiers": [
+              {
+                "font": "headline"
+              }
+            ]
+          },
+          "leading": {
+            "symbol": "hammer"
+          },
+          "trailing": {
+            "text": "78%",
+            "modifiers": [
+              {
+                "font": "caption"
+              }
+            ]
+          },
+          "bottom": {
+            "vstack": [
+              {
+                "hstack": [
+                  {
+                    "progress": 0.78
+                  },
+                  {
+                    "text": "78%",
+                    "modifiers": [
+                      {
+                        "font": "headline"
+                      }
+                    ]
+                  }
+                ],
+                "spacing": 6
+              },
+              {
+                "hstack": [
+                  {
+                    "vstack": [
+                      {
+                        "text": "עברו",
+                        "modifiers": [
+                          {
+                            "font": "caption"
+                          }
+                        ]
+                      },
+                      {
+                        "text": "156/200",
+                        "modifiers": [
+                          {
+                            "font": "headline"
+                          }
+                        ]
+                      }
+                    ],
+                    "alignment": "leading",
+                    "spacing": 6
+                  }
+                ],
+                "spacing": 6
+              }
+            ],
+            "alignment": "leading",
+            "spacing": 6
+          }
+        }
+      }
+    },
+    {
+      "id": "countdown",
+      "state": {
+        "revision": 3,
+        "title": "טיימר לימוד",
+        "layout": "countdown",
+        "timerEndsAt": 1800000900,
+        "symbol": "timer"
+      },
+      "voltra": {
+        "uiJsonData": "G6wCAICqqqrq/3R1IPCjHFQdHDY5XR0MHMzN1B0UQE3dwFTB3QEM9HJycAB3AAc/+/GmA3AwFkRikhjgTpson7mhVggJncmotUKHHlgSV5G3FkZ0JqJkP7iJUkStaKNlaKjv+qmf+qv/Rf3KKH3VJ3pqm1BTSqNE2YhuDCFur8JHuZ0yandGoF5wsafA7guk9xNKf71HjBueNqAE1/Y+XhDTBAWfwtE9xmNnl8bCik2y+oMNhncOwrUElV1cTqhRAepkgMM137NdCzWCEVNW3Q0WTrlusPPBR53FOY/CeNqJ4kZIhqsczwm1W+F8R9kYQxEVkpoC"
+      },
+      "lykta": {
+        "lockScreen": {
+          "vstack": [
+            {
+              "hstack": [
+                {
+                  "symbol": "timer"
+                },
+                {
+                  "text": "טיימר לימוד",
+                  "modifiers": [
+                    {
+                      "font": "headline"
+                    }
+                  ]
+                }
+              ],
+              "spacing": 6
+            },
+            {
+              "timer": [
+                1800000000,
+                1800000900
+              ],
+              "countsDown": true
+            }
+          ],
+          "alignment": "leading",
+          "spacing": 6
+        },
+        "compactLeading": {
+          "symbol": "timer"
+        },
+        "compactTrailing": {
+          "timer": [
+            1800000000,
+            1800000900
+          ],
+          "countsDown": true
+        },
+        "minimal": {
+          "symbol": "timer"
+        },
+        "expanded": {
+          "center": {
+            "text": "טיימר לימוד",
+            "modifiers": [
+              {
+                "font": "headline"
+              }
+            ]
+          },
+          "leading": {
+            "symbol": "timer"
+          },
+          "trailing": {
+            "timer": [
+              1800000000,
+              1800000900
+            ],
+            "countsDown": true
+          },
+          "bottom": {
+            "vstack": [
+              {
+                "timer": [
+                  1800000000,
+                  1800000900
+                ],
+                "countsDown": true
+              }
+            ],
+            "alignment": "leading",
+            "spacing": 6
+          }
+        }
+      }
+    },
+    {
+      "id": "metrics",
+      "state": {
+        "revision": 4,
+        "title": "מדדי ביצוע",
+        "layout": "metrics",
+        "metrics": [
+          {
+            "label": "עברו",
+            "value": "156"
+          },
+          {
+            "label": "נכשלו",
+            "value": "4"
+          },
+          {
+            "label": "נותרו",
+            "value": "40"
+          }
+        ],
+        "symbol": "chart.bar"
+      },
+      "voltra": {
+        "uiJsonData": "G1wFAICqqqrq/3R1YPCjgoOquZqag5yuDgYGZupm7gagZmBgauDuAAZ6ORg42MHBHRwc7OCwHC8yAAdjQSQmiQHutInyEWeQEnAeNGIAKSVgQXuWxCjytUAHGtGCYE95P2yKvEcIQgvRUuuoA7/4xje+r3jiO3945gX6autBMoRUibIOZAxgsLkMtgphhvbwwhN/eTaeOGUAoZrZqGKjhQmR2UKTOxBcmR/q9ghhcvCRYVmPv/nBP37ipNqaqNWbP83Yaua/3ZEqtlBLDczKmFAYLdQhC1NkOB3CYkIQqL3LymuXWW9AqHmNwl2alOgN1hmZNyJca1CDi+seJFWAKgxwRELkh1B4E0JZw2kvzrgua2IbF0s529hdU7cGMFVp74ZwYaB3or12UVN5kEoEqgsIRkoEoQJsRJIeOLQ2PGiwISSlAQ=="
+      },
+      "lykta": {
+        "lockScreen": {
+          "vstack": [
+            {
+              "hstack": [
+                {
+                  "symbol": "chart.bar"
+                },
+                {
+                  "text": "מדדי ביצוע",
+                  "modifiers": [
+                    {
+                      "font": "headline"
+                    }
+                  ]
+                }
+              ],
+              "spacing": 6
+            },
+            {
+              "hstack": [
+                {
+                  "vstack": [
+                    {
+                      "text": "עברו",
+                      "modifiers": [
+                        {
+                          "font": "caption"
+                        }
+                      ]
+                    },
+                    {
+                      "text": "156",
+                      "modifiers": [
+                        {
+                          "font": "headline"
+                        }
+                      ]
+                    }
+                  ],
+                  "alignment": "leading",
+                  "spacing": 6
+                },
+                {
+                  "vstack": [
+                    {
+                      "text": "נכשלו",
+                      "modifiers": [
+                        {
+                          "font": "caption"
+                        }
+                      ]
+                    },
+                    {
+                      "text": "4",
+                      "modifiers": [
+                        {
+                          "font": "headline"
+                        }
+                      ]
+                    }
+                  ],
+                  "alignment": "leading",
+                  "spacing": 6
+                },
+                {
+                  "vstack": [
+                    {
+                      "text": "נותרו",
+                      "modifiers": [
+                        {
+                          "font": "caption"
+                        }
+                      ]
+                    },
+                    {
+                      "text": "40",
+                      "modifiers": [
+                        {
+                          "font": "headline"
+                        }
+                      ]
+                    }
+                  ],
+                  "alignment": "leading",
+                  "spacing": 6
+                }
+              ],
+              "spacing": 6
+            }
+          ],
+          "alignment": "leading",
+          "spacing": 6
+        },
+        "compactLeading": {
+          "symbol": "chart.bar"
+        },
+        "compactTrailing": {
+          "text": "156",
+          "modifiers": [
+            {
+              "font": "caption"
+            }
+          ]
+        },
+        "minimal": {
+          "symbol": "chart.bar"
+        },
+        "expanded": {
+          "center": {
+            "text": "מדדי ביצוע",
+            "modifiers": [
+              {
+                "font": "headline"
+              }
+            ]
+          },
+          "leading": {
+            "symbol": "chart.bar"
+          },
+          "trailing": {
+            "text": "156",
+            "modifiers": [
+              {
+                "font": "caption"
+              }
+            ]
+          },
+          "bottom": {
+            "vstack": [
+              {
+                "hstack": [
+                  {
+                    "vstack": [
+                      {
+                        "text": "עברו",
+                        "modifiers": [
+                          {
+                            "font": "caption"
+                          }
+                        ]
+                      },
+                      {
+                        "text": "156",
+                        "modifiers": [
+                          {
+                            "font": "headline"
+                          }
+                        ]
+                      }
+                    ],
+                    "alignment": "leading",
+                    "spacing": 6
+                  },
+                  {
+                    "vstack": [
+                      {
+                        "text": "נכשלו",
+                        "modifiers": [
+                          {
+                            "font": "caption"
+                          }
+                        ]
+                      },
+                      {
+                        "text": "4",
+                        "modifiers": [
+                          {
+                            "font": "headline"
+                          }
+                        ]
+                      }
+                    ],
+                    "alignment": "leading",
+                    "spacing": 6
+                  },
+                  {
+                    "vstack": [
+                      {
+                        "text": "נותרו",
+                        "modifiers": [
+                          {
+                            "font": "caption"
+                          }
+                        ]
+                      },
+                      {
+                        "text": "40",
+                        "modifiers": [
+                          {
+                            "font": "headline"
+                          }
+                        ]
+                      }
+                    ],
+                    "alignment": "leading",
+                    "spacing": 6
+                  }
+                ],
+                "spacing": 6
+              }
+            ],
+            "alignment": "leading",
+            "spacing": 6
+          }
+        }
+      }
+    }
+  ]
+}

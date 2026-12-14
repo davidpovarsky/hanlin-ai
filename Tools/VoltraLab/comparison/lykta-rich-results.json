@@ -1,0 +1,54 @@
+[
+  {
+    "bytes" : 475,
+    "case" : "rich-chart",
+    "engine" : "Lykta legacy",
+    "iterations" : 1000,
+    "status" : "PASS",
+    "timings" : {
+      "mean_us" : 292.10679599999997,
+      "p50_us" : 244.209,
+      "p95_us" : 563.33399999999995
+    },
+    "warmups" : 100
+  },
+  {
+    "bytes" : 277,
+    "case" : "rich-chart",
+    "engine" : "Lykta compact",
+    "iterations" : 1000,
+    "status" : "PASS",
+    "timings" : {
+      "mean_us" : 273.26806499999964,
+      "p50_us" : 240.291,
+      "p95_us" : 475.54199999999997
+    },
+    "warmups" : 100
+  },
+  {
+    "bytes" : 495,
+    "case" : "rich-rows",
+    "engine" : "Lykta legacy",
+    "iterations" : 1000,
+    "status" : "PASS",
+    "timings" : {
+      "mean_us" : 960.53627300000051,
+      "p50_us" : 865.66700000000003,
+      "p95_us" : 1579.25
+    },
+    "warmups" : 100
+  },
+  {
+    "bytes" : 308,
+    "case" : "rich-rows",
+    "engine" : "Lykta compact",
+    "iterations" : 1000,
+    "status" : "PASS",
+    "timings" : {
+      "mean_us" : 918.34415599999954,
+      "p50_us" : 815.70799999999997,
+      "p95_us" : 1543.5840000000001
+    },
+    "warmups" : 100
+  }
+]

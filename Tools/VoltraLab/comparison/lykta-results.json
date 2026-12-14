@@ -1,0 +1,106 @@
+[
+  {
+    "bytes" : 353,
+    "case" : "status",
+    "engine" : "Lykta legacy",
+    "iterations" : 1000,
+    "status" : "PASS",
+    "timings" : {
+      "mean_us" : 180.48382799999993,
+      "p50_us" : 161.292,
+      "p95_us" : 301.125
+    },
+    "warmups" : 100
+  },
+  {
+    "bytes" : 174,
+    "case" : "status",
+    "engine" : "Lykta compact",
+    "iterations" : 1000,
+    "status" : "PASS",
+    "timings" : {
+      "mean_us" : 198.46633200000014,
+      "p50_us" : 179.125,
+      "p95_us" : 359.375
+    },
+    "warmups" : 100
+  },
+  {
+    "bytes" : 419,
+    "case" : "progress",
+    "engine" : "Lykta legacy",
+    "iterations" : 1000,
+    "status" : "PASS",
+    "timings" : {
+      "mean_us" : 387.39704199999971,
+      "p50_us" : 344.75,
+      "p95_us" : 640.33299999999997
+    },
+    "warmups" : 100
+  },
+  {
+    "bytes" : 236,
+    "case" : "progress",
+    "engine" : "Lykta compact",
+    "iterations" : 1000,
+    "status" : "PASS",
+    "timings" : {
+      "mean_us" : 408.16112499999946,
+      "p50_us" : 374.58300000000003,
+      "p95_us" : 728.33299999999997
+    },
+    "warmups" : 100
+  },
+  {
+    "bytes" : 357,
+    "case" : "countdown",
+    "engine" : "Lykta legacy",
+    "iterations" : 1000,
+    "status" : "PASS",
+    "timings" : {
+      "mean_us" : 166.40399799999994,
+      "p50_us" : 151.208,
+      "p95_us" : 269.66699999999997
+    },
+    "warmups" : 100
+  },
+  {
+    "bytes" : 176,
+    "case" : "countdown",
+    "engine" : "Lykta compact",
+    "iterations" : 1000,
+    "status" : "PASS",
+    "timings" : {
+      "mean_us" : 157.58660000000009,
+      "p50_us" : 142.916,
+      "p95_us" : 227.25
+    },
+    "warmups" : 100
+  },
+  {
+    "bytes" : 411,
+    "case" : "metrics",
+    "engine" : "Lykta legacy",
+    "iterations" : 1000,
+    "status" : "PASS",
+    "timings" : {
+      "mean_us" : 547.30497999999977,
+      "p50_us" : 512.33299999999997,
+      "p95_us" : 855.95799999999997
+    },
+    "warmups" : 100
+  },
+  {
+    "bytes" : 232,
+    "case" : "metrics",
+    "engine" : "Lykta compact",
+    "iterations" : 1000,
+    "status" : "PASS",
+    "timings" : {
+      "mean_us" : 576.81228000000078,
+      "p50_us" : 545.75,
+      "p95_us" : 976.41600000000005
+    },
+    "warmups" : 100
+  }
+]

@@ -1,0 +1,54 @@
+[
+  {
+    "bytes" : 116,
+    "case" : "status",
+    "engine" : "Hanlin fixed",
+    "iterations" : 1000,
+    "status" : "PASS",
+    "timings" : {
+      "mean_us" : 12.579192000000001,
+      "p50_us" : 9.7080000000000002,
+      "p95_us" : 17
+    },
+    "warmups" : 100
+  },
+  {
+    "bytes" : 160,
+    "case" : "progress",
+    "engine" : "Hanlin fixed",
+    "iterations" : 1000,
+    "status" : "PASS",
+    "timings" : {
+      "mean_us" : 6.2235230000000001,
+      "p50_us" : 5.6669999999999998,
+      "p95_us" : 12.667
+    },
+    "warmups" : 100
+  },
+  {
+    "bytes" : 109,
+    "case" : "countdown",
+    "engine" : "Hanlin fixed",
+    "iterations" : 1000,
+    "status" : "PASS",
+    "timings" : {
+      "mean_us" : 5.3335159999999959,
+      "p50_us" : 4.0419999999999998,
+      "p95_us" : 6.375
+    },
+    "warmups" : 100
+  },
+  {
+    "bytes" : 202,
+    "case" : "metrics",
+    "engine" : "Hanlin fixed",
+    "iterations" : 1000,
+    "status" : "PASS",
+    "timings" : {
+      "mean_us" : 12.127963999999992,
+      "p50_us" : 9,
+      "p95_us" : 29.25
+    },
+    "warmups" : 100
+  }
+]

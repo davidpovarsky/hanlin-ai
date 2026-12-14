@@ -1,0 +1,28 @@
+[
+  {
+    "bytes" : 541,
+    "case" : "rich-chart",
+    "engine" : "Voltra",
+    "iterations" : 1000,
+    "status" : "PASS",
+    "timings" : {
+      "mean_us" : 414.8940960000001,
+      "p50_us" : 358.416,
+      "p95_us" : 740.33299999999997
+    },
+    "warmups" : 100
+  },
+  {
+    "bytes" : 617,
+    "case" : "rich-rows",
+    "engine" : "Voltra",
+    "iterations" : 1000,
+    "status" : "PASS",
+    "timings" : {
+      "mean_us" : 1761.111322000002,
+      "p50_us" : 1585.75,
+      "p95_us" : 2632.4169999999999
+    },
+    "warmups" : 100
+  }
+]
