@@ -1953,8 +1953,13 @@ class APIManager: HanlinCredentialResolver, HanlinMemoryStore {
         // Keep the stable prefix in its own system block. Time and retrieved
         // memory remain system context, but cannot invalidate the preceding
         // provider cache breakpoint on every turn.
+        var generatedSystemMessageCount = 0
         if updatedMessages.first?.role != "system" {
-            for text in finalSystemMessage.messageTexts.reversed() {
+            let promptTexts = finalSystemMessage.messageTexts
+            if systemRole == "system" {
+                generatedSystemMessageCount = promptTexts.count
+            }
+            for text in promptTexts.reversed() {
                 let systemMessage = RequestMessage(
                     role: systemRole,
                     text: text,
@@ -2121,20 +2126,19 @@ class APIManager: HanlinCredentialResolver, HanlinMemoryStore {
                 formattedMessages.append(["role": "user", "content": content])
             }
             
-            // 检查是否有多个system数据，如果有多个只保留第一个
-            if formattedMessages.filter({ ($0["role"] as? String) == "system" }).count > 1 {
-                var foundSystem = false
+            // Preserve both generated system sections without admitting later
+            // historical system messages. If no system prefix was generated,
+            // retain the original policy of keeping only the first system.
+            let systemMessageLimit = max(1, generatedSystemMessageCount)
+            if formattedMessages.filter({ ($0["role"] as? String) == "system" }).count > systemMessageLimit {
+                var systemMessageCount = 0
                 formattedMessages = formattedMessages.filter { message in
                     let role = message["role"] as? String
                     if role == "system" {
-                        if !foundSystem {
-                            foundSystem = true
-                            return true // 保留第一个
-                        } else {
-                            return false // 过滤掉多余的
-                        }
+                        systemMessageCount += 1
+                        return systemMessageCount <= systemMessageLimit
                     }
-                    return true // 非 system 消息保留
+                    return true
                 }
             }
         }
