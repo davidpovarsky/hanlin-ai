@@ -505,7 +505,9 @@ class APIManager: HanlinCredentialResolver, HanlinMemoryStore {
             return results.joined(separator: "\n\n")
             
         } catch {
-            return "检索过程中出现了错误 / Error during memory retrieval: \(error.localizedDescription)"
+            // Store and access errors can contain private host or user details.
+            // Keep the existing public prefix used by prompt callers to omit failures.
+            return "检索过程中出现了错误 / Error during memory retrieval."
         }
     }
     
